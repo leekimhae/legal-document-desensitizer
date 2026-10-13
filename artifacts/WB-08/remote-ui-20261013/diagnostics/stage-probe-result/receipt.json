@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08MineruStageProbeTargetEvidence",
+  "files": [
+    {
+      "source": "C:/Users/29628/Desktop/WB08-mineru-stage-intent-429a197efd094f07ab08df391a82eab3.json",
+      "path": "intent.json",
+      "bytes": 376,
+      "sha256": "8a962024424960b7939c6a9d62313b624e49c2be6f4b4b668d515bb8ded04a1a"
+    },
+    {
+      "source": "C:/Users/29628/Desktop/WB08-mineru-stage-429a197efd094f07ab08df391a82eab3.json",
+      "path": "result.json",
+      "bytes": 5584,
+      "sha256": "0b9902e9e77d3b0a6c6c2e0e9e96b190c9875156dc09e1a32be854013e799951"
+    }
+  ],
+  "runId": "429a197efd094f07ab08df391a82eab3",
+  "jobId": "6330c85c-e181-4821-bb12-1e4a45909e0f",
+  "candidateSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "contractSha256": "be5fbbb59dccdeb09bde8e4b81749879b8991f12af20795bab327bd7c3dbb822",
+  "identityMatched": true,
+  "accountScopeReported": true,
+  "targetFixedFilesReported": true,
+  "diagnosticStatus": "metadata-collected",
+  "initializationPassed": false,
+  "phase": "import-torch",
+  "adapterLine": 171,
+  "adapterSha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+  "exception": {
+    "kind": "OSError",
+    "errno": 22,
+    "winerror": 1114
+  },
+  "workerExitCode": 2,
+  "workerStderrBytes": 0,
+  "hostExitCode": 0,
+  "metadataElapsedMs": 90140,
+  "elapsedScope": "Whole diagnostic observation including checks; not torch import duration.",
+  "modelWeightsLoadingReached": false,
+  "specificDllIdentified": false,
+  "underlyingCauseVerified": false,
+  "caseAccessed": false,
+  "originalRuntimeCopied": false,
+  "modelInstalled": false,
+  "productModified": false,
+  "ownedDiagnosticCleanupVerified": true,
+  "ownedDiagnosticCleanupScope": "Run 429a197efd094f07ab08df391a82eab3 only: host-reported tree/own-SID cleanup plus controller profile/recovery/root absence; no ACL baseline equality.",
+  "globalCleanupVerified": false,
+  "baselineAccessEqual": null,
+  "materialOcrPassed": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false,
+  "errorMeaningSource": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-"
+}

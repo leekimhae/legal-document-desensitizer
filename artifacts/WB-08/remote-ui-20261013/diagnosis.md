@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：文字PDF普通入口已显示完成，OCR仍失败。三份新日志的第三份有效，唯一OCR作业在loading-model后658ms报MODEL_LOAD_FAILED，无rendering/recognizing；故已定位到初始化，原始异常仍未知。六件候选身份一致，该作业宿主报告清理，raw route/source及完整清理未核定；第二日志缺停止事件，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
+最新状态：文字PDF普通入口已显示完成，OCR仍失败。三日志之后的429a初始化探针定位到import torch，OSError/errno22/winerror1114，尚未加载Transformers/模型权重；具体DLL及底层原因未知。本次诊断专用清理确认，raw route/source及完整清理未核定；第二日志缺停止事件，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -110,3 +110,9 @@ Workerexit2/stderr0/treeReapedtrue，该宿主14:32:21.272Z报告ACL/profile清�
 下一步改为同隔离、无案件的分段初始化探针，记录原_adapter._load_client实际停点与白名单系统错误编号，不改原函数、guard或运行时；暂不重复OCR或进行依赖/许可追查。
 
 已准备[初始化诊断包](WB08-mineru-stage-probe-e51b9c7b.zip)及[交接回执](mineru-stage-probe-handoff.json)：82,318 bytes/SHA256 ccf01d4c85ea54f8ba9fac48f545503d622b55aee3fea4a5d52fc694ddd6c005。私有宿主保留原4句柄/AppContainer/Job/环境/资源限制和13pin；只运行原初始化空参数，阶段元数据限定白名单及数字错误号，不读取案件或记录原异常内容。14宿主/控制器/PS及17Python检查通过、11ZIP条目字节/CRC匹配，独立审查无阻塞；未执行目标或本机模型初始化、OCR、诊断AppContainer。T机正常退出全部工作台后，解压桌面新目录并双击一次run-probe.cmd，回传结果与intent；不重复执行，未核实清理时保留owned-run-*。仅移除本次SID权限，不覆盖原ACL或清理其他运行。具体初始化原因和功能链仍待验证，许可未核定。
+
+## 后续429a初始化结果：Torch导入失败
+
+[两原件及身份回执](diagnostics/stage-probe-result/receipt.json)匹配run/job/contract/source，原件376/5584 bytes和SHA完整保留。import torch停点对应冻结adapter第171行，OSError/errno22/winerror1114；尚未进入Transformers/processor/model。1114仅代表DLL初始化例程失败（[Microsoft](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-)），具体DLL、依赖/权限/资源/系统原因仍未知，不猜根因。metadata-collected及hostExit0不代表初始化成功，initialized=false/workerExit2；90,140ms包括完整检查。
+
+429a专用tree/ownSID/profile/root清理均确认，无超时或恢复；baselineAccessEqual=null/globalCleanupVerified=false，仅本诊断范围。原始工作台/OCR/历史全局清理不作扩展。本次无材料和产品修改，下一步只识别固定Torch DLL加载停点，全部功能及许可门禁保持false。

@@ -1,0 +1,112 @@
+{
+    "schemaVersion":  1,
+    "purpose":  "WB08MineruStageProbe",
+    "runId":  "429a197efd094f07ab08df391a82eab3",
+    "jobId":  "6330c85c-e181-4821-bb12-1e4a45909e0f",
+    "atUtc":  "2026-10-13T15:23:48.9975469Z",
+    "status":  "metadata-collected",
+    "stage":  "NATIVE_INITIALIZE",
+    "failureCode":  null,
+    "accountScopeVerified":  true,
+    "targetIdentityVerified":  true,
+    "contractSha256":  "be5fbbb59dccdeb09bde8e4b81749879b8991f12af20795bab327bd7c3dbb822",
+    "productSourceCommit":  "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "caseAccessed":  false,
+    "runtimeCopied":  false,
+    "modelInstalled":  false,
+    "productModified":  false,
+    "originalRuntimeAclMayHaveChanged":  true,
+    "operation":  {
+                      "events":  [
+                                     {
+                                         "event":  "prepared"
+                                     },
+                                     {
+                                         "event":  "started"
+                                     },
+                                     {
+                                         "event":  "progress",
+                                         "stage":  "starting"
+                                     },
+                                     {
+                                         "event":  "progress",
+                                         "stage":  "checking"
+                                     },
+                                     {
+                                         "event":  "progress",
+                                         "stage":  "loading-model"
+                                     },
+                                     {
+                                         "code":  "MODEL_LOAD_FAILED",
+                                         "event":  "worker-error"
+                                     },
+                                     {
+                                         "event":  "exited",
+                                         "exitCode":  2,
+                                         "treeReaped":  true,
+                                         "stderrBytes":  0
+                                     },
+                                     {
+                                         "event":  "probe-metadata"
+                                     },
+                                     {
+                                         "event":  "probe-acl",
+                                         "ownedSidAceAbsent":  true
+                                     },
+                                     {
+                                         "event":  "cleaned"
+                                     }
+                                 ],
+                      "initialized":  false,
+                      "metadata":  {
+                                       "schemaVersion":  1,
+                                       "purpose":  "WB08MineruStageProbe",
+                                       "stage":  "import-torch",
+                                       "completedStages":  [
+                                                               "preflight",
+                                                               "worker-load",
+                                                               "isolation-check",
+                                                               "runtime-integrity",
+                                                               "offline-guards"
+                                                           ],
+                                       "error":  {
+                                                     "kind":  "OSError",
+                                                     "errno":  22,
+                                                     "winerror":  1114
+                                                 },
+                                       "status":  "failed",
+                                       "exitCode":  2,
+                                       "elapsedMs":  90140,
+                                       "productionReady":  false
+                                   },
+                      "metadataCode":  null,
+                      "operationCode":  null,
+                      "workerErrorCode":  "MODEL_LOAD_FAILED",
+                      "nativeFailureCode":  null,
+                      "workerExitCode":  2,
+                      "workerStderrBytes":  0,
+                      "treeReaped":  true,
+                      "nativeCleaned":  true,
+                      "runtimeAclRemoved":  true,
+                      "ownedSidAceAbsent":  true,
+                      "nativeProfileDeleted":  true,
+                      "hostExited":  true,
+                      "hostExitCode":  0,
+                      "controllerStderrBytes":  0,
+                      "timeoutTerminationAttempted":  false,
+                      "cleanupCode":  null,
+                      "ownedHostPid":  3888
+                  },
+    "recovery":  null,
+    "profileAbsent":  true,
+    "ownedRecoveryEmpty":  true,
+    "ownedRootRemoved":  true,
+    "ownedCleanupVerified":  true,
+    "globalCleanupVerified":  false,
+    "baselineAccessEqual":  null,
+    "functionalAcceptance":  false,
+    "cleanEnvironmentVerified":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "limitation":  "Fixed initialization-only diagnostic in an independent private AppContainer host; no material or GUI acceptance."
+}

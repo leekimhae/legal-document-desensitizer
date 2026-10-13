@@ -348,5 +348,23 @@
     "modelRootCause": null,
     "ocrTraceEvidence": "diagnostics/scan-ocr-trace/receipt.json",
     "targetOcrJobCleanupReported": true
+  },
+  "initializationProbeObservation": {
+    "status": "INITIALIZATION_FAILED",
+    "evidence": "diagnostics/stage-probe-result/receipt.json",
+    "runId": "429a197efd094f07ab08df391a82eab3",
+    "phase": "import-torch",
+    "exception": {
+      "kind": "OSError",
+      "errno": 22,
+      "winerror": 1114
+    },
+    "initialized": false,
+    "ownedDiagnosticCleanupVerified": true,
+    "globalCleanupVerified": false,
+    "specificDllIdentified": false,
+    "underlyingCauseVerified": false,
+    "caseAccessed": false,
+    "functionalAcceptance": false
   }
 }

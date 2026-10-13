@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "raw": [
+    {
+      "path": "target-report.json",
+      "bytes": 11488,
+      "sha256": "1cdf38d5fa7e679b37cb37565e621f93cf490d2912df1e3518e72b82e7d883b6"
+    },
+    {
+      "path": "target-intent.json",
+      "bytes": 274,
+      "sha256": "65eeb0a918e19e6875f6be97eb0975ac1c5db921fb4c5cac5482372aa23d70d9"
+    },
+    {
+      "path": "target-previous-cleanup.json",
+      "bytes": 666,
+      "sha256": "6b8a6ea0f2551e88894c3c4c313c5efe895d7fd3d871c41799873a9275b83326"
+    }
+  ],
+  "runId": "a6347d8d3a314ad1b5bc1db59d79908f",
+  "diagnosticVersion": "v4-harness-detail",
+  "reportedFailureCode": "HARNESS_RUN_FAILED",
+  "reportAtUtc": "2026-10-13T11:33:00.3943793Z",
+  "reportedCopiesVerified": 35,
+  "compileAndRequestStagePassed": true,
+  "finalExceptionChain": [
+    {
+      "parent": -1,
+      "kind": "MethodInvocationException",
+      "hresult": -2146233087,
+      "nativeErrorCode": null
+    },
+    {
+      "parent": 0,
+      "kind": "InvalidOperationException",
+      "hresult": -2146233079,
+      "nativeErrorCode": null
+    }
+  ],
+  "inferredFinalExit": "cleanup-boolean-boundary",
+  "inferenceBasis": "The delivered v4 Run cleanup boolean guard throws an InvalidOperationException without InnerException. Cleanup exceptions precede it; wrapped operation failures follow it. The two-node complete metadata chain is consistent with this guard, which may mask a prior operation failure.",
+  "inferenceConditionalOnDeliveredHarness": true,
+  "aclRestored": null,
+  "profileDeleted": null,
+  "selfCheckOutcome": null,
+  "pythonPhaseDetermined": false,
+  "rootCause": null,
+  "newRunCleanupVerified": false,
+  "previousRun": {
+    "runId": "75ed585c6b154765af207a4c275f8a97",
+    "cleanupComplete": true,
+    "accountScopeVerified": true,
+    "profileResult": "already-absent",
+    "profileDirectoryResult": "confirmed-absent",
+    "ownedRootResult": "removed",
+    "ownedProcessCount": 0,
+    "aclRestorationAsserted": false
+  },
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

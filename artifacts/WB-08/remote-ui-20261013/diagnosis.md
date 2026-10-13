@@ -60,3 +60,11 @@ sidecar_worker.py 的 main 启动动作及 run_worker 的首帧读取/验证可�
 保留“测试 v3”目录及原报告。v4仅处理它的固定独占目录/profile；必须先核准当前Windows SID对应的用户目录/本地应用目录属于T、intent/report、35文件SHA、固定探针/哨兵、无异常链接、无该副本Python，再调用精确profile删除API、验证映射和物理目录已不存在、删除验证过的独占副本。账户/进程状态未知、仍在或身份不符就停止，不强杀，不删除案件/原包，不虚构旧ACL快照恢复。新版单入口清理完成后才运行一次无材料探针，将异常细分成COMPILE/REQUEST/RUN/RESULT并投影安全类型和数值码。见 diagnostics/bootstrap-v4-handoff.json。
 
 本机原生probe与账户绑定后的清理/已不存在重入通过，首个大小写规范化身份检查失败及修正证据保留；28项助手/证据/交付定点通过。它们均是本机合成诊断验证，目标cleanup和v4结果仍缺。原文字PDF根因及功能验收继续失败，distributionAllowed/productionReady=false，WB-09未就绪。
+
+## 收到目标 v4：清理门禁可能遮住前序结果
+
+三份原件见 diagnostics/bootstrap-target-v4/。75ed专用资源清理报告成功，profile/物理目录已不存在、副本已删、Python0，T账户校验通过；不冒称旧ACL快照恢复或完整目标清理。新a634处于桌面“测试V4”，35副本一致，HARNESS_RUN_FAILED，异常为MethodInvocationException→InvalidOperationException，两节点无nativeErrorCode，phase/harness为空，新run清理未知。
+
+以交付v4源码为前提，最终异常出口与795清理布尔门禁相符：791清理异常集合会先抛Aggregate，799执行异常包装会带InnerException。795在执行异常检查前，故没有Win32节点不能排除曾发生执行异常；可能是AclRestored/ProfileDeleted或两者为false，仍不能选择。Python可能已返回，但原Run抛错前没有返回结果，PS因而未保存，不认定为Python未启动。此前116ms退出2的产品根因继续未知。
+
+v5只为诊断副本加固定枚举、Attempted/Returned及异常Data附件，三出口优先级和所有原生动作/短路不改。PS仅白名单投影partialHarness、已返回phase及被遮住的operationFailure数值；未返回exit=null，解析失败固定代码，清理失败仍incomplete。账户与文件守卫原样只换a634/测试V4固定tuple，先定点恢复，成功才执行一次probe。本机31项定点与一次零capability原生检查通过、拥有资源已清理，不作为目标或功能通过。交接见 diagnostics/bootstrap-v5-handoff.json。

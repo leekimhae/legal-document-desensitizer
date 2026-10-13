@@ -1,0 +1,19 @@
+✔ removing receipt instrumentation restores every frozen v4 sandbox operation (1.0839ms)
+✔ the real Run cleanup boolean failure retains completed phase and child results (507.5201ms)
+✔ the real Run preserves the original IsRestored short circuit after a mismatch (0.0836ms)
+✔ profile cleanup failure is distinguishable from ACL cleanup failure (0.0576ms)
+✔ an execution failure hidden by cleanup retains numeric cause and no default success exit (0.0886ms)
+✔ the operation-only exception still wraps the same original cause (0.0555ms)
+✔ cleanup exception priority and ACL short circuit retain completed child evidence (0.0585ms)
+✔ a deny-probe launch failure preserves only the self-check result already returned (0.0576ms)
+✔ normal Run return preserves the existing child exit and cleanup semantics (0.1149ms)
+✔ an early operation failure records its stage without claiming any child attempt (0.1343ms)
+✔ cleanup AggregateException retains an earlier operation failure separately (0.0948ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 591.1667

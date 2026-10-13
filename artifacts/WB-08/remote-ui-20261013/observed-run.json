@@ -118,6 +118,14 @@
       "evidence": [
         "diagnostics/bootstrap-target-v3/receipt.json"
       ]
+    },
+    {
+      "id": "target-v4-previous-cleanup-and-masked-result",
+      "actual": "75ed专用资源清理报告成功，T账户/profile目录/副本/Python状态已确认；不扩展为案件/完整目标清理。新a634已越过编译/请求创建，HARNESS_RUN_FAILED为两节点InvalidOperation异常，与交付源码清理布尔门禁出口相符，可遮住前序运行异常和Python结果。phase/harness空，新a634清理未知，产品根因未核定。v5已准备安全失败回执，先定点恢复再单次检查。",
+      "evidence": [
+        "diagnostics/bootstrap-target-v4/receipt.json",
+        "diagnostics/bootstrap-v5-handoff.json"
+      ]
     }
   ],
   "failure": {
@@ -250,7 +258,7 @@
     "notRun": 18
   },
   "pendingEvidence": [
-    "target legacy bootstrap run75ed cleanup and one v4 harness-detail result",
+    "target a634 diagnostic cleanup and one v5 partial-result check",
     "fixed-stage startup/request diagnostic to distinguish worker early exit",
     "dependency environment proof",
     "remaining functional journey and independent cleanup",
@@ -265,7 +273,9 @@
   },
   "cleanup": {
     "targetVerified": false,
-    "action": "Preserve the failed case and window; no cleanup or restart claimed."
+    "action": "Preserve the failed case. Only diagnostic run75ed has a target cleanup receipt; new a634 and complete functional cleanup remain unverified.",
+    "verifiedDiagnosticRunIds": ["75ed585c6b154765af207a4c275f8a97"],
+    "unverifiedDiagnosticRunIds": ["a6347d8d3a314ad1b5bc1db59d79908f"]
   },
   "history": "The 2026-10-11 preparation snapshot and its 24 NOT_RUN rows remain immutable historical evidence. This file records the later observations separately."
 }

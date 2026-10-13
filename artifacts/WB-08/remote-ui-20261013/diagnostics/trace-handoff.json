@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "preparedDate": "2026-10-13",
+  "archive": {
+    "path": "../WB08-trace-launcher.zip",
+    "bytes": 7491,
+    "sha256": "4c62e8bd353a9652b07f54a3e86262889c4dbb46545f499201d1b0bb102222f3",
+    "files": 8
+  },
+  "targetTraceRun": false,
+  "productCodeChanged": false,
+  "originalPackageFilesReplaced": false,
+  "normalLauncherAcceptance": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "scope": "External diagnostic Electron entry uses original packaged runtime and imports original app. Operator must close original window, reopen the same case, retry only text-chinese.pdf once, close normally and return JSONL. Observer logs white-listed host metadata only. Actual product operation may create job outputs and apply/clean ACLs through normal product logic.",
+  "validation": "Mock observer/entry tests, syntax, raw evidence and handoff-byte/CRC checks only; no target-machine diagnostic execution or local real product/native run."
+}

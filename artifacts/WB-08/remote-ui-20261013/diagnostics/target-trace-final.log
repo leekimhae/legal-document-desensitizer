@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: received screenshot copies retain their measured bytes and SHA-256
+ok 1 - received screenshot copies retain their measured bytes and SHA-256
+  ---
+  duration_ms: 6.1446
+  type: 'test'
+  ...
+# Subtest: normal text PDF communication failure is retained with its actual evidence scope
+ok 2 - normal text PDF communication failure is retained with its actual evidence scope
+  ---
+  duration_ms: 0.5392
+  type: 'test'
+  ...
+# Subtest: received route binds the exact failed screenshot and prepared normal PDF without proving root cause
+ok 3 - received route binds the exact failed screenshot and prepared normal PDF without proving root cause
+  ---
+  duration_ms: 1.1392
+  type: 'test'
+  ...
+# Subtest: target diagnosis is byte-bound and nine matching files do not overstate environment or cleanup
+ok 4 - target diagnosis is byte-bound and nine matching files do not overstate environment or cleanup
+  ---
+  duration_ms: 0.5195
+  type: 'test'
+  ...
+# Subtest: remote online observations do not close clean, offline, functional or distribution gates
+ok 5 - remote online observations do not close clean, offline, functional or distribution gates
+  ---
+  duration_ms: 0.4395
+  type: 'test'
+  ...
+# Subtest: all 24 original actions remain represented without turning UI-only observations into passes
+ok 6 - all 24 original actions remain represented without turning UI-only observations into passes
+  ---
+  duration_ms: 0.5571
+  type: 'test'
+  ...
+# Subtest: current handoff documents identify the observed failure and retain the preparation history
+ok 7 - current handoff documents identify the observed failure and retain the preparation history
+  ---
+  duration_ms: 1.3547
+  type: 'test'
+  ...
+# Subtest: entry validates target identity before import, observes without changing environment, and saves metadata to a fresh file
+ok 8 - entry validates target identity before import, observes without changing environment, and saves metadata to a fresh file
+  ---
+  duration_ms: 10.6863
+  type: 'test'
+  ...
+# Subtest: diagnostic handoff contains only its eight runtime/instruction files with matching source bytes and valid CRC
+ok 9 - diagnostic handoff contains only its eight runtime/instruction files with matching source bytes and valid CRC
+  ---
+  duration_ms: 4.6128
+  type: 'test'
+  ...
+# Subtest: external app identity and fixed entry constraints preserve the recorded product identity
+ok 10 - external app identity and fixed entry constraints preserve the recorded product identity
+  ---
+  duration_ms: 0.3523
+  type: 'test'
+  ...
+# Subtest: preserves argument references, receiver and ChildProcess; dispose restores spawn
+ok 11 - preserves argument references, receiver and ChildProcess; dispose restores spawn
+  ---
+  duration_ms: 1.43
+  type: 'test'
+  ...
+# Subtest: decodes fragmented and concatenated host/worker frames with only safe fields
+ok 12 - decodes fragmented and concatenated host/worker frames with only safe fields
+  ---
+  duration_ms: 1.8058
+  type: 'test'
+  ...
+# Subtest: records process lifecycle without raw errors, stderr, arguments or paths
+ok 13 - records process lifecycle without raw errors, stderr, arguments or paths
+  ---
+  duration_ms: 1.0681
+  type: 'test'
+  ...
+# Subtest: process exit and close preserve uint32 Windows NTSTATUS and signed32 values
+ok 14 - process exit and close preserve uint32 Windows NTSTATUS and signed32 values
+  ---
+  duration_ms: 0.7789
+  type: 'test'
+  ...
+# Subtest: unrecognized programs receive no observer listeners, relative cwd resolves fixed host
+ok 15 - unrecognized programs receive no observer listeners, relative cwd resolves fixed host
+  ---
+  duration_ms: 0.253
+  type: 'test'
+  ...
+# Subtest: PathBroker receives lifecycle observation without any stdout parser
+ok 16 - PathBroker receives lifecycle observation without any stdout parser
+  ---
+  duration_ms: 0.2246
+  type: 'test'
+  ...
+# Subtest: invalid JSON, UTF-8, lengths and selected values stop only local parsing
+ok 17 - invalid JSON, UTF-8, lengths and selected values stop only local parsing
+  ---
+  duration_ms: 1.3302
+  type: 'test'
+  ...
+# Subtest: incomplete final frame is reported once
+ok 18 - incomplete final frame is reported once
+  ---
+  duration_ms: 0.2156
+  type: 'test'
+  ...
+# Subtest: exact 1MiB body is accepted, following frame remains decodable
+ok 19 - exact 1MiB body is accepted, following frame remains decodable
+  ---
+  duration_ms: 3.5557
+  type: 'test'
+  ...
+# Subtest: dispose preserves product listeners and cannot end the child
+ok 20 - dispose preserves product listeners and cannot end the child
+  ---
+  duration_ms: 0.2587
+  type: 'test'
+  ...
+# Subtest: throwing error-code getter is replaced with fixed unknown
+ok 21 - throwing error-code getter is replaced with fixed unknown
+  ---
+  duration_ms: 0.2888
+  type: 'test'
+  ...
+# Subtest: unknown codes become fixed unknown and invalid lifecycle integers are not recorded
+ok 22 - unknown codes become fixed unknown and invalid lifecycle integers are not recorded
+  ---
+  duration_ms: 0.2237
+  type: 'test'
+  ...
+# Subtest: logger and listener-installation failures cannot alter successful spawn
+ok 23 - logger and listener-installation failures cannot alter successful spawn
+  ---
+  duration_ms: 0.3591
+  type: 'test'
+  ...
+# Subtest: rejected async logger is consumed without an unhandled rejection
+ok 24 - rejected async logger is consumed without an unhandled rejection
+  ---
+  duration_ms: 2.7714
+  type: 'test'
+  ...
+# Subtest: synchronous spawn errors preserve the same error object and safe code
+ok 25 - synchronous spawn errors preserve the same error object and safe code
+  ---
+  duration_ms: 0.4742
+  type: 'test'
+  ...
+# Subtest: cleaned and recovered retain only validated cleanup scope, including false and zero
+ok 26 - cleaned and recovered retain only validated cleanup scope, including false and zero
+  ---
+  duration_ms: 0.9852
+  type: 'test'
+  ...
+# Subtest: instance IDs increase only for matched spawns and correlate every child event
+ok 27 - instance IDs increase only for matched spawns and correlate every child event
+  ---
+  duration_ms: 0.3249
+  type: 'test'
+  ...
+# Subtest: default module synchronizes builtin ESM spawn and restores it without spawning
+ok 28 - default module synchronizes builtin ESM spawn and restores it without spawning
+  ---
+  duration_ms: 0.6284
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 29 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 10.6081
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 30 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.2883
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 31 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.487
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.1777

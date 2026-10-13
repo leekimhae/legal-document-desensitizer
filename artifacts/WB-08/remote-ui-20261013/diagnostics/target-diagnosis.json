@@ -1,0 +1,162 @@
+{
+    "schemaVersion":  1,
+    "task":  "WB-08",
+    "purpose":  "Static diagnosis of sampling TRANSPORT_ERROR; not functional acceptance",
+    "collectedAtUtc":  "2026-10-13T04:13:04.9474188Z",
+    "installRoot":  "C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版",
+    "workspaceRoot":  "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces",
+    "productExecuted":  false,
+    "productModified":  false,
+    "cleanupPerformed":  false,
+    "functionalAcceptance":  false,
+    "distributionAllowed":  false,
+    "os":  {
+               "Caption":  "Microsoft Windows 10 专业版",
+               "Version":  "10.0.18362",
+               "BuildNumber":  "18362",
+               "OSArchitecture":  "64 位"
+           },
+    "hardware":  {
+                     "cpu":  [
+                                 {
+                                     "Name":  "Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz",
+                                     "NumberOfCores":  6,
+                                     "NumberOfLogicalProcessors":  12
+                                 }
+                             ],
+                     "memoryBytes":  8419979264
+                 },
+    "token":  {
+                  "administrator":  false,
+                  "powershellVersion":  "5.1.18362.145",
+                  "is64BitProcess":  true
+              },
+    "dotNetFramework":  {
+                            "Release":  528040,
+                            "Version":  "4.8.03752"
+                        },
+    "files":  [
+                  {
+                      "relative":  "out\\native\\PathBroker.exe",
+                      "state":  "present",
+                      "bytes":  41984,
+                      "sha256":  "2279db7c836e3a4cf0255f0858c0c844ca545c4ddc8e50167d5d4913e21c6459"
+                  },
+                  {
+                      "relative":  "out\\native\\SidecarHost.exe",
+                      "state":  "present",
+                      "bytes":  76800,
+                      "sha256":  "d9d1bc44a518744cb2bd8dd9b296dbf9e6b425b6a88f59032543a6f332d61d93"
+                  },
+                  {
+                      "relative":  ".runtime\\python\\python.exe",
+                      "state":  "present",
+                      "bytes":  104952,
+                      "sha256":  "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+                  },
+                  {
+                      "relative":  "python-core\\desensitizer_core\\sidecar_worker.py",
+                      "state":  "present",
+                      "bytes":  136825,
+                      "sha256":  "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9"
+                  }
+              ],
+    "pythonAdjacentFiles":  [
+                                {
+                                    "relative":  ".runtime\\python\\python3.dll",
+                                    "state":  "present",
+                                    "bytes":  70376,
+                                    "sha256":  "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c"
+                                },
+                                {
+                                    "relative":  ".runtime\\python\\python312._pth",
+                                    "state":  "present",
+                                    "bytes":  80,
+                                    "sha256":  "2820f241bc9d6810d4db21c21cca3845799367fbdf0199620fb37c86a74b945c"
+                                },
+                                {
+                                    "relative":  ".runtime\\python\\python312.dll",
+                                    "state":  "present",
+                                    "bytes":  6945272,
+                                    "sha256":  "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120"
+                                },
+                                {
+                                    "relative":  ".runtime\\python\\vcruntime140.dll",
+                                    "state":  "present",
+                                    "bytes":  120400,
+                                    "sha256":  "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4"
+                                },
+                                {
+                                    "relative":  ".runtime\\python\\vcruntime140_1.dll",
+                                    "state":  "present",
+                                    "bytes":  49776,
+                                    "sha256":  "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+                                }
+                            ],
+    "runtimeInventory":  {
+                             "state":  "listed",
+                             "truncated":  false,
+                             "entries":  [
+
+                                         ]
+                         },
+    "caseOutputInventory":  {
+                                "listing":  {
+                                                "state":  "listed",
+                                                "truncated":  false,
+                                                "entries":  [
+                                                                {
+                                                                    "name":  "1bc219a7-0bdd-4262-855f-2a810916d186",
+                                                                    "directory":  true,
+                                                                    "bytes":  1,
+                                                                    "lastWriteUtc":  "2026-10-13T03:34:37.4046414Z",
+                                                                    "attributes":  "Directory"
+                                                                },
+                                                                {
+                                                                    "name":  "cd4937f7-6ec1-4147-9e32-8b7c191ab622",
+                                                                    "directory":  true,
+                                                                    "bytes":  1,
+                                                                    "lastWriteUtc":  "2026-10-13T03:35:06.7786987Z",
+                                                                    "attributes":  "Directory"
+                                                                }
+                                                            ]
+                                            },
+                                "childLimit":  30,
+                                "children":  [
+                                                 {
+                                                     "name":  "1bc219a7-0bdd-4262-855f-2a810916d186",
+                                                     "listing":  {
+                                                                     "state":  "listed",
+                                                                     "truncated":  false,
+                                                                     "entries":  [
+
+                                                                                 ]
+                                                                 }
+                                                 },
+                                                 {
+                                                     "name":  "cd4937f7-6ec1-4147-9e32-8b7c191ab622",
+                                                     "listing":  {
+                                                                     "state":  "listed",
+                                                                     "truncated":  false,
+                                                                     "entries":  [
+                                                                                     {
+                                                                                         "name":  "route.json",
+                                                                                         "directory":  false,
+                                                                                         "bytes":  509,
+                                                                                         "lastWriteUtc":  "2026-10-13T03:35:06.7796651Z",
+                                                                                         "attributes":  "Archive"
+                                                                                     }
+                                                                                 ]
+                                                                 }
+                                                 }
+                                             ]
+                            },
+    "applicationEvents":  null,
+    "collectionIssues":  [
+                             {
+                                 "section":  "application-events",
+                                 "error":  "找不到任何与指定的选择条件匹配的事件。",
+                                 "id":  "NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand"
+                             }
+                         ]
+}

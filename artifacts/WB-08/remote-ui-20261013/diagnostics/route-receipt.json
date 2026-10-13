@@ -16,10 +16,11 @@
   "failureStage": "sampling",
   "conversionAttempts": 0,
   "rootCause": null,
-  "targetDiagnosticsReceived": false,
+  "targetDiagnosticsReceived": true,
   "limitations": "sampling includes prerequisite recovery, grants, host startup, Python sampling and cleanup; empty conversion attempts does not prove Python never started.",
   "diagnosticHelper": "collect-readonly.ps1",
   "diagnosticScope": "Static system/file/event/metadata collection only; writes one fresh report, does not launch product/native executables, retry, recover, modify ACL or stop processes.",
   "functionalAcceptance": false,
-  "distributionAllowed": false
+  "distributionAllowed": false,
+  "targetDiagnostics": "target-diagnosis-receipt.json"
 }

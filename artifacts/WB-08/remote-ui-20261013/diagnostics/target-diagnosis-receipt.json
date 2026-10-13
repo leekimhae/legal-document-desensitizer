@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "receivedDate": "2026-10-13",
+  "raw": {
+    "path": "target-diagnosis.json",
+    "bytes": 9453,
+    "sha256": "e09fa1cc1b59d3036532784a29b834584fbb59f606bc338585905df464a00b0c"
+  },
+  "collectedAtUtc": "2026-10-13T04:13:04.9474188Z",
+  "fileComparison": {
+    "archive": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+    "archiveBytes": 2386286425,
+    "archiveSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+    "wholeArchiveHashRemeasuredToday": false,
+    "method": "Independent agent read ZIP central directory and exactly nine members using tools/portable/zip-read.mjs; recomputed bytes/CRC/SHA, all matched; archive identity stable before/after.",
+    "selectedBytes": 7546465,
+    "matched": 9,
+    "files": [
+      {
+        "relative": "out\\native\\PathBroker.exe",
+        "state": "present",
+        "bytes": 41984,
+        "sha256": "2279db7c836e3a4cf0255f0858c0c844ca545c4ddc8e50167d5d4913e21c6459",
+        "zipBytes": 41984,
+        "zipSha256": "2279db7c836e3a4cf0255f0858c0c844ca545c4ddc8e50167d5d4913e21c6459",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": "out\\native\\SidecarHost.exe",
+        "state": "present",
+        "bytes": 76800,
+        "sha256": "d9d1bc44a518744cb2bd8dd9b296dbf9e6b425b6a88f59032543a6f332d61d93",
+        "zipBytes": 76800,
+        "zipSha256": "d9d1bc44a518744cb2bd8dd9b296dbf9e6b425b6a88f59032543a6f332d61d93",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": ".runtime\\python\\python.exe",
+        "state": "present",
+        "bytes": 104952,
+        "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "zipBytes": 104952,
+        "zipSha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": "python-core\\desensitizer_core\\sidecar_worker.py",
+        "state": "present",
+        "bytes": 136825,
+        "sha256": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+        "zipBytes": 136825,
+        "zipSha256": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": ".runtime\\python\\python3.dll",
+        "state": "present",
+        "bytes": 70376,
+        "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c",
+        "zipBytes": 70376,
+        "zipSha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": ".runtime\\python\\python312._pth",
+        "state": "present",
+        "bytes": 80,
+        "sha256": "2820f241bc9d6810d4db21c21cca3845799367fbdf0199620fb37c86a74b945c",
+        "zipBytes": 80,
+        "zipSha256": "2820f241bc9d6810d4db21c21cca3845799367fbdf0199620fb37c86a74b945c",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": ".runtime\\python\\python312.dll",
+        "state": "present",
+        "bytes": 6945272,
+        "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+        "zipBytes": 6945272,
+        "zipSha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": ".runtime\\python\\vcruntime140.dll",
+        "state": "present",
+        "bytes": 120400,
+        "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+        "zipBytes": 120400,
+        "zipSha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+        "crcMatched": true,
+        "match": true
+      },
+      {
+        "relative": ".runtime\\python\\vcruntime140_1.dll",
+        "state": "present",
+        "bytes": 49776,
+        "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+        "zipBytes": 49776,
+        "zipSha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+        "crcMatched": true,
+        "match": true
+      }
+    ]
+  },
+  "observations": {
+    "os": {
+      "Caption": "Microsoft Windows 10 专业版",
+      "Version": "10.0.18362",
+      "BuildNumber": "18362",
+      "OSArchitecture": "64 位"
+    },
+    "hardware": {
+      "cpu": [
+        {
+          "Name": "Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz",
+          "NumberOfCores": 6,
+          "NumberOfLogicalProcessors": 12
+        }
+      ],
+      "memoryBytes": 8419979264
+    },
+    "token": {
+      "administrator": false,
+      "powershellVersion": "5.1.18362.145",
+      "is64BitProcess": true
+    },
+    "dotNetFramework": {
+      "Release": 528040,
+      "Version": "4.8.03752"
+    },
+    "applicationEventQuery": "NoMatchingEventsFound for the specified provider/time filter; not proof of no underlying failure",
+    "runtimeInventoryEmptyAtCollection": true,
+    "emptyJobDirectory": "1bc219a7-0bdd-4262-855f-2a810916d186",
+    "emptyJobLastWriteUtc": "2026-10-13T03:34:37.4046414Z"
+  },
+  "inference": "If the empty job directory belongs to this one attempt, creation by grantModule suggests prerequisite recovery completed. route.json has no sampling child jobId, so attribution remains conditional. Empty journals at collection do not prove full cleanup or that no worker ran.",
+  "rootCause": null,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "offlineVerified": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "next": "Single user-driven text PDF reproduction with an external metadata observer; original package files remain unchanged. Not normal-launch functional acceptance."
+}

@@ -4,6 +4,10 @@
 
 同日后续收到原始 route.json：509 bytes，SHA-256 `ba007135860c090bcf94593a9ce3f7a602c42a566b483d78d7952ebf788118ea`。其完成时间、耗时和错误码与截图一致，sourceSha256 与准备材料 text-chinese.pdf 一致。原件与回执见 diagnostics/route.json、diagnostics/route-receipt.json。
 
+再收到目标机静态诊断报告：9,453 bytes，SHA-256 `e09fa1cc1b59d3036532784a29b834584fbb59f606bc338585905df464a00b0c`，采集时间 2026-10-13T04:13:04.9474188Z。Windows 10 专业版 10.0.18362/x64、i5-10400、8,419,979,264 bytes RAM、非管理员令牌、PowerShell 5.1、.NET 4.8。报告内九项文件的大小/SHA 与现 full ZIP 实际成员一致，选中成员 CRC 也匹配，仅读取 7,546,465 bytes 负载；没有重算整体 ZIP 哈希或核验全部解压文件。见 diagnostics/target-diagnosis-receipt.json。
+
+指定时段/提供程序的事件查询为 NoMatchingEventsFound，不能证明没有底层故障。运行时 journal 在采集时为空，不是完整清理证明；一个空输出目录的 LastWriteTimeUtc 为 03:34:37.4046414Z，并非测得的创建时间。若它属于此次唯一操作，grantModule 的建目录顺序表明前置恢复已完成，但 route 未绑定 sampling 子作业 ID，归属仍为推断。源码容许 worker 无终结帧/非零退出后正常清理并报告 TRANSPORT_ERROR。未证实 OS 兼容性、内存不足或某个运行库是根因。
+
 ## 事实与边界
 
 - 目标 ZIP 哈希与 2026-10-11 核定现包一致；用户提供解压目录为 `C:\Users\T\Desktop\WB08验收\法律文书脱敏助手-便携版`。解压后逐文件完整性尚未核验。
@@ -27,8 +31,10 @@
 
 先保留当前工作区和失败记录。内部工作区在 `%LOCALAPPDATA%\CaseRedactor\workspaces\<workspaceId>`，与用户选择的发布父目录不同。
 
-已取得该测试案件原始 route.json。下一步通过 diagnostics/collect-readonly.ps1 收集 Windows 版本与构建号、令牌/.NET、解压后的 PathBroker/SidecarHost/包内 Python 相关文件身份、当前案件输出和运行时目录的有限层元数据，以及故障前后五分钟仅匹配上述程序的 Application 事件。脚本只新建一份诊断 JSON，不读取文书正文、不执行产品程序或恢复；读取失败明确写入 collectionIssues，不能把无日志当没有故障。
+原始 route.json 和第一轮静态诊断均已取得。该收集器只新建诊断 JSON，不读取文书正文、不执行产品程序或恢复；读取失败明确写入 collectionIssues，不能把无日志当没有故障。无需重复这轮静态收集。
 
-目标机操作：将 collect-readonly.ps1 复制到验收电脑桌面，在同一用户的 PowerShell 用 UTF-8 读取后运行，默认安装目录为用户确认路径。输出为桌面 `WB08-diagnosis-<时间>-<随机值>.json`，用户传回后再分析。执行不会修改系统执行策略。脚本在开发机仅对临时模拟安装/工作区作验证，系统查询被模拟；它不是目标机诊断结果，也不是功能验收。
+下一步为包外 trace-launcher：身份字段从原包 package.json 复制，验证目标 package.json/入口哈希后导入原包 out/main/index.js，保留原窗口、工作区、路径推导及隔离逻辑。仅在 child_process.spawn 返回后附加固定 PathBroker/SidecarHost 观察器，安全白名单记录阶段/退出码/字节数/子作业 ID；不更改参数、stdin 或进程控制，不写正文、stderr 原文、秘密或异常消息。保留 Windows 有符号/无符号退出码，按 instanceId 区分进程。用户正常退出旧窗口、用此入口打开原案件，只重试 text-chinese.pdf 一次，再退出并回传 JSONL。
 
-原生 host.recover 会处理 journal/撤销 ACL，不能当只读探针。本轮尚未在目标机运行额外诊断、修复或复验；cleanup 未验证。功能、正式验收、生产就绪和分发许可均未通过，WB-09 不可交接。
+这改变了启动入口并增加少量日志时序，必须标为诊断复现，不继承为普通启动入口功能通过。尚未取得目标机阶段跟踪结果；本地验证使用模拟子进程和输入，不声称已在目标机运行或修复。后续确定根因并修复后，仍须普通入口及受影响链路复验。
+
+原生 host.recover 会处理 journal/撤销 ACL，不能当只读探针。本轮已收到目标机静态诊断，阶段跟踪、修复和复验尚未运行；cleanup 未验证。功能、正式验收、生产就绪和分发许可均未通过，WB-09 不可交接。

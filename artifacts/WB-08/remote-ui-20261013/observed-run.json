@@ -4,7 +4,7 @@
   "date": "2026-10-13",
   "timezone": "Asia/Shanghai",
   "status": "BLOCKED_TEXT_PDF_TRANSPORT",
-  "scope": "User-operated real windows on a separate, reportedly clean Windows machine; online remote session. Evidence received as screenshots, user statements and a matching raw route.json, not a direct target-machine inspection.",
+  "scope": "User-operated real windows on a separate, reportedly clean Windows machine; online remote session. Evidence received as screenshots, user statements, matching raw route.json and target static diagnosis, not direct assistant access to the target machine.",
   "reviewSourceHead": "4a84dd94b0f6f41607014f13d2c04d74f871486d",
   "package": {
     "sha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
@@ -19,11 +19,27 @@
     "userReportedCleanMachine": true,
     "remoteOperation": true,
     "networkConnected": true,
-    "osVersion": null,
-    "hardware": null,
-    "normalUserTokenVerified": false,
+    "osVersion": {
+      "Caption": "Microsoft Windows 10 专业版",
+      "Version": "10.0.18362",
+      "BuildNumber": "18362",
+      "OSArchitecture": "64 位"
+    },
+    "hardware": {
+      "cpu": [
+        {
+          "Name": "Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz",
+          "NumberOfCores": 6,
+          "NumberOfLogicalProcessors": 12
+        }
+      ],
+      "memoryBytes": 8419979264
+    },
+    "normalUserTokenVerified": true,
     "developmentDependencyInventoryReceived": false,
-    "note": "保持远程连接；本轮不关闭网络，不把软件的离线模式文案作为断网证据。VMware安装已按用户要求取消，未安装。"
+    "note": "保持远程连接；本轮不关闭网络，不把软件的离线模式文案作为断网证据。VMware安装已按用户要求取消，未安装。 诊断时令牌为非管理员；开发依赖清单仍未取得。",
+    "tokenEvidence": "diagnostics/target-diagnosis.json",
+    "tokenEvidenceAtUtc": "2026-10-13T04:13:04.9474188Z"
   },
   "gates": {
     "cleanEnvironmentVerified": false,
@@ -35,11 +51,44 @@
     "wb09HandoffReady": false
   },
   "observations": [
-    {"id": "hash-input-corrected", "actual": "首次误用占位路径，随后在ZIP所在目录执行Get-FileHash，截图SHA与指定现包一致。", "evidence": ["screenshots/01-hash-placeholder-error.png", "screenshots/02-zip-sha256.png"]},
-    {"id": "window-and-ipc", "actual": "主界面显示，检查应用状态报告桌面IPC连接正常；这不证明解析宿主或Python引擎可运行。", "evidence": ["screenshots/03-start-window.png", "screenshots/04-desktop-ipc.png"]},
-    {"id": "case-created", "actual": "界面显示WB08-混合材料验收工作区已创建；尚未取得目标机配置与持久化文件。", "evidence": ["screenshots/05-created-workspace.png"]},
-    {"id": "mixed-import", "actual": "两份正常DOCX、文字PDF、扫描PDF和broken.pdf共5份显示导入成功；docx-truncated.docx以IMPORT_TYPE拒绝。doc-08.txt已要求补导入，但当前截图未验证其导入结果。", "evidence": ["screenshots/06-import-results.png"]},
-    {"id": "pdf-route-started", "actual": "进入解析页并出现处理中画面；用户随后明确确认点击text-chinese.pdf的自动重试。", "evidence": ["screenshots/07-routing-page.png", "screenshots/08-processing.png"]}
+    {
+      "id": "hash-input-corrected",
+      "actual": "首次误用占位路径，随后在ZIP所在目录执行Get-FileHash，截图SHA与指定现包一致。",
+      "evidence": [
+        "screenshots/01-hash-placeholder-error.png",
+        "screenshots/02-zip-sha256.png"
+      ]
+    },
+    {
+      "id": "window-and-ipc",
+      "actual": "主界面显示，检查应用状态报告桌面IPC连接正常；这不证明解析宿主或Python引擎可运行。",
+      "evidence": [
+        "screenshots/03-start-window.png",
+        "screenshots/04-desktop-ipc.png"
+      ]
+    },
+    {
+      "id": "case-created",
+      "actual": "界面显示WB08-混合材料验收工作区已创建；尚未取得目标机配置与持久化文件。",
+      "evidence": [
+        "screenshots/05-created-workspace.png"
+      ]
+    },
+    {
+      "id": "mixed-import",
+      "actual": "两份正常DOCX、文字PDF、扫描PDF和broken.pdf共5份显示导入成功；docx-truncated.docx以IMPORT_TYPE拒绝。doc-08.txt已要求补导入，但当前截图未验证其导入结果。",
+      "evidence": [
+        "screenshots/06-import-results.png"
+      ]
+    },
+    {
+      "id": "pdf-route-started",
+      "actual": "进入解析页并出现处理中画面；用户随后明确确认点击text-chinese.pdf的自动重试。",
+      "evidence": [
+        "screenshots/07-routing-page.png",
+        "screenshots/08-processing.png"
+      ]
+    }
   ],
   "failure": {
     "materialName": "text-chinese.pdf",
@@ -56,37 +105,136 @@
     "failureStage": "sampling",
     "rootCause": null,
     "inferredBoundary": "The received route explicitly records failureStage=sampling and zero conversion attempts. This boundary includes prerequisite recovery and the sample job; its exact internal failure remains unknown.",
-    "notEstablished": ["timeout", "MarkItDown conversion defect", "damaged normal PDF", "missing runtime", "security software interception"]
+    "notEstablished": [
+      "timeout",
+      "MarkItDown conversion defect",
+      "damaged normal PDF",
+      "missing runtime",
+      "security software interception"
+    ],
+    "targetDiagnosticsReceived": true,
+    "targetDiagnosisEvidence": "diagnostics/target-diagnosis-receipt.json"
   },
   "steps": [
-    {"id": "environment", "status": "OBSERVED_PARTIAL"},
-    {"id": "start-user-entry", "status": "OBSERVED_PARTIAL"},
-    {"id": "create-case", "status": "OBSERVED_PARTIAL"},
-    {"id": "import-mixed", "status": "OBSERVED_PARTIAL"},
-    {"id": "text-pdf-route", "status": "FAILED"},
-    {"id": "scan-pdf-ocr", "status": "NOT_RUN"},
-    {"id": "entity-conflicts", "status": "NOT_RUN"},
-    {"id": "review-item", "status": "NOT_RUN"},
-    {"id": "review-batch", "status": "NOT_RUN"},
-    {"id": "manual-text", "status": "NOT_RUN"},
-    {"id": "manual-image", "status": "NOT_RUN"},
-    {"id": "restart-before-publish", "status": "NOT_RUN"},
-    {"id": "publish", "status": "NOT_RUN"},
-    {"id": "sign", "status": "NOT_RUN"},
-    {"id": "restart-after-publish", "status": "NOT_RUN"},
-    {"id": "agent-authorize-read", "status": "NOT_RUN"},
-    {"id": "agent-deny-read", "status": "NOT_RUN"},
-    {"id": "controlled-restore", "status": "NOT_RUN"},
-    {"id": "cancel-task", "status": "NOT_RUN"},
-    {"id": "engine-timeout", "status": "NOT_RUN"},
-    {"id": "engine-crash-recover", "status": "NOT_RUN"},
-    {"id": "corrupt-input-recover", "status": "OBSERVED_PARTIAL"},
-    {"id": "original-final-integrity", "status": "NOT_RUN"},
-    {"id": "exit-cleanup", "status": "NOT_RUN"}
+    {
+      "id": "environment",
+      "status": "OBSERVED_PARTIAL"
+    },
+    {
+      "id": "start-user-entry",
+      "status": "OBSERVED_PARTIAL"
+    },
+    {
+      "id": "create-case",
+      "status": "OBSERVED_PARTIAL"
+    },
+    {
+      "id": "import-mixed",
+      "status": "OBSERVED_PARTIAL"
+    },
+    {
+      "id": "text-pdf-route",
+      "status": "FAILED"
+    },
+    {
+      "id": "scan-pdf-ocr",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "entity-conflicts",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "review-item",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "review-batch",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "manual-text",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "manual-image",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "restart-before-publish",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "publish",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "sign",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "restart-after-publish",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "agent-authorize-read",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "agent-deny-read",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "controlled-restore",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "cancel-task",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "engine-timeout",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "engine-crash-recover",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "corrupt-input-recover",
+      "status": "OBSERVED_PARTIAL"
+    },
+    {
+      "id": "original-final-integrity",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "exit-cleanup",
+      "status": "NOT_RUN"
+    }
   ],
-  "results": {"formalPassed": 0, "observedPartial": 5, "failed": 1, "notRun": 18},
-  "pendingEvidence": ["target runtime-journal metadata inventory and relevant failure events", "target OS/build and extracted executable identities", "dependency/normal-token environment proof", "remaining functional journey and cleanup", "offline execution"],
-  "localActions": {"productCodeChanged": false, "packageRebuilt": false, "targetProcessesStopped": false, "githubRequestsMade": false, "pushed": false},
-  "cleanup": {"targetVerified": false, "action": "Preserve the failed case and window; no cleanup or restart claimed."},
+  "results": {
+    "formalPassed": 0,
+    "observedPartial": 5,
+    "failed": 1,
+    "notRun": 18
+  },
+  "pendingEvidence": [
+    "host startup/worker terminal metadata from one instrumented reproduction",
+    "dependency environment proof",
+    "remaining functional journey and cleanup",
+    "offline execution"
+  ],
+  "localActions": {
+    "productCodeChanged": false,
+    "packageRebuilt": false,
+    "targetProcessesStopped": false,
+    "githubRequestsMade": false,
+    "pushed": false
+  },
+  "cleanup": {
+    "targetVerified": false,
+    "action": "Preserve the failed case and window; no cleanup or restart claimed."
+  },
   "history": "The 2026-10-11 preparation snapshot and its 24 NOT_RUN rows remain immutable historical evidence. This file records the later observations separately."
 }

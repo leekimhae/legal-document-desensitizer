@@ -57,7 +57,26 @@ test('received route binds the exact failed screenshot and prepared normal PDF w
   assert.equal(route.materialId, receipt.materialId);
   assert.equal(route.routeJobId, receipt.routeJobId);
   assert.equal(receipt.rootCause, null);
-  assert.equal(receipt.targetDiagnosticsReceived, false);
+  assert.equal(receipt.targetDiagnosticsReceived, true);
+});
+
+test('target diagnosis is byte-bound and nine matching files do not overstate environment or cleanup', () => {
+  const receipt = json('diagnostics/target-diagnosis-receipt.json');
+  const raw = read('diagnostics/target-diagnosis.json');
+  assert.equal(raw.length, receipt.raw.bytes);
+  assert.equal(createHash('sha256').update(raw).digest('hex'), receipt.raw.sha256);
+  const report = JSON.parse(raw.toString('utf8'));
+  const files = [...report.files, ...report.pythonAdjacentFiles];
+  assert.equal(files.length, 9); assert.equal(receipt.fileComparison.matched, 9);
+  for (const file of files) {
+    const match = receipt.fileComparison.files.find((row) => row.relative === file.relative);
+    assert.equal(match.zipBytes, file.bytes); assert.equal(match.zipSha256, file.sha256);
+  }
+  assert.equal(report.os.BuildNumber, '18362'); assert.equal(report.token.administrator, false);
+  assert.equal(report.collectionIssues[0].id, 'NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand');
+  assert.equal(receipt.rootCause, null);
+  for (const key of ['functionalAcceptance', 'cleanEnvironmentVerified', 'offlineVerified', 'distributionAllowed', 'productionReady']) assert.equal(receipt[key], false);
+  assert.equal(receipt.fileComparison.wholeArchiveHashRemeasuredToday, false);
 });
 
 test('remote online observations do not close clean, offline, functional or distribution gates', () => {

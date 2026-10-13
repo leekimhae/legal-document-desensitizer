@@ -2,7 +2,7 @@
 
 > 当前阶段：P00-P03、T04.1-T04.5、T05-T09（含 T08.4）已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 已完成（本机合成验收）；WB-04b 已完成（本机合成验收）；WB-04 发布链已收口（本机合成））；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
 
-WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[包身份/许可未核定](docs/verification/WB-07-验收.md)。WB-08 干净环境缺失：[验收准备](docs/verification/WB-08-验收.md)；功能未验收，distributionAllowed=false，WB-09 等待功能链通过。
+WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[包身份/许可未核定](docs/verification/WB-07-验收.md)。WB-08 干净环境待核，PDF 报 TRANSPORT_ERROR：[记录](docs/verification/WB-08-验收.md)；功能未通过，distributionAllowed=false，WB-09 等待。
 
 Windows 优先、本地离线、由律师最终复核的法律文书脱敏工作台。正式产品使用 Electron、React、TypeScript 和受控 Python 进程；网页 Demo 使用虚构数据。
 

@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+
+const base = fileURLToPath(new URL('.', import.meta.url));
+const root = resolve(base, '../../..');
+const read = (path) => readFileSync(resolve(base, path));
+const json = (path) => JSON.parse(read(path).toString('utf8').replace(/^\uFEFF/, ''));
+
+test('received screenshot copies retain their measured bytes and SHA-256', () => {
+  const manifest = json('screenshot-manifest.json');
+  assert.equal(manifest.files.length, 9);
+  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 9);
+  for (const file of manifest.files) {
+    assert.match(file.path, /^screenshots\/[a-z0-9-]+\.png$/);
+    const bytes = read(file.path);
+    assert.equal(bytes.length, file.bytes, file.path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256, file.path);
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file.path);
+  }
+});
+
+test('normal text PDF communication failure is retained with its actual evidence scope', () => {
+  const run = json('observed-run.json');
+  assert.equal(run.failure.materialName, 'text-chinese.pdf');
+  assert.equal(run.failure.materialNameEvidence, 'user-confirmed');
+  assert.equal(run.failure.mode, 'auto');
+  assert.equal(run.failure.errorCode, 'TRANSPORT_ERROR');
+  assert.equal(run.failure.durationMs, 33371);
+  assert.equal(run.failure.completedAt, '2026-10-13T03:35:03.391Z');
+  assert.equal(run.failure.finalEngine, null);
+  assert.equal(run.failure.sample, null);
+  assert.equal(run.failure.rootCause, null);
+  assert.equal(run.failure.remoteRouteJsonReceived, false);
+  assert.ok(json('screenshot-manifest.json').files.some((file) => file.path === run.failure.screenshot));
+});
+
+test('remote online observations do not close clean, offline, functional or distribution gates', () => {
+  const run = json('observed-run.json');
+  assert.equal(run.environment.userReportedCleanMachine, true);
+  assert.equal(run.environment.remoteOperation, true);
+  assert.equal(run.environment.networkConnected, true);
+  for (const key of ['cleanEnvironmentVerified', 'offlineVerified', 'functionalAcceptance',
+    'formalAcceptance', 'distributionAllowed', 'productionReady', 'wb09HandoffReady']) {
+    assert.equal(run.gates[key], false, key);
+  }
+  assert.equal(run.package.sha256, json('../preparation-20261011/package-identity.json').archive.sha256);
+});
+
+test('all 24 original actions remain represented without turning UI-only observations into passes', () => {
+  const plan = json('../preparation-20261011/acceptance-plan.json');
+  const run = json('observed-run.json');
+  assert.deepEqual(run.steps.map((step) => step.id), plan.steps.map((step) => step.id));
+  assert.equal(run.steps.length, 24);
+  assert.ok(plan.steps.every((step) => step.status === 'NOT_RUN'));
+  assert.equal(run.steps.filter((step) => step.status === 'FAILED').length, 1);
+  assert.equal(run.steps.find((step) => step.id === 'text-pdf-route').status, 'FAILED');
+  assert.ok(run.steps.every((step) => ['OBSERVED_PARTIAL', 'FAILED', 'NOT_RUN'].includes(step.status)));
+  const counts = Object.fromEntries(['OBSERVED_PARTIAL', 'FAILED', 'NOT_RUN'].map((status) =>
+    [status, run.steps.filter((step) => step.status === status).length]));
+  assert.deepEqual(run.results, { formalPassed: 0, observedPartial: counts.OBSERVED_PARTIAL,
+    failed: counts.FAILED, notRun: counts.NOT_RUN });
+});
+
+test('current handoff documents identify the observed failure and retain the preparation history', () => {
+  for (const path of ['README.md', 'docs/verification/WB-08-验收.md',
+    'docs/WorkBuddy交付收口任务书.md', 'docs/产品设计与分阶段任务书.md']) {
+    const source = readFileSync(resolve(root, path), 'utf8');
+    assert.ok(/TRANSPORT_ERROR/.test(source), path);
+    assert.ok(/distributionAllowed=false/.test(source), path);
+  }
+  const receipt = readFileSync(resolve(root, 'docs/verification/WB-08-验收.md'), 'utf8');
+  assert.match(receipt, /2026-10-11 准备快照/);
+  assert.match(receipt, /33,371/);
+});

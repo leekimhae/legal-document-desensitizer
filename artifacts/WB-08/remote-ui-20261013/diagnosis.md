@@ -46,3 +46,9 @@
 启动脚本错误使用 WindowStyle Hidden。Windows 11 build 26200 / Windows PowerShell 5.1 / Electron 44.1.1 的隔离小窗口对照证明，同一 show:true 窗口在 Hidden 下渲染加载但不可见，Normal 下可见；不是目标 Windows 10 功能复验。本机两次原生实验 exit0、无超时，自有目录/进程已清理；首次受限失败也单独保留。详见 diagnostics/window-probe/comparison.json。
 
 v2 将诊断启动改为 Normal，新增仅显示固定目标 EXE 已有主窗口的工具，便于用户正常关闭隐藏旧窗口后只启动一次诊断。旧 v1 ZIP 与原 full 包保持原样。原始 PDF TRANSPORT_ERROR 根因仍未知，功能验收及分发许可均不提升。
+
+## 第二次失败的内部进程记录
+
+新 trace 原件为 diagnostics/pdf-retry-trace/target-trace.jsonl，103,273 bytes、696 条，身份哈希/逐实例配对及阶段回执见同目录 receipt.json。原入口加载正常，唯一 worker 在 native prepared/started 成功后约116ms退出2；宿主报告 treeReaped/runtimeAclRemoved/profileDeleted=true，自身exit0，观察器正常退出。没有 starting/其他worker元数据帧；退出码2不是 GetLastError=2，stderrBytes0不证明没有异常，因为 worker 会重定向/吞掉异常。
+
+sidecar_worker.py 的 main 启动动作及 run_worker 的首帧读取/验证可在首进度前静默返回2。该进度位于文档读取/第三方引擎前，因此目前优先检查启动或首请求通路，尚未证明任何具体系统函数是根因。下一步用无案件材料的原Python副本在AppContainer内执行固定启动阶段探针；不修改原包，不把该探针通过当作真实PDF或WB-08验收通过。

@@ -91,7 +91,7 @@ test('remote online observations do not close clean, offline, functional or dist
   assert.equal(run.package.sha256, json('../preparation-20261011/package-identity.json').archive.sha256);
 });
 
-test('second text PDF failure is retained separately without claiming trace identity, exact failure stage or cleanup', () => {
+test('second text PDF failure stays separate without promoting trace correlation to exact route identity or cleanup', () => {
   const retry = json('diagnostics/pdf-retry-observation.json');
   assert.equal(retry.materialName, 'text-chinese.pdf');
   assert.equal(retry.materialNameEvidence, 'visible-in-screenshot');
@@ -104,9 +104,43 @@ test('second text PDF failure is retained separately without claiming trace iden
   assert.equal(retry.previousDurationMs, json('observed-run.json').failure.durationMs);
   assert.equal(retry.failureStage, null); assert.equal(retry.rootCause, null);
   assert.equal(retry.txtImportObserved, 'doc-08.txt');
-  for (const key of ['routeJsonReceived', 'matchingTraceReceived', 'diagnosticEntryVerified', 'cleanupVerified',
+  assert.equal(retry.matchingTraceReceived, true); assert.equal(retry.diagnosticEntryVerified, true);
+  for (const key of ['routeJsonReceived', 'cleanupVerified',
     'functionalAcceptance', 'distributionAllowed', 'productionReady']) assert.equal(retry[key], false);
   assert.ok(json('screenshot-manifest.json').files.some((file) => file.path === retry.screenshot));
+});
+
+test('complete retry trace binds worker early exit and reported cleanup without naming an unobserved root cause', () => {
+  const receipt = json('diagnostics/pdf-retry-trace/receipt.json');
+  const bytes = read('diagnostics/pdf-retry-trace/' + receipt.raw.path);
+  assert.equal(bytes.length, receipt.raw.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), receipt.raw.sha256);
+  const events = bytes.toString('utf8').trimEnd().split('\n').map(JSON.parse);
+  assert.equal(events.length, 696); assert.equal(events.length, receipt.raw.records);
+  assert.deepEqual(events.map((event) => event.sequence), events.map((_, index) => index + 1));
+  assert.equal(events[0].event, 'entry-verified');
+  assert.equal(events.at(-1).event, 'observer-stopped');
+  const target = json('trace-launcher/target.json');
+  assert.equal(events[0].entrySha256, target.entrySha256);
+  assert.equal(events[0].packageManifestSha256, target.packageManifestSha256);
+  for (const spawn of events.filter((event) => event.source === 'process' && event.event === 'spawn')) {
+    const processEvents = events.filter((event) => event.source === 'process' && event.instanceId === spawn.instanceId);
+    assert.deepEqual(processEvents.map((event) => event.event), ['spawn', 'exit', 'close']);
+    assert.equal(processEvents[1].exitCode, 0); assert.equal(processEvents[2].exitCode, 0);
+  }
+  const host = events.filter((event) => event.source === 'host' && event.instanceId === receipt.workerJob.instanceId);
+  assert.deepEqual(host.map((event) => event.event), ['prepared', 'started', 'exited', 'cleaned']);
+  assert.ok(host.every((event) => event.jobId === receipt.workerJob.jobId));
+  assert.equal(host[1].pid, receipt.workerJob.pid);
+  assert.equal(host[2].exitCode, 2); assert.equal(host[2].stderrBytes, 0); assert.equal(host[2].treeReaped, true);
+  assert.equal(Date.parse(host[2].atUtc) - Date.parse(host[1].atUtc), 116);
+  assert.equal(Date.parse(receipt.screenshotCompletedAtUtc) - Date.parse(host[3].atUtc), 42);
+  assert.equal(host[3].runtimeAclRemoved, true); assert.equal(host[3].profileDeleted, true);
+  assert.equal(events.filter((event) => event.source === 'worker').length, 0);
+  assert.equal(events.filter((event) => event.source === 'observer').length, 0);
+  assert.equal(receipt.rootCause, null);
+  for (const key of ['diagnosticLauncherRevisionVerified', 'cleanupIndependentlyVerified', 'functionalAcceptance',
+    'distributionAllowed', 'productionReady']) assert.equal(receipt[key], false);
 });
 
 test('four target startup traces retain raw bytes and never become PDF or cleanup passes', () => {

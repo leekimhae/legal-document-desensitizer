@@ -104,6 +104,13 @@
         "screenshots/11-text-pdf-retry-transport-error.png",
         "diagnostics/pdf-retry-observation.json"
       ]
+    },
+    {
+      "id": "text-pdf-retry-worker-early-exit",
+      "actual": "第二次失败trace覆盖32710ms操作：原产品入口哈希校验完成，宿主已prepare并启动Python；worker约116ms后exit2，无worker元数据帧。宿主报告回收/ACL与profile清理完成，自身exit0；观察器正常退出。原PDF根因仍未知，未独立验证完整清理。",
+      "evidence": [
+        "diagnostics/pdf-retry-trace/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -236,9 +243,9 @@
     "notRun": 18
   },
   "pendingEvidence": [
-    "host startup/worker terminal metadata from one instrumented reproduction",
+    "fixed-stage startup/request diagnostic to distinguish worker early exit",
     "dependency environment proof",
-    "remaining functional journey and cleanup",
+    "remaining functional journey and independent cleanup",
     "offline execution"
   ],
   "localActions": {

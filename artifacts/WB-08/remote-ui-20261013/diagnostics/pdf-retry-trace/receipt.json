@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "raw": {
+    "path": "target-trace.jsonl",
+    "sourcePath": "C:/Users/29628/xwechat_files/wxid_bwyfi16js08l22_d322/temp/RWTemp/2026-10/9e20f478899dc29eb19741386f9343c8/WB08-trace-2026-10-13T05-31-59-233Z-e011e1d3-bf2d-4d90-99cd-1e8dd43786e5.jsonl",
+    "bytes": 103273,
+    "sha256": "9a1928d2eaf73babb0a57ccc01fcd4fba920dfc0c2a35b978bf3ae3c7fd5615e",
+    "records": 696
+  },
+  "scope": "Diagnostic entry original product identity verified; one worker job temporally matches the second text PDF failure screenshot. Raw route job/source binding still not received.",
+  "firstAtUtc": "2026-10-13T05:31:59.234Z",
+  "lastAtUtc": "2026-10-13T05:39:07.650Z",
+  "productEntryVerified": true,
+  "diagnosticLauncherRevisionVerified": false,
+  "observerStopped": true,
+  "pathBroker": {
+    "spawn": 226,
+    "exit": 226,
+    "close": 226,
+    "allExitZero": true
+  },
+  "sidecarHost": {
+    "spawn": 3,
+    "exit": 3,
+    "close": 3,
+    "allExitZero": true,
+    "recoveredJobs": [
+      0,
+      0
+    ]
+  },
+  "workerJob": {
+    "instanceId": 202,
+    "jobId": "fb79d90d-999b-49c5-92d9-2ec375c5a8fb",
+    "pid": 9024,
+    "preparedAtUtc": "2026-10-13T05:33:58.772Z",
+    "startedAtUtc": "2026-10-13T05:33:58.954Z",
+    "exitedAtUtc": "2026-10-13T05:33:59.070Z",
+    "cleanedAtUtc": "2026-10-13T05:34:09.932Z",
+    "elapsedStartedToExitedMs": 116,
+    "exitCode": 2,
+    "stderrBytes": 0,
+    "workerMetadataMessages": 0,
+    "treeReapedReported": true,
+    "runtimeAclRemovedReported": true,
+    "profileDeletedReported": true
+  },
+  "screenshotCompletedAtUtc": "2026-10-13T05:34:09.974Z",
+  "screenshotDurationMs": 32710,
+  "correlation": "One started worker job in the capture, host cleanup precedes screenshot completion by 42 ms.",
+  "failureLocation": "after-native-process-start-before-first-observed-worker-message",
+  "rootCause": null,
+  "cleanupIndependentlyVerified": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "limitations": [
+    "Exit code 2 is a process return value, not Windows file-not-found error 2.",
+    "No starting progress is observed; worker startup, first request validation and first output remain possible.",
+    "Worker suppresses stdout/stderr and catches startup exceptions, so zero stderr bytes do not mean no exception.",
+    "Host cleaned/reaped are scoped reported metadata, not full filesystem/ACL/clean-environment acceptance."
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "WB-08",
-  "scope": "User-supplied real-window screenshot after requested diagnostic retry; trace entry identity not yet verified.",
+  "scope": "User real-window failure and matching instrumented trace with original product entry hashes verified; helper revision and raw route source/job binding not received.",
   "screenshot": "screenshots/11-text-pdf-retry-transport-error.png",
   "materialName": "text-chinese.pdf",
   "materialNameEvidence": "visible-in-screenshot",
@@ -18,11 +18,12 @@
   "failureStage": null,
   "rootCause": null,
   "routeJsonReceived": false,
-  "matchingTraceReceived": false,
-  "diagnosticEntryVerified": false,
+  "matchingTraceReceived": true,
+  "diagnosticEntryVerified": true,
   "txtImportObserved": "doc-08.txt",
   "cleanupVerified": false,
   "functionalAcceptance": false,
   "distributionAllowed": false,
-  "productionReady": false
+  "productionReady": false,
+  "traceReceipt": "diagnostics/pdf-retry-trace/receipt.json"
 }

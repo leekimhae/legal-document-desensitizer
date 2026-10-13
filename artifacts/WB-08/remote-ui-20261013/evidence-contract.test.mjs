@@ -12,8 +12,8 @@ const json = (path) => JSON.parse(read(path).toString('utf8').replace(/^\uFEFF/,
 
 test('received screenshot copies retain their measured bytes and SHA-256', () => {
   const manifest = json('screenshot-manifest.json');
-  assert.equal(manifest.files.length, 10);
-  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 10);
+  assert.equal(manifest.files.length, 11);
+  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 11);
   for (const file of manifest.files) {
     assert.match(file.path, /^screenshots\/[a-z0-9-]+\.png$/);
     const bytes = read(file.path);
@@ -89,6 +89,24 @@ test('remote online observations do not close clean, offline, functional or dist
     assert.equal(run.gates[key], false, key);
   }
   assert.equal(run.package.sha256, json('../preparation-20261011/package-identity.json').archive.sha256);
+});
+
+test('second text PDF failure is retained separately without claiming trace identity, exact failure stage or cleanup', () => {
+  const retry = json('diagnostics/pdf-retry-observation.json');
+  assert.equal(retry.materialName, 'text-chinese.pdf');
+  assert.equal(retry.materialNameEvidence, 'visible-in-screenshot');
+  assert.equal(retry.completedAt, '2026-10-13T05:34:09.974Z');
+  assert.equal(retry.durationMs, 32710);
+  assert.equal(retry.errorCode, 'TRANSPORT_ERROR');
+  assert.equal(retry.mode, 'auto'); assert.equal(retry.status, 'failed');
+  assert.equal(retry.historyCount, 2);
+  assert.equal(retry.previousCompletedAt, json('observed-run.json').failure.completedAt);
+  assert.equal(retry.previousDurationMs, json('observed-run.json').failure.durationMs);
+  assert.equal(retry.failureStage, null); assert.equal(retry.rootCause, null);
+  assert.equal(retry.txtImportObserved, 'doc-08.txt');
+  for (const key of ['routeJsonReceived', 'matchingTraceReceived', 'diagnosticEntryVerified', 'cleanupVerified',
+    'functionalAcceptance', 'distributionAllowed', 'productionReady']) assert.equal(retry[key], false);
+  assert.ok(json('screenshot-manifest.json').files.some((file) => file.path === retry.screenshot));
 });
 
 test('four target startup traces retain raw bytes and never become PDF or cleanup passes', () => {

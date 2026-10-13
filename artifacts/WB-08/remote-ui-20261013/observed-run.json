@@ -96,6 +96,14 @@
         "screenshots/10-trace-blank-cmd.png",
         "diagnostics/trace-startup/receipt.json"
       ]
+    },
+    {
+      "id": "text-pdf-auto-retry-failed",
+      "actual": "用户报告工作台已显示；新截图text-chinese.pdf在05:34:09.974Z完成自动重试，32710ms，再次TRANSPORT_ERROR，无抽样/最终引擎，历史2次。doc-08.txt显示已导入。对应新版trace尚未收到，不能确认具体故障阶段或清理。",
+      "evidence": [
+        "screenshots/11-text-pdf-retry-transport-error.png",
+        "diagnostics/pdf-retry-observation.json"
+      ]
     }
   ],
   "failure": {

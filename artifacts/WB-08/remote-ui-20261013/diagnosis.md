@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。10 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
+日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
 同日后续收到原始 route.json：509 bytes，SHA-256 `ba007135860c090bcf94593a9ce3f7a602c42a566b483d78d7952ebf788118ea`。其完成时间、耗时和错误码与截图一致，sourceSha256 与准备材料 text-chinese.pdf 一致。原件与回执见 diagnostics/route.json、diagnostics/route-receipt.json。
 
@@ -13,8 +13,8 @@
 - 目标 ZIP 哈希与 2026-10-11 核定现包一致；用户提供解压目录为 `C:\Users\T\Desktop\WB08验收\法律文书脱敏助手-便携版`。解压后逐文件完整性尚未核验。
 - 主窗口、桌面 IPC 检查、创建工作区、四份正常材料的导入已有 UI 观察。用户报告目标机没有项目开发依赖；机器版本、硬件、普通令牌已有静态诊断，开发依赖清单仍待取证。
 - 用户通过远程控制保持联网。离线能力未验证，不将“离线工作模式”文案当作断网证明。
-- 损坏 DOCX 在导入时以 IMPORT_TYPE 拒绝；broken.pdf 进入材料表。二者不得混同于正常 text-chinese.pdf 的通信失败。doc-08.txt 是否已补导入没有当前列表证据。
-- text-chinese.pdf 的自动重试在 `2026-10-13T03:35:03.391Z` 完成失败，总耗时 33,371 ms，TRANSPORT_ERROR，无抽样结果、无最终引擎。失败后尚无再次重试的报告，未指导切强制引擎、重装或删除案件掩盖结果。
+- 损坏 DOCX 在导入时以 IMPORT_TYPE 拒绝；broken.pdf 进入材料表。二者不得混同于正常 text-chinese.pdf 的通信失败。新截图已显示 doc-08.txt 已导入，但没有解析结果。
+- text-chinese.pdf 的自动重试在 `2026-10-13T03:35:03.391Z` 完成失败，总耗时 33,371 ms，TRANSPORT_ERROR，无抽样结果、无最终引擎。随后收到第二次自动重试失败截图：05:34:09.974Z、32,710 ms，同为 TRANSPORT_ERROR；对应新 trace/route 尚缺，不能进一步核定新失败阶段。
 
 ## 只读源码定位
 

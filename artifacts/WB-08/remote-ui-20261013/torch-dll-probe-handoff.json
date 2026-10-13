@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08TorchDllProbeHandoff",
+  "atUtc": "2026-10-13T16:03:08.809Z",
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+  "contractSha256": "2bbaaf9bd340f1459fbcb0c81efd1313046500525bcdda6ed891097b998cec7c",
+  "priorEvidence": {
+    "path": "diagnostics/stage-probe-result/receipt.json",
+    "sha256": "487c2c0f2f1796f551901761b1936bef8f8c3e77b0ab3bbc7852ecb235d893b3",
+    "runId": "429a197efd094f07ab08df391a82eab3",
+    "stage": "import-torch",
+    "errorKind": "OSError",
+    "errno": 22,
+    "winerror": 1114
+  },
+  "checks": [
+    {
+      "name": "native-controller-green",
+      "exitCode": 0,
+      "logSha256": "88608cb2eb0894d52af86e6a2d50bb7195c393c12051e24fe4902d8d0d84199c"
+    },
+    {
+      "name": "python-final-green",
+      "exitCode": 0,
+      "logSha256": "a813799f3003786184459d45bbb9b0e966e34aab9549ef7db4dbc948a0791278"
+    }
+  ],
+  "nativeControllerTests": 14,
+  "pythonMetadataTests": 21,
+  "compilationConfirmed": true,
+  "actualNativeProfileRun": false,
+  "actualLocalTorchImportRun": false,
+  "actualLocalOcrRun": false,
+  "modelInitializationRun": false,
+  "scope": "Compilation, synthetic no-request Torch-only controller, bounded native metadata-file read, Python one-call forwarder/LastError/privacy, preflight and package identity only.",
+  "instrumentation": "ctypes-kernel32-one-call-forwarder",
+  "zipBytes": 85774,
+  "zipSha256": "aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c",
+  "entries": 11,
+  "crcPassed": true,
+  "bytesMatched": true,
+  "assets": [
+    {
+      "path": "TorchProbeHost.exe",
+      "bytes": 71168,
+      "sha256": "a9fba223c394d63b545fe7f74e26550fc25db740358f8e61d969c64bd512d84f"
+    },
+    {
+      "path": "ProbeController.dll",
+      "bytes": 18944,
+      "sha256": "6834e961d6cc12c037636eb4af783b28b7d5dfac082c5a835eb4c496a64336f4"
+    },
+    {
+      "path": "torch-dll-probe.py",
+      "bytes": 15819,
+      "sha256": "7e6afb890fbd11339c4309c2be2586d1e8afb525295533e2fcce8f8726d3693d"
+    },
+    {
+      "path": "runner.ps1",
+      "bytes": 15989,
+      "sha256": "b965c4f854ba0cfd12182983f81c676c634a7f0a9d77b1a32e346fd5ba1c7ed3"
+    },
+    {
+      "path": "run-probe.cmd",
+      "bytes": 243,
+      "sha256": "1641478f8dfdc0cbfabe1d346091609b670de7a9c016ab03c298a0629957f7d3"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1924,
+      "sha256": "a9e562480bf4759c9dd13dd15876ce6bb2f6fc975c5b2daa8b88b9595e66fb08"
+    },
+    {
+      "path": "ProbeMetadata.cs",
+      "bytes": 3836,
+      "sha256": "d51cd74406a2ddf6935222d0fc5617fba83e1076d2a192eefa7644c1ac007651"
+    },
+    {
+      "path": "ProbeController.cs",
+      "bytes": 12120,
+      "sha256": "7f9e4e22a7ee01d9794fc3edb77b48159c2aa009aab3faa65848947d1cfac5ac"
+    },
+    {
+      "path": "TorchProbeHost.cs",
+      "bytes": 96358,
+      "sha256": "9fa54240350253520c5ca916aea62bb767feb0c21ab140189c51b13ac467af47"
+    },
+    {
+      "path": "MineruIntegrity.cs",
+      "bytes": 1706,
+      "sha256": "fda4deea6e1bdcbc201bcb46b069cbe2f6d636d7542be644a7ceb27903ab88fd"
+    }
+  ],
+  "target": [
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "bytes": 136453,
+      "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc"
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "bytes": 12203,
+      "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "bytes": 2556,
+      "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072"
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "bytes": 77824,
+      "sha256": "e52aa109d4d7d0f9994bf3a032df2c757c6d1ec6173bff8a56ae1a4ae678d406"
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 66560,
+      "sha256": "8685c37ae3c9cf343d92b8a91a13c4bd136eaaf6c4c865c40eaa6e4658f2b8ea"
+    },
+    {
+      "path": "便携清单.json",
+      "bytes": 7230776,
+      "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+    }
+  ],
+  "productPins": [
+    {
+      "path": "references/mineru/runtime-lock.json",
+      "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+      "bytes": 5223939
+    },
+    {
+      "path": "references/mineru/advisory-policy.json",
+      "sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+      "bytes": 2079
+    },
+    {
+      "path": "references/mineru/vulnerability-review.json",
+      "sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+      "bytes": 34172
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+      "bytes": 12203
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_adapter.py",
+      "sha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+      "bytes": 11082
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_ocr.py",
+      "sha256": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+      "bytes": 28572
+    },
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc",
+      "bytes": 136453
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+      "bytes": 2556
+    },
+    {
+      "path": "python-core/desensitizer_core/ocr_quality.py",
+      "sha256": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+      "bytes": 12284
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_scored.py",
+      "sha256": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+      "bytes": 11100
+    },
+    {
+      "path": "references/mineru/ocr-policy.json",
+      "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+      "bytes": 341
+    },
+    {
+      "path": "tools/mineru/integrity.py",
+      "sha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+      "bytes": 12730
+    },
+    {
+      "path": "tools/mineru/model_policy.py",
+      "sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+      "bytes": 2007
+    }
+  ],
+  "torchPins": [
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/__init__.py",
+      "bytes": 109848,
+      "sha256": "51f02753e29e0fcedd4250bc54c66435a7f9903b0603778b585d4b2ffa79f6be"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/c10.dll",
+      "bytes": 1081344,
+      "sha256": "7871e7c40fb907c75ab8a26e8fd243d58c2664965b9a768adad348dc5b090f86"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/libiomp5md.dll",
+      "bytes": 1614192,
+      "sha256": "d41a71c38f627a95748596820ab380135dcccc4ceecd6fe7d4e247d015bf55a4"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/libiompstubs5md.dll",
+      "bytes": 43888,
+      "sha256": "137dd44f652a926eb540861994c58ea24ebfbf6b45886ac964a68c5742549c47"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/shm.dll",
+      "bytes": 15360,
+      "sha256": "4802d8bfa8af83222ef8e0116c2258c617e56668c0415dd33b8f545fd2e884fa"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch_cpu.dll",
+      "bytes": 264942080,
+      "sha256": "78542eb53af452d841b1b24645f90d25009679731c745e4357ae39c8d312eab7"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch_global_deps.dll",
+      "bytes": 9728,
+      "sha256": "eb2389594aca849a9cc9a1d3af4acbb7ea2dbbacb3d50d887aa2d6b68ddb408d"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch_python.dll",
+      "bytes": 18705920,
+      "sha256": "cedb370caeaabd220509c5a163645db214cbe3fe303fe5296afbbc1b86abc92f"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch.dll",
+      "bytes": 9728,
+      "sha256": "7aeee15bac02856902d3f0709d22fbbee668cb05dffd3f347939962ecb93dcbd"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/uv.dll",
+      "bytes": 195072,
+      "sha256": "fa569e682fc5fb7a8eb94c6829af9f30a569748dbbc6bce39735d48bc960bcf8"
+    }
+  ],
+  "torchImportPassed": false,
+  "originalInitializationPassed": false,
+  "caseAccessed": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "ownedDiagnosticCleanupVerified": false,
+  "globalCleanupVerified": false
+}

@@ -1,0 +1,44 @@
+test_completed_requires_imported_true_correct_stage_and_no_error (__main__.TorchObserverTests.test_completed_requires_imported_true_correct_stage_and_no_error) ... FAIL
+test_destination_reparse_directory_and_oversize_are_rejected (__main__.TorchObserverTests.test_destination_reparse_directory_and_oversize_are_rejected) ... ok
+test_factory_is_restored_when_importer_raises (__main__.TorchObserverTests.test_factory_is_restored_when_importer_raises) ... ok
+test_factory_only_wraps_exact_kernel32_last_error_call_and_restores (__main__.TorchObserverTests.test_factory_only_wraps_exact_kernel32_last_error_call_and_restores) ... ok
+test_fixed_atomic_snapshots_and_failed_replace_preserves_previous (__main__.TorchObserverTests.test_fixed_atomic_snapshots_and_failed_replace_preserves_previous) ... ok
+test_function_attributes_forward_both_directions (__main__.TorchObserverTests.test_function_attributes_forward_both_directions) ... ok
+test_metadata_contains_no_pointer_path_or_error_message (__main__.TorchObserverTests.test_metadata_contains_no_pointer_path_or_error_message) ... ok
+test_metadata_rejects_unknown_dll_api_dynamic_strings_or_excess_attempts (__main__.TorchObserverTests.test_metadata_rejects_unknown_dll_api_dynamic_strings_or_excess_attempts) ... ok
+test_native_exception_identity_and_error_are_preserved (__main__.TorchObserverTests.test_native_exception_identity_and_error_are_preserved) ... ok
+test_none_and_integer_returns_are_identical_and_native_called_once (__main__.TorchObserverTests.test_none_and_integer_returns_are_identical_and_native_called_once) ... ok
+test_observer_failure_cannot_change_return_or_post_last_error (__main__.TorchObserverTests.test_observer_failure_cannot_change_return_or_post_last_error) ... ok
+test_observer_failure_preserves_original_native_exception_identity (__main__.TorchObserverTests.test_observer_failure_preserves_original_native_exception_identity) ... ok
+test_only_original_runtime_guards_then_torch_import_are_called (__main__.TorchObserverTests.test_only_original_runtime_guards_then_torch_import_are_called) ... ok
+test_original_isolation_gate_stops_before_runtime_or_import (__main__.TorchObserverTests.test_original_isolation_gate_stops_before_runtime_or_import) ... ok
+test_preclassification_changes_are_reset_before_native (__main__.TorchObserverTests.test_preclassification_changes_are_reset_before_native) ... ok
+test_running_imported_snapshot_is_allowed_only_after_torch_success (__main__.TorchObserverTests.test_running_imported_snapshot_is_allowed_only_after_torch_success) ... FAIL
+test_running_sink_failure_does_not_change_import_or_dll_result (__main__.TorchObserverTests.test_running_sink_failure_does_not_change_import_or_dll_result) ... ok
+test_source_and_nine_runtime_dll_bindings_match_without_loading_them (__main__.TorchObserverTests.test_source_and_nine_runtime_dll_bindings_match_without_loading_them) ... ok
+test_unexpected_return_object_is_returned_without_bool_repr_or_recording (__main__.TorchObserverTests.test_unexpected_return_object_is_returned_without_bool_repr_or_recording) ... ok
+test_unknown_exception_properties_are_never_read (__main__.TorchObserverTests.test_unknown_exception_properties_are_never_read) ... ok
+test_unknown_leaf_or_external_same_leaf_passes_without_record (__main__.TorchObserverTests.test_unknown_leaf_or_external_same_leaf_passes_without_record) ... ok
+
+======================================================================
+FAIL: test_completed_requires_imported_true_correct_stage_and_no_error (__main__.TorchObserverTests.test_completed_requires_imported_true_correct_stage_and_no_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-08\remote-ui-20261013\torch-dll-probe\tests\test_torch_dll_probe.py", line 246, in test_completed_requires_imported_true_correct_stage_and_no_error
+    with self.assertRaises(probe.MetadataError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: MetadataError not raised
+
+======================================================================
+FAIL: test_running_imported_snapshot_is_allowed_only_after_torch_success (__main__.TorchObserverTests.test_running_imported_snapshot_is_allowed_only_after_torch_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-08\remote-ui-20261013\torch-dll-probe\tests\test_torch_dll_probe.py", line 228, in test_running_imported_snapshot_is_allowed_only_after_torch_success
+    with self.assertRaises(probe.MetadataError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: MetadataError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.229s
+
+FAILED (failures=2)

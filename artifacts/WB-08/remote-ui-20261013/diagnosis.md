@@ -116,3 +116,7 @@ Workerexit2/stderr0/treeReapedtrue，该宿主14:32:21.272Z报告ACL/profile清�
 [两原件及身份回执](diagnostics/stage-probe-result/receipt.json)匹配run/job/contract/source，原件376/5584 bytes和SHA完整保留。import torch停点对应冻结adapter第171行，OSError/errno22/winerror1114；尚未进入Transformers/processor/model。1114仅代表DLL初始化例程失败（[Microsoft](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-)），具体DLL、依赖/权限/资源/系统原因仍未知，不猜根因。metadata-collected及hostExit0不代表初始化成功，initialized=false/workerExit2；90,140ms包括完整检查。
 
 429a专用tree/ownSID/profile/root清理均确认，无超时或恢复；baselineAccessEqual=null/globalCleanupVerified=false，仅本诊断范围。原始工作台/OCR/历史全局清理不作扩展。本次无材料和产品修改，下一步只识别固定Torch DLL加载停点，全部功能及许可门禁保持false。
+
+## 2026-10-14 固定DLL观察诊断准备
+
+[新ZIP](WB08-torch-dll-probe-e51b9c7b.zip)85,774 bytes/SHA aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c及[交接回执](torch-dll-probe-handoff.json)绑定429a原件、原13pin/修复六件/Torch源码和九DLL。原quiet/隔离/完整性/网络guard后直接诊断性importTorch；不执行原完整initialize、协议reader/watchdog或模型，保留原native条件。两DLL加载API同参一次转发，缓存LastError/返回/restype保持，只记录固定叶名/API/数值码；成功旧码与126回退按完整序列判断，不直接指认DLL本体或根因。TorchPass需terminal/正常退出/无错误超时/完整专用清理，running或未知result不升级。14宿主/controller/PS+21Python和11ZIP条目CRC/bytes通过，未本机Torch/profile/模型/OCR；最终独立只读复核无剩余阻塞，30项交接/证据/导航检查通过，可由T机run-probe.cmd一次回传WB08-torch-dll结果及intent。原工具/产品/依赖未改，目标新检查尚未运行，全部功能/许可门禁false。

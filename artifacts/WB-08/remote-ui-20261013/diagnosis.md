@@ -126,3 +126,7 @@ Workerexit2/stderr0/treeReapedtrue，该宿主14:32:21.272Z报告ACL/profile清�
 [原件/版本回执](diagnostics/torch-dll-result/receipt.json)绑定contract69e…b376，结果5195/intent373 bytes原样保存。唯一c10.dll/LoadLibraryExW返回false/1114，原Torch OSError errno22/1114，未到后续DLL或模型；69,703ms含完整校验，不作DLL耗时，根因仍未知。本次专用tree/SID/profile/root清理真，全局false。
 
 c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP只有runner/contract两成员不同；观察器/native/controller/README/builder及产品/runtime全部未变。新85,811B/SHA2e1abceb4557eb5cf2f70abf72d30b34858a2d3489ae3879ace71e68d31e2194匹配实收，[增量只读审查](torch-dll-probe/tests/scope-fix-review.json)无源码阻塞。旧ZIP/contract/runner/回执按Git原字节另存，旧review未改，已停止旧工具写入。下一个普通token对照使用全新版本路径，父完整runtime校验/Job/句柄/原env/cwd结构保留，PythonAppContainer专用守卫不执行且明确记录；普通用户网络/路径权限不等于原隔离。仅Torch，无材料/模型/OCR/完整初始化，产品不变，功能与分发门禁仍false。
+
+## 普通token对照v1已准备，目标结果仍待
+
+[独立v1包](WB08-torch-token-control-e51b9c7b-v1.zip)95,003B/SHA d307e44d01c7ef6c228a8255821131bd71a1dfa1c076180aebfb3625e1c50ee9及[回执](torch-token-control-handoff-v1.json)绑定3a原件。父pre-resume真实检查sameT/非AppContainer/未提升/createdJob，原13pin/fulltree+16固定identity钉定（不增ACE），四句柄/Job/env/cwd结构保留。私有AST仅删原offline函数唯一OS网络前置，token/runtime verifier/OS网络三处App专用guard不执行并声明，原模块不改；普通权限+Python audit不等同OS网络/路径隔离，不严格单变量。只importTorch及一次转发DLL观察，不模型/案件/完整initialize，原产品不变。18Native/C#/PS+28Python及11ZIP CRC/bytes通过，独立复核无阻塞，37项交接/证据/导航检查通过；未实际本机Torch/profile/OCR，目标未运行。T机关闭全部工作台及旧诊断CMD后新目录run-probe.cmd一次回传WB08-torch-token-control结果/intent，失败保留owned-run，不重跑隔离分支。功能及许可门禁仍false。

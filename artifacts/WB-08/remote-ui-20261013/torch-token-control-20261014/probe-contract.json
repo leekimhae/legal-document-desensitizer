@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08TorchTokenControl",
+  "diagnosticVersion": "v1",
+  "controlMode": "ordinary-token",
+  "integrityAuthority": "native-parent-original-13pins-and-full-tree",
+  "guardSkippedReason": "NORMAL_TOKEN_CONTROL",
+  "originalOfflineGuardFullyExecuted": false,
+  "osNetworkIsolationVerified": false,
+  "osPathIsolationVerified": false,
+  "strictSingleVariableComparison": false,
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+  "adapterSha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+  "torchSourceSha256": "51f02753e29e0fcedd4250bc54c66435a7f9903b0603778b585d4b2ffa79f6be",
+  "productHostSourceSha256": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+  "target": [
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "bytes": 136453,
+      "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc"
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "bytes": 12203,
+      "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "bytes": 2556,
+      "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072"
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "bytes": 77824,
+      "sha256": "e52aa109d4d7d0f9994bf3a032df2c757c6d1ec6173bff8a56ae1a4ae678d406"
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 66560,
+      "sha256": "8685c37ae3c9cf343d92b8a91a13c4bd136eaaf6c4c865c40eaa6e4658f2b8ea"
+    },
+    {
+      "path": "便携清单.json",
+      "bytes": 7230776,
+      "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+    }
+  ],
+  "productPins": [
+    {
+      "path": "references/mineru/runtime-lock.json",
+      "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+      "bytes": 5223939
+    },
+    {
+      "path": "references/mineru/advisory-policy.json",
+      "sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+      "bytes": 2079
+    },
+    {
+      "path": "references/mineru/vulnerability-review.json",
+      "sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+      "bytes": 34172
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+      "bytes": 12203
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_adapter.py",
+      "sha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+      "bytes": 11082
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_ocr.py",
+      "sha256": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+      "bytes": 28572
+    },
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc",
+      "bytes": 136453
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+      "bytes": 2556
+    },
+    {
+      "path": "python-core/desensitizer_core/ocr_quality.py",
+      "sha256": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+      "bytes": 12284
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_scored.py",
+      "sha256": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+      "bytes": 11100
+    },
+    {
+      "path": "references/mineru/ocr-policy.json",
+      "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+      "bytes": 341
+    },
+    {
+      "path": "tools/mineru/integrity.py",
+      "sha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+      "bytes": 12730
+    },
+    {
+      "path": "tools/mineru/model_policy.py",
+      "sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+      "bytes": 2007
+    }
+  ],
+  "torchPins": [
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/__init__.py",
+      "bytes": 109848,
+      "sha256": "51f02753e29e0fcedd4250bc54c66435a7f9903b0603778b585d4b2ffa79f6be"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/c10.dll",
+      "bytes": 1081344,
+      "sha256": "7871e7c40fb907c75ab8a26e8fd243d58c2664965b9a768adad348dc5b090f86"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/libiomp5md.dll",
+      "bytes": 1614192,
+      "sha256": "d41a71c38f627a95748596820ab380135dcccc4ceecd6fe7d4e247d015bf55a4"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/libiompstubs5md.dll",
+      "bytes": 43888,
+      "sha256": "137dd44f652a926eb540861994c58ea24ebfbf6b45886ac964a68c5742549c47"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/shm.dll",
+      "bytes": 15360,
+      "sha256": "4802d8bfa8af83222ef8e0116c2258c617e56668c0415dd33b8f545fd2e884fa"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch_cpu.dll",
+      "bytes": 264942080,
+      "sha256": "78542eb53af452d841b1b24645f90d25009679731c745e4357ae39c8d312eab7"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch_global_deps.dll",
+      "bytes": 9728,
+      "sha256": "eb2389594aca849a9cc9a1d3af4acbb7ea2dbbacb3d50d887aa2d6b68ddb408d"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch_python.dll",
+      "bytes": 18705920,
+      "sha256": "cedb370caeaabd220509c5a163645db214cbe3fe303fe5296afbbc1b86abc92f"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/torch.dll",
+      "bytes": 9728,
+      "sha256": "7aeee15bac02856902d3f0709d22fbbee668cb05dffd3f347939962ecb93dcbd"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/lib/uv.dll",
+      "bytes": 195072,
+      "sha256": "fa569e682fc5fb7a8eb94c6829af9f30a569748dbbc6bce39735d48bc960bcf8"
+    }
+  ],
+  "assets": [
+    {
+      "path": "TorchTokenControlHost.exe",
+      "bytes": 77824,
+      "sha256": "825a935137adcfd77440947fb47296fc72b94ae796357adff78de2d4e4c5f56f"
+    },
+    {
+      "path": "ProbeController.dll",
+      "bytes": 21504,
+      "sha256": "4f4d35e1c36d6c138bb163714cc10bc80cf1c4a2a1331b7d74b1b6307e1d6aab"
+    },
+    {
+      "path": "torch-token-control.py",
+      "bytes": 22160,
+      "sha256": "fd211be5d5f8a725fc07e17521342bacd080b8dc868193bd51530e92c397a28e"
+    },
+    {
+      "path": "runner.ps1",
+      "bytes": 17842,
+      "sha256": "98bfaf1934b34915d54a0a127aeec1e5e1d1f26d7dee4e5a81b1cf7619967079"
+    },
+    {
+      "path": "run-probe.cmd",
+      "bytes": 247,
+      "sha256": "c238313259f346e39b326a937980e243b81d1009c8911813606186f8b9f55818"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 3989,
+      "sha256": "30da3d5c8ba2c9ee476cf923097991c6ef080837ad09994eba0fd13f18071035"
+    },
+    {
+      "path": "ProbeMetadata.cs",
+      "bytes": 5432,
+      "sha256": "266826627558251c1c7ffe6fae8457bfa610c7ec989fb866d091add5e518f16b"
+    },
+    {
+      "path": "ProbeController.cs",
+      "bytes": 13379,
+      "sha256": "521dce00e8406a7bdba9e03ad2568d9391db7fb55939fad45d039dbbd3f6ac75"
+    },
+    {
+      "path": "TorchTokenControlHost.cs",
+      "bytes": 100662,
+      "sha256": "a6ae33543f5d314f87d02d73efc115c9100f2b362e18fb8d461ed384ebd65a66"
+    },
+    {
+      "path": "MineruIntegrity.cs",
+      "bytes": 1706,
+      "sha256": "fda4deea6e1bdcbc201bcb46b069cbe2f6d636d7542be644a7ceb27903ab88fd"
+    }
+  ],
+  "instrumentation": "ctypes-kernel32-one-call-forwarder",
+  "torchImportPassed": false,
+  "originalInitializationPassed": false,
+  "caseAccessed": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

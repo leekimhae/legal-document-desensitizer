@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {directory,root,sha} from './build-probe.mjs';
+const checks=[];
+for(const [name,exe,args] of [
+ ['native-controller-green',process.execPath,['--test',join(directory,'tests/probe.test.mjs')]],
+ ['python-final-green',join(root,'.runtime/python/python.exe'),['-I','-B',join(directory,'tests/test_torch_token_control.py')]],
+]){
+ const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:60000});const output=(r.stdout??'')+(r.stderr??'');const log=join(directory,'tests',name+'.log');writeFileSync(log,output);checks.push({name,exitCode:r.status,logSha256:sha(readFileSync(log))});if(r.error||r.status!==0)throw Error(`CHECK_FAILED ${name}`);
+}
+const packed=spawnSync(join(root,'.runtime/python/python.exe'),['-I','-B',join(directory,'package-probe.py')],{encoding:'utf8',windowsHide:true,timeout:30000});writeFileSync(join(directory,'tests/package-green.log'),(packed.stdout??'')+(packed.stderr??''));if(packed.error||packed.status!==0)throw Error('PACKAGE_FAILED');const zip=JSON.parse(packed.stdout);
+const contract=JSON.parse(readFileSync(join(directory,'probe-contract.json')));
+const priorPath=join(directory,'../diagnostics/torch-dll-result/receipt.json');
+const priorEvidence={path:'diagnostics/torch-dll-result/receipt.json',sha256:sha(readFileSync(priorPath)),runId:'3a773ca0a94d45dd88ace0723d2deb14',jobId:'447c2ac5-e3e9-4497-aec9-b36af99e074f',contractSha256:'69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376',stage:'import-torch',dll:'c10.dll',api:'LoadLibraryExW',succeeded:false,errorKind:'OSError',errno:22,winerror:1114};
+const handoff={schemaVersion:1,purpose:'WB08TorchTokenControlHandoff',diagnosticVersion:'v1',atUtc:new Date().toISOString(),productSourceCommit:contract.productSourceCommit,baseZipSha256:contract.baseZipSha256,contractSha256:sha(readFileSync(join(directory,'probe-contract.json'))),priorEvidence,checks,nativeControllerTests:18,pythonMetadataTests:28,compilationConfirmed:true,actualNativeProfileRun:false,actualLocalTorchImportRun:false,actualLocalOcrRun:false,modelInitializationRun:false,scope:'Compilation, synthetic ordinary-child token/same-user/created-Job query, all 16 native control identity rejection checks, no-request Torch-only controller, bounded native metadata-file read, Python one-call forwarder/LastError/privacy and private AST guard tail, preflight and package identity only.',controlMode:'ordinary-token',guardSkippedReason:'NORMAL_TOKEN_CONTROL',integrityAuthority:'native-parent-original-13pins-and-full-tree',appContainerGuardExecuted:false,runtimeVerifierExecuted:false,osNetworkPrecheckExecuted:false,originalOfflineGuardFullyExecuted:false,osNetworkIsolationVerified:false,osPathIsolationVerified:false,strictSingleVariableComparison:false,instrumentation:contract.instrumentation,...zip,assets:contract.assets,target:contract.target,productPins:contract.productPins,torchPins:contract.torchPins,torchImportPassed:false,originalInitializationPassed:false,caseAccessed:false,functionalAcceptance:false,cleanEnvironmentVerified:false,distributionAllowed:false,productionReady:false,ownedDiagnosticCleanupVerified:false,globalCleanupVerified:false};
+writeFileSync(join(directory,'../torch-token-control-handoff-v1.json'),JSON.stringify(handoff,null,2)+'\n');console.log(JSON.stringify({checks:checks.map(({name,exitCode})=>({name,exitCode})),...zip}));

@@ -88,6 +88,14 @@
         "screenshots/07-routing-page.png",
         "screenshots/08-processing.png"
       ]
+    },
+    {
+      "id": "diagnostic-entry-loaded-window-not-visible",
+      "actual": "用户确认四次诊断启动始终只有空白 CMD，无新工作台窗口。四份 trace 均已加载产品入口并记录自动恢复正常退出；没有抽样 worker 事件，无完整退出清理证据，原 PDF 故障尚未复现。",
+      "evidence": [
+        "screenshots/10-trace-blank-cmd.png",
+        "diagnostics/trace-startup/receipt.json"
+      ]
     }
   ],
   "failure": {

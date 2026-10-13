@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "preparedDate": "2026-10-13",
+  "version": "diagnostic-v2-visible-window",
+  "archive": {
+    "path": "../WB08-trace-launcher-v2.zip",
+    "bytes": 10006,
+    "sha256": "d07ebd9537c362a9363e906c4230bc33c82e892f147ff3e1b5144757916b5b5b",
+    "files": 10
+  },
+  "supersedes": "trace-handoff.json",
+  "historicalArchivePreserved": true,
+  "targetTraceRun": false,
+  "productCodeChanged": false,
+  "originalPackageFilesReplaced": false,
+  "normalLauncherAcceptance": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "startupEvidence": "trace-startup/receipt.json",
+  "localWindowProbe": "window-probe/comparison.json",
+  "localWindowProbeSha256": "1623e625685cbaf6f5c60759578325332a38b65a9d33268ea36ee72bfee9eac6",
+  "correction": "WindowStyle Normal for user-facing Electron window. Show-existing only shows/restores matching fixed-product main windows for the operator to close normally.",
+  "validation": "Local isolated real-window Hidden/Normal comparison; helper PowerShell tests with mocked process candidates and real empty-candidate native binding/enumeration; raw evidence, observer, bootstrap, archive-byte/CRC and navigation tests. No target Windows 10 v2 run or product PDF retest yet."
+}

@@ -12,8 +12,8 @@ const json = (path) => JSON.parse(read(path).toString('utf8').replace(/^\uFEFF/,
 
 test('received screenshot copies retain their measured bytes and SHA-256', () => {
   const manifest = json('screenshot-manifest.json');
-  assert.equal(manifest.files.length, 9);
-  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 9);
+  assert.equal(manifest.files.length, 10);
+  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 10);
   for (const file of manifest.files) {
     assert.match(file.path, /^screenshots\/[a-z0-9-]+\.png$/);
     const bytes = read(file.path);
@@ -89,6 +89,41 @@ test('remote online observations do not close clean, offline, functional or dist
     assert.equal(run.gates[key], false, key);
   }
   assert.equal(run.package.sha256, json('../preparation-20261011/package-identity.json').archive.sha256);
+});
+
+test('four target startup traces retain raw bytes and never become PDF or cleanup passes', () => {
+  const receipt = json('diagnostics/trace-startup/receipt.json');
+  assert.equal(receipt.files.length, 4);
+  assert.equal(new Set(receipt.files.map((file) => file.path)).size, 4);
+  assert.deepEqual(receipt.files.map((file) => file.records), [172, 172, 76, 172]);
+  for (const file of receipt.files) {
+    const bytes = read('diagnostics/trace-startup/' + file.path);
+    assert.equal(bytes.length, file.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256);
+    const events = bytes.toString('utf8').trimEnd().split('\n').map(JSON.parse);
+    assert.equal(events.length, file.records);
+    assert.deepEqual(events.map((event) => event.sequence), events.map((_, index) => index + 1));
+    assert.equal(Date.parse(events[0].atUtc), Date.parse(file.firstAtUtc));
+    assert.equal(Date.parse(events.at(-1).atUtc), Date.parse(file.lastAtUtc));
+    assert.equal(events.filter((event) => event.event === 'entry-verified').length, file.entryVerified);
+    assert.equal(events.filter((event) => event.event === 'product-entry-loaded').length, file.productEntryLoaded);
+    assert.deepEqual(events.filter((event) => event.event === 'recovered').map((event) => event.jobs), [0, 0]);
+    for (const [program, prefix] of [['PathBroker', 'pathBroker'], ['SidecarHost', 'sidecarHost']]) {
+      for (const action of ['spawn', 'close']) {
+        assert.equal(events.filter((event) => event.program === program && event.event === action).length,
+          file[prefix + action[0].toUpperCase() + action.slice(1)]);
+      }
+    }
+    assert.ok(events.filter((event) => ['exit', 'close'].includes(event.event)).every((event) => event.exitCode === 0));
+    assert.equal(events.filter((event) => event.source === 'host' && event.event !== 'recovered').length, 0);
+    assert.equal(events.filter((event) => event.source === 'worker').length, 0);
+    assert.equal(events.filter((event) => event.event === 'observer-stopped').length, file.observerStopped);
+    assert.equal(file.observerStopped, 0);
+  }
+  assert.equal(receipt.files[2].pathBrokerSpawn - receipt.files[2].pathBrokerClose, 3);
+  assert.equal(receipt.rootCause, null);
+  for (const key of ['userConfirmedNewWindowVisible', 'capturedHostWorkerJob', 'originalPdfFailureReproduced',
+    'cleanupVerified', 'functionalAcceptance', 'distributionAllowed', 'productionReady']) assert.equal(receipt[key], false);
 });
 
 test('all 24 original actions remain represented without turning UI-only observations into passes', () => {

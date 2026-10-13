@@ -6,18 +6,25 @@ import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { readCentralDirectory, readEntry } from '../../../../tools/portable/zip-read.mjs';
 const directory = fileURLToPath(new URL('.', import.meta.url));
-const archive = resolve(directory, '../WB08-trace-launcher.zip');
-test('diagnostic handoff contains only its eight runtime/instruction files with matching source bytes and valid CRC', () => {
-  const files = ['package.json', 'main.mjs', 'bootstrap.mjs', 'observe-host.mjs', 'target.json', 'start-trace.ps1', 'start-trace.cmd', 'README.txt'];
+const archive = resolve(directory, '../WB08-trace-launcher-v2.zip');
+test('diagnostic v2 handoff contains only its ten runtime/instruction files with matching source bytes and valid CRC', () => {
+  const files = ['package.json', 'main.mjs', 'bootstrap.mjs', 'observe-host.mjs', 'target.json', 'start-trace.ps1', 'start-trace.cmd', 'show-existing.ps1', 'show-existing.cmd', 'README.txt'];
   assert.deepEqual(readCentralDirectory(archive).map((item) => item.name).sort(), [...files].sort());
   for (const file of files) {
     const entry = readEntry(archive, file);
     assert.equal(entry.crcAgrees, true); assert.equal(entry.sizeAgrees, true);
     assert.deepEqual(entry.data, readFileSync(join(directory, file)), file);
   }
-  const receipt = JSON.parse(readFileSync(resolve(directory, '../diagnostics/trace-handoff.json'), 'utf8'));
+  const receipt = JSON.parse(readFileSync(resolve(directory, '../diagnostics/trace-handoff-v2.json'), 'utf8'));
   assert.equal(createHash('sha256').update(readFileSync(archive)).digest('hex'), receipt.archive.sha256);
   assert.equal(receipt.targetTraceRun, false); assert.equal(receipt.functionalAcceptance, false);
+});
+
+test('v1 archive remains byte-bound to its historical handoff and preserves the defective launch evidence', () => {
+  const original = resolve(directory, '../WB08-trace-launcher.zip');
+  const receipt = JSON.parse(readFileSync(resolve(directory, '../diagnostics/trace-handoff.json'), 'utf8'));
+  assert.equal(createHash('sha256').update(readFileSync(original)).digest('hex'), receipt.archive.sha256);
+  assert.match(readEntry(original, 'start-trace.ps1').data.toString('utf8'), /-WindowStyle Hidden/);
 });
 test('external app identity and fixed entry constraints preserve the recorded product identity', () => {
   const identity = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));

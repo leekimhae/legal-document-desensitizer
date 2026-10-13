@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。9 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
+日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。10 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
 同日后续收到原始 route.json：509 bytes，SHA-256 `ba007135860c090bcf94593a9ce3f7a602c42a566b483d78d7952ebf788118ea`。其完成时间、耗时和错误码与截图一致，sourceSha256 与准备材料 text-chinese.pdf 一致。原件与回执见 diagnostics/route.json、diagnostics/route-receipt.json。
 
@@ -11,7 +11,7 @@
 ## 事实与边界
 
 - 目标 ZIP 哈希与 2026-10-11 核定现包一致；用户提供解压目录为 `C:\Users\T\Desktop\WB08验收\法律文书脱敏助手-便携版`。解压后逐文件完整性尚未核验。
-- 主窗口、桌面 IPC 检查、创建工作区、四份正常材料的导入已有 UI 观察。用户报告目标机没有项目开发依赖；机器版本、硬件、普通令牌和依赖清单仍待取证。
+- 主窗口、桌面 IPC 检查、创建工作区、四份正常材料的导入已有 UI 观察。用户报告目标机没有项目开发依赖；机器版本、硬件、普通令牌已有静态诊断，开发依赖清单仍待取证。
 - 用户通过远程控制保持联网。离线能力未验证，不将“离线工作模式”文案当作断网证明。
 - 损坏 DOCX 在导入时以 IMPORT_TYPE 拒绝；broken.pdf 进入材料表。二者不得混同于正常 text-chinese.pdf 的通信失败。doc-08.txt 是否已补导入没有当前列表证据。
 - text-chinese.pdf 的自动重试在 `2026-10-13T03:35:03.391Z` 完成失败，总耗时 33,371 ms，TRANSPORT_ERROR，无抽样结果、无最终引擎。失败后尚无再次重试的报告，未指导切强制引擎、重装或删除案件掩盖结果。
@@ -35,6 +35,14 @@
 
 下一步为包外 trace-launcher：身份字段从原包 package.json 复制，验证目标 package.json/入口哈希后导入原包 out/main/index.js，保留原窗口、工作区、路径推导及隔离逻辑。仅在 child_process.spawn 返回后附加固定 PathBroker/SidecarHost 观察器，安全白名单记录阶段/退出码/字节数/子作业 ID；不更改参数、stdin 或进程控制，不写正文、stderr 原文、秘密或异常消息。保留 Windows 有符号/无符号退出码，按 instanceId 区分进程。用户正常退出旧窗口、用此入口打开原案件，只重试 text-chinese.pdf 一次，再退出并回传 JSONL。
 
-这改变了启动入口并增加少量日志时序，必须标为诊断复现，不继承为普通启动入口功能通过。尚未取得目标机阶段跟踪结果；本地验证使用模拟子进程和输入，不声称已在目标机运行或修复。后续确定根因并修复后，仍须普通入口及受影响链路复验。
+这改变了启动入口并增加少量日志时序，必须标为诊断复现，不继承为普通启动入口功能通过。已收到四份启动跟踪，但尚未捕获 PDF 抽样 worker 运行；用户确认只有空白 CMD，没有新工作台窗口。后续确定根因并修复后，仍须普通入口及受影响链路复验。
 
-原生 host.recover 会处理 journal/撤销 ACL，不能当只读探针。本轮已收到目标机静态诊断，阶段跟踪、修复和复验尚未运行；cleanup 未验证。功能、正式验收、生产就绪和分发许可均未通过，WB-09 不可交接。
+原生 host.recover 会处理 journal/撤销 ACL，不能当只读探针。本轮已收到目标机静态诊断及四份启动跟踪；产品修复和复验尚未运行，目标 cleanup 未验证。功能、正式验收、生产就绪和分发许可均未通过，WB-09 不可交接。
+
+## 诊断助手首窗不可见的修正
+
+四份 trace 共 592 条、87,652 bytes，原始字节及统计见 diagnostics/trace-startup/receipt.json。四份均完成入口加载，各两次自动恢复返回 jobs=0/exit0；没有抽样 worker prepared/started/failed/exited/cleaned。四份都无 observer-stopped，第三份三条 spawn 尚无结束配对，不能声称完整退出清理。
+
+启动脚本错误使用 WindowStyle Hidden。Windows 11 build 26200 / Windows PowerShell 5.1 / Electron 44.1.1 的隔离小窗口对照证明，同一 show:true 窗口在 Hidden 下渲染加载但不可见，Normal 下可见；不是目标 Windows 10 功能复验。本机两次原生实验 exit0、无超时，自有目录/进程已清理；首次受限失败也单独保留。详见 diagnostics/window-probe/comparison.json。
+
+v2 将诊断启动改为 Normal，新增仅显示固定目标 EXE 已有主窗口的工具，便于用户正常关闭隐藏旧窗口后只启动一次诊断。旧 v1 ZIP 与原 full 包保持原样。原始 PDF TRANSPORT_ERROR 根因仍未知，功能验收及分发许可均不提升。

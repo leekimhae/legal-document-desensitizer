@@ -48,3 +48,26 @@ test('initial project guidance remains bounded as historical records accumulate'
     assert.ok(Buffer.byteLength(read(entry)) <= bytes, `${entry} exceeds its startup reading budget (${bytes} bytes)`);
   }
 });
+
+test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
+  const roadmap = read('docs/产品设计与分阶段任务书.md');
+  const handoff = read('docs/WorkBuddy交付收口任务书.md');
+  const acceptance = read('docs/verification/WB-08-验收.md');
+  const wb08 = handoff.match(/### WB-08：[\s\S]*?(?=### WB-09：)/)?.[0];
+  const wb09 = handoff.match(/### WB-09：[\s\S]*?(?=## 4\.)/)?.[0];
+  assert.ok(wb08 && wb09, 'Missing current acceptance or freeze task');
+  for (const document of [wb08, acceptance]) {
+    for (const id of ['WB08-UI-01', 'WB08-UI-02']) {
+      const row = document.split('\n').find(line => line.includes(`- [ ] ${id}：`));
+      assert.ok(row?.includes('状态：待办'), `${id} must be recorded as pending`);
+    }
+    assert.match(document, /执行顺序：WB-08 本轮测试结束 → 两项待办统一修改 → 本地提交并重建受影响包 → 相关测试及干净机受影响界面与关键流程复验通过 → WB-09 冻结/);
+    assert.match(document, /本轮测试结束不等同于 WB-08 功能验收通过/);
+    assert.match(document, /两项待办未完成或复验未通过，不得进行 WB-09 冻结/);
+  }
+  assert.match(roadmap, /WB08-UI-01 UI 美化[\s\S]*WB08-UI-02 布局漂移修复/);
+  assert.match(roadmap, /两项均为待办，等 WB-08 本轮测试结束后统一修改/);
+  assert.match(wb09, /依赖：WB-08 功能链通过，且 WB08-UI-01 \/ WB08-UI-02 完成并复验通过/);
+  assert.match(wb08, /functionalAcceptance=false/);
+  assert.match(acceptance, /`functionalAcceptance=false`/);
+});

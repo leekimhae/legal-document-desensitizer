@@ -106,7 +106,9 @@ test('current observations distinguish target NUL evidence, local candidate and 
   assert.match(latest.actual, /AclRestored=false.*ProfileDeleted=true/);
   assert.equal(run.localActions.productCodeChanged, true);
   assert.equal(run.localActions.fullZipRebuilt, false);
-  assert.equal(run.localActions.targetCandidateRetested, false);
+  assert.equal(run.localActions.targetCandidateRetested, true);
+  assert.equal(run.currentCandidateObservation.status, 'TEXT_PDF_UI_COMPLETED');
+  assert.equal(run.currentCandidateObservation.targetIdentityVerified, false);
   assert.deepEqual(run.results, { formalPassed: 0, observedPartial: 5, failed: 1, notRun: 18 });
   assert.deepEqual(run.cleanup.verifiedDiagnosticRunIds,
     ['75ed585c6b154765af207a4c275f8a97', 'a6347d8d3a314ad1b5bc1db59d79908f']);

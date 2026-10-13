@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "purpose": "WB08TextPdfCandidateRetestObservation",
+  "scope": "User-provided real-window screenshot; displayed values manually transcribed. User confirmed repaired installation and original start-portable.cmd normal entry. Exact target repair hashes, raw route, output content and cleanup receipts have not been received.",
+  "screenshot": {
+    "path": "screenshots/12-text-pdf-candidate-completed.png",
+    "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-22be0175-708d-4a57-9e33-d7b7bf03c9c2.png",
+    "bytes": 505584,
+    "sha256": "3544516ad3aaa753989f680c91ed277c85156871f436bbe11c5d6df641b11602"
+  },
+  "materialName": "text-chinese.pdf",
+  "materialNameEvidence": "visible-in-screenshot",
+  "mode": "auto",
+  "status": "UI_COMPLETED",
+  "completedAt": "2026-10-13T13:42:37.380Z",
+  "durationMs": 73348,
+  "displayedSamplePages": [
+    1
+  ],
+  "displayedSampleReason": "抽样文字质量通过",
+  "displayedFinalEngine": "MarkItDown",
+  "displayedEngineVersion": "0.1.7",
+  "displayedEngineDurationMs": 34193,
+  "displayedEngineStatus": "完成",
+  "routeHistoryCount": 3,
+  "errorCodeDisplayed": null,
+  "userConfirmation": {
+    "targetAcceptanceComputer": true,
+    "repairAppliedReported": true,
+    "normalEntry": "start-portable.cmd",
+    "automaticRetryReported": true,
+    "evidence": "Direct user reply in this chat confirming the stated sequence"
+  },
+  "candidate": {
+    "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "repairArchiveSha256": "a65ffde7cb3772668076bee334487cd78c9d5f1dfc7d62d832ddf1557de6a827",
+    "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+    "identityBasis": "User confirmed workflow; target payload hashes not yet received",
+    "targetHashReceiptReceived": false
+  },
+  "workspaceId": null,
+  "materialId": null,
+  "sourceSha256": null,
+  "routeJobId": null,
+  "rawRouteReceived": false,
+  "outputContentVerified": false,
+  "targetRepairReceiptReceived": false,
+  "target879CleanupReceiptReceived": false,
+  "cleanupVerified": false,
+  "offlineVerified": false,
+  "cleanEnvironmentVerified": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

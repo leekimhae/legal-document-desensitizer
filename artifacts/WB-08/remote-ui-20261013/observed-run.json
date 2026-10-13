@@ -3,7 +3,7 @@
   "task": "WB-08",
   "date": "2026-10-13",
   "timezone": "Asia/Shanghai",
-  "status": "BLOCKED_TEXT_PDF_TRANSPORT",
+  "status": "IN_PROGRESS_REPAIR_CANDIDATE",
   "scope": "User-operated real windows on a separate, reportedly clean Windows machine; online remote session. Evidence received as screenshots, user statements, raw route/trace, target static diagnosis and independent bootstrap probe. Local repair tests are recorded separately, with no direct assistant access to the target machine.",
   "reviewSourceHead": "4a84dd94b0f6f41607014f13d2c04d74f871486d",
   "package": {
@@ -140,6 +140,14 @@
       "evidence": [
         "../inherited-quiet-20261013/native-smoke-13d79630-e948-4bb2-aad8-0f523af9a89e.json"
       ]
+    },
+    {
+      "id": "text-pdf-repaired-normal-entry-completed",
+      "actual": "用户确认验收电脑运行修复包后从原start-portable.cmd普通入口重试；text-chinese.pdf显示解析完成、MarkItDown0.1.7、抽样页1/文字质量通过，总73348ms/引擎34193ms，路由历史3次。仅窗口观察；目标补丁哈希、输出正文和清理回执待核验。",
+      "evidence": [
+        "screenshots/12-text-pdf-candidate-completed.png",
+        "diagnostics/pdf-candidate-retest/observation.json"
+      ]
     }
   ],
   "failure": {
@@ -273,7 +281,7 @@
   },
   "pendingEvidence": [
     "target 879b diagnostic owned process/root cleanup and ACL mismatch scope",
-    "target candidate source/hash receipt and normal-entry text-chinese.pdf retest",
+    "target candidate repair/source/hash receipt, successful text-PDF raw route and output content",
     "dependency environment proof",
     "remaining functional journey and independent cleanup",
     "offline execution"
@@ -282,7 +290,7 @@
     "productCodeChanged": true,
     "fullZipRebuilt": false,
     "candidateNativeHostsBuilt": true,
-    "targetCandidateRetested": false,
+    "targetCandidateRetested": true,
     "targetProcessesStopped": false,
     "githubRequestsMade": false,
     "pushed": false
@@ -290,8 +298,25 @@
   "cleanup": {
     "targetVerified": false,
     "action": "Preserve the failed case. Diagnostic runs75ed and a634 have target cleanup receipts without an old ACL-snapshot restoration assertion. New879b reports profileDeleted=true but ACL restoration mismatch and owned process/root state remain unverified; complete functional cleanup is still outstanding.",
-    "verifiedDiagnosticRunIds": ["75ed585c6b154765af207a4c275f8a97", "a6347d8d3a314ad1b5bc1db59d79908f"],
-    "unverifiedDiagnosticRunIds": ["879b3adfee0a4c91803d0611dadc869a"]
+    "verifiedDiagnosticRunIds": [
+      "75ed585c6b154765af207a4c275f8a97",
+      "a6347d8d3a314ad1b5bc1db59d79908f"
+    ],
+    "unverifiedDiagnosticRunIds": [
+      "879b3adfee0a4c91803d0611dadc869a"
+    ]
   },
-  "history": "The 2026-10-11 preparation snapshot and its 24 NOT_RUN rows remain immutable historical evidence. This file records the later observations separately."
+  "history": "The 2026-10-11 preparation snapshot and its 24 NOT_RUN rows remain immutable historical evidence. This file records the later observations separately.",
+  "resultsScope": "Historical original unpatched full-package observations; text failure and original 24 action statuses preserved. Repaired-candidate UI completion is recorded separately below.",
+  "currentCandidateObservation": {
+    "status": "TEXT_PDF_UI_COMPLETED",
+    "evidence": "diagnostics/pdf-candidate-retest/observation.json",
+    "materialName": "text-chinese.pdf",
+    "normalEntryUserConfirmed": true,
+    "repairAppliedUserReported": true,
+    "targetIdentityVerified": false,
+    "outputContentVerified": false,
+    "targetCleanupVerified": false,
+    "functionalAcceptance": false
+  }
 }

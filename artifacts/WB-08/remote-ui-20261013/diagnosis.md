@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：目标v5独立启动探针已返回阶段2的NUL打开拒绝；a634专用资源清理已确认，新879b的独占副本/进程仍待定点回收核验。共有启动通路已有本机修复候选和零材料原生验证，目标普通入口文字PDF复验仍待完成，不能登记功能通过。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段的“尚缺/未知/未运行”为当时记录，最新范围见文末。
+最新状态：用户确认在验收电脑运行修复包后从原start-portable.cmd普通入口重试；text-chinese.pdf已显示MarkItDown解析完成，抽样文字质量通过。目标补丁身份、正文/任务绑定及879b专用资源清理回执仍缺，后续扫描PDF/OCR和功能链待验，不能登记功能通过。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段的“尚缺/未知/未运行”为当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -85,4 +85,10 @@ v5只为诊断副本加固定枚举、Attempted/Returned及异常Data附件，�
 
 [本机真实AppContainer零材料启动回执](../inherited-quiet-20261013/native-smoke-13d79630-e948-4bb2-aad8-0f523af9a89e.json) 仅调用 `core.status`：starting/checking/result(core=ready)，worker exit0/stderrBytes0/treeReaped，宿主报告ACL/profile清理完成，自有目录删除，验证入口exit0。它是localSynthetic=true的本机开发环境启动/自有资源回收证据，不能替代目标Windows10的普通入口、PDF/OCR或真实窗口功能复验。
 
-下一步先完成879b专用资源的定点清理，再核对候选变更与目标旧文件身份、保留备份，使用原普通入口只复验text-chinese.pdf一次。修复后的源代码/负载身份、截图/路由及随后功能链证据仍待收齐。24项继续0完整通过/5部分观察/1失败/18未运行；开发依赖与离线证明、后续完整功能链及独立清理仍未满足，WB-09不可交接，`distributionAllowed=false`、`productionReady=false`。
+当时下一步为879b定点清理、候选应用与普通入口文字PDF复试。该阶段的原包24项0完整通过/5部分观察/1失败/18未运行保留；新修复候选观察见下，旧失败不回填。
+
+## 修复候选普通入口文字 PDF 完成（局部窗口观察）
+
+新图12及[独立观察回执](diagnostics/pdf-candidate-retest/observation.json)已原样绑定：505,584 bytes/SHA3544516a…41b11602。text-chinese.pdf自动重试显示完成于2026-10-13T13:42:37.380Z、总73,348ms，抽样页1/文字质量通过，最终MarkItDown0.1.7、34,193ms、完成，历史3次。用户明确确认修复包后原start-portable.cmd普通入口；没有助手直接控制目标机器。
+
+这一截图记录修复候选的文字PDF完成，支持继续扫描样例验收，不独立证明六件补丁哈希、source/job绑定或完整正文正确。目标普通入口局部复验已观察；修复/879b清理JSON、route及正文复验仍待证据，不再重复解析此PDF。后续只让固定合成扫描样例自动路由一次，预期MinerU/OCR质量报告；整体功能、环境/离线与完整清理未通过，许可继续未核定。

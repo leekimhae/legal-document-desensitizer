@@ -1,0 +1,23 @@
+✔ route listing keeps a genuine workspace lock BUSY available for the case IPC retry (0.9944ms)
+✔ route listing does not trust a foreign error merely carrying a BUSY property (0.3853ms)
+✔ route listing still refuses a genuine workspace failure other than BUSY (0.1038ms)
+✔ route listing still refuses unreadable or invalid records (0.0945ms)
+✔ empty before-engine timeout is durable and its router remains available (3142.5895ms)
+✔ record and public summary admit only cancelled or timed-out empty before-engine routes (1.6864ms)
+✔ route provenance validates UTC time nonnegative duration and exact engine-version binding (0.9216ms)
+✔ route history puts later completion before earlier random UUID and uses deterministic tie break (3310.8641ms)
+✔ startup recovery removes abandoned region input but preserves completed job files (1509.5756ms)
+✔ strict route schemas reject impossible states, paths, unknown fields and duplicate engines (0.9225ms)
+✔ write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts (4720.1105ms)
+✔ record reads reject cross material/source, missing child jobs and extra files (3311.0887ms)
+✔ failed records may omit preflight identities but reject missing non-null child directories (3033.0826ms)
+✔ completed OCR requires a bound Main receipt and revalidates every asset hash (3348.5904ms)
+✔ forced MarkItDown preserves validated handoff quality reasons without an artifact (1691.0669ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24650.1373

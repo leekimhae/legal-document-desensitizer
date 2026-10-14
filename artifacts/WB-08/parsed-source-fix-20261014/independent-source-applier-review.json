@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "independent-read-only-source-and-applier-review",
+  "productSourceFiles": [
+    "desktop/electron/sidecar/route-record-store.ts",
+    "desktop/electron/case/engine-session.ts"
+  ],
+  "transactionRaceAddressed": true,
+  "failedLatestNeverRevivesOldSuccess": true,
+  "legacyTxtReadInsideTransaction": true,
+  "ocrExistingAssetGuardsPreserved": true,
+  "negativeCasePreservedPositiveCohortRequired": true,
+  "closedFiveTargetsAndFivePrerequisites": true,
+  "oldRepairSharedLocalMutex": true,
+  "backupRetained": true,
+  "wholeBackupCleanupClaim": false,
+  "remainingP1P2": [],
+  "actualPayloadReviewed": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

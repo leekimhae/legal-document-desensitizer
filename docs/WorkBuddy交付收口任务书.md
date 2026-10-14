@@ -138,7 +138,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-08：从生产包完成真实律师操作验收
 
-状态：WB-08原full ZIP身份、窗口/建案/混合导入已有观察，原24项及text-chinese.pdf两次TRANSPORT_ERROR、扫描两次MODEL_LOAD_FAILED/INVALID_RESPONSE保留。e51b9c7b六件修复身份与879b专用清理匹配；普通入口文字PDF已显示完成、正文待补；系统VC14.51后隔离Torch诊断通过，其专用清理不替代OCR作业清理。2026-10-14实收扫描三JSON：OCR4200B/SHA7b3dd4…c3d30，route dccf7b40与OCR job25f4152b及工作区/材料/源SHA闭合；两页12段49+45=94逐字符合固定合成oracle，当前schema及坐标仿射算术核对通过。document.md与两页PNG、页面实际对齐、材料登记及本任务清理仍待，不提升OCR完整项。结构DOCX与doc-08窗口MarkItDown完成；合并表格截图INTERNAL_ERROR，该固定fixture原为UNSUPPORTED_DOCX_STRUCTURE预期负例，本地重现既有worker泛化码，目标失败raw待核，提示可理解性改进待办。另一台T机联网远程，环境/离线及后续复核/人工/发布签署/重启/授权/失败恢复待验，functionalAcceptance=false。见[验收记录](verification/WB-08-验收.md)，分发许可未核定，WB-09不能交接。
+状态：2026-10-14实收02解析ZIP，23文件/26目录、CRC与SHA核对通过；四份正常材料的Markdown及扫描两页PNG已闭合，OCR两页12段94字与固定合成oracle一致，页面图像已静态对照。合并表格最新raw route为INTERNAL_ERROR，与既定拒绝负例对应，未宣称目标内层异常码。用户明确尚未运行本案识别或生成跨文件分组，03缺前置回执的SENSITIVE_REVIEW_INPUT_INVALID保留，未认定回执损坏。另实测Main caseDocuments错误读取DOCX/PDF原始二进制而非成功解析正文，正在定点修复并补测试；目标安装与识别/复核复验尚未执行。原文字PDF两次TRANSPORT_ERROR及扫描两次MODEL_LOAD_FAILED/INVALID_RESPONSE保留，不回填。旧失败案含损坏PDF及合并表格负例，保留它，另建四份正常材料的混合案继续全链。材料登记/原件前后不变、完整清理、环境及离线仍待；后续人工/发布签署/重启/授权/失败恢复未通过。联网远程T机范围含Win10 18362.239 x64及VC14.51前置；functionalAcceptance=false、formalAcceptance=false、distributionAllowed=false、productionReady=false，许可未核定，WB-09未就绪。 见[验收记录](verification/WB-08-验收.md)。
 
 依赖：WB-07 的现有包/源码身份核对；分发许可状态不阻止功能测试。对应 T09.4，补足其现有 IPC/UI 缺口。
 

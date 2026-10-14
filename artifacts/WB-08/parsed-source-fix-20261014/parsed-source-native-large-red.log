@@ -1,0 +1,24 @@
+✖ native parsed source reads larger Markdown across a UTF8 chunk boundary (1772.7059ms)
+ℹ ownedFixtureRemoved=true; realStorageBrokerTestScope=true; fixtureReady=true; noSidecarModelGUI=true; root=C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-MaqDGt
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2057.7525
+
+✖ failing tests:
+
+test at tests\product\route-parsed-source-native.test.mjs:70:1
+✖ native parsed source reads larger Markdown across a UTF8 chunk boundary (1772.7059ms)
+  Error: 响应格式不符合约定。
+      at RouteRecordStore.parsedTextSource (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/route-record-store.ts:152:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:72:18)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'INVALID_RESPONSE',
+    jobId: undefined
+  }

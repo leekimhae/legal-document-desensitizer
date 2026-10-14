@@ -460,5 +460,40 @@
     "goodTxtUiCompletedAfterMergedRefusal": true,
     "rawOutputContentVerified": false,
     "functionalAcceptance": false
+  },
+  "irArchiveObservation": {
+    "evidence": "diagnostics/ir-archive-review-20261014/manifest.json",
+    "archiveSha256": "a176d3fd61d71d1e8135e2d58afdabb706c71f186b176068f54815135a0f5304",
+    "archiveBytes": 70529,
+    "memberCount": 49,
+    "regularFiles": 23,
+    "directories": 26,
+    "memberCrcAndDigestVerified": true,
+    "allNineRoutesValidated": true,
+    "fourSuccessfulOutputsByteBound": true,
+    "scanMarkdownAndPagesReceivedAndDigestVerified": true,
+    "scanPageImagesVisuallyMatchFixedOracle": true,
+    "normalDocxOracleIncludesOrdinaryTable": true,
+    "txtExactPreparedBytes": true,
+    "textPdfThreeFixedParagraphsMatch": true,
+    "mergedNegativeRawRouteReceived": true,
+    "targetMergedInternalCauseExplicit": false,
+    "actualTMaterialRegisterReceived": false,
+    "processCleanupVerified": false,
+    "functionalAcceptance": false
+  },
+  "reviewEntryObservation": {
+    "evidence": "diagnostics/ir-archive-review-20261014/review-ui.png",
+    "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+    "displayedErrorCode": "SENSITIVE_REVIEW_INPUT_INVALID",
+    "reviewListGenerated": false,
+    "userConfirmedScanRunExecuted": false,
+    "userConfirmedResolveRunExecuted": false,
+    "confirmationSource": "Direct user reply: neither action clicked; only per-file parsing completed.",
+    "scanAbsenceProvenByIrZip": false,
+    "reviewReceiptCorruptionConfirmed": false,
+    "sourceInputPipelineRiskEvidence": "diagnostics/ir-archive-review-20261014/case-input-byte-contrast.json",
+    "actualTScanInputVerified": false,
+    "functionalAcceptance": false
   }
 }

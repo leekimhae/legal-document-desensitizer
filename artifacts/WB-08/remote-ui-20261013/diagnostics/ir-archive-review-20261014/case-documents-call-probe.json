@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "status": "ACTUAL_CASE_DOCUMENTS_FUNCTION_WRONG_SOURCE_CONFIRMED_WITH_MOCK_BOUNDARIES",
+  "runtime": "v24.19.0",
+  "scope": {
+    "actualMainFunctionCalled": true,
+    "actualWorkspaceStoreCalled": false,
+    "nativePathBrokerCalled": false,
+    "importedLookupBoundaryMocked": true,
+    "storageBoundaryMocked": true,
+    "pathBrokerBoundaryMocked": true,
+    "routeStoreBoundaryMocked": true,
+    "allMockDefinitionsSavedInScript": true,
+    "copiedBufferExpressionOnly": false,
+    "sidecarExecuted": false,
+    "modelExecuted": false,
+    "realWindowExecuted": false,
+    "productFilesChanged": false,
+    "targetMachineExecuted": false
+  },
+  "originalTargetArtifactBinding": {
+    "sourceSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+    "routeJobId": "8b466545-ff94-4004-82f0-79b530c3550c",
+    "materialId": "3f88f085-6ba0-435b-a33e-673a1addabff",
+    "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+    "markdownSha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784",
+    "markdownBytes": 209
+  },
+  "ownedFixture": {
+    "root": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF",
+    "workspaceId": "6caecebf-1a9b-4a09-9e4e-ee287b973493",
+    "materialId": "af332663-0b25-415b-a626-a3d8b2bcb0e2",
+    "routeJobId": "4d4e928d-3898-46d0-a9aa-7bdb6c0e5483",
+    "artifactJobId": "801be4a0-cce9-498e-8b2c-97910bf53748",
+    "importedMetadataSchemaValidated": true,
+    "successfulRouteSchemaValidated": true,
+    "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\01_原始材料\\301600f8-6cf4-49b0-8b63-74da1f4657c4\\af332663-0b25-415b-a626-a3d8b2bcb0e2.docx",
+    "markdownPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\02_解析中间产物\\801be4a0-cce9-498e-8b2c-97910bf53748\\document.md",
+    "routePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\02_解析中间产物\\4d4e928d-3898-46d0-a9aa-7bdb6c0e5483\\route.json",
+    "importPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\00_任务配置\\imports\\301600f8-6cf4-49b0-8b63-74da1f4657c4.json"
+  },
+  "source": {
+    "path": "desktop/electron/case/engine-session.ts",
+    "sha256": "01b3de3ebd615e87a3ef45153a9abbabdf35eed68be4b04fc2b0fcbf563f4dee",
+    "entryPoint": "caseDocuments"
+  },
+  "calls": [
+    {
+      "method": "importedInputs",
+      "workspaceId": "6caecebf-1a9b-4a09-9e4e-ee287b973493"
+    },
+    {
+      "method": "broker.constructor"
+    },
+    {
+      "method": "routeStore.constructor"
+    },
+    {
+      "method": "broker.inspect",
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\01_原始材料\\301600f8-6cf4-49b0-8b63-74da1f4657c4\\af332663-0b25-415b-a626-a3d8b2bcb0e2.docx"
+    },
+    {
+      "method": "broker.read",
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\01_原始材料\\301600f8-6cf4-49b0-8b63-74da1f4657c4\\af332663-0b25-415b-a626-a3d8b2bcb0e2.docx",
+      "check": {
+        "anchor": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\ir-archive-review-20261014\\.case-documents-probe-eIfTeF\\internal\\6caecebf-1a9b-4a09-9e4e-ee287b973493\\01_原始材料\\301600f8-6cf4-49b0-8b63-74da1f4657c4\\af332663-0b25-415b-a626-a3d8b2bcb0e2.docx",
+        "anchorIdentity": "00000001:0000000000000001",
+        "identity": "00000001:0000000000000001"
+      }
+    },
+    {
+      "method": "broker.close"
+    }
+  ],
+  "returned": {
+    "documentCount": 1,
+    "textChars": 1920,
+    "textUtf8Sha256": "7074df6ad0265c208eabfa1e430d21ce04647d4460722e8f399d7b0672b4febe",
+    "equalsOriginalBytesUtf8Decoded": true,
+    "equalsSuccessfulMarkdown": false,
+    "replacementChars": 585,
+    "nulChars": 253,
+    "missingBodyMarkers": [
+      "合成案件",
+      "事实",
+      "重点",
+      "费用"
+    ]
+  },
+  "cleanup": {
+    "brokerCloseCalled": true,
+    "ownedRootRemoved": true
+  },
+  "interpretation": "The actual unchanged caseDocuments function returned original DOCX bytes decoded as UTF-8 even though a schema-valid source-bound successful route and Markdown existed. Storage/native boundaries were mocked; this is not native, target-machine, or UI acceptance.",
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

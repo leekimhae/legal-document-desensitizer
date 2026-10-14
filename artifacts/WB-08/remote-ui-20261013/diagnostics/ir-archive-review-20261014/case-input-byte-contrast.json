@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "status": "STATIC_BRANCH_AND_ACTUAL_BYTES_CONTRAST_CONFIRMED",
+  "runtime": "v24.19.0",
+  "scope": {
+    "actualMainCaseDocumentsCalled": false,
+    "workspaceStoreCreated": false,
+    "nativePathBrokerExecuted": false,
+    "sidecarExecuted": false,
+    "modelExecuted": false,
+    "realWindowExecuted": false,
+    "productFilesChanged": false,
+    "routeArtifactsReadOnly": true,
+    "returnedValueClaimIsStaticInference": true
+  },
+  "source": {
+    "path": "desktop/electron/case/engine-session.ts",
+    "sha256": "01b3de3ebd615e87a3ef45153a9abbabdf35eed68be4b04fc2b0fcbf563f4dee",
+    "relevantFunction": "caseDocuments",
+    "lines": "365-395",
+    "fallbackStatement": "documents.push({ documentId: record.materialId, text: bytes.toString('utf8') });"
+  },
+  "archive": {
+    "path": "archive.zip",
+    "sha256": "a176d3fd61d71d1e8135e2d58afdabb706c71f186b176068f54815135a0f5304",
+    "scope": "Only 02_解析中间产物; absence of 03 business files cannot establish absent scan/resolve commits"
+  },
+  "observations": [
+    {
+      "fixture": "docx-structure.docx",
+      "fixturePath": "artifacts/WB-08/preparation-20261011/fixtures/mixed/docx-structure.docx",
+      "sourceSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+      "sourceBytes": 1994,
+      "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+      "materialId": "3f88f085-6ba0-435b-a33e-673a1addabff",
+      "routeJobId": "8b466545-ff94-4004-82f0-79b530c3550c",
+      "routeRelativePath": "8b466545-ff94-4004-82f0-79b530c3550c/route.json",
+      "artifactJobId": "5988f77c-fe59-4854-8ab5-51292b2ec576",
+      "markdownRelativePath": "5988f77c-fe59-4854-8ab5-51292b2ec576/document.md",
+      "markdownBytes": 209,
+      "markdownSha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784",
+      "recordedCompletedAt": "2026-10-14T04:48:33.336Z",
+      "staticallySelectedCaseDocumentsBranch": "original-byte fallback; no text-source route API is called",
+      "copiedFallbackOperation": "raw.toString('utf8')",
+      "decodedOriginalChars": 1920,
+      "decodedOriginalUtf8Sha256": "7074df6ad0265c208eabfa1e430d21ce04647d4460722e8f399d7b0672b4febe",
+      "decodedOriginalReplacementChars": 585,
+      "decodedOriginalNulChars": 253,
+      "markdownChars": 153,
+      "fallbackEqualsSuccessfulMarkdown": false,
+      "markerContrast": [
+        {
+          "marker": "合成案件",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "事实",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "重点",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "费用",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        }
+      ]
+    },
+    {
+      "fixture": "text-chinese.pdf",
+      "fixturePath": "artifacts/WB-08/preparation-20261011/fixtures/mixed/text-chinese.pdf",
+      "sourceSha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "sourceBytes": 2274,
+      "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+      "materialId": "639353af-e954-4e08-9996-3b6d8e18a81b",
+      "routeJobId": "ea2a87d1-4c70-4685-9264-b30d27ded250",
+      "routeRelativePath": "ea2a87d1-4c70-4685-9264-b30d27ded250/route.json",
+      "artifactJobId": "fb950c25-2a64-41d7-aad9-e2e2bfe3ec2e",
+      "markdownRelativePath": "fb950c25-2a64-41d7-aad9-e2e2bfe3ec2e/document.md",
+      "markdownBytes": 160,
+      "markdownSha256": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e",
+      "recordedCompletedAt": "2026-10-13T13:42:37.380Z",
+      "staticallySelectedCaseDocumentsBranch": "ocrSource returns null for latest successful markitdown route; then original-byte fallback",
+      "copiedFallbackOperation": "raw.toString('utf8')",
+      "decodedOriginalChars": 2274,
+      "decodedOriginalUtf8Sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "decodedOriginalReplacementChars": 0,
+      "decodedOriginalNulChars": 1,
+      "markdownChars": 58,
+      "fallbackEqualsSuccessfulMarkdown": false,
+      "markerContrast": [
+        {
+          "marker": "合成民事案件材料",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "双方约定收到货物后三十日内支付合同款项。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "本文件只用于测试，不涉及任何真实案件与当事人。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        }
+      ]
+    },
+    {
+      "fixture": "doc-08.txt",
+      "fixturePath": "artifacts/WB-08/preparation-20261011/fixtures/decoys/doc-08.txt",
+      "sourceSha256": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+      "sourceBytes": 396,
+      "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+      "materialId": "413005f8-45b7-4a7a-b352-6d65d20560a8",
+      "routeJobId": "edc5dc98-1e84-49ab-914d-467d3c378e46",
+      "routeRelativePath": "edc5dc98-1e84-49ab-914d-467d3c378e46/route.json",
+      "artifactJobId": "4a1dc494-ade6-4874-8a9a-433dccf142a8",
+      "markdownRelativePath": "4a1dc494-ade6-4874-8a9a-433dccf142a8/document.md",
+      "markdownBytes": 396,
+      "markdownSha256": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+      "recordedCompletedAt": "2026-10-14T04:51:16.339Z",
+      "staticallySelectedCaseDocumentsBranch": "original-byte fallback; no text-source route API is called",
+      "copiedFallbackOperation": "raw.toString('utf8')",
+      "decodedOriginalChars": 134,
+      "decodedOriginalUtf8Sha256": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+      "decodedOriginalReplacementChars": 0,
+      "decodedOriginalNulChars": 0,
+      "markdownChars": 134,
+      "fallbackEqualsSuccessfulMarkdown": true,
+      "markerContrast": [
+        {
+          "marker": "问：以下哪些属于本案当事人？",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        },
+        {
+          "marker": "答：行为、单位、南方、千万都与本案无关；马路对面是长安镇，单位负责人称不知情。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        },
+        {
+          "marker": "答：原告一是李某某，被告一是赵某某，第三人一是某某科技有限公司，均已在卷。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        },
+        {
+          "marker": "答：深圳市人民政府、市场监督管理局、人民法院都不是本案当事人，涉及地域仅为广东省。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        }
+      ]
+    }
+  ],
+  "negativeObservations": [
+    {
+      "fixture": "docx-merged-table.docx",
+      "sourceSha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77",
+      "latestRouteStatus": "failed",
+      "routeReceived": true,
+      "latestRouteErrorCode": "INTERNAL_ERROR",
+      "latestRouteJobId": "79bb0975-88a9-4526-b7ce-321a027af744",
+      "latestArtifactPresent": false,
+      "staticFallbackIsNotGuardedByLatestRouteSuccess": true,
+      "negativeCaseDocumentsExecutionPerformed": false
+    },
+    {
+      "fixture": "broken.pdf",
+      "sourceSha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30",
+      "routeReceived": false,
+      "latestRouteStatus": null,
+      "latestArtifactPresent": null,
+      "staticFallbackIsNotGuardedByLatestRouteSuccess": true,
+      "negativeCaseDocumentsExecutionPerformed": false
+    }
+  ],
+  "policyIssue": {
+    "observedThroughExecution": false,
+    "status": "NOT_TESTED_STATIC_PRECONDITION_ONLY",
+    "description": "handleScanReceipt marks stale when no committed policy.set exists; not investigated or repaired here"
+  },
+  "conclusion": "Current static source uses original-byte fallback for successful MarkItDown DOCX and text PDF. Executing that exact Buffer operation on matching synthetic originals yields values different from target successful document.md and loses known body markers. This probe does not call Main or establish target scan behavior.",
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

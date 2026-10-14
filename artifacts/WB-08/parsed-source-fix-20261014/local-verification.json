@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-targeted-repair-verification",
+  "actualTargetRun": false,
+  "modelRun": false,
+  "uiAcceptance": false,
+  "checks": {
+    "functionBoundary": {
+      "passed": 11,
+      "log": "parsed-source-atomic-final.log"
+    },
+    "nativeStorageBroker": {
+      "passed": 4,
+      "log": "parsed-source-atomic-native.log"
+    },
+    "nativeStoredOcr": {
+      "passed": 1,
+      "log": "parsed-source-atomic-native-ocr.log"
+    },
+    "existingRoute": {
+      "passed": 15,
+      "log": "existing-route-tests.log"
+    },
+    "evidence": {
+      "passed": 15,
+      "log": "evidence-contract-final.log"
+    },
+    "zipArchive": {
+      "passed": 6,
+      "log": "../remote-ui-20261013/diagnostics/ir-archive-review-20261014/verification.log"
+    },
+    "applierSynthetic": {
+      "passed": 12,
+      "log": "repair-bundle/verification-green.log"
+    },
+    "applierNormalPins": {
+      "passed": 1,
+      "log": "repair-bundle/verification-normal-pins.log"
+    },
+    "typecheckNodeExit": 0,
+    "typecheckWebExit": 0,
+    "mainBuildExit": 0,
+    "lintExit": 0,
+    "diffCheckExit": 0
+  },
+  "ownedNativeFixtureCleanup": true,
+  "syntheticApplierBackupsRetainedForAudit": true,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

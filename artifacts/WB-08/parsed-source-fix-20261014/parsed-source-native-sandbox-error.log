@@ -1,0 +1,64 @@
+✖ native parsed source Main call reads successful DOCX Markdown through real storage and broker (10.1373ms)
+ℹ ownedFixtureRemoved=true; realWorkspaceStoreAndPathBroker=true; noSidecarModelGUI=true; root=C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-GTSdUM
+✖ native parsed source rejects matching-size digest tampering extra members and invalid UTF8 (4.7443ms)
+ℹ ownedFixtureRemoved=true; realWorkspaceStoreAndPathBroker=true; noSidecarModelGUI=true; root=C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-k25wEG
+✖ native latest failed parsed route refuses Main input instead of using earlier success (3.8864ms)
+ℹ ownedFixtureRemoved=true; realWorkspaceStoreAndPathBroker=true; noSidecarModelGUI=true; root=C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-SY1kFL
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.1273
+
+✖ failing tests:
+
+test at tests\product\route-parsed-source-native.test.mjs:42:1
+✖ native parsed source Main call reads successful DOCX Markdown through real storage and broker (10.1373ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-GTSdUM\publish'
+      at async realpath (node:internal/fs/promises:1241:10)
+      at async plainDirectory (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/layout.ts:31:21)
+      at async WorkspaceStore.create (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:91:20)
+      at async fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:24:21)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:43:13)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.route-parsed-native-GTSdUM\\publish'
+  }
+
+test at tests\product\route-parsed-source-native.test.mjs:49:1
+✖ native parsed source rejects matching-size digest tampering extra members and invalid UTF8 (4.7443ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-k25wEG\publish'
+      at async realpath (node:internal/fs/promises:1241:10)
+      at async plainDirectory (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/layout.ts:31:21)
+      at async WorkspaceStore.create (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:91:20)
+      at async fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:24:21)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:50:13)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.route-parsed-native-k25wEG\\publish'
+  }
+
+test at tests\product\route-parsed-source-native.test.mjs:59:1
+✖ native latest failed parsed route refuses Main input instead of using earlier success (3.8864ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628\Desktop\2026案件脱敏软件\.route-parsed-native-SY1kFL\publish'
+      at async realpath (node:internal/fs/promises:1241:10)
+      at async plainDirectory (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/layout.ts:31:21)
+      at async WorkspaceStore.create (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:91:20)
+      at async fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:24:21)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-parsed-source-native.test.mjs:60:13)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.route-parsed-native-SY1kFL\\publish'
+  }

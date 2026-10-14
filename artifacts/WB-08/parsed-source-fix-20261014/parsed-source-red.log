@@ -1,0 +1,108 @@
+✖ caseDocuments uses successful DOCX Markdown without reading its binary original (19.5495ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-88fBL0
+✖ caseDocuments rejects non-TXT with no parsed route instead of scanning binary bytes (12.2504ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-S9hCzS
+✖ latest failed or cancelled route blocks earlier success for DOCX and TXT (13.0536ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-6qMXet
+✖ unrouted UTF8 TXT compatibility is strict and successful TXT route takes precedence (11.3043ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-W97k2e
+✖ parsedTextSource validates digest bytes directory members and UTF8 before exposing Markdown (10.8625ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-3MMLsY
+✖ parsedTextSource returns source-bound Markdown and supports bounded larger artifacts (10.7756ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-lb4CIo
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.6288
+
+✖ failing tests:
+
+test at tests\product\case-parsed-source.test.mjs:110:1
+✖ caseDocuments uses successful DOCX Markdown without reading its binary original (19.5495ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        documentId: 'b8c5a1ed-d33d-4470-b54e-a9cdc2fc0269',
+  +     text: 'PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�K�u�\x00\x00\x00v\x01\x00\x00\x13\x00\x00\x00[Content_Types].xml}��\x0E�0\f�_�ʊ�\x11\x03\x03�,�\n' +
+  +       "\f����mD.�.�ۓr\r\b\x18���,/\x0E�H\\\\��\\�N$�\x01Xw��\x10�g�\tɡ�1�\x10Q\x1F�%�N&3��\x0By\x19�С��55�[)6��f\x13|�\x12YV��a\x1CX��\x18��(Y���?(�'��ɻ�;\x13y�\r\n" +
+  +       '�\x12\x06�7��۝(%SS��$[t�\x05�j���]N��k��\x19��hz燶��&f�[g˷�����p\x7F��\x06PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�6w��\x00\x00\x00�\x00\x00\x00\x0B\x00\x00\x00_rels/.rels�ϱ\x0E\x02!\f\x06�W!}�����\x00����\x05\b\x14�xP\x02\x18��ep8��c�7ߟ�3��G�m���GZsS��^\x0E��.�L��P\x1E��L\x1Fc\rX���@���=֭\x01ZnMqr\n' +
+  +       '\x1C[\x10�g�\x7Fh�>Z:��%��G��ŐM\r�\x15ܹ:t��4X@-��C�\x02PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�SYd�\x00\x00\x00\x18\x02\x00\x00\x1C\x00\x00\x00word/_rels/document.xml.rels�ұ\x0E� \x10��Wix�^��`��\x0E\x0E.�\x178�%�A�6�ۋ�VM4qp\x04.��\x03�#i��rh�\x0B�`4��hct+� [2\x18r��Km�����\x01��\r��(��_\rQ�_�l_mD��� ����\x17�ֵ����3���\x12�E�\r�iC�\x1C\x01\x1F\x02�3\x7F]��3y�ͳ`��\x1A�\x15_�\x19�&�?�Gč\rɥ\x01�Ӕ+�Q�\n' +
+  +       '�W\x15��i�`�\x14�\x1B"y�{-�}��\n' +
+  +       'PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�\x17"x�\x01\x00\x00�\x05\x00\x00\x11\x00\x00\x00word/document.xml͔�J�@\x14�_��\x038�\x0B\x17��ʅ�\x0B�\'H�S;8�\t3ccw"H\x0BZ��V���BDP���iR�\x166W����\x0B7s23��󟹕<��־\x03L\x15\x0E\x1Cʤ�QM)W�XZ5pL��]`�*\x17���]��=.lWp\x0B�$lס��ik�1\tC\tF���j�X��\x18�!\x02��\bg�F\\����W��\b�\x1B5�"\n' +
+  +       ';�A���u���\x06����*�F\tg�DMT�.]ӂ2r\x05H\x10u@��i\x05�N�m\r�_C���"�g��\x11��e�B�xP\'60\x0Bf��9/�w>���W\x0B<��S��IO\x19�f{x���M�\x19���i\x13��L���f�|��X��$zZ�i�ZXl4�i�c��%�|K1|x\x18�\x1D���\x7F�\x7F��>����ѽ���g�P\x15\x1A����d��G\x10D�.\x1B�r�\x01��\x1E�=MɆSDNШy>���\r�_���~��\x17�\x0E��V5m�7��p��5\\\x10����Љ]F�\'�v݂�۠ߙ�f�o9��\x0F\x7F=��\'PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]Ư�e�\x00\x00\x00�\x01\x00\x00\x12\x00\x00\x00word/numbering.xml��M\x0E�0\x10��BH�R`�\x00K\x137��@)\x15�t\n' +
+  +       'i��ҳx4O�JJ\x02�����潤鐨\x0E\n' +
+  +       '����\x11�2ɐ���mB�a5\x07j���\n' +
+  +       '�[��Z\\uE�F��n\x187\x06� I\x1C�G\x02T(?O��\x16�j��\x03o����\x0F�\'��(\t\x1C_b,�\x16YO\x11E>�\x18�;�\x02K�\x04P���y��\x1D�`�d\x16�����\x14�tZ�\x17���n�?���j�Unܪ��P�9�6l�-rm����\x05PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]M�K׍\x00\x00\x00\b\x01\x00\x00\x0F\x00\x00\x00word/styles.xml��1\x0E� \f\x00��x@�d�H��\x19VBI$\f\b������C�\x0E�l�﬋�|8�b\'�Y�Q�9G\x05��j\b�\x14���B"�uM\x16JHKLa6̛��`�3\x10n^N�\x05EQ��f�\x11\x13ڄq����2ʋ����K�H��;���\rD/a�Ќ?�����]�L<=\x00PK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�K�u�\x00\x00\x00v\x01\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01\x00\x00\x00\x00[Content_Types].xmlPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�6w��\x00\x00\x00�\x00\x00\x00\x0B\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01�\x00\x00\x00_rels/.relsPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�SYd�\x00\x00\x00\x18\x02\x00\x00\x1C\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01�\x01\x00\x00word/_rels/document.xml.relsPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�\x17"x�\x01\x00\x00�\x05\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01�\x02\x00\x00word/document.xmlPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]Ư�e�\x00\x00\x00�\x01\x00\x00\x12\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01~\x04\x00\x00word/numbering.xmlPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]M�K׍\x00\x00\x00\b\x01\x00\x00\x0F\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01z\x05\x00\x00word/styles.xmlPK\x05\x06\x00\x00\x00\x00\x06\x00\x06\x00�\x01\x00\x004\x06\x00\x00\x00\x00'
+  -     text: '合成案件\n费用 100\n'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:113:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { documentId: 'b8c5a1ed-d33d-4470-b54e-a9cdc2fc0269', text: 'PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�K�u�\x00\x00\x00v\x01\x00\x00\x13\x00\x00\x00[Content_Types].xml}��\x0E�0\f�_�ʊ�\x11\x03\x03�,�\n\f����mD.�.�ۓr\r\b\x18���,/\x0E�H\\\\��\\�N$�\x01Xw��\x10�g�\tɡ�1�\x10Q\x1F�%�N&3��\x0By\x19�С��55�[)6��f\x13|�\x12YV��a\x1CX��\x18��(Y���?(�\'��ɻ�;\x13y�\r\n�\x12\x06�7��۝(%SS��$[t�\x05�j���]N��k��\x19��hz燶��&f�[g˷�����p\x7F��\x06PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�6w��\x00\x00\x00�\x00\x00\x00\x0B\x00\x00\x00_rels/.rels�ϱ\x0E\x02!\f\x06�W!}�����\x00����\x05\b\x14�xP\x02\x18��ep8��c�7ߟ�3��G�m���GZsS��^\x0E��.�L��P\x1E��L\x1Fc\rX���@���=֭\x01ZnMqr\n\x1C[\x10�g�\x7Fh�>Z:��%��G��ŐM\r�\x15ܹ:t��4X@-��C�\x02PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�SYd�\x00\x00\x00\x18\x02\x00\x00\x1C\x00\x00\x00word/_rels/document.xml.rels�ұ\x0E� \x10��Wix�^��`��\x0E\x0E.�\x178�%�A�6�ۋ�VM4qp\x04.��\x03�#i��rh�\x0B�`4��hct+� [2\x18r��Km�����\x01��\r��(��_\rQ�_�l_mD��� ����\x17�ֵ����3���\x12�E�\r�iC�\x1C\x01\x1F\x02�3\x7F]��3y�ͳ`��\x1A�\x15_�\x19�&�?�Gč\rɥ\x01�Ӕ+�Q�\n�W\x15��i�`�\x14�\x1B"y�{-�}��\nPK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]�\x17"x�\x01\x00\x00�\x05\x00\x00\x11\x00\x00\x00word/document.xml͔�J�@\x14�_��\x038�\x0B\x17��ʅ�\x0B�\'H�S;8�\t3ccw"H\x0BZ��V���BDP���iR�\x166W����\x0B7s23��󟹕<��־\x03L\x15\x0E\x1Cʤ�QM)W�XZ5pL��]`�*\x17���]��=.lWp\x0B�$lס��ik�1\tC\tF���j�X��\x18�!\x02��\bg�F\\����W��\b�\x1B5�"\n;�A���u���\x06����*�F\tg�DMT�.]ӂ2r\x05H\x10u@��i\x05�N�m\r�_C���"�g��\x11��e�B�xP\'60\x0Bf��9/�w>���W\x0B<��S��IO\x19�f{x���M�\x19���i\x13��L���f�|��X��$zZ�i�ZXl4�i�c��%�|K1|x\x18�\x1D���\x7F�\x7F��>����ѽ���g�P\x15\x1A����d��G\x10D�.\x1B�r�\x01��\x1E�=MɆSDNШy>���\r�_���~��\x17�\x0E��V5m�7��p��5\\\x10����Љ]F�\'�v݂�۠ߙ�f�o9��\x0F\x7F=��\'PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]Ư�e�\x00\x00\x00�\x01\x00\x00\x12\x00\x00\x00word/numbering.xml��M\x0E�0\x10��BH�R`�\x00K\x137��@)\x15�t\ni��ҳx4O�JJ\x02�����潤鐨\x0E\n����\x11�2ɐ���mB�a5\x07j���\n�[��Z\\uE�F��n\x187\x06� I\x1C�G\x02T(?O��\x16�j��\x03o����\x0F�\'��(\t\x1C_b,�\x16YO\x11E>�\x18�;�\x02K�\x04P���y��\x1D�`�d\x16�����\x14�tZ�\x17���n�?���j�Unܪ��P�9�6l�-rm����\x05PK\x03\x04\x14\x00\x00\x00\b\x00\x00\x00(]M�K׍\x00\x00\x00\b\x01\x00\x00\x0F\x00\x00\x00word/styles.xml��1\x0E� \f\x00��x@�d�H��\x19VBI$\f\b������C�\x0E�l�﬋�|8�b\'�Y�Q�9G\x05��j\b�\x14���B"�uM\x16JHKLa6̛��`�3\x10n^N�\x05EQ��f�\x11\x13ڄq����2ʋ����K�H��;���\rD/a�Ќ?�����]�L<=\x00PK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�K�u�\x00\x00\x00v\x01\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01\x00\x00\x00\x00[Content_Types].xmlPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�6w��\x00\x00\x00�\x00\x00\x00\x0B\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01�\x00\x00\x00_rels/.relsPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�SYd�\x00\x00\x00\x18\x02\x00\x00\x1C\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01�\x01\x00\x00word/_rels/document.xml.relsPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]�\x17"x�\x01\x00\x00�\x05\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01�\x02\x00\x00word/document.xmlPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]Ư�e�\x00\x00\x00�\x01\x00\x00\x12\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01~\x04\x00\x00word/numbering.xmlPK\x01\x02\x14\x00\x14\x00\x00\x00\b\x00\x00\x00(]M�K׍\x00\x00\x00\b\x01\x00\x00\x0F\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00�\x01z\x05\x00\x00word/styles.xmlPK\x05\x06\x00\x00\x00\x00\x06\x00\x06\x00�\x01\x00\x004\x06\x00\x00\x00\x00' } ],
+    expected: [ { documentId: 'b8c5a1ed-d33d-4470-b54e-a9cdc2fc0269', text: '合成案件\n费用 100\n' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\case-parsed-source.test.mjs:116:1
+✖ caseDocuments rejects non-TXT with no parsed route instead of scanning binary bytes (12.2504ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (refusal).
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:118:44)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\case-parsed-source.test.mjs:122:1
+✖ latest failed or cancelled route blocks earlier success for DOCX and TXT (13.0536ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (refusal).
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:125:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\case-parsed-source.test.mjs:129:1
+✖ unrouted UTF8 TXT compatibility is strict and successful TXT route takes precedence (11.3043ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (refusal).
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:134:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\case-parsed-source.test.mjs:140:1
+✖ parsedTextSource validates digest bytes directory members and UTF8 before exposing Markdown (10.8625ms)
+  TypeError: f.records.parsedTextSource is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:148:36)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\case-parsed-source.test.mjs:151:1
+✖ parsedTextSource returns source-bound Markdown and supports bounded larger artifacts (10.7756ms)
+  TypeError: f.records.parsedTextSource is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:153:73)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

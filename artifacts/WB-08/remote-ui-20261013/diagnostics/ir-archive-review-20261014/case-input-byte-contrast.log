@@ -1,0 +1,123 @@
+{
+  "status": "STATIC_BRANCH_AND_ACTUAL_BYTES_CONTRAST_CONFIRMED",
+  "scope": {
+    "actualMainCaseDocumentsCalled": false,
+    "workspaceStoreCreated": false,
+    "nativePathBrokerExecuted": false,
+    "sidecarExecuted": false,
+    "modelExecuted": false,
+    "realWindowExecuted": false,
+    "productFilesChanged": false,
+    "routeArtifactsReadOnly": true,
+    "returnedValueClaimIsStaticInference": true
+  },
+  "observations": [
+    {
+      "fixture": "docx-structure.docx",
+      "sourceBytes": 1994,
+      "markdownBytes": 209,
+      "decodedOriginalReplacementChars": 585,
+      "decodedOriginalNulChars": 253,
+      "fallbackEqualsSuccessfulMarkdown": false,
+      "markerContrast": [
+        {
+          "marker": "合成案件",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "事实",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "重点",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "费用",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        }
+      ]
+    },
+    {
+      "fixture": "text-chinese.pdf",
+      "sourceBytes": 2274,
+      "markdownBytes": 160,
+      "decodedOriginalReplacementChars": 0,
+      "decodedOriginalNulChars": 1,
+      "fallbackEqualsSuccessfulMarkdown": false,
+      "markerContrast": [
+        {
+          "marker": "合成民事案件材料",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "双方约定收到货物后三十日内支付合同款项。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        },
+        {
+          "marker": "本文件只用于测试，不涉及任何真实案件与当事人。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": false
+        }
+      ]
+    },
+    {
+      "fixture": "doc-08.txt",
+      "sourceBytes": 396,
+      "markdownBytes": 396,
+      "decodedOriginalReplacementChars": 0,
+      "decodedOriginalNulChars": 0,
+      "fallbackEqualsSuccessfulMarkdown": true,
+      "markerContrast": [
+        {
+          "marker": "问：以下哪些属于本案当事人？",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        },
+        {
+          "marker": "答：行为、单位、南方、千万都与本案无关；马路对面是长安镇，单位负责人称不知情。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        },
+        {
+          "marker": "答：原告一是李某某，被告一是赵某某，第三人一是某某科技有限公司，均已在卷。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        },
+        {
+          "marker": "答：深圳市人民政府、市场监督管理局、人民法院都不是本案当事人，涉及地域仅为广东省。",
+          "successfulMarkdownContains": true,
+          "decodedOriginalContains": true
+        }
+      ]
+    }
+  ],
+  "negativeObservations": [
+    {
+      "fixture": "docx-merged-table.docx",
+      "sourceSha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77",
+      "latestRouteStatus": "failed",
+      "routeReceived": true,
+      "latestRouteErrorCode": "INTERNAL_ERROR",
+      "latestRouteJobId": "79bb0975-88a9-4526-b7ce-321a027af744",
+      "latestArtifactPresent": false,
+      "staticFallbackIsNotGuardedByLatestRouteSuccess": true,
+      "negativeCaseDocumentsExecutionPerformed": false
+    },
+    {
+      "fixture": "broken.pdf",
+      "sourceSha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30",
+      "routeReceived": false,
+      "latestRouteStatus": null,
+      "latestArtifactPresent": null,
+      "staticFallbackIsNotGuardedByLatestRouteSuccess": true,
+      "negativeCaseDocumentsExecutionPerformed": false
+    }
+  ]
+}

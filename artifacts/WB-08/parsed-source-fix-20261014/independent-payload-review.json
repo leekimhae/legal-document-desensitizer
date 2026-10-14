@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "independent-static-production-payload-review",
+  "mainInputs": 13,
+  "compiledOutputs": 16,
+  "productionJsFiles": 4,
+  "repairTargetsIncludingManifest": 5,
+  "sourcePins": [
+    {
+      "path": "desktop/electron/case/engine-session.ts",
+      "sha256": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b"
+    },
+    {
+      "path": "desktop/electron/sidecar/route-record-store.ts",
+      "sha256": "0e9f153e5ee167f0d3f11439d68e10b7d56c8e1346498573e927332e8cd77f67"
+    }
+  ],
+  "originalZipMainBytesMatched": true,
+  "chunkAliasAndImportsMatched": true,
+  "bareDependencies": [
+    "zod"
+  ],
+  "onlyWindowJsChanged": true,
+  "windowNext": {
+    "bytes": 1296032,
+    "sha256": "e568563f9051c370ac0680de19808ee27f027eceed3924bafe6fa7869a25d3d8"
+  },
+  "manifestNext": {
+    "bytes": 7230776,
+    "sha256": "ef949f8daeed87a84c908c864a923f3fa51d9f6c02e112e4bd77bc86cf97a795",
+    "declaredEntries": 30448,
+    "declaredBytes": 3847253392
+  },
+  "otherManifestEntriesUnchanged": 30443,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "remainingP1P2": [],
+  "installerPins": {
+    "ps1": {
+      "bytes": 18259,
+      "sha256": "58c843baf4a11dd5fdd62c99404645c029ac8cd6fb35a4cd37919bf81ef0bcbf"
+    },
+    "cmd": {
+      "bytes": 344,
+      "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+    }
+  }
+}

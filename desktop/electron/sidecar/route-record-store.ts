@@ -1,4 +1,5 @@
 import { opendir,readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
@@ -22,6 +23,8 @@ const canonical=(value:unknown):string=>JSON.stringify(value,(_key,item)=>
  item&&typeof item==='object'&&!Array.isArray(item)
   ?Object.fromEntries(Object.entries(item as Record<string,unknown>).sort(([a],[b])=>a<b?-1:a>b?1:0))
   :item);
+type ImportedSources=Awaited<ReturnType<typeof importedInputs>>;
+type RouteView=ReturnType<typeof routeSummary>;
 export class RouteRecordStore {
  private readonly store:WorkspaceStore;
  constructor(store:WorkspaceStore){this.store=store;}
@@ -72,11 +75,7 @@ export class RouteRecordStore {
    }finally{await broker.close();}
   });
  }
- async list(workspaceId:string){
-  try{
-   uuidSchema.parse(workspaceId);const inputs=await this.inputs(workspaceId);
-   return await this.store.transaction(workspaceId,async({caseRoot})=>{
-    const broker=new NativePathBroker();try{
+ private async routesInContext(broker:NativePathBroker,caseRoot:string,workspaceId:string,inputs:ImportedSources){
      const parent=join(caseRoot,'02_解析中间产物'),parentInfo=await broker.inspect(parent),result=[];let count=0;
      const entries=await opendir(parent);
      for await(const entry of entries){
@@ -92,6 +91,13 @@ export class RouteRecordStore {
       await this.validate(broker,parent,parentInfo.identity,record);result.push(routeSummary(record));
      }
      return result.sort(compareRouteSummaries);
+ }
+ async list(workspaceId:string){
+  try{
+   uuidSchema.parse(workspaceId);const inputs=await this.inputs(workspaceId);
+   return await this.store.transaction(workspaceId,async({caseRoot})=>{
+    const broker=new NativePathBroker();try{
+     return await this.routesInContext(broker,caseRoot,workspaceId,inputs);
     }finally{await broker.close();}
    });
   }catch(error){
@@ -99,15 +105,91 @@ export class RouteRecordStore {
    throw new SidecarError('INVALID_RESPONSE');
   }
  }
+ /** Main-only scan input. A failed latest route must never revive older text. */
+ async parsedTextSource(workspaceId:string,materialId:string){
+  try{
+   const inputs=await this.inputs(workspaceId),source=inputs.find(item=>item.materialId===materialId);
+   if(!source)throw new SidecarError('INVALID_RESPONSE');
+   return await this.store.transaction(workspaceId,async({caseRoot})=>{
+    const broker=new NativePathBroker();try{
+     const latest=(await this.routesInContext(broker,caseRoot,workspaceId,inputs)).find(item=>item.materialId===materialId);
+     if(!latest){
+      if(!source.path.toLowerCase().endsWith('.txt'))return null;
+      // Legacy UTF8 TXT scripts have no parser receipt. Read within this same
+      // route snapshot, never after releasing it and observing an intervening failure.
+      const info=await broker.inspect(source.path);
+      const text=await this.readVerifiedText(broker,source.path,
+       {anchor:source.path,anchorIdentity:info.identity},source.bytes,source.sha256,true);
+      return {sourceSha256:source.sha256,jobId:null,routeJobId:null,material:{documentId:materialId,text}};
+     }
+     if(latest.status!=='succeeded')throw new SidecarError('SENSITIVE_TEXT_INVALID');
+     if(latest.finalEngine==='mineru'){
+      const ocr=await this.readOcrSourceAt(broker,caseRoot,latest,source,workspaceId,materialId);
+      if(ocr.routeJobId!==latest.routeJobId||ocr.sourceSha256!==source.sha256
+        ||ocr.material.documentId!==materialId)throw new SidecarError('INVALID_RESPONSE');
+      return ocr;
+     }
+     return await this.readMarkdownSourceAt(broker,caseRoot,latest,source,materialId);
+    }finally{await broker.close();}
+   });
+  }catch(error){
+   if(error instanceof SidecarError||error instanceof WorkspaceError&&error.code==='BUSY')throw error;
+   throw new SidecarError('INVALID_RESPONSE');
+  }
+ }
+ private async readMarkdownSourceAt(broker:NativePathBroker,caseRoot:string,latest:RouteView,
+  source:ImportedSources[number],materialId:string){
+     const parent=join(caseRoot,'02_解析中间产物'),parentInfo=await broker.inspect(parent);
+     const routeDirectory=join(parent,latest.routeJobId),routeInfo=await broker.inspect(routeDirectory,
+      {anchor:parent,anchorIdentity:parentInfo.identity});
+     if(!routeInfo.directory)throw new SidecarError('INVALID_RESPONSE');
+     const record=routeRecordSchema.parse(json(await broker.read(join(routeDirectory,'route.json'),
+      {anchor:routeDirectory,anchorIdentity:routeInfo.identity})));
+     if(canonical(routeSummary(record))!==canonical(latest)||record.sourceSha256!==source.sha256
+       ||record.finalEngine!=='markitdown'||record.artifact?.output!=='document.md')throw new SidecarError('INVALID_RESPONSE');
+     await this.validate(broker,parent,parentInfo.identity,record);
+     const jobId=record.artifact.jobId,directory=join(parent,jobId),directoryInfo=await broker.inspect(directory,
+      {anchor:parent,anchorIdentity:parentInfo.identity});
+     if(!directoryInfo.directory)throw new SidecarError('INVALID_RESPONSE');
+     const path=join(directory,'document.md'),anchor={anchor:directory,anchorIdentity:directoryInfo.identity};
+     const text=await this.readVerifiedText(broker,path,anchor,record.artifact.bytes,record.artifact.sha256);
+     return {sourceSha256:source.sha256,jobId,routeJobId:record.routeJobId,
+      material:{documentId:materialId,text}};
+ }
+ private async readVerifiedText(broker:NativePathBroker,path:string,
+  anchor:{anchor:string;anchorIdentity:string},expectedBytes:number,expectedSha256:string,legacy=false){
+     const file=await broker.inspect(path,anchor),check={...anchor,identity:file.identity};
+     if(file.directory||file.bytes!==expectedBytes||expectedBytes>32*1024*1024)throw new SidecarError('INVALID_RESPONSE');
+     let bytes:Buffer;
+     if(file.bytes<=1048576)bytes=await broker.read(path,check);
+     else{
+      const chunks:Buffer[]=[];
+      for(let offset=0;offset<file.bytes;offset+=1048576)
+       chunks.push(await broker.readChunk(path,offset,Math.min(1048576,file.bytes-offset),
+        {...check,maxBytes:32*1024*1024}));
+      bytes=Buffer.concat(chunks);
+     }
+     // Check the bytes actually handed to the scanner, including a read-time replacement.
+     if(bytes.length!==expectedBytes||createHash('sha256').update(bytes).digest('hex')!==expectedSha256)
+      throw new SidecarError('INVALID_RESPONSE');
+     try{return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}
+     catch{throw new SidecarError(legacy?'SENSITIVE_TEXT_INVALID':'INVALID_RESPONSE');}
+ }
  async ocrSource(workspaceId:string,materialId:string){
   const inputs=await this.inputs(workspaceId),source=inputs.find(item=>item.materialId===materialId);
   if(!source||!source.path.toLowerCase().endsWith('.pdf'))return null;
-  // `list` validates every sealed route before one is selected. A later route
+  // The context reader validates every sealed route before one is selected. A later route
   // supersedes an earlier OCR run even when it chose a different engine.
-  const latest=(await this.list(workspaceId)).filter(item=>item.materialId===materialId)[0];
-  if(!latest||latest.status!=='succeeded'||latest.finalEngine!=='mineru')return null;
   return await this.store.transaction(workspaceId,async({caseRoot})=>{
    const broker=new NativePathBroker();try{
+    const latest=(await this.routesInContext(broker,caseRoot,workspaceId,inputs)).find(item=>item.materialId===materialId);
+    if(!latest||latest.status!=='succeeded'||latest.finalEngine!=='mineru')return null;
+    return await this.readOcrSourceAt(broker,caseRoot,latest,source,workspaceId,materialId);
+   }finally{await broker.close();}
+  });
+ }
+ private async readOcrSourceAt(broker:NativePathBroker,caseRoot:string,latest:RouteView,
+  source:ImportedSources[number],workspaceId:string,materialId:string){
     const parent=join(caseRoot,'02_解析中间产物'),parentInfo=await broker.inspect(parent);
     const routeDirectory=join(parent,latest.routeJobId),routeInfo=await broker.inspect(routeDirectory,{anchor:parent,anchorIdentity:parentInfo.identity});
     if(!routeInfo.directory)throw new SidecarError('INVALID_RESPONSE');
@@ -149,8 +231,6 @@ export class RouteRecordStore {
     return {sourceSha256:source.sha256,jobId,routeJobId:record.routeJobId,
       material:{documentId:materialId,text:pages.flatMap(page=>page.blocks.map(block=>block.text)).join('\n'),pages},
       imageFiles};
-   }finally{await broker.close();}
-  });
  }
  async recover(){
   let count=0;

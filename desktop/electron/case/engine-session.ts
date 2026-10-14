@@ -369,22 +369,17 @@ export async function caseDocuments(store: WorkspaceStore, workspaceId: string,
   const selected = records
     .filter((record) => !wanted || wanted.has(record.materialId))
     .sort((left, right) => (left.materialId < right.materialId ? -1 : left.materialId > right.materialId ? 1 : 0));
-  const broker = new NativePathBroker();
   const routes = new RouteRecordStore(store);
   try {
     const documents: Array<{ documentId: string; text: string }> = [];
     for (const record of selected) {
-      if (record.path.toLowerCase().endsWith('.pdf')) {
-        const ocr = await routes.ocrSource(workspaceId, record.materialId);
-        if (ocr) {
-          documents.push({ documentId: record.materialId, text: ocr.material.text });
-          continue;
-        }
+      const parsed = await routes.parsedTextSource(workspaceId, record.materialId);
+      if (parsed) {
+        documents.push({ documentId: record.materialId, text: parsed.material.text });
+        continue;
       }
-      const info = await broker.inspect(record.path);
-      const bytes = await broker.read(record.path, { anchor: record.path, anchorIdentity: info.identity, identity: info.identity });
-      documents.push({ documentId: record.materialId, text: bytes.toString('utf8') });
+      throw new EngineRefusal('SENSITIVE_TEXT_INVALID');
     }
     return documents;
-  } finally { await broker.close(); }
+  } catch (error) { throw classifyEngineError(error) ?? error; }
 }

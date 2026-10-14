@@ -1,0 +1,63 @@
+✖ late failed commit cannot land between route selection and Markdown body read (51.6893ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-iHpUkL
+✖ legacy TXT read stays in the route snapshot before a late failed commit (12.8434ms)
+ℹ ownedFixtureRemoved=true; boundary=native-broker/import-lookup doubles; root=C:\Users\29628\Desktop\2026案件脱敏软件\.case-parsed-source-LFJIfw
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 431.9515
+
+✖ failing tests:
+
+test at tests\product\case-parsed-source.test.mjs:113:1
+✖ late failed commit cannot land between route selection and Markdown body read (51.6893ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        depth: 1,
+  +     failedCommitted: true
+  -     failedCommitted: false
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:124:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { depth: 1, failedCommitted: true } ],
+    expected: [ { depth: 1, failedCommitted: false } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\case-parsed-source.test.mjs:127:1
+✖ legacy TXT read stays in the route snapshot before a late failed commit (12.8434ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     depth: 0,
+  +     failedCommitted: true
+  -     depth: 1,
+  -     failedCommitted: false
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/case-parsed-source.test.mjs:137:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { depth: 0, failedCommitted: true } ],
+    expected: [ { depth: 1, failedCommitted: false } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

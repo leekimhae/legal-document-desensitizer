@@ -1,0 +1,20 @@
+✔ installer is present before exercising any mutable synthetic target (0.6706ms)
+✔ synthetic apply replaces exactly five existing files and retains five verified backups (1071.8951ms)
+✔ all-five candidate state is idempotent without a new backup or write (1650.0684ms)
+✔ one candidate mixed with four originals is rejected before backup or writes (549.877ms)
+✔ wrong original bytes and wrong payload SHA stop before all writes (995.3158ms)
+✔ each of the five missing or modified inherited-quiet prerequisites blocks original and already-applied states (3787.3808ms)
+✔ injected failure after each write restores all originals and keeps backup (5892.3989ms)
+✔ real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes (333.6209ms)
+✔ real junction in target ancestor blocks before backup and does not touch sibling data (529.5391ms)
+✔ live related process and unknown path stop without process termination (880.6777ms)
+✔ incomplete, unsafe, null third-old, malformed types and open shapes are refused (4706.5236ms)
+✔ script shares old repair mutex and UTF8 wrapper without kill or native operations (0.7451ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20479.7919

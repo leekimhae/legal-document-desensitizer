@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-10-15",
+  "scope": "received-ocr-coordinate-suggestion-source-refusal-with-bounded-local-mixed-source-probe",
+  "assets": [
+    {
+      "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-bdd3445f-515c-4c67-a9b6-d355ee361eef.png",
+      "path": "region-source-refusal.png",
+      "bytes": 608127,
+      "sha256": "a0fe1732415c947b2e7e985010f594605c838a74600caf7d78aeaf235a4cbfbf",
+      "width": 2055,
+      "height": 1204,
+      "sourceAndCopyByteEqual": true
+    }
+  ],
+  "ui": {
+    "sectionTitle": "核对 OCR 坐标与安全图片",
+    "errorCode": "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
+    "errorMessage": "本案缺少可与解析回执核对的 OCR 页图来源，不能规划图片区域。",
+    "enabledButtons": [
+      "生成 OCR 坐标建议",
+      "重算最终遮挡计划",
+      "复核就绪检查"
+    ],
+    "disabledButtons": [
+      "生成安全图片",
+      "核对当前文本预览",
+      "确认当前文本预览"
+    ],
+    "coordinateSuggestionsShown": false,
+    "finalPlanShown": false,
+    "safeImageResultsShown": false
+  },
+  "coordinateSuggestionRefusalUiVerified": true,
+  "localMixedSourceBlockerReproduced": true,
+  "localProof": "local-proof.json",
+  "localProofScope": "real-ocrSource-selection-and-source-extracted-handler-with-explicit-dependency-stubs",
+  "targetRawResolveVerified": false,
+  "targetRawRouteAndOcrBindingVerified": false,
+  "targetFirstRefusalDocumentVerified": false,
+  "targetEngineStartOrCleanupVerified": false,
+  "ocrPageImageLossConfirmed": false,
+  "ocrEngineRerunFailureConfirmed": false,
+  "safeImageGenerationFailureConfirmed": false,
+  "productFixApplied": false,
+  "targetRetestPassed": false,
+  "globalCleanupVerified": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "offlineAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09Ready": false,
+  "nextAction": "preserve-positive-case-and-request-its-parsed-artifact-directory-and-committed-resolution-receipt-without-retrying-or-reparsing"
+}

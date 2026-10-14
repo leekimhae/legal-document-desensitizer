@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-bound-function-and-real-ocrSource-branch-probe-with-explicit-dependency-stubs",
+  "sources": [
+    {
+      "path": "desktop/electron/sidecar/route-record-store.ts",
+      "sha256": "0e9f153e5ee167f0d3f11439d68e10b7d56c8e1346498573e927332e8cd77f67"
+    },
+    {
+      "path": "desktop/electron/case/case-controller.ts",
+      "sha256": "89641061eac8f0388f1a3bc532fc4879885f7439d821fb0e10bd7803760153e9"
+    }
+  ],
+  "handlerFunctionSha256": "41bee6db69bfa684c21ef91a98efa9f88828445d2f21c6fecec59b96d4502b27",
+  "selections": [
+    {
+      "id": "docx",
+      "extension": ".docx",
+      "engine": "markitdown",
+      "sourceSelected": false
+    },
+    {
+      "id": "txt",
+      "extension": ".txt",
+      "engine": "markitdown",
+      "sourceSelected": false
+    },
+    {
+      "id": "text-pdf",
+      "extension": ".pdf",
+      "engine": "markitdown",
+      "sourceSelected": false
+    },
+    {
+      "id": "scan-pdf",
+      "extension": ".pdf",
+      "engine": "mineru",
+      "sourceSelected": true
+    }
+  ],
+  "mixed": {
+    "documentOrder": [
+      "scan-pdf",
+      "docx",
+      "text-pdf",
+      "txt"
+    ],
+    "requested": [
+      "scan-pdf",
+      "docx"
+    ],
+    "refusalCode": "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
+    "engineReached": false
+  },
+  "ocrOnly": {
+    "documentOrder": [
+      "scan-pdf"
+    ],
+    "requested": [
+      "scan-pdf"
+    ],
+    "refusalCode": null,
+    "engineReached": true
+  },
+  "engineCalls": 1,
+  "brokerCloseCount": 2,
+  "substitutions": [
+    "NativeBroker lifecycle",
+    "imported input list",
+    "route snapshot",
+    "OCR artifact validator result",
+    "workspace lock and committed resolution read",
+    "schemas passthrough",
+    "engine job"
+  ],
+  "actualRouteOcrSourceMethodInvoked": true,
+  "sourceExtractedHandlerFunctionEvaluated": true,
+  "fullControllerDispatchVerified": false,
+  "nativeHostStarted": false,
+  "modelStarted": false,
+  "targetMachineExecuted": false,
+  "targetRawBranchVerified": false,
+  "formalAcceptance": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

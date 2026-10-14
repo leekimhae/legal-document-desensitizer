@@ -15,6 +15,7 @@ test('user handoff identifies this exact candidate and retains unexecuted target
  assert.ok(document.includes('T普通入口复验未执行'));
  for(const path of ['README.md','docs/verification/WB-08-验收.md','docs/WorkBuddy交付收口任务书.md','docs/产品设计与分阶段任务书.md'])assert.ok(readFileSync(resolve(root,path),'utf8').includes('distributionAllowed=false'));
  const guide=readFileSync(resolve(bundle,'README.txt'),'utf8');assert.ok(guide.includes('T 验收电脑')&&guide.includes('保留旧验收案件')&&guide.includes('所有功能/分发/生产门禁为 false'));
+ const attrs=spawnSync('git',['check-attr','text','--',resolve(bundle,'README.txt')],{cwd:root,encoding:'utf8'});assert.equal(attrs.status,0);assert.match(attrs.stdout,/: text: unset/);
 });
 test('real candidate binds committed source, exact payload and unchanged other runtime manifest rows',()=>{
  const build=json(resolve(here,'payload-build.json'));

@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/category_state_review",
+  "mode": "read-only-current-image-region-entry-and-request-boundary",
+  "component": "RegionPlanPanel",
+  "sectionTitle": "核对 OCR 坐标与安全图片",
+  "entryButton": "生成 OCR 坐标建议",
+  "action": "region.plan",
+  "frontendReadOnly": true,
+  "mainComputesCoreJob": true,
+  "commitsBusinessRegionDecision": false,
+  "createsSafeImage": false,
+  "plainLoadExistingStateButtonExists": false,
+  "materialSelectionDropdownExists": false,
+  "showsOriginalPageImage": false,
+  "suggestionTableListsOnlyBoxesAndAssociatedOcrText": true,
+  "allTwelveOcrBlocksRequiredInTable": false,
+  "currentSuggestionUiVerified": false,
+  "rootNextAction": "compute read-only OCR suggestions once and capture actual results before final-plan or render"
+}

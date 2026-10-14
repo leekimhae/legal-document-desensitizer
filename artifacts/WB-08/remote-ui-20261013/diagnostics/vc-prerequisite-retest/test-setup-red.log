@@ -1,0 +1,25 @@
+✔ three exact post-update originals bind the same frozen isolated source and contracts (1.653ms)
+✔ only three of the fixed inventory rows change while OS, c10 and other fifteen rows stay identical (0.7964ms)
+✔ successful DLL calls with cached nonzero errors pass, while inconsistent terminal or cleanup evidence fails (0.3909ms)
+✖ post-update Torch success preserves missing installer evidence and previous GUI failures without acceptance promotion (0.5009ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.8626
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\diagnostics\vc-prerequisite-retest\evidence.test.mjs:18:1
+✖ post-update Torch success preserves missing installer evidence and previous GUI failures without acceptance promotion (0.5009ms)
+  TypeError: Cannot read properties of undefined (reading 'ocrStatus')
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/vc-prerequisite-retest/evidence.test.mjs:20:334)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

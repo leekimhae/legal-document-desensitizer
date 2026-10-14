@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08VcPrerequisitePostUpdateEvidence",
+  "files": [
+    {
+      "source": "C:/Users/29628/Desktop/WB08-system-dependency-inventory-854a35a235dd4a7c9b2fcaedde4aa0b2.json",
+      "path": "inventory.json",
+      "bytes": 13640,
+      "sha256": "3231c5ef8ce9c4b0028ea7b7a15366629227b1bef8cff8c008b4f8ff72e5e58b"
+    },
+    {
+      "source": "C:/Users/29628/Desktop/WB08-torch-dll-c2f7f1fb76a14a5f8c61570af267aae1.json",
+      "path": "result.json",
+      "bytes": 8679,
+      "sha256": "a9950b3341be7752d905ae9411d172adb9d68e73c6350eede7fbc2afe9846fd0"
+    },
+    {
+      "source": "C:/Users/29628/Desktop/WB08-torch-dll-intent-c2f7f1fb76a14a5f8c61570af267aae1.json",
+      "path": "intent.json",
+      "bytes": 373,
+      "sha256": "56795a834048279d2495dbda198d5dd4da5e968e9f1694614912ce2e9e4bd252"
+    }
+  ],
+  "runId": "c2f7f1fb76a14a5f8c61570af267aae1",
+  "jobId": "4d09aeae-bdbc-4803-8422-3cfeb2ddcede",
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "contractSha256": "69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376",
+  "reportedIdentityMatched": true,
+  "inventoryAtUtc": "2026-10-14T02:31:58.5269512Z",
+  "diagnosticReportAtUtc": "2026-10-14T02:34:35.1221342Z",
+  "reportTimestampIsCompletion": false,
+  "inventoryContractMatched": true,
+  "priorInventoryEvidence": "diagnostics/system-dependency-result/receipt.json",
+  "priorFailedDllEvidence": "diagnostics/torch-dll-result/receipt.json",
+  "changedFixedInventoryRows": [
+    {
+      "location": "system32",
+      "leaf": "msvcp140.dll",
+      "before": {
+        "location": "system32",
+        "leaf": "msvcp140.dll",
+        "state": "present",
+        "bytes": 565648,
+        "sha256": "7c4ce9d6bfcd6d9db4eef4e75ecdcf5a8e5320106e80f1eca617439fa43f33e8",
+        "fileVersion": "14.29.30135.0",
+        "pe": {
+          "machine": "AMD64",
+          "machineCode": "0x8664",
+          "peKind": "PE32+",
+          "linkerVersion": "14.29"
+        }
+      },
+      "after": {
+        "location": "system32",
+        "leaf": "msvcp140.dll",
+        "state": "present",
+        "bytes": 643512,
+        "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+        "fileVersion": "14.51.36247.0",
+        "pe": {
+          "machine": "AMD64",
+          "machineCode": "0x8664",
+          "peKind": "PE32+",
+          "linkerVersion": "14.50"
+        }
+      }
+    },
+    {
+      "location": "system32",
+      "leaf": "vcruntime140.dll",
+      "before": {
+        "location": "system32",
+        "leaf": "vcruntime140.dll",
+        "state": "present",
+        "bytes": 97168,
+        "sha256": "ded5adaa94341e6c62aea03845762591666381dca30eb7c17261dd154121b83e",
+        "fileVersion": "14.29.30135.0",
+        "pe": {
+          "machine": "AMD64",
+          "machineCode": "0x8664",
+          "peKind": "PE32+",
+          "linkerVersion": "14.29"
+        }
+      },
+      "after": {
+        "location": "system32",
+        "leaf": "vcruntime140.dll",
+        "state": "present",
+        "bytes": 178616,
+        "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+        "fileVersion": "14.51.36247.0",
+        "pe": {
+          "machine": "AMD64",
+          "machineCode": "0x8664",
+          "peKind": "PE32+",
+          "linkerVersion": "14.50"
+        }
+      }
+    },
+    {
+      "location": "system32",
+      "leaf": "vcruntime140_1.dll",
+      "before": {
+        "location": "system32",
+        "leaf": "vcruntime140_1.dll",
+        "state": "present",
+        "bytes": 37240,
+        "sha256": "1554b5802968fdb2705a67cbb61585e9560b9e429d043a5aa742ef3c9bbfb6bf",
+        "fileVersion": "14.29.30135.0",
+        "pe": {
+          "machine": "AMD64",
+          "machineCode": "0x8664",
+          "peKind": "PE32+",
+          "linkerVersion": "14.29"
+        }
+      },
+      "after": {
+        "location": "system32",
+        "leaf": "vcruntime140_1.dll",
+        "state": "present",
+        "bytes": 50112,
+        "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+        "fileVersion": "14.51.36247.0",
+        "pe": {
+          "machine": "AMD64",
+          "machineCode": "0x8664",
+          "peKind": "PE32+",
+          "linkerVersion": "14.50"
+        }
+      }
+    }
+  ],
+  "unchangedFixedRows": 15,
+  "wholeSystemOnlyThreeFilesChangedVerified": false,
+  "systemVcVersion": "14.51.36247.0",
+  "registrationInstalled": 1,
+  "registrationVersion": "v14.51.36247.00",
+  "osBuild": "18362.239",
+  "fixedC10Unchanged": true,
+  "packagedCandidatesUnchanged": true,
+  "installationCompletedUserReported": true,
+  "installationScreenshotSupplied": false,
+  "installerBinaryIdentityKnown": false,
+  "restartRequirementOrActionKnown": false,
+  "installationEvidenceGapBlocksThisFunctionalRetest": false,
+  "isolatedTorchImportPassed": true,
+  "successScope": "Frozen isolated diagnostic Torch import after recorded system prerequisite update; original initialization/model/OCR/GUI not executed.",
+  "dllAttempts": [
+    {
+      "dll": "c10.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 5
+    },
+    {
+      "dll": "libiomp5md.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 0
+    },
+    {
+      "dll": "libiompstubs5md.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 0
+    },
+    {
+      "dll": "shm.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 203
+    },
+    {
+      "dll": "torch.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 203
+    },
+    {
+      "dll": "torch_cpu.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 203
+    },
+    {
+      "dll": "torch_global_deps.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 203
+    },
+    {
+      "dll": "torch_python.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 203
+    },
+    {
+      "dll": "uv.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": true,
+      "winerror": 203
+    }
+  ],
+  "successfulLoads": 9,
+  "cachedErrorOnSuccessIsFailure": false,
+  "pythonObservationElapsedMs": 74202,
+  "elapsedScope": "Private Python observation includes runtime-integrity and offline prechecks; not standalone Torch/DLL/model duration.",
+  "originalInitializationPassed": false,
+  "modelOrOcrExecuted": false,
+  "guiRetestExecuted": false,
+  "actualResolvedDependencyPathsVerified": false,
+  "specificDependencyRootCauseVerified": false,
+  "fullEnvironmentSingleVariableVerified": false,
+  "ownedDiagnosticCleanupVerified": true,
+  "globalCleanupVerified": false,
+  "baselineAccessEqual": null,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

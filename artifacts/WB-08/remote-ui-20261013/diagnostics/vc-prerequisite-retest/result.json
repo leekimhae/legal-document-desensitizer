@@ -1,0 +1,147 @@
+{
+    "schemaVersion":  1,
+    "purpose":  "WB08TorchDllProbe",
+    "runId":  "c2f7f1fb76a14a5f8c61570af267aae1",
+    "jobId":  "4d09aeae-bdbc-4803-8422-3cfeb2ddcede",
+    "atUtc":  "2026-10-14T02:34:35.1221342Z",
+    "status":  "metadata-collected",
+    "stage":  "NATIVE_TORCH_IMPORT",
+    "failureCode":  null,
+    "accountScopeVerified":  true,
+    "targetIdentityVerified":  true,
+    "contractSha256":  "69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376",
+    "productSourceCommit":  "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "caseAccessed":  false,
+    "runtimeCopied":  false,
+    "modelInstalled":  false,
+    "productModified":  false,
+    "originalRuntimeAclMayHaveChanged":  true,
+    "operation":  {
+                      "events":  [
+                                     {
+                                         "event":  "prepared"
+                                     },
+                                     {
+                                         "event":  "started"
+                                     },
+                                     {
+                                         "event":  "exited",
+                                         "exitCode":  0,
+                                         "treeReaped":  true,
+                                         "stderrBytes":  0
+                                     },
+                                     {
+                                         "event":  "probe-metadata"
+                                     },
+                                     {
+                                         "event":  "probe-acl",
+                                         "ownedSidAceAbsent":  true
+                                     },
+                                     {
+                                         "event":  "cleaned"
+                                     }
+                                 ],
+                      "torchImported":  true,
+                      "metadata":  {
+                                       "schemaVersion":  1,
+                                       "purpose":  "WB08TorchDllProbe",
+                                       "status":  "completed",
+                                       "stage":  "torch-imported",
+                                       "error":  null,
+                                       "exitCode":  0,
+                                       "elapsedMs":  74202,
+                                       "torchImported":  true,
+                                       "initializationCompleted":  false,
+                                       "productionReady":  false,
+                                       "dllAttempts":  [
+                                                           {
+                                                               "dll":  "c10.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  5
+                                                           },
+                                                           {
+                                                               "dll":  "libiomp5md.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  0
+                                                           },
+                                                           {
+                                                               "dll":  "libiompstubs5md.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  0
+                                                           },
+                                                           {
+                                                               "dll":  "shm.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  203
+                                                           },
+                                                           {
+                                                               "dll":  "torch.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  203
+                                                           },
+                                                           {
+                                                               "dll":  "torch_cpu.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  203
+                                                           },
+                                                           {
+                                                               "dll":  "torch_global_deps.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  203
+                                                           },
+                                                           {
+                                                               "dll":  "torch_python.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  203
+                                                           },
+                                                           {
+                                                               "dll":  "uv.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  true,
+                                                               "winerror":  203
+                                                           }
+                                                       ],
+                                       "instrumentation":  "ctypes-kernel32-one-call-forwarder"
+                                   },
+                      "metadataCode":  null,
+                      "operationCode":  null,
+                      "workerErrorCode":  null,
+                      "nativeFailureCode":  null,
+                      "workerExitCode":  0,
+                      "workerStderrBytes":  0,
+                      "treeReaped":  true,
+                      "nativeCleaned":  true,
+                      "runtimeAclRemoved":  true,
+                      "ownedSidAceAbsent":  true,
+                      "nativeProfileDeleted":  true,
+                      "hostExited":  true,
+                      "hostExitCode":  0,
+                      "controllerStderrBytes":  0,
+                      "timeoutTerminationAttempted":  false,
+                      "cleanupCode":  null,
+                      "ownedHostPid":  7976
+                  },
+    "recovery":  null,
+    "torchImportPassed":  true,
+    "originalInitializationPassed":  false,
+    "instrumentation":  "ctypes-kernel32-one-call-forwarder",
+    "profileAbsent":  true,
+    "ownedRecoveryEmpty":  true,
+    "ownedRootRemoved":  true,
+    "ownedCleanupVerified":  true,
+    "globalCleanupVerified":  false,
+    "baselineAccessEqual":  null,
+    "functionalAcceptance":  false,
+    "cleanEnvironmentVerified":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "limitation":  "Direct diagnostic Torch import only after original AppContainer/runtime/network prechecks; no original full initialization, model, material or GUI acceptance."
+}

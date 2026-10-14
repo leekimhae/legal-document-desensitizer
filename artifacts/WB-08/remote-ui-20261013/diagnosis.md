@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：文字PDF普通入口已显示完成，OCR仍失败。3a隔离与9fe普通令牌均在首次c10.dll/LoadLibraryExW返回失败/winerror1114，Torch尚未导入；去掉AppContainer令牌未解决，相同记录不证明相同根因，共享Job/env/cwd及系统依赖未排除。两次各自专用清理确认；真实契约69e对应交接后路径补修版，旧c16冻结件已另存，版本漂移如实记录；9fe匹配冻结v1契约e8b848。raw route/source及完整清理未核定，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
+最新状态：文字PDF普通入口已显示完成，OCR仍失败。3a隔离与9fe普通令牌均在首次c10.dll/LoadLibraryExW返回失败/winerror1114，Torch尚未导入；去掉AppContainer令牌未解决，相同记录不证明相同根因，共享Job/env/cwd及系统依赖未排除。09:56库存已核定系统MSVC14.29与包内VCRUNTIME/c10 linker14.42差异，仅准备官方x64前置更新后单次隔离复试，未证明VC原因。两次各自专用清理确认；真实契约69e对应交接后路径补修版，旧c16冻结件已另存，版本漂移如实记录；9fe匹配冻结v1契约e8b848。raw route/source及完整清理未核定，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -142,3 +142,8 @@ c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP�
 ## 纯静态系统依赖库存v1交接
 
 [四文件ZIP](WB08-system-dependency-inventory-v1.zip)7118B/SHA 5cd57b817adfb0c73c829da26b1d540566a9da4f4cea4edc16cc515697ea77f2，[回执](system-dependency-inventory-handoff-v1.json)绑定9fe。只读18固定DLL候选的presence/PE/数值版本/size/SHA及Registry64系统Build/UBR、VC x64登记；c10精确字节匹配才引用已核15项imports，API-set不作物理缺失，库存非loader解析。Writer强制拒绝产品/Windows树，拒绝reparse/父链/超额/覆盖，不读案件、不Torch/模型/实际profile。7/7 fixture含自有junction/hardlink通过且清理，无主入口/真实系统或注册表采集；两旧红日志为fixture准备错误，非产品失败。源审查无阻塞，根独立四ZIP成员CRC/bytes匹配。T机桌面独立新目录双击run-inventory.cmd一次，远程/工作台可保留，回传新WB08-system-dependency-inventory结果JSON。目标未运行，所有根因/功能/分发门禁不提升，许可未核定。
+## 2026-10-14 09:56 库存实收：版本差异，不认定根因
+
+[原件/回执](diagnostics/system-dependency-result/receipt.json)13335B/SHA d390d4fdeabb1deaff72de6c687385cc9275f2203921303a2d0d1e8890e1df16，v1契约/c10字节与18固定位置匹配，13present/5missing、已存在PE均AMD64。系统10.0.18362.239/1903；System32三项MSVC14.29.30135.0，Python邻接VCRUNTIME14.42.34438.0，普通名MSVCP只在System32固定位置存在，c10 linker14.42。raw没有runId/源码/账户/六件完整身份，不扩大绑定范围。v1 native Registry64键missing只是该位置；未查询文档所列另一位置，不能断言VC未安装，旧collector仍冻结。
+
+[单次控制步骤](diagnostics/system-dependency-result/retest-plan.json)引用[微软运行库版本门槛](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017?view=msvc-170)和[官方x64入口](https://aka.ms/vc14/vc_redist.x64.exe)，只验证系统前置版本假设：T机正常退出工作台/旧诊断后安装或修复，保留实际版本/结果及重启要求；这是共享就地更新，卸载不保证完整回滚。安装成功/必要重启后静态库存再采一次，再运行冻结69e隔离Torch-only一次（新独立目录/新回执）。若失败保留即停止这一候选分支，不重复安装或进入模型/OCR。任何成功仅是新前置环境下隔离Torch导入，不是原initialize/功能通过；当前更新/复试均未执行、loader/根因未核定、门禁false，许可未核定。

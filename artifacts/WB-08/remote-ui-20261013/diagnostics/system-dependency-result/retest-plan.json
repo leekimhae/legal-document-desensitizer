@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08VcPrerequisiteControlledRetest",
+  "status": "PREPARED_NOT_EXECUTED",
+  "basisEvidence": "diagnostics/system-dependency-result/receipt.json",
+  "officialDownloadUrl": "https://aka.ms/vc14/vc_redist.x64.exe",
+  "officialRequirementUrl": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170",
+  "officialCompatibilityUrl": "https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017?view=msvc-170",
+  "officialRegistryUrl": "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170",
+  "installerArchitecture": "x64",
+  "installerVersion": "Record actual downloaded file; not pinned by latest URL",
+  "installerDownloadOrInstallExecutedByAssistant": false,
+  "sharedSystemRuntimeInPlaceUpdate": true,
+  "uninstallGuaranteesCompleteRollback": false,
+  "exactWindows1903BuildCompatibilityGuaranteed": false,
+  "steps": [
+    "T machine: exit workbench and previous probe windows normally; preserve existing evidence.",
+    "Download official x64 v14 Redistributable; keep its file/version and install result/restart request; do not copy individual DLLs or uninstall another runtime.",
+    "After successful installation and any required restart, run frozen inventory once; preserve new JSON and unchanged c10 identity.",
+    "From a new independent folder run the same frozen AppContainer Torch-only probe once as ordinary T user, only after installation succeeded; return result and intent.",
+    "Stop this hypothesis branch on installer failure or repeated Torch failure; no repeated install/probe or model/OCR run."
+  ],
+  "probe": {
+    "zipPath": "WB08-torch-dll-probe-e51b9c7b.zip",
+    "zipBytes": 85811,
+    "zipSha256": "2e1abceb4557eb5cf2f70abf72d30b34858a2d3489ae3879ace71e68d31e2194",
+    "contractSha256": "69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376",
+    "sameIsolatedBranch": true,
+    "normalControlRetestPlanned": false
+  },
+  "successScope": "Only isolated Torch import and owned diagnostic cleanup under the newly recorded prerequisite environment; original initialization, model/OCR and functional acceptance remain separate.",
+  "updateExecuted": false,
+  "torchRetestExecuted": false,
+  "modelOrOcrExecuted": false,
+  "productOrRuntimeFilesModified": false,
+  "dependencyRootCauseIdentified": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

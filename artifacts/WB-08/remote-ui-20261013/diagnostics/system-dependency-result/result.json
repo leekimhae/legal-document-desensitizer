@@ -1,0 +1,292 @@
+{
+    "schemaVersion":  1,
+    "purpose":  "WB08SystemDependencyInventory",
+    "toolVersion":  "v1",
+    "atUtc":  "2026-10-14T01:56:30.8530099Z",
+    "status":  "collected",
+    "failureCode":  null,
+    "is64BitPowerShell":  true,
+    "is64BitOperatingSystem":  true,
+    "contractSha256":  "57613cd59ac6fa54bd41eade3ed7f4b9de46d3b84d732699b5cb281ee9a1cb52",
+    "os":  {
+               "state":  "present",
+               "values":  {
+                              "CurrentMajorVersionNumber":  10,
+                              "CurrentMinorVersionNumber":  0,
+                              "CurrentBuildNumber":  "18362",
+                              "UBR":  239,
+                              "DisplayVersion":  null,
+                              "ReleaseId":  "1903"
+                          }
+           },
+    "vcX64":  {
+                  "state":  "missing",
+                  "values":  {
+
+                             }
+              },
+    "files":  [
+                  {
+                      "location":  "system32",
+                      "leaf":  "msvcp140.dll",
+                      "state":  "present",
+                      "bytes":  565648,
+                      "sha256":  "7c4ce9d6bfcd6d9db4eef4e75ecdcf5a8e5320106e80f1eca617439fa43f33e8",
+                      "fileVersion":  "14.29.30135.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.29"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "vcruntime140.dll",
+                      "state":  "present",
+                      "bytes":  97168,
+                      "sha256":  "ded5adaa94341e6c62aea03845762591666381dca30eb7c17261dd154121b83e",
+                      "fileVersion":  "14.29.30135.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.29"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "vcruntime140_1.dll",
+                      "state":  "present",
+                      "bytes":  37240,
+                      "sha256":  "1554b5802968fdb2705a67cbb61585e9560b9e429d043a5aa742ef3c9bbfb6bf",
+                      "fileVersion":  "14.29.30135.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.29"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "ucrtbase.dll",
+                      "state":  "present",
+                      "bytes":  1020776,
+                      "sha256":  "aee341007b9149282e99b95336bc627474e85d36176fc240ae66ec12feecc169",
+                      "fileVersion":  "10.0.18362.1",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.15"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "kernel32.dll",
+                      "state":  "present",
+                      "bytes":  722072,
+                      "sha256":  "7d4267d2324561c964b1fb1ce61d0dcd858cc9f0ec77432e1e82e15957f67256",
+                      "fileVersion":  "10.0.18362.86",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.15"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "kernelbase.dll",
+                      "state":  "present",
+                      "bytes":  2763552,
+                      "sha256":  "44603d5e14b6154d3b77e911ca372d17d81c0c9f806a51a70a0e0c45409dd244",
+                      "fileVersion":  "10.0.18362.239",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.15"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "advapi32.dll",
+                      "state":  "present",
+                      "bytes":  655144,
+                      "sha256":  "e1d2cef7def91e45317c03dc64764af145aa74468881ccef0666b39a87df9ee3",
+                      "fileVersion":  "10.0.18362.1",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.15"
+                             }
+                  },
+                  {
+                      "location":  "system32",
+                      "leaf":  "dbghelp.dll",
+                      "state":  "present",
+                      "bytes":  1930752,
+                      "sha256":  "9118037f947403a2c87283cdc0ce0b9d0d5f543aea2a981b2afc6251e6760796",
+                      "fileVersion":  "10.0.18362.1",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.15"
+                             }
+                  },
+                  {
+                      "location":  "portable-python",
+                      "leaf":  "msvcp140.dll",
+                      "state":  "missing",
+                      "bytes":  null,
+                      "sha256":  null,
+                      "fileVersion":  null,
+                      "pe":  null
+                  },
+                  {
+                      "location":  "portable-python",
+                      "leaf":  "vcruntime140.dll",
+                      "state":  "present",
+                      "bytes":  120400,
+                      "sha256":  "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+                      "fileVersion":  "14.42.34438.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.42"
+                             }
+                  },
+                  {
+                      "location":  "portable-python",
+                      "leaf":  "vcruntime140_1.dll",
+                      "state":  "present",
+                      "bytes":  49776,
+                      "sha256":  "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+                      "fileVersion":  "14.42.34438.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.42"
+                             }
+                  },
+                  {
+                      "location":  "mineru-python",
+                      "leaf":  "msvcp140.dll",
+                      "state":  "missing",
+                      "bytes":  null,
+                      "sha256":  null,
+                      "fileVersion":  null,
+                      "pe":  null
+                  },
+                  {
+                      "location":  "mineru-python",
+                      "leaf":  "vcruntime140.dll",
+                      "state":  "present",
+                      "bytes":  120400,
+                      "sha256":  "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+                      "fileVersion":  "14.42.34438.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.42"
+                             }
+                  },
+                  {
+                      "location":  "mineru-python",
+                      "leaf":  "vcruntime140_1.dll",
+                      "state":  "present",
+                      "bytes":  49776,
+                      "sha256":  "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+                      "fileVersion":  "14.42.34438.0",
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.42"
+                             }
+                  },
+                  {
+                      "location":  "torch-lib",
+                      "leaf":  "msvcp140.dll",
+                      "state":  "missing",
+                      "bytes":  null,
+                      "sha256":  null,
+                      "fileVersion":  null,
+                      "pe":  null
+                  },
+                  {
+                      "location":  "torch-lib",
+                      "leaf":  "vcruntime140.dll",
+                      "state":  "missing",
+                      "bytes":  null,
+                      "sha256":  null,
+                      "fileVersion":  null,
+                      "pe":  null
+                  },
+                  {
+                      "location":  "torch-lib",
+                      "leaf":  "vcruntime140_1.dll",
+                      "state":  "missing",
+                      "bytes":  null,
+                      "sha256":  null,
+                      "fileVersion":  null,
+                      "pe":  null
+                  },
+                  {
+                      "location":  "torch-lib",
+                      "leaf":  "c10.dll",
+                      "state":  "present",
+                      "bytes":  1081344,
+                      "sha256":  "7871e7c40fb907c75ab8a26e8fd243d58c2664965b9a768adad348dc5b090f86",
+                      "fileVersion":  null,
+                      "pe":  {
+                                 "machine":  "AMD64",
+                                 "machineCode":  "0x8664",
+                                 "peKind":  "PE32+",
+                                 "linkerVersion":  "14.42"
+                             }
+                  }
+              ],
+    "c10":  {
+                "identityMatched":  true,
+                "importsFromContract":  true,
+                "directImports":  [
+                                      "ADVAPI32.dll",
+                                      "KERNEL32.dll",
+                                      "MSVCP140.dll",
+                                      "dbghelp.dll",
+                                      "VCRUNTIME140.dll",
+                                      "VCRUNTIME140_1.dll",
+                                      "api-ms-win-crt-runtime-l1-1-0.dll",
+                                      "api-ms-win-crt-convert-l1-1-0.dll",
+                                      "api-ms-win-crt-string-l1-1-0.dll",
+                                      "api-ms-win-crt-math-l1-1-0.dll",
+                                      "api-ms-win-crt-heap-l1-1-0.dll",
+                                      "api-ms-win-crt-stdio-l1-1-0.dll",
+                                      "api-ms-win-crt-time-l1-1-0.dll",
+                                      "api-ms-win-crt-environment-l1-1-0.dll",
+                                      "api-ms-win-crt-locale-l1-1-0.dll"
+                                  ],
+                "delayImports":  [
+
+                                 ],
+                "limitation":  "Known static imports are reported only for the exact fixed c10 bytes; this is not loader resolution or initialization."
+            },
+    "productExecuted":  false,
+    "dllLoaded":  false,
+    "pythonExecuted":  false,
+    "nativeProfileExecuted":  false,
+    "modelExecuted":  false,
+    "productModified":  false,
+    "loaderResolutionVerified":  false,
+    "functionalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08SystemDependencyTargetEvidence",
+  "raw": {
+    "source": "C:/Users/29628/Desktop/WB08-system-dependency-inventory-1b29aae262b64bff8e7be63013922de4.json",
+    "path": "result.json",
+    "bytes": 13335,
+    "sha256": "d390d4fdeabb1deaff72de6c687385cc9275f2203921303a2d0d1e8890e1df16"
+  },
+  "filenameRunId": "1b29aae262b64bff8e7be63013922de4",
+  "runIdPresentInRaw": false,
+  "atUtc": "2026-10-14T01:56:30.8530099Z",
+  "reportedContractMatched": true,
+  "contractSha256": "57613cd59ac6fa54bd41eade3ed7f4b9de46d3b84d732699b5cb281ee9a1cb52",
+  "c10IdentityMatched": true,
+  "candidateBindingScope": "Reported contract and fixed c10 bytes only; no source commit, six-file binding, account or full runtime identity in raw inventory.",
+  "windows": {
+    "major": 10,
+    "minor": 0,
+    "build": 18362,
+    "ubr": 239,
+    "releaseId": "1903",
+    "exactBuildSupportedByLatestRedistVerified": false
+  },
+  "fixedRows": 18,
+  "presentRows": 13,
+  "missingRows": 5,
+  "systemVc": [
+    {
+      "location": "system32",
+      "leaf": "msvcp140.dll",
+      "state": "present",
+      "bytes": 565648,
+      "sha256": "7c4ce9d6bfcd6d9db4eef4e75ecdcf5a8e5320106e80f1eca617439fa43f33e8",
+      "fileVersion": "14.29.30135.0",
+      "pe": {
+        "machine": "AMD64",
+        "machineCode": "0x8664",
+        "peKind": "PE32+",
+        "linkerVersion": "14.29"
+      }
+    },
+    {
+      "location": "system32",
+      "leaf": "vcruntime140.dll",
+      "state": "present",
+      "bytes": 97168,
+      "sha256": "ded5adaa94341e6c62aea03845762591666381dca30eb7c17261dd154121b83e",
+      "fileVersion": "14.29.30135.0",
+      "pe": {
+        "machine": "AMD64",
+        "machineCode": "0x8664",
+        "peKind": "PE32+",
+        "linkerVersion": "14.29"
+      }
+    },
+    {
+      "location": "system32",
+      "leaf": "vcruntime140_1.dll",
+      "state": "present",
+      "bytes": 37240,
+      "sha256": "1554b5802968fdb2705a67cbb61585e9560b9e429d043a5aa742ef3c9bbfb6bf",
+      "fileVersion": "14.29.30135.0",
+      "pe": {
+        "machine": "AMD64",
+        "machineCode": "0x8664",
+        "peKind": "PE32+",
+        "linkerVersion": "14.29"
+      }
+    }
+  ],
+  "packagedVcruntimeVersion": "14.42.34438.0",
+  "c10LinkerMajorMinor": "14.42",
+  "completeCompilerToolsetVersionKnown": false,
+  "vcRegistryObservation": {
+    "state": "missing",
+    "view": "Registry64",
+    "key": "HKLM/SOFTWARE/Microsoft/VisualStudio/14.0/VC/Runtimes/x64",
+    "otherDocumentedRegistryLocationQueried": false,
+    "installedVcAbsentProven": false
+  },
+  "versionDifferenceObserved": true,
+  "actualLoaderResolutionVerified": false,
+  "dependencyRootCauseIdentified": false,
+  "controlledPrerequisiteUpdateProposed": true,
+  "updateExecuted": false,
+  "torchRetestExecuted": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

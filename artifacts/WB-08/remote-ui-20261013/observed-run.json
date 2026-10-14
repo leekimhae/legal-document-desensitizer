@@ -511,5 +511,97 @@
     "normalEntryRetestPassed": false,
     "wholeInstallIntegrityVerified": false,
     "globalCleanupVerified": false
+  },
+  "positiveParseUiObservation": {
+    "receivedDate": "2026-10-14",
+    "receipt": "diagnostics/positive-parse-ui-20261014/receipt.json",
+    "screenshotCount": 4,
+    "latestCompletedMaterialCount": 4,
+    "materialResults": [
+      {
+        "materialName": "synthetic-small-scan.pdf",
+        "image": "scan.png",
+        "uiStatus": "completed",
+        "mode": "auto",
+        "finalEngine": "mineru",
+        "engineVersion": "3.4.5",
+        "completedAt": "2026-10-14T10:31:12.553Z",
+        "durationMs": 440854,
+        "attemptMs": 403522,
+        "samplePages": [
+          1,
+          2
+        ],
+        "sampleReasons": [
+          "IMAGE_DOMINANT",
+          "NO_TEXT_LAYER"
+        ],
+        "ocrPageCharacters": [
+          49,
+          45
+        ],
+        "ocrCharacters": 94,
+        "scoredBlocks": [
+          12,
+          12
+        ],
+        "blankRatePercent": 0,
+        "abnormalRatePercent": 0,
+        "meanTokenProbabilityPercent": 99.8,
+        "minTokenProbabilityPercent": 91.4,
+        "tokenProbabilityIsHumanAccuracy": false,
+        "routeHistoryCount": 1
+      },
+      {
+        "materialName": "text-chinese.pdf",
+        "image": "text-pdf.png",
+        "uiStatus": "completed",
+        "mode": "auto",
+        "finalEngine": "markitdown",
+        "engineVersion": "0.1.7",
+        "completedAt": "2026-10-14T11:22:56.440Z",
+        "durationMs": 66902,
+        "attemptMs": 32472,
+        "samplePages": [
+          1
+        ],
+        "sampleReasons": [
+          "UI_SAMPLE_TEXT_QUALITY_PASSED"
+        ],
+        "routeHistoryCount": 1
+      },
+      {
+        "materialName": "doc-08.txt",
+        "image": "txt.png",
+        "uiStatus": "completed",
+        "mode": "auto",
+        "finalEngine": "markitdown",
+        "engineVersion": "0.1.7",
+        "completedAt": "2026-10-14T11:23:49.415Z",
+        "durationMs": 34110,
+        "attemptMs": 32424,
+        "samplePages": [],
+        "routeHistoryCount": 1
+      },
+      {
+        "materialName": "docx-structure.docx",
+        "image": "docx-category-entry.png",
+        "uiStatus": "completed",
+        "mode": "auto",
+        "finalEngine": "markitdown",
+        "engineVersion": "0.1.7",
+        "completedAt": "2026-10-14T11:25:10.170Z",
+        "durationMs": 34002,
+        "attemptMs": 32318,
+        "samplePages": [],
+        "routeHistoryCount": 1
+      }
+    ],
+    "workspaceBindingVerified": false,
+    "normalEntryIdentityVerified": false,
+    "newRouteSourceJobBodyVerified": false,
+    "scanVerified": false,
+    "globalCleanupVerified": false,
+    "categoryDataDisplayed": false
   }
 }

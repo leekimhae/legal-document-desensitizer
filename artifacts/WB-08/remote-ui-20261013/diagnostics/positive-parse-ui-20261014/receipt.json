@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "scope": "four-received-parser-ui-completion-observations",
+  "sourceAndCopiesByteEqual": true,
+  "assets": [
+    {
+      "sourcePath": "C:\\Users\\29628\\Desktop\\微信图片_20261014192142_818_2.png",
+      "path": "scan.png",
+      "bytes": 529463,
+      "sha256": "0f7b18b7c15461fe4e3a92438987fe8fa775c606d8d4cdae9d8364723aae7e5b",
+      "width": 2368,
+      "height": 1281
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\Desktop\\微信图片_20261014192311_819_2.png",
+      "path": "text-pdf.png",
+      "bytes": 303995,
+      "sha256": "de3b985444f48dfcf1a1a819f1cbe50aa439c3f047964d669bbbf60e875bf888",
+      "width": 2362,
+      "height": 1291
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\Desktop\\微信图片_20261014192432_820_2.png",
+      "path": "txt.png",
+      "bytes": 293019,
+      "sha256": "bd7cc6539c03da3e415c954dacda36ce9891265dd5f9c33f8746147712decbc9",
+      "width": 2261,
+      "height": 1253
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\Desktop\\微信图片_20261014192556_821_2.png",
+      "path": "docx-category-entry.png",
+      "bytes": 293870,
+      "sha256": "5943aa1a88824decc4c0dd1906b64a2014c86547bf02c0e018bb8e4d59cb391d",
+      "width": 2222,
+      "height": 1149
+    }
+  ],
+  "materialResults": [
+    {
+      "materialName": "synthetic-small-scan.pdf",
+      "image": "scan.png",
+      "uiStatus": "completed",
+      "mode": "auto",
+      "finalEngine": "mineru",
+      "engineVersion": "3.4.5",
+      "completedAt": "2026-10-14T10:31:12.553Z",
+      "durationMs": 440854,
+      "attemptMs": 403522,
+      "samplePages": [
+        1,
+        2
+      ],
+      "sampleReasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ],
+      "ocrPageCharacters": [
+        49,
+        45
+      ],
+      "ocrCharacters": 94,
+      "scoredBlocks": [
+        12,
+        12
+      ],
+      "blankRatePercent": 0,
+      "abnormalRatePercent": 0,
+      "meanTokenProbabilityPercent": 99.8,
+      "minTokenProbabilityPercent": 91.4,
+      "tokenProbabilityIsHumanAccuracy": false,
+      "routeHistoryCount": 1
+    },
+    {
+      "materialName": "text-chinese.pdf",
+      "image": "text-pdf.png",
+      "uiStatus": "completed",
+      "mode": "auto",
+      "finalEngine": "markitdown",
+      "engineVersion": "0.1.7",
+      "completedAt": "2026-10-14T11:22:56.440Z",
+      "durationMs": 66902,
+      "attemptMs": 32472,
+      "samplePages": [
+        1
+      ],
+      "sampleReasons": [
+        "UI_SAMPLE_TEXT_QUALITY_PASSED"
+      ],
+      "routeHistoryCount": 1
+    },
+    {
+      "materialName": "doc-08.txt",
+      "image": "txt.png",
+      "uiStatus": "completed",
+      "mode": "auto",
+      "finalEngine": "markitdown",
+      "engineVersion": "0.1.7",
+      "completedAt": "2026-10-14T11:23:49.415Z",
+      "durationMs": 34110,
+      "attemptMs": 32424,
+      "samplePages": [],
+      "routeHistoryCount": 1
+    },
+    {
+      "materialName": "docx-structure.docx",
+      "image": "docx-category-entry.png",
+      "uiStatus": "completed",
+      "mode": "auto",
+      "finalEngine": "markitdown",
+      "engineVersion": "0.1.7",
+      "completedAt": "2026-10-14T11:25:10.170Z",
+      "durationMs": 34002,
+      "attemptMs": 32318,
+      "samplePages": [],
+      "routeHistoryCount": 1
+    }
+  ],
+  "intermediatePendingCards": [
+    {
+      "image": "text-pdf.png",
+      "materialName": "doc-08.txt"
+    },
+    {
+      "image": "txt.png",
+      "materialName": "docx-structure.docx"
+    }
+  ],
+  "categoryPanel": {
+    "image": "docx-category-entry.png",
+    "loadButtonVisible": true,
+    "loadButtonText": "读取类别与本案识别状态",
+    "categoryListExpanded": false,
+    "savedPolicyVerified": false,
+    "scanReceiptVerified": false
+  },
+  "workspaceLabel": null,
+  "workspaceId": null,
+  "currentPositiveWorkspaceBindingVerified": false,
+  "normalEntryIdentityVerifiedForTheseImages": false,
+  "patchedRuntimeIdentityBoundToThisSession": false,
+  "newRouteSourceJobAndBodyVerified": false,
+  "actualTargetControl": false,
+  "performanceAcceptance": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "offlineAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09Ready": false,
+  "globalCleanupVerified": false
+}

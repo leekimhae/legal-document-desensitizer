@@ -59,6 +59,20 @@ for (const file of FILES) {
     '待确认琥珀/已确认绿/人工蓝');
 }
 
+// 7. 方案 B 简洁版结构：固定操作条、技术详情折叠、旧分散按钮已收口。
+{
+  const variant = read('index-brand-b.html');
+  check('[index-brand-b.html] 固定底部操作条在位', variant.includes('id="actionBar"') && variant.includes('position: sticky; bottom: 0'),
+    '全页唯一主按钮位置');
+  check('[index-brand-b.html] 技术详情折叠在位', variant.includes('id="techDetails"') && variant.includes('<details'),
+    '步骤 2 默认只显示结论');
+  check('[index-brand-b.html] 旧分散按钮已收口',
+    !variant.includes('btnPlan') && !variant.includes('btnPublish') && !variant.includes('data-goto'),
+    '发布四按钮与页脚跳转已合并进操作条');
+  check('[index-brand-b.html] 单行可展开清单在位', variant.includes('data-toggle-find'),
+    '复核清单默认单行、点击展开');
+}
+
 let failed = 0;
 for (const c of checks) {
   console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name} — ${c.detail}`);

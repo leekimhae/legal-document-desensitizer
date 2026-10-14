@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08StaticInventoryReadOnlyReview",
+  "reviewer": "root/mineru_probe_review",
+  "blockingFindings": [],
+  "collectorSha256": "934ce09ba793eb4eb2d78266006e576be5e34df10d1cd4457025634139009d65",
+  "contractSha256": "57613cd59ac6fa54bd41eade3ed7f4b9de46d3b84d732699b5cb281ee9a1cb52",
+  "assets": [
+    {
+      "path": "README.txt",
+      "bytes": 2016,
+      "sha256": "737b8a824de1f544464d1289c4b8e7d2f07be74d91996c9caa0df7ab386d7d30"
+    },
+    {
+      "path": "collect.ps1",
+      "bytes": 11228,
+      "sha256": "934ce09ba793eb4eb2d78266006e576be5e34df10d1cd4457025634139009d65"
+    },
+    {
+      "path": "contract.json",
+      "bytes": 1648,
+      "sha256": "57613cd59ac6fa54bd41eade3ed7f4b9de46d3b84d732699b5cb281ee9a1cb52"
+    },
+    {
+      "path": "run-inventory.cmd",
+      "bytes": 556,
+      "sha256": "5737901e3b1e6cc981e3781ebf76cf87a56aa7496dacbef840f8be35d5321a25"
+    }
+  ],
+  "realTargetExecuted": false,
+  "dllOrTorchLoaded": false,
+  "oldFrozenAssetsChanged": false,
+  "outputScopeGuardAlwaysExecutedByWriter": true,
+  "privatePathsAndRawErrorsExcluded": true,
+  "apiSetPhysicalMissingNotAsserted": true,
+  "collectedIsNotAcceptance": true,
+  "fixtureLogReviewed": true,
+  "fixtureTests": 7,
+  "reviewerRanFixtureTests": false,
+  "zipReviewedByRootAfterSourceReview": true
+}

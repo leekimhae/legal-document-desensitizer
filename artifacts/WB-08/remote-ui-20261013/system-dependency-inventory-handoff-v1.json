@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08SystemDependencyInventoryHandoff",
+  "toolVersion": "v1",
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "priorEvidence": {
+    "path": "diagnostics/token-control-result/receipt.json",
+    "sha256": "3b7da6ffe22e0bfffb6d80edb0d6b695fb541d4e2e2eab2a5d8ebf5ef414e706",
+    "runId": "9fe83d5405db411e9112342897d68264"
+  },
+  "zipPath": "WB08-system-dependency-inventory-v1.zip",
+  "zipBytes": 7118,
+  "zipSha256": "5cd57b817adfb0c73c829da26b1d540566a9da4f4cea4edc16cc515697ea77f2",
+  "assets": [
+    {
+      "path": "README.txt",
+      "bytes": 2016,
+      "sha256": "737b8a824de1f544464d1289c4b8e7d2f07be74d91996c9caa0df7ab386d7d30"
+    },
+    {
+      "path": "collect.ps1",
+      "bytes": 11228,
+      "sha256": "934ce09ba793eb4eb2d78266006e576be5e34df10d1cd4457025634139009d65"
+    },
+    {
+      "path": "contract.json",
+      "bytes": 1648,
+      "sha256": "57613cd59ac6fa54bd41eade3ed7f4b9de46d3b84d732699b5cb281ee9a1cb52"
+    },
+    {
+      "path": "run-inventory.cmd",
+      "bytes": 556,
+      "sha256": "5737901e3b1e6cc981e3781ebf76cf87a56aa7496dacbef840f8be35d5321a25"
+    }
+  ],
+  "contractSha256": "57613cd59ac6fa54bd41eade3ed7f4b9de46d3b84d732699b5cb281ee9a1cb52",
+  "fixedC10Sha256": "7871e7c40fb907c75ab8a26e8fd243d58c2664965b9a768adad348dc5b090f86",
+  "entries": 4,
+  "crcPassed": true,
+  "bytesMatched": true,
+  "fixtureTests": 7,
+  "fixtureOnly": true,
+  "actual32BitPowerShellMainTested": false,
+  "fixtureCleanupVerified": true,
+  "checks": [
+    {
+      "name": "green.log",
+      "exitCode": 0,
+      "sha256": "73e6440c7fd7920a7b9bcb933701d31f289a8907fd49233425ba4288b1f2026e"
+    }
+  ],
+  "targetInventoryRun": false,
+  "dllExecuted": false,
+  "torchExecuted": false,
+  "caseAccessed": false,
+  "modelInstalled": false,
+  "productModified": false,
+  "actualLoaderResolutionVerified": false,
+  "dependencyRootCauseIdentified": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

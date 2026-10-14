@@ -138,3 +138,7 @@ c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP�
 普通令牌仍复现，AppContainer令牌不是此次复现的必要条件；仍不能排除原隔离的参与，保留Job/env/cwd、系统依赖、加载过程及相同根因都未核定。不修改产品隔离或据此安装/替换依赖。专用tree/ownSID/profile/root清理真、无timeout/recovery/stderr，globalfalse/ACLbaseline null；不扩展到原OCR/工作台全局清理。无案件/模型/产品改动，门禁保持false。
 
 下一步仅纯静态检查固定c10的PE导入及目标64位Windows/VC/UCRT和限定物理DLL元数据，避免重跑Torch/OCR。API-set名称不按物理文件缺失判故障，库存也不证明loader选中了哪个文件。分发许可继续未核定。
+
+## 纯静态系统依赖库存v1交接
+
+[四文件ZIP](WB08-system-dependency-inventory-v1.zip)7118B/SHA 5cd57b817adfb0c73c829da26b1d540566a9da4f4cea4edc16cc515697ea77f2，[回执](system-dependency-inventory-handoff-v1.json)绑定9fe。只读18固定DLL候选的presence/PE/数值版本/size/SHA及Registry64系统Build/UBR、VC x64登记；c10精确字节匹配才引用已核15项imports，API-set不作物理缺失，库存非loader解析。Writer强制拒绝产品/Windows树，拒绝reparse/父链/超额/覆盖，不读案件、不Torch/模型/实际profile。7/7 fixture含自有junction/hardlink通过且清理，无主入口/真实系统或注册表采集；两旧红日志为fixture准备错误，非产品失败。源审查无阻塞，根独立四ZIP成员CRC/bytes匹配。T机桌面独立新目录双击run-inventory.cmd一次，远程/工作台可保留，回传新WB08-system-dependency-inventory结果JSON。目标未运行，所有根因/功能/分发门禁不提升，许可未核定。

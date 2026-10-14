@@ -1,0 +1,52 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: DefinitionsOnly fixture harness must exit 0: Cannot convert value "-1" to type "System.UInt32". Error: "Value was either too large or too small for a UInt32."
+
+At C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\remote-ui-20261013\system-dependency-inventory-v1\tests\fixtures.p
+
+s1:17 char:1
+
++ [BitConverter]::GetBytes([uint32]0xffffffff).CopyTo($invalids[2],60)
+
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : InvalidArgument: (:) [], ParentContainsErrorRecordException
+
+    + FullyQualifiedErrorId : InvalidCastIConvertible
+
+ 
+
+
+
+1 !== 0
+
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/system-dependency-inventory-v1/tests/inventory.test.mjs:21:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+✖ artifacts\WB-08\remote-ui-20261013\system-dependency-inventory-v1\tests\inventory.test.mjs (630.7681ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 637.1635
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\system-dependency-inventory-v1\tests\inventory.test.mjs:1:1
+✖ artifacts\WB-08\remote-ui-20261013\system-dependency-inventory-v1\tests\inventory.test.mjs (630.7681ms)
+  'test failed'

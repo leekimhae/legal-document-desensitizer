@@ -1,0 +1,33 @@
+✔ six received files remain byte-exact originals, including unedited screenshot PNGs (2.7066ms)
+✔ scan route, completion receipt and OCR digest bind the same source, workspace, material and engine job (0.414ms)
+✔ scan completion and page quality match the prior UI card while retaining confidence/accuracy distinction (0.6432ms)
+✔ two-page OCR has 12 uniquely numbered text blocks and finite in-bounds coordinates with consistent affine mapping (0.368ms)
+✔ separate format UI cards preserve two successes and merged-table INTERNAL_ERROR with no invented raw output binding (0.1923ms)
+✔ referenced markdown/page images, environment, process cleanup and all full gates stay unverified (0.1608ms)
+✔ received JSON satisfies current contracts and every OCR line matches the independent fixed synthetic oracle (10.9308ms)
+✖ merged table remains a prepared refusal fixture, while normal tables have a positive oracle (0.6346ms)
+✔ new scoped observation preserves old failures and never promotes the original ledger or acceptance gates (0.6016ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.9666
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\diagnostics\scan-output-and-format-20261014\oracle-and-scope.test.mjs:30:1
+✖ merged table remains a prepared refusal fixture, while normal tables have a positive oracle (0.6346ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "paths[2]" argument must be of type string. Received undefined
+      at resolve (node:path:199:9)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/scan-output-and-format-20261014/oracle-and-scope.test.mjs:37:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }

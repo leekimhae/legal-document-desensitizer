@@ -1,0 +1,56 @@
+✔ six received files remain byte-exact originals, including unedited screenshot PNGs (3.8514ms)
+✔ scan route, completion receipt and OCR digest bind the same source, workspace, material and engine job (0.6546ms)
+✔ scan completion and page quality match the prior UI card while retaining confidence/accuracy distinction (0.6378ms)
+✔ two-page OCR has 12 uniquely numbered text blocks and finite in-bounds coordinates with consistent affine mapping (0.3768ms)
+✔ separate format UI cards preserve two successes and merged-table INTERNAL_ERROR with no invented raw output binding (0.1473ms)
+✔ referenced markdown/page images, environment, process cleanup and all full gates stay unverified (0.1186ms)
+✔ received JSON satisfies current contracts and every OCR line matches the independent fixed synthetic oracle (10.3737ms)
+✔ merged table remains a prepared refusal fixture, while normal tables have a positive oracle (0.5693ms)
+✔ new scoped observation preserves old failures and never promotes the original ledger or acceptance gates (0.4331ms)
+✔ local refusal reproduction records its narrow scope, missing raw streams and expected worker failure exit (0.6063ms)
+✔ both real-window images remain exact original PNG bytes and displayed values match across card/history (3.9426ms)
+✔ two-page quality display and previous failures remain observations rather than accuracy or complete acceptance (0.1669ms)
+✔ screenshots never supply raw workspace/material/job/source binding, output checks or cleanup evidence (1.3243ms)
+✔ received screenshot copies retain their measured bytes and SHA-256 (10.2534ms)
+✔ normal text PDF communication failure is retained with its actual evidence scope (0.6922ms)
+✔ received route binds the exact failed screenshot and prepared normal PDF without proving root cause (1.2617ms)
+✔ target diagnosis is byte-bound and nine matching files do not overstate environment or cleanup (0.649ms)
+✔ remote online observations do not close clean, offline, functional or distribution gates (0.5535ms)
+✔ second text PDF failure stays separate without promoting trace correlation to exact route identity or cleanup (0.7718ms)
+✔ complete retry trace binds worker early exit and reported cleanup without naming an unobserved root cause (3.3445ms)
+✔ target bootstrap harness failure retains its raw report and cannot become a Python phase or cleanup result (1.0654ms)
+✔ four target startup traces retain raw bytes and never become PDF or cleanup passes (1.8939ms)
+✔ all 24 original actions remain represented without turning UI-only observations into passes (0.7047ms)
+✖ current handoff documents identify the observed failure and retain the preparation history (1.3844ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (24.1305ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.6091ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.9707ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (1.7219ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.7459
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\evidence-contract.test.mjs:218:1
+✖ current handoff documents identify the observed failure and retain the preparation history (1.3844ms)
+  AssertionError [ERR_ASSERTION]: docs/WorkBuddy交付收口任务书.md
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/evidence-contract.test.mjs:222:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

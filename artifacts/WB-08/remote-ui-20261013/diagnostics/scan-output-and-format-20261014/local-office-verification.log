@@ -1,0 +1,30 @@
+Captured summary of already executed local checks. Original stdout/stderr stream files were not retained; capturedSummaryOnly=true. This archive did not re-execute a test or product.
+
+Working directory: C:\Users\29628\Desktop\2026案件脱敏软件
+Command: & '.runtime/python/python.exe' -I -B python-core/tests/test_office_text.py OfficeTextTests.test_docx_merged_table OfficeTextTests.test_docx_structure
+Process exit: 0
+Visible combined output:
+..
+----------------------------------------------------------------------
+Ran 2 tests in 2.758s
+
+OK
+
+Worker probe command: local-merged-worker-command.txt (verbatim successful command transcription).
+Outer probe exit: 0
+Actual private worker exit: 2
+Terminal error: INTERNAL_ERROR / 操作未能完成。
+Job: b745560b-d9e9-4639-befc-c0123104ef7a
+Request: c8bcf72d-fa6a-4507-9f0b-e28bfa5847d8
+Case: 0bc29ef8-f28b-4c98-b096-e6b8669a76e2
+Terminal sequence: 4
+Output-directory names: []
+Existing helper asserted worker stderr was empty and private sentinel was absent from stdout.
+Owned successful-probe TemporaryDirectory cleanup: true
+No native host, model, or real window was executed.
+
+The fixture deliberately refuses w:gridSpan with UNSUPPORTED_DOCX_STRUCTURE. The worker's existing fixed external error scope folds document.convert failures to INTERNAL_ERROR. This establishes local behavior, not target-machine negative-fixture acceptance; target DOCX raw route remains missing.
+
+An initial attempt failed in default sandbox Temp fixture setup with WinError 5 before private-worker execution. The successful attempt used a workspace-owned temporary fixture. A later Test-Path on the initial random path returned false; this is not global cleanup evidence.
+
+Tracked dirty files after probe: the same 23 pre-existing files. No product source or frozen asset changed; no model installation/build, GitHub request, or push.

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-10-14",
+  "status": "raw_artifacts_verified_pending_referenced_files_and_cleanup",
+  "scope": "Received scan OCR route/result/receipt bytes and three separate format UI screenshots; static evidence verification only.",
+  "files": [
+    {
+      "originalName": "ocr.json",
+      "path": "ocr.json",
+      "bytes": 4200,
+      "sha256": "7b3dd4b118daad43227f1bbe88b3ed5c8f82652ddfb25089406674927a5c3d30"
+    },
+    {
+      "originalName": "ocr-complete.json",
+      "path": "ocr-complete.json",
+      "bytes": 1272,
+      "sha256": "7eea5bb2249c8d400707734905006c733edc767b8e7fc1967207112993d82864"
+    },
+    {
+      "originalName": "route.json",
+      "path": "route.json",
+      "bytes": 2448,
+      "sha256": "91daa971ac094f44c6168b08ef6ccbd9efc074e70163c0db10036b387773c3bc"
+    },
+    {
+      "originalName": "微信图片_20261014124912_816_2.png",
+      "path": "docx-structure-ui.png",
+      "bytes": 254746,
+      "sha256": "d057e8780254fa2b5a3e7ddd71835b2c841b0db5ddeffc40d70fd0ef4e61ac0d",
+      "width": 1222,
+      "height": 562
+    },
+    {
+      "originalName": "微信图片_20261014125031_817_2.png",
+      "path": "docx-merged-table-ui.png",
+      "bytes": 250159,
+      "sha256": "46035d5629bdfda255374a3b42e8a8fe2693dd4ce3eb81d1e18c82b1093bcf85",
+      "width": 1014,
+      "height": 657
+    },
+    {
+      "originalName": "微信图片_20261014125216_818_2.png",
+      "path": "doc-08-ui.png",
+      "bytes": 121377,
+      "sha256": "d7d6bc34d9ec42d042f463746eae722abace013ce6b63097df1b6a37cac42422",
+      "width": 944,
+      "height": 596
+    }
+  ],
+  "scan": {
+    "materialName": "synthetic-small-scan.pdf",
+    "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+    "materialId": "3654a950-2266-4b1f-9d81-44c52a649d1b",
+    "routeJobId": "dccf7b40-2813-4efa-9101-55e6ea2ff733",
+    "ocrJobId": "25f4152b-d075-4f94-a1bb-5db1af5b5ef3",
+    "sourceSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+    "completedAt": "2026-10-14T03:27:11.608Z",
+    "durationMs": 427682,
+    "mode": "auto",
+    "status": "succeeded",
+    "finalEngine": "mineru",
+    "engineVersion": "3.4.5",
+    "mineruAttemptDurationMs": 394949,
+    "samplePages": [
+      1,
+      2
+    ],
+    "pageCount": 2,
+    "blocks": 12,
+    "charactersPerPage": [
+      49,
+      45
+    ],
+    "totalCharacters": 94,
+    "rawArtifactDigestVerified": true,
+    "threeJsonIdentitiesVerified": true,
+    "pageNumbersAndCoordinateStructureVerified": true,
+    "coordinateMappingArithmeticVerified": true,
+    "actualTextRead": true,
+    "groundTruthVerificationPerformed": true,
+    "sourceFixtureByteHashVerified": true,
+    "sourceFixtureBytes": 46383,
+    "fixedOraclePath": "tests/fixtures/WB-04/synthetic-small-scan.json",
+    "fixedOracleContent": [
+      [
+        "合成验收单据",
+        "当事人：星河公司",
+        "事由：办公用品采购",
+        "日期：2026年9月1日",
+        "金额：100元",
+        "仅用于合成验收"
+      ],
+      [
+        "合成材料说明",
+        "当事人：星河公司",
+        "编号：WB04002",
+        "本页用于应用流程验收",
+        "不含真实案件信息",
+        "第2页"
+      ]
+    ],
+    "exactSyntheticTextMatched": true,
+    "oracleScope": "Only this two-page synthetic paragraph fixture; not general OCR accuracy.",
+    "tokenProbabilityIsHumanAccuracy": false,
+    "referencedFiles": [
+      {
+        "path": "document.md",
+        "bytes": 605,
+        "sha256": "6a610a572b1d4025b6a1852fd16da06d5f70afc13a1850e1a771a7cb0e4ed19c",
+        "received": false,
+        "verified": false
+      },
+      {
+        "path": "pages/page-0001.png",
+        "bytes": 30452,
+        "sha256": "5d779e19ef2770612ebe1f011c51c7a43abfef6041e3e03469a172e4198e809e",
+        "received": false,
+        "verified": false
+      },
+      {
+        "path": "pages/page-0002.png",
+        "bytes": 30845,
+        "sha256": "a00809b577663acb79a71ffa49b443463eea612fbeb076139d8c08b79c62cb56",
+        "received": false,
+        "verified": false
+      }
+    ],
+    "referencedFilesVerified": false,
+    "physicalImageCoordinateAlignmentVerified": false,
+    "cleanupEvidenceReceived": false,
+    "ownedProcessCleanupVerified": false,
+    "globalCleanupVerified": false,
+    "accepted": false
+  },
+  "formatUiObservations": [
+    {
+      "materialName": "docx-structure.docx",
+      "image": "docx-structure-ui.png",
+      "status": "succeeded",
+      "mode": "auto",
+      "finalEngine": "MarkItDown",
+      "engineVersion": "0.1.7",
+      "completedAt": "2026-10-14T04:48:33.336Z",
+      "durationMs": 36470,
+      "attemptDurationMs": 34794,
+      "historyCount": 1,
+      "errorCode": null,
+      "provenance": "manual reading of user-supplied screenshot",
+      "rawRouteReceived": false,
+      "outputArtifactReceived": false,
+      "identityBindingVerified": false,
+      "accepted": false
+    },
+    {
+      "materialName": "docx-merged-table.docx",
+      "image": "docx-merged-table-ui.png",
+      "status": "failed",
+      "mode": "auto",
+      "finalEngine": null,
+      "engineVersion": "0.1.7",
+      "completedAt": "2026-10-14T04:50:11.146Z",
+      "durationMs": 36944,
+      "attemptDurationMs": 34606,
+      "historyCount": 1,
+      "errorCode": "INTERNAL_ERROR",
+      "provenance": "manual reading of user-supplied screenshot",
+      "rawRouteReceived": false,
+      "outputArtifactReceived": false,
+      "identityBindingVerified": false,
+      "accepted": false
+    },
+    {
+      "materialName": "doc-08.txt",
+      "image": "doc-08-ui.png",
+      "status": "succeeded",
+      "mode": "auto",
+      "finalEngine": "MarkItDown",
+      "engineVersion": "0.1.7",
+      "completedAt": "2026-10-14T04:51:16.339Z",
+      "durationMs": 37529,
+      "attemptDurationMs": 35746,
+      "historyCount": 1,
+      "errorCode": null,
+      "provenance": "manual reading of user-supplied screenshot",
+      "rawRouteReceived": false,
+      "outputArtifactReceived": false,
+      "identityBindingVerified": false,
+      "accepted": false
+    }
+  ],
+  "mergedFixtureScope": {
+    "expectedNegative": true,
+    "fixtureBytes": 1755,
+    "fixtureSha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77",
+    "oraclePath": "tests/fixtures/T03.3/cases.json",
+    "expectedAdapterCode": "UNSUPPORTED_DOCX_STRUCTURE",
+    "existingWorkerPublicCode": "INTERNAL_ERROR",
+    "mergedCellSupport": false,
+    "normalTablePositiveFixture": "docx-structure.docx",
+    "targetFailureRawRouteReceived": false,
+    "localReproductionEvidence": "merged-fixture-local-reproduction.json",
+    "guidanceCorrected": true,
+    "feedbackFollowup": "Improve understandable refusal after current UI run; preserve structure guard."
+  },
+  "context": {
+    "expectedWorkspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+    "expectedSyntheticSourceSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+    "priorReportedTargetMachine": "T",
+    "priorReportedOs": "Windows 10 Pro 18362.239 x64",
+    "priorReportedVcRuntime": "14.51.36247.0",
+    "normalEntryExplicitlyConfirmedByTheseFiles": false,
+    "environmentProvenByTheseFiles": false,
+    "packageAndSourceIdentityVerifiedByTheseFiles": false,
+    "cleanEnvironmentVerified": false,
+    "offlineVerified": false
+  },
+  "gates": {
+    "fullFunctionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09HandoffReady": false
+  }
+}

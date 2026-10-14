@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：11:27真实窗口已显示synthetic-small-scan.pdf自动MinerU3.4.5完成，两页OCR49/45字、质量摘要可见，历史三次含两旧失败。只登记UI_COMPLETED_PENDING_ARTIFACTS，原始route/任务来源/两页正文坐标与清理待核，99.8%token概率不是人工准确率。此前VC14.51与c2f7隔离Torch通过保留诊断范围，原3a/9fe失败不改。功能/环境/离线/正式/分发/生产门禁不提升，WB-09未就绪。下面旧阶段保留当时范围，最新步骤见文末。
+最新状态：2026-10-14实收扫描三JSON：OCR4200B/SHA7b3dd4…c3d30，route dccf7b40与OCR job25f4152b及工作区/材料/源SHA闭合；两页12段49+45=94逐字符合固定合成oracle，当前schema及坐标仿射算术核对通过。document.md与两页PNG、页面实际对齐、材料登记及本任务清理仍待，不提升OCR完整项。结构DOCX与doc-08窗口MarkItDown完成；合并表格截图INTERNAL_ERROR，该固定fixture原为UNSUPPORTED_DOCX_STRUCTURE预期负例，本地重现既有worker泛化码，目标失败raw待核，提示可理解性改进待办。本轮含系统VC14.51前置，token概率不替代准确率；旧3a/9fe和扫描失败留痕，环境/离线/完整功能/正式/分发/生产及WB-09均未通过。最新证据为 diagnostics/scan-output-and-format-20261014/receipt.json。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -161,3 +161,7 @@ c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP�
 历史保留03:27最新成功与前一天14:32:54.489/13:58:43.796两失败，MODEL_LOAD_FAILED与回退INVALID_RESPONSE仍可见。UI局部完成成立，截图没有source/material/workspace/job绑定及两页正文坐标/清理；普通入口为请求流程，未由图片单独证明。不升OCR完整单项或全功能，不更新原24项历史通过数。
 
 先从T机已知Case cfea0e20-aa31-4b06-967f-53afd1ff32bf的02_解析中间产物取最新route.json与对应ocr.json/ocr-complete.json（按11:27完成与源SHA120ef7…82828核对），不取整案件或其他工作区。原文件保留；取出后可依次docx-structure、docx-merged-table、doc-08自动解析各一次并留具名卡/历史。此刻只继续解析测试，正文/敏感识别/律师复核、人工处理、发布签署/重启/授权及失败恢复尚待。旧原件/工具/产品/模型不变，许可仍未核定。
+
+## 2026-10-14 扫描三JSON与格式观察实收
+
+2026-10-14实收扫描三JSON：OCR4200B/SHA7b3dd4…c3d30，route dccf7b40与OCR job25f4152b及工作区/材料/源SHA闭合；两页12段49+45=94逐字符合固定合成oracle，当前schema及坐标仿射算术核对通过。document.md与两页PNG、页面实际对齐、材料登记及本任务清理仍待，不提升OCR完整项。结构DOCX与doc-08窗口MarkItDown完成；合并表格截图INTERNAL_ERROR，该固定fixture原为UNSUPPORTED_DOCX_STRUCTURE预期负例，本地重现既有worker泛化码，目标失败raw待核，提示可理解性改进待办。细节及精确原件见 diagnostics/scan-output-and-format-20261014/receipt.json。三个目标扫描引用资产/其他格式route及document.md待补；T机仅取已知合成case的02_解析中间产物目录，保留GUID子目录，不混放同名文件，再进入03律师复核。结构拒绝依据原T03.3能力边界和本地私有worker复现解释；目标原始负例记录待补，本地记录capturedSummaryOnly=true，不作目标验收。改善泛化提示登记为本轮后待办，无产品或冻结件修改。

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "scope": "Local synthetic fixture diagnosis; not target-machine UI acceptance",
+  "recordedFrom": "Visible tool results of already executed commands; original stdout/stderr stream files were not retained",
+  "capturedSummaryOnly": true,
+  "reexecutedForArchival": false,
+  "fixture": {
+    "path": "artifacts/WB-08/preparation-20261011/fixtures/mixed/docx-merged-table.docx",
+    "bytes": 1755,
+    "sha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77",
+    "hasGridSpan": true,
+    "hasVMerge": false,
+    "oracleFile": "tests/fixtures/T03.3/cases.json",
+    "expectedAdapterError": "UNSUPPORTED_DOCX_STRUCTURE"
+  },
+  "classification": {
+    "structureRefusalExpected": true,
+    "externalInternalErrorMatchesExistingT033Scope": true,
+    "externalMessageUsabilityImprovementPending": true,
+    "expandMergedTableCapability": false,
+    "modifySourceBoundRuntime": false,
+    "targetDocxRawRouteReceived": false,
+    "targetNegativeFixtureFullyAccepted": false,
+    "localReproductionDoesNotEstablishTargetAcceptance": true
+  },
+  "adapterObservation": {
+    "exceptionClass": "AdapterError",
+    "exceptionCode": "UNSUPPORTED_DOCX_STRUCTURE",
+    "callStack": [
+      "python-core/desensitizer_core/markitdown_adapter.py:323 convert_document -> _preflight_docx",
+      "python-core/desensitizer_core/markitdown_adapter.py:294 _preflight_docx -> raise AdapterError('UNSUPPORTED_DOCX_STRUCTURE')"
+    ],
+    "sidecarCatalogueContainsCode": false,
+    "sidecarMapping": "document.convert folds exception codes to INTERNAL_ERROR; only document.pdf-sample retains its four allowlisted codes"
+  },
+  "checks": [
+    {
+      "name": "two-fixture-adapter-regressions",
+      "command": "& '.runtime/python/python.exe' -I -B python-core/tests/test_office_text.py OfficeTextTests.test_docx_merged_table OfficeTextTests.test_docx_structure",
+      "workingDirectory": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件",
+      "processExitCode": 0,
+      "reportedTests": 2,
+      "reportedSeconds": 2.758,
+      "reportedVerdict": "OK",
+      "combinedVisibleOutput": "..\r\n----------------------------------------------------------------------\r\nRan 2 tests in 2.758s\r\n\r\nOK\r\n",
+      "rawStreamsRetained": false
+    },
+    {
+      "name": "real-private-worker-pipe",
+      "commandFile": "local-merged-worker-command.txt",
+      "workingDirectory": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件",
+      "outerProbeExitCode": 0,
+      "workerExitCode": 2,
+      "terminal": {
+        "jobId": "b745560b-d9e9-4639-befc-c0123104ef7a",
+        "protocolVersion": 1,
+        "requestId": "c8bcf72d-fa6a-4507-9f0b-e28bfa5847d8",
+        "caseId": "0bc29ef8-f28b-4c98-b096-e6b8669a76e2",
+        "type": "error",
+        "sequence": 4,
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "操作未能完成。"
+        }
+      },
+      "outputDirectoryNames": [],
+      "workerStderrEmptyAssertedByExistingHelper": true,
+      "ownedTemporaryDirectoryCleanup": true,
+      "nativeHostExecuted": false,
+      "modelExecuted": false,
+      "realWindowExecuted": false,
+      "rawStreamsRetained": false
+    },
+    {
+      "name": "initial-default-temp-setup-attempt",
+      "outerProbeExitCode": 1,
+      "productExecutionStarted": false,
+      "reason": "Default sandbox TemporaryDirectory fixture mkdir denied with WinError 5 before private worker launch",
+      "defaultTempPath": "C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{a018f2a3-3306-4b70-be73-98bf3e20ed7c}\\AC\\Temp\\tmpbr_0us37",
+      "laterTestPathReturnedFalse": true,
+      "laterAbsenceCheckIsNotGlobalCleanupProof": true,
+      "successfulProbeUsedWorkspaceOwnedTemporaryDirectory": true
+    }
+  ],
+  "repository": {
+    "existingTrackedDirtyCount": 23,
+    "existingTrackedDirtyPreserved": true,
+    "productSourceChanged": false,
+    "frozenAssetsChanged": false,
+    "gitCommitCreatedByThisAgent": false,
+    "githubRequest": false,
+    "pushed": false
+  },
+  "remaining": [
+    "Target-machine DOCX raw route and material identity have not been received for this negative fixture",
+    "Local tests do not establish target process, grant, AppContainer, UI, or cleanup acceptance",
+    "Full WB-08 review/manual/publish/sign/restart/access/recovery chain remains pending"
+  ],
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

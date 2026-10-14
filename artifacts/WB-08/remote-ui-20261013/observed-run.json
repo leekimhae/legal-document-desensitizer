@@ -430,5 +430,35 @@
     "outputContentVerified": false,
     "ocrItemFullyAccepted": false,
     "functionalAcceptance": false
+  },
+  "scanOutputArtifactObservation": {
+    "status": "RAW_RECORDS_AND_SYNTHETIC_TEXT_VERIFIED_PENDING_ASSETS_AND_CLEANUP",
+    "evidence": "diagnostics/scan-output-and-format-20261014/receipt.json",
+    "workspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+    "materialId": "3654a950-2266-4b1f-9d81-44c52a649d1b",
+    "routeJobId": "dccf7b40-2813-4efa-9101-55e6ea2ff733",
+    "ocrJobId": "25f4152b-d075-4f94-a1bb-5db1af5b5ef3",
+    "rawThreeJsonBindingVerified": true,
+    "sourceFixtureHashVerified": true,
+    "syntheticTextOracleMatched": true,
+    "coordinateStructureAndMappingVerified": true,
+    "pageImagesAndMarkdownReceived": false,
+    "physicalPageAlignmentVerified": false,
+    "jobCleanupVerified": false,
+    "ocrItemFullyAccepted": false,
+    "functionalAcceptance": false
+  },
+  "formatUiObservation20261014": {
+    "evidence": "diagnostics/scan-output-and-format-20261014/receipt.json",
+    "structureDocx": "UI_COMPLETED_PENDING_ARTIFACTS",
+    "normalTableIncludedInStructureOracle": true,
+    "mergedTable": "UI_REFUSAL_EXPECTED_NEGATIVE_PENDING_RAW_BINDING",
+    "mergedPublicCode": "INTERNAL_ERROR",
+    "mergedLocalAdapterCode": "UNSUPPORTED_DOCX_STRUCTURE",
+    "mergedRawRouteReceived": false,
+    "txt": "UI_COMPLETED_PENDING_ARTIFACTS",
+    "goodTxtUiCompletedAfterMergedRefusal": true,
+    "rawOutputContentVerified": false,
+    "functionalAcceptance": false
   }
 }

@@ -1,0 +1,25 @@
+This is a transcription of the successful already-executed PowerShell command, not a new execution script. Original stream files were not retained. cwd: C:\Users\29628\Desktop\2026案件脱敏软件
+
+$wbProbe = @'
+import sys, pathlib, importlib.util, hashlib, json, tempfile
+repo = pathlib.Path.cwd()
+sys.path.insert(0, str(repo / 'python-core'))
+# Bind this read-only probe's disposable fixtures to the writable workspace.
+tempfile.tempdir = str(repo)
+spec = importlib.util.spec_from_file_location('wb08_owned_worker_probe', repo / 'python-core/tests/test_sidecar_worker.py')
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+case = mod.WorkerTests('test_real_conversion_writes_private_markdown_and_only_digest_result')
+owned = None
+try:
+    case.setUp(); owned = pathlib.Path(case.temp.name)
+    source = case.source.with_suffix('.docx')
+    data = (repo / 'artifacts/WB-08/preparation-20261011/fixtures/mixed/docx-merged-table.docx').read_bytes()
+    source.write_bytes(data)
+    req = {**case.request, 'params': {**case.request['params'], 'format': 'docx', 'inputPath': str(source), 'inputIdentity': mod.native_identity(source), 'sourceSha256': hashlib.sha256(data).hexdigest()}}
+    code, frames = case.complete(req)
+    print(json.dumps({'probeScope':'private worker fixture refusal, without native host or models', 'exitCode':code, 'terminal':frames[-1], 'outputDirectoryNames':sorted(p.name for p in case.work.iterdir())}, ensure_ascii=True))
+finally:
+    case.doCleanups()
+    print(json.dumps({'ownedTemporaryDirectoryCleanup': owned is not None and not owned.exists()}))
+'@
+$wbProbe | & '.runtime/python/python.exe' -I -B -

@@ -138,7 +138,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-08：从生产包完成真实律师操作验收
 
-状态：WB-08：原full ZIP与两轮增量修复身份已核；T正例案WB08-正文修复正例/6c0b6283四件解析窗口完成、12类界面全选，最新识别UI返回4份材料/2处organization星河公司建议（同一材料，企业1/2，非律师确认）。仅窗口观察；两次策略保存、本次raw workspace/policy/scan/route/source/job/正文与清理仍待，未验证全12检测或跨文件归并。03已读到识别、尚无可读分组，生成按钮可见；上方复核InputInvalid错误保留且不能认定回执损坏，等待单次初始分组结果；人工/发布签署/重启/授权/失败恢复及环境/离线未验。未保存默认策略读取失效的静态风险单列，不能由显式保存路径替代；UI美化/布局待本轮后修复并复验。旧24动作、TRANSPORT_ERROR/MODEL_LOAD_FAILED/INVALID_RESPONSE历史及原失败案保留。T联网远程/Win10 18362.239 x64/VC14.51前置；functionalAcceptance=false、formalAcceptance=false、distributionAllowed=false、productionReady=false，分发许可未核定，WB-09未就绪。 见[验收记录](verification/WB-08-验收.md)。
+状态：WB-08：原full ZIP与两轮增量修复身份已核；T正例案WB08-正文修复正例/6c0b6283四件解析窗口完成、12类界面全选，最新识别UI返回4份材料/2处organization星河公司建议（同一材料，企业1/2，非律师确认）。仅窗口观察；两次策略保存、本次raw workspace/policy/scan/route/source/job/正文与清理仍待，未验证全12检测或跨文件归并。03初始分组UI显示1实体/0冲突、分组完成；name过滤表空，当前organization星河公司决定undecided、操作人空，逐项写入待验。本图未露上方复核错误，不能确认已消失；raw分组及跨文件冲突/重绑未验；人工/发布签署/重启/授权/失败恢复及环境/离线未验。未保存默认策略读取失效的静态风险单列，不能由显式保存路径替代；UI美化/布局待本轮后修复并复验。旧24动作、TRANSPORT_ERROR/MODEL_LOAD_FAILED/INVALID_RESPONSE历史及原失败案保留。T联网远程/Win10 18362.239 x64/VC14.51前置；functionalAcceptance=false、formalAcceptance=false、distributionAllowed=false、productionReady=false，分发许可未核定，WB-09未就绪。 见[验收记录](verification/WB-08-验收.md)。
 
 依赖：WB-07 的现有包/源码身份核对；分发许可状态不阻止功能测试。对应 T09.4，补足其现有 IPC/UI 缺口。
 

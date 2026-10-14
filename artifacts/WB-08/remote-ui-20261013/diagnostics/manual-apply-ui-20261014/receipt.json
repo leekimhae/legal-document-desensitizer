@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "scope": "received-active-manual-rule-and-visible-one-place-address-replacement-in-manual-draft",
+  "assets": [
+    {
+      "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-7f3a3c69-f52e-4a8b-bc63-5021cfd489c0.png",
+      "path": "manual-rule-summary.png",
+      "bytes": 566491,
+      "sha256": "3cddd6765a6279c8a32ae11b8525c4addc578572ec5121501c7611289a225c73",
+      "width": 2351,
+      "height": 1286,
+      "sourceAndCopyByteEqual": true
+    },
+    {
+      "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-243114d2-f6f3-4e25-99e9-818d57bfc713.png",
+      "path": "manual-question-answer-draft.png",
+      "bytes": 474154,
+      "sha256": "c1976c4fcbceaa4f710f562bfa9abffbd29b7cfba94a82d47d16ecb82796731c",
+      "width": 2318,
+      "height": 1292,
+      "sourceAndCopyByteEqual": true
+    }
+  ],
+  "ruleUi": {
+    "ruleId": "rule-000001",
+    "materialId": "3cc4a070-1f95-4070-accd-11f6f4d92e53",
+    "start": 40,
+    "end": 43,
+    "scopeLabel": "仅本处",
+    "token": "【地址1】",
+    "hitCount": 1,
+    "inForce": true,
+    "revokeButtonVisible": true,
+    "digestIsTruncated": true
+  },
+  "manualStatsUi": {
+    "materialCount": 4,
+    "ruleCount": 1,
+    "activeRuleCount": 1,
+    "revokedRuleCount": 0,
+    "hitCount": 1,
+    "replacedChars": 3,
+    "draftChars": 452,
+    "originalChars": 450,
+    "documentDraftChars": [
+      105,
+      153,
+      136,
+      58
+    ]
+  },
+  "questionAnswerDraftUi": {
+    "draftChars": 136,
+    "replacedHitCount": 1,
+    "replacedOriginalChars": 3,
+    "plainChars": 131,
+    "tokenChars": 5,
+    "actualReplacement": "【地址1】",
+    "previousOriginal": "长安镇"
+  },
+  "noSelectionMessageShown": true,
+  "planCardAbsent": true,
+  "sourceClearsPlanAndSelectionAfterApply": true,
+  "manualRuleAppliedUiVerified": true,
+  "manualDraftReplacementUiVerified": true,
+  "appliedUiCountsMatchPriorPrediction": true,
+  "nextExpectedIfRuleRevoked": {
+    "status": "prediction-not-target-measurement",
+    "ruleCount": 1,
+    "activeRuleCount": 0,
+    "revokedRuleCount": 1,
+    "hitCount": 0,
+    "replacedChars": 0,
+    "draftChars": 450,
+    "questionAnswerDraftChars": 134,
+    "questionAnswerOriginalRestored": "长安镇",
+    "revokedRuleRetained": true
+  },
+  "rawManualApplicationVerified": false,
+  "fullRuleDigestVerified": false,
+  "rawSourceBindingVerified": false,
+  "manualAuditVerified": false,
+  "ruleRevokedUiVerified": false,
+  "finalIntegratedPreviewVerified": false,
+  "globalCleanupVerified": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "offlineAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09Ready": false,
+  "nextAction": "retain-actor-revoke-rule-000001-once-and-capture-rule-summary-withdrawn-row-and-restored-question-answer-draft"
+}

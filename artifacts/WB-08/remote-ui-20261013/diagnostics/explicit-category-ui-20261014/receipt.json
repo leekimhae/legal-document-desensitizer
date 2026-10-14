@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "scope": "received-positive-workspace-and-category-panel-ui",
+  "sourceAndCopiesByteEqual": true,
+  "assets": [
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-177f82fa-a55c-4617-858a-5f72edc515cf.png",
+      "path": "categories.png",
+      "bytes": 772998,
+      "sha256": "2899517d4f0648cdfd478a5a2bb1286d9f82495b89ccdfca0d1ac0e0bb410560",
+      "width": 2394,
+      "height": 1296
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-8a28b639-4c04-43bc-9d2d-2b9a039685c5.png",
+      "path": "workspace.png",
+      "bytes": 747471,
+      "sha256": "b485b1adcba41cdd6bb7feb2d770f0080ea86882c80578ffd48c6fcb821a0705",
+      "width": 2392,
+      "height": 1299
+    }
+  ],
+  "workspace": {
+    "image": "workspace.png",
+    "label": "WB08-正文修复正例",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "uiIdentityVisible": true,
+    "rawWorkspaceManifestVerified": false
+  },
+  "categoryPanel": {
+    "image": "categories.png",
+    "labels": [
+      "身份证号",
+      "统一社会信用代码",
+      "银行卡号",
+      "车牌号",
+      "电话",
+      "电子邮箱",
+      "姓名",
+      "企业名称",
+      "法院名称",
+      "案号",
+      "地址",
+      "银行账户"
+    ],
+    "checkedCount": 12,
+    "saveButtonGrey": true,
+    "runButtonBlue": true,
+    "statusText": "本案还没有识别回执。",
+    "policyPersistenceVerified": false,
+    "policyReceiptReceived": false,
+    "scanReceiptVerified": false
+  },
+  "scanCardInWorkspaceImage": {
+    "materialName": "synthetic-small-scan.pdf",
+    "engine": "mineru",
+    "completedAt": "2026-10-14T10:31:12.553Z",
+    "durationMs": 440854,
+    "matchesPreviousUiTimeAndDuration": true,
+    "rawSourceJobBodyVerified": false
+  },
+  "nextFlow": {
+    "scope": "explicit-saved-category-selection",
+    "temporaryUncheckedLabel": "车牌号",
+    "firstSaveEnabledCategoryCount": 11,
+    "restoreLabel": "车牌号",
+    "secondSaveEnabledCategoryCount": 12,
+    "runOnlyAfterSecondSave": true,
+    "targetCategorySaveExecuted": false,
+    "targetRecognitionExecuted": false
+  },
+  "unsavedDefaultPolicyPath": {
+    "sourceConsistencyRiskRecorded": true,
+    "targetFailureReproduced": false,
+    "pathAccepted": false
+  },
+  "assistantDirectTargetControl": false,
+  "runtimeIdentityBoundToSession": false,
+  "newRouteSourceJobBodyVerified": false,
+  "globalCleanupVerified": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "offlineAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09Ready": false
+}

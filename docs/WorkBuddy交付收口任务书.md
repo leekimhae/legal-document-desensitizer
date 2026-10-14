@@ -138,7 +138,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-08：从生产包完成真实律师操作验收
 
-状态：2026-10-14实收02解析ZIP，23文件/26目录、CRC与SHA核对通过；四份正常材料的Markdown及扫描两页PNG已闭合，OCR两页12段94字与固定合成oracle一致，页面图像已静态对照。合并表格最新raw route为INTERNAL_ERROR，与既定拒绝负例对应，未宣称目标内层异常码。用户明确尚未运行本案识别或生成跨文件分组，03缺前置回执的SENSITIVE_REVIEW_INPUT_INVALID保留，未认定回执损坏。另实测Main caseDocuments错误读取DOCX/PDF原始二进制而非成功解析正文，已定点修复并补测试、本地提交8928b9db；九成员增量补丁已备，707c4fc7目标修复回执APPLIED、五前置/五目标SHA匹配；最新四份材料均有解析完成窗口卡片（扫描MinerU、其余MarkItDown）；四图未露工作区身份及本次原始route/source/job/正文，仅登记UI局部完成，识别/复核尚未验。原文字PDF两次TRANSPORT_ERROR及扫描两次MODEL_LOAD_FAILED/INVALID_RESPONSE保留，不回填。旧失败案含损坏PDF及合并表格负例，保留它，另建四份正常材料的混合案继续全链。材料登记/原件前后不变、完整清理、环境及离线仍待；后续人工/发布签署/重启/授权/失败恢复未通过。联网远程T机范围含Win10 18362.239 x64及VC14.51前置；functionalAcceptance=false、formalAcceptance=false、distributionAllowed=false、productionReady=false，许可未核定，WB-09未就绪。 见[验收记录](verification/WB-08-验收.md)。
+状态：2026-10-14实收02解析ZIP，23文件/26目录、CRC与SHA核对通过；四份正常材料的Markdown及扫描两页PNG已闭合，OCR两页12段94字与固定合成oracle一致，页面图像已静态对照。合并表格最新raw route为INTERNAL_ERROR，与既定拒绝负例对应，未宣称目标内层异常码。用户明确尚未运行本案识别或生成跨文件分组，03缺前置回执的SENSITIVE_REVIEW_INPUT_INVALID保留，未认定回执损坏。另实测Main caseDocuments错误读取DOCX/PDF原始二进制而非成功解析正文，已定点修复并补测试、本地提交8928b9db；九成员增量补丁已备，707c4fc7目标修复回执APPLIED、五前置/五目标SHA匹配；最新四份材料均有解析完成窗口卡片（扫描MinerU、其余MarkItDown）；后续两图确认新正例案UI代号及UUID6c0b6283、12类全选/保存灰/无识别回执；本次raw route/source/job/正文仍待，显式类别保存与识别/复核尚未验，未保存默认路径风险单列。原文字PDF两次TRANSPORT_ERROR及扫描两次MODEL_LOAD_FAILED/INVALID_RESPONSE保留，不回填。旧失败案含损坏PDF及合并表格负例，保留它，另建四份正常材料的混合案继续全链。材料登记/原件前后不变、完整清理、环境及离线仍待；后续人工/发布签署/重启/授权/失败恢复未通过。联网远程T机范围含Win10 18362.239 x64及VC14.51前置；functionalAcceptance=false、formalAcceptance=false、distributionAllowed=false、productionReady=false，许可未核定，WB-09未就绪。 见[验收记录](verification/WB-08-验收.md)。
 
 依赖：WB-07 的现有包/源码身份核对；分发许可状态不阻止功能测试。对应 T09.4，补足其现有 IPC/UI 缺口。
 

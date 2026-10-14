@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：文字PDF普通入口已显示完成，OCR仍失败。3a DLL观察首次c10.dll/LoadLibraryExW返回失败/winerror1114，Torch尚未导入；只定位c10或依赖，底层原因未知。3a专用清理确认；真实契约69e对应交接后路径补修版，旧c16冻结件已另存，版本漂移如实记录。raw route/source及完整清理未核定，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
+最新状态：文字PDF普通入口已显示完成，OCR仍失败。3a隔离与9fe普通令牌均在首次c10.dll/LoadLibraryExW返回失败/winerror1114，Torch尚未导入；去掉AppContainer令牌未解决，相同记录不证明相同根因，共享Job/env/cwd及系统依赖未排除。两次各自专用清理确认；真实契约69e对应交接后路径补修版，旧c16冻结件已另存，版本漂移如实记录；9fe匹配冻结v1契约e8b848。raw route/source及完整清理未核定，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -130,3 +130,11 @@ c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP�
 ## 普通token对照v1已准备，目标结果仍待
 
 [独立v1包](WB08-torch-token-control-e51b9c7b-v1.zip)95,003B/SHA d307e44d01c7ef6c228a8255821131bd71a1dfa1c076180aebfb3625e1c50ee9及[回执](torch-token-control-handoff-v1.json)绑定3a原件。父pre-resume真实检查sameT/非AppContainer/未提升/createdJob，原13pin/fulltree+16固定identity钉定（不增ACE），四句柄/Job/env/cwd结构保留。私有AST仅删原offline函数唯一OS网络前置，token/runtime verifier/OS网络三处App专用guard不执行并声明，原模块不改；普通权限+Python audit不等同OS网络/路径隔离，不严格单变量。只importTorch及一次转发DLL观察，不模型/案件/完整initialize，原产品不变。18Native/C#/PS+28Python及11ZIP CRC/bytes通过，独立复核无阻塞，37项交接/证据/导航检查通过；未实际本机Torch/profile/OCR，目标未运行。T机关闭全部工作台及旧诊断CMD后新目录run-probe.cmd一次回传WB08-torch-token-control结果/intent，失败保留owned-run，不重跑隔离分支。功能及许可门禁仍false。
+
+## 2026-10-14 09:13 普通令牌结果实收
+
+[原件与回执](diagnostics/token-control-result/receipt.json)保存9fe intent377/result7868 bytes及SHA，run/job/e51/v1/contract e8b848一致且匹配冻结ZIP。Native完整性/实际sameT/非AppContainer/未提升/createdJob核验为真，唯一c10.dll/LoadLibraryExW false/1114，原OSError22/1114，Torch/原initialize均false，worker2。Py1170ms不含原AppContainer-only verifier，不能与旧69703ms做性能A/B或单条DLL时间；host0只证明取证完成。
+
+普通令牌仍复现，AppContainer令牌不是此次复现的必要条件；仍不能排除原隔离的参与，保留Job/env/cwd、系统依赖、加载过程及相同根因都未核定。不修改产品隔离或据此安装/替换依赖。专用tree/ownSID/profile/root清理真、无timeout/recovery/stderr，globalfalse/ACLbaseline null；不扩展到原OCR/工作台全局清理。无案件/模型/产品改动，门禁保持false。
+
+下一步仅纯静态检查固定c10的PE导入及目标64位Windows/VC/UCRT和限定物理DLL元数据，避免重跑Torch/OCR。API-set名称不按物理文件缺失判故障，库存也不证明loader选中了哪个文件。分发许可继续未核定。

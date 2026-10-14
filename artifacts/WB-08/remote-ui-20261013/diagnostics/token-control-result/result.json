@@ -1,0 +1,141 @@
+{
+    "schemaVersion":  1,
+    "purpose":  "WB08TorchTokenControl",
+    "diagnosticVersion":  "v1",
+    "controlMode":  "ordinary-token",
+    "guardSkippedReason":  "NORMAL_TOKEN_CONTROL",
+    "integrityAuthority":  "native-parent-original-13pins-and-full-tree",
+    "originalOfflineGuardFullyExecuted":  false,
+    "appContainerGuardExecuted":  false,
+    "runtimeVerifierExecuted":  false,
+    "osNetworkPrecheckExecuted":  false,
+    "osNetworkIsolationVerified":  false,
+    "osPathIsolationVerified":  false,
+    "strictSingleVariableComparison":  false,
+    "runId":  "9fe83d5405db411e9112342897d68264",
+    "jobId":  "5b2e1d62-77e0-4c33-bf5c-a1f88c079006",
+    "atUtc":  "2026-10-14T01:13:51.3213998Z",
+    "status":  "metadata-collected",
+    "stage":  "NATIVE_TORCH_IMPORT",
+    "failureCode":  null,
+    "accountScopeVerified":  true,
+    "targetIdentityVerified":  true,
+    "contractSha256":  "e8b8487953c996d24731f11cc7de36360657e9c68ae9f069978badf59b44ad76",
+    "productSourceCommit":  "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "caseAccessed":  false,
+    "runtimeCopied":  false,
+    "modelInstalled":  false,
+    "productModified":  false,
+    "originalRuntimeAclMayHaveChanged":  true,
+    "operation":  {
+                      "events":  [
+                                     {
+                                         "event":  "prepared"
+                                     },
+                                     {
+                                         "event":  "control-token",
+                                         "appContainer":  false,
+                                         "inJob":  true,
+                                         "isElevated":  false
+                                     },
+                                     {
+                                         "event":  "started"
+                                     },
+                                     {
+                                         "event":  "exited",
+                                         "exitCode":  2,
+                                         "treeReaped":  true,
+                                         "stderrBytes":  0
+                                     },
+                                     {
+                                         "event":  "probe-metadata"
+                                     },
+                                     {
+                                         "event":  "probe-acl",
+                                         "ownedSidAceAbsent":  true
+                                     },
+                                     {
+                                         "event":  "cleaned"
+                                     }
+                                 ],
+                      "torchImported":  false,
+                      "nativeParentIntegrityVerified":  true,
+                      "nativeTokenVerified":  true,
+                      "sameUserVerified":  true,
+                      "appContainer":  false,
+                      "inJob":  true,
+                      "isElevated":  false,
+                      "metadata":  {
+                                       "schemaVersion":  1,
+                                       "purpose":  "WB08TorchTokenControl",
+                                       "status":  "failed",
+                                       "stage":  "import-torch",
+                                       "error":  {
+                                                     "kind":  "OSError",
+                                                     "errno":  22,
+                                                     "winerror":  1114
+                                                 },
+                                       "exitCode":  2,
+                                       "elapsedMs":  1170,
+                                       "torchImported":  false,
+                                       "initializationCompleted":  false,
+                                       "productionReady":  false,
+                                       "dllAttempts":  [
+                                                           {
+                                                               "dll":  "c10.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  false,
+                                                               "winerror":  1114
+                                                           }
+                                                       ],
+                                       "instrumentation":  "ctypes-kernel32-one-call-forwarder",
+                                       "control":  {
+                                                       "mode":  "ordinary-token",
+                                                       "appContainer":  false,
+                                                       "inJob":  true,
+                                                       "isElevated":  false,
+                                                       "guardSkippedReason":  "NORMAL_TOKEN_CONTROL",
+                                                       "comparison":  "observational-not-single-variable",
+                                                       "appContainerGuardExecuted":  false,
+                                                       "osNetworkIsolationVerified":  false,
+                                                       "runtimeVerifierExecuted":  false,
+                                                       "osNetworkPrecheckExecuted":  false,
+                                                       "originalOfflineGuardFullyExecuted":  false,
+                                                       "osPathIsolationVerified":  false,
+                                                       "pythonNetworkGuardInstalled":  true
+                                                   }
+                                   },
+                      "metadataCode":  null,
+                      "operationCode":  null,
+                      "workerErrorCode":  null,
+                      "nativeFailureCode":  null,
+                      "workerExitCode":  2,
+                      "workerStderrBytes":  0,
+                      "treeReaped":  true,
+                      "nativeCleaned":  true,
+                      "runtimeAclRemoved":  true,
+                      "ownedSidAceAbsent":  true,
+                      "nativeProfileDeleted":  true,
+                      "hostExited":  true,
+                      "hostExitCode":  0,
+                      "controllerStderrBytes":  0,
+                      "timeoutTerminationAttempted":  false,
+                      "cleanupCode":  null,
+                      "ownedHostPid":  7500
+                  },
+    "recovery":  null,
+    "torchImportPassed":  false,
+    "originalInitializationPassed":  false,
+    "instrumentation":  "ctypes-kernel32-one-call-forwarder",
+    "profileAbsent":  true,
+    "ownedRecoveryEmpty":  true,
+    "ownedRootRemoved":  true,
+    "ownedCleanupVerified":  true,
+    "globalCleanupVerified":  false,
+    "baselineAccessEqual":  null,
+    "functionalAcceptance":  false,
+    "cleanEnvironmentVerified":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "limitation":  "Ordinary non-elevated user token and original Job; native parent integrity verified before resume. Original AppContainer guard/runtime verifier/OS network precheck skipped. Private AST tail retains Python audit/env/sys.path only. This does not establish OS network/path isolation or strict single-variable causality. Torch import only; no original initialization, model, material or GUI acceptance."
+}

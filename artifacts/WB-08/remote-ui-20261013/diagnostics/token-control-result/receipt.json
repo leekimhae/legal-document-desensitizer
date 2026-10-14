@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08OrdinaryTokenControlTargetEvidence",
+  "files": [
+    {
+      "source": "C:/Users/29628/Desktop/WB08-torch-token-control-intent-9fe83d5405db411e9112342897d68264.json",
+      "path": "intent.json",
+      "bytes": 377,
+      "sha256": "556956758101ea5f27d954a7ee924e2a6422e2362aa6aab494c4306940258051"
+    },
+    {
+      "source": "C:/Users/29628/Desktop/WB08-torch-token-control-9fe83d5405db411e9112342897d68264.json",
+      "path": "result.json",
+      "bytes": 7868,
+      "sha256": "20159b0ec00c847791bfbd5969e8b86e44383a9aae5af52f8a16e26b9bc7aaf6"
+    }
+  ],
+  "runId": "9fe83d5405db411e9112342897d68264",
+  "jobId": "5b2e1d62-77e0-4c33-bf5c-a1f88c079006",
+  "atUtc": "2026-10-14T01:13:51.3213998Z",
+  "candidateSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "contractSha256": "e8b8487953c996d24731f11cc7de36360657e9c68ae9f069978badf59b44ad76",
+  "diagnosticVersion": "v1",
+  "toolZipSha256": "d307e44d01c7ef6c228a8255821131bd71a1dfa1c076180aebfb3625e1c50ee9",
+  "toolZipBytes": 95003,
+  "identityMatched": true,
+  "ordinaryTokenAndSameUserVerified": true,
+  "nativeParentIntegrityVerified": true,
+  "inCreatedJobReported": true,
+  "isElevated": false,
+  "appContainer": false,
+  "phase": "import-torch",
+  "dllAttempts": [
+    {
+      "dll": "c10.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": false,
+      "winerror": 1114
+    }
+  ],
+  "exception": {
+    "kind": "OSError",
+    "errno": 22,
+    "winerror": 1114
+  },
+  "pythonObservationElapsedMs": 1170,
+  "elapsedScope": "Ordinary Python observation excludes AppContainer-only runtime verifier; cannot compare directly with prior 69703 ms or claim single-DLL duration.",
+  "priorIsolatedEvidence": "diagnostics/torch-dll-result/receipt.json",
+  "priorIsolatedRunId": "3a773ca0a94d45dd88ace0723d2deb14",
+  "sameRecordedDllApiAndError": true,
+  "sameRootCauseProven": false,
+  "soleAppContainerCauseProven": false,
+  "sharedJobAndEnvironmentCausesExcluded": false,
+  "dependencyRootCauseIdentified": false,
+  "strictSingleVariableComparison": false,
+  "osNetworkIsolationVerified": false,
+  "osPathIsolationVerified": false,
+  "originalOfflineGuardFullyExecuted": false,
+  "torchImportPassed": false,
+  "originalInitializationPassed": false,
+  "modelLoadingReached": false,
+  "caseAccessed": false,
+  "productModified": false,
+  "ownedDiagnosticCleanupVerified": true,
+  "ownedCleanupScope": "Run 9fe83d5405db411e9112342897d68264 only; tree/ownSID/profile/root confirmed, no global or ACL-baseline assertion.",
+  "globalCleanupVerified": false,
+  "baselineAccessEqual": null,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

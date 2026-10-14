@@ -138,7 +138,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-08：从生产包完成真实律师操作验收
 
-状态：WB-08另一台电脑联网远程真实窗口已有原包哈希、窗口/建案/导入观察；原text-chinese.pdf两次TRANSPORT_ERROR和原包24项历史保留。e51b9c7b补丁契约/六件SHA及879b专用清理回执匹配；普通入口文字PDF已有MarkItDown完成截图，正文/任务绑定待补。扫描PDF自动进入MinerU后MODEL_LOAD_FAILED，回退MarkItDown质量失败/INVALID_RESPONSE，功能链被OCR阻塞；2026-10-14的3a诊断首次c10.dll加载返回失败/WinError1114，未到Torch或模型权重，专用清理确认，只定位c10或依赖，底层原因待普通上下文对照。交接后诊断路径补修与契约漂移已如实登记，旧冻结件保留。见[验收记录](verification/WB-08-验收.md)，functionalAcceptance=false，该OCR/完整清理、后续链及环境/离线待验，WB-09不能交接。2026-10-11原24项NOT_RUN保留不回填。
+状态：WB-08另一台电脑联网远程真实窗口已有原包哈希、窗口/建案/导入观察；原text-chinese.pdf两次TRANSPORT_ERROR和原包24项历史保留。e51b9c7b补丁契约/六件SHA及879b专用清理回执匹配；普通入口文字PDF已有MarkItDown完成截图，正文/任务绑定待补。扫描PDF自动进入MinerU后MODEL_LOAD_FAILED，回退MarkItDown质量失败/INVALID_RESPONSE，功能链被OCR阻塞；2026-10-14的3a隔离与9fe普通令牌诊断均首次c10.dll加载返回失败/WinError1114，未到Torch或模型权重，各自专用清理确认；去掉AppContainer令牌未解决，相同记录不证明相同根因，共享Job/env/cwd与系统依赖未排除，下一步仅静态依赖库存。交接后诊断路径补修与契约漂移已如实登记，旧冻结件保留。见[验收记录](verification/WB-08-验收.md)，functionalAcceptance=false，该OCR/完整清理、后续链及环境/离线待验，WB-09不能交接。2026-10-11原24项NOT_RUN保留不回填。
 
 依赖：WB-07 的现有包/源码身份核对；分发许可状态不阻止功能测试。对应 T09.4，补足其现有 IPC/UI 缺口。
 

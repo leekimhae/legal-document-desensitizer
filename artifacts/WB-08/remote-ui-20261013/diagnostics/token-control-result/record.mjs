@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,copyFileSync,existsSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const dir=fileURLToPath(new URL('.',import.meta.url)),remote=resolve(dir,'../..');
+const sha=raw=>createHash('sha256').update(raw).digest('hex'),json=path=>JSON.parse(readFileSync(path,'utf8'));
+const rows=[
+ {source:'C:/Users/29628/Desktop/WB08-torch-token-control-intent-9fe83d5405db411e9112342897d68264.json',path:'intent.json',bytes:377,sha256:'556956758101ea5f27d954a7ee924e2a6422e2362aa6aab494c4306940258051'},
+ {source:'C:/Users/29628/Desktop/WB08-torch-token-control-9fe83d5405db411e9112342897d68264.json',path:'result.json',bytes:7868,sha256:'20159b0ec00c847791bfbd5969e8b86e44383a9aae5af52f8a16e26b9bc7aaf6'},
+];
+for(const row of rows){const raw=readFileSync(row.source);assert.equal(raw.length,row.bytes);assert.equal(sha(raw),row.sha256);if(existsSync(join(dir,row.path)))assert.equal(sha(readFileSync(join(dir,row.path))),row.sha256);else copyFileSync(row.source,join(dir,row.path));}
+const result=json(join(dir,'result.json')),intent=json(join(dir,'intent.json')),handoff=json(join(remote,'torch-token-control-handoff-v1.json'));
+for(const key of ['runId','jobId','productSourceCommit','contractSha256'])assert.equal(result[key],intent[key]);assert.equal(result.contractSha256,handoff.contractSha256);assert.equal(result.runId,'9fe83d5405db411e9112342897d68264');
+const meta=result.operation.metadata;assert.deepEqual(meta.dllAttempts,[{dll:'c10.dll',api:'LoadLibraryExW',succeeded:false,winerror:1114}]);assert.deepEqual(meta.error,{kind:'OSError',errno:22,winerror:1114});
+const prior=json(join(remote,'diagnostics/torch-dll-result/receipt.json'));
+assert.deepEqual(meta.dllAttempts,prior.dllAttempts);assert.equal(result.operation.nativeParentIntegrityVerified,true);assert.equal(result.operation.nativeTokenVerified,true);assert.equal(result.operation.sameUserVerified,true);assert.equal(result.operation.appContainer,false);assert.equal(result.operation.isElevated,false);assert.equal(result.operation.inJob,true);
+const receipt={schemaVersion:1,purpose:'WB08OrdinaryTokenControlTargetEvidence',files:rows,runId:result.runId,jobId:result.jobId,atUtc:result.atUtc,candidateSourceCommit:result.productSourceCommit,contractSha256:result.contractSha256,diagnosticVersion:'v1',toolZipSha256:handoff.zipSha256,toolZipBytes:handoff.zipBytes,identityMatched:true,ordinaryTokenAndSameUserVerified:true,nativeParentIntegrityVerified:true,inCreatedJobReported:true,isElevated:false,appContainer:false,phase:meta.stage,dllAttempts:meta.dllAttempts,exception:meta.error,pythonObservationElapsedMs:meta.elapsedMs,elapsedScope:'Ordinary Python observation excludes AppContainer-only runtime verifier; cannot compare directly with prior 69703 ms or claim single-DLL duration.',priorIsolatedEvidence:'diagnostics/torch-dll-result/receipt.json',priorIsolatedRunId:prior.runId,sameRecordedDllApiAndError:true,sameRootCauseProven:false,soleAppContainerCauseProven:false,sharedJobAndEnvironmentCausesExcluded:false,dependencyRootCauseIdentified:false,strictSingleVariableComparison:false,osNetworkIsolationVerified:false,osPathIsolationVerified:false,originalOfflineGuardFullyExecuted:false,torchImportPassed:false,originalInitializationPassed:false,modelLoadingReached:false,caseAccessed:false,productModified:false,ownedDiagnosticCleanupVerified:result.ownedCleanupVerified,ownedCleanupScope:'Run 9fe83d5405db411e9112342897d68264 only; tree/ownSID/profile/root confirmed, no global or ACL-baseline assertion.',globalCleanupVerified:false,baselineAccessEqual:null,functionalAcceptance:false,cleanEnvironmentVerified:false,formalAcceptance:false,distributionAllowed:false,productionReady:false,wb09HandoffReady:false};
+writeFileSync(join(dir,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');
+const observedPath=join(remote,'observed-run.json'),observed=json(observedPath);
+observed.ordinaryTokenControlObservation={status:'TORCH_IMPORT_FAILED',evidence:'diagnostics/token-control-result/receipt.json',runId:result.runId,phase:'import-torch',dll:'c10.dll',api:'LoadLibraryExW',winerror:1114,ordinaryTokenVerified:true,sameRecordedDllApiAndError:true,sameRootCauseProven:false,underlyingCauseVerified:false,torchImportPassed:false,ownedDiagnosticCleanupVerified:true,globalCleanupVerified:false,functionalAcceptance:false};
+writeFileSync(observedPath,JSON.stringify(observed,null,2)+'\n');
+console.log(JSON.stringify({archived:rows.length,bytes:rows.reduce((n,row)=>n+row.bytes,0),dll:'c10.dll',sameRecordedError:true,rootCause:false,ownedCleanupVerified:true}));

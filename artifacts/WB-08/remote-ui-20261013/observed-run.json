@@ -382,5 +382,22 @@
     "globalCleanupVerified": false,
     "handoffDriftRecorded": true,
     "functionalAcceptance": false
+  },
+  "ordinaryTokenControlObservation": {
+    "status": "TORCH_IMPORT_FAILED",
+    "evidence": "diagnostics/token-control-result/receipt.json",
+    "runId": "9fe83d5405db411e9112342897d68264",
+    "phase": "import-torch",
+    "dll": "c10.dll",
+    "api": "LoadLibraryExW",
+    "winerror": 1114,
+    "ordinaryTokenVerified": true,
+    "sameRecordedDllApiAndError": true,
+    "sameRootCauseProven": false,
+    "underlyingCauseVerified": false,
+    "torchImportPassed": false,
+    "ownedDiagnosticCleanupVerified": true,
+    "globalCleanupVerified": false,
+    "functionalAcceptance": false
   }
 }

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08ScanOcrRealWindowObservation",
+  "scope": "User-provided unedited real-window screenshots; displayed values manually read and independently reviewed, not raw task/output verification.",
+  "screenshots": [
+    {
+      "source": "C:/Users/29628/Desktop/1微信图片_20261014112854_810_2.png",
+      "path": "result-card.png",
+      "bytes": 767640,
+      "sha256": "237eff63c9e35e1b4771249fd025ebde046592cccad658b1b5f57ce4502e8869"
+    },
+    {
+      "source": "C:/Users/29628/Desktop/历史路由.png",
+      "path": "route-history.png",
+      "bytes": 362053,
+      "sha256": "485b901d827eb1e3dbc0934d7a3dfa1fe2622f839c20850ce54a386029119a05"
+    }
+  ],
+  "status": "UI_COMPLETED_PENDING_ARTIFACTS",
+  "materialName": "synthetic-small-scan.pdf",
+  "materialNameVisibleInResultImage": true,
+  "materialNameVisibleInHistoryImage": false,
+  "historyAssociation": "User identifies image 2 as latest history; latest displayed completion/engine/duration/quality matches result card.",
+  "displayedMode": "auto",
+  "displayedFinalEngine": "MinerU",
+  "displayedEngineVersion": "3.4.5",
+  "displayedEngineStatus": "完成",
+  "displayedCompletedAt": "2026-10-14T03:27:11.608Z",
+  "displayedTotalDurationMs": 427682,
+  "displayedMineruAttemptDurationMs": 394949,
+  "durationScope": "Reported whole route and whole MinerU attempt; no separate model/OCR timing or performance threshold.",
+  "displayedSamplePages": [
+    1,
+    2
+  ],
+  "displayedSampleReasons": [
+    "IMAGE_DOMINANT",
+    "NO_TEXT_LAYER"
+  ],
+  "quality": {
+    "reportedBlankPagePercent": 0,
+    "reportedGibberishPercent": 0,
+    "reportedTotalCharacters": 94,
+    "reportedAbnormalCharacters": 0,
+    "reportedAverageTokenProbabilityPercent": 99.8,
+    "reportedLeastCertainTokenProbabilityPercent": 91.4,
+    "reportedPerplexity": 1,
+    "scoredBlocks": 12,
+    "totalBlocks": 12,
+    "reportedLowConfidencePages": [],
+    "pages": [
+      {
+        "page": 1,
+        "textLayerCharacters": 0,
+        "imageAreaPercent": 100,
+        "ocrCharacters": 49,
+        "abnormalCharacters": 0
+      },
+      {
+        "page": 2,
+        "textLayerCharacters": 0,
+        "imageAreaPercent": 100,
+        "ocrCharacters": 45,
+        "abnormalCharacters": 0
+      }
+    ],
+    "humanAccuracyVerified": false,
+    "tokenProbabilityIsHumanAccuracy": false
+  },
+  "displayedHistoryCount": 3,
+  "displayedPriorFailures": [
+    {
+      "completedAt": "2026-10-13T14:32:54.489Z",
+      "totalDurationMs": 228784,
+      "mineruDurationMs": 162377,
+      "markitdownDurationMs": 32113,
+      "mineruError": "MODEL_LOAD_FAILED",
+      "fallbackError": "INVALID_RESPONSE"
+    },
+    {
+      "completedAt": "2026-10-13T13:58:43.796Z",
+      "totalDurationMs": 236852,
+      "mineruDurationMs": 168359,
+      "markitdownDurationMs": 31978,
+      "mineruError": "MODEL_LOAD_FAILED",
+      "fallbackError": "INVALID_RESPONSE"
+    }
+  ],
+  "oldFailuresPreservedInUi": true,
+  "normalEntryRequested": "start-portable.cmd",
+  "normalEntryExplicitlyConfirmed": false,
+  "normalEntryIdentifiedByImage": false,
+  "expectedWorkspaceId": "cfea0e20-aa31-4b06-967f-53afd1ff32bf",
+  "expectedSourceSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+  "expectedSourceBytes": 46383,
+  "workspaceId": null,
+  "materialId": null,
+  "sourceSha256": null,
+  "routeJobId": null,
+  "ocrJobId": null,
+  "priorEnvironmentEvidence": "diagnostics/vc-prerequisite-retest/receipt.json",
+  "environmentBoundByThisImage": false,
+  "rawRouteReceived": false,
+  "outputTextAndCoordinatesVerified": false,
+  "twoPageGroundTruthCompared": false,
+  "ocrItemFullyAccepted": false,
+  "jobCleanupVerified": false,
+  "globalCleanupVerified": false,
+  "cleanEnvironmentVerified": false,
+  "offlineVerified": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

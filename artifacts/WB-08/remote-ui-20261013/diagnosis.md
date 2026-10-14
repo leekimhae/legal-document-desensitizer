@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：854a确认系统VC已14.51、固定c10/包内/OS未变；c2f7同一冻结隔离Torch导入诊断通过，9 DLL成功、本次专用清理确认。仅诊断阶段通过，原initialize/模型/OCR/UI未执行，扫描PDF更新环境下待普通入口复验。安装截图/安装器身份与重启细节缺失如实登记，不阻止功能复试；不证明单一VC DLL根因。原3a/9fe失败、原扫描失败与包/候选历史全部保留，不回填。raw route/source及完整清理未核定。functionalAcceptance=false、distributionAllowed=false、productionReady=false，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
+最新状态：11:27真实窗口已显示synthetic-small-scan.pdf自动MinerU3.4.5完成，两页OCR49/45字、质量摘要可见，历史三次含两旧失败。只登记UI_COMPLETED_PENDING_ARTIFACTS，原始route/任务来源/两页正文坐标与清理待核，99.8%token概率不是人工准确率。此前VC14.51与c2f7隔离Torch通过保留诊断范围，原3a/9fe失败不改。功能/环境/离线/正式/分发/生产门禁不提升，WB-09未就绪。下面旧阶段保留当时范围，最新步骤见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -154,3 +154,10 @@ c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP�
 派生通过条件全部成立：completed/torch-imported/Torchtrue、errornull、worker/host0、stderr0、无错误超时、tree/ownSID/profile/owned根回收真。9项DLL成功，缓存5/203不当失败。74202ms含原完整校验及offline guard，是私有Python全阶段，不作独立Torch/DLL/model时间；atUtc02:34:35.122Z是报告初始化，不是准确完成时间。只有本诊断清理，globalfalse/ACLbaseline null；原initialize/模型/GUI/OCR/全功能都未通过。
 
 用户确认安装完成并缺截图；新库存证实固定系统文件/登记更新，无安装器身份或重启细节，不补造。当前证据足以继续实际功能复验，使用新VC14.51前置准确登记。下一步原start-portable.cmd、原WB08工作区的synthetic-small-scan.pdf自动重试一次，收完整卡/最新路由与OCR质量截图及对应route.json、两页实际OCR结果。先回普通窗口，不再造/跑初始化探针；旧错误保留、不扩分发/正式/生产状态。
+## 11:27 真实窗口扫描OCR显示完成
+
+[两未编辑截图/观察](diagnostics/scan-ui-retest-20261014/observation.json)结果767640B/237eff…8869，历史362053B/485b90…9a05，同为1920×1080，独立直接看像素核转写。synthetic-small-scan.pdf auto最终MinerU3.4.5，03:27:11.608Z完成，总427682ms/整引擎394949ms；抽样1/2 IMAGE_DOMINANT、NO_TEXT_LAYER。两页OCR49/45字=94、文本层0、图像100%，空白/乱码/异常0，评分块12/12、平均token99.8/最不确定91.4/困惑度1.00/低置信页无。该概率不是人工准确率，也不是模型性能门槛。
+
+历史保留03:27最新成功与前一天14:32:54.489/13:58:43.796两失败，MODEL_LOAD_FAILED与回退INVALID_RESPONSE仍可见。UI局部完成成立，截图没有source/material/workspace/job绑定及两页正文坐标/清理；普通入口为请求流程，未由图片单独证明。不升OCR完整单项或全功能，不更新原24项历史通过数。
+
+先从T机已知Case cfea0e20-aa31-4b06-967f-53afd1ff32bf的02_解析中间产物取最新route.json与对应ocr.json/ocr-complete.json（按11:27完成与源SHA120ef7…82828核对），不取整案件或其他工作区。原文件保留；取出后可依次docx-structure、docx-merged-table、doc-08自动解析各一次并留具名卡/历史。此刻只继续解析测试，正文/敏感识别/律师复核、人工处理、发布签署/重启/授权及失败恢复尚待。旧原件/工具/产品/模型不变，许可仍未核定。

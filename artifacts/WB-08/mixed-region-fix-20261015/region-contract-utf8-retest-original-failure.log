@@ -1,0 +1,33 @@
+AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+
+  File "C:\Users\29628\Desktop\2026������������\tools\review\region_harness.py", line 1062, in <module>
+
+    sys.exit(main())
+
+             ^^^^^^
+
+  File "C:\Users\29628\Desktop\2026������������\tools\review\region_harness.py", line 1057, in main
+
+    sys.stdout.write(json.dumps(document, ensure_ascii=False, sort_keys=True))
+
+UnicodeEncodeError: 'gbk' codec can't encode character '\U0001f600' in position 210023: illegal multibyte sequence
+
+
+
+1 !== 0
+
+    at engine (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-contract.test.mjs:37:10)
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-contract.test.mjs:68:17
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+✖ tests\product\region-contract.test.mjs (346.4421ms)

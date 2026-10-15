@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08RegionContractUtf8TargetedRetest",
+  "scope": "single pure Node/Python harness test file; no product or test edits",
+  "status": "targeted-harness-passed",
+  "originalFailure": {
+    "sourceLog": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+    "excerpt": "artifacts/WB-08/mixed-region-fix-20261015/region-contract-utf8-retest-original-failure.log",
+    "excerptSha256": "4948df575af3af3ce9504b147c93585713d82c016d3293b9b5dd2a66f2009cda",
+    "location": "tools/review/region_harness.py:1057 / sys.stdout.write(json.dumps(..., ensure_ascii=False))",
+    "exception": "UnicodeEncodeError",
+    "encoding": "gbk",
+    "codePoint": "U+1F600",
+    "classification": "Python stdout encoding boundary; original full-suite failure preserved separately"
+  },
+  "targeted": {
+    "startedAt": "2026-10-15T04:57:32.107Z",
+    "finishedAt": "2026-10-15T04:57:33.173Z",
+    "durationMs": 1066,
+    "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/region-contract.test.mjs",
+    "environment": {
+      "PYTHONIOENCODING": "utf-8:backslashreplace",
+      "PYTHONUTF8": "1"
+    },
+    "status": 0,
+    "signal": null,
+    "errorCode": null,
+    "counts": {
+      "tests": 9,
+      "suites": 0,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stdoutBytes": 1804,
+    "stderrBytes": 0
+  },
+  "log": {
+    "path": "artifacts/WB-08/mixed-region-fix-20261015/region-contract-utf8-retest.log",
+    "sha256": "23d6b4c51b93aff33d9936a6d2145ee8b9c4a1a297a2246895bf750ffd58c7a7"
+  },
+  "staticBoundary": {
+    "test": "tests/product/region-contract.test.mjs",
+    "pythonCommands": [
+      "regions",
+      "contract",
+      "sweep"
+    ],
+    "python": " .runtime/python/python.exe -B tools/review/region_harness.py",
+    "reads": [
+      "tests/product/fixtures/region-materials.json",
+      "desktop/shared/ocr-contract.ts",
+      "contracts/review/regions-v1.json"
+    ],
+    "syntheticPicturesAndCoordinatesInMemory": true,
+    "nativeHostStarted": false,
+    "actualUiStarted": false,
+    "rootBuildStarted": false,
+    "modelStarted": false,
+    "historicalArtifactWritten": false,
+    "pythonBytecodeWritten": false,
+    "environmentAppliedOnlyToTargetedChild": true
+  },
+  "functionalAcceptance": false,
+  "fullPassClaim": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

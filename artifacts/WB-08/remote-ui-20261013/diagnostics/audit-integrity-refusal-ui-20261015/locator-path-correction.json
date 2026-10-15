@@ -1,0 +1,12 @@
+{
+  "scope": "local guide generation defect caught before user delivery; not T product failure",
+  "rejectedLocator": "%LOCALAPPDATA%\\CaseRedactor\\workspaces\u0006c0b6283-3d31-4ec1-addc-cdc81b1176fc\u0004_审计与恢复\\state-v2\\mapping\\successors",
+  "controlCharacterCodepoints": [
+    6,
+    4
+  ],
+  "cause": "Non-raw Python Windows string consumed octal escapes. Exact locator and control-character test rejected it.",
+  "correction": "Replaced the fenced locator with a raw string; preserved initial 3 pass / 1 fail log.",
+  "productModified": false,
+  "targetExecutedRejectedLocator": false
+}

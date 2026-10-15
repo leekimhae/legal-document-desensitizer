@@ -1,0 +1,7 @@
+{
+  "command": "node --test --test-concurrency=1 --test-reporter=tap artifacts/WB-08/remote-ui-20261013/diagnostics/audit-integrity-refusal-ui-20261015/evidence.test.mjs",
+  "recordedAtUtc": "2026-10-15T13:05:56.5008037Z",
+  "exitCode": 1,
+  "expectedRed": true,
+  "reason": "Exact Windows locator check must reject the generated control characters before delivery; no product change"
+}

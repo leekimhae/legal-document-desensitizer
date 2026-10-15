@@ -238,6 +238,13 @@
       "evidence": [
         "diagnostics/restart-status-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "audit-zero-integrity-input-refusal-ui-20261015",
+      "actual": "同版17bfe905恢复页审计读取0条，校验映射报SENSITIVE_INTEGRITY_INPUT_INVALID且三项未返回。用户确认无本机口令窗口，缩小至首个mappingSnapshot预检查；源码已有V2读取，但普通UI缺vault.seal创建前置，未创建映射为优先候选，T尚未核。审计0不代表其他日志丢失。下一步仅查看mapping/successors目录列表，保留原案，不热修复/重建/清理。",
+      "evidence": [
+        "diagnostics/audit-integrity-refusal-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1206,6 +1213,13 @@
     "restartUserConfirmed": true,
     "restartStatusUiObserved": true,
     "restartStatusUiVersion": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
-    "restartStatusUiEvidence": "diagnostics/restart-status-ui-20261015/receipt.json"
+    "restartStatusUiEvidence": "diagnostics/restart-status-ui-20261015/receipt.json",
+    "auditReadUiTotal": 0,
+    "auditVerifyUiResult": "SENSITIVE_INTEGRITY_INPUT_INVALID",
+    "auditVerifySecretPromptShownUserConfirmed": false,
+    "auditIntegrityUiEvidence": "diagnostics/audit-integrity-refusal-ui-20261015/receipt.json",
+    "auditIntegrityVerified": false,
+    "targetMappingAbsentVerified": false,
+    "controlledRecoveryVerified": false
   }
 }

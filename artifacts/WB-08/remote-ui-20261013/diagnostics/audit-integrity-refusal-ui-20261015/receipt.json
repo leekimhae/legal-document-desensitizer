@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T13:04:32.342406+00:00",
+  "scope": "target audit read returned zero and mapping integrity precheck refused; no secret prompt or claims returned",
+  "workspaceIdContext": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "asset": {
+    "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-1327089f-6e18-41ad-816f-2d3a9c603e85.png",
+    "path": "01-integrity-input-refused.png",
+    "bytes": 465558,
+    "sha256": "42e1e37b8e44a270e373b44ee9de44662e391ced6f6d9307b5f7d7056df4d77c",
+    "width": 1993,
+    "height": 1227
+  },
+  "ui": {
+    "auditTotal": 0,
+    "auditDisplayed": 0,
+    "integrityErrorCode": "SENSITIVE_INTEGRITY_INPUT_INVALID",
+    "integrityErrorMessage": "完整性校验请求无效，未开始校验。",
+    "integrityClaimsVisible": false,
+    "currentReleaseUnchanged": true,
+    "unclaimedCandidateCount": 0
+  },
+  "userConfirmation": {
+    "question": "点击“校验映射三项完整性”后，出现错误前是否弹出了本机口令窗口？",
+    "answer": "没有弹出口令窗口，直接报错",
+    "noSecretPromptConfirmed": true
+  },
+  "sourceFindings": {
+    "firstMappingSnapshotPrecedesSecretPrompt": true,
+    "v2MappingReadAlreadySupported": true,
+    "ordinaryRendererVaultSealEntryFound": false,
+    "publicationOrResolveAutomaticallySealsMapping": false,
+    "preferredCandidate": "mapping has no activated vault.seal generation; not confirmed on target",
+    "auditZeroMeaning": "fixed audit log absent or empty is a valid zero read; does not prove other ledgers absent",
+    "mappingSuccessorDirectory": "04_审计与恢复/state-v2/mapping/successors"
+  },
+  "limits": {
+    "targetMappingAbsentConfirmed": false,
+    "targetMappingCorruptionConfirmed": false,
+    "wrongPassphraseConfirmed": false,
+    "targetAuditLossConfirmed": false,
+    "integrityVerificationPassed": false,
+    "controlledRecoveryExecuted": false,
+    "rootCauseConfirmedOnTarget": false,
+    "productFixed": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

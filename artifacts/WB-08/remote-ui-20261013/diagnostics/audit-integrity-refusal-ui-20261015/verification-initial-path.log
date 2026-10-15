@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: received integrity-refusal screenshot retains its source bytes and full PNG dimensions
+ok 1 - received integrity-refusal screenshot retains its source bytes and full PNG dimensions
+  ---
+  duration_ms: 2.4499
+  type: 'test'
+  ...
+# Subtest: zero audit and pre-prompt refusal remain separate from completed integrity claims
+ok 2 - zero audit and pre-prompt refusal remain separate from completed integrity claims
+  ---
+  duration_ms: 0.3764
+  type: 'test'
+  ...
+# Subtest: metadata locator uses the actual mapping resource and a literal Windows path without control characters
+not ok 3 - metadata locator uses the actual mapping resource and a literal Windows path without control characters
+  ---
+  duration_ms: 1.8568
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\audit-integrity-refusal-ui-20261015\\evidence.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '%LOCALAPPDATA%\\CaseRedactor\\workspaces\x06c0b6283-3d31-4ec1-addc-cdc81b1176fc\x04_审计与恢复\\state-v2\\mapping\\successors'
+    - '%LOCALAPPDATA%\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc\\04_审计与恢复\\state-v2\\mapping\\successors'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '%LOCALAPPDATA%\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc\\04_审计与恢复\\state-v2\\mapping\\successors'
+  actual: '%LOCALAPPDATA%\\CaseRedactor\\workspaces\x06c0b6283-3d31-4ec1-addc-cdc81b1176fc\x04_审计与恢复\\state-v2\\mapping\\successors'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/audit-integrity-refusal-ui-20261015/evidence.test.mjs:41:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: candidate missing mapping and zero privacy audit do not become target corruption or loss claims
+ok 4 - candidate missing mapping and zero privacy audit do not become target corruption or loss claims
+  ---
+  duration_ms: 0.1168
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 215.3833

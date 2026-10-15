@@ -1,0 +1,27 @@
+{
+  "reviewers": [
+    "/root/integrity_input_failure_review",
+    "/root/audit_zero_v2_review"
+  ],
+  "scope": "read-only source and received UI analysis; no target mapping contents, keys, native execution or product edits",
+  "confirmedSourceMechanisms": [
+    "mappingSnapshot already uses registered V2 storage and reads the activated mapping resource before collectSecret.",
+    "No activated successor gives an empty mapping head; the integrity precheck then refuses INPUT_INVALID. Generic container and business receipt/binding failures can also yield this code.",
+    "Normal renderer ts/tsx has no vault.seal entry; resolve and publication do not automatically create the encrypted mapping.",
+    "audit.read returns zero when the fixed audit-log.jsonl is absent or empty; generation and idempotency records are separate.",
+    "Current audit append call sites include recovery-session mapping-recovered results; vault.seal was not found to automatically append this privacy audit log."
+  ],
+  "sourceReferences": [
+    "desktop/electron/release/release-audit-engine-session.ts:67-92",
+    "desktop/electron/release/release-audit-engine-session.ts:125-126",
+    "desktop/electron/release/release-audit-engine-session.ts:144-149",
+    "desktop/electron/case/generation-store.ts:92-129",
+    "desktop/electron/case/case-controller.ts:505-569",
+    "desktop/shared/activation-contract.ts:7-18",
+    "desktop/shared/sensitive-contract.ts:886",
+    "python-core/desensitizer_core/sidecar_worker.py:1363-1369"
+  ],
+  "metadataOnlyNextStep": "Inspect names/count of fixed mapping/successors directory, not mapping objects or any secret. Salt metadata, if later needed, belongs to 03_实体与映射/vault-passphrase.json.",
+  "targetMissingMappingConfirmed": false,
+  "productModified": false
+}

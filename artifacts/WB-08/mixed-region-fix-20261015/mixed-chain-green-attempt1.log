@@ -1,0 +1,30 @@
+{"phase":"mixed-region-action-start","action":"scan.run"}
+{"phase":"mixed-region-action-complete","action":"scan.run","elapsedMs":92493,"ok":true}
+{"phase":"mixed-region-action-start","action":"resolve.run"}
+{"phase":"mixed-region-action-complete","action":"resolve.run","elapsedMs":92977,"ok":true}
+{"phase":"mixed-region-action-start","action":"region.plan"}
+{"phase":"mixed-region-action-complete","action":"region.plan","elapsedMs":91599,"ok":true}
+{"phase":"mixed-region-action-start","action":"review.list"}
+{"phase":"mixed-region-action-complete","action":"review.list","elapsedMs":1429,"ok":true}
+{"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-15T01:48:07.892Z"}
+{"phase":"test-recovery-complete","jobs":1,"elapsedMs":38220}
+✖ v2 mixed OCR and three verified-text routes retain the whole case through review, manual rules and safe publication (388567.78ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 389003.2109
+
+✖ failing tests:
+
+test at tests\product\region-mixed-case-chain.test.mjs:34:1
+✖ v2 mixed OCR and three verified-text routes retain the whole case through review, manual rules and safe publication (388567.78ms)
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at documentIds (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-mixed-case-chain.test.mjs:31:44)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-mixed-case-chain.test.mjs:81:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

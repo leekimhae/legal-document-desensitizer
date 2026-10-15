@@ -1,0 +1,216 @@
+{
+  "startedAt": "2026-10-15T01:55:51.138Z",
+  "command": "pnpm test",
+  "baseCommit": "ecd356f55cadf230467766ef77175f092a86d0b6",
+  "sources": [
+    {
+      "path": "desktop/electron/case/case-controller.ts",
+      "bytes": 123790,
+      "sha256": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc"
+    },
+    {
+      "path": "desktop/electron/case/region-input-stage.ts",
+      "bytes": 9871,
+      "sha256": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d"
+    },
+    {
+      "path": "desktop/electron/sidecar/route-record-store.ts",
+      "bytes": 16895,
+      "sha256": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/regions.py",
+      "bytes": 54078,
+      "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433"
+    },
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "bytes": 136900,
+      "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+    },
+    {
+      "path": "tests/product/region-mixed-case-chain.test.mjs",
+      "bytes": 15691,
+      "sha256": "32d198fbd0fe7a7df7b2ef2db4561e95694afbb69145d900be896a2b4746f6bb"
+    },
+    {
+      "path": "tests/product/fixtures/region-mixed-case.mjs",
+      "bytes": 7242,
+      "sha256": "3d36ea82bec48103d14afe117ca557f2c42800705ffef29f0bae74eb3aa144f3"
+    }
+  ],
+  "dirtyFilesBeforeSuite": [
+    {
+      "path": "artifacts/T02.5/recovered-1366x768.png",
+      "bytes": 140874,
+      "sha256": "a58fbe2489c1caeb1eff77a625c7b4a8d0f7d13c66bf378c46d9f6380b0d222e"
+    },
+    {
+      "path": "artifacts/T02.5/recovery-window.json",
+      "bytes": 3523,
+      "sha256": "121421a91e88df632f1bbda8edd00c23eac7653aa708c0118e8842ac2a357387"
+    },
+    {
+      "path": "artifacts/T03.2/sidecar-service-acceptance.json",
+      "bytes": 12391,
+      "sha256": "7f3b7b864d2cd262136d813653a6f27a15800dd8337e8d9d2eeee11cda06ce10"
+    },
+    {
+      "path": "artifacts/T03.3/office-service-acceptance.json",
+      "bytes": 12423,
+      "sha256": "80a934b805242a09762fec956355c147bc22aa43d6612a65f2f3cea9b0cc1d28"
+    },
+    {
+      "path": "artifacts/T03.4/pdf-routing-acceptance.json",
+      "bytes": 12391,
+      "sha256": "0a1809ad6fb8bee92a5d094145ef48a51ea2010e743d9afb0a133908f6ae6bd3"
+    },
+    {
+      "path": "artifacts/T04.2/native-tree.json",
+      "bytes": 7871,
+      "sha256": "13d33bb9207107229dbfba040f84b68b365649c4b407227c467f768f8b002b16"
+    },
+    {
+      "path": "artifacts/T04.4/routing-acceptance.json",
+      "bytes": 29026,
+      "sha256": "3c84826767513ee2e7abf0bb7ad51a184bd70cd6e09b794f2f0d693a621dd3eb"
+    },
+    {
+      "path": "artifacts/T06.1/findings-list-acceptance.json",
+      "bytes": 20789,
+      "sha256": "8eb3e1ec96a78f7d798d472e7c2914e21db5ce2fbad9113edd5d3a628b88bedb"
+    },
+    {
+      "path": "artifacts/T06.1/findings-ui/task3/findings.png",
+      "bytes": 91435,
+      "sha256": "8aa6318cfd53a6380fe58a2897db6114310871aa6af03757c435798c3ca3219b"
+    },
+    {
+      "path": "artifacts/T06.1/findings-window.json",
+      "bytes": 16255,
+      "sha256": "dd04c81f235ccdae7657ef55a8883b330982b9d30e4792b988e49c7712a52517"
+    },
+    {
+      "path": "artifacts/T06.2/preview-acceptance.json",
+      "bytes": 19530,
+      "sha256": "7e987d18fc03f1895b5676b064d83d474359b02f3ee32fd53be7adb56941e3cd"
+    },
+    {
+      "path": "artifacts/T06.2/preview-window.json",
+      "bytes": 34568,
+      "sha256": "ca748dd5ff4b08b714a6b5c8ff079e895d62fb6eb5bc56b1405d0a3bb0a82f20"
+    },
+    {
+      "path": "artifacts/T07.1/safe-markdown-acceptance.json",
+      "bytes": 52430,
+      "sha256": "e4eb56c5083caa6f75a38d00442ebe6a7a9d3d6ade8b8d4db5742277d2a45597"
+    },
+    {
+      "path": "artifacts/T07.2/agent-index-acceptance.json",
+      "bytes": 53685,
+      "sha256": "b89b6111d27ba26c300f0dc65c5bcc19d3c2059aeeaef7367fdebd3cc820b1a7"
+    },
+    {
+      "path": "artifacts/T07.3/release-allowlist-acceptance.json",
+      "bytes": 80140,
+      "sha256": "22aaed1b59355163b8f0d6d12eacbc5943540978e6f952484463ddfd3be6125b"
+    },
+    {
+      "path": "artifacts/T09.4/engine-agent-read.json",
+      "bytes": 7203,
+      "sha256": "ac8d9276c43b960cc39e7e63b10ecf8555a6281dea472857d84e96d013d5416c"
+    },
+    {
+      "path": "artifacts/T09.4/engine-review-publish.json",
+      "bytes": 4858,
+      "sha256": "d0cded24f186a1fb233a44ed28558eb07958e34e430307727a32b7e89b4e38a4"
+    },
+    {
+      "path": "artifacts/T09.4/session-first.json",
+      "bytes": 10146,
+      "sha256": "9b163d45bffd5755b516bc292f798123269c87c391af175cc08385e4a7dfa5cd"
+    },
+    {
+      "path": "artifacts/T09.4/session-restart-after-publish.json",
+      "bytes": 9185,
+      "sha256": "38227b2380aa190007aff76133d10e7b0dd0dffffd8166abfaa817c15ea0658e"
+    },
+    {
+      "path": "artifacts/T09.4/session-restart-before-publish.json",
+      "bytes": 9185,
+      "sha256": "7656caaeb51c5d2bae47f95306f5b893f3d8505ee6f34c19321e257f04dba347"
+    },
+    {
+      "path": "artifacts/WB-05/publication-capacity-measurement.json",
+      "bytes": 975,
+      "sha256": "02975cd4e1190ef33ed3611b9f75709685f4ed343b0b83d988e4561eb38970ec"
+    },
+    {
+      "path": "artifacts/WB-05/publication-dashboard-stdout.log",
+      "bytes": 24,
+      "sha256": "d497b9befb1eee8975a7fa4dd4fdc24b500d58c7e0c879c5653b55d3741d51dd"
+    },
+    {
+      "path": "artifacts/WB-08/remote-ui-20261013/diagnostics/region-source-refusal-ui-20261015/evidence.test.mjs",
+      "bytes": 4155,
+      "sha256": "74e46a2983532ab2f74b753d44f402727d0c701a63657f965952c5c67f6742a3"
+    },
+    {
+      "path": "desktop/electron/case/case-controller.ts",
+      "bytes": 123790,
+      "sha256": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc"
+    },
+    {
+      "path": "desktop/electron/case/region-input-stage.ts",
+      "bytes": 9871,
+      "sha256": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d"
+    },
+    {
+      "path": "desktop/electron/sidecar/route-record-store.ts",
+      "bytes": 16895,
+      "sha256": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/regions.py",
+      "bytes": 54078,
+      "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433"
+    },
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "bytes": 136900,
+      "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+    },
+    {
+      "path": "python-core/tests/test_final_regions.py",
+      "bytes": 20969,
+      "sha256": "03d15b9c8df82843a1e36c6a91ed9f626d891c054dd176ab905b05dcc5225a9a"
+    },
+    {
+      "path": "python-core/tests/test_publish_safe_text_worker.py",
+      "bytes": 14594,
+      "sha256": "a3b38d9ce3e938a9442d03d501430657f6a4f12148898f1c168c980ccea15fed"
+    },
+    {
+      "path": "python-core/tests/test_region_worker_products.py",
+      "bytes": 10672,
+      "sha256": "2153be29e85e9be0d2953f85cb83ec5542cca1d20f04eac9074cd07c80edf13d"
+    },
+    {
+      "path": "python-core/tests/test_sensitive_regions.py",
+      "bytes": 33022,
+      "sha256": "92e99033dbf75fd457c2d1716d134c7fad66a530467ed4420f78d1864f909786"
+    },
+    {
+      "path": "tests/product/case-parsed-source.test.mjs",
+      "bytes": 17053,
+      "sha256": "bc58e82a7b155602a3178f33f975b2cf652a070ec9ef705ebbcc1baf25b0400a"
+    },
+    {
+      "path": "tests/product/region-input-stage.test.mjs",
+      "bytes": 7724,
+      "sha256": "cbf43c5834930e57b836314a182b88ecb1b7a65d1c50de6596d05350f1ebcbe9"
+    }
+  ],
+  "targetRetest": false,
+  "functionalAcceptance": false
+}

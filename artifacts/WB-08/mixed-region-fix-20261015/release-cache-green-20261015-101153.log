@@ -1,0 +1,22 @@
+Boundary: test fixture compatibility only; all worker, native broker, disk package and publication-lock access remains stubbed.
+✔ plan deduplicates only final-plan jobs and discards the cache after each lock (56.5203ms)
+✔ plan recomputes after safe-text work and refuses changed source with cleanup (18.2229ms)
+✔ plan recomputes the final witness and refuses image/preview drift with cleanup (20.0233ms)
+✔ plan refuses a safe-text package missing a verified-text document with cleanup (15.1809ms)
+✔ publish deduplicates only final-plan jobs and discards the cache after each lock (22.3094ms)
+✔ publish recomputes after safe-text work and refuses changed source with cleanup (11.5807ms)
+✔ publish recomputes the final witness and refuses image/preview drift with cleanup (14.6028ms)
+✔ publish refuses a safe-text package missing a verified-text document with cleanup (15.3865ms)
+✔ cache keys cover canonical payloads and still read fresh inputs on every unstaged call (11.3092ms)
+✔ a throw failure is never cached (8.4907ms)
+✔ a schema failure is never cached (8.9784ms)
+✔ a digest failure is never cached (9.6709ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.8001
+ExitCode: 0

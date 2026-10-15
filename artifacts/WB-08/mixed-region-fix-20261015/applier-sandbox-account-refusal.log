@@ -1,0 +1,252 @@
+✔ installer is present before exercising any mutable synthetic target (1.0602ms)
+✖ synthetic apply replaces exactly nine existing files and retains nine verified backups (1525.5241ms)
+✖ all-nine candidate state is idempotent without a new backup or write (2906.7124ms)
+✖ one candidate mixed with four originals is rejected before backup or writes (1527.2534ms)
+✖ wrong original bytes and wrong payload SHA stop before all writes (1505.4479ms)
+✖ each missing or modified unchanged host prerequisite blocks original and already-applied states (1520.6641ms)
+✖ injected failure after each write restores all originals and keeps backup (1474.4034ms)
+✔ real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes (1467.3513ms)
+✖ real junction in target ancestor blocks before backup and does not touch sibling data (1458.8836ms)
+✖ live related process and unknown path stop without process termination (1543.0293ms)
+✖ incomplete, unsafe, null third-old, malformed types and open shapes are refused (1578.3648ms)
+✔ normal contract pins nine baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints (1509.5032ms)
+✔ script shares old repair mutex and UTF8 wrapper without kill or native operations (0.5859ms)
+✔ every one of the 510 nonterminal old/candidate combinations is refused by the real state reader (38905.2657ms)
+✖ each interrupted one-through-eight write prefix is refused before backup and writes (1503.5093ms)
+✔ the unchanged host prerequisite set is complete and excludes every replaced path (0.1751ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 6
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58524.0732
+
+✖ failing tests:
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:60:1
+✖ synthetic apply replaces exactly nine existing files and retains nine verified backups (1525.5241ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:62:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:66:1
+✖ all-nine candidate state is idempotent without a new backup or write (2906.7124ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:68:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:72:1
+✖ one candidate mixed with four originals is rejected before backup or writes (1527.2534ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'STATE_MIXED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:74:72)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'STATE_MIXED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:76:1
+✖ wrong original bytes and wrong payload SHA stop before all writes (1505.4479ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'HASH_MISMATCH'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:80:73)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'HASH_MISMATCH',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:83:1
+✖ each missing or modified unchanged host prerequisite blocks original and already-applied states (1520.6641ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'PREREQUISITE_MISMATCH'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:86:73)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'PREREQUISITE_MISMATCH',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:91:1
+✖ injected failure after each write restores all originals and keeps backup (1474.4034ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'TEST_FAILURE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:93:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'TEST_FAILURE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:100:1
+✖ real junction in target ancestor blocks before backup and does not touch sibling data (1458.8836ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'PATH_REPARSE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:102:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'PATH_REPARSE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:104:1
+✖ live related process and unknown path stop without process termination (1543.0293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'PROCESS_LIVE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:105:143)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'PROCESS_LIVE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:107:1
+✖ incomplete, unsafe, null third-old, malformed types and open shapes are refused (1578.3648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'CONTRACT_INVALID'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:110:151)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'CONTRACT_INVALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\mixed-region-fix-20261015\repair-bundle\apply-repair.test.mjs:150:1
+✖ each interrupted one-through-eight write prefix is refused before backup and writes (1503.5093ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ACCOUNT_SCOPE_MISMATCH'
+  - 'STATE_MIXED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mixed-region-fix-20261015/repair-bundle/apply-repair.test.mjs:153:73)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ACCOUNT_SCOPE_MISMATCH',
+    expected: 'STATE_MIXED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

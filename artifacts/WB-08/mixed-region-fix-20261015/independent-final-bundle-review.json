@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "independent-read-only-incremental-bundle-review",
+  "reviewedAtUtc": "2026-10-15T02:14:25.8322695Z",
+  "productSourceCommit": "0787366bb4c89d2cff4c26b75900e63dfad5c2c2",
+  "result": "No blocking defect found in the reviewed candidate assets, installer, provenance composition, or scope/state claims.",
+  "blockingFindings": [],
+  "sourceBindings": [
+    {
+      "path": "compose-baseline.py",
+      "sha256": "fc9dd50931cb3334893d1ec0db06d5cc6d6783ee1883cdb5b0a77850fe2f1367"
+    },
+    {
+      "path": "build-main.config.mjs",
+      "sha256": "8a385d9b2aebe5045cd1219f86c98aee51c4e8071c7ef33ad1dafc20b6e3aab3"
+    },
+    {
+      "path": "build-staged-hosts.mjs",
+      "sha256": "7ad31af9ebcec424709a01dba910d63fc7e24950c94b61bb5ba661507c71a4f3"
+    },
+    {
+      "path": "prepare-payload.mjs",
+      "sha256": "a20466990b6cc6d5e59297c1765c8d6d0c3e9b163411608dae7c02a698f397be"
+    },
+    {
+      "path": "make-contract.mjs",
+      "sha256": "4b86606ea20978dc4768b6ba28bbdc1885bfe646c957a354c3b25e7884ccc193"
+    },
+    {
+      "path": "make-applier.mjs",
+      "sha256": "4bf4487d1b46d873bebbe705f9e9f1c4b5aa9e861c8a31a913de3f4dbbb0b6aa"
+    },
+    {
+      "path": "package-repair.py",
+      "sha256": "a3180766f03543a203244896b96fedf29ba377c151a2bec386d565598c3b0684"
+    },
+    {
+      "path": "asset-model.mjs",
+      "sha256": "3259e3cc11f84e40010a9e57b03fdb7403cdc4a6cc0f99c7317b4ecd158e106d"
+    },
+    {
+      "path": "asset-validation.test.mjs",
+      "sha256": "6df147de28f0c7d6e2524d2dd5cbafa6df4ed719e33cf52117234ef26240c68c"
+    },
+    {
+      "path": "repair-bundle/apply-repair.ps1",
+      "sha256": "7fc005226b6b5d4172208e41a135bb58b611e87e84da8d76d2490f8e91b6d891"
+    },
+    {
+      "path": "repair-bundle/apply-repair.cmd",
+      "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+    },
+    {
+      "path": "repair-bundle/apply-repair.test.mjs",
+      "sha256": "668dcadf1e9f61178978cb394e4e6737b9ad234e3df773e30fb744f6a0e09ab6"
+    },
+    {
+      "path": "repair-bundle/repair-contract.json",
+      "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+    },
+    {
+      "path": "repair-bundle/repair-prerequisites.json",
+      "sha256": "292176d34d75f8507ad168fb7f86f718128dd079774acc5ccb1062e6fde4f9ce"
+    },
+    {
+      "path": "repair-bundle/README.txt",
+      "sha256": "f4ce70fc97d2c4130cacbdb72b465d622cc26ce227832f7b0187c89461b64def"
+    },
+    {
+      "path": "build-assets.md",
+      "sha256": "f219552da64cc729598aea4d4c00f8410bb79611c1358074cecc2e1393ba2af1"
+    },
+    {
+      "path": "baseline-composition.json",
+      "sha256": "cc6379547be746d22208727d0409dabafdfa2bc9f0c1a3cb8e764ecafde71150"
+    },
+    {
+      "path": "staged-host-build.json",
+      "sha256": "cb4b0cd72400b9400513f2e8f860de4e6b9c8e0b4447819eec2faf1a098cf316"
+    },
+    {
+      "path": "payload-build.json",
+      "sha256": "05fbb4a38f528bd8d55d476fb4d3c318ec96f532edbabbce727711f0566032d5"
+    },
+    {
+      "path": "contract-source-binding.json",
+      "sha256": "39d815a2b42e43948a38d2e20813e254f1315cde7c898948619cbb93608c5746"
+    },
+    {
+      "path": "package-verification.json",
+      "sha256": "c006d2514730bda711218d65b2b405c43f510335aab6bef23f8dd9131ebda4e0"
+    },
+    {
+      "path": "asset-validation.log",
+      "sha256": "cdaf22233aa315b67cc0a4cd5c8e5b9862793f96cf3a973fae47ade663fb6cf6"
+    },
+    {
+      "path": "applier-green-authorized.log",
+      "sha256": "d98d58a026fdbe519b8a8f588e2566d66cbc4bba424fac00875a661ca720413d"
+    }
+  ],
+  "package": {
+    "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d",
+    "bytes": 1925478,
+    "crcResultSource": "Existing package-verification.json and package-repair.log; reviewer did not rerun packaging or CRC tests.",
+    "independentArchiveSha256MatchesReport": true,
+    "path": "WB08-mixed-region-repair-0787366b.zip",
+    "independentArchiveMemberHashesMatchSiblingFiles": true,
+    "members": 13
+  },
+  "independentReadChecks": {
+    "changedPayloadManifestRows": [
+      "out/main/chunks/window-Bsmbn-rA.js",
+      "out/native/MineruHost.exe",
+      "out/native/SidecarHost.exe",
+      "python-core/desensitizer_core/sensitive/regions.py",
+      "python-core/desensitizer_core/sidecar_worker.py"
+    ],
+    "entryFingerprintsChecked": 18,
+    "mineruTableAndBinaryPins": 13,
+    "candidateManifestRows": 30447,
+    "currentCsharpAndNormalBuilderDiffFromQuietE51": "none",
+    "unchangedIncludedMainEntries": [
+      "out/main/index.js",
+      "out/main/chunks/acceptance-material-DlOrjlWm.js",
+      "out/main/chunks/acceptance-ocr-BlMgRvh2.js"
+    ],
+    "currentSourceSnapshotFilesChecked": 180,
+    "hostPinUnion": 67,
+    "sidecarTableAndBinaryPins": 56,
+    "fingerprintMismatches": 0,
+    "hostPinMismatches": 0,
+    "sourceSnapshotMismatches": 0,
+    "baselineManifestRows": 30447,
+    "contractSha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356",
+    "unchangedPrerequisites": 65,
+    "prerequisiteFingerprintsChecked": 130
+  },
+  "reviewedProperties": [
+    "Original full ZIP and e51 then 8928 overlays are fingerprinted in order; target manifest is ef949f8daeed87a84c908c864a923f3fa51d9f6c02e112e4bd77bc86cf97a795.",
+    "Two approved Python files overlay the selected exact baseline; 65 other host-pinned paths use baseline bytes, including dirty developer agent_index.py exclusion and quiet stdio/mineru behavior.",
+    "Normal builders run in a private source root; binaries embed each generated integrity path and hash. No native host execution is inferred.",
+    "Four Main outputs use original target filenames, closed relative imports, unchanged export aliases and unchanged bare dependency set.",
+    "Installer validates the fixed nine-file whitelist and 65 prerequisite whitelist, exact baseline fingerprints, finalized contract, false acceptance/distribution/production gates, real SID/ProfileList and LocalAppData account, fixed T root, plain ancestors and process inventory.",
+    "The installer backs up all old files and stages all candidates before writes; Python and host integrity move before Main and manifest commits last. Failure rollback reverses written paths and only asserts complete after verifying every original.",
+    "Complete candidate state is idempotent, partial states refuse before writes, report fields avoid raw exception/document output, and no process kill, model install, ACL mutation, or GitHub operation is present.",
+    "Source contract finalization binds 180 captured sources to explicit product commit; source finalization remains separate from target functional acceptance.",
+    "ZIP is exclusive-create with exactly 13 fixed handoff/payload members; independent archive-member hashes equal current sibling files.",
+    "README and build guide do not claim T retest or complete product regression passed, and preserve all three false gates."
+  ],
+  "existingLogsReviewed": {
+    "fullProductRegression": "Still owned by root and in flight at review; no full-regression pass is asserted here.",
+    "assetValidation": {
+      "skipped": 0,
+      "pass": 4,
+      "fail": 0,
+      "tests": 4
+    },
+    "syntheticApplier": {
+      "skipped": 0,
+      "pass": 19,
+      "includes": "510 synthetic partial states, nine injected rollback boundaries, 65 prerequisite probes, account/path/process/reparse/idempotency/finalization cases",
+      "fail": 0,
+      "tests": 19
+    },
+    "pythonStdioUtf8Retest": {
+      "pass": 24,
+      "fail": 0,
+      "tests": 24
+    }
+  },
+  "limitations": [
+    "Review used source reads, fingerprinting, binary string inspection and archive reads only. No tests, packaging, builds, native hosts, sandbox profiles or model processes were started.",
+    "Existing developer-host logs are evidence of their stated synthetic/static scopes only.",
+    "Target T execution and original-case revalidation have not occurred; this is a candidate bundle review, not functional or distribution acceptance.",
+    "Only this independent-final-bundle-review.json evidence file was written by this review."
+  ]
+}

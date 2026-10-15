@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08MixedRegionAssetHandoff",
+  "productSourceCommit": "0787366bb4c89d2cff4c26b75900e63dfad5c2c2",
+  "sourceFinalized": true,
+  "originalCaseId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "targetPrerequisites": [
+    "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "8928b9db54222c7786527ba0407b16af180a3782"
+  ],
+  "zip": {
+    "name": "WB08-mixed-region-repair-0787366b.zip",
+    "bytes": 1925478,
+    "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d",
+    "members": 13
+  },
+  "contract": {
+    "path": "repair-bundle/repair-contract.json",
+    "bytes": 15532,
+    "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+  },
+  "applier": {
+    "path": "repair-bundle/apply-repair.ps1",
+    "bytes": 31128,
+    "sha256": "7fc005226b6b5d4172208e41a135bb58b611e87e84da8d76d2490f8e91b6d891"
+  },
+  "readme": {
+    "path": "repair-bundle/README.txt",
+    "bytes": 3194,
+    "sha256": "f4ce70fc97d2c4130cacbdb72b465d622cc26ce227832f7b0187c89461b64def"
+  },
+  "manifest": {
+    "path": "repair-bundle/payload/便携清单.json",
+    "bytes": 7230776,
+    "sha256": "1b4e0efcf0734f1506e0fcb829152494aefb7bbe9148b612b420bcebf1995985"
+  },
+  "validation": {
+    "applier": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "log": "applier-green-authorized.log",
+      "partialCombinationsRefused": 510,
+      "interruptedPrefixesRefused": 8,
+      "writeFailureRollbackPoints": 9,
+      "unchangedPrerequisitesExercised": 65
+    },
+    "assets": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "asset-validation.log"
+    },
+    "lint": {
+      "exitCode": 0,
+      "log": "assets-lint.log"
+    },
+    "zipCRC": true,
+    "zipMemberByteEquality": true
+  },
+  "safety": {
+    "nativeHostExecuted": false,
+    "realProfileCreated": false,
+    "productExecuted": false,
+    "rootOutNativeWritten": false,
+    "oldBundleOrZipWritten": false
+  },
+  "remainingGates": [
+    "root product-suite exit and independent final bundle review",
+    "T original-case functional retest"
+  ],
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

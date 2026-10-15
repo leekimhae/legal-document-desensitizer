@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "independent-read-only-source-review",
+  "reviewedAtUtc": "2026-10-15T01:59:58.8891159Z",
+  "baselineCommit": "ecd356f55cadf230467766ef77175f092a86d0b6",
+  "reviewedState": "working-tree",
+  "sourceBindings": [
+    {
+      "sha256": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+      "path": "desktop/electron/sidecar/route-record-store.ts"
+    },
+    {
+      "sha256": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+      "path": "desktop/electron/case/region-input-stage.ts"
+    },
+    {
+      "sha256": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+      "path": "desktop/electron/case/case-controller.ts"
+    },
+    {
+      "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+      "path": "python-core/desensitizer_core/sensitive/regions.py"
+    },
+    {
+      "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+      "path": "python-core/desensitizer_core/sidecar_worker.py"
+    }
+  ],
+  "blockingFindings": [],
+  "introducedFindings": [],
+  "result": "No blocking or introduced source defect found within the approved mixed-source OCR repair scope.",
+  "checked": [
+    "Explicit sourceKind returned with text/provenance from the same latest route snapshot; newer failed route refuses.",
+    "Main requires current imported document IDs and receipt document IDs to be the same complete set, and seals each receipt-ordered text against length and SHA-256.",
+    "Full caseDocuments metadata travels with an exact ordered OCR materials subset; no missing-page text fallback.",
+    "OCR has two UUID jobs; verified-text has two UUID jobs or both null.",
+    "Only region-input-v2 with mandatory caseDocuments is accepted by file-backed workers.",
+    "Python validates full ordered receipt/text cohort, findings and manual hit spans; non-OCR undecided and unresolved decisions still block final readiness.",
+    "Full provenance participates in source/context digest; Main readiness preview and safe-text publication cover every full-case document.",
+    "Only real OCR pages are staged/rendered; public OCR material/page minima remain unchanged.",
+    "Existing raw staging removal paths are unchanged; no UI, production/distribution gate, or GitHub mutation in reviewed product diff."
+  ],
+  "testReview": [
+    "tests/product/region-source-input.test.mjs",
+    "tests/product/case-parsed-source.test.mjs",
+    "tests/product/region-input-stage.test.mjs",
+    "tests/product/region-mixed-case-chain.test.mjs",
+    "tests/product/fixtures/region-mixed-case.mjs",
+    "python-core/tests/test_sensitive_regions.py",
+    "python-core/tests/test_final_regions.py",
+    "python-core/tests/test_region_worker_products.py",
+    "python-core/tests/test_publish_safe_text_worker.py"
+  ],
+  "nonBlockingObservations": [
+    {
+      "condition": "A current imported original file is missing or fails import integrity.",
+      "effect": "The initial routes.inputs lookup can raise ENOENT/ImportError outside the SidecarError translation, so the public/readiness answer is INTERNAL_ERROR rather than a region-source blocker.",
+      "line": 1119,
+      "classification": "Existing fail-closed diagnostics boundary, not an introduced safety bypass or a blocker for this repair; baseline ocrSource also reads inputs before its caller SidecarError mapping.",
+      "path": "desktop/electron/case/case-controller.ts"
+    }
+  ],
+  "limitations": [
+    "Static source and test review only. No tests, native processes, model operations, or builds were started by this reviewer.",
+    "Root owns the active serialized pnpm test; its unfinished result is not treated as a source defect or as passing.",
+    "No target-machine revalidation, acceptance promotion, commit, or GitHub action was performed.",
+    "Pre-existing unrelated dirty files, especially publish/agent_index.py, were not edited."
+  ]
+}

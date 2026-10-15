@@ -1,0 +1,180 @@
+Boundary: test fixture compatibility only; all worker, native broker, disk package and publication-lock access remains stubbed.
+✖ plan deduplicates only final-plan jobs and discards the cache after each lock (17.8276ms)
+✖ plan recomputes after safe-text work and refuses changed source with cleanup (2.6643ms)
+✖ plan recomputes the final witness and refuses image/preview drift with cleanup (3.0737ms)
+✖ plan refuses a safe-text package missing a verified-text document with cleanup (2.461ms)
+✖ publish deduplicates only final-plan jobs and discards the cache after each lock (1.4359ms)
+✖ publish recomputes after safe-text work and refuses changed source with cleanup (1.289ms)
+✖ publish recomputes the final witness and refuses image/preview drift with cleanup (1.5174ms)
+✖ publish refuses a safe-text package missing a verified-text document with cleanup (1.4307ms)
+✖ cache keys cover canonical payloads and still read fresh inputs on every unstaged call (1.2433ms)
+✖ a throw failure is never cached (1.2667ms)
+✖ a schema failure is never cached (1.0847ms)
+✖ a digest failure is never cached (1.0762ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 0
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 637.2362
+
+✖ failing tests:
+
+test at tests\product\release-locked-plan-cache.test.mjs:151:3
+✖ plan deduplicates only final-plan jobs and discards the cache after each lock (17.8276ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:152:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:164:3
+✖ plan recomputes after safe-text work and refuses changed source with cleanup (2.6643ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:165:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:171:3
+✖ plan recomputes the final witness and refuses image/preview drift with cleanup (3.0737ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:172:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:180:3
+✖ plan refuses a safe-text package missing a verified-text document with cleanup (2.461ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:181:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:151:3
+✖ publish deduplicates only final-plan jobs and discards the cache after each lock (1.4359ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:152:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:164:3
+✖ publish recomputes after safe-text work and refuses changed source with cleanup (1.289ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:165:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:171:3
+✖ publish recomputes the final witness and refuses image/preview drift with cleanup (1.5174ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:172:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:180:3
+✖ publish refuses a safe-text package missing a verified-text document with cleanup (1.4307ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:181:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:189:1
+✖ cache keys cover canonical payloads and still read fresh inputs on every unstaged call (1.2433ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:190:13)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:213:3
+✖ a throw failure is never cached (1.2667ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:214:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:213:3
+✖ a schema failure is never cached (1.0847ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:214:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:213:3
+✖ a digest failure is never cached (1.0762ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "string" argument must be of type string or an instance of Buffer or ArrayBuffer. Received undefined
+      at Buffer.byteLength (node:buffer:852:11)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:85:19
+      at Array.map (<anonymous>)
+      at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:84:45)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:214:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+ExitCode: 1

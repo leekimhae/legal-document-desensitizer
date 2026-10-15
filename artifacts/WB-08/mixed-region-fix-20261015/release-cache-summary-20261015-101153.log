@@ -1,0 +1,8 @@
+Scope: only tests/product/release-locked-plan-cache.test.mjs changed; production Python/TS source remains frozen.
+Boundary audit: extracted private production functions; runCaseJob, broker, package validation, image binding and publicationScopeLock are injected stubs. No native host, model, build or mutex invoked.
+RED: release-cache-red-20261015-100923.log; 10 tests, 4 pass, 6 fail; exit 1. Old fixture has no caseDocuments and readiness .map throws TypeError.
+Intermediate fixture-authoring error: release-cache-green-20261015-101134.log; incorrect preview property agentText produced undefined; corrected to agent.text. This is not a product failure and is not GREEN evidence.
+GREEN: release-cache-green-20261015-101153.log; 12 tests, 12 pass, 0 fail/skip/cancel; exit 0.
+Fixture: UUID document IDs carried consistently through receipt/text/image plan; complete caseDocuments with exact synthetic source text hashes and valid route/job UUIDs; OCR image subset has one material; safe-text package double contains all three document files plus final safety-report.json and complete reference identities/hashes/sizes.
+Assertions: canonical cache key covers caseDocuments provenance changes on a verified-text document; plan and publish both refuse an omitted verified-text output and clean the temporary job; existing cache, freshness, witness and cleanup assertions retained.
+No pnpm suite rerun started here. Root-owned pnpm test was already running; whether it observed this final test version requires root test-progress evidence.

@@ -1,0 +1,160 @@
+Boundary: production private functions are extracted; runCaseJob, publication lock, disk inspection/removal, render verification and safe-text package verification are injected stubs; no native host or mutex is invoked.
+Node: C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe
+v24.19.0
+✖ plan deduplicates only final-plan jobs and discards the cache after each lock (46.1536ms)
+✖ plan recomputes after safe-text work and refuses changed source with cleanup (18.3582ms)
+✖ plan recomputes the final witness and refuses image/preview drift with cleanup (14.2842ms)
+✖ publish deduplicates only final-plan jobs and discards the cache after each lock (14.1075ms)
+✖ publish recomputes after safe-text work and refuses changed source with cleanup (14.8462ms)
+✖ publish recomputes the final witness and refuses image/preview drift with cleanup (10.3994ms)
+✔ cache keys cover canonical payloads and still read fresh inputs on every unstaged call (15.8557ms)
+✔ a throw failure is never cached (15.6183ms)
+✔ a schema failure is never cached (11.9257ms)
+✔ a digest failure is never cached (9.3349ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 4
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 767.5807
+
+✖ failing tests:
+
+test at tests\product\release-locked-plan-cache.test.mjs:131:3
+✖ plan deduplicates only final-plan jobs and discards the cache after each lock (46.1536ms)
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at reviewReadinessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:58:56)
+      at async previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:90:21)
+      at async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:163:59)
+      at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+      at async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:161:24)
+      at async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:158:44)
+      at async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+      at async Object.withReleasePlanSnapshot (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:156:16)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:134:7)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+
+test at tests\product\release-locked-plan-cache.test.mjs:144:3
+✖ plan recomputes after safe-text work and refuses changed source with cleanup (18.3582ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:147:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'map')
+        at reviewReadinessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:58:56)
+        at async previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:90:21)
+        at async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:163:59)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+        at async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:161:24)
+        at async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:158:44)
+        at async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+        at async Object.withReleasePlanSnapshot (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:156:16)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:151:3
+✖ plan recomputes the final witness and refuses image/preview drift with cleanup (14.2842ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:154:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'map')
+        at reviewReadinessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:58:56)
+        at async previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:90:21)
+        at async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:163:59)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+        at async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:161:24)
+        at async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:158:44)
+        at async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+        at async Object.withReleasePlanSnapshot (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:156:16)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:131:3
+✖ publish deduplicates only final-plan jobs and discards the cache after each lock (14.1075ms)
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at reviewReadinessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:58:56)
+      at async previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:90:21)
+      at async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:214:59)
+      at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+      at async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:212:24)
+      at async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:209:44)
+      at async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+      at async runPublicationWithOutcome (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:116:12)
+      at async Object.withPublicationLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:208:16)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:134:7)
+
+test at tests\product\release-locked-plan-cache.test.mjs:144:3
+✖ publish recomputes after safe-text work and refuses changed source with cleanup (14.8462ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:147:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'map')
+        at reviewReadinessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:58:56)
+        at async previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:90:21)
+        at async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:214:59)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+        at async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:212:24)
+        at async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:209:44)
+        at async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+        at async runPublicationWithOutcome (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:116:12)
+        at async Object.withPublicationLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:208:16)
+        at async waitForActual (node:assert:646:5),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\release-locked-plan-cache.test.mjs:151:3
+✖ publish recomputes the final witness and refuses image/preview drift with cleanup (10.3994ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  TypeError: Cannot read properties of undefined (reading 'map')
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:154:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot read properties of undefined (reading 'map')
+        at reviewReadinessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:58:56)
+        at async previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:90:21)
+        at async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:214:59)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+        at async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:212:24)
+        at async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:209:44)
+        at async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+        at async runPublicationWithOutcome (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:116:12)
+        at async Object.withPublicationLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:119:19), <anonymous>:208:16)
+        at async waitForActual (node:assert:646:5),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+ExitCode: 1

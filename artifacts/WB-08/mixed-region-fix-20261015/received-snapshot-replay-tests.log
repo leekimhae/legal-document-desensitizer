@@ -1,0 +1,18 @@
+test_complete_received_texts_are_preserved_without_inventing_non_ocr_pages (__main__.ReceivedSnapshotReplay.test_complete_received_texts_are_preserved_without_inventing_non_ocr_pages) ... ok
+test_real_planner_returns_both_organization_coordinates_on_the_two_received_pages (__main__.ReceivedSnapshotReplay.test_real_planner_returns_both_organization_coordinates_on_the_two_received_pages) ... ok
+test_replay_keeps_target_and_later_product_gates_unverified (__main__.ReceivedSnapshotReplay.test_replay_keeps_target_and_later_product_gates_unverified) ... ok
+test_source_bound_result_is_reproducible (__main__.ReceivedSnapshotReplay.test_source_bound_result_is_reproducible) ... FAIL
+
+======================================================================
+FAIL: test_source_bound_result_is_reproducible (__main__.ReceivedSnapshotReplay.test_source_bound_result_is_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-08\mixed-region-fix-20261015\test_received_snapshot_replay.py", line 23, in test_source_bound_result_is_reproducible
+    self.assertEqual(self.actual, self.saved)
+AssertionError: {'sch[4758 chars]6': '5bfd6a8af20825fae4d974efb2e6d6cb21c65a226[7629 chars]ay.'} != {'sch[4758 chars]6': 'ff6887cf24e8add3f009a8eaf7e886bb6b7943d61[7629 chars]ay.'}
+Diff is 17267 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.087s
+
+FAILED (failures=1)

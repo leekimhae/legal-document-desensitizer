@@ -1,0 +1,28 @@
+(node:288) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ mixed Main region input retains four sources while projecting only the OCR page (0.8001ms)
+✔ Main refuses an extra or missing current import instead of planning an incomplete old receipt (0.5672ms)
+✔ Main refuses failed missing changed or unknown text sources without treating them as non-OCR exclusions (0.2908ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.4501
+
+✖ failing tests:
+
+test at tests\product\region-source-input.test.mjs:44:1
+✖ mixed Main region input retains four sources while projecting only the OCR page (0.8001ms)
+  Error: SENSITIVE_REGION_SOURCE_UNAVAILABLE
+      at eval (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:20:17)
+      at async handleRegionPlan (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:5:12)
+      at async eval (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:35:8)
+      at async run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:38:18)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:45:22)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE'
+  }

@@ -1,0 +1,19 @@
+X [ERROR] Cannot read directory "../..": Access is denied.
+
+X [ERROR] Could not resolve "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\mixed-region-fix-20261015\\build-main.config.mjs"
+
+failed to load config from C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\mixed-region-fix-20261015\build-main.config.mjs
+error during build:
+Error: Build failed with 2 errors:
+error: Cannot read directory "../..": Access is denied.
+error: Could not resolve "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\mixed-region-fix-20261015\\build-main.config.mjs"
+    at failureErrorWithLog (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:1467:15)
+    at C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:926:25
+    at runOnEndCallbacks (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:1307:45)
+    at buildResponseToResult (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:924:7)
+    at C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:951:16
+    at responseCallbacks.<computed> (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:603:9)
+    at handleIncomingPacket (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:658:12)
+    at Socket.readFromStdout (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\esbuild@0.25.12\node_modules\esbuild\lib\main.js:581:7)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)

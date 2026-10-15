@@ -1,0 +1,63 @@
+✖ Main stages a sealed page and a >1 MiB fixed index, then removes all raw copies (130.4144ms)
+✖ failed source digest leaves no staged raw input (85.0141ms)
+✔ stage rejects missing duplicate reordered and misclassified OCR sources before creating copies (1.3227ms)
+✖ the approved 64 by 20 page ceiling remains recoverable (609.9521ms)
+✖ startup recovery removes only abandoned raw input below a checked case root (87.9818ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1113.2871
+
+✖ failing tests:
+
+test at tests\product\region-input-stage.test.mjs:12:1
+✖ Main stages a sealed page and a >1 MiB fixed index, then removes all raw copies (130.4144ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:51:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }
+
+test at tests\product\region-input-stage.test.mjs:54:1
+✖ failed source digest leaves no staged raw input (85.0141ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:51:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }
+
+test at tests\product\region-input-stage.test.mjs:99:1
+✖ the approved 64 by 20 page ceiling remains recoverable (609.9521ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:51:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }
+
+test at tests\product\region-input-stage.test.mjs:114:1
+✖ startup recovery removes only abandoned raw input below a checked case root (87.9818ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:51:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }

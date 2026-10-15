@@ -1,0 +1,314 @@
+test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) ... 
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E1CB3880>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E1D020C0>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201ECA0>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201ED40>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EDE0>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EE80>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EF20>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EFC0>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201F060>) ... FAIL
+  test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201F100>) ... FAIL
+test_mixed_final_plan_keeps_full_decision_and_manual_scope_but_only_ocr_pages (test_final_regions.MixedCaseScope.test_mixed_final_plan_keeps_full_decision_and_manual_scope_but_only_ocr_pages) ... FAIL
+test_non_ocr_manual_hit_still_must_match_the_bound_source (test_final_regions.MixedCaseScope.test_non_ocr_manual_hit_still_must_match_the_bound_source) ... FAIL
+test_non_ocr_text_and_provenance_changes_invalidate_the_context (test_final_regions.MixedCaseScope.test_non_ocr_text_and_provenance_changes_invalidate_the_context) ... FAIL
+test_non_ocr_undecided_row_blocks_the_image_plan (test_final_regions.MixedCaseScope.test_non_ocr_undecided_row_blocks_the_image_plan) ... FAIL
+test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings (test_sensitive_regions.MixedSuggestionScope.test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings) ... FAIL
+test_mixed_worker_plans_and_renders_only_ocr_pages (test_region_worker_products.RegionFiles.test_mixed_worker_plans_and_renders_only_ocr_pages) ... FAIL
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E1CB3880>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E1D020C0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201ECA0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201ED40>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EDE0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EE80>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EF20>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201EFC0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201F060>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify (test_final_regions.MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify) (mutation=<function MixedCaseScope.test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify.<locals>.<lambda> at 0x000002E2E201F100>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 124, in test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_mixed_final_plan_keeps_full_decision_and_manual_scope_but_only_ocr_pages (test_final_regions.MixedCaseScope.test_mixed_final_plan_keeps_full_decision_and_manual_scope_but_only_ocr_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 88, in test_mixed_final_plan_keeps_full_decision_and_manual_scope_but_only_ocr_pages
+    plan = self.plan(data)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_non_ocr_manual_hit_still_must_match_the_bound_source (test_final_regions.MixedCaseScope.test_non_ocr_manual_hit_still_must_match_the_bound_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 130, in test_non_ocr_manual_hit_still_must_match_the_bound_source
+    self.plan(changed)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_non_ocr_text_and_provenance_changes_invalidate_the_context (test_final_regions.MixedCaseScope.test_non_ocr_text_and_provenance_changes_invalidate_the_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 101, in test_non_ocr_text_and_provenance_changes_invalidate_the_context
+    before = self.plan(original)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_non_ocr_undecided_row_blocks_the_image_plan (test_final_regions.MixedCaseScope.test_non_ocr_undecided_row_blocks_the_image_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 81, in plan
+    return regions.plan_final_regions(materials, receipt, decision, draft,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 95, in test_non_ocr_undecided_row_blocks_the_image_plan
+    plan = self.plan(mixed_case(undecided_text=True))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_final_regions.py", line 84, in plan
+    self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+AssertionError: Final masks must accept the complete mixed source bundle: plan_final_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings (test_sensitive_regions.MixedSuggestionScope.test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_sensitive_regions.py", line 138, in test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings
+    plan = regions.plan_regions(materials, receipt, case_documents=documents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan_regions() got an unexpected keyword argument 'case_documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_sensitive_regions.py", line 140, in test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings
+    self.fail('OCR suggestions must accept the complete mixed source bundle: ' + str(error))
+AssertionError: OCR suggestions must accept the complete mixed source bundle: plan_regions() got an unexpected keyword argument 'case_documents'
+
+======================================================================
+FAIL: test_mixed_worker_plans_and_renders_only_ocr_pages (test_region_worker_products.RegionFiles.test_mixed_worker_plans_and_renders_only_ocr_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_region_worker_products.py", line 103, in test_mixed_worker_plans_and_renders_only_ocr_pages
+    plan = worker.case_region_final_plan(request, job)['receipt']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 872, in case_region_final_plan
+    index = _region_index(request, cwd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 832, in _region_index
+    raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+desensitizer_core.sidecar_worker.EngineError: SENSITIVE_REGION_INPUT_INVALID
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_region_worker_products.py", line 105, in test_mixed_worker_plans_and_renders_only_ocr_pages
+    self.fail('The v2 mixed source index must be accepted: ' + error.code)
+AssertionError: The v2 mixed source index must be accepted: SENSITIVE_REGION_INPUT_INVALID
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.098s
+
+FAILED (failures=16)

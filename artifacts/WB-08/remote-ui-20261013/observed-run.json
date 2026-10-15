@@ -224,6 +224,13 @@
       "evidence": [
         "diagnostics/agent-revoke-refusal-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "agent-revoke-success-ui-20261015",
+      "actual": "后续实收同案单张窗口，授权已撤销、授权版本及材料/读取/撤销控件和旧正文清空，仅保留授权读取当前版本。记录主动撤销成功UI；本图版本因控件清空未露，17bfe905仅沿用前图上下文；中间新grant请求/响应未收，旧grant再读拒绝/到期/重启/底层清理仍待。原PATH_REVOKED失败历史保留。",
+      "evidence": [
+        "diagnostics/agent-revoke-success-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1183,10 +1190,11 @@
     "agentDocumentBodyReadEvidence": "diagnostics/agent-body-read-ui-20261015/receipt.json",
     "agentDuplicateDisplayObserved": true,
     "agentDuplicateDisplayFixed": false,
-    "agentRevocationUiResult": "PATH_REVOKED",
-    "agentRevocationUiEvidence": "diagnostics/agent-revoke-refusal-ui-20261015/receipt.json",
-    "agentRevocationSuccessUi": false,
+    "agentRevocationUiResult": "REVOKED_UI",
+    "agentRevocationUiEvidence": "diagnostics/agent-revoke-success-ui-20261015/receipt.json",
+    "agentRevocationSuccessUi": true,
     "agentExpirationCauseVerified": false,
-    "agentOldGrantReadRefusalVerified": false
+    "agentOldGrantReadRefusalVerified": false,
+    "agentRevocationUiPreviousResult": "PATH_REVOKED"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/restart_followup_review",
+  "scope": "read-only screenshot and current workspace/release UI source review",
+  "conclusions": [
+    "Screenshot supports active revocation success UI and cleared granted-version controls/body only.",
+    "No old-grant refusal, physical cleanup or restart persistence is established by this screenshot.",
+    "After a normal T exit, reopen using the original start-portable.cmd; continue the same workspace if already displayed or select its original internal UUID folder via Open existing workspace.",
+    "Read publication status in the Publish tab; compare the same release without writing another plan or publication.",
+    "Safety check not run after a status-only read is absence of a new plan, not proof the existing release is invalid."
+  ],
+  "sourceReferences": [
+    "WorkspacePanel.tsx:118-124",
+    "workspace-controller.ts:92-96",
+    "ReleasePanel.tsx:136-142",
+    "ReleasePanel.tsx:246-251",
+    "ReleasePanel.tsx:307-310"
+  ],
+  "productModified": false,
+  "targetOldGrantRefusalVerified": false,
+  "targetRestartPersistenceVerified": false
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T12:39:17.523257+00:00",
+  "scope": "received active revocation success UI and cleared grant controls/body; target lifecycle trace not received",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "workspaceName": "WB08-正文修复正例",
+  "contextReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "contextEvidence": "../agent-body-read-ui-20261015/receipt.json",
+  "previousRefusalEvidence": "../agent-revoke-refusal-ui-20261015/receipt.json",
+  "asset": {
+    "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-706fa23e-ef52-4471-8764-d5e674641902.png",
+    "path": "01-revoked.png",
+    "bytes": 341073,
+    "sha256": "5c098d599f2c354ee2c61843c3f658d8ddb7c67b9c32a44bf6ed83ca970c13a4",
+    "width": 1543,
+    "height": 966
+  },
+  "ui": {
+    "message": "授权已撤销。",
+    "activeRevocationSuccessObserved": true,
+    "grantedVersionAndReadControlsVisible": false,
+    "oldBodyVisible": false,
+    "grantCurrentVersionButtonVisible": true,
+    "errorVisible": false,
+    "releaseIdVisibleInThisScreenshot": false
+  },
+  "limits": {
+    "freshGrantRequestAndResponseCaptured": false,
+    "targetLifecycleTraceReceived": false,
+    "oldGrantReadRefusalVerified": false,
+    "expirationRefusalVerified": false,
+    "physicalLeaseCleanupVerified": false,
+    "restartPersistenceVerified": false,
+    "successfulSignatureVerified": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

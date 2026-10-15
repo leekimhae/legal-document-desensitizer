@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: received reopened-status screenshot retains its original bytes and full PNG dimensions
+ok 1 - received reopened-status screenshot retains its original bytes and full PNG dimensions
+  ---
+  duration_ms: 2.136
+  type: 'test'
+  ...
+# Subtest: direct restart confirmation and status UI name the original workspace and publication version
+ok 2 - direct restart confirmation and status UI name the original workspace and publication version
+  ---
+  duration_ms: 0.5159
+  type: 'test'
+  ...
+# Subtest: a status-only UI observation does not promote a new plan or raw restart, audit and recovery proof
+ok 3 - a status-only UI observation does not promote a new plan or raw restart, audit and recovery proof
+  ---
+  duration_ms: 0.2045
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 4 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 13.9459
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 5 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.6231
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 6 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.6224
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 7 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.4879
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191.3058

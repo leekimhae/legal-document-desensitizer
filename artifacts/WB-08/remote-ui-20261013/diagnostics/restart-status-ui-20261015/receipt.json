@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T12:51:27.342821+00:00",
+  "scope": "user-confirmed normal close and restart followed by same-workspace, same-release status UI; no process or raw pointer trace",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "workspaceName": "WB08-正文修复正例",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "asset": {
+    "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-8e25c739-9af9-4fa0-b2f8-0df77676ba9f.png",
+    "path": "01-reopened-status.png",
+    "bytes": 460741,
+    "sha256": "73a673d176065aad2c9fd8db56cf7f9b81caf4261dd20c3109e0d99793174ae5",
+    "width": 2050,
+    "height": 1264
+  },
+  "userConfirmation": {
+    "question": "这张图是在正常关闭工作台、用原 start-portable.cmd 重新启动后截的吗？",
+    "answer": "是，已经关闭并重新启动",
+    "normalCloseAndRestartConfirmed": true,
+    "basis": "direct user reply in this turn"
+  },
+  "ui": {
+    "message": "已读取当前发布状态。",
+    "sameWorkspaceVisible": true,
+    "sameReleaseAsBefore": true,
+    "safetyCheckLabel": "尚未运行",
+    "newPlanShown": false,
+    "publishButtonDisabled": true,
+    "errorVisible": false
+  },
+  "limits": {
+    "targetExitAndLaunchPidsVerified": false,
+    "actualRawActivationPointerReceived": false,
+    "freshManifestAndPayloadReadVerified": false,
+    "successfulSignatureVerified": false,
+    "oldGrantReadRefusalVerified": false,
+    "expiryRefusalVerified": false,
+    "mappingAuditVerified": false,
+    "controlledRecoveryVerified": false,
+    "processAndLeaseCleanupVerified": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

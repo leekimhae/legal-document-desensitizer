@@ -231,6 +231,13 @@
       "evidence": [
         "diagnostics/agent-revoke-success-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "restart-same-publication-status-ui-20261015",
+      "actual": "用户直接确认已正常关闭并重新启动。实收同案6c0b6283状态窗口，已读取当前发布状态、当前版本17bfe905-f281-42bd-8c3a-c7badd2115ec与原发布版一致；无新plan，安全检查尚未运行与该状态相符，无需重发。仅用户操作确认及回读窗口，原始激活头/新payload、退出启动PID、清理与完整持久性仍待。下一步只读审计/映射完整性，不升整体门禁。",
+      "evidence": [
+        "diagnostics/restart-status-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1195,6 +1202,10 @@
     "agentRevocationSuccessUi": true,
     "agentExpirationCauseVerified": false,
     "agentOldGrantReadRefusalVerified": false,
-    "agentRevocationUiPreviousResult": "PATH_REVOKED"
+    "agentRevocationUiPreviousResult": "PATH_REVOKED",
+    "restartUserConfirmed": true,
+    "restartStatusUiObserved": true,
+    "restartStatusUiVersion": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "restartStatusUiEvidence": "diagnostics/restart-status-ui-20261015/receipt.json"
   }
 }

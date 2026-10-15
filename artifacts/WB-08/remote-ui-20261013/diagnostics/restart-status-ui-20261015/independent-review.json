@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/recovery_readonly_followup_review",
+  "scope": "read-only current screenshot and audit/recovery UI and engine source review",
+  "conclusions": [
+    "Direct user confirmation plus the screenshot supports the same workspace and release status after closing and restarting, without process or raw pointer proof.",
+    "Read audit records followed by Verify three mapping integrity claims is the appropriate next sequence before recovery warnings or grants.",
+    "Audit verification invokes the native secret prompt for the existing case passphrase; it returns claims and issue codes rather than writing a plaintext recovery file.",
+    "Audit read and verify do not require a successful release signature.",
+    "Zero audit records may be a valid read result and do not establish that all release and access operations were logged."
+  ],
+  "sourceReferences": [
+    "desktop/renderer/src/ReleasePanel.tsx:280-288",
+    "desktop/renderer/src/ReleasePanel.tsx:359-385",
+    "desktop/electron/release/release-audit-engine-session.ts:138-154"
+  ],
+  "productModified": false,
+  "targetAuditOrRecoveryExecutedByReviewer": false,
+  "wholeAcceptance": false
+}

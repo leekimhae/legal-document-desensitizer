@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/revoke_expiry_review",
+  "scope": "read-only current source and screenshot review",
+  "conclusions": [
+    "Expired timer retirement removes the lease; subsequent revoke of a missing lease yields PATH_REVOKED, also possible after prior revocation or other invalidation.",
+    "Renderer perform failure sets error without clearing the grant and old read result. Revocation success clears both.",
+    "The screenshot does not prove a new read, active revoke success, exact expiration cause or old-grant reuse refusal.",
+    "Retry only a fresh grant followed immediately by one revoke; do not wait for chat between actions."
+  ],
+  "sourceReferences": [
+    "desktop/electron/release/release-access-controller.ts:46-55",
+    "desktop/electron/release/release-access-controller.ts:86",
+    "desktop/electron/release/release-access-controller.ts:160-167",
+    "desktop/renderer/src/ReleasePanel.tsx:123-129",
+    "desktop/renderer/src/ReleasePanel.tsx:246-251"
+  ],
+  "productModified": false,
+  "targetLifecycleTraced": false
+}

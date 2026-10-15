@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: received refusal screenshot retains its bytes, dimensions and displayed release binding
+ok 1 - received refusal screenshot retains its bytes, dimensions and displayed release binding
+  ---
+  duration_ms: 1.95
+  type: 'test'
+  ...
+# Subtest: refusal and retained old UI do not promote revoke success, a fresh read or expiry cause
+ok 2 - refusal and retained old UI do not promote revoke success, a fresh read or expiry cause
+  ---
+  duration_ms: 0.1109
+  type: 'test'
+  ...
+# Subtest: local controller returns the same missing-lease revoke code after different lifecycle causes
+ok 3 - local controller returns the same missing-lease revoke code after different lifecycle causes
+  ---
+  duration_ms: 1.6345
+  type: 'test'
+  ...
+# Subtest: local fresh grant can be revoked immediately and its later read is denied before physical access
+ok 4 - local fresh grant can be revoked immediately and its later read is denied before physical access
+  ---
+  duration_ms: 0.3457
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 5 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 13.2451
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 6 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.4291
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 7 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.6579
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 8 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.2155
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 406.8421

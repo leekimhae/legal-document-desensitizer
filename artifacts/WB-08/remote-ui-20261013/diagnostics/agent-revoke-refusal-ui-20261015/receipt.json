@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T12:32:05.504383+00:00",
+  "scope": "received screenshot after revocation guidance; PATH_REVOKED observed, exact request action not traced",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "asset": {
+    "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-7afe3df4-44b2-4367-ac9f-870419ea08c2.png",
+    "path": "01-revoke-refused.png",
+    "bytes": 327827,
+    "sha256": "57a5657bc546bc0f044fac54b6d52fbc1e25bc40b6599c63c7a13b562a0b12e1",
+    "width": 1522,
+    "height": 1041
+  },
+  "ui": {
+    "errorCode": "PATH_REVOKED",
+    "errorMessage": "该授权已被撤权或会话已关闭。",
+    "selectedContent": "docx-structure.docx",
+    "authorizationVersionAndControlsRetained": true,
+    "priorBodyRetained": true,
+    "successfulRevocationObserved": false,
+    "newBodyReadObserved": false
+  },
+  "limits": {
+    "actualRequestActionTraced": false,
+    "expirationCauseConfirmed": false,
+    "activeRevocationCauseConfirmed": false,
+    "oldGrantReadRefusalVerified": false,
+    "targetReadResponseBytesReceived": false,
+    "targetLeaseCleanupVerified": false,
+    "successfulSignatureVerified": false,
+    "uiStaleStateFixed": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

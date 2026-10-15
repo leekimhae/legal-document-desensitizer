@@ -217,6 +217,13 @@
       "evidence": [
         "diagnostics/agent-body-read-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "agent-revoke-refusal-ui-20261015",
+      "actual": "按撤销指引回传单图PATH_REVOKED，旧授权版本/选择DOCX/读撤按钮和旧正文仍在，未见撤销成功消息。确切请求动作及到期/既往撤销/其他失效原因无trace；失败UI保留旧文本，不作新读取或旧grant读拒绝证明。下一步新授权后立即撤销一次，本轮不改产品。",
+      "evidence": [
+        "diagnostics/agent-revoke-refusal-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1175,6 +1182,11 @@
     "agentRevocationVerified": false,
     "agentDocumentBodyReadEvidence": "diagnostics/agent-body-read-ui-20261015/receipt.json",
     "agentDuplicateDisplayObserved": true,
-    "agentDuplicateDisplayFixed": false
+    "agentDuplicateDisplayFixed": false,
+    "agentRevocationUiResult": "PATH_REVOKED",
+    "agentRevocationUiEvidence": "diagnostics/agent-revoke-refusal-ui-20261015/receipt.json",
+    "agentRevocationSuccessUi": false,
+    "agentExpirationCauseVerified": false,
+    "agentOldGrantReadRefusalVerified": false
   }
 }

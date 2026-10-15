@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { BASE_ZIP_HASH, BUNDLE,HERE,PATHS,PAYLOAD,PURPOSE,ROOT,SCOPE,baselineManifest,fingerprint,hash,jsonBytes,writeNewOrEqual } from './asset-model.mjs';
+const args=process.argv.slice(2),index=args.indexOf('--source-commit');
+assert.ok(index>=0&&args.length===3&&args.includes('--finalize'),'explicit --source-commit HASH --finalize required');
+const sourceCommit=args[index+1];assert.match(sourceCommit,/^[a-f0-9]{40}$/);
+const git=(...command)=>{const result=spawnSync('git',command,{cwd:ROOT,windowsHide:true});assert.equal(result.status,0,result.stderr.toString());return result.stdout;};
+assert.equal(git('rev-parse','--verify',sourceCommit+'^{commit}').toString().trim(),sourceCommit);
+git('merge-base','--is-ancestor',sourceCommit,'HEAD');
+const snapshot=JSON.parse(readFileSync(resolve(HERE,'source-snapshot.json')));
+for(const pin of snapshot.entries) {
+ assert.equal(hash(readFileSync(resolve(ROOT,pin.path))),pin.sha256,'source changed after build '+pin.path);
+ const committed=git('show',sourceCommit+':'+pin.path).toString('utf8').replaceAll('\r\n','\n');
+ assert.equal(hash(Buffer.from(committed)),pin.lfSha256,'fixed product commit does not bind '+pin.path);
+ git('diff','--quiet',sourceCommit,'--',pin.path);
+}
+const {raw,manifest}=baselineManifest(),byPath=new Map(manifest.entries.map(row=>[row.path,row]));
+const prerequisites=JSON.parse(readFileSync(resolve(BUNDLE,'repair-prerequisites.json')));
+assert.equal(prerequisites.length,73);
+for(const pin of prerequisites)assert.deepEqual(pin,(({path,bytes,sha256})=>({path,bytes,sha256}))(byPath.get(pin.path)));
+const build=JSON.parse(readFileSync(resolve(HERE,'payload-build.json')));
+assert.equal(build.entries.length,11);
+const entries=PATHS.map(path=>({path,old:path==='便携清单.json'?fingerprint(raw):(({bytes,sha256})=>({bytes,sha256}))(byPath.get(path)),next:fingerprint(readFileSync(resolve(PAYLOAD,path)))}));
+assert.deepEqual(build.entries,entries.map(({path,next})=>({path,...next})));
+const contract={schemaVersion:1,finalized:true,purpose:PURPOSE,verificationScope:SCOPE,baseZipSha256:BASE_ZIP_HASH,productSourceCommit:sourceCommit,entries,prerequisites,functionalAcceptance:false,distributionAllowed:false,productionReady:false};
+writeNewOrEqual(resolve(BUNDLE,'repair-contract.json'),jsonBytes(contract));
+writeNewOrEqual(resolve(HERE,'contract-source-binding.json'),jsonBytes({schemaVersion:1,sourceCommit,sourceFinalized:true,sourceFilesBound:snapshot.entries.length,contract:fingerprint(jsonBytes(contract)),entries,prerequisiteCount:73,actualTargetRun:false,functionalAcceptance:false,distributionAllowed:false,productionReady:false}));
+console.log(JSON.stringify({sourceCommit,finalized:true,entries:entries.length,prerequisites:73}));

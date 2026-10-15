@@ -1,0 +1,36 @@
+file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/mapping-create-validation-20261015/evidence.test.mjs:50
+ const attrs=read('.gitattributes');assert.match(attrs,/mapping-bootstrap-fix-20261015/** -text -whitespace/);
+                                                                                                            ^
+
+SyntaxError: Unexpected token ')'
+    at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+    at #translate (node:internal/modules/esm/loader:434:20)
+    at afterLoad (node:internal/modules/esm/loader:502:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+    at afterResolve (node:internal/modules/esm/loader:607:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+    at node:internal/modules/esm/loader:632:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+
+Node.js v24.19.0
+✖ artifacts\WB-08\mapping-create-validation-20261015\evidence.test.mjs (68.2971ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (12.3638ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.7774ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.555ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (1.724ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.252
+
+✖ failing tests:
+
+test at artifacts\WB-08\mapping-create-validation-20261015\evidence.test.mjs:1:1
+✖ artifacts\WB-08\mapping-create-validation-20261015\evidence.test.mjs (68.2971ms)
+  'test failed'

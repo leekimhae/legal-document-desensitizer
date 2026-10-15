@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { ROOT,HERE,fingerprint,hash,jsonBytes,writeNewOrEqual } from './asset-model.mjs';
+const result=spawnSync('git',['ls-files','-z','--','desktop/electron','desktop/shared','desktop/renderer/src','desktop/renderer/index.html','desktop/renderer/error-boundary-acceptance.html','desktop/electron.vite.config.ts','package.json','pnpm-lock.yaml'],{cwd:ROOT,windowsHide:true});
+assert.equal(result.status,0,result.stderr.toString());
+const untracked=spawnSync('git',['ls-files','--others','--exclude-standard','--','desktop/electron','desktop/shared','desktop/renderer/src'],{cwd:ROOT,windowsHide:true});
+assert.equal(untracked.status,0);assert.equal(untracked.stdout.length,0,'commit every product input before private build');
+const paths=result.stdout.toString().split('\0').filter(Boolean).sort();
+assert.ok(paths.length>100);
+const entries=paths.map(path=>{const raw=readFileSync(resolve(ROOT,path));return {path,...fingerprint(raw),lfSha256:hash(Buffer.from(raw.toString('utf8').replaceAll('\r\n','\n')))};});
+writeNewOrEqual(resolve(HERE,'source-snapshot.json'),jsonBytes({schemaVersion:1,purpose:'mapping-bootstrap-private-build-inputs',entries}));
+console.log(JSON.stringify({capturedInputs:entries.length,productBuilt:false}));

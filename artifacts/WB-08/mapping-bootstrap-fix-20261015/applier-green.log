@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: installer is present before exercising any mutable synthetic target
+ok 1 - installer is present before exercising any mutable synthetic target
+  ---
+  duration_ms: 0.8267
+  type: 'test'
+  ...
+# Subtest: synthetic apply replaces exactly eleven existing files and retains eleven verified backups
+ok 2 - synthetic apply replaces exactly eleven existing files and retains eleven verified backups
+  ---
+  duration_ms: 4911.111
+  type: 'test'
+  ...
+# Subtest: all-eleven candidate state is idempotent without a new backup or write
+ok 3 - all-eleven candidate state is idempotent without a new backup or write
+  ---
+  duration_ms: 7038.3261
+  type: 'test'
+  ...
+# Subtest: one candidate mixed with four originals is rejected before backup or writes
+ok 4 - one candidate mixed with four originals is rejected before backup or writes
+  ---
+  duration_ms: 2832.6495
+  type: 'test'
+  ...
+# Subtest: wrong original bytes and wrong payload SHA stop before all writes
+ok 5 - wrong original bytes and wrong payload SHA stop before all writes
+  ---
+  duration_ms: 4120.9707
+  type: 'test'
+  ...
+# Subtest: each missing or modified unchanged host prerequisite blocks original and already-applied states
+ok 6 - each missing or modified unchanged host prerequisite blocks original and already-applied states
+  ---
+  duration_ms: 140803.3927
+  type: 'test'
+  ...
+# Subtest: injected failure after each write restores all originals and keeps backup
+ok 7 - injected failure after each write restores all originals and keeps backup
+  ---
+  duration_ms: 59643.5513
+  type: 'test'
+  ...
+# Subtest: real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes
+ok 8 - real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes
+  ---
+  duration_ms: 1453.9244
+  type: 'test'
+  ...
+# Subtest: real junction in target ancestor blocks before backup and does not touch sibling data
+ok 9 - real junction in target ancestor blocks before backup and does not touch sibling data
+  ---
+  duration_ms: 2343.1186
+  type: 'test'
+  ...
+# Subtest: live related process and unknown path stop without process termination
+ok 10 - live related process and unknown path stop without process termination
+  ---
+  duration_ms: 3569.952
+  type: 'test'
+  ...
+# Subtest: incomplete, unsafe, null third-old, malformed types and open shapes are refused
+ok 11 - incomplete, unsafe, null third-old, malformed types and open shapes are refused
+  ---
+  duration_ms: 16452.1818
+  type: 'test'
+  ...
+# Subtest: normal contract pins eleven baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints
+ok 12 - normal contract pins eleven baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints
+  ---
+  duration_ms: 1520.7464
+  type: 'test'
+  ...
+# Subtest: script shares old repair mutex and UTF8 wrapper without kill or native operations
+ok 13 - script shares old repair mutex and UTF8 wrapper without kill or native operations
+  ---
+  duration_ms: 1.4573
+  type: 'test'
+  ...
+# Subtest: each interrupted one-through-ten write prefix is refused before backup and writes
+ok 14 - each interrupted one-through-ten write prefix is refused before backup and writes
+  ---
+  duration_ms: 23271.0232
+  type: 'test'
+  ...
+# Subtest: the unchanged host prerequisite set is complete and excludes every replaced path
+ok 15 - the unchanged host prerequisite set is complete and excludes every replaced path
+  ---
+  duration_ms: 0.3325
+  type: 'test'
+  ...
+# Subtest: synthetic scope cannot name a sibling or a non-owned target
+ok 16 - synthetic scope cannot name a sibling or a non-owned target
+  ---
+  duration_ms: 1366.952
+  type: 'test'
+  ...
+# Subtest: a reparse point in the payload is refused before backup and leaves target originals intact
+ok 17 - a reparse point in the payload is refused before backup and leaves target originals intact
+  ---
+  duration_ms: 2437.3579
+  type: 'test'
+  ...
+# Subtest: a non-final candidate contract is unavailable to the normal T apply path
+ok 18 - a non-final candidate contract is unavailable to the normal T apply path
+  ---
+  duration_ms: 1922.0104
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273811.8106

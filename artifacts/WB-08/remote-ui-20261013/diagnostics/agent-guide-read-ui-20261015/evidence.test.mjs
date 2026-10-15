@@ -41,9 +41,8 @@ test('guide read does not promote document reads, revocation, signature or whole
   for (const value of Object.values(receipt.limits)) assert.equal(value, false);
   for (const value of Object.values(receipt.gates)) assert.equal(value, false);
   const observed = json('../../observed-run.json');
-  assert.equal(observed.mixedRegionTargetRetest20261015.agentDocumentBodyReadUiCount, 0);
-  assert.equal(observed.mixedRegionTargetRetest20261015.agentRevocationVerified, false);
-  assert.equal(observed.mixedRegionTargetRetest20261015.signatureVerified, false);
-  assert.equal(observed.mixedRegionTargetRetest20261015.rawTargetStateVerified, false);
-  assert.equal(observed.mixedRegionTargetRetest20261015.overallAcceptance, false);
+  const historical = observed.observations.find(item => item.id === 'agent-guide-authorized-read-ui-20261015');
+  assert.ok(historical, 'the original guide-only observation must remain after later progress');
+  assert.ok(historical.evidence.includes('diagnostics/agent-guide-read-ui-20261015/receipt.json'));
+  assert.match(historical.actual, /四正文读取.*未验/);
 });

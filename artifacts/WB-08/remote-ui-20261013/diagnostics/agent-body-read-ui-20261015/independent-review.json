@@ -1,0 +1,29 @@
+{
+  "reviewer": "/root/access_body_duplicate_review",
+  "scope": "read-only target screenshot/current source review plus local synthetic replay; no target calls or file writes by reviewer",
+  "cause": "One readResult display joins heading and paragraphs; absent a first-line Markdown heading, the section parser retains the first paragraph in both fields.",
+  "sourceReferences": [
+    "desktop/renderer/src/ReleasePanel.tsx:242-244",
+    "desktop/renderer/src/ReleasePanel.tsx:355-356",
+    "python-core/desensitizer_core/publish/agent_access.py:598-602",
+    "python-core/desensitizer_core/publish/agent_access.py:629-640",
+    "desktop/electron/release/release-access-controller.ts:92-100",
+    "desktop/electron/release/release-access-controller.ts:160-167"
+  ],
+  "replay": {
+    "scanDisplayCharacters": 216,
+    "txtDisplayCharacters": 270,
+    "textPdfDisplayCharacters": 65,
+    "docxDisplayCharacters": 115,
+    "fourExpectedSafeBodyHashesMatchManifest": true,
+    "initialReviewerProbe": "Incorrectly supplied versions/<releaseId>/documents/... to the pure material parser and received SENSITIVE_ACCESS_REQUEST_INVALID; corrected to manifest-relative documents/... and reran successfully. This was a probe argument error, not a target UI failure."
+  },
+  "limits": [
+    "Target access.read response bytes and complete payload were not received.",
+    "A successful revoke message and UI clearing do not independently prove rejection of old-grant reuse.",
+    "Duplicate display is recorded for the later UI repair and is not fixed in this source-bound run."
+  ],
+  "productModified": false,
+  "targetOldGrantRefusalVerified": false,
+  "wholeAcceptance": false
+}

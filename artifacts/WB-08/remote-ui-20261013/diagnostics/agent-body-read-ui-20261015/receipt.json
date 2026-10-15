@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T12:22:52.957322+00:00",
+  "scope": "four user supplied target screenshots; document read UI observed; duplicate display unresolved",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "assets": [
+    {
+      "path": "01-scan-read.png",
+      "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-aa1a77f9-045c-4949-8cad-e4f26863ee68.png",
+      "sourceName": "synthetic-small-scan.pdf",
+      "safeDocumentId": "eb8e43cc-9769-4467-97ce-21c8fade487c",
+      "bytes": 360125,
+      "sha256": "610c1c33025841ff8822854dc23ba01f4095324e3332a6b42d9dd63b308abe40",
+      "width": 1806,
+      "height": 1049,
+      "uiObservation": "全文重复显示；两处公司名均为【企业1】，包含两页合成材料文字"
+    },
+    {
+      "path": "02-text-pdf-read.png",
+      "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-483fca24-d823-4af4-bc90-9420f0908617.png",
+      "sourceName": "text-chinese.pdf",
+      "safeDocumentId": "bfe7c19e-eec6-4499-a58a-cdcb0498d247",
+      "bytes": 348304,
+      "sha256": "0c40714d029308fcd6d78746bfc74184f3efa171cbed755833bed541624dbd45",
+      "width": 1578,
+      "height": 993,
+      "uiObservation": "首段标题重复；合同款项及测试说明正文与所选文书相符"
+    },
+    {
+      "path": "03-txt-read.png",
+      "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-59681d15-7c29-4d90-b06f-2d8c609002d7.png",
+      "sourceName": "doc-08.txt",
+      "safeDocumentId": "4223c488-b35b-40ba-86d5-1fe9d5a45dd5",
+      "bytes": 442338,
+      "sha256": "3628f9c49318db2d1ac4010e0ada1cc01e69cf5af73852c74d26d8cd1637097c",
+      "width": 1589,
+      "height": 1002,
+      "uiObservation": "全文重复显示；问答、长安镇、姓名及机构内容与撤销人工规则后的预览相符"
+    },
+    {
+      "path": "04-docx-read.png",
+      "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-9b52f3b0-048a-4935-a234-28cbfc33c678.png",
+      "sourceName": "docx-structure.docx",
+      "safeDocumentId": "b22e1ef2-0f35-4b0e-8446-b912dda3fe84",
+      "bytes": 296937,
+      "sha256": "1373393099bda18484e6c4f05ca273bd755ac3c770f12f5c74f11524bcda041f",
+      "width": 1480,
+      "height": 1043,
+      "uiObservation": "结构正文已返回；仅保留来源文字，外链URL未显示；无同类首段重复"
+    }
+  ],
+  "ui": {
+    "message": "已读取这一版的授权材料。",
+    "distinctImportedDocumentBodyReadsObserved": 4,
+    "eachSelectionMatchesReturnedContent": true,
+    "samePublishedVersionVisibleOnAllFour": true,
+    "scanCompanyTokenVisible": "【企业1】",
+    "docxExternalUrlVisible": false,
+    "duplicateDisplayObserved": true,
+    "duplicateDisplaySourceNames": [
+      "synthetic-small-scan.pdf",
+      "text-chinese.pdf",
+      "doc-08.txt"
+    ],
+    "revocationObserved": false,
+    "oldGrantRefusalObserved": false
+  },
+  "limits": {
+    "targetReadResponseBytesReceived": false,
+    "allPublishedPayloadBytesReceived": false,
+    "targetActivationHeadIndependentlyVerified": false,
+    "successfulSignatureVerified": false,
+    "restartPersistenceVerified": false,
+    "expirationRefusalVerified": false,
+    "revocationVerified": false,
+    "duplicateDisplayFixed": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

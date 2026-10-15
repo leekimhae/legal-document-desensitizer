@@ -210,6 +210,13 @@
         "diagnostics/agent-guide-read-ui-20261015/receipt.json",
         "diagnostics/agent-guide-read-ui-20261015/01-guide-read.png"
       ]
+    },
+    {
+      "id": "agent-four-document-read-ui-20261015",
+      "actual": "实收四张同版本授权读取截图，scan/textPDF/TXT/DOCX所选文书与新返回正文相符，扫描两处企业1与DOCX外链URL不显示；scan/TXT全文及文字PDF标题重复，源解析heading首段复用与renderer拼接可解释，待本轮后UI修复。仅四正文读取成功UI，未取raw access响应/全部payload，撤销/到期/重启和整体门禁不提升。",
+      "evidence": [
+        "diagnostics/agent-body-read-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1164,7 +1171,10 @@
     "agentAuthorizationVersionUi": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
     "agentGuideReadUi": true,
     "agentGuideReadEvidence": "diagnostics/agent-guide-read-ui-20261015/receipt.json",
-    "agentDocumentBodyReadUiCount": 0,
-    "agentRevocationVerified": false
+    "agentDocumentBodyReadUiCount": 4,
+    "agentRevocationVerified": false,
+    "agentDocumentBodyReadEvidence": "diagnostics/agent-body-read-ui-20261015/receipt.json",
+    "agentDuplicateDisplayObserved": true,
+    "agentDuplicateDisplayFixed": false
   }
 }

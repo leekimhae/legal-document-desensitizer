@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: four received body-read screenshots retain their original bytes and PNG sizes
+ok 1 - four received body-read screenshots retain their original bytes and PNG sizes
+  ---
+  duration_ms: 4.1602
+  type: 'test'
+  ...
+# Subtest: four distinct names and local expected bodies bind to the same received manifest
+ok 2 - four distinct names and local expected bodies bind to the same received manifest
+  ---
+  duration_ms: 0.5427
+  type: 'test'
+  ...
+# Subtest: visible reads retain the duplicate display issue and independent acceptance limits
+ok 3 - visible reads retain the duplicate display issue and independent acceptance limits
+  ---
+  duration_ms: 0.3373
+  type: 'test'
+  ...
+# Subtest: received guide-read screenshot retains its source bytes and PNG dimensions
+ok 4 - received guide-read screenshot retains its source bytes and PNG dimensions
+  ---
+  duration_ms: 2.92
+  type: 'test'
+  ...
+# Subtest: authorized version matches the received published manifest and latest UI record
+ok 5 - authorized version matches the received published manifest and latest UI record
+  ---
+  duration_ms: 1.5536
+  type: 'test'
+  ...
+# Subtest: guide read does not promote document reads, revocation, signature or whole acceptance
+ok 6 - guide read does not promote document reads, revocation, signature or whole acceptance
+  ---
+  duration_ms: 0.6629
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 7 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 24.5497
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 8 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 3.1714
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 9 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.7782
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 10 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.8289
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 326.4206

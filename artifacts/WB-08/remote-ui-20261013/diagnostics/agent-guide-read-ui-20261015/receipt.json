@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T12:12:19.294958+00:00",
+  "scope": "received target UI screenshot only; successful authorized guide read, document body reads pending",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "asset": {
+    "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-c1c0c5d7-7c0b-45d4-a1f4-5ba7bf07c13f.png",
+    "path": "01-guide-read.png",
+    "bytes": 539994,
+    "sha256": "b1c5b520cca84dac257ff1db6f47cc9962e76a1b6c37ea8965161da4cf06f502",
+    "width": 1754,
+    "height": 1034
+  },
+  "ui": {
+    "message": "已读取这一版的授权材料。",
+    "selectedContent": "Agent 使用说明",
+    "returnedHeading": "# Agent 受控读取规则",
+    "authorizationVersionMatchesPublishedUi": true,
+    "guideReadSucceeded": true,
+    "importedDocumentBodyReadsObserved": 0,
+    "importedDocumentListObserved": false,
+    "revocationObserved": false,
+    "oldGrantRefusalObserved": false
+  },
+  "limits": {
+    "screenshotIsTargetTrace": false,
+    "allPublishedPayloadBytesReceived": false,
+    "targetActivationHeadIndependentlyVerified": false,
+    "successfulSignatureVerified": false,
+    "restartPersistenceVerified": false,
+    "expirationRefusalVerified": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

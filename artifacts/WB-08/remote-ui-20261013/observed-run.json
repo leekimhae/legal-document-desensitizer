@@ -202,6 +202,14 @@
         "diagnostics/sign-report-raw-20261015/receipt.json",
         "diagnostics/sign-report-raw-20261015/manifest.zip"
       ]
+    },
+    {
+      "id": "agent-guide-authorized-read-ui-20261015",
+      "actual": "实收单张T截图，授权版本17bfe905-f281-42bd-8c3a-c7badd2115ec；选择Agent使用说明，新返回Agent受控读取规则且显示已读取这一版授权材料。仅说明文件读取成功UI，四正文读取/清单列名/撤销后拒读/到期/重启未验，不提升签署或整体门禁。",
+      "evidence": [
+        "diagnostics/agent-guide-read-ui-20261015/receipt.json",
+        "diagnostics/agent-guide-read-ui-20261015/01-guide-read.png"
+      ]
     }
   ],
   "failure": {
@@ -1152,6 +1160,11 @@
     "rawSignatureReportAndManifestVerified": true,
     "rawReportEvidence": "diagnostics/sign-report-raw-20261015/receipt.json",
     "fourExpectedSafeTextHashesReproduced": true,
-    "signaturePositiveStillPending": true
+    "signaturePositiveStillPending": true,
+    "agentAuthorizationVersionUi": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "agentGuideReadUi": true,
+    "agentGuideReadEvidence": "diagnostics/agent-guide-read-ui-20261015/receipt.json",
+    "agentDocumentBodyReadUiCount": 0,
+    "agentRevocationVerified": false
   }
 }

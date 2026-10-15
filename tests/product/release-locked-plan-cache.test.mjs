@@ -41,14 +41,24 @@ const functions = ['finalPlanInLock', 'reviewReadinessInLock', 'previewWitnessIn
   'preparePublishSafeTextInLock', 'withReleasePlanSnapshot', 'withPublicationLock'];
 const sha256 = text => createHash('sha256').update(text).digest('hex');
 const digest = value => sha256(canonicalDecision(value));
-const receipt = JSON.parse(await readFile(new URL('./fixtures/preview-cleared-receipt.json', import.meta.url), 'utf8'));
-const materials = previewClearedDocuments.map(document => ({ ...document }));
+const documentIds = new Map(previewClearedDocuments.map((document, index) =>
+  [document.documentId, `10000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`]));
+const receipt = JSON.parse(await readFile(new URL('./fixtures/preview-cleared-receipt.json', import.meta.url), 'utf8'),
+  (key, value) => key === 'documentId' ? documentIds.get(value) ?? value : value);
+const documents = previewClearedDocuments.map(document =>
+  ({ ...document, documentId: documentIds.get(document.documentId) }));
+const caseDocuments = documents.map((document, index) => ({ ...document,
+  sourceKind: index === 0 ? 'ocr' : 'verified-text', sourceSha256: sha256(document.text),
+  routeJobId: `20000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+  jobId: `30000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}` }));
+const materials = [{ ...documents[0], pages: [{ page: 1, width: 1, height: 1,
+  channels: 4, imageSha256: '5'.repeat(64), blocks: [] }] }];
 function workerPlan(revision = 'initial') {
   const plan = { finalRegionVersion: 'sensitive-final-regions-v1', resolutionVersion: 'sensitive-resolution-v1',
     sourceDigest: '1'.repeat(64), resolutionDigest: '2'.repeat(64),
     decisionDigest: sha256(revision), manualDigest: '4'.repeat(64),
     fill: [0, 0, 0, 255], publishable: true, blockers: [],
-    materials: [{ documentId: 'p1', pages: [{ page: 1, width: 1, height: 1,
+    materials: [{ documentId: documents[0].documentId, pages: [{ page: 1, width: 1, height: 1,
       imageSha256: '5'.repeat(64), boxes: [] }] }] };
   plan.contextDigest = digest({ sourceDigest: plan.sourceDigest, resolutionDigest: plan.resolutionDigest,
     decisionDigest: plan.decisionDigest, manualDigest: plan.manualDigest });
@@ -61,13 +71,19 @@ async function fixture() {
   const jobRoot = join(caseRoot, '02_解析中间产物', randomUUID());
   const identity = 'memory-job-identity';
   const state = { revision: 'initial', jobs: [], manualReads: 0, cleaned: 0, published: 0,
-    poison: null, duringSafeText: null, duringBind: null, witnessReads: 0 };
-  const region = () => ({ payload: { sourceKind: 'ocr-verified', materials, receipt,
+    poison: null, duringSafeText: null, duringBind: null, witnessReads: 0, omitTextDocument: false };
+  const region = () => ({ payload: { sourceKind: 'ocr-verified', materials, caseDocuments, receipt,
     decision: { revision: state.revision }, manualDraft: { rules: [] } }, sources: [] });
   const plan = workerPlan();
   const manifest = { workspaceId, contextDigest: plan.contextDigest, planDigest: plan.planDigest,
     renderDigest: '6'.repeat(64), pages: [] };
-  const previewDigest = await readinessPreviewDigest(buildSensitivePreview(materials, receipt), plan.contextDigest);
+  const preview = buildSensitivePreview(documents, receipt);
+  const previewDigest = await readinessPreviewDigest(preview, plan.contextDigest);
+  const reportDigest = sha256('memory-safe-report');
+  const safeFiles = [...preview.documents.map(document => ({ name: `documents/${document.documentId}.md`,
+    body: document.agent.text })), { name: 'safety-report.json', body: canonicalDecision({ releaseId,
+    reportDigest }) }].map(({ name, body }) => ({ name,
+    bytes: Buffer.byteLength(body), sha256: sha256(body), identity: `memory-file-${name}` }));
   const policy = { enabled: [] }, scan = { fixture: 'scan' }, resolution = { fixture: 'resolution' };
   const reading = await deriveReadiness({ policyDigest: digest(policy), scanDigest: digest(scan),
     resolutionDigest: digest(resolution), finalContextDigest: plan.contextDigest,
@@ -108,7 +124,12 @@ async function fixture() {
     RegionArtifactError: class extends Error {},
     buildSensitivePreview, readinessPreviewDigest, deriveReadiness,
     readinessSourceProblem: () => null,
-    verifySafeTextPackage: async () => ({ packagePath: join(jobRoot, 'publish-safe-text'), jobIdentity: identity, files: [] }),
+    verifySafeTextPackage: async () => ({ packagePath: join(jobRoot, 'publish-safe-text'),
+      packageIdentity: 'memory-package-identity', jobIdentity: identity,
+      documentDirectoryIdentity: 'memory-documents-identity', releaseId,
+      contextDigest: plan.contextDigest, reportDigest,
+      files: state.omitTextDocument ? safeFiles.filter(file =>
+        file.name !== `documents/${documents[1].documentId}.md`) : safeFiles }),
     recheckSafeTextPackage: async () => {}, verifyReleasePlanJob, cleanupReleasePlanJob,
     bindSafePages: async () => { await state.duringBind?.(); return []; },
     runPublicationInLock, runPublicationWithOutcome,
@@ -157,6 +178,13 @@ for (const mode of ['plan', 'publish']) {
     assert.equal(f.state.published, 0);
     assert.equal(f.state.cleaned, 1);
   });
+  test(`${mode} refuses a safe-text package missing a verified-text document with cleanup`, async () => {
+    const f = await fixture();
+    f.state.omitTextDocument = true;
+    await assert.rejects(f.run(mode), error => error.code === 'SENSITIVE_PUBLISH_CANDIDATE_DRIFT');
+    assert.equal(f.state.published, 0);
+    assert.equal(f.state.cleaned, 1);
+  });
 }
 
 test('cache keys cover canonical payloads and still read fresh inputs on every unstaged call', async () => {
@@ -167,17 +195,19 @@ test('cache keys cover canonical payloads and still read fresh inputs on every u
   reordered.payload = Object.fromEntries(Object.entries(reordered.payload).reverse());
   assert.deepEqual(await invoke(reordered), f.plan);
   assert.equal(f.state.jobs.length, 1);
-  for (const field of ['policy', 'scan', 'receipt', 'decision', 'materials', 'manualDraft']) {
+  for (const field of ['policy', 'scan', 'receipt', 'decision', 'materials', 'manualDraft', 'caseDocuments']) {
     const changed = f.region();
     changed.payload[field] = { changed: field };
     // The worker boundary needs a revision only; changes to decision use another valid value.
     if (field === 'decision') changed.payload.decision.revision = 'changed';
+    if (field === 'caseDocuments') changed.payload.caseDocuments = caseDocuments.map((document, index) =>
+      index === 1 ? { ...document, routeJobId: '40000000-0000-4000-8000-000000000002' } : document);
     await invoke(changed);
   }
-  assert.equal(f.state.jobs.length, 7, 'every payload change must miss');
+  assert.equal(f.state.jobs.length, 8, 'every payload change, including verified-text provenance, must miss');
   await invoke();
   assert.equal(f.state.manualReads, 2, 'cache must not skip the manual.state/input read');
-  assert.equal(f.state.jobs.length, 7);
+  assert.equal(f.state.jobs.length, 8);
 });
 
 for (const poison of ['throw', 'schema', 'digest']) {

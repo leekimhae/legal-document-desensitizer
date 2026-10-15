@@ -1,0 +1,15 @@
+{
+  "kind": "test-boundary-contract-compatibility-update",
+  "productSourcesUnchanged": true,
+  "testFile": "tests/product/release-locked-plan-cache.test.mjs",
+  "beforeSha256": "71174e4b4d1fc083f7b5bd6af7af50c91f581f569dce2bcbea0dec46cb0e1083",
+  "afterSha256": "446ada15c58e85b4184f3845f93781d868d159bac04e0b3424ce1c9725921ed2",
+  "reason": "The in-memory region fixture must include mandatory full caseDocuments and all document/report entries; preserve cache and cleanup assertions.",
+  "red": "release-cache-red-20261015-100923.log",
+  "green": "release-cache-green-20261015-101153.log",
+  "greenPassed": 12,
+  "fullSuiteSourceCodeUnchanged": true,
+  "fullSuiteHadNotLoadedThisTestAtUpdate": true,
+  "fullSuiteAtUpdate": "case-engine native integration",
+  "formalAcceptance": false
+}

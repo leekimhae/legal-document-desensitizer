@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-15",
+  "recordedAtUtc": "2026-10-15T13:39:06.790223+00:00",
+  "scope": "target Explorer shows same-case mapping successor directory empty; UI plus source evidence, no raw head enumeration",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "releaseIdContext": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "asset": {
+    "source": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-b2ade776-3790-48f9-99fd-a2cb460dad7b.png",
+    "path": "01-mapping-successors-empty.png",
+    "bytes": 110449,
+    "sha256": "f050ef7a95c7b2fa1b4ae807fd8e5db6ef42cab364b69a99a0c7a73fdcfcb915",
+    "width": 853,
+    "height": 516
+  },
+  "ui": {
+    "directoryRelative": "04_审计与恢复/state-v2/mapping/successors",
+    "directoryExists": true,
+    "emptyMessage": "此文件夹为空。",
+    "displayedItemCount": 0,
+    "workspaceUuidInBreadcrumbMatches": true,
+    "workbenchIntegrityErrorRemainsInBackground": true
+  },
+  "sourceDiagnosis": {
+    "ordinaryUiVaultSealEntryMissing": true,
+    "emptyActivatedMappingCanRefuseBeforeSecretPrompt": true,
+    "emptyDirectoryUiConsistentWithNoActivatedMapping": true,
+    "targetMappingLossOrCorruptionClaimed": false
+  },
+  "limits": {
+    "rawDirectoryAndActivationChainVerified": false,
+    "targetMappingObjectsOrSecretsReceived": false,
+    "targetMappingCorruptionConfirmed": false,
+    "targetAuditLossConfirmed": false,
+    "integrityVerificationPassed": false,
+    "controlledRecoveryPassed": false,
+    "fixImplemented": false,
+    "targetFixApplied": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

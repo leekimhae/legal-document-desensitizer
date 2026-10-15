@@ -1,0 +1,26 @@
+{
+  "reviewer": "/root/seal_ui_bounded_design_review",
+  "scope": "read-only bounded design review; implementation and target patch not started",
+  "recommendedLocation": "04 Recovery tab, before audit and mapping integrity checks",
+  "requirements": [
+    "Show only non-secret mapping status and an explicit first-create action, with no update action.",
+    "Use the latest committed resolution digest and the existing native-only passphrase path.",
+    "Bind the first-create constraint into the validated request and idempotency digest; under the Main case lock refuse existing, damaged or unresolved mapping state before collecting the passphrase.",
+    "Preserve same-token committed replay and the existing explicit reseal contract; do not expose a bare overwrite-capable vault.seal button.",
+    "Do not modify existing published bytes, manifest or publication head; verify their identity before and after creation."
+  ],
+  "requiredVerificationScope": [
+    "First create, restart state, integrity claims and controlled recovery.",
+    "Existing or damaged mapping, unresolved operations, stale resolution and concurrent requests.",
+    "Repeated click, same-token replay, cancellation, engine failure and interrupted creation.",
+    "Passphrase remains native-only and plaintext does not enter renderer, IPC fields, logs or publication."
+  ],
+  "limits": [
+    "The directory screenshot is not raw activation-chain verification.",
+    "Creating mapping advances a case resource head, so an unpublished plan may become stale.",
+    "A failed engine operation may retain permitted salt or failure metadata; do not promise zero writes."
+  ],
+  "productModified": false,
+  "userDesignApprovalReceived": false,
+  "targetPatchApplied": false
+}

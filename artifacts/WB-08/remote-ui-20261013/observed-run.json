@@ -245,6 +245,13 @@
       "evidence": [
         "diagnostics/audit-integrity-refusal-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "mapping-successors-empty-ui-20261015",
+      "actual": "实收同案mapping/successors目录窗口，面包屑UUID6c0b6283及资源路径一致，显示此文件夹为空和0项目，后台完整性INPUT_INVALID仍保留。与无激活映射/普通UI未接vault.seal机制一致；未取raw枚举/激活链/对象，不判损坏/丢失。保留当前失败，本轮不改产品；拟补仅首次创建加密映射入口及Main防覆盖，短设计待用户确认后实施并原案复验。",
+      "evidence": [
+        "diagnostics/mapping-empty-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1220,6 +1227,10 @@
     "auditIntegrityUiEvidence": "diagnostics/audit-integrity-refusal-ui-20261015/receipt.json",
     "auditIntegrityVerified": false,
     "targetMappingAbsentVerified": false,
-    "controlledRecoveryVerified": false
+    "controlledRecoveryVerified": false,
+    "mappingSuccessorDirectoryEmptyUi": true,
+    "mappingSuccessorDirectoryUiEvidence": "diagnostics/mapping-empty-ui-20261015/receipt.json",
+    "ordinaryUiVaultSealEntryMissingSourceConfirmed": true,
+    "mappingEntryFixImplemented": false
   }
 }

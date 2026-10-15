@@ -1,0 +1,14 @@
+{
+  "reviewer": "/root/category_state_review",
+  "mode": "read-only-v2-resource-and-physical-generation-path-verification",
+  "legacyOnlyInstructionIncorrectForV2": true,
+  "resolveActionsShareResource": true,
+  "resource": "resolve",
+  "directory": "04_审计与恢复/state-v2/resolve",
+  "objectPattern": "objects/<generationId>/container.json",
+  "successorPattern": "successors/next-<predecessorDigest>.json",
+  "requiredRootAnchor": "storage-format.v2.json",
+  "chooseByTimestamp": false,
+  "targetDirectoryObserved": false,
+  "productRepairResumed": false
+}

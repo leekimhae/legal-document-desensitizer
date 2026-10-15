@@ -12,7 +12,7 @@ const read = (name) => readFileSync(join(here, name), 'utf8');
 const checks = [];
 const check = (name, ok, detail) => checks.push({ name, ok, detail });
 
-const FILES = ['index.html', 'index-brand-b.html'];
+const FILES = ['index.html', 'index-brand-b.html', 'index-v2-long.html'];
 const stageIds = ['data-stage="0"', 'data-stage="1"', 'data-stage="2"', 'data-stage="3"'];
 const anchors = ['workflow-rail', 'fileRows', 'routeList', 'catGrid', 'findings',
   'docOriginal', 'docSanitized', 'journal', 'gates', 'releaseBanner', 'assurance-strip'];
@@ -71,6 +71,27 @@ for (const file of FILES) {
     '发布四按钮与页脚跳转已合并进操作条');
   check('[index-brand-b.html] 单行可展开清单在位', variant.includes('data-toggle-find'),
     '复核清单默认单行、点击展开');
+}
+
+// 8. v2 长材料版：方案 v2 风险修正与长内容锚点。
+{
+  const v2 = read('index-v2-long.html');
+  const tag = '[index-v2-long.html]';
+  check(`${tag} hidden 不留可见盒`, v2.includes('[hidden] { display: none !important; }'), '方案 v2 UI-R06');
+  check(`${tag} 查看范围与识别策略分离`, v2.includes('查看范围') && v2.includes('识别策略') && v2.includes('btnSaveStrategy'),
+    '方案 v2 UI-R03');
+  check(`${tag} 发布后改动可重新检查`, v2.includes('重新检查并生成新版本'), '方案 v2 UI-R04');
+  check(`${tag} 授权 TTL 为 5 分钟`, v2.includes('5 分钟') && !v2.includes('30 分钟'), '方案 v2 UI-R05');
+  check(`${tag} 复核人标识无默认值`, v2.includes('placeholder="请输入复核人标识"') && !v2.includes('value="李律师'),
+    '必填、不预填姓名');
+  check(`${tag} 批量为计划+确认两步`, v2.includes('确认应用计划') && v2.includes('btnBatchApply'),
+    '不由主按钮或置信度直接写决定（UI-R01）');
+  check(`${tag} 长材料锚点在位`, v2.includes('187 页') && v2.includes('共 18 项') && v2.includes('paper-scroll'),
+    '187 页扫描件 / 18 项清单 / 长文书独立滚动');
+  check(`${tag} 清单定位联动在位`, v2.includes('data-mark=') && v2.includes('scrollIntoView'),
+    '点击条目 → 双栏定位高亮');
+  check(`${tag} 冲突分组与指定代称在位`, v2.includes('data-group') && v2.includes('data-alias'),
+    '同名冲突分组、指定代称入口');
 }
 
 let failed = 0;

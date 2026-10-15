@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卷宗工作台 · 独立演示（v2 长材料版 · 虚构数据）</title>
+<style>
+:root {
+  color: #172233;
+  background: #F7F5F1;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --ink: #172233;
+  --navy: #003452;
+  --red: #7A5C1E;
+  --gold: #C9A96A;
+  --paper: #FDFCF9;
+  --line: #DDD8CC;
+  --muted: #6b7686;
+  --ok: #27500A;
+  --warn: #854F0B;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #378ADD; outline-offset: 2px; }
+.app-shell {
+  display: grid;
+  height: 100vh;
+  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-rows: 68px minmax(0, 1fr);
+  background: #F7F5F1;
+}
+.titlebar {
+  z-index: 2; grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 30px 0 22px; color: #fff; background: var(--navy);
+  border-bottom: 3px solid var(--gold);
+}
+.brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  display: grid; width: 36px; height: 36px; place-items: center; flex: 0 0 36px;
+  border: 1px solid #B3944F; border-radius: 8px;
+  color: #003452; background: var(--gold); font-size: 15px; font-weight: 700;
+}
+.brand-lockup strong { font-size: 16px; letter-spacing: .08em; display: block; }
+.brand-lockup span.sub { color: #aeb9c8; font-size: 11px; letter-spacing: .08em; }
+.title-right { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 11px; border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px; color: #dfe7ee; font-size: 12px; white-space: nowrap;
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #4fc08d; }
+.demo-pill { background: var(--gold); border-color: #B3944F; color: #2A2108; font-weight: 600; }
+.net-note { color: #8fa0b4; font-size: 11px; white-space: nowrap; }
+.workflow-rail {
+  grid-row: 2; padding: 22px 16px; background: #F0EDE3;
+  border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px;
+  overflow-y: auto;
+}
+.rail-heading { display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px; }
+.rail-heading p { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+.rail-heading span { font-size: 11px; color: var(--muted); }
+.workflow-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.workflow-rail ol a {
+  display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink);
+  padding: 12px; border-radius: 10px; border: 1px solid transparent; cursor: pointer;
+}
+.workflow-rail ol a:hover { background: #e4ddcf; }
+.workflow-rail ol a[aria-current="step"] {
+  background: #fff; border-color: var(--line); box-shadow: 0 3px 10px rgb(23 34 51 / 8%);
+}
+.stage-index { font-size: 12px; color: var(--red); font-weight: 700; }
+.stage-copy { min-width: 0; }
+.stage-copy strong { display: block; font-size: 14px; }
+.stage-copy small { color: var(--muted); font-size: 11px; }
+.rail-footnote {
+  margin-top: auto; padding: 12px; border-radius: 10px; background: #E9E4D6;
+  border: 1px solid var(--line); font-size: 12px;
+}
+.rail-footnote strong { display: block; margin-bottom: 4px; }
+.rail-footnote p { margin: 0; color: #4d5866; line-height: 1.5; }
+.rail-demo { padding: 0 6px; }
+.rail-demo button {
+  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font-size: 12px;
+}
+.workspace { grid-row: 2; overflow-y: auto; min-width: 0; }
+.workspace-inner { padding: 24px 34px; }
+.workspace-heading { margin-bottom: 16px; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .16em; color: var(--red); font-weight: 700; }
+.workspace-heading h1 { margin: 0 0 6px; font-size: 22px; }
+.heading-copy { margin: 0; color: #4d5866; max-width: 640px; line-height: 1.6; font-size: 14px; }
+.demo-banner {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+  padding: 9px 14px; border-radius: 10px; background: #FBF6EA;
+  border: 1px solid #E8DCC0; color: #6b5518; font-size: 12px;
+}
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.card-kicker { margin: 0 0 4px; font-size: 11px; letter-spacing: .14em; color: var(--red); font-weight: 700; }
+.card h2 { margin: 0 0 6px; font-size: 16px; }
+.card > p.lead { margin: 0 0 12px; color: #4d5866; font-size: 13px; line-height: 1.6; }
+.workspace-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+.workspace-meta > div { min-width: 0; max-width: 100%; }
+.workspace-meta small { display: block; color: var(--muted); margin-bottom: 2px; }
+.workspace-meta strong { overflow-wrap: anywhere; }
+.tag {
+  display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px;
+  background: #EAF3DE; color: var(--ok); border: 1px solid #C0DD97; font-weight: 600; white-space: nowrap;
+}
+.tag.neutral { background: #F1EFE8; color: #444441; border-color: #D3D1C7; }
+.tag.blocked { background: #FCEBEB; color: #A32D2D; border-color: #F09595; }
+.files-wrap { overflow-x: auto; }
+table.files { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.files th, table.files td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #EFEAE0; vertical-align: top; }
+table.files th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+table.files tr:last-child td { border-bottom: 0; }
+table.files td:first-child { min-width: 220px; overflow-wrap: anywhere; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px;
+  border: 1px solid var(--navy); background: var(--navy); color: #fff; font-size: 13px; font-weight: 600;
+  min-height: 36px;
+}
+.btn:hover { background: #0A4767; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn.secondary:hover { background: #F4F1E8; }
+.btn.small { padding: 5px 10px; font-size: 12px; border-radius: 7px; min-height: 30px; }
+.summary-ok {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  border-radius: 12px; background: #F2F7EC; border: 1px solid #C0DD97;
+}
+.summary-ok .s-ico {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: #3B6D11; color: #fff; font-size: 16px; flex: 0 0 36px;
+}
+.summary-ok strong { display: block; font-size: 15px; }
+.summary-ok p { margin: 2px 0 0; font-size: 12px; color: #3d4a35; }
+details.tech { border: 1px dashed var(--line); border-radius: 12px; background: #FBFAF5; margin-top: 12px; }
+details.tech > summary {
+  cursor: pointer; padding: 12px 16px; font-size: 13px; color: var(--navy); font-weight: 600;
+  list-style: none;
+}
+details.tech > summary::-webkit-details-marker { display: none; }
+details.tech > summary::after { content: "▸"; margin-left: 8px; color: var(--muted); }
+details.tech[open] > summary::after { content: "▾"; }
+details.tech .tech-body { padding: 0 16px 14px; }
+.route-block { border: 1px solid #EFEAE0; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+.route-block h3 { margin: 0 0 4px; font-size: 14px; overflow-wrap: anywhere; }
+.route-block p { margin: 3px 0; font-size: 12px; color: #4d5866; }
+.route-block ol { margin: 6px 0 0; padding-left: 20px; font-size: 12px; color: #4d5866; }
+.quality { background: #F2F7EC; border: 1px solid #C0DD97; border-radius: 10px; padding: 12px 14px; }
+.quality p { margin: 3px 0; font-size: 12px; color: #2c4a37; }
+.quality ul { margin: 6px 0 0; padding-left: 20px; font-size: 12px; color: #2c4a37; }
+.scope-card { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.scope-card > span { font-size: 13px; font-weight: 700; padding-top: 6px; white-space: nowrap; }
+.scope-note { width: 100%; margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.cat-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; font-size: 12px; min-height: 30px;
+}
+.cat-chip.on { border-color: var(--navy); background: #E6F1FB; color: #0C447C; font-weight: 600; }
+.cat-chip small { color: var(--muted); }
+.strategy-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.strategy-row p { margin: 0; font-size: 12px; color: var(--muted); }
+.review-grid { display: grid; grid-template-columns: 300px minmax(0,1fr) minmax(0,1fr); gap: 14px; align-items: start; }
+.findings-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
+.findings-head p { margin: 0; font-size: 12px; color: var(--muted); }
+.findings { display: grid; gap: 6px; max-height: 460px; overflow-y: auto; padding-right: 4px; }
+.finding { border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
+.f-line {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  padding: 9px 10px; border: 0; background: transparent; font-size: 12px; min-height: 36px;
+}
+.f-line:hover { background: #FAF8F2; }
+.f-status { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; flex: 0 0 18px; }
+.f-status.accepted { background: #3B6D11; }
+.f-status.pending { background: #BA7517; }
+.f-status.ignored { background: #888780; }
+.f-one { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-one .f-repl { color: var(--red); font-style: normal; }
+.f-chev { margin-left: auto; color: var(--muted); flex: 0 0 auto; }
+.finding.open .f-chev { transform: rotate(90deg); }
+.f-detail { padding: 0 10px 10px 36px; }
+.f-meta { margin: 0 0 8px; font-size: 11px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+.f-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.f-actions input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; font: inherit; font-size: 12px; width: 130px; }
+.finding.is-pending { border-color: #EF9F27; background: #FFFDF6; }
+.finding.is-conflict { border-color: #D85A30; background: #FFFBF8; }
+.batch-plan { border: 1px solid #85B7EB; background: #F4F9FE; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+.batch-plan h3 { margin: 0 0 6px; font-size: 14px; color: #0C447C; }
+.batch-plan p { margin: 0 0 10px; font-size: 12px; color: #0C447C; }
+.batch-plan ul { margin: 0 0 12px; padding-left: 18px; font-size: 12px; max-height: 160px; overflow-y: auto; }
+.batch-plan .bp-actions { display: flex; gap: 8px; }
+.legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+.paper-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.paper-scroll { max-height: 460px; overflow-y: auto; }
+.doc-bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; gap: 8px; padding: 9px 14px; font-size: 12px;
+  background: #F4F1E8; border-bottom: 1px solid var(--line); color: #4d5866;
+}
+.doc-bar .safe { color: var(--ok); font-weight: 700; }
+.paper { padding: 16px 18px; font-size: 13px; line-height: 1.9; background: var(--paper); }
+.paper p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.paper .doc-kicker { text-align: center; font-weight: 700; font-size: 16px; letter-spacing: .3em; }
+.paper .doc-h { font-weight: 700; }
+.paper .doc-sec { font-weight: 700; margin-top: 14px; }
+mark { padding: 0 2px; border-radius: 3px; }
+.mk-accepted { background: #EAF3DE; color: #27500A; }
+.mk-pending { background: #FAEEDA; color: #854F0B; box-shadow: inset 0 0 0 1px #EF9F27; }
+.mk-ignored { background: #F1EFE8; color: #444441; }
+.mk-conflict { background: #FAECE7; color: #993C1D; box-shadow: inset 0 0 0 1px #D85A30; }
+.mk-manual { background: #E6F1FB; color: #0C447C; }
+.rep { background: #EAF3DE; color: #27500A; padding: 0 2px; border-radius: 3px; font-weight: 600; }
+.rep-manual { background: #E6F1FB; color: #0C447C; }
+[data-mark].flash { outline: 2px solid #EF9F27; outline-offset: 1px; }
+.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mini-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #FBFAF5; font-size: 12px; min-width: 0; }
+.mini-card h3 { margin: 0 0 5px; font-size: 13px; }
+.mini-card p { margin: 0 0 8px; color: #4d5866; line-height: 1.6; overflow-wrap: anywhere; }
+.mini-card ul { margin: 0 0 8px; padding-left: 18px; color: #4d5866; line-height: 1.7; }
+.rule-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.journal { max-height: 140px; overflow: auto; font-size: 12px; margin: 0; padding-left: 18px; }
+.journal li { margin-bottom: 5px; color: #4d5866; }
+.gates { display: grid; gap: 8px; }
+.gate { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 9px; border: 1px solid #C0DD97; background: #F6FAF0; font-size: 13px; }
+.gate.blocked { border-color: #EF9F27; background: #FDF6E7; }
+.gate .g-ico { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; background: #3B6D11; flex: 0 0 20px; }
+.gate.blocked .g-ico { background: #BA7517; }
+.gate small { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.publish-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+.tree { font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.9; background: #FBFAF5; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; overflow-x: auto; }
+.tree p { margin: 0; white-space: nowrap; }
+.tree .indent { padding-left: 18px; }
+.tree span { color: var(--muted); font-family: inherit; }
+.reviewer-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; flex-wrap: wrap; }
+.reviewer-row input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; width: 220px; }
+.release-banner {
+  display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px;
+  border: 1px solid var(--line); background: #FBFAF5; margin-top: 14px;
+}
+.release-banner.done { border-color: #C0DD97; background: #F2F7EC; }
+.release-banner.stale { border-color: #EF9F27; background: #FDF6E7; }
+.release-banner .rb-ico {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--navy); color: #fff; font-size: 17px; flex: 0 0 42px;
+}
+.release-banner.done .rb-ico { background: #3B6D11; }
+.release-banner.stale .rb-ico { background: #BA7517; }
+.release-banner strong { display: block; margin-bottom: 3px; }
+.release-banner p { margin: 0; font-size: 12px; color: #4d5866; }
+.exclusion-note {
+  margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: 12px;
+  background: #F7F1E4; border: 1px solid #E8DCC0; color: #6b5518;
+}
+.mono { font-family: Consolas, "Courier New", monospace; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.stage[hidden] { display: none; }
+.assurance-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.assurance-strip > div { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: #F0EDE3; border: 1px solid var(--line); }
+.assurance-strip span { font-size: 18px; font-weight: 700; color: var(--red); flex: 0 0 auto; }
+.assurance-strip p { margin: 0; }
+.assurance-strip strong { display: block; font-size: 13px; }
+.assurance-strip small { color: var(--muted); }
+.action-bar {
+  position: sticky; bottom: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 12px 34px; background: rgba(255, 255, 255, .97);
+  border-top: 1px solid var(--line);
+}
+.action-bar .hint { font-size: 13px; color: #4d5866; min-width: 0; }
+.action-bar .hint strong { color: var(--ink); }
+.action-right { display: flex; gap: 10px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 1280px) {
+  .review-grid { grid-template-columns: 280px minmax(0,1fr); }
+  .review-grid .paper-card:last-child { grid-column: 2; }
+}
+@media (max-width: 1100px) {
+  .review-grid, .publish-grid, .mini-grid { grid-template-columns: 1fr; }
+  .review-grid .paper-card:last-child { grid-column: auto; }
+  .findings { max-height: 300px; }
+}
+@media (max-width: 900px) {
+  html, body { overflow: auto; height: auto; }
+  .app-shell { height: auto; grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  .titlebar { position: sticky; top: 0; }
+  .title-right .net-note { display: none; }
+  .workflow-rail { grid-row: 2; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .workspace { grid-row: 3; overflow: visible; }
+  .workspace-inner, .action-bar { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="titlebar">
+    <div class="brand-lockup" aria-label="卷宗工作台">
+      <span class="brand-mark" aria-hidden="true">卷</span>
+      <div><strong>卷宗工作台</strong><span class="sub">案件材料脱敏工作区 · 独立演示 v2</span></div>
+    </div>
+    <div class="title-right">
+      <span class="pill demo-pill">DEMO · 数据均为虚构</span>
+      <span class="pill"><span class="dot" aria-hidden="true"></span>离线工作模式</span>
+      <span class="net-note">无需联网</span>
+    </div>
+  </header>
+
+  <aside class="workflow-rail" aria-label="案件处理流程">
+    <div class="rail-heading"><p>处理流程</p><span>4 个步骤</span></div>
+    <nav aria-label="四步导航"><ol id="rail"></ol></nav>
+    <div class="rail-demo"><button type="button" id="resetBtn">重置演示数据</button></div>
+    <div class="rail-footnote">
+      <strong>隐私边界</strong>
+      <p>原始材料不会离开本机，交给 AI 助手前须经律师确认。</p>
+    </div>
+  </aside>
+
+  <main class="workspace" id="main">
+    <div class="workspace-inner">
+      <div class="demo-banner" role="note">
+        <strong>独立演示 v2</strong>
+        <span>长材料版：5 份材料（含 187 页扫描件）、18 项清单、多页长文书，用于暴露长内容下的布局问题。数据全部虚构。</span>
+        <span style="margin-left:auto;white-space:nowrap">方案 B · 长材料测试</span>
+      </div>
+
+      <div class="workspace-heading">
+        <p class="eyebrow" id="eyebrow">第 1 步 / 共 4 步</p>
+        <h1 id="stageTitle">从案件材料开始</h1>
+        <p class="heading-copy" id="stageDesc">建立一份仅在本机处理的安全工作副本，再进入脱敏流程。</p>
+      </div>
+
+      <section class="card" aria-label="当前案件">
+        <div class="workspace-meta">
+          <div><small>当前案件</small><strong>恒宇集团与远辰资本股权转让纠纷系列案（一审 · 虚构）</strong></div>
+          <div><small>案件文件夹</small><strong class="mono">D:\案件工作区\恒宇集团股权转让纠纷系列案\</strong></div>
+          <div><small>状态</small><span class="tag">已打开</span></div>
+        </div>
+      </section>
+
+      <!-- 步骤 1：导入材料 -->
+      <section class="stage" data-stage="0">
+        <section class="card">
+          <h2>已放入 5 份材料，4 份就绪、1 份被拒绝</h2>
+          <p class="lead">系统为每份材料建立只读副本并记录原件指纹；不在允许类型内的文件会被逐项拒绝，不影响其他材料。</p>
+          <div class="files-wrap">
+            <table class="files" aria-label="已导入材料清单">
+              <thead><tr><th>材料</th><th>类型</th><th>大小</th><th>状态</th></tr></thead>
+              <tbody id="fileRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 步骤 2：读取材料 -->
+      <section class="stage" data-stage="1" hidden>
+        <section class="card">
+          <h2>材料读取结果</h2>
+          <div class="summary-ok">
+            <span class="s-ico">✓</span>
+            <div>
+              <strong>4 份材料全部读取完成</strong>
+              <p>187 页扫描件经 OCR 识别：第 7、64 页字迹较淡，第 112 页首次读取失败、换用指定方式后成功。核对时请留意这些页。</p>
+            </div>
+          </div>
+          <details class="tech" id="techDetails">
+            <summary>查看技术详情（读取方式、重试历史、扫描件识别指标）</summary>
+            <div class="tech-body">
+              <div id="routeList"></div>
+              <div class="quality" aria-label="扫描件识别指标">
+                <p>证据卷宗第一册：空白率 0.6%（第 7、64 页） · 乱码率 0.2% · 总字数 96,204（异常字符 183）</p>
+                <p>识别把握：平均 96.1% · 最不确定 68.4% · 已评分块 402/411 · 需重点复核页：第 7、64 页</p>
+                <ul>
+                  <li>第 3 页 · 文本层 612 字 · OCR 609 字 · 两侧一致</li>
+                  <li>第 7 页 · 文本层无字 · OCR 取回 348 字</li>
+                  <li>第 64 页 · OCR 字量明显少于文本层，需核对是否漏字</li>
+                  <li>第 112 页 · 首次识别失败（INVALID_RESPONSE） · 指定引擎重试后完成</li>
+                </ul>
+                <p>以上指标只描述识别结果，不能替代律师复核；失败码与重试历史保留可查。</p>
+              </div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <!-- 步骤 3：律师复核 -->
+      <section class="stage" data-stage="2" hidden>
+        <section class="card scope-card" aria-label="查看范围与识别策略">
+          <span>查看范围</span>
+          <div class="cat-grid" id="catGrid"></div>
+          <p class="scope-note">查看范围只改变这里显示哪些条目，不会改动识别结果。要增删「实际参与识别的类型」，请用下方识别策略。</p>
+          <div class="strategy-row">
+            <p><strong>识别策略</strong>：当前启用 <span id="strategyCount">12</span> 类 · 修改后需保存并重新识别才会生效</p>
+            <button type="button" class="btn small secondary" id="btnSaveStrategy">修改策略并重新识别…</button>
+          </div>
+        </section>
+
+        <section class="batch-plan" id="batchPlan" hidden>
+          <h3>批量计划预览（仅高置信度建议）</h3>
+          <p id="batchSummary">将确认下列条目；低置信度与冲突项不在计划内，仍需逐项决定。</p>
+          <ul id="batchList"></ul>
+          <div class="bp-actions">
+            <button type="button" class="btn small" id="btnBatchApply">确认应用计划</button>
+            <button type="button" class="btn small secondary" id="btnBatchCancel">取消</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="review-grid">
+            <div>
+              <div class="findings-head">
+                <p id="findingsKicker">待核对清单</p>
+              </div>
+              <div class="findings" id="findings" aria-label="待核对清单"></div>
+            </div>
+            <section class="paper-card" aria-label="原文预览">
+              <div class="paper-scroll" id="scrollOriginal">
+                <div class="doc-bar"><span>原文 · 仅内部可见</span><span>民事起诉状.pdf · 共 6 页</span></div>
+                <div class="paper" id="docOriginal"></div>
+              </div>
+            </section>
+            <section class="paper-card" aria-label="脱敏稿预览">
+              <div class="paper-scroll" id="scrollSanitized">
+                <div class="doc-bar"><span>脱敏稿 · 随确认实时更新</span><span class="safe">安全预览</span></div>
+                <div class="paper" id="docSanitized"></div>
+              </div>
+            </section>
+          </div>
+          <div class="legend">
+            <span><i style="background:#FAEEDA;border:1px solid #EF9F27"></i>待确认</span>
+            <span><i style="background:#EAF3DE;border:1px solid #97C459"></i>已确认替换</span>
+            <span><i style="background:#F1EFE8;border:1px solid #B4B2A9"></i>保留原文</span>
+            <span><i style="background:#E6F1FB;border:1px solid #85B7EB"></i>人工添加</span>
+            <span><i style="background:#FAECE7;border:1px solid #D85A30"></i>同名冲突待分组</span>
+          </div>
+        </section>
+
+        <div class="mini-grid">
+          <section class="mini-card">
+            <h3>人工补充的规则</h3>
+            <div class="rule-row">
+              <span class="tag">在效</span>
+              <p style="margin:0">「香蜜湖壹号」→ <em class="f-repl">案涉小区</em>（全案 2 处）</p>
+              <button type="button" class="btn small secondary" data-manual="1">撤销</button>
+            </div>
+            <div class="rule-row">
+              <span class="tag neutral">已撤销</span>
+              <p style="margin:0">「三期车位」→ <em class="f-repl">案涉车位</em>（1 处）</p>
+              <button type="button" class="btn small secondary" data-manual="2">恢复</button>
+            </div>
+          </section>
+          <section class="mini-card">
+            <h3>图片区域遮挡链</h3>
+            <ul>
+              <li>建议区域 3 处 → 最终计划 2 处（第 7、19 页手写签名）</li>
+              <li>安全图已生成 · 逐页查看与来源核验可打开</li>
+              <li>第 64 页：建议区域无有效框 → 需律师框选后才能就绪</li>
+            </ul>
+            <span class="tag blocked">1 处阻断 · 待框选</span>
+          </section>
+          <section class="mini-card">
+            <h3>同名冲突</h3>
+            <p>「周明远」在两个身份证号下出现，引擎不擅自分配代称，请在清单第 4 项做分组决定。</p>
+            <span class="tag blocked">待分组决定</span>
+          </section>
+        </div>
+        <section class="card" style="margin-top:14px">
+          <p class="card-kicker">核对记录</p>
+          <ul class="journal" id="journal"></ul>
+        </section>
+      </section>
+
+      <!-- 步骤 4：生成材料包 -->
+      <section class="stage" data-stage="3" hidden>
+        <section class="card">
+          <h2>生成给 AI 助手的材料包</h2>
+          <p class="lead">只输出经律师确认的脱敏材料；签名与读取许可是两个独立动作，互不为前置条件。</p>
+          <div class="publish-grid">
+            <section>
+              <p class="card-kicker">生成前检查</p>
+              <div class="gates" id="gates"></div>
+              <div class="reviewer-row">
+                <label for="reviewer">复核人标识（必填，无默认值）</label>
+                <input id="reviewer" maxlength="80" value="" placeholder="请输入复核人标识" aria-label="复核人标识">
+              </div>
+            </section>
+            <section>
+              <p class="card-kicker">材料包内容（生成后）</p>
+              <div class="tree" aria-label="材料包目录结构">
+                <p>02_脱敏材料包/&lt;版本号&gt;/</p>
+                <p class="indent">├─ 使用边界说明.md <span>AI 助手使用边界</span></p>
+                <p class="indent">├─ 材料索引.md <span>脱敏后材料导航</span></p>
+                <p class="indent">├─ documents/ <span>4 份安全文本</span></p>
+                <p class="indent">├─ manifest.json <span>文件指纹与版本</span></p>
+                <p class="indent">└─ safety-report.json <span>复查报告</span></p>
+              </div>
+              <p class="mono" style="margin-top:8px">已生成版本：<span id="pubVersion">尚未生成</span></p>
+              <p class="mono">签名记录：<span id="pubSign">未签名</span></p>
+              <p class="mono">读取许可：<span id="pubGrant">未许可</span></p>
+            </section>
+          </div>
+          <div class="release-banner" id="releaseBanner">
+            <div class="rb-ico" id="releaseIcon">盾</div>
+            <div>
+              <strong id="releaseTitle">尚未检查</strong>
+              <p id="releaseText">点击底部主按钮开始检查；有未完成的核对时会提示你回去处理。</p>
+            </div>
+          </div>
+          <div class="exclusion-note"><strong>永不输出：</strong>案件原件、识别底稿、可还原的对照表、内部日志与任何密钥。</div>
+        </section>
+      </section>
+
+      <section class="assurance-strip" aria-label="处理原则">
+        <div><span>01</span><p><strong>本机处理</strong><small>材料不上传互联网</small></p></div>
+        <div><span>02</span><p><strong>律师复核</strong><small>替换结果逐项确认</small></p></div>
+        <div><span>03</span><p><strong>受控输出</strong><small>仅给出已确认材料</small></p></div>
+      </section>
+    </div>
+
+    <div class="action-bar" id="actionBar">
+      <span class="hint" id="actionHint" role="status"></span>
+      <div class="action-right">
+        <button type="button" class="btn secondary" id="actionSecondary" hidden></button>
+        <button type="button" class="btn" id="actionPrimary"></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STAGES = [
+    { id: 'import', label: '导入材料', note: '放入案件文件', heading: '从案件材料开始',
+      description: '建立一份仅在本机处理的安全工作副本，再进入脱敏流程。' },
+    { id: 'recognize', label: '读取材料', note: '本地读取与建议', heading: '材料读取结果',
+      description: '全部在本机读取；失败与重试历史保留可查。' },
+    { id: 'review', label: '律师复核', note: '逐项确认替换', heading: '每一处替换，由你确认',
+      description: '同一人在全部材料中只用一个代称；未经确认的内容不会进入材料包。' },
+    { id: 'publish', label: '生成材料包', note: '仅输出已确认材料', heading: '只交付已确认的材料',
+      description: '检查通过后，生成给本机 AI 助手使用的脱敏材料包。' }
+  ];
+
+  var CATS = [
+    ['person', '姓名'], ['company', '企业'], ['court', '法院'], ['caseNo', '案号'],
+    ['address', '地址'], ['account', '账户'], ['idNumber', '身份证'], ['phone', '电话'],
+    ['bankCard', '银行卡'], ['email', '邮箱'], ['plate', '车牌'], ['uscc', '统一社会信用代码']
+  ];
+
+  var FILES = [
+    { name: '民事起诉状.pdf', kind: '文字型 PDF', size: '2.1 MB', status: 'ok' },
+    { name: '股权转让协议及补充协议（含附件一至附件七）.pdf', kind: '文字型 PDF', size: '5.6 MB', status: 'ok' },
+    { name: '证据卷宗第一册扫描件（银行流水、往来函电及会议纪要）.pdf', kind: '扫描件 · 187 页', size: '46.2 MB', status: 'ok' },
+    { name: '审计报告摘编与专项说明.docx', kind: 'Word 文档', size: '312 KB', status: 'ok' },
+    { name: '现场照片与铭牌记录.zip', kind: '压缩包', size: '18.9 MB', status: 'rejected' }
+  ];
+
+  var ROUTES = [
+    { name: '民事起诉状.pdf', status: '读取完成', mode: '自动选择', engine: 'MarkItDown',
+      meta: '用时 902 毫秒 · 文本层完整，直接读取',
+      attempts: ['MarkItDown 1.0.4 · 902 毫秒 · 完成'] },
+    { name: '股权转让协议及补充协议（含附件一至附件七）.pdf', status: '读取完成', mode: '自动选择', engine: 'MarkItDown',
+      meta: '用时 1,386 毫秒 · 附件结构完整',
+      attempts: ['MarkItDown 1.0.4 · 1,386 毫秒 · 完成'] },
+    { name: '证据卷宗第一册扫描件（银行流水、往来函电及会议纪要）.pdf', status: '读取完成（含一次失败重试）', mode: '自动换路一次', engine: 'MinerU OCR',
+      meta: '用时 312.4 秒 · 抽样页：3、7、64、112',
+      attempts: ['MarkItDown 1.0.4 · 688 毫秒 · 文本层为空，不适用',
+                 'MinerU 2.1.0 · 第 112 页 INVALID_RESPONSE · 失败',
+                 'MinerU 2.1.0（指定引擎重试） · 311,702 毫秒 · 完成'] },
+    { name: '审计报告摘编与专项说明.docx', status: '读取完成', mode: '自动选择', engine: 'MarkItDown',
+      meta: '用时 264 毫秒',
+      attempts: ['MarkItDown 1.0.4 · 264 毫秒 · 完成'] }
+  ];
+
+  function initialFindings() {
+    return [
+      { id: 1, cat: 'person', type: '自然人姓名', source: '王建军', repl: '当事人甲', conf: 99, status: 'accepted', note: '全案 4 份材料共用同一代称' },
+      { id: 2, cat: 'person', type: '自然人姓名', source: '张伟（身份证尾号 2210）', repl: '当事人乙', conf: 97, status: 'accepted', note: '同名异人 · 按身份证自动拆分' },
+      { id: 3, cat: 'person', type: '自然人姓名', source: '张伟（身份证尾号 6734）', repl: '当事人丙', conf: 97, status: 'accepted', note: '同名异人 · 按身份证自动拆分' },
+      { id: 4, cat: 'person', type: '自然人姓名', source: '周明远', repl: '（待分组）', conf: null, status: 'conflict', note: '同名异人冲突：出现在两个不同身份证号下，引擎不擅自分配代称', groups: ['归入甲组（尾号 8801）→ 当事人戊', '另立新组（尾号 2455）→ 当事人己'] },
+      { id: 5, cat: 'idNumber', type: '身份证号码', source: '440302198503126734', repl: '440302********6734', conf: 100, status: 'accepted', note: '校验位通过' },
+      { id: 6, cat: 'company', type: '企业名称', source: '深圳恒宇建设集团股份有限公司', repl: '案涉建设集团', conf: 94, status: 'accepted', note: '' },
+      { id: 7, cat: 'company', type: '企业名称', source: '杭州远辰资本管理有限公司', repl: '案涉投资公司', conf: 96, status: 'pending', note: '' },
+      { id: 8, cat: 'court', type: '审理法院', source: '深圳市福田区人民法院', repl: '某基层人民法院', conf: 88, status: 'pending', note: '置信度较低，请律师确认' },
+      { id: 9, cat: 'caseNo', type: '案号', source: '（2026）粤0304民初12345号', repl: '（2026）某民初案号', conf: 85, status: 'pending', note: '案号是否保留由律师决定' },
+      { id: 10, cat: 'address', type: '详细住址', source: '深圳市福田区香蜜湖街道香蜜湖路88号香蜜湖壹号3栋2单元1201室', repl: '深圳市福田区某处', conf: 95, status: 'accepted', note: '' },
+      { id: 11, cat: 'bankCard', type: '银行卡号', source: '6222021202045678891', repl: '622202 **** 8891', conf: 100, status: 'accepted', note: '' },
+      { id: 12, cat: 'phone', type: '手机号码', source: '13826546677', repl: '138****6677', conf: 100, status: 'accepted', note: '' },
+      { id: 13, cat: 'email', type: '电子邮箱', source: 'wangjianjun@hengyu-group.com.cn', repl: '某电子邮箱', conf: 99, status: 'accepted', note: '' },
+      { id: 14, cat: 'plate', type: '车牌号', source: '粤B·D88888', repl: '粤B·某号牌', conf: 98, status: 'accepted', note: '' },
+      { id: 15, cat: 'uscc', type: '统一社会信用代码', source: '91440300MA5F2KX88Q', repl: '91440300****X88Q', conf: 99, status: 'accepted', note: '' },
+      { id: 16, cat: 'account', type: '社交账号', source: '微信账号 hengyu-wang-jj', repl: '某社交账号', conf: 95, status: 'pending', note: '' },
+      { id: 17, cat: 'person', type: '自然人姓名', source: '李秀兰', repl: '当事人丁', conf: 96, status: 'accepted', note: '' },
+      { id: 18, cat: 'idNumber', type: '身份证号码', source: '330106197711204422', repl: '330106********4422', conf: 100, status: 'accepted', note: '校验位通过' }
+    ];
+  }
+
+  var PARTS = [
+    { cls: 'doc-kicker', txt: '民事起诉状' },
+    { cls: 'doc-sec', txt: '一、当事人信息' },
+    { seg: ['原告：', { f: 1 }, '，身份证号：', { f: 5 }, '，住所地：', { f: 10 }, '，联系电话：', { f: 12 }, '，电子邮箱：', { f: 13 }, '。'] },
+    { seg: ['原告之母：', { f: 17 }, '，身份证号：', { f: 18 }, '，系本案共同出借资金的实际提供人。'] },
+    { seg: ['被告一：', { f: 6 }, '（统一社会信用代码 ', { f: 15 }, '），法定代表人登记私家车号牌 ', { f: 14 }, '。'] },
+    { seg: ['被告二：', { f: 7 }, '，系被告一股权转让交易的对手方及实际受益主体。'] },
+    { cls: 'doc-sec', txt: '二、诉讼请求' },
+    { txt: '1. 请求判令两被告连带返还股权转让款人民币 4,860 万元及资金占用期间利息；' },
+    { txt: '2. 请求判令两被告赔偿原告为本次交易支出的审计、评估及律师费用；' },
+    { txt: '3. 本案诉讼费、保全费由被告承担。' },
+    { cls: 'doc-sec', txt: '三、事实与理由' },
+    { seg: ['2024 年 11 月，原告', { f: 1 }, '经居间介绍，与被告一', { f: 6 }, '就目标公司股权转让事宜进行多轮磋商，磋商地点位于「', { m: 1 }, '」营销中心三楼会议室。'] },
+    { seg: ['2025 年 1 月 12 日，双方签订《股权转让协议》及补充协议一至七。原告按约向被告一名下银行卡 ', { f: 11 }, ' 分四笔支付首期转让款，付款回单均载明附言与合同编号。'] },
+    { seg: ['被告二', { f: 7 }, '在收取被告一划转的部分价款后，未按约配合完成工商变更登记，且于 2025 年 6 月起拒不回复原告函电。原告业务员曾通过 ', { f: 16 }, ' 与被告二项目负责人联系，对方承诺"一个月内解决"但未兑现。'] },
+    { seg: ['磋商及履约过程中，见证人', { f: 2 }, '与另一同名证人', { f: 3 }, '分别在场并出具书面证言；现场协调人', { f: 4 }, '的身份在两份笔录中记载不一致，需法庭核实其分组归属。'] },
+    { seg: ['2026 年 1 月，原告委托审计机构出具专项说明，确认被告一账户资金流向与合同约定用途不符，其中三笔款项最终流入「', { m: 2 }, '」项目关联账户。'] },
+    { txt: '原告认为，两被告的行为已构成根本违约，依法应承担返还价款、赔偿损失的民事责任。为维护原告合法权益，特依法提起诉讼。' },
+    { cls: 'doc-sec', txt: '四、证据清单' },
+    { txt: '证据一：《股权转让协议》及补充协议一至七（原件核对，复印件附卷）；' },
+    { txt: '证据二：银行付款回单四份、资金流水明细一组（见证据卷宗第一册）；' },
+    { txt: '证据三：往来函电、微信聊天记录截屏及会议纪要（含第 7、19 页手写签名页）；' },
+    { txt: '证据四：审计报告摘编与专项说明一份。' },
+    { cls: 'doc-sec', txt: '五、管辖与尾部' },
+    { seg: ['综上，现依法向', { f: 8 }, '提起诉讼，本案预立案号为 ', { f: 9 }, '。'] },
+    { txt: '此致' },
+    { seg: ['具状人：', { f: 1 }, '（签名）　　日期：2026 年 2 月 6 日'] }
+  ];
+
+  var state = {
+    stage: 0,
+    cats: {},
+    strategyCount: 12,
+    findings: initialFindings(),
+    openFindings: { 4: true },
+    manual: { 1: true, 2: false },
+    batchOpen: false,
+    flash: '',
+    journal: [{ time: '09:12', text: '系统完成识别：12 类共 18 项建议；1 项同名冲突待分组决定，1 处图片区域待框选。' }],
+    pub: { checked: false, planOk: false, version: null, signed: null, granted: null, dirty: false, seq: 0 }
+  };
+  CATS.forEach(function (c) { state.cats[c[0]] = true; });
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function findingById(id) {
+    for (var i = 0; i < state.findings.length; i++) if (state.findings[i].id === id) return state.findings[i];
+    return null;
+  }
+  function catLabel(id) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === id) return CATS[i][1];
+    return id;
+  }
+  function isUnresolved(f) { return f.status === 'pending' || f.status === 'conflict'; }
+  function visibleFindings() {
+    return state.findings.filter(function (f) { return state.cats[f.cat]; });
+  }
+  function pendingCount() {
+    return state.findings.filter(function (f) { return state.cats[f.cat] && isUnresolved(f); }).length;
+  }
+  function logJournal(text) {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    state.journal.unshift({ time: hh + ':' + mm, text: text });
+  }
+  function setFlash(text) { state.flash = text; renderActionBar(); }
+  function gotoStage(n) {
+    state.stage = n;
+    state.flash = '';
+    renderStage();
+    renderActionBar();
+    $('main').scrollTop = 0;
+  }
+  function markDirty() {
+    if (state.pub.version) state.pub.dirty = true;
+    state.pub.checked = false;
+  }
+
+  function renderRail() {
+    var html = '';
+    STAGES.forEach(function (s, i) {
+      var cur = i === state.stage ? ' aria-current="step"' : '';
+      html += '<li><a data-stage-goto="' + i + '"' + cur + '>' +
+        '<span class="stage-index">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="stage-copy"><strong>' + s.label + '</strong><small>' + s.note + '</small></span></a></li>';
+    });
+    $('rail').innerHTML = html;
+  }
+
+  function renderStage() {
+    var sections = document.querySelectorAll('.stage');
+    sections.forEach(function (sec) {
+      sec.hidden = Number(sec.getAttribute('data-stage')) !== state.stage;
+    });
+    var s = STAGES[state.stage];
+    $('eyebrow').textContent = '第 ' + (state.stage + 1) + ' 步 / 共 4 步';
+    $('stageTitle').textContent = s.heading;
+    $('stageDesc').textContent = s.description;
+    renderRail();
+  }
+
+  function renderFiles() {
+    var html = '';
+    FILES.forEach(function (f) {
+      var tag = f.status === 'ok'
+        ? '<span class="tag">已建立只读副本</span>'
+        : '<span class="tag blocked">已拒绝 · 压缩包不在允许类型内</span>';
+      html += '<tr><td><strong>' + f.name + '</strong></td><td>' + f.kind + '</td><td>' + f.size +
+        '</td><td>' + tag + '</td></tr>';
+    });
+    $('fileRows').innerHTML = html;
+  }
+
+  function renderRoutes() {
+    var html = '';
+    ROUTES.forEach(function (r) {
+      html += '<div class="route-block"><h3>' + r.name + '</h3>' +
+        '<p>' + r.status + ' · ' + r.mode + ' · 读取方式：<strong>' + r.engine + '</strong></p>' +
+        '<p>' + r.meta + '</p><ol>';
+      r.attempts.forEach(function (a) { html += '<li>' + a + '</li>'; });
+      html += '</ol></div>';
+    });
+    $('routeList').innerHTML = html;
+  }
+
+  function renderCats() {
+    var html = '';
+    CATS.forEach(function (c) {
+      var count = state.findings.filter(function (f) { return f.cat === c[0]; }).length;
+      var on = state.cats[c[0]];
+      html += '<button type="button" class="cat-chip' + (on ? ' on' : '') + '" data-cat="' + c[0] +
+        '" aria-pressed="' + on + '" title="仅改变查看范围，不改动识别策略">' + c[1] + ' <small>' + count + ' 项</small></button>';
+    });
+    $('catGrid').innerHTML = html;
+    $('strategyCount').textContent = String(state.strategyCount);
+  }
+
+  function renderFindings() {
+    var visible = visibleFindings();
+    var pending = pendingCount();
+    $('findingsKicker').textContent = '待核对清单 · 已处理 ' + (visible.length - pending) + ' / ' + visible.length;
+    if (!visible.length) {
+      $('findings').innerHTML = '<p style="color:var(--muted);font-size:12px">查看范围内没有条目。</p>';
+      return;
+    }
+    var html = '';
+    visible.forEach(function (f) {
+      var chip = f.status === 'accepted' ? '✓' : f.status === 'ignored' ? '留' : '!';
+      var open = !!state.openFindings[f.id];
+      var confText = f.conf === null ? '引擎弃权' : '置信度 ' + f.conf + '%';
+      var actions = '';
+      if (f.status === 'conflict') {
+        actions = '<p class="f-meta">' + esc(f.note) + '</p><div class="f-actions">' +
+          '<button type="button" class="btn small" data-group="0" data-id="' + f.id + '">' + esc(f.groups[0]) + '</button>' +
+          '<button type="button" class="btn small secondary" data-group="1" data-id="' + f.id + '">' + esc(f.groups[1]) + '</button></div>';
+      } else {
+        actions = '<p class="f-meta">' + catLabel(f.cat) + ' · ' + f.type + ' · ' + confText + (f.note ? ' · ' + esc(f.note) : '') + '</p>' +
+          '<div class="f-actions">' +
+          '<button type="button" class="btn small secondary" data-decide="accepted" data-id="' + f.id + '"' + (f.status === 'accepted' ? ' disabled' : '') + '>确认替换</button>' +
+          '<button type="button" class="btn small secondary" data-decide="ignored" data-id="' + f.id + '"' + (f.status === 'ignored' ? ' disabled' : '') + '>保留原文</button>' +
+          '<input aria-label="指定代称" placeholder="指定代称" id="alias-' + f.id + '">' +
+          '<button type="button" class="btn small secondary" data-alias="' + f.id + '">改用此代称</button>' +
+          '</div>';
+      }
+      html += '<div class="finding' + (open ? ' open' : '') + (f.status === 'pending' ? ' is-pending' : '') + (f.status === 'conflict' ? ' is-conflict' : '') + '">' +
+        '<button type="button" class="f-line" data-toggle-find="' + f.id + '" aria-expanded="' + open + '" title="' + esc(f.source) + '">' +
+        '<span class="f-status ' + (f.status === 'conflict' ? 'pending' : f.status) + '">' + chip + '</span>' +
+        '<span class="f-one">' + esc(f.source) + ' <em class="f-repl">→ ' + esc(f.repl) + '</em></span>' +
+        '<span class="f-chev">▸</span></button>' +
+        '<div class="f-detail"' + (open ? '' : ' hidden') + '>' + actions + '</div></div>';
+    });
+    $('findings').innerHTML = html;
+  }
+
+  function renderBatchPlan() {
+    var panel = $('batchPlan');
+    if (!state.batchOpen) { panel.hidden = true; return; }
+    var items = batchCandidates();
+    $('batchList').innerHTML = items.map(function (f) {
+      return '<li>' + esc(f.source) + ' → ' + esc(f.repl) + '（置信度 ' + f.conf + '%）</li>';
+    }).join('');
+    $('batchSummary').textContent = '计划确认 ' + items.length + ' 项高置信度（≥95%）建议；低置信度与冲突项不在计划内，仍需逐项决定。确认应用前不会写入任何决定。';
+    panel.hidden = false;
+  }
+
+  function batchCandidates() {
+    return state.findings.filter(function (f) {
+      return state.cats[f.cat] && f.status === 'pending' && f.conf !== null && f.conf >= 95;
+    });
+  }
+
+  function renderPreview() {
+    var orig = '';
+    var safe = '';
+    PARTS.forEach(function (part) {
+      var cls = part.cls ? ' class="' + part.cls + '"' : '';
+      var o = '';
+      var s = '';
+      if (part.txt) { o = esc(part.txt); s = esc(part.txt); }
+      else {
+        part.seg.forEach(function (piece) {
+          if (typeof piece === 'string') { o += esc(piece); s += esc(piece); return; }
+          if (piece.f) {
+            var f = findingById(piece.f);
+            if (!f) return;
+            var enabled = state.cats[f.cat];
+            if (!enabled) { o += esc(f.source); s += esc(f.source); return; }
+            var mkClass = f.status === 'conflict' ? 'mk-conflict' : 'mk-' + f.status;
+            o += '<mark class="' + mkClass + '" data-mark="f' + f.id + '">' + esc(f.source) + '</mark>';
+            s += f.status === 'accepted'
+              ? '<span class="rep" data-mark="f' + f.id + '">' + esc(f.repl) + '</span>'
+              : '<span data-mark="f' + f.id + '">' + esc(f.source) + '</span>';
+            return;
+          }
+          if (piece.m) {
+            var active = state.manual[piece.m];
+            var word = piece.m === 1 ? '香蜜湖壹号' : '三期车位';
+            var alias = piece.m === 1 ? '案涉小区' : '案涉车位';
+            if (active) {
+              o += '<mark class="mk-manual">' + word + '</mark>';
+              s += '<span class="rep rep-manual">' + alias + '</span>';
+            } else { o += word; s += word; }
+          }
+        });
+      }
+      orig += '<p' + cls + '>' + o + '</p>';
+      safe += '<p' + cls + '>' + s + '</p>';
+    });
+    $('docOriginal').innerHTML = orig;
+    $('docSanitized').innerHTML = safe;
+  }
+
+  function locateFinding(id) {
+    ['scrollOriginal', 'scrollSanitized'].forEach(function (boxId) {
+      var box = $(boxId);
+      var mark = box.querySelector('[data-mark="f' + id + '"]');
+      if (!mark) return;
+      mark.scrollIntoView({ block: 'center' });
+      mark.classList.add('flash');
+      setTimeout(function () { mark.classList.remove('flash'); }, 1400);
+    });
+  }
+
+  function renderJournal() {
+    var html = '';
+    state.journal.slice(0, 10).forEach(function (j) {
+      html += '<li><strong>' + j.time + '</strong>　' + esc(j.text) + '</li>';
+    });
+    $('journal').innerHTML = html || '<li>暂无记录。</li>';
+  }
+
+  var GATE_DEFS = [
+    { label: '不含案件原件', fix: true },
+    { label: '不含识别底稿（OCR 原文）', fix: true },
+    { label: '不含可还原的对照表', fix: true },
+    { label: '文件类型合规', fix: true },
+    { label: '全文复查无残留', fix: false },
+    { label: '核对已全部完成', fix: false }
+  ];
+
+  function renderGates() {
+    var pending = pendingCount();
+    var html = '';
+    GATE_DEFS.forEach(function (g) {
+      var pass = g.fix ? true : pending === 0;
+      html += '<div class="gate' + (pass ? '' : ' blocked') + '">' +
+        '<span class="g-ico">' + (pass ? '✓' : '!') + '</span>' +
+        '<strong>' + g.label + '</strong><small>' + (pass ? '通过' : '还差 ' + pending + ' 项') + '</small></div>';
+    });
+    $('gates').innerHTML = html;
+  }
+
+  function pubPhase() {
+    var p = state.pub;
+    if (p.version && p.dirty) return 'stale';
+    if (p.version) return 'generated';
+    if (p.checked && p.planOk) return 'publish';
+    if (p.checked && !p.planOk) return 'blocked';
+    return 'check';
+  }
+
+  function renderPublish() {
+    var p = state.pub;
+    $('pubVersion').textContent = p.version
+      ? p.version + (p.dirty ? '（已生成 · 不可变；复核有新改动，未覆盖此版本）' : '（当前有效）')
+      : '尚未生成';
+    $('pubSign').textContent = p.signed ? p.signed : '未签名';
+    $('pubGrant').textContent = p.granted ? p.granted : '未许可';
+    var banner = $('releaseBanner');
+    var phase = pubPhase();
+    if (phase === 'stale') {
+      banner.className = 'release-banner stale';
+      $('releaseIcon').textContent = '!';
+      $('releaseTitle').textContent = '复核内容有改动';
+      $('releaseText').textContent = '已生成的 ' + p.version + ' 保持不变；请重新检查并生成新版本，旧版本不会被覆盖。';
+    } else if (phase === 'generated' && p.signed && p.granted) {
+      banner.className = 'release-banner done';
+      $('releaseIcon').textContent = '✓';
+      $('releaseTitle').textContent = '演示流程完成';
+      $('releaseText').textContent = '材料包已生成、签名并许可读取；若再改动复核内容，可重新检查生成新版本。';
+    } else if (phase === 'generated') {
+      banner.className = 'release-banner done';
+      $('releaseIcon').textContent = '✓';
+      $('releaseTitle').textContent = '材料包 ' + p.version + ' 已生成';
+      $('releaseText').textContent = '可继续签名或许可读取，两者互不影响。';
+    } else if (phase === 'publish') {
+      banner.className = 'release-banner';
+      $('releaseIcon').textContent = '盾';
+      $('releaseTitle').textContent = '检查全部通过';
+      $('releaseText').textContent = '6 / 6 通过，可以生成材料包。';
+    } else if (phase === 'blocked') {
+      banner.className = 'release-banner';
+      $('releaseIcon').textContent = '!';
+      $('releaseTitle').textContent = '暂时不能生成';
+      $('releaseText').textContent = '还有 ' + pendingCount() + ' 处没处理（含冲突分组），回到复核页处理后再来。';
+    }
+  }
+
+  /* 固定底部操作条：每屏唯一主行动；导航不写入任何决定 */
+  var primaryAction = null;
+  var secondaryAction = null;
+
+  function renderActionBar() {
+    var hint = '';
+    var primary = { label: '', disabled: false };
+    var secondary = null;
+    primaryAction = null;
+    secondaryAction = null;
+
+    if (state.stage === 0) {
+      hint = '已放入 <strong>5 份材料</strong>：4 份就绪，1 份被拒绝';
+      primary.label = '开始读取材料 →';
+      primaryAction = function () { gotoStage(1); };
+    } else if (state.stage === 1) {
+      hint = '<strong>4 份材料全部读取完成</strong>（含一次失败重试）';
+      primary.label = '开始核对敏感信息 →';
+      primaryAction = function () { gotoStage(2); };
+    } else if (state.stage === 2) {
+      var total = visibleFindings().length;
+      var pending = pendingCount();
+      hint = pending
+        ? '已处理 <strong>' + (total - pending) + ' / ' + total + '</strong> · 还差 ' + pending + ' 项（生成前须全部处理）'
+        : '已处理 <strong>' + total + ' / ' + total + '</strong>，核对完成';
+      var bulk = batchCandidates();
+      if (bulk.length && !state.batchOpen) {
+        secondary = { label: '生成批量计划（高置信度 ' + bulk.length + ' 项）' };
+        secondaryAction = function () {
+          state.batchOpen = true;
+          renderBatchPlan();
+          renderActionBar();
+          $('batchPlan').scrollIntoView({ block: 'start' });
+        };
+      }
+      /* 主按钮只做导航，不代替律师写决定（方案 v2 UI-R01） */
+      primary.label = '继续 →';
+      primaryAction = function () { gotoStage(3); };
+    } else {
+      var phase = pubPhase();
+      var p = state.pub;
+      if (phase === 'check') {
+        hint = '生成前将自动完成 <strong>6 项检查</strong>';
+        primary.label = '检查是否可以生成材料包';
+        primaryAction = function () {
+          state.pub.checked = true;
+          state.pub.planOk = pendingCount() === 0;
+          renderPublish();
+          renderActionBar();
+        };
+      } else if (phase === 'blocked') {
+        hint = '还有 <strong>' + pendingCount() + ' 处</strong>没处理';
+        primary.label = '回到核对页处理 →';
+        primaryAction = function () { gotoStage(2); };
+      } else if (phase === 'publish') {
+        hint = '检查 <strong>6 / 6 通过</strong>';
+        primary.label = '确认并生成材料包';
+        primaryAction = function () {
+          state.pub.seq += 1;
+          state.pub.version = 'rel-20261015-00' + state.pub.seq;
+          state.pub.dirty = false;
+          logJournal('生成材料包 ' + state.pub.version + '：4 份安全文本 + 索引 + 使用边界说明。');
+          renderPublish(); renderJournal();
+          setFlash('材料包 ' + state.pub.version + ' 已生成（演示：未写入真实文件）。');
+        };
+      } else if (phase === 'stale') {
+        hint = '复核有新改动，旧版本 <strong>' + p.version + '</strong> 保持不变';
+        primary.label = '重新检查并生成新版本';
+        primaryAction = function () {
+          state.pub.checked = true;
+          state.pub.planOk = pendingCount() === 0;
+          if (state.pub.planOk) {
+            state.pub.seq += 1;
+            state.pub.version = 'rel-20261015-00' + state.pub.seq;
+            state.pub.dirty = false;
+            state.pub.signed = null;
+            state.pub.granted = null;
+            logJournal('复核改动后重新生成材料包 ' + state.pub.version + '；旧版本保留不可变。');
+            renderPublish(); renderJournal();
+            setFlash('已生成新版本 ' + state.pub.version + '；旧版本与旧许可未被覆盖。');
+          } else {
+            renderPublish();
+            renderActionBar();
+          }
+        };
+      } else {
+        /* generated：签名与许可为两个独立动作，互不为前置（方案 v2 UI-R05） */
+        hint = '材料包 <strong>' + p.version + '</strong> 已生成';
+        if (!p.signed) {
+          primary.label = '复核人签名';
+          primaryAction = function () {
+            var reviewer = $('reviewer').value.trim();
+            if (!reviewer) {
+              setFlash('请先填写复核人标识：必填，没有默认姓名。');
+              $('reviewer').focus();
+              return;
+            }
+            state.pub.signed = reviewer + ' · ' + state.pub.version + ' · 摘要 8f3a1c…e207';
+            logJournal('复核人签名：' + reviewer + '（版本 ' + state.pub.version + '）。');
+            renderPublish(); renderJournal();
+            setFlash('已签名：' + reviewer + '。');
+          };
+        } else {
+          primary.label = p.granted ? '已完成' : '已签名';
+          primary.disabled = !!p.granted;
+          if (!p.granted) {
+            primary.label = '已签名';
+            primary.disabled = true;
+          }
+        }
+        if (!p.granted) {
+          secondary = { label: '允许本机 AI 助手读取（5 分钟）' };
+          secondaryAction = function () {
+            var exp = new Date(Date.now() + 5 * 60 * 1000);
+            var hh = String(exp.getHours()).padStart(2, '0');
+            var mm = String(exp.getMinutes()).padStart(2, '0');
+            state.pub.granted = state.pub.version + ' · 有效期至 ' + hh + ':' + mm + '（5 分钟）';
+            logJournal('许可本机 AI 助手读取 ' + state.pub.version + '，5 分钟有效，到期自动失效。');
+            renderPublish(); renderJournal();
+            setFlash('已许可读取，有效期至 ' + hh + ':' + mm + '（5 分钟）。');
+          };
+        }
+      }
+    }
+
+    if (state.flash) hint = esc(state.flash);
+    $('actionHint').innerHTML = hint;
+    var btn = $('actionPrimary');
+    btn.textContent = primary.label;
+    btn.disabled = !!primary.disabled;
+    var sec = $('actionSecondary');
+    if (secondary) {
+      sec.hidden = false;
+      sec.textContent = secondary.label;
+    } else {
+      sec.hidden = true;
+    }
+  }
+
+  function refreshDecisionViews() {
+    renderCats(); renderFindings(); renderPreview(); renderJournal(); renderGates(); renderPublish(); renderActionBar();
+  }
+
+  function renderAll() {
+    renderStage();
+    renderFiles();
+    renderRoutes();
+    renderCats();
+    renderFindings();
+    renderBatchPlan();
+    renderPreview();
+    renderJournal();
+    renderGates();
+    renderPublish();
+    renderActionBar();
+  }
+
+  $('actionPrimary').addEventListener('click', function () {
+    if (primaryAction) primaryAction();
+  });
+  $('actionSecondary').addEventListener('click', function () {
+    if (secondaryAction) secondaryAction();
+  });
+
+  document.addEventListener('click', function (event) {
+    var el = event.target.closest('[data-stage-goto],[data-cat],[data-decide],[data-toggle-find],[data-group],[data-alias],[data-manual]');
+    if (!el) return;
+    if (el.hasAttribute('data-stage-goto')) {
+      gotoStage(Number(el.getAttribute('data-stage-goto')));
+      return;
+    }
+    if (el.hasAttribute('data-toggle-find')) {
+      var tid = el.getAttribute('data-toggle-find');
+      if (state.openFindings[tid]) delete state.openFindings[tid];
+      else {
+        state.openFindings[tid] = true;
+        locateFinding(tid);
+      }
+      renderFindings();
+      return;
+    }
+    if (el.hasAttribute('data-cat')) {
+      /* 查看范围：只过滤显示，不写策略、不使发布失效（方案 v2 UI-R03） */
+      var cat = el.getAttribute('data-cat');
+      state.cats[cat] = !state.cats[cat];
+      logJournal((state.cats[cat] ? '加入查看范围：' : '移出查看范围：') + catLabel(cat) + '（仅查看，不改策略）。');
+      refreshDecisionViews();
+      setFlash('查看范围已' + (state.cats[cat] ? '加入' : '移出') + '「' + catLabel(cat) + '」；识别策略未变。');
+      return;
+    }
+    if (el.hasAttribute('data-decide')) {
+      var f = findingById(Number(el.getAttribute('data-id')));
+      if (!f) return;
+      var next = el.getAttribute('data-decide');
+      f.status = next;
+      logJournal((next === 'accepted' ? '确认替换：' : '保留原文：') + f.source + (next === 'accepted' ? ' → ' + f.repl : '') + '。');
+      markDirty();
+      refreshDecisionViews();
+      var pending = pendingCount();
+      if (state.pub.dirty) setFlash('决定已更新；已生成的版本保持不变，回到生成页可重新检查。');
+      else if (pending) setFlash('仍有 ' + pending + ' 项待处理；全部处理后才能通过检查。');
+      else setFlash('核对清单已全部处理，可以进入生成检查。');
+      return;
+    }
+    if (el.hasAttribute('data-alias')) {
+      var fa = findingById(Number(el.getAttribute('data-alias')));
+      var input = $('alias-' + fa.id);
+      var alias = input.value.trim();
+      if (!alias) { setFlash('请先输入要指定的代称。'); input.focus(); return; }
+      fa.repl = alias;
+      fa.status = 'accepted';
+      logJournal('指定代称：' + fa.source + ' → ' + alias + '。');
+      markDirty();
+      refreshDecisionViews();
+      setFlash('已改用指定代称「' + alias + '」。');
+      return;
+    }
+    if (el.hasAttribute('data-group')) {
+      var fg = findingById(Number(el.getAttribute('data-id')));
+      var choice = Number(el.getAttribute('data-group'));
+      fg.repl = choice === 0 ? '当事人戊' : '当事人己';
+      fg.note = '已分组：' + fg.groups[choice] + '（原同名冲突）';
+      fg.status = 'accepted';
+      logJournal('同名冲突分组：' + fg.source + ' → ' + fg.repl + '（' + fg.groups[choice] + '）。');
+      markDirty();
+      refreshDecisionViews();
+      setFlash('已完成分组：周明远 → ' + fg.repl + '。');
+      return;
+    }
+    if (el.hasAttribute('data-manual')) {
+      var mid = el.getAttribute('data-manual');
+      state.manual[mid] = !state.manual[mid];
+      var word = mid === '1' ? '香蜜湖壹号' : '三期车位';
+      el.textContent = state.manual[mid] ? '撤销' : '恢复';
+      var chip = el.parentElement.querySelector('.tag');
+      if (chip) {
+        chip.textContent = state.manual[mid] ? '在效' : '已撤销';
+        chip.className = state.manual[mid] ? 'tag' : 'tag neutral';
+      }
+      logJournal((state.manual[mid] ? '恢复' : '撤销') + '人工规则：「' + word + '」。');
+      markDirty();
+      renderPreview(); renderJournal(); renderPublish(); renderActionBar();
+      setFlash('人工规则已' + (state.manual[mid] ? '恢复' : '撤销') + '，脱敏稿预览已更新。');
+    }
+  });
+
+  $('btnBatchApply').addEventListener('click', function () {
+    var items = batchCandidates();
+    items.forEach(function (f) { f.status = 'accepted'; });
+    state.batchOpen = false;
+    logJournal('批量计划已应用：确认 ' + items.length + ' 项高置信度建议（逐项留痕可查）。');
+    markDirty();
+    renderBatchPlan();
+    refreshDecisionViews();
+    setFlash('批量计划已应用 ' + items.length + ' 项；其余待处理项仍需逐项决定。');
+  });
+  $('btnBatchCancel').addEventListener('click', function () {
+    state.batchOpen = false;
+    renderBatchPlan();
+    renderActionBar();
+    setFlash('已取消批量计划，未写入任何决定。');
+  });
+
+  $('btnSaveStrategy').addEventListener('click', function () {
+    logJournal('识别策略已保存并重新识别：启用 ' + state.strategyCount + ' 类（演示：不重跑引擎）。');
+    markDirty();
+    renderPublish(); renderJournal(); renderActionBar();
+    setFlash('策略已保存并重新识别；受影响结果已按新策略刷新（演示）。');
+  });
+
+  $('resetBtn').addEventListener('click', function () { window.location.reload(); });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

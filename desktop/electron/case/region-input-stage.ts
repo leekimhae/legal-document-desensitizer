@@ -18,6 +18,8 @@ export interface RegionSourceFile {
 }
 export interface RegionStagePayload {
   sourceKind: 'ocr-verified';
+  caseDocuments: Array<{ documentId: string; text: string; sourceKind: 'ocr' | 'verified-text';
+    sourceSha256: string; routeJobId: string | null; jobId: string | null }>;
   materials: Array<{ documentId: string; text: string; pages: Array<{
     page: number; imageSha256: string; width: number; height: number;
     channels: number; blocks: unknown[];
@@ -102,6 +104,26 @@ export async function stageRegionInput(broker: NativePathBroker, outputDirectory
   if (payload.sourceKind !== 'ocr-verified' || !Array.isArray(payload.materials)
       || payload.materials.length < 1 || payload.materials.length > SENSITIVE_REGION_MAX_DOCUMENTS)
     throw new RegionStageError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+  const documents = payload.caseDocuments;
+  if (!Array.isArray(documents) || documents.length < 1 || documents.length > SENSITIVE_REGION_MAX_DOCUMENTS)
+    throw new RegionStageError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+  const ids = new Set<string>();
+  for (const document of documents) {
+    if (!document || Object.keys(document).sort().join(',') !== 'documentId,jobId,routeJobId,sourceKind,sourceSha256,text'
+        || typeof document.documentId !== 'string' || !/^[A-Za-z0-9_.-]{1,64}$/.test(document.documentId)
+        || ids.has(document.documentId) || typeof document.text !== 'string'
+        || !['ocr', 'verified-text'].includes(document.sourceKind)
+        || typeof document.sourceSha256 !== 'string' || !SHA.test(document.sourceSha256)
+        || !((document.jobId === null && document.routeJobId === null && document.sourceKind === 'verified-text')
+          || (typeof document.jobId === 'string' && UUID.test(document.jobId)
+            && typeof document.routeJobId === 'string' && UUID.test(document.routeJobId))))
+      throw new RegionStageError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+    ids.add(document.documentId);
+  }
+  const ocrDocuments = documents.filter(document => document.sourceKind === 'ocr');
+  if (ocrDocuments.length !== payload.materials.length || ocrDocuments.some((document, index) =>
+    document.documentId !== payload.materials[index].documentId || document.text !== payload.materials[index].text))
+    throw new RegionStageError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
   const expected = payload.materials.flatMap((material, materialIndex) => {
     if (!Array.isArray(material.pages) || material.pages.length < 1
         || material.pages.length > SENSITIVE_REGION_MAX_PAGES)
@@ -139,7 +161,7 @@ export async function stageRegionInput(broker: NativePathBroker, outputDirectory
       files.push({ documentId: source.documentId, page: source.page, name,
         bytes: copied.bytes, sha256: copied.sha256, identity: copied.identity });
     }
-    const index = { version: 'region-input-v1', sourceKind: 'ocr-verified-files',
+    const index = { version: 'region-input-v2', sourceKind: 'ocr-verified-files', caseDocuments: documents,
       materials: payload.materials, receipt: payload.receipt, decision: payload.decision,
       manualDraft: payload.manualDraft, pages: files };
     const body = Buffer.from(JSON.stringify(index), 'utf8');

@@ -24,6 +24,11 @@ test('Main stages a sealed page and a >1 MiB fixed index, then removes all raw c
   const sourceRoot = await broker.inspect(source);
   const outputRoot = await broker.inspect(output);
   const payload = { sourceKind: 'ocr-verified',
+    caseDocuments: [{ documentId: 'm1', text: 'synthetic', sourceKind: 'ocr', sourceSha256: sha(bytes),
+      routeJobId: '727c969d-7b50-407c-967c-37b92b523467', jobId: 'd89c11eb-1300-4e66-b379-c9ed42907f0e' },
+    ...['docx', 'txt', 'text-pdf'].map(documentId => ({ documentId, text: `text ${documentId}`,
+      sourceKind: 'verified-text', sourceSha256: sha(documentId),
+      routeJobId: '727c969d-7b50-407c-967c-37b92b523467', jobId: 'd89c11eb-1300-4e66-b379-c9ed42907f0e' }))],
     materials: [{ documentId: 'm1', text: 'synthetic', pages: [{ page: 1,
       width: 10, height: 10, channels: 3, imageSha256: sha(bytes), blocks: [] }] }],
     receipt: { padding: 'x'.repeat(1_300_000) }, decision: null, manualDraft: null };
@@ -35,6 +40,9 @@ test('Main stages a sealed page and a >1 MiB fixed index, then removes all raw c
   assert.deepEqual(Object.keys(staged).sort(), ['indexBytes', 'indexIdentity', 'indexSha256']);
   const stagedRoot = join(output, 'region-input');
   const index = JSON.parse(await readFile(join(stagedRoot, 'index.json'), 'utf8'));
+  assert.equal(index.version, 'region-input-v2');
+  assert.deepEqual(index.caseDocuments, payload.caseDocuments);
+  assert.equal(index.materials.length, 1); assert.equal(index.pages.length, 1);
   assert.equal(index.pages[0].name, 'page-0001-0001.png');
   assert.equal(index.pages[0].sha256, sha(bytes));
   assert.deepEqual(await readFile(join(stagedRoot, index.pages[0].name)), bytes);
@@ -59,12 +67,33 @@ test('failed source digest leaves no staged raw input', async (t) => {
   const payload = { sourceKind: 'ocr-verified', materials: [{ documentId: 'm1', text: 'x',
     pages: [{ page: 1, width: 10, height: 10, channels: 3,
       imageSha256: '0'.repeat(64), blocks: [] }] }], receipt: {}, decision: null,
-  manualDraft: null };
+  manualDraft: null, caseDocuments: [{ documentId: 'm1', text: 'x', sourceKind: 'ocr',
+    sourceSha256: 'a'.repeat(64), routeJobId: '727c969d-7b50-407c-967c-37b92b523467',
+    jobId: 'd89c11eb-1300-4e66-b379-c9ed42907f0e' }] };
   await assert.rejects(stageRegionInput(broker, output, outputRoot.identity, payload,
     [{ documentId: 'm1', page: 1, path: sourcePath, anchor: source,
       anchorIdentity: sourceRoot.identity, identity: sourceInfo.identity,
       bytes: 9, sha256: '0'.repeat(64) }]));
   await assert.rejects(readFile(join(output, 'region-input', 'index.json')));
+});
+
+test('stage rejects missing duplicate reordered and misclassified OCR sources before creating copies', async () => {
+  const doc = (documentId, sourceKind = 'ocr') => ({ documentId, text: documentId, sourceKind,
+    sourceSha256: 'a'.repeat(64), routeJobId: '727c969d-7b50-407c-967c-37b92b523467',
+    jobId: 'd89c11eb-1300-4e66-b379-c9ed42907f0e' });
+  const material = documentId => ({ documentId, text: documentId, pages: [{ page: 1,
+    width: 10, height: 10, channels: 3, imageSha256: 'b'.repeat(64), blocks: [] }] });
+  for (const caseDocuments of [undefined, [doc('a')], [doc('a'), doc('a')],
+    [doc('b'), doc('a')], [doc('a'), doc('b', 'verified-text')],
+    [{ ...doc('a'), text: 'changed' }, doc('b')], [{ ...doc('a'), jobId: null }, doc('b')]]) {
+    let writes = 0;
+    const broker = { mkdir: async () => { writes++; throw Error('unexpected write'); } };
+    await assert.rejects(stageRegionInput(broker, 'unused', 'unused', {
+      sourceKind: 'ocr-verified', caseDocuments, materials: [material('a'), material('b')],
+      receipt: {}, decision: null, manualDraft: null,
+    }, [{}, {}]), { code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE' });
+    assert.equal(writes, 0);
+  }
 });
 
 test('the approved 64 by 20 page ceiling remains recoverable', async (t) => {

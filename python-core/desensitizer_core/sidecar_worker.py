@@ -770,7 +770,8 @@ def case_region_plan(request, cwd):
     module = importlib.import_module("desensitizer_core.sensitive.regions")
     payload = _region_index(request, cwd)
     try:
-        plan = module.plan_regions(payload["materials"], payload["receipt"], verified_images=True)
+        plan = module.plan_regions(payload["materials"], payload["receipt"], verified_images=True,
+                                   case_documents=payload['caseDocuments'])
     except module.RegionError as error:
         raise EngineError(error.code) from None
     if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
@@ -823,11 +824,12 @@ def _region_index(request, cwd, *, render=False, extra_keys=()):
         index = json.loads(body.decode('utf-8'))
     except (UnicodeError, ValueError):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID') from None
-    if (type(index) is not dict or set(index) != {'version', 'sourceKind', 'materials',
+    if (type(index) is not dict or set(index) != {'version', 'sourceKind', 'materials', 'caseDocuments',
             'receipt', 'decision', 'manualDraft', 'pages'}
-            or index['version'] != 'region-input-v1'
+            or index['version'] != 'region-input-v2'
             or index['sourceKind'] != 'ocr-verified-files'
-            or type(index['materials']) is not list or type(index['pages']) is not list
+            or type(index['materials']) is not list or type(index['caseDocuments']) is not list
+            or type(index['pages']) is not list
             or not 1 <= len(index['materials']) <= module.MAX_DOCUMENTS):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
     if any(type(material) is not dict or type(material.get('documentId')) is not str
@@ -872,7 +874,8 @@ def case_region_final_plan(request, cwd):
     index = _region_index(request, cwd)
     try:
         plan = module.plan_final_regions(index['materials'], index['receipt'],
-                 index['decision'], index['manualDraft'], verified_images=True)
+                  index['decision'], index['manualDraft'], verified_images=True,
+                  case_documents=index['caseDocuments'])
     except module.RegionError as error:
         raise EngineError(error.code) from None
     if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
@@ -922,12 +925,15 @@ def case_publish_safe_text(request, cwd, control=None):
     index = _region_index(request, cwd, extra_keys={'releaseId', 'expectedContextDigest'})
     try:
         plan = regions.plan_final_regions(index['materials'], index['receipt'],
-               index['decision'], index['manualDraft'], verified_images=True)
+                index['decision'], index['manualDraft'], verified_images=True,
+                case_documents=index['caseDocuments'])
         if not plan['publishable']:
             raise EngineError('SENSITIVE_REGION_AGENT_UNPUBLISHABLE')
         if plan['contextDigest'] != reference['expectedContextDigest']:
             raise EngineError('SENSITIVE_RELEASE_PLAN_STALE')
-        reviewed = final_text.derive_final_text(index['materials'], index['receipt'],
+        documents = [{'documentId': item['documentId'], 'text': item['text']}
+                     for item in index['caseDocuments']]
+        reviewed = final_text.derive_final_text(documents, index['receipt'],
                                                 index['decision'], index['manualDraft'])
         release_id = reference['releaseId']
         renamed, seen = [], set()
@@ -997,7 +1003,8 @@ def case_region_render(request, cwd, control=None):
     index = _region_index(request, cwd, render=True)
     try:
         plan = module.plan_final_regions(index['materials'], index['receipt'],
-                 index['decision'], index['manualDraft'], verified_images=True)
+                  index['decision'], index['manualDraft'], verified_images=True,
+                  case_documents=index['caseDocuments'])
         if plan['planDigest'] != request['params']['input']['planDigest']:
             raise module.RegionError('SENSITIVE_REGION_REGION_STALE')
         if not plan['publishable']:

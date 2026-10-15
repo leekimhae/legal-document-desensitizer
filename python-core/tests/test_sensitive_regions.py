@@ -130,6 +130,18 @@ def receipt_of(materials):
                               for material in materials], POLICY)
 
 
+class MixedSuggestionScope(unittest.TestCase):
+    def test_mixed_suggestions_do_not_demand_boxes_for_verified_text_findings(self):
+        from test_final_regions import mixed_case
+        materials, receipt, _decision, _draft, documents = mixed_case()
+        try:
+            plan = regions.plan_regions(materials, receipt, case_documents=documents)
+        except TypeError as error:
+            self.fail('OCR suggestions must accept the complete mixed source bundle: ' + str(error))
+        self.assertEqual([item['documentId'] for item in plan['materials']], ['m1'])
+        self.assertTrue(plan['publishable'])
+
+
 def corpus(case_id):
     return [case for case in CORPUS['cases'] if case['caseId'] == case_id][0]['materials']
 

@@ -120,14 +120,14 @@ export class RouteRecordStore {
       const info=await broker.inspect(source.path);
       const text=await this.readVerifiedText(broker,source.path,
        {anchor:source.path,anchorIdentity:info.identity},source.bytes,source.sha256,true);
-      return {sourceSha256:source.sha256,jobId:null,routeJobId:null,material:{documentId:materialId,text}};
+      return {sourceKind:'verified-text' as const,sourceSha256:source.sha256,jobId:null,routeJobId:null,material:{documentId:materialId,text}};
      }
      if(latest.status!=='succeeded')throw new SidecarError('SENSITIVE_TEXT_INVALID');
      if(latest.finalEngine==='mineru'){
       const ocr=await this.readOcrSourceAt(broker,caseRoot,latest,source,workspaceId,materialId);
       if(ocr.routeJobId!==latest.routeJobId||ocr.sourceSha256!==source.sha256
         ||ocr.material.documentId!==materialId)throw new SidecarError('INVALID_RESPONSE');
-      return ocr;
+      return {...ocr,sourceKind:'ocr' as const};
      }
      return await this.readMarkdownSourceAt(broker,caseRoot,latest,source,materialId);
     }finally{await broker.close();}
@@ -153,7 +153,7 @@ export class RouteRecordStore {
      if(!directoryInfo.directory)throw new SidecarError('INVALID_RESPONSE');
      const path=join(directory,'document.md'),anchor={anchor:directory,anchorIdentity:directoryInfo.identity};
      const text=await this.readVerifiedText(broker,path,anchor,record.artifact.bytes,record.artifact.sha256);
-     return {sourceSha256:source.sha256,jobId,routeJobId:record.routeJobId,
+     return {sourceKind:'verified-text' as const,sourceSha256:source.sha256,jobId,routeJobId:record.routeJobId,
       material:{documentId:materialId,text}};
  }
  private async readVerifiedText(broker:NativePathBroker,path:string,

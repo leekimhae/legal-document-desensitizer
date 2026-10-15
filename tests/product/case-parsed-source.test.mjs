@@ -187,6 +187,26 @@ test('parsedTextSource returns source-bound Markdown and supports bounded larger
   assert.equal(result.jobId, artifact.record.artifact.jobId);
   assert.ok(f.calls.some((call) => call.op === 'readChunk' && call.path === artifact.path));
 });
+
+test('region input classification follows the verified parser receipt for DOCX TXT and text PDF', async (t) => {
+  for (const extension of ['.docx', '.txt', '.pdf']) {
+    const f = await fixture(t, extension); const artifact = await f.addSuccess();
+    const result = await f.records.parsedTextSource(f.workspaceId, f.materialId);
+    assert.equal(result.sourceKind, 'verified-text');
+    assert.equal(result.routeJobId, artifact.record.routeJobId);
+    assert.equal(result.jobId, artifact.record.artifact.jobId);
+    assert.equal(result.material.text, f.markdown.toString('utf8'));
+    assert.equal('imageFiles' in result, false);
+  }
+});
+
+test('unrouted strict UTF8 TXT carries explicit text provenance without inventing a parser job', async (t) => {
+  const f = await fixture(t, '.txt');
+  const result = await f.records.parsedTextSource(f.workspaceId, f.materialId);
+  assert.equal(result.sourceKind, 'verified-text');
+  assert.equal(result.routeJobId, null); assert.equal(result.jobId, null);
+  assert.equal(result.sourceSha256, digest(f.original));
+});
 test('parsedTextSource refuses changed source/material provenance and a cross-case route', async (t) => {
   for (const field of ['sourceSha256', 'materialId', 'workspaceId']) {
     const f = await fixture(t); const artifact = await f.addSuccess();
@@ -202,7 +222,7 @@ test('parsedTextSource delegates OCR and refuses null stale or differently-bound
     material: { documentId: f.materialId, text: '已验证OCR正文', pages: [] }, imageFiles: [] };
   let called = 0;
   f.records.readOcrSourceAt = async () => { called++; return ocr; };
-  assert.equal(await f.records.parsedTextSource(f.workspaceId, f.materialId), ocr);
+  assert.deepEqual(await f.records.parsedTextSource(f.workspaceId, f.materialId), { ...ocr, sourceKind: 'ocr' });
   assert.equal(called, 1); assert.equal(f.calls.filter((call) => call.op === 'read' && call.path === f.input).length, 0);
   for (const reply of [null, { ...ocr, routeJobId: randomUUID() }, { ...ocr, sourceSha256: 'a'.repeat(64) },
     { ...ocr, material: { ...ocr.material, documentId: randomUUID() } }]) {
@@ -219,7 +239,7 @@ test('public OCR and parsed OCR readers select and read within one non-reentrant
   f.records.routesInContext=async()=>{assert.equal(depth,1);return [{materialId:f.materialId,routeJobId,status:'succeeded',finalEngine:'mineru'}];};
   f.records.readOcrSourceAt=async()=>{assert.equal(depth,1);return ocr;};
   assert.equal(await f.records.ocrSource(f.workspaceId,f.materialId),ocr);assert.equal(transactions,1);
-  transactions=0;assert.equal(await f.records.parsedTextSource(f.workspaceId,f.materialId),ocr);assert.equal(transactions,1);
+  transactions=0;assert.deepEqual(await f.records.parsedTextSource(f.workspaceId,f.materialId),{...ocr,sourceKind:'ocr'});assert.equal(transactions,1);
 });
 
 test.after(() => { hooks.deregister(); delete globalThis[stateKey];

@@ -2,6 +2,7 @@
 import sys
 import copy
 import base64
+import hashlib
 import unittest
 from pathlib import Path
 
@@ -42,6 +43,132 @@ def case(*, all_keep=False, edit_identity=False, mixed_block=False):
     manual_draft = manual.replay(manual.new_journal(listing['reviewVersion'], SALT),
                                  documents, listing, SALT)
     return materials, receipt, decision, manual_draft
+
+
+def source_documents(documents, ocr_ids):
+    return [dict(document, sourceKind='ocr' if document['documentId'] in ocr_ids else 'verified-text',
+                 sourceSha256=hashlib.sha256(('source:' + document['text']).encode()).hexdigest(),
+                 routeJobId='00000000-0000-4000-8000-000000000001',
+                 jobId='00000000-0000-4000-8000-000000000002') for document in documents]
+
+
+def mixed_case(*, undecided_text=False, suffix='', extra_ocr=False):
+    materials, _receipt, _decision, _draft = case()
+    documents = [{'documentId': 'm1', 'text': materials[0]['text']},
+                 {'documentId': 'm2', 'text': '电话13800138000；备注长安镇。' + suffix},
+                 {'documentId': 'm3', 'text': '当事人：星河公司。'},
+                 {'documentId': 'm4', 'text': '普通说明材料。'}]
+    if extra_ocr:
+        second = copy.deepcopy(materials[0])
+        second['documentId'] = 'm5'
+        materials.append(second)
+        documents.insert(2, {'documentId': 'm5', 'text': second['text']})
+    receipt = receipt_of(documents)
+    listing = review.findings_list(receipt)
+    journal = decisions.new_journal(listing['resolutionVersion'], SALT)
+    for row in listing['rows']:
+        if undecided_text and row['documentId'] == 'm2':
+            continue
+        journal = decisions.decide(journal, listing, SALT, row['rowId'],
+            'keep' if row['categoryId'] == 'name' else 'confirm', ACTOR, AT)
+    start = documents[1]['text'].index('长安镇')
+    added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT), documents,
+        listing, {'documentId': 'm2', 'start': start, 'end': start + 3,
+                  'categoryId': 'address', 'scope': manual.SCOPE_THIS, 'token': None}, ACTOR, AT, SALT)
+    return (materials, receipt, decisions.replay(journal, listing, SALT),
+            manual.compose(documents, listing, added['journal'], SALT),
+            source_documents(documents, {item['documentId'] for item in materials}))
+
+
+class MixedCaseScope(unittest.TestCase):
+    def plan(self, data):
+        materials, receipt, decision, draft, documents = data
+        try:
+            return regions.plan_final_regions(materials, receipt, decision, draft,
+                                              case_documents=documents)
+        except TypeError as error:
+            self.fail('Final masks must accept the complete mixed source bundle: ' + str(error))
+
+    def test_mixed_final_plan_keeps_full_decision_and_manual_scope_but_only_ocr_pages(self):
+        data = mixed_case()
+        plan = self.plan(data)
+        self.assertTrue(plan['publishable'])
+        self.assertEqual([item['documentId'] for item in plan['materials']], ['m1'])
+        self.assertEqual(len(plan['materials'][0]['pages']), 1)
+        self.assertEqual(data[3]['hits'][0]['documentId'], 'm2')
+
+    def test_non_ocr_undecided_row_blocks_the_image_plan(self):
+        plan = self.plan(mixed_case(undecided_text=True))
+        self.assertFalse(plan['publishable'])
+        self.assertIn('UNDECIDED', plan['blockers'])
+
+    def test_non_ocr_text_and_provenance_changes_invalidate_the_context(self):
+        original = mixed_case()
+        before = self.plan(original)
+        for field, value in [('sourceSha256', 'a' * 64),
+                             ('jobId', '00000000-0000-4000-8000-000000000003'),
+                             ('routeJobId', '00000000-0000-4000-8000-000000000004')]:
+            changed = copy.deepcopy(original)
+            changed[4][1][field] = value
+            self.assertNotEqual(self.plan(changed)['contextDigest'], before['contextDigest'])
+        self.assertNotEqual(self.plan(mixed_case(suffix='改'))['contextDigest'], before['contextDigest'])
+
+    def test_ocr_requires_both_jobs_and_no_source_accepts_a_half_job_pair(self):
+        original = mixed_case()
+        for document_index, pairs in (
+                (0, ((None, None), (None, original[4][0]['jobId']),
+                     (original[4][0]['routeJobId'], None))),
+                (1, ((None, original[4][1]['jobId']),
+                     (original[4][1]['routeJobId'], None)))):
+            for route_job, job in pairs:
+                with self.subTest(document=document_index, routeJobId=route_job, jobId=job):
+                    changed = copy.deepcopy(original)
+                    changed[4][document_index].update(routeJobId=route_job, jobId=job)
+                    with self.assertRaises(regions.RegionError):
+                        self.plan(changed)
+
+    def test_legacy_verified_text_accepts_both_null_job_ids(self):
+        changed = mixed_case()
+        before = self.plan(changed)
+        changed[4][1].update(routeJobId=None, jobId=None)
+        after = self.plan(changed)
+        self.assertTrue(after['publishable'])
+        self.assertNotEqual(before['contextDigest'], after['contextDigest'])
+
+    def test_complete_source_bundle_cannot_omit_duplicate_reorder_or_reclassify(self):
+        original = mixed_case()
+        mutations = [lambda docs: docs.pop(), lambda docs: docs.__setitem__(1, copy.deepcopy(docs[0])),
+                     lambda docs: docs.reverse(), lambda docs: docs[1].update(text='改源'),
+                     lambda docs: docs[0].update(sourceKind='verified-text'),
+                     lambda docs: docs[1].update(sourceKind='ocr'),
+                     lambda docs: docs[1].update(sourceKind='unknown'),
+                     lambda docs: docs[1].update(sourceSha256='not-a-hash'),
+                     lambda docs: docs[1].update(jobId='not-a-uuid'),
+                     lambda docs: docs[1].update(untrusted=True)]
+        for mutate in mutations:
+            with self.subTest(mutation=mutate):
+                changed = copy.deepcopy(original)
+                mutate(changed[4])
+                with self.assertRaises(regions.RegionError):
+                    self.plan(changed)
+
+    def test_non_ocr_manual_hit_still_must_match_the_bound_source(self):
+        changed = mixed_case()
+        changed[3]['hits'][0]['start'] += 1
+        with self.assertRaises(regions.RegionError):
+            self.plan(changed)
+
+    def test_ocr_subset_must_keep_the_declared_order_and_every_ocr_material(self):
+        original = mixed_case(extra_ocr=True)
+        self.assertEqual([item['documentId'] for item in self.plan(original)['materials']], ['m1', 'm5'])
+        for omit in (False, True):
+            changed = copy.deepcopy(original)
+            if omit:
+                changed[0].pop()
+            else:
+                changed[0].reverse()
+            with self.assertRaises(regions.RegionError):
+                self.plan(changed)
 
 
 class FinalMask(unittest.TestCase):

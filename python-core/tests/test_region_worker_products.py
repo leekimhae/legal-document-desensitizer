@@ -16,7 +16,7 @@ sys.path[:0] = [str(REPO / 'python-core'), str(Path(__file__).parent)]
 
 from desensitizer_core import sidecar_worker as worker  # noqa: E402
 from desensitizer_core.sensitive import regions  # noqa: E402
-from test_final_regions import case  # noqa: E402
+from test_final_regions import case, mixed_case, source_documents  # noqa: E402
 
 IDENTITY = '00000000:0000000000000000'
 
@@ -25,8 +25,13 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def prepare(root, *, all_keep=False):
-    materials, receipt, decision, draft = case(all_keep=all_keep)
+def prepare(root, *, all_keep=False, mixed=False):
+    if mixed:
+        materials, receipt, decision, draft, documents = mixed_case()
+    else:
+        materials, receipt, decision, draft = case(all_keep=all_keep)
+        documents = source_documents([{'documentId': item['documentId'], 'text': item['text']}
+                                      for item in materials], {item['documentId'] for item in materials})
     job = root / 'job'
     source = job / 'region-input'
     source.mkdir(parents=True)
@@ -42,7 +47,7 @@ def prepare(root, *, all_keep=False):
             pages.append({'documentId': item['documentId'], 'page': page_index,
                           'name': name, 'bytes': len(blob), 'sha256': digest(blob),
                           'identity': IDENTITY})
-    index = {'version': 'region-input-v1', 'sourceKind': 'ocr-verified-files',
+    index = {'version': 'region-input-v2', 'sourceKind': 'ocr-verified-files', 'caseDocuments': documents,
              'materials': metadata, 'receipt': receipt, 'decision': decision,
              'manualDraft': draft, 'pages': pages}
     body = json.dumps(index, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
@@ -74,7 +79,8 @@ class RegionFiles(unittest.TestCase):
         planned = worker.case_region_final_plan(self.request, self.job)['receipt']
         self.assertEqual(planned['planDigest'], regions.plan_final_regions(
             self.index['materials'], self.index['receipt'], self.index['decision'],
-            self.index['manualDraft'], verified_images=True)['planDigest'])
+            self.index['manualDraft'], verified_images=True,
+            case_documents=self.index['caseDocuments'])['planDigest'])
         rendering = copy.deepcopy(self.request)
         rendering['method'] = 'sensitive.region-render'
         rendering['params']['input']['planDigest'] = planned['planDigest']
@@ -84,6 +90,33 @@ class RegionFiles(unittest.TestCase):
         output = self.job / 'region-output' / result['pages'][0]['name']
         self.assertEqual(digest(output.read_bytes()), result['pages'][0]['sha256'])
         self.assertGreater(result['pages'][0]['changedPixelCount'], 0)
+
+    def test_v1_and_missing_case_scope_are_refused(self):
+        for field in ('version', 'caseDocuments'):
+            changed = copy.deepcopy(self.index)
+            if field == 'version':
+                changed[field] = 'region-input-v1'
+            else:
+                del changed[field]
+            body = json.dumps(changed, ensure_ascii=False, separators=(',', ':')).encode()
+            (self.job / 'region-input' / 'index.json').write_bytes(body)
+            self.request['params']['input'].update(indexSha256=digest(body), indexBytes=len(body))
+            with self.assertRaises(worker.EngineError):
+                worker.case_region_final_plan(self.request, self.job)
+
+    def test_mixed_worker_plans_and_renders_only_ocr_pages(self):
+        root = self.root / 'mixed'
+        request, job, index, _ = prepare(root, mixed=True)
+        with patch.object(worker, '_case_inputs', return_value=(root, job)):
+            try:
+                plan = worker.case_region_final_plan(request, job)['receipt']
+            except worker.EngineError as error:
+                self.fail('The v2 mixed source index must be accepted: ' + error.code)
+            request['method'] = 'sensitive.region-render'
+            request['params']['input']['planDigest'] = plan['planDigest']
+            rendered = worker.case_region_render(request, job)['receipt']
+        self.assertEqual([item['documentId'] for item in rendered['pages']], ['m1'])
+        self.assertEqual(len(index['caseDocuments']), 4)
 
     def test_ocr_suggestion_plan_uses_the_same_fixed_index(self):
         preview = copy.deepcopy(self.request)

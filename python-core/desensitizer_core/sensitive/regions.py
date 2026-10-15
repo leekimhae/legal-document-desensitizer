@@ -132,6 +132,9 @@ _PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 _CHANNELS = {2: 3, 6: 4}
 _COLOUR_TYPE = {3: 2, 4: 6}
 _HEX = re.compile(r'[0-9a-f]{64}\Z')
+_SOURCE_UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z')
+_CASE_DOCUMENT_KEYS = frozenset(('documentId', 'text', 'sourceKind', 'sourceSha256',
+                                 'routeJobId', 'jobId'))
 
 
 class RegionError(Exception):
@@ -460,6 +463,60 @@ def _listing(receipt):
         raise RegionError() from None
 
 
+def _case_sources(prepared, listing, documents):
+    """Bind the complete text cohort before projecting its declared OCR subset.
+
+    None preserves direct legacy all-OCR calls. File-backed workers always supply
+    the sealed full cohort; an absent page can never classify a source as text.
+    """
+    if documents is None:
+        return None
+    if (type(documents) is not list or not 1 <= len(documents) <= MAX_DOCUMENTS
+            or len(documents) != len(listing['documents'])):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    texts, ocr = {}, []
+    for document, bound in zip(documents, listing['documents']):
+        if type(document) is not dict or frozenset(document) != _CASE_DOCUMENT_KEYS:
+            raise RegionError()
+        document_id, text = document['documentId'], document['text']
+        if (type(document_id) is not str or not _DOCUMENT_ID.fullmatch(document_id)
+                or document_id in texts or type(text) is not str or len(text) > MAX_TEXT
+                or document['sourceKind'] not in ('ocr', 'verified-text')
+                or type(document['sourceSha256']) is not str
+                or not _HEX.fullmatch(document['sourceSha256'])
+                or ((document['routeJobId'] is None) != (document['jobId'] is None))
+                or (document['sourceKind'] == 'ocr' and document['jobId'] is None)
+                or any(value is not None and (type(value) is not str or not _SOURCE_UUID.fullmatch(value))
+                       for value in (document['routeJobId'], document['jobId']))):
+            raise RegionError()
+        try:
+            encoded = text.encode('utf-8')
+            same_offsets = len(text.encode('utf-16-le')) == 2 * len(text)
+        except UnicodeError:
+            raise RegionError() from None
+        if (not same_offsets or document_id != bound['documentId']
+                or len(text) != bound['textLength']
+                or hashlib.sha256(encoded).hexdigest() != bound['textSha256']):
+            raise RegionError('SENSITIVE_REGION_REGION_STALE')
+        texts[document_id] = text
+        if document['sourceKind'] == 'ocr':
+            ocr.append(document_id)
+    if (ocr != [material['documentId'] for material in prepared]
+            or any(material['text'] != texts[material['documentId']] for material in prepared)):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    _check_case_spans(listing['rows'], texts)
+    return texts
+
+
+def _check_case_spans(spans, texts):
+    for span in spans:
+        text = texts.get(span.get('documentId'))
+        start, end = span.get('start'), span.get('end')
+        if (text is None or type(start) is not int or type(end) is not int
+                or not 0 <= start < end <= len(text) or text[start:end] != span.get('text')):
+            raise RegionError('SENSITIVE_REGION_REGION_STALE')
+
+
 def _spans_of(pages, text):
     """Each block as `(page, block, start, end)` in the recognised text.
 
@@ -541,14 +598,15 @@ def _digest(fill, materials):
                                      ensure_ascii=False).encode('utf-8')).hexdigest()
 
 
-def plan_regions(materials, receipt, *, verified_images=False):
+def plan_regions(materials, receipt, *, verified_images=False, case_documents=None):
     """Where the boxes go, and what the lawyer is being shown."""
     prepared = _materials(materials, verified_images=verified_images)
     listing = _listing(receipt)
+    case_texts = _case_sources(prepared, listing, case_documents)
     by_document = {material['documentId'] for material in prepared}
     rows_by_document, blocking = {}, []
     for row in listing['rows']:
-        if row['documentId'] not in by_document:
+        if row['documentId'] not in by_document and case_texts is None:
             raise RegionError('SENSITIVE_REGION_DOCUMENT_UNKNOWN')
         rows_by_document.setdefault(row['documentId'], []).append(row)
         if row['entityId'] is None:
@@ -754,7 +812,8 @@ def _sha_json(value):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_images=False):
+def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_images=False,
+                       case_documents=None):
     """Project standing lawyer choices onto sealed OCR blocks, without painting.
 
     This is deliberately separate from ``plan_regions``: that older plan shows
@@ -763,13 +822,14 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
     """
     prepared = _materials(materials, verified_images=verified_images)
     listing = _listing(receipt)
+    case_texts = _case_sources(prepared, listing, case_documents)
     bound_documents = {item['documentId']: item for item in listing['documents']}
-    if len(bound_documents) != len(prepared) or any(
+    if case_texts is None and (len(bound_documents) != len(prepared) or any(
         item['documentId'] not in bound_documents
         or len(item['text']) != bound_documents[item['documentId']]['textLength']
         or hashlib.sha256(item['text'].encode('utf-8')).hexdigest()
         != bound_documents[item['documentId']]['textSha256'] for item in prepared
-    ):
+    )):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
     if type(decision) is not dict or type(decision.get('entries')) is not list:
         raise RegionError()
@@ -802,6 +862,8 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
     if any(hit.get('documentId') not in bound_documents
            for hit in manual_draft['hits']):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    if case_texts is not None:
+        _check_case_spans(manual_draft['hits'], case_texts)
     blockers = []
     if any(row['entityId'] is None for row in rows.values()):
         blockers.append('UNRESOLVED_CONFLICT')
@@ -869,7 +931,8 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
                           'imageSha256': page['imageSha256'],
                           'blocks': page['blocks']} for page in item['pages']]}
               for item in prepared]
-    source_digest = _sha_json(source)
+    source_digest = _sha_json(source if case_documents is None else
+                              {'caseDocuments': case_documents, 'ocrMaterials': source})
     resolution_digest = _sha_json(receipt)
     decision_digest = _sha_json(decision)
     manual_digest = _sha_json(manual_draft)

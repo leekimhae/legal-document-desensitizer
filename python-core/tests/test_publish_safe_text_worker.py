@@ -34,7 +34,8 @@ class SafeTextPackage(unittest.TestCase):
         self.request['params']['input'].update({
             'indexSha256': hashlib.sha256(index_body).hexdigest(), 'indexBytes': len(index_body)})
         context = regions.plan_final_regions(self.index['materials'], self.index['receipt'],
-            self.index['decision'], self.index['manualDraft'], verified_images=True)
+            self.index['decision'], self.index['manualDraft'], verified_images=True,
+            case_documents=self.index['caseDocuments'])
         self.request['method'] = 'sensitive.publish-safe-text'
         self.request['params']['sourceSha256'] = self.request['params']['input']['indexSha256']
         self.request['params']['input'].update({
@@ -74,6 +75,31 @@ class SafeTextPackage(unittest.TestCase):
         self.assertNotIn('m1', json.dumps(receipt))
         self.assertNotIn(str(self.root), json.dumps(receipt))
         self.assertNotIn('publish-safe-text.tmp', [p.name for p in self.job.iterdir()])
+
+    def test_mixed_package_preserves_all_four_texts_and_non_ocr_manual_replacements(self):
+        root = self.root / 'mixed'
+        request, job, index, _ = prepare(root, mixed=True)
+        try:
+            context = regions.plan_final_regions(index['materials'], index['receipt'],
+                index['decision'], index['manualDraft'], verified_images=True,
+                case_documents=index['caseDocuments'])
+        except TypeError as error:
+            self.fail('Mixed safe-text publication needs the complete source scope: ' + str(error))
+        request['method'] = 'sensitive.publish-safe-text'
+        request['params']['sourceSha256'] = request['params']['input']['indexSha256']
+        request['params']['input'].update(releaseId=RELEASE_ID,
+                                         expectedContextDigest=context['contextDigest'])
+        with patch.object(worker, '_case_inputs', return_value=(root, job)):
+            result = worker.case_publish_safe_text(request, job)['receipt']
+        documents = [item for item in result['files'] if item['name'].startswith('documents/')]
+        self.assertEqual(len(documents), 4)
+        text = '\n'.join((job / 'publish-safe-text' / item['name']).read_text(encoding='utf-8')
+                         for item in documents)
+        self.assertNotIn('13800138000', text)
+        self.assertNotIn('长安镇', text)
+        self.assertNotIn('星河公司', text)
+        self.assertIn('【地址1】', text)
+        self.assertIn('普通说明材料', text)
 
     @staticmethod
     def _windows_rename_error(winerror):

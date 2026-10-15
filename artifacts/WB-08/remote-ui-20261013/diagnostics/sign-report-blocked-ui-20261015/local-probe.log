@@ -1,0 +1,10 @@
+test_changing_report_stats_without_rebinding_is_drift (__main__.ReportBoundaryTests.test_changing_report_stats_without_rebinding_is_drift) ... ok
+test_link_free_control_passes_the_report_gate_only (__main__.ReportBoundaryTests.test_link_free_control_passes_the_report_gate_only) ... ok
+test_received_docx_markdown_is_the_pinned_original (__main__.ReportBoundaryTests.test_received_docx_markdown_is_the_pinned_original) ... ok
+test_received_external_link_can_converge_but_still_block_signature (__main__.ReportBoundaryTests.test_received_external_link_can_converge_but_still_block_signature) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+{"converged": true, "findingKinds": ["external-link"], "productModified": false, "refusedReferenceCount": 1, "scope": "local pure replay of received synthetic DOCX only", "signatureReportGate": "SENSITIVE_SIGN_REPORT_BLOCKED", "sourceSha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784", "targetCauseConfirmed": false, "targetReportReceived": false}

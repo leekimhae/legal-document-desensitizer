@@ -187,6 +187,13 @@
         "diagnostics/mixed-region-target-ui-20261015/13-corrected-published.png",
         "diagnostics/mixed-region-target-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "mixed-region-sign-report-blocked-ui-20261015",
+      "actual": "T签署页读到同一17bfe905版本、清单/安全报告摘要及合法WB08-reviewer，待处理截图后返回SENSITIVE_SIGN_REPORT_BLOCKED。本地对已收DOCX外链纯回放得到converged=true/refusedReferenceCount1并复现同码；这是候选解释，尚未收到T报告和清单。保留已发布版本，先取该版本两JSON，不修改报告、重新发布或重复签署。",
+      "evidence": [
+        "diagnostics/sign-report-blocked-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1130,6 +1137,9 @@
     "publishedVersionUi": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
     "correctedReviewerUi": "WB08-reviewer",
     "signatureVerified": false,
-    "restartPersistenceVerified": false
+    "restartPersistenceVerified": false,
+    "signingUiResult": "SENSITIVE_SIGN_REPORT_BLOCKED",
+    "signingUiEvidence": "diagnostics/sign-report-blocked-ui-20261015/receipt.json",
+    "targetReportCauseConfirmed": false
   }
 }

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-10-15T11:45:00.746Z",
+  "scope": "received target signing UI plus local pure DOCX replay; not target report verification",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "caseLabel": "WB08-正文修复正例",
+  "sourceAndCopyByteEqual": true,
+  "assets": [
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-1f9a2327-5ae4-4d76-b95d-d844bcbb3288.png",
+      "path": "01-signing-binding.png",
+      "bytes": 326461,
+      "sha256": "d2a2327a61c2b625265896af52cffcdb1a3a7cbef219788b490ee184aa76658e",
+      "width": 1680,
+      "height": 873
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-254c343e-e2cf-404c-af50-a1494b7d5ac0.png",
+      "path": "02-signing-pending.png",
+      "bytes": 356260,
+      "sha256": "300f7426a592855dbb4e02c72d49bddd59752f7fbcbafb3f597655755b1d527c",
+      "width": 1649,
+      "height": 925
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-d777a334-76cb-4b49-9974-bf32863f9773.png",
+      "path": "03-signing-report-blocked.png",
+      "bytes": 345955,
+      "sha256": "e605b96ad4d734a54cbbe042246682ee2d4f3dd024a7767b3c9320e225025df2",
+      "width": 1416,
+      "height": 897
+    }
+  ],
+  "previousPublishedUiEvidence": "../mixed-region-target-ui-20261015/receipt.json",
+  "signingUi": {
+    "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "reviewer": "WB08-reviewer",
+    "manifestSha256": "f487cabc642d465946555531cfc8fac2149f0ee5258b3a47f7d7ef20533af712",
+    "safetyReportDigest": "f4d07751b1e56f495d5c6aad2769918a6a685136c8f06841c9fff3483089018b",
+    "reportDigestIsFileByteHash": false,
+    "readBindingThenPendingThenRefusal": true,
+    "errorCode": "SENSITIVE_SIGN_REPORT_BLOCKED",
+    "message": "安全报告本身自洽，但列出了阻断项（未收敛或存在被拒引用），拒绝签署。"
+  },
+  "currentSourcePredicate": {
+    "convergedFalseOrRefusedReferenceCountPositive": true,
+    "source": "python-core/desensitizer_core/sensitive/signature.py:477-485",
+    "v2UsesSameReportGate": true
+  },
+  "localProbe": {
+    "testCount": 4,
+    "passed": 4,
+    "sourceKind": "previously received synthetic DOCX Markdown",
+    "converged": true,
+    "refusedReferenceCount": 1,
+    "findingKind": "external-link",
+    "signatureReportGate": "SENSITIVE_SIGN_REPORT_BLOCKED",
+    "targetCauseConfirmed": false
+  },
+  "rawTargetReportReceived": false,
+  "rawTargetManifestReceived": false,
+  "rawTargetCauseConfirmed": false,
+  "successfulSignatureVerified": false,
+  "rawSuccessfulSignatureAbsenceVerified": false,
+  "refusalAuditAppendClaimed": false,
+  "productChanged": false,
+  "requestedFiles": [
+    "safety-report.json",
+    "manifest.json"
+  ],
+  "nextStep": "next-step.md",
+  "gates": {
+    "functionalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

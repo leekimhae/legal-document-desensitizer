@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: three signing screenshots retain their original bytes and dimensions
+ok 1 - three signing screenshots retain their original bytes and dimensions
+  ---
+  duration_ms: 2.038
+  type: 'test'
+  ...
+# Subtest: blocked signature remains separate from published UI and raw target cause
+ok 2 - blocked signature remains separate from published UI and raw target cause
+  ---
+  duration_ms: 0.2006
+  type: 'test'
+  ...
+# Subtest: local DOCX replay is a candidate explanation rather than target evidence
+ok 3 - local DOCX replay is a candidate explanation rather than target evidence
+  ---
+  duration_ms: 0.754
+  type: 'test'
+  ...
+# Subtest: exact PowerShell locator reads a fixture configuration and selects its bound publication folder
+ok 4 - exact PowerShell locator reads a fixture configuration and selects its bound publication folder
+  ---
+  duration_ms: 1352.3349
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 5 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 13.3545
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 6 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.5763
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 7 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 8 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.0291
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1540.3707

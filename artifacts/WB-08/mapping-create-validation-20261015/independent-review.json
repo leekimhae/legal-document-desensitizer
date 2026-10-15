@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "scope": "bounded mapping first-create code review",
+  "sourceSnapshotSha256": "ec04de9c385434c7227b00c43d98ff4a780676751a85f0e43fc63119653e22f4",
+  "reviewer": "/root/mapping_independent_review",
+  "firstReview": {
+    "findings": [
+      {
+        "priority": "P2",
+        "issue": "stale grouping could authorize first creation",
+        "resolution": "reused existing in-lock policy/scan/source freshness gate"
+      },
+      {
+        "priority": "validation",
+        "issue": "publication witness did not use registered V2 publication root",
+        "resolution": "test corrected; proof is fixed-byte preservation, not an actually published release"
+      }
+    ]
+  },
+  "followupReview": {
+    "actionableCodeFindings": 0,
+    "checked": [
+      "freshness before both native prompts",
+      "legacy post-body absent check and exclusive native create",
+      "omitted legacy request digest remains unchanged",
+      "strict nonsecret renderer response boundary",
+      "workspace generation and pending operation lifecycle",
+      "retry token persistence across tabs"
+    ]
+  },
+  "nativeTestsNotRunByReviewer": true,
+  "nativeValidationPending": true,
+  "targetRetestPending": true,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

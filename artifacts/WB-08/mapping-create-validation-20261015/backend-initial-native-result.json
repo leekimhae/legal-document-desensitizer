@@ -1,0 +1,23 @@
+{
+  "recordType": "tool-transcript-summary",
+  "command": "node --test --test-concurrency=1 C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026案件脱敏软件/tests/product/vault-first-create.test.mjs",
+  "cwd": "C:/Users/29628/Desktop/2026案件脱敏软件",
+  "source": "isolated worktree TypeScript; existing original cwd native host and Python runtime",
+  "exitCode": 1,
+  "tests": 9,
+  "pass": 7,
+  "fail": 1,
+  "cancelled": 1,
+  "testFailure": "V2 combined scenario timed out after 300000ms before any reported assertion failure",
+  "cleanupFailure": "test-job recovery failed: 2; fixture AggregateError roots preserved",
+  "ownedRoot": "C:/Users/29628/AppData/Local/Temp/wb02-controller-YA0eH8",
+  "timeoutAtUtc": "2026-10-15T14:13:59.701Z",
+  "recoveryStartedJobs": 2,
+  "afterExitObservation": {
+    "activeSidecarHostOrPython": 0,
+    "ownedRecoveryDirectoryFileCount": 0,
+    "cleanupSuccessClaimed": false
+  },
+  "initialSandboxPilot": "PATH_IO before native controller fixture setup; single escalated original-cwd retry passed the five non-engine scenarios",
+  "limits": ["This is a concise summary of captured tool output, not a raw native log", "Initial failed root retained pending explicit accounting; no broad cleanup performed", "No functional or formal acceptance claim"]
+}

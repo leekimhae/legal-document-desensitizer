@@ -52,7 +52,7 @@ export function renameDocuments(value, mapping) {
   return value;
 }
 
-export async function makeReviewCase(label, { resolution = true, materials = true } = {}) {
+export async function makeReviewCase(label, { resolution = true, materials = true, storageVersion = 1 } = {}) {
   const owned = await createOwnedTestRoot('wb03-review-');
   ownedFixtures.push(owned);
   const base = owned.path;
@@ -61,8 +61,9 @@ export async function makeReviewCase(label, { resolution = true, materials = tru
   await mkdir(internalRoot, { recursive: true });
   await mkdir(publishParent, { recursive: true });
   const store = new WorkspaceStore(internalRoot, '1.0.0');
-  const summary = await store.create(publishParent, label);
-  const { caseRoot } = await store.importContext(summary.workspaceId);
+  const summary = await (storageVersion === 2 ? store.createV2(publishParent, label) : store.create(publishParent, label));
+  const storage = storageVersion === 2 ? await store.storageContext(summary.workspaceId) : undefined;
+  const { caseRoot } = storage ?? await store.importContext(summary.workspaceId);
 
   const documents = await readFixture('decision-documents.json');
   const source = await readFixture('preview-cleared-receipt.json');
@@ -104,9 +105,9 @@ export async function makeReviewCase(label, { resolution = true, materials = tru
       token: randomUUID(), requestId: randomUUID(),
       requestDigest: 'a'.repeat(64), inputDigest: 'b'.repeat(64),
       stableDigest: digestOf(receipt), resultPayload: receipt, payload: receipt,
-    }));
+    }), storage);
   }
-  return { base, store, workspaceId: summary.workspaceId, caseRoot, mapping, documents, receipt };
+  return { base, store, workspaceId: summary.workspaceId, caseRoot, mapping, documents, receipt, storage };
 }
 
 /** The controller, wired the way `main.ts` wires it.  The session has to be *moved*

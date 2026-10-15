@@ -93,6 +93,9 @@ export interface CommitRequest {
   token: string;
   requestId: string;
   requestDigest: string;
+  /** First mapping setup may only create the absent legacy product. The final
+   * native create remains exclusive if an external writer races the body. */
+  requireAbsent?: true;
   /** Runs only when the ledger says this is a first run - the admission came
    *  back `proceed`, so the line about to be appended is this attempt's own
    *  `pending` line.  It is not called for a replay, a refusal, or an unsettled
@@ -328,6 +331,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   const readings = request.body ? await request.body() : directReadings(request);
 
   const before = await readArtifact(broker, target, request.caseRoot);
+  if (request.requireAbsent && before.kind !== 'absent') return refuse('SENSITIVE_VAULT_INPUT_INVALID');
   if (before.kind === 'unreadable') return refuse('IDEMPOTENCY_LEDGER_INVALID');
   const preStateDigest = before.kind === 'bytes' ? bytesDigest(before.bytes) : null;
   const preStateBytes = before.kind === 'bytes' ? before.bytes.length : null;

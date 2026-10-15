@@ -46,7 +46,7 @@ export const releaseChannel = 'case-redactor:release:v1';
 // The channel table is the declared action vocabulary. CASE_WIRED_ACTIONS below
 // identifies the subset with a validated request and an actual Main handler.
 export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
-  'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
+  'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.status', 'vault.verify', 'review.list',
   'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
   'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.final-plan',
   'region.render', 'region.page', 'review.readiness', 'review.confirm-preview', 'task.status'] as const;
@@ -60,7 +60,7 @@ export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
  *  The set is asserted against the request union dynamically by the IPC test,
  *  so adding a name without its request shape fails. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
-  'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'task.status',
+  'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.status', 'task.status',
   'review.list', 'review.preview', 'decisions.state', 'review.snapshot',
   // WB-03's write pair, plus the read that has to precede one of them: a batch is
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
@@ -240,7 +240,8 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...base, action: z.literal('resolve.receipt'), workspaceId: caseWorkspaceIdSchema }),
   // 7. vault.seal
   z.strictObject({ ...base, action: z.literal('vault.seal'), workspaceId: caseWorkspaceIdSchema,
-    resolutionDigest: digestSchema, clientToken: clientTokenSchema }),
+    resolutionDigest: digestSchema, clientToken: clientTokenSchema, createOnly: z.literal(true).optional() }),
+  z.strictObject({ ...base, action: z.literal('vault.status'), workspaceId: caseWorkspaceIdSchema }),
   // 8. task.status - the queried action's id is `targetRequestId`.  The envelope's
   //    `requestId` is this query's own id; the two must not share a name, or
   //    "poll a task" and "replay a request" become indistinguishable.
@@ -378,6 +379,11 @@ export const casePolicyWriteSchema = z.strictObject({ revision: z.number().int()
 export const caseScanRunResultSchema = z.strictObject({ ...caseScanReceiptFields, policyDigest: digestSchema });
 export const caseScanReceiptViewSchema = z.strictObject({ receipt: caseScanReceiptSchema.nullable(),
   stale: z.boolean() });
+/** A read-only, secret-free Main snapshot. Ready describes structure and binding;
+ * the password-backed integrity check remains a separate operation. */
+export const caseVaultStatusSchema = z.strictObject({ state: z.enum(['missing', 'ready', 'invalid']),
+  resolutionDigest: digestSchema.nullable() });
+export type CaseVaultStatus = z.infer<typeof caseVaultStatusSchema>;
 // WB-03's consistent snapshot: **two existing shapes side by side**, captured inside one
 // case lock.  Nothing is rewritten and no field is added to either member - the whole
 // reason the action exists is that reading them in two requests cannot be made to agree
@@ -387,7 +393,7 @@ export const caseReviewSnapshotSchema = z.strictObject({
   decision: sensitiveDecisionViewSchema, listing: sensitiveReviewViewSchema });
 export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePolicyViewSchema,
   casePolicyWriteSchema, caseScanRunResultSchema, caseScanReceiptViewSchema,
-  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseTaskRecordSchema,
+  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseVaultStatusSchema, caseTaskRecordSchema,
   // WB-03 adds no shape: each of these three is the review family's own contract,
   // imported and handed on unchanged (§4.2.4 - "do not rewrite any response
   // shape" is this design's premise, not a preference).
@@ -425,6 +431,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'resolve.receipt': return sensitiveResolutionReceiptSchema.safeParse(result).success;
     case 'resolve.decide': return sensitiveResolutionReceiptSchema.safeParse(result).success;
     case 'vault.seal': return sensitiveVaultReceiptSchema.safeParse(result).success;
+    case 'vault.status': return caseVaultStatusSchema.safeParse(result).success;
     case 'task.status': {
       const record = caseTaskRecordSchema.safeParse(result);
       if (!record.success) return false;

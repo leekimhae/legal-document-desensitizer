@@ -1,0 +1,16 @@
+✔ the case channel carries exactly the design table, and says which names it answers (171.797ms)
+✔ the eighteen new codes are the design table, name by name (2.4031ms)
+✔ every request is strict, bounded, and refuses an action name it does not carry (3.7104ms)
+✔ resolve.receipt is a strict case-bound read of the existing resolution shape (1.0893ms)
+✔ task.status keeps the queried id and the envelope id apart (0.9465ms)
+✔ a response that belongs to another action is refused in both directions (1.381ms)
+✔ scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2) (2.3847ms)
+✔ the case and release contracts are pinned, and the pin set is closed in both directions (4.3166ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.776

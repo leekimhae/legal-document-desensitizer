@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { correlationId, uuidSchema } from '../../shared/ipc-contract.ts';
 import {
   CASE_TASK_RETENTION, CASE_WRITE_ACTIONS, caseErrorCodeSchema, caseFailure, casePolicyWriteSchema,
@@ -57,6 +57,7 @@ import type { PublicationLockOutcome, PublicationPointerFact,
   PublicationReceiptFact } from '../release/publication-lock.ts';
 import type { ReviewReadiness } from '../../shared/review-readiness-contract.ts';
 import { ensureSaltRecord } from './passphrase-record.ts';
+import { hasUnsettledVaultAttemptInLock, readVaultStatusInLock } from './vault-status.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
 
 const sha256 = (text: string): string => createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex');
@@ -419,7 +420,10 @@ export function createCaseController(deps: CaseControllerDeps) {
    * produced it; a later input change must not become an editable old grouping. */
   async function handleResolveReceipt(workspaceId: string) {
     const caseRoot = await caseRootOf(workspaceId);
-    return await withCaseLock(caseRoot, async (broker) => {
+    return await withCaseLock(caseRoot, broker => readFreshResolutionInLock(broker, caseRoot, workspaceId));
+  }
+
+  async function readFreshResolutionInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string) {
       const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
       if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
       if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
@@ -439,7 +443,6 @@ export function createCaseController(deps: CaseControllerDeps) {
           || scanBound.get(document.documentId) !== bound.get(document.documentId)))
         throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
       return receipt;
-    });
   }
 
   /** `resolve.decide`: the same engine op as `resolve.run`, with the lawyer's own
@@ -510,11 +513,17 @@ export function createCaseController(deps: CaseControllerDeps) {
     // refuses by name instead of sealing under a key derived from nothing.
     if (!deps.collectSecret) throw new CaseRefusal('SENSITIVE_VAULT_KEY_UNAVAILABLE');
     const collectSecret = deps.collectSecret;
-    const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
+    const attempt = async () => await withCaseLock(caseRoot, async (broker) => {
+      // Keep ambiguous first creation behind the refusal boundary, before the
+      // normal replace protocol's reconciliation can make it look absent.
+      if (input.createOnly && await hasUnsettledVaultAttemptInLock(broker, caseRoot))
+        throw new CaseRefusal('IDEMPOTENCY_INDETERMINATE');
+      return await commitReplace(broker, {
       caseRoot, action: 'vault.seal', workspaceId: input.workspaceId, token: input.clientToken,
+      ...(input.createOnly ? { requireAbsent: true as const } : {}),
       requestId: input.requestId,
       requestDigest: requestDigest('vault.seal', { resolutionDigest: input.resolutionDigest,
-        workspaceId: input.workspaceId },
+        workspaceId: input.workspaceId, ...(input.createOnly ? { createOnly: true } : {}) },
         { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
       // Collecting the passphrase is first-run work, and deliberately so: a
       // replay of a seal that already committed is answered from the ledger
@@ -524,6 +533,11 @@ export function createCaseController(deps: CaseControllerDeps) {
       // seal itself already pays while the engine runs, and the prompt is
       // modal, so there is no concurrent action for the lock to be holding up.
       body: async () => {
+        if (input.createOnly) {
+          const status = await vaultStatusInLock(broker, caseRoot, input.workspaceId);
+          if (status.state !== 'missing') throw new CaseRefusal('SENSITIVE_VAULT_INPUT_INVALID');
+          if (status.resolutionDigest !== input.resolutionDigest) throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+        }
         const sealed = await readCommitted(broker, caseRoot, 'resolve.run');
         if (sealed.kind === 'refused') throw new CaseRefusal(sealed.code);
         const resolvedPayload = sealed.kind === 'none' ? null : sealed.container.payload;
@@ -536,7 +550,14 @@ export function createCaseController(deps: CaseControllerDeps) {
         const collected = await collectSecret();
         if (!collected?.length) throw new CaseRefusal('SENSITIVE_VAULT_KEY_UNAVAILABLE');
         const secret: Buffer = collected;
+        let confirmation: Buffer | null = null;
         try {
+          if (input.createOnly) {
+            confirmation = await collectSecret();
+            if (!confirmation?.length) throw new CaseRefusal('SENSITIVE_VAULT_KEY_UNAVAILABLE');
+            if (secret.length !== confirmation.length || !timingSafeEqual(secret, confirmation))
+              throw new CaseRefusal('SENSITIVE_VAULT_INPUT_INVALID');
+          }
           // `vault._checked_records` takes `{token, categoryId, values}`, and the
           // resolution receipt's entities carry exactly those three readings plus
           // provenance this layer does not seal.  The mapping restores *values*,
@@ -610,12 +631,29 @@ export function createCaseController(deps: CaseControllerDeps) {
           // passphrase left alive in exactly the run that failed is the one most
           // likely to end up quoted in a report.
           secret.fill(0);
+          confirmation?.fill(0);
         }
       },
-    }));
+      });
+    });
     const outcome = await attempt();
     if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveVaultReceiptSchema.parse(outcome.payload);
+  }
+
+  async function handleVaultStatus(input: Extract<CaseRequest, { action: 'vault.status' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async broker =>
+      await vaultStatusInLock(broker, caseRoot, input.workspaceId));
+  }
+
+  async function vaultStatusInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string) {
+    let resolutionDigest: string | null = null;
+    try {
+      const receipt = await readFreshResolutionInLock(broker, caseRoot, workspaceId);
+      if (receipt.resolved && receipt.entities.length > 0) resolutionDigest = sha256(canonical(receipt));
+    } catch { /* Missing, damaged or stale input cannot authorize first creation. */ }
+    return await readVaultStatusInLock(broker, caseRoot, workspaceId, resolutionDigest);
   }
 
   /** The policy in force, read while the caller already holds the case lock.
@@ -1726,6 +1764,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'resolve.receipt': result = await handleResolveReceipt(input.workspaceId); break;
           case 'resolve.decide': result = await handleResolveDecide(input); break;
           case 'vault.seal': result = await handleVaultSeal(input); break;
+          case 'vault.status': result = await handleVaultStatus(input); break;
           case 'review.list': result = await handleReviewList(input); break;
           case 'review.preview': result = await handleReviewPreview(input); break;
           case 'decisions.state': result = await handleDecisionsState(input.workspaceId); break;

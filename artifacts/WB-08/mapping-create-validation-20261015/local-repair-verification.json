@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "scope": "approved bounded local mapping first-create repair",
+  "authorization": "User: 可以按现在的方案修复",
+  "sourceSnapshotSha256": "ec04de9c385434c7227b00c43d98ff4a780676751a85f0e43fc63119653e22f4",
+  "sourceInputs": 213,
+  "implemented": [
+    "nonsecret mapping status",
+    "current policy/scan/source grouping eligibility",
+    "Main-locked create-only admission and native confirmation",
+    "legacy exclusive create and V2 CAS",
+    "existing/invalid/unsettled refusal",
+    "prompt-free same-token replay",
+    "strict renderer lifecycle and secret boundary"
+  ],
+  "verification": {
+    "pureRegression": {
+      "tests": 63,
+      "pass": 63,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "caseIpcAfterReview": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "newNonEngineScenarios": {
+      "passed": 10,
+      "sourceLog": "backend-native-final.log",
+      "wholeAttemptExitCode": 1,
+      "failedV2FixtureSupersededByTargetedRetry": true
+    },
+    "nativeV2Targeted": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "compatibility": {
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "nativeAuditClaimsAsserted": [
+      "envelope",
+      "binding"
+    ],
+    "tokensClaimAsserted": false,
+    "nativeCollectorInjected": true,
+    "actualNativeDialogVisualQa": false,
+    "publicationPreservation": "complete registered V2 tree including inactive synthetic version witness; no accepted prior release claimed",
+    "typecheckNode": 0,
+    "typecheckWeb": 0,
+    "lint": 0,
+    "lintExistingWarningsRetained": true,
+    "schemaCheck": 0,
+    "privateBuild": 0,
+    "independentCodeReview": "no remaining actionable findings after freshness and exclusive-create fixes"
+  },
+  "failedHistoryPreserved": [
+    "default Python encoding fixture failure",
+    "initial300s native timeout and failed cleanup hook",
+    "forbidden V2 current.json witness fixture error"
+  ],
+  "cleanup": {
+    "capturedAtUtc": "2026-10-15T14:30:56.1245278Z",
+    "activeNativeProcesses": [],
+    "finalOwnedRoot": "C:/Users/29628/AppData/Local/Temp/wb03-review-8EmjwZ",
+    "finalOwnedRootExists": false,
+    "initialFailedOwnedRoot": "C:/Users/29628/AppData/Local/Temp/wb02-controller-YA0eH8",
+    "initialFailedOwnedRootRetained": true,
+    "initialRecoveryFiles": []
+  },
+  "historicalFullRegression": {
+    "tests": 1947,
+    "pass": 1883,
+    "fail": 64,
+    "exitCode": 1,
+    "rerunForThisFix": false
+  },
+  "localRepairImplemented": true,
+  "patchFinalized": false,
+  "targetRetestPending": true,
+  "targetWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "targetPublishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

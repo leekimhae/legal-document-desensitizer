@@ -1,0 +1,37 @@
+✔ vault.status and createOnly are strict case-bound contracts (3.2076ms)
+✔ vault.status reads missing eligibility without writing or prompting (3638.286ms)
+✔ first creation confirms passphrase, wipes both inputs, and cancellation writes no salt or map (8269.5464ms)
+✔ createOnly refuses existing or malformed mapping before prompting and preserves it (4600.3256ms)
+✔ createOnly holds the case lock through both confirmation prompts (3732.8649ms)
+✔ ready status verifies mapping binding and salt; legacy reseal tokens retain their old digest (9094.4194ms)
+✔ an unresolved seal attempt is invalid and never auto-reconciles into first creation (2834.5071ms)
+✔ first creation refuses stale policy, scan, or source before prompting (10978.0874ms)
+✔ requireAbsent keeps an external mapping created during first-creation work intact (996.6688ms)
+✔ a valid orphan salt remains reusable and byte-identical without a mapping (2818.4825ms)
+✖ V2 first creation seals once, replays without prompting, preserves publication bytes and verifies with the same passphrase (1635.6909ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49050.4447
+
+✖ failing tests:
+
+test at ..\..\.codex\worktrees\wb08-mapping-create\2026案件脱敏软件\tests\product\vault-first-create.test.mjs:275:1
+✖ V2 first creation seals once, replays without prompting, preserves publication bytes and verifies with the same passphrase (1635.6909ms)
+  Error: WORKSPACE_INVALID
+      at invalid (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/layout.ts:13:42)
+      at WorkspaceStore.read (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:339:76)
+      at async file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:117:92
+      at async exclusively (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/recovery-io.ts:44:52)
+      at async Object.prepare (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/case-engine-chain.mjs:191:32)
+      at async CaseSessionRegistry.switchTo (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/session-registry.ts:127:7)
+      at async makeController (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/case-engine-chain.mjs:190:19)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/vault-first-create.test.mjs:298:22)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'WORKSPACE_INVALID'
+  }

@@ -7,6 +7,7 @@ import { workspaceResponseSchema, type WorkspaceSummary }
 import { readCaseAction } from './case-read-retry.ts';
 import { publishedMaterialPath, publicationStatusLabel,
   type PublicationObservation } from './publication-view.ts';
+import { MappingVaultPanel } from './MappingVaultPanel.tsx';
 import './release.css';
 
 // Preload validates the complete release:v1 contract, including action/response
@@ -89,6 +90,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   current.current = workspaceId;
   const running = useRef(false);
   const [busy, setBusy] = useState(false);
+  const [mappingBusy, setMappingBusy] = useState(false);
   const [tab, setTab] = useState<Tab>('publish');
   const [status, setStatus] = useState<Status | null>(null);
   const [observation, setObservation] = useState<PublicationObservation>('unread');
@@ -109,7 +111,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [auditVerification, setAuditVerification] = useState<z.infer<typeof auditVerifyView> | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const locked = busy || disabled || !workspaceId;
+  const locked = busy || mappingBusy || disabled || !workspaceId;
 
   useEffect(() => {
     signIntent.current = null;
@@ -355,7 +357,14 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         {readResult ? <pre className="release-read-result">{'text' in readResult ?
           readResult.text : [readResult.heading, ...readResult.paragraphs].filter(Boolean).join('\n\n')}</pre> : null}
       </div> : null}
-      {tab === 'recover' ? <div className="release-tab-panel" data-release-tab="recover">
+      <div className="release-tab-panel" data-release-tab="recover" hidden={tab !== 'recover'}
+        style={tab !== 'recover' ? { display: 'none' } : undefined}>
+        <MappingVaultPanel workspaceId={workspaceId} disabled={tab !== 'recover' || locked || !!recoveryWarning || !!recoveryGrant}
+          onBusyChange={value => {
+            setMappingBusy(value);
+            if (value) { setError(''); setMessage(''); setAuditVerification(null); }
+            onBusyChange(value);
+          }} />
         <h3>审计与映射校验</h3>
         <div className="release-actions">
           <button type="button" disabled={locked || !!recoveryWarning || !!recoveryGrant} onClick={readAudit}>读取审计记录</button>
@@ -399,7 +408,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
             onClick={() => recover(false)}>清理中断暂存</button>
         </div>
         <p>清理暂存不会删除已形成的版本目录。认领前会重新检查复核状态和候选内容。</p>
-      </div> : null}
+      </div>
       <p className="release-footnote">版本内容不可变；current.json 是唯一当前指针。</p>
     </div>
   </section>;

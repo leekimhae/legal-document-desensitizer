@@ -1,0 +1,132 @@
+✔ the case channel carries exactly the design table, and says which names it answers (286.7609ms)
+✔ the eighteen new codes are the design table, name by name (3.3574ms)
+✔ every request is strict, bounded, and refuses an action name it does not carry (6.8171ms)
+✔ resolve.receipt is a strict case-bound read of the existing resolution shape (1.6755ms)
+✔ task.status keeps the queried id and the envelope id apart (1.5232ms)
+✔ a response that belongs to another action is refused in both directions (2.6633ms)
+✔ scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2) (5.5758ms)
+✔ the case and release contracts are pinned, and the pin set is closed in both directions (7.2819ms)
+✔ workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout (6.5468ms)
+✔ valid status request returns a schema-bound result with its correlation ID (4.8599ms)
+✔ malformed, unknown and version-mismatched requests never execute handlers (1.1062ms)
+✔ invalid handler output and exceptions cannot leak private details (2.1342ms)
+✔ timeout aborts work once and discards a late successful result (37.5805ms)
+✔ cancellation settles the target and separately acknowledges whether it was active (1.3038ms)
+✔ a window cannot cancel another window request even if it knows the ID (0.4493ms)
+✔ duplicate IDs never execute again, including after cancellation and completion (0.4231ms)
+✔ closing a document aborts pending work and blocks new calls (1.1645ms)
+✔ cancelled but uncooperative handlers still occupy execution slots (14.0099ms)
+✔ request-ID budget rejects excess traffic without evicting replay protection (105.4592ms)
+✔ document replacement does not release execution capacity still held by old handlers (14.6054ms)
+✔ admitted work remains cancellable after request-ID capacity and no-op cancel traffic (116.8801ms)
+✔ recovery exposes first mapping creation before integrity verification (741.5087ms)
+✔ mapping status is explicit and missing grouping blocks creation (25.3059ms)
+✔ first creation sends a bound create-only request and never verifies or decrypts automatically (19.3003ms)
+✔ ready mapping cannot be re-created (17.308ms)
+✔ invalid mapping cannot be re-created (19.588ms)
+✔ malformed and mismatched replies never enable mapping creation or reveal extra fields (54.0502ms)
+✔ uncertain creation retries retain their token only for the same workspace and grouping (18.3175ms)
+✔ own busy feedback cannot cancel success and repeated clicks cannot start duplicate requests (18.417ms)
+✔ a late response cannot restore mapping state after workspace changes or clear a newer operation busy state (14.3989ms)
+✔ unmount releases busy once and ignores the pending result (13.8597ms)
+✔ release tab switches preserve mapping retry state and mapping work locks sibling recovery actions (107.7016ms)
+✔ a receipt from another workspace cannot mark the current mapping ready (12.137ms)
+✔ returning to a workspace cannot accept its previous mounted generation response (13.0749ms)
+✔ starting mapping work clears the previous integrity result without clearing publication state (171.5678ms)
+✔ uncertain mapping creation uses the same token after a release tab round trip (24.0908ms)
+✔ publish stage exposes plan, version action, Agent reading and explicit recovery (1172.7235ms)
+✔ release surfaces reject secrets, plaintext rows and arbitrary filesystem selectors at every new action (6.4807ms)
+✔ audit projections carry bounded metadata and exact issue codes instead of private objects (2.3005ms)
+✔ delivered release controls never collect a passphrase or submit a filesystem path (3.4301ms)
+✔ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (2901.1188ms)
+✔ four allowlisted routes resolve on entry, reload and history; unknown input defaults safely (1.0148ms)
+✔ four stages keep honest prerequisites while the release stage is available (0.1806ms)
+✔ all IPC errors have fixed safe presentation; unknown values never echo exception data (0.2893ms)
+✔ network signal distinguishes online, offline and unavailable (0.1335ms)
+✔ task starts idle, publishes real success, prevents duplicate in-flight requests (0.3526ms)
+✔ cancel aborts, becomes terminal immediately, and ignores late success (0.1878ms)
+✔ retry owns a new generation so a late cancelled result cannot overwrite it (0.2685ms)
+✔ task maps TIMEOUT to timed-out and permits explicit retry (0.2877ms)
+✔ task maps CANCELLED to cancelled and permits explicit retry (0.1946ms)
+✔ task maps INTERNAL_ERROR to failed and permits explicit retry (0.1508ms)
+✔ task maps TRANSPORT_ERROR to failed and permits explicit retry (0.084ms)
+✔ unexpected sync/async transport exceptions are sanitized (0.3103ms)
+✔ cleanup aborts work, ignores old results, and allows StrictMode re-subscription (0.1846ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+
+  File "C:\Users\29628\.codex\worktrees\wb08-mapping-create\2026������������\tools\sensitive\sensitive_harness.py", line 2874, in <module>
+
+    sys.exit(main())
+
+             ^^^^^^
+
+  File "C:\Users\29628\.codex\worktrees\wb08-mapping-create\2026������������\tools\sensitive\sensitive_harness.py", line 2858, in main
+
+    document = vault_stdin()
+
+               ^^^^^^^^^^^^^
+
+  File "C:\Users\29628\.codex\worktrees\wb08-mapping-create\2026������������\tools\sensitive\sensitive_harness.py", line 959, in vault_stdin
+
+    return _vault_seal(request)
+
+           ^^^^^^^^^^^^^^^^^^^^
+
+  File "C:\Users\29628\.codex\worktrees\wb08-mapping-create\2026������������\tools\sensitive\sensitive_harness.py", line 1075, in _vault_seal
+
+    envelope = instance.seal(request['records'], bytes.fromhex(nonce))
+
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "C:\Users\29628\.codex\worktrees\wb08-mapping-create\2026������������\python-core\desensitizer_core\sensitive\vault.py", line 514, in seal
+
+    plaintext = canonical(payload)
+
+                ^^^^^^^^^^^^^^^^^^
+
+  File "C:\Users\29628\.codex\worktrees\wb08-mapping-create\2026������������\python-core\desensitizer_core\sensitive\vault.py", line 458, in canonical
+
+    separators=(',', ':')).encode('utf-8')
+
+                           ^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'utf-8' codec can't encode character '\udca7' in position 109: surrogates not allowed
+
+
+
+1 !== 0
+
+    at vault (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-vault-contract.test.mjs:32:10)
+    at seal (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-vault-contract.test.mjs:42:34)
+    at file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-vault-contract.test.mjs:45:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+✖ tests\product\sensitive-vault-contract.test.mjs (522.8966ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 54
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8001.3787
+
+✖ failing tests:
+
+test at tests\product\sensitive-vault-contract.test.mjs:1:1
+✖ tests\product\sensitive-vault-contract.test.mjs (522.8966ms)
+  'test failed'

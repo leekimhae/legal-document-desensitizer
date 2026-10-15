@@ -23,8 +23,17 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
     `'${url('desktop/renderer/src/case-read-retry.ts')}'`);
   text = text.replace("'./publication-view.ts'",
     `'${url('desktop/renderer/src/publication-view.ts')}'`);
-  text = text.replace(/^import '\.\/release\.css';$/m, '');
+  const mappingSource = 'desktop/renderer/src/MappingVaultPanel.tsx';
+  let mappingText = await readFile(join(repo, mappingSource), 'utf8');
+  for (const name of ['case-contract', 'sensitive-contract']) mappingText = mappingText.replaceAll(
+    `'../../shared/${name}.ts'`, `'${url(`desktop/shared/${name}.ts`)}'`);
   const { transformWithEsbuild } = await import('vite');
+  const mapping = await transformWithEsbuild(mappingText, mappingSource,
+    { loader: 'tsx', jsx: 'automatic', format: 'esm', target: 'esnext' });
+  const mappingFile = join(temp, 'MappingVaultPanel.mjs');
+  await writeFile(mappingFile, mapping.code);
+  text = text.replace("'./MappingVaultPanel.tsx'", `'${pathToFileURL(mappingFile).href}'`);
+  text = text.replace(/^import '\.\/release\.css';$/m, '');
   const transformed = await transformWithEsbuild(text, source,
     { loader: 'tsx', jsx: 'automatic', format: 'esm', target: 'esnext' });
   const compiled = join(temp, 'ReleasePanel.mjs');

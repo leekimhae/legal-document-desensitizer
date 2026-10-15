@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08AdditionalReleaseGateStaticClassification",
+  "status": "partial-static-classification-pending-final-full-stacks",
+  "observedAt": "2026-10-15T06:03:17.590Z",
+  "treeCommit": "ed439b3a84a0b193a4b602a536124d1eed22431b",
+  "scope": {
+    "files": [
+      "tests/product/release-manifest-contract.test.mjs",
+      "tests/product/release-discard-window-acceptance-contract.test.mjs",
+      "tests/product/release-matrices-acceptance-contract.test.mjs"
+    ],
+    "printedFailuresInScope": 4
+  },
+  "originalFull": {
+    "log": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+    "observedLogBytes": 177633,
+    "targetFailureBanners": {
+      "manifest": [
+        {
+          "line": 1443,
+          "text": "✖ every source this板块 binds is on disk at the digest the artifact recorded (1.3213ms)"
+        }
+      ],
+      "mutation": [
+        {
+          "line": 1445,
+          "text": "✖ the mutation report shows the board would have gone red, on a tree it put back (1.8163ms)"
+        }
+      ],
+      "discard": [
+        {
+          "line": 1386,
+          "text": "✖ WB05 current v2 delivery independently requires a signed version to survive restart and controlled access (41.7908ms)"
+        }
+      ],
+      "matrices": [
+        {
+          "line": 1451,
+          "text": "✖ WB05 current v2 delivery independently requires real publish/sign/restart and grant/read/revoke controls (45.7298ms)"
+        }
+      ]
+    },
+    "targetFinalStackBlocksObserved": false,
+    "finalAssertionStacksPending": true,
+    "originalFailureLogWritten": false,
+    "sameTitledOtherFileFailuresExcluded": [
+      {
+        "line": 843,
+        "text": "✖ the mutation report shows the board would have gone red, on a tree it put back (1.709ms)"
+      }
+    ]
+  },
+  "gates": [
+    {
+      "file": "tests/product/release-manifest-contract.test.mjs",
+      "subtest": "every source this板块 binds is on disk at the digest the artifact recorded",
+      "line": 449,
+      "hashAssertionLine": 465,
+      "nature": "LF-normalized historical source binding",
+      "classification": "confirmed stale T09.5 source-digest evidence",
+      "detail": {
+        "artifact": "artifacts/T09.5/release-acceptance.json",
+        "artifactSha256": "907d79dab015673c6d57b1543a2af845b6ec1f5259986503b5289aeafbf599bd",
+        "status": "passed",
+        "generatedAt": "2026-10-05T10:38:12.719Z",
+        "mode": "LF-text",
+        "sourceBindingCount": 9,
+        "mismatches": [
+          {
+            "path": "tools/release/manifest.mjs",
+            "recorded": "58d9105e8bc1488fae591942903227d6369eaa4eba7fe8b239f1733c3c555b97",
+            "current": "116e889d45a31ac6754f101ac2e2ea12955b6471f16b5a17031a6e621d664e4c",
+            "bytes": 39127
+          },
+          {
+            "path": "tools/release/build-release-manifest.mjs",
+            "recorded": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
+            "current": "2738c16774c2ce28746e3d0bb4c23f67a78552fe45bb1f013376ba6d95d3a4c1",
+            "bytes": 70191
+          },
+          {
+            "path": "tools/portable/profile.mjs",
+            "recorded": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+            "current": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+            "bytes": 27162
+          }
+        ],
+        "skipped": [],
+        "requiredBindingsPresent": true
+      },
+      "firstContradictionInRecordedIteration": "tools/release/manifest.mjs",
+      "originalStackAlignmentPending": true,
+      "productFunctionRegressionEstablished": false
+    },
+    {
+      "file": "tests/product/release-manifest-contract.test.mjs",
+      "subtest": "the mutation report shows the board would have gone red, on a tree it put back",
+      "line": 481,
+      "hashAssertionLine": 511,
+      "nature": "historical mutation provenance/source binding",
+      "classification": "confirmed stale mutation-report source-digest evidence; stored mutation/precondition claims are internally consistent",
+      "detail": {
+        "artifact": "artifacts/T09.5/release-mutations.json",
+        "artifactSha256": "ad9bf3bce8c98c7cb7444c64c438e1bf1fe78748e4d4b51e6302ee70c002f777",
+        "status": "passed",
+        "generatedAt": "2026-10-05T10:38:12.740Z",
+        "mode": "LF-text",
+        "sourceBindingCount": 6,
+        "mismatches": [
+          {
+            "path": "tools/release/build-release-manifest.mjs",
+            "recorded": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
+            "current": "2738c16774c2ce28746e3d0bb4c23f67a78552fe45bb1f013376ba6d95d3a4c1",
+            "bytes": 70191
+          },
+          {
+            "path": "tools/release/manifest.mjs",
+            "recorded": "58d9105e8bc1488fae591942903227d6369eaa4eba7fe8b239f1733c3c555b97",
+            "current": "116e889d45a31ac6754f101ac2e2ea12955b6471f16b5a17031a6e621d664e4c",
+            "bytes": 39127
+          }
+        ],
+        "skipped": [],
+        "preSourceHashChecks": {
+          "task": true,
+          "role": true,
+          "allKinds": true,
+          "beforeClean": true,
+          "afterClean": true,
+          "restored": true,
+          "unrestoredEmpty": true,
+          "disagreementsEmpty": true,
+          "passed": true,
+          "allMutationRows": true
+        }
+      },
+      "firstContradictionInRecordedIteration": "tools/release/build-release-manifest.mjs",
+      "originalStackAlignmentPending": true,
+      "productFunctionRegressionEstablished": false
+    },
+    {
+      "file": "tests/product/release-discard-window-acceptance-contract.test.mjs",
+      "subtest": "WB05 current v2 delivery independently requires a signed version to survive restart and controlled access",
+      "line": 13,
+      "nature": "shared current v2 package source coverage and raw identity binding",
+      "classification": "historical WB05 current-package witness cannot bind the changed current source tree",
+      "sharedDetail": "sharedCurrentV2Package",
+      "directVerifier": "tools/wb05/current-package-evidence.mjs:20",
+      "sourceCoverageAssertion": "tools/wb05/current-package-evidence.mjs:12",
+      "originalFirstInnerAssertionPending": true,
+      "productFunctionRegressionEstablished": false
+    },
+    {
+      "file": "tests/product/release-matrices-acceptance-contract.test.mjs",
+      "subtest": "WB05 current v2 delivery independently requires real publish/sign/restart and grant/read/revoke controls",
+      "line": 24,
+      "nature": "same shared current v2 package witness as discard/current IPC/UI/recovery gates",
+      "classification": "historical WB05 current-package witness cannot bind the changed current source tree",
+      "sharedDetail": "sharedCurrentV2Package",
+      "directVerifier": "tools/wb05/current-package-evidence.mjs:20",
+      "sourceCoverageAssertion": "tools/wb05/current-package-evidence.mjs:12",
+      "originalFirstInnerAssertionPending": true,
+      "productFunctionRegressionEstablished": false
+    }
+  ],
+  "sharedCurrentV2Package": {
+    "artifact": "artifacts/WB-05/packaged-acceptance.json",
+    "artifactSha256": "6f187914e934b62426364a1e629a8f6116c8bb256efe32c850df67d3a8c20984",
+    "status": "passed",
+    "startedAt": "2026-10-10T01:06:15.948Z",
+    "runId": "a4323641-bd8b-43bb-a436-90df3c40e83d",
+    "mode": "raw bytes",
+    "currentSourcePathCount": 304,
+    "recordedSourcePathCount": 303,
+    "missingCurrentPaths": [
+      "python-core/desensitizer_core/stdio_runtime.py"
+    ],
+    "extraRecordedPaths": [],
+    "beforeAfterInternallyEqual": true,
+    "mismatches": [
+      {
+        "path": "desktop/electron/case/case-controller.ts",
+        "recorded": "89641061eac8f0388f1a3bc532fc4879885f7439d821fb0e10bd7803760153e9",
+        "current": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+        "bytes": 123790
+      },
+      {
+        "path": "desktop/electron/case/engine-session.ts",
+        "recorded": "01b3de3ebd615e87a3ef45153a9abbabdf35eed68be4b04fc2b0fcbf563f4dee",
+        "current": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b",
+        "bytes": 22151
+      },
+      {
+        "path": "desktop/electron/case/region-input-stage.ts",
+        "recorded": "6d4fb16a324da12b169cdee9050153cae9aec24ec871b63ef6eee00e3d548673",
+        "current": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+        "bytes": 9871
+      },
+      {
+        "path": "desktop/electron/sidecar/route-record-store.ts",
+        "recorded": "3103232afdb1f7ec721b12acfee23949e9f6158d21d546fb59c0399a756e8058",
+        "current": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+        "bytes": 16895
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "recorded": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+        "current": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+        "bytes": 94756
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_worker.py",
+        "recorded": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+        "current": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+        "bytes": 12203
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/regions.py",
+        "recorded": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+        "current": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "bytes": 54078
+      },
+      {
+        "path": "python-core/desensitizer_core/sidecar_worker.py",
+        "recorded": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+        "current": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "bytes": 136900
+      },
+      {
+        "path": "tools/portable/profile.mjs",
+        "recorded": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+        "current": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+        "bytes": 27162
+      }
+    ],
+    "skipped": [],
+    "identity": {
+      "current": {
+        "name": "legal-document-desensitizer",
+        "version": "0.1.0"
+      },
+      "recorded": {
+        "name": "legal-document-desensitizer",
+        "version": "0.1.0"
+      },
+      "matches": true
+    },
+    "packageBindingCount": 358,
+    "archive": {
+      "path": "releases/portable/legal-redactor-portable-full-wb05-candidate.zip",
+      "before": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+      "after": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+      "actualSizeBytes": 2386286284,
+      "hashRecomputed": false,
+      "relationshipToWb08RepairZip": "This is the historical WB05 full candidate, not WB08-mixed-region-repair-0787366b.zip"
+    },
+    "strictPackagedEvidenceNotExecuted": true,
+    "completeSelectedPayloadCoverageNotRecomputed": true,
+    "completePayloadDigestsNotRecomputed": true,
+    "rawPhaseLogAndScreenshotChecksNotReexecuted": true,
+    "staticContradiction": "verifyBindingTables source binding coverage requires the complete current 304-path set, while this receipt records only 303; byte-exact source checks would also find the listed 9 mismatches."
+  },
+  "provenance": {
+    "t095EvidenceGeneratedAt": "2026-10-05T10:38:12.719Z",
+    "sourceFiles": [
+      {
+        "path": "tools/release/manifest.mjs",
+        "lastSourceCommit": "605517736b69059f7334940d79f8a0febe511a12 2026-10-10T22:45:39+08:00 fix(release): pin SymPy originals and bind composite license evidence"
+      },
+      {
+        "path": "tools/release/build-release-manifest.mjs",
+        "lastSourceCommit": "605517736b69059f7334940d79f8a0febe511a12 2026-10-10T22:45:39+08:00 fix(release): pin SymPy originals and bind composite license evidence"
+      },
+      {
+        "path": "tools/portable/profile.mjs",
+        "lastSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a 2026-10-13T21:15:56+08:00 WB-08: inherit quiet sink for isolated worker startup"
+      }
+    ],
+    "theseThreeFilesChangedInMixedProductCommit078": [],
+    "interpretation": "The manifest/build-manifest changes came from 6055177 on 2026-10-10, and profile from inherited-quiet e51b9c7 on 2026-10-13. None was edited by mixed product commit 0787366b. The current-package receipt predates the approved WB08 quiet/parsed/mixed changes."
+  },
+  "historicalV1Observations": {
+    "discard": "✔ historical v1 discard window uses the pinned accepted run rather than a mutable latest file (856.7153ms)",
+    "adoption": "✔ historical v1 adoption matrix retains frozen real-process outcomes and raw evidence (112.5022ms)",
+    "cancel": "✔ historical v1 cancel matrix retains frozen real-process outcomes and raw evidence (2144.1618ms)",
+    "theseHistoricalPassesDoNotSubstituteForCurrentV2": true
+  },
+  "conclusion": {
+    "confirmed": "Old source/coverage receipts no longer describe the current tree. These static contradictions do not establish a new mixed-region functional defect.",
+    "pending": "Match the final original-full assertion stacks against these exact gates, including any strictPackagedEvidence predicate that precedes source coverage. No final gate-clear or full-pass claim.",
+    "currentPackageAcceptanceStillRequired": true
+  },
+  "safety": {
+    "testsRun": false,
+    "validatorRun": false,
+    "writerRun": false,
+    "nativeHostRun": false,
+    "uiRun": false,
+    "buildRun": false,
+    "modelRun": false,
+    "onlyPassiveSourcePathDiscoveryAndSmallFileHashing": true,
+    "maxHashedFileBytes": 8388608,
+    "giantArchivesFullyHashed": false,
+    "oldEvidencePinsProductZipOrDocsWritten": false,
+    "onlyNewOutput": "artifacts/WB-08/mixed-region-fix-20261015/release-gate-classification-pending-20261015.json",
+    "commitCreated": false
+  },
+  "functionalAcceptance": false,
+  "fullPassClaim": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

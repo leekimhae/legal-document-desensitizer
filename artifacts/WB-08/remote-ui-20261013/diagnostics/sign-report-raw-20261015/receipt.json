@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "scope": "received publication manifest/report and local pure report-gate replay",
+  "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "zipSha256": "4b5abbdefdc960e9dc1faafa26c1aeff011e2d91b573d072db08349f835745ab",
+  "manifestFileSha256": "f487cabc642d465946555531cfc8fac2149f0ee5258b3a47f7d7ef20533af712",
+  "reportFileSha256": "7b44dbf5b5e186ab286ec5a803945fcdb7430ae77663700085af0a0a89bd2475",
+  "reportDigest": "f4d07751b1e56f495d5c6aad2769918a6a685136c8f06841c9fff3483089018b",
+  "documentCount": 4,
+  "manifestEntryCount": 8,
+  "reportFullyReproducedFromReceivedTexts": true,
+  "safeTextExpectedHashesMatchManifest": true,
+  "converged": true,
+  "refusedReferenceCount": 1,
+  "sourceMapping": [
+    {
+      "documentId": "eb8e43cc-9769-4467-97ce-21c8fade487c",
+      "sourceName": "synthetic-small-scan.pdf",
+      "receivedParserBytesSha256": "7b3dd4b118daad43227f1bbe88b3ed5c8f82652ddfb25089406674927a5c3d30",
+      "projectedSourceDigest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89"
+    },
+    {
+      "documentId": "b22e1ef2-0f35-4b0e-8446-b912dda3fe84",
+      "sourceName": "docx-structure.docx",
+      "receivedParserBytesSha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784",
+      "projectedSourceDigest": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784"
+    },
+    {
+      "documentId": "4223c488-b35b-40ba-86d5-1fe9d5a45dd5",
+      "sourceName": "doc-08.txt",
+      "receivedParserBytesSha256": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+      "projectedSourceDigest": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c"
+    },
+    {
+      "documentId": "bfe7c19e-eec6-4499-a58a-cdcb0498d247",
+      "sourceName": "text-chinese.pdf",
+      "receivedParserBytesSha256": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e",
+      "projectedSourceDigest": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e"
+    }
+  ],
+  "confirmedReportCause": "DOCX external-link https retained as historical refusal count after cleanup",
+  "signatureReportGate": "SENSITIVE_SIGN_REPORT_BLOCKED",
+  "textPdfFormFeedAlsoRemovedButNotRefusedReference": true,
+  "targetRuntimeOrPublicationHeadDirectlyObserved": false,
+  "publishedPayloadBytesAllReceived": false,
+  "successfulSignatureVerified": false,
+  "productModified": false,
+  "nextAction": "preserve this refusal; independently test access, read and revoke; separate clean signature positive later",
+  "gates": {
+    "functionalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "offlineAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Ready": false
+  }
+}

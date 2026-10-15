@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: actual publication v2 parser accepts the received UI-bound manifest and rejects changed entries
+ok 1 - actual publication v2 parser accepts the received UI-bound manifest and rejects changed entries
+  ---
+  duration_ms: 7.7943
+  type: 'test'
+  ...
+# Subtest: received report file is bound by bytes while its internal digest is separately bound
+ok 2 - received report file is bound by bytes while its internal digest is separately bound
+  ---
+  duration_ms: 1.4576
+  type: 'test'
+  ...
+# Subtest: confirmed report cause does not promote signature, full payload or broad acceptance
+ok 3 - confirmed report cause does not promote signature, full payload or broad acceptance
+  ---
+  duration_ms: 0.2762
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 4 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 13.6973
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 5 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.4713
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 6 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.5612
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 7 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.2876
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.4647

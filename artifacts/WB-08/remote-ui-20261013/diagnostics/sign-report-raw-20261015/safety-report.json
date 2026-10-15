@@ -1,0 +1,360 @@
+{
+  "byFamily": [
+    {
+      "count": 1,
+      "family": "egress",
+      "label": "外链",
+      "removedCharacterCount": 36
+    },
+    {
+      "count": 1,
+      "family": "hidden",
+      "label": "隐藏数据",
+      "removedCharacterCount": 1
+    },
+    {
+      "count": 0,
+      "family": "uri",
+      "label": "危险 URI",
+      "removedCharacterCount": 0
+    },
+    {
+      "count": 0,
+      "family": "resource",
+      "label": "目录外资源引用",
+      "removedCharacterCount": 0
+    }
+  ],
+  "byKind": [
+    {
+      "count": 1,
+      "family": "egress",
+      "kind": "external-link",
+      "removedCharacterCount": 36
+    },
+    {
+      "count": 0,
+      "family": "egress",
+      "kind": "external-image",
+      "removedCharacterCount": 0
+    },
+    {
+      "count": 0,
+      "family": "egress",
+      "kind": "bare-url",
+      "removedCharacterCount": 0
+    },
+    {
+      "count": 0,
+      "family": "hidden",
+      "kind": "html-comment",
+      "removedCharacterCount": 0
+    },
+    {
+      "count": 1,
+      "family": "hidden",
+      "kind": "invisible-character",
+      "removedCharacterCount": 1
+    },
+    {
+      "count": 0,
+      "family": "hidden",
+      "kind": "hidden-element",
+      "removedCharacterCount": 0
+    },
+    {
+      "count": 0,
+      "family": "uri",
+      "kind": "dangerous-uri",
+      "removedCharacterCount": 0
+    },
+    {
+      "count": 0,
+      "family": "resource",
+      "kind": "out-of-directory-reference",
+      "removedCharacterCount": 0
+    }
+  ],
+  "documents": [
+    {
+      "converged": true,
+      "documentId": "eb8e43cc-9769-4467-97ce-21c8fade487c",
+      "findings": [],
+      "path": "versions/17bfe905-f281-42bd-8c3a-c7badd2115ec/documents/eb8e43cc-9769-4467-97ce-21c8fade487c.md",
+      "roundDetails": [
+        {
+          "findingCount": 0,
+          "inputDigest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+          "inputLength": 107,
+          "keptReferenceCount": 0,
+          "outputDigest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+          "outputLength": 107,
+          "refusedReferenceCount": 0,
+          "removedCharacterCount": 0,
+          "round": 1
+        }
+      ],
+      "rounds": 1,
+      "safeDigest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+      "safeLength": 107,
+      "sourceDigest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+      "sourceLength": 107,
+      "stats": {
+        "converged": true,
+        "familyCount": 0,
+        "findingCount": 0,
+        "keptReferenceCount": 0,
+        "kindCount": 0,
+        "referenceCount": 0,
+        "refusedReferenceCount": 0,
+        "removedCharacterCount": 0,
+        "rounds": 1,
+        "safeCharacterCount": 107,
+        "sourceCharacterCount": 107
+      }
+    },
+    {
+      "converged": true,
+      "documentId": "b22e1ef2-0f35-4b0e-8446-b912dda3fe84",
+      "findings": [
+        {
+          "codepoint": null,
+          "disguises": null,
+          "documentId": "b22e1ef2-0f35-4b0e-8446-b912dda3fe84",
+          "element": null,
+          "end": 153,
+          "family": "egress",
+          "kind": "external-link",
+          "length": 38,
+          "removals": [
+            {
+              "end": 116,
+              "start": 115
+            },
+            {
+              "end": 153,
+              "start": 118
+            }
+          ],
+          "round": 1,
+          "scheme": "https",
+          "start": 115,
+          "unterminated": null
+        }
+      ],
+      "path": "versions/17bfe905-f281-42bd-8c3a-c7badd2115ec/documents/b22e1ef2-0f35-4b0e-8446-b912dda3fe84.md",
+      "roundDetails": [
+        {
+          "findingCount": 1,
+          "inputDigest": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784",
+          "inputLength": 153,
+          "keptReferenceCount": 0,
+          "outputDigest": "3b08a408b3bc1374aba91fd808604f6e60ee16d9b778980b0b6feed805debdcf",
+          "outputLength": 117,
+          "refusedReferenceCount": 1,
+          "removedCharacterCount": 36,
+          "round": 1
+        },
+        {
+          "findingCount": 0,
+          "inputDigest": "3b08a408b3bc1374aba91fd808604f6e60ee16d9b778980b0b6feed805debdcf",
+          "inputLength": 117,
+          "keptReferenceCount": 0,
+          "outputDigest": "3b08a408b3bc1374aba91fd808604f6e60ee16d9b778980b0b6feed805debdcf",
+          "outputLength": 117,
+          "refusedReferenceCount": 0,
+          "removedCharacterCount": 0,
+          "round": 2
+        }
+      ],
+      "rounds": 2,
+      "safeDigest": "3b08a408b3bc1374aba91fd808604f6e60ee16d9b778980b0b6feed805debdcf",
+      "safeLength": 117,
+      "sourceDigest": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784",
+      "sourceLength": 153,
+      "stats": {
+        "converged": true,
+        "familyCount": 1,
+        "findingCount": 1,
+        "keptReferenceCount": 0,
+        "kindCount": 1,
+        "referenceCount": 1,
+        "refusedReferenceCount": 1,
+        "removedCharacterCount": 36,
+        "rounds": 2,
+        "safeCharacterCount": 117,
+        "sourceCharacterCount": 153
+      }
+    },
+    {
+      "converged": true,
+      "documentId": "4223c488-b35b-40ba-86d5-1fe9d5a45dd5",
+      "findings": [],
+      "path": "versions/17bfe905-f281-42bd-8c3a-c7badd2115ec/documents/4223c488-b35b-40ba-86d5-1fe9d5a45dd5.md",
+      "roundDetails": [
+        {
+          "findingCount": 0,
+          "inputDigest": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+          "inputLength": 134,
+          "keptReferenceCount": 0,
+          "outputDigest": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+          "outputLength": 134,
+          "refusedReferenceCount": 0,
+          "removedCharacterCount": 0,
+          "round": 1
+        }
+      ],
+      "rounds": 1,
+      "safeDigest": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+      "safeLength": 134,
+      "sourceDigest": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c",
+      "sourceLength": 134,
+      "stats": {
+        "converged": true,
+        "familyCount": 0,
+        "findingCount": 0,
+        "keptReferenceCount": 0,
+        "kindCount": 0,
+        "referenceCount": 0,
+        "refusedReferenceCount": 0,
+        "removedCharacterCount": 0,
+        "rounds": 1,
+        "safeCharacterCount": 134,
+        "sourceCharacterCount": 134
+      }
+    },
+    {
+      "converged": true,
+      "documentId": "bfe7c19e-eec6-4499-a58a-cdcb0498d247",
+      "findings": [
+        {
+          "codepoint": 12,
+          "disguises": null,
+          "documentId": "bfe7c19e-eec6-4499-a58a-cdcb0498d247",
+          "element": null,
+          "end": 58,
+          "family": "hidden",
+          "kind": "invisible-character",
+          "length": 1,
+          "removals": [
+            {
+              "end": 58,
+              "start": 57
+            }
+          ],
+          "round": 1,
+          "scheme": null,
+          "start": 57,
+          "unterminated": null
+        }
+      ],
+      "path": "versions/17bfe905-f281-42bd-8c3a-c7badd2115ec/documents/bfe7c19e-eec6-4499-a58a-cdcb0498d247.md",
+      "roundDetails": [
+        {
+          "findingCount": 1,
+          "inputDigest": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e",
+          "inputLength": 58,
+          "keptReferenceCount": 0,
+          "outputDigest": "30868746142ad0d39c97e6e9f208c3d5dcbea3a8a86a0c7b414a4f2661a31159",
+          "outputLength": 57,
+          "refusedReferenceCount": 0,
+          "removedCharacterCount": 1,
+          "round": 1
+        },
+        {
+          "findingCount": 0,
+          "inputDigest": "30868746142ad0d39c97e6e9f208c3d5dcbea3a8a86a0c7b414a4f2661a31159",
+          "inputLength": 57,
+          "keptReferenceCount": 0,
+          "outputDigest": "30868746142ad0d39c97e6e9f208c3d5dcbea3a8a86a0c7b414a4f2661a31159",
+          "outputLength": 57,
+          "refusedReferenceCount": 0,
+          "removedCharacterCount": 0,
+          "round": 2
+        }
+      ],
+      "rounds": 2,
+      "safeDigest": "30868746142ad0d39c97e6e9f208c3d5dcbea3a8a86a0c7b414a4f2661a31159",
+      "safeLength": 57,
+      "sourceDigest": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e",
+      "sourceLength": 58,
+      "stats": {
+        "converged": true,
+        "familyCount": 1,
+        "findingCount": 1,
+        "keptReferenceCount": 0,
+        "kindCount": 1,
+        "referenceCount": 0,
+        "refusedReferenceCount": 0,
+        "removedCharacterCount": 1,
+        "rounds": 2,
+        "safeCharacterCount": 57,
+        "sourceCharacterCount": 58
+      }
+    }
+  ],
+  "findings": [
+    {
+      "codepoint": null,
+      "disguises": null,
+      "documentId": "b22e1ef2-0f35-4b0e-8446-b912dda3fe84",
+      "element": null,
+      "end": 153,
+      "family": "egress",
+      "kind": "external-link",
+      "length": 38,
+      "removals": [
+        {
+          "end": 116,
+          "start": 115
+        },
+        {
+          "end": 153,
+          "start": 118
+        }
+      ],
+      "round": 1,
+      "scheme": "https",
+      "start": 115,
+      "unterminated": null
+    },
+    {
+      "codepoint": 12,
+      "disguises": null,
+      "documentId": "bfe7c19e-eec6-4499-a58a-cdcb0498d247",
+      "element": null,
+      "end": 58,
+      "family": "hidden",
+      "kind": "invisible-character",
+      "length": 1,
+      "removals": [
+        {
+          "end": 58,
+          "start": 57
+        }
+      ],
+      "round": 1,
+      "scheme": null,
+      "start": 57,
+      "unterminated": null
+    }
+  ],
+  "publishVersion": "safe-markdown-v1",
+  "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "reportDigest": "f4d07751b1e56f495d5c6aad2769918a6a685136c8f06841c9fff3483089018b",
+  "schemaVersion": 1,
+  "stats": {
+    "converged": true,
+    "documentCount": 4,
+    "familyCount": 2,
+    "findingCount": 2,
+    "keptReferenceCount": 0,
+    "kindCount": 2,
+    "referenceCount": 1,
+    "refusedReferenceCount": 1,
+    "removedCharacterCount": 37,
+    "rounds": 2,
+    "safeCharacterCount": 415,
+    "sourceCharacterCount": 452
+  }
+}

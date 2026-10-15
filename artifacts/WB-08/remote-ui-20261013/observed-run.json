@@ -194,6 +194,14 @@
       "evidence": [
         "diagnostics/sign-report-blocked-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "mixed-region-actual-sign-report-confirmed-20261015",
+      "actual": "收到manifest.zip2918B，清单1830B/UI SHA相同，报告10144B原字节SHA与清单绑定，内部规范化摘要与UI/清单provenance一致。四正文按OCR块纯文本/企业1投影和三解析MD完整重放得到完全相同报告，预期安全文档SHA/字节全部匹配清单声明。报告converged=true/refusedReferenceCount1，唯一拒绝引用为DOCX external-link https；文字PDF换页符清理不计拒绝引用。按当前规则实际报告复现REPORT_BLOCKED，保留拒签，签署成功需独立正例，继续授权读取。未收全部发布payload/当前激活头或签署账本，不升整体门禁。",
+      "evidence": [
+        "diagnostics/sign-report-raw-20261015/receipt.json",
+        "diagnostics/sign-report-raw-20261015/manifest.zip"
+      ]
     }
   ],
   "failure": {
@@ -1140,6 +1148,10 @@
     "restartPersistenceVerified": false,
     "signingUiResult": "SENSITIVE_SIGN_REPORT_BLOCKED",
     "signingUiEvidence": "diagnostics/sign-report-blocked-ui-20261015/receipt.json",
-    "targetReportCauseConfirmed": false
+    "targetReportCauseConfirmed": true,
+    "rawSignatureReportAndManifestVerified": true,
+    "rawReportEvidence": "diagnostics/sign-report-raw-20261015/receipt.json",
+    "fourExpectedSafeTextHashesReproduced": true,
+    "signaturePositiveStillPending": true
   }
 }

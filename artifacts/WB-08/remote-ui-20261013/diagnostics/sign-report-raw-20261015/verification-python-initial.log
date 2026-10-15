@@ -1,0 +1,22 @@
+test_actual_bound_report_reproduces_blocked_and_tampering_is_drift (__main__.ReceivedReportTests.test_actual_bound_report_reproduces_blocked_and_tampering_is_drift) ... ok
+test_all_four_report_bodies_reproduce_and_safe_text_hashes_match_manifest (__main__.ReceivedReportTests.test_all_four_report_bodies_reproduce_and_safe_text_hashes_match_manifest) ... ERROR
+test_archive_and_member_bytes_match_received_files (__main__.ReceivedReportTests.test_archive_and_member_bytes_match_received_files) ... ok
+test_both_distinct_report_hashes_and_ui_manifest_bind (__main__.ReceivedReportTests.test_both_distinct_report_hashes_and_ui_manifest_bind) ... ok
+test_only_docx_external_link_contributes_refused_reference (__main__.ReceivedReportTests.test_only_docx_external_link_contributes_refused_reference) ... ok
+
+======================================================================
+ERROR: test_all_four_report_bodies_reproduce_and_safe_text_hashes_match_manifest (__main__.ReceivedReportTests.test_all_four_report_bodies_reproduce_and_safe_text_hashes_match_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-08\remote-ui-20261013\diagnostics\sign-report-raw-20261015\verify_report.py", line 113, in test_all_four_report_bodies_reproduce_and_safe_text_hashes_match_manifest
+    rebuilt, mappings = replay(report)
+                        ^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-08\remote-ui-20261013\diagnostics\sign-report-raw-20261015\verify_report.py", line 76, in replay
+    text, name, source_sha = by_digest[document['sourceDigest']]
+                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (errors=1)

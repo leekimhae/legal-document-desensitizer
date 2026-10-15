@@ -18,7 +18,7 @@ const request = {
 };
 
 test('received UI images keep exact original bytes and PNG dimensions', () => {
-  assert.equal(receipt.assets.length, 11);
+  assert.equal(receipt.assets.length, 13);
   for (const asset of receipt.assets) {
     const bytes = readFileSync(resolve(root, asset.path));
     assert.equal(bytes.length, asset.bytes);
@@ -66,4 +66,18 @@ test('status read is accepted without a reviewer and broad acceptance stays open
   assert.equal(receipt.plan.waitMinutesUserReported, 13);
   assert.equal(receipt.plan.waitMeasuredByTrace, false);
   for (const value of Object.values(receipt.gates)) assert.equal(value, false);
+});
+
+test('corrected publication UI follows an unpublished status read and matches the planned version', () => {
+  assert.equal(receipt.afterFormatRefusal.statusReadUi.completedMessageVisible, true);
+  assert.equal(receipt.afterFormatRefusal.statusReadUi.currentVersion, '尚未发布');
+  const published = receipt.afterFormatRefusal.correctedPublishUi;
+  assert.equal(published.reviewerInput, 'WB08-reviewer');
+  assert.equal(published.successMessageReleaseId, receipt.plan.releaseId);
+  assert.equal(published.currentVersionReleaseId, receipt.plan.releaseId);
+  assert.equal(published.safetyCheckUi, '尚未运行');
+  assert.equal(published.rawManifestReceived, false);
+  assert.equal(published.rawCurrentPointerReceived, false);
+  assert.equal(published.signatureVerified, false);
+  assert.equal(published.restartPersistenceVerified, false);
 });

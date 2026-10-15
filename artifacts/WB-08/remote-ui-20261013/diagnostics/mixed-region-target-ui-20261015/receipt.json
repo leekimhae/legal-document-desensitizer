@@ -94,6 +94,22 @@
       "sha256": "862e6b8910e9c738c7a4b28d6fafbbb462b1fda2db7ada7c15edd46005a958ef",
       "width": 1690,
       "height": 894
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-c0070881-2e12-4ee8-b888-f0a724d14840.png",
+      "path": "12-after-refusal-unpublished.png",
+      "bytes": 273537,
+      "sha256": "48ea139645f1b1ae0d275088470548f317c3dc7b86fd65566cf23bc98cad444d",
+      "width": 1707,
+      "height": 904
+    },
+    {
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-4466a49a-73fc-456f-866f-2afb38dfd7be.png",
+      "path": "13-corrected-published.png",
+      "bytes": 284010,
+      "sha256": "fb17e96825e3fef12f27dddad68fa13598febd65ba27a9c163f37ab4e12bfc63",
+      "width": 1676,
+      "height": 928
     }
   ],
   "sourceAndCopyByteEqual": true,
@@ -213,5 +229,34 @@
     "productionReady": false,
     "wb09Ready": false
   },
-  "nextAction": "read publication status once before correcting only reviewer; no replay if published/uncertain; retain existing plan while state remains unchanged"
+  "nextAction": "open signing tab, read current version and compare with published version, use WB08-reviewer, sign once and capture result",
+  "afterFormatRefusal": {
+    "recordedAtUtc": "2026-10-15T11:20:09.280Z",
+    "scope": "two newly received target screenshots; earlier failed publish remains unchanged",
+    "statusReadUi": {
+      "completedMessageVisible": true,
+      "currentVersion": "尚未发布",
+      "existingPlanReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+      "publishable": true,
+      "reviewerInputEmpty": true
+    },
+    "correctedPublishUi": {
+      "reviewerInput": "WB08-reviewer",
+      "successMessageReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+      "currentVersionReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+      "safetyCheckUi": "尚未运行",
+      "publishButtonDisabled": true,
+      "rawManifestReceived": false,
+      "rawCurrentPointerReceived": false,
+      "signatureVerified": false,
+      "restartPersistenceVerified": false,
+      "agentReadVerified": false
+    },
+    "sourceInterpretation": {
+      "publicationHandlerReadsStatusBeforeSuccessMessage": true,
+      "publishedPlanClearedByRenderer": true,
+      "safetyCheckResetDoesNotIndependentlyProveVerificationFailed": true
+    },
+    "nextAction": "open signing tab, read current version and compare with published version, use WB08-reviewer, sign once and capture result"
+  }
 }

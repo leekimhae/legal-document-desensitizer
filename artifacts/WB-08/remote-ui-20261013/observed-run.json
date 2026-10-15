@@ -178,6 +178,15 @@
       "evidence": [
         "diagnostics/mixed-region-target-ui-20261015/receipt.json"
       ]
+    },
+    {
+      "id": "mixed-region-corrected-publication-ui-20261015",
+      "actual": "中文标识拒绝后的读取状态截图显示已读取当前发布状态/尚未发布，原计划17bfe905仍保留；下一图改WB08-reviewer后显示已发布版本且当前版本同一17bfe905。安全检查尚未运行与发布成功处理器清空plan的源码相符，不认定发布失败或要求重发。仅窗口成功/自动状态回读，raw清单/当前指针/签署/重启/授权/恢复仍待，整体门禁不变。",
+      "evidence": [
+        "diagnostics/mixed-region-target-ui-20261015/12-after-refusal-unpublished.png",
+        "diagnostics/mixed-region-target-ui-20261015/13-corrected-published.png",
+        "diagnostics/mixed-region-target-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1110,11 +1119,17 @@
     "readinessCandidateUi": true,
     "publicationPlanPublishableUi": true,
     "publicationPlanWaitMinutesUserReported": 13,
-    "publicationResult": "INVALID_REQUEST",
+    "publicationResult": "PUBLISHED_UI",
     "invalidReviewerGuidedByAssistant": true,
     "publishStatusReadAfterRefusalVerified": false,
     "publishedVerified": false,
     "rawTargetStateVerified": false,
-    "overallAcceptance": false
+    "overallAcceptance": false,
+    "publishStatusReadAfterRefusalUi": true,
+    "publishedUi": true,
+    "publishedVersionUi": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "correctedReviewerUi": "WB08-reviewer",
+    "signatureVerified": false,
+    "restartPersistenceVerified": false
   }
 }

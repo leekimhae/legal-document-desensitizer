@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08BindingAuditHarnessCaptureRepair",
+  "status": "targeted-harness-checks-passed",
+  "observedAt": "2026-10-15T03:41:28.141Z",
+  "scope": {
+    "changedTest": "tests/product/refresh-runner.test.mjs",
+    "changedProduct": false,
+    "changedAuditor": false,
+    "oldArtifactsOrZipWritten": false,
+    "nativeUiModelBuildStarted": false
+  },
+  "diagnosis": {
+    "command": "node tools/acceptance/audit-source-bindings.mjs --json",
+    "captureOnly": true,
+    "rawJsonPrinted": false,
+    "comparison": [
+      {
+        "capture": "default",
+        "status": null,
+        "errorCode": "ENOBUFS",
+        "stdoutBytes": 1114112,
+        "stderrBytes": 0,
+        "jsonParsable": false
+      },
+      {
+        "capture": "64MiB",
+        "maxBuffer": 67108864,
+        "status": 1,
+        "errorCode": null,
+        "stdoutBytes": 1748536,
+        "stderrBytes": 0,
+        "jsonParsable": true
+      }
+    ],
+    "statusOneMeaning": "Auditor successfully emitted complete JSON reporting stale source bindings; the test continues to accept status 0 or 1."
+  },
+  "implementation": {
+    "maxBuffer": 67108864,
+    "explicitRunErrorAssertion": true,
+    "statusZeroOrOneAssertionPreserved": true,
+    "jsonParsePreserved": true,
+    "normalizedSourceAndRawRuntimeAssertionsPreserved": true
+  },
+  "regression": {
+    "command": "node --test --test-concurrency=1 --test-name-pattern='^binding audit (distinguishes normalized source from byte-exact runtime locks|captures more than one MiB of real auditor JSON without truncation)$' tests/product/refresh-runner.test.mjs",
+    "red": {
+      "exitCode": 1,
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "observedErrorCode": "ENOBUFS",
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-red-20261015.log",
+      "sha256": "7c35603c6c1d509d907d207d0c5b2466e9fe5b61c541de73e4921ba54b4a5c15"
+    },
+    "green": {
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 44182.9131,
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-green-20261015.log",
+      "sha256": "436b0bcf82ce6774d2a38a3fd3fb9f1da7fd64dfcd8348b77707e4d111d93041"
+    },
+    "ownedFixture": {
+      "inputBytes": 1080270,
+      "inputLimitBytes": 4194304,
+      "stdoutBytes": 4001995,
+      "minimumRequiredStdoutBytes": 1048576,
+      "bound": 8192,
+      "staleCount": 8192,
+      "completeEntries": 8192,
+      "allNamesAndMissingValuesAsserted": true,
+      "ownedScratchRemoved": true
+    }
+  },
+  "staticChecks": {
+    "nodeCheckExitCode": 0,
+    "gitDiffCheckExitCode": 0,
+    "directOxlint": {
+      "command": ".\\node_modules\\.bin\\oxlint.CMD tests/product/refresh-runner.test.mjs",
+      "exitCode": 0,
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-direct-oxlint-20261015.log"
+    },
+    "unavailableWrapperAttempts": [
+      {
+        "command": "pnpm exec eslint tests/product/refresh-runner.test.mjs",
+        "exitCode": 1,
+        "log": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-lint-20261015.log"
+      },
+      {
+        "command": "pnpm exec oxlint tests/product/refresh-runner.test.mjs",
+        "exitCode": 1,
+        "log": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-oxlint-20261015.log"
+      }
+    ]
+  },
+  "changedTestSha256": "019eff42a2bd563bc3c4227c4f7b1028b05eb8469bbea5612c1ef93d88ac8720",
+  "fullSuiteRerun": false,
+  "fullPassClaim": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

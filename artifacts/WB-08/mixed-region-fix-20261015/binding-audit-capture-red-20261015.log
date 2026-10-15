@@ -1,0 +1,115 @@
+✖ binding audit distinguishes normalized source from byte-exact runtime locks (14565.2224ms)
+✖ binding audit captures more than one MiB of real auditor JSON without truncation (14938.7988ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29590.4741
+
+✖ failing tests:
+
+test at tests\product\refresh-runner.test.mjs:90:1
+✖ binding audit distinguishes normalized source from byte-exact runtime locks (14565.2224ms)
+  AssertionError [ERR_ASSERTION]: binding audit capture failed: ENOBUFS
+  + actual - expected
+  
+  + Error: spawnSync C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe ENOBUFS
+  +     at Object.spawnSync (node:internal/child_process:1160:20)
+  +     at spawnSync (node:child_process:928:24)
+  +     at captureBindingAudit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:38:15)
+  +     at audit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:98:12)
+  +     at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:106:18)
+  +     at Test.runInAsyncScope (node:async_hooks:227:14)
+  +     at Test.run (node:internal/test_runner/test:1382:25)
+  +     at Test.start (node:internal/test_runner/test:1242:17)
+  +     at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+  +   code: 'ENOBUFS',
+  +   errno: -4060,
+  +   path: 'C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe',
+  +   spawnargs: [
+  +     'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\acceptance\\audit-source-bindings.mjs',
+  +     '--json'
+  +   ],
+  +   syscall: 'spawnSync C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe'
+  + }
+  - undefined
+  
+      at captureBindingAudit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:40:10)
+      at audit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:98:12)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:106:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: spawnSync C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe ENOBUFS
+        at Object.spawnSync (node:internal/child_process:1160:20)
+        at spawnSync (node:child_process:928:24)
+        at captureBindingAudit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:38:15)
+        at audit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:98:12)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:106:18)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.start (node:internal/test_runner/test:1242:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\refresh-runner.test.mjs:114:1
+✖ binding audit captures more than one MiB of real auditor JSON without truncation (14938.7988ms)
+  AssertionError [ERR_ASSERTION]: binding audit capture failed: ENOBUFS
+  + actual - expected
+  
+  + Error: spawnSync C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe ENOBUFS
+  +     at Object.spawnSync (node:internal/child_process:1160:20)
+  +     at spawnSync (node:child_process:928:24)
+  +     at captureBindingAudit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:38:15)
+  +     at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:126:39)
+  +     at Test.runInAsyncScope (node:async_hooks:227:14)
+  +     at Test.run (node:internal/test_runner/test:1382:25)
+  +     at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+  +     at Test.postRun (node:internal/test_runner/test:1522:19)
+  +     at Test.run (node:internal/test_runner/test:1447:12)
+  +     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+  +   code: 'ENOBUFS',
+  +   errno: -4060,
+  +   path: 'C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe',
+  +   spawnargs: [
+  +     'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\acceptance\\audit-source-bindings.mjs',
+  +     '--json'
+  +   ],
+  +   syscall: 'spawnSync C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe'
+  + }
+  - undefined
+  
+      at captureBindingAudit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:40:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:126:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: spawnSync C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe ENOBUFS
+        at Object.spawnSync (node:internal/child_process:1160:20)
+        at spawnSync (node:child_process:928:24)
+        at captureBindingAudit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:38:15)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/refresh-runner.test.mjs:126:39)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

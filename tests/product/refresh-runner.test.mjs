@@ -34,6 +34,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RUNNER = join(ROOT, 'tools/acceptance/run-refresh-remaining.mjs');
 const NODE = process.execPath;
 
+function captureBindingAudit() {
+  const run = spawnSync(NODE, [join(ROOT, 'tools/acceptance/audit-source-bindings.mjs'), '--json'],
+    { cwd: ROOT, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
+  assert.equal(run.error, undefined, `binding audit capture failed: ${run.error?.code ?? 'unknown'}`);
+  assert.ok(run.status === 0 || run.status === 1, run.stderr);
+  return { document: JSON.parse(run.stdout), stdoutBytes: Buffer.byteLength(run.stdout, 'utf8') };
+}
+
 test('aggregate verification permits the measured engine suite without relaxing board limits', async () => {
   const { verificationBudget } = await import('../../tools/acceptance/verification-budget.mjs');
   assert.ok(verificationBudget(['--test', 'tests/product/*.test.mjs']) > 1_800_000);
@@ -87,10 +95,7 @@ test('binding audit distinguishes normalized source from byte-exact runtime lock
   const name = (path) => relative(ROOT, path).replaceAll('\\', '/');
   const digest = (text) => createHash('sha256').update(text).digest('hex');
   const audit = () => {
-    const run = spawnSync(NODE, [join(ROOT, 'tools/acceptance/audit-source-bindings.mjs'), '--json'],
-      { cwd: ROOT, encoding: 'utf8', windowsHide: true });
-    assert.ok(run.status === 0 || run.status === 1, run.stderr);
-    return JSON.parse(run.stdout).needingRefresh.find((row) => row.artifact === name(evidence));
+    return captureBindingAudit().document.needingRefresh.find((row) => row.artifact === name(evidence));
   };
   try {
     writeFileSync(source, 'export {};\r\n');
@@ -103,6 +108,31 @@ test('binding audit distinguishes normalized source from byte-exact runtime lock
     writeFileSync(runtime, '{}\n');
     assert.deepEqual(audit().stale.map((entry) => entry.name), [name(runtime)],
       'runtime byte changes must be caught even when the normalized text is unchanged');
+  } finally { rmSync(fixture, { recursive: true, force: true }); }
+});
+
+test('binding audit captures more than one MiB of real auditor JSON without truncation', (t) => {
+  const fixture = mkdtempSync(join(ROOT, 'artifacts', '.binding-audit-large-'));
+  const evidence = join(fixture, 'evidence.json');
+  const name = (path) => relative(ROOT, path).replaceAll('\\', '/');
+  const count = 8192;
+  const paths = Array.from({ length: count }, (_, index) => name(join(fixture, `missing-metadata-${index}.ts`)));
+  const input = JSON.stringify({ status: 'passed',
+    sourceSha256: Object.fromEntries(paths.map((path) => [path, '0'.repeat(64)])) });
+  try {
+    const inputBytes = Buffer.byteLength(input, 'utf8');
+    assert.ok(inputBytes < 4 * 1024 * 1024, 'fixture must remain within the real auditor input limit');
+    writeFileSync(evidence, input);
+    const { document, stdoutBytes } = captureBindingAudit();
+    assert.ok(stdoutBytes > 1024 * 1024, 'the real auditor response must exceed the default spawnSync capture limit');
+    const row = document.needingRefresh.find((entry) => entry.artifact === name(evidence));
+    assert.ok(row, 'the auditor must include the owned fixture in its parsed response');
+    assert.equal(row.bound, count);
+    assert.equal(row.staleCount, count);
+    assert.equal(row.stale.length, count);
+    assert.deepEqual(row.stale.map((entry) => entry.name), paths, 'all bindings must survive capture, including the last one');
+    assert.ok(row.stale.every((entry) => entry.current === null && entry.note === 'missing'));
+    t.diagnostic(`binding audit capture: inputBytes=${inputBytes}, stdoutBytes=${stdoutBytes}, completeBindings=${row.stale.length}`);
   } finally { rmSync(fixture, { recursive: true, force: true }); }
 });
 

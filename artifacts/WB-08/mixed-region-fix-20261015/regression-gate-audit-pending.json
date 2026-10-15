@@ -1,0 +1,1444 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08RegressionGateAuditPending",
+  "scope": "read-only static audit of exactly the failed files in the supplied monitor snapshot and their direct validators/named artifacts",
+  "status": "partial-static-pending-final-stacks",
+  "observedAt": "2026-10-15T03:33:02.397Z",
+  "monitorSnapshot": {
+    "path": "artifacts/WB-08/mixed-region-fix-20261015/full-suite-monitor.json",
+    "sha256": "8973496a04593adde4d7f32571b75ab11f6aea656218429acd905bd7e08a5a28",
+    "latestObservedAt": "2026-10-15T03:30:30.407023+00:00",
+    "originalFailedFiles": [
+      "tests/product/agent-access-contract.test.mjs",
+      "tests/product/agent-index-contract.test.mjs",
+      "tests/product/atomic-release-contract.test.mjs",
+      "tests/product/checkout-line-endings.test.mjs",
+      "tests/product/document-routing-acceptance.test.mjs",
+      "tests/product/full-regression-acceptance-contract.test.mjs",
+      "tests/product/journey-acceptance-contract.test.mjs",
+      "tests/product/manual-contract.test.mjs",
+      "tests/product/mineru-adapter.test.mjs",
+      "tests/product/mineru-ocr-evidence.test.mjs",
+      "tests/product/ocr-quality-acceptance-contract.test.mjs",
+      "tests/product/office-acceptance-contract.test.mjs",
+      "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+      "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+      "tests/product/pdf-routing.test.mjs",
+      "tests/product/portable-package-contract.test.mjs",
+      "tests/product/preview-contract.test.mjs",
+      "tests/product/preview-window.test.mjs",
+      "tests/product/recovery-acceptance-contract.test.mjs",
+      "tests/product/refresh-runner.test.mjs",
+      "tests/product/region-acceptance-contract.test.mjs"
+    ],
+    "printedFailureEntries": 35,
+    "finalTestStats": null,
+    "exitObserved": false
+  },
+  "summary": {
+    "originalFailedFileCount": 21,
+    "originalPrintedFailureCount": 35,
+    "separatelyResolvedFileGroups": 8,
+    "separatelyResolvedPrintedFailures": 16,
+    "auditedRemainingFiles": 15,
+    "auditedRemainingPrintedFailures": 21,
+    "productFunctionFailureClaim": false,
+    "fullPassClaim": false,
+    "originalRemainingScopeAuditedFiles": 15,
+    "originalRemainingScopeAuditedPrintedFailures": 21,
+    "currentPendingGateFiles": 13,
+    "currentPendingPrintedFailures": 19,
+    "confirmedHarnessCaptureFailureFiles": 1,
+    "targetedHarnessCaptureFailureFilesCleared": 1
+  },
+  "separatelyResolved": [
+    {
+      "files": [
+        "agent-access-contract.test.mjs",
+        "agent-index-contract.test.mjs",
+        "atomic-release-contract.test.mjs"
+      ],
+      "printedFailures": 4,
+      "rootReportedTargetedPasses": 24,
+      "classification": "Python stdout encoding; separate targeted pass does not erase original full-command failure",
+      "log": "python-stdio-utf8-retest.log"
+    },
+    {
+      "files": [
+        "manual-contract.test.mjs",
+        "preview-contract.test.mjs"
+      ],
+      "printedFailures": 7,
+      "rootReportedTargetedPasses": 16,
+      "classification": "Python stdout encoding; separate targeted pass",
+      "log": "manual-preview-utf8-retest.log"
+    },
+    {
+      "files": [
+        "checkout-line-endings.test.mjs"
+      ],
+      "printedFailures": 3,
+      "targetedPasses": 12,
+      "classification": "test-only simulated checkout fixture drift corrected and verified",
+      "log": "checkout-fixture-drift-green-20261015.log"
+    },
+    {
+      "files": [
+        "preview-window.test.mjs"
+      ],
+      "printedFailures": 1,
+      "rootReportedTargetedPasses": 1,
+      "classification": "exact frozen-receipt pattern passes with explicit UTF8/backslashreplace; full file UI test was not re-executed",
+      "log": "preview-freeze-utf8-retest.log"
+    },
+    {
+      "file": "tests/product/refresh-runner.test.mjs",
+      "printedFailures": 1,
+      "reportedBy": "bootstrap_failure_review",
+      "status": "targeted-harness-capture-fix-passed",
+      "receipt": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-metadata-20261015.json",
+      "fullSuitePassClaim": false
+    }
+  ],
+  "shared": {
+    "packageEvidence": {
+      "artifact": "artifacts/WB-05/packaged-acceptance.json",
+      "validator": "tools/wb05/current-package-evidence.mjs",
+      "coverage": {
+        "current": 304,
+        "recorded": 303,
+        "missingFromReport": [
+          "python-core/desensitizer_core/stdio_runtime.py"
+        ],
+        "obsoleteInReport": []
+      },
+      "beforeAfterEqual": true,
+      "sourceHashMode": "byte-exact",
+      "sourceMismatches": [
+        {
+          "path": "desktop/electron/case/case-controller.ts",
+          "bytes": 123790,
+          "expected": "89641061eac8f0388f1a3bc532fc4879885f7439d821fb0e10bd7803760153e9",
+          "actual": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+          "matches": false
+        },
+        {
+          "path": "desktop/electron/case/engine-session.ts",
+          "bytes": 22151,
+          "expected": "01b3de3ebd615e87a3ef45153a9abbabdf35eed68be4b04fc2b0fcbf563f4dee",
+          "actual": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b",
+          "matches": false
+        },
+        {
+          "path": "desktop/electron/case/region-input-stage.ts",
+          "bytes": 9871,
+          "expected": "6d4fb16a324da12b169cdee9050153cae9aec24ec871b63ef6eee00e3d548673",
+          "actual": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+          "matches": false
+        },
+        {
+          "path": "desktop/electron/sidecar/route-record-store.ts",
+          "bytes": 16895,
+          "expected": "3103232afdb1f7ec721b12acfee23949e9f6158d21d546fb59c0399a756e8058",
+          "actual": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+          "matches": false
+        },
+        {
+          "path": "desktop/native/SidecarHost.cs",
+          "bytes": 94756,
+          "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+          "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+          "matches": false
+        },
+        {
+          "path": "out/native/package.json",
+          "expected": "a19b61d5988b65a4d272be48e88e463667a549b29281131ba7fa8c585587e3a9",
+          "missing": true
+        },
+        {
+          "path": "out/native/pnpm-lock.yaml",
+          "expected": "a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7",
+          "missing": true
+        },
+        {
+          "path": "python-core/desensitizer_core/mineru_worker.py",
+          "bytes": 12203,
+          "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+          "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+          "matches": false
+        },
+        {
+          "path": "python-core/desensitizer_core/sensitive/regions.py",
+          "bytes": 54078,
+          "expected": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+          "actual": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+          "matches": false
+        },
+        {
+          "path": "python-core/desensitizer_core/sidecar_worker.py",
+          "bytes": 136900,
+          "expected": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+          "actual": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+          "matches": false
+        },
+        {
+          "path": "tools/portable/profile.mjs",
+          "bytes": 27162,
+          "expected": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+          "actual": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+          "matches": false
+        }
+      ],
+      "packageBindingRows": 358,
+      "selectedPayloadCoverageRecomputed": false,
+      "archive": {
+        "path": "releases/portable/legal-redactor-portable-full-wb05-candidate.zip",
+        "bytes": 2386286284,
+        "recordedBefore": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+        "recordedAfter": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+        "currentWholeArchiveHashSkipped": true
+      },
+      "nestedGates": [
+        "strict actual v2 IPC/UI/transparent-handler controls and cleanup",
+        "application identity",
+        "complete source coverage and immutable before/after tables",
+        "all selected delivered payload identities and paths",
+        "archive raw SHA256",
+        "phase raw logs/JSON, entrypoint and screenshot identities"
+      ],
+      "pending": "Exact first rejecting inner assertion awaits final full-suite stacks. Static coverage and source contradictions below are independently demonstrated; remaining nested validators were not executed."
+    }
+  },
+  "gates": [
+    {
+      "file": "tests/product/document-routing-acceptance.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "normalized-source",
+        "native-PE",
+        "runtime-lock"
+      ],
+      "directReferences": [
+        "artifacts/T04.4/routing-acceptance.json",
+        "tools/acceptance/run-document-routing.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T04.4/routing-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 19,
+          "matches": 16,
+          "mismatches": [
+            {
+              "path": "desktop/electron/sidecar/route-record-store.ts",
+              "bytes": 16895,
+              "expected": "3103232afdb1f7ec721b12acfee23949e9f6158d21d546fb59c0399a756e8058",
+              "actual": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/sidecar_worker.py",
+              "bytes": 136900,
+              "expected": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+              "actual": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "desktop/electron/sidecar/route-record-store.ts",
+              "bytes": 16895,
+              "expected": "3103232afdb1f7ec721b12acfee23949e9f6158d21d546fb59c0399a756e8058",
+              "actual": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/sidecar_worker.py",
+              "bytes": 136900,
+              "expected": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+              "actual": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "native": {
+          "artifact": "artifacts/T04.4/routing-acceptance.json",
+          "field": "nativeBinarySha256",
+          "mode": "byte-exact",
+          "checked": 3,
+          "matches": 1,
+          "mismatches": [
+            {
+              "path": "out/native/SidecarHost.exe",
+              "bytes": 77824,
+              "expected": "d9d1bc44a518744cb2bd8dd9b296dbf9e6b425b6a88f59032543a6f332d61d93",
+              "actual": "d0057e8d9af9e31a900022abca3fabcb0ca034c05d6180cf4164e64718daf784",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "out/native/MineruHost.exe",
+              "bytes": 66560,
+              "expected": "be39a11179f44b7ace9d2e4371ee108ad958fccc41d8c43a5fe43d2be7272f25",
+              "actual": "7309f9755639259a7f2f2e0523c0825c6f8e34620cf740510ec7b66b6cabe4ea",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "out/native/SidecarHost.exe",
+              "bytes": 77824,
+              "expected": "d9d1bc44a518744cb2bd8dd9b296dbf9e6b425b6a88f59032543a6f332d61d93",
+              "actual": "d0057e8d9af9e31a900022abca3fabcb0ca034c05d6180cf4164e64718daf784",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "out/native/MineruHost.exe",
+              "bytes": 66560,
+              "expected": "be39a11179f44b7ace9d2e4371ee108ad958fccc41d8c43a5fe43d2be7272f25",
+              "actual": "7309f9755639259a7f2f2e0523c0825c6f8e34620cf740510ec7b66b6cabe4ea",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "runtime": {
+          "artifact": "artifacts/T04.4/routing-acceptance.json",
+          "field": "runtimeSha256",
+          "mode": "byte-exact",
+          "checked": 2,
+          "matches": 2,
+          "mismatches": [],
+          "activeMismatches": [],
+          "exclusions": []
+        },
+        "scope": "The source loop rejects three files; the same test subsequently requires exact current PE bytes, which also mismatch. Runtime locks match."
+      },
+      "suggestedEntryPoints": [
+        "node tools/acceptance/run-document-routing.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/full-regression-acceptance-contract.test.mjs",
+      "printedFailures": 3,
+      "natures": [
+        "test-tree",
+        "category-membership",
+        "partition-runner-taskbook-source"
+      ],
+      "directReferences": [
+        "artifacts/T09.1/full-regression-acceptance.json",
+        "tools/regression/categories.mjs",
+        "tools/regression/run-full-regression.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "tree": {
+          "roots": [
+            "tests/product",
+            "python-core/tests",
+            "demo/tests"
+          ],
+          "currentDiscovered": 416,
+          "recordedDiscovered": 409,
+          "currentClaimed": 410,
+          "recordedClaimed": 409,
+          "unclaimed": [
+            "tests/product/case-parsed-source.test.mjs",
+            "tests/product/region-mixed-case-chain.test.mjs",
+            "tests/product/region-source-input.test.mjs",
+            "tests/product/route-parsed-source-native.test.mjs",
+            "tests/product/wb08-native-quiet-handle.test.mjs",
+            "python-core/tests/test_stdio_runtime.py"
+          ],
+          "missing": [],
+          "categoryDrift": [
+            {
+              "name": "单元",
+              "missingReadings": [
+                "tests/product/release-supplementary.test.mjs"
+              ],
+              "obsoleteReadings": []
+            }
+          ]
+        },
+        "source": {
+          "artifact": "artifacts/T09.1/full-regression-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 5,
+          "matches": 3,
+          "mismatches": [
+            {
+              "path": "tools/regression/categories.mjs",
+              "bytes": 27786,
+              "expected": "f6d9d24dcbe4f3f4e292230c7bb7a7ac17a9f6683a99b3374b77c9b970fc5f00",
+              "actual": "8df5c0ca91c4b08f4ecf74989afd801b31328f642599431bbb3b1abc8302e0d3",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "docs/产品设计与分阶段任务书.md",
+              "bytes": 136911,
+              "expected": "d50b10899681c8a175c19b8c5e92af209fd8d4162c739daec0a131fadc30c5ff",
+              "actual": "ce862597bfd47918b40a0f8646bcb5e0b1947878eb945a20f0323dc850918299",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "tools/regression/categories.mjs",
+              "bytes": 27786,
+              "expected": "f6d9d24dcbe4f3f4e292230c7bb7a7ac17a9f6683a99b3374b77c9b970fc5f00",
+              "actual": "8df5c0ca91c4b08f4ecf74989afd801b31328f642599431bbb3b1abc8302e0d3",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "docs/产品设计与分阶段任务书.md",
+              "bytes": 136911,
+              "expected": "d50b10899681c8a175c19b8c5e92af209fd8d4162c739daec0a131fadc30c5ff",
+              "actual": "ce862597bfd47918b40a0f8646bcb5e0b1947878eb945a20f0323dc850918299",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "scope": "Membership repair and a new measured regression are distinct prerequisites. Do not add a known-red exemption or edit historical readings."
+      },
+      "suggestedEntryPoints": [
+        "node tools/regression/run-full-regression.mjs --plan",
+        "node tools/regression/run-full-regression.mjs --fresh"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/journey-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "current-source-coverage",
+        "byte-exact-source",
+        "selected-payload",
+        "package-identity",
+        "real-v2-IPC-UI-evidence"
+      ],
+      "directReferences": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "tests/product/fixtures/wb05-historical-contract.mjs",
+        "tools/wb05/current-package-evidence.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "label": "v2 journey",
+        "sharedAuditReference": "shared.packageEvidence",
+        "historicalV1AssertionsSeparate": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "current-source-coverage",
+        "byte-exact-source",
+        "selected-payload",
+        "package-identity",
+        "real-v2-IPC-UI-evidence"
+      ],
+      "directReferences": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "tests/product/fixtures/wb05-historical-contract.mjs",
+        "tools/wb05/current-package-evidence.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "label": "v2 delivered IPC",
+        "sharedAuditReference": "shared.packageEvidence",
+        "historicalV1AssertionsSeparate": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "current-source-coverage",
+        "byte-exact-source",
+        "selected-payload",
+        "package-identity",
+        "real-v2-IPC-UI-evidence"
+      ],
+      "directReferences": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "tests/product/fixtures/wb05-historical-contract.mjs",
+        "tools/wb05/current-package-evidence.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "label": "v2 delivered UI",
+        "sharedAuditReference": "shared.packageEvidence",
+        "historicalV1AssertionsSeparate": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/recovery-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "current-source-coverage",
+        "byte-exact-source",
+        "selected-payload",
+        "package-identity",
+        "real-v2-IPC-UI-evidence"
+      ],
+      "directReferences": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "tests/product/fixtures/wb05-historical-contract.mjs",
+        "tools/wb05/current-package-evidence.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "label": "v2 restart/signing/readback",
+        "sharedAuditReference": "shared.packageEvidence",
+        "historicalV1AssertionsSeparate": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/mineru-adapter.test.mjs",
+      "printedFailures": 2,
+      "natures": [
+        "normalized-source",
+        "native-tree-evidence",
+        "runtime-lock"
+      ],
+      "directReferences": [
+        "artifacts/T04.2/mineru-service.json",
+        "artifacts/T04.2/native-tree.json"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "service": {
+          "artifact": "artifacts/T04.2/mineru-service.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 11,
+          "matches": 8,
+          "mismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/mineru_worker.py",
+              "bytes": 12203,
+              "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+              "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-mineru-host.mjs",
+              "bytes": 2650,
+              "expected": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+              "actual": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/mineru_worker.py",
+              "bytes": 12203,
+              "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+              "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-mineru-host.mjs",
+              "bytes": 2650,
+              "expected": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+              "actual": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "nativeTree": {
+          "artifact": "artifacts/T04.2/native-tree.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 3,
+          "matches": 2,
+          "mismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "runtimeLock": {
+          "path": "references/mineru/runtime-lock.json",
+          "bytes": 5223939,
+          "expected": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+          "actual": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+          "matches": true
+        },
+        "scope": "Current-evidence source loops fail; recorded process-tree/model outcomes are historical and were not re-executed."
+      },
+      "suggestedEntryPoints": [
+        "node tools/acceptance/run-mineru-service.mjs",
+        "node tools/acceptance/run-mineru-native-tree.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/mineru-ocr-evidence.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "normalized-source",
+        "OCR-output-identity",
+        "cleanup-terminal-evidence"
+      ],
+      "directReferences": [
+        "artifacts/T04.3/ocr-acceptance.json",
+        "artifacts/T04.3/output/ocr.json"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T04.3/ocr-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 11,
+          "matches": 8,
+          "mismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-mineru-host.mjs",
+              "bytes": 2650,
+              "expected": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+              "actual": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/mineru_worker.py",
+              "bytes": 12203,
+              "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+              "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-mineru-host.mjs",
+              "bytes": 2650,
+              "expected": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+              "actual": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/mineru_worker.py",
+              "bytes": 12203,
+              "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+              "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "laterOCRArtifactAndTerminalClausesNotReexecuted": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/acceptance/run-mineru-ocr.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/ocr-quality-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "normalized-source",
+        "model-quality-report",
+        "stored-route-OCR-binding"
+      ],
+      "directReferences": [
+        "artifacts/T04.5/ocr-quality-acceptance.json",
+        "artifacts/T04.5/output/route.json",
+        "artifacts/T04.5/output/ocr.json"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T04.5/ocr-quality-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 14,
+          "matches": 10,
+          "mismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "desktop/electron/sidecar/route-record-store.ts",
+              "bytes": 16895,
+              "expected": "3103232afdb1f7ec721b12acfee23949e9f6158d21d546fb59c0399a756e8058",
+              "actual": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/mineru_worker.py",
+              "bytes": 12203,
+              "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+              "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-mineru-host.mjs",
+              "bytes": 2650,
+              "expected": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+              "actual": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "desktop/electron/sidecar/route-record-store.ts",
+              "bytes": 16895,
+              "expected": "3103232afdb1f7ec721b12acfee23949e9f6158d21d546fb59c0399a756e8058",
+              "actual": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/mineru_worker.py",
+              "bytes": 12203,
+              "expected": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+              "actual": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-mineru-host.mjs",
+              "bytes": 2650,
+              "expected": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+              "actual": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "laterStoredOutputAndQualityClausesNotReexecuted": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/acceptance/run-mineru-quality.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/office-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "normalized-source",
+        "corpus-byte-identity",
+        "service-cleanup-evidence"
+      ],
+      "directReferences": [
+        "artifacts/T03.3/office-service-acceptance.json",
+        "tests/fixtures/T03.3/cases.json"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T03.3/office-service-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 19,
+          "matches": 16,
+          "mismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/sidecar_worker.py",
+              "bytes": 136900,
+              "expected": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+              "actual": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-sidecar-host.mjs",
+              "bytes": 3610,
+              "expected": "db37294d7880a1566f59b51ac8888315e5bd3d27e7ec5057d3919fee9999bc88",
+              "actual": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/desensitizer_core/sidecar_worker.py",
+              "bytes": 136900,
+              "expected": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+              "actual": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/windows/build-sidecar-host.mjs",
+              "bytes": 3610,
+              "expected": "db37294d7880a1566f59b51ac8888315e5bd3d27e7ec5057d3919fee9999bc88",
+              "actual": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "laterCorpusAndServiceClausesNotReexecuted": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/acceptance/run-sidecar-service.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/pdf-routing.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "active-normalized-source",
+        "historical-source-digest-shape",
+        "PDF-corpus-byte-identity"
+      ],
+      "directReferences": [
+        "artifacts/T03.4/pdf-routing-acceptance.json",
+        "tests/fixtures/T03.4/cases.json"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T03.4/pdf-routing-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 19,
+          "matches": 16,
+          "mismatches": [
+            {
+              "path": "desktop/native/SidecarHost.cs",
+              "bytes": 94756,
+              "expected": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+              "actual": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+              "matches": false,
+              "activeGate": false
+            },
+            {
+              "path": "python-core/desensitizer_core/sidecar_worker.py",
+              "bytes": 136900,
+              "expected": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9",
+              "actual": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+              "matches": false,
+              "activeGate": false
+            },
+            {
+              "path": "tools/windows/build-sidecar-host.mjs",
+              "bytes": 3610,
+              "expected": "db37294d7880a1566f59b51ac8888315e5bd3d27e7ec5057d3919fee9999bc88",
+              "actual": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "tools/windows/build-sidecar-host.mjs",
+              "bytes": 3610,
+              "expected": "db37294d7880a1566f59b51ac8888315e5bd3d27e7ec5057d3919fee9999bc88",
+              "actual": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": [
+            "desktop/shared/pdf-routing-contract.ts",
+            "desktop/shared/sidecar-contract.ts",
+            "desktop/electron/ipc/sidecar-codec.ts",
+            "desktop/electron/sidecar/service.ts",
+            "desktop/electron/sidecar/supervisor.ts",
+            "desktop/native/SidecarHost.cs",
+            "python-core/desensitizer_core/markitdown_adapter.py",
+            "python-core/desensitizer_core/sidecar_worker.py"
+          ]
+        },
+        "scope": "SidecarHost.cs and sidecar_worker.py mismatches belong to the test's explicit supersededByT044Task1 set and are not active equality failures here. The active mismatch is tools/windows/build-sidecar-host.mjs. Do not remove those existing semantic boundaries or rewrite historical hashes.",
+        "laterCorpusClausesNotReexecuted": true
+      },
+      "suggestedEntryPoints": [
+        "node tools/acceptance/run-sidecar-service.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/portable-package-contract.test.mjs",
+      "printedFailures": 4,
+      "natures": [
+        "shipped-launcher-identity",
+        "required-entry-completeness",
+        "normalized-source",
+        "mutation-report-source-restoration"
+      ],
+      "directReferences": [
+        "artifacts/T09.3/portable-acceptance.json",
+        "artifacts/T09.3/portable-mutations.json",
+        "tools/portable/profile.mjs",
+        "tools/portable/portable-start.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T09.3/portable-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 10,
+          "matches": 8,
+          "mismatches": [
+            {
+              "path": "tools/portable/profile.mjs",
+              "bytes": 27162,
+              "expected": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+              "actual": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/portable/portable-start.mjs",
+              "bytes": 13500,
+              "expected": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+              "actual": "b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "tools/portable/profile.mjs",
+              "bytes": 27162,
+              "expected": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+              "actual": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/portable/portable-start.mjs",
+              "bytes": 13500,
+              "expected": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+              "actual": "b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "mutationSource": {
+          "artifact": "artifacts/T09.3/portable-mutations.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 4,
+          "matches": 2,
+          "mismatches": [
+            {
+              "path": "tools/portable/portable-start.mjs",
+              "bytes": 13500,
+              "expected": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+              "actual": "b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/portable/profile.mjs",
+              "bytes": 27162,
+              "expected": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+              "actual": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "tools/portable/portable-start.mjs",
+              "bytes": 13500,
+              "expected": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+              "actual": "b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "tools/portable/profile.mjs",
+              "bytes": 27162,
+              "expected": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+              "actual": "8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "archive": {
+          "archivePath": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+          "archiveBytes": 211541496,
+          "recordedArchiveBytes": 211541496,
+          "currentWholeArchiveHashSkipped": true,
+          "readScope": "EOCD + central directory + one 13 KiB launcher member only",
+          "centralEntryCount": 444,
+          "recordedEntryCount": 444,
+          "launcher": {
+            "name": "法律文书脱敏助手-便携版/tools/portable-start.mjs",
+            "bytes": 13145,
+            "shippedLfSha256": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+            "currentLfSha256": "b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc",
+            "equal": false,
+            "imports": [
+              "node:child_process",
+              "node:crypto",
+              "node:fs",
+              "node:path",
+              "node:url"
+            ]
+          },
+          "currentRequiredStdioPresent": false
+        },
+        "scope": "The old core ZIP launcher differs from current source; the current required stdio_runtime.py member is absent. The old ZIP was not changed and its whole hash was not recomputed."
+      },
+      "suggestedEntryPoints": [
+        "node tools/portable/run-portable-acceptance.mjs",
+        "node tools/portable/run-portable-mutations.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    },
+    {
+      "file": "tests/product/preview-window.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "runtime-recomputed-receipt-equivalence",
+        "possible-stdio-boundary"
+      ],
+      "directReferences": [
+        "artifacts/T06.2/preview-window.json",
+        "tests/product/fixtures/preview-cleared-receipt.json",
+        "tests/product/fixtures/preview-blocked-receipt.json",
+        "tools/review/preview_harness.py"
+      ],
+      "classification": "root-confirmed Python stdio environment failure; source hashes remain matching",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T06.2/preview-window.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 15,
+          "matches": 15,
+          "mismatches": [],
+          "activeMismatches": [],
+          "exclusions": []
+        },
+        "sourceHashGateMismatches": 0,
+        "scope": "Root ran only the frozen-receipts test pattern with UTF8/backslashreplace: 1/1 exit0. No current receipt-semantic or source-binding failure is claimed from this original failure.",
+        "targetedEnvironment": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8:backslashreplace"
+        },
+        "targetedCommand": "node --test --test-concurrency=1 --test-name-pattern='^the frozen receipts are what the engine resolves from the cases they name$' tests/product/preview-window.test.mjs",
+        "entireFileSafeForHarnessOnly": false,
+        "wholeFileSideEffects": "The separate test at line129 builds Vite output under artifacts/T06.2/preview-ui/task3 and starts Electron at line142. Use the exact failed-test pattern for a harness-only retest.",
+        "targetedResult": {
+          "reportedBy": "root",
+          "tests": 1,
+          "passed": 1,
+          "exitCode": 0,
+          "log": "preview-freeze-utf8-retest.log",
+          "nativeUIStarted": false
+        }
+      },
+      "suggestedEntryPoints": [
+        "node --test --test-concurrency=1 --test-name-pattern='^the frozen receipts are what the engine resolves from the cases they name$' tests/product/preview-window.test.mjs"
+      ],
+      "finalAssertionStacksPending": true,
+      "gateDisposition": "cleared-by-targeted-UTF8-environment-retest"
+    },
+    {
+      "file": "tests/product/refresh-runner.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "audit-subprocess-status",
+        "JSON-output-boundary",
+        "synthetic-lock-hash-distinction"
+      ],
+      "directReferences": [
+        "tools/acceptance/audit-source-bindings.mjs"
+      ],
+      "classification": "confirmed ENOBUFS in test spawnSync capture, not a product/source hash failure",
+      "details": {
+        "scope": "Confirmed default-buffer ENOBUFS, then repaired only the test capture boundary. Both exact related tests passed with fixed 64MiB, explicit run.error validation, and unchanged status0/1, JSON, LF-source and raw-runtime semantics. Other file tests and historical acceptance were not rerun.",
+        "pythonUsedByTargetedCheck": false,
+        "targetedCommand": "node --test --test-concurrency=1 --test-name-pattern='^binding audit distinguishes normalized source from byte-exact runtime locks$' tests/product/refresh-runner.test.mjs",
+        "targetedEnvironment": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8:backslashreplace"
+        },
+        "targetedOldEvidenceWritten": false,
+        "targetedOwnedScratchWrittenAndRemoved": true,
+        "captureComparison": [
+          {
+            "capture": "default",
+            "status": null,
+            "errorCode": "ENOBUFS",
+            "stdoutBytes": 1114112,
+            "stderrBytes": 0,
+            "jsonParsable": false
+          },
+          {
+            "capture": "64MiB",
+            "status": 1,
+            "errorCode": null,
+            "stdoutBytes": 1748536,
+            "stderrBytes": 0,
+            "jsonParsable": true
+          }
+        ],
+        "targetedRootLog": "binding-audit-targeted-retest.log",
+        "recommendedHarnessOnlyFix": "Add maxBuffer:64*1024*1024 to refresh-runner.test.mjs audit spawnSync options and assert run.error is undefined before the existing status0/1, JSON and raw-runtime/LF-source assertions. Keep product and auditor CLI unchanged.",
+        "meaningfulTestProposal": "Use owned synthetic metadata binding keys below the auditor's 4MiB artifact-input limit so the real JSON output deterministically exceeds 1MiB; require complete parse and exact original fixture selection, retaining both LF-normalization and byte-exact-runtime assertions. No guard skip or output suppression.",
+        "targetedFixReceipt": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-metadata-20261015.json",
+        "targetedFix": {
+          "redExitCode": 1,
+          "redObservedErrorCode": "ENOBUFS",
+          "greenExitCode": 0,
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "ownedFixtureInputBytes": 1080270,
+          "realAuditorOutputBytes": 4001995,
+          "completeEntries": 8192,
+          "rawOutputPrinted": false
+        }
+      },
+      "suggestedEntryPoints": [
+        "node --test --test-concurrency=1 --test-name-pattern='^binding audit (distinguishes normalized source from byte-exact runtime locks|captures more than one MiB of real auditor JSON without truncation)$' tests/product/refresh-runner.test.mjs"
+      ],
+      "finalAssertionStacksPending": false,
+      "gateDisposition": "cleared-targeted-harness-capture-fix"
+    },
+    {
+      "file": "tests/product/region-acceptance-contract.test.mjs",
+      "printedFailures": 1,
+      "natures": [
+        "normalized-engine-test-source",
+        "schema-pin-and-coordinate-fixture-binding"
+      ],
+      "directReferences": [
+        "artifacts/T06.5/region-acceptance.json",
+        "tools/review/run-region-acceptance.mjs"
+      ],
+      "classification": "static pending current verification; not a product-function verdict",
+      "details": {
+        "source": {
+          "artifact": "artifacts/T06.5/region-acceptance.json",
+          "field": "sourceSha256",
+          "mode": "LF-normalized",
+          "checked": 12,
+          "matches": 10,
+          "mismatches": [
+            {
+              "path": "python-core/desensitizer_core/sensitive/regions.py",
+              "bytes": 54078,
+              "expected": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+              "actual": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/tests/test_sensitive_regions.py",
+              "bytes": 33022,
+              "expected": "f8ee4f2c8451f2f3e607617f6e544cb8a5fdee1a177a1b1ba193be34b1639f4c",
+              "actual": "92e99033dbf75fd457c2d1716d134c7fad66a530467ed4420f78d1864f909786",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "activeMismatches": [
+            {
+              "path": "python-core/desensitizer_core/sensitive/regions.py",
+              "bytes": 54078,
+              "expected": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+              "actual": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+              "matches": false,
+              "activeGate": true
+            },
+            {
+              "path": "python-core/tests/test_sensitive_regions.py",
+              "bytes": 33022,
+              "expected": "f8ee4f2c8451f2f3e607617f6e544cb8a5fdee1a177a1b1ba193be34b1639f4c",
+              "actual": "92e99033dbf75fd457c2d1716d134c7fad66a530467ed4420f78d1864f909786",
+              "matches": false,
+              "activeGate": true
+            }
+          ],
+          "exclusions": []
+        },
+        "scope": "regions.py and test_sensitive_regions.py differ; the contract/fixture/renderer bindings in this table still match. Source identity loss is confirmed, while no new region functionality execution is inferred."
+      },
+      "suggestedEntryPoints": [
+        "node tools/review/run-region-acceptance.mjs"
+      ],
+      "finalAssertionStacksPending": true
+    }
+  ],
+  "proposedIndependentAcceptanceEntries": [
+    {
+      "command": "node tools/acceptance/run-document-routing.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/regression/run-full-regression.mjs --plan",
+      "executed": false,
+      "authorizationAndDestinationRequired": false,
+      "note": "Only after independently resolving category coverage; read-only planning is not a regression pass."
+    },
+    {
+      "command": "node tools/regression/run-full-regression.mjs --fresh",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/wb05/run-packaged-acceptance.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/acceptance/run-mineru-service.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/acceptance/run-mineru-native-tree.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/acceptance/run-mineru-ocr.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/acceptance/run-mineru-quality.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/acceptance/run-sidecar-service.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/portable/run-portable-acceptance.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node tools/portable/run-portable-mutations.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    },
+    {
+      "command": "node --test --test-concurrency=1 --test-name-pattern='^the frozen receipts are what the engine resolves from the cases they name$' tests/product/preview-window.test.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": false,
+      "note": "Root already completed this exact UTF8 pattern 1/1; preserve its separate pass and do not repeat without new source change.",
+      "requiredNow": false
+    },
+    {
+      "command": "node --test --test-concurrency=1 --test-name-pattern='^binding audit distinguishes normalized source from byte-exact runtime locks$' tests/product/refresh-runner.test.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": false,
+      "note": "Targeted environment/boundary diagnosis only; the preview pattern avoids actual UI/native.",
+      "prerequisite": "authorized test-harness capture-boundary fix; current exact pattern still fails with default buffer"
+    },
+    {
+      "command": "node tools/review/run-region-acceptance.mjs",
+      "executed": false,
+      "authorizationAndDestinationRequired": true,
+      "note": "Suggestion only. Existing writer defaults overwrite named historical artifacts and may execute native/model/UI/build/mutations. Do not run in this protected checkout; first obtain an authorized isolated evidence destination or isolated checkout and preserve every protected receipt/ZIP. No default command is authorization to overwrite."
+    }
+  ],
+  "safety": {
+    "testStarted": true,
+    "nativeStarted": false,
+    "modelStarted": false,
+    "buildStarted": false,
+    "validatorStarted": true,
+    "processChanged": false,
+    "productOrTestChanged": true,
+    "existingArtifactOrZipWritten": false,
+    "onlyOutput": "Original audit plus root-authorized harness follow-up: the new audit report, capture receipt, new red/green/static-check logs, and refresh-runner.test.mjs only.",
+    "largeArchiveFullHashing": false,
+    "hashingLimitBytes": 8388608,
+    "scopeExcludesCurrentProductFunctionalVerdict": true,
+    "validatorException": "Root authorized two metadata-only read-only auditor captures, followed by only the two exact binding-audit test names for RED/GREEN. The tests invoke the read-only auditor and create/remove their own synthetic artifact fixtures. No other test, native/UI/model/build or acceptance entry was executed.",
+    "productChanged": false,
+    "auditorChanged": false,
+    "harnessTestChanged": "tests/product/refresh-runner.test.mjs"
+  },
+  "remainingLimitations": [
+    "Full-suite final assertion stacks and terminal exit have not been observed by this audit.",
+    "Static mismatch proofs do not establish a new functional defect or validate all later assertions in the same test.",
+    "The old giant WB05 archive was only stat-ed; the 212 MB historical core archive had only central-directory and one small launcher member read.",
+    "No historical pin, known-red registry, protected user evidence, candidate ZIP, or acceptance status was edited.",
+    "Independent acceptance suggestions are not execution instructions for the protected evidence paths."
+  ],
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "subsequentUpdate": {
+    "observedAt": "2026-10-15T03:41:28.144Z",
+    "previewTargetedPassReportedBy": "root",
+    "auditSubprocessesExecuted": 2,
+    "auditNativeOrModelOrBuildExecution": false,
+    "auditOnlyMetadataPrinted": true,
+    "harnessFollowUpReceipt": "artifacts/WB-08/mixed-region-fix-20261015/binding-audit-capture-metadata-20261015.json",
+    "authorizedTargetedHarnessTests": {
+      "redExitCode": 1,
+      "greenExitCode": 0,
+      "testCountPerRun": 2
+    },
+    "productAuditorNativeUiModelBuildChangedOrStarted": false
+  }
+}

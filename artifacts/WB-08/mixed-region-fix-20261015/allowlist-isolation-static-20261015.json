@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08AllowlistFixtureIsolationStaticPreparation",
+  "observedAtUtc": "2026-10-15T07:46:02.191Z",
+  "status": "implemented-awaiting-root-native-idle-before-red",
+  "testFile": "tests/product/release-allowlist-contract.test.mjs",
+  "beforeSha256": "b9cba72160a3220d3ccd9f78797ba6862b346f8c588f9285e4291222aeb2ab44",
+  "afterSha256": "83de9f545bfb356ba1853487fca73da4e71eec025face8a049d74245dfcea40d",
+  "lastWriteTimeUtc": "2026-10-15T07:44:58.827Z",
+  "approvedSourceRelocation": "The unchanged actual harness is loaded by runpy with a non-main name; only main.__globals__[BASE] is redirected to a newly mkdtemp-owned canonical temporary root.",
+  "staticWriterAudit": {
+    "commands": [
+      "contract",
+      "names",
+      "case release",
+      "case junction"
+    ],
+    "sharedBase": ".runtime/t073-harness",
+    "caseSourceAndTarget": "BASE/caseId/src and BASE/caseId/out",
+    "materialiseWrites": "Each checked-in release/junction path/directory and link target resolves beneath its own src.",
+    "junction": "junction/src/assets/照片归档 points to junction/src/assets, both inside the owned root.",
+    "productionBuildWrites": "release_allowlist.build creates only checked target directories and planned copies within BASE/release/out.",
+    "generator": "make-release-allowlist-fixtures.mjs is invoked only with --check; its write branch is not entered.",
+    "externalWriterFound": false
+  },
+  "ownershipGuards": [
+    "mkdtemp below canonical tmpdir and strict wb08-allowlist-contract prefix",
+    "root and ancestors are not symlinks/reparse links",
+    "root realpath unchanged and exact bigint dev/ino identity retained",
+    "guards run before each Python harness invocation and before cleanup",
+    "after cleanup removes only the retained owned root and verifies absence"
+  ],
+  "preserved": {
+    "originalAssertions": true,
+    "originalTimeouts": true,
+    "pythonHarnessAndProductionFunctions": true,
+    "actualRepoAndFixtureRoots": true,
+    "sharedBaseUntouched": true
+  },
+  "redGreenState": {
+    "redRun": false,
+    "greenRun": false,
+    "explicitUtf8Added": false,
+    "reason": "Root native retest session98405 remains the sole authorized active native run; await explicit completion before tests or cmd/mklink."
+  },
+  "checks": {
+    "gitDiffCheckExitCode": 0
+  },
+  "diff": {
+    "path": "allowlist-isolation-static-20261015.diff",
+    "sha256": "e82cc88d060724b3dd379cba5588b3a30b28a7199ecc4adb459457575cff916f"
+  },
+  "boundary": {
+    "testExecuted": false,
+    "pythonHarnessExecuted": false,
+    "cmdOrMklinkExecuted": false,
+    "nativeStarted": false,
+    "uiStarted": false,
+    "buildStarted": false,
+    "productChanged": false,
+    "oldEvidenceChanged": false,
+    "zipChanged": false,
+    "commitCreated": false
+  },
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08BoundedMixedSourceRepairLocalCloseout",
+  "generatedAt": "2026-10-15T08:06:35.694Z",
+  "headBeforeCloseoutCommit": "d29f4fd2b1eac64f581ee2c1b7ff8ba7339f4b8d",
+  "productSourceCommit": "0787366bb4c89d2cff4c26b75900e63dfad5c2c2",
+  "status": "local-repair-and-incremental-candidate-ready-for-T-original-case-retest",
+  "authorizedScope": {
+    "fullTextCohort": 4,
+    "imageSources": "Only explicit verified OCR material pages",
+    "failClosed": [
+      "missing OCR page",
+      "modified source/body/page",
+      "newer failed route",
+      "unscanned current material"
+    ],
+    "uiChangesImplemented": false
+  },
+  "delivery": {
+    "zip": {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/WB08-mixed-region-repair-0787366b.zip",
+      "bytes": 1925478,
+      "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d"
+    },
+    "guide": {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/T原案复验步骤-0787366b.md",
+      "bytes": 2885,
+      "sha256": "715f502c0e65bb87d98f91d3457c2587367a1d02c61f5a20383b818b50a0dcaf"
+    },
+    "sourceInputPins": 180,
+    "hostPins": 67,
+    "zipMembers": 13,
+    "zipCrcAndMemberBytesVerified": true
+  },
+  "originalFull": {
+    "command": "pnpm test",
+    "log": {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+      "bytes": 554779,
+      "sha256": "f1f797f851043e872e9dadf7f174ef9e11258ca6ff6e9c857f53d9007aa99dde"
+    },
+    "exit": {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test-exit.json",
+      "bytes": 74,
+      "sha256": "6881455802e54b7ca11d8cb966eca88afa5d9219223207c49df8f9b7be88eb2b"
+    },
+    "exitCode": 1,
+    "summary": {
+      "tests": 1947,
+      "suites": 0,
+      "pass": 1883,
+      "fail": 64,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 20105083.0346
+    },
+    "productStageFailedSoChainedDemoNotRun": true,
+    "testToolTreeChangedDuringRun": true,
+    "productSourcesFrozen": true,
+    "originalResultNotRewritten": true
+  },
+  "nativeFunctionalChains": {
+    "allOcrStorageV1": {
+      "passed": true,
+      "durationMs": 3196836.0061,
+      "cleanupMs": 40990
+    },
+    "allOcrStorageV2": {
+      "passed": true,
+      "durationMs": 3234321.2994,
+      "cleanupMs": 41634
+    },
+    "fourDocumentMixed": {
+      "passed": true,
+      "durationMs": 3054983.3739,
+      "cleanupMs": 41926,
+      "safeTextFiles": 5
+    },
+    "singleOcrSafeText": {
+      "passed": true,
+      "durationMs": 1469218.6278,
+      "cleanupMs": 41284
+    }
+  },
+  "originalFailuresWithSeparateFollowup": {
+    "total": 64,
+    "fixtureBudgetCaptureCorrected": 10,
+    "encodingTargetedPassed": 22,
+    "allowlistFiveOriginalFailuresNowWholeFile11Passed": 5,
+    "onlyNativeTimeoutNowExactCase1Passed": 1,
+    "oldCurrentSourceTreePackageGatesStillOpen": 26,
+    "oldGateFileCount": 19,
+    "interpretation": "Classification plus separate follow-up runs; not a recomputed unified full-suite pass."
+  },
+  "otherChecks": {
+    "standaloneDemo": {
+      "pass": 81,
+      "exitCode": 0,
+      "scope": "demo; separate from standalone HTML demos"
+    },
+    "documentation": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "sourceBinding": {
+      "all180WorkingRawAndCommittedLfPinsMatch": true,
+      "fixedProductCommitAncestor": true
+    },
+    "nativeTargetedRetest": {
+      "pass": 1,
+      "fail": 0,
+      "preparationMs": 39758,
+      "existingDeadlineMs": 60000,
+      "deadlineUnchanged": true,
+      "realStagingCancellationAndCleanupPassed": true
+    }
+  },
+  "protection": {
+    "artifactCount": 22,
+    "allOriginalArtifactRawBytesMatch": true,
+    "agentIndexSha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+    "agentIndexMatchesRecordedBaseline": true,
+    "agentIndexInitialRawShaNotCaptured": true,
+    "originalCapacityRestored": true,
+    "newCapacityMeasurementPreserved": true,
+    "priorFixedOutputPngOverwriteAndExactRecoveryDisclosed": true,
+    "backupArchive": {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/protected-byte-backup-20261015-1153.zip",
+      "bytes": 407200,
+      "sha256": "db663c15cbc56aa4a04b4371545280e67dcc2d0ef38d9231f8479125a935455c"
+    },
+    "unpackedOwnedBackupKeptAsEvidence": true
+  },
+  "target": {
+    "machine": "T",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "caseName": "WB08-正文修复正例",
+    "installRoot": "C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版",
+    "patchAppliedByAgent": false,
+    "originalCaseRetested": false,
+    "originalCaseReparseRequired": false
+  },
+  "remaining": [
+    "T account applies this incremental candidate and performs the original-case OCR suggestion check",
+    "T final safe-image/text-preview/publication journey",
+    "refresh 26 old current-source/tree/package evidence gates in a separately bound acceptance run",
+    "WB08-UI-01 and WB08-UI-02 implementation and affected-window/clean-machine retest",
+    "clean-machine and offline/formal/distribution/production acceptance"
+  ],
+  "allTestsPassing": false,
+  "fullPassClaim": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "cleanEnvironmentAcceptance": false,
+  "offlineAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "WB09Allowed": false,
+  "remoteSyncPerformed": false,
+  "references": [
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/final-full-failure-classification-20261015.json",
+      "bytes": 536724,
+      "sha256": "5a1d9ab01e0d4949663f86c96d70b10b2795596428b45e3e4ec0d58371a021fe"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/mixed-native-chain-checkpoint-20261015.json",
+      "bytes": 3188,
+      "sha256": "e5044d0222c06f600d0b600c36af6fe80fe1127c527a97b4614033b6a7e48f83"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/native-staged-cancel-retest-receipt-20261015.json",
+      "bytes": 3303,
+      "sha256": "bfe254f466fa8ebe269f940fa5515b436a7c0f4af77cfb7f02e00b66ad9cd01a"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/allowlist-isolated-fixture-20261015-receipt.json",
+      "bytes": 42706,
+      "sha256": "7bff146d1f276e5cac9f3e8bceabbe02a34378b1a4fd5a51138887c0757e6be1"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/readiness-image-fixture-20261015-receipt.json",
+      "bytes": 20865,
+      "sha256": "a42e4a4578d6ab6553cb0365165c70146cd76c572736f9c368ad2256892fd3ba"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-receipt-20261015.json",
+      "bytes": 12951,
+      "sha256": "e96c8cc960394edf1cd5e8105600bcaa725d0f3a3fd7e0c86a2e516678001fe7"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/current-frozen-binding-recheck-20261015.json",
+      "bytes": 139462,
+      "sha256": "f5c82844b55cab10b6db61d72dd225d2860d8044eb554291d1c312f3ecba51eb"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/final-source-binding-check-20261015.json",
+      "bytes": 2050,
+      "sha256": "6e19a7f29072a937017091560f41f150e0e9c162fb6b73f00cb9c7603d659e89"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/publication-capacity-restoration-20261015.json",
+      "bytes": 6186,
+      "sha256": "a3e83e12826dadfc01ba7a7e14a0ea8c13356963eec02d9d9295d0cee34898b9"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/publication-capacity-generated-capture-20261015.json",
+      "bytes": 840,
+      "sha256": "b83fe8f5b01f0832c92194155435fd2c91ccea2aed724915a4da80f5d0c581d1"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/final-native-helper-snapshot-20261015.json",
+      "bytes": 296,
+      "sha256": "42183037a4982f4b37b343fdd471dac676297e004881184fa7ecb1e53b401998"
+    },
+    {
+      "path": "artifacts/WB-08/mixed-region-fix-20261015/final-documentation-check-20261015.log",
+      "bytes": 1093,
+      "sha256": "b8120d1e940ab44ceeb4abb4e6deae63238b7f9f8a716700f17a61207b59db53"
+    }
+  ]
+}

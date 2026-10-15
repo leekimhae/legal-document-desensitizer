@@ -1,0 +1,1296 @@
+{
+  "schemaVersion": 1,
+  "scope": "read-only full-suite log monitoring",
+  "monitorStartedAt": "2026-10-15T02:17:45Z",
+  "latestObservedAt": "2026-10-15T07:33:22.383983+00:00",
+  "maxMonitoringMinutes": 20,
+  "currentPhase": "full command exited1; monitor ended after exact native cancellation exception extraction",
+  "log": "full-pnpm-test.log",
+  "logBytes": 554779,
+  "logLastModifiedUtc": "2026-10-15T07:30:57.980430+00:00",
+  "exitFileObserved": true,
+  "observedExit": {
+    "endedAt": "2026-10-15T15:30:58.0128016+08:00",
+    "exitCode": 1
+  },
+  "latestProgress": [
+    "    operator: 'strictEqual',",
+    "    diff: 'simple'",
+    "  }",
+    "[ELIFECYCLE] Test failed. See above for more details."
+  ],
+  "newFailureFilesObserved": [
+    "tests/product/checkout-line-endings.test.mjs",
+    "tests/product/document-routing-acceptance.test.mjs",
+    "tests/product/full-regression-acceptance-contract.test.mjs",
+    "tests/product/journey-acceptance-contract.test.mjs",
+    "tests/product/manual-contract.test.mjs",
+    "tests/product/mineru-adapter.test.mjs",
+    "tests/product/mineru-ocr-evidence.test.mjs",
+    "tests/product/ocr-quality-acceptance-contract.test.mjs",
+    "tests/product/office-acceptance-contract.test.mjs",
+    "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+    "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+    "tests/product/pdf-routing.test.mjs",
+    "tests/product/portable-package-contract.test.mjs",
+    "tests/product/preview-contract.test.mjs",
+    "tests/product/preview-window.test.mjs",
+    "tests/product/recovery-acceptance-contract.test.mjs",
+    "tests/product/refresh-runner.test.mjs",
+    "tests/product/region-acceptance-contract.test.mjs",
+    "tests/product/region-contract.test.mjs",
+    "tests/product/regression-file-budget.test.mjs",
+    "tests/product/release-allowlist-contract.test.mjs",
+    "tests/product/release-discard-window-acceptance-contract.test.mjs",
+    "tests/product/release-manifest-contract.test.mjs",
+    "tests/product/release-matrices-acceptance-contract.test.mjs",
+    "tests/product/release-recovery-engine-session.test.mjs",
+    "tests/product/release-sign-recovery-acceptance-contract.test.mjs",
+    "tests/product/review-readiness-image-artifact.test.mjs",
+    "tests/product/safe-markdown-contract.test.mjs",
+    "tests/product/sensitive-audit-contract.test.mjs",
+    "tests/product/sensitive-engine.test.mjs",
+    "tests/product/sensitive-recovery-contract.test.mjs",
+    "tests/product/sensitive-resolution-contract.test.mjs",
+    "tests/product/sensitive-vault-contract.test.mjs",
+    "tests/product/sidecar-native-acceptance-contract.test.mjs",
+    "tests/product/sidecar-service-acceptance-contract.test.mjs"
+  ],
+  "knownOriginalFailureFiles": [
+    "tests/product/agent-access-contract.test.mjs",
+    "tests/product/agent-index-contract.test.mjs",
+    "tests/product/atomic-release-contract.test.mjs"
+  ],
+  "knownOriginalFailureClassification": "Python stdout GBK encoding or decoded contract output; root reports explicit UTF-8 targeted rerun passed 24/24 in python-stdio-utf8-retest.log",
+  "overallPassingClaim": false,
+  "processControlPerformed": false,
+  "nativeOrModelJobsStartedByMonitor": false,
+  "note": "Original full command ended with exit1; exact Node1947/1883pass/64fail/0cancel/0skip/0todo,38 failed files and64 final locations confirmed. Final failure footer repeats failures; primary pre-footer entries remain64 and are not counted twice. Monitor ended after extracting native cancellation TIMEOUT at supervisor.ts90:24,log4720-4727. Root handles full failure classification, original canonical restoration and any targeted native rerun. Last read-only capacity observation at07:33:22 retained; monitor made no canonical/protected-file writes, tests or process operations.",
+  "recovery": {
+    "startedAt": "2026-10-15T02:26:43.877Z",
+    "jobsAtStart": 17,
+    "budgetMs": 1530000,
+    "completionObserved": true,
+    "completedElapsedMs": 657664,
+    "explicitReclaimedMessage": "case-engine recovery: 17 test jobs reclaimed"
+  },
+  "monitoringStatus": "full-command-exited-nonzero-monitoring-ended",
+  "observedWindowSeconds": 1171,
+  "rawFailureEntries": [
+    "UnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 494: illegal multibyte sequence",
+    "✖ tests\\product\\agent-access-contract.test.mjs (1107.442ms)",
+    "UnicodeEncodeError: 'gbk' codec can't encode character '\\ufb01' in position 1089: illegal multibyte sequence",
+    "✖ tests\\product\\agent-index-contract.test.mjs (360.4353ms)",
+    "✖ the checked-in pin is what both implementations print (1.8909ms)",
+    "✖ the engine and this file answer one name and one version number the same way (0.3565ms)",
+    "✖ fresh LF checkout passes tests/product/project-navigation.test.mjs (99.7765ms)",
+    "✖ fresh CRLF checkout passes tests/product/project-navigation.test.mjs (99.9427ms)",
+    "✖ fresh mixed checkout passes tests/product/project-navigation.test.mjs (101.9491ms)",
+    "✖ real routing evidence proves text, scan, forced modes, one fallback and bound source hashes (6.1344ms)",
+    "✖ every member file of a category has exactly one reading, and no reading is a stranger (0.8617ms)",
+    "✖ the artefact is still true of the test files that exist now (6.5621ms)",
+    "✖ the artefact is bound to the partition, the runner and the task book that produced it (0.7932ms)",
+    "✖ WB05 current v2 journey independently requires complete delivered-source binding and real IPC/UI (32.566ms)",
+    "✖ the checked-in pin is what both implementations print (139.7839ms)",
+    "✖ every plan and every draft the engine produced satisfies the renderer's schema (3.7701ms)",
+    "✖ the shared layer refuses a plan or a draft that lies (8.9771ms)",
+    "✖ the paragraph map, the segments, the pages and the reach are one arithmetic in both languages (0.5172ms)",
+    "✖ a selection may cross a paragraph break but not begin or end on one (0.1759ms)",
+    "✖ the draft is the source minus the hits, plus one token per hit (0.2606ms)",
+    "✖ T04.2 real confined model initialization, cancellation and cleanup evidence is current (7.7956ms)",
+    "✖ MinerU native fixture proves process-tree, network and filesystem boundaries (0.8003ms)",
+    "✖ real synthetic OCR evidence binds current source, page artifacts and clean terminal outcomes (7.1924ms)",
+    "✖ real pinned-model quality evidence binds current source and both public and stored reports (7.0687ms)",
+    "✖ T03.3 real confined service evidence binds the current source and complete corpus (6.3852ms)",
+    "✖ WB05 current v2 IPC package independently binds the complete current payload, raw evidence and real controls (33.3912ms)",
+    "✖ WB05 current v2 UI package independently requires every publication, signing and controlled reading button (32.9836ms)",
+    "✖ T03.4 real routing evidence binds current source and PDF corpus (12.3944ms)",
+    "✖ the launcher shipped in the archive imports exactly the modules the board declares (3.5583ms)",
+    "✖ the archive excludes what the profile says it excludes, and nothing forbidden slipped in (0.962ms)",
+    "✖ every bound source is the file on disk, including this contract test (0.6326ms)",
+    "✖ the mutation report shows the board would have gone red, on a tree it put back (1.709ms)",
+    "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcab' in position 1: surrogates not allowed",
+    "✖ tests\\product\\preview-contract.test.mjs (309.83ms)",
+    "✖ the frozen receipts are what the engine resolves from the cases they name (126.7602ms)",
+    "✖ WB05 current v2 delivery independently requires real restart, signing and authorized readback (32.8619ms)",
+    "✖ binding audit distinguishes normalized source from byte-exact runtime locks (12516.2379ms)",
+    "✖ the evidence is bound to the current engine, contracts, pins and fixture (1.6859ms)",
+    "UnicodeEncodeError: 'gbk' codec can't encode character '\\U0001f600' in position 210023: illegal multibyte sequence",
+    "✖ tests\\product\\region-contract.test.mjs (346.4421ms)",
+    "✖ every native fixture recovery consumer reserves a complete cleanup phase (66.9956ms)",
+    "✖ the checked-in pin is what both implementations print (99.0846ms)",
+    "✖ the fold reaches exactly the two shapes it says it does (0.6513ms)",
+    "✖ the two languages pass one verdict on one battery of names (0.8132ms)",
+    "✖ the schemas refuse a falsified plan rather than describing a real one (3.3705ms)",
+    "✖ the three families the task names each come back with a code of their own (0.2164ms)",
+    "✖ WB05 current v2 delivery independently requires a signed version to survive restart and controlled access (41.7908ms)",
+    "✖ every source this板块 binds is on disk at the digest the artifact recorded (1.3213ms)",
+    "✖ the mutation report shows the board would have gone red, on a tree it put back (1.8163ms)",
+    "✖ WB05 current v2 delivery independently requires real publish/sign/restart and grant/read/revoke controls (45.7298ms)",
+    "✖ native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values (130121.0411ms)",
+    "✖ WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal (35.7947ms)",
+    "✖ a physically verified current PNG yields the actual ready schema and render digest (18.6861ms)",
+    "✖ no committed render is incomplete and cannot claim a render digest (2.2116ms)",
+    "✖ an existing manifest with a missing PNG becomes an image blocker without a render witness (2.461ms)",
+    "✖ an existing manifest with a drift PNG becomes an image blocker without a render witness (1.9327ms)",
+    "✖ PATH_IO with an owned PNG truly absent yields IMAGE_STALE (3.9341ms)",
+    "✖ the checked-in pin is what both implementations print (102.9046ms)",
+    "✖ the schema is a rule and not a description of itself (12.2156ms)",
+    "✖ the engine produced no report the renderer would refuse (0.6364ms)",
+    "✖ the checked-in pin is what the engine prints and what this language declares (1.4496ms)",
+    "✖ the Python catalogue and the TypeScript catalogue are the same pinned data (161.5859ms)",
+    "✖ the synthetic corpus baseline holds and every real receipt satisfies the offline contract (168.5184ms)",
+    "✖ the checked-in pin is what the engine prints and what this language declares (1.2199ms)",
+    "✖ tests\\product\\sensitive-resolution-contract.test.mjs (332.5814ms)",
+    "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udca7' in position 109: surrogates not allowed",
+    "✖ tests\\product\\sensitive-vault-contract.test.mjs (321.8064ms)",
+    "✖ T03.2 native evidence binds real descendant termination and recovery to current host source (2.7259ms)",
+    "✖ T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to current sources (7.0503ms)"
+  ],
+  "demoPhaseObserved": false,
+  "continuedWindowStartedAt": "2026-10-15T02:38:30Z",
+  "continuedWindowLimitMinutes": 20,
+  "newFailureDetails": [
+    {
+      "file": "tests/product/checkout-line-endings.test.mjs",
+      "checks": [
+        "fresh LF checkout passes tests/product/project-navigation.test.mjs",
+        "fresh CRLF checkout passes tests/product/project-navigation.test.mjs",
+        "fresh mixed checkout passes tests/product/project-navigation.test.mjs"
+      ],
+      "causeAttribution": "Static fixture mismatch: checkout() only seeds P00/WB03 documents, while project-navigation now reads WB08 acceptance and UI/freeze prerequisites. The fresh fixture omits docs/verification/WB-08-验收.md and current WB08/WB09 sections. Final assertion output has not yet been emitted by the running suite.",
+      "stdoutEncodingGroup": false
+    },
+    {
+      "file": "tests/product/document-routing-acceptance.test.mjs",
+      "checks": [
+        "real routing evidence proves text, scan, forced modes, one fallback and bound source hashes"
+      ],
+      "causeAttribution": "Read-only recomputation found historical T04.4 source bindings mismatching current route-record-store.ts, SidecarHost.cs and sidecar_worker.py. This identifies stale source identity; it is not a newly executed routing-function failure.",
+      "sourceMismatchPaths": [
+        "desktop/electron/sidecar/route-record-store.ts",
+        "desktop/native/SidecarHost.cs",
+        "python-core/desensitizer_core/sidecar_worker.py"
+      ]
+    },
+    {
+      "file": "tests/product/full-regression-acceptance-contract.test.mjs",
+      "checks": [
+        "every member file of a category has exactly one reading, and no reading is a stranger",
+        "the artefact is still true of the test files that exist now",
+        "the artefact is bound to the partition, the runner and the task book that produced it"
+      ],
+      "causeAttribution": "Historical T09.1 category membership/readings, test-tree cardinality and partition/runner/task-book source binding checks fail against the current tree. Exact inner assertion values are pending final suite diagnostics."
+    },
+    {
+      "file": "tests/product/journey-acceptance-contract.test.mjs",
+      "checks": [
+        "WB05 current v2 journey independently requires complete delivered-source binding and real IPC/UI"
+      ],
+      "causeAttribution": "verifyCurrentV2Package() rejected; current-package-evidence.mjs validates artifacts/WB-05/packaged-acceptance.json, source/package coverage, current bytes and delivered IPC/UI evidence. Exact failing inner assertion is not yet emitted; no specific cause guessed."
+    },
+    {
+      "file": "tests/product/manual-contract.test.mjs",
+      "failedChecks": 6,
+      "reason": "Pin, schema, shared refusal, paragraph arithmetic, cross-paragraph and draft checks failed; exact assertion stacks not emitted yet. Python helpers use inherited stdio encoding, but encoding as cause remains unconfirmed for these failures."
+    },
+    {
+      "file": "tests/product/mineru-adapter.test.mjs",
+      "failedChecks": 2,
+      "reason": "T04.2 service and native-tree current-evidence binding checks failed. Read-only source hash comparison recorded separately; no runtime rerun or historical pin bypass."
+    },
+    {
+      "file": "tests/product/mineru-ocr-evidence.test.mjs",
+      "failedChecks": 1,
+      "reason": "T04.3 current-source/page-artifact/terminal evidence check failed. Read-only source hash comparison recorded separately; no runtime rerun or historical pin bypass."
+    },
+    {
+      "files": [
+        "tests/product/ocr-quality-acceptance-contract.test.mjs",
+        "tests/product/office-acceptance-contract.test.mjs",
+        "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+        "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+        "tests/product/pdf-routing.test.mjs",
+        "tests/product/portable-package-contract.test.mjs",
+        "tests/product/preview-contract.test.mjs",
+        "tests/product/preview-window.test.mjs",
+        "tests/product/recovery-acceptance-contract.test.mjs",
+        "tests/product/refresh-runner.test.mjs"
+      ],
+      "failedChecks": 13,
+      "reason": "New failures printed during OCR quality/Office/PDF/portable/current WB05 package/recovery/refresh checks. preview-contract emitted a Python UTF-8 surrogate encoding error. Exact inner assertion stacks for the other failures are not yet emitted; no product-defect conclusion or historical-pin bypass."
+    },
+    {
+      "file": "tests/product/region-acceptance-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "T06.5 current engine/contracts/pins/fixture binding assertion failed. Current regions.py source changed from archived evidence; classify as current-verification remaining gate pending refresh, not standalone product failure."
+    },
+    {
+      "file": "tests/product/region-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Original full log explicitly shows region_harness.py sys.stdout.write(json.dumps(document,ensure_ascii=False)) failing GBK encoding for U+1F600 at position210023; Node engine status assertion fails. No targeted retest observed by monitor yet; separate from original baseline and do not infer product functionality defect."
+    },
+    {
+      "file": "tests/product/regression-file-budget.test.mjs",
+      "line": 32,
+      "failedChecks": 1,
+      "title": "every native fixture recovery consumer reserves a complete cleanup phase",
+      "reason": "Failed in original full log; precise inner assertion not yet emitted. Static assertion source can identify recovery contract, but no product-defect conclusion or retest performed by monitor."
+    },
+    {
+      "file": "tests/product/release-allowlist-contract.test.mjs",
+      "failedChecks": 5,
+      "titles": [
+        "the checked-in pin is what both implementations print",
+        "the fold reaches exactly the two shapes it says it does",
+        "the two languages pass one verdict on one battery of names",
+        "the schemas refuse a falsified plan rather than describing a real one",
+        "the three families the task names each come back with a code of their own"
+      ],
+      "reason": "New original full cross-language contract failures; exact inner assertion details not yet emitted. No targeted retest or product-defect attribution by monitor."
+    },
+    {
+      "file": "tests/product/release-discard-window-acceptance-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Current v2 package helper verification rejected; exact inner assertion not yet printed; no product-defect conclusion."
+    },
+    {
+      "file": "tests/product/release-manifest-contract.test.mjs",
+      "failedChecks": 2,
+      "reason": "Artifact source-digest and mutation-report contract assertions failed; exact inner diagnostics not yet printed; no product-defect conclusion."
+    },
+    {
+      "file": "tests/product/release-matrices-acceptance-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Current v2 package helper verification rejected; exact inner assertion not yet printed; no product-defect conclusion."
+    },
+    {
+      "file": "tests/product/release-recovery-engine-session.test.mjs",
+      "line": 195,
+      "failedChecks": 1,
+      "title": "native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values",
+      "durationMs": 130121.0411,
+      "nativeScenario": true,
+      "reason": "Original full printed a failed real-native recovery cancellation case. This call's log printed prepared/exited/cleaned; exact inner assertion and root cause not emitted yet. No targeted retest, process control or cause attribution by monitor."
+    },
+    {
+      "file": "tests/product/release-sign-recovery-acceptance-contract.test.mjs",
+      "line": 20,
+      "failedChecks": 1,
+      "title": "WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal",
+      "reason": "verifyCurrentV2Package helper gate rejected; exact inner assertion not yet printed. Native signing/real Main restart tests immediately preceding this check printed passes; no product-defect cause attribution by monitor."
+    },
+    {
+      "file": "tests/product/review-readiness-image-artifact.test.mjs",
+      "failedChecks": 5,
+      "reason": "Five readiness/image-artifact assertions failed (current PNG, missing render, missing/drift PNG, PATH_IO absent); exact inner assertion details pending. No product cause inferred."
+    },
+    {
+      "file": "tests/product/safe-markdown-contract.test.mjs",
+      "failedChecks": 3,
+      "reason": "Original full cross-language contract or whole-file failure; exact inner details pending; no targeted retest or product attribution by monitor."
+    },
+    {
+      "file": "tests/product/sensitive-audit-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Original full cross-language contract or whole-file failure; exact inner details pending; no targeted retest or product attribution by monitor."
+    },
+    {
+      "file": "tests/product/sensitive-engine.test.mjs",
+      "failedChecks": 2,
+      "reason": "Original full cross-language contract or whole-file failure; exact inner details pending; no targeted retest or product attribution by monitor."
+    },
+    {
+      "file": "tests/product/sensitive-recovery-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Original full cross-language contract or whole-file failure; exact inner details pending; no targeted retest or product attribution by monitor."
+    },
+    {
+      "file": "tests/product/sensitive-resolution-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Original full cross-language contract or whole-file failure; exact inner details pending; no targeted retest or product attribution by monitor."
+    },
+    {
+      "file": "tests/product/sensitive-vault-contract.test.mjs",
+      "failedChecks": 1,
+      "reason": "Original full emitted UTF-8 surrogate U+DCA7 encoding failure at position109 before whole-file failure; no retest by monitor."
+    },
+    {
+      "file": "tests/product/sidecar-native-acceptance-contract.test.mjs",
+      "line": 6,
+      "failedChecks": 1,
+      "reason": "T03.2 current host/service source-evidence binding check failed; exact inner assertion pending final stack, no fresh native behavior failure inferred by monitor."
+    },
+    {
+      "file": "tests/product/sidecar-service-acceptance-contract.test.mjs",
+      "line": 7,
+      "failedChecks": 1,
+      "reason": "T03.2 current host/service source-evidence binding check failed; exact inner assertion pending final stack, no fresh native behavior failure inferred by monitor."
+    }
+  ],
+  "continuedWindowObservedSeconds": 1158,
+  "failedTestFilesObserved": [
+    "tests/product/agent-access-contract.test.mjs",
+    "tests/product/agent-index-contract.test.mjs",
+    "tests/product/atomic-release-contract.test.mjs",
+    "tests/product/checkout-line-endings.test.mjs",
+    "tests/product/document-routing-acceptance.test.mjs",
+    "tests/product/full-regression-acceptance-contract.test.mjs",
+    "tests/product/journey-acceptance-contract.test.mjs",
+    "tests/product/manual-contract.test.mjs",
+    "tests/product/mineru-adapter.test.mjs",
+    "tests/product/mineru-ocr-evidence.test.mjs",
+    "tests/product/ocr-quality-acceptance-contract.test.mjs",
+    "tests/product/office-acceptance-contract.test.mjs",
+    "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+    "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+    "tests/product/pdf-routing.test.mjs",
+    "tests/product/portable-package-contract.test.mjs",
+    "tests/product/preview-contract.test.mjs",
+    "tests/product/preview-window.test.mjs",
+    "tests/product/recovery-acceptance-contract.test.mjs",
+    "tests/product/refresh-runner.test.mjs",
+    "tests/product/region-acceptance-contract.test.mjs",
+    "tests/product/region-contract.test.mjs",
+    "tests/product/regression-file-budget.test.mjs",
+    "tests/product/release-allowlist-contract.test.mjs",
+    "tests/product/release-discard-window-acceptance-contract.test.mjs",
+    "tests/product/release-manifest-contract.test.mjs",
+    "tests/product/release-matrices-acceptance-contract.test.mjs",
+    "tests/product/release-recovery-engine-session.test.mjs",
+    "tests/product/release-sign-recovery-acceptance-contract.test.mjs",
+    "tests/product/review-readiness-image-artifact.test.mjs",
+    "tests/product/safe-markdown-contract.test.mjs",
+    "tests/product/sensitive-audit-contract.test.mjs",
+    "tests/product/sensitive-engine.test.mjs",
+    "tests/product/sensitive-recovery-contract.test.mjs",
+    "tests/product/sensitive-resolution-contract.test.mjs",
+    "tests/product/sensitive-vault-contract.test.mjs",
+    "tests/product/sidecar-native-acceptance-contract.test.mjs",
+    "tests/product/sidecar-service-acceptance-contract.test.mjs"
+  ],
+  "observedFailureEntryCount": 64,
+  "finalTestStats": {
+    "tests": 1947,
+    "suites": 0,
+    "pass": 1883,
+    "fail": 64,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 20105083.0346
+  },
+  "phaseHistoryThisWindow": [
+    "17-job recovery completed in 657664ms within its 1530000ms budget",
+    "case source/retry/review/snapshot/lock checks advanced",
+    "checkout newline fixture failures followed by passing crash-recovery checks",
+    "decision journal/v2 witness and runtime regrouping checks advanced",
+    "document routing source-evidence mismatch followed by routing policy checks",
+    "final-region, regression evidence, IPC, journey, ledger and T06.6 evidence checks advanced",
+    {
+      "reportedBy": "root",
+      "testFile": "tests/product/manual-case-chain.test.mjs",
+      "startedAt": "2026-10-15T10:54:18+08:00",
+      "note": "Actual pending native case-chain test; quiet log is not classified as a deadlock."
+    },
+    {
+      "observedAt": "2026-10-15T03:04:05.637343+00:00",
+      "phase": "manual real Main/Sidecar chain passed in 510645.4212ms; one-job recovery completed in 37840ms; progressed through manual UI/persistence and MinerU tests to OCR evidence checks"
+    },
+    {
+      "observedAt": "2026-10-15T03:06:20.170363+00:00",
+      "phase": "progressed to publisher AppContainer controls, immutable creation pins, current v2 recovery evidence and refresh runner"
+    },
+    {
+      "observedAt": "2026-10-15T03:08:07.147931+00:00",
+      "phase": "real Main safe-page verification tests passed; region case-chain scan.run started"
+    },
+    {
+      "observedAt": "2026-10-15T03:09:49.631545+00:00",
+      "phase": "region scan.run completed ok=true in 79305ms; resolve.run started"
+    },
+    {
+      "observedAt": "2026-10-15T03:11:09.018368+00:00",
+      "phase": "region resolve.run completed ok=true in 79293ms; region.plan started"
+    },
+    {
+      "observedAt": "2026-10-15T03:12:26.374422+00:00",
+      "phase": "region.plan completed ok=true in 78914ms; region.final-plan started"
+    },
+    {
+      "observedAt": "2026-10-15T03:14:56.035723+00:00",
+      "phase": "first region.final-plan completed ok=true in 159762ms; review.list, decisions.state and two review.decide calls completed; second region.final-plan started"
+    },
+    {
+      "observedAt": "2026-10-15T03:17:26.318819+00:00",
+      "phase": "second region.final-plan completed ok=true in 158195ms; region.render started"
+    },
+    {
+      "observedAt": "2026-10-15T03:25:21.143481+00:00",
+      "phase": "first region.render completed ok=true in 415946ms; second region.render started"
+    },
+    {
+      "observedAt": "2026-10-15T03:27:54.467247+00:00",
+      "phase": "second region.render completed ok=true in 167273ms; subsequent render guard calls returned IDEMPOTENCY_TOKEN_REUSED and SENSITIVE_REGION_MANIFEST_TAMPERED; review.readiness started. No new failed test entries."
+    },
+    {
+      "observedAt": "2026-10-15T03:30:30.407023+00:00",
+      "phase": "review.readiness completed ok=true in 169001ms; region.page started"
+    },
+    {
+      "observedAt": "2026-10-15T03:34:07.284480+00:00",
+      "phase": "tampered-page read returned SENSITIVE_REGION_MANIFEST_TAMPERED after 195645ms, matching explicit line160 guard expectation; second region.page started. No new failed test."
+    },
+    {
+      "observedAt": "2026-10-15T03:37:42.405461+00:00",
+      "phase": "second region.page completed ok=true in 226744ms; third region.page started"
+    },
+    {
+      "observedAt": "2026-10-15T03:41:24.728473+00:00",
+      "phase": "third region.page completed ok=true in 233546ms; review.readiness started"
+    },
+    {
+      "observedAt": "2026-10-15T03:44:56.863778+00:00",
+      "phase": "review.readiness completed ok=true in 223864ms; next review.readiness started"
+    },
+    {
+      "observedAt": "2026-10-15T03:47:24.236870+00:00",
+      "phase": "review.readiness completed ok=true in 165698ms; review.confirm-preview started"
+    },
+    {
+      "observedAt": "2026-10-15T03:50:56.689673+00:00",
+      "phase": "review.confirm-preview completed twice ok=true, in 166037ms and 131ms; no next stage printed"
+    },
+    {
+      "observedAt": "2026-10-15T03:53:21.388238+00:00",
+      "phase": "region.plan and region.page returned SENSITIVE_REGION_SOURCE_UNAVAILABLE in 963ms/1253ms; review.readiness returned ok=true in1291ms; next region.plan started. No failed test entry yet; no product-defect inference."
+    },
+    {
+      "observedAt": "2026-10-15T03:54:41.687620+00:00",
+      "phase": "region.plan completed ok=true in84110ms; subsequent source-unavailable guard returned in835ms; decisions.state/review.decide completed ok=true; region.page started. No failed test entries."
+    },
+    {
+      "observedAt": "2026-10-15T03:57:08.420224+00:00",
+      "phase": "region.page returned SENSITIVE_REGION_STALE in167694ms after review decision change; next review.readiness started. No failed test entries or product-defect inference."
+    },
+    {
+      "observedAt": "2026-10-15T04:00:33.775202+00:00",
+      "phase": "review.readiness completed ok=true in165577ms; one-job recovery started with600000ms budget"
+    },
+    {
+      "observedAt": "2026-10-15T04:01:55.507142+00:00",
+      "phase": "one-job recovery completed in40990ms; first allOCR case-chain test printed pass after3196836ms; next scan.run started (root identifies WB05 v2 allOCR)"
+    },
+    {
+      "observedAt": "2026-10-15T04:03:20.016754+00:00",
+      "phase": "v2 allOCR scan.run completed ok=true in90240ms; resolve.run started"
+    },
+    {
+      "observedAt": "2026-10-15T04:04:38.092800+00:00",
+      "phase": "v2 allOCR resolve.run completed ok=true in89764ms; region.plan started"
+    },
+    {
+      "observedAt": "2026-10-15T04:05:55.598840+00:00",
+      "phase": "v2 allOCR region.plan completed ok=true in89514ms; region.final-plan started"
+    },
+    {
+      "observedAt": "2026-10-15T04:09:35.729576+00:00",
+      "phase": "v2 allOCR first region.final-plan completed ok=true in176234ms; review.list/state and two decisions completed ok=true; second region.final-plan started"
+    },
+    {
+      "observedAt": "2026-10-15T04:12:00.876344+00:00",
+      "phase": "v2 allOCR second region.final-plan completed ok=true in177386ms; region.render started"
+    },
+    {
+      "observedAt": "2026-10-15T04:19:15.122902+00:00",
+      "phase": "v2 allOCR first region.render completed ok=true in438973ms; second region.render started"
+    },
+    {
+      "observedAt": "2026-10-15T04:22:44.118584+00:00",
+      "phase": "v2 allOCR second render completed ok=true in177974ms; idempotency/manipulated-manifest guard calls returned named refusals; review.readiness started. No failed test entries."
+    },
+    {
+      "observedAt": "2026-10-15T04:25:09.652345+00:00",
+      "phase": "v2 allOCR review.readiness completed ok=true in176771ms; region.page started"
+    },
+    {
+      "observedAt": "2026-10-15T04:28:46.188642+00:00",
+      "phase": "v2 allOCR tampered-page read returned SENSITIVE_REGION_MANIFEST_TAMPERED in177703ms; second region.page started. No failed test entries."
+    },
+    {
+      "observedAt": "2026-10-15T04:31:13.145241+00:00",
+      "phase": "v2 allOCR second region.page completed ok=true in177732ms; third region.page started"
+    },
+    {
+      "observedAt": "2026-10-15T04:34:49.800168+00:00",
+      "phase": "v2 allOCR third region.page completed ok=true in178548ms; review.readiness started"
+    },
+    {
+      "observedAt": "2026-10-15T04:37:13.943312+00:00",
+      "phase": "v2 allOCR review.readiness completed ok=true in177274ms; next review.readiness started"
+    },
+    {
+      "observedAt": "2026-10-15T04:40:47.473343+00:00",
+      "phase": "v2 allOCR review.readiness completed ok=true in176639ms; review.confirm-preview started"
+    },
+    {
+      "observedAt": "2026-10-15T04:43:11.727010+00:00",
+      "phase": "v2 allOCR review.confirm-preview completed twice ok=true in177705ms and846ms; no subsequent stage printed"
+    },
+    {
+      "observedAt": "2026-10-15T04:46:41.379617+00:00",
+      "phase": "v2 allOCR plan/page source-unavailable guard calls returned in4426ms/5043ms; readiness returned ok=true in5081ms; next region.plan started. No failed test entries."
+    },
+    {
+      "observedAt": "2026-10-15T04:47:58.861272+00:00",
+      "phase": "v2 allOCR region.plan completed ok=true in90637ms; subsequent source-unavailable guard, state read and review decision completed; region.page started. No failed test entries."
+    },
+    {
+      "observedAt": "2026-10-15T04:51:34.298838+00:00",
+      "phase": "v2 allOCR region.page returned SENSITIVE_REGION_STALE after decision change in177390ms; next readiness started; no failed test entry"
+    },
+    {
+      "observedAt": "2026-10-15T04:54:00.940969+00:00",
+      "phase": "v2 allOCR readiness completed ok=true in177331ms; one-job recovery started with600000ms budget"
+    },
+    {
+      "observedAt": "2026-10-15T04:55:25.195017+00:00",
+      "phase": "v2 allOCR recovery completed in41634ms; whole v2 case-chain printed PASS3234321.2994ms; region-contract whole file failed Python GBK stdout for emoji; subsequent region refusal/staging/recovery tests printed pass"
+    },
+    {
+      "observedAt": "2026-10-15T04:57:36.785133+00:00",
+      "phase": "mixed-region case-chain scan.run completed ok=true in99210ms; resolve.run started"
+    },
+    {
+      "observedAt": "2026-10-15T04:59:35.278515+00:00",
+      "phase": "mixed-region resolve.run completed ok=true in97817ms; region.plan started"
+    },
+    {
+      "observedAt": "2026-10-15T05:00:55.106147+00:00",
+      "phase": "mixed-region region.plan completed ok=true in98284ms; review.list completed ok=true in1448ms; region.final-plan started"
+    },
+    {
+      "observedAt": "2026-10-15T05:04:37.846360+00:00",
+      "phase": "mixed-region first final-plan completed ok=true in186062ms; five state/read/decide pairs completed ok=true; manual.plan started"
+    },
+    {
+      "observedAt": "2026-10-15T05:06:07.897427+00:00",
+      "phase": "mixed-region manual.plan completed ok=true in98153ms; manual.apply started"
+    },
+    {
+      "observedAt": "2026-10-15T05:07:32.906143+00:00",
+      "phase": "mixed-region manual.apply completed ok=true in101261ms; manual.state started"
+    },
+    {
+      "observedAt": "2026-10-15T05:08:49.752247+00:00",
+      "phase": "mixed-region manual.state completed ok=true in98557ms; review.preview started"
+    },
+    {
+      "observedAt": "2026-10-15T05:10:09.400090+00:00",
+      "phase": "mixed-region review.preview completed ok=true in11174ms; next region.final-plan started"
+    },
+    {
+      "observedAt": "2026-10-15T05:12:34.442258+00:00",
+      "phase": "mixed-region second final-plan completed ok=true in186095ms; region.render started"
+    },
+    {
+      "observedAt": "2026-10-15T05:20:44.061408+00:00",
+      "phase": "mixed-region render completed ok=true in461063ms; review.readiness started"
+    },
+    {
+      "observedAt": "2026-10-15T05:23:11.083808+00:00",
+      "phase": "mixed-region readiness completed ok=true in187812ms; next readiness started"
+    },
+    {
+      "observedAt": "2026-10-15T05:26:24.445248+00:00",
+      "phase": "after user-requested resume: second mixed readiness completed ok=true in193174ms; review.confirm-preview started"
+    },
+    {
+      "observedAt": "2026-10-15T05:30:08.201951+00:00",
+      "phase": "mixed-region confirm-preview completed ok=true in187121ms; next stage/whole test result not yet printed"
+    },
+    {
+      "observedAt": "2026-10-15T05:40:53.740788+00:00",
+      "phase": "mixed-region three source-unavailable plan guard calls followed by three readiness ok=true calls; no failed test entry or whole-test result yet"
+    },
+    {
+      "observedAt": "2026-10-15T05:44:15.877130+00:00",
+      "phase": "mixed-region next final-plan started after three source-unavailable/readiness pairs"
+    },
+    {
+      "observedAt": "2026-10-15T05:46:14.586230+00:00",
+      "phase": "mixed final-plan ok=true218524ms; source guard/readiness passed; recovery completed41926ms; whole mixed test printed PASS3054983.3739ms; mounted region/Main full-source tests passed; new regression-file-budget test failed; progressed to controlled material reads"
+    },
+    {
+      "observedAt": "2026-10-15T05:48:43.497936+00:00",
+      "phase": "post-mixed release contracts progressed; release-allowlist-contract printed five failures; audit bounded requests/controller checks passed"
+    },
+    {
+      "observedAt": "2026-10-15T05:50:01.452217+00:00",
+      "phase": "WB05 v2 actual encrypted audit calculation passed93034ms; Main audit/mapping/salt/resolve replacement refusal tests passed; new native stage prepared/started/checking/exited printed without whole-test result"
+    },
+    {
+      "observedAt": "2026-10-15T05:53:20.225423+00:00",
+      "phase": "native stage cleanup completed; actual Native audit bounded reads and real prompt mapping verification test printed PASS182976.8076ms"
+    },
+    {
+      "observedAt": "2026-10-15T05:55:05.777961+00:00",
+      "phase": "release-discard/matrices current v2 package gates and release-manifest source/mutation gates failed4 checks across3 files; publication lock, adoption and independent pointer checks advanced with printed passes"
+    },
+    {
+      "observedAt": "2026-10-15T06:00:01.798858+00:00",
+      "phase": "real AppContainer plans and publishes one sealed safe text and PNG package printed PASS350926.0644ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:04:30.977788+00:00",
+      "phase": "real isolated history repair handles ledger.next and preserves later rollback membership printed PASS258646.8703ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:06:10.160972+00:00",
+      "phase": "real isolated discard preserves both inheriting formed versions printed PASS84685.1052ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:07:48.189051+00:00",
+      "phase": "real isolated discard preserves both protected formed versions printed PASS88869.2224ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:09:39.760956+00:00",
+      "phase": "real isolated adoption refuses wrong manifest witness without pointer/candidate write printed PASS84715.3633ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:11:22.059135+00:00",
+      "phase": "isolated recovery named staging/next discard passed87911ms; exact candidate adoption passed89235ms; closed metadata/grant lifecycle/navigation cleanup and WB05 v2 activated-container token nonreuse tests passed"
+    },
+    {
+      "observedAt": "2026-10-15T06:13:06.656893+00:00",
+      "phase": "WB05 v2 activated ciphertext/private output live recovery passed91644.8466ms; Main mapping/salt replacement refusals passed2779.0763ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:16:34.783092+00:00",
+      "phase": "one real native worker owns warning/confirmation/recovery/cleanup/replay passed87908.0069ms; wrong-password refusal/lease reclamation passed85167.0356ms; next preparation started"
+    },
+    {
+      "observedAt": "2026-10-15T06:18:29.963462+00:00",
+      "phase": "native recovery refuses cancel after consumption and reclaims every owned lease printed PASS116472.2807ms; cleaned then next preparing"
+    },
+    {
+      "observedAt": "2026-10-15T06:20:08.589626+00:00",
+      "phase": "native recovery refuses mapping drift and reclaims every owned lease printed PASS119017.6549ms; cleaned then next preparing"
+    },
+    {
+      "observedAt": "2026-10-15T06:22:17.028573+00:00",
+      "phase": "native plaintext-staging cancellation case failed130121ms; cleanup stage printed; subsequent bound-container reconciliation, bare-file refusal and replay-binding tests passed"
+    },
+    {
+      "observedAt": "2026-10-15T06:24:31.647679+00:00",
+      "phase": "independent Main ack-lost scenario diagnostic exit23; corresponding whole test passed94572.9762ms with staged/exited/cleaned. This is scenario exit, not original full exit."
+    },
+    {
+      "observedAt": "2026-10-15T06:26:19.730669+00:00",
+      "phase": "independent Main write-interruption recovery test passed93002.931ms; release IPC trust/nav cancellation and rollback pointer/intent/uncertain-switch checks passed; child exit0 is not full exit"
+    },
+    {
+      "observedAt": "2026-10-15T06:28:07.013054+00:00",
+      "phase": "real isolated rollback switches to previously published inheriting version printed PASS92289.6513ms"
+    },
+    {
+      "observedAt": "2026-10-15T06:29:56.008791+00:00",
+      "phase": "protected-version isolated rollback passed91427.3218ms; fixed safe-PNG references,1MiB/512-entry limits,forged manifest and trusted Main safe-text guards passed"
+    },
+    {
+      "observedAt": "2026-10-15T06:52:21.819530+00:00",
+      "phase": "release-safe-text case entered one-job after-cleanup recovery at06:51:57.637Z,600000ms budget; this is not a test pass"
+    },
+    {
+      "observedAt": "2026-10-15T06:54:23.841388+00:00",
+      "phase": "one-job recovery completed41284ms; current OCR/decisions/safe-page checked internal text package whole test PASS1469218.6278ms; file identity/digest,exact grant,package tampering and signature/session/CAS guards passed"
+    },
+    {
+      "observedAt": "2026-10-15T06:56:13.281292+00:00",
+      "phase": "real host signing job PASS105224.6141ms; Main AppContainer engine-line commit/replay PASS97768.9501ms; independent Main restart no-double-append passed; current v2 sign/access package helper failed"
+    },
+    {
+      "observedAt": "2026-10-15T06:58:26.253463+00:00",
+      "phase": "readiness-image5,safe-markdown3,audit1,engine2,recovery1,resolution-file1,vault-file1 new failures; vault explicit UTF-8 surrogate error; shell journey/runtime ACL/module-binding checks continued passing"
+    },
+    {
+      "observedAt": "2026-10-15T07:01:53.984595+00:00",
+      "phase": "T03.2 native/service source-evidence gates failed2 files; actual WB05 controlled worker read/ACL release passed80721ms; v2 format/canonical/activation and controller default-readiness,explicit policy-set,missing-ledger guards passed"
+    },
+    {
+      "observedAt": "2026-10-15T07:04:14.055173+00:00",
+      "phase": "WB05 chain policy.get/set complete; scan.run complete marker at07:04:11.973Z; resolve.run starts07:04:12.484Z. Markers carry no result payload/whole-test verdict; no inferred test PASS."
+    },
+    {
+      "observedAt": "2026-10-15T07:06:09.568653+00:00",
+      "phase": "WB05 resolve.run completion marker07:05:57.820Z; resolve.decide starts07:05:58.327Z; no whole-test verdict or result payload"
+    },
+    {
+      "observedAt": "2026-10-15T07:10:53.430770+00:00",
+      "phase": "WB05 resolve.decide/vault.seal,review.list/decide,state,batch.plan/apply,snapshot and preview completion markers printed; manual.plan starts07:09:45.775Z; no whole-test verdict/result payload"
+    },
+    {
+      "observedAt": "2026-10-15T07:14:15.250650+00:00",
+      "phase": "WB05 manual.plan completion marker07:11:30.652Z; manual.apply completion marker07:13:33.010Z; manual.revoke starts07:13:33.011Z; whole business test verdict not printed"
+    },
+    {
+      "observedAt": "2026-10-15T07:17:34.214205+00:00",
+      "phase": "manual.revoke complete07:15:32.229Z; manual.state complete07:17:27.921Z; whole business test verdict pending"
+    },
+    {
+      "observedAt": "2026-10-15T07:19:54.861665+00:00",
+      "phase": "WB05 business whole chain PASS1013012.3221ms after38954ms recovery; ledgers/ACL/actual termination recovery/package-binding/board/migration checks passed; fixture child exits are not full exits"
+    },
+    {
+      "observedAt": "2026-10-15T07:24:39.630255+00:00",
+      "phase": "migration persistent Viz fault test passed without screenshot/success marker; native successor contention,held-file binding,owner-only publication ACL/copy/activation and packaged action-deadline guards passed; canonical SHA/mtime unchanged at07:24:40Z"
+    },
+    {
+      "observedAt": "2026-10-15T07:27:27.752771+00:00",
+      "phase": "actual isolated private material preparation with one Main Native activation PASS160170.2094ms; complete identities/private cleanup/legacy refusal/protected publication-bound access tests passed; capacity SHA/mtime unchanged"
+    },
+    {
+      "observedAt": "2026-10-15T07:29:29.643774+00:00",
+      "phase": "capacity writer whole test PASS53537.214ms,measurement emitted; canonical975B SHA4e7c069d…e5e9bf7e and mtime07:27:35.104075Z changed from baseline. Root immediately notified to preserve new output after full and restore verified original bytes. Subsequent publication/cancellation/linearization/signature tests passed"
+    }
+  ],
+  "thirdWindowStartedAt": "2026-10-15T02:59:35Z",
+  "thirdWindowLimitMinutes": 30,
+  "thirdWindowObservedSeconds": 1784,
+  "remainingCurrentVerificationGates": [
+    "T04.4 routing acceptance requires current refresh of three source and two PE bindings; no historical pin bypass",
+    "full-regression acceptance contract current membership/source binding",
+    "WB05 current v2 journey acceptance contract",
+    "T04.2 current service/native-tree source binding",
+    "T04.3 current OCR evidence source binding",
+    "T06.5 current region evidence source binding",
+    "other observed current evidence/package contract assertions need final inner diagnostics or appropriate current refresh"
+  ],
+  "processSnapshotReadOnly": true,
+  "processSnapshotObservedAt": "2026-10-15T03:01:04.750832+00:00",
+  "processSnapshotOutput": "Get-CimInstance: \r\nLine |\r\n   2 |  Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | ForEach-Obj …\r\n     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | 拒绝访问 \r\n",
+  "rootReportedProcessSnapshot": {
+    "pendingTestFile": "tests/product/manual-case-chain.test.mjs",
+    "pendingPid": 29188,
+    "pendingCreatedAt": "2026-10-15T10:54:18+08:00",
+    "parentRunnerPid": 12332,
+    "parentRunnerCreatedAt": "2026-10-15T09:55:52+08:00",
+    "verification": "root normal-permission read-only CIM; monitor did not repeat the denied query"
+  },
+  "rootReportedTargetedRetests": [
+    {
+      "files": [
+        "tests/product/manual-contract.test.mjs",
+        "tests/product/preview-contract.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "testCount": 16,
+      "passed": 16,
+      "exitCode": 0,
+      "log": "manual-preview-utf8-retest.log",
+      "verification": "reported by root; monitor did not launch test",
+      "scope": "These two original full-suite file failures attributed to Python stdio encoding; original full command remains non-green and original failures retained."
+    },
+    {
+      "files": [
+        "tests/product/region-contract.test.mjs"
+      ],
+      "environment": "root-verified UTF-8 environment",
+      "testCount": 9,
+      "passed": 9,
+      "skipped": 0,
+      "exitCode": 0,
+      "exitJson": "region-contract-utf8-retest-exit.json",
+      "verification": "root independently checked exit JSON and TAP tail; monitor did not launch test",
+      "scope": "Pure harness targeted retest; original full22 files/36 failed entries and original GBK failure retained. No source changes or full-suite-green conclusion."
+    }
+  ],
+  "rootReportedRuntimeActivity": {
+    "observedLocalTime": "2026-10-15T11:23+08:00",
+    "regionChildPid": 6268,
+    "runnerPid": 12332,
+    "sidecarHostPid": 25740,
+    "sidecarHostStartedAt": "2026-10-15T11:22:50+08:00",
+    "sidecarHostCpuSeconds": 53.8,
+    "pathBrokerObserved": true,
+    "verification": "root read-only ordinary-permission CIM; no complete command lines or process operations",
+    "interpretation": "New host and CPU activity during region.render quiet interval; no deadlock conclusion"
+  },
+  "thirdWindowClosedAt": "2026-10-15T03:29:19.151719+00:00",
+  "failedTestFileCount": 38,
+  "fourthWindowStartedAt": "2026-10-15T03:30:30.407023+00:00",
+  "fourthWindowLimitMinutes": 30,
+  "fourthWindowObservedSeconds": 1803,
+  "rootReportedProtectedEvidenceEvent": {
+    "originalPngRestoredByRoot": true,
+    "gitBlob": "e20a91ae1c99df80ce47fefb85bc5037cb92eca1",
+    "originalPngBytes": 91435,
+    "rootRestorationAssertions": "22 artifact hashes restored to original SHA",
+    "currentFilesBackedUpByRoot": 23,
+    "backupRelativePath": "protected-byte-backup-20261015-1153/captured-now",
+    "originalPngBackup": "recovered-original",
+    "pendingWriter": "tests/product/wb05-publication-capacity.test.mjs",
+    "monitorAction": "Observe writer-completion phase only; do not overwrite, skip, hot-edit, lock or stop anything",
+    "finalProtectionCheckRemaining": true,
+    "scope": "Current protection state is not terminal full-suite status",
+    "backupCommit": "e8921fb",
+    "backupZipMemberCount": 25,
+    "backupZipBytes": 407200,
+    "backupZipSha256Display": "db663c15…455c"
+  },
+  "fourthWindowClosedAt": "2026-10-15T04:00:33.775202+00:00",
+  "activeRecoveryObserved": {
+    "phase": "test-recovery-complete",
+    "jobs": 1,
+    "budgetMs": 600000,
+    "startedAt": "2026-10-15T07:17:48.422Z",
+    "completionObserved": true,
+    "completedElapsedMs": 38954,
+    "overBudgetObserved": false
+  },
+  "capacityMeasurementWriterCompletionObserved": true,
+  "fifthWindowStartedAt": "2026-10-15T04:01:47Z",
+  "fifthWindowLimitMinutes": 30,
+  "fifthWindowObservedSeconds": 1766,
+  "firstAllOcrCaseChain": {
+    "printedResult": "passed",
+    "testTitle": "final region plan and safe page bind sealed OCR, decisions and restart reads",
+    "durationMs": 3196836.0061,
+    "scope": "Printed synthetic test result only, not target UI or complete product acceptance"
+  },
+  "fifthWindowClosedAt": "2026-10-15T04:31:13.145241+00:00",
+  "sixthWindowStartedAt": "2026-10-15T04:31:52Z",
+  "sixthWindowLimitMinutes": 30,
+  "sixthWindowObservedSeconds": 1743,
+  "recoveryHistory": [
+    {
+      "phase": "test-recovery-start",
+      "jobs": 1,
+      "budgetMs": 600000,
+      "startedAt": "2026-10-15T03:59:53.355Z",
+      "nominalDeadline": "2026-10-15T04:09:53.355Z",
+      "completionObserved": true,
+      "overBudgetObserved": false,
+      "completedElapsedMs": 40990
+    },
+    {
+      "phase": "test-recovery-start",
+      "jobs": 1,
+      "budgetMs": 600000,
+      "startedAt": "2026-10-15T04:53:47.029Z",
+      "nominalDeadline": "2026-10-15T05:03:47.029Z",
+      "completionObserved": true,
+      "overBudgetObserved": false,
+      "completedElapsedMs": 41634
+    },
+    {
+      "phase": "test-recovery-complete",
+      "jobs": 1,
+      "budgetMs": 600000,
+      "startedAt": "2026-10-15T05:44:47.595Z",
+      "completionObserved": true,
+      "completedElapsedMs": 41926,
+      "overBudgetObserved": false
+    },
+    {
+      "phase": "test-recovery-start",
+      "jobs": 1,
+      "budgetMs": 600000,
+      "startedAt": "2026-10-15T06:51:57.637Z",
+      "nominalDeadline": "2026-10-15T07:01:57.637Z",
+      "completionObserved": true,
+      "overBudgetObserved": false,
+      "completedElapsedMs": 41284
+    }
+  ],
+  "v2AllOcrCaseChain": {
+    "printedResult": "passed",
+    "testTitle": "WB05 v2 final region plan and safe page bind sealed OCR, decisions and restart reads",
+    "durationMs": 3234321.2994,
+    "scope": "Printed synthetic current test result only, not target UI or full product acceptance"
+  },
+  "originalFullFailureBaseline": {
+    "failedFiles": 21,
+    "failedEntries": 35,
+    "scope": "Root baseline before this newly observed region-contract failure; original failures preserved"
+  },
+  "mixedCaseChain": {
+    "status": "passed",
+    "completedActions": [
+      {
+        "action": "scan.run",
+        "ok": true,
+        "elapsedMs": 99210
+      },
+      {
+        "action": "resolve.run",
+        "ok": true,
+        "elapsedMs": 97817
+      },
+      {
+        "action": "region.plan",
+        "ok": true,
+        "elapsedMs": 98284
+      },
+      {
+        "action": "review.list",
+        "ok": true,
+        "elapsedMs": 1448
+      },
+      {
+        "action": "region.final-plan",
+        "ok": true,
+        "elapsedMs": 186062
+      },
+      {
+        "action": "review.decide",
+        "ok": true,
+        "count": 5
+      },
+      {
+        "action": "manual.plan",
+        "ok": true,
+        "elapsedMs": 98153
+      },
+      {
+        "action": "manual.apply",
+        "ok": true,
+        "elapsedMs": 101261
+      },
+      {
+        "action": "manual.state",
+        "ok": true,
+        "elapsedMs": 98557
+      },
+      {
+        "action": "review.preview",
+        "ok": true,
+        "elapsedMs": 11174
+      },
+      {
+        "action": "region.final-plan",
+        "ok": true,
+        "elapsedMs": 186095
+      },
+      {
+        "action": "region.render",
+        "ok": true,
+        "elapsedMs": 461063
+      },
+      {
+        "action": "review.readiness",
+        "ok": true,
+        "elapsedMs": 187812
+      },
+      {
+        "action": "review.readiness",
+        "ok": true,
+        "elapsedMs": 193174
+      },
+      {
+        "action": "review.confirm-preview",
+        "ok": true,
+        "elapsedMs": 187121
+      },
+      {
+        "action": "region.plan",
+        "ok": false,
+        "code": "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
+        "count": 3,
+        "classification": "Logged guard calls; no failed test entries"
+      },
+      {
+        "action": "review.readiness",
+        "ok": true,
+        "count": 3,
+        "elapsedMs": [
+          5593,
+          5662,
+          5465
+        ]
+      }
+    ],
+    "pendingAction": null,
+    "wholeTestResultObserved": true,
+    "testTitle": "v2 mixed OCR and three verified-text routes retain the whole case through review, manual rules and safe publication",
+    "durationMs": 3054983.3739,
+    "scope": "Current synthetic real Main/Sidecar whole test result only; not target machine UI or complete product acceptance"
+  },
+  "regionContractRetestStatus": "Root independently checked exit JSON and TAP tail: pure harness UTF-8 targeted retest exit0,9/9,0 skipped; original full GBK failure retained",
+  "sixthWindowClosedAt": "2026-10-15T05:00:55.106147+00:00",
+  "seventhWindowStartedAt": "2026-10-15T05:01:39Z",
+  "seventhWindowLimitMinutes": 30,
+  "seventhWindowObservedSeconds": 1292,
+  "seventhWindowFailureBaseline": {
+    "failedFiles": 22,
+    "failedEntries": 36
+  },
+  "rootReportedCheckpoint": {
+    "commit": "ecb590c",
+    "scope": "Root reports latest checkpoint; five product sources and frozen ZIP remain unchanged",
+    "productAndZipStatus": "Root reports five product source files and frozen ZIP unchanged; active full log/monitor uncommitted",
+    "verification": "reported by root; monitor did not operate Git"
+  },
+  "seventhWindowInterruptedByUser": true,
+  "seventhWindowLastStoredSampleAt": "2026-10-15T05:23:11.083808+00:00",
+  "eighthWindowStartedAt": "2026-10-15T05:26:11Z",
+  "eighthWindowLimitMinutes": 30,
+  "eighthWindowObservedSeconds": 1734,
+  "interruptionRecovery": {
+    "userRequestedContinue": true,
+    "rootReportedFullSessionStillRunning": 37811,
+    "fullCommandRestartedByMonitor": false,
+    "monitorOnlyResumed": true,
+    "verification": "Root checked original session and tracked status; monitor did not control session"
+  },
+  "eighthWindowClosedAt": "2026-10-15T05:55:05.777961+00:00",
+  "ninthWindowStartedAt": "2026-10-15T05:56:58Z",
+  "ninthWindowLimitMinutes": 30,
+  "ninthWindowObservedSeconds": 864,
+  "ninthWindowFailureBaseline": {
+    "failedFiles": 27,
+    "failedEntries": 46
+  },
+  "rootReportedPureTargetedProofs": {
+    "budget": "10/10 passed",
+    "classification": "2/2 passed",
+    "commitStatusAtReport": "root reports budget/classification corrections committed as ed439b3",
+    "verification": "reported by root; monitor did not run or inspect these proof results",
+    "scope": "Separate pure targeted results; original full27 failed files/46 failed entries retained, not replaced"
+  },
+  "ninthWindowInterruptedByModelSwitch": true,
+  "ninthWindowLastStoredSampleAt": "2026-10-15T06:13:06.656893+00:00",
+  "tenthWindowStartedAt": "2026-10-15T06:16:20Z",
+  "tenthWindowLimitMinutes": 30,
+  "tenthWindowObservedSeconds": 1737,
+  "tenthWindowClosedAt": "2026-10-15T06:45:17.243655+00:00",
+  "tenthWindowNewFailureFiles": [
+    "tests/product/release-recovery-engine-session.test.mjs"
+  ],
+  "eleventhWindowStartedAt": "2026-10-15T06:47:34Z",
+  "eleventhWindowLimitMinutes": 30,
+  "eleventhWindowRequestedEndAt": "2026-10-15T07:15:00Z",
+  "eleventhWindowObservedSeconds": 1601,
+  "rootReportedPendingNativeTest": {
+    "file": "tests/product/release-safe-text-case.test.mjs",
+    "nodePid": 31152,
+    "nodeCreatedAt": "2026-10-15T14:28:08+08:00",
+    "caseLimitMinutes": 60,
+    "exactCaseTimerStartNotReadByMonitor": true,
+    "helperBehavior": "successful helper does not print intermediate stages",
+    "verification": "root read-only CIM confirmation; monitor did not query or control processes",
+    "scope": "Quiet log remains within root-reported normal test window; no timeout or deadlock finding",
+    "lastObservedPhase": "whole case PASS printed after cleanup completion; later package/signature checks advancing",
+    "wholeCaseResultObserved": true,
+    "printedResult": "passed",
+    "testTitle": "current OCR, decisions and safe pages produce only a checked internal text package",
+    "durationMs": 1469218.6278,
+    "fullLogCaseResultLine": 1647,
+    "fullLogCleanupLine": 1646
+  },
+  "rootPartialNativeFailureDiagnosis": {
+    "file": "tests/product/release-recovery-engine-session.test.mjs",
+    "line": 195,
+    "preparationElapsedMs": 65851,
+    "suspectedPreparationLimitMs": 60000,
+    "exactFinalStackPending": true,
+    "verification": "partial diagnosis reported by root; not independently attributed or retested by monitor"
+  },
+  "eleventhWindowClosedAt": "2026-10-15T07:14:15.250650+00:00",
+  "eleventhWindowFailureBaseline": {
+    "failedFiles": 28,
+    "failedEntries": 47
+  },
+  "eleventhWindowNewFailedFiles": 10,
+  "eleventhWindowNewFailedEntries": 17,
+  "twelfthWindowStartedAt": "2026-10-15T07:17:04Z",
+  "twelfthWindowLimitMinutes": 30,
+  "twelfthWindowRequestedEndAt": "2026-10-15T07:45:00Z",
+  "twelfthWindowObservedSeconds": 978,
+  "twelfthWindowFailureBaseline": {
+    "failedFiles": 38,
+    "failedEntries": 64
+  },
+  "capacityCanonicalBaseline": {
+    "observedAt": "2026-10-15T07:17:05.501128+00:00",
+    "path": "artifacts\\WB-05\\publication-capacity-measurement.json",
+    "exists": true,
+    "bytes": 975,
+    "sha256": "02975cd4e1190ef33ed3611b9f75709685f4ed343b0b83d988e4561eb38970ec",
+    "lastModifiedUtc": "2026-10-10T12:09:55.528690+00:00",
+    "scope": "Read-only current canonical snapshot captured before any capacity marker was observed; root owns authentication against verified backup/restoration",
+    "originalBaselineVerifiedByRoot": true,
+    "rootVerifiedSha256": "02975cd4e1190ef33ed3611b9f75709685f4ed343b0b83d988e4561eb38970ec",
+    "rootVerifiedBytes": 975,
+    "verification": "root verified original baseline; monitor initial observation matches"
+  },
+  "capacityCanonicalLatestObservation": {
+    "observedAt": "2026-10-15T07:33:22.746271+00:00",
+    "path": "artifacts\\WB-05\\publication-capacity-measurement.json",
+    "exists": true,
+    "bytes": 975,
+    "sha256": "4e7c069de8ef47659a6e38c466f45729dcf9953a04efb2830c4f021be5e9bf7e",
+    "lastModifiedUtc": "2026-10-15T07:27:35.104075+00:00",
+    "shaChangedSinceBaseline": true,
+    "mtimeChangedSinceBaseline": true,
+    "shaChangedSincePrevious": false,
+    "mtimeChangedSincePrevious": false
+  },
+  "rootReportedReadinessAndEncodingRetests": {
+    "commit": "d29f4fd",
+    "readinessMock": "46/46 passed",
+    "encodingIsolation": "46/46 passed",
+    "nativeFailureStatus": "partial diagnosis documented; exact original full stack pending",
+    "verification": "reported by root; monitor did not launch these tests",
+    "scope": "Separate targeted results; original full38 failed files/64 entries remain unchanged; five product sources/ZIP reported frozen"
+  },
+  "wb05BusinessCaseChain": {
+    "printedResult": "passed",
+    "testTitle": "WB05 v2 real isolated scan resolve seal and review append actions share registered state",
+    "durationMs": 1013012.3221,
+    "scope": "Printed current synthetic whole-test result, not target UI or complete product acceptance"
+  },
+  "capacityWriterFirstAppearanceObservedAt": "2026-10-15T07:29:29.643774+00:00",
+  "capacityWriterCompletionObservedAt": "2026-10-15T07:29:29.643774+00:00",
+  "capacityWriterTestResult": {
+    "printedResult": "passed",
+    "testTitle": "WB05 capacity holds 4095 predecessors and 512 maximum-size materials through final native activation",
+    "durationMs": 53537.214,
+    "scope": "synthetic raw-byte protected publication capacity, not semantic material or full product acceptance",
+    "measurement": {
+      "scope": "synthetic raw-byte protected publication capacity, not semantic material or full product acceptance",
+      "chainLimit": 4096,
+      "materialCount": 512,
+      "materialBytes": 1048576,
+      "sourceBytes": 536870912,
+      "resolveMs": 12758,
+      "commitAndObserveMs": 22141,
+      "totalMs": 49115,
+      "nativeBefore": {
+        "leases": 0,
+        "handles": 292,
+        "privateBytes": 23261184,
+        "workingSet": 30142464,
+        "peakWorkingSet": 30142464
+      },
+      "nativeHeldSnapshot": {
+        "leases": 4609,
+        "handles": 56112,
+        "privateBytes": 38776832,
+        "workingSet": 43245568,
+        "peakWorkingSet": 45993984
+      },
+      "nativeAtActivation": {
+        "leases": 5636,
+        "handles": 69484,
+        "privateBytes": 52465664,
+        "workingSet": 57847808,
+        "peakWorkingSet": 58773504
+      },
+      "nativeAfter": {
+        "leases": 0,
+        "handles": 303,
+        "privateBytes": 43003904,
+        "workingSet": 48418816,
+        "peakWorkingSet": 63291392
+      },
+      "mainRssBefore": 162545664,
+      "mainPeakRss": 343506944
+    }
+  },
+  "capacityCanonicalChangeEvents": [
+    {
+      "observedAt": "2026-10-15T07:29:29.132710+00:00",
+      "path": "artifacts\\WB-05\\publication-capacity-measurement.json",
+      "exists": true,
+      "bytes": 975,
+      "sha256": "4e7c069de8ef47659a6e38c466f45729dcf9953a04efb2830c4f021be5e9bf7e",
+      "lastModifiedUtc": "2026-10-15T07:27:35.104075+00:00",
+      "shaChangedSinceBaseline": true,
+      "mtimeChangedSinceBaseline": true,
+      "shaChangedSincePrevious": true,
+      "mtimeChangedSincePrevious": true
+    }
+  ],
+  "capacityCanonicalRootNextStep": {
+    "newOutputPreservationRequiredAfterFull": false,
+    "originalByteRestorationRequiredAfterFull": true,
+    "owner": "root",
+    "monitorMustNotWriteCanonical": true,
+    "rootNotifiedAt": "2026-10-15T07:29:29.643774+00:00",
+    "newOutputPreservedByRoot": true,
+    "rootPreservedCopy": "full-suite-publication-capacity-generated-20261015.json",
+    "rootCaptureReceiptReported": true,
+    "preservedSha256": "4e7c069de8ef47659a6e38c466f45729dcf9953a04efb2830c4f021be5e9bf7e",
+    "preservedBytes": 975,
+    "canonicalUnchangedByRootAtCapture": true,
+    "verification": "root reports byte-exact preservation and capture receipt; monitor did not copy or restore files"
+  },
+  "twelfthWindowClosedAt": "2026-10-15T07:33:22.383983+00:00",
+  "finalLogSha256": "f1f797f851043e872e9dadf7f174ef9e11258ca6ff6e9c857f53d9007aa99dde",
+  "finalExitFileSha256": "6881455802e54b7ca11d8cb966eca88afa5d9219223207c49df8f9b7be88eb2b",
+  "observedExitEndedAtUtc": "2026-10-15T07:30:58.0128016Z",
+  "finalFailedLocationCount": 64,
+  "finalFailedFileNames": [
+    "tests/product/agent-access-contract.test.mjs",
+    "tests/product/agent-index-contract.test.mjs",
+    "tests/product/atomic-release-contract.test.mjs",
+    "tests/product/checkout-line-endings.test.mjs",
+    "tests/product/document-routing-acceptance.test.mjs",
+    "tests/product/full-regression-acceptance-contract.test.mjs",
+    "tests/product/journey-acceptance-contract.test.mjs",
+    "tests/product/manual-contract.test.mjs",
+    "tests/product/mineru-adapter.test.mjs",
+    "tests/product/mineru-ocr-evidence.test.mjs",
+    "tests/product/ocr-quality-acceptance-contract.test.mjs",
+    "tests/product/office-acceptance-contract.test.mjs",
+    "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+    "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+    "tests/product/pdf-routing.test.mjs",
+    "tests/product/portable-package-contract.test.mjs",
+    "tests/product/preview-contract.test.mjs",
+    "tests/product/preview-window.test.mjs",
+    "tests/product/recovery-acceptance-contract.test.mjs",
+    "tests/product/refresh-runner.test.mjs",
+    "tests/product/region-acceptance-contract.test.mjs",
+    "tests/product/region-contract.test.mjs",
+    "tests/product/regression-file-budget.test.mjs",
+    "tests/product/release-allowlist-contract.test.mjs",
+    "tests/product/release-discard-window-acceptance-contract.test.mjs",
+    "tests/product/release-manifest-contract.test.mjs",
+    "tests/product/release-matrices-acceptance-contract.test.mjs",
+    "tests/product/release-recovery-engine-session.test.mjs",
+    "tests/product/release-sign-recovery-acceptance-contract.test.mjs",
+    "tests/product/review-readiness-image-artifact.test.mjs",
+    "tests/product/safe-markdown-contract.test.mjs",
+    "tests/product/sensitive-audit-contract.test.mjs",
+    "tests/product/sensitive-engine.test.mjs",
+    "tests/product/sensitive-recovery-contract.test.mjs",
+    "tests/product/sensitive-resolution-contract.test.mjs",
+    "tests/product/sensitive-vault-contract.test.mjs",
+    "tests/product/sidecar-native-acceptance-contract.test.mjs",
+    "tests/product/sidecar-service-acceptance-contract.test.mjs"
+  ],
+  "nativeCancellationFinalException": {
+    "testFile": "tests/product/release-recovery-engine-session.test.mjs",
+    "testLine": 195,
+    "logLines": [
+      4720,
+      4721,
+      4722,
+      4723,
+      4724,
+      4725,
+      4726,
+      4727
+    ],
+    "message": "操作已超时。",
+    "code": "TIMEOUT",
+    "jobIdState": "undefined",
+    "stackTop": "desktop/electron/sidecar/supervisor.ts:90:24",
+    "scope": "Actual final thrown exception; no further cause attribution or retest by monitor"
+  }
+}

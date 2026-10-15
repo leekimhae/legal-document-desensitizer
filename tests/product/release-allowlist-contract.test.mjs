@@ -18,9 +18,11 @@
 // instead of asking each about its own.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import test from 'node:test';
+import { existsSync, lstatSync, realpathSync } from 'node:fs';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import test, { after } from 'node:test';
 import {
   RELEASE_ALLOWED_EXTENSIONS, RELEASE_ALLOWLIST_VERSION, RELEASE_ENTRY_KINDS,
   RELEASE_EXCLUSION_CODES, RELEASE_GUARD_CODES, RELEASE_STAGES, RELEASE_STOP_CODES,
@@ -32,6 +34,42 @@ const root = resolve('.');
 const python = join(root, '.runtime/python/python.exe');
 const pinPath = join(root, 'contracts/publish/release-allowlist-v1.json');
 const fixturePath = join(root, 'tests/product/fixtures/release-allowlist-materials.json');
+const harnessPath = join(root, 'tools/review/release_allowlist_harness.py');
+const tempParent = realpathSync(tmpdir());
+const ownedRoot = await mkdtemp(join(tempParent, 'wb08-allowlist-contract-'));
+const ownedIdentity = lstatSync(ownedRoot, { bigint: true });
+function assertOwnedRoot() {
+  const part = relative(tempParent, ownedRoot);
+  assert.ok(!isAbsolute(part) && /^wb08-allowlist-contract-[A-Za-z0-9]+$/u.test(part));
+  assert.equal(dirname(ownedRoot), tempParent);
+  assert.equal(realpathSync(ownedRoot), ownedRoot, 'the fixture root must retain its real path');
+  const current = lstatSync(ownedRoot, { bigint: true });
+  assert.ok(current.isDirectory() && !current.isSymbolicLink());
+  assert.equal(current.dev, ownedIdentity.dev);
+  assert.equal(current.ino, ownedIdentity.ino, 'the fixture root must retain its created identity');
+  for (let path = ownedRoot; ; path = dirname(path)) {
+    assert.equal(lstatSync(path).isSymbolicLink(), false, 'fixture ancestors must not be reparse links');
+    if (dirname(path) === path) break;
+  }
+}
+assertOwnedRoot();
+after(async () => {
+  assertOwnedRoot();
+  await rm(ownedRoot, { recursive: true });
+  assert.equal(existsSync(ownedRoot), false, 'the owned fixture and its in-scope junction must be removed');
+});
+// Load the real harness without its CLI entry point, then redirect only its
+// synthetic material root. REPO, FIXTURE, main and the production functions stay
+// those of the actual checked-in harness; the shared .runtime BASE is untouched.
+const isolatedHarness = [
+  'import os,runpy,sys',
+  'owned=os.path.abspath(sys.argv[2])',
+  'assert os.path.realpath(owned)==owned and os.path.isdir(owned) and not os.path.islink(owned)',
+  'scope=runpy.run_path(sys.argv[1],run_name="wb08_allowlist_contract_fixture")',
+  'main=scope["main"]',
+  'main.__globals__["BASE"]=owned',
+  'raise SystemExit(main([sys.argv[1],*sys.argv[3:]]))',
+].join('\n');
 const canonical = (value) => {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   if (value !== null && typeof value === 'object')
@@ -40,8 +78,12 @@ const canonical = (value) => {
   return JSON.stringify(value);
 };
 const harness = (command, input, args = []) => {
-  const result = spawnSync(python, ['-B', 'tools/review/release_allowlist_harness.py', command, ...args],
-    { cwd: root, encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 });
+  assertOwnedRoot();
+  assert.ok(['contract', 'names', 'case'].includes(command), 'this test never runs the shared sweep');
+  if (command === 'case') assert.ok(args.length === 1 && ['release', 'junction'].includes(args[0]));
+  const result = spawnSync(python, ['-B', '-c', isolatedHarness, harnessPath, ownedRoot, command, ...args],
+    { cwd: root, encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024,
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8:backslashreplace', PYTHONUTF8: '1' } });
   assert.equal(result.status, 0, `${command} must run: ${result.stderr}`);
   return JSON.parse(result.stdout);
 };

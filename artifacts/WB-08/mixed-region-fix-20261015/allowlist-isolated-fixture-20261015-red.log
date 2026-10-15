@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: the checked-in pin is what both implementations print
+not ok 1 - the checked-in pin is what both implementations print
+  ---
+  duration_ms: 105.0709
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-allowlist-contract.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    pin and engine disagree about privateParts
+    + actual - expected
+    
+    + '["内部","私密","机密","秘密","底稿","草稿","原始","未脱敏","当事人","身份","费用","报价","名单","通讯录"]'
+    - '["�ڲ�","˽��","����","����","�׸�","�ݸ�","ԭʼ","δ����","������","����","����","����","����","ͨѶ¼"]'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '["�ڲ�","˽��","����","����","�׸�","�ݸ�","ԭʼ","δ����","������","����","����","����","����","ͨѶ¼"]'
+  actual: '["内部","私密","机密","秘密","底稿","草稿","原始","未脱敏","当事人","身份","费用","报价","名单","通讯录"]'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-allowlist-contract.test.mjs:104:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: the contract says which codes a caller can be refused at and which are guards
+ok 2 - the contract says which codes a caller can be refused at and which are guards
+  ---
+  duration_ms: 0.5732
+  type: 'test'
+  ...
+# Subtest: the fixture is what its generator produces and its battery covers the vocabulary
+ok 3 - the fixture is what its generator produces and its battery covers the vocabulary
+  ---
+  duration_ms: 150.7114
+  type: 'test'
+  ...
+# Subtest: the fold reaches exactly the two shapes it says it does
+not ok 4 - the fold reaches exactly the two shapes it says it does
+  ---
+  duration_ms: 0.6451
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-allowlist-contract.test.mjs:170:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    both languages fold the same forty-one names the same way
+    + actual - expected
+    
+    + [
+    +   {
+    +     code: 'SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +     directory: 'documents',
+    +     expected: 'refused',
+    +     extension: '.md',
+    +     folded: '����ͨѶ¼��Ҫ.md',
+    +     marker: 'ͨѶ¼',
+    +     markers: [
+    +       'ͨѶ¼'
+    +     ],
+    +     name: '����ͨѶ¼��Ҫ.md'
+    +   },
+    +   {
+    +     code: null,
+    +     directory: 'documents',
+    +     expected: 'allowed',
+    +     extension: '.md',
+    +     folded: '���ʱ�.md',
+    +     marker: null,
+    +     markers: [],
+    +     name: '���ʱ�.md'
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      code: 'SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+      directory: 'documents'
+      expected: 'refused'
+      extension: '.md'
+      folded: '����ͨѶ¼��Ҫ.md'
+      marker: 'ͨѶ¼'
+      markers:
+        0: 'ͨѶ¼'
+      name: '����ͨѶ¼��Ҫ.md'
+    1:
+      code: ~
+      directory: 'documents'
+      expected: 'allowed'
+      extension: '.md'
+      folded: '���ʱ�.md'
+      marker: ~
+      markers:
+      name: '���ʱ�.md'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-allowlist-contract.test.mjs:179:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: an ASCII marker is a whole word and a Chinese marker is a substring
+ok 5 - an ASCII marker is a whole word and a Chinese marker is a substring
+  ---
+  duration_ms: 0.3237
+  type: 'test'
+  ...
+# Subtest: the extension is the last dot, and a leading dot names the file
+ok 6 - the extension is the last dot, and a leading dot names the file
+  ---
+  duration_ms: 0.129
+  type: 'test'
+  ...
+# Subtest: the two languages pass one verdict on one battery of names
+not ok 7 - the two languages pass one verdict on one battery of names
+  ---
+  duration_ms: 0.837
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-allowlist-contract.test.mjs:222:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '�����ڲ���Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����˽�ܼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '������ܼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '�������ܼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����׸��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����ݸ��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����ԭʼ��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����δ������Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '���鵱���˼�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '�������ݼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '������ü�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '���鱨�ۼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����������Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '����ͨѶ¼��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE',
+    +   '���ʱ�.md: TypeScript null vs Python null'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '�����ڲ���Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    1: '����˽�ܼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    2: '������ܼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    3: '�������ܼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    4: '����׸��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    5: '����ݸ��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    6: '����ԭʼ��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    7: '����δ������Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    8: '���鵱���˼�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    9: '�������ݼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    10: '������ü�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    11: '���鱨�ۼ�Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    12: '����������Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    13: '����ͨѶ¼��Ҫ.md: TypeScript null vs Python SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    14: '���ʱ�.md: TypeScript null vs Python null'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-allowlist-contract.test.mjs:232:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: the schemas refuse a falsified plan rather than describing a real one
+not ok 8 - the schemas refuse a falsified plan rather than describing a real one
+  ---
+  duration_ms: 3.4069
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-allowlist-contract.test.mjs:240:1'
+  failureType: 'testCodeFailure'
+  error: 'the engine plan is one the renderer would draw'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-allowlist-contract.test.mjs:242:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: the schema refuses a record whose target count is not its list of copies
+ok 9 - the schema refuses a record whose target count is not its list of copies
+  ---
+  duration_ms: 0.7439
+  type: 'test'
+  ...
+# Subtest: the three families the task names each come back with a code of their own
+not ok 10 - the three families the task names each come back with a code of their own
+  ---
+  duration_ms: 0.2284
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-allowlist-contract.test.mjs:274:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'SENSITIVE_RELEASE_NAME_IS_PRIVATE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-allowlist-contract.test.mjs:279:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: the engine copies the entries it declared and nothing else
+ok 11 - the engine copies the entries it declared and nothing else
+  ---
+  duration_ms: 0.1209
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 6
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 998.1441
+
+--- stderr ---

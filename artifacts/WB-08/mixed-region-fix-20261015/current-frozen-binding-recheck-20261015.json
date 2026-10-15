@@ -1,0 +1,2811 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08CurrentFrozenDeliveryBindingRecheck",
+  "observedAtUtc": "2026-10-15T07:34:33.856Z",
+  "completedAtUtc": "2026-10-15T07:34:53.460Z",
+  "status": "current-frozen-binding-passed",
+  "observedHead": "d29f4fd2b1eac64f581ee2c1b7ff8ba7339f4b8d",
+  "headAfter": "d29f4fd2b1eac64f581ee2c1b7ff8ba7339f4b8d",
+  "headStayedFixed": true,
+  "requestedLaterCommits": [
+    "df0164ea",
+    "50fe563a",
+    "d29f4fd"
+  ],
+  "source": {
+    "validator": "source-binding.mjs:assertSourceBinding",
+    "sourceCommit": "0787366bb4c89d2cff4c26b75900e63dfad5c2c2",
+    "observedHead": "d29f4fd2b1eac64f581ee2c1b7ff8ba7339f4b8d",
+    "expectedInputCount": 180,
+    "inputCount": 180,
+    "finalizeMode": true,
+    "rules": {
+      "workingTree": "Exact raw bytes and SHA256 against sourceSnapshot.sha256; no newline normalization is permitted for this gate.",
+      "commitText": "git show fixedCommit:path decoded as UTF8; CRLF pairs replaced with LF only; resulting bytes must match sourceSnapshot.lfSha256.",
+      "workingVsFixedCommit": "git diff --quiet fixedCommit -- path for every pinned path.",
+      "scope": "All 180 captured Main/shared/C#/builder/approved Python source inputs; later tests/docs/demo commits cannot replace the product checkpoint."
+    },
+    "passed": true,
+    "error": null,
+    "inputs": [
+      {
+        "path": "desktop/electron.vite.config.ts",
+        "expectedRaw": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+        "actualRaw": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+        "rawMatches": true,
+        "expectedLf": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+        "actualLf": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/acceptance-timeout.ts",
+        "expectedRaw": "e7c685916b91445c522c3059a88962df08c52d688909490d426655ee6d9bd98e",
+        "actualRaw": "e7c685916b91445c522c3059a88962df08c52d688909490d426655ee6d9bd98e",
+        "rawMatches": true,
+        "expectedLf": "e7c685916b91445c522c3059a88962df08c52d688909490d426655ee6d9bd98e",
+        "actualLf": "e7c685916b91445c522c3059a88962df08c52d688909490d426655ee6d9bd98e",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/acceptance.ts",
+        "expectedRaw": "6e668a2e8688f0788dc9fb5baa0365437fabd4ce1da0368ea3506eaadf980924",
+        "actualRaw": "6e668a2e8688f0788dc9fb5baa0365437fabd4ce1da0368ea3506eaadf980924",
+        "rawMatches": true,
+        "expectedLf": "6e668a2e8688f0788dc9fb5baa0365437fabd4ce1da0368ea3506eaadf980924",
+        "actualLf": "6e668a2e8688f0788dc9fb5baa0365437fabd4ce1da0368ea3506eaadf980924",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case-acceptance.ts",
+        "expectedRaw": "f1985a48f59462d66642dd12ba6a86026f1df837e471e437231108e9129877f1",
+        "actualRaw": "f1985a48f59462d66642dd12ba6a86026f1df837e471e437231108e9129877f1",
+        "rawMatches": true,
+        "expectedLf": "f1985a48f59462d66642dd12ba6a86026f1df837e471e437231108e9129877f1",
+        "actualLf": "f1985a48f59462d66642dd12ba6a86026f1df837e471e437231108e9129877f1",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case-ipc-acceptance.ts",
+        "expectedRaw": "11e859472494c78dcca9ee4287db25404170ae1bc82519b3e354f6218a1b9dfc",
+        "actualRaw": "11e859472494c78dcca9ee4287db25404170ae1bc82519b3e354f6218a1b9dfc",
+        "rawMatches": true,
+        "expectedLf": "11e859472494c78dcca9ee4287db25404170ae1bc82519b3e354f6218a1b9dfc",
+        "actualLf": "11e859472494c78dcca9ee4287db25404170ae1bc82519b3e354f6218a1b9dfc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/acceptance-material.ts",
+        "expectedRaw": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+        "actualRaw": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+        "rawMatches": true,
+        "expectedLf": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+        "actualLf": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/acceptance-ocr.ts",
+        "expectedRaw": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+        "actualRaw": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+        "rawMatches": true,
+        "expectedLf": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+        "actualLf": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/append-store.ts",
+        "expectedRaw": "d992f5e5357840b08f84c451f0baa118645655e39d2a0b248515646d70309880",
+        "actualRaw": "d992f5e5357840b08f84c451f0baa118645655e39d2a0b248515646d70309880",
+        "rawMatches": true,
+        "expectedLf": "d992f5e5357840b08f84c451f0baa118645655e39d2a0b248515646d70309880",
+        "actualLf": "d992f5e5357840b08f84c451f0baa118645655e39d2a0b248515646d70309880",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/case-controller.ts",
+        "expectedRaw": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+        "actualRaw": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+        "rawMatches": true,
+        "expectedLf": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+        "actualLf": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/case-storage.ts",
+        "expectedRaw": "a5a00643125fe32c4a4b6b24523c2df3c9c5cc6412c15900965af77460f9c40a",
+        "actualRaw": "a5a00643125fe32c4a4b6b24523c2df3c9c5cc6412c15900965af77460f9c40a",
+        "rawMatches": true,
+        "expectedLf": "a5a00643125fe32c4a4b6b24523c2df3c9c5cc6412c15900965af77460f9c40a",
+        "actualLf": "a5a00643125fe32c4a4b6b24523c2df3c9c5cc6412c15900965af77460f9c40a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/commit-container.ts",
+        "expectedRaw": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+        "actualRaw": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+        "rawMatches": true,
+        "expectedLf": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+        "actualLf": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/commit-store.ts",
+        "expectedRaw": "3885e4e884760064911b00d37094184fa60e5afb67550d8f8c47955e19caac6d",
+        "actualRaw": "3885e4e884760064911b00d37094184fa60e5afb67550d8f8c47955e19caac6d",
+        "rawMatches": true,
+        "expectedLf": "3885e4e884760064911b00d37094184fa60e5afb67550d8f8c47955e19caac6d",
+        "actualLf": "3885e4e884760064911b00d37094184fa60e5afb67550d8f8c47955e19caac6d",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/engine-session.ts",
+        "expectedRaw": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b",
+        "actualRaw": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b",
+        "rawMatches": true,
+        "expectedLf": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b",
+        "actualLf": "cf2946db8003ddd8765863e46b50f11c39cc127dffafceb752b6e718facb360b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/generation-commit-store.ts",
+        "expectedRaw": "b3dbd566afdf0a8f1301692cc8d272e549ff997296fc5f3030aae27795c6d0b5",
+        "actualRaw": "b3dbd566afdf0a8f1301692cc8d272e549ff997296fc5f3030aae27795c6d0b5",
+        "rawMatches": true,
+        "expectedLf": "b3dbd566afdf0a8f1301692cc8d272e549ff997296fc5f3030aae27795c6d0b5",
+        "actualLf": "b3dbd566afdf0a8f1301692cc8d272e549ff997296fc5f3030aae27795c6d0b5",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/generation-ledger.ts",
+        "expectedRaw": "e992fc3fe882fdd0edd54ddd6a10596d540c04feb2cb5c193c0aaba25d4bf9e2",
+        "actualRaw": "e992fc3fe882fdd0edd54ddd6a10596d540c04feb2cb5c193c0aaba25d4bf9e2",
+        "rawMatches": true,
+        "expectedLf": "e992fc3fe882fdd0edd54ddd6a10596d540c04feb2cb5c193c0aaba25d4bf9e2",
+        "actualLf": "e992fc3fe882fdd0edd54ddd6a10596d540c04feb2cb5c193c0aaba25d4bf9e2",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/generation-recovery.ts",
+        "expectedRaw": "a926510877da9ece617be7e1354467968303e7a3802439c7cc0e3f4cb8dfc71b",
+        "actualRaw": "a926510877da9ece617be7e1354467968303e7a3802439c7cc0e3f4cb8dfc71b",
+        "rawMatches": true,
+        "expectedLf": "a926510877da9ece617be7e1354467968303e7a3802439c7cc0e3f4cb8dfc71b",
+        "actualLf": "a926510877da9ece617be7e1354467968303e7a3802439c7cc0e3f4cb8dfc71b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/generation-store.ts",
+        "expectedRaw": "0062bd4d2e5a21ace26f220a903b6255c50d3d108a1b39d1dd95b41a6ee3d048",
+        "actualRaw": "0062bd4d2e5a21ace26f220a903b6255c50d3d108a1b39d1dd95b41a6ee3d048",
+        "rawMatches": true,
+        "expectedLf": "0062bd4d2e5a21ace26f220a903b6255c50d3d108a1b39d1dd95b41a6ee3d048",
+        "actualLf": "0062bd4d2e5a21ace26f220a903b6255c50d3d108a1b39d1dd95b41a6ee3d048",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/head-fences.ts",
+        "expectedRaw": "de8039d8ab00a2f22caefd4ebc5c5b80f4902a51457b506cec11fd887f51ff0a",
+        "actualRaw": "de8039d8ab00a2f22caefd4ebc5c5b80f4902a51457b506cec11fd887f51ff0a",
+        "rawMatches": true,
+        "expectedLf": "de8039d8ab00a2f22caefd4ebc5c5b80f4902a51457b506cec11fd887f51ff0a",
+        "actualLf": "de8039d8ab00a2f22caefd4ebc5c5b80f4902a51457b506cec11fd887f51ff0a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/idempotency-ledger.ts",
+        "expectedRaw": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+        "actualRaw": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+        "rawMatches": true,
+        "expectedLf": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+        "actualLf": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/passphrase-record.ts",
+        "expectedRaw": "6bc799fd8fb7cdc296b1897ed8339273bb4f0ddfa8e6e97bacb8c7d012e60553",
+        "actualRaw": "6bc799fd8fb7cdc296b1897ed8339273bb4f0ddfa8e6e97bacb8c7d012e60553",
+        "rawMatches": true,
+        "expectedLf": "6bc799fd8fb7cdc296b1897ed8339273bb4f0ddfa8e6e97bacb8c7d012e60553",
+        "actualLf": "6bc799fd8fb7cdc296b1897ed8339273bb4f0ddfa8e6e97bacb8c7d012e60553",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/region-artifact-store.ts",
+        "expectedRaw": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+        "actualRaw": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+        "rawMatches": true,
+        "expectedLf": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+        "actualLf": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/region-input-stage.ts",
+        "expectedRaw": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+        "actualRaw": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+        "rawMatches": true,
+        "expectedLf": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+        "actualLf": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/register.ts",
+        "expectedRaw": "96f63ed97a565c3e087d370d0c71d5c4c3e4da6cd5d82140f18d22c18143d85d",
+        "actualRaw": "96f63ed97a565c3e087d370d0c71d5c4c3e4da6cd5d82140f18d22c18143d85d",
+        "rawMatches": true,
+        "expectedLf": "96f63ed97a565c3e087d370d0c71d5c4c3e4da6cd5d82140f18d22c18143d85d",
+        "actualLf": "96f63ed97a565c3e087d370d0c71d5c4c3e4da6cd5d82140f18d22c18143d85d",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/review-readiness.ts",
+        "expectedRaw": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+        "actualRaw": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+        "rawMatches": true,
+        "expectedLf": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+        "actualLf": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/review-salt.ts",
+        "expectedRaw": "c53bba6103ebacf9ebc4c3a0ac6ce9b0b647249f1784668152abd8b16d31bbc6",
+        "actualRaw": "c53bba6103ebacf9ebc4c3a0ac6ce9b0b647249f1784668152abd8b16d31bbc6",
+        "rawMatches": true,
+        "expectedLf": "c53bba6103ebacf9ebc4c3a0ac6ce9b0b647249f1784668152abd8b16d31bbc6",
+        "actualLf": "c53bba6103ebacf9ebc4c3a0ac6ce9b0b647249f1784668152abd8b16d31bbc6",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/secret-prompt.ts",
+        "expectedRaw": "8d929908e56a1b13b583dfcddc9246f1fdf94e458d1335632e81ab0fae61dd71",
+        "actualRaw": "8d929908e56a1b13b583dfcddc9246f1fdf94e458d1335632e81ab0fae61dd71",
+        "rawMatches": true,
+        "expectedLf": "8d929908e56a1b13b583dfcddc9246f1fdf94e458d1335632e81ab0fae61dd71",
+        "actualLf": "8d929908e56a1b13b583dfcddc9246f1fdf94e458d1335632e81ab0fae61dd71",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/case/session-registry.ts",
+        "expectedRaw": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+        "actualRaw": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+        "rawMatches": true,
+        "expectedLf": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+        "actualLf": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import-acceptance.ts",
+        "expectedRaw": "c849dddd725299e445c8c4307327664ce40365496dee4ef5f60c500096a4b411",
+        "actualRaw": "c849dddd725299e445c8c4307327664ce40365496dee4ef5f60c500096a4b411",
+        "rawMatches": true,
+        "expectedLf": "c849dddd725299e445c8c4307327664ce40365496dee4ef5f60c500096a4b411",
+        "actualLf": "c849dddd725299e445c8c4307327664ce40365496dee4ef5f60c500096a4b411",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import/collect-sources.ts",
+        "expectedRaw": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+        "actualRaw": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+        "rawMatches": true,
+        "expectedLf": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+        "actualLf": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import/file-kind.ts",
+        "expectedRaw": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+        "actualRaw": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+        "rawMatches": true,
+        "expectedLf": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+        "actualLf": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import/import-recovery.ts",
+        "expectedRaw": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+        "actualRaw": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+        "rawMatches": true,
+        "expectedLf": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+        "actualLf": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import/import-store.ts",
+        "expectedRaw": "cb99291114dcdc8e22a963848b3cbebacca11af3c74803d202385b7d38f4325d",
+        "actualRaw": "cb99291114dcdc8e22a963848b3cbebacca11af3c74803d202385b7d38f4325d",
+        "rawMatches": true,
+        "expectedLf": "cb99291114dcdc8e22a963848b3cbebacca11af3c74803d202385b7d38f4325d",
+        "actualLf": "cb99291114dcdc8e22a963848b3cbebacca11af3c74803d202385b7d38f4325d",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import/source-copy.ts",
+        "expectedRaw": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+        "actualRaw": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+        "rawMatches": true,
+        "expectedLf": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+        "actualLf": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/import/source-path.ts",
+        "expectedRaw": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+        "actualRaw": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+        "rawMatches": true,
+        "expectedLf": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+        "actualLf": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc-acceptance-preload.ts",
+        "expectedRaw": "f3252c1e215d4d06302310e56a035282c291fb2341da4df7745f20fba1f02f8d",
+        "actualRaw": "f3252c1e215d4d06302310e56a035282c291fb2341da4df7745f20fba1f02f8d",
+        "rawMatches": true,
+        "expectedLf": "f3252c1e215d4d06302310e56a035282c291fb2341da4df7745f20fba1f02f8d",
+        "actualLf": "f3252c1e215d4d06302310e56a035282c291fb2341da4df7745f20fba1f02f8d",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc-acceptance.ts",
+        "expectedRaw": "9cf940ae7f8affdee8c28ee70f2f9a920f0f5f909cbd7d99f13b3466145515ae",
+        "actualRaw": "9cf940ae7f8affdee8c28ee70f2f9a920f0f5f909cbd7d99f13b3466145515ae",
+        "rawMatches": true,
+        "expectedLf": "9cf940ae7f8affdee8c28ee70f2f9a920f0f5f909cbd7d99f13b3466145515ae",
+        "actualLf": "9cf940ae7f8affdee8c28ee70f2f9a920f0f5f909cbd7d99f13b3466145515ae",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc/dispatcher.ts",
+        "expectedRaw": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+        "actualRaw": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+        "rawMatches": true,
+        "expectedLf": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+        "actualLf": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc/register.ts",
+        "expectedRaw": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+        "actualRaw": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+        "rawMatches": true,
+        "expectedLf": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+        "actualLf": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc/sender.ts",
+        "expectedRaw": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+        "actualRaw": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+        "rawMatches": true,
+        "expectedLf": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+        "actualLf": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc/sidecar-codec.ts",
+        "expectedRaw": "e8ca127464dbcacc597488ee4552eaab7f7061a8e599a023843f66749b4ed005",
+        "actualRaw": "e8ca127464dbcacc597488ee4552eaab7f7061a8e599a023843f66749b4ed005",
+        "rawMatches": true,
+        "expectedLf": "e8ca127464dbcacc597488ee4552eaab7f7061a8e599a023843f66749b4ed005",
+        "actualLf": "e8ca127464dbcacc597488ee4552eaab7f7061a8e599a023843f66749b4ed005",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/ipc/strict-json.ts",
+        "expectedRaw": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+        "actualRaw": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+        "rawMatches": true,
+        "expectedLf": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+        "actualLf": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/main.ts",
+        "expectedRaw": "1262db1f7e6666c51d70fbb83c8815d9661572f8c2517238b6e373ec6002717a",
+        "actualRaw": "1262db1f7e6666c51d70fbb83c8815d9661572f8c2517238b6e373ec6002717a",
+        "rawMatches": true,
+        "expectedLf": "1262db1f7e6666c51d70fbb83c8815d9661572f8c2517238b6e373ec6002717a",
+        "actualLf": "1262db1f7e6666c51d70fbb83c8815d9661572f8c2517238b6e373ec6002717a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/paths/contained-recovery-lease.ts",
+        "expectedRaw": "c419e2f17b1639e2b941d76a6152b83dcc30f62f5b763d4c285f0c29acade0f4",
+        "actualRaw": "c419e2f17b1639e2b941d76a6152b83dcc30f62f5b763d4c285f0c29acade0f4",
+        "rawMatches": true,
+        "expectedLf": "c419e2f17b1639e2b941d76a6152b83dcc30f62f5b763d4c285f0c29acade0f4",
+        "actualLf": "c419e2f17b1639e2b941d76a6152b83dcc30f62f5b763d4c285f0c29acade0f4",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/paths/controlled-material-lease.ts",
+        "expectedRaw": "707471a2e49cb986eb28f65a904f8ac25a5c218ebfb20a813e7f11bc8a208c31",
+        "actualRaw": "707471a2e49cb986eb28f65a904f8ac25a5c218ebfb20a813e7f11bc8a208c31",
+        "rawMatches": true,
+        "expectedLf": "707471a2e49cb986eb28f65a904f8ac25a5c218ebfb20a813e7f11bc8a208c31",
+        "actualLf": "707471a2e49cb986eb28f65a904f8ac25a5c218ebfb20a813e7f11bc8a208c31",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/paths/native-broker.ts",
+        "expectedRaw": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+        "actualRaw": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+        "rawMatches": true,
+        "expectedLf": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+        "actualLf": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/paths/path-grant-service.ts",
+        "expectedRaw": "381d67b9f1b098f7e4d94aad8d955415e19d87b54fc6aa77456e8d2f02ddebc8",
+        "actualRaw": "381d67b9f1b098f7e4d94aad8d955415e19d87b54fc6aa77456e8d2f02ddebc8",
+        "rawMatches": true,
+        "expectedLf": "381d67b9f1b098f7e4d94aad8d955415e19d87b54fc6aa77456e8d2f02ddebc8",
+        "actualLf": "381d67b9f1b098f7e4d94aad8d955415e19d87b54fc6aa77456e8d2f02ddebc8",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/paths/path-recovery.ts",
+        "expectedRaw": "20b0716c7cb1a3c648adc96e071078dedec3c3788923908118448379dc80f270",
+        "actualRaw": "20b0716c7cb1a3c648adc96e071078dedec3c3788923908118448379dc80f270",
+        "rawMatches": true,
+        "expectedLf": "20b0716c7cb1a3c648adc96e071078dedec3c3788923908118448379dc80f270",
+        "actualLf": "20b0716c7cb1a3c648adc96e071078dedec3c3788923908118448379dc80f270",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/paths/publisher-paths.ts",
+        "expectedRaw": "74a200e1952640606f566b09106c947ce986005e4cdebfbcf4998da4169fd930",
+        "actualRaw": "74a200e1952640606f566b09106c947ce986005e4cdebfbcf4998da4169fd930",
+        "rawMatches": true,
+        "expectedLf": "74a200e1952640606f566b09106c947ce986005e4cdebfbcf4998da4169fd930",
+        "actualLf": "74a200e1952640606f566b09106c947ce986005e4cdebfbcf4998da4169fd930",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/preload.ts",
+        "expectedRaw": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+        "actualRaw": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+        "rawMatches": true,
+        "expectedLf": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+        "actualLf": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/recovery-acceptance.ts",
+        "expectedRaw": "4184d79255d5df1a476f7f83767163f5c0c9d29ecf094fb947a25626b45592e6",
+        "actualRaw": "4184d79255d5df1a476f7f83767163f5c0c9d29ecf094fb947a25626b45592e6",
+        "rawMatches": true,
+        "expectedLf": "4184d79255d5df1a476f7f83767163f5c0c9d29ecf094fb947a25626b45592e6",
+        "actualLf": "4184d79255d5df1a476f7f83767163f5c0c9d29ecf094fb947a25626b45592e6",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-adoption-matrix-acceptance.ts",
+        "expectedRaw": "8d8a5fff02f212425fa9c150749a3e0375aff8b457542ae0d2bbca72b155f59a",
+        "actualRaw": "8d8a5fff02f212425fa9c150749a3e0375aff8b457542ae0d2bbca72b155f59a",
+        "rawMatches": true,
+        "expectedLf": "8d8a5fff02f212425fa9c150749a3e0375aff8b457542ae0d2bbca72b155f59a",
+        "actualLf": "8d8a5fff02f212425fa9c150749a3e0375aff8b457542ae0d2bbca72b155f59a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-cancel-matrix-acceptance.ts",
+        "expectedRaw": "5db69fc72253fe6d4486ff1800a921db5692b98848e3920fe417616ada718fa1",
+        "actualRaw": "5db69fc72253fe6d4486ff1800a921db5692b98848e3920fe417616ada718fa1",
+        "rawMatches": true,
+        "expectedLf": "5db69fc72253fe6d4486ff1800a921db5692b98848e3920fe417616ada718fa1",
+        "actualLf": "5db69fc72253fe6d4486ff1800a921db5692b98848e3920fe417616ada718fa1",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-discard-window-acceptance.ts",
+        "expectedRaw": "fa207bdb0ff5d61785e19b99d5ee3179a03e1c6e16f09db0eaa8246d2c2d7a68",
+        "actualRaw": "fa207bdb0ff5d61785e19b99d5ee3179a03e1c6e16f09db0eaa8246d2c2d7a68",
+        "rawMatches": true,
+        "expectedLf": "fa207bdb0ff5d61785e19b99d5ee3179a03e1c6e16f09db0eaa8246d2c2d7a68",
+        "actualLf": "fa207bdb0ff5d61785e19b99d5ee3179a03e1c6e16f09db0eaa8246d2c2d7a68",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-discard-window-wb04b-acceptance.ts",
+        "expectedRaw": "3dce09135ab094ddf24922d058a62d5ebd925fe33dcbcf780f84c48d59857d67",
+        "actualRaw": "3dce09135ab094ddf24922d058a62d5ebd925fe33dcbcf780f84c48d59857d67",
+        "rawMatches": true,
+        "expectedLf": "3dce09135ab094ddf24922d058a62d5ebd925fe33dcbcf780f84c48d59857d67",
+        "actualLf": "3dce09135ab094ddf24922d058a62d5ebd925fe33dcbcf780f84c48d59857d67",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-ipc-acceptance-budget.ts",
+        "expectedRaw": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+        "actualRaw": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+        "rawMatches": true,
+        "expectedLf": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+        "actualLf": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-ipc-acceptance.ts",
+        "expectedRaw": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+        "actualRaw": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+        "rawMatches": true,
+        "expectedLf": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+        "actualLf": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-sign-recovery-acceptance.ts",
+        "expectedRaw": "4800ca47f6f1e9593a082aec2fc2cb5597d7cc8efcfa1606218424eebb499b39",
+        "actualRaw": "4800ca47f6f1e9593a082aec2fc2cb5597d7cc8efcfa1606218424eebb499b39",
+        "rawMatches": true,
+        "expectedLf": "4800ca47f6f1e9593a082aec2fc2cb5597d7cc8efcfa1606218424eebb499b39",
+        "actualLf": "4800ca47f6f1e9593a082aec2fc2cb5597d7cc8efcfa1606218424eebb499b39",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release-status-acceptance.ts",
+        "expectedRaw": "f4f8c1d05a73a2d61eb42e08af9e362c1b348d601e16e58ae6b50488519024d7",
+        "actualRaw": "f4f8c1d05a73a2d61eb42e08af9e362c1b348d601e16e58ae6b50488519024d7",
+        "rawMatches": true,
+        "expectedLf": "f4f8c1d05a73a2d61eb42e08af9e362c1b348d601e16e58ae6b50488519024d7",
+        "actualLf": "f4f8c1d05a73a2d61eb42e08af9e362c1b348d601e16e58ae6b50488519024d7",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/plan-job-cleanup.ts",
+        "expectedRaw": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+        "actualRaw": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+        "rawMatches": true,
+        "expectedLf": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+        "actualLf": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/private-publication-candidate.ts",
+        "expectedRaw": "5910da1e893c2d9ab25547e04300c526a15e44d7f7dd3981842492364544930b",
+        "actualRaw": "5910da1e893c2d9ab25547e04300c526a15e44d7f7dd3981842492364544930b",
+        "rawMatches": true,
+        "expectedLf": "5910da1e893c2d9ab25547e04300c526a15e44d7f7dd3981842492364544930b",
+        "actualLf": "5910da1e893c2d9ab25547e04300c526a15e44d7f7dd3981842492364544930b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/protected-material-job.ts",
+        "expectedRaw": "4d1cc5d4d410f9799f941b6a7c39fcd351380b07e4b740710595462c98b58a41",
+        "actualRaw": "4d1cc5d4d410f9799f941b6a7c39fcd351380b07e4b740710595462c98b58a41",
+        "rawMatches": true,
+        "expectedLf": "4d1cc5d4d410f9799f941b6a7c39fcd351380b07e4b740710595462c98b58a41",
+        "actualLf": "4d1cc5d4d410f9799f941b6a7c39fcd351380b07e4b740710595462c98b58a41",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/protected-release-access.ts",
+        "expectedRaw": "aaf006dfcddb44ba25281fd33fb55e116ff025ec3ee020c6bbc9c8a394b5c062",
+        "actualRaw": "aaf006dfcddb44ba25281fd33fb55e116ff025ec3ee020c6bbc9c8a394b5c062",
+        "rawMatches": true,
+        "expectedLf": "aaf006dfcddb44ba25281fd33fb55e116ff025ec3ee020c6bbc9c8a394b5c062",
+        "actualLf": "aaf006dfcddb44ba25281fd33fb55e116ff025ec3ee020c6bbc9c8a394b5c062",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-context.ts",
+        "expectedRaw": "9c8a058015d8b9196e1e26367e084bebe7633aee66e83eab9369366ad4c5a69b",
+        "actualRaw": "9c8a058015d8b9196e1e26367e084bebe7633aee66e83eab9369366ad4c5a69b",
+        "rawMatches": true,
+        "expectedLf": "9c8a058015d8b9196e1e26367e084bebe7633aee66e83eab9369366ad4c5a69b",
+        "actualLf": "9c8a058015d8b9196e1e26367e084bebe7633aee66e83eab9369366ad4c5a69b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-generation-store.ts",
+        "expectedRaw": "3087151af5ed793381bcb0b9b04cb1cee5d551ee0d6f0e7cacf3ac9fc5feec91",
+        "actualRaw": "3087151af5ed793381bcb0b9b04cb1cee5d551ee0d6f0e7cacf3ac9fc5feec91",
+        "rawMatches": true,
+        "expectedLf": "3087151af5ed793381bcb0b9b04cb1cee5d551ee0d6f0e7cacf3ac9fc5feec91",
+        "actualLf": "3087151af5ed793381bcb0b9b04cb1cee5d551ee0d6f0e7cacf3ac9fc5feec91",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-intent-v2.ts",
+        "expectedRaw": "39ddeb8d45b0d172a6b7589ea30594206ffb66caf0f6ce88feeed34b8058a3a8",
+        "actualRaw": "39ddeb8d45b0d172a6b7589ea30594206ffb66caf0f6ce88feeed34b8058a3a8",
+        "rawMatches": true,
+        "expectedLf": "39ddeb8d45b0d172a6b7589ea30594206ffb66caf0f6ce88feeed34b8058a3a8",
+        "actualLf": "39ddeb8d45b0d172a6b7589ea30594206ffb66caf0f6ce88feeed34b8058a3a8",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-lock.ts",
+        "expectedRaw": "83e5ab4c6a61236ef98786161e4d5659afed9497d7d22dd09358b1a5f0d1fe2f",
+        "actualRaw": "83e5ab4c6a61236ef98786161e4d5659afed9497d7d22dd09358b1a5f0d1fe2f",
+        "rawMatches": true,
+        "expectedLf": "83e5ab4c6a61236ef98786161e4d5659afed9497d7d22dd09358b1a5f0d1fe2f",
+        "actualLf": "83e5ab4c6a61236ef98786161e4d5659afed9497d7d22dd09358b1a5f0d1fe2f",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-manifest.ts",
+        "expectedRaw": "22f88ec3d03a6074813dc646a470cd6c888ba3354b37ca3105ff0ec6647db3ce",
+        "actualRaw": "22f88ec3d03a6074813dc646a470cd6c888ba3354b37ca3105ff0ec6647db3ce",
+        "rawMatches": true,
+        "expectedLf": "22f88ec3d03a6074813dc646a470cd6c888ba3354b37ca3105ff0ec6647db3ce",
+        "actualLf": "22f88ec3d03a6074813dc646a470cd6c888ba3354b37ca3105ff0ec6647db3ce",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-ownership.ts",
+        "expectedRaw": "a9c34e6f2237ad749c9208bf155f9da254af8250befde720f4d75b5cc88476f6",
+        "actualRaw": "a9c34e6f2237ad749c9208bf155f9da254af8250befde720f4d75b5cc88476f6",
+        "rawMatches": true,
+        "expectedLf": "a9c34e6f2237ad749c9208bf155f9da254af8250befde720f4d75b5cc88476f6",
+        "actualLf": "a9c34e6f2237ad749c9208bf155f9da254af8250befde720f4d75b5cc88476f6",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-snapshot.ts",
+        "expectedRaw": "69dac75a7295f2efb28ea0a5209b247db84c5b3c3bd3c45fdc4bd568781cb0b2",
+        "actualRaw": "69dac75a7295f2efb28ea0a5209b247db84c5b3c3bd3c45fdc4bd568781cb0b2",
+        "rawMatches": true,
+        "expectedLf": "69dac75a7295f2efb28ea0a5209b247db84c5b3c3bd3c45fdc4bd568781cb0b2",
+        "actualLf": "69dac75a7295f2efb28ea0a5209b247db84c5b3c3bd3c45fdc4bd568781cb0b2",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/publication-status-v2.ts",
+        "expectedRaw": "673c24f0b6c6a62e9f81b42253b1ccd785b4eccd141a87e771e305cdc96279e6",
+        "actualRaw": "673c24f0b6c6a62e9f81b42253b1ccd785b4eccd141a87e771e305cdc96279e6",
+        "rawMatches": true,
+        "expectedLf": "673c24f0b6c6a62e9f81b42253b1ccd785b4eccd141a87e771e305cdc96279e6",
+        "actualLf": "673c24f0b6c6a62e9f81b42253b1ccd785b4eccd141a87e771e305cdc96279e6",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/register.ts",
+        "expectedRaw": "7cc33554bb3bec5148f141258532f369d8ed774dc201cd9a2a797b9227d5253a",
+        "actualRaw": "7cc33554bb3bec5148f141258532f369d8ed774dc201cd9a2a797b9227d5253a",
+        "rawMatches": true,
+        "expectedLf": "7cc33554bb3bec5148f141258532f369d8ed774dc201cd9a2a797b9227d5253a",
+        "actualLf": "7cc33554bb3bec5148f141258532f369d8ed774dc201cd9a2a797b9227d5253a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-access-controller.ts",
+        "expectedRaw": "6410072df251e62479c72b1659ed75f01798f9f6cefde0e7589c94ba00435bda",
+        "actualRaw": "6410072df251e62479c72b1659ed75f01798f9f6cefde0e7589c94ba00435bda",
+        "rawMatches": true,
+        "expectedLf": "6410072df251e62479c72b1659ed75f01798f9f6cefde0e7589c94ba00435bda",
+        "actualLf": "6410072df251e62479c72b1659ed75f01798f9f6cefde0e7589c94ba00435bda",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-access-engine-session.ts",
+        "expectedRaw": "40a9895e1d284e1dcf45f570c03296de66c1391fd0ec490223426c7db8c28e60",
+        "actualRaw": "40a9895e1d284e1dcf45f570c03296de66c1391fd0ec490223426c7db8c28e60",
+        "rawMatches": true,
+        "expectedLf": "40a9895e1d284e1dcf45f570c03296de66c1391fd0ec490223426c7db8c28e60",
+        "actualLf": "40a9895e1d284e1dcf45f570c03296de66c1391fd0ec490223426c7db8c28e60",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-adoption-controller.ts",
+        "expectedRaw": "4271331f13e745d22683645d2060c8aca2dd1444812ae09918b08b1c40ec70ff",
+        "actualRaw": "4271331f13e745d22683645d2060c8aca2dd1444812ae09918b08b1c40ec70ff",
+        "rawMatches": true,
+        "expectedLf": "4271331f13e745d22683645d2060c8aca2dd1444812ae09918b08b1c40ec70ff",
+        "actualLf": "4271331f13e745d22683645d2060c8aca2dd1444812ae09918b08b1c40ec70ff",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-adoption-gate.ts",
+        "expectedRaw": "e80155b057af2029bddcfc2a997240b6952b65ce909a3d2d93ea821afda19456",
+        "actualRaw": "e80155b057af2029bddcfc2a997240b6952b65ce909a3d2d93ea821afda19456",
+        "rawMatches": true,
+        "expectedLf": "fae0a048448a5556fc67ed59c05870c4cc3caec857fefee4eda91c418c4c712b",
+        "actualLf": "fae0a048448a5556fc67ed59c05870c4cc3caec857fefee4eda91c418c4c712b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-adoption-io.ts",
+        "expectedRaw": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+        "actualRaw": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+        "rawMatches": true,
+        "expectedLf": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+        "actualLf": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-audit-controller.ts",
+        "expectedRaw": "bfd6aafb3ca5f6213fe5e893e59abaab5a7b8438c9efb292117e43288615a258",
+        "actualRaw": "bfd6aafb3ca5f6213fe5e893e59abaab5a7b8438c9efb292117e43288615a258",
+        "rawMatches": true,
+        "expectedLf": "bfd6aafb3ca5f6213fe5e893e59abaab5a7b8438c9efb292117e43288615a258",
+        "actualLf": "bfd6aafb3ca5f6213fe5e893e59abaab5a7b8438c9efb292117e43288615a258",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-audit-engine-session.ts",
+        "expectedRaw": "3fe5e9c1c5eec096b44d0f8b7d6ccb4d87c66ad9cf90fb5a2dd76b8a7f4bb8ea",
+        "actualRaw": "3fe5e9c1c5eec096b44d0f8b7d6ccb4d87c66ad9cf90fb5a2dd76b8a7f4bb8ea",
+        "rawMatches": true,
+        "expectedLf": "3fe5e9c1c5eec096b44d0f8b7d6ccb4d87c66ad9cf90fb5a2dd76b8a7f4bb8ea",
+        "actualLf": "3fe5e9c1c5eec096b44d0f8b7d6ccb4d87c66ad9cf90fb5a2dd76b8a7f4bb8ea",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-controller.ts",
+        "expectedRaw": "2cde76a4875f1b4daf7800181ec6f1079f730d66440f44fe766663556a284e6b",
+        "actualRaw": "2cde76a4875f1b4daf7800181ec6f1079f730d66440f44fe766663556a284e6b",
+        "rawMatches": true,
+        "expectedLf": "2cde76a4875f1b4daf7800181ec6f1079f730d66440f44fe766663556a284e6b",
+        "actualLf": "2cde76a4875f1b4daf7800181ec6f1079f730d66440f44fe766663556a284e6b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-discard-controller.ts",
+        "expectedRaw": "ad3dfa5243b4e9948be198748103cb79b27497f6aed512859fe71bed7920b379",
+        "actualRaw": "ad3dfa5243b4e9948be198748103cb79b27497f6aed512859fe71bed7920b379",
+        "rawMatches": true,
+        "expectedLf": "ad3dfa5243b4e9948be198748103cb79b27497f6aed512859fe71bed7920b379",
+        "actualLf": "ad3dfa5243b4e9948be198748103cb79b27497f6aed512859fe71bed7920b379",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-engine-session.ts",
+        "expectedRaw": "6be20157eeb75dba2934d41144cc32127b18744fc614e10f0a46dbf160fc8a55",
+        "actualRaw": "6be20157eeb75dba2934d41144cc32127b18744fc614e10f0a46dbf160fc8a55",
+        "rawMatches": true,
+        "expectedLf": "6be20157eeb75dba2934d41144cc32127b18744fc614e10f0a46dbf160fc8a55",
+        "actualLf": "6be20157eeb75dba2934d41144cc32127b18744fc614e10f0a46dbf160fc8a55",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-plan-controller.ts",
+        "expectedRaw": "d68307a6a965acd03b481884061a5bc1d7fd7832a4e76e3c16e4eefc2936d2fd",
+        "actualRaw": "d68307a6a965acd03b481884061a5bc1d7fd7832a4e76e3c16e4eefc2936d2fd",
+        "rawMatches": true,
+        "expectedLf": "d68307a6a965acd03b481884061a5bc1d7fd7832a4e76e3c16e4eefc2936d2fd",
+        "actualLf": "d68307a6a965acd03b481884061a5bc1d7fd7832a4e76e3c16e4eefc2936d2fd",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-pointer-intent.ts",
+        "expectedRaw": "d3366e5c335609f4cc5a079e5ee9fb244f302d913f5e9a0cfb263ab7663d6d7c",
+        "actualRaw": "d3366e5c335609f4cc5a079e5ee9fb244f302d913f5e9a0cfb263ab7663d6d7c",
+        "rawMatches": true,
+        "expectedLf": "d3366e5c335609f4cc5a079e5ee9fb244f302d913f5e9a0cfb263ab7663d6d7c",
+        "actualLf": "d3366e5c335609f4cc5a079e5ee9fb244f302d913f5e9a0cfb263ab7663d6d7c",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-publish-controller.ts",
+        "expectedRaw": "182134fac811c94657147bee89fe9c7027604c7c225db4a0cdb92ca58027e958",
+        "actualRaw": "182134fac811c94657147bee89fe9c7027604c7c225db4a0cdb92ca58027e958",
+        "rawMatches": true,
+        "expectedLf": "182134fac811c94657147bee89fe9c7027604c7c225db4a0cdb92ca58027e958",
+        "actualLf": "182134fac811c94657147bee89fe9c7027604c7c225db4a0cdb92ca58027e958",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-publish-v2.ts",
+        "expectedRaw": "938405fa0ccb8bc09635c39f4ee18fe22d8b0b1d6474f63d15ed7f2026a8d139",
+        "actualRaw": "938405fa0ccb8bc09635c39f4ee18fe22d8b0b1d6474f63d15ed7f2026a8d139",
+        "rawMatches": true,
+        "expectedLf": "938405fa0ccb8bc09635c39f4ee18fe22d8b0b1d6474f63d15ed7f2026a8d139",
+        "actualLf": "938405fa0ccb8bc09635c39f4ee18fe22d8b0b1d6474f63d15ed7f2026a8d139",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-recover-engine-session.ts",
+        "expectedRaw": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+        "actualRaw": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+        "rawMatches": true,
+        "expectedLf": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+        "actualLf": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-recover-v2.ts",
+        "expectedRaw": "5e4e119b1b16cd94a159c1bd358162d4edc3631f096bb72cd42e9c916b58cb8b",
+        "actualRaw": "5e4e119b1b16cd94a159c1bd358162d4edc3631f096bb72cd42e9c916b58cb8b",
+        "rawMatches": true,
+        "expectedLf": "5e4e119b1b16cd94a159c1bd358162d4edc3631f096bb72cd42e9c916b58cb8b",
+        "actualLf": "5e4e119b1b16cd94a159c1bd358162d4edc3631f096bb72cd42e9c916b58cb8b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-recovery-controller.ts",
+        "expectedRaw": "be57d0d750101dcc1845ba9beb7f8042ce8a54108112b6c2417b689c8710847c",
+        "actualRaw": "be57d0d750101dcc1845ba9beb7f8042ce8a54108112b6c2417b689c8710847c",
+        "rawMatches": true,
+        "expectedLf": "be57d0d750101dcc1845ba9beb7f8042ce8a54108112b6c2417b689c8710847c",
+        "actualLf": "be57d0d750101dcc1845ba9beb7f8042ce8a54108112b6c2417b689c8710847c",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-recovery-engine-session.ts",
+        "expectedRaw": "9835c337d0ce5554150ab3af67e4dcf1abc7eaee1c5357fdc337e9e92dec8fac",
+        "actualRaw": "9835c337d0ce5554150ab3af67e4dcf1abc7eaee1c5357fdc337e9e92dec8fac",
+        "rawMatches": true,
+        "expectedLf": "9835c337d0ce5554150ab3af67e4dcf1abc7eaee1c5357fdc337e9e92dec8fac",
+        "actualLf": "9835c337d0ce5554150ab3af67e4dcf1abc7eaee1c5357fdc337e9e92dec8fac",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-recovery-intent.ts",
+        "expectedRaw": "70a5fc72ecaa8bc4f43320a550bfbf974494ecd12f535c3c77e1f507b86e8ef1",
+        "actualRaw": "70a5fc72ecaa8bc4f43320a550bfbf974494ecd12f535c3c77e1f507b86e8ef1",
+        "rawMatches": true,
+        "expectedLf": "70a5fc72ecaa8bc4f43320a550bfbf974494ecd12f535c3c77e1f507b86e8ef1",
+        "actualLf": "70a5fc72ecaa8bc4f43320a550bfbf974494ecd12f535c3c77e1f507b86e8ef1",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-rollback-controller.ts",
+        "expectedRaw": "cb324bc4a26b6088b019fccbbf8329de2aed0a655235da0daae573307fcdc410",
+        "actualRaw": "cb324bc4a26b6088b019fccbbf8329de2aed0a655235da0daae573307fcdc410",
+        "rawMatches": true,
+        "expectedLf": "cb324bc4a26b6088b019fccbbf8329de2aed0a655235da0daae573307fcdc410",
+        "actualLf": "cb324bc4a26b6088b019fccbbf8329de2aed0a655235da0daae573307fcdc410",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-rollback-engine-session.ts",
+        "expectedRaw": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+        "actualRaw": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+        "rawMatches": true,
+        "expectedLf": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+        "actualLf": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-rollback-v2.ts",
+        "expectedRaw": "889b7a1d80a49b1237d7e528a3c6e022f49c0c0805b1321db176ad049f199560",
+        "actualRaw": "889b7a1d80a49b1237d7e528a3c6e022f49c0c0805b1321db176ad049f199560",
+        "rawMatches": true,
+        "expectedLf": "889b7a1d80a49b1237d7e528a3c6e022f49c0c0805b1321db176ad049f199560",
+        "actualLf": "889b7a1d80a49b1237d7e528a3c6e022f49c0c0805b1321db176ad049f199560",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-sign-controller.ts",
+        "expectedRaw": "3fc26033fd54224b594cc542963c1fd62437c540bc973ea43c96eacaadcf7e01",
+        "actualRaw": "3fc26033fd54224b594cc542963c1fd62437c540bc973ea43c96eacaadcf7e01",
+        "rawMatches": true,
+        "expectedLf": "3fc26033fd54224b594cc542963c1fd62437c540bc973ea43c96eacaadcf7e01",
+        "actualLf": "3fc26033fd54224b594cc542963c1fd62437c540bc973ea43c96eacaadcf7e01",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-sign-engine-session.ts",
+        "expectedRaw": "bfd41b8c56250bfc8f208f9b073f724682c3a0586ca21a49bb12146d106372d7",
+        "actualRaw": "bfd41b8c56250bfc8f208f9b073f724682c3a0586ca21a49bb12146d106372d7",
+        "rawMatches": true,
+        "expectedLf": "bfd41b8c56250bfc8f208f9b073f724682c3a0586ca21a49bb12146d106372d7",
+        "actualLf": "bfd41b8c56250bfc8f208f9b073f724682c3a0586ca21a49bb12146d106372d7",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-sign-intent.ts",
+        "expectedRaw": "41ba20357106bb8715943e2608b92732147cc6272d0d8bdc4357b1d96eb316ff",
+        "actualRaw": "41ba20357106bb8715943e2608b92732147cc6272d0d8bdc4357b1d96eb316ff",
+        "rawMatches": true,
+        "expectedLf": "41ba20357106bb8715943e2608b92732147cc6272d0d8bdc4357b1d96eb316ff",
+        "actualLf": "41ba20357106bb8715943e2608b92732147cc6272d0d8bdc4357b1d96eb316ff",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-sign-job.ts",
+        "expectedRaw": "af2d1ee99d35372e4ba420205d0b40fc26d30c3f0df4c120740b1df8e81c9428",
+        "actualRaw": "af2d1ee99d35372e4ba420205d0b40fc26d30c3f0df4c120740b1df8e81c9428",
+        "rawMatches": true,
+        "expectedLf": "af2d1ee99d35372e4ba420205d0b40fc26d30c3f0df4c120740b1df8e81c9428",
+        "actualLf": "af2d1ee99d35372e4ba420205d0b40fc26d30c3f0df4c120740b1df8e81c9428",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/release-sign-v2.ts",
+        "expectedRaw": "1920a3ec7c7f34eb2fd36e1d2cba048068c8b61dd215f8ace18a8dc3db0a5ee8",
+        "actualRaw": "1920a3ec7c7f34eb2fd36e1d2cba048068c8b61dd215f8ace18a8dc3db0a5ee8",
+        "rawMatches": true,
+        "expectedLf": "1920a3ec7c7f34eb2fd36e1d2cba048068c8b61dd215f8ace18a8dc3db0a5ee8",
+        "actualLf": "1920a3ec7c7f34eb2fd36e1d2cba048068c8b61dd215f8ace18a8dc3db0a5ee8",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/safe-page-package.ts",
+        "expectedRaw": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+        "actualRaw": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+        "rawMatches": true,
+        "expectedLf": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+        "actualLf": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/safe-text-package.ts",
+        "expectedRaw": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+        "actualRaw": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+        "rawMatches": true,
+        "expectedLf": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+        "actualLf": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/release/verify-prepared-publication.ts",
+        "expectedRaw": "377bf1f3e14df618290f61a1ec2e37f570b458a73d738a9a8abeb1feac94e109",
+        "actualRaw": "377bf1f3e14df618290f61a1ec2e37f570b458a73d738a9a8abeb1feac94e109",
+        "rawMatches": true,
+        "expectedLf": "377bf1f3e14df618290f61a1ec2e37f570b458a73d738a9a8abeb1feac94e109",
+        "actualLf": "377bf1f3e14df618290f61a1ec2e37f570b458a73d738a9a8abeb1feac94e109",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/review/batch-journal-store.ts",
+        "expectedRaw": "e00cd54d1e7b71e31c4af3b63605113ff5dcc26b388034e9f885cd93a3de066f",
+        "actualRaw": "e00cd54d1e7b71e31c4af3b63605113ff5dcc26b388034e9f885cd93a3de066f",
+        "rawMatches": true,
+        "expectedLf": "e00cd54d1e7b71e31c4af3b63605113ff5dcc26b388034e9f885cd93a3de066f",
+        "actualLf": "e00cd54d1e7b71e31c4af3b63605113ff5dcc26b388034e9f885cd93a3de066f",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/review/batch-journal.ts",
+        "expectedRaw": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+        "actualRaw": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+        "rawMatches": true,
+        "expectedLf": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+        "actualLf": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/review/decision-generation-witness.ts",
+        "expectedRaw": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+        "actualRaw": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+        "rawMatches": true,
+        "expectedLf": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+        "actualLf": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/review/decision-journal-store.ts",
+        "expectedRaw": "5672a5a03e8ed4a56772006342101a8b0c74cb1e747849f890d30a832fc5d807",
+        "actualRaw": "5672a5a03e8ed4a56772006342101a8b0c74cb1e747849f890d30a832fc5d807",
+        "rawMatches": true,
+        "expectedLf": "5672a5a03e8ed4a56772006342101a8b0c74cb1e747849f890d30a832fc5d807",
+        "actualLf": "5672a5a03e8ed4a56772006342101a8b0c74cb1e747849f890d30a832fc5d807",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/review/decision-journal.ts",
+        "expectedRaw": "b1ceafff1d6980b51b306226ee3a192714af5eebf45d9eebdcc9bf53fb7117f7",
+        "actualRaw": "b1ceafff1d6980b51b306226ee3a192714af5eebf45d9eebdcc9bf53fb7117f7",
+        "rawMatches": true,
+        "expectedLf": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
+        "actualLf": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/review/manual-journal-store.ts",
+        "expectedRaw": "307608feecc3774819b1059177fbcf28f92a220cf8cb35ea622ec8d3683734cc",
+        "actualRaw": "307608feecc3774819b1059177fbcf28f92a220cf8cb35ea622ec8d3683734cc",
+        "rawMatches": true,
+        "expectedLf": "307608feecc3774819b1059177fbcf28f92a220cf8cb35ea622ec8d3683734cc",
+        "actualLf": "307608feecc3774819b1059177fbcf28f92a220cf8cb35ea622ec8d3683734cc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/security-acceptance-preload.ts",
+        "expectedRaw": "2dafe12bcc32dc376bcb8f475e1f43d43a8b655b05ffa04374da3376d36536df",
+        "actualRaw": "2dafe12bcc32dc376bcb8f475e1f43d43a8b655b05ffa04374da3376d36536df",
+        "rawMatches": true,
+        "expectedLf": "2dafe12bcc32dc376bcb8f475e1f43d43a8b655b05ffa04374da3376d36536df",
+        "actualLf": "2dafe12bcc32dc376bcb8f475e1f43d43a8b655b05ffa04374da3376d36536df",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/security-acceptance.ts",
+        "expectedRaw": "3d3c526e37f97144ce4711a4653d4f027d1d72bebe55a45bfdaa02cd93013bfc",
+        "actualRaw": "3d3c526e37f97144ce4711a4653d4f027d1d72bebe55a45bfdaa02cd93013bfc",
+        "rawMatches": true,
+        "expectedLf": "3d3c526e37f97144ce4711a4653d4f027d1d72bebe55a45bfdaa02cd93013bfc",
+        "actualLf": "3d3c526e37f97144ce4711a4653d4f027d1d72bebe55a45bfdaa02cd93013bfc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/security.ts",
+        "expectedRaw": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+        "actualRaw": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+        "rawMatches": true,
+        "expectedLf": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+        "actualLf": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/shell-acceptance.ts",
+        "expectedRaw": "5b80d2926e761ef9b2edb900cecc6e38aaec87d0057dabb383e2e905764fb222",
+        "actualRaw": "5b80d2926e761ef9b2edb900cecc6e38aaec87d0057dabb383e2e905764fb222",
+        "rawMatches": true,
+        "expectedLf": "5b80d2926e761ef9b2edb900cecc6e38aaec87d0057dabb383e2e905764fb222",
+        "actualLf": "5b80d2926e761ef9b2edb900cecc6e38aaec87d0057dabb383e2e905764fb222",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/document-routing-service.ts",
+        "expectedRaw": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+        "actualRaw": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+        "rawMatches": true,
+        "expectedLf": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+        "actualLf": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/host-transport.ts",
+        "expectedRaw": "86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b",
+        "actualRaw": "86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b",
+        "rawMatches": true,
+        "expectedLf": "86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b",
+        "actualLf": "86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/lifetime.ts",
+        "expectedRaw": "86bd911ed4d50480767c7dabd189c53d7dc351183a5d282c35cd07a2ad3fb9a2",
+        "actualRaw": "86bd911ed4d50480767c7dabd189c53d7dc351183a5d282c35cd07a2ad3fb9a2",
+        "rawMatches": true,
+        "expectedLf": "86bd911ed4d50480767c7dabd189c53d7dc351183a5d282c35cd07a2ad3fb9a2",
+        "actualLf": "86bd911ed4d50480767c7dabd189c53d7dc351183a5d282c35cd07a2ad3fb9a2",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/mineru-handoff.ts",
+        "expectedRaw": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+        "actualRaw": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+        "rawMatches": true,
+        "expectedLf": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+        "actualLf": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/mineru-ocr-service.ts",
+        "expectedRaw": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+        "actualRaw": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+        "rawMatches": true,
+        "expectedLf": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+        "actualLf": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/mineru-service.ts",
+        "expectedRaw": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+        "actualRaw": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+        "rawMatches": true,
+        "expectedLf": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+        "actualLf": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/ocr-quality-report.ts",
+        "expectedRaw": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+        "actualRaw": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+        "rawMatches": true,
+        "expectedLf": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+        "actualLf": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/route-record-store.ts",
+        "expectedRaw": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+        "actualRaw": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+        "rawMatches": true,
+        "expectedLf": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+        "actualLf": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/service.ts",
+        "expectedRaw": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+        "actualRaw": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+        "rawMatches": true,
+        "expectedLf": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+        "actualLf": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/sidecar/supervisor.ts",
+        "expectedRaw": "8f45d2093f3641e8a4d29d349462920019602b586ec3bb9621074371bf78cccd",
+        "actualRaw": "8f45d2093f3641e8a4d29d349462920019602b586ec3bb9621074371bf78cccd",
+        "rawMatches": true,
+        "expectedLf": "8f45d2093f3641e8a4d29d349462920019602b586ec3bb9621074371bf78cccd",
+        "actualLf": "8f45d2093f3641e8a4d29d349462920019602b586ec3bb9621074371bf78cccd",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/window.ts",
+        "expectedRaw": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+        "actualRaw": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+        "rawMatches": true,
+        "expectedLf": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+        "actualLf": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace-acceptance.ts",
+        "expectedRaw": "bcddcc351a5d3ad65e5d568ddd2f65e816afe6001e2c775b3decb344ba5da8df",
+        "actualRaw": "bcddcc351a5d3ad65e5d568ddd2f65e816afe6001e2c775b3decb344ba5da8df",
+        "rawMatches": true,
+        "expectedLf": "bcddcc351a5d3ad65e5d568ddd2f65e816afe6001e2c775b3decb344ba5da8df",
+        "actualLf": "bcddcc351a5d3ad65e5d568ddd2f65e816afe6001e2c775b3decb344ba5da8df",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/atomic-file.ts",
+        "expectedRaw": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+        "actualRaw": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+        "rawMatches": true,
+        "expectedLf": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+        "actualLf": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/layout.ts",
+        "expectedRaw": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+        "actualRaw": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+        "rawMatches": true,
+        "expectedLf": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+        "actualLf": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/legacy-history-export.ts",
+        "expectedRaw": "f77e9a1435c19e731916b1d5a3acc474b060b3ccc543ad7b01aaf9b5537df853",
+        "actualRaw": "f77e9a1435c19e731916b1d5a3acc474b060b3ccc543ad7b01aaf9b5537df853",
+        "rawMatches": true,
+        "expectedLf": "f77e9a1435c19e731916b1d5a3acc474b060b3ccc543ad7b01aaf9b5537df853",
+        "actualLf": "f77e9a1435c19e731916b1d5a3acc474b060b3ccc543ad7b01aaf9b5537df853",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/migration-coordinator.ts",
+        "expectedRaw": "a8b324693481355652825ec867b504ad5cd80e3db7b9f9b3078cace40a9fa3b5",
+        "actualRaw": "a8b324693481355652825ec867b504ad5cd80e3db7b9f9b3078cace40a9fa3b5",
+        "rawMatches": true,
+        "expectedLf": "a8b324693481355652825ec867b504ad5cd80e3db7b9f9b3078cace40a9fa3b5",
+        "actualLf": "a8b324693481355652825ec867b504ad5cd80e3db7b9f9b3078cace40a9fa3b5",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/migration-engine.ts",
+        "expectedRaw": "e7c9b669f9a2cbaf2c0099b85a3275a01428a98ec3f8dfb091288094e0c5a6a2",
+        "actualRaw": "e7c9b669f9a2cbaf2c0099b85a3275a01428a98ec3f8dfb091288094e0c5a6a2",
+        "rawMatches": true,
+        "expectedLf": "e7c9b669f9a2cbaf2c0099b85a3275a01428a98ec3f8dfb091288094e0c5a6a2",
+        "actualLf": "e7c9b669f9a2cbaf2c0099b85a3275a01428a98ec3f8dfb091288094e0c5a6a2",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/migration-source.ts",
+        "expectedRaw": "fc8ce81a16d33f616dc65c383e6d062394600067df3d9f637a715ea2f632b331",
+        "actualRaw": "fc8ce81a16d33f616dc65c383e6d062394600067df3d9f637a715ea2f632b331",
+        "rawMatches": true,
+        "expectedLf": "fc8ce81a16d33f616dc65c383e6d062394600067df3d9f637a715ea2f632b331",
+        "actualLf": "fc8ce81a16d33f616dc65c383e6d062394600067df3d9f637a715ea2f632b331",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/recovery-io.ts",
+        "expectedRaw": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+        "actualRaw": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+        "rawMatches": true,
+        "expectedLf": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+        "actualLf": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/register.ts",
+        "expectedRaw": "9178ff93e535f991d1b1f14a5cb3a5599e848fae91c5e084a9bc52f60454853f",
+        "actualRaw": "9178ff93e535f991d1b1f14a5cb3a5599e848fae91c5e084a9bc52f60454853f",
+        "rawMatches": true,
+        "expectedLf": "9178ff93e535f991d1b1f14a5cb3a5599e848fae91c5e084a9bc52f60454853f",
+        "actualLf": "9178ff93e535f991d1b1f14a5cb3a5599e848fae91c5e084a9bc52f60454853f",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/switch-steps.ts",
+        "expectedRaw": "23ad2d212e7a690fbb3d78f9305f7d6e7c6f699b0705a05472328066578151e2",
+        "actualRaw": "23ad2d212e7a690fbb3d78f9305f7d6e7c6f699b0705a05472328066578151e2",
+        "rawMatches": true,
+        "expectedLf": "23ad2d212e7a690fbb3d78f9305f7d6e7c6f699b0705a05472328066578151e2",
+        "actualLf": "23ad2d212e7a690fbb3d78f9305f7d6e7c6f699b0705a05472328066578151e2",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/v2-workspace.ts",
+        "expectedRaw": "b8a6dfd83f568bfa1747e373a439730415993e594dc18024d9296ee216169e46",
+        "actualRaw": "b8a6dfd83f568bfa1747e373a439730415993e594dc18024d9296ee216169e46",
+        "rawMatches": true,
+        "expectedLf": "b8a6dfd83f568bfa1747e373a439730415993e594dc18024d9296ee216169e46",
+        "actualLf": "b8a6dfd83f568bfa1747e373a439730415993e594dc18024d9296ee216169e46",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/workspace-controller.ts",
+        "expectedRaw": "9a131f3929605f8c4c70128a27f580e91d08d8956521a380ca4d13a6c34f9a5a",
+        "actualRaw": "9a131f3929605f8c4c70128a27f580e91d08d8956521a380ca4d13a6c34f9a5a",
+        "rawMatches": true,
+        "expectedLf": "9a131f3929605f8c4c70128a27f580e91d08d8956521a380ca4d13a6c34f9a5a",
+        "actualLf": "9a131f3929605f8c4c70128a27f580e91d08d8956521a380ca4d13a6c34f9a5a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/electron/workspace/workspace-store.ts",
+        "expectedRaw": "9900fdeb1a1f2ce20f59db376c1fb15ad70eb943590ec4ccf240d7301a23747b",
+        "actualRaw": "9900fdeb1a1f2ce20f59db376c1fb15ad70eb943590ec4ccf240d7301a23747b",
+        "rawMatches": true,
+        "expectedLf": "9900fdeb1a1f2ce20f59db376c1fb15ad70eb943590ec4ccf240d7301a23747b",
+        "actualLf": "9900fdeb1a1f2ce20f59db376c1fb15ad70eb943590ec4ccf240d7301a23747b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "expectedRaw": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+        "actualRaw": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+        "rawMatches": true,
+        "expectedLf": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+        "actualLf": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/activation-contract.ts",
+        "expectedRaw": "6d9683bcf69c6cf43194dc394b8f3cd1cd4e8ce65952a93ccd457ffe79a49614",
+        "actualRaw": "6d9683bcf69c6cf43194dc394b8f3cd1cd4e8ce65952a93ccd457ffe79a49614",
+        "rawMatches": true,
+        "expectedLf": "6d9683bcf69c6cf43194dc394b8f3cd1cd4e8ce65952a93ccd457ffe79a49614",
+        "actualLf": "6d9683bcf69c6cf43194dc394b8f3cd1cd4e8ce65952a93ccd457ffe79a49614",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/agent-access-contract.ts",
+        "expectedRaw": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+        "actualRaw": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+        "rawMatches": true,
+        "expectedLf": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+        "actualLf": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/agent-index-contract.ts",
+        "expectedRaw": "12fab32bdfe3bcda84976b8f2a077212ce5db0a072d87da87920d9b856f6f6f2",
+        "actualRaw": "12fab32bdfe3bcda84976b8f2a077212ce5db0a072d87da87920d9b856f6f6f2",
+        "rawMatches": true,
+        "expectedLf": "010fa1e4f533f3481e4788d95d18f5fd9428a9900c190c2ea3037ed93ee82e93",
+        "actualLf": "010fa1e4f533f3481e4788d95d18f5fd9428a9900c190c2ea3037ed93ee82e93",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/agent-instructions.ts",
+        "expectedRaw": "0c4e1bc5770015969a9e13afe39f52c9f3d8f3e9ebddc8a1634d801a7667982f",
+        "actualRaw": "0c4e1bc5770015969a9e13afe39f52c9f3d8f3e9ebddc8a1634d801a7667982f",
+        "rawMatches": true,
+        "expectedLf": "0c4e1bc5770015969a9e13afe39f52c9f3d8f3e9ebddc8a1634d801a7667982f",
+        "actualLf": "0c4e1bc5770015969a9e13afe39f52c9f3d8f3e9ebddc8a1634d801a7667982f",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/agent-policy.ts",
+        "expectedRaw": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+        "actualRaw": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+        "rawMatches": true,
+        "expectedLf": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+        "actualLf": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/atomic-release-contract.ts",
+        "expectedRaw": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+        "actualRaw": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+        "rawMatches": true,
+        "expectedLf": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+        "actualLf": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/batch-contract.ts",
+        "expectedRaw": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+        "actualRaw": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+        "rawMatches": true,
+        "expectedLf": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+        "actualLf": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/case-client.ts",
+        "expectedRaw": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+        "actualRaw": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+        "rawMatches": true,
+        "expectedLf": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+        "actualLf": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/case-contract.ts",
+        "expectedRaw": "1e86967eb3b5cad7d291e8a3d4c9c92f10c75d98a152e851375c7ec85bcea086",
+        "actualRaw": "1e86967eb3b5cad7d291e8a3d4c9c92f10c75d98a152e851375c7ec85bcea086",
+        "rawMatches": true,
+        "expectedLf": "1e86967eb3b5cad7d291e8a3d4c9c92f10c75d98a152e851375c7ec85bcea086",
+        "actualLf": "1e86967eb3b5cad7d291e8a3d4c9c92f10c75d98a152e851375c7ec85bcea086",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/case-digest.ts",
+        "expectedRaw": "4e7ee94fb599841ca5436cba4ad240585e88d16232e4fc8162f515b6efbfde24",
+        "actualRaw": "4e7ee94fb599841ca5436cba4ad240585e88d16232e4fc8162f515b6efbfde24",
+        "rawMatches": true,
+        "expectedLf": "4e7ee94fb599841ca5436cba4ad240585e88d16232e4fc8162f515b6efbfde24",
+        "actualLf": "4e7ee94fb599841ca5436cba4ad240585e88d16232e4fc8162f515b6efbfde24",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/decision-contract.ts",
+        "expectedRaw": "3a40abe6b2d35e9896434ba73d9b45d99e355d1173de792edb50ee5f6f32d5fd",
+        "actualRaw": "3a40abe6b2d35e9896434ba73d9b45d99e355d1173de792edb50ee5f6f32d5fd",
+        "rawMatches": true,
+        "expectedLf": "030e57eab0ffa4b96a26fc64dfffcee33a03ea91bf33b06ea84ca3d25a443e2c",
+        "actualLf": "030e57eab0ffa4b96a26fc64dfffcee33a03ea91bf33b06ea84ca3d25a443e2c",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/final-region-contract.ts",
+        "expectedRaw": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+        "actualRaw": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+        "rawMatches": true,
+        "expectedLf": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+        "actualLf": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/import-contract.ts",
+        "expectedRaw": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+        "actualRaw": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+        "rawMatches": true,
+        "expectedLf": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+        "actualLf": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/ipc-client.ts",
+        "expectedRaw": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+        "actualRaw": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+        "rawMatches": true,
+        "expectedLf": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+        "actualLf": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/ipc-contract.ts",
+        "expectedRaw": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+        "actualRaw": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+        "rawMatches": true,
+        "expectedLf": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+        "actualLf": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/manual-contract.ts",
+        "expectedRaw": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+        "actualRaw": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+        "rawMatches": true,
+        "expectedLf": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+        "actualLf": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/migration-contract.ts",
+        "expectedRaw": "c4059c03da84009bb13a7ee355fcea731d5325ea4200d10b024a8fc23a785596",
+        "actualRaw": "c4059c03da84009bb13a7ee355fcea731d5325ea4200d10b024a8fc23a785596",
+        "rawMatches": true,
+        "expectedLf": "c4059c03da84009bb13a7ee355fcea731d5325ea4200d10b024a8fc23a785596",
+        "actualLf": "c4059c03da84009bb13a7ee355fcea731d5325ea4200d10b024a8fc23a785596",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/ocr-contract.ts",
+        "expectedRaw": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+        "actualRaw": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+        "rawMatches": true,
+        "expectedLf": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+        "actualLf": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/pdf-routing-contract.ts",
+        "expectedRaw": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+        "actualRaw": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+        "rawMatches": true,
+        "expectedLf": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+        "actualLf": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/preview-contract.ts",
+        "expectedRaw": "19a2bdccf9a558d88bbb9a7f3f656ed47abf150a0eeae50ea09d2f9c45207ed7",
+        "actualRaw": "19a2bdccf9a558d88bbb9a7f3f656ed47abf150a0eeae50ea09d2f9c45207ed7",
+        "rawMatches": true,
+        "expectedLf": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
+        "actualLf": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/publication-generation-contract.ts",
+        "expectedRaw": "9df7adb7035d2e01ef9a99280be243130cc9e61e68cbc00e327219cc6c6e5ebc",
+        "actualRaw": "9df7adb7035d2e01ef9a99280be243130cc9e61e68cbc00e327219cc6c6e5ebc",
+        "rawMatches": true,
+        "expectedLf": "9df7adb7035d2e01ef9a99280be243130cc9e61e68cbc00e327219cc6c6e5ebc",
+        "actualLf": "9df7adb7035d2e01ef9a99280be243130cc9e61e68cbc00e327219cc6c6e5ebc",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/region-contract.ts",
+        "expectedRaw": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+        "actualRaw": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+        "rawMatches": true,
+        "expectedLf": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+        "actualLf": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/region-render-contract.ts",
+        "expectedRaw": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+        "actualRaw": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+        "rawMatches": true,
+        "expectedLf": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+        "actualLf": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/release-actions-contract.ts",
+        "expectedRaw": "00f614a62385e2c5dc4eaf49d8afc12d0ab3f2c93c87ef0d65809e1b2a230e3e",
+        "actualRaw": "00f614a62385e2c5dc4eaf49d8afc12d0ab3f2c93c87ef0d65809e1b2a230e3e",
+        "rawMatches": true,
+        "expectedLf": "00f614a62385e2c5dc4eaf49d8afc12d0ab3f2c93c87ef0d65809e1b2a230e3e",
+        "actualLf": "00f614a62385e2c5dc4eaf49d8afc12d0ab3f2c93c87ef0d65809e1b2a230e3e",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/release-allowlist-contract.ts",
+        "expectedRaw": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+        "actualRaw": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+        "rawMatches": true,
+        "expectedLf": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+        "actualLf": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/release-audit-contract.ts",
+        "expectedRaw": "ca062115e932f3dca73f003298e463072b227488f6d4175a971f8278f1f61d91",
+        "actualRaw": "ca062115e932f3dca73f003298e463072b227488f6d4175a971f8278f1f61d91",
+        "rawMatches": true,
+        "expectedLf": "ca062115e932f3dca73f003298e463072b227488f6d4175a971f8278f1f61d91",
+        "actualLf": "ca062115e932f3dca73f003298e463072b227488f6d4175a971f8278f1f61d91",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/release-client.ts",
+        "expectedRaw": "7a096fe47c32de0925f681aa881bc2d7642f1288b652462a52ca946cf8ecb12b",
+        "actualRaw": "7a096fe47c32de0925f681aa881bc2d7642f1288b652462a52ca946cf8ecb12b",
+        "rawMatches": true,
+        "expectedLf": "7a096fe47c32de0925f681aa881bc2d7642f1288b652462a52ca946cf8ecb12b",
+        "actualLf": "7a096fe47c32de0925f681aa881bc2d7642f1288b652462a52ca946cf8ecb12b",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/release-contract.ts",
+        "expectedRaw": "059ac38d277a7e3ab5d650292163278743d25219df906f2365e44d121fb47e92",
+        "actualRaw": "059ac38d277a7e3ab5d650292163278743d25219df906f2365e44d121fb47e92",
+        "rawMatches": true,
+        "expectedLf": "059ac38d277a7e3ab5d650292163278743d25219df906f2365e44d121fb47e92",
+        "actualLf": "059ac38d277a7e3ab5d650292163278743d25219df906f2365e44d121fb47e92",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/review-context.ts",
+        "expectedRaw": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+        "actualRaw": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+        "rawMatches": true,
+        "expectedLf": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+        "actualLf": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/review-contract.ts",
+        "expectedRaw": "dbd9acc3d176aabdd258258f2f147e2a27137e2903e5ae6cf84ad6db58c7a356",
+        "actualRaw": "dbd9acc3d176aabdd258258f2f147e2a27137e2903e5ae6cf84ad6db58c7a356",
+        "rawMatches": true,
+        "expectedLf": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+        "actualLf": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/review-readiness-contract.ts",
+        "expectedRaw": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+        "actualRaw": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+        "rawMatches": true,
+        "expectedLf": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+        "actualLf": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/routing-contract.ts",
+        "expectedRaw": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+        "actualRaw": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+        "rawMatches": true,
+        "expectedLf": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+        "actualLf": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/safe-markdown-contract.ts",
+        "expectedRaw": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+        "actualRaw": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+        "rawMatches": true,
+        "expectedLf": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+        "actualLf": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/sensitive-contract.ts",
+        "expectedRaw": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+        "actualRaw": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+        "rawMatches": true,
+        "expectedLf": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+        "actualLf": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/sidecar-contract.ts",
+        "expectedRaw": "21b2f0f28897ac860dd8f216ebea42be4d3e7592a77cf78c106a46710f5b6fdb",
+        "actualRaw": "21b2f0f28897ac860dd8f216ebea42be4d3e7592a77cf78c106a46710f5b6fdb",
+        "rawMatches": true,
+        "expectedLf": "21b2f0f28897ac860dd8f216ebea42be4d3e7592a77cf78c106a46710f5b6fdb",
+        "actualLf": "21b2f0f28897ac860dd8f216ebea42be4d3e7592a77cf78c106a46710f5b6fdb",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/signature-v2-contract.ts",
+        "expectedRaw": "aed5d4f8fa741e323661a0066b63716ae3e3e74ac3b95b4932b75ba9debaa27e",
+        "actualRaw": "aed5d4f8fa741e323661a0066b63716ae3e3e74ac3b95b4932b75ba9debaa27e",
+        "rawMatches": true,
+        "expectedLf": "aed5d4f8fa741e323661a0066b63716ae3e3e74ac3b95b4932b75ba9debaa27e",
+        "actualLf": "aed5d4f8fa741e323661a0066b63716ae3e3e74ac3b95b4932b75ba9debaa27e",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/source-binding.ts",
+        "expectedRaw": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+        "actualRaw": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+        "rawMatches": true,
+        "expectedLf": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+        "actualLf": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/workspace-client.ts",
+        "expectedRaw": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+        "actualRaw": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+        "rawMatches": true,
+        "expectedLf": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+        "actualLf": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+        "lfMatches": true
+      },
+      {
+        "path": "desktop/shared/workspace-contract.ts",
+        "expectedRaw": "7e45da00fd0d238cbaf68cc4005ac825732a84311b77285f9a41feb6ad44040c",
+        "actualRaw": "7e45da00fd0d238cbaf68cc4005ac825732a84311b77285f9a41feb6ad44040c",
+        "rawMatches": true,
+        "expectedLf": "7e45da00fd0d238cbaf68cc4005ac825732a84311b77285f9a41feb6ad44040c",
+        "actualLf": "7e45da00fd0d238cbaf68cc4005ac825732a84311b77285f9a41feb6ad44040c",
+        "lfMatches": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/regions.py",
+        "expectedRaw": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "actualRaw": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "rawMatches": true,
+        "expectedLf": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "actualLf": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "lfMatches": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sidecar_worker.py",
+        "expectedRaw": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "actualRaw": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "rawMatches": true,
+        "expectedLf": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "actualLf": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "lfMatches": true
+      },
+      {
+        "path": "tools/windows/build-mineru-host.mjs",
+        "expectedRaw": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+        "actualRaw": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+        "rawMatches": true,
+        "expectedLf": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+        "actualLf": "4e1d15fe3080527e4a2c58dd9594eec8aef6e454fa81a148d6a2a7f59ae05667",
+        "lfMatches": true
+      },
+      {
+        "path": "tools/windows/build-sidecar-host.mjs",
+        "expectedRaw": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+        "actualRaw": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+        "rawMatches": true,
+        "expectedLf": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+        "actualLf": "62bf3f1407601da9d7aa25b5c3d92468fa021550c51d5e2b1c0914f19b275b94",
+        "lfMatches": true
+      },
+      {
+        "path": "tools/windows/pin-pe-volatile.mjs",
+        "expectedRaw": "65af076d1502d2f151f87557b17c5d3a61478f2b447aac1028d9a7ef1d706037",
+        "actualRaw": "65af076d1502d2f151f87557b17c5d3a61478f2b447aac1028d9a7ef1d706037",
+        "rawMatches": true,
+        "expectedLf": "65af076d1502d2f151f87557b17c5d3a61478f2b447aac1028d9a7ef1d706037",
+        "actualLf": "65af076d1502d2f151f87557b17c5d3a61478f2b447aac1028d9a7ef1d706037",
+        "lfMatches": true
+      }
+    ],
+    "inputMismatches": []
+  },
+  "zip": {
+    "path": "WB08-mixed-region-repair-0787366b.zip",
+    "bytes": 1925478,
+    "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d",
+    "expectedBytes": 1925478,
+    "expectedSha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d",
+    "crcProbe": {
+      "method": "Python -B zipfile.testzip plus read/hash every member; no extraction",
+      "exitCode": 0,
+      "error": null,
+      "stderrBytes": 0
+    },
+    "crcPassed": true,
+    "members": [
+      {
+        "path": "WB08-mixed-region-repair/apply-repair.cmd",
+        "bytes": 344,
+        "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+      },
+      {
+        "path": "WB08-mixed-region-repair/apply-repair.ps1",
+        "bytes": 31128,
+        "sha256": "7fc005226b6b5d4172208e41a135bb58b611e87e84da8d76d2490f8e91b6d891"
+      },
+      {
+        "path": "WB08-mixed-region-repair/README.txt",
+        "bytes": 3194,
+        "sha256": "f4ce70fc97d2c4130cacbdb72b465d622cc26ce227832f7b0187c89461b64def"
+      },
+      {
+        "path": "WB08-mixed-region-repair/repair-contract.json",
+        "bytes": 15532,
+        "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/python-core/desensitizer_core/sidecar_worker.py",
+        "bytes": 136900,
+        "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/python-core/desensitizer_core/sensitive/regions.py",
+        "bytes": 54078,
+        "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/out/native/SidecarHost.exe",
+        "bytes": 77824,
+        "sha256": "f832cc4baf27b6ea0f6c003308c535c00e1e36394d7f6f607e86689cecf5d91b"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/out/native/MineruHost.exe",
+        "bytes": 66560,
+        "sha256": "357776c60e875a269959ae9b0a2b7894d441301a8e442db6579c5231f776e61b"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/out/main/index.js",
+        "bytes": 1958,
+        "sha256": "b4b40b325563296982a2394636c776cd652e8fe0950b38a23fa51fd48ee478e7"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/out/main/chunks/acceptance-material-DlOrjlWm.js",
+        "bytes": 1675,
+        "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/out/main/chunks/acceptance-ocr-BlMgRvh2.js",
+        "bytes": 5165,
+        "sha256": "b7cfb8117ed3fc58f519ed10c38ba2335b55d0392083486c940288decf0391ac"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/out/main/chunks/window-Bsmbn-rA.js",
+        "bytes": 1298541,
+        "sha256": "e97eeb28fa326d3c88b9c265bd3a4f92df6447831fa9d8e933562f009f9b4930"
+      },
+      {
+        "path": "WB08-mixed-region-repair/payload/便携清单.json",
+        "bytes": 7230776,
+        "sha256": "1b4e0efcf0734f1506e0fcb829152494aefb7bbe9148b612b420bcebf1995985"
+      }
+    ],
+    "memberNamesMatch": true,
+    "identityMatches": true
+  },
+  "bundle": {
+    "expectedMembers": 13,
+    "entries": [
+      {
+        "member": "apply-repair.cmd",
+        "working": {
+          "bytes": 344,
+          "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+        },
+        "committed": {
+          "bytes": 344,
+          "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/apply-repair.cmd",
+          "bytes": 344,
+          "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "apply-repair.ps1",
+        "working": {
+          "bytes": 31128,
+          "sha256": "7fc005226b6b5d4172208e41a135bb58b611e87e84da8d76d2490f8e91b6d891"
+        },
+        "committed": {
+          "bytes": 31128,
+          "sha256": "7fc005226b6b5d4172208e41a135bb58b611e87e84da8d76d2490f8e91b6d891"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/apply-repair.ps1",
+          "bytes": 31128,
+          "sha256": "7fc005226b6b5d4172208e41a135bb58b611e87e84da8d76d2490f8e91b6d891"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "README.txt",
+        "working": {
+          "bytes": 3194,
+          "sha256": "f4ce70fc97d2c4130cacbdb72b465d622cc26ce227832f7b0187c89461b64def"
+        },
+        "committed": {
+          "bytes": 3194,
+          "sha256": "f4ce70fc97d2c4130cacbdb72b465d622cc26ce227832f7b0187c89461b64def"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/README.txt",
+          "bytes": 3194,
+          "sha256": "f4ce70fc97d2c4130cacbdb72b465d622cc26ce227832f7b0187c89461b64def"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "repair-contract.json",
+        "working": {
+          "bytes": 15532,
+          "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+        },
+        "committed": {
+          "bytes": 15532,
+          "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/repair-contract.json",
+          "bytes": 15532,
+          "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/python-core/desensitizer_core/sidecar_worker.py",
+        "working": {
+          "bytes": 136900,
+          "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+        },
+        "committed": {
+          "bytes": 136900,
+          "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/python-core/desensitizer_core/sidecar_worker.py",
+          "bytes": 136900,
+          "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/python-core/desensitizer_core/sensitive/regions.py",
+        "working": {
+          "bytes": 54078,
+          "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433"
+        },
+        "committed": {
+          "bytes": 54078,
+          "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/python-core/desensitizer_core/sensitive/regions.py",
+          "bytes": 54078,
+          "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/out/native/SidecarHost.exe",
+        "working": {
+          "bytes": 77824,
+          "sha256": "f832cc4baf27b6ea0f6c003308c535c00e1e36394d7f6f607e86689cecf5d91b"
+        },
+        "committed": {
+          "bytes": 77824,
+          "sha256": "f832cc4baf27b6ea0f6c003308c535c00e1e36394d7f6f607e86689cecf5d91b"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/out/native/SidecarHost.exe",
+          "bytes": 77824,
+          "sha256": "f832cc4baf27b6ea0f6c003308c535c00e1e36394d7f6f607e86689cecf5d91b"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/out/native/MineruHost.exe",
+        "working": {
+          "bytes": 66560,
+          "sha256": "357776c60e875a269959ae9b0a2b7894d441301a8e442db6579c5231f776e61b"
+        },
+        "committed": {
+          "bytes": 66560,
+          "sha256": "357776c60e875a269959ae9b0a2b7894d441301a8e442db6579c5231f776e61b"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/out/native/MineruHost.exe",
+          "bytes": 66560,
+          "sha256": "357776c60e875a269959ae9b0a2b7894d441301a8e442db6579c5231f776e61b"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/out/main/index.js",
+        "working": {
+          "bytes": 1958,
+          "sha256": "b4b40b325563296982a2394636c776cd652e8fe0950b38a23fa51fd48ee478e7"
+        },
+        "committed": {
+          "bytes": 1958,
+          "sha256": "b4b40b325563296982a2394636c776cd652e8fe0950b38a23fa51fd48ee478e7"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/out/main/index.js",
+          "bytes": 1958,
+          "sha256": "b4b40b325563296982a2394636c776cd652e8fe0950b38a23fa51fd48ee478e7"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/out/main/chunks/acceptance-material-DlOrjlWm.js",
+        "working": {
+          "bytes": 1675,
+          "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03"
+        },
+        "committed": {
+          "bytes": 1675,
+          "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/out/main/chunks/acceptance-material-DlOrjlWm.js",
+          "bytes": 1675,
+          "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/out/main/chunks/acceptance-ocr-BlMgRvh2.js",
+        "working": {
+          "bytes": 5165,
+          "sha256": "b7cfb8117ed3fc58f519ed10c38ba2335b55d0392083486c940288decf0391ac"
+        },
+        "committed": {
+          "bytes": 5165,
+          "sha256": "b7cfb8117ed3fc58f519ed10c38ba2335b55d0392083486c940288decf0391ac"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/out/main/chunks/acceptance-ocr-BlMgRvh2.js",
+          "bytes": 5165,
+          "sha256": "b7cfb8117ed3fc58f519ed10c38ba2335b55d0392083486c940288decf0391ac"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/out/main/chunks/window-Bsmbn-rA.js",
+        "working": {
+          "bytes": 1298541,
+          "sha256": "e97eeb28fa326d3c88b9c265bd3a4f92df6447831fa9d8e933562f009f9b4930"
+        },
+        "committed": {
+          "bytes": 1298541,
+          "sha256": "e97eeb28fa326d3c88b9c265bd3a4f92df6447831fa9d8e933562f009f9b4930"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/out/main/chunks/window-Bsmbn-rA.js",
+          "bytes": 1298541,
+          "sha256": "e97eeb28fa326d3c88b9c265bd3a4f92df6447831fa9d8e933562f009f9b4930"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      },
+      {
+        "member": "payload/便携清单.json",
+        "working": {
+          "bytes": 7230776,
+          "sha256": "1b4e0efcf0734f1506e0fcb829152494aefb7bbe9148b612b420bcebf1995985"
+        },
+        "committed": {
+          "bytes": 7230776,
+          "sha256": "1b4e0efcf0734f1506e0fcb829152494aefb7bbe9148b612b420bcebf1995985"
+        },
+        "workingMatchesCommitted": true,
+        "error": null,
+        "archive": {
+          "path": "WB08-mixed-region-repair/payload/便携清单.json",
+          "bytes": 7230776,
+          "sha256": "1b4e0efcf0734f1506e0fcb829152494aefb7bbe9148b612b420bcebf1995985"
+        },
+        "archiveMatchesWorking": true,
+        "archiveMatchesCommitted": true
+      }
+    ],
+    "allArchiveVsWorkingBytesEqual": true,
+    "allArchiveVsCommittedBlobBytesEqual": true,
+    "committedBundleHead": "d29f4fd2b1eac64f581ee2c1b7ff8ba7339f4b8d"
+  },
+  "hostPins": {
+    "method": "Read-only equivalent of asset-validation.test.mjs integrity-table body; no test module or native executable was run.",
+    "comparisonRule": "All 67 pins are raw-byte SHA256. Two changed Python inputs come from frozen payload; 65 unchanged prerequisites come from selected exact T baseline and must also equal private staging. Each path/hash must appear as UTF16LE in its frozen PE.",
+    "unionCount": 67,
+    "unchangedPrerequisiteCount": 65,
+    "expectedUnion": 67,
+    "expectedUnchanged": 65,
+    "hosts": [
+      {
+        "path": "out/native/SidecarHost.exe",
+        "bytes": 77824,
+        "sha256": "f832cc4baf27b6ea0f6c003308c535c00e1e36394d7f6f607e86689cecf5d91b",
+        "tablePinCount": 56,
+        "embeddedPinCount": 56,
+        "contractMatches": true
+      },
+      {
+        "path": "out/native/MineruHost.exe",
+        "bytes": 66560,
+        "sha256": "357776c60e875a269959ae9b0a2b7894d441301a8e442db6579c5231f776e61b",
+        "tablePinCount": 13,
+        "embeddedPinCount": 13,
+        "contractMatches": true
+      }
+    ],
+    "pins": [
+      {
+        "path": "python-core/desensitizer_core/markitdown_adapter.py",
+        "sha256": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+        "bytes": 17169,
+        "origin": "baseline",
+        "actualSha256": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+        "privateStageSha256": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/markitdown_runtime.py",
+        "sha256": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+        "bytes": 7139,
+        "origin": "baseline",
+        "actualSha256": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+        "privateStageSha256": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_adapter.py",
+        "sha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+        "bytes": 11082,
+        "origin": "baseline",
+        "actualSha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+        "privateStageSha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_ocr.py",
+        "sha256": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+        "bytes": 28572,
+        "origin": "baseline",
+        "actualSha256": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+        "privateStageSha256": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_scored.py",
+        "sha256": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+        "bytes": 11100,
+        "origin": "baseline",
+        "actualSha256": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+        "privateStageSha256": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_worker.py",
+        "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+        "bytes": 12203,
+        "origin": "baseline",
+        "actualSha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+        "privateStageSha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/ocr_quality.py",
+        "sha256": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+        "bytes": 12284,
+        "origin": "baseline",
+        "actualSha256": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+        "privateStageSha256": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/__init__.py",
+        "sha256": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+        "bytes": 3748,
+        "origin": "baseline",
+        "actualSha256": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+        "privateStageSha256": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/agent_access.py",
+        "sha256": "f5159767959d2e876befd9903a60a2268a413a84b423c5074d8e66e533264959",
+        "bytes": 60598,
+        "origin": "baseline",
+        "actualSha256": "f5159767959d2e876befd9903a60a2268a413a84b423c5074d8e66e533264959",
+        "privateStageSha256": "f5159767959d2e876befd9903a60a2268a413a84b423c5074d8e66e533264959",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/agent_index.py",
+        "sha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+        "bytes": 45422,
+        "origin": "baseline",
+        "actualSha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+        "privateStageSha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/atomic_release.py",
+        "sha256": "62c357147b19fc0aaa6fc1b9a0adcee863bdae0e65fc9f45c8d578ad705cf13d",
+        "bytes": 92086,
+        "origin": "baseline",
+        "actualSha256": "62c357147b19fc0aaa6fc1b9a0adcee863bdae0e65fc9f45c8d578ad705cf13d",
+        "privateStageSha256": "62c357147b19fc0aaa6fc1b9a0adcee863bdae0e65fc9f45c8d578ad705cf13d",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/final_text.py",
+        "sha256": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+        "bytes": 8203,
+        "origin": "baseline",
+        "actualSha256": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+        "privateStageSha256": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/publication_v2.py",
+        "sha256": "38e0d394718dda2c269a8fdc21a63c9cb2337b84ee2e3b490048e69852641d9f",
+        "bytes": 7349,
+        "origin": "baseline",
+        "actualSha256": "38e0d394718dda2c269a8fdc21a63c9cb2337b84ee2e3b490048e69852641d9f",
+        "privateStageSha256": "38e0d394718dda2c269a8fdc21a63c9cb2337b84ee2e3b490048e69852641d9f",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/release_allowlist.py",
+        "sha256": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+        "bytes": 35331,
+        "origin": "baseline",
+        "actualSha256": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+        "privateStageSha256": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/safe_markdown.py",
+        "sha256": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+        "bytes": 50269,
+        "origin": "baseline",
+        "actualSha256": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+        "privateStageSha256": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/signature_v2.py",
+        "sha256": "b465a24fb4cf690d4ec9f351e2ab0c7d2804ab6af328d837d165f36b02c90a6e",
+        "bytes": 5452,
+        "origin": "baseline",
+        "actualSha256": "b465a24fb4cf690d4ec9f351e2ab0c7d2804ab6af328d837d165f36b02c90a6e",
+        "privateStageSha256": "b465a24fb4cf690d4ec9f351e2ab0c7d2804ab6af328d837d165f36b02c90a6e",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/publish/windows_acl.py",
+        "sha256": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+        "bytes": 6425,
+        "origin": "baseline",
+        "actualSha256": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+        "privateStageSha256": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/__init__.py",
+        "sha256": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+        "bytes": 16166,
+        "origin": "baseline",
+        "actualSha256": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+        "privateStageSha256": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/audit.py",
+        "sha256": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
+        "bytes": 28685,
+        "origin": "baseline",
+        "actualSha256": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
+        "privateStageSha256": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/batch.py",
+        "sha256": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+        "bytes": 28885,
+        "origin": "baseline",
+        "actualSha256": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+        "privateStageSha256": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/categories.py",
+        "sha256": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+        "bytes": 9189,
+        "origin": "baseline",
+        "actualSha256": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+        "privateStageSha256": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/checked_io.py",
+        "sha256": "f5af2b7704bde2426800dfa8b3ab533d48757d76c5fab9fa8d8c434f770f28af",
+        "bytes": 13537,
+        "origin": "baseline",
+        "actualSha256": "f5af2b7704bde2426800dfa8b3ab533d48757d76c5fab9fa8d8c434f770f28af",
+        "privateStageSha256": "f5af2b7704bde2426800dfa8b3ab533d48757d76c5fab9fa8d8c434f770f28af",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/container.py",
+        "sha256": "9207e1d410c732c3cc5e7cad756953a0f32022b01496acbf2c77b624ad8684f9",
+        "bytes": 6623,
+        "origin": "baseline",
+        "actualSha256": "9207e1d410c732c3cc5e7cad756953a0f32022b01496acbf2c77b624ad8684f9",
+        "privateStageSha256": "9207e1d410c732c3cc5e7cad756953a0f32022b01496acbf2c77b624ad8684f9",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/context.py",
+        "sha256": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+        "bytes": 7673,
+        "origin": "baseline",
+        "actualSha256": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+        "privateStageSha256": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/decisions.py",
+        "sha256": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+        "bytes": 38305,
+        "origin": "baseline",
+        "actualSha256": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+        "privateStageSha256": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/folding.py",
+        "sha256": "5e975f9a88f0dd856f46133916fddd0a102294a3de6a020c308ac9316b2e78c8",
+        "bytes": 20543,
+        "origin": "baseline",
+        "actualSha256": "5e975f9a88f0dd856f46133916fddd0a102294a3de6a020c308ac9316b2e78c8",
+        "privateStageSha256": "5e975f9a88f0dd856f46133916fddd0a102294a3de6a020c308ac9316b2e78c8",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/manual.py",
+        "sha256": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+        "bytes": 57404,
+        "origin": "baseline",
+        "actualSha256": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+        "privateStageSha256": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/migration_v2.py",
+        "sha256": "e8edfd4766ec54e39ef11fd3648af7dcabee747bf72109ef15a1ecd9f07dd0d9",
+        "bytes": 3433,
+        "origin": "baseline",
+        "actualSha256": "e8edfd4766ec54e39ef11fd3648af7dcabee747bf72109ef15a1ecd9f07dd0d9",
+        "privateStageSha256": "e8edfd4766ec54e39ef11fd3648af7dcabee747bf72109ef15a1ecd9f07dd0d9",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/passphrase.py",
+        "sha256": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+        "bytes": 19213,
+        "origin": "baseline",
+        "actualSha256": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+        "privateStageSha256": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/preview.py",
+        "sha256": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+        "bytes": 15807,
+        "origin": "baseline",
+        "actualSha256": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+        "privateStageSha256": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/recovery.py",
+        "sha256": "fb3f20d85f1104c5f4544540c8a145431216e54cb49e018e13f7800d4a89e12e",
+        "bytes": 29630,
+        "origin": "baseline",
+        "actualSha256": "fb3f20d85f1104c5f4544540c8a145431216e54cb49e018e13f7800d4a89e12e",
+        "privateStageSha256": "fb3f20d85f1104c5f4544540c8a145431216e54cb49e018e13f7800d4a89e12e",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/regions.py",
+        "sha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "bytes": 54078,
+        "origin": "repair-bundle/payload",
+        "actualSha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "privateStageSha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/resolution.py",
+        "sha256": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+        "bytes": 34726,
+        "origin": "baseline",
+        "actualSha256": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+        "privateStageSha256": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/review.py",
+        "sha256": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+        "bytes": 16947,
+        "origin": "baseline",
+        "actualSha256": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+        "privateStageSha256": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/__init__.py",
+        "sha256": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+        "bytes": 3150,
+        "origin": "baseline",
+        "actualSha256": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+        "privateStageSha256": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/_checks.py",
+        "sha256": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+        "bytes": 6855,
+        "origin": "baseline",
+        "actualSha256": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+        "privateStageSha256": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/_claim.py",
+        "sha256": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+        "bytes": 1143,
+        "origin": "baseline",
+        "actualSha256": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+        "privateStageSha256": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/_entity.py",
+        "sha256": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+        "bytes": 3311,
+        "origin": "baseline",
+        "actualSha256": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+        "privateStageSha256": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/_evidence.py",
+        "sha256": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+        "bytes": 4126,
+        "origin": "baseline",
+        "actualSha256": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+        "privateStageSha256": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/_lexicon.py",
+        "sha256": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+        "bytes": 13798,
+        "origin": "baseline",
+        "actualSha256": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+        "privateStageSha256": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/account.py",
+        "sha256": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+        "bytes": 3459,
+        "origin": "baseline",
+        "actualSha256": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+        "privateStageSha256": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/address.py",
+        "sha256": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+        "bytes": 7176,
+        "origin": "baseline",
+        "actualSha256": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+        "privateStageSha256": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/bank_card.py",
+        "sha256": "35ee2bb3a13d67e3a5472ec89fcd3a4e01e07c6d3cf119d2281db0c34fe697c4",
+        "bytes": 3555,
+        "origin": "baseline",
+        "actualSha256": "35ee2bb3a13d67e3a5472ec89fcd3a4e01e07c6d3cf119d2281db0c34fe697c4",
+        "privateStageSha256": "35ee2bb3a13d67e3a5472ec89fcd3a4e01e07c6d3cf119d2281db0c34fe697c4",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/case_number.py",
+        "sha256": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+        "bytes": 2999,
+        "origin": "baseline",
+        "actualSha256": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+        "privateStageSha256": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/court.py",
+        "sha256": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+        "bytes": 3612,
+        "origin": "baseline",
+        "actualSha256": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+        "privateStageSha256": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/credit_code.py",
+        "sha256": "a273c3d97aec57d0985a9828367fbc46adf0a5aa4138be7a3886733b8701d208",
+        "bytes": 2158,
+        "origin": "baseline",
+        "actualSha256": "a273c3d97aec57d0985a9828367fbc46adf0a5aa4138be7a3886733b8701d208",
+        "privateStageSha256": "a273c3d97aec57d0985a9828367fbc46adf0a5aa4138be7a3886733b8701d208",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/email.py",
+        "sha256": "1be8a4a84598d57bfe6f7bd1cb00a8f511b090428b39b50d6d200e6610f5f788",
+        "bytes": 1663,
+        "origin": "baseline",
+        "actualSha256": "1be8a4a84598d57bfe6f7bd1cb00a8f511b090428b39b50d6d200e6610f5f788",
+        "privateStageSha256": "1be8a4a84598d57bfe6f7bd1cb00a8f511b090428b39b50d6d200e6610f5f788",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/id_card.py",
+        "sha256": "51c7f7117927a3f7e686e9af6b46302812679871976e0fc14f618a6038ede14c",
+        "bytes": 2743,
+        "origin": "baseline",
+        "actualSha256": "51c7f7117927a3f7e686e9af6b46302812679871976e0fc14f618a6038ede14c",
+        "privateStageSha256": "51c7f7117927a3f7e686e9af6b46302812679871976e0fc14f618a6038ede14c",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/name.py",
+        "sha256": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+        "bytes": 4476,
+        "origin": "baseline",
+        "actualSha256": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+        "privateStageSha256": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/organization.py",
+        "sha256": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+        "bytes": 3691,
+        "origin": "baseline",
+        "actualSha256": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+        "privateStageSha256": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/phone.py",
+        "sha256": "6c44365a141dd29337b3d93b95a12662a840418d18a117ad0d95a2a7ae99939c",
+        "bytes": 3154,
+        "origin": "baseline",
+        "actualSha256": "6c44365a141dd29337b3d93b95a12662a840418d18a117ad0d95a2a7ae99939c",
+        "privateStageSha256": "6c44365a141dd29337b3d93b95a12662a840418d18a117ad0d95a2a7ae99939c",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/plate.py",
+        "sha256": "1bdd2ab88c0dc7fb3b5f07bffb01c0fc55fc12810ec042ada1e2361e1043b5a3",
+        "bytes": 2732,
+        "origin": "baseline",
+        "actualSha256": "1bdd2ab88c0dc7fb3b5f07bffb01c0fc55fc12810ec042ada1e2361e1043b5a3",
+        "privateStageSha256": "1bdd2ab88c0dc7fb3b5f07bffb01c0fc55fc12810ec042ada1e2361e1043b5a3",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/scan.py",
+        "sha256": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+        "bytes": 18227,
+        "origin": "baseline",
+        "actualSha256": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+        "privateStageSha256": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/signature.py",
+        "sha256": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+        "bytes": 46148,
+        "origin": "baseline",
+        "actualSha256": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+        "privateStageSha256": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/source_binding.py",
+        "sha256": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+        "bytes": 1016,
+        "origin": "baseline",
+        "actualSha256": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+        "privateStageSha256": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/vault.py",
+        "sha256": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+        "bytes": 37041,
+        "origin": "baseline",
+        "actualSha256": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+        "privateStageSha256": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/verify.py",
+        "sha256": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+        "bytes": 25096,
+        "origin": "baseline",
+        "actualSha256": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+        "privateStageSha256": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sidecar_worker.py",
+        "sha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "bytes": 136900,
+        "origin": "repair-bundle/payload",
+        "actualSha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "privateStageSha256": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "python-core/desensitizer_core/stdio_runtime.py",
+        "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+        "bytes": 2556,
+        "origin": "baseline",
+        "actualSha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+        "privateStageSha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "references/markitdown/runtime-lock.json",
+        "sha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a",
+        "bytes": 771221,
+        "origin": "baseline",
+        "actualSha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a",
+        "privateStageSha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "references/mineru/advisory-policy.json",
+        "sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+        "bytes": 2079,
+        "origin": "baseline",
+        "actualSha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+        "privateStageSha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "references/mineru/ocr-policy.json",
+        "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+        "bytes": 341,
+        "origin": "baseline",
+        "actualSha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+        "privateStageSha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "references/mineru/runtime-lock.json",
+        "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+        "bytes": 5223939,
+        "origin": "baseline",
+        "actualSha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+        "privateStageSha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "references/mineru/vulnerability-review.json",
+        "sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+        "bytes": 34172,
+        "origin": "baseline",
+        "actualSha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+        "privateStageSha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "references/runtime/python-3.12.10-embed-amd64.files.json",
+        "sha256": "ed947b54a7fe77313b133ab0ece66b85994f3ee48a3485441573545e210891a4",
+        "bytes": 8626,
+        "origin": "baseline",
+        "actualSha256": "ed947b54a7fe77313b133ab0ece66b85994f3ee48a3485441573545e210891a4",
+        "privateStageSha256": "ed947b54a7fe77313b133ab0ece66b85994f3ee48a3485441573545e210891a4",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "tools/mineru/integrity.py",
+        "sha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+        "bytes": 12730,
+        "origin": "baseline",
+        "actualSha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+        "privateStageSha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      },
+      {
+        "path": "tools/mineru/model_policy.py",
+        "sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+        "bytes": 2007,
+        "origin": "baseline",
+        "actualSha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+        "privateStageSha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+        "embeddedPath": true,
+        "embeddedSha256": true
+      }
+    ],
+    "errors": [],
+    "passed": true
+  },
+  "frozenProtection": {
+    "before": [
+      {
+        "path": "WB08-mixed-region-repair-0787366b.zip",
+        "bytes": 1925478,
+        "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d"
+      },
+      {
+        "path": "staged-host-build.json",
+        "bytes": 60684,
+        "sha256": "cb4b0cd72400b9400513f2e8f860de4e6b9c8e0b4447819eec2faf1a098cf316"
+      },
+      {
+        "path": "repair-bundle/repair-contract.json",
+        "bytes": 15532,
+        "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+      },
+      {
+        "path": "contract-source-binding.json",
+        "bytes": 3457,
+        "sha256": "39d815a2b42e43948a38d2e20813e254f1315cde7c898948619cbb93608c5746"
+      },
+      {
+        "path": "package-verification.json",
+        "bytes": 582,
+        "sha256": "c006d2514730bda711218d65b2b405c43f510335aab6bef23f8dd9131ebda4e0"
+      },
+      {
+        "path": "payload-build.json",
+        "bytes": 2538,
+        "sha256": "05fbb4a38f528bd8d55d476fb4d3c318ec96f532edbabbce727711f0566032d5"
+      },
+      {
+        "path": "asset-handoff.json",
+        "bytes": 2218,
+        "sha256": "79fd5398ecf5344dd45275c1c645f763a043e048aaf7b452e9b6d49096a80eb7"
+      },
+      {
+        "path": "source-binding.mjs",
+        "bytes": 1278,
+        "sha256": "54cc7234f4f0962f565139304ff1fea2a24a23295e934446248cfb83f073c36f"
+      }
+    ],
+    "after": [
+      {
+        "path": "WB08-mixed-region-repair-0787366b.zip",
+        "bytes": 1925478,
+        "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d"
+      },
+      {
+        "path": "staged-host-build.json",
+        "bytes": 60684,
+        "sha256": "cb4b0cd72400b9400513f2e8f860de4e6b9c8e0b4447819eec2faf1a098cf316"
+      },
+      {
+        "path": "repair-bundle/repair-contract.json",
+        "bytes": 15532,
+        "sha256": "895f60134da8a8b52fecf23be1e6d7f851124f21d37ca0115fba865a5185d356"
+      },
+      {
+        "path": "contract-source-binding.json",
+        "bytes": 3457,
+        "sha256": "39d815a2b42e43948a38d2e20813e254f1315cde7c898948619cbb93608c5746"
+      },
+      {
+        "path": "package-verification.json",
+        "bytes": 582,
+        "sha256": "c006d2514730bda711218d65b2b405c43f510335aab6bef23f8dd9131ebda4e0"
+      },
+      {
+        "path": "payload-build.json",
+        "bytes": 2538,
+        "sha256": "05fbb4a38f528bd8d55d476fb4d3c318ec96f532edbabbce727711f0566032d5"
+      },
+      {
+        "path": "asset-handoff.json",
+        "bytes": 2218,
+        "sha256": "79fd5398ecf5344dd45275c1c645f763a043e048aaf7b452e9b6d49096a80eb7"
+      },
+      {
+        "path": "source-binding.mjs",
+        "bytes": 1278,
+        "sha256": "54cc7234f4f0962f565139304ff1fea2a24a23295e934446248cfb83f073c36f"
+      }
+    ],
+    "changed": []
+  },
+  "gitReadCommands": 377,
+  "boundary": {
+    "nativeHostStarted": false,
+    "uiStarted": false,
+    "buildStarted": false,
+    "installerStarted": false,
+    "testSubprocessStarted": false,
+    "oldProofChanged": false,
+    "productChanged": false,
+    "zipChanged": false,
+    "targetRun": false,
+    "fullSuiteCompletionClaim": false,
+    "knownCanonicalCapacityWriter": "The pending canonical publication-capacity measurement is an unrelated runtime output and is not a source-input pin or a reason to invalidate product binding."
+  },
+  "gaps": [],
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

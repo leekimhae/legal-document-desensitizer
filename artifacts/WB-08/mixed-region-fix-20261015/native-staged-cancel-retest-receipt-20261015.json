@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08SingleNativeStagedCancellationRetest",
+  "observedAt": "2026-10-15T07:47:03.174Z",
+  "status": "targeted-native-case-passed",
+  "original": {
+    "fullExit": 1,
+    "excerptPath": "artifacts/WB-08/mixed-region-fix-20261015/native-staged-cancel-original-failure-20261015.log",
+    "excerptSha256": "56f2609cce40a58b36da32f606763749f049594683d77a6cf0937624c5eab716",
+    "errorCode": "TIMEOUT",
+    "originalPreparationMs": 65851,
+    "classification": "Preparation exceeded existing 60000ms supervisor deadline; resource/load cause not established. Original full failure retained."
+  },
+  "retest": {
+    "exit": {
+      "startedAt": "2026-10-15T07:41:35.7843001Z",
+      "endedAt": "2026-10-15T07:42:54.0255182Z",
+      "exitCode": 0,
+      "exactTest": "native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values",
+      "testFile": "tests/product/release-recovery-engine-session.test.mjs",
+      "beforeSha256": "0ca24fa1a0b49e6045b9c8ef0d55f3c38184aadab28bcaf8eb3e4644fdac2f27",
+      "afterSha256": "0ca24fa1a0b49e6045b9c8ef0d55f3c38184aadab28bcaf8eb3e4644fdac2f27",
+      "testSourceUnchanged": true,
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "productDeadlineChanged": false,
+      "originalFullExit": 1
+    },
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "logPath": "artifacts/WB-08/mixed-region-fix-20261015/native-staged-cancel-retest-20261015.log",
+    "logSha256": "b6f2aee50ad9227ea254ad28584e85d17b8423d7bd0c17e53beddde92f0c5aa9",
+    "preparationMs": 39758,
+    "cleanupMs": 36962,
+    "stages": [
+      {
+        "stage": "preparing",
+        "at": "2026-10-15T07:41:36.947Z"
+      },
+      {
+        "stage": "prepared",
+        "at": "2026-10-15T07:42:16.705Z"
+      },
+      {
+        "stage": "started",
+        "pid": 21484,
+        "at": "2026-10-15T07:42:16.715Z"
+      },
+      {
+        "stage": "starting",
+        "at": "2026-10-15T07:42:16.795Z"
+      },
+      {
+        "stage": "checking",
+        "at": "2026-10-15T07:42:16.795Z"
+      },
+      {
+        "stage": "warning",
+        "at": "2026-10-15T07:42:16.849Z"
+      },
+      {
+        "stage": "confirmed",
+        "at": "2026-10-15T07:42:16.857Z"
+      },
+      {
+        "stage": "secret-required",
+        "at": "2026-10-15T07:42:16.952Z"
+      },
+      {
+        "stage": "staged",
+        "at": "2026-10-15T07:42:16.961Z"
+      },
+      {
+        "stage": "exited",
+        "at": "2026-10-15T07:42:17.007Z"
+      },
+      {
+        "stage": "cleaned",
+        "at": "2026-10-15T07:42:53.969Z"
+      }
+    ],
+    "privacySurfaceCount": 29,
+    "allPrivacyChecksClean": true,
+    "realPlaintextStagingObserved": true,
+    "existingAssertionsUnchanged": true,
+    "productDeadlineMs": 60000,
+    "productDeadlineChanged": false,
+    "nativeHostIdleConfirmedBeforeRun": true
+  },
+  "scope": "One exact native test after the full suite exited; not a complete suite rerun or T original-case acceptance.",
+  "fullPassClaim": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

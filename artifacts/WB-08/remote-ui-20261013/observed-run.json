@@ -171,6 +171,13 @@
         "diagnostics/scan-ocr-trace/receipt.json",
         "screenshots/15-scan-diagnostic-load-failed.png"
       ]
+    },
+    {
+      "id": "mixed-region-target-through-publish-format-refusal-20261015",
+      "actual": "T截图显示增量APPLIED/exit0、OCR1材料2页2框、最终计划可出图、两安全页、四正文预览确认和复核就绪候选；用户报告发布计划等待13分钟后可发布。随后按助手错误指导输入中文复核人WB08-验收员，发布被INVALID_REQUEST拒绝，指针待核对。实际发布/原案raw状态尚未核验；先读状态，后仅纠正ASCII标识。",
+      "evidence": [
+        "diagnostics/mixed-region-target-ui-20261015/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -1092,5 +1099,22 @@
     "nativeSafeTextChainPassed": true,
     "exactNativeTimeoutRetestPassed": true,
     "oldCurrentEvidenceGateFailuresRemaining": 26
+  },
+  "mixedRegionTargetRetest20261015": {
+    "receipt": "diagnostics/mixed-region-target-ui-20261015/receipt.json",
+    "scope": "received target UI only",
+    "repairAppliedUi": true,
+    "ocrSuggestionsUi": true,
+    "twoSafeImagesViewedUi": true,
+    "fourTextPreviewsConfirmedUi": true,
+    "readinessCandidateUi": true,
+    "publicationPlanPublishableUi": true,
+    "publicationPlanWaitMinutesUserReported": 13,
+    "publicationResult": "INVALID_REQUEST",
+    "invalidReviewerGuidedByAssistant": true,
+    "publishStatusReadAfterRefusalVerified": false,
+    "publishedVerified": false,
+    "rawTargetStateVerified": false,
+    "overallAcceptance": false
   }
 }

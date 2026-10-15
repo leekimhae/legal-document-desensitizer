@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: received UI images keep exact original bytes and PNG dimensions
+ok 1 - received UI images keep exact original bytes and PNG dimensions
+  ---
+  duration_ms: 4.4388
+  type: 'test'
+  ...
+# Subtest: Chinese publication reviewer is rejected before Preload invokes Main
+ok 2 - Chinese publication reviewer is rejected before Preload invokes Main
+  ---
+  duration_ms: 2.1252
+  type: 'test'
+  ...
+# Subtest: ASCII reviewer reaches the existing IPC boundary without loosening the schema
+ok 3 - ASCII reviewer reaches the existing IPC boundary without loosening the schema
+  ---
+  duration_ms: 1.6047
+  type: 'test'
+  ...
+# Subtest: status read is accepted without a reviewer and broad acceptance stays open
+ok 4 - status read is accepted without a reviewer and broad acceptance stays open
+  ---
+  duration_ms: 0.3858
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 5 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 12.228
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 6 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.6801
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 7 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.6457
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 8 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.0807
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 353.517

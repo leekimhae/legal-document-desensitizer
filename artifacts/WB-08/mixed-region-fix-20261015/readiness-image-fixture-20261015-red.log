@@ -1,0 +1,326 @@
+TAP version 13
+# Subtest: a physically verified current PNG yields the actual ready schema and render digest
+not ok 1 - a physically verified current PNG yields the actual ready schema and render digest
+  ---
+  duration_ms: 23.5121
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\review-readiness-image-artifact.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'map')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    reviewReadinessInLock (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:44:25), <anonymous>:41:56)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:123:46)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: no committed render is incomplete and cannot claim a render digest
+not ok 2 - no committed render is incomplete and cannot claim a render digest
+  ---
+  duration_ms: 2.5682
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\review-readiness-image-artifact.test.mjs:129:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'map')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    reviewReadinessInLock (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:44:25), <anonymous>:41:56)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:131:46)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: an existing manifest with a missing PNG becomes an image blocker without a render witness
+not ok 3 - an existing manifest with a missing PNG becomes an image blocker without a render witness
+  ---
+  duration_ms: 2.5187
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\review-readiness-image-artifact.test.mjs:138:3'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'map')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    reviewReadinessInLock (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:44:25), <anonymous>:41:56)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:142:48)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: an existing manifest with a drift PNG becomes an image blocker without a render witness
+not ok 4 - an existing manifest with a drift PNG becomes an image blocker without a render witness
+  ---
+  duration_ms: 2.7507
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\review-readiness-image-artifact.test.mjs:138:3'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'map')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    reviewReadinessInLock (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:44:25), <anonymous>:41:56)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:142:48)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: unknown input failure continues to throw rather than becoming incomplete readiness
+ok 5 - unknown input failure continues to throw rather than becoming incomplete readiness
+  ---
+  duration_ms: 2.2363
+  type: 'test'
+  ...
+# Subtest: isolation failure continues to throw rather than becoming incomplete readiness
+ok 6 - isolation failure continues to throw rather than becoming incomplete readiness
+  ---
+  duration_ms: 1.6311
+  type: 'test'
+  ...
+# Subtest: path recovery failure continues to throw rather than becoming incomplete readiness
+ok 7 - path recovery failure continues to throw rather than becoming incomplete readiness
+  ---
+  duration_ms: 2.081
+  type: 'test'
+  ...
+# Subtest: a verified manifest from another workspace cannot become ready
+ok 8 - a verified manifest from another workspace cannot become ready
+  ---
+  duration_ms: 1.3361
+  type: 'test'
+  ...
+# Subtest: a foreign-workspace manifest with a missing PNG remains a hard refusal
+ok 9 - a foreign-workspace manifest with a missing PNG remains a hard refusal
+  ---
+  duration_ms: 1.3489
+  type: 'test'
+  ...
+# Subtest: a foreign-workspace manifest with a drift PNG remains a hard refusal
+ok 10 - a foreign-workspace manifest with a drift PNG remains a hard refusal
+  ---
+  duration_ms: 1.9612
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from root-inspect
+ok 11 - the real manifest verifier preserves PATH_RECOVERY from root-inspect
+  ---
+  duration_ms: 1.5461
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from root-inspect into an image blocker
+ok 12 - readiness cannot turn broker PATH_RECOVERY from root-inspect into an image blocker
+  ---
+  duration_ms: 1.2347
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from page-inspect
+ok 13 - the real manifest verifier preserves PATH_RECOVERY from page-inspect
+  ---
+  duration_ms: 0.9375
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from page-inspect into an image blocker
+ok 14 - readiness cannot turn broker PATH_RECOVERY from page-inspect into an image blocker
+  ---
+  duration_ms: 0.957
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from readPrefix
+ok 15 - the real manifest verifier preserves PATH_RECOVERY from readPrefix
+  ---
+  duration_ms: 0.8449
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from readPrefix into an image blocker
+ok 16 - readiness cannot turn broker PATH_RECOVERY from readPrefix into an image blocker
+  ---
+  duration_ms: 1.1961
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from hash
+ok 17 - the real manifest verifier preserves PATH_RECOVERY from hash
+  ---
+  duration_ms: 1.0956
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from hash into an image blocker
+ok 18 - readiness cannot turn broker PATH_RECOVERY from hash into an image blocker
+  ---
+  duration_ms: 1.1063
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from root-inspect
+ok 19 - the real manifest verifier preserves PATH_PROTOCOL from root-inspect
+  ---
+  duration_ms: 1.1684
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from root-inspect into an image blocker
+ok 20 - readiness cannot turn broker PATH_PROTOCOL from root-inspect into an image blocker
+  ---
+  duration_ms: 1.1735
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from page-inspect
+ok 21 - the real manifest verifier preserves PATH_PROTOCOL from page-inspect
+  ---
+  duration_ms: 1.0045
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from page-inspect into an image blocker
+ok 22 - readiness cannot turn broker PATH_PROTOCOL from page-inspect into an image blocker
+  ---
+  duration_ms: 1.062
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from readPrefix
+ok 23 - the real manifest verifier preserves PATH_PROTOCOL from readPrefix
+  ---
+  duration_ms: 1.1292
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from readPrefix into an image blocker
+ok 24 - readiness cannot turn broker PATH_PROTOCOL from readPrefix into an image blocker
+  ---
+  duration_ms: 1.286
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from hash
+ok 25 - the real manifest verifier preserves PATH_PROTOCOL from hash
+  ---
+  duration_ms: 1.0117
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from hash into an image blocker
+ok 26 - readiness cannot turn broker PATH_PROTOCOL from hash into an image blocker
+  ---
+  duration_ms: 1.0317
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from root-inspect
+ok 27 - the real manifest verifier preserves PATH_BUSY from root-inspect
+  ---
+  duration_ms: 0.9954
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from root-inspect into an image blocker
+ok 28 - readiness cannot turn broker PATH_BUSY from root-inspect into an image blocker
+  ---
+  duration_ms: 1.0413
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from page-inspect
+ok 29 - the real manifest verifier preserves PATH_BUSY from page-inspect
+  ---
+  duration_ms: 2.7975
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from page-inspect into an image blocker
+ok 30 - readiness cannot turn broker PATH_BUSY from page-inspect into an image blocker
+  ---
+  duration_ms: 1.3949
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from readPrefix
+ok 31 - the real manifest verifier preserves PATH_BUSY from readPrefix
+  ---
+  duration_ms: 0.8792
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from readPrefix into an image blocker
+ok 32 - readiness cannot turn broker PATH_BUSY from readPrefix into an image blocker
+  ---
+  duration_ms: 0.8572
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from hash
+ok 33 - the real manifest verifier preserves PATH_BUSY from hash
+  ---
+  duration_ms: 0.7788
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from hash into an image blocker
+ok 34 - readiness cannot turn broker PATH_BUSY from hash into an image blocker
+  ---
+  duration_ms: 0.8041
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from root-inspect
+ok 35 - the real manifest verifier preserves unknown Error from root-inspect
+  ---
+  duration_ms: 0.8602
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from root-inspect into an image blocker
+ok 36 - readiness cannot turn broker unknown Error from root-inspect into an image blocker
+  ---
+  duration_ms: 0.9572
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from page-inspect
+ok 37 - the real manifest verifier preserves unknown Error from page-inspect
+  ---
+  duration_ms: 1.2475
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from page-inspect into an image blocker
+ok 38 - readiness cannot turn broker unknown Error from page-inspect into an image blocker
+  ---
+  duration_ms: 1.1259
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from readPrefix
+ok 39 - the real manifest verifier preserves unknown Error from readPrefix
+  ---
+  duration_ms: 0.8619
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from readPrefix into an image blocker
+ok 40 - readiness cannot turn broker unknown Error from readPrefix into an image blocker
+  ---
+  duration_ms: 0.8363
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from hash
+ok 41 - the real manifest verifier preserves unknown Error from hash
+  ---
+  duration_ms: 1.06
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from hash into an image blocker
+ok 42 - readiness cannot turn broker unknown Error from hash into an image blocker
+  ---
+  duration_ms: 1.0018
+  type: 'test'
+  ...
+# Subtest: PATH_IO with an owned PNG present preserves the original refusal
+ok 43 - PATH_IO with an owned PNG present preserves the original refusal
+  ---
+  duration_ms: 7.3783
+  type: 'test'
+  ...
+# Subtest: PATH_IO with an owned PNG truly absent yields IMAGE_STALE
+not ok 44 - PATH_IO with an owned PNG truly absent yields IMAGE_STALE
+  ---
+  duration_ms: 5.6409
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\review-readiness-image-artifact.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'map')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    reviewReadinessInLock (eval at <anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:44:25), <anonymous>:41:56)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/review-readiness-image-artifact.test.mjs:231:50)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 39
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 703.9848
+
+--- stderr ---

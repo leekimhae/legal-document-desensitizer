@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08ResolutionOriginalEncodingCaptureProbe",
+  "observedAt": "2026-10-15T07:04:49.355Z",
+  "command": [
+    ".runtime/python/python.exe",
+    "-B",
+    "tools/sensitive/sensitive_harness.py",
+    "resolve"
+  ],
+  "sameInputAsTopLevelOnePerson": true,
+  "inputBytes": 197,
+  "inputSha256": "74e9b8f97ec2289e8c37288dab2489e30093285b848cede1bfb2b320586238ee",
+  "environment": {
+    "PYTHONIOENCODING": null,
+    "PYTHONUTF8": null
+  },
+  "pythonStdioMetadataStatus": 0,
+  "pythonStdioMetadata": {
+    "stdinEncoding": "gbk",
+    "stdinErrors": "surrogateescape",
+    "stdoutEncoding": "gbk",
+    "stdoutErrors": "surrogateescape",
+    "utf8Mode": 0
+  },
+  "maxBuffer": "unchanged spawnSync default",
+  "status": 1,
+  "signal": null,
+  "errorCode": null,
+  "stdoutBytes": 0,
+  "stderrBytes": 1244,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "eb0a78736270304fa6b14448be085f2bf0c5af05da113e6b4db64138e10e712c",
+  "stdoutJsonParsable": false,
+  "exceptionLines": [
+    "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcb7' in position 13: surrogates not allowed"
+  ],
+  "rawStdoutPrinted": false,
+  "rawStdoutWritten": false,
+  "sourceTestTreeBefore": {
+    "observedAt": "2026-10-15T07:04:49.143Z",
+    "roots": [
+      "tests/product",
+      "python-core/tests",
+      "demo/tests"
+    ],
+    "fileCount": 416,
+    "digest": "3e06ed5d01fe7cbbf925f060223e415efda4cae90a99abd2f0e30f26ec57b031"
+  },
+  "testsRun": false,
+  "nativeUiBuildRun": false
+}

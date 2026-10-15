@@ -70,6 +70,14 @@ const png = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), pngChunk('IHD
 async function fixture({ render = true, image = 'valid', workspaceId = WORKSPACE,
   inputError = null, caseRoot = CASE_ROOT } = {}) {
   const plan = { planDigest: 'a'.repeat(64), contextDigest: 'b'.repeat(64), blockers: [] };
+  const caseDocuments = previewClearedDocuments.map((document, index) => ({ ...document,
+    sourceKind: index === 0 ? 'ocr' : 'verified-text', sourceSha256: sha(document.text),
+    routeJobId: `550e8400-e29b-41d4-a716-44665544${String(10 + index).padStart(4, '0')}`,
+    jobId: `550e8400-e29b-41d4-a716-44665544${String(20 + index).padStart(4, '0')}` }));
+  const payload = { sourceKind: 'ocr-verified', caseDocuments, receipt,
+    materials: [{ ...previewClearedDocuments[0], pages: [{ page: 1, width: 1, height: 1,
+      channels: 4, imageSha256: sha(png), blocks: [{ blockId: 'p0001-b0001',
+        bbox: [0, 0, 1, 1], text: previewClearedDocuments[0].text }] }] }] };
   const page = { documentId: 'p1', page: 1, width: 1, height: 1,
     bytes: png.length, sha256: sha(png), sourceSha256: 'c'.repeat(64),
     boxCount: 0, boxPixelCount: 0, changedPixelCount: 0, filledPixelCount: 0,
@@ -93,7 +101,7 @@ async function fixture({ render = true, image = 'valid', workspaceId = WORKSPACE
     async readPrefix(path, length) { assert.equal(path, pagePath); return png.subarray(0, length); },
     async hash(path) { assert.equal(path, pagePath); return image === 'drift' ? 'e'.repeat(64) : sha(png); },
   };
-  const calls = [];
+  const calls = [], previewInputs = [];
   const inputs = {
     readPolicyInLock: async () => ({ fixture: 'current policy' }),
     readCommitted: async (_broker, _root, action) => {
@@ -107,14 +115,18 @@ async function fixture({ render = true, image = 'valid', workspaceId = WORKSPACE
     regionFinalInputInLock: async () => {
       calls.push('final-input');
       if (inputError) throw inputError;
-      return { payload: { materials: previewClearedDocuments, receipt } };
+      return { payload };
     },
     finalPlanInLock: async () => plan,
-    buildSensitivePreview, readinessPreviewDigest, EngineRefusal, readinessSourceProblem, deriveReadiness,
+    buildSensitivePreview: (documents, resolution) => {
+      previewInputs.push(documents);
+      return buildSensitivePreview(documents, resolution);
+    },
+    readinessPreviewDigest, EngineRefusal, readinessSourceProblem, deriveReadiness,
   };
   const readiness = createReadiness(...dependencyNames.map(name => inputs[name]));
   const expected = await readinessPreviewDigest(buildSensitivePreview(previewClearedDocuments, receipt), plan.contextDigest);
-  return { broker, manifest, calls, caseRoot, pagePath,
+  return { broker, manifest, calls, caseRoot, pagePath, payload, previewInputs, expected,
     read: () => readiness(broker, caseRoot, WORKSPACE, expected) };
 }
 
@@ -124,6 +136,25 @@ test('a physically verified current PNG yields the actual ready schema and rende
   assert.equal(result.ready, true);
   assert.deepEqual(result.blockers, []);
   assert.equal(result.renderDigest, f.manifest.renderDigest);
+});
+
+test('readiness previews the full verified cohort while image materials contain only the OCR source', async () => {
+  const f = await fixture();
+  const result = reviewReadinessSchema.parse(await f.read());
+  assert.deepEqual(f.payload.materials.map(document => document.documentId), [previewClearedDocuments[0].documentId]);
+  assert.deepEqual(f.payload.caseDocuments.map(document => document.sourceKind), ['ocr', 'verified-text', 'verified-text']);
+  assert.deepEqual(f.previewInputs, [previewClearedDocuments], 'both verified-text sources must reach the real preview builder');
+  assert.equal(result.previewDigest, f.expected, 'the readiness digest must cover the complete text cohort');
+});
+
+test('a missing current source blocks readiness before any full-cohort preview can be claimed', async () => {
+  const f = await fixture({ inputError: new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE') });
+  const result = reviewReadinessSchema.parse(await f.read());
+  assert.equal(result.ready, false);
+  assert.deepEqual(result.blockers, ['OCR_SOURCE_CHANGED', 'PREVIEW_STALE', 'IMAGE_STALE']);
+  assert.deepEqual(f.previewInputs, [], 'an unavailable source cannot produce a partial preview');
+  assert.notEqual(result.previewDigest, f.expected);
+  assert.equal(result.renderDigest, f.manifest.renderDigest, 'a verified old image remains a digest, never a current readiness claim');
 });
 
 test('no committed render is incomplete and cannot claim a render digest', async () => {

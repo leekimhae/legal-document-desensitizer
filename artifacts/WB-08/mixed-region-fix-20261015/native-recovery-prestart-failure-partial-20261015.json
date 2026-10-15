@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08NativeRecoveryPrestartFailureReadOnlyDiagnosis",
+  "status": "partial-pending-original-full-assertion-stack",
+  "observedAt": "2026-10-15T06:28:29.944Z",
+  "treeCommit": "df0164ea417d90dde3be6e6b8af12c3e07aa77a4",
+  "target": {
+    "file": "tests/product/release-recovery-engine-session.test.mjs",
+    "line": 195,
+    "title": "native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values",
+    "declaredCaseTimeoutMs": 240000,
+    "workerRequestTimeoutMs": 600000,
+    "originalFailureDurationMs": 130121.0411
+  },
+  "originalEvidence": {
+    "log": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+    "observedLogBytes": 210711,
+    "window": [
+      {
+        "line": 1621,
+        "text": "{\"stage\":\"preparing\",\"at\":\"2026-10-15T06:19:45.107Z\"}"
+      },
+      {
+        "line": 1622,
+        "text": "{\"stage\":\"prepared\",\"at\":\"2026-10-15T06:20:50.958Z\"}"
+      },
+      {
+        "line": 1623,
+        "text": "{\"stage\":\"exited\",\"at\":\"2026-10-15T06:20:50.996Z\"}"
+      },
+      {
+        "line": 1624,
+        "text": "{\"stage\":\"cleaned\",\"at\":\"2026-10-15T06:21:54.400Z\"}"
+      },
+      {
+        "line": 1625,
+        "text": "✖ native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values (130121.0411ms)"
+      }
+    ],
+    "windowLfSha256": "7f5e39ffe704717b460a79499b9b2318e7eb5cdd750879642cc6bf65ebf9a49a",
+    "stages": [
+      {
+        "stage": "preparing",
+        "at": "2026-10-15T06:19:45.107Z",
+        "line": 1621
+      },
+      {
+        "stage": "prepared",
+        "at": "2026-10-15T06:20:50.958Z",
+        "line": 1622
+      },
+      {
+        "stage": "exited",
+        "at": "2026-10-15T06:20:50.996Z",
+        "line": 1623
+      },
+      {
+        "stage": "cleaned",
+        "at": "2026-10-15T06:21:54.400Z",
+        "line": 1624
+      }
+    ],
+    "visibleStageNames": [
+      "preparing",
+      "prepared",
+      "exited",
+      "cleaned"
+    ],
+    "missingVisibleStages": [
+      "started",
+      "starting",
+      "checking",
+      "warning",
+      "confirmed",
+      "secret-required",
+      "staged"
+    ],
+    "timing": {
+      "preparingToPreparedMs": 65851,
+      "preparedToMainExitedMs": 38,
+      "mainExitedToCleanedMs": 63404,
+      "preparingToCleanedMs": 129293,
+      "defaultPreparationDeadlineMs": 60000,
+      "loggedPreparationExcessOverDefaultMs": 5851
+    },
+    "previousPassingCases": [
+      {
+        "mode": "wrong password",
+        "preparing": "2026-10-15T06:14:24.252Z",
+        "prepared": "2026-10-15T06:15:06.306Z",
+        "elapsedPrepareMs": 42054,
+        "originalPassBanner": "✔ native recovery refuses wrong password and reclaims every owned lease (85167.0356ms)"
+      },
+      {
+        "mode": "cancel after consumption",
+        "preparing": "2026-10-15T06:15:49.504Z",
+        "prepared": "2026-10-15T06:16:42.703Z",
+        "elapsedPrepareMs": 53199,
+        "originalPassBanner": "✔ native recovery refuses cancel after consumption and reclaims every owned lease (116472.2807ms)"
+      },
+      {
+        "mode": "mapping drift",
+        "preparing": "2026-10-15T06:17:46.002Z",
+        "prepared": "2026-10-15T06:18:45.147Z",
+        "elapsedPrepareMs": 59145,
+        "originalPassBanner": "✔ native recovery refuses mapping drift and reclaims every owned lease (119017.6549ms)"
+      }
+    ],
+    "originalSpecificExceptionCodeOrAssertionUnknown": true,
+    "finalTargetFailureStackObserved": false
+  },
+  "controlFlow": [
+    {
+      "location": "tests/product/release-recovery-engine-session.test.mjs:122",
+      "fact": "confirmedEngine awaits openReleaseRecoveryEngineSession and then confirmation before returning. Target calls it at line211 before entering its engine.run try/finally."
+    },
+    {
+      "location": "tests/product/release-recovery-engine-session.test.mjs:202",
+      "fact": "Target aborts its lifetime only when the staged observer fires, after reading the owned plaintext staging file. No staged log appears in this target window."
+    },
+    {
+      "location": "desktop/electron/release/release-recovery-engine-session.ts:111",
+      "fact": "Recovery session calls superviseConversation with cleanupTimeoutMs=SHARED_ACL_CLEANUP_TIMEOUT_MS and does not set prepareTimeoutMs."
+    },
+    {
+      "location": "desktop/electron/release/release-recovery-engine-session.ts:113",
+      "fact": "Main prints prepared only after awaiting grants.applyAcl; it is not the timestamp of the native prepared frame itself."
+    },
+    {
+      "location": "desktop/electron/sidecar/supervisor.ts:34",
+      "fact": "Preparation deadline defaults to60,000ms from supervisor construction. It remains active while awaiting onPrepared, and the10ms timer may set TIMEOUT and send host.terminate."
+    },
+    {
+      "location": "desktop/electron/sidecar/supervisor.ts:57",
+      "fact": "After onPrepared returns, any reason or aborted signal routes straight to cleanup and returns before host.run is sent."
+    },
+    {
+      "location": "desktop/electron/sidecar/supervisor.ts:44",
+      "fact": "cleanup invokes onExited even on a pre-start reason path. Therefore the Main exited stage does not prove a Python worker process existed or exited."
+    },
+    {
+      "location": "desktop/electron/release/release-recovery-engine-session.ts:137",
+      "fact": "onExited aborts the owner, waits outstanding tasks, revokes/closes grants and prints exited. Completion may then print cleaned for a non-ISOLATION_REQUIRED failure after verified cleanup; cleaned does not imply the business test succeeded."
+    },
+    {
+      "location": "desktop/native/SidecarHost.cs:181",
+      "fact": "Native prepared is emitted after VerifyRuntime/GrantCodeRoots/RuntimeAcl(false); host.run and process creation are separate later steps."
+    },
+    {
+      "location": "desktop/electron/sidecar/service.ts:20",
+      "fact": "Existing shared native cleanup limit is120,000ms. The observed63,404ms cleanup span is within this independent limit."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "candidate": "Preparation deadline expired before the native worker was started",
+      "support": "Strong timing/control-flow fit, not a confirmed final cause",
+      "facts": [
+        "Visible preparation is65,851ms, exceeding the unoverridden60,000ms default.",
+        "The three immediately preceding passing preparations took42,054/53,199/59,145ms, all below that threshold.",
+        "A reason set while onPrepared awaits would cause exactly prepared -> Main exited -> cleaned, with no host.run/started/worker frames."
+      ],
+      "predictedResultIfThisPathOccurred": {
+        "code": "TIMEOUT",
+        "failurePhase": "confirmedEngine/openReleaseRecoveryEngineSession waiting for warning, before target engine.run cancellation assertion"
+      },
+      "uncertainty": "The original exception/stack and the supervisor reason are not printed yet. Timer firing and reason precedence were not independently observed."
+    },
+    {
+      "id": "H2",
+      "candidate": "Another pre-start transport/protocol failure set reason while onPrepared was pending",
+      "support": "Possible from the same supervisor branch; no confirming code/frame in current log",
+      "facts": [
+        "Host failed events reduce to TRANSPORT_ERROR; transport faults/decoder failures reduce to PROTOCOL_ERROR.",
+        "Those reasons can prevent host.run after the prepared callback completes."
+      ],
+      "uncertainty": "No raw failure code, host frame or stderr observation for this failed case is present in the available stage-only window."
+    },
+    {
+      "id": "H3",
+      "candidate": "Runtime preparation or Main grant ACL work became slower in this run",
+      "support": "Possible upstream contributor to H1; exact component is unknown",
+      "facts": [
+        "The preparing-to-prepared span includes native runtime verification/runtime ACL work and Main case-grant ACL application.",
+        "Native RuntimeAcl has an existing shared mutex wait, but no per-phase duration or contemporaneous wait owner is logged."
+      ],
+      "uncertainty": "Do not label HOST_BUSY, mutex contention, I/O, host integrity, quiet-handle startup or any specific subsystem as the cause from total duration alone."
+    }
+  ],
+  "limitsAndExclusions": {
+    "case240SecondDeadlineNotShownExpired": true,
+    "worker600SecondDeadlineNotReachedInVisibleFlow": true,
+    "expectedPostStagingCancellationNotExercisedInVisibleStages": true,
+    "plaintextCreationOrLeakNotEstablished": true,
+    "preparedMeansNativePreparationAndMainApplyAclReturnedButNotWorkerStarted": true,
+    "staticOrHistoricalEvidenceDriftNotUsedToDismissThisRealNativeFailure": true,
+    "priorAndFollowingPassesDoNotClearThisFailure": true,
+    "newMixedProductRegressionNeitherEstablishedNorExonerated": true
+  },
+  "rootSuppliedContext": {
+    "reportedAt": "2026-10-15T06:25Z",
+    "laterCimSnapshot": {
+      "onlySidecarHostPid": 30520,
+      "parentPid": 28692,
+      "createdLocal": "2026-10-15 14:25:05 +08:00",
+      "belongsToLaterScenario": true,
+      "failedOldHostNotObservedThen": true,
+      "doesNotExcludeEarlierTransientContention": true
+    },
+    "followingAckLostPassBanner": "✔ independent Native recovery Main process ack-lost leaves a reconcilable result and no portable grant (94572.9762ms)",
+    "reportedFollowingAckLostStagesInclude": [
+      "staged",
+      "exited",
+      "cleaned"
+    ]
+  },
+  "nextStep": {
+    "status": "proposed-only-not-executed",
+    "prerequisite": "Wait for original full suite to finish, collect the exact target stack/code, then confirm all native/host activity is idle. Keep source and host pins frozen.",
+    "command": "node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern='^native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values$' tests/product/release-recovery-engine-session.test.mjs",
+    "environment": {
+      "PYTHONIOENCODING": "utf-8:backslashreplace",
+      "PYTHONUTF8": "1"
+    },
+    "attempts": 1,
+    "capture": "Write a new independent log/exit receipt with complete original exception and stages/timestamps/duration. Preserve the original full failure separately.",
+    "interpretation": "If the original stack confirms TIMEOUT and the idle targeted test passes, report both facts separately. If it fails again, trace where actual preparation time is spent; do not widen product limits or replace this case with a skip."
+  },
+  "inspectedSourceRawSha256": {
+    "tests/product/release-recovery-engine-session.test.mjs": "0ca24fa1a0b49e6045b9c8ef0d55f3c38184aadab28bcaf8eb3e4644fdac2f27",
+    "desktop/electron/release/release-recovery-engine-session.ts": "9835c337d0ce5554150ab3af67e4dcf1abc7eaee1c5357fdc337e9e92dec8fac",
+    "desktop/electron/sidecar/supervisor.ts": "8f45d2093f3641e8a4d29d349462920019602b586ec3bb9621074371bf78cccd",
+    "desktop/electron/sidecar/host-transport.ts": "86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b",
+    "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+    "desktop/electron/paths/path-grant-service.ts": "381d67b9f1b098f7e4d94aad8d955415e19d87b54fc6aa77456e8d2f02ddebc8",
+    "desktop/native/SidecarHost.cs": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5"
+  },
+  "safety": {
+    "readOnlySourceAndLogInspection": true,
+    "testsRun": false,
+    "nativeHostRun": false,
+    "uiRun": false,
+    "buildRun": false,
+    "modelRun": false,
+    "processControlPerformed": false,
+    "productTestOldEvidencePinsZipOrDocsChanged": false,
+    "onlyNewOutput": "artifacts/WB-08/mixed-region-fix-20261015/native-recovery-prestart-failure-partial-20261015.json",
+    "commitCreated": false
+  },
+  "finalAssertionStackPending": true,
+  "rootCauseConfirmed": false,
+  "functionalAcceptance": false,
+  "fullPassClaim": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

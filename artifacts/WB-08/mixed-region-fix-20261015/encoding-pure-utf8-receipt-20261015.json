@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PureHarnessUtf8IsolatedRetestClassification",
+  "status": "targeted-pure-harness-checks-passed",
+  "observedAt": "2026-10-15T07:06:20.836Z",
+  "treeCommit": "50fe563a951df2fbb6024034dc74527dd9aa941a",
+  "environmentAppliedOnlyToChildren": {
+    "PYTHONIOENCODING": "utf-8:backslashreplace",
+    "PYTHONUTF8": "1"
+  },
+  "originalFailureEvidence": {
+    "path": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-original-failures-20261015.json",
+    "sha256": "f8c30cffcf5b5b6bf6dc7f0be1b4c3c95c97370313a98c21fbdb0e23e32fd03e",
+    "finalOriginalPerCaseStacksStillPending": true
+  },
+  "resolutionProbe": {
+    "path": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-resolution-probe-20261015.json",
+    "sha256": "52d007bff53102d8fa34b6f531551438a4fe2e9cdfc090f5afab0e6b2e58ab21",
+    "status": 1,
+    "errorCode": null,
+    "stdoutBytes": 0,
+    "stderrBytes": 1244,
+    "pythonStdioMetadata": {
+      "stdinEncoding": "gbk",
+      "stdinErrors": "surrogateescape",
+      "stdoutEncoding": "gbk",
+      "stdoutErrors": "surrogateescape",
+      "utf8Mode": 0
+    },
+    "exceptionLines": [
+      "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcb7' in position 13: surrogates not allowed"
+    ],
+    "classification": "Observed empty stdout after Python status1 UTF8 surrogate encoding failure; no ENOBUFS. Original test ignored process status/error before JSON.parse.",
+    "internalTestCaptureUnmodified": true
+  },
+  "results": [
+    {
+      "id": "safe-markdown",
+      "file": "tests/product/safe-markdown-contract.test.mjs",
+      "fullFile": true,
+      "boundary": "safe_markdown_harness contract/plans/sweep only reads fixtures and computes in memory; inline BUG11 sanitize is also in memory",
+      "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/safe-markdown-contract.test.mjs",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/product/safe-markdown-contract.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "startedAt": "2026-10-15T07:06:14.900Z",
+      "endedAt": "2026-10-15T07:06:15.635Z",
+      "durationMs": 735,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdoutBytes": 1858,
+      "stderrBytes": 0,
+      "counts": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-safe-markdown-20261015.log",
+      "logSha256": "f2baa626aef434236af0b2dffff7e57313f8e6ad8d640e047cdc29ae6af2eed6"
+    },
+    {
+      "id": "audit",
+      "file": "tests/product/sensitive-audit-contract.test.mjs",
+      "fullFile": true,
+      "boundary": "sensitive_harness audit op=contract only; all other contract assertions are in-process/read-only",
+      "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/sensitive-audit-contract.test.mjs",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/product/sensitive-audit-contract.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "startedAt": "2026-10-15T07:06:15.635Z",
+      "endedAt": "2026-10-15T07:06:16.083Z",
+      "durationMs": 448,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdoutBytes": 2096,
+      "stderrBytes": 0,
+      "counts": {
+        "tests": 10,
+        "suites": 0,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-audit-20261015.log",
+      "logSha256": "c6d617e03561c2e51d74161b684c5aeb6bbef49b9abb2e548765dcb1a2820a71"
+    },
+    {
+      "id": "engine",
+      "file": "tests/product/sensitive-engine.test.mjs",
+      "fullFile": false,
+      "boundary": "only original two failed catalog/corpus tests; no unit-suite subprocesses or historical source-hash test rerun",
+      "command": "node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern=^(the Python catalogue and the TypeScript catalogue are the same pinned data|the synthetic corpus baseline holds and every real receipt satisfies the offline contract)$ tests/product/sensitive-engine.test.mjs",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-name-pattern=^(the Python catalogue and the TypeScript catalogue are the same pinned data|the synthetic corpus baseline holds and every real receipt satisfies the offline contract)$",
+        "tests/product/sensitive-engine.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "startedAt": "2026-10-15T07:06:16.083Z",
+      "endedAt": "2026-10-15T07:06:16.718Z",
+      "durationMs": 635,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdoutBytes": 585,
+      "stderrBytes": 0,
+      "counts": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-engine-20261015.log",
+      "logSha256": "8e88373ba922aba0b2e9584bd98ca3a5ed21c5602aca7443dac5786eb84707ed"
+    },
+    {
+      "id": "recovery",
+      "file": "tests/product/sensitive-recovery-contract.test.mjs",
+      "fullFile": true,
+      "boundary": "sensitive_harness recovery op=contract only; flow/battery and target writes not invoked",
+      "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/sensitive-recovery-contract.test.mjs",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/product/sensitive-recovery-contract.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "startedAt": "2026-10-15T07:06:16.718Z",
+      "endedAt": "2026-10-15T07:06:17.141Z",
+      "durationMs": 423,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdoutBytes": 1830,
+      "stderrBytes": 0,
+      "counts": {
+        "tests": 8,
+        "suites": 0,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-recovery-20261015.log",
+      "logSha256": "5b76fe5e2e6ca57113bb38841d3a37903bbb4970e93b9a8f192cdd442f3d65fe"
+    },
+    {
+      "id": "resolution",
+      "file": "tests/product/sensitive-resolution-contract.test.mjs",
+      "fullFile": true,
+      "boundary": "resolve/resolution operate in memory; export-contracts --check reads existing contracts and has no write branch",
+      "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/sensitive-resolution-contract.test.mjs",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/product/sensitive-resolution-contract.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "startedAt": "2026-10-15T07:06:17.141Z",
+      "endedAt": "2026-10-15T07:06:18.917Z",
+      "durationMs": 1776,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdoutBytes": 1967,
+      "stderrBytes": 0,
+      "counts": {
+        "tests": 8,
+        "suites": 0,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-resolution-20261015.log",
+      "logSha256": "1e8c0b6daa97366fad122eaa6ca791a0b40a589378a0b6691de0a5bb120d2863"
+    },
+    {
+      "id": "vault",
+      "file": "tests/product/sensitive-vault-contract.test.mjs",
+      "fullFile": true,
+      "boundary": "seal/contract/guard/crypto operate in memory; workspace is the only disk writer and is not called; export --check is read-only",
+      "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/sensitive-vault-contract.test.mjs",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/product/sensitive-vault-contract.test.mjs"
+      ],
+      "environment": {
+        "PYTHONIOENCODING": "utf-8:backslashreplace",
+        "PYTHONUTF8": "1"
+      },
+      "startedAt": "2026-10-15T07:06:18.917Z",
+      "endedAt": "2026-10-15T07:06:20.767Z",
+      "durationMs": 1850,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdoutBytes": 1944,
+      "stderrBytes": 0,
+      "counts": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-vault-20261015.log",
+      "logSha256": "a21adb1b3e37e81a8f6bbc574d965165b5befda5d0f90e3c19083d1b01fa1389"
+    }
+  ],
+  "totals": {
+    "tests": 46,
+    "pass": 46,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "sourceTests": {
+    "beforeTargetRawSha256": {
+      "tests/product/safe-markdown-contract.test.mjs": "4abee77db9b37442ad894e87ba07e73356ba0047065592cf2ed9c72c8c3f3ff9",
+      "tests/product/sensitive-audit-contract.test.mjs": "73469970ed2a3ef80de23d4928a93cfe25c6a3f79a401162b99588a408b3c457",
+      "tests/product/sensitive-engine.test.mjs": "94a15ad49334f44ffd79320a24d10be3cde352e39e94a7a0306ff1cf5e27de1f",
+      "tests/product/sensitive-recovery-contract.test.mjs": "b3e65a1c06462a144f480a086582917c9a40e07df1694875f800ee8508757cea",
+      "tests/product/sensitive-resolution-contract.test.mjs": "a6e39a068d706287ca84d793cc5e8bb17f630030c6e1db745d2165df65332977",
+      "tests/product/sensitive-vault-contract.test.mjs": "e549efdae666abf4dae1fb16a4252ff7e55397b6224345a8ce5bd653a7144fc0"
+    },
+    "afterTargetRawSha256": {
+      "tests/product/safe-markdown-contract.test.mjs": "4abee77db9b37442ad894e87ba07e73356ba0047065592cf2ed9c72c8c3f3ff9",
+      "tests/product/sensitive-audit-contract.test.mjs": "73469970ed2a3ef80de23d4928a93cfe25c6a3f79a401162b99588a408b3c457",
+      "tests/product/sensitive-engine.test.mjs": "94a15ad49334f44ffd79320a24d10be3cde352e39e94a7a0306ff1cf5e27de1f",
+      "tests/product/sensitive-recovery-contract.test.mjs": "b3e65a1c06462a144f480a086582917c9a40e07df1694875f800ee8508757cea",
+      "tests/product/sensitive-resolution-contract.test.mjs": "a6e39a068d706287ca84d793cc5e8bb17f630030c6e1db745d2165df65332977",
+      "tests/product/sensitive-vault-contract.test.mjs": "e549efdae666abf4dae1fb16a4252ff7e55397b6224345a8ce5bd653a7144fc0"
+    },
+    "targetTestsUnchanged": true,
+    "entireExecutableTestTree": {
+      "before": {
+        "observedAt": "2026-10-15T07:04:49.143Z",
+        "roots": [
+          "tests/product",
+          "python-core/tests",
+          "demo/tests"
+        ],
+        "fileCount": 416,
+        "digest": "3e06ed5d01fe7cbbf925f060223e415efda4cae90a99abd2f0e30f26ec57b031"
+      },
+      "after": {
+        "observedAt": "2026-10-15T07:06:20.834Z",
+        "roots": [
+          "tests/product",
+          "python-core/tests",
+          "demo/tests"
+        ],
+        "fileCount": 416,
+        "digest": "3e06ed5d01fe7cbbf925f060223e415efda4cae90a99abd2f0e30f26ec57b031"
+      },
+      "unchanged": true
+    }
+  },
+  "staticBoundary": {
+    "safeMarkdownSweepHasNoFilesystemWriter": true,
+    "sensitiveAuditAndRecoveryContractOpsDoNotReachBatteryOrFlow": true,
+    "vaultContractDoesNotReachWorkspaceWriter": true,
+    "resolutionAndVaultExportCheckBranchOnlyReads": true,
+    "engineOnlyTwoOriginalFailedCasesRetested": true,
+    "sharedHistoricalBaseDeleteOrRewriteNotInvoked": true,
+    "pythonBytecodeDisabledByOriginalBFlag": true,
+    "nativeHostRun": false,
+    "uiRun": false,
+    "buildRun": false,
+    "modelRun": false,
+    "oldArtifactWriterRun": false,
+    "productTestTimeoutPinsZipOrDocsChanged": false,
+    "originalFullLogWritten": false,
+    "commitCreated": false
+  },
+  "interpretation": {
+    "originalFullFailuresPreservedSeparately": true,
+    "encodingAffectsBothStdinDecodingAndStdoutEncoding": true,
+    "vaultOriginalSurrogateIsConsistentWithGbkSurrogateescapeInputNotValidUnicodePayload": true,
+    "noWholeSensitiveEngineFilePassClaim": true,
+    "noOriginalFullPassClaim": true,
+    "functionalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "exitReceipt": "artifacts/WB-08/mixed-region-fix-20261015/encoding-pure-utf8-exit-20261015.json"
+}

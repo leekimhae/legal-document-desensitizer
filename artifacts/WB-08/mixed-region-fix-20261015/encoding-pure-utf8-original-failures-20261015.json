@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sourceLog": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+  "observedAt": "2026-10-15T07:06:14.898Z",
+  "originalLogWritten": false,
+  "files": [
+    {
+      "file": "tests/product/safe-markdown-contract.test.mjs",
+      "banners": [
+        {
+          "line": 1907,
+          "text": "✖ the checked-in pin is what both implementations print (102.9046ms)"
+        },
+        {
+          "line": 1909,
+          "text": "✖ the schema is a rule and not a description of itself (12.2156ms)"
+        },
+        {
+          "line": 1910,
+          "text": "✖ the engine produced no report the renderer would refuse (0.6364ms)"
+        }
+      ],
+      "exceptionDetailsPendingFinalFullStack": true
+    },
+    {
+      "file": "tests/product/sensitive-audit-contract.test.mjs",
+      "banners": [
+        {
+          "line": 1942,
+          "text": "✖ the checked-in pin is what the engine prints and what this language declares (1.4496ms)"
+        }
+      ],
+      "exceptionDetailsPendingFinalFullStack": true
+    },
+    {
+      "file": "tests/product/sensitive-engine.test.mjs",
+      "banners": [
+        {
+          "line": 1960,
+          "text": "✖ the Python catalogue and the TypeScript catalogue are the same pinned data (161.5859ms)"
+        },
+        {
+          "line": 1962,
+          "text": "✖ the synthetic corpus baseline holds and every real receipt satisfies the offline contract (168.5184ms)"
+        }
+      ],
+      "exceptionDetailsPendingFinalFullStack": true
+    },
+    {
+      "file": "tests/product/sensitive-recovery-contract.test.mjs",
+      "banners": [
+        {
+          "line": 1997,
+          "text": "✖ the checked-in pin is what the engine prints and what this language declares (1.2199ms)"
+        }
+      ],
+      "exceptionDetailsPendingFinalFullStack": true
+    },
+    {
+      "file": "tests/product/sensitive-resolution-contract.test.mjs",
+      "banners": [
+        {
+          "line": 2029,
+          "text": "✖ tests\\product\\sensitive-resolution-contract.test.mjs (332.5814ms)"
+        }
+      ],
+      "exceptionDetailsPendingFinalFullStack": false
+    },
+    {
+      "file": "tests/product/sensitive-vault-contract.test.mjs",
+      "banners": [
+        {
+          "line": 2129,
+          "text": "✖ tests\\product\\sensitive-vault-contract.test.mjs (321.8064ms)"
+        }
+      ],
+      "exceptionDetailsPendingFinalFullStack": false
+    }
+  ],
+  "resolutionModuleException": "<anonymous_script>:1\n\n\nSyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at resolveCase (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-resolution-contract.test.mjs:28:39)\n    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-resolution-contract.test.mjs:46:14\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.19.0\n✖ tests\\product\\sensitive-resolution-contract.test.mjs (332.5814ms)\n",
+  "vaultModuleException": "AssertionError [ERR_ASSERTION]: Traceback (most recent call last):\n\n  File \"C:\\Users\\29628\\Desktop\\2026������������\\tools\\sensitive\\sensitive_harness.py\", line 2874, in <module>\n\n    sys.exit(main())\n\n             ^^^^^^\n\n  File \"C:\\Users\\29628\\Desktop\\2026������������\\tools\\sensitive\\sensitive_harness.py\", line 2858, in main\n\n    document = vault_stdin()\n\n               ^^^^^^^^^^^^^\n\n  File \"C:\\Users\\29628\\Desktop\\2026������������\\tools\\sensitive\\sensitive_harness.py\", line 959, in vault_stdin\n\n    return _vault_seal(request)\n\n           ^^^^^^^^^^^^^^^^^^^^\n\n  File \"C:\\Users\\29628\\Desktop\\2026������������\\tools\\sensitive\\sensitive_harness.py\", line 1075, in _vault_seal\n\n    envelope = instance.seal(request['records'], bytes.fromhex(nonce))\n\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"C:\\Users\\29628\\Desktop\\2026������������\\python-core\\desensitizer_core\\sensitive\\vault.py\", line 514, in seal\n\n    plaintext = canonical(payload)\n\n                ^^^^^^^^^^^^^^^^^^\n\n  File \"C:\\Users\\29628\\Desktop\\2026������������\\python-core\\desensitizer_core\\sensitive\\vault.py\", line 458, in canonical\n\n    separators=(',', ':')).encode('utf-8')\n\n                           ^^^^^^^^^^^^^^^\n\nUnicodeEncodeError: 'utf-8' codec can't encode character '\\udca7' in position 109: surrogates not allowed\n\n\n\n1 !== 0\n\n    at vault (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-vault-contract.test.mjs:32:10)\n    at seal (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-vault-contract.test.mjs:42:34)\n    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-vault-contract.test.mjs:45:15\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n✖ tests\\product\\sensitive-vault-contract.test.mjs (321.8064ms)\n"
+}

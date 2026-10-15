@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "test-boundary-fixture-drift-update",
+  "recordedAtUtc": "2026-10-15T02:49:27.4411076Z",
+  "testFile": "tests/product/checkout-line-endings.test.mjs",
+  "afterSha256": "13bf30b46f9cc1083154d1e426cee8830d5f6f3ae15d206fd588d339d4449270",
+  "reason": "The simulated checkout omitted WB08 pending-work acceptance and WB09 freeze documents required by the actual navigation checker.",
+  "red": {
+    "log": "checkout-fixture-drift-red-20261015.log",
+    "passed": 8,
+    "failed": 3
+  },
+  "green": {
+    "log": "checkout-fixture-drift-green-20261015.log",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "originalAssertionsPreserved": true,
+  "negativeControls": [
+    "missing pending UI work state refuses",
+    "missing WB09 repair-and-retest dependency refuses"
+  ],
+  "fullSuiteHadLoadedOldTest": true,
+  "fullSuiteOriginalFailurePreserved": true,
+  "fullSuiteTestTreeImmutable": false,
+  "productSourcesChanged": false,
+  "frozenBundleChanged": false,
+  "fullSuiteComplete": false,
+  "targetRun": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

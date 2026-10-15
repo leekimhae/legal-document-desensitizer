@@ -27,22 +27,35 @@
 
 ### Task 1: Main verified sources and staging
 
-- [ ] Add failing route classification and mixed staging tests; record RED.
-- [ ] Return explicit `sourceKind` from `parsedTextSource`; use it in both region controller paths.
-- [ ] Stage full case documents in `region-input-v2`, validate exact OCR subset before writes, retain native identity/digest/size fences.
-- [ ] Feed full text documents to manual state and readiness preview; run related Node tests/typecheck.
+- [x] Add failing route classification and mixed staging tests; record RED.
+- [x] Return explicit `sourceKind` from `parsedTextSource`; use it in both region controller paths.
+- [x] Stage full case documents in `region-input-v2`, validate exact OCR subset before writes, retain native identity/digest/size fences.
+- [x] Feed full text documents to manual state and readiness preview; run related Node tests/typecheck.
 
 ### Task 2: Python full-case validation and OCR projection
 
-- [ ] Add mixed documents with text findings/manual rules and invalid-source cases; record RED.
-- [ ] Add `case_documents` keyword to region planners, full ordered binding and exact OCR subset validation.
-- [ ] Require v2 stage input, bind full provenance into source/context digest; derive all safe texts from full documents.
-- [ ] Verify Python suite and worker output/image tests.
+- [x] Add mixed documents with text findings/manual rules and invalid-source cases; record RED.
+- [x] Add `case_documents` keyword to region planners, full ordered binding and exact OCR subset validation.
+- [x] Require v2 stage input, bind full provenance into source/context digest; derive all safe texts from full documents.
+- [x] Verify Python suite and worker output/image tests.
 
 ### Task 3: Integration, historical binding and delivery
 
 - [ ] Exercise real Main/native sidecar mixed chain and refusal/cleanup paths serially.
-- [ ] Keep historical failure proof pinned to its original Git revision instead of current repaired source.
+- [x] Keep historical failure proof pinned to its original Git revision instead of current repaired source.
 - [ ] Run required product/demo, lint, type/schema and affected build checks; independently review.
 - [ ] Update latest-first operation log and task status, commit exact scoped files locally.
-- [ ] Build a new sibling incremental patch with hashes, rollback and original-case retest instructions; do not replace existing bundles or claim target retest.
+- [x] Build a new sibling incremental patch with hashes, rollback and original-case retest instructions; do not replace existing bundles or claim target retest.
+
+## Execution ledger
+
+- Product implementation checkpoint: `0787366bb4c89d2cff4c26b75900e63dfad5c2c2`; meaningful Main 16, stage native 5, Python targeted 72 passed. Full native mixed chain still awaits its place in the serial product suite.
+- Related publication-cache fixture update: `6518b734310a39a9171089f8a82bf5c31a7b4469`, RED observed then 12/12 passed; five product files unchanged.
+- Candidate/evidence checkpoint: `f6792a467837ac26ba2b9bf4088f82b3b9fd99fc`; 19 installer, 4 asset, 3 source-binding tests passed; independent source/bundle review found no introduced blocker. New ZIP is 1925478 bytes, SHA256 89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d.
+- Received snapshot replay: four sources/450 characters produced only the scan PDF two pages/12 blocks/two organization boxes; 4/4 tests. No target machine execution.
+- Ruling: preserve the current checkout and its 23 pre-existing dirty tracked files; user approved this bounded repair in the existing task. No remote synchronization.
+- Ruling: finalization binds the fixed product commit plus all 180 source pins; later documentation/test-only ancestor commits do not require changing a frozen ZIP.
+- Complete `pnpm test` is still running under source fingerprint binding. Its first three legacy Python harness files failed on GBK stdout; an explicit UTF8 environment targeted rerun passed 24/24 without product/runtime edits. Keep the first run and its actual eventual exit separately. Do not call it an all-green immutable run.
+- The already-loaded checkout newline tests exposed three stale simulated-document failures. Updating only that test fixture retained all original checks and added pending-work/freeze negative controls: RED 8/11 passed, GREEN 12/12 passed. Five product files and frozen candidate bytes unchanged; this is another explicit test-tree boundary update during the run.
+- Independent `pnpm --dir demo test` completed 81/81, exit 0, with no native execution; the full command's product failure would short-circuit its Demo stage.
+- Pending: full suite completion/failure attribution and required affected retests, Demo if the product command short-circuits, final evidence/log commit, then user handoff and T original-case retest. All acceptance/distribution/production gates remain false.

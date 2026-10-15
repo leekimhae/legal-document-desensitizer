@@ -37,11 +37,24 @@ async function checkout(t, convert) {
     'x'.repeat(4096 - Buffer.byteLength(guide) - 200)));
   await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\nWB-03 状态：部分完成\n'));
   await put(directory, 'docs/项目导航.md', convert('[rules](../agents.md)\n'));
-  await put(directory, 'docs/产品设计与分阶段任务书.md', convert('> 当前阶段：P00\n'));
+  await put(directory, 'docs/产品设计与分阶段任务书.md', convert('> 当前阶段：P00\n' +
+    'WB08-UI-01 UI 美化；WB08-UI-02 布局漂移修复。两项均为待办，等 WB-08 本轮测试结束后统一修改。\n'));
   // project-navigation.test.mjs:9 lists every project entry file and requires its links to
   // resolve, so a new entry must be laid out here too; otherwise this checkout cannot run it.
-  await put(directory, 'docs/WorkBuddy交付收口任务书.md',
-    convert('[roadmap](产品设计与分阶段任务书.md)\nWB-03 状态：部分完成\n'));
+  // Keep the simulated checkout small while giving the real navigation checker
+  // the current pending-work and freeze semantics it now reads in all endings.
+  const followUps = '- [ ] WB08-UI-01：UI 美化。状态：待办。\n' +
+    '- [ ] WB08-UI-02：布局漂移修复。状态：待办。\n' +
+    '执行顺序：WB-08 本轮测试结束 → 两项待办统一修改 → 本地提交并重建受影响包 → ' +
+    '相关测试及干净机受影响界面与关键流程复验通过 → WB-09 冻结。\n' +
+    '本轮测试结束不等同于 WB-08 功能验收通过。两项待办未完成或复验未通过，不得进行 WB-09 冻结。\n' +
+    '`functionalAcceptance=false`\n';
+  await put(directory, 'docs/WorkBuddy交付收口任务书.md', convert(
+    '[roadmap](产品设计与分阶段任务书.md)\nWB-03 状态：部分完成\n' +
+    '### WB-08：生产操作验收\n' + followUps +
+    '### WB-09：候选冻结\n依赖：WB-08 功能链通过，且 WB08-UI-01 / WB08-UI-02 完成并复验通过。\n' +
+    '## 4. 交接\n'));
+  await put(directory, 'docs/verification/WB-08-验收.md', convert(followUps));
   for (const path of ['docs/superpowers/specs/2026-10-07-wb05-content-activation-design.md',
     'docs/superpowers/plans/2026-10-07-wb05-generation-store.md'])
     await put(directory, path, convert('[roadmap](../../产品设计与分阶段任务书.md)\n'));
@@ -81,6 +94,28 @@ test('CRLF normalization still rejects content edits and genuine reading-budget 
     assert.notEqual(result.status, 0, path);
     assert.match(result.stderr + result.stdout, expected);
     await put(directory, path, original);
+  }
+});
+
+test('the simulated checkout rejects missing pending work and an incomplete WB-09 freeze dependency', async t => {
+  const directory = await checkout(t, endings.CRLF);
+  assert.equal(run(directory, programs[2]).status, 0, 'the complete fixture must first pass the real navigation checker');
+  for (const [path, before, after] of [
+    ['docs/verification/WB-08-验收.md', '- [ ] WB08-UI-01：UI 美化。状态：待办。',
+      '- [x] WB08-UI-01：UI 美化。状态：已完成。'],
+    ['docs/WorkBuddy交付收口任务书.md',
+      '依赖：WB-08 功能链通过，且 WB08-UI-01 / WB08-UI-02 完成并复验通过。', '依赖：WB-08 功能链通过。'],
+  ]) {
+    const original = await readFile(join(directory, path), 'utf8');
+    assert.equal(original.split(before).length, 2, 'the mutation must target exactly one semantic requirement');
+    await writeFile(join(directory, path), original.replace(before, after), 'utf8');
+    try {
+      const result = run(directory, programs[2]);
+      assert.notEqual(result.status, 0, `${path}: removing the requirement must fail the real checker`);
+    } finally {
+      await writeFile(join(directory, path), original, 'utf8');
+    }
+    assert.equal(run(directory, programs[2]).status, 0, 'restoring the requirement must restore acceptance');
   }
 });
 

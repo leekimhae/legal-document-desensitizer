@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08MixedSourceNativeChainCheckpoint",
+  "observedAt": "2026-10-15T05:55:18.797Z",
+  "productCommit": "0787366bb4c89d2cff4c26b75900e63dfad5c2c2",
+  "suite": {
+    "session": 37811,
+    "log": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+    "command": "pnpm test",
+    "fullExitObserved": false,
+    "fullPassClaim": false,
+    "testTreeChangedDuringRun": true
+  },
+  "nativeCase": {
+    "testPath": "tests/product/region-mixed-case-chain.test.mjs",
+    "testSha256": "32d198fbd0fe7a7df7b2ef2db4561e95694afbb69145d900be896a2b4746f6bb",
+    "name": "v2 mixed OCR and three verified-text routes retain the whole case through review, manual rules and safe publication",
+    "status": "passed",
+    "durationMs": 3054983.3739,
+    "cleanupDurationMs": 41926,
+    "realMainNativeSidecar": true,
+    "fixtureSource": "synthetic",
+    "targetMachineOriginalCaseRun": false,
+    "asserted": [
+      "all four materials retained in scan/review/manual/preview",
+      "only explicit verified OCR material pages staged and rendered",
+      "undecided findings block final publication plan",
+      "manual rule and preview witness survive controller reopen",
+      "safe text package has four document files plus one report, checked byte counts and hashes",
+      "changed OCR page and verified Markdown are refused",
+      "newer failed route cannot revive older successful source",
+      "fifth unscanned current material is refused",
+      "raw staging removed after completed and rejected requests",
+      "owned mixed fixture removed by after hook"
+    ],
+    "scopeLimit": "Safe text package preparation and OCR rendering on the developer host; not a clean-machine, T original-case or complete application publication acceptance"
+  },
+  "evidence": {
+    "excerptPath": "artifacts/WB-08/mixed-region-fix-20261015/mixed-native-chain-pass-excerpt-20261015.log",
+    "excerptSha256": "6a495e990dc76d33ba0181d4ad917714fc108624f26081d6c51ed04af276d3c6",
+    "originalPassLine": "✔ v2 mixed OCR and three verified-text routes retain the whole case through review, manual rules and safe publication (3054983.3739ms)",
+    "originalPassLineNumber": 1226
+  },
+  "frozenProductFiles": {
+    "desktop/electron/sidecar/route-record-store.ts": "ea296e2e39e61c87ef98e554e9fdfc371a933a735bf6598a5396b26133360985",
+    "desktop/electron/case/region-input-stage.ts": "fa1cc461cf3333bf10ed01a7c82752b4b0a794e284b5882c4055355c97a5e28d",
+    "desktop/electron/case/case-controller.ts": "10cd4bbbb1787e6f98d39f735be9b0ea275f311cb99423c07648f9598ec2a3fc",
+    "python-core/desensitizer_core/sensitive/regions.py": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+    "python-core/desensitizer_core/sidecar_worker.py": "4ab5dc9c7d020644c1f9321e42d3721eef331bb3ca31e508c2a1ddea10030546"
+  },
+  "frozenBundle": {
+    "path": "artifacts/WB-08/mixed-region-fix-20261015/WB08-mixed-region-repair-0787366b.zip",
+    "sha256": "89eb746ef0fbc98f541eb09fabd559d397facaf37afacb18bbd9177463c4e47d"
+  },
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "WB09Allowed": false
+}

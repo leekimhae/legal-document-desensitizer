@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08MixedRegionRegressionFileBudgetRegistration",
+  "status": "targeted-budget-policy-checks-passed",
+  "beforeEditsAt": "2026-10-15T05:49:11.224Z",
+  "observedAfterChecksAt": "2026-10-15T05:50:50.825Z",
+  "originalFullSuite": {
+    "session": 37811,
+    "reportedStillRunningAtAuthorization": true,
+    "failureFile": "tests/product/regression-file-budget.test.mjs",
+    "failureTest": "every native fixture recovery consumer reserves a complete cleanup phase",
+    "originalLog": "artifacts/WB-08/mixed-region-fix-20261015/full-pnpm-test.log",
+    "originalLogNotWrittenByThisWork": true,
+    "originalFailurePreserved": true,
+    "fullPassClaim": false
+  },
+  "change": {
+    "sourceFiles": [
+      {
+        "path": "tools/regression/test-process.mjs",
+        "beforeSha256": "374657bf52c0dc8c1dff4e051f139262dcc99a3126ab54c3c560a1d4aeff873a",
+        "afterSha256": "fd5de923946d92f4c9a23702608437ce54c5965e69e68c2796cfa1a93fdd23ce",
+        "lastWriteTime": "2026-10-15T05:49:37.228Z"
+      },
+      {
+        "path": "tests/product/regression-file-budget.test.mjs",
+        "beforeSha256": "279ae0d3c95bb5a1f431e260878dfc6398770750fd68aeb486b3f6b19eb83c61",
+        "afterSha256": "b20f0b7a9245883eebe0a955728d76bb5f80ac2d0ede7c84aebbbfde2c04cdab",
+        "lastWriteTime": "2026-10-15T05:49:20.608Z"
+      }
+    ],
+    "runnerOnlyOneRegistrationInserted": true,
+    "caseDeclaredDeadlineMs": 3600000,
+    "existingNativeCleanupMarginMs": 1800000,
+    "fileBudgetMs": 5400000,
+    "caseSourceUnchanged": true,
+    "mixedCaseRawSha256": "32d198fbd0fe7a7df7b2ef2db4561e95694afbb69145d900be896a2b4746f6bb",
+    "fiveProductSourcesUnchangedFrom0787366b": true,
+    "algorithmUnchanged": true,
+    "ordinaryFileBudgetMs": 480000,
+    "explicitFiniteWindowResultMs": 60000,
+    "explicitUnlimitedWithinFiniteWindowResultMs": 60000,
+    "largerExplicitFileBudgetResultMs": 5460000
+  },
+  "tdd": {
+    "red": {
+      "command": "node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern='^(mixed-region chain|every native fixture recovery consumer)' tests/product/regression-file-budget.test.mjs",
+      "exitCode": 1,
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "observedMixedFileBudgetMs": 480000,
+      "expectedMs": 5400000,
+      "consumerFailureNamesMixedFile": true,
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/mixed-file-budget-red-20261015.log",
+      "sha256": "3b772f5a1e4d3ea28f8c511526297d32418e92d2e254ebfd62f625a76bd009c6"
+    },
+    "green": {
+      "command": "node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern='^(safe-text case preparation|both sequential region formats|mixed-region chain|sequential regroup cases|every native fixture recovery consumer|outer native deadlines|six sequential native recovery scenarios|ordinary files|zero explicitly|a finite run window)' tests/product/regression-file-budget.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "durationMs": 278.6687,
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/mixed-file-budget-green-20261015.log",
+      "sha256": "124c94d461793fee67d549f79ed7cd66ac271c369b8297585090b3f5f0169630"
+    }
+  },
+  "staticChecks": {
+    "oxlintCommand": ".\\node_modules\\.bin\\oxlint.CMD tools/regression/test-process.mjs tests/product/regression-file-budget.test.mjs",
+    "oxlintExitCode": 0,
+    "oxlintLog": "artifacts/WB-08/mixed-region-fix-20261015/mixed-file-budget-lint-20261015.log",
+    "nodeCheckExitCode": 0,
+    "gitDiffCheckExitCode": 0
+  },
+  "categoryRegistration": {
+    "path": "tools/regression/categories.mjs",
+    "hasMixedFile": false,
+    "rawSha256": "8df5c0ca91c4b08f4ecf74989afd801b31328f642599431bbb3b1abc8302e0d3",
+    "changed": false,
+    "disposition": "reported to root only; outside this fix scope"
+  },
+  "executionBoundary": {
+    "selectedTestsOnlyReadSourcesAndAssertPureBudgetFunctions": true,
+    "unrelatedLauncherAndRestoreTestsNotRun": true,
+    "nativeHostStarted": false,
+    "actualUiStarted": false,
+    "buildStarted": false,
+    "modelStarted": false,
+    "processControlPerformed": false,
+    "productOrMixedTestOrZipOrOldEvidenceChanged": false,
+    "docsChanged": false,
+    "commitCreated": false
+  },
+  "remaining": "Only targeted budget-policy tests were rerun. The active full suite retains its original failure and other gates remain separately pending.",
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

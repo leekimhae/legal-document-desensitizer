@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08MixedRegionRegressionCategoryRegistration",
+  "status": "targeted-pure-membership-checks-passed",
+  "beforeEditsAt": "2026-10-15T05:53:30.647Z",
+  "observedAfterChecksAt": "2026-10-15T05:54:46.511Z",
+  "originalFullSuite": {
+    "session": 37811,
+    "stillRunningPerRootAtAuthorization": true,
+    "sourceTreeChangedDuringOriginalFullRun": true,
+    "originalFullLogNotWritten": true,
+    "fullSuiteRerun": false,
+    "fullPassClaim": false
+  },
+  "change": {
+    "files": [
+      {
+        "path": "tools/regression/categories.mjs",
+        "beforeSha256": "8df5c0ca91c4b08f4ecf74989afd801b31328f642599431bbb3b1abc8302e0d3",
+        "afterSha256": "c9c029cbc314946b9133ac1d6329b253e1492a1ff2e9adac9cfca3b9a9e81b2a",
+        "lastWriteTime": "2026-10-15T05:53:51.730Z"
+      },
+      {
+        "path": "tests/product/wb05-regression-membership.test.mjs",
+        "beforeSha256": "8253524ea3df15a1f3618277484905175f3d4f41ba78e3cb2dc67c56a20b4eec",
+        "afterSha256": "354dbd53de250fef24c9999bcc8779d70264ccc5851290e027ccd6ae800c04e9",
+        "lastWriteTime": "2026-10-15T05:53:41.679Z"
+      }
+    ],
+    "category": "隐私",
+    "newMembership": "tests/product/region-mixed-case-chain.test.mjs",
+    "exactlyOneRegistrationAdded": true,
+    "allOtherMembershipListsAndEntriesUnchanged": true,
+    "existingAllOcrClassificationUnchanged": true,
+    "budgetPatchRawBytesUnchanged": true
+  },
+  "coverage": {
+    "sourceFamilyComplete": [
+      "tests/product/region-case-chain.test.mjs",
+      "tests/product/region-mixed-case-chain.test.mjs"
+    ],
+    "expectedCategoryOccurrencesPerFile": [
+      "隐私"
+    ],
+    "actual": {
+      "tests/product/region-case-chain.test.mjs": [
+        "隐私"
+      ],
+      "tests/product/region-mixed-case-chain.test.mjs": [
+        "隐私"
+      ]
+    },
+    "duplicateOccurrencesRejectedByDirectArrayEquality": true,
+    "unexpectedCategoryRejectedByDirectArrayEquality": true,
+    "missingFamilyFileRejectedByDiskListEquality": true,
+    "otherUnclaimedFilesOutsideScope": true
+  },
+  "tdd": {
+    "command": "node --test --test-concurrency=1 --test-reporter=tap tests/product/wb05-regression-membership.test.mjs",
+    "red": {
+      "exitCode": 1,
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "expectedFailure": "mixed file had zero category occurrences",
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/category-boundary-red-20261015.log",
+      "sha256": "fb9a52fd44dbba73b1d0f3c1b80759d8fec00f423ab9dbe447362ed577fca20e"
+    },
+    "green": {
+      "exitCode": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "durationMs": 92.5556,
+      "log": "artifacts/WB-08/mixed-region-fix-20261015/category-boundary-green-20261015.log",
+      "sha256": "70f5d34afb70bc6a4615c037353ad1d7511c007a9578b4492e9a7b632eef9ef8"
+    }
+  },
+  "staticChecks": {
+    "oxlintCommand": ".\\node_modules\\.bin\\oxlint.CMD tools/regression/categories.mjs tests/product/wb05-regression-membership.test.mjs",
+    "oxlintExitCode": 0,
+    "oxlintLog": "artifacts/WB-08/mixed-region-fix-20261015/category-boundary-lint-20261015.log",
+    "nodeCheckExitCode": 0,
+    "gitDiffCheckExitCode": 0
+  },
+  "executionBoundary": {
+    "testOnlyReadsDirectoryNamesAndConstantMembership": true,
+    "childProcessesStartedByTest": false,
+    "nativeHostStarted": false,
+    "actualUiStarted": false,
+    "buildStarted": false,
+    "modelStarted": false,
+    "historicalArtifactWriterInvoked": false,
+    "productNativeDemoBudgetPatchZipOldEvidenceOrDocsChanged": false,
+    "closingHistoricalArtifactContractNotRun": true,
+    "commitCreated": false
+  },
+  "remaining": "This only repairs mixed-region membership for future category runs. Other unclaimed suites and historical source-bound acceptance gates remain separately pending; no historical receipt was updated.",
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

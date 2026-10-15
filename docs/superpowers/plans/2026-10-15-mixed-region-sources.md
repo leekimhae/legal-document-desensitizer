@@ -41,7 +41,7 @@
 
 ### Task 3: Integration, historical binding and delivery
 
-- [ ] Exercise real Main/native sidecar mixed chain and refusal/cleanup paths serially.
+- [x] Exercise real Main/native sidecar mixed chain and refusal/cleanup paths serially.
 - [x] Keep historical failure proof pinned to its original Git revision instead of current repaired source.
 - [ ] Run required product/demo, lint, type/schema and affected build checks; independently review.
 - [ ] Update latest-first operation log and task status, commit exact scoped files locally.
@@ -64,4 +64,6 @@
 - Protection incident: the existing fixed-output findings UI smoke rewrote the pre-existing dirty PNG. Its exact original 91435 bytes/SHA256 8aa6318c…3219b were recovered from Git blob e20a91ae1c99df80ce47fefb85bc5037cb92eca1 and restored only after matching the pre-suite digest. All 22 artifact bytes match again; both generated and original PNGs plus all 23 current protected files are independently backed up. Do not claim final protection yet: the later capacity test will write its historical measurement, whose verified original must be restored after preserving the new measurement and after its writer finishes.
 - First native all-OCR chain (storage v1) passed in 3196836ms, including its 1-job recovery cleanup (40990ms). Storage v2 is running and the mixed chain remains pending in the same serial full suite. Full command has not exited.
 - T quickstart was cross-checked against the actual frozen ZIP SHA/bytes, fixed product commit/case/install path and supplied UI labels; its data-reference receipt is separate from functional evidence. The first OCR suggestion shows page/coordinate summaries, not rendered safe images, and has no commit.json.
-- Pending: full suite completion/failure attribution and required affected retests, Demo if the product command short-circuits, final evidence/log commit, then user handoff and T original-case retest. All acceptance/distribution/production gates remain false.
+- Both all-OCR storage formats passed (v1 3196836ms, v2 3234321ms). The four-document mixed native chain passed in 3054983ms with recovery cleanup 41926ms, including full-cohort safe-text preparation and current-source refusal probes. Its pass excerpt and frozen product/test/ZIP binding are recorded separately; no T original-case execution is implied.
+- The new mixed test was missing from the runner's long-file budget and privacy membership. Only its existing 60-minute case plus existing 30-minute cleanup were registered (RED 0/2, GREEN 10/10), and one privacy membership was added (RED 1/2, GREEN 2/2). Finite total windows, ordinary budgets and all other membership entries remain unchanged. Separate receipts record these additional test/tool tree changes while the original full suite runs.
+- Pending: full suite completion/failure attribution and required affected retests, final evidence/log commit and protected capacity-writer restoration, then user handoff and T original-case retest. Demo already passed 81/81 independently. All acceptance/distribution/production gates remain false.

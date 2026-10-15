@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: mixed-region chain retains its declared deadline and cleanup within a finite run window
+not ok 1 - mixed-region chain retains its declared deadline and cleanup within a finite run window
+  ---
+  duration_ms: 4.1889
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the file must retain the declared case deadline and existing cleanup hook
+    + actual - expected
+    
+    + 480000
+    - 5400000
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5400000
+  actual: 480000
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:32:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: every native fixture recovery consumer reserves a complete cleanup phase
+not ok 2 - every native fixture recovery consumer reserves a complete cleanup phase
+  ---
+  duration_ms: 69.0864
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'region-mixed-case-chain.test.mjs must permit business execution plus the existing 30-minute native cleanup hook'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:56:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 157.5281

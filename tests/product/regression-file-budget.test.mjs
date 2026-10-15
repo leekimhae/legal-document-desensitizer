@@ -22,6 +22,19 @@ test('both sequential region formats retain their declared hour and cleanup marg
   assert.ok(budget('tests/product/region-case-chain.test.mjs') >= 2 * 60 * 60 * 1000 + 120_000);
 });
 
+test('mixed-region chain retains its declared deadline and cleanup within a finite run window', async () => {
+  const file = 'tests/product/region-mixed-case-chain.test.mjs';
+  const source = await readFile(file, 'utf8');
+  const deadlines = [...source.matchAll(/timeout:\s*([\d_]+)/gu)]
+    .map(match => Number(match[1].replaceAll('_', '')));
+  assert.deepEqual(deadlines, [60 * 60 * 1000], 'review any change to the existing mixed-case deadline explicitly');
+  const bodyAndCleanup = deadlines[0] + 30 * 60 * 1000;
+  assert.equal(budget(file), bodyAndCleanup, 'the file must retain the declared case deadline and existing cleanup hook');
+  assert.equal(budget(file, ordinary, 60_000), 60_000, 'a finite total window still bounds the long file');
+  assert.equal(budget(file, 0, 60_000), 60_000, 'an explicitly unlimited per-file wait cannot bypass the total window');
+  assert.equal(budget(file, bodyAndCleanup + 60_000), bodyAndCleanup + 60_000, 'a larger explicit file limit remains respected');
+});
+
 test('sequential regroup cases retain their deadlines and native recovery margin', () => {
   const bodyDeadlines = 2 * 900_000;
   assert.ok(budget('tests/product/decision-regroup.test.mjs') >= bodyDeadlines + 600_000);

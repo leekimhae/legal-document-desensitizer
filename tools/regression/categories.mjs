@@ -471,6 +471,7 @@ export const MEMBERSHIP = {
     'tests/product/manual-journal-store.test.mjs',
     'tests/product/region-export-block.test.mjs',
     'tests/product/region-case-chain.test.mjs',
+    'tests/product/region-mixed-case-chain.test.mjs',
     'tests/product/region-artifact-store.test.mjs',
     'tests/product/region-render-channel-contract.test.mjs',
     'tests/product/region-scan-binding.test.mjs',

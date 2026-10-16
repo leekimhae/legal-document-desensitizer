@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "three user-provided screenshots in continuous T-machine retest; no raw target files received",
+  "screenshots": [
+    {
+      "file": "patch-applied.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-4408dd00-8cd1-48ff-9c3b-6f460f667eb7.png",
+      "bytes": 591468,
+      "sha256": "8c215443df8c96175a9c313433fa6a7a2c0d6e6756e73eeeb5faf72236f414c1",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "mapping-created.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-290eefc5-1176-4c5b-ad7c-f3a15229d3bb.png",
+      "bytes": 415600,
+      "sha256": "86cfe84c4e94b133a2aa5eef32195bdb84f94a6bdede97d1430f16929084fd1a",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "integrity-passed.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-0aa60546-f297-499e-87d1-1d81b18fc366.png",
+      "bytes": 398611,
+      "sha256": "85fb5c969b8ca030e0a343c2162e01fa78ef7e8a7f72da94771ffd136a66de9b",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "observed": {
+    "installerResult": "APPLIED",
+    "installerExitCode": 0,
+    "installerReportFilename": "WB08-prompt-visibility-repair-31c6cd75beb244b392e174a8236caba3.json",
+    "mappingStateLabel": "已创建",
+    "mappingCreateSuccessMessage": "加密映射已创建。可继续主动校验映射完整性。",
+    "createButtonAppearsDisabled": true,
+    "integrityClaims": {
+      "tokens": "通过",
+      "envelope": "通过",
+      "binding": "通过"
+    },
+    "releaseStatusLabel": "尚未读取发布状态",
+    "unclaimedCandidates": 0,
+    "workspaceIdentityVisibleInScreenshots": false,
+    "publishedReleaseIdVisibleInScreenshots": false
+  },
+  "context": {
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "expectedWorkspaceName": "WB08-正文修复正例",
+    "expectedPublishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "identitySource": "continuous retest context; not visible in these screenshots",
+    "expectedPatchSourceCommit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+    "patchIdentitySource": "local delivery identity only; target report and binary hashes not received"
+  },
+  "claims": {
+    "patchAppliedUiObserved": true,
+    "mappingCreatedUiObserved": true,
+    "integrityAllThreePassedUiObserved": true,
+    "rawInstallerReportReceived": false,
+    "targetBinaryHashesVerified": false,
+    "passphraseWindowsDirectlyObserved": false,
+    "passphraseValueReceived": false,
+    "rawMappingHeadVerified": false,
+    "rawIntegrityResultReceived": false,
+    "publishedReleaseReadbackAfterCreationObserved": false,
+    "auditReadAfterCreationObserved": false,
+    "controlledRecoveryObserved": false,
+    "targetRootCauseProven": false
+  },
+  "nextCheckpoint": "AWAITING_POST_MAPPING_RELEASE_READBACK_UI",
+  "nextStep": "On T, switch to 发布 and click 读取发布状态 once; collect the current release ID and case identity. If the original version matches, read its authorized materials next, then audit and controlled recovery. Preserve the original case and release. Do not republish, roll back, adopt, clean up, or run plaintext recovery yet.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

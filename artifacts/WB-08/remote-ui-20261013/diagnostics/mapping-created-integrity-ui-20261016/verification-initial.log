@@ -1,0 +1,47 @@
+✔ all three original screenshots retain independent byte and PNG dimension bindings (2.9164ms)
+✔ creation and all three integrity claims are UI evidence with unobserved raw checks separated (0.5325ms)
+✔ context identity is consistent with the earlier case without being promoted to this screenshot (0.4884ms)
+✔ current checkpoint advances while package-ready and old refusal history stay at their observation (0.4063ms)
+✔ current entry points agree on release readback and retain incomplete recovery and acceptance (8.1807ms)
+✔ new screenshot preserves exact bytes and dimensions (1.9046ms)
+✔ same case missing status and create eligibility are UI readings only (0.1383ms)
+✔ no creation or acceptance is inferred and the reviewed next step is a single local creation (0.5772ms)
+✔ immutable checkpoint history and handoff retain this observation (1.994ms)
+✔ preexisting byte states and product source remain unchanged (97.1212ms)
+✔ cancelled recovery screenshot preserves exact bytes and dimensions (1.7587ms)
+✔ reported normal cancel and recovered controls do not become fresh mapping verification (0.1531ms)
+✔ local regression secret-input scope is explicit and package facts remain pending at this event (2.0843ms)
+✔ cancel result is immutable checkpoint history and round acceptance remains pending (0.9783ms)
+✔ all inherited states and both deleted ZIPs remain preserved without new product changes (97.4807ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (34.818ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (2.913ms)
+✖ initial project guidance remains bounded as historical records accumulate (1.7561ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (2.3641ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.3333
+
+✖ failing tests:
+
+test at tests\product\project-navigation.test.mjs:45:1
+✖ initial project guidance remains bounded as historical records accumulate (1.7561ms)
+  AssertionError [ERR_ASSERTION]: README.md exceeds its startup reading budget (6144 bytes)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:48:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

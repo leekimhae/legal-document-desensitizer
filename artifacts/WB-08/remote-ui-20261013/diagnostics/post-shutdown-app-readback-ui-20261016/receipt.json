@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "two user-provided T-machine app readback screenshots following the reported shutdown and local file inspection",
+  "screenshots": [
+    {
+      "file": "release-status.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-d7f63e53-3f79-4962-8a82-a55af55b4307.png",
+      "bytes": 400679,
+      "sha256": "3e29c397a36333151c115db12979f355b3a74cd67f8ddbbfd6bb6deea635af8d",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "persisted-audit.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-96334b85-928d-40a6-8708-8ae3d379953e.png",
+      "bytes": 417403,
+      "sha256": "c18a2a3857103f3d409e70590d9d7b3acb1dd91970a95a3c312771923cbd25e7",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "observed": {
+    "workspaceName": "WB08-正文修复正例",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "workspaceIdentityVisibleInReleaseScreenshot": true,
+    "currentReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "releaseStatusMessage": "已读取当前发布状态。",
+    "currentReleaseDirectlyVisible": true,
+    "auditTotal": 1,
+    "auditDisplayed": 1,
+    "auditEntry": {
+      "occurredAt": "2026-10-16T06:58:19.547374Z",
+      "actor": "WB08-reviewer",
+      "action": "mapping-recovered",
+      "outcome": "succeeded",
+      "recordCount": 1
+    },
+    "workspaceIdentityVisibleInAuditScreenshot": false,
+    "mappingStateLabelInNewSession": "尚未读取",
+    "recoveryRunButtonAppearsDisabled": true
+  },
+  "comparison": {
+    "priorReleaseStatusEvidence": "../post-mapping-release-status-ui-20261016/receipt.json",
+    "priorSuccessAuditEvidence": "../post-recovery-audit-ui-20261016/receipt.json",
+    "localContentEvidence": "../recovered-content-user-confirmation-20261016/receipt.json",
+    "releaseMatchesOriginal": true,
+    "auditEntryMatchesPreShutdownUi": true
+  },
+  "claims": {
+    "postShutdownOriginalCaseReleaseUiReadbackObserved": true,
+    "postShutdownOriginalSuccessAuditUiReadbackObserved": true,
+    "postShutdownMappingStatusFreshReadObserved": false,
+    "postShutdownIntegrityRecheckObserved": false,
+    "rawInstallationReportOrTargetBinaryBindingVerified": false,
+    "completeRecoveredFileIndependentlyValidated": false,
+    "grantRevocationVerified": false,
+    "physicalPowerLossAcceptancePerformed": false
+  },
+  "currentRoundCompleted": true,
+  "currentRoundScope": "Only this original-case mapping repair operation round, using T UI evidence and user-reported local content/fragment checking. Includes create, three-claim integrity UI, one original published material read, controlled recovery, success audit, file listings and post-shutdown case/release/audit readback. Not full WB-08 or independent raw/hash acceptance.",
+  "nextCheckpoint": "MAPPING_REPAIR_ROUND_COMPLETED_UI_MANUAL_ONLY",
+  "nextStep": "No further creation, recovery, republishing or cleanup in this round. Handoff is ready for remaining WB-08 work and the agreed UI-R07/WB08-UI-01/02 repair preparation. Compare formal panels, IPC, contracts and state machines before any new implementation; repair, rebuild and affected retest are required before WB-09 freeze.",
+  "remainingLimitations": [
+    "Raw target installer report, binary hashes, complete recovered JSON and file hashes were not received or independently verified.",
+    "Shutdown type is unknown; these screenshots do not prove physical power-loss behavior, the original restart acceptance chain, or successful grant revocation.",
+    "Prior 1947-test run with 64 failures, signing-positive scenario, old grant/expiry checks, environment cleanup and UI follow-ups remain as recorded."
+  ],
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb09HandoffReady": false
+}

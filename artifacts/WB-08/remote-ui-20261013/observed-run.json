@@ -1250,8 +1250,8 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_POST_SHUTDOWN_APP_READBACK_UI",
-    "currentRoundCompleted": false,
+    "checkpoint": "MAPPING_REPAIR_ROUND_COMPLETED_UI_MANUAL_ONLY",
+    "currentRoundCompleted": true,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
     "functionalAcceptance": false,
@@ -1446,6 +1446,22 @@
         "valueCountInFragment": 1,
         "originalValueRepeated": false,
         "fullRawFileReceived": false
+      },
+      {
+        "id": "post-shutdown-app-readback-ui",
+        "evidence": "diagnostics/post-shutdown-app-readback-ui-20261016/receipt.json",
+        "checkpointAtObservation": "MAPPING_REPAIR_ROUND_COMPLETED_UI_MANUAL_ONLY",
+        "releaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+        "auditEntry": {
+          "occurredAt": "2026-10-16T06:58:19.547374Z",
+          "actor": "WB08-reviewer",
+          "action": "mapping-recovered",
+          "outcome": "succeeded",
+          "recordCount": 1
+        },
+        "currentRoundCompleted": true,
+        "completionScope": "UI and T user local confirmation only",
+        "overallWb08Acceptance": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1487,8 +1503,14 @@
       "exactFileBytesUnchangedProven": false,
       "powerLossTested": false
     },
-    "postShutdownAppReadbackObserved": false,
+    "postShutdownAppReadbackObserved": true,
     "recoveredFileContentCheckScope": "T user-reported local check and supplied one-record fragment; metadata previously reported normal; not complete raw file, hash, or independent validation",
-    "recoveredContentEvidence": "diagnostics/recovered-content-user-confirmation-20261016/receipt.json"
+    "recoveredContentEvidence": "diagnostics/recovered-content-user-confirmation-20261016/receipt.json",
+    "currentRoundCompletionScope": "Only this original-case mapping repair operation round, using T UI evidence and user-reported local content/fragment checking. Includes create, three-claim integrity UI, one original published material read, controlled recovery, success audit, file listings and post-shutdown case/release/audit readback. Not full WB-08 or independent raw/hash acceptance.",
+    "currentRoundHandoffReady": true,
+    "postShutdownReleaseUnchangedUiObserved": true,
+    "postShutdownAuditPreservedUiObserved": true,
+    "postShutdownMappingStatusFreshReadObserved": false,
+    "postShutdownAppReadbackEvidence": "diagnostics/post-shutdown-app-readback-ui-20261016/receipt.json"
   }
 }

@@ -37,7 +37,7 @@ test('new screenshot corrects the historical search conclusion and limited fix r
 test('process screenshot remains an immutable checkpoint while later work advances',()=>{
  const o=JSON.parse(read('artifacts/WB-08/remote-ui-20261013/observed-run.json')).mappingBootstrapTargetRetest20261016;
  const checkpoint=o.checkpoints.find(x=>x.id==='mapping-prompt-processes-ui');
- assert.equal(checkpoint.checkpointAtObservation,receipt.nextCheckpoint);assert.equal(o.currentRoundCompleted,false);
+ assert.equal(checkpoint.checkpointAtObservation,receipt.nextCheckpoint);assert.equal(receipt.currentRoundCompleted,false);
  assert.equal(o.secretPromptPresentInElectronGroupUiObserved,true);assert.equal(o.pathBrokerPresentInElectronGroupUiObserved,true);
  for(const id of ['installer-applied-ui','mapping-missing-ready-ui','mapping-create-busy-no-prompt-ui','prompt-absent-in-details-user-report','mapping-prompt-processes-ui'])assert.ok(o.checkpoints.some(x=>x.id===id),id);
  const h=read('docs/verification/WB-08-本轮恢复复验交接-20261016.md');

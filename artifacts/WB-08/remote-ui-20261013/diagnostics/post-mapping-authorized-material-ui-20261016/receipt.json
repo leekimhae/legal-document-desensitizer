@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided T-machine authorized-material UI screenshot",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-2d6f29a9-143c-4809-85a0-781c6e73a288.png",
+    "bytes": 416536,
+    "sha256": "de0dfddc6aaad31bdfe9e881c7ceb0fed3f8bca1e75f16b0138f5aeb70ac5e09",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "tab": "授权读取",
+    "message": "已读取这一版的授权材料。",
+    "authorizedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "selectedMaterial": "synthetic-small-scan.pdf",
+    "redactedPartyToken": "【企业1】",
+    "materialTextVisible": true,
+    "repeatedTextBlocksVisible": 2,
+    "workspaceIdentityVisible": false
+  },
+  "context": {
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "identitySource": "continuous retest context and previous screenshot, not visible in this screenshot",
+    "priorStatusEvidence": "../post-mapping-release-status-ui-20261016/receipt.json",
+    "knownUiIssue": "UI-R07"
+  },
+  "claims": {
+    "oneAuthorizedMaterialReadAfterCreationUiObserved": true,
+    "samePublishedReleaseGrantUiObserved": true,
+    "allFourMaterialsRereadThisRound": false,
+    "rawAuthorizedResponseOrPublishedFileReceived": false,
+    "repeatedTextProvenInStoredFile": false,
+    "grantRevokedAfterThisReadObserved": false,
+    "postMappingAuditReadObserved": false,
+    "controlledRecoveryObserved": false
+  },
+  "interpretation": "A single selected published PDF is readable under a grant for the original release and shows a redacted party token. Two similar text blocks remain visible as the previously registered UI-R07; this does not prove duplication in stored release bytes or justify republishing.",
+  "nextCheckpoint": "AWAITING_POST_MAPPING_AUDIT_UI",
+  "nextStep": "On T, revoke the just-used Agent read grant once and confirm its controls and content clear. If revocation errors, preserve the error and stop instead of reauthorizing or retrying. Otherwise switch to 恢复 and click 读取审计记录; capture the count and entries before recovery warnings or plaintext recovery.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

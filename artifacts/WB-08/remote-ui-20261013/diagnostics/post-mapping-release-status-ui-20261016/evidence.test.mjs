@@ -48,9 +48,9 @@ test('status readback is separate from authorized material reads, raw evidence a
 });
 
 test('current tracking advances to material read while keeping prior UI checkpoint evidence intact', () => {
-  assert.equal(event.checkpoint, receipt.nextCheckpoint);
+  assert.ok(event.checkpoints.some(item => item.checkpointAtObservation === event.checkpoint));
   assert.equal(event.publishedReleaseStatusReadbackAfterCreationObserved, true);
-  assert.equal(event.authorizedMaterialReadAfterCreationObserved, false);
+  assert.equal(receipt.claims.authorizedMaterialReadAfterCreationObserved, false);
   const current = event.checkpoints.find(item => item.id === 'post-mapping-release-status-ui');
   assert.equal(current.workspaceId, receipt.observed.workspaceId);
   assert.equal(current.publishedReleaseId, receipt.observed.publishedReleaseId);
@@ -58,6 +58,6 @@ test('current tracking advances to material read while keeping prior UI checkpoi
   assert.equal(previous.checkpointAtObservation, prior.nextCheckpoint);
   for (const p of ['docs/产品设计与分阶段任务书.md', 'docs/WorkBuddy交付收口任务书.md',
     'docs/verification/WB-08-验收.md', 'docs/verification/WB-08-本轮恢复复验交接-20261016.md', 'docs/操作日志.md']) {
-    assert.ok(read(p).includes(receipt.nextCheckpoint), p);
+    assert.ok(read(p).includes(event.checkpoint), p);
   }
 });

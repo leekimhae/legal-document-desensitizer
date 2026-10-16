@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_POST_MAPPING_AUTHORIZED_MATERIAL_READ_UI",
+    "checkpoint": "AWAITING_POST_MAPPING_AUDIT_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1367,6 +1367,13 @@
         "checkpointAtObservation": "AWAITING_POST_MAPPING_AUTHORIZED_MATERIAL_READ_UI",
         "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
         "publishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec"
+      },
+      {
+        "id": "post-mapping-authorized-material-ui",
+        "evidence": "diagnostics/post-mapping-authorized-material-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_POST_MAPPING_AUDIT_UI",
+        "authorizedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+        "selectedMaterial": "synthetic-small-scan.pdf"
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1376,7 +1383,11 @@
     "controlledRecoveryObserved": false,
     "postMappingReleaseStatusEvidence": "diagnostics/post-mapping-release-status-ui-20261016/receipt.json",
     "publishedReleaseStatusReadbackAfterCreationObserved": true,
-    "authorizedMaterialReadAfterCreationObserved": false,
-    "currentCaseAndReleaseIdentityDirectlyVisible": true
+    "authorizedMaterialReadAfterCreationObserved": true,
+    "currentCaseAndReleaseIdentityDirectlyVisible": true,
+    "authorizedMaterialReadEvidence": "diagnostics/post-mapping-authorized-material-ui-20261016/receipt.json",
+    "authorizedMaterialReadScope": "one selected synthetic-small-scan.pdf under original 17bfe905 grant; UI only; not all four materials or raw file bytes",
+    "postMappingAuditReadObserved": false,
+    "postReadGrantRevokedObserved": false
   }
 }

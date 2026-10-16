@@ -1250,13 +1250,29 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_MAPPING_STATUS_UI",
+    "checkpoint": "AWAITING_MAPPING_CREATE_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
     "functionalAcceptance": false,
     "formalAcceptance": false,
     "distributionAllowed": false,
-    "productionReady": false
+    "productionReady": false,
+    "mappingStatusEvidence": "diagnostics/mapping-missing-ready-ui-20261016/receipt.json",
+    "newEntryRenderedUiObserved": true,
+    "sameCaseUuidUiObserved": true,
+    "mappingMissingUiObserved": true,
+    "createButtonAppearsEnabled": true,
+    "mappingCreatedObserved": false,
+    "checkpoints": [
+      {
+        "id": "installer-applied-ui",
+        "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json"
+      },
+      {
+        "id": "mapping-missing-ready-ui",
+        "evidence": "diagnostics/mapping-missing-ready-ui-20261016/receipt.json"
+      }
+    ]
   }
 }

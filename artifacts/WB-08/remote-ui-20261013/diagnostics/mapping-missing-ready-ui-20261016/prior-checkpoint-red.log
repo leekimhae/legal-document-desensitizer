@@ -1,0 +1,33 @@
+✔ archived screenshot preserves exact user-provided bytes and PNG dimensions (1.8503ms)
+✔ only installer UI success is claimed and linked to the previous expected patch (0.369ms)
+✔ round, target and full acceptance boundaries remain pending (0.2878ms)
+✔ all 25 preexisting tracked states, including both deleted ZIPs, remain intact (69.0117ms)
+✖ handoff and current records require status-first and preserve the unfinished round (0.764ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.6135
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\diagnostics\mapping-bootstrap-applied-ui-20261016\evidence.test.mjs:36:1
+✖ handoff and current records require status-first and preserve the unfinished round (0.764ms)
+  AssertionError [ERR_ASSERTION]: 读取映射状态
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/mapping-bootstrap-applied-ui-20261016/evidence.test.mjs:38:99)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

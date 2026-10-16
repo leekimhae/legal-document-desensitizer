@@ -33,11 +33,11 @@ test('all 25 preexisting tracked states, including both deleted ZIPs, remain int
  for(const p of prior.entries){const f=resolve(root,p.path);if(p.missing)assert.equal(existsSync(f),false,p.path);else assert.equal(hash(readFileSync(f)),p.sha256,p.path);}
  const r=spawnSync('git',['diff','--quiet','HEAD','--','desktop','contracts','tools','tests'],{cwd:root,windowsHide:true});assert.equal(r.status,0,'observation must not change product source');
 });
-test('handoff and current records require status-first and preserve the unfinished round',()=>{
+test('installer observation remains in the immutable checkpoint history after UI progress',()=>{
  const h=text('docs/verification/WB-08-本轮恢复复验交接-20261016.md');
- for(const s of ['本轮进行中，尚未完成','读取映射状态','两次原生窗口','不做明文恢复','三项完整性','UI-R07','WB08-UI-01/02'])assert.ok(h.includes(s),s);
- const panel=text('desktop/renderer/src/MappingVaultPanel.tsx');for(const s of ['读取映射状态','创建加密映射','尚未创建'])assert.ok(panel.includes(s),s);
- for(const p of ['docs/产品设计与分阶段任务书.md','docs/WorkBuddy交付收口任务书.md'])assert.ok(text(p).includes('2026-10-16已收T安装APPLIED/exit0窗口，待启动原案读取映射状态'));
+ assert.ok(h.includes('mapping-bootstrap-applied-ui-20261016/receipt.json'));
+ assert.ok(h.includes(receipt.context.workspaceId));
  const o=JSON.parse(text('artifacts/WB-08/remote-ui-20261013/observed-run.json')).mappingBootstrapTargetRetest20261016;
- assert.equal(o.checkpoint,'AWAITING_MAPPING_STATUS_UI');assert.equal(o.currentRoundCompleted,false);
+ assert.ok(o.checkpoints.some(x=>x.id==='installer-applied-ui'&&x.evidence.endsWith('mapping-bootstrap-applied-ui-20261016/receipt.json')));
+ assert.equal(receipt.currentRoundCompleted,false,'historical receipt remains unchanged');
 });

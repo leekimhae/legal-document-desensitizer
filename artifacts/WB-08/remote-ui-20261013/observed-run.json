@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_RECOVERED_CONTENT_LOCAL_CONFIRMATION",
+    "checkpoint": "AWAITING_POST_SHUTDOWN_CONTENT_CONFIRMATION",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1426,6 +1426,16 @@
         "recoveredFileSizeDisplay": "1 KB",
         "exactBytesKnown": false,
         "fileContentLocallyChecked": false
+      },
+      {
+        "id": "post-shutdown-file-listing-ui",
+        "evidence": "diagnostics/post-shutdown-file-listing-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_POST_SHUTDOWN_CONTENT_CONFIRMATION",
+        "shutdownType": "unknown",
+        "bothFilesListed": true,
+        "fileContentsChecked": false,
+        "exactFileBytesUnchangedProven": false,
+        "powerLossTested": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1457,6 +1467,16 @@
     "recoveredFileContentLocallyChecked": false,
     "recoveredFileExistenceVerificationScope": "T File Explorer listing and absolute path only; exact bytes, hash and contents not received",
     "recoveredFileListingEvidence": "diagnostics/recovered-file-listing-ui-20261016/receipt.json",
-    "knownWorkspaceAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc"
+    "knownWorkspaceAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "shutdownInterruption": {
+      "userReported": true,
+      "type": "unknown",
+      "contentCheckNotYetPerformedUserReported": true,
+      "continuationFileListingUiObserved": true,
+      "evidence": "diagnostics/post-shutdown-file-listing-ui-20261016/receipt.json",
+      "exactFileBytesUnchangedProven": false,
+      "powerLossTested": false
+    },
+    "postShutdownAppReadbackObserved": false
   }
 }

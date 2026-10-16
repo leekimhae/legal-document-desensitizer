@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "direct user shutdown report followed by requested T-machine continuation Explorer screenshot",
+  "userReport": {
+    "text": "我还没操作，但是刚刚电脑不小心关机了，现在应该怎么办",
+    "shutdownReported": true,
+    "shutdownType": "unknown",
+    "lastNotepadContentCheckNotPerformed": true,
+    "physicalPowerLossProven": false
+  },
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-d25dbb97-7cac-43f9-8236-ca692a3e7d21.png",
+    "bytes": 205431,
+    "sha256": "01a8a363f5e36d40aa76b9b5e8505597c955790f73218bbd377217e4e037aab2",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "workspaceAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "directoryAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc\\04_审计与恢复",
+    "recoveredFile": {
+      "name": "recovered-mapping.json",
+      "typeDisplay": "JSON 文件",
+      "sizeDisplay": "1 KB",
+      "modifiedDisplay": "2026/10/16 14:58"
+    },
+    "auditFile": {
+      "name": "audit-log.jsonl",
+      "sizeDisplay": "1 KB",
+      "modifiedDisplay": "2026/10/16 14:58"
+    },
+    "previewPaneEnabledButEmpty": true,
+    "fileContentsVisible": false
+  },
+  "comparison": {
+    "preShutdownListingEvidence": "../recovered-file-listing-ui-20261016/receipt.json",
+    "sameCaseDirectoryAndFilenames": true,
+    "sameRoundedSizesAndModifiedDisplay": true,
+    "exactFileBytesUnchangedProven": false
+  },
+  "claims": {
+    "continuationScreenshotAfterShutdownReportReceived": true,
+    "bothFilesStillListedInOriginalCaseUi": true,
+    "fileContentsLocallyChecked": false,
+    "fileByteIdentityProven": false,
+    "rawRecoveredFileReceived": false,
+    "postShutdownAppReadbackObserved": false,
+    "powerLossSurvivalVerified": false
+  },
+  "nextCheckpoint": "AWAITING_POST_SHUTDOWN_CONTENT_CONFIRMATION",
+  "nextStep": "On T only, close the preview pane and open recovered-mapping.json in Notepad for viewing. Check resultPayload.caseId and payload.caseId against the case UUID, resultPayload.recordCount/valueCount are 1/1, payload.records has one organization record with token 【企业1】, and values is a one-string array matching the original test material. Close without saving. Reply only whether all checks match or which field differs; do not send the original value, JSON, screenshot of content or passphrase. The shutdown type is unknown. Existing files remain listed; do not repeat recovery. After local content confirmation, reopen the original case using the original launcher for read-only release status and audit checks only.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb09HandoffReady": false
+}

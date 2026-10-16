@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "timezone": "Asia/Shanghai",
+  "evidenceType": "user-provided remote screenshot",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-fc1a8c15-84ea-4805-97fa-15bc057ea163.png",
+    "bytes": 700135,
+    "sha256": "d1eaff072340cb4d7a6b74853a65f90145828258bebc6903ecc8d0b52b73f87a",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "result": "APPLIED",
+    "repairExitCode": 0,
+    "reportFileName": "WB08-mapping-bootstrap-repair-5a740e79b8c54d6c85c5ee90b3bb8169.json"
+  },
+  "context": {
+    "machine": "T by resumed testing context; screenshot alone does not expose install root",
+    "expectedProductCommit": "65674e672796dc18ee8d27f0a17d69cf14c3c510",
+    "expectedZipSha256": "d8c15bfdd932ab163aef21552bfc43f33e1e66245f91d0eae1af1e46c9c5d20f",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "publishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec"
+  },
+  "claims": {
+    "installerReportedApplied": true,
+    "rawInstallerReportReceived": false,
+    "targetInstallRootIndependentlyVerified": false,
+    "targetFilesIndependentlyHashed": false,
+    "newAppStartedObserved": false,
+    "existingWorkspaceOpenedObserved": false,
+    "mappingStatusObserved": false,
+    "mappingCreatedObserved": false,
+    "integrityClaimsObserved": false,
+    "controlledRecoveryObserved": false
+  },
+  "nextCheckpoint": "start original portable app; open existing case; read mapping status; return that screenshot",
+  "currentRoundCompleted": false,
+  "newWindowAfterRoundRequested": true,
+  "productCodeChanged": false,
+  "embeddedScreenshotCommandsExecuted": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

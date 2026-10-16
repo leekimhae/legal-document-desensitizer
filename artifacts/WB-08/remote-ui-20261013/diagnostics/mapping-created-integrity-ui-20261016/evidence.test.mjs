@@ -56,7 +56,7 @@ test('context identity is consistent with the earlier case without being promote
 });
 
 test('current checkpoint advances while package-ready and old refusal history stay at their observation', () => {
-  assert.equal(event.checkpoint, receipt.nextCheckpoint);
+  assert.ok(event.checkpoints.some(item => item.checkpointAtObservation === event.checkpoint));
   assert.equal(event.mappingCreatedObserved, true);
   assert.equal(event.mappingIntegrityAllThreePassedUiObserved, true);
   const newest = event.checkpoints.find(item => item.id === 'prompt-visibility-patch-applied-created-integrity-ui');
@@ -72,7 +72,7 @@ test('current checkpoint advances while package-ready and old refusal history st
 test('current entry points agree on release readback and retain incomplete recovery and acceptance', () => {
   for (const p of ['docs/产品设计与分阶段任务书.md', 'docs/WorkBuddy交付收口任务书.md',
     'docs/verification/WB-08-验收.md', 'docs/verification/WB-08-本轮恢复复验交接-20261016.md', 'docs/操作日志.md']) {
-    assert.ok(read(p).includes(receipt.nextCheckpoint), p);
+    assert.ok(read(p).includes(event.checkpoint), p);
   }
   assert.match(read('README.md'), /映射创建\/三项通过UI，待原版回读\/恢复/);
   for (const key of ['currentRoundCompleted', 'productCodeChangedByThisObservation',

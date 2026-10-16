@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: all three original screenshots retain independent byte and PNG dimension bindings
+ok 1 - all three original screenshots retain independent byte and PNG dimension bindings
+  ---
+  duration_ms: 2.8262
+  type: 'test'
+  ...
+# Subtest: creation and all three integrity claims are UI evidence with unobserved raw checks separated
+ok 2 - creation and all three integrity claims are UI evidence with unobserved raw checks separated
+  ---
+  duration_ms: 0.5179
+  type: 'test'
+  ...
+# Subtest: context identity is consistent with the earlier case without being promoted to this screenshot
+ok 3 - context identity is consistent with the earlier case without being promoted to this screenshot
+  ---
+  duration_ms: 0.4801
+  type: 'test'
+  ...
+# Subtest: current checkpoint advances while package-ready and old refusal history stay at their observation
+ok 4 - current checkpoint advances while package-ready and old refusal history stay at their observation
+  ---
+  duration_ms: 0.4624
+  type: 'test'
+  ...
+# Subtest: current entry points agree on release readback and retain incomplete recovery and acceptance
+ok 5 - current entry points agree on release readback and retain incomplete recovery and acceptance
+  ---
+  duration_ms: 9.6975
+  type: 'test'
+  ...
+# Subtest: cancelled recovery screenshot preserves exact bytes and dimensions
+ok 6 - cancelled recovery screenshot preserves exact bytes and dimensions
+  ---
+  duration_ms: 2.9673
+  type: 'test'
+  ...
+# Subtest: reported normal cancel and recovered controls do not become fresh mapping verification
+ok 7 - reported normal cancel and recovered controls do not become fresh mapping verification
+  ---
+  duration_ms: 0.173
+  type: 'test'
+  ...
+# Subtest: local regression secret-input scope is explicit and package facts remain pending at this event
+ok 8 - local regression secret-input scope is explicit and package facts remain pending at this event
+  ---
+  duration_ms: 2.6218
+  type: 'test'
+  ...
+# Subtest: cancel result is immutable checkpoint history and round acceptance remains pending
+ok 9 - cancel result is immutable checkpoint history and round acceptance remains pending
+  ---
+  duration_ms: 0.8493
+  type: 'test'
+  ...
+# Subtest: all inherited states and both deleted ZIPs remain preserved without new product changes
+ok 10 - all inherited states and both deleted ZIPs remain preserved without new product changes
+  ---
+  duration_ms: 97.839
+  type: 'test'
+  ...
+# Subtest: original published-status screenshot retains its independent hash and PNG dimensions
+ok 11 - original published-status screenshot retains its independent hash and PNG dimensions
+  ---
+  duration_ms: 1.3851
+  type: 'test'
+  ...
+# Subtest: new visible case and version match earlier context without changing earlier visibility claims
+ok 12 - new visible case and version match earlier context without changing earlier visibility claims
+  ---
+  duration_ms: 0.1027
+  type: 'test'
+  ...
+# Subtest: status readback is separate from authorized material reads, raw evidence and recovery
+ok 13 - status readback is separate from authorized material reads, raw evidence and recovery
+  ---
+  duration_ms: 0.1713
+  type: 'test'
+  ...
+# Subtest: current tracking advances to material read while keeping prior UI checkpoint evidence intact
+ok 14 - current tracking advances to material read while keeping prior UI checkpoint evidence intact
+  ---
+  duration_ms: 7.1587
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 15 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 32.8791
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 16 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 2.0894
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 17 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.3296
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 18 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.7063
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 256.5963

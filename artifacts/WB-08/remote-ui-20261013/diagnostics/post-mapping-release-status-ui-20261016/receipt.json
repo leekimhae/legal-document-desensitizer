@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided T-machine published-status screenshot",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-f27bb4c1-e199-44e9-9591-86c934667c6b.png",
+    "bytes": 397407,
+    "sha256": "e7a9ba06bfc96c6a7d56e4289e5a70eabc78617df56f77768da298122e3a3894",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "workspaceName": "WB08-正文修复正例",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "publishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "tab": "发布",
+    "statusMessage": "已读取当前发布状态。",
+    "safetyPlanLabel": "尚未运行"
+  },
+  "comparison": {
+    "priorEvidence": "../mapping-created-integrity-ui-20261016/receipt.json",
+    "workspaceMatchesPriorExpectedContext": true,
+    "publishedReleaseMatchesPriorExpectedContext": true,
+    "identityNowDirectlyVisible": true
+  },
+  "interpretation": "The original case identity and current published release are directly visible after mapping creation and match the prior expected values. The not-run label refers to the currently unrequested release plan, not a missing or invalid existing release.",
+  "claims": {
+    "publishedStatusReadbackUiObserved": true,
+    "sameCaseAndCurrentReleaseUiObserved": true,
+    "authorizedMaterialReadAfterCreationObserved": false,
+    "rawPublishedPointerOrManifestReceived": false,
+    "newPublishPerformedByThisStep": false,
+    "controlledRecoveryObserved": false
+  },
+  "nextCheckpoint": "AWAITING_POST_MAPPING_AUTHORIZED_MATERIAL_READ_UI",
+  "nextStep": "On T, click 授权读取 then 授权读取当前版本; check the grant release ID, click 列出已导入材料, select one material filename rather than the default Agent 使用说明, and click 读取授权材料. Collect grant ID display and selected material content. No passphrase is required. Do not republish or run recovery yet.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

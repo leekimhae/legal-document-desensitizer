@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_POST_MAPPING_RELEASE_READBACK_UI",
+    "checkpoint": "AWAITING_POST_MAPPING_AUTHORIZED_MATERIAL_READ_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1360,12 +1360,23 @@
           "envelope": "通过",
           "binding": "通过"
         }
+      },
+      {
+        "id": "post-mapping-release-status-ui",
+        "evidence": "diagnostics/post-mapping-release-status-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_POST_MAPPING_AUTHORIZED_MATERIAL_READ_UI",
+        "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+        "publishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec"
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
     "mappingIntegrityAllThreePassedUiObserved": true,
     "mappingIntegrityVerificationScope": "UI claims only; raw head, raw integrity result, installer report and binary hashes not received",
     "publishedReleaseReadbackAfterCreationObserved": false,
-    "controlledRecoveryObserved": false
+    "controlledRecoveryObserved": false,
+    "postMappingReleaseStatusEvidence": "diagnostics/post-mapping-release-status-ui-20261016/receipt.json",
+    "publishedReleaseStatusReadbackAfterCreationObserved": true,
+    "authorizedMaterialReadAfterCreationObserved": false,
+    "currentCaseAndReleaseIdentityDirectlyVisible": true
   }
 }

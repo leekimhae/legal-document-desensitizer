@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_POST_MAPPING_AUDIT_UI",
+    "checkpoint": "AWAITING_RECOVERY_WARNING_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1374,6 +1374,15 @@
         "checkpointAtObservation": "AWAITING_POST_MAPPING_AUDIT_UI",
         "authorizedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
         "selectedMaterial": "synthetic-small-scan.pdf"
+      },
+      {
+        "id": "post-mapping-audit-ui",
+        "evidence": "diagnostics/post-mapping-audit-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_RECOVERY_WARNING_UI",
+        "auditTotalAtObservation": 0,
+        "auditDisplayedAtObservation": 0,
+        "grantRevocationObserved": false,
+        "freshIntegrityRecheckProven": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1387,7 +1396,9 @@
     "currentCaseAndReleaseIdentityDirectlyVisible": true,
     "authorizedMaterialReadEvidence": "diagnostics/post-mapping-authorized-material-ui-20261016/receipt.json",
     "authorizedMaterialReadScope": "one selected synthetic-small-scan.pdf under original 17bfe905 grant; UI only; not all four materials or raw file bytes",
-    "postMappingAuditReadObserved": false,
-    "postReadGrantRevokedObserved": false
+    "postMappingAuditReadObserved": true,
+    "postReadGrantRevokedObserved": false,
+    "postMappingAuditEvidence": "diagnostics/post-mapping-audit-ui-20261016/receipt.json",
+    "recoveryWarningsReadObserved": false
   }
 }

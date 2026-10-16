@@ -48,10 +48,10 @@ test('single UI read and duplicate display are not promoted to stored-file proof
 });
 
 test('tracking advances to audit while preserving the status-only event and its next checkpoint', () => {
-  assert.equal(event.checkpoint, receipt.nextCheckpoint);
+  assert.ok(event.checkpoints.some(item => item.checkpointAtObservation === event.checkpoint));
   assert.equal(event.authorizedMaterialReadAfterCreationObserved, true);
-  assert.equal(event.postMappingAuditReadObserved, false);
-  assert.equal(event.postReadGrantRevokedObserved, false);
+  assert.equal(receipt.claims.postMappingAuditReadObserved, false);
+  assert.equal(receipt.claims.grantRevokedAfterThisReadObserved, false);
   const checkpoint = event.checkpoints.find(item => item.id === 'post-mapping-authorized-material-ui');
   assert.equal(checkpoint.authorizedReleaseId, receipt.observed.authorizedReleaseId);
   assert.equal(checkpoint.selectedMaterial, receipt.observed.selectedMaterial);

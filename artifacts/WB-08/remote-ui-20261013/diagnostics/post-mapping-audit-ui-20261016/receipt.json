@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided T-machine recovery audit UI screenshot",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-4475457f-49d3-4608-af0c-813666d50cfd.png",
+    "bytes": 424809,
+    "sha256": "63a8b4fd395fe90dc1fe78601e5c382d31332ad17bf06eb1af87198b30189656",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "tab": "恢复",
+    "mappingStateLabel": "已创建",
+    "auditTotal": 0,
+    "auditDisplayed": 0,
+    "integrityClaimsStillDisplayed": {
+      "tokens": "通过",
+      "envelope": "通过",
+      "binding": "通过"
+    },
+    "workspaceIdentityVisible": false,
+    "publishedReleaseIdVisible": false,
+    "revokeSuccessMessageVisible": false,
+    "recoveryWarningFactsVisible": false,
+    "recoveryRunButtonAppearsDisabled": true
+  },
+  "context": {
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "expectedPublishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "identitySource": "continuous retest context and previous identity screenshot; not visible in this screenshot",
+    "priorAuthorizedMaterialEvidence": "../post-mapping-authorized-material-ui-20261016/receipt.json"
+  },
+  "claims": {
+    "auditReadUiObserved": true,
+    "priorIntegrityPassLabelsStillVisible": true,
+    "freshIntegrityRecheckThisStepProven": false,
+    "grantRevokedAfterReadObserved": false,
+    "rawAuditRowsOrLedgerReceived": false,
+    "zeroRecordsProveMissingAudit": false,
+    "recoveryWarningsReadObserved": false,
+    "controlledRecoveryObserved": false
+  },
+  "nextCheckpoint": "AWAITING_RECOVERY_WARNING_UI",
+  "nextStep": "On T, click 读取恢复警示 once, then capture all five warning items and the operator field. This reads warnings only; do not confirm warnings or enter a passphrase until their contents are reviewed. Grant revocation remains unconfirmed from this screenshot; do not repeat it merely to produce evidence.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

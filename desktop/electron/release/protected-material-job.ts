@@ -42,7 +42,7 @@ export async function runProtectedMaterialJob(deps:ReleaseAccessEngineDeps,input
     const material=agentAccessMaterialSchema.safeParse(result.data.material);
     if(!material.success||material.data.path!==relative||material.data.digest!==entry.digest||material.data.byteSize!==entry.byteSize)
      throw new SidecarError('INVALID_RESPONSE');
-    return material.data;
+    return {material:material.data,headingOrigin:result.data.headingOrigin};
    }finally{try{await lease.revoke();}catch{throw new SidecarError('PATH_RECOVERY');}}
   },scope.context);
  });

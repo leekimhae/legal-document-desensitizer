@@ -156,7 +156,7 @@ export async function runReleaseAccessMaterialJob(deps: ReleaseAccessEngineDeps,
         'publication', 'current.json');
       if (!pointerBefore.equals(pointerAfter)) throw new PathError('PATH_CHANGED');
       if (signal.aborted) throw new SidecarError('CANCELLED');
-      return material.data;
+      return { material: material.data, headingOrigin: result.data.headingOrigin };
     } finally {
       let failed = false;
       try { if (id) await grants.revoke(id, owner); } catch { failed = true; }

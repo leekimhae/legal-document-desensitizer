@@ -1,6 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { agentAccessMaterialSchema } from '../../shared/agent-access-contract.ts';
-import { accessReadBoundarySchema } from '../../shared/release-actions-contract.ts';
+import { accessMaterialDisplaySchema, accessReadBoundarySchema } from '../../shared/release-actions-contract.ts';
 import { releaseErrorCodeSchema, releaseFailure, type ReleaseRequest,
   type ReleaseResponse } from '../../shared/release-contract.ts';
 
@@ -149,8 +148,8 @@ export function createReleaseAccessController(deps: ReleaseAccessDeps) {
           try{await retire(input.grantId,lease);}catch{return releaseFailure(input.requestId,'PATH_RECOVERY');}
           return releaseFailure(input.requestId, 'PATH_EXPIRED');
         }
-        const result = agentAccessMaterialSchema.safeParse(raw);
-        if (!result.success || result.data.path !== `documents/${material[2]}.md`)
+        const result = accessMaterialDisplaySchema.safeParse(raw);
+        if (!result.success || result.data.material.path !== `documents/${material[2]}.md`)
           return releaseFailure(input.requestId, 'INVALID_RESPONSE');
         return { protocolVersion: 1, requestId: input.requestId, ok: true,
           result: result.data };

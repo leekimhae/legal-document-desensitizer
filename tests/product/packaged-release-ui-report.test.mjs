@@ -312,6 +312,32 @@ test('requires selected imported material and exact same-version grant/raw manif
     (r) => { restart(r).materialRead.digest = 'e'.repeat(64); },
     (r) => { restart(r).materialRead.byteSize += 1; }]) refuse(mutate);
 });
+
+test('verifies new display envelopes without duplicating aliases or removing genuine repeated headings', () => {
+  for (const [headingOrigin, readText] of [
+    ['first-paragraph', 'same text\n\nsecond paragraph'],
+    ['markdown', 'same text\n\nsame text\n\nsecond paragraph'],
+  ]) {
+    const report = sample(), t = restart(report), read = action(t, 'access.read');
+    const material = { ...read.response.result, heading:'same text', paragraphs:['same text', 'second paragraph'] };
+    read.response.result = { material, headingOrigin };
+    t.dom.materialRead = { hash:'#publish', visibleText:readText, readText };
+    const before = structuredClone(report), verdict = packagedReleaseUiOutcome(report);
+    assert.equal(verdict.ok, true, verdict.message);
+    assert.deepEqual(report, before, 'historical and current raw receipts remain immutable');
+    t.dom.materialRead.readText = 'same text\n\nwrong text';
+    assert.equal(packagedReleaseUiOutcome(report).ok, false);
+  }
+});
+
+test('refuses inconsistent or open display envelopes in actual UI reports', () => {
+  for (const patch of [{ headingOrigin:'none' }, { headingOrigin:'invalid' },
+    { extra:'private' }, { material:null }]) {
+    const report = sample(), read = action(restart(report), 'access.read');
+    read.response.result = { material:read.response.result, headingOrigin:'markdown', ...patch };
+    assert.equal(packagedReleaseUiOutcome(report).ok, false);
+  }
+});
 test('requires revoke success before an explicitly labeled stale-grant negative probe', () => {
   for (const mutate of [(r) => { action(restart(r), 'access.revoke').response.result.revoked = false; },
     (r) => { restart(r).steps.at(-1).origin.kind = 'bridge-preparation'; },

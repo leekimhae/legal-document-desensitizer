@@ -1502,13 +1502,13 @@ def _bound_agent_material(request):
             or not hmac.compare_digest(hashlib.sha256(body).hexdigest(), params["sourceSha256"])):
         raise EngineError(agent_access.CODE_INDEX_DRIFT)
     try:
-        material = agent_access.material_from_bound_bytes(relative, body)
+        display = agent_access.material_display_from_bound_bytes(relative, body)
     except agent_access.AgentAccessError as error:
         raise EngineError(error.code) from None
-    if len(material["paragraphs"]) > agent_access.MAX_DOCUMENTS:
+    if len(display["material"]["paragraphs"]) > agent_access.MAX_DOCUMENTS:
         raise WorkerError("RESOURCE_LIMIT")
     result = {"engine": "agent", "state": "complete", "operation": "read-material",
-              "material": material, "productionReady": False}
+              **display, "productionReady": False}
     if len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
         raise WorkerError("RESOURCE_LIMIT")
     return result

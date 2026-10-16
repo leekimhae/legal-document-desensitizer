@@ -44,7 +44,7 @@ test('Main boundary read returns canonical public pointer fields after Agent gra
     assert.deepEqual(actual, expected);
     privacy.checkBytes('main-agent-pointer', actual);
     assert.notDeepEqual(actual, await readFile(pointerPath));
-    const material = await runReleaseAccessMaterialJob(deps, { ...bound,
+    const { material, headingOrigin } = await runReleaseAccessMaterialJob(deps, { ...bound,
       workspaceId: workspace.workspaceId,
       path: `versions/${releaseId}/documents/${documentId}.md`,
     }, signal);
@@ -52,6 +52,7 @@ test('Main boundary read returns canonical public pointer fields after Agent gra
     assert.equal(material.digest, createHash('sha256')
       .update(Buffer.from(safeMarkdown)).digest('hex'));
     assert.equal(material.heading, '合成标题');
+    assert.equal(headingOrigin, 'markdown');
     assert.deepEqual(material.paragraphs, ['合成安全正文']);
     privacy.checkValue('main-agent-material', material);
     await assert.rejects(runReleaseAccessMaterialJob(deps, { ...bound,

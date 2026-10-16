@@ -696,8 +696,8 @@ public static class SidecarHost {
            !Regex.IsMatch(Text(current,"manifestSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
     }
     static void ValidateAgentResult(Dictionary<string,object> r){
-        if(r.Count!=5)Fail("HOST_PROTOCOL");
-        Keys(r,"engine","state","operation","material","productionReady");
+        if(r.Count!=6)Fail("HOST_PROTOCOL");
+        Keys(r,"engine","state","operation","material","headingOrigin","productionReady");
         if(Text(r,"engine")!="agent"||Text(r,"state")!="complete"||
            Text(r,"operation")!="read-material"||Flag(r,"productionReady"))Fail("HOST_PROTOCOL");
         var material=Child(r,"material");
@@ -712,6 +712,15 @@ public static class SidecarHost {
         var paragraphs=List(material,"paragraphs",0,512);
         foreach(object paragraph in paragraphs)if(!(paragraph is string))Fail("HOST_PROTOCOL");
         if(heading==null&&paragraphs.Count>0)Fail("HOST_PROTOCOL");
+        string origin=Text(r,"headingOrigin");
+        if(origin=="none"){
+            if(heading!=null||paragraphs.Count!=0)Fail("HOST_PROTOCOL");
+        }else if(origin=="markdown"){
+            if(heading==null)Fail("HOST_PROTOCOL");
+        }else if(origin=="first-paragraph"){
+            if(paragraphs.Count==0||((string)paragraphs[0]).Length==0||
+               !String.Equals((string)heading,(string)paragraphs[0],StringComparison.Ordinal))Fail("HOST_PROTOCOL");
+        }else Fail("HOST_PROTOCOL");
     }
     static void ValidatePublishResult(Dictionary<string,object> r){
         if(r.Count!=5)Fail("HOST_PROTOCOL");

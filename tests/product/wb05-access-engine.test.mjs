@@ -25,6 +25,7 @@ test('WB05 v2 controlled material read uses the actual isolated worker and relea
  const f=await fixture(t);
  const result=await runReleaseAccessMaterialJob(f.deps,{...f.binding,path:`versions/${f.releaseId}/${f.documentPath}`},f.signal);
  const entry=f.manifest.entries.find(row=>row.path===f.documentPath);
- assert.equal(result.path,f.documentPath);assert.equal(result.digest,entry.digest);assert.equal(result.byteSize,entry.byteSize);
+ assert.equal(result.material.path,f.documentPath);assert.equal(result.material.digest,entry.digest);assert.equal(result.material.byteSize,entry.byteSize);
+ assert.ok(['markdown','first-paragraph','none'].includes(result.headingOrigin));
  await assert.rejects(access(join(f.context.caseRoot,'04_审计与恢复','.path-lease.json')));
 });

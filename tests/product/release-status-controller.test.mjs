@@ -165,6 +165,7 @@ test('access grant, boundary read, material read and revoke use the release chan
   const documentId = randomUUID();
   const material = { documentId, path: `documents/${documentId}.md`,
     digest: DIGEST, byteSize: 2, heading: '标题', paragraphs: ['正文'] };
+  const display = { material, headingOrigin: 'markdown' };
   const calls = [];
   const { controller } = await fixture(async () => view, undefined, undefined,
     undefined, {
@@ -172,7 +173,7 @@ test('access grant, boundary read, material read and revoke use the release chan
         calls.push(['issue', workspaceId]);
         return { releaseId: RELEASE, manifestSha256: DIGEST };
       },
-      accessRead: async (input) => { calls.push(['material', input]); return material; },
+      accessRead: async (input) => { calls.push(['material', input]); return display; },
       accessBoundary: async (input) => { calls.push(['boundary', input]);
         return Buffer.from('# Agent\n'); },
     });
@@ -187,7 +188,7 @@ test('access grant, boundary read, material read and revoke use the release chan
   const read = await controller.handle({ ...request('access.read'), grantId,
     path: `versions/${RELEASE}/documents/${documentId}.md` }, () => true);
   assert.equal(read.ok, true);
-  assert.deepEqual(read.result, material);
+  assert.deepEqual(read.result, display);
   const revoked = await controller.handle({ ...request('access.revoke'), grantId,
     clientToken: randomUUID() }, () => true);
   assert.deepEqual(revoked.result, { revoked: true });

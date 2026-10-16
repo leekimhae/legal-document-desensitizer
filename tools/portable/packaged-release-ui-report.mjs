@@ -297,15 +297,36 @@ export function packagedReleaseUiOutcome(report) {
     const read = actual(restart, 'access.read', { id: 'read-access', label: '读取授权材料' });
     const documentId = publishedDocumentId(current.releaseId, materialId);
     const materialPath = `versions/${current.releaseId}/documents/${documentId}.md`, relativePath = `documents/${documentId}.md`;
-    const document = read.response.result, bound = restart.materialRead;
+    const rawMaterial = read.response.result, bound = restart.materialRead;
+    // Historical canonical rows remain byte-for-byte evidence. New producers
+    // carry an explicit display envelope; never infer its origin from equality.
+    const display = rawMaterial != null && (Object.hasOwn(rawMaterial, 'material')
+      || Object.hasOwn(rawMaterial, 'headingOrigin'));
+    const document = display ? rawMaterial.material : rawMaterial;
+    if (display) {
+      require(same(Object.keys(rawMaterial).sort(), ['headingOrigin', 'material'])
+        && document != null && same(Object.keys(document).sort(),
+          ['byteSize', 'digest', 'documentId', 'heading', 'paragraphs', 'path']),
+      'actual safe material display envelope is not closed');
+      require(Array.isArray(document.paragraphs) && document.paragraphs.length <= 512
+        && document.paragraphs.every((paragraph) => typeof paragraph === 'string'),
+      'actual safe material display paragraphs are invalid');
+      require(rawMaterial.headingOrigin === 'none' ? document.heading === null && document.paragraphs.length === 0
+        : rawMaterial.headingOrigin === 'markdown' ? typeof document.heading === 'string'
+          : rawMaterial.headingOrigin === 'first-paragraph' && document.paragraphs.length > 0
+            && document.paragraphs[0].length > 0 && document.heading === document.paragraphs[0],
+      'actual safe material heading origin is inconsistent');
+    }
     require(selection.value === materialPath && read.request.path === materialPath && read.request.grantId === granted.grantId
       && document?.path === relativePath && document.documentId === documentId && sha.test(document.digest ?? '')
       && Number.isInteger(document.byteSize) && document.byteSize > 0
       && bound?.path === materialPath && bound.documentId === documentId && bound.digest === document.digest
       && bound.byteSize === document.byteSize, 'real UI read differs from selected imported material or immutable manifest');
-    require(typeof document.heading === 'string' && Array.isArray(document.paragraphs)
+    require((typeof document.heading === 'string' || (display && rawMaterial.headingOrigin === 'none')) && Array.isArray(document.paragraphs)
       && document.paragraphs.every((paragraph) => typeof paragraph === 'string'), 'actual safe material content missing');
-    const readText = [document.heading, ...document.paragraphs].filter(Boolean).join('\n\n');
+    const readText = display ? (rawMaterial.headingOrigin === 'markdown'
+      ? [document.heading, ...document.paragraphs] : document.paragraphs).join('\n\n')
+      : [document.heading, ...document.paragraphs].filter(Boolean).join('\n\n');
     require(readText.length > 0, 'actual safe material is empty');
     snapshot(restart, 'accessGranted', '#publish', `授权版本：${current.releaseId}`);
     const readDom = snapshot(restart, 'materialRead', '#publish', readText);

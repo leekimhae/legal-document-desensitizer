@@ -147,7 +147,16 @@ async function journey() {
     const file = manifest.entries.find((entry) => entry.path.startsWith('documents/'));
     assert.ok(file);
     const path = `versions/${saved.current.releaseId}/${file.path}`;
-    const material = await ask('caseRelease', 'access.read', { grantId: grant.grantId, path });
+    const display = await ask('caseRelease', 'access.read', { grantId: grant.grantId, path });
+    assert.deepEqual(Object.keys(display ?? {}).sort(), ['headingOrigin', 'material']);
+    const material = display.material;
+    assert.deepEqual(Object.keys(material ?? {}).sort(), ['byteSize', 'digest', 'documentId', 'heading', 'paragraphs', 'path']);
+    assert.ok(Array.isArray(material.paragraphs) && material.paragraphs.length <= 512
+      && material.paragraphs.every((paragraph) => typeof paragraph === 'string'));
+    assert.ok(display.headingOrigin === 'none' ? material.heading === null && material.paragraphs.length === 0
+      : display.headingOrigin === 'markdown' ? typeof material.heading === 'string'
+        : display.headingOrigin === 'first-paragraph' && material.paragraphs.length > 0
+          && material.paragraphs[0].length > 0 && material.heading === material.paragraphs[0]);
     assert.equal(material.digest, file.digest); assert.equal(material.byteSize, file.byteSize);
     transcript.checks.isolatedMaterialRead = true;
     await ask('caseRelease', 'access.revoke', { grantId: grant.grantId, clientToken: randomUUID() });

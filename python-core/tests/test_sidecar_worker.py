@@ -138,6 +138,7 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(result['material']['documentId'], document_id)
         self.assertEqual(result['material']['path'], relative)
         self.assertEqual(result['material']['heading'], '安全标题')
+        self.assertEqual(result['headingOrigin'], 'markdown')
         self.assertEqual(result['material']['paragraphs'], ['第一段\n第二行'])
         self.assertNotIn(str(document), json.dumps(result, ensure_ascii=False))
         selected = (Path(self.temp.name) / 'lawyer-selected-root' /

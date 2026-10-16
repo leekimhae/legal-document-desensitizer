@@ -11,6 +11,7 @@ const PATH = `versions/${RELEASE}/documents/${randomUUID()}.md`;
 const MATERIAL_ID = PATH.split('/').at(-1).slice(0, -3);
 const MATERIAL = { documentId: MATERIAL_ID, path: `documents/${MATERIAL_ID}.md`,
   digest: SHA, byteSize: 4, heading: '标题', paragraphs: ['正文'] };
+const DISPLAY = { material: MATERIAL, headingOrigin: 'markdown' };
 
 function fixture(onRead = () => {}) {
   const events = [];
@@ -29,7 +30,7 @@ function fixture(onRead = () => {}) {
         const error = new Error('PATH_CHANGED'); error.code = 'PATH_CHANGED';
         throw error;
       }
-      return MATERIAL;
+      return DISPLAY;
     },
     readBoundary: async (input) => {
       events.push(['boundary', input]);
@@ -59,7 +60,7 @@ test('grant binds the issued version; material read uses that exact binding', as
   const read = await f.controller.read(request('access.read', {
     grantId: granted.result.grantId, path: PATH }), new AbortController().signal);
   assert.equal(read.ok, true);
-  assert.deepEqual(read.result, MATERIAL);
+  assert.deepEqual(read.result, DISPLAY);
   assert.deepEqual(f.events.map(([kind]) => kind), ['issue', 'read']);
   assert.deepEqual(f.events[1][1], { workspaceId: WORKSPACE, releaseId: RELEASE,
     manifestSha256: SHA, path: PATH });
@@ -103,7 +104,7 @@ test('revoke during an in-flight read prevents its answer from escaping', async 
   void revocation.then(() => { settled = true; });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(settled, false, 'revoke waits for the physical read to settle');
-  finish(MATERIAL);
+  finish(DISPLAY);
   assert.equal((await revocation).ok, true);
   assert.equal((await pending).error.code, 'PATH_REVOKED');
   assert.deepEqual(f.events, []);
@@ -189,4 +190,25 @@ test('a different version never reaches a material read job', async () => {
     assert.equal(result.ok, false);
   }
   assert.deepEqual(f.events.map(([kind]) => kind), ['issue']);
+});
+
+test('material display provenance cannot excuse malformed or cross-document results', async () => {
+  for (const raw of [MATERIAL, { ...DISPLAY, headingOrigin: 'none' },
+    { ...DISPLAY, headingOrigin: 'first-paragraph' },
+    { ...DISPLAY, filePath: 'C:\\private' },
+    { ...DISPLAY, material: { ...MATERIAL, digest: 'bad' } },
+    { ...DISPLAY, material: { ...MATERIAL, documentId: OTHER, path: `documents/${OTHER}.md` } }]) {
+    const controller = createReleaseAccessController({
+      issue: async () => ({ releaseId: RELEASE, manifestSha256: SHA }),
+      read: async () => raw,
+      readBoundary: async () => Buffer.from('# Agent\n'),
+    });
+    const granted = await controller.grant(request('access.grant', {
+      ttlMs: 2000, clientToken: randomUUID() }), new AbortController().signal);
+    const answer = await controller.read(request('access.read', {
+      grantId: granted.result.grantId, path: PATH }), new AbortController().signal);
+    assert.equal(answer.ok, false, JSON.stringify(raw));
+    assert.equal(answer.error.code, 'INVALID_RESPONSE');
+    assert.equal('result' in answer, false, 'invalid material never escapes the lease boundary');
+  }
 });

@@ -3,9 +3,9 @@ import {signaturePublicationBindingSchema} from './signature-v2-contract.ts';
 import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewSchema,
-  recoveryGrantViewSchema, recoveryGrantIdSchema, releaseReviewerSchema } from './release-actions-contract.ts';
+  recoveryGrantViewSchema, recoveryGrantIdSchema, releaseReviewerSchema,
+  accessMaterialDisplaySchema } from './release-actions-contract.ts';
 import { PUBLISH_CHECKPOINTS } from './atomic-release-contract.ts';
-import { agentAccessMaterialSchema } from './agent-access-contract.ts';
 import { SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensitive-contract.ts';
 import { auditEntityProjectionSchema, auditDocumentProjectionSchema } from './release-audit-contract.ts';
 
@@ -272,9 +272,9 @@ export const publishEngineResultSchema = z.discriminatedUnion('operation', [
   z.strictObject({ ...publishEngineBase, operation:z.literal('prepare'),
     receipt:publishPlanReceiptSchema }),
 ]);
-export const agentMaterialEngineResultSchema=z.strictObject({
+export const agentMaterialEngineResultSchema=accessMaterialDisplaySchema.safeExtend({
   engine:z.literal('agent'),state:z.literal('complete'),operation:z.literal('read-material'),
-  material:agentAccessMaterialSchema,productionReady:z.literal(false),
+  productionReady:z.literal(false),
 });
 export const conversionResultSchema = z.strictObject({output:z.enum(['document.md','mineru-request.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),
   bytes:z.number().int().min(0).max(32*1024*1024),sourceSha256:z.string().regex(/^[a-f0-9]{64}$/)});

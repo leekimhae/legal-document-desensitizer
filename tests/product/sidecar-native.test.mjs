@@ -97,12 +97,28 @@ test('native host confines Agent material frames to one bound document',()=>{
   const material={documentId,path:relativePath,digest:'a'.repeat(64),byteSize:30,
     heading:'安全标题',paragraphs:['安全正文']};
   const result={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
-    result:{engine:'agent',state:'complete',operation:'read-material',material,productionReady:false}};
+    result:{engine:'agent',state:'complete',operation:'read-material',material,
+      headingOrigin:'markdown',productionReady:false}};
   assert.equal(validate('WorkerFrame',result,'agent.read-material'),'OK');
   for(const patch of [{engine:'publish'},{productionReady:true},{filePath:params.filePath},
+    {headingOrigin:'none'},{headingOrigin:'first-paragraph'},{headingOrigin:'invalid'},
     {material:{...material,path:'current.json'}},{material:{...material,digest:'bad'}}])
     assert.equal(validate('WorkerFrame',{...result,result:{...result.result,...patch}},'agent.read-material'),
       'HOST_PROTOCOL');
+  const matching={...material,heading:'同文',paragraphs:['同文']};
+  for(const headingOrigin of ['markdown','first-paragraph'])
+    assert.equal(validate('WorkerFrame',{...result,result:{...result.result,
+      material:matching,headingOrigin}},'agent.read-material'),'OK');
+  assert.equal(validate('WorkerFrame',{...result,result:{...result.result,
+    material:{...material,heading:null,paragraphs:[]},headingOrigin:'none'}},
+  'agent.read-material'),'OK');
+  for(const patch of [{headingOrigin:'none',material:{...material,heading:null,paragraphs:['正文']}},
+    {headingOrigin:'markdown',material:{...material,heading:null,paragraphs:[]}},
+    {headingOrigin:'first-paragraph',material:{...material,heading:'',paragraphs:['']}}])
+    assert.equal(validate('WorkerFrame',{...result,result:{...result.result,...patch}},
+      'agent.read-material'),'HOST_PROTOCOL');
+  const {headingOrigin:_origin,...withoutOrigin}=result.result;
+  assert.equal(validate('WorkerFrame',{...result,result:withoutOrigin},'agent.read-material'),'HOST_PROTOCOL');
 });
 
 test('native host closes publisher request and result shapes and checkpoint stages',()=>{

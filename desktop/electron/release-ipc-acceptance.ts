@@ -23,10 +23,9 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { caseScanReceiptSchema, sensitiveCategoryCatalog } from '../shared/sensitive-contract.ts';
 import { decisionTrailDigest, sensitiveDecisionViewSchema } from '../shared/decision-contract.ts';
 import { sensitiveReviewViewSchema } from '../shared/review-contract.ts';
-import { agentAccessMaterialSchema } from '../shared/agent-access-contract.ts';
 import { reviewContextDigest } from '../shared/review-context.ts';
 import { readinessPreviewDigest } from '../shared/review-readiness-contract.ts';
-import { accessGrantViewSchema, accessReadBoundarySchema, accessRevokeViewSchema,
+import { accessGrantViewSchema, accessMaterialDisplaySchema, accessReadBoundarySchema, accessRevokeViewSchema,
   releasePlanViewSchema, releasePublishedSchema, releaseRollbackViewSchema, releaseStatusViewSchema }
   from '../shared/release-actions-contract.ts';
 import { caseWindowBudgetMs, releaseBudgetKind, releaseWindowBudgetMs }
@@ -644,7 +643,7 @@ async function run() {
       const materialAnswer = await releaseAsk(window, request(saved.workspaceId,
         'access.read', { grantId: grant.grantId, path: materialPath }));
       assert.equal(materialAnswer.ok, true, JSON.stringify(materialAnswer.error));
-      const material = agentAccessMaterialSchema.parse(materialAnswer.result);
+      const material = accessMaterialDisplaySchema.parse(materialAnswer.result).material;
       assert.equal(material.path, document.path);
       assert.equal(material.digest, document.sha256);
       assert.equal(material.byteSize,

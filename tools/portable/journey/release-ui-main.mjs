@@ -264,7 +264,16 @@ async function journey() {
     await until(`Array.from(document.querySelector('[data-release-tab="access"] select')?.options ?? []).some(o=>o.value===${JSON.stringify(path)})`);
     await control('select-material', 'change', '[data-release-tab="access"] select', { value: path });
     await click('read-access', '[data-release-tab="access"] button', '读取授权材料');
-    const material = (await response('read-access', 'access.read')).result;
+    const display = (await response('read-access', 'access.read')).result;
+    assert.deepEqual(Object.keys(display ?? {}).sort(), ['headingOrigin', 'material']);
+    const material = display.material;
+    assert.deepEqual(Object.keys(material ?? {}).sort(), ['byteSize', 'digest', 'documentId', 'heading', 'paragraphs', 'path']);
+    assert.ok(Array.isArray(material.paragraphs) && material.paragraphs.length <= 512
+      && material.paragraphs.every((paragraph) => typeof paragraph === 'string'));
+    assert.ok(display.headingOrigin === 'none' ? material.heading === null && material.paragraphs.length === 0
+      : display.headingOrigin === 'markdown' ? typeof material.heading === 'string'
+        : display.headingOrigin === 'first-paragraph' && material.paragraphs.length > 0
+          && material.paragraphs[0].length > 0 && material.heading === material.paragraphs[0]);
     assert.equal(material.digest, file.digest); assert.equal(material.byteSize, file.byteSize);
     transcript.materialRead = { path, documentId: material.documentId, digest: file.digest, byteSize: file.byteSize };
     await until("document.querySelector('[data-release-tab=\"access\"] .release-read-result') !== null");

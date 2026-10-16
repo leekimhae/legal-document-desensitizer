@@ -138,7 +138,7 @@ test('real AppContainer plans and publishes one sealed safe text and PNG package
     assert.equal(instructions.toString('utf8'), renderAgentInstructions());
     privacy.checkBytes('agent-pointer', boundary);
     privacy.checkBytes('agent-instructions', instructions);
-    const material = await runReleaseAccessMaterialJob(deps, { ...access,
+    const { material, headingOrigin } = await runReleaseAccessMaterialJob(deps, { ...access,
       workspaceId: workspace.workspaceId,
       path: `versions/${releaseId}/documents/${documentId}.md`,
     }, signal);
@@ -146,6 +146,7 @@ test('real AppContainer plans and publishes one sealed safe text and PNG package
     assert.equal(material.digest, sha(await readFile(join(publishRoot,
       'versions', releaseId, 'documents', `${documentId}.md`))));
     assert.equal(material.heading, '合成安全文书');
+    assert.equal(headingOrigin, 'markdown');
     privacy.checkValue('agent-material', material);
     await assert.rejects(runReleaseAccessMaterialJob(deps, { ...access,
       workspaceId: workspace.workspaceId, path: '../04_审计与恢复/recovered-mapping.json' }, signal), error => {

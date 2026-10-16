@@ -4554,18 +4554,6 @@
             {
               "type": "object",
               "properties": {
-                "engine": {
-                  "type": "string",
-                  "const": "agent"
-                },
-                "state": {
-                  "type": "string",
-                  "const": "complete"
-                },
-                "operation": {
-                  "type": "string",
-                  "const": "read-material"
-                },
                 "material": {
                   "type": "object",
                   "properties": {
@@ -4611,16 +4599,37 @@
                   ],
                   "additionalProperties": false
                 },
+                "headingOrigin": {
+                  "type": "string",
+                  "enum": [
+                    "markdown",
+                    "first-paragraph",
+                    "none"
+                  ]
+                },
+                "engine": {
+                  "type": "string",
+                  "const": "agent"
+                },
+                "state": {
+                  "type": "string",
+                  "const": "complete"
+                },
+                "operation": {
+                  "type": "string",
+                  "const": "read-material"
+                },
                 "productionReady": {
                   "type": "boolean",
                   "const": false
                 }
               },
               "required": [
+                "material",
+                "headingOrigin",
                 "engine",
                 "state",
                 "operation",
-                "material",
                 "productionReady"
               ],
               "additionalProperties": false

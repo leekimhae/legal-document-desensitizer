@@ -25,10 +25,10 @@ test('agent worker request only admits one Main-bound version document', () => {
       false, JSON.stringify(patch));
 });
 
-test('agent worker result carries only the engine material row', () => {
+test('agent worker result carries the canonical material and its display provenance', () => {
   const result = { engine:'agent', state:'complete', operation:'read-material',
     material:{ documentId:doc, path:relativePath, digest, byteSize:30,
-      heading:'安全标题', paragraphs:['安全正文'] }, productionReady:false };
+      heading:'安全标题', paragraphs:['安全正文'] }, headingOrigin:'markdown', productionReady:false };
   const frame = { protocolVersion:1, type:'result', requestId:id, jobId:id, caseId:id,
     sequence:1, result };
   assert.deepEqual(sidecarMessageSchema.parse(frame),frame);

@@ -42,6 +42,13 @@ export function App(): React.JSX.Element {
   const [manualBusy, setManualBusy] = useState(false);
   const [regionBusy, setRegionBusy] = useState(false);
   const [releaseBusy, setReleaseBusy] = useState(false);
+  const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
+  const workspaceId = workspace?.workspaceId;
+  useEffect(() => { setWorkspaceToolsOpen(!workspaceId); }, [workspaceId]);
+  useEffect(() => {
+    // Keep failures and cancellation feedback visible after an operation finishes.
+    if (workspaceBusy || migrationBusy) setWorkspaceToolsOpen(true);
+  }, [workspaceBusy, migrationBusy]);
   // The workspace controller is single-flight, so "is the channel busy" is part of the same decision
   // as the panels' own claims - and it is the only term that survives a panel which unmounted while
   // its request was still running.  Without it the buttons stay usable while Main would refuse the
@@ -101,11 +108,19 @@ export function App(): React.JSX.Element {
             <h1 ref={heading} tabIndex={-1}>{stage.heading}</h1>
             <p className="heading-copy">{stage.description}</p>
           </div>
-          <p className="runtime-status" role="status"><span aria-hidden="true" />核心运行时：尚未连接</p>
+          <p className="runtime-status"><span aria-hidden="true" />核心运行时：可在状态检查中查看</p>
         </div>
-        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
-        <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}
-          disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
+        <details className="workspace-tools" open={workspaceToolsOpen || workspaceBusy || migrationBusy}
+          onToggle={(event) => setWorkspaceToolsOpen(event.currentTarget.open)}>
+          <summary><strong>案件与工作区</strong>
+            <span>{workspace?.caseLabel ?? '创建或打开本地案件'}</span>
+            {workspaceId ? <code title={workspaceId} aria-label={`工作区编号：${workspaceId}`}>{workspaceId.slice(0, 8)}</code> : null}
+            {workspaceBusy || migrationBusy ? <small role="status">正在处理工作区操作…</small> : null}
+          </summary>
+          <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
+          <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}
+            disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
+        </details>
         {workspace?.storageFormat!=='legacy-v1'&&!migrationBusy?<>
         {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}
@@ -121,13 +136,6 @@ export function App(): React.JSX.Element {
         {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
           onBusyChange={setReleaseBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
         </>:null}
-        <div className="stage-navigation" aria-label="步骤切换">
-          <span>浏览步骤不会执行材料处理</span>
-          <div>
-            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="text-link" data-action="previous-stage">← 上一步</a> : null}
-            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="text-link" data-action="next-stage">查看下一步 →</a> : null}
-          </div>
-        </div>
         <StatusPanel />
         <section className="assurance-strip" aria-label="处理原则">
           <div><span>01</span><p><strong>本机处理</strong><small>材料不上传互联网</small></p></div>
@@ -135,6 +143,13 @@ export function App(): React.JSX.Element {
           <div><span>03</span><p><strong>受控发布</strong><small>仅输出已确认材料</small></p></div>
         </section>
       </main>
+      <footer className="stage-navigation" aria-label="步骤切换">
+        <span>浏览步骤不会执行材料处理</span>
+        <div>
+          {index > 0 ? <a href={`#${stages[index - 1].id}`} className="text-link" data-action="previous-stage">← 上一步</a> : null}
+          {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="text-link" data-action="next-stage">查看下一步 →</a> : null}
+        </div>
+      </footer>
     </div>
   );
 }

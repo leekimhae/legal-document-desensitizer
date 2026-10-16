@@ -27,8 +27,13 @@ const rollbackView = z.object({ current: pointer, previousReleaseId: z.string().
 const recoverView = z.object({ pointerRepaired: z.boolean() });
 const grantView = z.object({ grantId: z.string().uuid(), releaseId: z.string().uuid(),
   ttlMs: z.number().int().positive() });
-const readView = z.union([z.object({ text: z.string() }),
-  z.object({ heading: z.string().nullable(), paragraphs: z.array(z.string()) })]);
+const readView = z.union([z.object({ text: z.string() }), z.object({
+  material: z.object({ heading: z.string().nullable(), paragraphs: z.array(z.string()) }),
+  headingOrigin: z.enum(['markdown', 'first-paragraph', 'none']),
+}).refine(({ material, headingOrigin }) => headingOrigin === 'first-paragraph'
+  ? material.paragraphs.length > 0 && material.heading === material.paragraphs[0]
+  : headingOrigin === 'none' ? material.heading === null && material.paragraphs.length === 0
+  : material.heading !== null)]);
 const revokeView = z.object({ revoked: z.literal(true) });
 const recoveryWarningView = z.object({ warningSha256: z.string(), warningText: z.string(),
   facts: z.array(z.string()).length(5), recordCount: z.number(), valueCount: z.number() });
@@ -50,7 +55,7 @@ const responseView = z.discriminatedUnion('ok', [
 type Status = z.infer<typeof statusView>;
 type Plan = z.infer<typeof planView>;
 type Readiness = ReturnType<typeof reviewReadinessSchema.parse>;
-type Grant = z.infer<typeof grantView>;
+type Grant = z.infer<typeof grantView> & { expiresAt: number };
 type ReadResult = z.infer<typeof readView>;
 type Tab = 'publish' | 'sign' | 'access' | 'recover';
 
@@ -67,8 +72,8 @@ export async function ask<T>(request: { requestId: string; action: string; [key:
       throw new Error('应答与请求不一致（INVALID_RESPONSE）');
     if (answer.ok) return schema.parse(answer.result);
     if (!retryable || answer.error.code !== 'BUSY' || attempt === 3)
-      throw new Error(`${answer.error.message}（${answer.error.code}）${answer.error.blockers?.length
-        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}${answer.operationId?`；操作编号：${answer.operationId}`:''}`);
+      throw Object.assign(new Error(`${answer.error.message}（${answer.error.code}）${answer.error.blockers?.length
+        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}${answer.operationId?`；操作编号：${answer.operationId}`:''}`), { code: answer.error.code });
     await new Promise((done) => setTimeout(done, 500 * (attempt + 1)));
   }
   throw new Error('不可达的发布读取状态');
@@ -89,6 +94,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const current = useRef(workspaceId);
   current.current = workspaceId;
   const running = useRef(false);
+  const readEpoch = useRef(0);
   const [busy, setBusy] = useState(false);
   const [mappingBusy, setMappingBusy] = useState(false);
   const [tab, setTab] = useState<Tab>('publish');
@@ -97,6 +103,8 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [readiness, setReadiness] = useState<Readiness | null>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
   const [grant, setGrant] = useState<Grant | null>(null);
+  const activeGrant = useRef<string | null>(null);
+  activeGrant.current = grant?.grantId ?? null;
   const [materials, setMaterials] = useState<Array<{ materialId: string; name: string; path: string }>>([]);
   const [readPath, setReadPath] = useState('AGENTS.md');
   const [readResult, setReadResult] = useState<ReadResult | null>(null);
@@ -113,7 +121,31 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [message, setMessage] = useState('');
   const locked = busy || mappingBusy || disabled || !workspaceId;
 
+  function clearRead() {
+    readEpoch.current += 1; setReadResult(null);
+  }
+  function clearAccess() {
+    activeGrant.current = null;
+    clearRead(); setGrant(null); setMaterials([]);
+  }
+  function accessInvalid(cause: unknown) {
+    return cause !== null && typeof cause === 'object' && 'code' in cause &&
+      ['PATH_EXPIRED', 'PATH_REVOKED', 'PATH_CHANGED', 'PUBLICATION_CHANGED', 'PATH_DENIED'].includes(String(cause.code));
+  }
+
+  useEffect(() => () => { current.current = undefined; readEpoch.current += 1; }, []);
   useEffect(() => {
+    if (!grant) return;
+    const timer = setTimeout(() => {
+      activeGrant.current = null;
+      readEpoch.current += 1; setGrant(null); setReadResult(null); setMaterials([]);
+      setMessage('本次授权已到期，已清除显示内容；请重新授权后读取。');
+    }, Math.max(0, grant.expiresAt - Date.now()));
+    return () => clearTimeout(timer);
+  }, [grant]);
+
+  useEffect(() => {
+    readEpoch.current += 1;
     signIntent.current = null;
     recoveryIntent.current = null; setRecoveryWarning(null); setRecoveryGrant(null);
     setAuditReading(null); setAuditVerification(null);
@@ -139,6 +171,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const refresh = () => perform(async (id) => {
     const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);
     if (current.current === id) {
+      if (grant && grant.releaseId !== next.current?.releaseId) clearAccess();
       setStatus(next); setObservation('observed'); setSelectedVersion(next.unclaimed[0] ?? '');
       setMessage('已读取当前发布状态。');
     }
@@ -218,9 +251,11 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
     }
   });
   const grantAccess = () => perform(async (id) => {
+    clearRead();
+    const startedAt = Date.now();
     const result = await ask({ ...envelope(id), action: 'access.grant',
       ttlMs: 300_000, clientToken: crypto.randomUUID() }, grantView);
-    if (current.current === id) { setGrant(result); setReadResult(null);
+    if (current.current === id) { setGrant({ ...result, expiresAt: startedAt + result.ttlMs }); setReadResult(null);
       setMaterials([]); setReadPath('AGENTS.md');
       setMessage(`已授权读取版本 ${result.releaseId}，有效期 ${Math.ceil(result.ttlMs / 60_000)} 分钟。`); }
   });
@@ -241,14 +276,32 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   });
   const readAccess = () => perform(async (id) => {
     if (!grant) return;
-    const result = await ask({ ...envelope(id), action: 'access.read',
-      grantId: grant.grantId, path: readPath }, readView);
-    if (current.current === id) { setReadResult(result); setMessage('已读取这一版的授权材料。'); }
+    clearRead();
+    const epoch = readEpoch.current;
+    try {
+      const result = await ask({ ...envelope(id), action: 'access.read',
+        grantId: grant.grantId, path: readPath }, readView);
+      if (current.current === id && readEpoch.current === epoch && Date.now() < grant.expiresAt) {
+        setReadResult(result); setMessage('已读取这一版的授权材料。');
+      }
+    } catch (cause) {
+      const currentRead = current.current === id && readEpoch.current === epoch;
+      // A late refusal still invalidates its own lease, but never a newer one.
+      if (current.current === id && activeGrant.current === grant.grantId && accessInvalid(cause)) clearAccess();
+      if (!currentRead) return;
+      throw cause;
+    }
   });
   const revokeAccess = () => perform(async (id) => {
     if (!grant) return;
-    await ask({ ...envelope(id), action: 'access.revoke', grantId: grant.grantId,
-      clientToken: crypto.randomUUID() }, revokeView);
+    clearRead();
+    try {
+      await ask({ ...envelope(id), action: 'access.revoke', grantId: grant.grantId,
+        clientToken: crypto.randomUUID() }, revokeView);
+    } catch (cause) {
+      if (current.current === id && accessInvalid(cause)) clearAccess();
+      throw cause;
+    }
     if (current.current === id) { setGrant(null); setReadResult(null);
       setMaterials([]); setMessage('授权已撤销。'); }
   });
@@ -299,7 +352,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         {([['publish', '发布'], ['sign', '签署'], ['access', '授权读取'],
           ['recover', '恢复']] as const).map(([id, label]) =>
           <button key={id} type="button" aria-current={tab === id ? 'page' : undefined}
-            onClick={() => setTab(id)}>{label}</button>)}
+            onClick={() => { if (tab !== id) { clearRead(); setMessage(''); } setTab(id); }}>{label}</button>)}
       </nav>
       {!workspaceId ? <p role="status">请先创建或打开工作区。</p> : null}
       {error ? <p className="release-error" role="alert">{error}</p> : null}
@@ -307,16 +360,17 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
       {tab === 'publish' ? <div className="release-tab-panel" data-release-tab="publish">
         <div className="release-actions">
           <button type="button" disabled={locked} onClick={refresh}>读取发布状态</button>
-          <button type="button" disabled={locked} onClick={inspectPlan}>检查发布计划</button>
+          <button type="button" className={!plan?.publishable ? 'primary-button' : undefined} disabled={locked} onClick={inspectPlan}>检查发布计划</button>
         </div>
         <p>当前版本：{publicationStatusLabel(status, observation)}</p>
         <p>安全检查：{plan ? plan.publishable ? '可发布' : '有阻断项' : '尚未运行'}</p>
         {plan?.blockers.length ? <ul>{plan.blockers.map((item) =>
           <li key={item}>{item}</li>)}</ul> : null}
         {plan?.publishable ? <p>待发布版本 {plan.releaseId}；计划摘要 {plan.planDigest?.slice(0, 16)}…</p> : null}
-        <label>复核人标识 <input value={reviewer} maxLength={80}
+        <label>复核人标识 <input value={reviewer} maxLength={64} placeholder="lawyer-001" pattern="[A-Za-z0-9._-]{1,64}"
           onChange={(event) => setReviewer(event.target.value)} disabled={locked} /></label>
-        <button type="button" disabled={locked || !plan?.publishable || !reviewer.trim()}
+        <small>仅限 1–64 位英文字母、数字、点、下划线或连字符；请填写实际复核人标识。</small>
+        <button type="button" className={plan?.publishable ? 'primary-button' : undefined} disabled={locked || !plan?.publishable || !reviewer.trim()}
           onClick={publish}>发布当前计划</button>
         <div className="release-rollback">
           <label>回退到已发布版本 <select value={olderPublished.includes(selectedVersion) ? selectedVersion : ''}
@@ -333,19 +387,20 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         <dl><dt>发布版本</dt><dd>{status?.signing?.releaseId ?? '尚未读取可签署版本'}</dd>
           <dt>清单摘要</dt><dd>{status?.signing?.manifestSha256 ?? '—'}</dd>
           <dt>安全报告摘要</dt><dd>{status?.signing?.safetyReportDigest ?? '—'}</dd></dl>
-        <label>复核人标识<input value={reviewer} disabled={locked}
+        <label>复核人标识<input value={reviewer} disabled={locked} maxLength={64} placeholder="lawyer-001" pattern="[A-Za-z0-9._-]{1,64}"
           onChange={(event) => setReviewer(event.target.value)} autoComplete="off" /></label>
-        <button type="button" disabled={locked || !status?.signing || !reviewer.trim()}
+        <button type="button" className="primary-button" disabled={locked || !status?.signing || !reviewer.trim()}
           onClick={signRelease}>签署当前版本</button>
       </div> : null}
       {tab === 'access' ? <div className="release-tab-panel" data-release-tab="access">
         <p>授权固定在签发时的当前版本；发布或回退后需重新授权。</p>
-        <button type="button" disabled={locked || !status?.current} onClick={grantAccess}>
+        <button type="button" className="primary-button" disabled={locked || !status?.current} onClick={grantAccess}>
           授权读取当前版本</button>
         {grant ? <><p>授权版本：{grant.releaseId}</p>
+          <p>本机显示截止：{new Date(grant.expiresAt).toLocaleTimeString()}；实际有效性以读取时校验为准。</p>
           <button type="button" disabled={locked} onClick={listMaterials}>列出已导入材料</button>
           <label>选择要读取的内容 <select value={readPath}
-            onChange={(event) => setReadPath(event.target.value)} disabled={locked}>
+            onChange={(event) => { clearRead(); setMessage(''); setReadPath(event.target.value); }} disabled={locked}>
             <option value="AGENTS.md">Agent 使用说明</option>
             <option value="current.json">当前版本标记</option>
             {materials.map((item) =>
@@ -354,8 +409,10 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
             <button type="button" disabled={locked} onClick={readAccess}>读取授权材料</button>
             <button type="button" disabled={locked} onClick={revokeAccess}>撤销授权</button>
           </div></> : null}
-        {readResult ? <pre className="release-read-result">{'text' in readResult ?
-          readResult.text : [readResult.heading, ...readResult.paragraphs].filter(Boolean).join('\n\n')}</pre> : null}
+        {readResult ? <pre className="release-read-result" tabIndex={0} aria-label="本次授权读取内容">{'text' in readResult ?
+          readResult.text : (readResult.headingOrigin === 'markdown'
+            ? [readResult.material.heading, ...readResult.material.paragraphs]
+            : readResult.material.paragraphs).join('\n\n')}</pre> : null}
       </div> : null}
       <div className="release-tab-panel" data-release-tab="recover" hidden={tab !== 'recover'}
         style={tab !== 'recover' ? { display: 'none' } : undefined}>

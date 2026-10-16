@@ -571,6 +571,10 @@ def read_index(version_dir, release_id, manifest):
 # that named a character offset would name a position in a string that the next
 # reader splits differently.
 # ---------------------------------------------------------------------------
+def _has_markdown_heading(first_line):
+    return first_line.strip().startswith('#')
+
+
 def _split_sections(text):
     """`(heading, paragraphs)` for a document, one pass over its lines.
 
@@ -583,7 +587,7 @@ def _split_sections(text):
     current = []
     for index, line in enumerate(lines):
         stripped = line.strip()
-        if index == 0 and stripped.startswith('#'):
+        if index == 0 and _has_markdown_heading(line):
             heading = stripped.lstrip('#').strip()
             continue
         if stripped == '':
@@ -638,6 +642,20 @@ def material_from_bound_bytes(relative, raw):
     return {'documentId': _document_id(relative), 'path': relative,
             'digest': document['digest'], 'byteSize': document['byteSize'],
             'heading': document['heading'], 'paragraphs': document['paragraphs']}
+
+
+def material_display_from_bound_bytes(relative, raw):
+    """Add display provenance without changing the canonical material's sections.
+
+    The parser recognises a Markdown heading only on physical line zero.  Read
+    that same line from the same already-bound bytes, preserving the existing
+    leading-blank and UTF-8 replacement rules rather than guessing from equality.
+    """
+    material = material_from_bound_bytes(relative, raw)
+    first_line = raw.split(b'\n', 1)[0].split(b'\r', 1)[0].decode('utf-8', 'replace')
+    origin = ('none' if material['heading'] is None else
+              'markdown' if _has_markdown_heading(first_line) else 'first-paragraph')
+    return {'material': material, 'headingOrigin': origin}
 
 
 def resolve(root, request):

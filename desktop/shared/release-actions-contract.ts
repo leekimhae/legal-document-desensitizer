@@ -365,7 +365,24 @@ export const accessReadBoundarySchema = z.strictObject({
   text: z.string().max(65_536),
   sha256: digestSchema,
 });
-export const accessReadResultSchema = z.union([agentAccessMaterialSchema,
+export const agentMaterialHeadingOriginSchema = z.enum(['markdown', 'first-paragraph', 'none']);
+/** A controlled read adds only the source of the canonical heading. In a
+ *  heading-less document that heading aliases paragraph zero; equality alone
+ *  cannot distinguish it from a real Markdown heading followed by equal text.
+ *  The original material vocabulary, paragraph positions and digest stay intact. */
+export const accessMaterialDisplaySchema = z.strictObject({
+  material: agentAccessMaterialSchema,
+  headingOrigin: agentMaterialHeadingOriginSchema,
+}).superRefine(({ material, headingOrigin }, ctx) => {
+  const { heading, paragraphs } = material;
+  const consistent = headingOrigin === 'none'
+    ? heading === null && paragraphs.length === 0
+    : headingOrigin === 'markdown' ? heading !== null
+      : paragraphs.length > 0 && paragraphs[0].length > 0 && heading === paragraphs[0];
+  if (!consistent) ctx.addIssue({ code: 'custom', path: ['headingOrigin'],
+    message: 'Heading origin must agree with the canonical material sections' });
+});
+export const accessReadResultSchema = z.union([accessMaterialDisplaySchema, agentAccessMaterialSchema,
   accessReadBoundarySchema]);
 
 /** A revoke answers with the fact, not with a count: "the lease is gone" is the

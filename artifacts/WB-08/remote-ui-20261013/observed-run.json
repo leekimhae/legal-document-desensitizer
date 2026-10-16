@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_RECOVERY_WARNING_UI",
+    "checkpoint": "AWAITING_CONTROLLED_RECOVERY_RESULT_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1383,6 +1383,15 @@
         "auditDisplayedAtObservation": 0,
         "grantRevocationObserved": false,
         "freshIntegrityRecheckProven": false
+      },
+      {
+        "id": "recovery-warning-ui",
+        "evidence": "diagnostics/recovery-warning-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_CONTROLLED_RECOVERY_RESULT_UI",
+        "expectedRecordCount": 1,
+        "expectedValueCount": 1,
+        "warningAcknowledgedAtObservation": false,
+        "recoveryRunObserved": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1399,6 +1408,11 @@
     "postMappingAuditReadObserved": true,
     "postReadGrantRevokedObserved": false,
     "postMappingAuditEvidence": "diagnostics/post-mapping-audit-ui-20261016/receipt.json",
-    "recoveryWarningsReadObserved": false
+    "recoveryWarningsReadObserved": true,
+    "recoveryWarningEvidence": "diagnostics/recovery-warning-ui-20261016/receipt.json",
+    "recoveryExpectedCountsUiObserved": {
+      "recordCount": 1,
+      "valueCount": 1
+    }
   }
 }

@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: cancelled recovery screenshot preserves exact bytes and dimensions
+ok 1 - cancelled recovery screenshot preserves exact bytes and dimensions
+  ---
+  duration_ms: 2.1438
+  type: 'test'
+  ...
+# Subtest: reported normal cancel and recovered controls do not become fresh mapping verification
+ok 2 - reported normal cancel and recovered controls do not become fresh mapping verification
+  ---
+  duration_ms: 0.1776
+  type: 'test'
+  ...
+# Subtest: local regression secret-input scope is explicit and package facts remain pending at this event
+ok 3 - local regression secret-input scope is explicit and package facts remain pending at this event
+  ---
+  duration_ms: 2.8997
+  type: 'test'
+  ...
+# Subtest: cancel result is immutable checkpoint history and round acceptance remains pending
+ok 4 - cancel result is immutable checkpoint history and round acceptance remains pending
+  ---
+  duration_ms: 1.0434
+  type: 'test'
+  ...
+# Subtest: all inherited states and both deleted ZIPs remain preserved without new product changes
+ok 5 - all inherited states and both deleted ZIPs remain preserved without new product changes
+  ---
+  duration_ms: 120.2895
+  type: 'test'
+  ...
+# Subtest: audit screenshot preserves independent byte binding and PNG dimensions
+ok 6 - audit screenshot preserves independent byte binding and PNG dimensions
+  ---
+  duration_ms: 3.1362
+  type: 'test'
+  ...
+# Subtest: zero audit rows and retained integrity labels do not imply a fresh check or grant revocation
+ok 7 - zero audit rows and retained integrity labels do not imply a fresh check or grant revocation
+  ---
+  duration_ms: 1.0626
+  type: 'test'
+  ...
+# Subtest: audit observation advances immutable history while retaining previous read-only scope
+ok 8 - audit observation advances immutable history while retaining previous read-only scope
+  ---
+  duration_ms: 0.3339
+  type: 'test'
+  ...
+# Subtest: current instructions read warnings only and keep recovery and overall acceptance pending
+ok 9 - current instructions read warnings only and keep recovery and overall acceptance pending
+  ---
+  duration_ms: 9.2002
+  type: 'test'
+  ...
+# Subtest: warning screenshot preserves independent byte binding and PNG dimensions
+ok 10 - warning screenshot preserves independent byte binding and PNG dimensions
+  ---
+  duration_ms: 1.3816
+  type: 'test'
+  ...
+# Subtest: all five facts and expected counts remain distinct from acknowledgement and actual recovery
+ok 11 - all five facts and expected counts remain distinct from acknowledgement and actual recovery
+  ---
+  duration_ms: 0.5584
+  type: 'test'
+  ...
+# Subtest: visible release matches context and new warning event preserves earlier audit-only snapshot
+ok 12 - visible release matches context and new warning event preserves earlier audit-only snapshot
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: current instructions progress through UI acknowledgement without claiming recovery or acceptance
+ok 13 - current instructions progress through UI acknowledgement without claiming recovery or acceptance
+  ---
+  duration_ms: 8.3863
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 14 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 36.8652
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 15 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 2.3119
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 16 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.4586
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 17 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.6891
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 271.3157

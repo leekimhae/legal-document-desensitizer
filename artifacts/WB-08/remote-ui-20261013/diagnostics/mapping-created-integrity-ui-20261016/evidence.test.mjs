@@ -74,7 +74,7 @@ test('current entry points agree on release readback and retain incomplete recov
     'docs/verification/WB-08-验收.md', 'docs/verification/WB-08-本轮恢复复验交接-20261016.md', 'docs/操作日志.md']) {
     assert.ok(read(p).includes(event.checkpoint), p);
   }
-  assert.match(read('README.md'), /映射创建\/三项通过UI，待原版回读\/恢复/);
+  assert.match(read('README.md'), /WB-08：\[复验中\][^\n]+UI[^\n]+distributionAllowed=false/);
   for (const key of ['currentRoundCompleted', 'productCodeChangedByThisObservation',
     'functionalAcceptance', 'formalAcceptance', 'distributionAllowed', 'productionReady', 'wb09HandoffReady']) {
     assert.equal(receipt[key], false, key);

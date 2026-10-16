@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "two consecutive user-provided T-machine recovery screenshots; second includes completion message",
+  "screenshots": [
+    {
+      "file": "result-outside-frame.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-5a4f0acd-e57f-4497-92ac-0f765ecb0e22.png",
+      "bytes": 380966,
+      "sha256": "f3e86d9b9d70a102f6aa14d77307cba9e059a4808bb86d2846a941f9989541dd",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "recovery-complete.png",
+      "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-65a48c8d-1422-4b94-9cbe-457c01e5d213.png",
+      "bytes": 440377,
+      "sha256": "7c86fbf976675076c6b33261f8c488ea630661b209a3bf9c84f9d4e592614d8c",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "observed": {
+    "resultMessage": "恢复完成：1 条记录、1 个值；保存至 04_审计与恢复/recovered-mapping.json。",
+    "actualRecordCountUi": 1,
+    "actualValueCountUi": 1,
+    "targetUi": "04_审计与恢复/recovered-mapping.json",
+    "workspaceName": "WB08-正文修复正例",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "workspaceIdentityVisibleInCompletionScreenshot": true,
+    "currentReleaseIdInPriorPartialScreenshot": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "currentReleaseIdVisibleInCompletionScreenshot": false,
+    "retryButtonVisibleInPriorPartialScreenshot": true,
+    "auditTotalStillDisplayed": 0,
+    "auditDisplayedStillDisplayed": 0,
+    "integrityPassLabelsStillDisplayed": true
+  },
+  "context": {
+    "warningEvidence": "../recovery-warning-ui-20261016/receipt.json",
+    "previousAuditEvidence": "../post-mapping-audit-ui-20261016/receipt.json",
+    "retryButtonInterpretation": "Source retains recoveryIntent after success as well as failure; the retry label alone does not classify the outcome.",
+    "auditInterpretation": "runRecovery does not refresh auditReading; current zero count is not a fresh post-recovery audit result."
+  },
+  "claims": {
+    "controlledRecoveryCompletionUiObserved": true,
+    "actualCountsAndPathUiObserved": true,
+    "completionCaseUuidDirectlyVisible": true,
+    "passphraseInputDirectlyObserved": false,
+    "rawRecoveryResponseReceived": false,
+    "rawRecoveredFileReceived": false,
+    "recoveredFileExistsIndependentlyVerified": false,
+    "postRecoveryAuditFreshReadObserved": false,
+    "grantRevocationObserved": false
+  },
+  "nextCheckpoint": "AWAITING_POST_RECOVERY_AUDIT_UI",
+  "nextStep": "On T, click 读取审计记录 once and capture the updated total and all entry fields. Expected source behavior is mapping-recovered/succeeded with actor WB08-reviewer and recordCount 1; this is a pending expectation, not an observed target record. Do not retry recovery, recreate mapping, republish or clean files. Later file checks must stay on T; do not send the passphrase or recovered plaintext JSON.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

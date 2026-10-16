@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_CONTROLLED_RECOVERY_RESULT_UI",
+    "checkpoint": "AWAITING_POST_RECOVERY_AUDIT_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1392,13 +1392,23 @@
         "expectedValueCount": 1,
         "warningAcknowledgedAtObservation": false,
         "recoveryRunObserved": false
+      },
+      {
+        "id": "controlled-recovery-result-ui",
+        "evidence": "diagnostics/controlled-recovery-result-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_POST_RECOVERY_AUDIT_UI",
+        "actualRecordCountUi": 1,
+        "actualValueCountUi": 1,
+        "targetUi": "04_审计与恢复/recovered-mapping.json",
+        "rawRecoveredFileReceived": false,
+        "freshPostRecoveryAuditObserved": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
     "mappingIntegrityAllThreePassedUiObserved": true,
     "mappingIntegrityVerificationScope": "UI claims only; raw head, raw integrity result, installer report and binary hashes not received",
     "publishedReleaseReadbackAfterCreationObserved": false,
-    "controlledRecoveryObserved": false,
+    "controlledRecoveryObserved": true,
     "postMappingReleaseStatusEvidence": "diagnostics/post-mapping-release-status-ui-20261016/receipt.json",
     "publishedReleaseStatusReadbackAfterCreationObserved": true,
     "authorizedMaterialReadAfterCreationObserved": true,
@@ -1413,6 +1423,9 @@
     "recoveryExpectedCountsUiObserved": {
       "recordCount": 1,
       "valueCount": 1
-    }
+    },
+    "controlledRecoveryEvidence": "diagnostics/controlled-recovery-result-ui-20261016/receipt.json",
+    "controlledRecoveryObservationScope": "completion message only: 1 record, 1 value and internal target; raw response, file and refreshed audit pending",
+    "postRecoveryAuditFreshReadObserved": false
   }
 }

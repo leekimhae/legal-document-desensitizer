@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: cancelled recovery screenshot preserves exact bytes and dimensions
+ok 1 - cancelled recovery screenshot preserves exact bytes and dimensions
+  ---
+  duration_ms: 1.5904
+  type: 'test'
+  ...
+# Subtest: reported normal cancel and recovered controls do not become fresh mapping verification
+ok 2 - reported normal cancel and recovered controls do not become fresh mapping verification
+  ---
+  duration_ms: 0.1233
+  type: 'test'
+  ...
+# Subtest: local regression secret-input scope is explicit and package facts remain pending at this event
+ok 3 - local regression secret-input scope is explicit and package facts remain pending at this event
+  ---
+  duration_ms: 2.1366
+  type: 'test'
+  ...
+# Subtest: cancel result is immutable checkpoint history and round acceptance remains pending
+ok 4 - cancel result is immutable checkpoint history and round acceptance remains pending
+  ---
+  duration_ms: 0.9302
+  type: 'test'
+  ...
+# Subtest: all inherited states and both deleted ZIPs remain preserved without new product changes
+ok 5 - all inherited states and both deleted ZIPs remain preserved without new product changes
+  ---
+  duration_ms: 107.08
+  type: 'test'
+  ...
+# Subtest: post-recovery audit screenshot preserves independent bytes and PNG dimensions
+ok 6 - post-recovery audit screenshot preserves independent bytes and PNG dimensions
+  ---
+  duration_ms: 1.5203
+  type: 'test'
+  ...
+# Subtest: fresh UI audit matches completion count and expected operator without promoting raw evidence
+ok 7 - fresh UI audit matches completion count and expected operator without promoting raw evidence
+  ---
+  duration_ms: 0.5256
+  type: 'test'
+  ...
+# Subtest: new audit checkpoint preserves prior unrefreshed state and leaves file evidence pending
+ok 8 - new audit checkpoint preserves prior unrefreshed state and leaves file evidence pending
+  ---
+  duration_ms: 0.1738
+  type: 'test'
+  ...
+# Subtest: local file check instructions retain privacy and do not invent an absolute workspace path
+ok 9 - local file check instructions retain privacy and do not invent an absolute workspace path
+  ---
+  duration_ms: 7.7335
+  type: 'test'
+  ...
+# Subtest: Explorer listing screenshot preserves independent bytes and PNG dimensions
+ok 10 - Explorer listing screenshot preserves independent bytes and PNG dimensions
+  ---
+  duration_ms: 1.2059
+  type: 'test'
+  ...
+# Subtest: new workspace path is a case-bound Explorer observation without rewriting prior unknown path
+ok 11 - new workspace path is a case-bound Explorer observation without rewriting prior unknown path
+  ---
+  duration_ms: 0.104
+  type: 'test'
+  ...
+# Subtest: rounded size and empty preview do not become exact file bytes or local content confirmation
+ok 12 - rounded size and empty preview do not become exact file bytes or local content confirmation
+  ---
+  duration_ms: 0.1163
+  type: 'test'
+  ...
+# Subtest: local-only consistency review leaves this round and acceptance pending
+ok 13 - local-only consistency review leaves this round and acceptance pending
+  ---
+  duration_ms: 8.2884
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 14 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 36.0331
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 15 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 2.194
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 16 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.1896
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 17 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.4643
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 256.4

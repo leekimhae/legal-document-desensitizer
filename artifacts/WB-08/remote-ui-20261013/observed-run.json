@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_RECOVERED_FILE_LOCAL_CHECK",
+    "checkpoint": "AWAITING_RECOVERED_CONTENT_LOCAL_CONFIRMATION",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1417,6 +1417,15 @@
         },
         "rawAuditLedgerReceived": false,
         "recoveredFileIndependentlyChecked": false
+      },
+      {
+        "id": "recovered-file-listing-ui",
+        "evidence": "diagnostics/recovered-file-listing-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_RECOVERED_CONTENT_LOCAL_CONFIRMATION",
+        "workspaceAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+        "recoveredFileSizeDisplay": "1 KB",
+        "exactBytesKnown": false,
+        "fileContentLocallyChecked": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1444,7 +1453,10 @@
     "postRecoveryAuditFreshReadObserved": true,
     "postRecoveryAuditEvidence": "diagnostics/post-recovery-audit-ui-20261016/receipt.json",
     "postRecoveryAuditSuccessUiObserved": true,
-    "recoveredFileExistsIndependentlyVerified": false,
-    "recoveredFileContentLocallyChecked": false
+    "recoveredFileExistsIndependentlyVerified": true,
+    "recoveredFileContentLocallyChecked": false,
+    "recoveredFileExistenceVerificationScope": "T File Explorer listing and absolute path only; exact bytes, hash and contents not received",
+    "recoveredFileListingEvidence": "diagnostics/recovered-file-listing-ui-20261016/receipt.json",
+    "knownWorkspaceAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc"
   }
 }

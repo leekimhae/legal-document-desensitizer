@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided T-machine File Explorer listing screenshot, with no file selected or content previewed",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-1b06b1a2-2fc6-4073-b1ef-a49dcb1dba34.png",
+    "bytes": 206682,
+    "sha256": "6fc9680a4ea23e2dd15b3afde1c0994bb5034a453dfae35ed29f76ef7c57c8c2",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "workspaceAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "directoryAbsolutePath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces\\6c0b6283-3d31-4ec1-addc-cdc81b1176fc\\04_审计与恢复",
+    "recoveredFile": {
+      "name": "recovered-mapping.json",
+      "typeDisplay": "JSON 文件",
+      "sizeDisplay": "1 KB",
+      "modifiedDisplay": "2026/10/16 14:58"
+    },
+    "auditFile": {
+      "name": "audit-log.jsonl",
+      "sizeDisplay": "1 KB",
+      "modifiedDisplay": "2026/10/16 14:58"
+    },
+    "previewPaneEnabledButEmpty": true,
+    "fileContentsVisible": false
+  },
+  "context": {
+    "recoveryCompletionEvidence": "../controlled-recovery-result-ui-20261016/receipt.json",
+    "postRecoveryAuditEvidence": "../post-recovery-audit-ui-20261016/receipt.json",
+    "sizeScope": "Explorer rounded display only; exact byte counts and hashes not received",
+    "pathScope": "absolute path transcribed from T File Explorer breadcrumbs, not from the program installation directory"
+  },
+  "claims": {
+    "workspacePathDirectlyObserved": true,
+    "recoveredFileListingUiObserved": true,
+    "auditFileListingUiObserved": true,
+    "exactRecoveredFileBytesKnown": false,
+    "recoveredFileContentLocallyChecked": false,
+    "rawRecoveredFileReceived": false,
+    "rawAuditLedgerReceived": false,
+    "grantRevocationObserved": false
+  },
+  "nextCheckpoint": "AWAITING_RECOVERED_CONTENT_LOCAL_CONFIRMATION",
+  "nextStep": "On T only, close the preview pane and open recovered-mapping.json in Notepad for viewing. Check resultPayload.caseId and payload.caseId against the case UUID, resultPayload.recordCount/valueCount are 1/1, payload.records has one organization record with token 【企业1】, and values is a one-string array matching the original test material. Close without saving. Reply only whether all checks match or which field differs; do not send the original value, JSON, screenshot of content or passphrase.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

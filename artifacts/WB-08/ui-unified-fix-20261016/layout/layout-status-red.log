@@ -1,0 +1,30 @@
+✖ WB08 formal App keeps navigation stable and long content locally scrollable (5840.6924ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5962.4441
+
+✖ failing tests:
+
+test at tests\product\wb08-layout.test.mjs:8:1
+✖ WB08 formal App keeps navigation stable and long content locally scrollable (5840.6924ms)
+  AssertionError [ERR_ASSERTION]: 
+  {"scenarios":36,"failures":["960x640-zoom1-import: runtime label directs users to an actual status check","960x640-zoom1-recognize: runtime label directs users to an actual status check","960x640-zoom1-review: runtime label directs users to an actual status check","960x640-zoom1-publish: runtime label directs users to an actual status check","960x640-zoom1.25-import: runtime label directs users to an actual status check","960x640-zoom1.25-recognize: runtime label directs users to an actual status check","960x640-zoom1.25-review: runtime label directs users to an actual status check","960x640-zoom1.25-publish: runtime label directs users to an actual status check","960x640-zoom1.5-import: runtime label directs users to an actual status check","960x640-zoom1.5-recognize: runtime label directs users to an actual status check","960x640-zoom1.5-review: runtime label directs users to an actual status check","960x640-zoom1.5-publish: runtime label directs users to an actual status check","1366x768-zoom1-import: runtime label directs users to an actual status check","1366x768-zoom1-recognize: runtime label directs users to an actual status check","1366x768-zoom1-review: runtime label directs users to an actual status check","1366x768-zoom1-publish: runtime label directs users to an actual status check","1366x768-zoom1.25-import: runtime label directs users to an actual status check","1366x768-zoom1.25-recognize: runtime label directs users to an actual status check","1366x768-zoom1.25-review: runtime label directs users to an actual status check","1366x768-zoom1.25-publish: runtime label directs users to an actual status check","1366x768-zoom1.5-import: runtime label directs users to an actual status check","1366x768-zoom1.5-recognize: runtime label directs users to an actual status check","1366x768-zoom1.5-review: runtime label directs users to an actual status check","1366x768-zoom1.5-publish: runtime label directs users to an actual status check","1920x1080-zoom1-import: runtime label directs users to an actual status check","1920x1080-zoom1-recognize: runtime label directs users to an actual status check","1920x1080-zoom1-review: runtime label directs users to an actual status check","1920x1080-zoom1-publish: runtime label directs users to an actual status check","1920x1080-zoom1.25-import: runtime label directs users to an actual status check","1920x1080-zoom1.25-recognize: runtime label directs users to an actual status check","1920x1080-zoom1.25-review: runtime label directs users to an actual status check","1920x1080-zoom1.25-publish: runtime label directs users to an actual status check","1920x1080-zoom1.5-import: runtime label directs users to an actual status check","1920x1080-zoom1.5-recognize: runtime label directs users to an actual status check","1920x1080-zoom1.5-review: runtime label directs users to an actual status check","1920x1080-zoom1.5-publish: runtime label directs users to an actual status check"]}
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-layout.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,29 @@
+AssertionError [ERR_ASSERTION]: tampering did not apply: the-agent-pane-is-not-marked-as-the-agent-side
+    at file:///C:/Users/29628/.codex/worktrees/wb08-ui-verification/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-preview-window.mjs:343:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: "import { useEffect, useMemo, useRef, useState } from 'react';\r\n" +
+    "import './preview.css';\r\n" +
+    "import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';\r\n" +
+    'import {\r\n' +
+    '  buildSensitivePreview, SensitivePreviewError, sensitivePreviewMessages,\r\n' +
+    '  SENSITIVE_PREVIEW_AGENT_PANE, SENSITIVE_PREVIEW_DEFAULT_LAYOUT, SENSITIVE_PREVIEW_LAYOUT_NAMES,\r\n' +
+    '  type SensitivePreview, type SensitivePreviewCode, type SensitivePreviewDocument,\r\n' +
+    '  type SensitivePreviewLayout, type SensitivePreviewPane,\r\n' +
+    "} from '../../shared/preview-contract.ts';\r\n" +
+    '\r\n' +
+    '...',
+  expected: "import { useEffect, useMemo, useRef, useState } from 'react';\r\n" +
+    "import './preview.css';\r\n" +
+    "import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';\r\n" +
+    'import {\r\n' +
+    '  buildSensitivePreview, SensitivePreviewError, sensitivePreviewMessages,\r\n' +
+    '  SENSITIVE_PREVIEW_AGENT_PANE, SENSITIVE_PREVIEW_DEFAULT_LAYOUT, SENSITIVE_PREVIEW_LAYOUT_NAMES,\r\n' +
+    '  type SensitivePreview, type SensitivePreviewCode, type SensitivePreviewDocument,\r\n' +
+    '  type SensitivePreviewLayout, type SensitivePreviewPane,\r\n' +
+    "} from '../../shared/preview-contract.ts';\r\n" +
+    '\r\n' +
+    '...',
+  operator: 'notStrictEqual',
+  diff: 'simple'
+}

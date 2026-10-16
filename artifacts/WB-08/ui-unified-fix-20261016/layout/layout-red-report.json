@@ -1,0 +1,902 @@
+{
+  "scope": "local-electron-mock-ipc-layout-only",
+  "limitations": [
+    "Mock IPC; no engine or native acceptance",
+    "Electron zoom is not Windows system DPI",
+    "Not clean-machine acceptance"
+  ],
+  "scenarios": [
+    {
+      "name": "960x640-zoom1-import",
+      "cssViewport": {
+        "width": 960,
+        "height": 640
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 945,
+        "height": 4161.921875,
+        "bottom": 4297.921875,
+        "right": 945
+      },
+      "footer": {
+        "x": 30,
+        "y": 4062.78125,
+        "width": 885,
+        "height": 48,
+        "bottom": 4110.78125,
+        "right": 915
+      },
+      "errors": [
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "960x640-zoom1-recognize",
+      "cssViewport": {
+        "width": 960,
+        "height": 640
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 945,
+        "height": 21425.328125,
+        "bottom": 21561.328125,
+        "right": 945
+      },
+      "footer": {
+        "x": 30,
+        "y": 21326.1875,
+        "width": 885,
+        "height": 48,
+        "bottom": 21374.1875,
+        "right": 915
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "960x640-zoom1-review",
+      "cssViewport": {
+        "width": 960,
+        "height": 640
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 945,
+        "height": 4447.515625,
+        "bottom": 4583.515625,
+        "right": 945
+      },
+      "footer": {
+        "x": 30,
+        "y": 4348.375,
+        "width": 885,
+        "height": 48,
+        "bottom": 4396.375,
+        "right": 915
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "960x640-zoom1-publish",
+      "cssViewport": {
+        "width": 960,
+        "height": 640
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 945,
+        "height": 4033.46875,
+        "bottom": 4169.46875,
+        "right": 945
+      },
+      "footer": {
+        "x": 30,
+        "y": 3934.328125,
+        "width": 885,
+        "height": 48,
+        "bottom": 3982.328125,
+        "right": 915
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1-import",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 4182.890625,
+        "bottom": 4250.890625,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 4017.75,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 4065.75,
+        "right": 1296.375
+      },
+      "errors": [
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1-recognize",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 20534.296875,
+        "bottom": 20602.296875,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 20369.15625,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 20417.15625,
+        "right": 1296.375
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1-review",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 4468.484375,
+        "bottom": 4536.484375,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 4303.34375,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 4351.34375,
+        "right": 1296.375
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1-publish",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 4054.4375,
+        "bottom": 4122.4375,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 3889.296875,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 3937.296875,
+        "right": 1296.375
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1920x1080-zoom1-import",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1657,
+        "height": 4189.921875,
+        "bottom": 4257.921875,
+        "right": 1905
+      },
+      "footer": {
+        "x": 536.5,
+        "y": 4024.78125,
+        "width": 1080,
+        "height": 48,
+        "bottom": 4072.78125,
+        "right": 1616.5
+      },
+      "errors": [
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1920x1080-zoom1-recognize",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1657,
+        "height": 20541.328125,
+        "bottom": 20609.328125,
+        "right": 1905
+      },
+      "footer": {
+        "x": 536.5,
+        "y": 20376.1875,
+        "width": 1080,
+        "height": 48,
+        "bottom": 20424.1875,
+        "right": 1616.5
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1920x1080-zoom1-review",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1657,
+        "height": 4429.515625,
+        "bottom": 4497.515625,
+        "right": 1905
+      },
+      "footer": {
+        "x": 536.5,
+        "y": 4264.375,
+        "width": 1080,
+        "height": 48,
+        "bottom": 4312.375,
+        "right": 1616.5
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1920x1080-zoom1-publish",
+      "cssViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1657,
+        "height": 4061.46875,
+        "bottom": 4129.46875,
+        "right": 1905
+      },
+      "footer": {
+        "x": 536.5,
+        "y": 3896.328125,
+        "width": 1080,
+        "height": 48,
+        "bottom": 3944.328125,
+        "right": 1616.5
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.25-import",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 4182.890625,
+        "bottom": 4250.890625,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 4017.75,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 4065.75,
+        "right": 1296.375
+      },
+      "errors": [
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.25-recognize",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 20534.296875,
+        "bottom": 20602.296875,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 20369.15625,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 20417.15625,
+        "right": 1296.375
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.25-review",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 4468.484375,
+        "bottom": 4536.484375,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 4303.34375,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 4351.34375,
+        "right": 1296.375
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.25-publish",
+      "cssViewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "main": {
+        "x": 248,
+        "y": 68,
+        "width": 1103,
+        "height": 4054.4375,
+        "bottom": 4122.4375,
+        "right": 1351
+      },
+      "footer": {
+        "x": 302.625,
+        "y": 3889.296875,
+        "width": 993.75,
+        "height": 48,
+        "bottom": 3937.296875,
+        "right": 1296.375
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.5-import",
+      "cssViewport": {
+        "width": 911,
+        "height": 512
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 900.6666870117188,
+        "height": 4157.59375,
+        "bottom": 4293.59375,
+        "right": 900.6666870117188
+      },
+      "footer": {
+        "x": 30,
+        "y": 4060.447998046875,
+        "width": 840.6666870117188,
+        "height": 48,
+        "bottom": 4108.447998046875,
+        "right": 870.6666870117188
+      },
+      "errors": [
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.5-recognize",
+      "cssViewport": {
+        "width": 911,
+        "height": 512
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 900.6666870117188,
+        "height": 21628,
+        "bottom": 21764,
+        "right": 900.6666870117188
+      },
+      "footer": {
+        "x": 30,
+        "y": 21530.85546875,
+        "width": 840.6666870117188,
+        "height": 48,
+        "bottom": 21578.85546875,
+        "right": 870.6666870117188
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.5-review",
+      "cssViewport": {
+        "width": 911,
+        "height": 512
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 900.6666870117188,
+        "height": 4440.83349609375,
+        "bottom": 4576.83349609375,
+        "right": 900.6666870117188
+      },
+      "footer": {
+        "x": 30,
+        "y": 4343.6875,
+        "width": 840.6666870117188,
+        "height": 48,
+        "bottom": 4391.6875,
+        "right": 870.6666870117188
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    },
+    {
+      "name": "1366x768-zoom1.5-publish",
+      "cssViewport": {
+        "width": 911,
+        "height": 512
+      },
+      "main": {
+        "x": 0,
+        "y": 136,
+        "width": 900.6666870117188,
+        "height": 4026.479248046875,
+        "bottom": 4162.479248046875,
+        "right": 900.6666870117188
+      },
+      "footer": {
+        "x": 30,
+        "y": 3929.33349609375,
+        "width": 840.6666870117188,
+        "height": 48,
+        "bottom": 3977.33349609375,
+        "right": 870.6666870117188
+      },
+      "errors": [
+        "module uses available width",
+        "main owns vertical scrolling",
+        "long material remains scrollable",
+        "navigation stable while content scrolls",
+        "bottom navigation visible",
+        "footer reserves content space",
+        "no page or main horizontal overflow",
+        "hidden controls have no visible box",
+        "wide table scrolls locally",
+        "approved blue titlebar"
+      ]
+    }
+  ],
+  "failures": [
+    "960x640-zoom1-import: main owns vertical scrolling",
+    "960x640-zoom1-import: long material remains scrollable",
+    "960x640-zoom1-import: navigation stable while content scrolls",
+    "960x640-zoom1-import: bottom navigation visible",
+    "960x640-zoom1-import: footer reserves content space",
+    "960x640-zoom1-import: no page or main horizontal overflow",
+    "960x640-zoom1-import: hidden controls have no visible box",
+    "960x640-zoom1-import: wide table scrolls locally",
+    "960x640-zoom1-import: approved blue titlebar",
+    "960x640-zoom1-recognize: module uses available width",
+    "960x640-zoom1-recognize: main owns vertical scrolling",
+    "960x640-zoom1-recognize: long material remains scrollable",
+    "960x640-zoom1-recognize: navigation stable while content scrolls",
+    "960x640-zoom1-recognize: bottom navigation visible",
+    "960x640-zoom1-recognize: footer reserves content space",
+    "960x640-zoom1-recognize: no page or main horizontal overflow",
+    "960x640-zoom1-recognize: hidden controls have no visible box",
+    "960x640-zoom1-recognize: wide table scrolls locally",
+    "960x640-zoom1-recognize: approved blue titlebar",
+    "960x640-zoom1-review: module uses available width",
+    "960x640-zoom1-review: main owns vertical scrolling",
+    "960x640-zoom1-review: long material remains scrollable",
+    "960x640-zoom1-review: navigation stable while content scrolls",
+    "960x640-zoom1-review: bottom navigation visible",
+    "960x640-zoom1-review: footer reserves content space",
+    "960x640-zoom1-review: no page or main horizontal overflow",
+    "960x640-zoom1-review: hidden controls have no visible box",
+    "960x640-zoom1-review: wide table scrolls locally",
+    "960x640-zoom1-review: approved blue titlebar",
+    "960x640-zoom1-publish: module uses available width",
+    "960x640-zoom1-publish: main owns vertical scrolling",
+    "960x640-zoom1-publish: long material remains scrollable",
+    "960x640-zoom1-publish: navigation stable while content scrolls",
+    "960x640-zoom1-publish: bottom navigation visible",
+    "960x640-zoom1-publish: footer reserves content space",
+    "960x640-zoom1-publish: no page or main horizontal overflow",
+    "960x640-zoom1-publish: hidden controls have no visible box",
+    "960x640-zoom1-publish: wide table scrolls locally",
+    "960x640-zoom1-publish: approved blue titlebar",
+    "1366x768-zoom1-import: main owns vertical scrolling",
+    "1366x768-zoom1-import: long material remains scrollable",
+    "1366x768-zoom1-import: navigation stable while content scrolls",
+    "1366x768-zoom1-import: bottom navigation visible",
+    "1366x768-zoom1-import: footer reserves content space",
+    "1366x768-zoom1-import: no page or main horizontal overflow",
+    "1366x768-zoom1-import: hidden controls have no visible box",
+    "1366x768-zoom1-import: wide table scrolls locally",
+    "1366x768-zoom1-import: approved blue titlebar",
+    "1366x768-zoom1-recognize: module uses available width",
+    "1366x768-zoom1-recognize: main owns vertical scrolling",
+    "1366x768-zoom1-recognize: long material remains scrollable",
+    "1366x768-zoom1-recognize: navigation stable while content scrolls",
+    "1366x768-zoom1-recognize: bottom navigation visible",
+    "1366x768-zoom1-recognize: footer reserves content space",
+    "1366x768-zoom1-recognize: no page or main horizontal overflow",
+    "1366x768-zoom1-recognize: hidden controls have no visible box",
+    "1366x768-zoom1-recognize: wide table scrolls locally",
+    "1366x768-zoom1-recognize: approved blue titlebar",
+    "1366x768-zoom1-review: module uses available width",
+    "1366x768-zoom1-review: main owns vertical scrolling",
+    "1366x768-zoom1-review: long material remains scrollable",
+    "1366x768-zoom1-review: navigation stable while content scrolls",
+    "1366x768-zoom1-review: bottom navigation visible",
+    "1366x768-zoom1-review: footer reserves content space",
+    "1366x768-zoom1-review: no page or main horizontal overflow",
+    "1366x768-zoom1-review: hidden controls have no visible box",
+    "1366x768-zoom1-review: wide table scrolls locally",
+    "1366x768-zoom1-review: approved blue titlebar",
+    "1366x768-zoom1-publish: module uses available width",
+    "1366x768-zoom1-publish: main owns vertical scrolling",
+    "1366x768-zoom1-publish: long material remains scrollable",
+    "1366x768-zoom1-publish: navigation stable while content scrolls",
+    "1366x768-zoom1-publish: bottom navigation visible",
+    "1366x768-zoom1-publish: footer reserves content space",
+    "1366x768-zoom1-publish: no page or main horizontal overflow",
+    "1366x768-zoom1-publish: hidden controls have no visible box",
+    "1366x768-zoom1-publish: wide table scrolls locally",
+    "1366x768-zoom1-publish: approved blue titlebar",
+    "1920x1080-zoom1-import: main owns vertical scrolling",
+    "1920x1080-zoom1-import: long material remains scrollable",
+    "1920x1080-zoom1-import: navigation stable while content scrolls",
+    "1920x1080-zoom1-import: bottom navigation visible",
+    "1920x1080-zoom1-import: footer reserves content space",
+    "1920x1080-zoom1-import: no page or main horizontal overflow",
+    "1920x1080-zoom1-import: hidden controls have no visible box",
+    "1920x1080-zoom1-import: wide table scrolls locally",
+    "1920x1080-zoom1-import: approved blue titlebar",
+    "1920x1080-zoom1-recognize: module uses available width",
+    "1920x1080-zoom1-recognize: main owns vertical scrolling",
+    "1920x1080-zoom1-recognize: long material remains scrollable",
+    "1920x1080-zoom1-recognize: navigation stable while content scrolls",
+    "1920x1080-zoom1-recognize: bottom navigation visible",
+    "1920x1080-zoom1-recognize: footer reserves content space",
+    "1920x1080-zoom1-recognize: no page or main horizontal overflow",
+    "1920x1080-zoom1-recognize: hidden controls have no visible box",
+    "1920x1080-zoom1-recognize: wide table scrolls locally",
+    "1920x1080-zoom1-recognize: approved blue titlebar",
+    "1920x1080-zoom1-review: module uses available width",
+    "1920x1080-zoom1-review: main owns vertical scrolling",
+    "1920x1080-zoom1-review: long material remains scrollable",
+    "1920x1080-zoom1-review: navigation stable while content scrolls",
+    "1920x1080-zoom1-review: bottom navigation visible",
+    "1920x1080-zoom1-review: footer reserves content space",
+    "1920x1080-zoom1-review: no page or main horizontal overflow",
+    "1920x1080-zoom1-review: hidden controls have no visible box",
+    "1920x1080-zoom1-review: wide table scrolls locally",
+    "1920x1080-zoom1-review: approved blue titlebar",
+    "1920x1080-zoom1-publish: module uses available width",
+    "1920x1080-zoom1-publish: main owns vertical scrolling",
+    "1920x1080-zoom1-publish: long material remains scrollable",
+    "1920x1080-zoom1-publish: navigation stable while content scrolls",
+    "1920x1080-zoom1-publish: bottom navigation visible",
+    "1920x1080-zoom1-publish: footer reserves content space",
+    "1920x1080-zoom1-publish: no page or main horizontal overflow",
+    "1920x1080-zoom1-publish: hidden controls have no visible box",
+    "1920x1080-zoom1-publish: wide table scrolls locally",
+    "1920x1080-zoom1-publish: approved blue titlebar",
+    "1366x768-zoom1.25-import: main owns vertical scrolling",
+    "1366x768-zoom1.25-import: long material remains scrollable",
+    "1366x768-zoom1.25-import: navigation stable while content scrolls",
+    "1366x768-zoom1.25-import: bottom navigation visible",
+    "1366x768-zoom1.25-import: footer reserves content space",
+    "1366x768-zoom1.25-import: no page or main horizontal overflow",
+    "1366x768-zoom1.25-import: hidden controls have no visible box",
+    "1366x768-zoom1.25-import: wide table scrolls locally",
+    "1366x768-zoom1.25-import: approved blue titlebar",
+    "1366x768-zoom1.25-recognize: module uses available width",
+    "1366x768-zoom1.25-recognize: main owns vertical scrolling",
+    "1366x768-zoom1.25-recognize: long material remains scrollable",
+    "1366x768-zoom1.25-recognize: navigation stable while content scrolls",
+    "1366x768-zoom1.25-recognize: bottom navigation visible",
+    "1366x768-zoom1.25-recognize: footer reserves content space",
+    "1366x768-zoom1.25-recognize: no page or main horizontal overflow",
+    "1366x768-zoom1.25-recognize: hidden controls have no visible box",
+    "1366x768-zoom1.25-recognize: wide table scrolls locally",
+    "1366x768-zoom1.25-recognize: approved blue titlebar",
+    "1366x768-zoom1.25-review: module uses available width",
+    "1366x768-zoom1.25-review: main owns vertical scrolling",
+    "1366x768-zoom1.25-review: long material remains scrollable",
+    "1366x768-zoom1.25-review: navigation stable while content scrolls",
+    "1366x768-zoom1.25-review: bottom navigation visible",
+    "1366x768-zoom1.25-review: footer reserves content space",
+    "1366x768-zoom1.25-review: no page or main horizontal overflow",
+    "1366x768-zoom1.25-review: hidden controls have no visible box",
+    "1366x768-zoom1.25-review: wide table scrolls locally",
+    "1366x768-zoom1.25-review: approved blue titlebar",
+    "1366x768-zoom1.25-publish: module uses available width",
+    "1366x768-zoom1.25-publish: main owns vertical scrolling",
+    "1366x768-zoom1.25-publish: long material remains scrollable",
+    "1366x768-zoom1.25-publish: navigation stable while content scrolls",
+    "1366x768-zoom1.25-publish: bottom navigation visible",
+    "1366x768-zoom1.25-publish: footer reserves content space",
+    "1366x768-zoom1.25-publish: no page or main horizontal overflow",
+    "1366x768-zoom1.25-publish: hidden controls have no visible box",
+    "1366x768-zoom1.25-publish: wide table scrolls locally",
+    "1366x768-zoom1.25-publish: approved blue titlebar",
+    "1366x768-zoom1.5-import: main owns vertical scrolling",
+    "1366x768-zoom1.5-import: long material remains scrollable",
+    "1366x768-zoom1.5-import: navigation stable while content scrolls",
+    "1366x768-zoom1.5-import: bottom navigation visible",
+    "1366x768-zoom1.5-import: footer reserves content space",
+    "1366x768-zoom1.5-import: no page or main horizontal overflow",
+    "1366x768-zoom1.5-import: hidden controls have no visible box",
+    "1366x768-zoom1.5-import: wide table scrolls locally",
+    "1366x768-zoom1.5-import: approved blue titlebar",
+    "1366x768-zoom1.5-recognize: module uses available width",
+    "1366x768-zoom1.5-recognize: main owns vertical scrolling",
+    "1366x768-zoom1.5-recognize: long material remains scrollable",
+    "1366x768-zoom1.5-recognize: navigation stable while content scrolls",
+    "1366x768-zoom1.5-recognize: bottom navigation visible",
+    "1366x768-zoom1.5-recognize: footer reserves content space",
+    "1366x768-zoom1.5-recognize: no page or main horizontal overflow",
+    "1366x768-zoom1.5-recognize: hidden controls have no visible box",
+    "1366x768-zoom1.5-recognize: wide table scrolls locally",
+    "1366x768-zoom1.5-recognize: approved blue titlebar",
+    "1366x768-zoom1.5-review: module uses available width",
+    "1366x768-zoom1.5-review: main owns vertical scrolling",
+    "1366x768-zoom1.5-review: long material remains scrollable",
+    "1366x768-zoom1.5-review: navigation stable while content scrolls",
+    "1366x768-zoom1.5-review: bottom navigation visible",
+    "1366x768-zoom1.5-review: footer reserves content space",
+    "1366x768-zoom1.5-review: no page or main horizontal overflow",
+    "1366x768-zoom1.5-review: hidden controls have no visible box",
+    "1366x768-zoom1.5-review: wide table scrolls locally",
+    "1366x768-zoom1.5-review: approved blue titlebar",
+    "1366x768-zoom1.5-publish: module uses available width",
+    "1366x768-zoom1.5-publish: main owns vertical scrolling",
+    "1366x768-zoom1.5-publish: long material remains scrollable",
+    "1366x768-zoom1.5-publish: navigation stable while content scrolls",
+    "1366x768-zoom1.5-publish: bottom navigation visible",
+    "1366x768-zoom1.5-publish: footer reserves content space",
+    "1366x768-zoom1.5-publish: no page or main horizontal overflow",
+    "1366x768-zoom1.5-publish: hidden controls have no visible box",
+    "1366x768-zoom1.5-publish: wide table scrolls locally",
+    "1366x768-zoom1.5-publish: approved blue titlebar"
+  ]
+}

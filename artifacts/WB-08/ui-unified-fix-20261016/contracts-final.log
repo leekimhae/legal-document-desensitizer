@@ -1,0 +1,126 @@
+✔ display metadata distinguishes a real matching heading from a first-paragraph alias (4.9493ms)
+✔ display envelopes refuse inconsistent origins, extra data and wrong material identities (0.6682ms)
+✔ sidecar requires consistent provenance without accepting raw text or private paths (1.2896ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (48.0092ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (2.7478ms)
+✖ initial project guidance remains bounded as historical records accumulate (2.1226ms)
+✖ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (2.2483ms)
+✔ grant binds the issued version; material read uses that exact binding (3.5225ms)
+✔ a lease expiring during a physical read returns no material or marker (0.4988ms)
+✔ revoke during an in-flight read prevents its answer from escaping (2.1154ms)
+✔ revoke reports recovery failure when an in-flight physical cleanup fails (0.6095ms)
+✔ version switch, expiry, revoke and case invalidation reject before a material returns (0.7573ms)
+✔ root markers are Main-mediated and still bind the original version (0.9105ms)
+✔ a different version never reaches a material read job (0.1493ms)
+✔ material display provenance cannot excuse malformed or cross-document results (0.9519ms)
+✔ release preload bridge exposes one frozen method and invokes only release:v1 (5.3019ms)
+✔ release bridge refuses malformed or unwired requests before invoking Main (1.2112ms)
+✔ release bridge accepts a matching refusal but rejects wrong ids, shapes and leaked paths (2.8362ms)
+✔ release bridge turns transport exceptions into bounded errors without paths (0.3486ms)
+✔ stale release refusals may carry ordered named readiness blockers only (3.6087ms)
+✔ an adoption intent names the exact unclaimed release it may make current (0.8826ms)
+✔ the wired set is exactly fourteen implemented release actions (0.1129ms)
+✔ every wired action parses its own request and nothing else (6.304ms)
+✔ unknown actions and unwired names are refused by the request schema (0.2854ms)
+✔ an unknown field is refused for every wired action, and a missing one too (0.5815ms)
+✔ a workspace identifier that cannot be the active case is refused (1.1984ms)
+✔ the refusal vocabulary is a closed set, in both directions (3.4652ms)
+✔ the path family equals the codes the path implementation actually raises (0.7344ms)
+✔ a refusal is admissible for every action, and never carries a result (1.3287ms)
+✔ a response belonging to another action is refused (8.6764ms)
+✔ rollback reports the version it replaced without invented publish checkpoints (0.0947ms)
+✔ the plan view binds a one-time release ID and digest exactly when publishable (0.4658ms)
+✔ publish must return the release ID issued by its plan alongside that plan digest (0.2361ms)
+✔ plan, publish and explicit adoption bind the lawyer-confirmed preview digest (0.2655ms)
+✔ the status view can hold an old current version and an unclaimed candidate at once (0.3563ms)
+✔ the recovery report does not equate "nothing repaired" with "nothing published" (0.2115ms)
+✔ the recovery actions are the engine’s `action:object` strings, not any string (0.2715ms)
+✔ a left-unrecognised name may be any file name the filesystem allows (0.2422ms)
+✔ the checkpoint list is the publish pin, not a second list (0.0874ms)
+✔ access.read admits one material or a Main-mediated root marker, never a query result (0.803ms)
+✔ the granted lease and the reviewer field are bounded where the design says (0.403ms)
+✔ a read request may name the release’s own files and nothing outside it (0.6362ms)
+✔ top-level recovery dispatch retains its worker between calls and awaits verified cleanup (45.9963ms)
+✔ audit dispatch waits for owned native cleanup and prevents an old-case response (44.2389ms)
+✔ release.status reads the current and unclaimed version facts through one read-only job (5.857ms)
+✔ release.sign dispatches to signing and never to the status fallback (5.8763ms)
+✔ status carries a genuine unclaimed candidate and bounded engine issue (6.5908ms)
+✔ status rejects a different case and a blocked session before starting a worker (5.8967ms)
+✔ status refuses a stale epoch, malformed receipt and named engine failure (18.5417ms)
+✔ 04b actions fail closed without entering the status job (6.4435ms)
+✔ access grant, boundary read, material read and revoke use the release channel (10.0126ms)
+✔ release.plan uses the case-locked witness and safe-input snapshot (8.7873ms)
+✔ release.publish routes the issued plan through lock preflight before the writer (37.9448ms)
+✔ publication lock and issued-plan failures keep their named release code (8.7298ms)
+✔ adoption returns every current readiness blocker before starting recovery (6.3247ms)
+✔ adoption preserves trusted case and engine refusal codes before recovery (11.2779ms)
+✔ adoption does not trust an arbitrary error carrying a public code (4.9662ms)
+✔ cancelling an active release plan aborts its read-only worker signal (4.9583ms)
+✔ an active pointer intent refuses a duplicate or different-content token before another lock (4.8154ms)
+✔ failed inspector ACL cleanup keeps the case session blocked from switching (4.3108ms)
+✔ agent worker request only admits one Main-bound version document (3.9265ms)
+✔ agent worker result carries the canonical material and its display provenance (4.8585ms)
+✔ sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation (3.8496ms)
+✔ coalesced messages preserve order and strict UTF-8 Chinese errors round-trip (2.7479ms)
+✔ Agent material conversation admits worker completion after checking (1.6862ms)
+✔ a named sensitive-engine refusal crosses the worker frame unchanged (0.9738ms)
+✔ invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder (1.3813ms)
+✔ unapproved payloads cannot be encoded for a sidecar (0.2896ms)
+✔ publish sidecar methods require pinned root, a closed operation and no frame SID (10.5611ms)
+✔ publish inspection accepts its complete progress stage before the terminal receipt (0.3302ms)
+✔ publish recovery and rollback accept only their ordered progress stages (0.4399ms)
+✔ sealed publication accepts the engine checkpoints in order before its terminal receipt (2.0798ms)
+✔ case safe-text method has a closed small-frame reference and body-free receipt (2.9558ms)
+✔ conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages (0.4612ms)
+✔ progress cannot regress and cancellation prevents later success (0.5556ms)
+✔ sidecar deadline emits timeout cancellation and demands termination after its grace period (0.211ms)
+✔ cancellation drains in-flight progress and accepts an error while preserving the local cancellation result (0.1206ms)
+✔ wire error codes cannot be paired with a contradictory fixed message (0.2449ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (3.9643ms)
+✔ all OCR and mixed region case chains are complete unique privacy members (1.9788ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 78
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1175.5329
+
+✖ failing tests:
+
+test at tests\product\project-navigation.test.mjs:45:1
+✖ initial project guidance remains bounded as historical records accumulate (2.1226ms)
+  AssertionError [ERR_ASSERTION]: docs/项目导航.md exceeds its startup reading budget (8192 bytes)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:48:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\project-navigation.test.mjs:52:1
+✖ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (2.2483ms)
+  AssertionError [ERR_ASSERTION]: WB08-UI-01 must be recorded as pending
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:62:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

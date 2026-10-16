@@ -1,0 +1,16 @@
+✔ preview tampering changes the actual target in "\n" bytes (1.1281ms)
+✔ preview tampering changes the actual target in "\r\n" bytes (0.7188ms)
+✔ a multiline target uses its own CRLF even when unrelated source lines use LF (0.1891ms)
+✔ a missing target cannot pass merely because CRLF bytes could be normalized (0.6198ms)
+✔ semantically unchanged replacements remain a failed tampering in both checkout endings (0.228ms)
+✔ changing only mixed target line endings cannot masquerade as an applied mutation (0.116ms)
+✔ replacement text is literal and only the first actual target changes (0.1165ms)
+✔ the control appends its comment without changing preexisting bytes or checkout ending (0.1329ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.1739

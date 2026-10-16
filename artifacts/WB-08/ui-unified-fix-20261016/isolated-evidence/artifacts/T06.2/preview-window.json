@@ -1,0 +1,1291 @@
+{
+  "task": "T06.2",
+  "schemaVersion": 1,
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "capturedAt": "2026-10-16T09:46:34.558Z",
+  "screenshot": "artifacts/T06.2/preview-ui/preview-selected.png",
+  "sourcedScreenshot": "artifacts/T06.2/preview-ui/preview-focused.png",
+  "blockedScreenshot": "artifacts/T06.2/preview-ui/preview-blocked.png",
+  "checks": {
+    "panelAssertionsPassed": true,
+    "theGridHoldsExactlyOneChildPerPane": true,
+    "everyLayoutReportsItsOwnColumnCount": true,
+    "exactlyOnePaneBelongsToTheAgentAndItIsLast": true,
+    "everyPaneTextIsItsOwnDocument": true,
+    "everyMarkHoldsItsOwnSlice": true,
+    "everyMarkIsOrderedAndInsideItsOwnPane": true,
+    "theTwoPanesKeyTheSameOccurrencesInTheSameOrder": true,
+    "theSourcePaneIsTheDocumentAndTheAgentPaneIsItsDraft": true,
+    "theAgentPaneShowsNoRawValue": true,
+    "theAgentPaneIsShorterThanTheSource": true,
+    "theIndexListsTheOccurrencesOfTheDocumentOnScreen": true,
+    "bothPanesMarkTheSameSelectedOccurrence": true,
+    "bothPanesMoveToTheSelectedOccurrence": true,
+    "anUnfinishedCaseRefusesTheAgentPaneAndKeepsTheSource": true,
+    "theRefusalNamesWhatBlocksIt": true,
+    "theRefusalDoesNotQuoteWhatItRefuses": true,
+    "anUnreadableReceiptIsRefusedByNameWithNoScreen": true,
+    "theBoundaryIsStatedInWords": true,
+    "theReadingPairSitsSideBySide": true,
+    "theIndexSitsLeftOfTheReadingPair": true,
+    "noHorizontalOverflow": true,
+    "noPrivateMarkerIsRendered": true,
+    "theScreenshotsShowMeasuredStates": true,
+    "everyMutationWasCaughtAsDeclared": true,
+    "theBenchIsBackToGreenAfterTheMutations": true
+  },
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "panelFailure": null,
+  "mutations": [
+    {
+      "id": "the-agent-pane-draws-the-source-text",
+      "expected": [
+        "panelAssertionsPassed",
+        "everyPaneTextIsItsOwnDocument",
+        "theAgentPaneShowsNoRawValue",
+        "theSourcePaneIsTheDocumentAndTheAgentPaneIsItsDraft",
+        "theAgentPaneIsShorterThanTheSource"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "everyPaneTextIsItsOwnDocument",
+        "theSourcePaneIsTheDocumentAndTheAgentPaneIsItsDraft",
+        "theAgentPaneShowsNoRawValue",
+        "theAgentPaneIsShorterThanTheSource"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "only-the-source-pane-marks-the-selection",
+      "expected": [
+        "panelAssertionsPassed",
+        "bothPanesMarkTheSameSelectedOccurrence",
+        "theScreenshotsShowMeasuredStates"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "bothPanesMarkTheSameSelectedOccurrence",
+        "theScreenshotsShowMeasuredStates"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "only-the-source-pane-follows-the-selection",
+      "expected": [
+        "panelAssertionsPassed",
+        "bothPanesMoveToTheSelectedOccurrence"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "bothPanesMoveToTheSelectedOccurrence"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-refusal-stops-naming-what-blocks-it",
+      "expected": [
+        "panelAssertionsPassed",
+        "theRefusalNamesWhatBlocksIt"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "theRefusalNamesWhatBlocksIt"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-refusal-quotes-what-it-refuses",
+      "expected": [
+        "panelAssertionsPassed",
+        "theRefusalDoesNotQuoteWhatItRefuses"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "theRefusalDoesNotQuoteWhatItRefuses"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-agent-pane-is-not-marked-as-the-agent-side",
+      "expected": [
+        "panelAssertionsPassed",
+        "exactlyOnePaneBelongsToTheAgentAndItIsLast"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "exactlyOnePaneBelongsToTheAgentAndItIsLast"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-panes-stack-instead-of-sitting-side-by-side",
+      "expected": [
+        "panelAssertionsPassed",
+        "theReadingPairSitsSideBySide",
+        "theIndexSitsLeftOfTheReadingPair"
+      ],
+      "observed": [
+        "theReadingPairSitsSideBySide",
+        "theIndexSitsLeftOfTheReadingPair"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "control-no-op",
+      "expected": [],
+      "observed": [],
+      "unexpected": [],
+      "verdict": "clean-control"
+    }
+  ],
+  "measurements": {
+    "states": 10,
+    "statesWithAGrid": 9,
+    "publishableStates": [
+      "cleared-full",
+      "cleared-full-last",
+      "cleared-p2",
+      "cleared-p2-selected",
+      "cleared-p2-focused",
+      "cleared-back-to-full",
+      "cleared-selected-final",
+      "cleared-focused-final"
+    ],
+    "refusedAgentPaneStates": [
+      "blocked-full"
+    ],
+    "selectedStates": [
+      "cleared-full-last",
+      "cleared-p2-selected",
+      "cleared-p2-focused",
+      "cleared-selected-final",
+      "cleared-focused-final"
+    ],
+    "scrolledStates": [
+      "cleared-full-last",
+      "cleared-selected-final"
+    ],
+    "layouts": [
+      "full",
+      "focused"
+    ],
+    "columnCounts": [
+      2,
+      3
+    ],
+    "marksMeasured": 50,
+    "blockedRowIds": [
+      "b3#b3:4"
+    ]
+  },
+  "states": [
+    {
+      "label": "cleared-full",
+      "case": "cleared",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 3,
+        "selected": []
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "p1"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1119,
+          "textLength": 1119,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1104,
+          "textLength": 1104,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "cleared-full-last",
+      "case": "cleared",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 3,
+        "selected": [
+          "p1#p1:1107"
+        ]
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "p1"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1119,
+          "textLength": 1119,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [
+            "p1#p1:1107"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 912,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1104,
+          "textLength": 1104,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [
+            "p1#p1:1107"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 912,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "cleared-p2",
+      "case": "cleared",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 3,
+        "selected": []
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "p2"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1128,
+          "textLength": 1128,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1106,
+          "textLength": 1106,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "cleared-p2-selected",
+      "case": "cleared",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 3,
+        "selected": [
+          "p2#p2:12"
+        ]
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "p2"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1128,
+          "textLength": 1128,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [
+            "p2#p2:12"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1106,
+          "textLength": 1106,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [
+            "p2#p2:12"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "cleared-p2-focused",
+      "case": "cleared",
+      "grid": {
+        "layout": "focused",
+        "columns": 2,
+        "children": 2,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "focused",
+        "columns": "2",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 0,
+        "selected": []
+      },
+      "chosenLayout": [
+        "focused"
+      ],
+      "chosenDocument": [
+        "p2"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1128,
+          "textLength": 1128,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [
+            "p2#p2:12"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 508,
+            "right": 668
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1106,
+          "textLength": 1106,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [
+            "p2#p2:12"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 682,
+            "top": 386,
+            "width": 508,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "cleared-back-to-full",
+      "case": "cleared",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 3,
+        "selected": [
+          "p2#p2:12"
+        ]
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "p2"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1128,
+          "textLength": 1128,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [
+            "p2#p2:12"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p2",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1106,
+          "textLength": 1106,
+          "markCount": 3,
+          "markRowIds": [
+            "p2#p2:3",
+            "p2#p2:12",
+            "p2#p2:1101"
+          ],
+          "selectedRowIds": [
+            "p2#p2:12"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "blocked-full",
+      "case": "blocked",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "false",
+        "documents": "3",
+        "occurrences": "5",
+        "blocking": "1",
+        "substituted": "0",
+        "agent-documents": "0"
+      },
+      "index": {
+        "rowCount": 2,
+        "selected": []
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "b1"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": true,
+      "blockingRowIds": [
+        "b3#b3:4"
+      ],
+      "agentRefusalShown": true,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "b1",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1095,
+          "textLength": 1095,
+          "markCount": 2,
+          "markRowIds": [
+            "b1#b1:3",
+            "b1#b1:11"
+          ],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "refused",
+          "documentId": "",
+          "refusalCode": "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE",
+          "blockingCount": 1,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "unreadable",
+      "case": "unreadable",
+      "grid": null,
+      "stats": null,
+      "index": {
+        "rowCount": 0,
+        "selected": []
+      },
+      "chosenLayout": [],
+      "chosenDocument": [],
+      "legendHasAgent": false,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": "SENSITIVE_PREVIEW_INPUT_INVALID",
+      "refusalFocused": true,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": []
+    },
+    {
+      "label": "cleared-selected-final",
+      "case": "cleared",
+      "grid": {
+        "layout": "full",
+        "columns": 3,
+        "children": 3,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "full",
+        "columns": "3",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 3,
+        "selected": [
+          "p1#p1:1107"
+        ]
+      },
+      "chosenLayout": [
+        "full"
+      ],
+      "chosenDocument": [
+        "p1"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "findings",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": null,
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": null,
+          "textLength": 0,
+          "markCount": 0,
+          "markRowIds": [],
+          "selectedRowIds": [],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 0,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 246,
+            "right": 406
+          }
+        },
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1119,
+          "textLength": 1119,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [
+            "p1#p1:1107"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 912,
+          "rect": {
+            "left": 420,
+            "top": 386,
+            "width": 378,
+            "right": 798
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1104,
+          "textLength": 1104,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [
+            "p1#p1:1107"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 912,
+          "rect": {
+            "left": 812,
+            "top": 386,
+            "width": 378,
+            "right": 1190
+          }
+        }
+      ]
+    },
+    {
+      "label": "cleared-focused-final",
+      "case": "cleared",
+      "grid": {
+        "layout": "focused",
+        "columns": 2,
+        "children": 2,
+        "rect": {
+          "left": 160,
+          "width": 1030
+        }
+      },
+      "stats": {
+        "preview-stats": "true",
+        "layout": "focused",
+        "columns": "2",
+        "publishable": "true",
+        "documents": "3",
+        "occurrences": "9",
+        "blocking": "0",
+        "substituted": "106",
+        "agent-documents": "3"
+      },
+      "index": {
+        "rowCount": 0,
+        "selected": []
+      },
+      "chosenLayout": [
+        "focused"
+      ],
+      "chosenDocument": [
+        "p1"
+      ],
+      "legendHasAgent": true,
+      "legendNamesARefusal": false,
+      "blockingRowIds": [],
+      "agentRefusalShown": false,
+      "refusal": null,
+      "refusalFocused": false,
+      "scrollWidth": 1350,
+      "clientWidth": 1350,
+      "panes": [
+        {
+          "paneId": "source",
+          "audience": "internal",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": null,
+          "blockingCount": 0,
+          "declaredLength": 1119,
+          "textLength": 1119,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [
+            "p1#p1:1107"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 541,
+          "rect": {
+            "left": 160,
+            "top": 386,
+            "width": 508,
+            "right": 668
+          }
+        },
+        {
+          "paneId": "redacted",
+          "audience": "agent",
+          "state": "rendered",
+          "documentId": "p1",
+          "refusalCode": "",
+          "blockingCount": 0,
+          "declaredLength": 1104,
+          "textLength": 1104,
+          "markCount": 3,
+          "markRowIds": [
+            "p1#p1:3",
+            "p1#p1:11",
+            "p1#p1:1107"
+          ],
+          "selectedRowIds": [
+            "p1#p1:1107"
+          ],
+          "holdsItsOwnSlice": true,
+          "ordered": true,
+          "scrollTop": 541,
+          "rect": {
+            "left": 682,
+            "top": 386,
+            "width": 508,
+            "right": 1190
+          }
+        }
+      ]
+    }
+  ],
+  "bridge": "scripted driving of the real renderer bundle (PreviewPanel plus the real preview contract) over engine-generated receipts; no case data in the evidence and no internal paths. The engine has no IPC channel yet, so this window is the renderer measured against the same contract the harness checks on the Python side.",
+  "limitations": [
+    "界面只能产出合法预览：四类拒绝码中，界面上可达的只有 SENSITIVE_PREVIEW_INPUT_INVALID（回执不可读）；DOCUMENT_UNKNOWN、LAYOUT_INVALID 与 AGENT_UNPUBLISHABLE 由桥接层或引擎触发，见 artifacts/T06.2/preview-acceptance.json。",
+    "引擎尚未接入 IPC 与渲染进程：本窗口以脚本化桥接驱动真实渲染包，真实数据通道属 P06 后续任务与 T06.3。",
+    "App.tsx 的「律师复核」步骤仍显示占位（shell-model 的 available:false 未改）：本轮不改动 workspace/ipc 契约，以免使 T01–T02 既有验收证据失效。",
+    "两个面板坐标由单遍行程算出，本窗口因此证明的是「两侧偏移互相一致且各自跨度持其自身文本」，而不是「每一处发现的位置都正确」——后者需要独立于引擎的第二份偏移来源，本层没有。",
+    "预览不做决定：确认、保留、修改与撤销属 T06.3，批量复核与影响范围预览属 T06.4；预览里的清单栏只是定位索引，可筛选的清单属 T06.1。",
+    "文书正文会出现在这两个面板上（律师必须看得见原文），而本产物只记录计数、几何与检查项：产物中不出现任何一份合成文档的正文。",
+    "窗口尺寸 1366×900、浅色主题：未做窄屏与深色主题的视觉验收。"
+  ],
+  "sourceSha256": {
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "desktop/renderer/src/PreviewPanel.tsx": "b609058216e888337fceb1380936c796e6a8d02e73f4eeabde9206b636f8b62d",
+    "desktop/renderer/src/preview.css": "2a0b792259dbbdcb9204a77066b7382a337f9e4134217c4b2ea046ffa8e95d4c",
+    "desktop/renderer/src/styles.css": "7be27230dc62337ed5d1a1667eea4b85f9950c307043dfffdb1fcf242ce7b3cd",
+    "desktop/shared/preview-contract.ts": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
+    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+    "python-core/desensitizer_core/sensitive/preview.py": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+    "contracts/review/preview-v1.json": "81cc3f44459fbda3d37a7b3bcde631bb38e0fe7eb2920758036b3a2d46bc70be",
+    "tests/product/fixtures/preview-browser.tsx": "b25324ef011bafedcaad99519db6fcc1a7100a395d124bfa092bffbe68f62d6d",
+    "tests/product/fixtures/preview-case.mjs": "53b50575561c0fd47bced937f3f7b1cd789287dbf0424443a8df5ad39aa2c972",
+    "tests/product/fixtures/preview-cleared-receipt.json": "39b1447060e364a1fb219cf9b3978e98989a435f38bb6b3bf53f2983aecb5a06",
+    "tests/product/fixtures/preview-blocked-receipt.json": "04e76cd7384a481d3b6f390053adc5d8ca65ce6a7312653d6005c19af798163c",
+    "tools/acceptance/preview-window.cjs": "78ca49d827f3eccbbdea6fdb32f1d3d5edb8dc885123d22a7b66916f383118bb",
+    "tools/acceptance/run-preview-window.mjs": "3e036f842c8fa3236192f8dc54d48e0cb0fba0e03cca61cd1300f00cf3864443",
+    "tools/acceptance/preview-tampering.mjs": "a921ff1392892276cfa626cf2abf19a6d132f6830184ea9c02713b819948902e"
+  }
+}

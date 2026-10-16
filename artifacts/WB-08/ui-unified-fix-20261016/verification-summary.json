@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-UI-R07-01-02",
+  "candidateReadyForTManualRetest": true,
+  "productCommit": "8a0187a3a34b1f685a784aac50bccf8f7a8b66a0",
+  "toolingCommit": "a6979c1e475bf694e4bff40d9d1fceec12364bc0",
+  "initialIsolatedRelatedRun": {
+    "cancelled": 0,
+    "fail": 1,
+    "exitCode": 1,
+    "tests": 238,
+    "skipped": 0,
+    "pass": 237,
+    "suiteFiles": 32
+  },
+  "resolvedRelatedFailure": {
+    "name": "preview window old styles source binding",
+    "fail": 0,
+    "freshWindowBenchExit": 0,
+    "exitCode": 0,
+    "initialCRLFBenchFailureRetained": true,
+    "targetedPreviewAndHelperTests": 16,
+    "pass": 16
+  },
+  "python": {
+    "tests": 91,
+    "pass": 91,
+    "fail": 0,
+    "suiteFiles": 5
+  },
+  "layout": {
+    "interactionChecks": 5,
+    "scope": "local native Electron formal App with mock IPC; zoom 1/1.25/1.5; not system DPI",
+    "scenarios": 36
+  },
+  "remainingRelatedFailures": 0,
+  "fullPnpmTestRun": false,
+  "oldFullResult": {
+    "tests": 1947,
+    "exitCode": 1,
+    "pass": 1883,
+    "fail": 64,
+    "recordsRetained": true
+  },
+  "package": {
+    "entries": 30448,
+    "bytes": 2386298089,
+    "productionLaunchSmokePassed": true,
+    "allCrcAndShaVerified": true,
+    "selfCheckPassed": true,
+    "manifestSha256": "c90e29eaabb7200ff37b99b5d19187b5f403d8ec5a2ac427d9b5c7f828267d2e",
+    "sourceInputsMatched": 74,
+    "sha256": "a10182ad97e099b6aff6b904870df2b8dbfa5f7eb3f6a5ea73b5e63720437721"
+  },
+  "tRetestStatus": "NOT_RUN",
+  "systemDpiValidated": false,
+  "cleanEnvironmentVerified": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb09FreezeAllowed": false,
+  "pushedToGitHub": false
+}

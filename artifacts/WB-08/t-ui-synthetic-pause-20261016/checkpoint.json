@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "PAUSED_BY_USER",
+  "pauseRequestedByUser": true,
+  "userRequest": "今天先暂停，明天再进行测试，要关闭T电脑",
+  "tShutdownIntended": true,
+  "tShutdownConfirmed": false,
+  "directorySelectionCancelled": null,
+  "lastObservedUi": "选择发布父目录（将新建02_Agent脱敏材料）窗口打开；位于下载；尚未选择目录",
+  "originalWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "originalPublicationId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "newCaseCodeDraft": "WB08-UI合成复测-20261016",
+  "newPublicationParent": null,
+  "newWorkspaceId": null,
+  "workspaceCreationCompleted": false,
+  "syntheticInputsPrepared": false,
+  "originalMappingRecreated": false,
+  "originalMappingRestored": false,
+  "devToolsClosedByUserReport": true,
+  "systemScaleAtLastObservation": 100,
+  "candidateArchiveSha256": "a10182ad97e099b6aff6b904870df2b8dbfa5f7eb3f6a5ea73b5e63720437721",
+  "completedObservationCommit": "889bb17dd1f7",
+  "previousEvidence": "../t-ui-observation-20261016/receipt.json",
+  "shutdownGuidance": "先取消目录选择，再正常退出主程序并通过Windows关机；无需截图。未收到执行回报，不补记取消/退出/关机已完成。",
+  "resumeCheckpoint": "明天用户主动继续后，从同一候选新目录启动；核对当前案身份，继续创建独立合成案。若草稿丢失重新填写代号，在全新发布父目录创建；先记录新UUID，不重建或恢复原案映射。",
+  "remaining": "CSP/CMD异常、独立合成案及完整关键链、精确尺寸矩阵/raw/环境/清理仍待",
+  "wb08Passed": false,
+  "wb09FreezeAllowed": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "cleanEnvironmentVerified": false,
+  "powerLossTested": false,
+  "backgroundWorkContinues": false,
+  "automationCreated": false,
+  "noGithubPush": true,
+  "screenshots": [
+    {
+      "id": "workspace-expanded-before-draft",
+      "file": "screens/workspace-expanded-before-draft.png",
+      "originalAttachment": "codex-clipboard-cb5a7ad7-be02-43fa-8252-2b007001fb2e.png",
+      "bytes": 623516,
+      "sha256": "577fd31fb0817ef3473118c9746549b2a0c02283f374d047686978c18a35ed29"
+    },
+    {
+      "id": "new-case-code-draft-only",
+      "file": "screens/new-case-code-draft-only.png",
+      "originalAttachment": "codex-clipboard-00ba5fb9-2806-4b5e-889d-cc03aa24c973.png",
+      "bytes": 611301,
+      "sha256": "0d7e4936eb4a1336ca74f6fc473e1e6faa933af42cad8f9fc1e73e8e6d4bc205"
+    },
+    {
+      "id": "publication-parent-dialog-pending",
+      "file": "screens/publication-parent-dialog-pending.png",
+      "originalAttachment": "codex-clipboard-87d4e9fb-09e8-4201-a24c-fe5fadf76717.png",
+      "bytes": 537367,
+      "sha256": "5eb63deb3551d702b6e7aff8e4f0f37ce534d47b00bc842bc5eb1e6b873a5a3b"
+    }
+  ]
+}

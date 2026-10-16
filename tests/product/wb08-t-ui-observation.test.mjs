@@ -143,3 +143,32 @@ test('new observation report, handoff and latest operation-log links resolve to 
     }
   }
 });
+
+test('explicit user pause records an uncreated synthetic case without inventing shutdown completion', () => {
+  const pauseRoot = resolve(root, 'artifacts/WB-08/t-ui-synthetic-pause-20261016');
+  const pause = json(resolve(pauseRoot, 'checkpoint.json'));
+  assert.equal(pause.status, 'PAUSED_BY_USER');
+  assert.equal(pause.pauseRequestedByUser, true);
+  assert.equal(pause.workspaceCreationCompleted, false);
+  assert.equal(pause.newWorkspaceId, null);
+  assert.equal(pause.newPublicationParent, null);
+  assert.equal(pause.directorySelectionCancelled, null);
+  assert.equal(pause.tShutdownConfirmed, false);
+  assert.equal(pause.newCaseCodeDraft, 'WB08-UI合成复测-20261016');
+  assert.equal(pause.originalWorkspaceId, receipt.originalCase.workspaceId);
+  assert.equal(pause.candidateArchiveSha256, receipt.sourceBinding.archiveSha256);
+  for (const flag of ['syntheticInputsPrepared', 'originalMappingRecreated', 'originalMappingRestored',
+    'wb08Passed', 'wb09FreezeAllowed', 'functionalAcceptance', 'formalAcceptance', 'distributionAllowed',
+    'productionReady', 'cleanEnvironmentVerified', 'powerLossTested', 'backgroundWorkContinues', 'automationCreated']) {
+    assert.equal(pause[flag], false, flag);
+  }
+  assert.equal(pause.screenshots.length, 3);
+  for (const shot of pause.screenshots) {
+    const path = resolve(pauseRoot, shot.file);
+    assert.ok(relative(pauseRoot, path).replaceAll('\\', '/').startsWith('screens/'));
+    const bytes = readFileSync(path);
+    assert.equal(bytes.length, shot.bytes);
+    assert.equal(sha256(bytes), shot.sha256);
+  }
+  assert.match(text('docs/verification/WB08-UI-统一修复与T复测-20261016.md'), /用户暂停[\s\S]*未完成创建/);
+});

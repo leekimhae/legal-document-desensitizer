@@ -1,0 +1,38 @@
+✔ fixed cancellation script exists before delivery (2.5751ms)
+✖ real owned native windows: normal cancel, wrong hash, wrong parent and ambiguous refusal (769.874ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 869.7375
+
+✖ failing tests:
+
+test at artifacts\WB-08\prompt-cancel-tool-20261016\cancel-tool.test.mjs:20:1
+✖ real owned native windows: normal cancel, wrong hash, wrong parent and ambiguous refusal (769.874ms)
+  AssertionError [ERR_ASSERTION]: Microsoft.Management.Infrastructure.CimException: �޷��ӿͻ����з��� CIM ��Դ��
+     �� Microsoft.Management.Infrastructure.CimSession.Create(String computerName, CimSessionOptions sessionOptions)
+     �� Microsoft.Management.Infrastructure.CimCmdlets.CimSessionProxy.CreateSetSession(String computerName, CimSession cimSession, CimSessionOptions sessionOptions, CimOperationOptions operOptions, Boolean temporaryCimSession)
+     �� Microsoft.Management.Infrastructure.CimCmdlets.CimSessionProxy..ctor(String computerName)
+     �� Microsoft.Management.Infrastructure.CimCmdlets.CimGetInstance.GetCimInstanceInternal(CimBaseCommand cmdlet)
+     �� Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand.ProcessRecord()
+     �� System.Management.Automation.CommandProcessor.ProcessRecord()
+  REFUSED_CHECK_FAILED: δȷ������ȡ�����뱣�����ڲ������˽������Ҫ�ظ����л�����������̡�
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-cancel-tool-20261016/cancel-tool.test.mjs:50:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

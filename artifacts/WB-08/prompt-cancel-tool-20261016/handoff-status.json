@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "checkpoint": "AWAITING_OWNED_PROMPT_CANCEL_UI",
+  "productFix": {
+    "commit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+    "scope": "GUI native passphrase spawn windowsHide:false and two visibility-regression support/test files",
+    "localRegression": {
+      "tests": 13,
+      "passed": 13,
+      "exitCode": 0,
+      "log": "../prompt-visibility-fix-20261016/secret-regression.log",
+      "twoSequentialNativeWindowsVisible": true,
+      "normalCancelExitCode": 3,
+      "secretInputPerformed": false,
+      "secretChannelBytes": 0,
+      "ownedPidsPresentAfterward": false,
+      "targetCreationProven": false
+    },
+    "staticVerification": {
+      "typecheckNodeExit": 0,
+      "typecheckWebExit": 0,
+      "lintExit": 0,
+      "lintExistingWarningsRemain": true,
+      "schemaCount": 15,
+      "source": "root-verified command results and logs under prompt-visibility-fix-20261016"
+    }
+  },
+  "normalCancelTool": {
+    "delivery": "delivery.json",
+    "archive": "WB08-cancel-pending-prompt-20261016.zip",
+    "bytes": 3908,
+    "sha256": "0325b15cf0544d44a8a9625b769cc8ed3df0dfed9f3f786c24c6ddf90fd239a9",
+    "purpose": "normal WM_CLOSE cancellation of the fixed target's owned native prompt after path, executable hash, parent and candidate-count checks",
+    "nodeTests": 2,
+    "nodeTestsPassed": 2,
+    "realNativeScenarios": 4,
+    "scenarios": ["normal cancel", "wrong hash refuses", "wrong parent refuses", "multiple candidates refuse"],
+    "allOwnedPidsAbsentAfterFixtureCleanup": true,
+    "targetExecutionObserved": false,
+    "targetCancellationObserved": false
+  },
+  "incrementalRepairPackage": {
+    "state": "INSTALLER_GATE_FAILED_DIAGNOSTIC_IN_PROGRESS",
+    "initialFullInstaller": { "tests": 19, "passed": 18, "failed": 1, "exitCode": 1 },
+    "targetedRollbackRetest": { "tests": 1, "passed": 1, "exitCode": 0 },
+    "finalFullInstallerRerun": { "tests": 19, "passed": 18, "failed": 1, "exitCode": 1 },
+    "evidence": "../prompt-visibility-fix-20261016/diagnostic-stress-verification.json",
+    "failedRollbackSnapshot": "../prompt-visibility-fix-20261016/rollback-final-failure-inspection.json",
+    "diagnosticRootCause": "unknown",
+    "zipCreated": false,
+    "deliveryPassed": false,
+    "targetInstalled": false,
+    "targetRetestPassed": false
+  },
+  "targetHistory": {
+    "processesScreenshot": "../remote-ui-20261013/diagnostics/mapping-prompt-processes-ui-20261016/receipt.json",
+    "bothProcessesVisibleInExpandedElectronGroup": true,
+    "pidsReceived": false,
+    "mappingCreationObserved": false,
+    "mappingIntegrityObserved": false,
+    "controlledRecoveryObserved": false
+  },
+  "nextStep": "Keep the T workbench open and run the normal-cancel tool once. If CANCELLED_OWNED_PROMPT and Cancel exit code: 0 appear, return to the workbench, wait for controls to recover and preserve the result screenshot before normal closure. If REFUSED_ or exit 2 appears, leave both windows open and report the result without retrying. The incremental repair package is not ready for installation.",
+  "currentRoundCompleted": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

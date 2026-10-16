@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "PROMPT_VISIBILITY_FIX_IN_PROGRESS",
+    "checkpoint": "AWAITING_OWNED_PROMPT_CANCEL_UI",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1275,8 +1275,19 @@
     "secretPromptPresentInElectronGroupUiObserved": true,
     "pathBrokerPresentInElectronGroupUiObserved": true,
     "targetPidsReceived": false,
-    "limitedPromptVisibilityFixInProgress": true,
-    "promptVisibilityFixSuccessVerified": false,
+    "limitedPromptVisibilityFixInProgress": false,
+    "promptVisibilityPackagePreparationInProgress": true,
+    "targetPromptVisibilityFixSuccessVerified": false,
+    "localPromptVisibilityFixVerified": true,
+    "promptVisibilityFixCommit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+    "localPromptVisibilityRegressionPassed": 13,
+    "localSequentialVisibleWindowsObserved": 2,
+    "normalCancelToolReady": true,
+    "normalCancelToolStatus": "../prompt-cancel-tool-20261016/handoff-status.json",
+    "targetNormalCancelObserved": false,
+    "incrementalInstallerGatePassed": false,
+    "incrementalInstallerLatestFullMatrix": "18/19 passed; exit 1",
+    "incrementalInstallerRootCause": "unknown",
     "newPromptVisibilityPackageBuilt": false,
     "promptNeverStartedProven": false,
     "promptAlreadyExitedProven": false,
@@ -1307,6 +1318,12 @@
         "id": "mapping-prompt-processes-ui",
         "evidence": "diagnostics/mapping-prompt-processes-ui-20261016/receipt.json",
         "checkpointAtObservation": "PROMPT_VISIBILITY_FIX_IN_PROGRESS"
+      },
+      {
+        "id": "owned-prompt-cancel-tool-ready",
+        "evidence": "../prompt-cancel-tool-20261016/handoff-status.json",
+        "checkpointAtObservation": "AWAITING_OWNED_PROMPT_CANCEL_UI",
+        "evidenceType": "local code verification and normal-cancel tool readiness; no target cancellation observed"
       }
     ]
   }

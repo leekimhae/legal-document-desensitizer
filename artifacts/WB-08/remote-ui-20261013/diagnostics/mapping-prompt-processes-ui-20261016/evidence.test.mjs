@@ -34,13 +34,14 @@ test('new screenshot corrects the historical search conclusion and limited fix r
  assert.equal(receipt.limitedFix.implementationInProgressInExistingWorktree,true);
  for(const k of ['fixSuccessVerified','newPackageBuilt','targetRetestPassed'])assert.equal(receipt.limitedFix[k],false,k);
 });
-test('latest checkpoint advances while prior answers and pending acceptance boundaries remain',()=>{
+test('process screenshot remains an immutable checkpoint while later work advances',()=>{
  const o=JSON.parse(read('artifacts/WB-08/remote-ui-20261013/observed-run.json')).mappingBootstrapTargetRetest20261016;
- assert.equal(o.checkpoint,'PROMPT_VISIBILITY_FIX_IN_PROGRESS');assert.equal(o.currentRoundCompleted,false);
+ const checkpoint=o.checkpoints.find(x=>x.id==='mapping-prompt-processes-ui');
+ assert.equal(checkpoint.checkpointAtObservation,receipt.nextCheckpoint);assert.equal(o.currentRoundCompleted,false);
  assert.equal(o.secretPromptPresentInElectronGroupUiObserved,true);assert.equal(o.pathBrokerPresentInElectronGroupUiObserved,true);
  for(const id of ['installer-applied-ui','mapping-missing-ready-ui','mapping-create-busy-no-prompt-ui','prompt-absent-in-details-user-report','mapping-prompt-processes-ui'])assert.ok(o.checkpoints.some(x=>x.id===id),id);
  const h=read('docs/verification/WB-08-本轮恢复复验交接-20261016.md');
- for(const text of ['PROMPT_VISIBILITY_FIX_IN_PROGRESS','mapping-prompt-processes-ui-20261016/receipt.json','mapping-create-busy-no-prompt-ui-20261016/receipt.json','prompt-visibility-probe-20261016/result.json'])assert.ok(h.includes(text),text);
+ for(const text of ['mapping-prompt-processes-ui-20261016/receipt.json','mapping-create-busy-no-prompt-ui-20261016/receipt.json','prompt-visibility-probe-20261016/result.json'])assert.ok(h.includes(text),text);
  for(const k of ['currentRoundCompleted','productCodeChangedByThisObservation','cleanEnvironmentVerified','offlineVerified','functionalAcceptance','formalAcceptance','distributionAllowed','productionReady','wb09HandoffReady'])assert.equal(receipt[k],false,k);
 });
 test('all 25 inherited byte states and both deleted ZIPs remain unchanged in the evidence checkout',()=>{

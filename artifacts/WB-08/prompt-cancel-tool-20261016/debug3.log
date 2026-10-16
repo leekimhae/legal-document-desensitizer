@@ -1,0 +1,11 @@
+✔ fixed cancellation script exists before delivery (2.797ms)
+✔ real owned native windows: normal cancel, wrong hash, wrong parent and ambiguous refusal (2928.7158ms)
+ℹ [{"scenario":"normal","code":0,"out":"CANCELLED_OWNED_PROMPT: ������ȡ�����ο���ȴ����뷵�ع���̨�鿴������������رչ���̨��\r\n","err":"","ownedPids":[25540],"stillPresent":[]},{"scenario":"wrong-hash","code":2,"out":"System.Management.Automation.RuntimeException: REFUSED_HASH\r\nREFUSED_HASH: δȷ������ȡ�����뱣�����ڲ������˽������Ҫ�ظ����л�����������̡�\r\n","err":"","ownedPids":[9592],"stillPresent":[9592]},{"scenario":"wrong-parent","code":2,"out":"System.Management.Automation.ItemNotFoundException: �Ҳ���·����C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-cancel-owned-tHP49T\\wrong.exe������Ϊ��·�������ڡ�\r\n   �� System.Management.Automation.LocationGlobber.ResolveDriveQualifiedPath(String path, CmdletProviderContext context, Boolean allowNonexistingPaths, CmdletProvider& providerInstance)\r\n   �� System.Management.Automation.LocationGlobber.GetGlobbedMonadPathsFromMonadPath(String path, Boolean allowNonexistingPaths, CmdletProviderContext context, CmdletProvider& providerInstance)\r\n   �� System.Management.Automation.LocationGlobber.GetGlobbedProviderPathsFromMonadPath(String path, Boolean allowNonexistingPaths, CmdletProviderContext context, ProviderInfo& provider, CmdletProvider& providerInstance)\r\n   �� System.Management.Automation.SessionStateInternal.GetItem(String[] paths, CmdletProviderContext context)\r\n   �� Microsoft.PowerShell.Commands.GetItemCommand.ProcessRecord()\r\nREFUSED_CHECK_FAILED: δȷ������ȡ�����뱣�����ڲ������˽������Ҫ�ظ����л�����������̡�\r\n","err":"","ownedPids":[23280],"stillPresent":[23280]},{"scenario":"ambiguous","code":2,"out":"System.Management.Automation.RuntimeException: REFUSED_CANDIDATE_COUNT\r\nREFUSED_CANDIDATE_COUNT: δȷ������ȡ�����뱣�����ڲ������˽������Ҫ�ظ����л�����������̡�\r\n","err":"","ownedPids":[12716,30504],"stillPresent":[12716,30504]}]
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3024.573

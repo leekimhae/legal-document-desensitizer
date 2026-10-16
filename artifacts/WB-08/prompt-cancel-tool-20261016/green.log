@@ -1,0 +1,11 @@
+✔ fixed cancellation script exists before delivery (2.6913ms)
+✔ real owned native windows: normal cancel, wrong hash, wrong parent and ambiguous refusal (3628.9253ms)
+ℹ [{"scenario":"normal","code":0,"out":"CANCELLED_OWNED_PROMPT: 已正常取消本次口令等待。请返回工作台查看结果，再正常关闭工作台。\r\n","err":"","ownedPids":[31976],"stillPresent":[]},{"scenario":"wrong-hash","code":2,"out":"REFUSED_HASH: 未确认正常取消，请保留窗口并反馈此结果；不要重复运行或结束其他进程。\r\n","err":"","ownedPids":[33528],"stillPresent":[33528]},{"scenario":"wrong-parent","code":2,"out":"REFUSED_PARENT: 未确认正常取消，请保留窗口并反馈此结果；不要重复运行或结束其他进程。\r\n","err":"","ownedPids":[28756],"stillPresent":[28756]},{"scenario":"ambiguous","code":2,"out":"REFUSED_CANDIDATE_COUNT: 未确认正常取消，请保留窗口并反馈此结果；不要重复运行或结束其他进程。\r\n","err":"","ownedPids":[29728,12976],"stillPresent":[29728,12976]}]
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3723.6422

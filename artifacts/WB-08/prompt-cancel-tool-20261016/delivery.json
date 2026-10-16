@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "purpose": "normal-cancel-only-fixed-target-native-passphrase-window",
+  "targetRoot": "C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版",
+  "expectedNativeSha256": "6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb",
+  "archive": "WB08-cancel-pending-prompt-20261016.zip",
+  "bytes": 3908,
+  "sha256": "0325b15cf0544d44a8a9625b769cc8ed3df0dfed9f3f786c24c6ddf90fd239a9",
+  "exactMembersAndCrcPassed": true,
+  "members": [
+    {
+      "path": "cancel-pending-prompt.cmd",
+      "bytes": 344,
+      "crc32": "5e24c57f",
+      "sha256": "b2e25ca1c957c70d92554ca6aa11fa428f61f076c3455ac93d921b4a11b3b2d5"
+    },
+    {
+      "path": "cancel-pending-prompt.ps1",
+      "bytes": 6657,
+      "crc32": "c77085e9",
+      "sha256": "8cb476211030446d00ba43e6da1f935402aa0e1889750e32ddfbf57d84291504"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 845,
+      "crc32": "275fb8b0",
+      "sha256": "9180acd5464dae4c459e8e86b436416ab91f90581553410ff465906dbc244f2d"
+    }
+  ],
+  "developmentTest": {
+    "nodeTests": 2,
+    "passed": 2,
+    "scenarios": [
+      "normal-WM_CLOSE-exit3-no-owned-residue",
+      "wrong-hash-no-close",
+      "wrong-parent-no-close",
+      "multiple-candidates-no-close"
+    ],
+    "log": "green.log",
+    "secretsEntered": false,
+    "allOwnedPidsAbsentAfterFixtureCleanup": true
+  },
+  "targetMachineExecutionObserved": false,
+  "mappingCreated": false,
+  "currentRoundCompleted": false
+}

@@ -59,6 +59,7 @@ export const MEMBERSHIP = {
   // as "this function does what it says" without a process, a window or a
   // runtime in the picture.
   单元: [
+    'tests/product/preview-tampering.test.mjs',
     'python-core/tests/test_publication_v2.py',
     'python-core/tests/test_publish_prepare_v2.py',
     'python-core/tests/test_signature_v2.py',

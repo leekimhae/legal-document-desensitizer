@@ -7,6 +7,7 @@ import {resolve} from 'node:path';
 import {build} from 'vite';
 import electronPath from 'electron';
 import {previewBlockedDocuments, previewClearedDocuments} from '../../tests/product/fixtures/preview-case.mjs';
+import {applyPreviewTampering} from './preview-tampering.mjs';
 
 // T06.2, the screen.  The bench runs in two acts.
 //
@@ -55,7 +56,8 @@ const sources = ['desktop/shared/source-binding.ts', panelSource, styleSource, '
   'python-core/desensitizer_core/sensitive/preview.py', 'contracts/review/preview-v1.json',
   'tests/product/fixtures/preview-browser.tsx', 'tests/product/fixtures/preview-case.mjs',
   'tests/product/fixtures/preview-cleared-receipt.json', 'tests/product/fixtures/preview-blocked-receipt.json',
-  'tools/acceptance/preview-window.cjs', 'tools/acceptance/run-preview-window.mjs'];
+  'tools/acceptance/preview-window.cjs', 'tools/acceptance/run-preview-window.mjs',
+  'tools/acceptance/preview-tampering.mjs'];
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 const evidencePath = resolve('artifacts/T06.2/preview-window.json');
 let evidence = {task: 'T06.2', schemaVersion: 1, status: 'running', syntheticOnly: true, productionReady: false,
@@ -306,7 +308,7 @@ function grade(captured) {
 // Every file a tampering may touch, read once and restored byte for byte.  The
 // bytes read here are the ones the published run is measured against.
 const mutableSources = [panelSource, styleSource];
-const originals = Object.fromEntries(await Promise.all(mutableSources.map(async (path) => [path, await readFile(resolve(path), 'utf8')])));
+const originals = Object.fromEntries(await Promise.all(mutableSources.map(async (path) => [path, await readFile(resolve(path))])));
 
 // One act-one pass: rebuild the bundle from whatever is on disk right now, drive
 // it, and bring the measurements back.
@@ -339,8 +341,8 @@ try {
   const mutations = [];
   for (const mutation of MUTATIONS) {
     const file = mutation.file ?? panelSource, original = originals[file];
-    const patched = mutation.from === null ? `${original}\n${mutation.append}\n` : original.replace(mutation.from, mutation.to);
-    assert.notEqual(patched, original, `tampering did not apply: ${mutation.id}`);
+    const patched = applyPreviewTampering(original, mutation);
+    assert.equal(patched.equals(original), false, `tampering did not apply: ${mutation.id}`);
     await writeFile(resolve(file), patched);
     let observed = [];
     try {
@@ -358,7 +360,7 @@ try {
     await writeFile(evidencePath, JSON.stringify({...evidence, mutations}, null, 2) + '\n');
   }
   for (const path of mutableSources)
-    assert.equal(await readFile(resolve(path), 'utf8'), originals[path], `${path} must be restored byte for byte`);
+    assert.deepEqual(await readFile(resolve(path)), originals[path], `${path} must be restored byte for byte`);
 
   // The published run: act one again, on the restored panel, so the states and
   // the screenshots are the ones an untampered screen produced.

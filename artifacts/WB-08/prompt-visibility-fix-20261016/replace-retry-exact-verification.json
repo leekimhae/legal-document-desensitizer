@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PromptVisibilityExact1175RetryFinalVerification",
+  "productSourceCommit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+  "productPayloadChanged": false,
+  "helper": {
+    "bytes": 1022,
+    "sha256": "3e51bb7c98b07960489841d7768983ab0e7af9719e1ab0d1682b832ab3e08799"
+  },
+  "generator": {
+    "bytes": 4690,
+    "sha256": "5c14d76eb7268072e2d98fa5663fe7a40f4280dd630f5d2992984ed26bd9d6af"
+  },
+  "installer": {
+    "bytes": 33616,
+    "sha256": "9bf624eee23cdd51969a05e89eeb65e9d6f4cba220d80aad06ca05dd29802c09"
+  },
+  "exactRetriedHresult": -2147023721,
+  "exactRetriedHresultHex": "0x80070497",
+  "maxAttempts": 4,
+  "backoffMs": [
+    100,
+    200,
+    300
+  ],
+  "guardRootProcessPathsAndBothFingerprintsBeforeEveryAttempt": true,
+  "noDeleteMoveOrAclFallback": true,
+  "facilityCollisionRed": "replace-retry-facility-red.log",
+  "facilityCollisionGreen": "replace-retry-facility-green.log",
+  "finalSuite": {
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "elapsedMs": 151781.0842,
+    "normalInstallerCases": 19,
+    "retryCases": 10,
+    "log": "applier-retry-final-green.log"
+  },
+  "finalToolingAssets": {
+    "tests": 9,
+    "passed": 9,
+    "exitCode": 0,
+    "log": "retry-exact-tooling-assets-green.log"
+  },
+  "realNoDeleteShareLock": {
+    "schemaVersion": 1,
+    "fixture": "case-egoUcM",
+    "processChecks": 1,
+    "scenario": "real-lock",
+    "sourceExists": true,
+    "nativeCalls": 1,
+    "error": "使用“3”个参数调用“Replace”时发生异常:“另一个进程正在使用此文件，因此该进程无法访问此文件。”",
+    "destinationSha256": "41c5603e5eb746c1106fedbf2ab6c4d3e67945c15f7673abb82f7eea8cc9fe99",
+    "hresult": -2147024864,
+    "firstActualNativeError": -2147024864,
+    "outcome": "refused"
+  },
+  "realLock1175RecoveryClaimed": false,
+  "controlled1175ActualReplaceSuccessVerified": true,
+  "priorFailureLogsRetained": true,
+  "independentReviewPending": false,
+  "zipCreated": true,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "independentReviewPassed": true,
+  "zip": {
+    "name": "WB08-prompt-visibility-repair-ffd060c7.zip",
+    "bytes": 2175979,
+    "sha256": "a8073b396e79e58b7ca828b19d3cdb8b7f5afdea14e3d2a0a5987c52a89fe1aa",
+    "members": 15
+  }
+}

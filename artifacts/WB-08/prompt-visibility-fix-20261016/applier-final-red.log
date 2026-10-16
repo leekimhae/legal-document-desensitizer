@@ -1,0 +1,50 @@
+✔ installer is present before exercising any mutable synthetic target (0.7027ms)
+✔ synthetic apply replaces exactly eleven existing files and retains eleven verified backups (2600.4038ms)
+✔ all-eleven candidate state is idempotent without a new backup or write (3996.9254ms)
+✔ nine identical application bytes preserve original, interrupted and fully applied state classification (5326.2015ms)
+✔ one candidate mixed with four originals is rejected before backup or writes (1265.5221ms)
+✔ wrong original bytes and wrong payload SHA stop before all writes (2516.6366ms)
+✔ each missing or modified unchanged host prerequisite blocks original and already-applied states (72863.2921ms)
+✖ injected failure after each write restores all originals and keeps backup (31544.8398ms)
+✔ real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes (415.9354ms)
+✔ real junction in target ancestor blocks before backup and does not touch sibling data (1171.5283ms)
+✔ live related process and unknown path stop without process termination (1165.7986ms)
+✔ incomplete, unsafe, null third-old, malformed types and open shapes are refused (5964.0583ms)
+✔ normal contract pins eleven baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints (541.8643ms)
+✔ script shares old repair mutex and UTF8 wrapper without kill or native operations (0.6318ms)
+✔ each interrupted one-through-ten write prefix is refused before backup and writes (12496.1766ms)
+✔ the unchanged host prerequisite set is complete and excludes every replaced path (0.1954ms)
+✔ synthetic scope cannot name a sibling or a non-owned target (391.3741ms)
+✔ a reparse point in the payload is refused before backup and leaves target originals intact (1067.1011ms)
+✔ a non-final candidate contract is unavailable to the normal T apply path (426.6255ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143853.0592
+
+✖ failing tests:
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\repair-bundle\apply-repair.test.mjs:107:1
+✖ injected failure after each write restores all originals and keeps backup (31544.8398ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 11
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.test.mjs:109:313)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 11,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

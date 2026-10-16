@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "productCommit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+  "zip": {
+    "name": "WB08-prompt-visibility-repair-ffd060c7.zip",
+    "bytes": 2175979,
+    "sha256": "a8073b396e79e58b7ca828b19d3cdb8b7f5afdea14e3d2a0a5987c52a89fe1aa",
+    "members": 15
+  },
+  "plannedZipName": "WB08-prompt-visibility-repair-ffd060c7.zip",
+  "baseManifestSha256": "686a1f080532a53bacfc08695837f4c57ebf99e3c228f65da7cbebd16eddeb57",
+  "nextManifestSha256": "058e1f121b8b28d3692216394f537488d50c0eecff9f094b23b8c2509e401182",
+  "sourceInputsBound": 213,
+  "applicationPaths": 11,
+  "changedPaths": [
+    "out/main/chunks/window-Bsmbn-rA.js",
+    "便携清单.json"
+  ],
+  "unchangedEngineNativeStartPrerequisites": 73,
+  "verification": {
+    "privateBuildExitCode": 0,
+    "tooling": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "finalizedAssets": {
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "normalFinalInstallerMatrix": {
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "exitCode": 0,
+      "scope": "included in exact-HResult29-case final suite",
+      "log": "applier-retry-final-green.log"
+    },
+    "finalBoundedDiagnostic": {
+      "tests": 1,
+      "passed": 1,
+      "exitCode": 0,
+      "trials": 20,
+      "elapsedMs": 63944,
+      "actualWindowsExceptionCaptured": false,
+      "log": "applier-rollback-diagnostic-v3.log"
+    },
+    "fullSequenceDiagnostic": {
+      "tests": 19,
+      "passed": 18,
+      "failed": 1,
+      "exitCode": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "elapsedMs": 125477.7411,
+      "actualWindowsError": 1175,
+      "innerHresult": "0x80070497",
+      "nativeOperation": "File.Replace during APPLY",
+      "written": 1,
+      "rolledBack": 1,
+      "allElevenTargetHashesOldAfterRefusal": true,
+      "log": "applier-diagnostic-sequence.log",
+      "evidence": "sequence-diagnostic-verification.json"
+    },
+    "normalFinalInstallerMatrixBeforeRetry": {
+      "tests": 19,
+      "passed": 18,
+      "failed": 1,
+      "exitCode": 1,
+      "log": "applier-final-red.log"
+    },
+    "finalExactRetrySuite": {
+      "tests": 29,
+      "passed": 29,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "elapsedMs": 151781.0842,
+      "normalInstallerCases": 19,
+      "retryCases": 10,
+      "log": "applier-retry-final-green.log"
+    },
+    "finalToolingAssets": {
+      "tests": 9,
+      "passed": 9,
+      "exitCode": 0,
+      "log": "retry-exact-tooling-assets-green.log"
+    },
+    "zipCrcAndMemberByteEquality": true,
+    "contractSha256": "cef644de4651d671b81d9d06c6e300e7b68b3affaf00dee732691899b943ea7e",
+    "finalSourceRecheck": "source-bind-recheck.json"
+  },
+  "packagingBlocked": false,
+  "packagingBlocker": null,
+  "scope": "source-bound incremental app patch with guarded exact1175 installer retry; target installation and functional retest pending",
+  "targetMachine": "T",
+  "targetWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+  "targetPublishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+  "patchReadyForTargetRetest": true,
+  "targetRetestCompleted": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "installerRetry": {
+    "exactHresult": "0x80070497",
+    "maxAttempts": 4,
+    "backoffMs": [
+      100,
+      200,
+      300
+    ],
+    "sourceAndDestinationPinsRecheckedBeforeEveryAttempt": true,
+    "rootProcessAndReparseChecksBeforeEveryAttempt": true,
+    "nonmatchingFacilityAnd32RefusedWithoutRetry": true
+  },
+  "independentPackagingReview": {
+    "status": "passed",
+    "reviewer": "/root/prompt_fix_review",
+    "installerSha256": "9bf624eee23cdd51969a05e89eeb65e9d6f4cba220d80aad06ca05dd29802c09",
+    "noRemainingBlocker": true
+  },
+  "currentTState": {
+    "priorHiddenPromptCancelledByUser": true,
+    "controlsReturnedByUserReport": true,
+    "normalWorkbenchCloseObserved": false,
+    "patchInstalled": false
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PromptVisibilityFullSequenceDiagnostic",
+  "fixture": "mock-apply-OLoX2k",
+  "originalReport": "WB08-prompt-visibility-repair-6bef9a4f6c454eb79ab056006631ffbc.json",
+  "exactHarnessDiff": "diagnostic-sequence-harness.diff",
+  "exactScriptDiff": "diagnostic-v3-script.diff",
+  "sequence": {
+    "tests": 19,
+    "passed": 18,
+    "failed": 1,
+    "exitCode": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "cappedAt180Seconds": true,
+    "interrupted": false,
+    "log": "applier-diagnostic-sequence.log"
+  },
+  "error": {
+    "message": "使用“3”个参数调用“Replace”时发生异常:“无法删除要被替换的文件。\r\n”",
+    "innerHresult": -2147023721,
+    "exceptionType": "System.Management.Automation.MethodInvocationException",
+    "innerType": "System.IO.IOException",
+    "scriptLine": 272,
+    "written": 1,
+    "innerMessage": "无法删除要被替换的文件。\r\n",
+    "synthetic": true,
+    "stage": "APPLY",
+    "hresult": -2146233087,
+    "schemaVersion": 1
+  },
+  "innerHresultHex": "0x80070497",
+  "win32Error": 1175,
+  "win32Name": "ERROR_UNABLE_TO_REMOVE_REPLACED",
+  "documentation": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilea",
+  "attemptedPathInferredFromVerifiedWriteOrder": "out/main/chunks/acceptance-material-DlOrjlWm.js",
+  "reportCounts": {
+    "prerequisitesVerified": 73,
+    "backedUp": 11,
+    "staged": 11,
+    "written": 1,
+    "verified": 0,
+    "rolledBack": 1
+  },
+  "rollbackComplete": true,
+  "entriesAfterRefusal": [
+    {
+      "path": "out/main/index.js",
+      "bytes": 11,
+      "sha256": "7c4af834ece3f8dd2c002eb9b636594c306475fe34f0e1143289c4a6ac138b6f",
+      "state": "old"
+    },
+    {
+      "path": "out/main/chunks/acceptance-material-DlOrjlWm.js",
+      "bytes": 11,
+      "sha256": "6af476f6dc718064381c37786df40b4b5c3a4360e622bd9108d3f241f816ffad",
+      "state": "old"
+    },
+    {
+      "path": "out/main/chunks/acceptance-ocr-BlMgRvh2.js",
+      "bytes": 11,
+      "sha256": "dc0809177ba00d1380fed15195239600c1be3723d681d5c0fbda129bf5460d03",
+      "state": "old"
+    },
+    {
+      "path": "out/main/chunks/window-Bsmbn-rA.js",
+      "bytes": 11,
+      "sha256": "708b3b3459e29d2c211478b0d8dba2c326feff1987384431659ad8feb2fbaab5",
+      "state": "old"
+    },
+    {
+      "path": "out/preload/index.js",
+      "bytes": 11,
+      "sha256": "82493017618bd296320bb4511e33138071d772e3f01b1876a4b809ec9c344dcb",
+      "state": "old"
+    },
+    {
+      "path": "out/renderer/assets/styles-BOdASnnD.js",
+      "bytes": 11,
+      "sha256": "a78043ee8c296d128cc84509d9bb5118fb593bc35490f2235fa2a6b66013e59f",
+      "state": "old"
+    },
+    {
+      "path": "out/renderer/assets/index-CZrCQGmS.js",
+      "bytes": 11,
+      "sha256": "c69cdb1d49c09acb462c5f4276c3d13c2c80fc2bd198174f4a37472641a7141f",
+      "state": "old"
+    },
+    {
+      "path": "out/renderer/assets/styles-B28SqUai.css",
+      "bytes": 11,
+      "sha256": "0826c3de385751c3c541a0a4fd9cec065980e6fecd330184c06409cd1dd386e1",
+      "state": "old"
+    },
+    {
+      "path": "out/renderer/assets/index-DYJmCpVo.css",
+      "bytes": 11,
+      "sha256": "141ebb3db3b5890695031c8023ea2449a37593fa9cde6f6c8f4bce8250998857",
+      "state": "old"
+    },
+    {
+      "path": "out/renderer/index.html",
+      "bytes": 11,
+      "sha256": "2e399e0c455f2224d73f56c0ab2fe2f0a8d8b7ef05a064ba98ed42e23e4e71d5",
+      "state": "old"
+    },
+    {
+      "path": "便携清单.json",
+      "bytes": 12,
+      "sha256": "515bfcca9f008c8a8fa2dc7f733a103bfc6ee0ea20218bcf4216dfd0876291aa",
+      "state": "old"
+    }
+  ],
+  "failedFixtureUnmodified": true,
+  "normalInstallerUnmodified": true,
+  "osErrorKnown": true,
+  "reasonWindowsCouldNotDeleteReplacedFile": "unknown",
+  "zipCreated": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

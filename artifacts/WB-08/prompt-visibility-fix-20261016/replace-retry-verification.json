@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PromptVisibility1175RetryNarrowVerification",
+  "productSourceCommit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+  "productPayloadChanged": false,
+  "helper": {
+    "bytes": 1023,
+    "sha256": "33675973633c9825c7beef8c8086c995cb525506b9f54012456ce69fc8c753ab"
+  },
+  "generator": {
+    "bytes": 4570,
+    "sha256": "18c5b1a9d7efaab0a32337069b3bae353ccf54f48bc5d73b63a594203e659abe"
+  },
+  "installer": {
+    "bytes": 33617,
+    "sha256": "40b35a0122ba02229a9e7ae3a2105cba291da1231d9a7c91d221b3e406aa9dd3"
+  },
+  "beforeRetryInstaller": {
+    "bytes": 32682,
+    "sha256": "41d66cc53247373f994e1f030ffb1fcff1ac3933dd4e889ac8a2aff201d4dbfd"
+  },
+  "redLog": "replace-retry-red.log",
+  "narrow": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "replace-retry-green.log"
+  },
+  "toolingAndAssets": {
+    "tests": 9,
+    "passed": 9,
+    "exitCode": 0,
+    "log": "retry-tooling-assets-green.log"
+  },
+  "maxAttempts": 4,
+  "backoffMs": [
+    100,
+    200,
+    300
+  ],
+  "onlyRetriedIOExceptionLowWord": 1175,
+  "guardsRecheckedBeforeEachAttempt": true,
+  "noDeleteMoveOrAclFallback": true,
+  "realNoDeleteShareLock": {
+    "schemaVersion": 1,
+    "fixture": "case-Vlyr4B",
+    "processChecks": 1,
+    "scenario": "real-lock",
+    "sourceExists": true,
+    "nativeCalls": 1,
+    "error": "使用“3”个参数调用“Replace”时发生异常:“另一个进程正在使用此文件，因此该进程无法访问此文件。”",
+    "destinationSha256": "41c5603e5eb746c1106fedbf2ab6c4d3e67945c15f7673abb82f7eea8cc9fe99",
+    "hresult": -2147024864,
+    "firstActualNativeError": -2147024864,
+    "outcome": "refused"
+  },
+  "realLock1175RecoveryClaimed": false,
+  "controlled1175ActualReplaceSuccessVerified": true,
+  "normalFullMatrixPending": true,
+  "zipCreated": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

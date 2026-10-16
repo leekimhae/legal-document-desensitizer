@@ -1,0 +1,16 @@
+diff --git a/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.ps1 b/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic-v3.ps1
+index 883f7118..5ad4efc6 100644
+--- a/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.ps1
++++ b/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic-v3.ps1
+@@ -279,9 +279,10 @@ try{
+   Assert-RepairRoot $target;$report.applied=$true;$report.stage='DONE';$report.code='APPLIED';$exitCode=0
+  }
+ }catch{
++ if($synthetic-and$_.Exception.Message-cne'TEST_FAILURE'){Write-RepairJsonNew (Join-Path $helper 'operation-diagnostic.json') @{schemaVersion=1;synthetic=$true;exceptionType=$_.Exception.GetType().FullName;hresult=$_.Exception.HResult;message=$_.Exception.Message;innerType=if($_.Exception.InnerException){$_.Exception.InnerException.GetType().FullName}else{$null};innerHresult=if($_.Exception.InnerException){$_.Exception.InnerException.HResult}else{$null};innerMessage=if($_.Exception.InnerException){$_.Exception.InnerException.Message}else{$null};scriptLine=$_.InvocationInfo.ScriptLineNumber;stage=$report.stage;written=$report.counts.written}}
+  $known=@('PATH_REPARSE','FILE_MISSING','HASH_MISMATCH','CONTRACT_INVALID','BASE_IDENTITY','ACCOUNT_SCOPE_MISMATCH','TARGET_SCOPE','TEST_SCOPE','PROCESS_UNVERIFIED','PROCESS_LIVE','STAGING_EXISTS','REPAIR_BUSY','SOURCE_CHANGED','TEST_FAILURE','PREREQUISITE_MISMATCH','STATE_MIXED','HELPER_INSIDE_TARGET','CANDIDATE_NOT_FINAL')
+  $report.code=if($known-ccontains$_.Exception.Message){$_.Exception.Message}else{'FILE_OPERATION_FAILED'}
+- if($written.Count){$report.rollbackAttempted=$true;try{Restore-RepairWrites $target $backup $contract.entries $written $report;$report.rollbackComplete=$true}catch{$report.rollbackComplete=$false;$report.rollbackCode='ROLLBACK_UNVERIFIED'}}
++ if($written.Count){$report.rollbackAttempted=$true;try{Restore-RepairWrites $target $backup $contract.entries $written $report;$report.rollbackComplete=$true}catch{if($synthetic){Write-RepairJsonNew (Join-Path $helper 'rollback-diagnostic.json') @{schemaVersion=1;synthetic=$true;exceptionType=$_.Exception.GetType().FullName;hresult=$_.Exception.HResult;message=$_.Exception.Message;innerType=if($_.Exception.InnerException){$_.Exception.InnerException.GetType().FullName}else{$null};innerHresult=if($_.Exception.InnerException){$_.Exception.InnerException.HResult}else{$null};innerMessage=if($_.Exception.InnerException){$_.Exception.InnerException.Message}else{$null};rolledBack=$report.counts.rolledBack;written=$report.counts.written}};$report.rollbackComplete=$false;$report.rollbackCode='ROLLBACK_UNVERIFIED'}}
+ }finally{if($mutex){if($locked){try{$mutex.ReleaseMutex()}catch{}};$mutex.Dispose()}}
+ try{
+  Assert-RepairRoot $helper;$reportFile=Join-Path $helper ('WB08-prompt-visibility-repair-'+$runId+'.json');Write-RepairJsonNew $reportFile $report

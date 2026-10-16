@@ -1,0 +1,212 @@
+✖ replace helper exists with bounded 1175 retry before exercising native writes (1.0806ms)
+✖ 1175 once then actual atomic replacement succeeds after all guards run again (405.9171ms)
+✖ exhausted 1175 stops after four attempts without altering either file (354.9368ms)
+✖ non1175 IOException is refused on its first attempt (378.951ms)
+✖ source mutation between attempts refuses before another native replace (382.6222ms)
+✖ destination mutation between attempts refuses before another native replace (362.0745ms)
+✖ a newly active target process blocks the next attempt (373.4286ms)
+✖ a junction introduced between attempts is refused before another native replace (366.0423ms)
+✖ a real no-delete-share lock records its actual code and cannot weaken retry filtering (475.9681ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3195.8388
+
+✖ failing tests:
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:36:1
+✖ replace helper exists with bounded 1175 retry before exercising native writes (1.0806ms)
+  AssertionError [ERR_ASSERTION]: bounded helper is missing
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:37:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "param([switch]$DefinitionsOnly, [string]$TestInstallRoot, [int]$TestFailureAfterWrite=0)\n$ErrorActionPreference='Stop'\n$repairPaths=@('out/main/index.js','out/main/chunks/acceptance-material-DlOrjlWm.js','out/main/chunks/acceptance-ocr-BlMgRvh2.js','out/main/chunks/window-Bsmbn-rA.js','out/preload/index.js','out/renderer/assets/styles-BOdASnnD.js','out/renderer/assets/index-CZrCQGmS.js','out/renderer/assets/styles-B28SqUai.css','out/renderer/assets/index-DYJmCpVo.css','out/renderer/index.html','便携清单.json')\n$prerequisitePaths=@('out/native/MineruHost.exe','out/native/PathBroker.exe','out/native/SecretPrompt.exe','out/native/SidecarHost.exe','package.json','python-core/desensitizer_core/markitdown_adapter.py','python-core/desensitizer_core/markitdown_runtime.py','python-core/desensitizer_core/mineru_adapter.py','python-core/desensitizer_core/mineru_ocr.py','python-core/desensitizer_core/mineru_scored.py','python-core/desensitizer_core/mineru_worker.py','python-core/desensitizer_core/ocr_quality.py','python-core/desensitizer_core/publish/__init__.py','python-core/desensitizer_core/publish/agent_access.py','python-core/desensitizer_core/publish/agent_index.py','python-core/desensitizer_core/publish/atomic_release.py','python-core/desensitizer_core/publish/final_text.py','python-core/desensitizer_core/publish/publication_v2.py','python-core/desensitizer_core/publish/release_allowlist.py','python-core/desensitizer_core/publish/safe_markdown.py','python-core/desensitizer_core/publish/signature_v2.py','python-core/desensitizer_core/publish/windows_acl.py','python-core/desensitizer_core/sensitive/__init__.py','python-core/desensitizer_core/sensitive/audit.py','python-core/desensitizer_core/sensitive/batch.py','python-core/desensitizer_core/sensitive/categories.py','python-core/desensitizer_core/sensitive/checked_io.py','python-core/desensitizer_core/sensitive/container.py','python-core/desensitizer_core/sensitive/context.py','python-core/desensitizer_core/sensitive/decisions.py','python-core/desensitizer_core/sensitive/folding.py','python-core/desensitizer_core/sensitive/manual.py','python-core/desensitizer_core/sensitive/migration_v2.py','python-core/desensitizer_core/sensitive/passphrase.py','python-core/desensitizer_core/sensitive/preview.py','python-core/desensitizer_core/sensitive/recovery.py','python-core/desensitizer_core/sensitive/regions.py','python-core/desensitizer_core/sensitive/resolution.py','python-core/desensitizer_core/sensitive/review.py','python-core/desensitizer_core/sensitive/rules/__init__.py','python-core/desensitizer_core/sensitive/rules/_checks.py','python-core/desensitizer_core/sensitive/rules/_claim.py','python-core/desensitizer_core/sensitive/rules/_entity.py','python-core/desensitizer_core/sensitive/rules/_evidence.py','python-core/desensitizer_core/sensitive/rules/_lexicon.py','python-core/desensitizer_core/sensitive/rules/account.py','python-core/desensitizer_core/sensitive/rules/address.py','python-core/desensitizer_core/sensitive/rules/bank_card.py','python-core/desensitizer_core/sensitive/rules/case_number.py','python-core/desensitizer_core/sensitive/rules/court.py','python-core/desensitizer_core/sensitive/rules/credit_code.py','python-core/desensitizer_core/sensitive/rules/email.py','python-core/desensitizer_core/sensitive/rules/id_card.py','python-core/desensitizer_core/sensitive/rules/name.py','python-core/desensitizer_core/sensitive/rules/organization.py','python-core/desensitizer_core/sensitive/rules/phone.py','python-core/desensitizer_core/sensitive/rules/plate.py','python-core/desensitizer_core/sensitive/scan.py','python-core/desensitizer_core/sensitive/signature.py','python-core/desensitizer_core/sensitive/source_binding.py','python-core/desensitizer_core/sensitive/vault.py','python-core/desensitizer_core/sensitive/verify.py','python-core/desensitizer_core/sidecar_worker.py','python-core/desensitizer_core/stdio_runtime.py','references/markitdown/runtime-lock.json','references/mineru/advisory-policy.json','references/mineru/ocr-policy.json','references/mineru/runtime-lock.json','references/mineru/vulnerability-review.json','references/runtime/python-3.12.10-embed-amd64.files.json','start-portable.cmd','tools/mineru/integrity.py','tools/mineru/model_policy.py')\n$baseZipHash='70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9'\n$verificationScope='eleven-existing-app-files-after-mapping-bootstrap-65674e67'\nfunction Assert-RepairPlain([string]$Path) {\n $full=[IO.Path]::GetFullPath($Path)\n while($full){if(Test-Path -LiteralPath $full){if((Get-Item -LiteralPath $full -Force).Attributes-band[IO.FileAttributes]::ReparsePoint){throw 'PATH_REPARSE'}};$parent=[IO.Path]::GetDirectoryName($full);if($parent-eq$full){break};$full=$parent}\n}\nfunction Get-RepairHash([string]$Path) {\n $stream=[IO.File]::OpenRead($Path);$hash=[Security.Cryptography.SHA256]::Create()\n try{return ([BitConverter]::ToString($hash.ComputeHash($stream))).Replace('-','').ToLowerInvariant()}finally{$hash.Dispose();$stream.Dispose()}\n}\nfunction Assert-RepairFile([string]$Path,$Fingerprint) {\n Assert-RepairPlain $Path\n if(-not(Test-Path -LiteralPath $Path -PathType Leaf)){throw 'FILE_MISSING'}\n if((Get-Item -LiteralPath $Path).Length-ne$Fingerprint.bytes-or(Get-RepairHash $Path)-cne$Fingerprint.sha256){throw 'HASH_MISMATCH'}\n}\nfunction Test-RepairFile([string]$Path,$Fingerprint) {\n Assert-RepairPlain $Path\n return (Test-Path -LiteralPath $Path -PathType Leaf)-and(Get-Item -LiteralPath $Path).Length-eq$Fingerprint.bytes-and(Get-RepairHash $Path)-ceq$Fingerprint.sha256\n}\nfunction Assert-RepairShape($Value,[string[]]$Names) {\n if($null-eq$Value-or$Value-isnot[pscustomobject]){throw 'CONTRACT_INVALID'}\n $actual=@($Value.PSObject.Properties|ForEach-Object{$_.Name})\n if($actual.Count-ne$Names.Count){throw 'CONTRACT_INVALID'}\n foreach($name in $actual){if($Names-cnotcontains$name){throw 'CONTRACT_INVALID'}}\n}\nfunction Assert-RepairFingerprint($Value) {\n Assert-RepairShape $Value @('bytes','sha256')\n if(($Value.bytes-isnot[int]-and$Value.bytes-isnot[long])-or$Value.bytes-lt0-or$Value.bytes-gt33554432-or$Value.sha256-isnot[string]-or$Value.sha256-cnotmatch'^[a-f0-9]{64}$'){throw 'CONTRACT_INVALID'}\n}\nfunction Get-RepairBase {\n return @{\n  'out/main/index.js'=@{bytes=1958;sha256='b4b40b325563296982a2394636c776cd652e8fe0950b38a23fa51fd48ee478e7'}\n  'out/main/chunks/acceptance-material-DlOrjlWm.js'=@{bytes=1675;sha256='7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03'}\n  'out/main/chunks/acceptance-ocr-BlMgRvh2.js'=@{bytes=5165;sha256='b7cfb8117ed3fc58f519ed10c38ba2335b55d0392083486c940288decf0391ac'}\n  'out/main/chunks/window-Bsmbn-rA.js'=@{bytes=1304409;sha256='587dc74bf0aad899d872cb3ec9e96ebf41dc1c4731aac22c07f936561b94cf80'}\n  'out/preload/index.js'=@{bytes=543576;sha256='fa3d663b389b9cfe4fa48c936971aaf035221b1887fec42a29cf93c518de9e78'}\n  'out/renderer/assets/styles-BOdASnnD.js'=@{bytes=749523;sha256='b790de0dfb297e2a27a619764be49c39067296198207e530156abf9e7fd43728'}\n  'out/renderer/assets/index-CZrCQGmS.js'=@{bytes=449266;sha256='73225e6a66340e530cbef5cff40f1ceda3cf0ff21a7a6b237211d5eaf2b32c8f'}\n  'out/renderer/assets/styles-B28SqUai.css'=@{bytes=21613;sha256='0530c57afa08447240162db7596dd17d50ecc0240c8cfb10924978462aa3ab78'}\n  'out/renderer/assets/index-DYJmCpVo.css'=@{bytes=15091;sha256='40068fdb7b2b91d41c4bb82c2492be96a06a9ba69e1679e162e4edbe9e7f7432'}\n  'out/renderer/index.html'=@{bytes=672;sha256='8138991904e3e0ff5abbbb0dea8bd80a8703d0ec847393ee6bdc026f1eeaecc6'}\n  '便携清单.json'=@{bytes=7230776;sha256='686a1f080532a53bacfc08695837f4c57ebf99e3c228f65da7cbebd16eddeb57'}\n }\n}\nfunction Get-RepairPrerequisiteBase {\n return @{\n  'out/native/MineruHost.exe'=@{bytes=66560;sha256='357776c60e875a269959ae9b0a2b7894d441301a8e442db6579c5231f776e61b'}\n  'out/native/PathBroker.exe'=@{bytes=41984;sha256='2279db7c836e3a4cf0255f0858c0c844ca545c4ddc8e50167d5d4913e21c6459'}\n  'out/native/SecretPrompt.exe'=@{bytes=10752;sha256='6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb'}\n  'out/native/SidecarHost.exe'=@{bytes=77824;sha256='f832cc4baf27b6ea0f6c003308c535c00e1e36394d7f6f607e86689cecf5d91b'}\n  'package.json'=@{bytes=183;sha256='0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75'}\n  'python-core/desensitizer_core/markitdown_adapter.py'=@{bytes=17169;sha256='ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0'}\n  'python-core/desensitizer_core/markitdown_runtime.py'=@{bytes=7139;sha256='3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777'}\n  'python-core/desensitizer_core/mineru_adapter.py'=@{bytes=11082;sha256='c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86'}\n  'python-core/desensitizer_core/mineru_ocr.py'=@{bytes=28572;sha256='36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd'}\n  'python-core/desensitizer_core/mineru_scored.py'=@{bytes=11100;sha256='e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43'}\n  'python-core/desensitizer_core/mineru_worker.py'=@{bytes=12203;sha256='a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e'}\n  'python-core/desensitizer_core/ocr_quality.py'=@{bytes=12284;sha256='ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176'}\n  'python-core/desensitizer_core/publish/__init__.py'=@{bytes=3748;sha256='cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755'}\n  'python-core/desensitizer_core/publish/agent_access.py'=@{bytes=60598;sha256='f5159767959d2e876befd9903a60a2268a413a84b423c5074d8e66e533264959'}\n  'python-core/desensitizer_core/publish/agent_index.py'=@{bytes=45422;sha256='7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee'}\n  'python-core/desensitizer_core/publish/atomic_release.py'=@{bytes=92086;sha256='62c357147b19fc0aaa6fc1b9a0adcee863bdae0e65fc9f45c8d578ad705cf13d'}\n  'python-core/desensitizer_core/publish/final_text.py'=@{bytes=8203;sha256='55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952'}\n  'python-core/desensiti"... 22508 more characters,
+    expected: /function Replace-RepairFile\(/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:39:1
+✖ 1175 once then actual atomic replacement succeeds after all guards run again (405.9171ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'refused'
+  - 'success'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:41:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'refused',
+    expected: 'success',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:43:1
+✖ exhausted 1175 stops after four attempts without altering either file (354.9368ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - -2147023721
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:45:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: -2147023721,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:47:1
+✖ non1175 IOException is refused on its first attempt (378.951ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:49:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:51:47
+✖ source mutation between attempts refuses before another native replace (382.6222ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。'
+  - 'HASH_MISMATCH'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:53:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。',
+    expected: 'HASH_MISMATCH',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:51:47
+✖ destination mutation between attempts refuses before another native replace (362.0745ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。'
+  - 'HASH_MISMATCH'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:53:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。',
+    expected: 'HASH_MISMATCH',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:55:1
+✖ a newly active target process blocks the next attempt (373.4286ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。'
+  - 'PROCESS_LIVE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:58:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。',
+    expected: 'PROCESS_LIVE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:60:1
+✖ a junction introduced between attempts is refused before another native replace (366.0423ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。'
+  - 'PATH_REPARSE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:64:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '无法将“Replace-RepairFile”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。',
+    expected: 'PATH_REPARSE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:66:1
+✖ a real no-delete-share lock records its actual code and cannot weaken retry filtering (475.9681ms)
+  AssertionError [ERR_ASSERTION]: unexpected native lock error
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:72:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

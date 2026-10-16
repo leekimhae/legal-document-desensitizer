@@ -1,0 +1,13 @@
+diff --git a/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.test.mjs b/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic-sequence.test.mjs
+index c1ae8ac0..039a3fc0 100644
+--- a/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.test.mjs
++++ b/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic-sequence.test.mjs
+@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
+ import {spawnSync} from 'node:child_process';
+ 
+ const helper=dirname(fileURLToPath(import.meta.url));
+-const script=join(helper,'apply-repair.ps1');
++const script=join(helper,'apply-repair-diagnostic-v3.ps1');
+ const paths=['out/main/index.js','out/main/chunks/acceptance-material-DlOrjlWm.js','out/main/chunks/acceptance-ocr-BlMgRvh2.js','out/main/chunks/window-Bsmbn-rA.js','out/preload/index.js','out/renderer/assets/styles-BOdASnnD.js','out/renderer/assets/index-CZrCQGmS.js','out/renderer/assets/styles-B28SqUai.css','out/renderer/assets/index-DYJmCpVo.css','out/renderer/index.html','便携清单.json'];
+ const prerequisiteFile=join(helper,'repair-prerequisites.json');
+ const prerequisitePaths=existsSync(prerequisiteFile)?JSON.parse(readFileSync(prerequisiteFile,'utf8')).map(row=>row.path):[];

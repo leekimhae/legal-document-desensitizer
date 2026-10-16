@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "productCommit": "ffd060c7e7bba45f43b5c2b1f501908d1161be46",
+  "secretRegression": {"tests": 13, "passed": 13, "exitCode": 0, "log": "secret-regression.log"},
+  "finalInstallerAndRetry": {"tests": 29, "passed": 29, "exitCode": 0, "log": "applier-retry-final-green.log"},
+  "toolingAndAssets": {"tests": 9, "passed": 9, "exitCode": 0, "log": "retry-exact-tooling-assets-green.log"},
+  "typecheckNodeExit": 0,
+  "typecheckWebExit": 0,
+  "lintExit": 0,
+  "existingLintWarningsRemain": true,
+  "ipcSchemasVerified": 15,
+  "independentCodeAndInstallerReview": "no remaining actionable findings",
+  "rootIndependentZipAudit": {
+    "file": "WB08-prompt-visibility-repair-ffd060c7.zip",
+    "bytes": 2175979,
+    "sha256": "a8073b396e79e58b7ca828b19d3cdb8b7f5afdea14e3d2a0a5987c52a89fe1aa",
+    "crcPassed": true,
+    "exactMemberByteMatches": 15,
+    "exitCode": 0
+  },
+  "priorInstallerFailuresPreserved": true,
+  "actualTargetPatchInstallationObserved": false,
+  "targetMappingCreationObserved": false,
+  "targetIntegrityObserved": false,
+  "currentRoundCompleted": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

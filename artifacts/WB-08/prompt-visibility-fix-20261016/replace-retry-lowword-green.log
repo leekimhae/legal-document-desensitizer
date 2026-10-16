@@ -1,0 +1,17 @@
+✔ replace helper exists with bounded 1175 retry before exercising native writes (0.9095ms)
+✔ 1175 once then actual atomic replacement succeeds after all guards run again (550.4601ms)
+✔ exhausted 1175 stops after four attempts without altering either file (1123.2997ms)
+✔ non1175 IOException is refused on its first attempt (360.2076ms)
+✔ source mutation between attempts refuses before another native replace (503.5492ms)
+✔ destination mutation between attempts refuses before another native replace (525.9814ms)
+✔ a newly active target process blocks the next attempt (481.659ms)
+✔ a junction introduced between attempts is refused before another native replace (516.0598ms)
+✔ a real no-delete-share lock records its actual code and cannot weaken retry filtering (501.7923ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4659.7708

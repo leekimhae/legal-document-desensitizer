@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PromptVisibilityFinalBoundedDiagnostic",
+  "summary": {
+    "schemaVersion": 1,
+    "maxTrials": 20,
+    "maxElapsedMs": 90000,
+    "completed": 20,
+    "elapsedMs": 63944,
+    "script": "apply-repair-diagnostic-v3.ps1",
+    "onlyUnexpectedErrorDiagnosticIO": true
+  },
+  "exitCode": 0,
+  "tests": 1,
+  "passed": 1,
+  "nonInjectedExceptionCaptured": false,
+  "actualWindowsHresult": null,
+  "noIntentionalFailureDiagnosticIO": true,
+  "noTimingSleepsAdded": true,
+  "normalInstallerUnchanged": true,
+  "normalInstallerSha256": "41d66cc53247373f994e1f030ffb1fcff1ac3933dd4e889ac8a2aff201d4dbfd",
+  "exactScriptDiff": "diagnostic-v3-script.diff",
+  "exactHarnessDiff": "diagnostic-v3-harness.diff",
+  "rootCause": "unknown",
+  "requiredNormalFullMatrixPassed": false,
+  "zipCreated": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

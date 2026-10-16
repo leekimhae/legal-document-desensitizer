@@ -1,0 +1,32 @@
+✖ injected failure after each write restores all originals and keeps backup (30773.6479ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30882.7113
+
+✖ failing tests:
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\repair-bundle\apply-repair-diagnostic.test.mjs:107:1
+✖ injected failure after each write restores all originals and keeps backup (30773.6479ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FILE_OPERATION_FAILED'
+  - 'TEST_FAILURE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic.test.mjs:109:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FILE_OPERATION_FAILED',
+    expected: 'TEST_FAILURE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

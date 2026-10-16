@@ -1,0 +1,37 @@
+✔ replace helper exists with bounded 1175 retry before exercising native writes (0.9257ms)
+✔ 1175 once then actual atomic replacement succeeds after all guards run again (547.3686ms)
+✔ exhausted 1175 stops after four attempts without altering either file (1157.8818ms)
+✔ non1175 IOException is refused on its first attempt (371.7856ms)
+✔ source mutation between attempts refuses before another native replace (506.5847ms)
+✔ destination mutation between attempts refuses before another native replace (526.2385ms)
+✔ a newly active target process blocks the next attempt (497.7448ms)
+✔ a junction introduced between attempts is refused before another native replace (532.1054ms)
+✖ a real no-delete-share lock records its actual code and cannot weaken retry filtering (512.5642ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4749.6906
+
+✖ failing tests:
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\replace-retry.test.mjs:66:1
+✖ a real no-delete-share lock records its actual code and cannot weaken retry filtering (512.5642ms)
+  AssertionError [ERR_ASSERTION]: unexpected native lock error
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/replace-retry.test.mjs:72:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

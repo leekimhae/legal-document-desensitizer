@@ -1,0 +1,65 @@
+vite v7.2.6 building ssr environment for production...
+transforming...
+✓ 162 modules transformed.
+rendering chunks...
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/chunks/acceptance-material-DlOrjlWm.js      1.68 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/index.js                                    1.96 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/chunks/acceptance-ocr-DlJoiUFi.js           5.17 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/recovery-acceptance.js                      5.19 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/acceptance.js                               5.47 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/workspace-acceptance.js                    10.41 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/ipc-acceptance.js                          11.05 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/security-acceptance.js                     11.50 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/release-status-acceptance.js               14.30 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/import-acceptance.js                       14.38 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/release-sign-recovery-acceptance.js        16.26 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/shell-acceptance.js                        17.64 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/release-ipc-acceptance.js                  49.20 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/case-ipc-acceptance.js                     55.28 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/case-acceptance.js                         80.14 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/main/chunks/window-C32ReUkJ.js               1,304.57 kB
+✓ built in 1.30s
+vite v7.2.6 building ssr environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 129 modules transformed.
+rendering chunks...
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/preload/security-acceptance.js    0.22 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/preload/ipc-acceptance.js         0.28 kB
+artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/preload/index.js                543.58 kB
+✓ built in 823ms
+vite v7.2.6 building client environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 172 modules transformed.
+rendering chunks...
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/error-boundary-acceptance.html                  0.49 kB
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/index.html                                      0.66 kB
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/assets/index-DYJmCpVo.css                      14.92 kB
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/assets/styles-B28SqUai.css                     21.48 kB
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/assets/error-boundary-acceptance-CpmORjGo.js    0.72 kB
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/assets/index-zyL08Fbl.js                      449.27 kB
+../../artifacts/WB-08/prompt-visibility-fix-20261016/candidate-out/renderer/assets/styles-BOdASnnD.js                     749.52 kB
+✓ built in 1.24s

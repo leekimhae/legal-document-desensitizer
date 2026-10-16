@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PromptVisibilitySyntheticInstallerVerification",
+  "tooling": {
+    "tests": 4,
+    "passed": 4,
+    "exitCode": 0,
+    "log": "tooling-green.log"
+  },
+  "sandboxInitial": {
+    "exitCode": 1,
+    "log": "applier-sandbox-red.log",
+    "accountAndJunctionRestrictionsObserved": true
+  },
+  "nativeInitial": {
+    "tests": 19,
+    "passed": 18,
+    "failed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 1,
+    "log": "applier-native-red.log",
+    "failedCase": "injected failure after each write restores all originals and keeps backup",
+    "failedFixture": "mock-apply-mXREjm",
+    "originalFailurePreserved": true
+  },
+  "targetedNativeRetest": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "allElevenWritePrefixesRestored": true,
+    "log": "applier-rollback-targeted.log"
+  },
+  "causeOfInitialNativeRollbackFailure": "unknown; original fixture left unchanged and backup retained",
+  "allCasesHavePassingEvidenceAcrossRuns": true,
+  "oneUninterruptedFullGreenRun": false,
+  "productOrNativeProcessesExecuted": false,
+  "realInstallationChanged": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

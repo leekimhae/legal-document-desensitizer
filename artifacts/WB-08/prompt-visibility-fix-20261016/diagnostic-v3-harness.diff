@@ -1,0 +1,39 @@
+diff --git a/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.test.mjs b/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic-v3.test.mjs
+index c1ae8ac0..25fc2303 100644
+--- a/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair.test.mjs
++++ b/artifacts/WB-08/prompt-visibility-fix-20261016/repair-bundle/apply-repair-diagnostic-v3.test.mjs
+@@ -7,7 +7,9 @@ import {fileURLToPath} from 'node:url';
+ import {spawnSync} from 'node:child_process';
+ 
+ const helper=dirname(fileURLToPath(import.meta.url));
+-const script=join(helper,'apply-repair.ps1');
++const script=join(helper,'apply-repair-diagnostic-v3.ps1');
++const diagnosticStarted=Date.now(),diagnosticDeadline=diagnosticStarted+90000;
++let diagnosticTrialsCompleted=0;
+ const paths=['out/main/index.js','out/main/chunks/acceptance-material-DlOrjlWm.js','out/main/chunks/acceptance-ocr-BlMgRvh2.js','out/main/chunks/window-Bsmbn-rA.js','out/preload/index.js','out/renderer/assets/styles-BOdASnnD.js','out/renderer/assets/index-CZrCQGmS.js','out/renderer/assets/styles-B28SqUai.css','out/renderer/assets/index-DYJmCpVo.css','out/renderer/index.html','便携清单.json'];
+ const prerequisiteFile=join(helper,'repair-prerequisites.json');
+ const prerequisitePaths=existsSync(prerequisiteFile)?JSON.parse(readFileSync(prerequisiteFile,'utf8')).map(row=>row.path):[];
+@@ -41,7 +43,7 @@ function execute(f,{failure=0,processMode='none',accountMismatch=false,targetOve
+  const before=new Set(readdirSync(f.root));
+  const returned=processMode==='live'?`[pscustomobject]@{ExecutablePath=${quote(join(f.target,'out/native/SidecarHost.exe'))}}`:processMode==='unknown'?'[pscustomobject]@{ExecutablePath=$null}':'@()';
+  const source=`$ErrorActionPreference='Stop'\n$env:WB08_REPAIR_DIR=${quote(f.root)}\n${accountMismatch?`$env:LOCALAPPDATA=${quote(join(f.root,'wrong-account-local'))}`:''}\nfunction Get-CimInstance { param($ClassName,$Filter) return ${returned} }\n& ([scriptblock]::Create([IO.File]::ReadAllText(${quote(script)},[Text.Encoding]::UTF8))) -TestInstallRoot ${quote(targetOverride??f.target)} -TestFailureAfterWrite ${failure}`;
+- const result=spawnSync(join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:30000});
++ const result=spawnSync(join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:Math.max(1,Math.min(30000,diagnosticDeadline-Date.now()))});
+  assert.equal(result.error,undefined);
+  const reports=readdirSync(f.root).filter(name=>!before.has(name)&&/^WB08-prompt-visibility-repair-[a-f0-9]{32}\.json$/.test(name));
+  assert.equal(reports.length,1,`exit=${result.status}; no structured repair report; ${result.stderr}`);
+@@ -105,10 +107,12 @@ test('each missing or modified unchanged host prerequisite blocks original and a
+  const {result,report}=execute(f);assert.equal(result.status,1);assert.equal(report.code,'PREREQUISITE_MISMATCH');assert.equal(report.counts.written,0);
+ });
+ test('injected failure after each write restores all originals and keeps backup',()=>{
+- for(let failure=1;failure<=paths.length;failure++){
++ try { for(let diagnosticTrial=0;diagnosticTrial<20&&Date.now()<diagnosticDeadline-1000;diagnosticTrial++){
++  const failure=paths.length;
+   const f=fixture(),{result,report}=execute(f,{failure});assert.equal(result.status,1);assert.equal(report.code,'TEST_FAILURE');assert.equal(report.applied,false);assert.equal(report.counts.backedUp,paths.length);assert.equal(report.counts.staged,paths.length);assert.equal(report.counts.written,failure);assert.equal(report.counts.rolledBack,failure);assert.equal(report.rollbackComplete,true);assert.equal(report.backupRetained,true);originalState(f);
+   for(const entry of f.contract.entries)assert.equal(digest(readFileSync(join(f.target,`.wb08-prompt-visibility-backup-${report.runId}`,'old',entry.path))),entry.old.sha256);
+- }
++  diagnosticTrialsCompleted++;
++ } } finally {writeFileSync(join(helper,'diagnostic-v3-run-summary.json'),JSON.stringify({schemaVersion:1,maxTrials:20,maxElapsedMs:90000,completed:diagnosticTrialsCompleted,elapsedMs:Date.now()-diagnosticStarted,script:'apply-repair-diagnostic-v3.ps1',onlyUnexpectedErrorDiagnosticIO:true}),{flag:'wx'});}
+ });
+ test('real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes',()=>{
+  const f=fixture(),{result,report}=execute(f,{accountMismatch:true});assert.equal(result.status,1);assert.equal(report.code,'ACCOUNT_SCOPE_MISMATCH');assert.equal(report.accountScopeVerified,false);assert.equal(report.counts.written,0);originalState(f);

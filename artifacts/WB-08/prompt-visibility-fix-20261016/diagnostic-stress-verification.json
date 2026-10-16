@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08PromptVisibilityInstallerBoundedDiagnostic",
+  "finalizedNormalMatrix": {
+    "tests": 19,
+    "passed": 18,
+    "failed": 1,
+    "exitCode": 1,
+    "log": "applier-final-red.log"
+  },
+  "diagnosticV1": {
+    "tests": 1,
+    "passed": 0,
+    "exitCode": 1,
+    "realApplyFailureObserved": true,
+    "countsWritten": 2,
+    "rollbackComplete": true,
+    "outerExceptionNotCaptured": true,
+    "log": "applier-rollback-diagnostic.log"
+  },
+  "diagnosticV2": {
+    "tests": 1,
+    "passed": 1,
+    "exitCode": 0,
+    "injectedPrefixes": 11,
+    "log": "applier-rollback-diagnostic-v2.log"
+  },
+  "boundedStress": {
+    "tests": 1,
+    "passed": 1,
+    "exitCode": 0,
+    "ownedFixtures": 20,
+    "writeAndRollbackCountPerFixture": 11,
+    "stoppedAtCap": true,
+    "nonInjectedExceptionCaptured": false,
+    "log": "applier-rollback-diagnostic-stress.log"
+  },
+  "diagnosticTimingCaveat": "v2 writes diagnostic JSON for intentional TEST_FAILURE before rollback; original timing is not identical",
+  "rootCause": "unknown",
+  "normalInstallerUnmodified": true,
+  "oldFailureFixturesUnmodified": true,
+  "zipCreated": false,
+  "actualTargetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

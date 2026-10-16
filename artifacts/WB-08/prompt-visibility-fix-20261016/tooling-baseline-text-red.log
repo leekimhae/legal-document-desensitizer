@@ -1,0 +1,34 @@
+✔ prompt visibility repair tools pin the installed mapping-bootstrap baseline before build or ZIP (6.0848ms)
+✔ replacement baseline names close the production Main, Preload and renderer paths (1.7809ms)
+✔ build configuration writes only private output and disables normal native builder (0.5054ms)
+✖ only newline and empty HTML line drift can retain the installed renderer baseline bytes (0.6234ms)
+✔ only explicit unreferenced error-boundary output may be excluded from production assets (1.0722ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.183
+
+✖ failing tests:
+
+test at artifacts\WB-08\prompt-visibility-fix-20261016\tooling.test.mjs:39:1
+✖ only newline and empty HTML line drift can retain the installed renderer baseline bytes (0.6234ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/prompt-visibility-fix-20261016/tooling.test.mjs:40:55)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

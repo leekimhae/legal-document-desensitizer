@@ -1,0 +1,37 @@
+✔ installer is present before exercising any mutable synthetic target (0.7408ms)
+✔ synthetic apply replaces exactly eleven existing files and retains eleven verified backups (2969.6158ms)
+✔ all-eleven candidate state is idempotent without a new backup or write (4599.4ms)
+✔ nine identical application bytes preserve original, interrupted and fully applied state classification (5575.6982ms)
+✔ one candidate mixed with four originals is rejected before backup or writes (1293.1539ms)
+✔ wrong original bytes and wrong payload SHA stop before all writes (2358.3355ms)
+✔ each missing or modified unchanged host prerequisite blocks original and already-applied states (67364.3691ms)
+✔ injected failure after each write restores all originals and keeps backup (37996.0662ms)
+✔ real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes (439.5044ms)
+✔ real junction in target ancestor blocks before backup and does not touch sibling data (1249.6473ms)
+✔ live related process and unknown path stop without process termination (1105.3469ms)
+✔ incomplete, unsafe, null third-old, malformed types and open shapes are refused (5850.0189ms)
+✔ normal contract pins eleven baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints (533.1344ms)
+✔ script shares old repair mutex and UTF8 wrapper without kill or native operations (0.6672ms)
+✔ each interrupted one-through-ten write prefix is refused before backup and writes (13188.8975ms)
+✔ the unchanged host prerequisite set is complete and excludes every replaced path (0.3425ms)
+✔ synthetic scope cannot name a sibling or a non-owned target (395.5659ms)
+✔ a reparse point in the payload is refused before backup and leaves target originals intact (1143.8999ms)
+✔ a non-final candidate contract is unavailable to the normal T apply path (416.2274ms)
+✔ replace helper exists with bounded 1175 retry before exercising native writes (0.8588ms)
+✔ 1175 once then actual atomic replacement succeeds after all guards run again (548.8173ms)
+✔ exhausted 1175 stops after four attempts without altering either file (1180.9977ms)
+✔ non1175 IOException is refused on its first attempt (375.678ms)
+✔ same low word from another HRESULT facility is refused on its first attempt (362.4113ms)
+✔ source mutation between attempts refuses before another native replace (527.3236ms)
+✔ destination mutation between attempts refuses before another native replace (565.3489ms)
+✔ a newly active target process blocks the next attempt (512.7285ms)
+✔ a junction introduced between attempts is refused before another native replace (528.7482ms)
+✔ a real no-delete-share lock records its actual code and cannot weaken retry filtering (499.4502ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151781.0842

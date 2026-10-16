@@ -1,0 +1,29 @@
+✖ native passphrase bridge shows two sequential prompts and cancels both without secret bytes or residue (832.9336ms)
+ℹ {"beforeSha256":"6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb","afterSha256":"6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb","observations":[{"index":1,"pid":13704,"observation":{"pid":13704,"secretInputPerformed":false,"windows":[{"hwnd":1576374,"visible":false,"closePosted":true}]},"bridgeResult":null,"exit":{"code":3,"signal":null},"stderrBytes":0,"secretChannelBytes":0,"forcedKill":false,"errors":[],"pidStillPresent":false,"publicReply":{"ok":false,"code":"CANCELLED"}},{"index":2,"pid":26784,"observation":{"pid":26784,"secretInputPerformed":false,"windows":[{"hwnd":330618,"visible":false,"closePosted":true}]},"bridgeResult":null,"exit":{"code":3,"signal":null},"stderrBytes":0,"secretChannelBytes":0,"forcedKill":false,"errors":[],"pidStillPresent":false,"publicReply":{"ok":false,"code":"CANCELLED"}}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 932.5638
+
+✖ failing tests:
+
+test at ..\..\.codex\worktrees\wb08-mapping-create\2026案件脱敏软件\tests\product\secret-prompt-visibility.test.mjs:49:1
+✖ native passphrase bridge shows two sequential prompts and cancels both without secret bytes or residue (832.9336ms)
+  AssertionError [ERR_ASSERTION]: prompt 1 exists but is hidden; the lawyer must be able to see the native dialog
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-mapping-create/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/secret-prompt-visibility.test.mjs:122:14)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

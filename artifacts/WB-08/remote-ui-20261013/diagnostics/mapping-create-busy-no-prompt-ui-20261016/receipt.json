@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided remote screenshot and direct user answers",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-2cd4d48e-6800-4cc5-a950-dc839b73799f.png",
+    "bytes": 430995,
+    "sha256": "19dd23b641ac1f8d953dfe73bce100a5410c37e683b6ace4855e7e25e011cc1a",
+    "width": 1920,
+    "height": 1080
+  },
+  "context": {
+    "expectedWorkspaceName": "WB08-正文修复正例",
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "expectedPublishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "identitySource": "previous same-case screenshots and ongoing user-operated retest; the new screenshot does not expose the workspace identity or published release UUID",
+    "priorEvidence": "../mapping-missing-ready-ui-20261016/receipt.json"
+  },
+  "observed": {
+    "tab": "恢复",
+    "newMappingPanelVisible": true,
+    "mappingStateLabel": "尚未创建",
+    "mappingAndRecoveryActionButtonsAppearDisabled": true,
+    "successMessageVisible": false,
+    "errorMessageVisible": false,
+    "nativePassphraseWindowVisibleInScreenshot": false,
+    "workspaceIdentityVisibleInScreenshot": false,
+    "publishedReleaseIdVisibleInScreenshot": false
+  },
+  "userAnswers": [
+    {
+      "answer": "一直没有出现口令窗口",
+      "meaning": "user reports no passphrase window appeared during this creation attempt"
+    },
+    {
+      "answer": "超过3分钟Alt+Tab也没有",
+      "meaning": "user reports waiting more than three minutes and finding no passphrase window through Alt+Tab"
+    },
+    {
+      "answer": "任务管理器“详细信息”没有 SecretPrompt.exe",
+      "meaning": "latest direct user confirmation forwarded by the parent agent; SecretPrompt.exe was not found at the time of the user's Details query, which does not distinguish never started from already exited"
+    }
+  ],
+  "taskManagerUserReport": {
+    "tab": "详细信息",
+    "secretPromptPresentAtQuery": false,
+    "pathBrokerPresenceKnown": false,
+    "processScreenshotReceived": false,
+    "pidAndCpuReceived": false,
+    "promptNeverStartedProven": false,
+    "promptAlreadyExitedProven": false
+  },
+  "developerVisibilityProbe": {
+    "evidence": "../../../prompt-visibility-probe-20261016/result.json",
+    "scope": "developer host only",
+    "windowsHideTrueVisibleBefore": false,
+    "windowsHideFalseVisibleBefore": true,
+    "visibilityContrastObserved": true,
+    "strictHypothesisSupported": false,
+    "targetHangAssociationEstablished": false
+  },
+  "claims": {
+    "createAttemptUiPendingObserved": true,
+    "sameCaseUuidUiObservedInNewScreenshot": false,
+    "publishedReleaseUuidUiObservedInNewScreenshot": false,
+    "rawInstallerReportReceived": false,
+    "newBinaryHashesVerified": false,
+    "rawMappingHeadVerified": false,
+    "passphraseSetObserved": false,
+    "mappingCreatedObserved": false,
+    "integrityClaimsObserved": false,
+    "controlledRecoveryObserved": false,
+    "encryptionJobStartedProven": false,
+    "crashOrDeadlockProven": false,
+    "rootCauseProven": false
+  },
+  "interpretation": "The attempt has not produced a normal completed creation result. Disabled controls alone indicate a pending UI operation; they do not identify the current Main/native stage or prove encryption has started. The cause on T remains unknown.",
+  "durationEvidence": "only the direct user report of more than three minutes is used; screenshot clocks are not used to calculate elapsed time",
+  "sourceReview": "source-review.json",
+  "nextCheckpoint": "AWAITING_PREPROMPT_DIAGNOSTIC",
+  "nextStep": "Keep the application open and preserve the pending operation while awaiting a bounded pre-prompt diagnostic plan. The absence of SecretPrompt.exe at the user's query does not prove whether it never started or already exited. Do not end processes, click create again, or launch a standalone prompt.",
+  "currentRoundCompleted": false,
+  "productCodeChanged": false,
+  "cleanEnvironmentVerified": false,
+  "offlineVerified": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

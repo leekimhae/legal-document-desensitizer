@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08 isolated prompt visibility diagnostic",
+  "recordedAt": "2026-10-16T03:02:44.161Z",
+  "executable": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\SecretPrompt.exe",
+  "expectedSha256": "6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb",
+  "beforeSha256": "6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb",
+  "afterSha256": "6816ba24db9aaafc1ee2e6a0206ff021a3a44bf65650661442057525c39095fb",
+  "sourceOrBinaryModified": false,
+  "secretInputPerformed": false,
+  "caseDataAccessed": false,
+  "screenshotCaptured": false,
+  "trials": [
+    {
+      "windowsHide": true,
+      "ownedPid": 14512,
+      "observerExit": 0,
+      "observer": {
+        "pid": 14512,
+        "scope": "owned PID and CaseRedactorSecretPrompt class only",
+        "secretInputPerformed": false,
+        "windows": [
+          {
+            "hwnd": 724104,
+            "visibleBefore": false,
+            "secondShowPreviouslyVisible": false,
+            "visibleAfterSecondShow": false,
+            "closePosted": true
+          }
+        ]
+      },
+      "exit": {
+        "code": 3,
+        "signal": null
+      },
+      "reply": {
+        "ok": false,
+        "code": "CANCELLED"
+      },
+      "stderrBytes": 0,
+      "secretChannelBytes": 0,
+      "forcedOwnedChildKill": false,
+      "ownedPidStillPresent": false,
+      "errors": []
+    },
+    {
+      "windowsHide": false,
+      "ownedPid": 29680,
+      "observerExit": 0,
+      "observer": {
+        "pid": 29680,
+        "scope": "owned PID and CaseRedactorSecretPrompt class only",
+        "secretInputPerformed": false,
+        "windows": [
+          {
+            "hwnd": 527798,
+            "visibleBefore": true,
+            "closePosted": true
+          }
+        ]
+      },
+      "exit": {
+        "code": 3,
+        "signal": null
+      },
+      "reply": {
+        "ok": false,
+        "code": "CANCELLED"
+      },
+      "stderrBytes": 0,
+      "secretChannelBytes": 0,
+      "forcedOwnedChildKill": false,
+      "ownedPidStillPresent": false,
+      "errors": []
+    }
+  ],
+  "cleanupPassed": true,
+  "observationPassed": true,
+  "hypothesisSupported": false,
+  "scope": "Developer host only. Does not prove the target T process phase or target root cause.",
+  "primaryDocumentation": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-showwindow",
+  "visibilityContrastObserved": true,
+  "hypothesisDefinition": "The original strict check requires hidden startup, successful external second ShowWindow intervention, and visible non-hidden startup.",
+  "interventionLimitation": "The observer itself is spawned with windowsHide:true. Its first external ShowWindow call cannot establish what a second ShowWindow call from inside the target process would do."
+}

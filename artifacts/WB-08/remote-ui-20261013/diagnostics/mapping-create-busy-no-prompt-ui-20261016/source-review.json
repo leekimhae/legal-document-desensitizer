@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "reviewer": "/root",
+  "archiver": "/root/mapping_busy_evidence",
+  "readOnly": true,
+  "reviewSourceHead": "3c3d8490",
+  "targetRuntimeStageProven": false,
+  "targetRootCauseProven": false,
+  "encryptionJobStartBeforePrompts": false,
+  "facts": [
+    {
+      "source": "desktop/renderer/src/MappingVaultPanel.tsx",
+      "lines": [69, 84],
+      "finding": "perform marks the operation busy before awaiting work and clears it on settlement for the current operation; the disabled state does not identify the awaited Main/native stage"
+    },
+    {
+      "source": "desktop/renderer/src/MappingVaultPanel.tsx",
+      "lines": [100, 109],
+      "finding": "create awaits askMapping for vault.seal and changes the status to ready only after a valid success receipt"
+    },
+    {
+      "source": "desktop/electron/case/case-controller.ts",
+      "lines": [517, 548],
+      "finding": "case lock, unsettled-attempt/commit protocol, create-only vault status and resolution checks precede the first native input"
+    },
+    {
+      "source": "desktop/electron/case/case-controller.ts",
+      "lines": [550, 589],
+      "finding": "first collectSecret is at line 550, create-only confirmation at line 556, and runCaseJob is at line 589 after both inputs; no encryption job can be inferred from the pending UI"
+    },
+    {
+      "source": "desktop/electron/case/secret-prompt.ts",
+      "lines": [36, 43],
+      "finding": "the prompt uses fixed source/bundled executable paths, matching the broker path pattern; this does not verify the current T payload"
+    },
+    {
+      "source": "desktop/electron/case/secret-prompt.ts",
+      "lines": [131, 166],
+      "finding": "nativeSecretPrompt accepts an optional AbortSignal, spawns at line 135 and waits on child close at line 164; there is no direct child error handler or internal deadline in this path. The case caller collectSecret() passes no signal. This is a source robustness gap, not an established T cause"
+    },
+    {
+      "source": "desktop/native/SecretPrompt.cs",
+      "lines": [166, 166],
+      "finding": "the native window source uses Topmost during ShowWindow; this source property does not prove a T prompt was started, rendered or foregrounded"
+    }
+  ],
+  "targetProcessEvidenceReceived": true,
+  "targetProcessEvidenceType": "direct user report that Details did not contain SecretPrompt.exe at query time; no process screenshot, PID or CPU received",
+  "targetPromptNeverStartedProven": false,
+  "targetPromptAlreadyExitedProven": false,
+  "targetLogsReceived": false,
+  "targetBinaryHashesReceived": false,
+  "developerVisibilityProbe": {
+    "evidence": "../../../prompt-visibility-probe-20261016/result.json",
+    "windowsHideTrueVisibleBefore": false,
+    "windowsHideFalseVisibleBefore": true,
+    "visibilityContrastObserved": true,
+    "strictHypothesisSupported": false,
+    "sourceOrBinaryModified": false,
+    "caseDataAccessed": false,
+    "targetHangAssociationEstablished": false,
+    "limitation": "developer host only; external second ShowWindow intervention did not establish inside-target behavior, and the T query found no SecretPrompt.exe at query time"
+  },
+  "nextEvidence": "await a bounded diagnostic plan for the stages before or around native prompt startup, preserving the application and pending operation",
+  "productCodeChanged": false,
+  "currentRoundCompleted": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

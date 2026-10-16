@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_MAPPING_CREATE_UI",
+    "checkpoint": "PROMPT_VISIBILITY_FIX_IN_PROGRESS",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1264,6 +1264,26 @@
     "mappingMissingUiObserved": true,
     "createButtonAppearsEnabled": true,
     "mappingCreatedObserved": false,
+    "createAttemptEvidence": "diagnostics/mapping-create-busy-no-prompt-ui-20261016/receipt.json",
+    "createAttemptUiPendingObserved": true,
+    "currentActionButtonsAppearDisabled": true,
+    "passphraseWindowNeverAppearedUserReported": true,
+    "waitMoreThanThreeMinutesAltTabNoPromptUserReported": true,
+    "secretPromptAbsentAtDetailsQueryUserReported": true,
+    "priorAbsentSearchReportCorrectedByNewScreenshot": true,
+    "processPresenceEvidence": "diagnostics/mapping-prompt-processes-ui-20261016/receipt.json",
+    "secretPromptPresentInElectronGroupUiObserved": true,
+    "pathBrokerPresentInElectronGroupUiObserved": true,
+    "targetPidsReceived": false,
+    "limitedPromptVisibilityFixInProgress": true,
+    "promptVisibilityFixSuccessVerified": false,
+    "newPromptVisibilityPackageBuilt": false,
+    "promptNeverStartedProven": false,
+    "promptAlreadyExitedProven": false,
+    "developerVisibilityProbe": "../prompt-visibility-probe-20261016/result.json",
+    "developerVisibilityContrastAssociatedWithTargetHang": false,
+    "targetRootCauseProven": false,
+    "mappingIntegrityVerified": false,
     "checkpoints": [
       {
         "id": "installer-applied-ui",
@@ -1272,6 +1292,21 @@
       {
         "id": "mapping-missing-ready-ui",
         "evidence": "diagnostics/mapping-missing-ready-ui-20261016/receipt.json"
+      },
+      {
+        "id": "mapping-create-busy-no-prompt-ui",
+        "evidence": "diagnostics/mapping-create-busy-no-prompt-ui-20261016/receipt.json"
+      },
+      {
+        "id": "prompt-absent-in-details-user-report",
+        "evidence": "diagnostics/mapping-create-busy-no-prompt-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_PREPROMPT_DIAGNOSTIC",
+        "evidenceType": "direct user report only; no process screenshot"
+      },
+      {
+        "id": "mapping-prompt-processes-ui",
+        "evidence": "diagnostics/mapping-prompt-processes-ui-20261016/receipt.json",
+        "checkpointAtObservation": "PROMPT_VISIBILITY_FIX_IN_PROGRESS"
       }
     ]
   }

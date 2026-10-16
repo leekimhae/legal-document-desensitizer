@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided Task Manager screenshot and accompanying statement",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-1813a2e2-cd4b-4b8f-8e43-96b4c20d84c1.png",
+    "bytes": 107372,
+    "sha256": "7faccd75a5a0285918b8b72bc06f5358d379e0c66914182b51cdbaf799c6d2dc",
+    "width": 645,
+    "height": 176
+  },
+  "userStatement": "好像都有",
+  "observed": {
+    "expandedApplicationGroup": "Electron (7)",
+    "pathBrokerExeVisibleInGroup": true,
+    "secretPromptExeVisibleInGroup": true,
+    "pathBrokerCpuShownPercent": 0,
+    "secretPromptCpuShownPercent": 0,
+    "pidColumnVisible": false,
+    "nativePromptWindowVisibleInScreenshot": false,
+    "workspaceIdentityVisibleInScreenshot": false,
+    "publishedReleaseIdVisibleInScreenshot": false
+  },
+  "context": {
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "expectedPublishedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "identitySource": "continuous retest context only; neither UUID is visible in this process screenshot",
+    "priorEvidence": "../mapping-create-busy-no-prompt-ui-20261016/receipt.json",
+    "promptWindowNotSeenEvidence": "prior recovery screenshot plus direct user reports that no passphrase window appeared and Alt+Tab did not find one after more than three minutes"
+  },
+  "correction": {
+    "priorUserReport": "任务管理器“详细信息”没有 SecretPrompt.exe",
+    "priorReportPreserved": true,
+    "newScreenshotCorrectsPriorSearchConclusion": true,
+    "meaning": "Both named processes are visible in the expanded Electron group at the new screenshot. The earlier user search report is preserved as history and no longer represents the latest process-presence observation."
+  },
+  "developerVisibilityProbe": {
+    "evidence": "../../../prompt-visibility-probe-20261016/result.json",
+    "scope": "developer host only",
+    "windowsHideTrueVisibleBefore": false,
+    "windowsHideFalseVisibleBefore": true,
+    "visibilityContrastObserved": true,
+    "strictHypothesisSupported": false,
+    "targetRootCauseProven": false
+  },
+  "limitedFix": {
+    "authorizedScope": "GUI prompt spawn windowsHide:false plus real native-window visibility regression",
+    "implementationInProgressInExistingWorktree": true,
+    "fixSuccessVerified": false,
+    "newPackageBuilt": false,
+    "targetRetestPassed": false
+  },
+  "claims": {
+    "targetPromptProcessPresenceUiObserved": true,
+    "targetBrokerProcessPresenceUiObserved": true,
+    "targetPidsReceived": false,
+    "newScreenshotProvesPromptWindowHidden": false,
+    "targetRuntimeStageFullyProven": false,
+    "targetRootCauseProven": false,
+    "passphraseSetObserved": false,
+    "mappingCreatedObserved": false,
+    "integrityClaimsObserved": false,
+    "controlledRecoveryObserved": false
+  },
+  "nextCheckpoint": "PROMPT_VISIBILITY_FIX_IN_PROGRESS",
+  "nextStep": "Preserve the current T application, existing case and published release while the limited prompt visibility fix and real visibility regression are prepared. Do not retry creation, end processes or launch a standalone prompt on T.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "cleanEnvironmentVerified": false,
+  "offlineVerified": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

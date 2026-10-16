@@ -1250,7 +1250,7 @@
     "evidence": "diagnostics/mapping-bootstrap-applied-ui-20261016/receipt.json",
     "installerAppliedUiObserved": true,
     "rawInstallerReportReceived": false,
-    "checkpoint": "AWAITING_POST_RECOVERY_AUDIT_UI",
+    "checkpoint": "AWAITING_RECOVERED_FILE_LOCAL_CHECK",
     "currentRoundCompleted": false,
     "newWindowAfterRoundRequested": true,
     "handoff": "docs/verification/WB-08-本轮恢复复验交接-20261016.md",
@@ -1402,6 +1402,21 @@
         "targetUi": "04_审计与恢复/recovered-mapping.json",
         "rawRecoveredFileReceived": false,
         "freshPostRecoveryAuditObserved": false
+      },
+      {
+        "id": "post-recovery-audit-ui",
+        "evidence": "diagnostics/post-recovery-audit-ui-20261016/receipt.json",
+        "checkpointAtObservation": "AWAITING_RECOVERED_FILE_LOCAL_CHECK",
+        "auditTotalAtObservation": 1,
+        "entry": {
+          "occurredAt": "2026-10-16T06:58:19.547374Z",
+          "actor": "WB08-reviewer",
+          "action": "mapping-recovered",
+          "outcome": "succeeded",
+          "recordCount": 1
+        },
+        "rawAuditLedgerReceived": false,
+        "recoveredFileIndependentlyChecked": false
       }
     ],
     "mappingCreatedAndIntegrityEvidence": "diagnostics/mapping-created-integrity-ui-20261016/receipt.json",
@@ -1426,6 +1441,10 @@
     },
     "controlledRecoveryEvidence": "diagnostics/controlled-recovery-result-ui-20261016/receipt.json",
     "controlledRecoveryObservationScope": "completion message only: 1 record, 1 value and internal target; raw response, file and refreshed audit pending",
-    "postRecoveryAuditFreshReadObserved": false
+    "postRecoveryAuditFreshReadObserved": true,
+    "postRecoveryAuditEvidence": "diagnostics/post-recovery-audit-ui-20261016/receipt.json",
+    "postRecoveryAuditSuccessUiObserved": true,
+    "recoveredFileExistsIndependentlyVerified": false,
+    "recoveredFileContentLocallyChecked": false
   }
 }

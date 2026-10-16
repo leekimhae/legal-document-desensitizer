@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "user-provided T-machine refreshed post-recovery audit UI screenshot",
+  "screenshot": {
+    "file": "screenshot.png",
+    "originalPath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-63a9df1a-ede2-4644-a675-f1104612c3ff.png",
+    "bytes": 424958,
+    "sha256": "dae6716d1d9541ffa3b105ac178f2a0ecc2fbc81ad10ad60371e7a3ec32b5322",
+    "width": 1920,
+    "height": 1080
+  },
+  "observed": {
+    "auditTotal": 1,
+    "auditDisplayed": 1,
+    "entry": {
+      "occurredAt": "2026-10-16T06:58:19.547374Z",
+      "actor": "WB08-reviewer",
+      "action": "mapping-recovered",
+      "outcome": "succeeded",
+      "recordCount": 1
+    },
+    "mappingStateLabel": "已创建",
+    "integrityPassLabelsStillDisplayed": true,
+    "retryButtonStillDisplayed": true,
+    "workspaceIdentityVisible": false,
+    "publishedReleaseIdVisible": false
+  },
+  "context": {
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "expectedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "identitySource": "continuous retest; neither UUID appears in this screenshot",
+    "recoveryCompletionEvidence": "../controlled-recovery-result-ui-20261016/receipt.json",
+    "knownWorkspaceAbsolutePath": null,
+    "programInstallDirectoryIsNotWorkspaceEvidence": true
+  },
+  "claims": {
+    "freshPostRecoveryAuditReadUiObserved": true,
+    "recoverySucceededAuditUiObserved": true,
+    "actorAndCountMatchPriorInstructionAndResult": true,
+    "rawAuditLedgerReceived": false,
+    "rawRecoveredFileReceived": false,
+    "recoveredFileExistsIndependentlyVerified": false,
+    "recoveredFileContentLocallyChecked": false,
+    "grantRevocationObserved": false,
+    "freshIntegrityRecheckProven": false
+  },
+  "nextCheckpoint": "AWAITING_RECOVERED_FILE_LOCAL_CHECK",
+  "nextStep": "On T, open the existing internal case workspace UUID folder 6c0b6283-3d31-4ec1-addc-cdc81b1176fc in File Explorer, then 04_审计与恢复. Capture the address bar and the recovered-mapping.json filename and size only. The absolute workspace path is not yet confirmed; do not substitute the program installation directory. Do not open, edit or send the recovered JSON yet. No repeat recovery, republish or cleanup is needed.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

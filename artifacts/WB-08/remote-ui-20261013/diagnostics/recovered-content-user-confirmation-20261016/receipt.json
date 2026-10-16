@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-16",
+  "evidenceType": "direct user reports about local Notepad search and a supplied mapping record fragment; no complete target file received",
+  "userReports": {
+    "initialSearch": {
+      "missingFieldNames": [
+        "records",
+        "token",
+        "categoryId",
+        "values"
+      ],
+      "otherRequestedFieldsReportedNormal": true
+    },
+    "afterSearchingFromFileStart": {
+      "fieldsFound": true,
+      "suppliedRecordFragment": true,
+      "recordCountInFragment": 1,
+      "categoryId": "organization",
+      "token": "【企业1】",
+      "valueCountInFragment": 1,
+      "originalValueMatchesPriorObservedText": true,
+      "originalValueStoredInThisReceipt": false
+    }
+  },
+  "context": {
+    "expectedWorkspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "expectedReleaseId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "priorShutdownEvidence": "../post-shutdown-file-listing-ui-20261016/receipt.json",
+    "comparisonSource": "observed-run.json positiveScanUiObservation.rows: prior UI suggestion, not independent raw original material",
+    "metadataSource": "user previously said the other requested fields were normal; complete file and both caseId occurrences not independently read"
+  },
+  "claims": {
+    "localContentCheckUserReported": true,
+    "recordFragmentShapeMatchesExpected": true,
+    "originalValueMatchesPriorUiObservation": true,
+    "fullRecoveredFileReceived": false,
+    "independentCompleteFileValidationPerformed": false,
+    "exactFileBytesOrHashReceived": false,
+    "postShutdownAppReadbackObserved": false
+  },
+  "interpretation": "The fields were found after restarting the search from the file beginning. The supplied fragment contains one organization mapping and one value matching the earlier UI observation. No missing-field or product-corruption conclusion is retained; the initial failed search is preserved as a user report.",
+  "nextCheckpoint": "AWAITING_POST_SHUTDOWN_APP_READBACK_UI",
+  "nextStep": "On T, close Notepad without saving, use the original start-portable.cmd to open the original case UUID workspace root, then only 发布 → 读取发布状态 and 恢复 → 读取审计记录. Capture the current release ID and original success audit entry. These reads need neither a new grant nor a passphrase. Do not create, recover, publish or clean anything.",
+  "currentRoundCompleted": false,
+  "productCodeChangedByThisObservation": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb09HandoffReady": false
+}

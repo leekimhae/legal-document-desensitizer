@@ -133,7 +133,9 @@ export async function nativeSecretPrompt(options: { signal?: AbortSignal; purpos
   if (process.platform !== 'win32') throw Error('SECRET_PROMPT_UNAVAILABLE');
   const purpose=z.enum(['migration-source','migration-target','migration-confirm']).optional().parse(options.purpose);
   const child = spawn(promptPath(), purpose?[purpose]:[], {
-    windowsHide: true,
+    // This child is a GUI executable. A hidden startup also hides its first
+    // ShowWindow, leaving the passphrase request waiting on an invisible dialog.
+    windowsHide: false,
     // fd 3 is the secret channel.  'pipe' is what creates it; the prompt
     // refuses rather than succeeding if it cannot open the descriptor, so a
     // spawning mistake surfaces as a refusal instead of as an empty passphrase.

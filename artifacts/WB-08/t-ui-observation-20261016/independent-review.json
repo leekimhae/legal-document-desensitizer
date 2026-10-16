@@ -1,0 +1,22 @@
+{
+  "reviewer": "contract_audit",
+  "mode": "read-only",
+  "status": "NO_MATERIAL_CONTRADICTION_ONE_REFERENCE_CORRECTED",
+  "checked": [
+    "Receipt direct screenshots and history-only provenance remain separate",
+    "125% and 100% final dimension arrays agree with screenshots 38 and 42",
+    "Screenshot 36 supports DevTools INP attribution; CSP and CMD stay open",
+    "All acceptance and freeze gates remain false",
+    "Original mapping was not recreated/restored; raw mutation audit remains incomplete",
+    "Pre-existing 25 dirty paths and historical 64 failures remain preserved"
+  ],
+  "sampledScreenshotNumbers": [38, 42, 36],
+  "referenceCorrection": {
+    "file": "docs/操作日志.md",
+    "before": "本目录verification-exit.json",
+    "after": "../artifacts/WB-08/t-ui-observation-20261016/verification-exit.json",
+    "correctedBy": "root",
+    "checkedBy": "new local Markdown link-resolution test"
+  },
+  "productOrTestRunByReviewer": false
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "New evidence/document test only; no product rebuild or full-suite rerun",
+  "initialLintInvocation": {
+    "command": ".\\node_modules\\.bin\\oxlint.cmd tests/product/wb08-t-ui-observation.test.mjs",
+    "exitCode": 1,
+    "reason": "This checkout has no .bin shim; no test or product failure was reported by this invocation"
+  },
+  "resolvedLintInvocation": {
+    "method": "Resolve installed oxlint/package.json with Node createRequire, then run its declared CLI bin through process.execPath",
+    "packageVersion": "1.76.0",
+    "target": "tests/product/wb08-t-ui-observation.test.mjs",
+    "exitCode": 0,
+    "output": ""
+  },
+  "trackedDocumentDiffCheck": { "command": "git diff --check -- docs/verification/WB08-UI-统一修复与T复测-20261016.md docs/操作日志.md", "exitCode": 0 }
+}

@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-10-16",
+  "status": "T_UI_READONLY_OBSERVATION_ROUND_COMPLETED",
+  "roundCompleted": true,
+  "completionScope": "T新包有限只读布局、键盘及既有发布内容UI回读；不是完整T复测",
+  "tRetest": "PARTIAL_UI_OBSERVATION",
+  "sourceBinding": {
+    "productCommit": "8a0187a3a34b1f685a784aac50bccf8f7a8b66a0",
+    "sourceCommit": "a6979c1e475bf694e4bff40d9d1fceec12364bc0",
+    "packageIdentity": "../ui-unified-fix-20261016/package-identity.json",
+    "archiveSha256": "a10182ad97e099b6aff6b904870df2b8dbfa5f7eb3f6a5ea73b5e63720437721",
+    "archiveBytes": 2386298089,
+    "manifestSha256": "c90e29eaabb7200ff37b99b5d19187b5f403d8ec5a2ac427d9b5c7f828267d2e",
+    "tArchiveHash": "USER_UI_MATCH_REPORTED_EARLIER",
+    "tArchiveHashScreenshotInThisArchive": false,
+    "tInstallPath": "C:\\Users\\T\\Desktop\\WB08新版复测\\法律文书脱敏助手-便携版",
+    "tStartup": "USER_UI_STARTED_FROM_NEW_DIRECTORY",
+    "tRuntimeBinaryHashesCollected": false,
+    "currentDirtyCheckoutIsCandidateSource": false
+  },
+  "evidence": {
+    "screenshots": "screenshots.json",
+    "count": 42,
+    "totalBytes": 26141836,
+    "preservationBaseline": "preservation-baseline.json",
+    "provenance": "用户提供原始PNG；顺序按聊天附件，未编辑像素；截图大小不作物理分辨率或CSS尺寸替代",
+    "earlierHistory": "此前传包/自检/四份正文回读/授权/映射审计等观察沿用同一对话连续性摘要；本目录没有这些阶段的原图，不将其升级为原始文件核验",
+    "rawCaseFilesCollected": false,
+    "rawPublicationFilesCollected": false
+  },
+  "originalCase": {
+    "label": "WB08-正文修复正例",
+    "workspaceId": "6c0b6283-3d31-4ec1-addc-cdc81b1176fc",
+    "publicationId": "17bfe905-f281-42bd-8c3a-c7badd2115ec",
+    "identityBasis": "earlier UI readback and continuous-session workspace identity; not every screenshot contains both UUIDs",
+    "materials": [
+      "synthetic-small-scan.pdf",
+      "text-chinese.pdf",
+      "doc-08.txt",
+      "docx-structure.docx"
+    ],
+    "importedMaterialsVisibleAtEnd": 4,
+    "mappingRecreatedThisRound": false,
+    "mappingRestoredThisRound": false,
+    "newPublicationPerformedThisRound": false,
+    "rollbackPerformedThisRound": false,
+    "signingPerformedThisRound": false,
+    "rawMutationAuditCompleted": false
+  },
+  "display": {
+    "physicalScreenResolution": [
+      1920,
+      1080
+    ],
+    "resolutionEvidence": [
+      "settings-125",
+      "settings-restored-100"
+    ],
+    "originalSystemScalePercent": 100,
+    "finalSystemScalePercent": 100,
+    "finalScaleEvidence": "settings-restored-100",
+    "sizeUnit": "browser-reported window outer dimensions and CSS inner dimensions; not screenshot PNG pixel dimensions",
+    "exactRequestedMatrixCompleted": false,
+    "unexecutedExactContentSizes": [
+      [
+        960,
+        640
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "hardwareLimit": "1920x1080逻辑内容在当前1920x1080屏幕的125%/150%缩放下不能完整显示；不以离屏或全屏替代普通窗口",
+    "samples": [
+      {
+        "id": "max-150",
+        "systemScalePercent": 150,
+        "windowState": "maximized",
+        "outer": null,
+        "inner": [
+          1280,
+          658
+        ],
+        "dpr": 1.5,
+        "proof": [
+          "console-max-150-width",
+          "console-max-150-height",
+          "console-max-150-dpr",
+          "recognition-max-150"
+        ],
+        "systemScaleBasis": "earlier setting screenshot in conversation, not archived here"
+      },
+      {
+        "id": "min-150",
+        "systemScalePercent": 150,
+        "windowState": "ordinary-user-minimum",
+        "outer": [
+          960,
+          642
+        ],
+        "inner": [
+          946,
+          604
+        ],
+        "dpr": 1.5,
+        "proof": [
+          "ordinary-150-min-user-report",
+          "console-min-150-outer",
+          "console-min-150-inner"
+        ],
+        "dprBasis": "earlier reading in unchanged 150% stage; not a fresh five-value array"
+      },
+      {
+        "id": "ordinary-125",
+        "systemScalePercent": 125,
+        "windowState": "ordinary",
+        "outer": [
+          1153,
+          769
+        ],
+        "inner": [
+          1138,
+          732
+        ],
+        "dpr": 1.25,
+        "proof": [
+          "settings-125",
+          "release-ordinary-125",
+          "console-ordinary-125-and-inp-error"
+        ]
+      },
+      {
+        "id": "max-125",
+        "systemScalePercent": 125,
+        "windowState": "maximized",
+        "outer": [
+          1538,
+          826
+        ],
+        "inner": [
+          1536,
+          802
+        ],
+        "dpr": 1.25,
+        "proof": [
+          "settings-125",
+          "release-max-125",
+          "console-max-125"
+        ]
+      },
+      {
+        "id": "max-100",
+        "systemScalePercent": 100,
+        "windowState": "maximized",
+        "outer": [
+          1920,
+          1040
+        ],
+        "inner": [
+          1920,
+          1017
+        ],
+        "dpr": 1,
+        "proof": [
+          "settings-restored-100",
+          "import-after-escape-100",
+          "console-max-100"
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "four-step-layout",
+      "status": "OBSERVED_SCOPED",
+      "expected": "四步及固定导航在实际窗口可达",
+      "actual": "150%最小实测普通窗口四页上下区可见；125%最大化发布底部与100%导入页可见；未观察到所示区域明显重叠",
+      "proof": [
+        "recognition-min-150-top",
+        "recognition-min-150-bottom",
+        "import-min-150-top",
+        "import-min-150-bottom",
+        "review-min-150-top",
+        "review-min-150-bottom-wrap",
+        "release-min-150-top",
+        "release-min-150-bottom",
+        "release-max-125",
+        "import-after-escape-100"
+      ]
+    },
+    {
+      "id": "long-text-wrap",
+      "status": "OBSERVED_SCOPED",
+      "expected": "长SHA/材料编号和复核表格不挤走控件",
+      "actual": "小窗展开SHA与UUID可读；复核长组合编号换为两行，列仍可读；底部6按钮换为5+1",
+      "proof": [
+        "import-sha-detail-min-150",
+        "review-min-150-table-wrap",
+        "review-min-150-bottom-wrap"
+      ]
+    },
+    {
+      "id": "keyboard-details",
+      "status": "OBSERVED_SCOPED_HISTORY",
+      "expected": "Space展开/收起、Tab跳过关闭详情内部按钮",
+      "actual": "150%大窗已按Space展开/收起，再Tab直接到选择文件；仅这些键盘动作，不是全键盘复核",
+      "proof": [
+        "workspace-expanded-150",
+        "import-collapsed-150"
+      ],
+      "basis": "screenshots plus earlier instructed keypress/user continuity"
+    },
+    {
+      "id": "authorized-body",
+      "status": "OBSERVED_SCOPED_HISTORY_NOT_CLOSED",
+      "expected": "原发布版4份正文只显示源内容一次",
+      "actual": "此前本轮四份授权UI回读均观察到所示正文一次；未核原始发布字节、独立合成标题/自然重复矩阵，UI-R07不关闭",
+      "proof": [],
+      "basis": "earlier conversation continuity summary; raw screenshots not in this archive"
+    },
+    {
+      "id": "authorized-lifecycle",
+      "status": "OBSERVED_SCOPED_HISTORY_NOT_CLOSED",
+      "expected": "切材料/切页/撤销/到期清旧正文，切页不等于撤销grant",
+      "actual": "此前观察切材料清正文、切签署页再回授权正文清且grant保留、主动撤销和本地计时到期清界面；未验后台旧grant拒用/切案/迟到/失败/版本变化",
+      "proof": [],
+      "basis": "earlier conversation continuity summary; raw screenshots not in this archive"
+    },
+    {
+      "id": "mapping-audit-readback",
+      "status": "OBSERVED_SCOPED_HISTORY",
+      "expected": "保留原案映射与原有审计",
+      "actual": "此前只读UI显示已创建、三项通过、原2026-10-16T06:58:19.547374Z/WB08-reviewer/mapping-recovered/succeeded/1条；未重建或重新恢复，raw head与审计未收",
+      "proof": [],
+      "basis": "earlier conversation continuity summary"
+    },
+    {
+      "id": "import-picker-cancel",
+      "status": "OBSERVED_SCOPED",
+      "expected": "退出选择忙态后继续原案回读",
+      "actual": "恢复100%后导入页显示选择/校验忙态、未读取0份；一次Esc后按钮恢复、4个原文件重新列出。选择动作来源未证，不认定导入丢失或后台变更已排除",
+      "proof": [
+        "import-busy-100",
+        "import-after-escape-100"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "T-CSP-01",
+      "status": "OPEN",
+      "classification": "PRODUCT_CONFIGURATION",
+      "summary": "正式renderer未配置CSP；T Console出现Insecure Content-Security-Policy警告",
+      "proof": [
+        "console-csp",
+        "console-ordinary-125-and-inp-error",
+        "console-max-100"
+      ],
+      "localReadOnlyEvidence": [
+        "desktop/renderer/index.html",
+        "desktop/electron/security.ts",
+        "full ZIP out/renderer/index.html"
+      ],
+      "boundary": "未证明显式unsafe-eval配置、案件处理失败或数据泄漏；不以隐藏警告解决"
+    },
+    {
+      "id": "T-CMD-01",
+      "status": "OPEN",
+      "classification": "LAUNCHER_SELF_CHECK_ANOMALY",
+      "summary": "此前自检窗口上方乱码及Node不是内部或外部命令；随后JSON显示PORTABLE-SELF-CHECK-OK、problems[]、verified30447、missing0、mismatch0",
+      "proof": [],
+      "basis": "earlier conversation continuity summary; original screenshot not archived here",
+      "boundary": "JSON通过与CMD异常分别记录，不称启动器无异常"
+    },
+    {
+      "id": "T-DEVTOOLS-INP-01",
+      "status": "ATTRIBUTED_TOOL_SIDE_NOT_PRODUCT_FIX",
+      "classification": "DEVTOOLS_INJECTED_LIVE_METRICS",
+      "summary": "VM125中INP上报t.entries[0].startTime读取空项；窗口标记window.devToolsReportSoftNavs，匹配官方已知问题",
+      "proof": [
+        "console-ordinary-125-and-inp-error",
+        "devtools-inp-source"
+      ],
+      "sources": [
+        "https://github.com/GoogleChrome/web-vitals/issues/792",
+        "https://raw.githubusercontent.com/electron/electron/v44.4.4/patches/devtools_frontend/live_metrics_handle_empty_inp_entries.patch"
+      ],
+      "boundary": "本次触发条件未证；未修改/升级/刷新应用；不关闭独立CSP问题"
+    }
+  ],
+  "remaining": [
+    "UI-A14精确尺寸的完整Windows系统DPI矩阵；不可达内容尺寸如实未执行",
+    "UI-A15所有辅助入口、大量清单、纯键盘决定、忙态/失败/禁用/切案/迟到响应完整状态",
+    "独立合成案的标题来源、自然重复、多段显示及全授权生命周期",
+    "UI-F01-F11/UI-A01-A13受影响写入关键链：策略、复核、人工/图片、发布、成功签署、版本、恢复及维护",
+    "T原始运行时/原件/发布/审计摘要绑定、离线/环境和清理闭环",
+    "CSP与CMD异常需本轮后定点修复、测试、重建再复测；不在本轮源码绑定期间修改"
+  ],
+  "historicalFullSuite": {
+    "tests": 1947,
+    "pass": 1883,
+    "fail": 64,
+    "exitCode": 1,
+    "preserved": true,
+    "rerun": false
+  },
+  "gates": {
+    "uiR07Closed": false,
+    "uiA14Complete": false,
+    "uiA15Complete": false,
+    "uiF01ToF11Complete": false,
+    "wb08Passed": false,
+    "wb09FreezeAllowed": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "cleanEnvironmentVerified": false
+  },
+  "nextCheckpoint": "先登记本轮有限证据与两项待修异常；后续使用独立合成案补关键链。不得重新创建或恢复原案映射补图。",
+  "noGithubPush": true
+}

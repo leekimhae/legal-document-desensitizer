@@ -1,0 +1,71 @@
+✔ the received T diagnostic archive retains its exact bytes (1.1698ms)
+✔ the actual V2 format and successor select a single bound resolution generation (186.0834ms)
+✔ the actual TXT bytes prove one Main UTF16 length refusal while code-point length and SHA agree (3.7772ms)
+✔ the OCR source is derived from blocks instead of comparing the accompanying Markdown (3.649ms)
+✔ four route bindings and both real PNG payloads agree with the supplied synthetic source pins (18.7268ms)
+✔ corrupt compressed bytes are refused instead of producing a diagnostic conclusion (7.4996ms)
+✔ valid-CRC archives with unsafe paths or substituted parsed text are still refused (35.8788ms)
+✔ a substituted resolution container is refused even when ZIP CRC and bytes are self-consistent (15.1076ms)
+✔ the failure checkpoint preserves source and UI evidence without claiming runtime attribution or acceptance (8.313ms)
+✔ this diagnostic suite is registered once and the current handoff names the bounded blocker (0.8193ms)
+✖ both analyzers refuse EOCD comments before a shared reader can select a forged directory (3.8649ms)
+✖ the diagnostic CLI never echoes malformed JSON input through its error message (237.9197ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 622.3774
+
+✖ failing tests:
+
+test at tests\product\wb08-t-ocr-source-diagnostic.test.mjs:163:1
+✖ both analyzers refuse EOCD comments before a shared reader can select a forged directory (3.8649ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /ZIP_SNAPSHOT_ENVELOPE_UNSUPPORTED/. Input:
+  
+  'Error: ZIP_READER: 1024 unread bytes in the central directory'
+  
+      at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:173:5
+      at async withTemporaryArchive (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:22:9)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:164:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: ZIP_READER: 1024 unread bytes in the central directory
+        at readCentralDirectory (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/zip-read.mjs:85:13)
+        at inspectZip (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/t-ui-synthetic-run-20261017/ocr-source-diagnostic/snapshot-integrity.mjs:65:19)
+        at Module.inspectSnapshot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/t-ui-synthetic-run-20261017/ocr-source-diagnostic/snapshot-integrity.mjs:150:63)
+        at integrity (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:18:106)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:173:5
+        at async withTemporaryArchive (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:22:9)
+        at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:164:3)
+        at async Test.run (node:internal/test_runner/test:1389:7),
+    expected: /ZIP_SNAPSHOT_ENVELOPE_UNSUPPORTED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-t-ocr-source-diagnostic.test.mjs:179:1
+✖ the diagnostic CLI never echoes malformed JSON input through its error message (237.9197ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /SECRET42/. Input:
+  
+  `{"passed":false,"error":"Unexpected token 'S', \\"SECRET42\\" is not valid JSON"}\n`
+  
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:185:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withTemporaryArchive (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:22:9)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ocr-source-diagnostic.test.mjs:180:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `{"passed":false,"error":"Unexpected token 'S', \\"SECRET42\\" is not valid JSON"}\n`,
+    expected: /SECRET42/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

@@ -198,6 +198,7 @@ export const MEMBERSHIP = {
   契约: [
     'tests/product/wb08-t-ui-observation.test.mjs',
     'tests/product/wb08-t-ui-synthetic-inputs.test.mjs',
+    'tests/product/wb08-t-ocr-source-diagnostic.test.mjs',
     'tests/product/wb05-final-proof.test.mjs',
     'tests/product/wb05-current-package-evidence.test.mjs',
     'tests/product/wb05-historical-evidence.test.mjs',

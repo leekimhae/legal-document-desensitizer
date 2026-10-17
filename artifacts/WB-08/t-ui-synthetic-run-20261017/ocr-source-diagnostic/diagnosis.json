@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-10-17",
+  "status": "T_SYNTHETIC_RETEST_BLOCKED_AT_REGION_PLAN",
+  "errorCode": "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
+  "errorEvidence": "user-text-report",
+  "workspaceId": "9228e43e-f276-4161-aeba-64d01d699ab6",
+  "caseCode": "WB08-UI合成复测-20261016",
+  "candidateArchiveSha256": "a10182ad97e099b6aff6b904870df2b8dbfa5f7eb3f6a5ea73b5e63720437721",
+  "productCommit": "8a0187a3a34b1f685a784aac50bccf8f7a8b66a0",
+  "toolingCommit": "a6979c1e475bf694e4bff40d9d1fceec12364bc0",
+  "candidateIdentityBasis": "previously-bound-candidate-not-new-live-process-attestation",
+  "archive": {
+    "file": "received.zip",
+    "bytes": 62812,
+    "sha256": "56d81bb5fd3b421d85951a325a99fb42e0c836eaacf2ba3da00809607edff3a7"
+  },
+  "sources": [
+    {
+      "path": "desktop/electron/case/case-controller.ts",
+      "checkoutSha256": "d196a65f9c2ac4e3d526b98d6858df6a3a2df3b4a3721be122f4f30fca814f15",
+      "gitBlobContentSha256": "06e5f2c82dfa13275de36858435e66dc636936f8780218c9b69ddeb9871abf1e",
+      "normalizedMatchesProductCommit": true
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/scan.py",
+      "checkoutSha256": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+      "gitBlobContentSha256": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+      "normalizedMatchesProductCommit": true
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/regions.py",
+      "checkoutSha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+      "gitBlobContentSha256": "5bfd6a8af20825fae4d974efb2e6d6cb21c65a226732ee95a043cbc268ee1433",
+      "normalizedMatchesProductCommit": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "input-archive-sha.png",
+      "attachment": "codex-clipboard-a5b396fe-f395-4a5e-8871-393b02c141cf.png",
+      "bytes": 84099,
+      "sha256": "aa75df446db906e803afb1710e97c4cbbf923ea5f6fd4dedea5e5c8322415299",
+      "width": 1004,
+      "height": 332
+    },
+    {
+      "file": "old-launcher-refusal.png",
+      "attachment": "codex-clipboard-d83af86b-ad70-49c9-a5fb-ecbfe75f0e41.png",
+      "bytes": 723886,
+      "sha256": "4680a244d15da9a6a399316c4e05513938d8ad7eb32e175af1cdad6071a886db",
+      "width": 1730,
+      "height": 929
+    },
+    {
+      "file": "old-launcher-process.png",
+      "attachment": "codex-clipboard-bc2a1e18-4703-447f-888b-19645d787045.png",
+      "bytes": 259622,
+      "sha256": "ea9f3fa0da5238bd7e9d160f4c928080598e7e2acc161490b686d7ffae666db0",
+      "width": 1063,
+      "height": 905
+    },
+    {
+      "file": "new-launcher-no-workspace.png",
+      "attachment": "codex-clipboard-f7f78344-6aa5-4197-b453-9b23a2733025.png",
+      "bytes": 672690,
+      "sha256": "5ef71ae67b0310a7f849fce2c4c0ad0014fba74514c6443458d107ef3af22f4e",
+      "width": 2400,
+      "height": 1298
+    },
+    {
+      "file": "review-before-resolution.png",
+      "attachment": "codex-clipboard-9b6341ff-674a-42f0-96fd-55001b1dea36.png",
+      "bytes": 586556,
+      "sha256": "6465aee3047ab5ce158012b287eab27990652556488f27ee72389e6a74147020",
+      "width": 2314,
+      "height": 1282
+    },
+    {
+      "file": "initial-resolution-complete.png",
+      "attachment": "codex-clipboard-eb98d4d4-4bde-43c2-abca-9a7fc509edad.png",
+      "bytes": 593193,
+      "sha256": "636802a3e9e9a39b31f2ae719883767ca3664b00e54cd5b6149d9c1410ec2d44",
+      "width": 2373,
+      "height": 1250
+    },
+    {
+      "file": "two-records-one-pending.png",
+      "attachment": "codex-clipboard-a9c74c54-278b-47b4-85a0-a696607ef840.png",
+      "bytes": 538749,
+      "sha256": "3ab06a90f0e3a16f60b26aa45c43a4e8401da13d1b07f254b3ed5d9e9b4d064e",
+      "width": 1973,
+      "height": 1145
+    }
+  ],
+  "userReports": {
+    "inputImportSucceeded": true,
+    "fourMaterialsParsed": true,
+    "categorySaveSucceeded": true,
+    "recognitionMaterials": 4,
+    "recognitionSuggestions": 2,
+    "bothRowsConfirmed": true,
+    "undecided": 0,
+    "finalDecisionRawJournalReceived": false
+  },
+  "snapshotChecks": {
+    "memberCount": 20,
+    "fileCount": 16,
+    "routeCount": 4,
+    "allFourSourcePinsMatched": true,
+    "ocrPageCount": 2,
+    "snapshotIntegrityPassed": true,
+    "selectedResolveGeneration": "ee78008f-d7ca-4b60-a298-bff38d06349f",
+    "allFourDerivedTextShaMatched": true
+  },
+  "defect": {
+    "id": "WB08-T-NONBMP-REGION-01",
+    "classification": "CONFIRMED_DETERMINISTIC_REFUSAL_CONDITION_IN_RECEIVED_DATA_AND_BOUND_SOURCE",
+    "affectedDocument": {
+      "documentId": "fa4af31e-b360-493b-8790-693d25cc12b8",
+      "sourceKind": "verified-text",
+      "jobId": "eb3332b2-aff5-4c41-bc84-f4dfdc101184",
+      "routeJobId": "0e88db92-22d7-4fc5-802c-cf8d1f313c91",
+      "textSHA": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "receiptSHA": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "receiptLength": 65,
+      "codePoints": 65,
+      "utf16Length": 66,
+      "mismatch": true,
+      "lengthMismatch": true,
+      "shaMismatch": false,
+      "nonBmpCodePoints": [
+        "U+20BB7"
+      ]
+    },
+    "sourceGuard": "desktop/electron/case/case-controller.ts:1175",
+    "description": "Main compares JavaScript UTF-16 length with the Python code-point length in the bound resolution receipt.",
+    "actualFirstRuntimeRefusalBranchVerified": false,
+    "ocrPageLossProven": false,
+    "mainLengthOnlyChangeSufficient": false,
+    "additionalBoundary": "Python regions also rejects non-BMP offset mismatches; a repair must preserve source hashes and define code-point/UTF-16 offset handling."
+  },
+  "actionBoundary": {
+    "productModified": false,
+    "candidateRebuilt": false,
+    "targetDataEdited": false,
+    "targetReparsed": false,
+    "specialCharacterRemoved": false,
+    "newPositiveCaseSubstituted": false,
+    "originalWorkspaceModified": false,
+    "archiveExtracted": false,
+    "nativeStarted": false
+  },
+  "limitations": [
+    "No imports manifest or imported original bytes in the provided ZIP.",
+    "No live target ACL/root registration or running package byte attestation.",
+    "The copied successor chain is internally valid; export completeness against live T is unverified.",
+    "The provided data proves a deterministic source guard refusal, not the first actual runtime branch.",
+    "User reports and UI screenshots do not replace the final decision journal."
+  ],
+  "gates": {
+    "wb08Passed": false,
+    "wb09FreezeAllowed": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "cleanEnvironmentVerified": false,
+    "powerLossTested": false
+  },
+  "next": "Keep this candidate and synthetic workspace as the failure checkpoint. Repair and rebuild separately, then retest mixed Unicode text and OCR without deleting characters or weakening receipt/offset checks."
+}

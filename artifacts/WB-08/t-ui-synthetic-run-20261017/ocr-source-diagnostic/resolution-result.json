@@ -1,0 +1,102 @@
+{
+  "zip": {
+    "bytes": 62812,
+    "sha256": "56d81bb5fd3b421d85951a325a99fb42e0c836eaacf2ba3da00809607edff3a7",
+    "memberCount": 20
+  },
+  "binding": {
+    "workspaceId": "9228e43e-f276-4161-aeba-64d01d699ab6",
+    "epochId": "36181a74-f949-4622-ba2f-204ebf1f6731",
+    "formatDigest": "e3f81d5cb06ca2eda261d7b49e69805af0142d1cbf327e10b95c70b81a24f30b",
+    "genesisDigest": "08dc93ea2785b252166c7874f646fc7995248f7e35bf0be8c092af2af40b4989",
+    "headDigest": "45d78f947c823fc8b10e9af0fe01b127724d56ec80d148d8506c68888f8707ef",
+    "sequence": 1,
+    "generationId": "ee78008f-d7ca-4b60-a298-bff38d06349f",
+    "containerDigest": "b533ad48aeaccc874a9f46a41644da4c5a98a2ffc806c019830aa1ee87cb2250",
+    "containerSelfDigest": "4337e2dbe52798ff9156d14fcdc36dc71069a1cd8e4d30a8cf0874cc56964245",
+    "containerAction": "resolve.run",
+    "terminalSuccessorPresent": false,
+    "chain": [
+      {
+        "sequence": 1,
+        "headDigest": "45d78f947c823fc8b10e9af0fe01b127724d56ec80d148d8506c68888f8707ef",
+        "generationId": "ee78008f-d7ca-4b60-a298-bff38d06349f",
+        "action": "resolve.run"
+      }
+    ],
+    "unreachableSuccessorCount": 0
+  },
+  "documents": [
+    {
+      "documentId": "78c73a41-271b-40c9-9fca-475f9a59fc25",
+      "sourceKind": "ocr",
+      "jobId": "cec5a95e-2703-4e81-8934-86f22b34d1e7",
+      "routeJobId": "9e720376-7e93-4a41-8b5f-956cdb074f39",
+      "textSHA": "55a4cad57d856109cb38f28f624f6bada982e8bbfd03a90dafcdfbd12495f706",
+      "receiptSHA": "55a4cad57d856109cb38f28f624f6bada982e8bbfd03a90dafcdfbd12495f706",
+      "receiptLength": 105,
+      "codePoints": 105,
+      "utf16Length": 105,
+      "mismatch": false,
+      "lengthMismatch": false,
+      "shaMismatch": false,
+      "nonBmpCodePoints": []
+    },
+    {
+      "documentId": "ae0f42a3-4e06-4ace-92b2-af3cdcc0ae9c",
+      "sourceKind": "verified-text",
+      "jobId": "e3b28adb-e5b4-4e0c-bb05-4154c54eeb93",
+      "routeJobId": "00f383f2-3b62-4e32-9f18-358beb0350e4",
+      "textSHA": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266",
+      "receiptSHA": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266",
+      "receiptLength": 31,
+      "codePoints": 31,
+      "utf16Length": 31,
+      "mismatch": false,
+      "lengthMismatch": false,
+      "shaMismatch": false,
+      "nonBmpCodePoints": []
+    },
+    {
+      "documentId": "fa4af31e-b360-493b-8790-693d25cc12b8",
+      "sourceKind": "verified-text",
+      "jobId": "eb3332b2-aff5-4c41-bc84-f4dfdc101184",
+      "routeJobId": "0e88db92-22d7-4fc5-802c-cf8d1f313c91",
+      "textSHA": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "receiptSHA": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "receiptLength": 65,
+      "codePoints": 65,
+      "utf16Length": 66,
+      "mismatch": true,
+      "lengthMismatch": true,
+      "shaMismatch": false,
+      "nonBmpCodePoints": [
+        "U+20BB7"
+      ]
+    },
+    {
+      "documentId": "fae543f9-83ac-49ee-ae67-550fd1087c07",
+      "sourceKind": "verified-text",
+      "jobId": "93f0eeaf-6a52-4b43-b258-1b5a9ac4abb6",
+      "routeJobId": "052f2970-92b3-4f3b-a4c6-dbe44edd1a14",
+      "textSHA": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907",
+      "receiptSHA": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907",
+      "receiptLength": 21,
+      "codePoints": 21,
+      "utf16Length": 21,
+      "mismatch": false,
+      "lengthMismatch": false,
+      "shaMismatch": false,
+      "nonBmpCodePoints": []
+    }
+  ],
+  "limitations": [
+    "Snapshot selection and terminal successor absence are verified only within this ZIP.",
+    "No running workspace registration or expected format digest was supplied.",
+    "Imports, original materials, and actual running product bytes are not verified.",
+    "Filesystem identity, ACL, path, lease, and concurrent mutation checks are not reproduced.",
+    "Historical attempt directories, OCR images/crops, and quality reports are not fully validated here.",
+    "A text mismatch proves the current Main text comparison would reject if earlier source checks succeed.",
+    "This diagnosis does not establish the first rejection in the observed run or product acceptance."
+  ]
+}

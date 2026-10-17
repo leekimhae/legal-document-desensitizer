@@ -1,0 +1,18 @@
+{
+  "command": "node --test tests/product/wb08-t-ui-observation.test.mjs tests/product/wb08-t-ui-synthetic-inputs.test.mjs tests/product/project-navigation.test.mjs tests/product/wb05-regression-membership.test.mjs",
+  "exitCode": 0,
+  "counts": {
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "scope": "Input integrity/evidence/navigation/membership only; no T product acceptance",
+  "log": "local-verification.log",
+  "firstAttempt": "local-verification-first-exit.json",
+  "firstAttemptFix": "Move two artifact-contract suites from unit membership to contract membership; input package unchanged",
+  "targetedLintExitCode": 0,
+  "independentInputReview": "No must-fix issue; exact ZIP members and source bytes independently checked",
+  "unchangedHistoricalFullSuiteFailures": 64
+}

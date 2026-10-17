@@ -1,0 +1,58 @@
+✔ project entry links resolve inside this checkout without requiring local runtime assets (28.749ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (2.6399ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.5956ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (3.4828ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (2.8618ms)
+✔ all OCR and mixed region case chains are complete unique privacy members (1.241ms)
+✔ T observation screenshots retain exact PNG bytes, dimensions and bounded paths (52.7989ms)
+✔ every direct screenshot reference resolves without promoting history-only observations (0.1701ms)
+✔ T partial observation is bound to the earlier candidate rather than the dirty checkout (0.8556ms)
+✔ measured outer and CSS content sizes remain distinct from requested matrix sizes (1.0717ms)
+✔ only the bounded UI observation round completes while all acceptance gates remain closed (0.2695ms)
+✔ product CSP and launcher anomalies remain open independently of the attributed DevTools error (0.1216ms)
+✔ pre-existing dirty files and four historical failure records retain their original bytes (6.1914ms)
+✔ current handoff points to partial T evidence and does not retain a current NOT_RUN claim (8.092ms)
+✔ new observation report, handoff and latest operation-log links resolve to real evidence (10.3394ms)
+✔ explicit user pause records an uncreated synthetic case without inventing shutdown completion (4.0674ms)
+✔ resumed T run records a different created workspace with no material import claimed (0.5979ms)
+✖ T evidence and synthetic-input suites are each registered once as contracts (0.9898ms)
+✔ T synthetic input manifest isolates four first-round files from the unverified later candidate (3.0772ms)
+✔ existing OCR and UTF8 fixtures retain their pinned raw source bytes in the T input copy (2.16ms)
+✔ new display controls use exact UTF8 without BOM and preserve every intended repetition (1.2336ms)
+✔ small T data ZIP has the exact member set and verifies CRC size SHA and every member byte (4.9975ms)
+✔ external SHA receipt identifies this input ZIP rather than the unchanged full runtime package (1.1043ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.2891
+
+✖ failing tests:
+
+test at tests\product\wb08-t-ui-observation.test.mjs:195:1
+✖ T evidence and synthetic-input suites are each registered once as contracts (0.9898ms)
+  AssertionError [ERR_ASSERTION]: tests/product/wb08-t-ui-observation.test.mjs
+  + actual - expected
+  
+    [
+  +   '单元'
+  -   '契约'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-observation.test.mjs:200:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '单元' ],
+    expected: [ '契约' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

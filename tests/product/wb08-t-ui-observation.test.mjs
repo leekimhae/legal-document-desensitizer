@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { MEMBERSHIP } from '../../tools/regression/categories.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const evidenceRoot = resolve(root, 'artifacts/WB-08/t-ui-observation-20261016');
@@ -119,7 +120,7 @@ test('current handoff points to partial T evidence and does not retain a current
   assert.match(handoff, /64.*失败|旧64项/);
   assert.match(handoff, /UI-A14\/15.*未完成/);
   const log = text('docs/操作日志.md');
-  assert.match(log.split('\n')[0], /T.*有限.*观察/);
+  assert.match(log, /^# 2026-10-16（WB-08：T新包有限只读UI观察结束，完整复测仍待）$/m);
   const report = text('artifacts/WB-08/t-ui-observation-20261016/README.md');
   assert.match(report, /不是.*完整.*验收/);
 });
@@ -171,4 +172,31 @@ test('explicit user pause records an uncreated synthetic case without inventing 
     assert.equal(sha256(bytes), shot.sha256);
   }
   assert.match(text('docs/verification/WB08-UI-统一修复与T复测-20261016.md'), /用户暂停[\s\S]*未完成创建/);
+});
+
+test('resumed T run records a different created workspace with no material import claimed', () => {
+  const runRoot = resolve(root, 'artifacts/WB-08/t-ui-synthetic-run-20261017');
+  const run = json(resolve(runRoot, 'case-created.json'));
+  assert.equal(run.status, 'SYNTHETIC_CASE_CREATED_UI_ONLY');
+  assert.equal(run.newWorkspaceId, '9228e43e-f276-4161-aeba-64d01d699ab6');
+  assert.notEqual(run.newWorkspaceId, receipt.originalCase.workspaceId);
+  assert.equal(run.originalWorkspaceId, receipt.originalCase.workspaceId);
+  assert.equal(run.caseCreationObserved, true);
+  assert.equal(run.visibleImportedCount, 0);
+  for (const flag of ['publicationParentVerified', 'inputsTransferredVerified', 'inputImportExecuted',
+    'originalMappingRecreated', 'originalMappingRestored', 'wb08Passed', 'wb09FreezeAllowed',
+    'functionalAcceptance', 'formalAcceptance', 'distributionAllowed', 'productionReady',
+    'cleanEnvironmentVerified', 'powerLossTested']) assert.equal(run[flag], false, flag);
+  const bytes = readFileSync(resolve(runRoot, run.screenshot.file));
+  assert.equal(bytes.length, run.screenshot.bytes);
+  assert.equal(sha256(bytes), run.screenshot.sha256);
+});
+
+test('T evidence and synthetic-input suites are each registered once as contracts', () => {
+  for (const suite of ['wb08-t-ui-observation', 'wb08-t-ui-synthetic-inputs']) {
+    const file = `tests/product/${suite}.test.mjs`;
+    const claims = Object.entries(MEMBERSHIP).flatMap(([category, members]) =>
+      members.filter(member => member === file).map(() => category));
+    assert.deepEqual(claims, ['契约'], file);
+  }
 });

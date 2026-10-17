@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "wb08-synthetic-inputs-only",
+  "preparedOn": "2026-10-17",
+  "preparedAgainstRepositoryHead": "c7443a297c08d0388ae3736670db7d8ec4154041",
+  "preparationHeadMeaning": "本地材料准备上下文，不是运行包源码或任何验收绑定",
+  "containsRuntimeOrProductFiles": false,
+  "intendedFullCandidateReference": {
+    "sourceCommit": "a6979c1e475bf694e4bff40d9d1fceec12364bc0",
+    "archiveSha256": "a10182ad97e099b6aff6b904870df2b8dbfa5f7eb3f6a5ea73b5e63720437721",
+    "meaning": "已存在候选的参考身份；本数据ZIP不替换、重建或重新验收该候选"
+  },
+  "stages": {
+    "firstRound": {
+      "path": "01-首轮正例-仅这4件",
+      "fileCount": 4,
+      "status": "PREPARED_NOT_EXECUTED_ON_T"
+    },
+    "laterCandidate": {
+      "path": "02-后续候选-待验证勿混入首轮",
+      "fileCount": 1,
+      "status": "NOT_VERIFIED_ON_T",
+      "importInFirstRound": false
+    }
+  },
+  "acceptance": {
+    "tInputRound": "NOT_RUN",
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false
+  },
+  "files": [
+    {
+      "path": "01-首轮正例-仅这4件/synthetic-small-scan.pdf",
+      "stage": "firstRound",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+      "purpose": "现成两页合成扫描件，供独立案真实OCR、图片复核和混合来源发布；不是OCR通过声明",
+      "source": {
+        "kind": "repository-fixture-raw-copy",
+        "repositoryPath": "tests/fixtures/WB-04/synthetic-small-scan.pdf",
+        "bytes": 46383,
+        "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+      }
+    },
+    {
+      "path": "01-首轮正例-仅这4件/txt-utf8.txt",
+      "stage": "firstRound",
+      "bytes": 116,
+      "sha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "purpose": "无显式Markdown标题、多段及Unicode字符；按原字节保留",
+      "source": {
+        "kind": "repository-fixture-raw-copy",
+        "repositoryPath": "tests/fixtures/T03.3/txt-utf8.txt",
+        "bytes": 116,
+        "sha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff"
+      }
+    },
+    {
+      "path": "01-首轮正例-仅这4件/UI-真实标题与重复.txt",
+      "stage": "firstRound",
+      "bytes": 75,
+      "sha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266",
+      "purpose": "真实标题和自然重复两段均保留；禁止正文全局去重",
+      "source": {
+        "kind": "explicit-synthetic-utf8-no-bom",
+        "bytes": 75,
+        "sha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266",
+        "encoding": "UTF-8 without BOM",
+        "lineEndings": "LF"
+      }
+    },
+    {
+      "path": "01-首轮正例-仅这4件/UI-标题首段同文.txt",
+      "stage": "firstRound",
+      "bytes": 49,
+      "sha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907",
+      "purpose": "真实标题与首段同文，实际两处均须保留",
+      "source": {
+        "kind": "explicit-synthetic-utf8-no-bom",
+        "bytes": 49,
+        "sha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907",
+        "encoding": "UTF-8 without BOM",
+        "lineEndings": "LF"
+      }
+    },
+    {
+      "path": "02-后续候选-待验证勿混入首轮/UI-清理后空内容.txt",
+      "stage": "laterCandidate",
+      "bytes": 45,
+      "sha256": "be612af9e318e9e7c8ff39884bd30f3f0139a0e17d2f3680bfeb4558b58abf1b",
+      "purpose": "仅HTML注释；清理后空显示为待验证推导，不混入首轮成功签署正例",
+      "source": {
+        "kind": "explicit-synthetic-utf8-no-bom",
+        "bytes": 45,
+        "sha256": "be612af9e318e9e7c8ff39884bd30f3f0139a0e17d2f3680bfeb4558b58abf1b",
+        "encoding": "UTF-8 without BOM",
+        "lineEndings": "no newline"
+      }
+    }
+  ]
+}

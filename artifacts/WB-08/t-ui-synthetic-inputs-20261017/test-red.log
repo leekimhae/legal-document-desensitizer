@@ -1,0 +1,92 @@
+✖ T synthetic input manifest isolates four first-round files from the unverified later candidate (2.3985ms)
+✖ existing OCR and UTF8 fixtures retain their pinned raw source bytes in the T input copy (1.0548ms)
+✖ new display controls use exact UTF8 without BOM and preserve every intended repetition (0.8434ms)
+✖ small T data ZIP has the exact member set and verifies CRC size SHA and every member byte (0.5475ms)
+✖ external SHA receipt identifies this input ZIP rather than the unchanged full runtime package (0.8636ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.3786
+
+✖ failing tests:
+
+test at tests\product\wb08-t-ui-synthetic-inputs.test.mjs:30:1
+✖ T synthetic input manifest isolates four first-round files from the unverified later candidate (2.3985ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\t-ui-synthetic-inputs-20261017\package\manifest.json'
+      at async open (node:internal/fs/promises:697:25)
+      at async readFile (node:internal/fs/promises:1348:14)
+      at async manifest (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:28:41)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:31:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\t-ui-synthetic-inputs-20261017\\package\\manifest.json'
+  }
+
+test at tests\product\wb08-t-ui-synthetic-inputs.test.mjs:46:1
+✖ existing OCR and UTF8 fixtures retain their pinned raw source bytes in the T input copy (1.0548ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\t-ui-synthetic-inputs-20261017\package\manifest.json'
+      at async open (node:internal/fs/promises:697:25)
+      at async readFile (node:internal/fs/promises:1348:14)
+      at async manifest (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:28:41)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:47:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\t-ui-synthetic-inputs-20261017\\package\\manifest.json'
+  }
+
+test at tests\product\wb08-t-ui-synthetic-inputs.test.mjs:60:1
+✖ new display controls use exact UTF8 without BOM and preserve every intended repetition (0.8434ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\t-ui-synthetic-inputs-20261017\package\manifest.json'
+      at async open (node:internal/fs/promises:697:25)
+      at async readFile (node:internal/fs/promises:1348:14)
+      at async manifest (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:28:41)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:61:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\t-ui-synthetic-inputs-20261017\\package\\manifest.json'
+  }
+
+test at tests\product\wb08-t-ui-synthetic-inputs.test.mjs:73:1
+✖ small T data ZIP has the exact member set and verifies CRC size SHA and every member byte (0.5475ms)
+  Error: ENOENT: no such file or directory, stat 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\t-ui-synthetic-inputs-20261017\WB08-T独立合成材料-20261017.zip'
+      at statSync (node:fs:1795:25)
+      at readCentralDirectory (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/zip-read.mjs:52:16)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:74:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'stat',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\t-ui-synthetic-inputs-20261017\\WB08-T独立合成材料-20261017.zip'
+  }
+
+test at tests\product\wb08-t-ui-synthetic-inputs.test.mjs:88:1
+✖ external SHA receipt identifies this input ZIP rather than the unchanged full runtime package (0.8636ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\t-ui-synthetic-inputs-20261017\WB08-T独立合成材料-20261017.zip'
+      at async open (node:internal/fs/promises:697:25)
+      at async readFile (node:internal/fs/promises:1348:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-t-ui-synthetic-inputs.test.mjs:89:17)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\t-ui-synthetic-inputs-20261017\\WB08-T独立合成材料-20261017.zip'
+  }

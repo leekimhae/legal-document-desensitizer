@@ -1,0 +1,13 @@
+{
+  "command": "node --test tests/product/wb08-t-ui-observation.test.mjs tests/product/wb08-t-ui-synthetic-inputs.test.mjs tests/product/project-navigation.test.mjs tests/product/wb05-regression-membership.test.mjs",
+  "exitCode": 1,
+  "counts": {
+    "tests": 23,
+    "pass": 22,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "scope": "Input integrity/evidence/navigation/membership only; no T product acceptance",
+  "log": "local-verification.log"
+}

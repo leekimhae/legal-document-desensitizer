@@ -196,6 +196,8 @@ export const MEMBERSHIP = {
   // repository's own governance baselines.  Named `*-contract` by construction,
   // so the rule that puts them here is a rule about their name.
   契约: [
+    'tests/product/wb08-t-ui-observation.test.mjs',
+    'tests/product/wb08-t-ui-synthetic-inputs.test.mjs',
     'tests/product/wb05-final-proof.test.mjs',
     'tests/product/wb05-current-package-evidence.test.mjs',
     'tests/product/wb05-historical-evidence.test.mjs',

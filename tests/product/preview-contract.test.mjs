@@ -63,7 +63,8 @@ const REQUESTS = [
   { id: 'blocked/offset-tampered', documents: previewBlockedDocuments, layout: 'full', damage: 'tamper-an-offset' },
   { id: 'blocked/claims-resolved', documents: previewBlockedDocuments, layout: 'full', damage: 'claim-the-case-is-resolved' },
   { id: 'cleared/relabelled-receipt', documents: previewClearedDocuments, layout: 'full', damage: 'relabel-the-receipt' },
-  { id: 'cleared/outside-the-basic-plane', documents: previewClearedDocuments, layout: 'full', damage: 'use-a-character-outside-the-basic-plane' },
+  { id: 'cleared/astral-current-source', documents: previewClearedDocuments, layout: 'full', damage: 'use-a-character-outside-the-basic-plane' },
+  { id: 'cleared/lone-surrogate', documents: previewClearedDocuments, layout: 'full', damage: 'use-a-lone-surrogate' },
   { id: 'cleared/unknown-layout', documents: previewClearedDocuments, layout: 'sideways' },
   { id: 'probe/unfinished', case: 'unplaced-name', layout: 'full' },
   { id: 'probe/finished', case: 'cleared-name', layout: 'focused' },
@@ -261,4 +262,17 @@ test('every refusal code is reachable from this language', () => {
   }
   assert.equal(new Set(Object.values(codes)).size, 3);
   assert.deepEqual([...SENSITIVE_PREVIEW_PANE_IDS], ['findings', 'source', 'redacted']);
+});
+
+test('a current non-BMP source is supported while lone surrogates remain refused', () => {
+  const answer = byId['cleared/astral-current-source'];
+  assert.equal(answer.error, null);
+  const preview = buildSensitivePreview(answer.documents, answer.receipt);
+  assert.deepEqual(preview, answer.preview);
+  const malformed = byId['cleared/lone-surrogate'];
+  assert.ok(malformed.documents.at(-1).text.endsWith('\uD800'));
+  assert.equal(malformed.error, 'SENSITIVE_PREVIEW_INPUT_INVALID');
+  const damaged = structuredClone(preview);
+  damaged.documents[0].source.text += '\uD800';
+  assert.equal(sensitivePreviewSchema.safeParse(damaged).success, false);
 });

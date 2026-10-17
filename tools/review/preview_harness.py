@@ -76,7 +76,7 @@ PROBES = {
 # Each one exists to make one named refusal reachable; a refusal vocabulary no
 # input can trigger is a promise with nothing behind it.
 DAMAGES = ('none', 'drop-a-document', 'tamper-an-offset', 'claim-the-case-is-resolved',
-           'relabel-the-receipt', 'use-a-character-outside-the-basic-plane')
+           'relabel-the-receipt', 'use-a-character-outside-the-basic-plane', 'use-a-lone-surrogate')
 
 
 def _policy(enabled):
@@ -138,10 +138,14 @@ def _damage(kind, documents, receipt):
         damaged = json.loads(json.dumps(receipt))
         damaged['resolved'] = not damaged['resolved']
         return documents, damaged
+    if kind == 'use-a-lone-surrogate':
+        malformed = [dict(entry) for entry in documents]
+        malformed[-1] = dict(malformed[-1], text=malformed[-1]['text'] + '\ud800')
+        return malformed, receipt
     if kind == 'use-a-character-outside-the-basic-plane':
         # Appended, not inserted, so the receipt's offsets still describe the
-        # text. Re-scan so the material binding is current: the refusal must
-        # come from the character guard, not from stale material.
+        # text. Re-scan so the material binding is current: this is now a
+        # supported scalar source, rather than a stale-material refusal.
         outside = [dict(entry) for entry in documents]
         outside[-1] = dict(outside[-1], text=outside[-1]['text'] + '\U0001f600')
         current = sensitive.resolve(outside, {'policyVersion': receipt['policyVersion'],
@@ -476,7 +480,8 @@ def sweep():
                 'tamper-an-offset': 'SENSITIVE_PREVIEW_INPUT_INVALID',
                 'claim-the-case-is-resolved': 'SENSITIVE_PREVIEW_INPUT_INVALID',
                 'relabel-the-receipt': 'SENSITIVE_PREVIEW_INPUT_INVALID',
-                'use-a-character-outside-the-basic-plane': 'SENSITIVE_PREVIEW_INPUT_INVALID',
+                'use-a-character-outside-the-basic-plane': None,
+                'use-a-lone-surrogate': 'SENSITIVE_PREVIEW_INPUT_INVALID',
                 'unknown-layout': 'SENSITIVE_PREVIEW_LAYOUT_INVALID',
                 'unfinished-case': 'SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE'}
     mismatched = {label: refusals[label] for label in expected if refusals[label] != expected[label]}
@@ -547,7 +552,7 @@ def main():
         document = sweep()
     else:
         document = preview_request()
-    sys.stdout.write(json.dumps(document, ensure_ascii=False, sort_keys=True))
+    sys.stdout.write(json.dumps(document, ensure_ascii=True, sort_keys=True))
     return 0
 
 

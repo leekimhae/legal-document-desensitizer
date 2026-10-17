@@ -1,3 +1,4 @@
+import { unicodeCodePoints, unicodeCodePointLength, unicodeScalarTextSchema } from './unicode-text.ts';
 // The hand-written word rules (`sensitive-manual-v1`), as the renderer and the
 // acceptance read them.
 //
@@ -113,10 +114,9 @@ export const sensitiveManualRecordKindSchema = z.enum(SENSITIVE_MANUAL_RECORD_KI
 // key tuple a pin publishes and the shape a validator enforces are one declaration
 // read twice rather than two lists that have to be kept in step by hand.
 const shas = z.string().regex(/^[a-f0-9]{64}$/);
-const textSchema = z.string().min(1).max(SENSITIVE_MANUAL_MAX_TEXT);
-// Offsets index the material's own text; they are code points in the engine and
-// UTF-16 code units here, which is why a text that leaves the basic plane is
-// refused by the engine rather than measured by an index no two languages agree on.
+const textSchema = unicodeScalarTextSchema(1, SENSITIVE_MANUAL_MAX_TEXT);
+// Offsets index Unicode scalar values in the material on both sides.
+// The renderer converts DOM UTF-16 selections before these coordinates travel.
 const offsetSchema = z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT);
 const pageNumberSchema = z.number().int().min(1).max(20);
 // Repeated from the review contract rather than imported: the two spellings are
@@ -299,6 +299,7 @@ export const sensitiveManualPlanSchema = z.strictObject(planShape).superRefine((
     invalid('A plan is labelled with the scope it was asked for');
   const documents = new Map<string, (typeof plan.materials)[number]>();
   for (const material of plan.materials) {
+    const points = unicodeCodePoints(material.text);
     if (documents.has(material.documentId)) invalid('Two materials share one document id');
     documents.set(material.documentId, material);
     // The paragraphs *are* the text, read in one pass, and this is the running
@@ -312,27 +313,25 @@ export const sensitiveManualPlanSchema = z.strictObject(planShape).superRefine((
       if (paragraph.textStart !== cursor) invalid('A paragraph does not begin where the one before it ended');
       cursor = paragraph.textStart + paragraph.length + 1;
     });
-    if (cursor - 1 !== material.text.length)
+    if (cursor - 1 !== points.length)
       invalid('The paragraphs are not the text split on its newlines');
-    if ([...material.text].length !== material.text.length)
-      invalid('A character outside the basic plane has no single index in both languages');
     if (material.pages !== null) {
       let pageCursor = 0;
       material.pages.forEach((page, index) => {
         if (page.page !== index + 1) invalid('Pages are numbered by their place in the material');
-        if (page.start !== pageCursor || page.end <= page.start || page.end > material.text.length)
+        if (page.start !== pageCursor || page.end <= page.start || page.end > points.length)
           invalid('A page map that does not partition the text reports a hit on no page, or on two');
         pageCursor = page.end;
       });
-      if (pageCursor !== material.text.length) invalid('The page map does not reach the end of the text');
+      if (pageCursor !== points.length) invalid('The page map does not reach the end of the text');
     }
     // A rule's hits land on the material once each and never overlap: two hits over
     // one character would leave the draft depending on which was spliced first.
     material.hits.forEach((hit, index) => {
       if (hit.documentId !== material.documentId) invalid('A hit is filed under a material it is not in');
-      if (!(hit.start < hit.end) || hit.end > material.text.length)
+      if (!(hit.start < hit.end) || hit.end > points.length)
         invalid('A hit that is empty or past the end of its material describes nothing');
-      if (material.text.slice(hit.start, hit.end) !== hit.text)
+      if (points.slice(hit.start, hit.end).join('') !== hit.text)
         invalid('A hit is not the material\'s words at the coordinates it reports');
       const segments = manualHitSegments(material.paragraphs, hit.start, hit.end);
       if (JSON.stringify(segments) !== JSON.stringify(hit.segments))
@@ -359,7 +358,7 @@ export const sensitiveManualPlanSchema = z.strictObject(planShape).superRefine((
   const chosen = documents.get(selection.documentId);
   if (chosen === undefined) invalid('The selection is in a material this plan does not carry');
   else {
-    if (chosen.text.slice(selection.start, selection.end) !== selection.text)
+    if (unicodeCodePoints(chosen.text).slice(selection.start, selection.end).join('') !== selection.text)
       invalid('The selection is not the material\'s words at the coordinates it reports');
     if (selection.end - selection.start !== selection.length)
       invalid('A selection\'s length is not the distance between its ends');
@@ -500,19 +499,19 @@ export const sensitiveManualJournalSchema = z.strictObject(journalShape).superRe
 const pieceShape = {
   kind: z.enum(['plain', 'token']),
   ruleId: ruleIdSchema.nullable(),
-  text: z.string().min(0).max(SENSITIVE_MANUAL_MAX_TEXT),
+  text: unicodeScalarTextSchema(0, SENSITIVE_MANUAL_MAX_TEXT),
 };
 export const SENSITIVE_MANUAL_PIECE_KEYS = Object.keys(pieceShape) as readonly string[];
 export const sensitiveManualPieceSchema = z.strictObject(pieceShape).superRefine((piece, ctx) => {
   if ((piece.kind === 'token') !== (piece.ruleId !== null))
     ctx.addIssue({ code: 'custom', message: 'A token piece names the rule that produced it, and a plain one names none' });
-  if (piece.kind === 'token' && piece.text.length === 0)
+  if (piece.kind === 'token' && unicodeCodePointLength(piece.text) === 0)
     ctx.addIssue({ code: 'custom', message: 'A token replaces words with something' });
 });
 
 const draftDocumentShape = {
   documentId: documentIdSchema,
-  text: z.string().min(0).max(SENSITIVE_MANUAL_MAX_TEXT),
+  text: unicodeScalarTextSchema(0, SENSITIVE_MANUAL_MAX_TEXT),
   length: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT),
   pieces: z.array(sensitiveManualPieceSchema).min(1).max(2 * SENSITIVE_MANUAL_MAX_HITS_PER_RULE + 1),
   replacedHitCount: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
@@ -599,7 +598,7 @@ export const sensitiveManualDraftSchema = z.strictObject(draftShape).superRefine
     documents.set(document.documentId, document);
     if (document.pieces.map((piece) => piece.text).join('') !== document.text)
       invalid('A draft is not its pieces read in order');
-    if (document.text.length !== document.length) invalid('A draft\'s length is not the length of its text');
+    if (unicodeCodePointLength(document.text) !== document.length) invalid('A draft\'s length is not the length of its text');
     // The headline, in its manual-rule form: one token piece per hit, in order,
     // carrying that rule's token.  A draft where a hit has no piece is a draft that
     // still shows words the rule claims are gone.
@@ -621,9 +620,9 @@ export const sensitiveManualDraftSchema = z.strictObject(draftShape).superRefine
     if (document.redactedCharacterCount !== characters)
       invalid('A draft\'s character count is not the characters its hits cover');
     const plain = document.pieces.filter((piece) => piece.kind === 'plain')
-      .reduce((total, piece) => total + piece.text.length, 0);
+      .reduce((total, piece) => total + unicodeCodePointLength(piece.text), 0);
     if (document.plainCharacterCount !== plain) invalid('The plain pieces are not the characters they say they are');
-    const tokens = pieces.reduce((total, piece) => total + piece.text.length, 0);
+    const tokens = pieces.reduce((total, piece) => total + unicodeCodePointLength(piece.text), 0);
     if (document.tokenCharacterCount !== tokens) invalid('The token pieces are not the characters they say they are');
     if (document.length !== document.plainCharacterCount + document.tokenCharacterCount)
       invalid('A draft is its plain characters and its tokens and nothing else');
@@ -716,15 +715,16 @@ export type SensitiveManualSegment = Readonly<{ paragraphIndex: number; start: n
 // text differently would put a selection in the wrong paragraph while every offset
 // on it still looked plausible.
 export function manualParagraphsOf(text: string): readonly SensitiveManualParagraph[] {
+  const points = unicodeCodePoints(text);
   const paragraphs: SensitiveManualParagraph[] = [];
   let start = 0;
-  for (let index = 0; index < text.length; index += 1) {
-    if (text[index] === '\n') {
+  for (let index = 0; index < points.length; index += 1) {
+    if (points[index] === '\n') {
       paragraphs.push({ index: paragraphs.length, textStart: start, length: index - start });
       start = index + 1;
     }
   }
-  paragraphs.push({ index: paragraphs.length, textStart: start, length: text.length - start });
+  paragraphs.push({ index: paragraphs.length, textStart: start, length: points.length - start });
   return paragraphs;
 }
 
@@ -758,15 +758,16 @@ export function manualPagesOf(
 // ranges must be ordered and disjoint; anything else has no single reading, which is
 // why this throws rather than sorting them.
 export function manualPlainOf(text: string, ranges: ReadonlyArray<{ readonly start: number; readonly end: number }>): string {
+  const points = unicodeCodePoints(text);
   let cursor = 0;
   let plain = '';
   for (const range of ranges) {
-    if (range.start < cursor || range.end < range.start || range.end > text.length)
+    if (range.start < cursor || range.end < range.start || range.end > points.length)
       throw new SensitiveManualError('SENSITIVE_MANUAL_INPUT_INVALID');
-    plain += text.slice(cursor, range.start);
+    plain += points.slice(cursor, range.start).join('');
     cursor = range.end;
   }
-  return plain + text.slice(cursor);
+  return plain + points.slice(cursor).join('');
 }
 
 // How many characters a rule reaches, per material, and in total - the number the

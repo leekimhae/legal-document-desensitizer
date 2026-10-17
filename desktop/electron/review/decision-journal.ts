@@ -1,3 +1,4 @@
+import { unicodeCodePoints, unicodeCodePointLength } from '../../shared/unicode-text.ts';
 import { sourceBindingsSchema, sourcesMatch } from '../../shared/source-binding.ts';
 // The decision trail as the main process keeps it.
 //
@@ -9,13 +10,9 @@ import { sourceBindingsSchema, sourcesMatch } from '../../shared/source-binding.
 // the refusals they produce, so "the two sides agree about this case" is a
 // measurement rather than a hope.
 //
-// Two rules from the engine are repeated here rather than imported, because
-// importing them would make one board's evidence depend on another board's file:
-// the row shape a decision binds to, and the basic-plane guard.  The engine
-// counts offsets in code points, JavaScript slices UTF-16 code units, and a text
-// outside the basic plane would be located at different offsets in the two
-// languages - so such a case is refused on both sides instead of being handled
-// differently by each.
+// Rows and source offsets retain the engine's Unicode code-point coordinates.
+// Scalar arrays preserve those coordinates when JavaScript composes a draft;
+// lone surrogates remain invalid input.
 import { createHash } from 'node:crypto';
 import {
   SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISIONS_V1, SENSITIVE_DECISION_KINDS, SENSITIVE_DECISION_KEEP_KIND,
@@ -375,7 +372,8 @@ function preparedDocuments(raw: unknown): { documentId: string; text: string }[]
     if (Object.keys(entry).length !== 2 || !('documentId' in entry) || !('text' in entry)) throw new SensitiveDecisionError();
     const { documentId, text } = entry as { documentId: unknown; text: unknown };
     if (typeof documentId !== 'string' || documentId.length === 0 || seen.has(documentId)
-      || typeof text !== 'string' || [...text].length !== text.length) throw new SensitiveDecisionError();
+      || typeof text !== 'string') throw new SensitiveDecisionError();
+    try { unicodeCodePointLength(text); } catch { throw new SensitiveDecisionError(); }
     seen.add(documentId);
     prepared.push({ documentId, text });
   }
@@ -412,12 +410,13 @@ export function applyDecisions(documents: unknown, listing: unknown, journal: un
   const outcomes: Record<string, unknown>[] = [];
   const out = prepared.map((entry) => {
     const text = entry.text;
+    const points = unicodeCodePoints(text);
     const pieces: string[] = [];
     let cursor = 0;
     let substitutedCount = 0;
     for (const row of grouped.get(entry.documentId) ?? []) {
       const { start, end } = row;
-      if (!(start >= 0 && start < end && end <= text.length && start >= cursor) || text.slice(start, end) !== row.text)
+      if (!(start >= 0 && start < end && end <= points.length && start >= cursor) || points.slice(start, end).join('') !== row.text)
         throw new SensitiveDecisionError();
       const state = stateOf.get(row.rowId)!.state;
       let replacement: string;
@@ -426,15 +425,15 @@ export function applyDecisions(documents: unknown, listing: unknown, journal: un
         replacement = stateOf.get(row.rowId)!.token as string;
         substitutedCount += 1;
       } else replacement = row.text;
-      pieces.push(text.slice(cursor, start), replacement);
+      pieces.push(points.slice(cursor, start).join(''), replacement);
       cursor = end;
       outcomes.push({ rowId: row.rowId, documentId: entry.documentId, state,
         token: state === 'confirm' || state === 'edit' ? replacement : null,
         replacement, start, end });
     }
-    pieces.push(text.slice(cursor));
+    pieces.push(points.slice(cursor).join(''));
     const joined = pieces.join('');
-    return { documentId: entry.documentId, text: joined, length: joined.length,
+    return { documentId: entry.documentId, text: joined, length: unicodeCodePointLength(joined),
       substitutedCount, untouchedCount: (grouped.get(entry.documentId) ?? []).length - substitutedCount };
   });
   const stats = view.stats;
@@ -452,9 +451,9 @@ export function applyDecisions(documents: unknown, listing: unknown, journal: un
       untouchedCount: out.reduce((total, document) => total + document.untouchedCount, 0),
       undecidedCount: stats.undecidedCount,
       keptCharacterCount: rows.filter((row) => stateOf.get(row.rowId)!.state === SENSITIVE_DECISION_KEEP_KIND)
-        .reduce((total, row) => total + row.text.length, 0),
+        .reduce((total, row) => total + unicodeCodePointLength(row.text), 0),
       undecidedCharacterCount: rows.filter((row) => stateOf.get(row.rowId)!.state === SENSITIVE_DECISION_UNDECIDED)
-        .reduce((total, row) => total + row.text.length, 0),
+        .reduce((total, row) => total + unicodeCodePointLength(row.text), 0),
       readyToPublish: stats.readyToPublish,
     },
   };

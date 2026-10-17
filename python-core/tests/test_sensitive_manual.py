@@ -758,9 +758,9 @@ class Vocabulary(unittest.TestCase):
         self.assertEqual('SENSITIVE_MANUAL_INPUT_INVALID',
                          refusal(lambda: manual.plan_manual(hole, M1_LISTING, journal0(),
                                                             request('m1', 0, 4, 'name'), SALT)))
-        astral = [{'documentId': 'z', 'text': '身份证号 ' + IDENT + '\U0001f600'}]
+        malformed = [{'documentId': 'z', 'text': '身份证号 ' + IDENT + '\ud800'}]
         self.assertEqual('SENSITIVE_MANUAL_INPUT_INVALID',
-                         refusal(lambda: manual.plan_manual(astral, listing_of(astral), journal0(),
+                         refusal(lambda: manual.plan_manual(malformed, M1_LISTING, journal0(),
                                                             request('z', 0, 4, 'name'), SALT)))
         renamed = json.loads(json.dumps(M1))
         renamed[1]['documentId'] = 'm1'

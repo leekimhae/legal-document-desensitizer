@@ -14,9 +14,10 @@ test('WB05 final regression includes every current WB05 suite and authenticated 
 
 test('all OCR and mixed region case chains are complete unique privacy members', async () => {
   const files = (await readdir('tests/product'))
-    .filter(name => /^region-(?:mixed-)?case-chain\.test\.mjs$/u.test(name))
+    .filter(name => /^region-(?:(?:mixed|unicode)-)?case-chain\.test\.mjs$/u.test(name))
     .map(name => `tests/product/${name}`).sort();
-  assert.deepEqual(files, ['tests/product/region-case-chain.test.mjs', 'tests/product/region-mixed-case-chain.test.mjs']);
+  assert.deepEqual(files, ['tests/product/region-case-chain.test.mjs', 'tests/product/region-mixed-case-chain.test.mjs',
+    'tests/product/region-unicode-case-chain.test.mjs']);
   for (const file of files) {
     const categories = Object.entries(MEMBERSHIP).flatMap(([category, members]) =>
       members.filter(member => member === file).map(() => category));

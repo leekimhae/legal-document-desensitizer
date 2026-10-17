@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import test from 'node:test';
+import { unicodeCodePointLength } from '../../desktop/shared/unicode-text.ts';
 
 // Execute the unchanged Main function bodies, substituting only storage/engine
 // boundaries. The native mixed-case test covers complete dispatch and sidecar.
@@ -15,7 +16,7 @@ assert.ok(start >= 0 && end > start);
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const names = ['input', 'caseRootOf', 'withCaseLock', 'readCommitted', 'sensitiveResolutionReceiptSchema',
   'routes', 'SidecarError', 'CaseRefusal', 'sha256', 'canonical', 'runCaseJob', 'engineDeps', 'deps',
-  'sensitiveRegionPlanSchema'];
+  'sensitiveRegionPlanSchema', 'unicodeCodePointLength'];
 const invoke = new AsyncFunction(...names, stripTypeScriptTypes(source.slice(start, end))
   + '\nreturn await handleRegionPlan(input);');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -26,19 +27,20 @@ const doc = (documentId, sourceKind) => ({ sourceKind, sourceSha256: sha256(docu
   material: { documentId, text: `text ${documentId}`, ...(sourceKind === 'ocr' ? { pages: [{ page: 1 }] } : {}) },
   ...(sourceKind === 'ocr' ? { imageFiles: [{ page: 1 }] } : {}) });
 const all = [doc('scan', 'ocr'), doc('docx', 'verified-text'), doc('txt', 'verified-text'), doc('pdf', 'verified-text')];
-async function run({ imported = all.map(d => ({ materialId: d.material.documentId })), mutate = d => d } = {}) {
+async function run({ documents = all, imported = documents.map(d => ({ materialId: d.material.documentId })), mutate = d => d,
+  receiptLength = text => [...text].length } = {}) {
   let staged;
   const routes = {
     inputs: async () => imported,
-    parsedTextSource: async (_, id) => mutate(structuredClone(all.find(d => d.material.documentId === id))),
+    parsedTextSource: async (_, id) => mutate(structuredClone(documents.find(d => d.material.documentId === id))),
     ocrSource: async (_, id) => id === 'scan' ? all[0] : null,
   };
-  const receipt = { documents: all.map(d => ({ documentId: d.material.documentId,
-    textLength: d.material.text.length, textSha256: sha256(d.material.text) })) };
+  const receipt = { documents: documents.map(d => ({ documentId: d.material.documentId,
+    textLength: receiptLength(d.material.text), textSha256: sha256(d.material.text) })) };
   const result = await invoke({ workspaceId: 'case' }, async () => 'root', async (_, work) => work({}),
     async () => ({ kind: 'ok', container: { payload: receipt } }), { parse: v => v }, routes,
     SourceError, Refusal, sha256, JSON.stringify, async (_, request) => { staged = request.regionStage; return { receipt: { ok: true } }; },
-    () => ({}), {}, { parse: v => v });
+    () => ({}), {}, { parse: v => v }, unicodeCodePointLength);
   return { result, staged };
 }
 test('mixed Main region input retains four sources while projecting only the OCR page', async () => {
@@ -47,6 +49,26 @@ test('mixed Main region input retains four sources while projecting only the OCR
   assert.deepEqual(staged.payload.caseDocuments.map(d => d.sourceKind), ['ocr', 'verified-text', 'verified-text', 'verified-text']);
   assert.deepEqual(staged.payload.materials.map(d => d.documentId), ['scan']);
   assert.deepEqual(staged.sources.map(d => d.documentId), ['scan']);
+});
+
+test('Main accepts the actual T supplementary-character TXT bound by Python code-point length', async () => {
+  const documents = structuredClone(all);
+  const text = readFileSync('tests/fixtures/T03.3/txt-utf8.txt', 'utf8');
+  assert.equal(text.length, 66);
+  assert.equal([...text].length, 65);
+  documents[2].material.text = text;
+  const { staged } = await run({ documents });
+  assert.equal(staged.payload.caseDocuments[2].text, text);
+  assert.deepEqual(staged.payload.materials.map(document => document.documentId), ['scan']);
+});
+
+test('Main still rejects a forged UTF16 length or unpaired surrogate instead of weakening source binding', async () => {
+  const documents = structuredClone(all);
+  documents[2].material.text = '𠮷后13800138000';
+  await assert.rejects(run({ documents, receiptLength: text => text.length }),
+    { code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE' });
+  documents[2].material.text = '\uD800';
+  await assert.rejects(run({ documents }), { code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE' });
 });
 test('Main refuses an extra or missing current import instead of planning an incomplete old receipt', async () => {
   for (const imported of [all.slice(1).map(d => ({ materialId: d.material.documentId })),

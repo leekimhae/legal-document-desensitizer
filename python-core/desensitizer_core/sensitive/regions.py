@@ -102,6 +102,7 @@ import zlib
 
 from . import categories
 from . import review
+from .unicode_text import is_scalar_text
 # Borrowed, not restated: a material whose document id the resolution layer would
 # refuse could describe a case the engine has never seen.
 from .resolution import (_DOCUMENT_ID, MAX_DOCUMENTS, RESOLUTION_VERSION,  # noqa: F401
@@ -405,12 +406,12 @@ def _materials(raw, *, verified_images=False):
             raise RegionError()
         document_id, text, pages = entry['documentId'], entry['text'], entry['pages']
         if (type(document_id) is not str or not _DOCUMENT_ID.match(document_id)
-                or document_id in seen or type(text) is not str or not text
+                or document_id in seen or not is_scalar_text(text) or not text
                 or len(text) > MAX_TEXT):
             raise RegionError()
-        # Same reason as T06.2: offsets are code points here and UTF-16 code units
-        # in the renderer, so a text that leaves the basic plane is refused by name
-        # on both sides rather than sliced into a wrong box on one of them.
+        # OCR keeps its existing BMP-only image-block coordinate contract.
+        # This narrower projection must not constrain the complete cohort of
+        # verified ordinary text, whose offsets use Unicode code points.
         if len(text.encode('utf-16-le')) != 2 * len(text):
             raise RegionError()
         if type(pages) not in (list, tuple) or not pages or len(pages) > MAX_PAGES:
@@ -491,10 +492,11 @@ def _case_sources(prepared, listing, documents):
             raise RegionError()
         try:
             encoded = text.encode('utf-8')
-            same_offsets = len(text.encode('utf-16-le')) == 2 * len(text)
         except UnicodeError:
             raise RegionError() from None
-        if (not same_offsets or document_id != bound['documentId']
+        if ((document['sourceKind'] == 'ocr'
+             and len(text.encode('utf-16-le')) != 2 * len(text))
+                or document_id != bound['documentId']
                 or len(text) != bound['textLength']
                 or hashlib.sha256(encoded).hexdigest() != bound['textSha256']):
             raise RegionError('SENSITIVE_REGION_REGION_STALE')

@@ -62,6 +62,7 @@ sys.dont_write_bytecode = True
 
 from . import categories
 from . import review
+from .unicode_text import is_scalar_text
 # `_DOCUMENT_ID` is the engine's own rule for what a document id may look like.
 # Borrowed rather than restated: a preview that accepted an id the resolution
 # layer would refuse could describe a case the engine has never seen.
@@ -134,13 +135,10 @@ def _documents(raw):
         if (type(document_id) is not str or not _DOCUMENT_ID.match(document_id)
                 or type(text) is not str or document_id in seen):
             raise PreviewError()
-        # The offsets this layer publishes are code points, because that is what
-        # the engine's spans mean.  The renderer slices the text with them, and
-        # JavaScript counts UTF-16 code units, so the two agree only while every
-        # character is inside the basic plane.  A text that leaves it is refused
-        # by name on *both* sides rather than sliced into a draft whose
-        # highlights sit at the wrong offsets in one of the two languages.
-        if len(text.encode('utf-16-le')) != 2 * len(text):
+        # Engine spans and renderer projections use Unicode code points.
+        # Valid supplementary characters remain intact; lone surrogates cannot
+        # bind to the UTF-8 source bytes and are refused before any projection.
+        if not is_scalar_text(text):
             raise PreviewError()
         seen.add(document_id)
         prepared.append({'documentId': document_id, 'text': text})

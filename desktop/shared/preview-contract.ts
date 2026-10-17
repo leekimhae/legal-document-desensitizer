@@ -1,3 +1,4 @@
+import { unicodeCodePoints, unicodeCodePointLength, unicodeScalarTextSchema } from './unicode-text.ts';
 import { sourcesMatch } from './source-binding.ts';
 import { z } from 'zod';
 import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema } from './sensitive-contract.ts';
@@ -122,7 +123,7 @@ export const sensitivePreviewOccurrenceSchema = z.strictObject({
   mentionId: mentionIdSchema,
   categoryId: sensitiveCategoryIdSchema,
   risk: sensitiveReviewRiskSchema,
-  text: z.string().min(1).max(SENSITIVE_PREVIEW_MAX_TEXT),
+  text: unicodeScalarTextSchema(1, SENSITIVE_PREVIEW_MAX_TEXT),
   // `null` while the engine has no token for this occurrence, which is exactly
   // what makes the Agent side unpublishable.
   token: tokenSchema.nullable(),
@@ -131,16 +132,16 @@ export const sensitivePreviewOccurrenceSchema = z.strictObject({
 }).superRefine((occurrence, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   if (occurrence.end <= occurrence.start) invalid('An occurrence span must be non-empty');
-  if (occurrence.end - occurrence.start !== occurrence.text.length)
+  if (occurrence.end - occurrence.start !== unicodeCodePointLength(occurrence.text))
     invalid('An occurrence span disagrees with the value it covers');
 });
 
 export const sensitivePreviewSourceSchema = z.strictObject({
-  text: z.string().min(1).max(SENSITIVE_PREVIEW_MAX_TEXT),
+  text: unicodeScalarTextSchema(1, SENSITIVE_PREVIEW_MAX_TEXT),
   length: z.number().int().min(1).max(SENSITIVE_PREVIEW_MAX_TEXT),
   occurrences: z.array(sensitivePreviewOccurrenceSchema).max(SENSITIVE_PREVIEW_MAX_OCCURRENCES),
 }).superRefine((source, ctx) => {
-  if (source.length !== source.text.length)
+  if (source.length !== unicodeCodePointLength(source.text))
     ctx.addIssue({ code: 'custom', message: 'The source length disagrees with its text' });
 });
 
@@ -159,11 +160,11 @@ export const sensitivePreviewSpanSchema = z.strictObject({
 });
 
 export const sensitivePreviewAgentSchema = z.strictObject({
-  text: z.string().min(1).max(SENSITIVE_PREVIEW_MAX_TEXT),
+  text: unicodeScalarTextSchema(1, SENSITIVE_PREVIEW_MAX_TEXT),
   length: z.number().int().min(1).max(SENSITIVE_PREVIEW_MAX_TEXT),
   spans: z.array(sensitivePreviewSpanSchema).max(SENSITIVE_PREVIEW_MAX_OCCURRENCES),
 }).superRefine((agent, ctx) => {
-  if (agent.length !== agent.text.length)
+  if (agent.length !== unicodeCodePointLength(agent.text))
     ctx.addIssue({ code: 'custom', message: 'The Agent length disagrees with its text' });
 });
 
@@ -174,6 +175,7 @@ export const sensitivePreviewDocumentSchema = z.strictObject({
 }).superRefine((document, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   const source = document.source;
+  const sourcePoints = unicodeCodePoints(source.text);
   const occurrences = source.occurrences;
   let previousEnd = 0;
   for (const occurrence of occurrences) {
@@ -183,6 +185,7 @@ export const sensitivePreviewDocumentSchema = z.strictObject({
   }
   const agent = document.agent;
   if (agent === null) return;
+  const agentPoints = unicodeCodePoints(agent.text);
   // The four identities that make the panes one document rather than two:
   // the same number of occurrences, the same ids in the same order, each Agent
   // span holding that occurrence's token, and the text between spans identical
@@ -198,14 +201,14 @@ export const sensitivePreviewDocumentSchema = z.strictObject({
     if (span === undefined) { invalid('The Agent side is missing an occurrence'); return; }
     if (span.rowId !== occurrence.rowId) invalid('The two panes name different occurrences');
     if (occurrence.token === null) invalid('A published preview carries an occurrence with no token');
-    else if (agent.text.slice(span.start, span.end) !== occurrence.token)
+    else if (agentPoints.slice(span.start, span.end).join('') !== occurrence.token)
       invalid('An Agent span does not hold the token it claims to');
-    if (source.text.slice(sourceCursor, occurrence.start) !== agent.text.slice(agentCursor, span.start))
+    if (sourcePoints.slice(sourceCursor, occurrence.start).join('') !== agentPoints.slice(agentCursor, span.start).join(''))
       invalid('The text the redaction did not touch differs between the two panes');
     sourceCursor = occurrence.end;
     agentCursor = span.end;
   }
-  if (source.text.slice(sourceCursor) !== agent.text.slice(agentCursor))
+  if (sourcePoints.slice(sourceCursor).join('') !== agentPoints.slice(agentCursor).join(''))
     invalid('The trailing text differs between the two panes');
 });
 
@@ -287,7 +290,7 @@ export const sensitivePreviewSchema = z.strictObject({
     if (document.source.occurrences.length) placed += 1;
     for (const occurrence of document.source.occurrences) {
       if (occurrence.token === null) blocking.push(occurrence.rowId);
-      else if (preview.publishable) substituted += occurrence.text.length;
+      else if (preview.publishable) substituted += unicodeCodePointLength(occurrence.text);
     }
   }
   const stats = preview.stats;
@@ -334,14 +337,8 @@ interface PreviewDocument { documentId: string; text: string }
 // document shape is `{documentId, text}` and nothing else, so a preview shown a
 // richer object would be describing a case the resolution layer has never seen.
 //
-// The astral-plane guard is the one place this mirror knows it is JavaScript.
-// The engine measures offsets in code points; `String.prototype.length` and
-// `slice` count UTF-16 code units.  They agree on every character a legal
-// document realistically contains and diverge on one outside the basic plane, so
-// such a text is refused by name instead of being silently mis-sliced into a
-// draft the Agent would receive with the wrong span highlighted.  The Python
-// side refuses the same texts, which is what keeps the two implementations
-// interchangeable rather than merely similar.
+// Source/Agent lengths and spans retain the engine's code-point coordinates.
+// Convert to scalar arrays before slicing; reject unpaired UTF-16 surrogates.
 function previewDocuments(raw: unknown): PreviewDocument[] {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > SENSITIVE_PREVIEW_MAX_DOCUMENTS)
     throw new SensitivePreviewError();
@@ -358,8 +355,9 @@ function previewDocuments(raw: unknown): PreviewDocument[] {
     if (typeof documentId !== 'string' || !/^[A-Za-z0-9_.-]{1,64}$/.test(documentId)
       || typeof text !== 'string' || seen.has(documentId))
       throw new SensitivePreviewError();
-    if (text.length > SENSITIVE_PREVIEW_MAX_TEXT || [...text].length !== text.length)
-      throw new SensitivePreviewError();
+    try {
+      if (unicodeCodePointLength(text) > SENSITIVE_PREVIEW_MAX_TEXT) throw new SensitivePreviewError();
+    } catch { throw new SensitivePreviewError(); }
     seen.add(documentId);
     prepared.push({ documentId, text });
   }
@@ -382,12 +380,13 @@ function listingOf(receipt: unknown): ReturnType<typeof buildSensitiveReviewList
 // artefacts, and a preview that highlighted whatever sat at those offsets would
 // point the lawyer at words nobody reported.
 function occurrencesOf(text: string, rows: readonly SensitiveReviewRow[]): SensitivePreviewOccurrence[] {
+  const points = unicodeCodePoints(text);
   const occurrences: SensitivePreviewOccurrence[] = [];
   let cursor = 0;
   for (const row of rows) {
-    if (!(0 <= row.start && row.start < row.end && row.end <= text.length) || row.start < cursor)
+    if (!(0 <= row.start && row.start < row.end && row.end <= points.length) || row.start < cursor)
       throw new SensitivePreviewError();
-    if (text.slice(row.start, row.end) !== row.text) throw new SensitivePreviewError();
+    if (points.slice(row.start, row.end).join('') !== row.text) throw new SensitivePreviewError();
     occurrences.push({
       rowId: row.rowId, mentionId: row.mentionId, categoryId: row.categoryId,
       risk: row.risk, text: row.text, token: row.suggestedToken, start: row.start, end: row.end,
@@ -406,20 +405,21 @@ function redactedDocument(document: PreviewDocument, occurrences: readonly Sensi
 } {
   const pieces: string[] = [];
   const spans: { rowId: string; start: number; end: number }[] = [];
+  const points = unicodeCodePoints(document.text);
   let cursor = 0;
   let length = 0;
   for (const occurrence of occurrences) {
     if (occurrence.token === null) throw new SensitivePreviewError();
-    const gap = document.text.slice(cursor, occurrence.start);
+    const gap = points.slice(cursor, occurrence.start).join('');
     pieces.push(gap);
-    const start = length + gap.length;
-    const end = start + occurrence.token.length;
+    const start = length + unicodeCodePointLength(gap);
+    const end = start + unicodeCodePointLength(occurrence.token);
     pieces.push(occurrence.token);
     spans.push({ rowId: occurrence.rowId, start, end });
     cursor = occurrence.end;
     length = end;
   }
-  pieces.push(document.text.slice(cursor));
+  pieces.push(points.slice(cursor).join(''));
   return { text: pieces.join(''), spans };
 }
 
@@ -476,11 +476,11 @@ export function buildSensitivePreview(documents: unknown, receipt: unknown, layo
     // Zero on an unfinished case: there is no draft, so nothing was substituted
     // in it.  Counting the occurrences that *would* have been replaced would
     // report work the engine has not done and the Agent will not receive.
-    if (publishable) for (const occurrence of found) substituted += occurrence.text.length;
+    if (publishable) for (const occurrence of found) substituted += unicodeCodePointLength(occurrence.text);
     documents_.push({
       documentId: document.documentId,
-      source: { text: document.text, length: document.text.length, occurrences: found },
-      agent: agent === null ? null : { text: agent.text, length: agent.text.length, spans: agent.spans },
+      source: { text: document.text, length: unicodeCodePointLength(document.text), occurrences: found },
+      agent: agent === null ? null : { text: agent.text, length: unicodeCodePointLength(agent.text), spans: agent.spans },
     });
   }
   const panes = panesFor(layout as SensitivePreviewLayout, publishable, blocking);

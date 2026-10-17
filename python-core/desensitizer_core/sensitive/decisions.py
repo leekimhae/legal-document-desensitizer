@@ -56,6 +56,7 @@ import json
 import re
 
 from . import review
+from .unicode_text import is_scalar_text
 from .resolution import RESOLUTION_VERSION
 
 LEGACY_DECISIONS_VERSION = 'sensitive-decisions-v1'
@@ -606,10 +607,9 @@ def _documents(raw):
 
     Checked here rather than imported from the previous board's module on
     purpose: this layer must not become a reason for that board's evidence to go
-    stale, and the rules it repeats are three lines of shape plus the basic-plane
-    guard - the engine counts code points, JavaScript slices UTF-16 code units,
-    and a text that leaves the basic plane would be highlighted at different
-    offsets in the two languages.
+    stale. Original spans and renderer projections use Unicode code points;
+    supplementary characters are valid, while unpaired surrogates cannot bind
+    to a UTF-8 source and must be refused before projection.
     """
     if type(raw) not in (list, tuple) or not raw or len(raw) > MAX_DOCUMENTS:
         raise DecisionError()
@@ -619,7 +619,7 @@ def _documents(raw):
             raise DecisionError()
         document_id, text = entry['documentId'], entry['text']
         if (type(document_id) is not str or not document_id or document_id in seen
-                or type(text) is not str or len(text.encode('utf-16-le')) != 2 * len(text)):
+                or not is_scalar_text(text)):
             raise DecisionError()
         seen.add(document_id)
         prepared.append({'documentId': document_id, 'text': text})

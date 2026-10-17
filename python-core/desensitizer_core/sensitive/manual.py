@@ -65,6 +65,7 @@ import re
 from . import categories
 from . import decisions
 from . import review
+from .unicode_text import is_scalar_text
 from .resolution import RESOLUTION_VERSION
 
 MANUAL_VERSION = 'sensitive-manual-v1'
@@ -300,10 +301,9 @@ def _documents(raw):
         document_id, text = entry['documentId'], entry['text']
         if (type(document_id) is not str or not document_id or document_id in seen
                 or len(document_id) > 64 or type(text) is not str or not text
-                # Offsets are code points here and UTF-16 code units in the
-                # renderer, so a text that leaves the basic plane has no single
-                # index in both languages.
-                or len(text.encode('utf-16-le')) != 2 * len(text)):
+                # The renderer converts selections to original code points.
+                # Refuse non-scalar strings before hashing or slicing them.
+                or not is_scalar_text(text)):
             raise ManualError()
         seen.add(document_id)
         prepared.append({'documentId': document_id, 'text': text,

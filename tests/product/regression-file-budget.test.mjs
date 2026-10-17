@@ -35,6 +35,16 @@ test('mixed-region chain retains its declared deadline and cleanup within a fini
   assert.equal(budget(file, bodyAndCleanup + 60_000), bodyAndCleanup + 60_000, 'a larger explicit file limit remains respected');
 });
 
+test('the Unicode region chain retains its hour and fixture cleanup margin', async () => {
+  const file = 'tests/product/region-unicode-case-chain.test.mjs';
+  const source = await readFile(file, 'utf8');
+  const deadlines = [...source.matchAll(/timeout:\s*([\d_]+)/gu)]
+    .map(match => Number(match[1].replaceAll('_', '')));
+  assert.deepEqual(deadlines, [3_600_000]);
+  assert.equal(budget(file), deadlines[0] + 1_800_000);
+  assert.equal(budget(file, ordinary, 60_000), 60_000);
+});
+
 test('sequential regroup cases retain their deadlines and native recovery margin', () => {
   const bodyDeadlines = 2 * 900_000;
   assert.ok(budget('tests/product/decision-regroup.test.mjs') >= bodyDeadlines + 600_000);

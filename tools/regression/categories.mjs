@@ -59,6 +59,8 @@ export const MEMBERSHIP = {
   // as "this function does what it says" without a process, a window or a
   // runtime in the picture.
   单元: [
+    'tests/product/unicode-text.test.mjs',
+    'python-core/tests/test_nonbmp_region_workflow.py',
     'tests/product/preview-tampering.test.mjs',
     'python-core/tests/test_publication_v2.py',
     'python-core/tests/test_publish_prepare_v2.py',
@@ -244,6 +246,7 @@ export const MEMBERSHIP = {
     'tests/product/portable-package-contract.test.mjs',
     'tests/product/preview-acceptance-contract.test.mjs',
     'tests/product/preview-contract.test.mjs',
+    'tests/product/region-source-input.test.mjs',
     'tests/product/python-runtime-contract.test.mjs',
     'tests/product/recovery-acceptance-contract.test.mjs',
     'tests/product/region-acceptance-contract.test.mjs',
@@ -430,6 +433,7 @@ export const MEMBERSHIP = {
     'tests/product/findings-list-window.test.mjs',
     'tests/product/import-panel-trace.test.mjs',
     'tests/product/manual-panel.test.mjs',
+    'tests/product/unicode-coordinate-rendering.test.mjs',
     'tests/product/preview-window.test.mjs',
     'tests/product/region-panel.test.mjs',
     'tests/product/renderer-shell.test.mjs',
@@ -481,6 +485,7 @@ export const MEMBERSHIP = {
     'tests/product/region-export-block.test.mjs',
     'tests/product/region-case-chain.test.mjs',
     'tests/product/region-mixed-case-chain.test.mjs',
+    'tests/product/region-unicode-case-chain.test.mjs',
     'tests/product/region-artifact-store.test.mjs',
     'tests/product/region-render-channel-contract.test.mjs',
     'tests/product/region-scan-binding.test.mjs',

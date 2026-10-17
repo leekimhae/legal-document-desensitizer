@@ -21,6 +21,7 @@ import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchem
 import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
 import { reviewContextDigest } from '../../shared/review-context.ts';
 import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
+import { unicodeCodePointLength } from '../../shared/unicode-text.ts';
 import { SENSITIVE_MANUAL_VERSION, sensitiveManualDraftSchema, sensitiveManualJournalSchema,
   sensitiveManualPlanSchema } from '../../shared/manual-contract.ts';
 import { sensitiveRegionPlanSchema } from '../../shared/region-contract.ts';
@@ -1165,14 +1166,19 @@ export function createCaseController(deps: CaseControllerDeps) {
     const sources: RegionSourceFile[] = [];
     for (const bound of receipt.documents) {
       let source: Awaited<ReturnType<RouteRecordStore['parsedTextSource']>>;
-      try { source = await routes.parsedTextSource(workspaceId, bound.documentId); }
+      let textLength: number | undefined;
+      try {
+        source = await routes.parsedTextSource(workspaceId, bound.documentId);
+        if (source) textLength = unicodeCodePointLength(source.material.text);
+      }
       catch (error) {
-        if (error instanceof SidecarError) throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+        if (error instanceof SidecarError || error instanceof TypeError)
+          throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
         throw error;
       }
       if (!source || source.material.documentId !== bound.documentId
           || !['ocr', 'verified-text'].includes(source.sourceKind)
-          || source.material.text.length !== bound.textLength
+          || textLength !== bound.textLength
           || sha256(source.material.text) !== bound.textSha256)
         throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
       caseDocuments.push({ documentId: bound.documentId, text: source.material.text,

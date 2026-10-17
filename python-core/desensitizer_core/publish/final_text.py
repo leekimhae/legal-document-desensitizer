@@ -36,10 +36,9 @@ def _documents_of(materials, bindings):
             _refuse('SENSITIVE_RELEASE_PLAN_STALE')
         try:
             encoded = text.encode('utf-8')
-            same_offsets = len(text.encode('utf-16-le')) == 2 * len(text)
         except UnicodeError:
             _refuse('SENSITIVE_RELEASE_PLAN_STALE')
-        if not same_offsets or hashlib.sha256(encoded).hexdigest() != bound.get('textSha256'):
+        if hashlib.sha256(encoded).hexdigest() != bound.get('textSha256'):
             _refuse('SENSITIVE_RELEASE_PLAN_STALE')
         seen.add(document_id)
         documents.append((document_id, text))

@@ -1,3 +1,4 @@
+import { unicodeCodePointLength, unicodeScalarTextSchema } from './unicode-text.ts';
 import { z } from 'zod';
 
 // `sensitive-policy-v2`: the lawyer chooses which categories are redacted, and
@@ -228,7 +229,7 @@ interface FindingProperties {
 function findingChecks(finding: FindingProperties, ctx: z.RefinementCtx): void {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   if (finding.end - finding.start !== finding.length) invalid('Finding positions disagree with its text');
-  if (finding.text.length !== finding.length) invalid('Finding positions disagree with its text');
+  if (unicodeCodePointLength(finding.text) !== finding.length) invalid('Finding positions disagree with its text');
   // `verified` is derived from the evidence rather than stored beside it, so the
   // two can never disagree: it means "no checked property failed".
   const checked = ['checksum', 'date', 'plan'] as const;
@@ -249,7 +250,7 @@ export const sensitiveFindingSchema = z.strictObject({
   // numbering; a renderer that indexes a JavaScript string directly must
   // convert, and the conversion is asserted by the engine's own test.
   start: z.number().int().min(0).max(1_000_000), end: z.number().int().min(1).max(1_000_000), length: z.number().int().min(1).max(1_000_000),
-  text: z.string().min(1).max(1_000_000), contextBefore: z.string().max(24), contextAfter: z.string().max(24),
+  text: unicodeScalarTextSchema(1, 1_000_000), contextBefore: unicodeScalarTextSchema(0, 24), contextAfter: unicodeScalarTextSchema(0, 24),
   suggestedToken: z.string().min(3).max(40).regex(/^【[^【】\n]{1,20}\d{1,6}】$/), confidencePermille: z.number().int().min(1).max(1000),
   evidence: sensitiveEvidenceSchema, verified: z.boolean() })
   .superRefine(findingChecks);

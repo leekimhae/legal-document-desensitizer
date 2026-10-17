@@ -1,3 +1,4 @@
+import { unicodeCodePointLength, unicodeScalarTextSchema } from './unicode-text.ts';
 import { sourceBindingsSchema } from './source-binding.ts';
 import { z } from 'zod';
 import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema, sensitiveEvidenceSchema,
@@ -98,8 +99,8 @@ export const sensitiveReviewRowSchema = z.strictObject({
   start: z.number().int().min(0).max(1_000_000),
   end: z.number().int().min(1).max(1_000_000),
   length: z.number().int().min(1).max(1_000_000),
-  text: z.string().min(1).max(1_000_000),
-  contextBefore: z.string().max(24), contextAfter: z.string().max(24),
+  text: unicodeScalarTextSchema(1, 1_000_000),
+  contextBefore: unicodeScalarTextSchema(0, 24), contextAfter: unicodeScalarTextSchema(0, 24),
   confidencePermille: z.number().int().min(1).max(1000),
   evidence: sensitiveEvidenceSchema,
   verified: z.boolean(),
@@ -113,7 +114,7 @@ export const sensitiveReviewRowSchema = z.strictObject({
 }).superRefine((row, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   if (row.end - row.start !== row.length) invalid('Row positions disagree with its text');
-  if (row.text.length !== row.length) invalid('Row positions disagree with its text');
+  if (unicodeCodePointLength(row.text) !== row.length) invalid('Row positions disagree with its text');
   if (row.rowId !== `${row.documentId}#${row.mentionId}`) invalid('Row id disagrees with its document and mention');
   if ((row.entityId === null) !== (row.suggestedToken === null))
     invalid('An entity id and a token must be present or absent together');

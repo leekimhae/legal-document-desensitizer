@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import './manual.css';
 import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
+import { unicodeCodePointLength, unicodeCodePoints } from '../../shared/unicode-text.ts';
 import {
   manualHitSegments, manualReachOf, sensitiveManualDraftSchema, sensitiveManualMessages,
   sensitiveManualPlanSchema, SENSITIVE_MANUAL_SCOPES, SENSITIVE_MANUAL_SCOPE_LABELS,
@@ -108,7 +109,7 @@ const rank: Record<string, number> = { selection: 0, hit: 1 };
 // being drawn is drawn inside it, so every claim reaches the page and the counts on
 // screen are the counts of shapes that exist.
 function drawRuns(text: string, from: number, to: number, marks: readonly Mark[],
-  paragraphIndex: number, keyBase: string): React.ReactNode[] {
+  paragraphIndex: number, keyBase: string, points = unicodeCodePoints(text)): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   let cursor = from;
   let index = 0;
@@ -121,19 +122,19 @@ function drawRuns(text: string, from: number, to: number, marks: readonly Mark[]
     // Already drawn: this mark sits inside one drawn before it, which happens when
     // two claims cover exactly the same characters.
     if (end <= cursor) continue;
-    if (start > cursor) nodes.push(text.slice(cursor, start));
+    if (start > cursor) nodes.push(points.slice(cursor, start).join(''));
     const inside = marks.filter((other) => other !== mark
       && other.start >= mark.start && other.end <= mark.end);
     nodes.push(
       <mark key={`${keyBase}:${mark.key}`} data-mark-kind={mark.kind}
         data-mark-rule={mark.ruleId ?? ''} data-mark-span={mark.span}
         data-segment-paragraph={paragraphIndex} data-segment-span={`${start}-${end}`}>
-        {drawRuns(text, start, end, inside, paragraphIndex, `${keyBase}:${mark.key}`)}
+        {drawRuns(text, start, end, inside, paragraphIndex, `${keyBase}:${mark.key}`, points)}
       </mark>,
     );
     cursor = end;
   }
-  if (cursor < to) nodes.push(text.slice(cursor, to));
+  if (cursor < to) nodes.push(points.slice(cursor, to).join(''));
   return nodes;
 }
 
@@ -141,6 +142,7 @@ function ParagraphPane({ text, paragraphs, marks, label }: {
   text: string; paragraphs: ReadonlyArray<SensitiveManualParagraph>;
   marks: readonly Mark[]; label: string;
 }) {
+  const points = unicodeCodePoints(text);
   return (
     <div className="manual-text" data-manual-text={label}>
       {paragraphs.map((paragraph) => {
@@ -155,7 +157,7 @@ function ParagraphPane({ text, paragraphs, marks, label }: {
             data-paragraph-marks={mine.length}>
             {paragraph.length === 0
               ? <span className="manual-empty" data-paragraph-empty="true">（空段落）</span>
-              : drawRuns(text, low, high, mine, paragraph.index, `p${paragraph.index}`)}
+              : drawRuns(text, low, high, mine, paragraph.index, `p${paragraph.index}`, points)}
           </p>
         );
       })}
@@ -289,14 +291,14 @@ function PlanBlock({ plan, labels }: { plan: SensitiveManualPlan; labels?: Recor
         return (
           <article key={material.documentId} className="manual-material"
             data-plan-material-block={material.documentId}
-            data-material-text-length={material.text.length}
+            data-material-text-length={unicodeCodePointLength(material.text)}
             data-material-paragraphs={material.paragraphs.length}
             data-material-pages={material.pages === null ? '' : material.pages.length}
             data-material-hits={material.hits.length}>
             <h4>
               <span>{labels?.[material.documentId] ?? material.documentId}</span>
               <span className="manual-material-facts">
-                {`原文 ${material.text.length} 字 · ${material.paragraphs.length} 个段落 · `
+                {`原文 ${unicodeCodePointLength(material.text)} 字 · ${material.paragraphs.length} 个段落 · `
                   + (material.pages === null ? '未声明页码' : `${material.pages.length} 页`)}
               </span>
             </h4>

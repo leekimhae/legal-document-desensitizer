@@ -88,7 +88,12 @@ const IDENTITY = span(M1, '110101198503050039');
 const NAME = span(M1, '原告李四');
 const ZHANG = span(M1, '张三', 0);
 
+const UNICODE_TEXT = '𠮷甲\n🙂甲\n🙂甲';
+const UNICODE_REQUEST = ask('u1', { start: 3, end: 5 }, 'name', ALL);
 const REQUESTS = [
+  { id: 'unicode', materials: [{ documentId: 'u1', text: UNICODE_TEXT }], steps: [
+    { op: 'plan', request: UNICODE_REQUEST }, { op: 'add', request: UNICODE_REQUEST },
+    { op: 'draft' }, { op: 'revoke', ruleId: 'rule-000001' }, { op: 'draft' }] },
   // The three scopes over the same words, then a selection that crosses a paragraph
   // break, then two rules of which one is later withdrawn.
   { id: 'this', case: 'm1', steps: [{ op: 'plan', request: ask('m1', PHONE_FIRST, 'phone', THIS) },
@@ -353,20 +358,20 @@ test('the paragraph map, the segments, the pages and the reach are one arithmeti
       paragraphs += material.paragraphs.length;
       const mine = manualParagraphsOf(material.text);
       assert.equal(canonical(mine), canonical(material.paragraphs), `${id}/${material.documentId}`);
-      assert.equal(mine.map((paragraph) => material.text.slice(paragraph.textStart,
-        paragraph.textStart + paragraph.length)).join('\n'), material.text,
+      assert.equal(mine.map((paragraph) => Array.from(material.text).slice(paragraph.textStart,
+        paragraph.textStart + paragraph.length).join('')).join('\n'), material.text,
         `${id}/${material.documentId}: the paragraphs rejoin to the text`);
       for (const hit of material.hits) {
         segments += hit.segments.length;
         assert.equal(canonical(manualHitSegments(material.paragraphs, hit.start, hit.end)),
           canonical(hit.segments), `${id}/${material.documentId}: segments of [${hit.start}, ${hit.end})`);
-        assert.equal(material.text.slice(hit.start, hit.end), hit.text, `${id}: the words at the hit`);
+        assert.equal(Array.from(material.text).slice(hit.start, hit.end).join(''), hit.text, `${id}: the words at the hit`);
         assert.equal(canonical(manualPagesOf(material.pages, hit.start, hit.end)), canonical(hit.pages), id);
       }
       const selection = plan.selection;
       if (selection.documentId !== material.documentId) continue;
       assert.equal(selection.end - selection.start, selection.length, id);
-      assert.equal(material.text.slice(selection.start, selection.end), selection.text, id);
+      assert.equal(Array.from(material.text).slice(selection.start, selection.end).join(''), selection.text, id);
       assert.equal(canonical(manualPagesOf(material.pages, selection.start, selection.end)),
         canonical(selection.pages), `${id}: the pages of the selection`);
       assert.equal(manualHitSegments(material.paragraphs, selection.start, selection.end).length,
@@ -397,7 +402,7 @@ test('a selection may cross a paragraph break but not begin or end on one', () =
   assert.equal(hit.lastParagraph, hit.segments.at(-1).paragraphIndex);
   assert.equal(hit.segments[0].start, hit.start);
   assert.equal(hit.segments.at(-1).end, hit.end);
-  assert.equal(material.text.slice(hit.start, hit.end), hit.text);
+  assert.equal(Array.from(material.text).slice(hit.start, hit.end).join(''), hit.text);
   // The split is at the paragraph's own end, not at a searched-for character: the
   // first piece stops where the first paragraph stops, and the second begins after
   // the newline that separated them.
@@ -481,7 +486,7 @@ test('the draft is the source minus the hits, plus one token per hit', () => {
   let pieces = 0;
   for (const document of draft.documents) {
     assert.equal(document.text, document.pieces.map((piece) => piece.text).join(''), document.documentId);
-    assert.equal(document.length, document.text.length, document.documentId);
+    assert.equal(document.length, Array.from(document.text).length, document.documentId);
     pieces += document.pieces.length;
     const mine = draft.hits.filter((hit) => hit.documentId === document.documentId)
       .sort((left, right) => left.start - right.start);
@@ -504,4 +509,22 @@ test('the draft is the source minus the hits, plus one token per hit', () => {
   assert.equal(m1.includes('张三'), true, 'the withdrawn rule\'s words came back');
   assert.equal(m1.includes('原告李四'), false, 'the rule still standing kept its words gone');
   assert.equal(m1.includes('13800138000'), true, 'the case\'s phone was never covered by either rule');
+});
+
+test('Unicode plans, repeated hits and revoke drafts retain canonical scalar positions', () => {
+  const plan = planOf('unicode');
+  assert.ok(plan, JSON.stringify(ANSWERS.find(answer => answer.id === 'unicode').results.map(step => step.error)));
+  assert.equal(plan.selection.text, '🙂甲');
+  assert.equal(plan.selection.start, 3); assert.equal(plan.selection.end, 5);
+  assert.equal(plan.selection.length, 2);
+  assert.deepEqual(plan.materials[0].hits.map(hit => [hit.start, hit.end]), [[3, 5], [6, 8]]);
+  const drafts = DRAFTS.filter(item => item.id === 'unicode').map(item => item.draft);
+  assert.equal(drafts.length, 2);
+  assert.equal(drafts[0].documents[0].text, '𠮷甲\n【姓名1】\n【姓名1】');
+  assert.equal(drafts[1].documents[0].text, UNICODE_TEXT);
+  for (const draft of drafts) assert.equal(sensitiveManualDraftSchema.safeParse(draft).success, true);
+  const wrongSpan = structuredClone(plan); wrongSpan.materials[0].hits[0].start += 1;
+  assert.equal(sensitiveManualPlanSchema.safeParse(wrongSpan).success, false);
+  const lone = structuredClone(plan); lone.materials[0].text += '\uD800';
+  assert.equal(sensitiveManualPlanSchema.safeParse(lone).success, false);
 });

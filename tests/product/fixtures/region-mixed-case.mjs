@@ -57,7 +57,8 @@ export async function seedMarkdownRoute(info, material) {
   return { ...material, jobId, route, markdownPath };
 }
 
-export async function makeMixedRegionCase() {
+export async function makeMixedRegionCase({ unicodeText } = {}) {
+  if (unicodeText !== undefined && typeof unicodeText !== 'string') throw new TypeError('unicodeText must be a string');
   const fixture = JSON.parse(await readFile('tests/product/fixtures/region-materials.json', 'utf8')).cases[0].materials[0];
   const info = await makeCase('v2 混合来源图片区域接线', { extension: '.pdf', storageVersion: 2,
     sourceBytes: await readFile('tests/fixtures/T03.4/text-short.pdf') });
@@ -104,7 +105,8 @@ export async function makeMixedRegionCase() {
       { extension: '.docx', label: 'DOCX保留段', phone: '13800138000', fixture: 'tests/fixtures/T03.3/docx-structure.docx' },
       { extension: '.txt', label: 'TXT保留段', phone: '13900139000' },
       { extension: '.pdf', label: 'PDF保留段', phone: '13600136000', fixture: 'tests/fixtures/T03.4/text-chinese.pdf' },
-    ].map(item => ({ ...item, text: `${item.label}。联系电话 ${item.phone}。${MANUAL_VALUE}需要另行处理。\n` }));
+    ].map(item => ({ ...item, text: item.extension === '.txt' && unicodeText !== undefined ? unicodeText
+      : `${item.label}。联系电话 ${item.phone}。${MANUAL_VALUE}需要另行处理。\n` }));
     const imported = await addMixedImports(info, descriptions, 2);
     const verified = [];
     for (const material of imported) verified.push(await seedMarkdownRoute(info, material));

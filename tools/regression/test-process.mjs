@@ -17,10 +17,12 @@ const LONG_FILE_BUDGETS = new Map([
   ['tests/product/region-case-chain.test.mjs', 130 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   // One mixed-case deadline is already one hour; retain the same cleanup hook.
   ['tests/product/region-mixed-case-chain.test.mjs', 60 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/region-unicode-case-chain.test.mjs', 60 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   // Six sequential native scenarios have 18 minutes of existing case deadlines.
   ['tests/product/release-recover-engine-session.test.mjs', 20 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   ['tests/product/release-rollback-engine-session.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   ['tests/product/sidecar-integrity.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/vault-first-create.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   // Existing sequential case deadlines are three minutes and one hour.
   ['tests/product/release-safe-text-case.test.mjs', 63 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   ['tests/product/case-navigation-task-state.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],

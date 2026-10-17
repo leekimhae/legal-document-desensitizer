@@ -247,15 +247,14 @@ class RefusalTests(unittest.TestCase):
                 preview.build_preview(CLEARED, receipt)
             self.assertEqual(caught.exception.code, 'SENSITIVE_PREVIEW_INPUT_INVALID')
 
-    def test_a_text_outside_the_basic_plane_is_refused_rather_than_mis_sliced(self):
-        # Offsets are code points and the renderer counts UTF-16 units, so the
-        # two agree only inside the basic plane.  Appended rather than inserted,
-        # so the refusal cannot be blamed on an offset that no longer lines up.
+    def test_supplementary_characters_use_codepoint_offsets_with_current_binding(self):
         documents = json.loads(json.dumps(CLEARED))
-        documents[-1]['text'] = documents[-1]['text'] + '\U0001f600'
-        with self.assertRaises(preview.PreviewError) as caught:
-            preview.build_preview(documents, receipt_of(CLEARED))
-        self.assertEqual(caught.exception.code, 'SENSITIVE_PREVIEW_INPUT_INVALID')
+        documents[-1]['text'] = '\U0001f600' + documents[-1]['text']
+        built = preview.build_preview(documents, receipt_of(documents))
+        for document in built['documents']:
+            for occurrence in document['source']['occurrences']:
+                self.assertEqual(document['source']['text'][occurrence['start']:occurrence['end']],
+                                 occurrence['text'])
 
 
 class ContractTests(unittest.TestCase):

@@ -124,7 +124,8 @@ async function compile() {
   const prepared = (await readFile(join(root, SOURCE), 'utf8'))
     .replace(/^import '\.\/manual\.css';$/m, '')
     .replaceAll("'../../shared/manual-contract.ts'", `'${url('desktop/shared/manual-contract.ts')}'`)
-    .replaceAll("'../../shared/sensitive-contract.ts'", `'${url('desktop/shared/sensitive-contract.ts')}'`);
+    .replaceAll("'../../shared/sensitive-contract.ts'", `'${url('desktop/shared/sensitive-contract.ts')}'`)
+    .replaceAll("'../../shared/unicode-text.ts'", `'${url('desktop/shared/unicode-text.ts')}'`);
   assert.equal(prepared.includes("import './manual.css'"), false);
   const { transformWithEsbuild } = await import('vite');
   const { code } = await transformWithEsbuild(prepared, SOURCE,

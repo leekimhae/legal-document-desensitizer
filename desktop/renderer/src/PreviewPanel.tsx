@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './preview.css';
 import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
+import { unicodeCodePoints } from '../../shared/unicode-text.ts';
 import {
   buildSensitivePreview, SensitivePreviewError, sensitivePreviewMessages,
   SENSITIVE_PREVIEW_AGENT_PANE, SENSITIVE_PREVIEW_DEFAULT_LAYOUT, SENSITIVE_PREVIEW_LAYOUT_NAMES,
@@ -68,16 +69,17 @@ function codeOf(error: unknown): SensitivePreviewCode {
 function runs(text: string, spans: readonly { rowId: string; start: number; end: number }[],
   selected: string | null, audience: 'internal' | 'agent'): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
+  const points = unicodeCodePoints(text);
   let cursor = 0;
   for (const span of spans) {
-    if (span.start > cursor) nodes.push(text.slice(cursor, span.start));
+    if (span.start > cursor) nodes.push(points.slice(cursor, span.start).join(''));
     nodes.push(<mark key={span.rowId} data-row-id={span.rowId} data-start={span.start} data-end={span.end}
       data-audience={audience} data-selected={selected === span.rowId ? 'true' : 'false'}>
-      {text.slice(span.start, span.end)}
+      {points.slice(span.start, span.end).join('')}
     </mark>);
     cursor = span.end;
   }
-  if (cursor < text.length) nodes.push(text.slice(cursor));
+  if (cursor < points.length) nodes.push(points.slice(cursor).join(''));
   return nodes;
 }
 

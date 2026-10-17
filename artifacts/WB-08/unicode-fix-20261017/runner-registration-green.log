@@ -1,0 +1,48 @@
+✔ safe-text case preparation can finish beyond the ordinary eight-minute cutoff (1.031ms)
+✔ both sequential region formats retain their declared hour and cleanup margin (0.1008ms)
+✔ mixed-region chain retains its declared deadline and cleanup within a finite run window (5.7497ms)
+✔ the Unicode region chain retains its hour and fixture cleanup margin (1.3519ms)
+✔ sequential regroup cases retain their deadlines and native recovery margin (0.1658ms)
+✖ every native fixture recovery consumer reserves a complete cleanup phase (68.4603ms)
+✔ outer native deadlines cover the existing sequential case deadlines before cleanup (1.9434ms)
+✔ requested run channel stays distinct from deduplicated observed channels (0.5061ms)
+✔ an invocation keeps its channel before the first measurement exists (0.2037ms)
+✔ failure diagnostics retain actual child stdout and the complete error stack (92.1291ms)
+✔ six sequential native recovery scenarios fit their existing case deadlines (0.1014ms)
+✔ ordinary files retain the requested limit and a larger explicit limit is respected (0.0464ms)
+✔ zero explicitly disables a per-file limit even for a long native chain (0.0287ms)
+✔ a finite run window still bounds a file with an explicitly unlimited wait (0.0498ms)
+✔ fixture removal is limited to its created directory and refuses a replacement junction (12.7789ms)
+✔ an isolated child sees a private TEMP and TMP and only its empty root is removed (90.3968ms)
+✔ isolated launcher preserves child failure and successful child residue as failed evidence (161.6515ms)
+✔ isolated launcher creates and removes only its explicitly owned library cache (83.2812ms)
+✔ isolated launcher contains the real Node compile cache inside its owned cache (86.9585ms)
+✔ actual review restore scenario leaves no copied workspace in private TEMP (8018.5671ms)
+✔ isolated launcher refuses a replaced library-cache junction and preserves unrelated files (93.5702ms)
+✔ native recovery budget scales with queued jobs without shortening the original allowance (1.5904ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (2.8056ms)
+✔ all OCR and mixed region case chains are complete unique privacy members (1.3782ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 23
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8925.8792
+
+✖ failing tests:
+
+test at tests\product\regression-file-budget.test.mjs:55:1
+✖ every native fixture recovery consumer reserves a complete cleanup phase (68.4603ms)
+  AssertionError [ERR_ASSERTION]: vault-first-create.test.mjs must permit business execution plus the existing 30-minute native cleanup hook
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:66:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

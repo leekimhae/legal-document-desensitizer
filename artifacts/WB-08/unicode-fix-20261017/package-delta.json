@@ -1,0 +1,46 @@
+{
+  "previousArchive": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb08-ui-20261016-a6979c1e\\legal-redactor-portable-full-0.1.0.zip",
+  "currentArchive": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb08-unicode-20261017-a49aa2d7\\legal-redactor-portable-full-0.1.0.zip",
+  "added": [
+    "out/main/chunks/acceptance-ocr-C4OlvwR6.js",
+    "out/main/chunks/window-DPevF449.js",
+    "out/renderer/assets/index-nThHibWn.js",
+    "python-core/desensitizer_core/sensitive/unicode_text.py"
+  ],
+  "removed": [
+    "out/main/chunks/acceptance-ocr-IzpS2XHT.js",
+    "out/main/chunks/window-DrZg_1TD.js",
+    "out/renderer/assets/index-Ccafkwom.js"
+  ],
+  "changed": [
+    "out/main/index.js",
+    "out/native/MineruHost.exe",
+    "out/native/PathBroker.exe",
+    "out/native/SecretPrompt.exe",
+    "out/native/SidecarHost.exe",
+    "out/preload/index.js",
+    "out/renderer/index.html",
+    "python-core/desensitizer_core/publish/final_text.py",
+    "python-core/desensitizer_core/sensitive/decisions.py",
+    "python-core/desensitizer_core/sensitive/manual.py",
+    "python-core/desensitizer_core/sensitive/preview.py",
+    "python-core/desensitizer_core/sensitive/regions.py",
+    "使用说明.txt"
+  ],
+  "runtimeBytesUnchanged": true,
+  "nativeChanged": [
+    "out/native/MineruHost.exe",
+    "out/native/PathBroker.exe",
+    "out/native/SecretPrompt.exe",
+    "out/native/SidecarHost.exe"
+  ],
+  "nativeSourceBinding": "current build compared in packaged-input-binding.json; old binary equality is not a requirement",
+  "discardedInitialExtraAssumption": "old and rebuilt native binaries would all be identical; not treated as a product failure",
+  "nativeDeltaReview": {
+    "scope": "read-only PE and embedded sourcepin comparison; no rebuild or native action",
+    "csharpAndBuilderSourceChangedBetweenCandidates": false,
+    "pathBrokerSecretPromptMineruHost": "byte-identical after masking existing PE identity fields; absolute build input path enters pin-pe-volatile seed at lines95-98",
+    "sidecarHost": "sourcepin changed for five repaired Python files plus new sensitive/unicode_text.py; 77824 to 78336 bytes",
+    "reviewerTask": "package_plan"
+  }
+}

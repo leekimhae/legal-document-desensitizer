@@ -1,0 +1,57 @@
+{"phase":"unicode-native-action-start","action":"scan.run"}
+{"phase":"unicode-native-action-complete","action":"scan.run","elapsedMs":57179,"ok":true}
+{"phase":"unicode-native-action-start","action":"resolve.run"}
+{"phase":"unicode-native-action-complete","action":"resolve.run","elapsedMs":57456,"ok":true}
+{"phase":"unicode-native-action-start","action":"region.plan"}
+{"phase":"unicode-native-action-complete","action":"region.plan","elapsedMs":58135,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.list"}
+{"phase":"unicode-native-action-complete","action":"review.list","elapsedMs":2230,"ok":true}
+{"phase":"unicode-native-action-start","action":"decisions.state"}
+{"phase":"unicode-native-action-complete","action":"decisions.state","elapsedMs":2282,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.decide"}
+{"phase":"unicode-native-action-complete","action":"review.decide","elapsedMs":3626,"ok":true}
+{"phase":"unicode-native-action-start","action":"batch.plan"}
+{"phase":"unicode-native-action-complete","action":"batch.plan","elapsedMs":3273,"ok":true}
+{"phase":"unicode-native-action-start","action":"batch.apply"}
+{"phase":"unicode-native-action-complete","action":"batch.apply","elapsedMs":6159,"ok":true}
+{"phase":"unicode-native-action-start","action":"manual.plan"}
+{"phase":"unicode-native-action-complete","action":"manual.plan","elapsedMs":59860,"ok":true}
+{"phase":"unicode-native-action-start","action":"manual.apply"}
+{"phase":"unicode-native-action-complete","action":"manual.apply","elapsedMs":64082,"ok":true}
+{"phase":"unicode-native-action-start","action":"region.final-plan"}
+{"phase":"unicode-native-action-complete","action":"region.final-plan","elapsedMs":102458,"ok":true}
+{"phase":"unicode-native-action-start","action":"region.render"}
+{"phase":"unicode-native-action-complete","action":"region.render","elapsedMs":253177,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.preview"}
+{"phase":"unicode-native-action-complete","action":"review.preview","elapsedMs":15937,"ok":true}
+{"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-17T13:50:17.102Z"}
+{"phase":"test-recovery-complete","jobs":1,"elapsedMs":18759}
+✖ v2 non-BMP TXT and seeded OCR complete a signed four-material publication (745252.0601ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 745754.0224
+
+✖ failing tests:
+
+test at tests\product\region-unicode-case-chain.test.mjs:50:1
+✖ v2 non-BMP TXT and seeded OCR complete a signed four-material publication (745252.0601ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(txtPreview.agent.text.includes(EDIT_TOKEN))
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-unicode-case-chain.test.mjs:181:59)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

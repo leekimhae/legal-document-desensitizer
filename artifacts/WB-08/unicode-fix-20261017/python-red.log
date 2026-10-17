@@ -1,0 +1,132 @@
+test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages (__main__.NonBmpWorkflow.test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages) ... ERROR
+test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens (__main__.NonBmpWorkflow.test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens) ... ERROR
+test_lone_surrogates_are_named_refusals_in_every_text_entry (__main__.NonBmpWorkflow.test_lone_surrogates_are_named_refusals_in_every_text_entry) ... ERROR
+test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp (__main__.NonBmpWorkflow.test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp) ... ERROR
+test_ocr_nonbmp_is_still_refused (__main__.NonBmpWorkflow.test_ocr_nonbmp_is_still_refused) ... ok
+test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values (__main__.NonBmpWorkflow.test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values) ... ERROR
+test_utf16_shifted_finding_or_manual_hit_is_refused (__main__.NonBmpWorkflow.test_utf16_shifted_finding_or_manual_hit_is_refused) ... ERROR
+test_worker_final_plan_render_and_safe_publication_accept_actual_txt (__main__.NonBmpWorkflow.test_worker_final_plan_render_and_safe_publication_accept_actual_txt) ... ERROR
+
+======================================================================
+ERROR: test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages (__main__.NonBmpWorkflow.test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 88, in test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages
+    plan = regions.plan_regions(materials, receipt,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\regions.py", line 605, in plan_regions
+    case_texts = _case_sources(prepared, listing, case_documents)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\regions.py", line 500, in _case_sources
+    raise RegionError('SENSITIVE_REGION_REGION_STALE')
+desensitizer_core.sensitive.regions.RegionError: SENSITIVE_REGION_REGION_STALE
+
+======================================================================
+ERROR: test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens (__main__.NonBmpWorkflow.test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 108, in test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens
+    decided = decisions.apply_decisions(documents, listing, journal, SALT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\decisions.py", line 645, in apply_decisions
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\decisions.py", line 623, in _documents
+    raise DecisionError()
+desensitizer_core.sensitive.decisions.DecisionError
+
+======================================================================
+ERROR: test_lone_surrogates_are_named_refusals_in_every_text_entry (__main__.NonBmpWorkflow.test_lone_surrogates_are_named_refusals_in_every_text_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 185, in test_lone_surrogates_are_named_refusals_in_every_text_entry
+    draft = draft_of(documents, listing)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 48, in draft_of
+    return manual.compose(documents, listing,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 979, in compose
+    view = replay(journal, documents, listing, salt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 601, in replay
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 307, in _documents
+    raise ManualError()
+desensitizer_core.sensitive.manual.ManualError
+
+======================================================================
+ERROR: test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp (__main__.NonBmpWorkflow.test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 130, in test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp
+    plan = manual.plan_manual(documents, listing, empty, request, SALT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 770, in plan_manual
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 307, in _documents
+    raise ManualError()
+desensitizer_core.sensitive.manual.ManualError
+
+======================================================================
+ERROR: test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values (__main__.NonBmpWorkflow.test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 95, in test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values
+    built = preview.build_preview(documents, receipt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\preview.py", line 232, in build_preview
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\preview.py", line 144, in _documents
+    raise PreviewError()
+desensitizer_core.sensitive.preview.PreviewError
+
+======================================================================
+ERROR: test_utf16_shifted_finding_or_manual_hit_is_refused (__main__.NonBmpWorkflow.test_utf16_shifted_finding_or_manual_hit_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 151, in test_utf16_shifted_finding_or_manual_hit_is_refused
+    draft = draft_of(documents, listing)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 48, in draft_of
+    return manual.compose(documents, listing,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 979, in compose
+    view = replay(journal, documents, listing, salt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 601, in replay
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 307, in _documents
+    raise ManualError()
+desensitizer_core.sensitive.manual.ManualError
+
+======================================================================
+ERROR: test_worker_final_plan_render_and_safe_publication_accept_actual_txt (__main__.NonBmpWorkflow.test_worker_final_plan_render_and_safe_publication_accept_actual_txt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 200, in test_worker_final_plan_render_and_safe_publication_accept_actual_txt
+    request, job, index = write_index(root, cohort())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 54, in write_index
+    draft = draft_of(documents, listing)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 48, in draft_of
+    return manual.compose(documents, listing,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 979, in compose
+    view = replay(journal, documents, listing, salt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 601, in replay
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sensitive\manual.py", line 307, in _documents
+    raise ManualError()
+desensitizer_core.sensitive.manual.ManualError
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.083s
+
+FAILED (errors=7)

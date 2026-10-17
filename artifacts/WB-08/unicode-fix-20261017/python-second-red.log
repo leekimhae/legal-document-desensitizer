@@ -1,0 +1,56 @@
+test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages (__main__.NonBmpWorkflow.test_actual_fixture_and_mixed_suggestions_keep_only_bmp_ocr_pages) ... ok
+test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens (__main__.NonBmpWorkflow.test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens) ... ERROR
+test_lone_surrogates_are_named_refusals_in_every_text_entry (__main__.NonBmpWorkflow.test_lone_surrogates_are_named_refusals_in_every_text_entry) ... ok
+test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp (__main__.NonBmpWorkflow.test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp) ... ERROR
+test_ocr_nonbmp_is_still_refused (__main__.NonBmpWorkflow.test_ocr_nonbmp_is_still_refused) ... ok
+test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values (__main__.NonBmpWorkflow.test_preview_projects_findings_before_and_after_nonbmp_and_repeated_values) ... ok
+test_utf16_shifted_finding_or_manual_hit_is_refused (__main__.NonBmpWorkflow.test_utf16_shifted_finding_or_manual_hit_is_refused) ... ok
+test_worker_final_plan_render_and_safe_publication_accept_actual_txt (__main__.NonBmpWorkflow.test_worker_final_plan_render_and_safe_publication_accept_actual_txt) ... ERROR
+
+======================================================================
+ERROR: test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens (__main__.NonBmpWorkflow.test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 119, in test_decision_draft_and_final_plan_keep_scalar_text_and_codepoint_tokens
+    result = final_text.derive_final_text(documents, receipt,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\publish\final_text.py", line 178, in derive_final_text
+    documents = _documents_of(materials, listing['documents'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\publish\final_text.py", line 43, in _documents_of
+    _refuse('SENSITIVE_RELEASE_PLAN_STALE')
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\publish\final_text.py", line 18, in _refuse
+    raise PublishError(code)
+desensitizer_core.publish.safe_markdown.PublishError: SENSITIVE_RELEASE_PLAN_STALE：
+
+======================================================================
+ERROR: test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp (__main__.NonBmpWorkflow.test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 135, in test_manual_plan_apply_revoke_uses_original_codepoints_after_nonbmp
+    final = final_text.derive_final_text(documents, receipt,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\publish\final_text.py", line 178, in derive_final_text
+    documents = _documents_of(materials, listing['documents'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\publish\final_text.py", line 43, in _documents_of
+    _refuse('SENSITIVE_RELEASE_PLAN_STALE')
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\publish\final_text.py", line 18, in _refuse
+    raise PublishError(code)
+desensitizer_core.publish.safe_markdown.PublishError: SENSITIVE_RELEASE_PLAN_STALE：
+
+======================================================================
+ERROR: test_worker_final_plan_render_and_safe_publication_accept_actual_txt (__main__.NonBmpWorkflow.test_worker_final_plan_render_and_safe_publication_accept_actual_txt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\tests\test_nonbmp_region_workflow.py", line 216, in test_worker_final_plan_render_and_safe_publication_accept_actual_txt
+    result = worker.case_publish_safe_text(publish, job)['receipt']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 950, in case_publish_safe_text
+    raise EngineError(error.code) from None
+desensitizer_core.sidecar_worker.EngineError: SENSITIVE_RELEASE_PLAN_STALE
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.122s
+
+FAILED (errors=3)

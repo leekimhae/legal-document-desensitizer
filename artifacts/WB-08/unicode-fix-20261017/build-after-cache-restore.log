@@ -1,0 +1,26 @@
+node:internal/modules/cjs/loader:1517
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '@babel/types'
+Require stack:
+- C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\@babel+core@7.29.7\node_modules\@babel\core\lib\transformation\file\file.js
+- C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\@babel+core@7.29.7\node_modules\@babel\core\lib\index.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at _t (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\@babel+core@7.29.7\node_modules\@babel\core\lib\transformation\file\file.js:29:16)
+    at Object.<anonymous> (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\@babel+core@7.29.7\node_modules\@babel\core\lib\transformation\file\file.js:47:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\node_modules\\.pnpm\\@babel+core@7.29.7\\node_modules\\@babel\\core\\lib\\transformation\\file\\file.js',
+    'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\node_modules\\.pnpm\\@babel+core@7.29.7\\node_modules\\@babel\\core\\lib\\index.js'
+  ]
+}
+
+Node.js v24.19.0

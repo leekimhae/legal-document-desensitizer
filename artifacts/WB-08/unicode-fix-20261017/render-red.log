@@ -1,0 +1,55 @@
+✖ the actual preview renderer marks both exact repeated findings after supplementary characters (100.4738ms)
+✖ the actual manual renderer preserves supplementary characters outside overlapping code-point marks (6.9242ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 489.8841
+
+✖ failing tests:
+
+test at tests\product\unicode-coordinate-rendering.test.mjs:31:1
+✖ the actual preview renderer marks both exact repeated findings after supplementary characters (100.4738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '话1380013800',
+  +   '电话138001380'
+  -   '13800138000',
+  -   '13800138000'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/unicode-coordinate-rendering.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '话1380013800', '电话138001380' ],
+    expected: [ '13800138000', '13800138000' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\unicode-coordinate-rendering.test.mjs:42:1
+✖ the actual manual renderer preserves supplementary characters outside overlapping code-point marks (6.9242ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '𠮷甲乙𠮷'
+  - '𠮷甲乙𠮷甲乙'
+           ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/unicode-coordinate-rendering.test.mjs:51:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '𠮷甲乙𠮷',
+    expected: '𠮷甲乙𠮷甲乙',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

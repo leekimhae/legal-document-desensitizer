@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "a49aa2d7a9ec01b6abf04ab5ec51958a7494178d",
+  "scope": "independent static review of Unicode repair and final native-test contract assertions",
+  "productBlockingFindings": [],
+  "runtimeVerification": "pending separate final native run",
+  "keptBoundaries": [
+    "ordinary text Unicode scalar coordinates",
+    "OCR BMP-only coordinate guard",
+    "SHA/generation/order/span checks",
+    "lone surrogate refusal"
+  ],
+  "testExpectationCorrections": [
+    "base recognition preview is not the final decision projection",
+    "readiness context is a composite digest",
+    "publication document names are derived from release/source IDs",
+    "material index is not a source document",
+    "safe images are deduplicated by SHA256"
+  ],
+  "finalTestSha256": "8a6f44bb235e03188ccc5880afb599214781c02866843ad754acb56a2735baf8",
+  "reviewerTasks": [
+    "independent_repair_review",
+    "package_plan",
+    "contract_audit"
+  ],
+  "noReviewNativeRuns": true
+}

@@ -1,0 +1,18 @@
+✔ manual selection translates DOM UTF-16 offsets to Python character offsets (1.7291ms)
+(node:37928) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ mixed Main region input retains four sources while projecting only the OCR page (1.6183ms)
+✔ Main accepts the actual T supplementary-character TXT bound by Python code-point length (0.5584ms)
+✔ Main still rejects a forged UTF16 length or unpaired surrogate instead of weakening source binding (0.7665ms)
+✔ Main refuses an extra or missing current import instead of planning an incomplete old receipt (0.2713ms)
+✔ Main refuses failed missing changed or unknown text sources without treating them as non-OCR exclusions (0.6852ms)
+✔ the actual preview renderer marks both exact repeated findings after supplementary characters (137.8293ms)
+✔ the actual manual renderer preserves supplementary characters outside overlapping code-point marks (7.2493ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 552.7001

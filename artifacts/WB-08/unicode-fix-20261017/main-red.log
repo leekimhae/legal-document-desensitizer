@@ -1,0 +1,45 @@
+(node:41720) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ mixed Main region input retains four sources while projecting only the OCR page (1.7184ms)
+✖ Main accepts the actual T supplementary-character TXT bound by Python code-point length (0.5737ms)
+✖ Main still rejects a forged UTF16 length or unpaired surrogate instead of weakening source binding (0.687ms)
+✔ Main refuses an extra or missing current import instead of planning an incomplete old receipt (0.4156ms)
+✔ Main refuses failed missing changed or unknown text sources without treating them as non-OCR exclusions (0.5222ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.6388
+
+✖ failing tests:
+
+test at tests\product\region-source-input.test.mjs:53:1
+✖ Main accepts the actual T supplementary-character TXT bound by Python code-point length (0.5737ms)
+  Error: SENSITIVE_REGION_SOURCE_UNAVAILABLE
+      at regionSourceInput (eval at <anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:25:15)
+      at async eval (eval at <anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:45:53)
+      at async handleRegionPlan (eval at <anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:40:12)
+      at async eval (eval at <anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:19:16), <anonymous>:57:8)
+      at async run (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:39:18)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:59:22)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE'
+  }
+
+test at tests\product\region-source-input.test.mjs:64:1
+✖ Main still rejects a forged UTF16 length or unpaired surrogate instead of weakening source binding (0.687ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-source-input.test.mjs:67:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

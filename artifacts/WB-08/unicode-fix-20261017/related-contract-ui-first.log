@@ -1,0 +1,111 @@
+✔ real final mask plan matches the strict cross-language contract (194.0935ms)
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\artifacts\shared\unicode-text.ts' imported from C:\Users\29628\.codex\worktrees\wb08-unicode-repair\2026案件脱敏软件\artifacts\T06.6\panel\ManualRulePanel.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/shared/unicode-text.ts'
+}
+
+Node.js v24.19.0
+✖ tests\product\manual-panel.test.mjs (895.6744ms)
+✔ preview tampering changes the actual target in "\n" bytes (1.3497ms)
+✔ preview tampering changes the actual target in "\r\n" bytes (0.9395ms)
+✔ a multiline target uses its own CRLF even when unrelated source lines use LF (0.1536ms)
+✔ a missing target cannot pass merely because CRLF bytes could be normalized (0.6931ms)
+✔ semantically unchanged replacements remain a failed tampering in both checkout endings (0.2316ms)
+✔ changing only mixed target line endings cannot masquerade as an applied mutation (0.1159ms)
+✔ replacement text is literal and only the first actual target changes (0.1213ms)
+✔ the control appends its comment without changing preexisting bytes or checkout ending (0.1312ms)
+✔ the checked-in pin is what both implementations print (174.3062ms)
+✔ the pin is a rule, not a description of itself (1.4408ms)
+✔ every refusal has a name, and the guards are not input refusals (0.3959ms)
+✔ a kept occurrence and a mask in one OCR block are a producible input refusal (485.5508ms)
+✔ every document the engine produced satisfies the contract (5.8899ms)
+✔ the contract refuses a document whose text moved without its picture (10.0572ms)
+✔ a picture is a picture, before and after (0.7277ms)
+✔ the overlay rectangle is computed from the coordinates (0.5256ms)
+✔ the covered fraction is derived from the rectangles, not from the pictures (0.2957ms)
+✔ the panel draws the coordinates it was handed, page by page (15.0427ms)
+✔ the overlay rectangle is the coordinate, computed and not guessed (10.8364ms)
+✔ the page is shown with the four counts that make "it really changed" checkable (2.5562ms)
+✔ an unfinished case lists its coordinates and shows no picture at all (1.9808ms)
+✔ a document the panel cannot vouch for produces no screen, not half of one (3.1211ms)
+✔ the screen says what it is and what it is not (4.2728ms)
+✔ the real Python coordinate plan parses at the case boundary without image output (124.6619ms)
+✔ a row may not declare a risk that contradicts its own evidence (11.9196ms)
+✔ only a row with an open conflict may wait for a decision (0.5618ms)
+✔ a torn token pair is refused in both directions (0.6763ms)
+✔ the list refuses to lose a row or scramble the documents (1.8512ms)
+✔ the view is the union of what matched and what still awaits a decision (1.9889ms)
+✔ a view may not claim an awaiting row was hidden, in either spelling (1.1128ms)
+✔ the filter really removes clear rows, so the promise is not vacuous (0.5447ms)
+✔ the three axes are independent and the selector is normalised to case order (0.6118ms)
+✔ an unconstrained selector hides nothing (0.5058ms)
+✔ a selector that could answer a different question is refused by name (1.0507ms)
+✔ the projection refuses a receipt it could not render honestly (0.6259ms)
+✔ the projection builds one row per occurrence and derives every level (0.3527ms)
+✔ the pin is valid under its own schema and the awaiting levels head the vocabulary (0.5584ms)
+✖ the checked-in resolution contracts are regenerated from the contract, not hand-edited (224.7222ms)
+✔ every declared category is either value-identified or ambiguous, and only a resident ID anchors (0.6616ms)
+✔ the resolution contract agrees across all three languages and passes its own schema (188.0471ms)
+✔ the receipt contract accepts what the engine really produces (6.2393ms)
+✔ the receipt contract rejects a receipt that would misplace or merge a person (7.7864ms)
+✔ a conflicted case is represented as a question, never as a guessed token (188.4029ms)
+✔ a decision is the smallest vocabulary that can state every answer, and every misuse is refused (194.213ms)
+✔ the engine refuses a decision it cannot honour rather than applying part of it (722.0531ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (2.7653ms)
+✔ all OCR and mixed region case chains are complete unique privacy members (1.5825ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 47
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5998.848
+
+✖ failing tests:
+
+test at tests\product\manual-panel.test.mjs:1:1
+✖ tests\product\manual-panel.test.mjs (895.6744ms)
+  'test failed'
+
+test at tests\product\sensitive-resolution-contract.test.mjs:51:1
+✖ the checked-in resolution contracts are regenerated from the contract, not hand-edited (224.7222ms)
+  AssertionError [ERR_ASSERTION]: 
+  file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/sensitive/export-contracts.mjs:53
+      if (existing !== json) throw new Error(`Sensitive contract is stale: ${name}`);
+                                   ^
+  
+  Error: Sensitive contract is stale: sensitive-scan-receipt-v1
+      at file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/sensitive/export-contracts.mjs:53:34
+  
+  Node.js v24.19.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-resolution-contract.test.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

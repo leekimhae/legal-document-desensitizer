@@ -1,0 +1,63 @@
+{"phase":"unicode-native-action-start","action":"scan.run"}
+{"phase":"unicode-native-action-complete","action":"scan.run","elapsedMs":61632,"ok":true}
+{"phase":"unicode-native-action-start","action":"resolve.run"}
+{"phase":"unicode-native-action-complete","action":"resolve.run","elapsedMs":60894,"ok":true}
+{"phase":"unicode-native-action-start","action":"region.plan"}
+{"phase":"unicode-native-action-complete","action":"region.plan","elapsedMs":60797,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.list"}
+{"phase":"unicode-native-action-complete","action":"review.list","elapsedMs":2306,"ok":true}
+{"phase":"unicode-native-action-start","action":"decisions.state"}
+{"phase":"unicode-native-action-complete","action":"decisions.state","elapsedMs":2215,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.decide"}
+{"phase":"unicode-native-action-complete","action":"review.decide","elapsedMs":3674,"ok":true}
+{"phase":"unicode-native-action-start","action":"batch.plan"}
+{"phase":"unicode-native-action-complete","action":"batch.plan","elapsedMs":3269,"ok":true}
+{"phase":"unicode-native-action-start","action":"batch.apply"}
+{"phase":"unicode-native-action-complete","action":"batch.apply","elapsedMs":5907,"ok":true}
+{"phase":"unicode-native-action-start","action":"manual.plan"}
+{"phase":"unicode-native-action-complete","action":"manual.plan","elapsedMs":60841,"ok":true}
+{"phase":"unicode-native-action-start","action":"manual.apply"}
+{"phase":"unicode-native-action-complete","action":"manual.apply","elapsedMs":64601,"ok":true}
+{"phase":"unicode-native-action-start","action":"region.final-plan"}
+{"phase":"unicode-native-action-complete","action":"region.final-plan","elapsedMs":106139,"ok":true}
+{"phase":"unicode-native-action-start","action":"region.render"}
+{"phase":"unicode-native-action-complete","action":"region.render","elapsedMs":254962,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.preview"}
+{"phase":"unicode-native-action-complete","action":"review.preview","elapsedMs":16184,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.readiness"}
+{"phase":"unicode-native-action-complete","action":"review.readiness","elapsedMs":106781,"ok":true}
+{"phase":"unicode-native-action-start","action":"review.confirm-preview"}
+{"phase":"unicode-native-action-complete","action":"review.confirm-preview","elapsedMs":105583,"ok":true}
+{"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-17T14:13:41.572Z"}
+{"phase":"test-recovery-complete","jobs":1,"elapsedMs":18537}
+✖ v2 non-BMP TXT and seeded OCR complete a signed four-material publication (974336.1854ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 974870.2699
+
+✖ failing tests:
+
+test at tests\product\region-unicode-case-chain.test.mjs:50:1
+✖ v2 non-BMP TXT and seeded OCR complete a signed four-material publication (974336.1854ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'bfa6f1f33886e41adf32c07ccf0324ddd9fb75594c27b6bb6f6ca692cfbf2091'
+  - '79de69d40b7f9456e04a1cdfb15e6f5e44bba2522c808d7925bf62bd6d88297a'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-unicode-repair/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-unicode-case-chain.test.mjs:199:64)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'bfa6f1f33886e41adf32c07ccf0324ddd9fb75594c27b6bb6f6ca692cfbf2091',
+    expected: '79de69d40b7f9456e04a1cdfb15e6f5e44bba2522c808d7925bf62bd6d88297a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

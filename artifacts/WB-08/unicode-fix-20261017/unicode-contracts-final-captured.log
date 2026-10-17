@@ -1,0 +1,40 @@
+✔ the vocabulary is closed, and it is asymmetric on purpose (2.7279ms)
+✔ every refusal has a name, and a name nobody declared is not a name (0.8563ms)
+✔ a record carries exactly its own keys, and its payload matches its kind in both directions (7.4458ms)
+✔ the chain is 1..n with no gap, and every record links to the one before it (126.6213ms)
+✔ the renderer cannot tell an edited trail from a rewritten one, and that is the boundary (2.4145ms)
+✔ a case is publishable exactly when nothing is still undecided (1.378ms)
+✔ a row is settled by an actor and a time, or by nobody at all (0.9061ms)
+✔ the checked-in pin is what both implementations print (184.7847ms)
+✔ the pin is a rule, not a description of itself (3.6827ms)
+✔ every refusal has a name, and the guards are not input refusals (0.4702ms)
+✔ every plan and every draft the engine produced satisfies the renderer's schema (18.4093ms)
+✔ the shared layer refuses a plan or a draft that lies (7.9564ms)
+✔ the paragraph map, the segments, the pages and the reach are one arithmetic in both languages (1.0867ms)
+✔ a selection may cross a paragraph break but not begin or end on one (181.9417ms)
+✔ the shape pins require the keys the schemas read (4.0387ms)
+✔ the draft is the source minus the hits, plus one token per hit (0.5791ms)
+✔ Unicode plans, repeated hits and revoke drafts retain canonical scalar positions (0.9448ms)
+✔ the checked-in pin is what both implementations print (149.9871ms)
+✔ the renderer and the engine produce the same document on the same input (18.0371ms)
+✔ the Agent side has no field able to carry an internal fact (4.4701ms)
+✔ the two panes are one document, and the schema refuses them if they drift (3.7867ms)
+✔ the boundary itself cannot be relabelled or removed (3.5325ms)
+✔ an unfinished case refuses the Agent pane and takes nothing else away (2.5163ms)
+✔ every refusal code is reachable from this language (2.8681ms)
+✔ a current non-BMP source is supported while lone surrogates remain refused (1.6719ms)
+✔ Unicode helpers accept full scalar values and reject every lone surrogate boundary (1.7344ms)
+✔ preview preserves astral prefixes and code-point spans in both panes (16.1391ms)
+✔ preview still refuses stale hashes, fabricated spans and lone surrogate text (2.2861ms)
+✔ manual paragraph maps and removals use code-point coordinates after astral characters (0.2581ms)
+✔ finding and review schemas count astral values and 24-scalar contexts without widening limits (1.6802ms)
+✔ decision drafts apply canonical code-point spans without removing astral prefixes (24.0055ms)
+✔ scalar schema preserves JSON Schema code-point limits and returns validation failures (1.66ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2127.7854

@@ -1,0 +1,244 @@
+{
+  "sourceCommit": "a49aa2d7a9ec01b6abf04ab5ec51958a7494178d",
+  "scope": "isolated current-source targeted repair checks plus local full package; not original T raw-input replay or whole-product acceptance",
+  "native": {
+    "exitCode": 0,
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 2191234.7591,
+    "phase": "unicode-native-chain-complete",
+    "materials": 4,
+    "ocrPages": 1,
+    "txtUtf16Length": 121,
+    "txtCodePoints": 120,
+    "published": true,
+    "signed": true,
+    "modelExecuted": false,
+    "cleanupVerified": true,
+    "actionTimings": [
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "scan.run",
+        "elapsedMs": 59407,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "resolve.run",
+        "elapsedMs": 56316,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "region.plan",
+        "elapsedMs": 55762,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "review.list",
+        "elapsedMs": 2434,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "decisions.state",
+        "elapsedMs": 2382,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "review.decide",
+        "elapsedMs": 3819,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "batch.plan",
+        "elapsedMs": 3203,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "batch.apply",
+        "elapsedMs": 5866,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "manual.plan",
+        "elapsedMs": 57023,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "manual.apply",
+        "elapsedMs": 59770,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "region.final-plan",
+        "elapsedMs": 106795,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "region.render",
+        "elapsedMs": 246655,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "review.preview",
+        "elapsedMs": 16096,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "review.readiness",
+        "elapsedMs": 92822,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "review.confirm-preview",
+        "elapsedMs": 101748,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "release.plan",
+        "elapsedMs": 480351,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "release.publish",
+        "elapsedMs": 337278,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "release.sign",
+        "elapsedMs": 356645,
+        "ok": true
+      },
+      {
+        "phase": "unicode-native-action-complete",
+        "action": "release.status",
+        "elapsedMs": 1612,
+        "ok": true
+      }
+    ],
+    "testedFileSha256": "8a6f44bb235e03188ccc5880afb599214781c02866843ad754acb56a2735baf8"
+  },
+  "relatedSuites": [
+    {
+      "log": "python-related-green.log",
+      "passed": 206,
+      "failed": 0
+    },
+    {
+      "log": "unicode-contracts-final-captured.log",
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "log": "main-render-green.log",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "log": "related-two-failures-retest.log",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "log": "runner-registration-final.log",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "log": "navigation-final.log",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "suiteCountsOverlap": true,
+  "previousNativeFailures": [
+    {
+      "name": "native-unicode-chain-first.log",
+      "sha256": "a68cd0c9baede1eedd282eb4fc1947da6b7e24b0e625e30e68d57dcb4e293ae9",
+      "classification": "new-test expectation error; retained"
+    },
+    {
+      "name": "native-unicode-chain-retest.log",
+      "sha256": "e6d2923ba358e56086a8651e0b3429c806c24b497ea9083aa0d0c07d26ab6335",
+      "classification": "new-test expectation error; retained"
+    }
+  ],
+  "typecheckNodeExitCode": 0,
+  "typecheckWebExitCode": 0,
+  "lintExitCode": 0,
+  "buildExitCode": 0,
+  "ipcSchemas": 15,
+  "sensitiveSchemas": 9,
+  "packageIdentity": {
+    "scope": "local full-package identity and checks; native business chain reported separately",
+    "sourceCommit": "a49aa2d7a9ec01b6abf04ab5ec51958a7494178d",
+    "productCommit": "a49aa2d7a9ec01b6abf04ab5ec51958a7494178d",
+    "profile": "full",
+    "archive": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb08-unicode-20261017-a49aa2d7\\legal-redactor-portable-full-0.1.0.zip",
+    "archiveBytes": 2386299807,
+    "archiveSha256": "9e87c556aa21366b32842324230da18f170e51897c332def9c81b34df84ba0df",
+    "manifestSha256": "22fec8b77869d3cc05bf4790235c384b99032c3155396d9e1c88e8bf5483aaa8",
+    "entries": 30449,
+    "unpackedBytes": 3847310317,
+    "packagedInputMatches": 75,
+    "selfCheckPassed": true,
+    "launchSmokePassed": true,
+    "cleanEnvironmentVerified": false,
+    "tRetest": "NOT_RUN",
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "handoff": [
+      {
+        "path": "releases/portable/wb08-unicode-20261017-a49aa2d7/SHA256.txt",
+        "bytes": 106,
+        "sha256": "05dbdec70f51587f1e17ef644858eae34a26afd39f8505c76dfd76d5a1dc6033"
+      },
+      {
+        "path": "releases/portable/wb08-unicode-20261017-a49aa2d7/T电脑复测说明.txt",
+        "bytes": 993,
+        "sha256": "46539ebfab6c4424b2c5b51eafd2aabf254d81cc1f55703b8273b2d54f032989"
+      }
+    ]
+  },
+  "protectedFilesUnchanged": 29,
+  "historicalFullRegressionUnchanged": {
+    "passed": 1883,
+    "failed": 64,
+    "exitCode": 1,
+    "rerun": false
+  },
+  "tRetest": "NOT_RUN",
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "cleanEnvironmentVerified": false,
+  "powerLossTested": false,
+  "closeoutNavigation": {
+    "log": "navigation-closeout.log",
+    "passed": 4,
+    "failed": 0,
+    "exitCode": 0
+  }
+}

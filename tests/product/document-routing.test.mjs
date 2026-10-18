@@ -4,6 +4,11 @@ import { existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { qualityReport } from './fixtures/ocr-quality.mjs';
 const hash='a'.repeat(64);
+test('batch source snapshot rejects a coupled receipt/source change before dispatch',async()=>{
+ const f=await fixture();
+ await assert.rejects(f.router.route(f.input,{expectedSource:{path:'source.pdf',sha256:'b'.repeat(64),bytes:1,identity:'00000001:0000000000000001'}}),{code:'INVALID_RESPONSE'});
+ assert.deepEqual(f.calls,[]);
+});
 async function fixture(config={}) {
  assert.ok(existsSync('desktop/electron/sidecar/document-routing-service.ts'),'routing service must exist');
  const {DocumentRoutingService}=await import('../../desktop/electron/sidecar/document-routing-service.ts');
@@ -20,6 +25,12 @@ async function fixture(config={}) {
  return {router,calls,records,timeouts,recoveries,input:{workspaceId,materialId,mode:'auto',timeoutMs:1000}};
 }
 const fail=code=>async()=>{throw {code,message:'C:/private document body'};};
+test('mixed recovery failure cannot hide uncertain cleanup behind ordinary contention',async()=>{
+ const {WorkspaceError}=await import('../../desktop/electron/workspace/layout.ts');
+ const f=await fixture({markitdownRecover:async()=>{throw new WorkspaceError('BUSY');},mineruRecover:fail('TRANSPORT_ERROR')});
+ await assert.rejects(f.router.recover(),{code:'TRANSPORT_ERROR'});
+ await assert.rejects(f.router.route(f.input),{code:'TRANSPORT_ERROR'});
+});
 test('deadline spent before the first engine persists TIMEOUT without blocking subsequent routes',async()=>{
  const config={inputsDuration:1000,extension:'txt'},f=await fixture(config);
  const result=await f.router.route(f.input);

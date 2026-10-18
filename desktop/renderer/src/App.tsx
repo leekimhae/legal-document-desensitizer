@@ -40,6 +40,8 @@ export function App(): React.JSX.Element {
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewActionsBusy, setReviewActionsBusy] = useState(false);
   const [manualBusy, setManualBusy] = useState(false);
+  const [manualToolsOpen, setManualToolsOpen] = useState(false);
+  useEffect(() => { if (manualBusy) setManualToolsOpen(true); }, [manualBusy]);
   const [regionBusy, setRegionBusy] = useState(false);
   const [releaseBusy, setReleaseBusy] = useState(false);
   const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
@@ -122,19 +124,26 @@ export function App(): React.JSX.Element {
             disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
         </details>
         {workspace?.storageFormat!=='legacy-v1'&&!migrationBusy?<>
-        {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}
+        {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy || workspaceChannelBusy} hidden={false} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}
-          onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy} /> : null}
-        {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy} /> : null}
+          onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy || workspaceChannelBusy} /> : null}
+        {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy} /> : null}
         {stage.id === 'review' && !workspaceBusy ? <CaseReviewActionsPanel workspace={workspace}
-          onBusyChange={setReviewActionsBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || manualBusy || regionBusy} /> : null}
-        {stage.id === 'review' && !workspaceBusy ? <ManualWorkbenchPanel workspace={workspace}
-          onBusyChange={setManualBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || regionBusy} /> : null}
+          onBusyChange={setReviewActionsBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || manualBusy || regionBusy} /> : null}
+        {stage.id === 'review' && !workspaceBusy ? <details className="advanced-tools" data-manual-tools
+          open={manualToolsOpen || manualBusy} onToggle={(event) => {
+            if (manualBusy && !event.currentTarget.open) event.currentTarget.open = true;
+            setManualToolsOpen(event.currentTarget.open);
+          }}>
+          <summary>补充遗漏内容（人工选词与规则）</summary>
+          <ManualWorkbenchPanel workspace={workspace}
+          onBusyChange={setManualBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || regionBusy} />
+          </details> : null}
         {stage.id === 'review' && !workspaceBusy ? <RegionPlanPanel workspace={workspace}
-          onBusyChange={setRegionBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}
+          onBusyChange={setRegionBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}
         {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
-          onBusyChange={setReleaseBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
+          onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
         </>:null}
         <StatusPanel />
         <section className="assurance-strip" aria-label="处理原则">

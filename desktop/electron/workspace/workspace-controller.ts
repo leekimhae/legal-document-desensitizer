@@ -13,10 +13,13 @@ import { noteWorkspaceGuard } from './switch-steps.ts';
 import { inspectMigration, migrateLegacyWorkspace, MigrationPendingError, type MigrationDeps } from './migration-coordinator.ts';
 import type { MigrationView } from '../../shared/migration-contract.ts';
 import { exportLegacyPublication } from './legacy-history-export.ts';
+import type {ParsingBatchService} from '../sidecar/parsing-batch-service.ts';
+import type {CaseSessionRegistry} from '../case/session-registry.ts';
 
 export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open' | 'migrate' | 'export-history') => Promise<string | undefined>,
   chooseMaterials: (kind: 'files' | 'folder') => Promise<string[] | undefined> = async () => undefined,
-  routing?: Pick<DocumentRoutingService, 'route' | 'list'>, migration?:Omit<MigrationDeps,'store'>) {
+  routing?: Pick<DocumentRoutingService, 'route' | 'list'>, migration?:Omit<MigrationDeps,'store'>,
+  batch?:ParsingBatchService,session?:CaseSessionRegistry) {
   let active: WorkspaceSummary | null = null;
   let busy = false;
   let running: AbortController | undefined;
@@ -25,18 +28,25 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
   // holder from the guard's own variable, rather than being inferred from whichever panel is
   // mounted.  Observation only: nothing below branches on it.
   let holder: { action: string; requestId: string; since: number } | null = null;
-  return { cancelActive() { running?.abort(); }, async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
+  return { cancelActive() { running?.abort();batch?.cancelActive(); }, async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
     const id = correlationId(raw);
     const parsed = workspaceRequestSchema.safeParse(raw);
     if (!parsed.success) return workspaceFailure(id, 'INVALID_REQUEST');
     if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
     const input = parsed.data;
+    if(input.action==='route-batch-status'||input.action==='route-batch-cancel'){
+      if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
+      if(!batch)return workspaceFailure(id,'TRANSPORT_ERROR');
+      try{return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:active,cancelled:false,
+        parsingBatch:input.action==='route-batch-status'?batch.status(input.workspaceId,input.batchId):batch.cancel(input.workspaceId,input.batchId)};}
+      catch{return workspaceFailure(id,'FORBIDDEN');}
+    }
     if(input.action==='migration.cancel'){
       if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
       running?.abort();return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:active,cancelled:true};
     }
     if (seen.has(input.requestId)) return workspaceFailure(id, 'INVALID_REQUEST');
-    if (busy || seen.size >= 4096) {
+    if (busy ||batch?.busy|| seen.size >= 4096) {
       // The refusal is the only place the holder is knowable: record it here, before returning.
       noteWorkspaceGuard({ kind: 'refused', action: input.action, requestId: input.requestId,
         holderAction: holder?.action ?? null, holderRequestId: holder?.requestId ?? null,
@@ -56,7 +66,20 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
       let migrationView:MigrationView|null|undefined;
       let migrationReceipt:Awaited<ReturnType<typeof migrateLegacyWorkspace>>['receipt']|undefined;
       let historyExport:Awaited<ReturnType<typeof exportLegacyPublication>>|undefined;
-      if(input.action==='migration.inspect'){
+      if(input.action==='route-batch'){
+        if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
+        if(active.storageFormat==='legacy-v1')return workspaceFailure(id,'WORKSPACE_READ_ONLY');
+        if(!batch)return workspaceFailure(id,'TRANSPORT_ERROR');
+        if(session&&!session.beginParsing(input.workspaceId))return workspaceFailure(id,'BUSY');
+        try{
+          if(session&&!await session.reclaimAll())throw new SidecarError('ISOLATION_REQUIRED');
+          if(!alive())throw new SidecarError('CANCELLED');
+          const {protocolVersion:_protocol,requestId:_request,action:_action,...batchInput}=input;
+          const parsingBatch=batch.start(batchInput,input.requestId);
+          void batch.drain().then(()=>session?.endParsing(!batch.requiresRecovery),()=>session?.endParsing(false));
+          return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:active,cancelled:false,parsingBatch};
+        }catch(error){session?.endParsing(!(error instanceof SidecarError&&error.code==='ISOLATION_REQUIRED'));throw error;}
+      }else if(input.action==='migration.inspect'){
         if(!active)return workspaceFailure(id,'IMPORT_NO_WORKSPACE');
         migrationView=await inspectMigration(store,active.workspaceId);
       }else if(input.action==='history.export'){

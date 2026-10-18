@@ -197,3 +197,59 @@ test('readers see busy rather than corrupted data while another writer commits i
   } finally { release(); if (pending) await pending; t.mock.restoreAll(); syncBuiltinESMExports(); }
   assert.equal((await api.listImports(f.store, f.id)).documents.length, 1);
 });
+
+test('a 1056 MiB supported folder imports atomically and reopens above the old case budget', { timeout: 180000 }, async (t) => {
+  const f = await fixture(t); const api = await import(apiUrl);
+  const bytes = Buffer.alloc(32 * 1024 * 1024, 65);
+  const expectedHash = hash(bytes);
+  for (let index = 0; index < 33; index++) await writeFile(join(f.source, `synthetic-${index}.txt`), bytes);
+  const result = await api.importSelected(f.store, f.id, [f.source]);
+  assert.equal(result.documents.length, 33);
+  assert.equal(result.lastBatch.accepted, 33);
+  assert.deepEqual(result.lastBatch.rejected, []);
+  assert.equal(result.documents.reduce((total, doc) => total + doc.bytes, 0), 1056 * 1024 * 1024);
+  assert.ok(result.documents.every((doc) => doc.sha256 === expectedHash));
+  assert.deepEqual(await api.listImports(f.store, f.id), result);
+  const reopened = new WorkspaceStore(f.internal, '0.1.0');
+  assert.equal((await reopened.open(f.id)).workspaceId, f.id);
+  assert.deepEqual(await api.listImports(reopened, f.id), result);
+  assert.deepEqual((await readdir(join(f.parent, '02_Agent脱敏材料'))).sort(), ['current.json', 'versions']);
+});
+
+test('invalid supported material cannot spend a slot needed by the 64th valid material', async (t) => {
+  const f = await fixture(t); const api = await import(apiUrl);
+  await writeFile(join(f.source, '000-binary.txt'), Buffer.from([0]));
+  for (let index = 0; index < 64; index++) await writeFile(join(f.source, `valid-${index.toString().padStart(2, '0')}.txt`), 'synthetic');
+  const result = await api.importSelected(f.store, f.id, [f.source]);
+  assert.equal(result.documents.length, 64);
+  assert.equal(result.lastBatch.accepted, 64);
+  assert.deepEqual(result.lastBatch.rejected, [{ name: '000-binary.txt', code: 'IMPORT_TYPE' }]);
+  assert.deepEqual(await api.listImports(f.store, f.id), result);
+});
+
+test('successful copies still enforce 64 per batch and 256 per case after invalid candidates', { timeout: 60000 }, async (t) => {
+  const f = await fixture(t); const api = await import(apiUrl);
+  const first = join(f.source, 'batch'); await mkdir(first);
+  for (let index = 0; index < 65; index++) await writeFile(join(first, `valid-${index.toString().padStart(2, '0')}.txt`), 'synthetic');
+  let result = await api.importSelected(f.store, f.id, [first]);
+  assert.equal(result.documents.length, 64);
+  assert.equal(result.lastBatch.accepted, 64);
+  assert.equal(result.lastBatch.rejected.length, 1);
+  assert.equal(result.lastBatch.rejected[0].code, 'IMPORT_LIMIT');
+  // Re-imported material remains separate by existing policy. Fill to255 without
+  // changing the case cap or relying on unvalidated-candidate counting.
+  for (let batch = 0; batch < 2; batch++) result = await api.importSelected(f.store, f.id, [first]);
+  const remaining = join(f.source, 'remaining'); await mkdir(remaining);
+  for (let index = 0; index < 63; index++) await writeFile(join(remaining, `${index}.txt`), 'synthetic');
+  result = await api.importSelected(f.store, f.id, [remaining]);
+  assert.equal(result.documents.length, 255);
+  const final = join(f.source, 'final'); await mkdir(final);
+  await writeFile(join(final, '000-binary.txt'), Buffer.from([0]));
+  await writeFile(join(final, 'valid-a.txt'), 'synthetic');
+  await writeFile(join(final, 'valid-b.txt'), 'synthetic');
+  result = await api.importSelected(f.store, f.id, [final]);
+  assert.equal(result.documents.length, 256);
+  assert.equal(result.lastBatch.accepted, 1);
+  assert.deepEqual(result.lastBatch.rejected.map(({ code }) => code).sort(), ['IMPORT_LIMIT', 'IMPORT_TYPE']);
+  assert.deepEqual(await api.listImports(f.store, f.id), result);
+});

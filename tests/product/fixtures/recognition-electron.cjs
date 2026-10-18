@@ -9,7 +9,7 @@ app.whenReady().then(async()=>{
   const result=await window.webContents.executeJavaScript('window.recognitionResult');
   if(result){
    if(result!=='passed')throw new Error(result);
-   await window.webContents.executeJavaScript('document.querySelector("button").focus()');
+   await window.webContents.executeJavaScript('document.querySelector("[data-material-id] [data-advanced-parser]").open=true; document.querySelector("[data-material-id] [data-advanced-parser] summary").focus()');
    for(const label of ['强制 MarkItDown','强制 MinerU']) {
     window.webContents.sendInputEvent({type:'keyDown',keyCode:'Tab'});window.webContents.sendInputEvent({type:'keyUp',keyCode:'Tab'});
     await new Promise(resolve=>setTimeout(resolve,50));

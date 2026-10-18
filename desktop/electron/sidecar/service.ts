@@ -10,10 +10,13 @@ import { importedInputs } from '../import/import-store.ts';
 import { PathGrantService } from '../paths/path-grant-service.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
-import { plainDirectory } from '../workspace/layout.ts';
+import { plainDirectory,WorkspaceError } from '../workspace/layout.ts';
 import { NativeHostTransport, hostEventSchema } from './host-transport.ts';
 import { SidecarError, normalizeChildError, superviseConversation } from './supervisor.ts';
 import { strictJson } from '../ipc/strict-json.ts';
+import {isParsingSession} from '../workspace/parsing-session.ts';
+import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
+import {cleanDocumentFailures} from './document-failures.ts';
 
 // MinerU shares the native ACL mutex. Allow its bounded 60 s mutex wait plus
 // revocation work; conversion deadlines and prompt cancellation stay unchanged.
@@ -25,17 +28,17 @@ export function installationRoot():string {
   return resolve(here,here.endsWith('sidecar')||here.endsWith('chunks')?'../../..':'../..');
 }
 const requestSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,timeoutMs:z.number().int().min(1).max(840000).default(120000)});
-type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void};
+type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onStarted?:(pid:number)=>void;expectedSource?:ParsingSource};
 type ConversionOutput=z.infer<typeof conversionResultSchema>&{jobId:string;materialId:string};
 type SampleOutput=z.infer<typeof pdfSampleResultSchema>&{jobId:string};
 
 // Trusted Main API only. Renderer/Agent cannot supply paths, executable names or frames.
 export class SidecarService {
   private readonly owner=randomUUID();private active:AbortController|null=null;private pending:Promise<unknown>|null=null;
-  private blocked=false;private closed=false;private recovery:Promise<void>|null=null;private ready=false;
+  private blocked=false;private closed=false;private recovery:Promise<void>|null=null;private ready=false;private isolationFailed=false;
   private readonly dirtyGrants=new Set<PathGrantService>();
   private readonly store:WorkspaceStore;private readonly installRoot=installationRoot();
-  constructor(store:WorkspaceStore){this.store=store;}
+  constructor(store:WorkspaceStore){this.store=store;this.ready=isParsingSession(store);}
   async pendingMineru(workspaceId:string) {
     if(this.closed||this.blocked||this.active)throw new SidecarError('RESOURCE_LIMIT');
     if(!this.ready)await this.recover();
@@ -47,8 +50,12 @@ export class SidecarService {
   private get recoveryRoot():string{return join(this.store.internalRoot,'.sidecar-runtime');}
   async recover():Promise<void> {
     if(this.active||this.closed)throw new SidecarError('RESOURCE_LIMIT');
+    if(isParsingSession(this.store)){
+      if(this.dirtyGrants.size||this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');
+      this.blocked=false;this.ready=true;return;
+    }
     if(this.recovery)return this.recovery;
-    this.recovery=this.recoverInternal().then(()=>{this.blocked=false;this.ready=true;}).catch(()=>{this.blocked=true;this.ready=false;throw new SidecarError('TRANSPORT_ERROR');}).finally(()=>{this.recovery=null;});
+    this.recovery=this.recoverInternal().then(()=>{this.blocked=false;this.ready=true;this.isolationFailed=false;}).catch(error=>{if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;this.blocked=true;this.ready=false;throw new SidecarError('TRANSPORT_ERROR');}).finally(()=>{this.recovery=null;});
     return this.recovery;
   }
   private async recoverInternal():Promise<void> {
@@ -104,8 +111,9 @@ export class SidecarService {
     const grants=new PathGrantService(this.store),broker=new NativePathBroker();let grantId:string|undefined;
     let cleaned=false,boundJob=false;
     try {
-      const records=await importedInputs(this.store,input.workspaceId);const material=records.find(r=>r.materialId===input.materialId);
+      const records=await importedInputs(this.store,input.workspaceId,new Set([input.materialId]));const material=records.find(r=>r.materialId===input.materialId);
       if(!material)throw new SidecarError('FORBIDDEN');
+      assertParsingSource(material,options.expectedSource);
       const format=extname(material.path).slice(1).toLowerCase().replace(/^htm$/,'html');
       if(method==='document.pdf-sample'&&format!=='pdf')throw new SidecarError('INVALID_REQUEST');
       const grant=await grants.grantModule(binding,[input.materialId],Math.max(60000,input.timeoutMs+60000));grantId=grant.id;
@@ -113,6 +121,7 @@ export class SidecarService {
       const outputInfo=await broker.inspect(outputDirectory);
       boundJob=true;
       const inputInfo=await broker.inspect(material.path);
+      if(options.expectedSource&&inputInfo.identity!==options.expectedSource.identity)throw new SidecarError('INVALID_RESPONSE');
       const outputName=method==='document.pdf-sample'?'pdf-sample.json':'document.md';
       const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',requestId:randomUUID(),jobId,caseId:input.workspaceId,
         method,params:{inputPath:material.path,outputPath:join(outputDirectory,outputName),inputIdentity:inputInfo.identity,outputDirectoryIdentity:outputInfo.identity,format,sourceSha256:material.sha256},timeoutMs:input.timeoutMs});
@@ -120,7 +129,7 @@ export class SidecarService {
       if(options.signal.aborted)throw new SidecarError('CANCELLED');
       await broker.inspect(this.recoveryRoot);
       const host=new NativeHostTransport(this.installRoot);
-      const resultPromise=superviseConversation(host,request,{workingDirectory:outputDirectory,signal:options.signal,onProgress:options.onProgress,
+      const resultPromise=superviseConversation(host,request,{workingDirectory:outputDirectory,signal:options.signal,onProgress:options.onProgress,onStarted:options.onStarted,
         cleanupTimeoutMs:SHARED_ACL_CLEANUP_TIMEOUT_MS,
         onPrepared:async sid=>{await grants.applyAcl(grant.id,binding,sid);},
         onExited:async terminal=>{
@@ -154,18 +163,20 @@ export class SidecarService {
       }
       return {...conversionResultSchema.parse(terminal.result),jobId,materialId:input.materialId};
     } catch(error) {
-      if(!cleaned && !(error instanceof SidecarError && ['CANCELLED','TIMEOUT','INVALID_REQUEST','FORBIDDEN'].includes(error.code)))this.blocked=true;
+      if(error instanceof SidecarError&&error.code==='ISOLATION_REQUIRED')this.isolationFailed=true;
+      if(!cleaned && !(error instanceof SidecarError && (['CANCELLED','TIMEOUT','INVALID_REQUEST','FORBIDDEN'].includes(error.code)||isParsingSession(this.store)&&cleanDocumentFailures.has(error.code))))this.blocked=true;
       throw normalizeChildError(error,boundJob?jobId:undefined,'TRANSPORT_ERROR');
     } finally {
       try {if(grantId)await grants.revoke(grantId,binding);await grants.close();}
       // Cleanup failure deliberately overrides success/cancellation; processing stays blocked.
       // oxlint-disable-next-line no-unsafe-finally
-      catch {this.dirtyGrants.add(grants);this.blocked=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
+      catch {this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
       finally{await broker.close();}
     }
   }
   async close():Promise<void>{
     this.closed=true;this.active?.abort();if(this.pending)await this.pending.catch(()=>undefined);if(this.recovery)await this.recovery.catch(()=>undefined);
-    await Promise.allSettled([...this.dirtyGrants].map(async grant=>{await grant.close();this.dirtyGrants.delete(grant);}));
+    const results=await Promise.allSettled([...this.dirtyGrants].map(async grant=>{await grant.close();this.dirtyGrants.delete(grant);}));
+    if(results.some(result=>result.status==='rejected')||this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');
   }
 }

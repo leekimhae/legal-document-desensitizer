@@ -15,6 +15,7 @@ import { strictJson } from '../ipc/strict-json.ts';
 import { validateMineruHandoff } from './mineru-handoff.ts';
 import { validateOcrArtifacts } from './mineru-ocr-service.ts';
 import { SidecarError } from './supervisor.ts';
+import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
 
 const receiptSchema=z.strictObject({schemaVersion:z.literal(1),workspaceId:uuidSchema,materialId:uuidSchema,jobId:uuidSchema,result:ocrResultSchema});
 const json=(bytes:Buffer)=>strictJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
@@ -28,7 +29,7 @@ type RouteView=ReturnType<typeof routeSummary>;
 export class RouteRecordStore {
  private readonly store:WorkspaceStore;
  constructor(store:WorkspaceStore){this.store=store;}
- inputs(workspaceId:string){return importedInputs(this.store,workspaceId);}
+ inputs(workspaceId:string,materialId?:string){return importedInputs(this.store,workspaceId,materialId?new Set([materialId]):undefined);}
  private async validate(broker:NativePathBroker,parent:string,parentIdentity:string,record:RouteRecord){
   for(const attempt of record.attempts){
    if(!attempt.jobId)continue;
@@ -57,15 +58,18 @@ export class RouteRecordStore {
    }
   }
  }
- async commit(raw:unknown){
-  const record=routeRecordSchema.parse(raw),inputs=await this.inputs(record.workspaceId);
+ async commit(raw:unknown,expectedSource?:ParsingSource){
+  const record=routeRecordSchema.parse(raw),inputs=await this.inputs(record.workspaceId,record.materialId);
   if(!inputs.some(i=>i.materialId===record.materialId&&i.sha256===record.sourceSha256))throw new SidecarError('INVALID_RESPONSE');
   const material=inputs.find(i=>i.materialId===record.materialId)!;
+  assertParsingSource(material,expectedSource);
   if(!material.path.toLowerCase().endsWith('.pdf')&&(record.sample||record.attempts.some(a=>a.engine==='mineru'||a.status==='quality-rejected')))throw new SidecarError('INVALID_RESPONSE');
   if(material.path.toLowerCase().endsWith('.pdf')&&record.mode==='auto'&&record.attempts.length&&!record.sample)throw new SidecarError('INVALID_RESPONSE');
   return this.store.transaction(record.workspaceId,async({caseRoot})=>{
    const broker=new NativePathBroker();
    try{
+    if(expectedSource){const info=await broker.inspect(material.path,{identity:expectedSource.identity});
+     if(info.bytes!==expectedSource.bytes||await broker.hash(material.path,{identity:expectedSource.identity,maxBytes:expectedSource.bytes})!==expectedSource.sha256)throw new SidecarError('INVALID_RESPONSE');}
     const parent=join(caseRoot,'02_解析中间产物'),parentInfo=await broker.inspect(parent);
     if(!parentInfo.directory)throw Error();await this.validate(broker,parent,parentInfo.identity,record);
     const directory=join(parent,record.routeJobId),info=await broker.mkdir(directory,{anchor:parent,anchorIdentity:parentInfo.identity});

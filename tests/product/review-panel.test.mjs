@@ -29,7 +29,8 @@ async function compile() {
   const prepared = (await readFile(join(root, source), 'utf8'))
     .replaceAll("'../../shared/case-contract.ts'", `'${url('desktop/shared/case-contract.ts')}'`)
     .replaceAll("'../../shared/decision-contract.ts'", `'${url('desktop/shared/decision-contract.ts')}'`)
-    .replaceAll("'../../shared/workspace-contract.ts'", `'${url('desktop/shared/workspace-contract.ts')}'`);
+    .replaceAll("'../../shared/workspace-contract.ts'", `'${url('desktop/shared/workspace-contract.ts')}'`)
+    .replaceAll("'../../shared/sensitive-contract.ts'", `'${url('desktop/shared/sensitive-contract.ts')}'`);
   assert.equal(prepared.includes("from './"), false, '面板不得再引入本目录的其它模块');
   const { transformWithEsbuild } = await import('vite');
   const { code } = await transformWithEsbuild(prepared, source,

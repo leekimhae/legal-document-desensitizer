@@ -352,7 +352,7 @@ class WorkerTests(unittest.TestCase):
     def test_oversized_input_is_rejected_without_loading_it(self):
         worker = self.worker()
         with self.source.open("r+b") as stream:
-            stream.truncate(16 * 1024 * 1024 + 1)
+            stream.truncate(32 * 1024 * 1024 + 1)
         with self.assertRaises(worker.WorkerError):
             worker.prepare_conversion(self.request, self.work)
 

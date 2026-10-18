@@ -34,7 +34,7 @@ _CORE_ROOT = str(Path(__file__).absolute().parents[1])
 if _CORE_ROOT not in sys.path:
     sys.path.insert(0, _CORE_ROOT)
 from desensitizer_core.stdio_runtime import redirect_standard_output
-MAX_INPUT_BYTES = 16 * 1024 * 1024
+MAX_INPUT_BYTES = 32 * 1024 * 1024
 MAX_OUTPUT_BYTES = 32 * 1024 * 1024
 MAX_FRAME_BYTES = 1048576
 MAX_SECRET_BYTES = 4096

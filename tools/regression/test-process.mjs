@@ -8,6 +8,9 @@ const NATIVE_CLEANUP_MARGIN = 30 * 60 * 1000;
 // Keep these exceptions local to the actual fixture consumers. Individual
 // case deadlines, ordinary files and the overall run window stay enforced.
 const LONG_FILE_BUDGETS = new Map([
+  // Three batch scenarios: three + three + six minutes, plus the largest
+  // native engine cleanup allowance (three minutes) for fixture drain.
+  ['tests/product/parsing-batch-native.test.mjs', 15 * 60 * 1000],
   // Ten existing case deadlines total 67 minutes; none is extended here.
   ['tests/product/case-controller-chain.test.mjs', 67 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   ['tests/product/case-engine-integration.test.mjs', 30 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],

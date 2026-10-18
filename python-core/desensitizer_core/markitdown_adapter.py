@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 
 from .markitdown_runtime import RUNTIME, RuntimeIntegrityError, activate_runtime, safe_relative
 
-MAX_INPUT_BYTES = 16 * 1024 * 1024
+MAX_INPUT_BYTES = 32 * 1024 * 1024
 MAX_OUTPUT_BYTES = 32 * 1024 * 1024
 MAX_DOCX_MEMBERS = 2048
 MAX_DOCX_EXPANDED = 64 * 1024 * 1024

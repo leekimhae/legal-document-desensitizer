@@ -103,8 +103,14 @@ class AdapterTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(TypeError):
                 convert_document(b"source", "txt", **{key: object()})
 
+    def test_exact_import_limit_passes_the_real_text_converter(self):
+        data = b"x" * (32 * 1024 * 1024)
+        result = convert_document(data, "txt")
+        self.assertEqual(result.markdown.encode("utf-8"), data)
+        self.assertEqual(result.source_sha256, hashlib.sha256(data).hexdigest())
+
     def test_bounds_signatures_and_safe_errors(self):
-        for data, kind in [(b"", "txt"), (b"x" * (16 * 1024 * 1024 + 1), "txt"),
+        for data, kind in [(b"", "txt"), (b"x" * (32 * 1024 * 1024 + 1), "txt"),
                            (b"private-value", "pdf"), (b"PK\x03\x04private-value", "docx"),
                            (b"\x00\x01binary", "txt"), (b"%PDF-private-value", "pdf")]:
             with self.subTest(format=kind), self.assertRaises(AdapterError) as context:

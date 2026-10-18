@@ -16,6 +16,7 @@ import { assertDisjoint } from '../workspace/layout.ts';
 import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
 import { publicationLogPaths, publisherPaths, type PublisherPaths } from './publisher-paths.ts';
 import { serializePathLease } from './path-recovery.ts';
+import {isParsingSession,parsingLeaseJournal,withParsingAcl,noteParsingGrant} from '../workspace/parsing-session.ts';
 import {privateCandidateOwnershipSchema,type PrivateCandidateOwnership} from '../release/private-publication-candidate.ts';
 import { recoveryArtifactNames, reclaimContainedRecoveryAcl, type ContainedRecoveryLease }
   from './contained-recovery-lease.ts';
@@ -158,12 +159,18 @@ export class PathGrantService {
     if(business?.storage&&(internal.identity!==business.storage.case.rootIdentity||publication.identity!==business.storage.publication.rootIdentity))deny('PATH_CHANGED');
     const journal = join(roots.caseRoot, '04_审计与恢复/.path-lease.json');
     if (await exists(journal) && ![...this.grants.values()].some((grant) => grant.acl?.journal === journal && !grant.revoked && !grant.cleanupFailed)) deny('PATH_RECOVERY');
+    if(!isParsingSession(this.store)){
+      for await(const entry of await opendir(join(roots.caseRoot,'04_审计与恢复')))
+        if(entry.name.startsWith('.path-lease-'))deny('PATH_RECOVERY');
+    }
     return { ...roots, caseIdentity: internal.identity, publishIdentity: publication.identity };
   }
   private async issue(binding: GrantBinding, ttlMs: number, role: GrantSummary['role'], materialIds: string[], extraReadPaths: string[] = [], releaseId?: string,
     safePageDigests: readonly string[] = [], safeTextRefs?: PublisherSafeTextRefs,
     allowExistingVersion = false, recovery = false): Promise<GrantSummary> {
     binding = parseBinding(binding);
+    if(isParsingSession(this.store)&&role!=='module')deny();
+    noteParsingGrant(this.store);
     if (this.closed || this.grants.size + this.creating >= 4096 || [...this.grants.values()].filter((g) => !g.revoked).length + this.creating >= 64) deny('PATH_LIMIT');
     if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
     if ((role !== 'agent') !== !!binding.jobId) deny('PATH_INVALID');
@@ -197,7 +204,7 @@ export class PathGrantService {
         grant.recovery = { directory, stage: await file(names.stage), audit, target };
         grant.caseAnchor = { path: context.caseRoot, identity: context.caseIdentity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity };
       } else if (role === 'module') {
-        const records = await importedInputs(this.store, binding.workspaceId);
+        const records = await importedInputs(this.store, binding.workspaceId,new Set(materialIds));
         for (const id of materialIds) {
           const record = records.find((record) => record.materialId === id); if (!record) deny();
           const info = await this.broker.inspect(record.path, { anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
@@ -711,7 +718,7 @@ export class PathGrantService {
   }
   async applyAcl(id: string, binding: GrantBinding, sid: string): Promise<void> {
     const grant = this.find(id,binding);
-    return this.operation(grant, async () => {
+    return this.operation(grant, () => withParsingAcl(this.store,async () => {
     if (!/^S-1-15-2(?:-\d+){7}$/.test(sid) || this.sids.has(sid) || grant.aclReserved) deny();
     // Reserve synchronously before any filesystem await. Failed or revoked leases
     // never recycle a process SID; Main must create a fresh AppContainer identity.
@@ -766,8 +773,9 @@ export class PathGrantService {
       for (const resource of grant.inspector.versions) targets.push({ resource, access: 'read' });
       targets.push({ resource: grant.inspector.root, access: 'read' });
     }
-    const journal = join(grant.caseRoot,'04_审计与恢复/.path-lease.json');
-    await this.broker.lock(grant.caseRoot,'acl');
+    const sessionJournal=parsingLeaseJournal(this.store,binding.workspaceId,grant.caseRoot,id);
+    const journal = sessionJournal??join(grant.caseRoot,'04_审计与恢复/.path-lease.json');
+    if(!sessionJournal)await this.broker.lock(grant.caseRoot,'acl');
     try {
     if (await exists(journal)) deny('PATH_BUSY');
     for(const target of targets)await this.broker.checkAclAbsent(target.resource.path,sid,{...check(target.resource),identity:target.resource.identity});
@@ -823,14 +831,17 @@ export class PathGrantService {
         : { schemaVersion:2, grantId:id, binding:grant.binding, sid, targets };
     await atomicWrite(journal,serializePathLease(payload),'create');
     grant.acl = { sid,journal,targets };
-    } catch(error) {await this.broker.lock(grant.caseRoot,'acl',true);throw error;}
+    } catch(error) {if(!sessionJournal)await this.broker.lock(grant.caseRoot,'acl',true);throw error;}
     await this.store.checkpoint('acl:journal');
     try { for (const target of targets) { this.find(id,binding); await this.broker.acl(target.resource.path,sid,target.access,false,{ ...check(target.resource),identity:target.resource.identity }); } }
-    catch { grant.revoked = true; try { await this.removeAcl(grant); } catch { deny('PATH_RECOVERY'); } deny('PATH_IO'); }
+    catch { grant.revoked = true; try { await this.removeAclInternal(grant); } catch { deny('PATH_RECOVERY'); } deny('PATH_IO'); }
     await this.store.checkpoint('acl:applied');
-    });
+    }));
   }
   private async removeAcl(grant: Grant): Promise<void> {
+    return withParsingAcl(this.store,()=>this.removeAclInternal(grant));
+  }
+  private async removeAclInternal(grant: Grant): Promise<void> {
     if (!grant.acl) {
       if (grant.recovery && await exists(grant.recovery.stage.path))
         await this.broker.remove(grant.recovery.stage.path, grant.recovery.stage);
@@ -974,7 +985,7 @@ export class PathGrantService {
     if (failed) { grant.cleanupFailed = true; deny('PATH_RECOVERY'); }
     // Journal removal occurs only after every ACE has been removed successfully.
     await unlink(grant.acl.journal); grant.acl = undefined;
-    await this.broker.lock(grant.caseRoot,'acl',true);
+    if(!isParsingSession(this.store))await this.broker.lock(grant.caseRoot,'acl',true);
   }
   async revoke(id: string, binding: GrantBinding): Promise<void> {
     const grant = this.find(id,binding,true); grant.revoked = true;

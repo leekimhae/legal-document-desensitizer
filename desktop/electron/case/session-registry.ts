@@ -42,6 +42,7 @@ export class CaseSessionRegistry {
   #epoch = 0;
   #state: CaseSessionState = 'open';
   #switching = false;
+  #parsing = false;
   #members = new Map<number, { cancel: Cancel; reclaim: Reclaim }>();
   #nextMember = 1;
 
@@ -62,6 +63,7 @@ export class CaseSessionRegistry {
   /** Step 0 and step 6's counterpart: the door closes before the room is swept,
    *  and opens again only at the end. */
   permits(shape: CaseRequestShape): boolean {
+    if(this.#parsing&&(shape.writes||shape.startsWork))return false;
     if (this.#state === 'open') return true;
     if (shape.writes) return false;
     return this.#state === 'draining' ? true : !shape.startsWork;
@@ -80,11 +82,16 @@ export class CaseSessionRegistry {
    *  it would then start work on the old case at the exact moment the old case
    *  was being torn down. */
   beginDraining(): boolean {
-    if (this.#state !== 'open' || this.#switching) return false;
+    if (this.#state !== 'open' || this.#switching||this.#parsing) return false;
     this.#switching = true;
     this.#state = 'draining';
     return true;
   }
+  beginParsing(workspaceId:string):boolean{
+    if(this.#state!=='open'||this.#switching||this.#parsing||this.#workspaceId!==workspaceId)return false;
+    this.#parsing=true;return true;
+  }
+  endParsing(clean:boolean):void{this.#parsing=false;if(!clean)this.#state='blocked';}
 
   /** Step 2's judgement.  On a negative verdict the session goes to `blocked`,
    *  *not* back to `open`: an orphan we cannot see is worse than a switch the

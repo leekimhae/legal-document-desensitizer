@@ -366,27 +366,31 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         <p>安全检查：{plan ? plan.publishable ? '可发布' : '有阻断项' : '尚未运行'}</p>
         {plan?.blockers.length ? <ul>{plan.blockers.map((item) =>
           <li key={item}>{item}</li>)}</ul> : null}
-        {plan?.publishable ? <p>待发布版本 {plan.releaseId}；计划摘要 {plan.planDigest?.slice(0, 16)}…</p> : null}
+        {plan?.publishable ? <details className="advanced-tools"><summary>查看待发布版本与计划摘要</summary>
+          <p>待发布版本 {plan.releaseId}；计划摘要 {plan.planDigest?.slice(0, 16)}…</p></details> : null}
         <label>复核人标识 <input value={reviewer} maxLength={64} placeholder="lawyer-001" pattern="[A-Za-z0-9._-]{1,64}"
           onChange={(event) => setReviewer(event.target.value)} disabled={locked} /></label>
         <small>仅限 1–64 位英文字母、数字、点、下划线或连字符；请填写实际复核人标识。</small>
         <button type="button" className={plan?.publishable ? 'primary-button' : undefined} disabled={locked || !plan?.publishable || !reviewer.trim()}
           onClick={publish}>发布当前计划</button>
-        <div className="release-rollback">
+        <details className="release-rollback advanced-tools" data-release-version-tools>
+          <summary>版本管理与回退（按需操作）</summary>
           <label>回退到已发布版本 <select value={olderPublished.includes(selectedVersion) ? selectedVersion : ''}
             onChange={(event) => setSelectedVersion(event.target.value)} disabled={locked}>
             <option value="">选择版本</option>{olderPublished.map((id) =>
               <option key={id} value={id}>{id}</option>)}</select></label>
           <button type="button" disabled={locked || !olderPublished.includes(selectedVersion)}
             onClick={rollback}>回退到所选版本</button>
-        </div>
+        </details>
       </div> : null}
       {tab === 'sign' ? <div className="release-tab-panel" data-release-tab="sign">
         <p>签署记录绑定当前版本、清单、安全报告与有效复核状态。复核人填写标识，不填写姓名。</p>
         <button type="button" disabled={locked} onClick={refresh}>读取当前版本</button>
+        <details className="advanced-tools" data-signature-details><summary>签署版本与校验摘要</summary>
         <dl><dt>发布版本</dt><dd>{status?.signing?.releaseId ?? '尚未读取可签署版本'}</dd>
           <dt>清单摘要</dt><dd>{status?.signing?.manifestSha256 ?? '—'}</dd>
           <dt>安全报告摘要</dt><dd>{status?.signing?.safetyReportDigest ?? '—'}</dd></dl>
+        </details>
         <label>复核人标识<input value={reviewer} disabled={locked} maxLength={64} placeholder="lawyer-001" pattern="[A-Za-z0-9._-]{1,64}"
           onChange={(event) => setReviewer(event.target.value)} autoComplete="off" /></label>
         <button type="button" className="primary-button" disabled={locked || !status?.signing || !reviewer.trim()}

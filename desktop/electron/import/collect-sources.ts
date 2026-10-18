@@ -1,13 +1,13 @@
 import { opendir } from 'node:fs/promises';
-import { basename, join, relative } from 'node:path';
-import { importLimits, type ImportRejection } from '../../shared/import-contract.ts';
+import { basename, extname, join, relative } from 'node:path';
+import { extensionSchema, importLimits, type ImportRejection } from '../../shared/import-contract.ts';
 import { displayName, importCode, inspectSource, refuse, within } from './source-path.ts';
 import type { Candidate } from './source-copy.ts';
 
 export async function collectSources(selections: string[], forbiddenRoots: string[], alive: () => boolean): Promise<{ files: Candidate[]; rejected: ImportRejection[] }> {
   if (!selections.length || selections.length > importLimits.batchFiles) refuse('IMPORT_LIMIT');
   const files: Candidate[] = []; const rejected: ImportRejection[] = []; const visited = new Set<string>();
-  let entries = 0; let bytes = 0;
+  let entries = 0;
   const visit = async (path: string, selectionRoot: string, depth: number) => {
     if (!alive()) refuse('IMPORT_CANCELLED');
     if (++entries > importLimits.entries || depth > importLimits.depth) refuse('IMPORT_LIMIT');
@@ -21,9 +21,10 @@ export async function collectSources(selections: string[], forbiddenRoots: strin
         const directory = await opendir(path);
         for await (const entry of directory) await visit(join(path, entry.name), selectionRoot, depth + 1);
       } else {
+        if (!extensionSchema.safeParse(extname(path).toLowerCase()).success) refuse('IMPORT_TYPE');
         if (stat.size < 1n || stat.size > BigInt(importLimits.fileBytes)) refuse('IMPORT_LIMIT');
-        bytes += Number(stat.size);
-        if (bytes > importLimits.batchBytes || files.length >= importLimits.batchFiles) refuse('IMPORT_LIMIT');
+        // Candidates have not passed content validation yet. Successful-copy quotas
+        // belong to importSelected, so a rejected candidate cannot displace a valid one.
         files.push({ path, selectionRoot, relativeSource: relative(selectionRoot, path).replaceAll('\\', '/') || basename(path) });
       }
     } catch (error) {

@@ -12,8 +12,9 @@ import { RouteRecordStore } from './route-record-store.ts';
 import { SidecarService } from './service.ts';
 import { MineruOcrService } from './mineru-ocr-service.ts';
 import { SidecarError } from './supervisor.ts';
+import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
 
-type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void};
+type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onStarted?:(pid:number)=>void;expectedSource?:ParsingSource};
 type Child={convert:(input:unknown,options?:Options)=>Promise<unknown>;recover:()=>Promise<unknown>;close:()=>Promise<unknown>};
 type Records=Pick<RouteRecordStore,'inputs'|'commit'|'list'|'recover'>;
 type Dependencies={sidecar:Child&{samplePdf:(input:unknown,options?:Options)=>Promise<unknown>};mineru:Child;records:Records;now:()=>number;wallNow:()=>Date};
@@ -43,8 +44,8 @@ export class DocumentRoutingService {
   const timer=setTimeout(()=>{expired=true;controller.abort();},input.timeoutMs);
   const remaining=()=>{if(options.signal.aborted)throw new SidecarError(expired?'TIMEOUT':'CANCELLED');const ms=Math.floor(deadline-this.deps.now());if(ms<1)throw new SidecarError('TIMEOUT');return ms;};
   try{
-   const material=(await this.deps.records.inputs(input.workspaceId)).find(i=>i.materialId===input.materialId);
-   if(!material)throw new SidecarError('FORBIDDEN');const pdf=extname(material.path).toLowerCase()==='.pdf';
+   const material=(await this.deps.records.inputs(input.workspaceId,input.materialId)).find(i=>i.materialId===input.materialId);
+   if(!material)throw new SidecarError('FORBIDDEN');assertParsingSource(material,options.expectedSource);const pdf=extname(material.path).toLowerCase()==='.pdf';
    if(!pdf&&input.mode==='force-mineru')throw new SidecarError('INVALID_REQUEST');
    const record:RouteRecord={schemaVersion:1,policyVersion:'pdf-route-v1',workspaceId:input.workspaceId,materialId:input.materialId,routeJobId:randomUUID(),completedAt:this.deps.wallNow().toISOString(),durationMs:0,sourceSha256:material.sha256,mode:input.mode,sample:null,attempts:[],status:'failed',finalEngine:null,productionReady:false};
    let stage:NonNullable<RouteRecord['failureStage']>='before-engine';
@@ -95,7 +96,7 @@ export class DocumentRoutingService {
    if(record.status!=='succeeded'){record.errorCode??='INVALID_RESPONSE';record.status=record.errorCode==='CANCELLED'?'cancelled':'failed';record.failureStage=stage;}
    record.completedAt=this.deps.wallNow().toISOString();record.durationMs=elapsed(started);
    clearTimeout(timer);
-   try{const summary=routeSummarySchema.parse(await this.deps.records.commit(record));if(record.errorCode==='ISOLATION_REQUIRED')this.blocked=true;return summary;}catch(error){if(contention(error))throw error;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}
+   try{const summary=routeSummarySchema.parse(await this.deps.records.commit(record,options.expectedSource));if(record.errorCode==='ISOLATION_REQUIRED')this.blocked=true;return summary;}catch(error){if(contention(error))throw error;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}
   }finally{clearTimeout(timer);}
  }
  async list(workspaceId:string){if(this.closed||this.blocked)throw new SidecarError('TRANSPORT_ERROR');if(this.active||this.recovery)throw new SidecarError('RESOURCE_LIMIT');return this.deps.records.list(workspaceId);}
@@ -109,9 +110,11 @@ export class DocumentRoutingService {
     // release their own retained grants before retrying only unsuccessful work.
     const failed=children.filter((_child,index)=>first[index].status==='rejected');
     const retry=await Promise.allSettled(failed.map(async child=>child.recover()));
-    if(retry.some(result=>result.status==='rejected'))throw new SidecarError('TRANSPORT_ERROR');
+    const rejected=retry.filter(result=>result.status==='rejected');
+    if(rejected.some(result=>!contention(result.reason)))throw new SidecarError('TRANSPORT_ERROR');
+    if(rejected.length)throw rejected[0].reason;
     await this.deps.records.recover();this.blocked=false;
-   }catch{this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}finally{this.recovery=null;}
+   }catch(error){if(contention(error))throw error;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}finally{this.recovery=null;}
   })();return this.recovery;
  }
  async close(){this.closed=true;this.active?.abort();await this.pending?.catch(()=>undefined);await this.recovery?.catch(()=>undefined);const results=await Promise.allSettled([this.deps.sidecar.close(),this.deps.mineru.close()]);if(results.some(r=>r.status==='rejected'))throw new SidecarError('TRANSPORT_ERROR');}

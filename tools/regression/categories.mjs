@@ -59,6 +59,11 @@ export const MEMBERSHIP = {
   // as "this function does what it says" without a process, a window or a
   // runtime in the picture.
   单元: [
+    'tests/product/case-parsed-source.test.mjs',
+    'tests/product/import-capacity.test.mjs',
+    'tests/product/parsing-batch.test.mjs',
+    'tests/product/parsing-batch-monitor.test.mjs',
+    'python-core/tests/test_import_capacity.py',
     'tests/product/unicode-text.test.mjs',
     'python-core/tests/test_nonbmp_region_workflow.py',
     'tests/product/preview-tampering.test.mjs',
@@ -198,6 +203,10 @@ export const MEMBERSHIP = {
   // repository's own governance baselines.  Named `*-contract` by construction,
   // so the rule that puts them here is a rule about their name.
   契约: [
+    'tests/product/regression-membership-completeness.test.mjs',
+    'tests/product/mapping-vault-panel.test.mjs',
+    'tests/product/novice-ui-disclosure.test.mjs',
+    'tests/product/parsing-panel.test.mjs',
     'tests/product/wb08-t-ui-observation.test.mjs',
     'tests/product/wb08-t-ui-synthetic-inputs.test.mjs',
     'tests/product/wb08-t-ocr-source-diagnostic.test.mjs',
@@ -307,6 +316,12 @@ export const MEMBERSHIP = {
   // file on disk.  The unit tests above stop at the module boundary; these do
   // not, which is the whole distinction.
   集成: [
+    'tests/product/route-parsed-source-native.test.mjs',
+    'tests/product/vault-first-create.test.mjs',
+    'tests/product/wb08-native-quiet-handle.test.mjs',
+    'python-core/tests/test_stdio_runtime.py',
+    'tests/product/parsing-session-native.test.mjs',
+    'tests/product/parsing-batch-native.test.mjs',
     'tests/product/wb05-crash-recovery.test.mjs',
     'tests/product/wb05-legacy-client.test.mjs',
     'tests/product/wb05-access-engine.test.mjs',
@@ -428,6 +443,9 @@ export const MEMBERSHIP = {
   // window.  These are the suites that would notice if two layers agreed with
   // each other and neither agreed with the user.
   端到端: [
+    'tests/product/secret-prompt-visibility.test.mjs',
+    'tests/product/novice-ui-window.test.mjs',
+    'tests/product/parsing-batch-ui.test.mjs',
     'tests/product/production-entry-root.test.mjs',
     'tests/product/document-routing-acceptance.test.mjs',
     'tests/product/findings-list-window.test.mjs',

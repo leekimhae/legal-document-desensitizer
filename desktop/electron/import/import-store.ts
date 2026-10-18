@@ -15,7 +15,7 @@ async function optionalDirectory(path: string, create: boolean): Promise<boolean
   try { const stat = await lstat(path); if (!stat.isDirectory() || stat.isSymbolicLink()) refuse('IMPORT_COLLISION'); await plainDirectory(path); return true; }
   catch (error) { if (!create && (error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
 }
-async function readReceipts(store: WorkspaceStore, id: string, alive: () => boolean): Promise<{ context: { caseRoot: string; publishRoot: string }; receipts: ImportReceipt[] }> {
+async function readReceipts(store: WorkspaceStore, id: string, alive: () => boolean, selected?:ReadonlySet<string>): Promise<{ context: { caseRoot: string; publishRoot: string }; receipts: ImportReceipt[] }> {
   const context = await store.businessContext(id); const directoryPath = join(context.caseRoot, '00_任务配置/imports');
   const receipts: ImportReceipt[] = []; let totalBytes = 0; let totalFiles = 0; const ids = new Set<string>();
   if (!await optionalDirectory(directoryPath, false)) return { context, receipts };
@@ -30,7 +30,7 @@ async function readReceipts(store: WorkspaceStore, id: string, alive: () => bool
       if (ids.has(record.materialId) || record.sourceSha256 !== record.sha256) refuse('IMPORT_INTEGRITY'); ids.add(record.materialId);
       totalFiles++; totalBytes += record.bytes;
       if (totalFiles > importLimits.workspaceFiles || totalBytes > importLimits.workspaceBytes) refuse('IMPORT_INTEGRITY');
-      await verifyStoredFile(join(context.caseRoot, '01_原始材料', receipt.batchId, `${record.materialId}${record.extension}`), record.bytes, record.sha256, alive);
+      if(!selected||selected.has(record.materialId))await verifyStoredFile(join(context.caseRoot, '01_原始材料', receipt.batchId, `${record.materialId}${record.extension}`), record.bytes, record.sha256, alive);
     }
     receipts.push(receipt);
   }
@@ -52,11 +52,12 @@ export async function listImports(store: WorkspaceStore, id: string, alive: () =
   });
 }
 // Main-only lookup: a module can receive only immutable, committed imported copies.
-export async function importedInputs(store: WorkspaceStore, id: string): Promise<Array<{ materialId: string; path: string; sha256: string; bytes: number }>> {
+export async function importedInputs(store: WorkspaceStore, id: string, selected?:ReadonlySet<string>): Promise<Array<{ materialId: string; path: string; sha256: string; bytes: number }>> {
   return store.transaction(id,async()=>{
   const context = await store.businessContext(id); await assertImportUnlocked(context.caseRoot);
-    const { receipts } = await readReceipts(store, id, () => true);
-    return receipts.flatMap((receipt) => receipt.files.map((record) => ({ materialId: record.materialId,
+    if(selected&&(!selected.size||[...selected].some(value=>!uuidSchema.safeParse(value).success)))refuse('IMPORT_INTEGRITY');
+    const { receipts } = await readReceipts(store, id, () => true,selected);
+    return receipts.flatMap((receipt) => receipt.files.filter(record=>!selected||selected.has(record.materialId)).map((record) => ({ materialId: record.materialId,
       path: join(context.caseRoot, '01_原始材料', receipt.batchId, `${record.materialId}${record.extension}`), sha256: record.sha256, bytes: record.bytes })));
   });
 }
@@ -85,7 +86,6 @@ export async function importSelected(store: WorkspaceStore, id: string, selectio
     if (previous.receipts.length >= importLimits.batches) refuse('IMPORT_LIMIT');
     const collected = await collectSources(selections, [store.internalRoot, context.publishRoot], alive);
     const current = view(previous.receipts);
-    if (collected.files.length + current.documents.length > importLimits.workspaceFiles) refuse('IMPORT_LIMIT');
     await optionalDirectory(join(config, 'imports'), true);
     try { await mkdir(destination, { mode: 0o700 }); } catch (error) { if ((error as NodeJS.ErrnoException).code === 'EEXIST') refuse('IMPORT_COLLISION'); throw error; }
     await store.checkpoint('import:mkdir');
@@ -96,6 +96,8 @@ export async function importSelected(store: WorkspaceStore, id: string, selectio
     for (const candidate of collected.files) {
       if (!alive()) refuse('IMPORT_CANCELLED');
       try {
+        if (receipt.files.length >= importLimits.batchFiles ||
+            current.documents.length + receipt.files.length >= importLimits.workspaceFiles) refuse('IMPORT_LIMIT');
         const record = await copySource(candidate, destination, importedAt, alive,
           Math.min(importLimits.workspaceBytes - workspaceBytes, importLimits.batchBytes - batchBytes),store.checkpoint);
         batchBytes += record.bytes; workspaceBytes += record.bytes; receipt.files.push(record);

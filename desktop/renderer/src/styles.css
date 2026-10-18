@@ -855,3 +855,12 @@ a:focus-visible {
 .recognition-list [data-route-status]:focus { outline: 3px solid #306a78; outline-offset: 3px; }
 .recognition-list summary { cursor: pointer; padding: 8px 0; }
 .route-details p, .route-details li { font-size: 14px; line-height: 1.7; }
+
+/* Optional tools retain mounted state while keeping the first-use path concise. */
+.advanced-tools { margin-block: 16px; padding: 12px 16px; border: 1px solid #d9e0e6; border-radius: 8px; background: #f8fafb; min-width: 0; }
+.advanced-tools > summary { cursor: pointer; color: #003452; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.advanced-tools > summary small { margin-left: 10px; color: #526071; font-weight: 400; }
+.advanced-tools[open] > summary { margin-bottom: 16px; }
+.advanced-tools > .import-card { margin-top: 12px; }
+.review-quick-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px; }
+.review-quick-actions button[aria-pressed="true"] { border-color: #003452; background: #e7eff4; color: #003452; }

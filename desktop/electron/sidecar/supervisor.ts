@@ -29,7 +29,7 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
   return new Promise((resolve,reject)=>{
     let phase:'preparing'|'starting'|'running'|'exited'|'cleaning'|'cleaned'='preparing';
     let conversation:SidecarConversation|null=null,terminal:Terminal|null=null,reason:string|null=null;
-    let finished=false,prepared=false,exited=false,cancelSent=false,terminated=false,caseCleaned=false;
+    let finished=false,prepared=false,exited=false,cancelSent=false,terminated=false,caseCleaned=false,requestSent=false;
     let queue=Promise.resolve(),queued=0;let deadline=performance.now()+(hooks.prepareTimeoutMs??60_000);
     const control=(type:string)=>({protocolVersion:1,type,jobId:input.jobId});
     const send=(message:unknown)=>{try {host.send(message);}catch {host.terminate();}};
@@ -37,7 +37,7 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
     const cancel=(code:'CANCELLED'|'TIMEOUT')=>{
       if(finished||phase==='cleaned'||phase==='cleaning'||exited)return;
       reason??=code;
-      if(conversation && !terminal && !cancelSent) {cancelSent=true;try {send(conversation.cancel(code));}catch {terminate();}}
+      if(conversation && requestSent && !terminal && !cancelSent) {cancelSent=true;try {send(conversation.cancel(code));}catch {terminate();}}
     };
     const fatal=()=>{reason??='PROTOCOL_ERROR';terminate();};
     const cleanup=async()=>{
@@ -60,7 +60,7 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
         } else if(message.event==='started') {
           if(phase!=='starting')throw Error();phase='running';conversation=new SidecarConversation(input);deadline=Infinity;
           hooks.onStarted?.(message.pid);
-          send(input);if(reason==='CANCELLED'||reason==='TIMEOUT')cancel(reason);
+          send(input);requestSent=true;if(reason==='CANCELLED'||reason==='TIMEOUT')cancel(reason);
         } else if(message.event==='exited') {
           if(exited||!['running','starting'].includes(phase))throw Error();exited=true;phase='exited';
           if(message.stderrBytes>0)reason??='PROTOCOL_ERROR';

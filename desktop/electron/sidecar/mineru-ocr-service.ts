@@ -13,10 +13,14 @@ import { MineruService } from './mineru-service.ts';
 import { installationRoot } from './service.ts';
 import { NativeHostTransport } from './host-transport.ts';
 import { SidecarError,normalizeChildError,superviseConversation } from './supervisor.ts';
+import {isParsingSession} from '../workspace/parsing-session.ts';
+import {WorkspaceError} from '../workspace/layout.ts';
+import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
+import {cleanDocumentFailures} from './document-failures.ts';
 
 const inputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,timeoutMs:z.number().int().min(1).max(840000).default(840000)});
 const policySchema=z.strictObject({schemaVersion:z.literal(1),scope:z.literal('synthetic-ocr-only'),productionReady:z.literal(false),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).min(1).max(100)});
-type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void};
+type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onStarted?:(pid:number)=>void;expectedSource?:ParsingSource};
 type Result=z.infer<typeof ocrResultSchema>;
 type ReceiptBinding={workspaceId:string;materialId:string;jobId:string};
 
@@ -66,13 +70,14 @@ export async function completeOcrConversation(conversation:Promise<unknown>,sign
 export class MineruOcrService {
  private readonly owner=randomUUID();private readonly store:WorkspaceStore;private readonly install=installationRoot();
  private readonly runtime:MineruService;private readonly recoveryRoot:string;
- private active:AbortController|null=null;private pending:Promise<unknown>|null=null;private closed=false;private blocked=false;
+ private active:AbortController|null=null;private pending:Promise<unknown>|null=null;private closed=false;private blocked=false;private isolationFailed=false;
  private readonly dirtyGrants=new Set<PathGrantService>();
  constructor(store:WorkspaceStore){this.store=store;this.recoveryRoot=join(store.internalRoot,'.mineru-runtime');this.runtime=new MineruService(this.install,this.recoveryRoot);}
  async recover(){
   if(this.active||this.closed)throw new SidecarError('RESOURCE_LIMIT');
-  try{for(const grant of this.dirtyGrants){await grant.close();this.dirtyGrants.delete(grant);}await this.runtime.recover();await this.store.recover();this.blocked=false;}
-  catch{this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}
+  if(isParsingSession(this.store)){if(this.dirtyGrants.size||this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');this.blocked=false;return;}
+  try{for(const grant of this.dirtyGrants){await grant.close();this.dirtyGrants.delete(grant);}await this.runtime.recover();await this.store.recover();this.blocked=false;this.isolationFailed=false;}
+  catch(error){if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}
  }
  async convert(raw:unknown,options:Options={}):Promise<Result&{jobId:string;materialId:string}>{
   const parsed=inputSchema.safeParse(raw);if(!parsed.success)throw new SidecarError('INVALID_REQUEST');
@@ -86,19 +91,21 @@ export class MineruOcrService {
  private async run(input:z.infer<typeof inputSchema>,options:Options&{signal:AbortSignal}):Promise<Result&{jobId:string;materialId:string}>{
   const broker=new NativePathBroker(),grants=new PathGrantService(this.store),jobId=randomUUID(),binding={owner:this.owner,workspaceId:input.workspaceId,jobId};let grantId:string|undefined,boundJob=false;
   try{
-   await this.runtime.recover();
-   const material=(await importedInputs(this.store,input.workspaceId)).find(m=>m.materialId===input.materialId);
+   if(!isParsingSession(this.store))await this.runtime.recover();
+   const material=(await importedInputs(this.store,input.workspaceId,new Set([input.materialId]))).find(m=>m.materialId===input.materialId);
    if(!material||!material.path.toLowerCase().endsWith('.pdf'))throw new SidecarError('FORBIDDEN');
+   assertParsingSource(material,options.expectedSource);
    const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/mineru/ocr-policy.json'),'utf8')));
    if(!policy.allowedSourceSha256.includes(material.sha256))throw new SidecarError('FORBIDDEN');
    if(options.signal.aborted)throw new SidecarError('CANCELLED');
    const grant=await grants.grantModule(binding,[input.materialId],660000);grantId=grant.id;
    const directory=join(this.store.internalRoot,input.workspaceId,'02_解析中间产物',jobId),out=await broker.inspect(directory);boundJob=true;
    const source=await broker.inspect(material.path);
+   if(options.expectedSource&&source.identity!==options.expectedSource.identity)throw new SidecarError('INVALID_RESPONSE');
    const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',method:'mineru.ocr',requestId:randomUUID(),jobId,caseId:input.workspaceId,timeoutMs:input.timeoutMs,
     params:{inputPath:material.path,outputPath:join(directory,'ocr.json'),inputIdentity:source.identity,outputDirectoryIdentity:out.identity,format:'pdf',sourceSha256:material.sha256}});
    const host=new NativeHostTransport(this.install,'mineru');
-   const conversation=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,prepareTimeoutMs:600000,cleanupTimeoutMs:180000,
+   const conversation=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,onStarted:options.onStarted,prepareTimeoutMs:600000,cleanupTimeoutMs:180000,
     onPrepared:async sid=>{grants.renewModule(grant.id,binding,Math.min(900000,input.timeoutMs+60000));await grants.applyAcl(grant.id,binding,sid);},
     onExited:async terminal=>{
      try{if(terminal?.type==='result'){
@@ -111,14 +118,15 @@ export class MineruOcrService {
    const result=await completeOcrConversation(conversation,options.signal,broker,directory,out.identity,{workspaceId:input.workspaceId,materialId:input.materialId,jobId});
    return {...result,jobId,materialId:input.materialId};
   }catch(error){
-   if(!(error instanceof SidecarError)||!['CANCELLED','TIMEOUT','FORBIDDEN','INVALID_REQUEST'].includes(error.code))this.blocked=true;
+   if(error instanceof SidecarError&&error.code==='ISOLATION_REQUIRED')this.isolationFailed=true;
+   if(!(error instanceof SidecarError)||!(['CANCELLED','TIMEOUT','FORBIDDEN','INVALID_REQUEST'].includes(error.code)||isParsingSession(this.store)&&cleanDocumentFailures.has(error.code)))this.blocked=true;
    throw normalizeChildError(error,boundJob?jobId:undefined,'INVALID_RESPONSE');
   }finally{
    try{if(grantId)await grants.revoke(grantId,binding);await grants.close();}
    // oxlint-disable-next-line no-unsafe-finally
-   catch{this.dirtyGrants.add(grants);this.blocked=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
+   catch{this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
    finally{await broker.close();}
   }
  }
- async close(){this.closed=true;this.active?.abort();if(this.pending)await this.pending.catch(()=>undefined);await this.runtime.close();for(const grant of this.dirtyGrants)await grant.close();this.dirtyGrants.clear();}
+ async close(){this.closed=true;this.active?.abort();if(this.pending)await this.pending.catch(()=>undefined);await this.runtime.close();for(const grant of this.dirtyGrants)await grant.close();this.dirtyGrants.clear();if(this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');}
 }

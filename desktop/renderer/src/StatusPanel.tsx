@@ -16,6 +16,7 @@ export function StatusPanel(): React.JSX.Element {
   const [task] = useState(() => createStatusTask((options) => applicationIpc.getStatus(options)));
   const snapshot = useSyncExternalStore(task.subscribe, task.getSnapshot);
   const [dismissed, setDismissed] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const action = useRef<HTMLButtonElement>(null);
   useEffect(() => () => { task.dispose(); }, [task]);
   const start = () => {
@@ -26,7 +27,13 @@ export function StatusPanel(): React.JSX.Element {
   };
   const showError = (snapshot.phase === 'failed' || snapshot.phase === 'timed-out') && !dismissed;
   return (
-    <section className="task-section" aria-label="任务状态">
+    <details className="task-section advanced-tools" data-status-tools
+      open={toolsOpen || snapshot.phase === 'running' || showError}
+      onToggle={(event) => {
+        if ((snapshot.phase === 'running' || showError) && !event.currentTarget.open) event.currentTarget.open = true;
+        setToolsOpen(event.currentTarget.open);
+      }}>
+      <summary>应用状态与诊断 <small>{labels[snapshot.phase]}</small></summary>
       <div className="task-panel" data-task-phase={snapshot.phase}>
         <div className="task-copy">
           <div className="task-title"><h2>应用状态检查</h2><span className={`task-badge ${snapshot.phase}`} role="status" aria-live="polite">{labels[snapshot.phase]}</span></div>
@@ -41,6 +48,6 @@ export function StatusPanel(): React.JSX.Element {
       {showError ? <ErrorNotice code={snapshot.errorCode} onRetry={start} onDismiss={() => {
         setDismissed(true); action.current?.focus();
       }} /> : null}
-    </section>
+    </details>
   );
 }

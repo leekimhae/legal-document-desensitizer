@@ -12,6 +12,15 @@ const budget = (file, requested = ordinary, windowBudget = Infinity) => {
   return processPolicy.regressionFileBudget(file, requested, windowBudget);
 };
 
+test('batch parsing file covers all declared native scenarios and final cleanup',async()=>{
+ const file='tests/product/parsing-batch-native.test.mjs';
+ const source=await readFile(file,'utf8');
+ const deadlines=[...source.matchAll(/timeout:\s*([\d_]+)/gu)].map(match=>Number(match[1].replaceAll('_','')));
+ assert.deepEqual(deadlines,[180000,180000,360000]);
+ assert.equal(budget(file),deadlines.reduce((sum,value)=>sum+value,0)+180000);
+ assert.equal(budget(file,ordinary,60000),60000);
+});
+
 // Removing the safe-text exception would again cut off both category readings
 // at eight minutes, before the real AppContainer chain can finish.
 test('safe-text case preparation can finish beyond the ordinary eight-minute cutoff', () => {

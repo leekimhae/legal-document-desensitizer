@@ -73,7 +73,7 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
   const roots = caseOptions(options);
   const channel = options.caseChannel ?? nativeCaseChannel(store, roots);
   const release = options.releaseChannel ?? nativeReleaseChannel(store, channel, roots);
-  const workspace = options.workspaceController ?? nativeWorkspaceController(window, store);
+  const workspace = options.workspaceController ?? nativeWorkspaceController(window, store,channel.session);
   installWindowIpc(window.webContents, trustedUrl, options.statusProvider);
   installWorkspaceIpc(window, trustedUrl, workspace, channel.session);
   installCaseIpc(window, trustedUrl, channel);

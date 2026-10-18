@@ -196,6 +196,17 @@ test('a secret is offered after the worker exists and before its request frame',
   host.close();
   assert.equal((await result).result.core,'ready');
 });
+test('cancellation at worker-start sends the initial request before its cancel frame',async t=>{
+  const host=new ControlledHost(),input={...request(),method:'core.status',params:{},timeoutMs:5000},abort=new AbortController();
+  const result=superviseConversation(host,input,{onPrepared:async()=>{},onStarted:()=>abort.abort(),onExited:async()=>{},signal:abort.signal});
+  result.catch(()=>{});t.after(()=>{if(host.listenerCount('message'))host.terminate();});
+  const event=(event,extra={})=>host.emit('message',{protocolVersion:1,type:'host',event,jobId:input.jobId,...extra});
+  event('prepared',{sid:'S-1-15-2-1-2-3-4-5-6-7'});await tick();event('started',{pid:100});await tick();
+  assert.deepEqual(host.sent.map(message=>message.type),['host.run','request','cancel']);
+  host.emit('message',{protocolVersion:1,type:'error',requestId:input.requestId,jobId:input.jobId,caseId:input.caseId,sequence:1,error:{code:'CANCELLED',message:'操作已取消。'}});await tick();
+  event('exited',{exitCode:0,stderrBytes:0,treeReaped:true});await tick();event('cleaned',{runtimeAclRemoved:true,profileDeleted:true});await tick();
+  await assert.rejects(result,{code:'CANCELLED'});
+});
 test('a burst exceeding the bounded pending-event queue terminates the Job',async()=>{
   const s=await running();for(let sequence=1;sequence<=130;sequence++)s.host.emit('message',{
     protocolVersion:1,type:'progress',requestId:s.input.requestId,jobId:s.input.jobId,caseId:s.input.caseId,sequence,stage:'checking',percent:0});

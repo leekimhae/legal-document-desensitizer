@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { workspaceFailure, workspaceResponseSchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
-import { importMessages, type ImportView } from '../../shared/import-contract.ts';
+import { importLimits, importMessages, type ImportView } from '../../shared/import-contract.ts';
 import { noteWorkspaceRequestFinished, noteWorkspaceRequestStarted } from './workspace-inflight.ts';
 
 const empty: ImportView = { documents: [], lastBatch: null };
-function size(bytes: number): string { return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`; }
+function size(bytes: number): string { return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KiB` : bytes < 1024 ** 3 ? `${(bytes / 1024 ** 2).toFixed(1)} MiB` : `${(bytes / 1024 ** 3).toFixed(1)} GiB`; }
 
 /** WB-03.  What this panel *sent*, and what came back.
  *
@@ -108,11 +108,13 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
       {workspace && error ? <button className="secondary-button" type="button" data-action="refresh-imports" disabled={disabled || busy} onClick={() => void request('list-imports')}>重新校验材料</button> : null}
       <span id={hidden ? undefined : 'stage-prerequisite'}>{workspace ? '支持 PDF、DOCX、TXT、HTML' : '请先创建或打开工作区'}</span>
     </div>
-    <p className="workspace-help">单文件最多 32 MB，每批最多 64 份、256 MB；链接及异常路径会被拒绝。</p>
+    <p className="workspace-help">单文件最多 {size(importLimits.fileBytes)}，每批最多 {importLimits.batchFiles} 份、{size(importLimits.batchBytes)}；案件累计最多 {importLimits.workspaceFiles} 份、{size(importLimits.workspaceBytes)}。超限时请缩小批次或拆分案件；链接及异常路径会被拒绝。</p>
+    <p className="workspace-help">识别与归并当前最多支持 64 份材料，超过时请拆分案件。扫描件 OCR 仍仅限合成测试材料，页数、输出及解压保护限额继续适用。</p>
     {busy ? <p role="status" className="workspace-help">正在选择或校验材料，请稍候；选择窗口可以取消。</p> : null}
     {notice ? <p role="status" className="workspace-help" data-import-notice>{notice}</p> : null}
     {error ? <p ref={errorRef} tabIndex={-1} role="alert" className="workspace-error" data-import-error>{error}</p> : null}
     <div className="material-summary" role="status"><strong data-material-count>已导入 {view.documents.length} 份</strong>
+      <span>累计 {size(view.documents.reduce((total, document) => total + document.bytes, 0))} / {size(importLimits.workspaceBytes)}</span>
       <span>{view.lastBatch ? `最近一批：成功 ${view.lastBatch.accepted} 份，未导入 ${view.lastBatch.rejected.length} 项` : '尚未读取案件文件'}</span></div>
     {view.lastBatch?.rejected.length ? <details className="import-rejections" open><summary>查看未导入原因</summary><ul>
       {view.lastBatch.rejected.map((item, index) => <li key={index}><strong>{item.name}</strong><span>{importMessages[item.code]}</span><small>{item.code}</small></li>)}

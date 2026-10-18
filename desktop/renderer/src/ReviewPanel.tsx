@@ -17,6 +17,7 @@ import { caseFailure, caseReviewSnapshotSchema, matchesCaseResponse,
 import type { SensitiveDecisionView } from '../../shared/decision-contract.ts';
 import type { SensitiveReviewView } from '../../shared/review-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
 
 declare global { interface Window { caseActions: CaseBridge } }
 
@@ -118,23 +119,26 @@ export function ReviewView({ read, blocked, notice = VIEW_ONLY_NOTICE }: {
     return frame('这一步读不出结果', <p className="workspace-error" role="alert">{read.message}</p>);
   }
 
-  return frame('逐行查看', <>
+  return frame('复核进度', <>
     <p>
       共 {read.view.stats.rowCount} 处发现、已作决定 {read.view.stats.recordCount} 条、仍未决 {read.view.stats.undecidedCount} 处。
       本页只呈现当前记录的内容，不判断这些记录是否仍然适用。
     </p>
+    <details className="advanced-tools" data-review-history>
+      <summary>查看逐项记录（只读）</summary>
     <table aria-label="逐行复核状态">
       <caption>每一行是一处发现。"{DECISION_COLUMN_LABEL}"是该处目前记着的决定，是否仍然适用尚未校验。</caption>
       <thead><tr><th scope="col">行</th><th scope="col">类别</th><th scope="col">{DECISION_COLUMN_LABEL}</th><th scope="col">记录的代称</th></tr></thead>
       <tbody>
-        {read.view.entries.map((entry) => <tr key={entry.rowId} data-row={entry.rowId} data-state={entry.state}>
-          <td>{entry.rowId}</td>
-          <td>{entry.categoryId}</td>
+        {read.view.entries.map((entry, index) => <tr key={entry.rowId} data-row={entry.rowId} data-state={entry.state}>
+          <td title={entry.rowId}>第 {index + 1} 处</td>
+          <td>{sensitiveCategoryCatalog.categories.find((category) => category.id === entry.categoryId)?.label ?? entry.categoryId}</td>
           <td>{stateLabels[entry.state] ?? entry.state}</td>
           <td>{entry.token ?? '—'}</td>
         </tr>)}
       </tbody>
     </table>
+    </details>
   </>);
 }
 

@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { matchesWorkspaceResponse, workspaceFailure, workspaceMessages, workspaceResponseSchema, type WorkspaceRequest, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { parsingMonitor, type ParsingMonitorState } from './parsing-batch-monitor.ts';
+import { noteWorkspaceRequestStarted, noteWorkspaceRequestFinished } from './workspace-inflight.ts';
 import type { ImportedDocument } from '../../shared/import-contract.ts';
 import { compareRouteSummaries, type RouteSummary } from '../../shared/routing-contract.ts';
 
@@ -39,77 +41,135 @@ function RouteDetails({ route }: { route: RouteSummary }): React.JSX.Element {
   </div>;
 }
 
-export function RecognitionPanel({ workspace, disabled, onBusyChange }: {
-  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
-}): React.JSX.Element {
-  const [documents, setDocuments] = useState<ImportedDocument[]>([]);
-  const [routes, setRoutes] = useState<RouteSummary[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [error, setError] = useState('');
-  const [materialError, setMaterialError] = useState<{ id: string; message: string } | null>(null);
-  const [focus, setFocus] = useState<{ id: string } | null>(null);
-  const lifecycle = useRef({ live: false });
-  const pending = useRef(false);
-  const statusElements = useRef(new Map<string, HTMLDivElement>());
-  useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
-  useEffect(() => () => onBusyChange(false), [onBusyChange]);
-  useEffect(() => { if (focus) statusElements.current.get(focus.id)?.focus(); }, [focus]);
 
-  async function request(input: WorkspaceRequest) {
-    try {
-      const parsed = workspaceResponseSchema.safeParse(await window.caseWorkspace.request(input));
-      if (!parsed.success || !matchesWorkspaceResponse(input, parsed.data) || parsed.data.ok && parsed.data.workspace?.workspaceId !== workspace?.workspaceId) return workspaceFailure(input.requestId, 'INVALID_RESPONSE');
-      return parsed.data;
-    } catch { return workspaceFailure(input.requestId, 'TRANSPORT_ERROR'); }
+const recognitionCache=new Map<string,{documents:ImportedDocument[];routes:RouteSummary[]}>();
+// A later single-file retry supersedes the retained batch's terminal row status.
+const singleRetryBatchOverrides=new Map<string,string>();
+const idleBatch:ParsingMonitorState={batch:null,busy:false,error:''};
+const noSubscribe=()=>()=>{};
+const idleSnapshot=()=>idleBatch;
+const batchItemLabels={queued:'排队中',running:'正在解析',succeeded:'解析完成',failed:'解析失败',cancelled:'已取消'};
+function mergeRoutes(existing:RouteSummary[],incoming:RouteSummary[]):RouteSummary[]{
+ return [...new Map([...existing,...incoming].map(route=>[route.routeJobId,route])).values()].sort(compareRouteSummaries);
+}
+export function RecognitionPanel({workspace,disabled,onBusyChange}:{
+ workspace:WorkspaceSummary|null;disabled:boolean;onBusyChange:(busy:boolean)=>void;
+}):React.JSX.Element {
+ const [documents,setDocuments]=useState<ImportedDocument[]>([]);
+ const [routes,setRoutes]=useState<RouteSummary[]>([]);
+ const [busy,setBusy]=useState(false);
+ const [ready,setReady]=useState(false);
+ const [error,setError]=useState('');
+ const [materialError,setMaterialError]=useState<{id:string;message:string}|null>(null);
+ const [focus,setFocus]=useState<{id:string}|null>(null);
+ const lifecycle=useRef({live:false});
+ const pending=useRef(false);
+ const statusElements=useRef(new Map<string,HTMLDivElement>());
+ const monitor=useMemo(()=>workspace?parsingMonitor(workspace.workspaceId):null,[workspace?.workspaceId]);
+ const batchState=useSyncExternalStore(monitor?.subscribe??noSubscribe,monitor?.getSnapshot??idleSnapshot,idleSnapshot);
+ const batch=batchState.batch;
+ const working=busy||batchState.busy;
+ useEffect(()=>{onBusyChange(working);},[working,onBusyChange]);
+ useEffect(()=>()=>onBusyChange(false),[onBusyChange]);
+ useEffect(()=>{if(focus)statusElements.current.get(focus.id)?.focus();},[focus]);
+ useEffect(()=>{
+  if(!batch||batch.workspaceId!==workspace?.workspaceId)return;
+  const completed=batch.items.flatMap(item=>item.route?[item.route]:[]);
+  setRoutes(previous=>mergeRoutes(previous,completed));
+ },[batch,workspace?.workspaceId]);
+ useEffect(()=>{if(workspace&&ready)recognitionCache.set(workspace.workspaceId,{documents,routes});},[workspace?.workspaceId,ready,documents,routes]);
+ async function request(input:WorkspaceRequest){
+  try{const parsed=workspaceResponseSchema.safeParse(await window.caseWorkspace.request(input));
+   if(!parsed.success||!matchesWorkspaceResponse(input,parsed.data)||parsed.data.ok&&parsed.data.workspace?.workspaceId!==workspace?.workspaceId)
+    return workspaceFailure(input.requestId,'INVALID_RESPONSE');
+   return parsed.data;
+  }catch{return workspaceFailure(input.requestId,'TRANSPORT_ERROR');}
+ }
+ useEffect(()=>{
+  const token={live:true};lifecycle.current=token;pending.current=false;
+  setDocuments([]);setRoutes([]);setReady(false);setError('');setMaterialError(null);setBusy(false);
+  if(workspace){
+   const cached=recognitionCache.get(workspace.workspaceId);
+   if(monitor?.getSnapshot().busy&&cached){setDocuments(cached.documents);
+    setRoutes(mergeRoutes(cached.routes,monitor.getSnapshot().batch?.items.flatMap(item=>item.route?[item.route]:[])??[]));setReady(true);
+   }else{
+    pending.current=true;setBusy(true);
+    void(async()=>{
+     const imports=await request({protocolVersion:1,requestId:crypto.randomUUID(),action:'list-imports'});
+     if(!token.live)return;
+     if(!imports.ok||!imports.imports){setError(!imports.ok?`${imports.error.message}（${imports.error.code}）`:workspaceMessages.INVALID_RESPONSE);return;}
+     const listed=await request({protocolVersion:1,requestId:crypto.randomUUID(),action:'list-routes'});
+     if(!token.live)return;
+     if(!listed.ok||!listed.routes){setError(!listed.ok?`${listed.error.message}（${listed.error.code}）`:workspaceMessages.INVALID_RESPONSE);return;}
+     setDocuments(imports.imports.documents);setRoutes(listed.routes);setReady(true);
+    })().finally(()=>{if(token.live){pending.current=false;setBusy(false);}});
+   }
   }
-  useEffect(() => {
-    const token = { live: true }; lifecycle.current = token; pending.current = false;
-    setDocuments([]); setRoutes([]); setReady(false); setError(''); setMaterialError(null); setBusy(false);
-    if (workspace) {
-      pending.current = true; setBusy(true);
-      void (async () => {
-        const imports = await request({ protocolVersion: 1, requestId: crypto.randomUUID(), action: 'list-imports' });
-        if (!token.live) return;
-        if (!imports.ok || !imports.imports) { setError(!imports.ok ? `${imports.error.message}（${imports.error.code}）` : workspaceMessages.INVALID_RESPONSE); return; }
-        const listed = await request({ protocolVersion: 1, requestId: crypto.randomUUID(), action: 'list-routes' });
-        if (!token.live) return;
-        if (!listed.ok || !listed.routes) { setError(!listed.ok ? `${listed.error.message}（${listed.error.code}）` : workspaceMessages.INVALID_RESPONSE); return; }
-        setDocuments(imports.imports.documents); setRoutes(listed.routes); setReady(true);
-      })().finally(() => { if (token.live) { pending.current = false; setBusy(false); } });
-    }
-    return () => { token.live = false; };
-  }, [workspace]);
-
-  async function run(material: ImportedDocument, mode: keyof typeof modeLabels): Promise<void> {
-    if (!workspace || disabled || pending.current || !ready || mode === 'force-mineru' && material.extension !== '.pdf') return;
-    const token = lifecycle.current;
-    pending.current = true; setBusy(true); setMaterialError(null);
-    const response = await request({ protocolVersion: 1, requestId: crypto.randomUUID(), action: 'route-material', materialId: material.materialId, mode, timeoutMs: 840000 });
-    if (!token.live) return;
-    if (response.ok && response.route) setRoutes(previous => [response.route!, ...previous].sort(compareRouteSummaries));
-    else setMaterialError({ id: material.materialId, message: !response.ok ? `${response.error.message}（${response.error.code}）` : workspaceMessages.INVALID_RESPONSE });
-    pending.current = false; setBusy(false); setFocus({ id: material.materialId });
-  }
-  return <section className="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy={busy}>
-    <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">本地解析与重试</h2>
-      <p>仅在点击后处理已导入材料。MinerU OCR 仅开放受控合成 PDF；正式案件 OCR 尚未开放。productionReady:false。</p>
-      <p>此处展示解析摘要；下方可选择敏感信息类别，律师复核在下一步进行。</p></div>
-    {busy ? <p role="status">正在本机读取或处理，请稍候。</p> : null}
-    {error ? <p role="alert" className="workspace-error">{error}</p> : null}
-    {!workspace ? <p>请先创建或打开工作区。</p> : ready && !documents.length ? <p>请先导入材料。</p> : null}
-    <ul className="recognition-list" aria-label="待解析材料">{documents.map(material => {
-      const history = routes.filter(route => route.materialId === material.materialId);
-      const latest = history[0];
-      return <li key={material.materialId} data-material-id={material.materialId}>
-        <h3>{material.name}</h3><p>{material.extension.slice(1).toUpperCase()} · 已导入材料</p>
-        <div className="material-actions">{(Object.keys(modeLabels) as (keyof typeof modeLabels)[]).filter(mode => mode !== 'force-mineru' || material.extension === '.pdf').map(mode => <button key={mode} type="button" className="secondary-button" disabled={disabled || busy || !ready} onClick={() => void run(material, mode)}>{modeLabels[mode]}</button>)}</div>
-        <div data-route-status role="status" tabIndex={-1} ref={element => { if (element) statusElements.current.set(material.materialId, element); else statusElements.current.delete(material.materialId); }}>
-          {materialError?.id === material.materialId ? <p className="workspace-error">{materialError.message}</p> : null}
-          {latest ? <RouteDetails route={latest}/> : <p>尚未执行解析</p>}
-        </div>
-        {history.length ? <details><summary>路由历史（{history.length} 次）</summary><p>按完成时间从新到旧</p>{history.map(route => <div key={route.routeJobId}><RouteDetails route={route}/></div>)}</details> : null}
-      </li>;
-    })}</ul>
-  </section>;
+  return()=>{token.live=false;};
+ },[workspace?.workspaceId]);
+ async function run(material:ImportedDocument,mode:keyof typeof modeLabels):Promise<void>{
+  if(!workspace||disabled||pending.current||batchState.busy||!ready||mode==='force-mineru'&&material.extension!=='.pdf')return;
+  const token=lifecycle.current,id=crypto.randomUUID();pending.current=true;setBusy(true);setMaterialError(null);
+  noteWorkspaceRequestStarted(id);
+  try{
+   const response=await request({protocolVersion:1,requestId:id,action:'route-material',materialId:material.materialId,mode,timeoutMs:840000});
+   if(!token.live)return;
+   if(response.ok&&response.route){
+    const completedBatch=monitor?.getSnapshot().batch;
+    if(completedBatch)singleRetryBatchOverrides.set(`${workspace.workspaceId}/${material.materialId}`,completedBatch.batchId);
+    setRoutes(previous=>mergeRoutes(previous,[response.route!]));
+   }
+   else setMaterialError({id:material.materialId,message:!response.ok?`${response.error.message}（${response.error.code}）`:workspaceMessages.INVALID_RESPONSE});
+   setFocus({id:material.materialId});
+  }finally{noteWorkspaceRequestFinished(id);if(token.live){pending.current=false;setBusy(false);}}
+ }
+ const latest=(id:string)=>routes.find(route=>route.materialId===id);
+ const pendingDocuments=documents.filter(material=>latest(material.materialId)?.status!=='succeeded');
+ const currentBatchItem=(id:string)=>singleRetryBatchOverrides.get(`${workspace?.workspaceId}/${id}`)===batch?.batchId?undefined:batch?.items.find(entry=>entry.materialId===id);
+ const failedDocuments=documents.filter(material=>['failed','cancelled'].includes(currentBatchItem(material.materialId)?.state??latest(material.materialId)?.status??''));
+ const startBatch=(selected:ImportedDocument[])=>{
+  if(disabled||working||!ready||!selected.length)return;
+  setMaterialError(null);void monitor?.start(selected.map(item=>item.materialId),'auto');
+ };
+ const completedCount=batch?.items.filter(item=>!['queued','running'].includes(item.state)).length??0;
+ return <section className="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy={working}>
+  <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">批量解析案件材料</h2>
+   <p>点击一次处理全部待解析材料。普通文档最多同时处理 2 份，扫描识别最多 1 份；完成的材料会保留。</p>
+   <p className="workspace-help">测试版：扫描件 OCR 目前仅支持受控合成 PDF；实际案件扫描件尚未开放。解析完成后，再选择下方的敏感信息类别。</p>
+  </div>
+  <div className="material-actions">
+   <button type="button" className="primary-button" data-action="parse-pending" disabled={disabled||working||!ready||!pendingDocuments.length} onClick={()=>startBatch(pendingDocuments)}>解析全部待处理（{pendingDocuments.length}）</button>
+   {failedDocuments.length?<button type="button" data-action="retry-failed" disabled={disabled||working||!ready} onClick={()=>startBatch(failedDocuments)}>仅重试失败或取消（{failedDocuments.length}）</button>:null}
+   {batchState.busy?<button type="button" data-action="cancel-batch" disabled={batch?.state==='cancelling'&&!batchState.error} onClick={()=>void monitor?.cancel()}>停止本批解析</button>:null}
+   {batchState.error&&batchState.busy?<button type="button" data-action="refresh-batch" onClick={()=>void monitor?.refresh()}>重新核对进度</button>:null}
+  </div>
+  {batch?<p role="status" data-batch-status>{batch.state==='cancelling'?'正在停止并回收运行中的任务，请稍候。':batchState.busy?'正在批量解析；切换页面后任务仍会继续。':batch.state==='failed'?'本批异常停止，请查看下方提示。':batch.state==='cancelled'?'本批已停止，已完成结果保留。':'本批解析已结束，请查看每份结果。'} 已处理 {completedCount}/{batch.items.length} 份</p>:null}
+  {batch?.errorCode?<p role="alert" className="workspace-error">{workspaceMessages[batch.errorCode]}（{batch.errorCode}）</p>:null}
+  {batchState.error?<p role="alert" className="workspace-error">{batchState.error}{batchState.busy?' 当前状态待核对，其他案件操作暂时锁定。':''}</p>:null}
+  {busy?<p role="status">正在本机读取或处理，请稍候。</p>:null}
+  {error?<p role="alert" className="workspace-error">{error}</p>:null}
+  {!workspace?<p>请先创建或打开工作区。</p>:ready&&!documents.length?<p>请先导入材料。</p>:null}
+  <ul className="recognition-list" aria-label="待解析材料">{documents.map(material=>{
+   const history=routes.filter(route=>route.materialId===material.materialId);
+   const current=history[0],item=currentBatchItem(material.materialId);
+   return <li key={material.materialId} data-material-id={material.materialId}>
+    <h3>{material.name}</h3><p>{material.extension.slice(1).toUpperCase()} · {item?batchItemLabels[item.state]:current?statusLabels[current.status]:'等待解析'}{item?.state==='running'&&item.percent!==undefined?` · ${item.percent}%`:''}</p>
+    <div className="material-actions">
+     <button type="button" className="secondary-button" disabled={disabled||working||!ready} onClick={()=>void run(material,'auto')}>{current?.status==='succeeded'?'重新解析':current?'重试这份材料':'解析这份材料'}</button>
+     <details data-advanced-parser><summary>高级解析选项</summary><div className="material-actions">
+      {(Object.keys(modeLabels) as (keyof typeof modeLabels)[]).filter(mode=>mode!=='auto'&&(mode!=='force-mineru'||material.extension==='.pdf')).map(mode=>
+       <button key={mode} type="button" disabled={disabled||working||!ready} onClick={()=>void run(material,mode)}>{modeLabels[mode]}</button>)}
+     </div></details>
+    </div>
+    <div data-route-status role="status" tabIndex={-1} ref={element=>{if(element)statusElements.current.set(material.materialId,element);else statusElements.current.delete(material.materialId);}}>
+     {materialError?.id===material.materialId?<p className="workspace-error">{materialError.message}</p>:null}
+     {item?.errorCode&&!item.route?<p className="workspace-error">{workspaceMessages[item.errorCode]}（{item.errorCode}）</p>:null}
+     {current?<><p>{statusLabels[current.status]}{current.errorCode?`：${workspaceMessages[current.errorCode]}（${current.errorCode}）`:''}</p>
+      {current.quality?.lowConfidencePages.length?<p>需要重点核对：第 {current.quality.lowConfidencePages.join('、')} 页。</p>:null}
+      <details data-latest-details><summary>查看解析详情与质量报告</summary><RouteDetails route={current}/></details></>:<p>尚未执行解析</p>}
+    </div>
+    {history.length?<details data-route-history><summary>解析历史（{history.length} 次）</summary><p>按完成时间从新到旧</p>{history.map(route=><div key={route.routeJobId}><RouteDetails route={route}/></div>)}</details>:null}
+   </li>;
+  })}</ul>
+ </section>;
 }

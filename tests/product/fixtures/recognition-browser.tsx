@@ -27,8 +27,8 @@ const buttons=(id:string)=>[...row(id).querySelectorAll('button')];
 const render=(disabled=false)=>root.render(<RecognitionPanel workspace={workspace} disabled={disabled} onBusyChange={()=>{}}/>);
 async function run(){
  render();await wait(()=>document.querySelectorAll('[data-material-id]').length===2);
- check(JSON.stringify(buttons(pdf).map(b=>b.textContent))===JSON.stringify(['自动重试','强制 MarkItDown','强制 MinerU']),'PDF actions');
- check(JSON.stringify(buttons(txt).map(b=>b.textContent))===JSON.stringify(['自动重试','强制 MarkItDown']),'non-PDF actions');
+ check(JSON.stringify(buttons(pdf).map(b=>b.textContent))===JSON.stringify(['重试这份材料','强制 MarkItDown','强制 MinerU']),'PDF actions');
+ check(JSON.stringify(buttons(txt).map(b=>b.textContent))===JSON.stringify(['解析这份材料','强制 MarkItDown']),'non-PDF actions');
  check(calls.every(c=>c.action!=='route-material'),'navigation starts processing');
  check(document.body.textContent?.includes('1、2、4、6、8'),'sample pages');
  check(document.body.textContent?.includes('TIMEOUT'),'stable history error');
@@ -39,7 +39,7 @@ async function run(){
  check([...document.querySelectorAll('button')].every(b=>b.disabled),'busy actions');
  finish!({route:{...route,routeJobId:id()}});await wait(()=>document.activeElement===row(pdf).querySelector('[data-route-status]'));
  check(row(pdf).textContent?.includes('TIMEOUT'),'failure status');
- check(row(pdf).textContent?.includes('路由历史（3 次）'),'retry appends history');
+ check(row(pdf).textContent?.includes('解析历史（3 次）'),'retry appends history');
  buttons(pdf)[2].click();await wait(()=>calls.filter(c=>c.action==='route-material').length===2);
  finish!({route:{...route,mode:'force-mineru',sample:null,attempts:[{engine:'mineru',engineVersion:'3.4.5',durationMs:100,status:'failed',jobId:id(),errorCode:'TIMEOUT'}],raw:'RAW_PRIVATE_BLOCK C:/private/ocr.json document.md'}});
  await wait(()=>row(pdf).textContent?.includes('INVALID_RESPONSE'));
@@ -52,13 +52,13 @@ async function run(){
  root=createRoot(document.getElementById('root')!);render();await wait(()=>document.querySelectorAll('[data-material-id]').length===2);
  const tied={...route,routeJobId:routeIds[1],durationMs:220};
  buttons(pdf)[0].click();await wait(()=>calls.filter(c=>c.action==='route-material').length===4);finish!({route:tied});
- await wait(()=>row(pdf).textContent?.includes('路由历史（3 次）'));
+ await wait(()=>row(pdf).textContent?.includes('解析历史（3 次）'));
  check(row(pdf).querySelector('[data-route-status]')?.textContent?.includes('总耗时：120 毫秒'),'same-time UUID tie must match persisted order');
  const rolledBack={...route,routeJobId:id(),durationMs:320,completedAt:'2026-09-08T12:00:00.000Z'};
  buttons(pdf)[0].click();await wait(()=>calls.filter(c=>c.action==='route-material').length===5);finish!({route:rolledBack});
- await wait(()=>row(pdf).textContent?.includes('路由历史（4 次）'));
+ await wait(()=>row(pdf).textContent?.includes('解析历史（4 次）'));
  check(row(pdf).querySelector('[data-route-status]')?.textContent?.includes('总耗时：120 毫秒'),'wall clock rollback cannot replace newest');
- const history=()=>[...row(pdf).querySelectorAll('details .route-details')].map(element=>element.textContent);
+ const history=()=>[...row(pdf).querySelectorAll('[data-route-history] .route-details')].map(element=>element.textContent);
  const beforeReopen=history();
  check(beforeReopen[0]?.includes('总耗时：120 毫秒')&&beforeReopen[1]?.includes('总耗时：220 毫秒')&&beforeReopen[3]?.includes('总耗时：320 毫秒'),'merged chronology');
  storedRoutes=[route,tied,older,rolledBack];root.unmount();root=createRoot(document.getElementById('root')!);render();
@@ -68,7 +68,7 @@ async function run(){
 storedRoutes=[mineruRoute,route,tied,older,rolledBack];root.unmount();root=createRoot(document.getElementById('root')!);render();
  await wait(()=>document.querySelectorAll('[data-material-id]').length===2);
  await wait(()=>row(pdf).querySelector('[aria-label="OCR 质量报告"]'));
- check(row(pdf).textContent?.includes('路由历史（5 次）'),'MinerU success joins history');
+ check(row(pdf).textContent?.includes('解析历史（5 次）'),'MinerU success joins history');
  const quality=row(pdf).querySelector('[aria-label="OCR 质量报告"]')!;
  const qualityText=quality.textContent??'';
  check(qualityText.includes('空白率：0.0%（无空白页）')&&qualityText.includes('乱码率：0.0%')&&qualityText.includes('总字数：24（异常字符 0）'),'quality rates');
@@ -78,7 +78,7 @@ storedRoutes=[mineruRoute,route,tied,older,rolledBack];root.unmount();root=creat
  check(qualityText.includes('不能替代律师复核'),'lawyer review disclaimer');
  check(!/[a-z]:[\\/]|ocr\.json|document\.md|合成文本/i.test(qualityText),'quality report leaks no path or recognised text');
  check(row(pdf).querySelectorAll('[data-route-status] [aria-label="OCR 质量报告"]').length===1,'one report for the latest route');
- check(row(pdf).querySelectorAll('details [aria-label="OCR 质量报告"]').length===1,'only the completed MinerU route carries a report');
+ check(row(pdf).querySelectorAll('[data-route-history] [aria-label="OCR 质量报告"]').length===1,'only the completed MinerU route carries a report');
  (window as any).recognitionResult='passed';
 }
 run().catch(error=>{(window as any).recognitionResult=String(error);});

@@ -10,8 +10,9 @@ import { bindSidecarLifetime } from '../sidecar/lifetime.ts';
 import type { CaseSessionRegistry } from '../case/session-registry.ts';
 import { noteWorkspaceStep as noteStep } from './switch-steps.ts';
 import { installationRoot } from '../sidecar/service.ts';
+import {ParsingBatchService} from '../sidecar/parsing-batch-service.ts';
 
-export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore): WorkspaceController {
+export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore,session?:CaseSessionRegistry): WorkspaceController {
   const local = process.env.LOCALAPPDATA;
   if (!local) return { cancelActive() {}, handle: async (raw) => workspaceFailure(correlationId(raw), 'WORKSPACE_IO') };
   // The store is injectable because the case channel has to resolve the same case
@@ -19,7 +20,9 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
   const store = suppliedStore ?? new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());
   store.activateProductStoragePolicy();
   const router=new DocumentRoutingService(store);
+  const batch=new ParsingBatchService(store);
   bindSidecarLifetime(app,window,router);
+  bindSidecarLifetime(app,window,batch);
   const controller=createWorkspaceController(store, async (kind) => {
     const result = await dialog.showOpenDialog(window, {
       title:kind==='export-history'?'选择历史发布导出父目录（将创建独立文件夹）':kind === 'migrate'?'为迁移副本选择新的发布父目录':kind === 'create' ? '选择发布父目录（将新建 02_Agent脱敏材料）' : '选择已有的内部工作区（UUID 文件夹）',
@@ -36,7 +39,7 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
       ...(kind === 'files' ? { filters: [{ name: '支持的案件材料', extensions: ['pdf', 'docx', 'txt', 'html', 'htm'] }] } : {}),
     });
     return result.canceled ? undefined : result.filePaths;
-  }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')});
+  }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')},batch,session);
   return withStartupRecovery(store,controller,()=>router.recover());
 }
 /** `session` is optional so the existing callers and tests keep working; when it
@@ -46,7 +49,7 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
  *  make "reload" and "another case" indistinguishable in Main. */
 export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, supplied?: WorkspaceController,
   session?: CaseSessionRegistry): void {
-  const controller = supplied ?? nativeWorkspaceController(window);
+  const controller = supplied ?? nativeWorkspaceController(window,undefined,session);
   const contents = window.webContents;
   let generation = 0;
   const invalidate = () => { generation++; controller.cancelActive(); };

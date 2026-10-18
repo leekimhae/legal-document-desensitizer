@@ -2,7 +2,7 @@
 
 > 当前阶段：P00-P03、T04.1-T04.5、T05-T09（含 T08.4）已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 已完成（本机合成验收）；WB-04b 已完成（本机合成验收）；WB-04 发布链已收口（本机合成））；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
 
-WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[包身份/许可未核定](docs/verification/WB-07-验收.md)。WB-08：[复验中](docs/verification/WB-08-验收.md)（映射本轮UI/人工复验结束，整体待验）；distributionAllowed=false，WB-09待验。
+WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[包身份/许可未核定](docs/verification/WB-07-验收.md)。WB-08：[复验中](docs/verification/WB-08-验收.md)（映射本轮UI/人工复验结束，整体待验）；distributionAllowed=false，WB-09待验。[批量解析与整案容量](docs/verification/WB08-批量解析与整案容量-20261018.md)（本机候选准备，T待测）。
 
 Windows 优先、本地离线、由律师最终复核的法律文书脱敏工作台。正式产品使用 Electron、React、TypeScript 和受控 Python 进程；网页 Demo 使用虚构数据。
 
@@ -10,7 +10,7 @@ Windows 优先、本地离线、由律师最终复核的法律文书脱敏工作
 
 先读 [项目导航](docs/项目导航.md)，按编号定位 [产品任务书](docs/产品设计与分阶段任务书.md)，再读相关源码和测试；当前进度与验收标准以任务书为准。
 
-遵守 [项目操作规则](agents.md)。[操作日志](docs/操作日志.md) 按需追溯维护与验证，不必每次全文读取。本入口已替代原先混合历史阶段状态的长篇说明；旧版本可通过 Git 查询。
+遵守 [项目操作规则](agents.md)。[操作日志](docs/操作日志.md) 按需追溯；历史版本见 Git。
 
 ## 当前能力与边界
 

@@ -170,16 +170,31 @@ async function scanSafePages(broker:NativePathBroker,path:string,identity:string
 }
 
 export async function recoverPathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string;storage?:V2StorageContext}>):Promise<number> {
-  const journal=join(root,'04_审计与恢复/.path-lease.json');
   // An alive broker owns this mutex throughout its ACL lease. PID reuse and
   // elapsed time are never evidence that permissions can be revoked.
   await broker.lock(root,'acl');
   try {
+    const directory=join(root,'04_审计与恢复');await broker.inspect(directory);
+    const entries=await readdir(directory);
+    const names=entries.filter(name=>name.startsWith('.path-lease-'));
+    if(names.length>256||names.some(name=>!name.endsWith('.json')||!uuidSchema.safeParse(name.slice(12,-5)).success))recoveryFailed();
+    for(const entry of entries.filter(name=>name.startsWith('..path-lease-'))){
+      const match=/^\.(\.path-lease-([0-9a-f-]{36})\.json)\.([0-9a-f-]{36})\.tmp$/.exec(entry);
+      if(!match||!uuidSchema.safeParse(match[2]).success||!uuidSchema.safeParse(match[3]).success)recoveryFailed();
+      await cleanAtomicTemps(broker,join(directory,match[1]));
+    }
+    let recovered=await recoverOnePathLease(broker,root,id,context,join(directory,'.path-lease.json'));
+    for(const name of names.sort())recovered+=await recoverOnePathLease(broker,root,id,context,join(directory,name),name.slice(12,-5));
+    return recovered;
+  }finally{await broker.lock(root,'acl',true);}
+}
+async function recoverOnePathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string;storage?:V2StorageContext}>,journal:string,grantId?:string):Promise<number>{
     await cleanAtomicTemps(broker,journal);if(!await exists(journal))return 0;
     const caseIdentity=(await broker.inspect(root)).identity;
     const lease=await readRecord(journal,leaseSchema,path=>broker.read(path,
       {anchor:root,anchorIdentity:caseIdentity,maxBytes:PATH_LEASE_MAX_BYTES}));
     if(lease.binding.workspaceId!==id)recoveryFailed();
+    if(grantId&&(lease.grantId!==grantId||lease.schemaVersion!==2||!lease.binding.jobId))recoveryFailed();
     if(lease.schemaVersion===10){
       await reclaimContainedRecoveryAcl(broker,root,lease);
       await removeOwned(broker,journal,root);return 1;
@@ -591,5 +606,4 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     }
     if(lease.schemaVersion===12)try{await cleanupPrivatePublicationCandidate(broker,storage!,lease.privateCandidate);}catch{recoveryFailed();}
     await removeOwned(broker,journal,root);return 1;
-  } finally {await broker.lock(root,'acl',true);}
 }

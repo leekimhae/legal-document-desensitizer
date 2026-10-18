@@ -1,0 +1,149 @@
+{
+  "taskId": "WB08-T-BASIC-FOLLOWUP-01",
+  "clientObservationDate": "2026-10-18",
+  "status": "T_BASIC_FLOW_UI_OBSERVED_AND_CAPACITY_REOPEN_USER_REPORTED",
+  "productSourceHead": "03084d28851028a22f92416a5da5444e835ec3ea",
+  "scope": "Follow-up observations for the same controlled synthetic test round; not full WB-08 acceptance.",
+  "images": [
+    {
+      "path": "signing.png",
+      "sourceBasename": "codex-clipboard-e143e5f3-5370-4a05-b872-bc329034fbae.png",
+      "bytes": 439738,
+      "sha256": "99f9bc0ef8f6b3cc21ee5b28048d3197893fb7c821bd96ca56d5b7b74a04d7e6",
+      "size": [
+        2097,
+        1200
+      ],
+      "source": "user-attached screenshot; copied without modification"
+    },
+    {
+      "path": "authorized-read.png",
+      "sourceBasename": "codex-clipboard-7f58ed94-a35d-4b20-a597-29fcd0df7804.png",
+      "bytes": 351753,
+      "sha256": "f297615f14e8dda61884af47e0e070b961f770545e043a00df5e30d2c494124c",
+      "size": [
+        1474,
+        952
+      ],
+      "source": "user-attached screenshot; copied without modification"
+    },
+    {
+      "path": "authorization-revoked.png",
+      "sourceBasename": "codex-clipboard-47b98c6a-dd8d-4f22-9fcc-96493f06227e.png",
+      "bytes": 359823,
+      "sha256": "b17459e34c7099782fd4f32c92de9048e5c30f1f17179dedefdef30a0e9b19b6",
+      "size": [
+        1479,
+        963
+      ],
+      "source": "user-attached screenshot; copied without modification"
+    }
+  ],
+  "releaseId": "e1792137-b26b-45aa-8963-a779e716c70b",
+  "reviewerId": "T01",
+  "signature": {
+    "evidence": "signing.png",
+    "basis": "screenshot",
+    "uiReportsSigned": true,
+    "visibleReleaseId": "e1792137-b26b-45aa-8963-a779e716c70b",
+    "visibleReviewerId": "T01",
+    "rawSignatureRecordObtained": false,
+    "signatureRecordAfterRestartVerified": false
+  },
+  "restart": {
+    "basis": "user_report",
+    "userReport": "重新打开后案件正常，版本号也一致",
+    "caseOpenedNormallyReported": true,
+    "samePublishedVersionReported": true,
+    "beforeReleaseId": "e1792137-b26b-45aa-8963-a779e716c70b",
+    "independentAfterRestartReceiptObtained": false
+  },
+  "capacity": {
+    "basis": "user_report",
+    "userReport": "33份材料全部导入成功，重新打开后也是33份，大概1分钟",
+    "importedFilesReported": 33,
+    "reopenedFilesReported": 33,
+    "approximateSecondsReported": 60,
+    "preciseElapsedMs": null,
+    "tActualFileHashesObtained": false,
+    "tActualByteCountIndependentlyVerified": false,
+    "parsingRecognitionExportTested": false,
+    "preparedReference": {
+      "referencePackagePath": "releases/portable/WB08-BATCH-UX-20261018/test-inputs/02-容量测试-1056MiB-仅导入复开.zip",
+      "referencePackageBytes": 8060081,
+      "referencePackageSha256": "010937baf463917bafd016c7bfbdf3bb85ae734d980b1873aacedb224f0c0872",
+      "declaredMaterialFiles": 33,
+      "declaredMaterialBytes": 1107296256,
+      "declaredPerFileBytes": [
+        33554432
+      ],
+      "scope": "Local prepared package identity and central-directory shape only; no new full decompression or T-byte proof"
+    }
+  },
+  "authorizedRead": {
+    "basis": "screenshot",
+    "evidence": "authorized-read.png",
+    "selectedMaterial": "synthetic-small-scan.pdf",
+    "twoCompanyTokensVisible": true,
+    "originalCompanyNameVisible": false,
+    "dateAmountAndNumberVisible": true,
+    "materialListCountVisible": null,
+    "rawGrantReceiptObtained": false
+  },
+  "revocation": {
+    "basis": "screenshot",
+    "evidence": "authorization-revoked.png",
+    "visibleMessage": "授权已撤销。",
+    "readTextPanelCleared": true,
+    "readControlsHidden": true,
+    "newGrantButtonVisible": true,
+    "rawRevokeReceiptObtained": false,
+    "oldGrantBackendRejectionIndependentlyTested": false
+  },
+  "pendingIssues": [
+    {
+      "id": "OCR_PERFORMANCE",
+      "status": "unresolved",
+      "detail": "T batch about10minutes/PDF455983ms observed; local optimization screen failed and no new performance patch delivered."
+    },
+    {
+      "id": "READINESS_CONFIRMATION_HINT",
+      "status": "unresolved",
+      "detail": "Readiness can appear ready after receiving current preview digest without a persisted lawyer confirmation; publish guard correctly blocked until explicit confirmation."
+    },
+    {
+      "id": "IMAGE_MASK_PRECISION",
+      "status": "unresolved",
+      "detail": "Both tested company masks also hide the non-sensitive party label; text/integrity audit passed within four synthetic files."
+    }
+  ],
+  "unverified": [
+    "mapping creation/recovery in current case",
+    "rollback and recovery failure paths",
+    "signature persistence readback",
+    "backend read attempt with revoked grant",
+    "T raw runtime/source/package hashes",
+    "T process/ACL/profile cleanup",
+    "true offline isolation",
+    "clean environment",
+    "physical power loss",
+    "whole WB-08 acceptance"
+  ],
+  "acceptance": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "cleanEnvironmentVerified": false,
+    "wb09HandoffReady": false
+  },
+  "execution": {
+    "productCodeChanged": false,
+    "targetMachineActionsPerformedByAgent": false,
+    "nativeAcceptanceStarted": false,
+    "modelStarted": false,
+    "buildStarted": false,
+    "githubPushed": false
+  }
+}

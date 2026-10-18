@@ -632,8 +632,10 @@ def ocr(params, progress):
         _make_directory(crops_dir)
         blocks = []
         confidences = []
+        from desensitizer_core import mineru_scored
         for page, image in rendered:
-            raw_blocks = client.two_step_extract(image)
+            with mineru_scored.without_layout_confidence(client):
+                raw_blocks = client.two_step_extract(image)
             raw_blocks = list(raw_blocks) if not isinstance(raw_blocks, list) else raw_blocks
             confidences.extend(_block_confidence(raw_blocks))
             def write_crop(block_id, bbox, source_image):

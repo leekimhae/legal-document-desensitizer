@@ -1,0 +1,162 @@
+test_a_native_implementation_is_left_untouched (test_mineru_scored.ScoredPatchTests.test_a_native_implementation_is_left_untouched) ... ok
+test_batch_preserves_input_order_and_marks_unscored_items (test_mineru_scored.ScoredPatchTests.test_batch_preserves_input_order_and_marks_unscored_items) ... ok
+test_batch_rejects_misaligned_arguments_before_any_decode (test_mineru_scored.ScoredPatchTests.test_batch_rejects_misaligned_arguments_before_any_decode) ... ok
+test_capture_reads_log_softmax_of_the_sampled_token_and_releases_logits (test_mineru_scored.ScoredPatchTests.test_capture_reads_log_softmax_of_the_sampled_token_and_releases_logits) ... ok
+test_capture_refuses_anything_it_cannot_attribute_to_one_prompt (test_mineru_scored.ScoredPatchTests.test_capture_refuses_anything_it_cannot_attribute_to_one_prompt) ... ok
+test_capture_rejects_a_token_outside_the_vocabulary (test_mineru_scored.ScoredPatchTests.test_capture_rejects_a_token_outside_the_vocabulary) ... ok
+test_capture_releases_each_logits_tensor_before_processing_the_next_token (test_mineru_scored.ScoredPatchTests.test_capture_releases_each_logits_tensor_before_processing_the_next_token) ... FAIL
+test_enable_is_idempotent_and_keeps_the_single_installed_patch (test_mineru_scored.ScoredPatchTests.test_enable_is_idempotent_and_keeps_the_single_installed_patch) ... ok
+test_enable_reports_the_reason_before_it_touches_a_real_model (test_mineru_scored.ScoredPatchTests.test_enable_reports_the_reason_before_it_touches_a_real_model) ... ok
+test_generate_wrapper_returns_only_sequences_and_keeps_the_call_arguments (test_mineru_scored.ScoredPatchTests.test_generate_wrapper_returns_only_sequences_and_keeps_the_call_arguments) ... ok
+test_idle_generate_preserves_the_original_return_value_and_options (test_mineru_scored.ScoredPatchTests.test_idle_generate_preserves_the_original_return_value_and_options) ... ERROR
+test_layout_context_restores_an_existing_instance_override_after_exception (test_mineru_scored.ScoredPatchTests.test_layout_context_restores_an_existing_instance_override_after_exception) ... ERROR
+test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores (test_mineru_scored.ScoredPatchTests.test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores) ... ERROR
+test_module_imports_without_importing_torch (test_mineru_scored.ScoredPatchTests.test_module_imports_without_importing_torch) ... ok
+test_one_captured_decode_reaches_the_batch_as_its_single_record (test_mineru_scored.ScoredPatchTests.test_one_captured_decode_reaches_the_batch_as_its_single_record)
+The shape `_one` reads back must be the list its `len(records) == 1` expects. ... FAIL
+test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) ... 
+  test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=None, fail=False) ... FAIL
+  test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=None, fail=True) ... FAIL
+  test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=[{'tokenIds': [9], 'logprobs': [-0.7]}], fail=False) ... FAIL
+  test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=[{'tokenIds': [9], 'logprobs': [-0.7]}], fail=True) ... FAIL
+test_recognition_text_is_never_rebuilt_from_the_scores (test_mineru_scored.ScoredPatchTests.test_recognition_text_is_never_rebuilt_from_the_scores)
+The patch owns no decoding: it hands the library back `sequences` itself. ... ok
+test_the_pinned_backend_is_actually_patched_and_reports_usable_scores (test_mineru_scored.ScoredPatchTests.test_the_pinned_backend_is_actually_patched_and_reports_usable_scores) ... ok
+test_the_pinned_backend_overrides_both_scored_methods_only_to_raise (test_mineru_scored.ScoredPatchTests.test_the_pinned_backend_overrides_both_scored_methods_only_to_raise)
+An overriding `UnsupportedError` stub is not native support. ... ok
+test_the_wrapper_steps_aside_when_the_caller_already_asked_for_scores (test_mineru_scored.ScoredPatchTests.test_the_wrapper_steps_aside_when_the_caller_already_asked_for_scores) ... ok
+test_the_wrapper_still_returns_sequences_when_capture_fails (test_mineru_scored.ScoredPatchTests.test_the_wrapper_still_returns_sequences_when_capture_fails)
+An unscorable decode keeps its text: the caller only needs `sequences`. ... ok
+test_cpu_sdpa_rejects_missing_dynamic_qwen_interface_before_recognition (test_mineru_ocr.OcrTests.test_cpu_sdpa_rejects_missing_dynamic_qwen_interface_before_recognition) ... ok
+test_cpu_sdpa_switches_real_minimal_qwen_vision_and_text_and_matches_eager_vision_tokens (test_mineru_ocr.OcrTests.test_cpu_sdpa_switches_real_minimal_qwen_vision_and_text_and_matches_eager_vision_tokens) ... ok
+test_duplicate_ids_and_manifest_over_one_mib_are_rejected (test_mineru_ocr.OcrTests.test_duplicate_ids_and_manifest_over_one_mib_are_rejected) ... ok
+test_generation_budget_preserves_real_pinned_layout_and_crop_quality_defaults_without_model (test_mineru_ocr.OcrTests.test_generation_budget_preserves_real_pinned_layout_and_crop_quality_defaults_without_model) ... ok
+test_generation_budget_rejects_invalid_client_state_before_recognition (test_mineru_ocr.OcrTests.test_generation_budget_rejects_invalid_client_state_before_recognition) ... ok
+test_markdown_emitter_escapes_untrusted_paragraph_and_caption_syntax (test_mineru_ocr.OcrTests.test_markdown_emitter_escapes_untrusted_paragraph_and_caption_syntax) ... ok
+test_nonfinite_out_of_range_reversed_and_invalid_source_type_are_rejected (test_mineru_ocr.OcrTests.test_nonfinite_out_of_range_reversed_and_invalid_source_type_are_rejected) ... ok
+test_normalized_bbox_maps_to_literal_pixels_and_pdf_quad (test_mineru_ocr.OcrTests.test_normalized_bbox_maps_to_literal_pixels_and_pdf_quad) ... ok
+test_ocr_disables_only_the_unused_layout_scores_inside_two_step_extraction (test_mineru_ocr.OcrTests.test_ocr_disables_only_the_unused_layout_scores_inside_two_step_extraction) ... ERROR
+test_ocr_flags_the_low_confidence_page_from_real_model_logprobs (test_mineru_ocr.OcrTests.test_ocr_flags_the_low_confidence_page_from_real_model_logprobs) ... ok
+test_ocr_renders_every_page_before_real_two_step_extraction_and_writes_manifest_last (test_mineru_ocr.OcrTests.test_ocr_renders_every_page_before_real_two_step_extraction_and_writes_manifest_last) ... ok
+test_ocr_still_reports_quality_when_the_model_cannot_be_scored (test_mineru_ocr.OcrTests.test_ocr_still_reports_quality_when_the_model_cannot_be_scored) ... ok
+test_pdfium_position_converter_defines_matrix_without_rotation_guessing (test_mineru_ocr.OcrTests.test_pdfium_position_converter_defines_matrix_without_rotation_guessing) ... ok
+test_real_mineru_list_and_dict_subclasses_are_accepted (test_mineru_ocr.OcrTests.test_real_mineru_list_and_dict_subclasses_are_accepted) ... ok
+test_table_html_is_inert_and_visual_blocks_require_crops (test_mineru_ocr.OcrTests.test_table_html_is_inert_and_visual_blocks_require_crops) ... ok
+test_total_artifact_budget_rejects_before_writing_excess_bytes (test_mineru_ocr.OcrTests.test_total_artifact_budget_rejects_before_writing_excess_bytes) ... ok
+
+======================================================================
+ERROR: test_idle_generate_preserves_the_original_return_value_and_options (test_mineru_scored.ScoredPatchTests.test_idle_generate_preserves_the_original_return_value_and_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 184, in test_idle_generate_preserves_the_original_return_value_and_options
+    self.assertIs(model.generate('image', max_new_tokens=17), marker)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\mineru_scored.py", line 115, in generate
+    return output.sequences
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'object' object has no attribute 'sequences'
+
+======================================================================
+ERROR: test_layout_context_restores_an_existing_instance_override_after_exception (test_mineru_scored.ScoredPatchTests.test_layout_context_restores_an_existing_instance_override_after_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 278, in test_layout_context_restores_an_existing_instance_override_after_exception
+    with m.without_layout_confidence(client):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.mineru_scored' has no attribute 'without_layout_confidence'
+
+======================================================================
+ERROR: test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores (test_mineru_scored.ScoredPatchTests.test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 247, in test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores
+    with m.without_layout_confidence(client):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.mineru_scored' has no attribute 'without_layout_confidence'
+
+======================================================================
+ERROR: test_ocr_disables_only_the_unused_layout_scores_inside_two_step_extraction (test_mineru_ocr.OcrTests.test_ocr_disables_only_the_unused_layout_scores_inside_two_step_extraction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\mineru_ocr.py", line 636, in ocr
+    raw_blocks = client.two_step_extract(image)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_ocr.py", line 335, in two_step_extract
+    raise AssertionError('OCR unnecessarily requested whole-page layout scores')
+AssertionError: OCR unnecessarily requested whole-page layout scores
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_ocr.py", line 367, in test_ocr_disables_only_the_unused_layout_scores_inside_two_step_extraction
+    result, payload, trace, _stages, _digest = self.run_synthetic_ocr(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_ocr.py", line 346, in run_synthetic_ocr
+    result = o.ocr(params, lambda *event: stages.append(event))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\mineru_ocr.py", line 666, in ocr
+    _fail()
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\mineru_ocr.py", line 59, in _fail
+    raise OcrError()
+desensitizer_core.mineru_ocr.OcrError: INTERNAL_ERROR
+
+======================================================================
+FAIL: test_capture_releases_each_logits_tensor_before_processing_the_next_token (test_mineru_scored.ScoredPatchTests.test_capture_releases_each_logits_tensor_before_processing_the_next_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 171, in test_capture_releases_each_logits_tensor_before_processing_the_next_token
+    self.assertEqual(prior_alive, [True, False])
+AssertionError: Lists differ: [True, True] != [True, False]
+
+First differing element 1:
+True
+False
+
+- [True, True]
++ [True, False]
+
+======================================================================
+FAIL: test_one_captured_decode_reaches_the_batch_as_its_single_record (test_mineru_scored.ScoredPatchTests.test_one_captured_decode_reaches_the_batch_as_its_single_record)
+The shape `_one` reads back must be the list its `len(records) == 1` expects.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 429, in test_one_captured_decode_reaches_the_batch_as_its_single_record
+    self.assertIsNone(state['records'])
+AssertionError: [] is not None
+
+======================================================================
+FAIL: test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=None, fail=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 207, in test_one_restores_capture_state_after_success_failure_and_nested_decode
+    self.assertIs(state['records'], previous)
+AssertionError: [] is not None
+
+======================================================================
+FAIL: test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=None, fail=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 207, in test_one_restores_capture_state_after_success_failure_and_nested_decode
+    self.assertIs(state['records'], previous)
+AssertionError: [{'tokenIds': [3], 'logprobs': [-0.2]}] is not None
+
+======================================================================
+FAIL: test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=[{'tokenIds': [9], 'logprobs': [-0.7]}], fail=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 207, in test_one_restores_capture_state_after_success_failure_and_nested_decode
+    self.assertIs(state['records'], previous)
+AssertionError: [] is not [{'tokenIds': [9], 'logprobs': [-0.7]}]
+
+======================================================================
+FAIL: test_one_restores_capture_state_after_success_failure_and_nested_decode (test_mineru_scored.ScoredPatchTests.test_one_restores_capture_state_after_success_failure_and_nested_decode) (previous=[{'tokenIds': [9], 'logprobs': [-0.7]}], fail=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_scored.py", line 207, in test_one_restores_capture_state_after_success_failure_and_nested_decode
+    self.assertIs(state['records'], previous)
+AssertionError: [{'tokenIds': [3], 'logprobs': [-0.2]}] is not [{'tokenIds': [9], 'logprobs': [-0.7]}]
+
+----------------------------------------------------------------------
+Ran 37 tests in 14.565s
+
+FAILED (failures=6, errors=4)

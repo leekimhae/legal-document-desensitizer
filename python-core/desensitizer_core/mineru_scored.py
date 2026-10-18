@@ -14,10 +14,9 @@ Two deliberate properties:
   that `model.generate` is wrapped to additionally ask for `output_scores`,
   and the wrapper hands the library back exactly the `sequences` tensor it
   expects.  Text, token filtering and stopping rules stay the library's own.
-* **Logits do not accumulate.**  `output_scores` materialises one vocabulary
-  sized tensor per generated step; each is converted to a single float and
-  released in the same loop iteration.  Measured memory impact is recorded in
-  the T04.5 acceptance notes.
+* **Only active scored decodes retain logits.**  `output_scores` materialises
+  one vocabulary sized tensor per generated step.  After generation, each is
+  converted to a single float and released in the same loop iteration.
 * **An overriding stub is not native support.**  `VlmClient` declares both scored
   methods and `TransformersVlmClient` overrides them with `raise
   UnsupportedError`, so the patch decides by inspecting the resolved method
@@ -46,6 +45,17 @@ def _empty_scored(ScoredOutput, text):
                         min_logprob=float('-inf'), logprob_std=0.0)
 
 
+def _release_scores(output):
+    # HF ModelOutput keeps both an attribute and an OrderedDict entry. Assigning
+    # None to the attribute alone does not clear the mapping in Transformers 4.57.6.
+    try:
+        if isinstance(output, dict) and 'scores' in output:
+            output['scores'] = None
+        output.scores = None
+    except (AttributeError, TypeError):
+        pass
+
+
 def _capture(output, kwargs):
     """Read generated token ids and their log-probabilities out of one generate call.
 
@@ -72,10 +82,8 @@ def _capture(output, kwargs):
     work = list(scores)
     # Drop the library's own reference first; each tensor is released below as
     # soon as its single float has been read.
-    try:
-        output.scores = None
-    except (AttributeError, TypeError):
-        pass
+    _release_scores(output)
+    del scores
     logprobs = []
     for index, token in enumerate(tokens):
         logits = work[index]
@@ -89,11 +97,13 @@ def _capture(output, kwargs):
 
 
 def _install_generate(model, state):
-    """Wrap `model.generate` so every decode also reports token log-probabilities."""
+    """Request token log-probabilities only inside a scored decode's capture scope."""
     original = model.generate
 
     def generate(*args, **kwargs):
-        if kwargs.get('output_scores') or kwargs.get('return_dict_in_generate'):
+        records = state.get('records')
+        if (not isinstance(records, list) or kwargs.get('output_scores')
+                or kwargs.get('return_dict_in_generate')):
             return original(*args, **kwargs)
         kwargs['output_scores'] = True
         kwargs['return_dict_in_generate'] = True
@@ -105,13 +115,10 @@ def _install_generate(model, state):
             # Storing the mapping itself leaves `len(records) == 1` false, and the
             # library then answers with `_empty_scored` - a confident-looking zero
             # that the acceptance run reported as an unavailable confidence.
-            if record is not None and isinstance(state.get('records'), list):
-                state['records'].append(record)
+            if record is not None:
+                records.append(record)
         finally:
-            try:
-                output.scores = None
-            except (AttributeError, TypeError):
-                pass
+            _release_scores(output)
         return output.sequences
 
     model.generate = generate
@@ -120,13 +127,50 @@ def _install_generate(model, state):
 
 def _one(self, state, image, prompt, sampling_params, priority):
     """Decode one image through the library's own batch path."""
+    previous = state.get('records')
     state['records'] = []
-    texts = self.batch_predict([image], [prompt], [sampling_params], priority)
-    records = state['records'] or []
-    state['records'] = []
-    if len(texts) != 1:
-        raise RuntimeError('Scored decoding returned an unexpected batch size')
-    return texts[0], (records[0] if len(records) == 1 else None)
+    try:
+        texts = self.batch_predict([image], [prompt], [sampling_params], priority)
+        records = state['records'] or []
+        if len(texts) != 1:
+            raise RuntimeError('Scored decoding returned an unexpected batch size')
+        return texts[0], (records[0] if len(records) == 1 else None)
+    finally:
+        state['records'] = previous
+
+
+def without_layout_confidence(client):
+    """Temporarily omit unused whole-page scores through the pinned public API.
+
+    The library still owns layout detection and the complete two-step pipeline.
+    Content extraction retains the client's scored setting and sampling parameters.
+    The fixed client is serialized; no other call shares this temporary override.
+    """
+    from contextlib import contextmanager
+
+    @contextmanager
+    def scoped():
+        original = client.layout_detect
+        if getattr(original, '_mineru_unscored_layout_client', None) is client:
+            yield
+            return
+        owned = 'layout_detect' in vars(client)
+        prior = vars(client).get('layout_detect')
+
+        def layout_detect(image, priority=None, scored=None):
+            return original(image, priority, False)
+
+        layout_detect._mineru_unscored_layout_client = client
+        client.layout_detect = layout_detect
+        try:
+            yield
+        finally:
+            if owned:
+                client.layout_detect = prior
+            else:
+                del client.layout_detect
+
+    return scoped()
 
 
 def _batch(self, state, images, prompts='', sampling_params=None, priority=None):

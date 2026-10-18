@@ -1,0 +1,92 @@
+{
+  "taskId": "WB08-OCR-PERF-01",
+  "status": "SOURCE_UNIT_VERIFIED_ACTUAL_AB_PENDING",
+  "baseCommit": "0508010963793ff6df2ff4c1fdc96237a8434459",
+  "red": {
+    "exitCode": 1,
+    "failures": 10,
+    "errors": 0
+  },
+  "green": {
+    "tests": 37,
+    "exitCode": 0,
+    "skipped": 0,
+    "elapsedSeconds": 11.077
+  },
+  "rawEvidence": [
+    {
+      "path": "green-command.txt",
+      "bytes": 600,
+      "sha256": "4b0a0de8cbde8d5f55409bf452099f2371f16ea69737714faaa1413c7c897bac"
+    },
+    {
+      "path": "green-exit.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "green-unit.log",
+      "bytes": 6836,
+      "sha256": "4d9708ff654feecf22c8f4c8ff59eeba72d8ea3c58986cdd11109a7adb97c9e0"
+    },
+    {
+      "path": "red-command.txt",
+      "bytes": 598,
+      "sha256": "bad2cd0beef089da2581f1f8475d26d921a9a9037cbca16371cae26d9e462054"
+    },
+    {
+      "path": "red-confirmed-exit.txt",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "red-confirmed-unit.log",
+      "bytes": 17431,
+      "sha256": "b89c73ffd2e63305f0b054b34336033de7db9a1cf48d98a4dedaf5492e4b91f9"
+    },
+    {
+      "path": "red-exit.txt",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "red-hf-output-exit.txt",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "path": "red-hf-output-unit.log",
+      "bytes": 17431,
+      "sha256": "987a3ce3b39c7b700cc6b37fc3da78da9e2d62539eee9d73ee7e6460f5993ecb"
+    },
+    {
+      "path": "red-unit.log",
+      "bytes": 17204,
+      "sha256": "a6268f8b9e1dc7648fb40839e947bfec3982f7d3c350a861dfad3723a94422ae"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "python-core/desensitizer_core/mineru_scored.py",
+      "sha256": "f0854ca6d2fe43df2ba38f0439c9dc129adb49803e4e3ac40ec90d9dd745609e"
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_ocr.py",
+      "sha256": "7808c52463ef3c4c0f86f9cba823521c1a3aab231f9f39a88b0c25c3a8e0f621"
+    },
+    {
+      "path": "python-core/tests/test_mineru_scored.py",
+      "sha256": "d6508db2ad6501eab2d7ac8dc06bc0cdf374d11d25547563b842027ca25d23f9"
+    },
+    {
+      "path": "python-core/tests/test_mineru_ocr.py",
+      "sha256": "1d2608d0d7825a478c8eea812df8170c506ddcf0704cf077a561b5afcf30f6a5"
+    }
+  ],
+  "runtimeModelOrNativeRun": false,
+  "performanceImprovementProven": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

@@ -289,7 +289,7 @@ class OcrTests(unittest.TestCase):
         self.assertIn('\\`\\`\\`html', markdown)
         self.assertIn('\\[click\\]\\(https\\://outside.invalid/link\\)', markdown)
 
-    def run_synthetic_ocr(self, o, recognize, scores_enabled=False):
+    def run_synthetic_ocr(self, o, recognize, scores_enabled=False, verify_layout_context=False):
         """Run `ocr` over a synthetic two-page PDF; return what the caller can observe.
 
         `scores_enabled` states whether the pinned model is able to report
@@ -310,6 +310,7 @@ class OcrTests(unittest.TestCase):
             trace = []
             class Client:
                 def __init__(self):
+                    self.scored = True
                     self.helper = types.SimpleNamespace(sampling_params={}, layout_image_size=(1036, 1036))
                     vision = types.SimpleNamespace(_attn_implementation='eager')
                     text = types.SimpleNamespace(_attn_implementation='eager')
@@ -325,7 +326,13 @@ class OcrTests(unittest.TestCase):
                         size={'shortest_edge': 50176, 'longest_edge': 1605632})), model=Model())
                     self.sampling_params = {}
 
+                def layout_detect(self, image, priority=None, scored=None):
+                    return types.SimpleNamespace(layout_scored=object() if
+                        (self.scored if scored is None else scored) else None)
+
                 def two_step_extract(self, image):
+                    if verify_layout_context and self.layout_detect(image).layout_scored is not None:
+                        raise AssertionError('OCR unnecessarily requested whole-page layout scores')
                     trace.append('recognize-%d' % image.page)
                     return recognize(image.page)
             params = {'inputPath': str(source), 'outputPath': str(output), 'format': 'pdf', 'sourceSha256': digest,
@@ -354,6 +361,18 @@ class OcrTests(unittest.TestCase):
         self.assertEqual(manifest['pageCount'], 2)
         self.assertEqual([b['bbox'] for b in manifest['blocks']], [[20, 40, 100, 120], [20, 40, 100, 120]])
         self.assertLessEqual(len(payload), 1024 * 1024)
+
+    def test_ocr_disables_only_the_unused_layout_scores_inside_two_step_extraction(self):
+        o = self.module()
+        try:
+            result, payload, trace, _stages, _digest = self.run_synthetic_ocr(
+                o, lambda page: [{'type': 'text', 'bbox': [.1, .2, .5, .6], 'content': '第%d页' % page}],
+                verify_layout_context=True)
+        except o.OcrError:
+            self.fail('OCR must finish while layout confidence is disabled inside two_step_extract')
+        self.assertEqual(result['pageCount'], 2)
+        self.assertEqual(trace, ['render-1', 'render-2', 'recognize-1', 'recognize-2'])
+        self.assertEqual([block['text'] for block in json.loads(payload)['blocks']], ['第1页', '第2页'])
 
     def test_ocr_still_reports_quality_when_the_model_cannot_be_scored(self):
         o = self.module()

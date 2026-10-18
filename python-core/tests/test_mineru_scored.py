@@ -4,6 +4,7 @@ import importlib
 import sys
 import types
 import unittest
+import weakref
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -149,6 +150,146 @@ class ScoredPatchTests(unittest.TestCase):
         output = types.SimpleNamespace(sequences=torch.tensor([[1, 2, 7]]), scores=(torch.zeros(1, 5),))
         self.assertIsNone(m._capture(output, {'input_ids': torch.tensor([[1, 2]])}))
 
+    def test_capture_releases_each_logits_tensor_before_processing_the_next_token(self):
+        from unittest.mock import patch
+        m = self.module()
+        torch, *_ = _runtime()
+        from transformers.generation.utils import GenerateDecoderOnlyOutput
+        sequences = torch.tensor([[1, 2, 3, 4]])
+        output = GenerateDecoderOnlyOutput(sequences=sequences,
+                                          scores=(torch.zeros(1, 5), torch.ones(1, 5)))
+        references = [weakref.ref(value) for value in output.scores]
+        original = torch.log_softmax
+        prior_alive = []
+
+        def measure(value, **kwargs):
+            prior_alive.append(references[0]() is not None)
+            return original(value, **kwargs)
+
+        with patch.object(torch, 'log_softmax', new=measure):
+            record = m._capture(output, {'input_ids': torch.tensor([[1, 2]])})
+
+        self.assertEqual(record['tokenIds'], [3, 4])
+        self.assertEqual(prior_alive, [True, False])
+        self.assertTrue(all(reference() is None for reference in references))
+        self.assertIsNone(output.scores)
+        self.assertIsNone(output.get('scores'))
+        self.assertIs(output.sequences, sequences)
+
+    def test_idle_generate_preserves_the_original_return_value_and_options(self):
+        m = self.module()
+        marker, seen = types.SimpleNamespace(sequences=object(), scores=None), []
+
+        def generate(*args, **kwargs):
+            seen.append((args, kwargs))
+            return marker
+
+        model = types.SimpleNamespace(generate=generate)
+        m._install_generate(model, {'records': None})
+        self.assertIs(model.generate('image', max_new_tokens=17), marker)
+        self.assertEqual(seen, [(('image',), {'max_new_tokens': 17})])
+
+    def test_one_restores_capture_state_after_success_failure_and_nested_decode(self):
+        m = self.module()
+        for previous in (None, [{'tokenIds': [9], 'logprobs': [-0.7]}]):
+            for fail in (False, True):
+                with self.subTest(previous=previous, fail=fail):
+                    state = {'records': previous}
+
+                    class Backend:
+                        def batch_predict(self, *args):
+                            state['records'].append({'tokenIds': [3], 'logprobs': [-0.2]})
+                            if fail:
+                                raise RuntimeError('decode failed')
+                            return ['same text']
+
+                    if fail:
+                        with self.assertRaisesRegex(RuntimeError, 'decode failed'):
+                            m._one(Backend(), state, 'image', 'prompt', None, 2)
+                    else:
+                        text, record = m._one(Backend(), state, 'image', 'prompt', None, 2)
+                        self.assertEqual((text, record['tokenIds']), ('same text', [3]))
+                    self.assertIs(state['records'], previous)
+
+    def test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores(self):
+        m = self.module()
+        self.assertTrue(callable(getattr(m, 'without_layout_confidence', None)),
+                        'unused layout scores need a scoped opt-out')
+        torch, *_ = _runtime()
+        from mineru_vl_utils.mineru_client import MinerUClient
+        from mineru_vl_utils.structs import ContentBlock
+        image, crop, layout_params, content_params = object(), object(), object(), object()
+        calls = []
+
+        def generate(**kwargs):
+            calls.append(dict(kwargs))
+            sequences = torch.tensor([[1, 2, 3]])
+            if kwargs.get('return_dict_in_generate'):
+                return types.SimpleNamespace(sequences=sequences, scores=(torch.arange(5.).reshape(1, 5),))
+            return sequences
+
+        backend = self.backend(generate=generate)
+
+        def batch_predict(images, prompts, params, priority=None):
+            for item, prompt, sampling in zip(images, prompts, params):
+                backend.model.generate(input_ids=torch.tensor([[1, 2]]), image=item,
+                                       prompt=prompt, sampling_params=sampling, priority=priority)
+            return ['same recognized text'] * len(images)
+
+        backend.batch_predict = batch_predict
+        client = MinerUClient.__new__(MinerUClient)
+        client.client = backend
+        client.prompts = {'[layout]': 'layout prompt', '[default]': 'default prompt'}
+        client.sampling_params = {'[layout]': layout_params}
+        client.helper = types.SimpleNamespace(prepare_for_layout=lambda value: value,
+            parse_layout_output=lambda text: [ContentBlock(type='text', bbox=[.1, .2, .3, .4])],
+            prepare_for_extract=lambda *args: ([crop], ['content prompt'], [content_params], [0]),
+            post_process=lambda blocks: blocks)
+        self.assertIsNone(m.enable(client))
+        baseline = client.two_step_extract(image)
+        original = client.layout_detect
+        baseline_calls = calls[:]
+        calls.clear()
+
+        with m.without_layout_confidence(client):
+            decorated = client.layout_detect
+            with m.without_layout_confidence(client):
+                self.assertIs(client.layout_detect, decorated)
+                optimized = client.two_step_extract(image)
+            self.assertIs(client.layout_detect, decorated)
+        self.assertNotIn('layout_detect', vars(client))
+        self.assertEqual(client.layout_detect, original)
+        self.assertIsNotNone(baseline.layout_scored)
+        self.assertIsNone(optimized.layout_scored)
+        self.assertEqual(optimized[0]['content'], baseline[0]['content'])
+        self.assertEqual(optimized[0]['bbox'], baseline[0]['bbox'])
+        self.assertEqual(optimized[0]['scored'], baseline[0]['scored'])
+        self.assertTrue(client.scored)
+        self.assertNotIn('output_scores', calls[0])
+        self.assertNotIn('return_dict_in_generate', calls[0])
+        self.assertEqual(calls[1].keys(), baseline_calls[1].keys())
+        for current, prior in zip(calls, baseline_calls):
+            for key in ('image', 'prompt', 'sampling_params', 'priority'):
+                self.assertEqual(current[key], prior[key])
+        self.assertEqual(backend._mineru_scored_state['records'], None)
+
+    def test_layout_context_restores_an_existing_instance_override_after_exception(self):
+        m = self.module()
+        self.assertTrue(callable(getattr(m, 'without_layout_confidence', None)),
+                        'unused layout scores need a scoped opt-out')
+        calls = []
+
+        def original(image, priority=None, scored=None):
+            calls.append((image, priority, scored))
+            raise RuntimeError('layout failed')
+
+        client = types.SimpleNamespace(layout_detect=original)
+        with self.assertRaisesRegex(RuntimeError, 'layout failed'):
+            with m.without_layout_confidence(client):
+                client.layout_detect('page', priority=4, scored=True)
+        self.assertIs(client.layout_detect, original)
+        self.assertEqual(calls, [('page', 4, False)])
+
     def test_generate_wrapper_returns_only_sequences_and_keeps_the_call_arguments(self):
         m = self.module()
         torch, _ScoredOutput, _Unsupported, _VlmClient, _TransformersVlmClient = _runtime()
@@ -186,12 +327,12 @@ class ScoredPatchTests(unittest.TestCase):
             return marker
 
         model = types.SimpleNamespace(generate=generate)
-        state = {'records': None}
+        state = {'records': []}
         m._install_generate(model, state)
 
         self.assertIs(model.generate(input_ids=None, output_scores=True), marker)
         self.assertIs(model.generate(input_ids=None, return_dict_in_generate=True), marker)
-        self.assertIsNone(state['records'])
+        self.assertEqual(state['records'], [])
         self.assertNotIn('return_dict_in_generate', seen[0])
 
     def test_the_wrapper_still_returns_sequences_when_capture_fails(self):
@@ -204,11 +345,11 @@ class ScoredPatchTests(unittest.TestCase):
             return types.SimpleNamespace(sequences=sequences, scores=None)
 
         model = types.SimpleNamespace(generate=generate)
-        state = {'records': None}
+        state = {'records': []}
         m._install_generate(model, state)
 
         self.assertIs(model.generate(input_ids=torch.tensor([[1, 2]])), sequences)
-        self.assertIsNone(state['records'])
+        self.assertEqual(state['records'], [])
 
     def test_batch_preserves_input_order_and_marks_unscored_items(self):
         m = self.module()
@@ -294,8 +435,8 @@ class ScoredPatchTests(unittest.TestCase):
         self.assertEqual(len(values[0].logprobs), 1)
         self.assertLess(values[0].logprobs[0], 0)
         self.assertNotEqual(values[0].perplexity, float('inf'))
-        # `_one` clears the list between decodes so one call cannot borrow the previous record.
-        self.assertEqual(state['records'], [])
+        # Capture ends between decodes so ordinary calls cannot borrow the previous record.
+        self.assertIsNone(state['records'])
 
 
 if __name__ == '__main__':

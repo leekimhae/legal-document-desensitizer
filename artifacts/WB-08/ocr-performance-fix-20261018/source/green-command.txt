@@ -1,0 +1,12 @@
+Original pinned python -I -B -c:
+import os, sys, unittest
+from pathlib import Path
+os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_HUB_DISABLE_TELEMETRY='1')
+repo = Path.cwd()
+sys.path.insert(0, 'C:/Users/29628/Desktop/2026案件脱敏软件/.runtime/mineru-3.4.5-cpu/packages')
+sys.path.insert(0, str(repo / 'python-core/tests'))
+loader = unittest.TestLoader()
+suite = unittest.TestSuite(loader.loadTestsFromName(name) for name in ('test_mineru_scored', 'test_mineru_ocr'))
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(not result.wasSuccessful())
+

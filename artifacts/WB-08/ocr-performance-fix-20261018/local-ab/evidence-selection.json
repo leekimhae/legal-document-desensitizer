@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_AB_SCREEN_FAILED_NO_SHIP",
+  "decision": "DO_NOT_SHIP",
+  "scope": "Selected finished diagnostic records only; aggregate source SHA references do not constitute all-package-byte verification.",
+  "sourceCommit": "1366e43ea37a22d7f3265a90085456e339d61d3c",
+  "tRemainsOnIntegrityPatch": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "files": [
+    {
+      "path": "final-evidence-manifest.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/final-evidence-manifest.json",
+      "bytes": 10195,
+      "sha256": "8f6f116390caf59245658351ddd615ea36a7fb6d4d90a7c82c7922d9d4dddcf8"
+    },
+    {
+      "path": "final-summary.md",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/final-summary.md",
+      "bytes": 2598,
+      "sha256": "e94328fa60956e10222cb56aa0b75813fcd0adda188dd9749bfd08c301bfe68a"
+    },
+    {
+      "path": "run-status-history.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/run-status-history.json",
+      "bytes": 2469,
+      "sha256": "165b7c9236152014dbb0edd5618084af0a34d5650ba70eaf6982252c2e81a2f7"
+    },
+    {
+      "path": "cleanup-and-binding-summary.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/cleanup-and-binding-summary.json",
+      "bytes": 2555,
+      "sha256": "cd5f5da848502cfabcb05ad045f4a0f7141d2cdaabdf1100465bb67355b8b0c8"
+    },
+    {
+      "path": "release-screen-review.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/release-screen-review.json",
+      "bytes": 5678,
+      "sha256": "683c50fa73183bb7c41e0ffce1f56dffbe95536cbd8a65412b5fff51b9dbe1da"
+    },
+    {
+      "path": "live-comparison-pdf.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/live-comparison-pdf.json",
+      "bytes": 3394,
+      "sha256": "ed31a369a3d6e54df8e932b04adcf7e7c8719ea992a49342b1a5e406675c6a74"
+    },
+    {
+      "path": "final-comparison-cli.log",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/final-comparison-cli.log",
+      "bytes": 2791,
+      "sha256": "4aa42e72d6d10d3500849b97f051131f3dcd75fa1d8a775315b710d88f3baf54"
+    },
+    {
+      "path": "release-screen-unit-tests.log",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/release-screen-unit-tests.log",
+      "bytes": 629,
+      "sha256": "49bbfa51592d4252782d40c89b31705062df5b286300f0448450de90f5c80813"
+    },
+    {
+      "path": "release-screen-unit-tests.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/release-screen-unit-tests.json",
+      "bytes": 368,
+      "sha256": "47d36dceeba76392db8cb5318ea8bd971f66cb65276004ee79b56c8520ec5d00"
+    },
+    {
+      "path": "final-comparison-cli.exit.txt",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/final-comparison-cli.exit.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "ledger.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/ledger.json",
+      "bytes": 5177,
+      "sha256": "6906bc630dd2a4f2d154a60263471f62c354dfdb0c07edb2939169e7e1d337a5"
+    },
+    {
+      "path": "candidate-payload-1366e43-receipt.json",
+      "sourcePath": ".task-work/WB08-OCR-PERF-01/candidate-payload-1366e43-receipt.json",
+      "bytes": 2428,
+      "sha256": "f5fc2fb77b5b10e85f93250b5189926953f248d8c277d805a938594e16f5613e"
+    }
+  ],
+  "selectedBytes": 38285,
+  "rawReferenceFingerprintsValidatedAtCopy": true,
+  "rawReferenceCount": 32,
+  "rawReferenceBytes": 402764,
+  "rawOcrTextCopied": false,
+  "fullPackageCopied": false,
+  "deviceIdentifiersCopied": false,
+  "materialMemoryGainProven": false,
+  "swapMeasured": false,
+  "preparedInstallerTests": 29,
+  "installerTestsRun": false,
+  "contractFinalized": false,
+  "deliveryZipCreated": false,
+  "history": {
+    "mixedFourTxtStartupTimeoutPreserved": true,
+    "baselinePdfRawDriverExitCode": 4,
+    "baselineIsOcrDataOnly": true,
+    "candidateVisualPassClaimed": false
+  },
+  "acceptance": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "cleanEnvironmentVerified": false,
+    "wb09HandoffReady": false
+  }
+}

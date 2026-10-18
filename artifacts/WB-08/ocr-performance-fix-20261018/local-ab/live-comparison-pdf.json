@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "qualityIdentical": true,
+  "performanceImproved": true,
+  "totalTimeImproved": true,
+  "recognizingIntervalReduced": true,
+  "osPeakWorkingSetReduced": false,
+  "sampledPrivateReduced": true,
+  "privateComparisonEligible": true,
+  "changes": [],
+  "performance": {
+    "batchTimingEligible": false,
+    "batchBeforeMs": null,
+    "batchAfterMs": null,
+    "pdfRouteBeforeMs": 393104,
+    "pdfRouteAfterMs": 337299,
+    "pdfAttemptBeforeMs": 349828,
+    "pdfAttemptAfterMs": 299109,
+    "stageIntervalsBeforeMs": {
+      "checkingToLoading": 70110,
+      "loadingToRendering": 16647,
+      "renderingToRecognizing": 179,
+      "recognizingToWriting": 141788,
+      "exitedToCleaned": 49155
+    },
+    "stageIntervalsAfterMs": {
+      "checkingToLoading": 57114,
+      "loadingToRendering": 12840,
+      "renderingToRecognizing": 137,
+      "recognizingToWriting": 127885,
+      "exitedToCleaned": 40934
+    },
+    "memoryBefore": {
+      "intervalMs": 5000,
+      "sampleCount": 83,
+      "mineruWorkerPids": [
+        3680
+      ],
+      "observedWorkerSampleCount": 46,
+      "sources": [
+        {
+          "name": "process-memory-samples.jsonl",
+          "sampleCount": 83,
+          "workerSampleCount": 46
+        }
+      ],
+      "firstWorkerSampleAt": "2026-10-18T11:01:50.9374494Z",
+      "firstWorkerSampleDelayMs": 2035,
+      "privateComparisonEligible": true,
+      "earlyWorkerSamplingMissing": false,
+      "mineruMaxObservedOSPeakWorkingSetBytes": 7976665088,
+      "mineruMaxSampledPrivateBytes": 10000625664,
+      "limitation": "Only observed MinerU Python worker PIDs contribute to benefit decisions; Electron is excluded. OS-reported peak working set includes earlier peaks up to that observation. Late-start sampled private bytes miss early coverage and cannot establish a fair private-memory benefit. No hard-page-fault/swap measurement."
+    },
+    "memoryAfter": {
+      "intervalMs": 5000,
+      "sampleCount": 71,
+      "mineruWorkerPids": [
+        34520
+      ],
+      "observedWorkerSampleCount": 40,
+      "sources": [
+        {
+          "name": "process-memory-samples.jsonl",
+          "sampleCount": 71,
+          "workerSampleCount": 40
+        }
+      ],
+      "firstWorkerSampleAt": "2026-10-18T11:27:47.4299222Z",
+      "firstWorkerSampleDelayMs": 1089,
+      "privateComparisonEligible": true,
+      "earlyWorkerSamplingMissing": false,
+      "mineruMaxObservedOSPeakWorkingSetBytes": 7977885696,
+      "mineruMaxSampledPrivateBytes": 9991409664,
+      "limitation": "Only observed MinerU Python worker PIDs contribute to benefit decisions; Electron is excluded. OS-reported peak working set includes earlier peaks up to that observation. Late-start sampled private bytes miss early coverage and cannot establish a fair private-memory benefit. No hard-page-fault/swap measurement."
+    },
+    "baselineRawDriverExitCode": 4,
+    "baselineDriverGatePassed": false,
+    "baselineVisualGate": false,
+    "candidateRawDriverExitCode": 0,
+    "candidateDriverGatePassed": true,
+    "candidateVisualGate": false
+  },
+  "scope": "Synthetic single-pdf packaged Main IPC only; not formal or T-machine acceptance",
+  "note": "One ordered pair, uncontrolled OS cache and 5-second memory sampling. Parent must assess materiality and noise; lower total time alone is not evidence of algorithm gain or T-machine speed."
+}

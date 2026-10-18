@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "decision": "DO_NOT_SHIP",
+  "status": "LOCAL_AB_SCREEN_FAILED_NO_SHIP",
+  "independentlyVerifiedAt": "2026-10-18T11:37:55.457Z",
+  "verification": "Existing report equals complete offline strict/known-failure revalidation; timing and Python peaks independently recomputed from original transcript/sampler records",
+  "rawFilesModified": false,
+  "modelOrNativeStarted": false,
+  "thresholdPercent": 10,
+  "screenPassed": false,
+  "qualityIdentical": true,
+  "noTimingRegression": true,
+  "independentMetrics": {
+    "routeReductionPercent": 14.19598884773495,
+    "attemptReductionPercent": 14.498267720136752,
+    "recognizingReductionPercent": 9.805484244082715,
+    "osPeakReductionPercent": -0.015302234537040651,
+    "privateReductionPercent": 0.09215423424131876
+  },
+  "baselineRawDriverExitCode": 4,
+  "baselineVisualGate": false,
+  "candidateRawDriverExitCode": 0,
+  "candidateVisualCapture": "not-requested",
+  "candidateVisualGate": false,
+  "genericComparePassed": true,
+  "genericCompareIsReleaseGate": false,
+  "bindingScope": "17 selected package files plus manifest and five authorized payload members; not all package/runtime bytes",
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "copySuggestions": [
+    "final-summary.md",
+    "run-status-history.json",
+    "cleanup-and-binding-summary.json",
+    "release-screen-review.json",
+    "live-comparison-pdf.json",
+    "final-comparison-cli.log",
+    "release-screen-unit-tests.log",
+    "release-screen-unit-tests.json"
+  ],
+  "rawOcrOrImagesToCopy": [],
+  "references": [
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/final-summary.md",
+      "bytes": 2598,
+      "sha256": "e94328fa60956e10222cb56aa0b75813fcd0adda188dd9749bfd08c301bfe68a",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/run-status-history.json",
+      "bytes": 2469,
+      "sha256": "165b7c9236152014dbb0edd5618084af0a34d5650ba70eaf6982252c2e81a2f7",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/cleanup-and-binding-summary.json",
+      "bytes": 2555,
+      "sha256": "cd5f5da848502cfabcb05ad045f4a0f7141d2cdaabdf1100465bb67355b8b0c8",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/release-screen-review.json",
+      "bytes": 5678,
+      "sha256": "683c50fa73183bb7c41e0ffce1f56dffbe95536cbd8a65412b5fff51b9dbe1da",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/live-comparison-pdf.json",
+      "bytes": 3394,
+      "sha256": "ed31a369a3d6e54df8e932b04adcf7e7c8719ea992a49342b1a5e406675c6a74",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/final-comparison-cli.log",
+      "bytes": 2791,
+      "sha256": "4aa42e72d6d10d3500849b97f051131f3dcd75fa1d8a775315b710d88f3baf54",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/release-screen-unit-tests.log",
+      "bytes": 629,
+      "sha256": "49bbfa51592d4252782d40c89b31705062df5b286300f0448450de90f5c80813",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/release-screen-unit-tests.json",
+      "bytes": 368,
+      "sha256": "47d36dceeba76392db8cb5318ea8bd971f66cb65276004ee79b56c8520ec5d00",
+      "copySuggested": true,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/materialization.json",
+      "bytes": 44309,
+      "sha256": "667b0620645280ec0a30c9058ca298e3dda75040b0c13d0fa0a6d4040514d588",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/live-baseline-pdf-data-only.json",
+      "bytes": 7766,
+      "sha256": "16322bb824b3b2ff21fcc5fc1151d6dda0908ffef4478d8899413e8c93ba5574",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/visual-failure-baseline-pdf01/known-visualization-failure-receipt.json",
+      "bytes": 1242,
+      "sha256": "343ebeb37d79ba8cb53396f056e023f2def0cebdae6106eb66be3f3299f941b9",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/visual-failure-baseline-pdf01/ocr-data-only-verification.json",
+      "bytes": 2278,
+      "sha256": "6fcda9998176af261fed24b2b952ea699c9872414b82129eb55e652d09511715",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/visual-failure-baseline-pdf01/driver-observation.json",
+      "bytes": 810,
+      "sha256": "a25b8773e83b2faed31023dd705049d6a55f2255d7722b4d072deda4a7c38358",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/transcript.json",
+      "bytes": 81549,
+      "sha256": "6595d1a1a278e656737550b18db147cc5e44254dc61e852999d2af29e0709b1c",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/exit.json",
+      "bytes": 138,
+      "sha256": "1c96bb3676ef535de4dcbd00985b50a16837f34c5350ab37bab518c09b194e8e",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/launch.json",
+      "bytes": 746,
+      "sha256": "556a07f607be01ab3f8eaba7d69ac8121329dc3d436576c772346a6b61f71709",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/package-binding-before.json",
+      "bytes": 3270,
+      "sha256": "31d3a560d4fad8ce0fb7077d89c45cf708940d937cd383ffbdc356083aac6f4c",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/package-binding-after.json",
+      "bytes": 3270,
+      "sha256": "31d3a560d4fad8ce0fb7077d89c45cf708940d937cd383ffbdc356083aac6f4c",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/process-memory-samples.jsonl",
+      "bytes": 20517,
+      "sha256": "2b9beeb1b308db81097739d83074c2299fc68a149275a22cce3a4bac09ebd283",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline01/process-memory-samples-corrected.jsonl",
+      "bytes": 3950,
+      "sha256": "f3f72541e1c9b22f19cb942d1cf7bb81b74d28cb10cb0922124db2fddf5cbe28",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline-pdf01/transcript.json",
+      "bytes": 65933,
+      "sha256": "f3982d52e45864377073b643a3bf88b8e0f852944ae049d2e392697de959dc0e",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline-pdf01/exit.json",
+      "bytes": 138,
+      "sha256": "62e8581b3606636d3c33b2a5a25d9601d4e3a2ce3f8a5fcd2b24d3449a41637c",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline-pdf01/launch.json",
+      "bytes": 779,
+      "sha256": "1fd7b6beeaf62538e44ba165e4602e8c5b25a14d1c49f01a7d848a327308bdd8",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline-pdf01/package-binding-before.json",
+      "bytes": 3270,
+      "sha256": "31d3a560d4fad8ce0fb7077d89c45cf708940d937cd383ffbdc356083aac6f4c",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline-pdf01/package-binding-after.json",
+      "bytes": 3270,
+      "sha256": "31d3a560d4fad8ce0fb7077d89c45cf708940d937cd383ffbdc356083aac6f4c",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/baseline-pdf01/process-memory-samples.jsonl",
+      "bytes": 38651,
+      "sha256": "70837ea7d222d0935bb925befc4c8b72a0da125c79c1f9c199f064382e0a259a",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/candidate-pdf01/transcript.json",
+      "bytes": 59665,
+      "sha256": "7a6fdfd321253f248fb46c293377cffc4735c8a3c22894f6aedcf3a64203e19e",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/candidate-pdf01/exit.json",
+      "bytes": 138,
+      "sha256": "72edde247d82a229868374e52f29fcf09ff85e709a52f40e3367e2a9bfa98a0f",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/candidate-pdf01/launch.json",
+      "bytes": 891,
+      "sha256": "652fb9433dd4838bf440b8936789dc33ef22b3bebe6133b6d424d8f31d0c9755",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/candidate-pdf01/package-binding-before.json",
+      "bytes": 3270,
+      "sha256": "61ad7d73f0f746bdbe9e53e38774316c2288ace04e77bd5033553e7c18c74c95",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/candidate-pdf01/package-binding-after.json",
+      "bytes": 3270,
+      "sha256": "61ad7d73f0f746bdbe9e53e38774316c2288ace04e77bd5033553e7c18c74c95",
+      "copySuggested": false,
+      "containsOcrBody": false
+    },
+    {
+      "path": ".task-work/WB08-OCR-PERF-01/candidate-pdf01/process-memory-samples.jsonl",
+      "bytes": 33162,
+      "sha256": "fb5dbca3395d7a3641cfa6cdc8ff55eb9d47465f75a283af9db9f23572fcccf4",
+      "copySuggested": false,
+      "containsOcrBody": false
+    }
+  ],
+  "exclusions": [
+    "No raw ocr.json/document.md/page images are included or copied to Git",
+    "No full-package verification claim",
+    "No installer or target-machine acceptance",
+    "No new performance rerun or relaxed threshold"
+  ]
+}

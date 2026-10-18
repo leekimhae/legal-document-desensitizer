@@ -1,0 +1,88 @@
+{
+  "task": "WB08-OCR-PERF-01",
+  "date": "2026-10-18",
+  "priorAuthorization": "User requested parsing speed improvements, instructed start changes and continue task; bounded continuation of same OCR flow",
+  "design": "Only omit unconsumed layout confidence, bound active scored capture and release unused logits; preserve model, render size, layout/text generation params, text/coords/content confidence, runtime integrity and isolation",
+  "repoHead": "0508010963793ff6df2ff4c1fdc96237a8434459",
+  "frozenOcrBase": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "isolated": "C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026案件脱敏软件",
+  "packageRoot": "C:/Users/29628/Desktop/2026案件脱敏软件/.task-work/ocr-p/法律文书脱敏助手-便携版",
+  "baseManifestSha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1",
+  "nativeRunOwner": "root only, serialize Global\\CaseRedactor.SidecarAcl",
+  "baseRunNotStarted": false,
+  "candidateRunNotStarted": false,
+  "tHardware": {
+    "cpu": "Intel Core i5-10400 2.90GHz",
+    "ramGB": 8,
+    "availableGB": 7.84,
+    "arch": "x64",
+    "pagingMeasured": false
+  },
+  "deliveryRule": "Only ship new patch if same-machine actual package comparison shows meaningful benefit and text, blocks, coordinates, content confidence, cleanup and binding checks pass; otherwise report no demonstrated speedup",
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "notes": "No GPU assumption, no runtime/model installation, no GitHub push; original 25 dirty paths preserved by prior record.",
+  "sourceCommit": "1366e43ea37a22d7f3265a90085456e339d61d3c",
+  "baseline01": {
+    "exitCode": 2,
+    "launcherExitCode": 1,
+    "success": false,
+    "pdfSucceeded": true,
+    "unrelatedTxtStartupTimeout": true,
+    "cleanupObservedEmpty": true,
+    "packageUnchanged": true
+  },
+  "targetedRetestPlan": "Isolate the same synthetic PDF in real Main IPC route-batch(1), baseline-pdf01 then candidate-pdf01; preserve original budgets, package and source freeze. One concrete-failure retest only; stop further live probes if baseline PDF fails.",
+  "deliveryDecisionBeforeCandidateRun": {
+    "qualityMustMatch": true,
+    "allSourceCleanupBindingGatesRequired": true,
+    "minimumObservedSignal": "At least 10% reduction in recognizing-to-writing interval or observed OCR Python OS peak working set; no material timing regression. This is a local single-pair release screening rule, not a promised or statistically proven user speedup.",
+    "sampledPrivateMayContribute": "Only if both phases have early Python sampling coverage",
+    "candidateNotStarted": true
+  },
+  "currentState": {
+    "frozenSource": "1366e43ea37a22d7f3265a90085456e339d61d3c",
+    "originalRepoHead": "0508010963793ff6df2ff4c1fdc96237a8434459",
+    "baselinePdfSession": 50662,
+    "baselinePdfRoot": ".task-work/WB08-OCR-PERF-01/baseline-pdf01",
+    "baselinePdfStatus": "Original driver exit4/phasefailed retained; one OCR succeeded; independent SHA-bound OCR-data-only supplement verified; visual gate false",
+    "candidatePackageApplied": true,
+    "candidateNotStarted": false,
+    "candidatePayload": ".task-work/WB08-OCR-PERF-01/candidate-payload-1366e43",
+    "candidateReceipt": ".task-work/WB08-OCR-PERF-01/candidate-payload-1366e43-receipt.json",
+    "candidateManifestSha256": "607a0ae64440ccd2555e3a6f59d572824d62d9dae1bcc259b0eb23e146d8fef5",
+    "candidateNativeHostSha256": "902fc30a4b37a9b89f7e69b31a17c5d99a92d37ce6bbda2562786bb13552b2a7",
+    "repairPreparation": ".task-work/WB08-OCR-PERF-01/repair-preparation",
+    "repairFinalizeBlocked": true,
+    "installerTestsPendingUntilNativeIdle": 29,
+    "toolingTests": {
+      "comparator": 11,
+      "compose": 6,
+      "repairNode": 5
+    },
+    "next": "Archive bounded evidence and failing histories, update docs, lightweight consistency/navigation checks, commit and fast-forward original preserving25existingdirtyfiles. Tperformancepending; all overallgatesfalse.",
+    "baselineDataOnly": ".task-work/WB08-OCR-PERF-01/live-baseline-pdf-data-only.json",
+    "baselineVerification": ".task-work/WB08-OCR-PERF-01/visual-failure-baseline-pdf01/ocr-data-only-verification.json",
+    "validComparisonTimings": {
+      "routeMs": 393104,
+      "attemptMs": 349828,
+      "recognizingToWritingMs": 141788
+    },
+    "doNotCompare": [
+      "driverElapsedMs",
+      "batchObservedMs after failure terminal cancel/status"
+    ],
+    "basePatchView": ".task-work/WB08-OCR-PERF-01/base-patch-view-c3",
+    "baselinePdfSessionFinished": true,
+    "candidateLauncher": "node .task-work/WB08-OCR-PERF-01/driver/run.mjs --stage candidate --scope single-pdf --no-window-capture --execute",
+    "candidateSession": 30188,
+    "candidateFinished": true,
+    "candidateExitCode": 0,
+    "performanceScreenPassed": false,
+    "decision": "NO_SHIP: recognizing reduction9.80548% belowpredeclared10%, OSpeak essentiallyunchanged; no new T patch, no installer29/native/model repeats"
+  }
+}

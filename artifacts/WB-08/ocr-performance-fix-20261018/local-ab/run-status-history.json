@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "decision": "DO_NOT_SHIP",
+  "status": "LOCAL_AB_SCREEN_FAILED_NO_SHIP",
+  "runs": [
+    {
+      "run": "baseline01",
+      "rawDriverExitCode": 2,
+      "phase": "completed",
+      "success": false,
+      "successFieldPresent": true,
+      "scope": "mixed-four",
+      "batchState": "completed",
+      "itemStates": [
+        "succeeded",
+        "succeeded",
+        "failed",
+        "succeeded"
+      ],
+      "errorCodes": [
+        "TIMEOUT"
+      ],
+      "driverErrors": [],
+      "visualCapture": null,
+      "cleanup": {
+        "sidecarRuntime": [],
+        "mineruRuntime": [],
+        "caseLeaseFiles": []
+      },
+      "packageUnchanged": true,
+      "originalRawModified": false
+    },
+    {
+      "run": "baseline-pdf01",
+      "rawDriverExitCode": 4,
+      "phase": "failed",
+      "success": null,
+      "successFieldPresent": false,
+      "scope": "single-pdf",
+      "batchState": "completed",
+      "itemStates": [
+        "succeeded"
+      ],
+      "errorCodes": [],
+      "driverErrors": [
+        {
+          "kind": "driver",
+          "message": "UnknownVizError"
+        }
+      ],
+      "visualCapture": null,
+      "cleanup": {
+        "sidecarRuntime": [],
+        "mineruRuntime": [],
+        "caseLeaseFiles": []
+      },
+      "packageUnchanged": true,
+      "originalRawModified": false
+    },
+    {
+      "run": "candidate-pdf01",
+      "rawDriverExitCode": 0,
+      "phase": "completed",
+      "success": true,
+      "successFieldPresent": true,
+      "scope": "single-pdf",
+      "batchState": "completed",
+      "itemStates": [
+        "succeeded"
+      ],
+      "errorCodes": [],
+      "driverErrors": [],
+      "visualCapture": "not-requested",
+      "cleanup": {
+        "sidecarRuntime": [],
+        "mineruRuntime": [],
+        "caseLeaseFiles": []
+      },
+      "packageUnchanged": true,
+      "originalRawModified": false
+    }
+  ],
+  "baselineException": "baseline-pdf01 raw driver exit4 remains failed; SHA-bound supplemental verification allows OCR-data-only comparison, visual gate false. Visualization instrumentation origin is inferred after successful OCR from current source control flow; no exact throw stack and no launch-time source signature.",
+  "genericComparison": {
+    "passed": true,
+    "meaning": "Any observed recognizing or memory reduction plus equal data; not the predeclared >=10% release screen",
+    "releaseScreenPassed": false
+  },
+  "newLiveRunsAuthorized": false
+}

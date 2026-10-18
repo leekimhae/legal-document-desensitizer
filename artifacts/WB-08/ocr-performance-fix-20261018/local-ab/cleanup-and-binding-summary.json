@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "decision": "DO_NOT_SHIP",
+  "sourceCommit": "1366e43ea37a22d7f3265a90085456e339d61d3c",
+  "manifestSha256": "607a0ae64440ccd2555e3a6f59d572824d62d9dae1bcc259b0eb23e146d8fef5",
+  "bindingScope": "17 selected package files plus manifest and five authorized payload members; not all package/runtime bytes",
+  "selectedFileCount": 17,
+  "authorizedPayloadFileCount": 5,
+  "sourceBuildBindingsVerified": true,
+  "quality": {
+    "identical": true,
+    "pageCount": 2,
+    "blockCount": 12,
+    "totalChars": 94,
+    "scoredBlocks": 12,
+    "totalBlocks": 12,
+    "tokenCount": 77,
+    "ocrJsonSha256": "7b3dd4b118daad43227f1bbe88b3ed5c8f82652ddfb25089406674927a5c3d30",
+    "ocrJsonBytes": 4200,
+    "markdownSha256": "6a610a572b1d4025b6a1852fd16da06d5f70afc13a1850e1a771a7cb0e4ed19c",
+    "markdownBytes": 605,
+    "blocksSignature": "ea6c24c7e8ceda319e228daca686f517bcfa9285d4f67301d2854a9ec67d29ed",
+    "pagesSignature": "c95aa379120e6b1dd4910e417bb3e75eff7bec73f134dfd6b6611ce78a0b5c06",
+    "blankRatePermille": 0,
+    "garbledRatePermille": 0
+  },
+  "baseline": {
+    "preparedNativeJobs": 2,
+    "allExit0TreeReapedAndCleaned": true,
+    "actualRuntimeJournalsEmpty": true,
+    "actualPathLeasesEmpty": true,
+    "lastObservedProcessCount": 0,
+    "rawDriverExitCode": 4,
+    "driverGatePassed": false,
+    "visualGate": false
+  },
+  "candidate": {
+    "preparedNativeJobs": 2,
+    "allExit0TreeReapedAndCleaned": true,
+    "actualRuntimeJournalsEmpty": true,
+    "actualPathLeasesEmpty": true,
+    "lastObservedProcessCount": 0,
+    "rawDriverExitCode": 0,
+    "driverGatePassed": true,
+    "visualGate": false,
+    "visualCapture": "not-requested"
+  },
+  "sampler": {
+    "scope": "Observed OCR Python worker only for memory; Electron excluded",
+    "intervalMs": 5000,
+    "baseline": {
+      "allSamples": 83,
+      "workerObservations": 46,
+      "firstWorkerDelayMs": 2035
+    },
+    "candidate": {
+      "allSamples": 71,
+      "workerObservations": 40,
+      "firstWorkerDelayMs": 1089
+    },
+    "privateSamplingComparable": true,
+    "limitations": "OS-reported peak working set and sampled private bytes differ. No hard-page-fault measurement; no claim about target-machine swapping."
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "fullVisualAcceptanceRaised": false,
+  "installerCreatedOrTested": false,
+  "packageFinalized": false,
+  "targetMachineRetestPerformed": false,
+  "rawOcrCopiedToGit": false
+}

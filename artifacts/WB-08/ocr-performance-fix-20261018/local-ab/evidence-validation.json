@@ -1,0 +1,22 @@
+{
+  "scope": "Final selected-evidence/document consistency and existing navigation only; no new native/model/build/installer execution.",
+  "status": "passed",
+  "evidenceTests": 6,
+  "evidenceExitCode": 0,
+  "navigationTests": 4,
+  "navigationExitCode": 0,
+  "decision": "DO_NOT_SHIP",
+  "overallAcceptanceRaised": false,
+  "evidenceRawLog": "evidence-validation-current.log",
+  "evidenceRawExit": "evidence-validation-current.exit.txt",
+  "firstSuccessfulEvidenceRun": {
+    "log": "evidence-validation.log",
+    "sha256": "9ae0509980484ad3acee483279498341a442255606b4f434fabf21519cb54658",
+    "exit": "evidence-validation.exit.txt",
+    "preserved": true
+  },
+  "metadataCorrection": "Working ledger baseRunNotStarted=false; candidateRunNotStarted=false and candidateFinished=true asserted. Targeted six evidence tests rerun only; navigation not repeated.",
+  "navigationRawLog": "navigation-validation.log",
+  "navigationRawExit": "navigation-validation.exit.txt",
+  "navigationRerun": false
+}

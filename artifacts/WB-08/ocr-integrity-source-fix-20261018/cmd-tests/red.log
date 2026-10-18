@@ -1,0 +1,94 @@
+✖ portable launch calls only the packaged runtime and script under cmd code page 936 (79.6323ms)
+✖ portable self-check calls only the packaged runtime and script under cmd code page 936 (65.16ms)
+✖ portable launch calls only the packaged runtime and script under cmd code page 65001 (92.7053ms)
+✖ portable self-check calls only the packaged runtime and script under cmd code page 65001 (90.0383ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 544.0342
+
+✖ failing tests:
+
+test at tests\product\portable-command.test.mjs:57:5
+✖ portable launch calls only the packaged runtime and script under cmd code page 936 (79.6323ms)
+  AssertionError [ERR_ASSERTION]: cmd emitted an external-command or script error: 'TH，不依赖已装�?Node' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+  ���������ļ���
+  
+  
+  86 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-command.test.mjs:75:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 86,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\portable-command.test.mjs:57:5
+✖ portable self-check calls only the packaged runtime and script under cmd code page 936 (65.16ms)
+  AssertionError [ERR_ASSERTION]: cmd emitted an external-command or script error: 'TH，不依赖已装�?Node' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+  ���������ļ���
+  
+  
+  86 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-command.test.mjs:75:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 86,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\portable-command.test.mjs:57:5
+✖ portable launch calls only the packaged runtime and script under cmd code page 65001 (92.7053ms)
+  AssertionError [ERR_ASSERTION]: cmd emitted an external-command or script error: '不依赖已装的' is not recognized as an internal or external command,
+  operable program or batch file.
+  
+  
+  109 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-command.test.mjs:75:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 109,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\portable-command.test.mjs:57:5
+✖ portable self-check calls only the packaged runtime and script under cmd code page 65001 (90.0383ms)
+  AssertionError [ERR_ASSERTION]: cmd emitted an external-command or script error: '不依赖已装的' is not recognized as an internal or external command,
+  operable program or batch file.
+  
+  
+  109 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-command.test.mjs:75:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 109,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

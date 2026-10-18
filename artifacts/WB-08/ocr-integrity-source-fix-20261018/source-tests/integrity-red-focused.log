@@ -1,0 +1,71 @@
+test_complete_digest_is_still_required (test_mineru_integrity.StableOpenTests.test_complete_digest_is_still_required) ... ok
+test_consumer_failure_closes_file (test_mineru_integrity.StableOpenTests.test_consumer_failure_closes_file) ... ok
+test_end_path_ctime_is_still_checked (test_mineru_integrity.StableOpenTests.test_end_path_ctime_is_still_checked) ... ok
+test_fdopen_failure_closes_descriptor (test_mineru_integrity.StableOpenTests.test_fdopen_failure_closes_descriptor) ... FAIL
+test_identity_size_mtime_and_type_changes_are_still_rejected (test_mineru_integrity.StableOpenTests.test_identity_size_mtime_and_type_changes_are_still_rejected) ... ok
+test_non_windows_handle_ctime_is_still_checked (test_mineru_integrity.StableOpenTests.test_non_windows_handle_ctime_is_still_checked) ... ok
+test_existing_writer_prevents_locked_verification (test_mineru_integrity.WindowsLockedReadTests.test_existing_writer_prevents_locked_verification) ... FAIL
+test_named_stream_is_still_rejected (test_mineru_integrity.WindowsLockedReadTests.test_named_stream_is_still_rejected) ... ok
+test_open_osfhandle_failure_closes_native_handle (test_mineru_integrity.WindowsLockedReadTests.test_open_osfhandle_failure_closes_native_handle) ... FAIL
+test_replace_and_delete_are_denied_while_open (test_mineru_integrity.WindowsLockedReadTests.test_replace_and_delete_are_denied_while_open) ... ok
+test_run04_handle_ctime_change_does_not_reject_pinned_bytes (test_mineru_integrity.WindowsLockedReadTests.test_run04_handle_ctime_change_does_not_reject_pinned_bytes) ... FAIL
+test_write_access_is_denied_while_verification_handle_is_open (test_mineru_integrity.WindowsLockedReadTests.test_write_access_is_denied_while_verification_handle_is_open) ... FAIL
+
+======================================================================
+FAIL: test_fdopen_failure_closes_descriptor (test_mineru_integrity.StableOpenTests.test_fdopen_failure_closes_descriptor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_integrity.py", line 112, in test_fdopen_failure_closes_descriptor
+    with self.assertRaises(OSError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_existing_writer_prevents_locked_verification (test_mineru_integrity.WindowsLockedReadTests.test_existing_writer_prevents_locked_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_integrity.py", line 166, in test_existing_writer_prevents_locked_verification
+    with self.assertRaises(OSError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_open_osfhandle_failure_closes_native_handle (test_mineru_integrity.WindowsLockedReadTests.test_open_osfhandle_failure_closes_native_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_integrity.py", line 185, in test_open_osfhandle_failure_closes_native_handle
+    self.fail("failed transfer must not yield")
+AssertionError: failed transfer must not yield
+
+======================================================================
+FAIL: test_run04_handle_ctime_change_does_not_reject_pinned_bytes (test_mineru_integrity.WindowsLockedReadTests.test_run04_handle_ctime_change_does_not_reject_pinned_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_integrity.py", line 136, in test_run04_handle_ctime_change_does_not_reject_pinned_bytes
+    with integrity.stable_open(self.file) as source:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "contextlib.py", line 144, in __exit__
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\tools\mineru\integrity.py", line 243, in stable_open
+    raise ValueError(f"File changed during verification: {path}")
+ValueError: File changed during verification: C:\Users\29628\AppData\Local\Temp\tmpd9zqa7ke\fixture.bin
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_integrity.py", line 140, in test_run04_handle_ctime_change_does_not_reject_pinned_bytes
+    self.fail("run04 fstat-only ChangeTime must not reject locked bytes: " + str(error))
+AssertionError: run04 fstat-only ChangeTime must not reject locked bytes: File changed during verification: C:\Users\29628\AppData\Local\Temp\tmpd9zqa7ke\fixture.bin
+
+======================================================================
+FAIL: test_write_access_is_denied_while_verification_handle_is_open (test_mineru_integrity.WindowsLockedReadTests.test_write_access_is_denied_while_verification_handle_is_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_integrity.py", line 145, in test_write_access_is_denied_while_verification_handle_is_open
+    with self.assertRaises(OSError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: OSError not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.026s
+
+FAILED (failures=5)

@@ -214,6 +214,30 @@ def _identity(info):
             getattr(info, "st_file_attributes", 0))
 
 
+def _read_descriptor(path: Path):
+    if os.name != "nt":
+        return os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0))
+    import ctypes
+    from ctypes import wintypes
+    import msvcrt
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                  ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    kernel.CreateFileW.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.CloseHandle.restype = wintypes.BOOL
+    # GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, OPEN_REPARSE_POINT:
+    # keep all writers and replacement/deletion handles out until verification ends.
+    handle = kernel.CreateFileW(str(path), 0x80000000, 1, None, 3, 0x00200000, None)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        return msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except BaseException:
+        kernel.CloseHandle(handle)
+        raise
+
+
 @contextmanager
 def stable_open(path: Path):
     """Hash and consume a file on one handle, with before/after identity checks."""
@@ -222,9 +246,14 @@ def stable_open(path: Path):
     before = path.lstat()
     _check_node(path, before, directory=False)
     _reject_streams(path)
-    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
-    descriptor = os.open(path, flags)
-    with os.fdopen(descriptor, "rb") as file:
+    windows_read_lock = os.name == "nt"
+    descriptor = _read_descriptor(path)
+    try:
+        file = os.fdopen(descriptor, "rb")
+    except BaseException:
+        os.close(descriptor)
+        raise
+    with file:
         opened = os.fstat(file.fileno())
         _check_node(path, opened, directory=False)
         if _identity(before) != _identity(opened):
@@ -236,9 +265,11 @@ def stable_open(path: Path):
         _check_node(path, current, directory=False)
         # Windows path stat/fstat differ for executable permission bits and,
         # on some Python versions, creation-versus-change ctime semantics.
-        # Compare ctime only within the same query method, never across them.
+        # Path ctime remains checked. A Windows handle locked against writes and
+        # deletion can still observe ChangeTime updates from permission metadata;
+        # identity, size, mtime, attributes and complete SHA remain mandatory.
         if (_identity(opened) != _identity(after) or _identity(after) != _identity(current)
-                or opened.st_ctime_ns != after.st_ctime_ns
+                or (not windows_read_lock and opened.st_ctime_ns != after.st_ctime_ns)
                 or before.st_ctime_ns != current.st_ctime_ns):
             raise ValueError(f"File changed during verification: {path}")
         checked_directory(path.parent)

@@ -1,0 +1,19 @@
+test_mineru_lock (unittest.loader._FailedTest.test_mineru_lock) ... ERROR
+
+======================================================================
+ERROR: test_mineru_lock (unittest.loader._FailedTest.test_mineru_lock)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mineru_lock
+Traceback (most recent call last):
+  File "unittest\loader.py", line 396, in _find_test_path
+  File "unittest\loader.py", line 339, in _get_module_from_name
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_mineru_lock.py", line 12, in <module>
+    packaging_wheel, = (ROOT / '.runtime/mineru-artifacts/wheels').glob('packaging-*.whl')
+    ^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

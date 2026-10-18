@@ -1,0 +1,42 @@
+{
+  "scope": "Two ASCII REM replacements plus actual Windows CMD launcher/self-check regression only",
+  "productFiles": [
+    "tools/portable/build-portable.mjs"
+  ],
+  "testFiles": [
+    "tests/product/portable-command.test.mjs"
+  ],
+  "red": {
+    "log": "red.log",
+    "exitCode": 1,
+    "tests": 4,
+    "passed": 0,
+    "failed": 4,
+    "reason": "Actual generated UTF-8 CMD comments emit external-command errors at code pages 936 and 65001"
+  },
+  "green": {
+    "log": "green.log",
+    "exitCode": 0,
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "staticCheck": {
+    "tool": "project oxlint",
+    "log": "oxlint.log",
+    "exitCode": 0
+  },
+  "unrelatedUnavailableTool": {
+    "log": "lint.log",
+    "tool": "ESLint",
+    "status": "not installed; replaced with declared project oxlint"
+  },
+  "diffCheckExitCode": 0,
+  "fullPackageSelfCheckRun": false,
+  "modelRun": false,
+  "productionRuntimeArgumentsChanged": false,
+  "systemCodePageChangedByProduct": false,
+  "committed": false
+}

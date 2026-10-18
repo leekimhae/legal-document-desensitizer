@@ -1,0 +1,246 @@
+{
+  "taskId": "WB08-OCR-INTEGRITY-01",
+  "recordedDate": "2026-10-18",
+  "status": "SOURCE_FIX_VERIFIED_ACTUAL_OCR_PENDING",
+  "tStatus": "T_RETEST_PENDING",
+  "scope": "Source-level fix and targeted regressions, before native/app rebuild or actual corrected OCR/package/T retest",
+  "localCause": {
+    "stage": "verify-tree/stable_open",
+    "errorCode": "RUNTIME_INTEGRITY",
+    "sameHandleCtimeDeltaNs": "3193916700",
+    "identitySizeMtimeAttributesAndShaStable": true,
+    "pathCtimeStable": true,
+    "attribution": "No identified process is claimed to have changed handle ctime",
+    "diagnosis": "diagnosis/diagnosis-summary.json",
+    "rawIntegerException": "diagnosis/original-exception.raw.json",
+    "instrumentedDiagnosticRestored": true,
+    "restoration": "diagnosis/restore-identity.json"
+  },
+  "fix": {
+    "windowsCreateFile": {
+      "desiredAccess": "GENERIC_READ",
+      "shareMode": "FILE_SHARE_READ",
+      "creationDisposition": "OPEN_EXISTING",
+      "flags": "FILE_FLAG_OPEN_REPARSE_POINT"
+    },
+    "prevented": [
+      "new writer",
+      "pre-existing writer",
+      "replacement",
+      "deletion"
+    ],
+    "ctimeException": "Only same-handle ctime comparison on Windows when the verification handle holds the read-only sharing lock",
+    "preserved": [
+      "file identity",
+      "size",
+      "mtime",
+      "hardlink count",
+      "file type",
+      "attributes",
+      "path ctime",
+      "non-Windows handle ctime",
+      "ADS rejection",
+      "complete SHA"
+    ],
+    "cmdChange": "Two shared CMD_HEADER REM comments changed to ASCII; runtime paths, arguments and system code page remain unchanged"
+  },
+  "checks": {
+    "integrityFocused": {
+      "redTests": 12,
+      "redFailures": 5,
+      "greenTests": 12
+    },
+    "install": {
+      "passed": 29
+    },
+    "adapter": {
+      "passed": 11
+    },
+    "lock": {
+      "initialMissingWheelError": true,
+      "initialLog": "source-tests/lock-green.log",
+      "dependency": "source-tests/lock-dependency.json",
+      "passedAfterVerifiedLocalWheelCopy": 2,
+      "retestLog": "source-tests/lock-green-retest.log"
+    },
+    "cmd": {
+      "redFailures": 4,
+      "passed": 4,
+      "codePages": [
+        936,
+        65001
+      ],
+      "modes": [
+        "launch",
+        "self-check"
+      ],
+      "realCmdAndExecutableProbe": true
+    },
+    "lint": {
+      "tool": "project oxlint",
+      "log": "cmd-tests/oxlint.log",
+      "exitCode": 0
+    }
+  },
+  "remaining": [
+    "Parent review and source freeze commit",
+    "Native/app rebuild and refreshed integrity pin",
+    "Corrected source-bound actual OCR/batch run and cleanup",
+    "Concrete repair artifact build and package binding",
+    "T application retest"
+  ],
+  "acceptance": {
+    "actualCorrectedOcrSucceeded": false,
+    "correctedPackageBuilt": false,
+    "tRetestPassed": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "cleanEnvironmentVerified": false,
+    "wb09FreezeReady": false
+  },
+  "priorTEvidence": "../batch-ux-capacity-20261018/t-ocr-runtime-integrity/observations.json",
+  "sourceBindings": [
+    {
+      "file": "tools/mineru/integrity.py",
+      "bytes": 14090,
+      "sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56"
+    },
+    {
+      "file": "python-core/tests/test_mineru_integrity.py",
+      "bytes": 8870,
+      "sha256": "5598ee6648056a2254ed88d3fa1ffcdbc423a9ab1fe12af6daeef89b5efce842"
+    },
+    {
+      "file": "tools/portable/build-portable.mjs",
+      "bytes": 19913,
+      "sha256": "02b55aca8ac400ef7ad4324451d00440b1b091f317e12957eb13611edf2efa1b"
+    },
+    {
+      "file": "tests/product/portable-command.test.mjs",
+      "bytes": 4305,
+      "sha256": "332dbc83d5ae48d0c5f6c9ca35d942f9611dcfc366fddb1006e7a7ad369d0794"
+    }
+  ],
+  "files": [
+    {
+      "file": "diagnosis/diagnosis-summary.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\diag04\\diagnosis-summary.json",
+      "bytes": 1232,
+      "sha256": "4760f4b85582d50db063f365011b70571601a9e2139f263413be41fc1f842919"
+    },
+    {
+      "file": "diagnosis/original-exception.raw.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\diag04\\original-exception.raw.json",
+      "bytes": 2138,
+      "sha256": "cfb022c84f6b7e412ef4e85f75b807faa17c7109177fef911afe3e0da6b1901d"
+    },
+    {
+      "file": "diagnosis/instrumentation.diff",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\diag04\\instrumentation.diff",
+      "bytes": 12371,
+      "sha256": "31018362aa860a52af65b90ff7d0e9af407e5497c30826e9553e448144ba5972"
+    },
+    {
+      "file": "diagnosis/native-pins.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\diag04\\native-pins.json",
+      "bytes": 2235,
+      "sha256": "8943236c0c5350b606a9562b84fe844a9b68e9caf338f8ec08a1412b4c4a9acb"
+    },
+    {
+      "file": "diagnosis/restore-identity.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\diag04\\restore-identity.json",
+      "bytes": 870,
+      "sha256": "49f39eb1ca93703fe73bded584787a8dfef324361180737bf4e214ae7112857d"
+    },
+    {
+      "file": "source-tests/integrity-red.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\integrity-red.log",
+      "bytes": 7016,
+      "sha256": "99b8611c171bd020f5d4a214532f3e9cbc6fdf32e8d031f6d2a98a7656839ae1"
+    },
+    {
+      "file": "source-tests/integrity-red-focused.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\integrity-red-focused.log",
+      "bytes": 6125,
+      "sha256": "e5a21ce7739fe03fee6ac549969b1ce81aac0591b32ad8e43964b3e6dcb40d15"
+    },
+    {
+      "file": "source-tests/integrity-green.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\integrity-green.log",
+      "bytes": 1840,
+      "sha256": "67501372316d58ef6227490792f24fe3e54d4aa8f3c1060253e7306a1b37d29b"
+    },
+    {
+      "file": "source-tests/install-green.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\install-green.log",
+      "bytes": 3499,
+      "sha256": "174982b3e245a4cb472502a30f2c6f7573373888f2a3bbcf3638532f7fab76a0"
+    },
+    {
+      "file": "source-tests/adapter-green.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\adapter-green.log",
+      "bytes": 1973,
+      "sha256": "bb02f9c2750d701b61d1ece167cb2b7f5992bc52e23b76ba9ef7f2568fe01817"
+    },
+    {
+      "file": "source-tests/lock-green.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\lock-green.log",
+      "bytes": 974,
+      "sha256": "586faadee0dccb30e38dd24c9ccc667180dfd1e7fa49dba8bd135bb68d46447f"
+    },
+    {
+      "file": "source-tests/lock-green-retest.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\lock-green-retest.log",
+      "bytes": 431,
+      "sha256": "b0f1b8c93f28aef7523e4e9ebeca2a43be356b246db82530fdc1a54ddb328707"
+    },
+    {
+      "file": "source-tests/lock-dependency.json",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\lock-dependency.json",
+      "bytes": 154,
+      "sha256": "a0d9116274f0b8949863217fb911441e71c988c1c678c43b1be52e7785c3066a"
+    },
+    {
+      "file": "source-tests/implementation-summary.json",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-OCR-INTEGRITY-01\\implementation-summary.json",
+      "bytes": 990,
+      "sha256": "c9f97c973e3851ac19ac8570dbc850c1f248ec47c4f05c6aed40d6985445fad5"
+    },
+    {
+      "file": "cmd-tests/red.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\cmd-encoding-fix-20261018\\red.log",
+      "bytes": 4373,
+      "sha256": "eed9068c0f7706f920dd718290f74836a28bea8fff1559891c425f0f770e18a4"
+    },
+    {
+      "file": "cmd-tests/green.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\cmd-encoding-fix-20261018\\green.log",
+      "bytes": 532,
+      "sha256": "fc78d8ef90e92545cb7c9d20f3f0e8f3cba155d7d59385129fa79c4f10b9c173"
+    },
+    {
+      "file": "cmd-tests/summary.json",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\cmd-encoding-fix-20261018\\summary.json",
+      "bytes": 1043,
+      "sha256": "4dbe010502053a1239d110f8a6d22c401c34967c37b722b424f738b4acddecd1"
+    },
+    {
+      "file": "cmd-tests/oxlint.log",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\cmd-encoding-fix-20261018\\oxlint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "independentReview": {
+    "evidenceType": "PARENT_REPORTED_INDEPENDENT_SOURCE_REVIEW",
+    "blockingP1P2Found": false,
+    "scope": "Read-only source/security design review; did not rerun tests or native/model execution",
+    "officialReference": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+    "referenceCheckedInThisEvidenceTask": true,
+    "apiBoundary": "Sharing prevents conflicting writers and existing writable mappings but does not restrict attribute or extended-attribute access",
+    "processCausingCtimeChangeIdentified": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Windows locked MinerU integrity read and direct Python regressions",
+  "implementation": [
+    "tools/mineru/integrity.py",
+    "python-core/tests/test_mineru_integrity.py"
+  ],
+  "red": {
+    "focusedTests": 12,
+    "failures": 5,
+    "log": "integrity-red-focused.log"
+  },
+  "green": {
+    "focusedTests": 12,
+    "installTests": 29,
+    "adapterTests": 11,
+    "lockTests": 2
+  },
+  "locksVerified": [
+    "new writer denied",
+    "pre-existing writer rejects verification",
+    "replacement denied",
+    "deletion denied"
+  ],
+  "preserved": [
+    "file identity",
+    "size",
+    "mtime",
+    "hardlink count",
+    "file type",
+    "attributes",
+    "path ctime",
+    "non-Windows handle ctime",
+    "ADS rejection",
+    "complete SHA"
+  ],
+  "sourceChangesOutsideOwnedFiles": false,
+  "nativeModelRun": false,
+  "commitCreated": false,
+  "remaining": "Parent independent review, native/app rebuild with refreshed integrity pin and source-bound packaged batch retest"
+}

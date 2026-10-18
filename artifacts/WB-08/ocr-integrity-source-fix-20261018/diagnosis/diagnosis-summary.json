@@ -1,0 +1,28 @@
+{
+  "scope": "One real Main IPC batch diagnostic; no model",
+  "rootCauseObservation": "File changed during verification",
+  "exception": "ValueError",
+  "stage": "verify-tree",
+  "runtimeRelativePath": ".runtime/mineru-3.4.5-cpu/packages/transformers/models/pixtral/image_processing_pixtral.py",
+  "allOriginalIdentityTuplesEqual": true,
+  "lstatCtimeStable": true,
+  "fstatCtimeChanged": true,
+  "ctimeOpened": "1792301868871662400",
+  "ctimeAfter": "1792301872065579100",
+  "ctimeDeltaNs": "3193916700",
+  "sourcePayload": "run04\\local\\CaseRedactor\\workspaces\\0282f330-b198-46c1-913a-f264379bd45e\\02_解析中间产物\\8fdbb26d-d825-45e7-b1ff-4d0e060b14bb\\runtime-check-diagnostic.json",
+  "rawIntegerPayloadSaved": "original-exception.raw.json",
+  "batchState": "failed",
+  "batchError": "RUNTIME_INTEGRITY",
+  "cleanup": {
+    "sidecarRuntime": [],
+    "mineruRuntime": [],
+    "caseLeaseFiles": []
+  },
+  "variantFilesUnchangedDuringRun": true,
+  "restoration": "restore-identity.json",
+  "fullOcrSucceeded": false,
+  "productionFixImplemented": false,
+  "runtimeFileSha256": "2c181a2ffdad219c6bc9190e35bf224bd739165e91d431204e03c990f0e4175d",
+  "runtimeFileMatchesOriginalManifest": true
+}

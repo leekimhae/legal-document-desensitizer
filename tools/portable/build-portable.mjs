@@ -66,8 +66,8 @@ export function runtimeInfo(rootDir = ROOT) {
 
 const CMD_HEADER = [
   '@echo off',
-  'rem T09.3 便携版：用包内运行时执行包内启动脚本。',
-  'rem 不查本机 PATH，不依赖已装的 Node / Python / Electron。',
+  'rem T09.3 portable launcher uses only the packaged runtime and start script.',
+  'rem No PATH lookup or installed Node, Python, or Electron is required.',
   'setlocal',
   'set "HERE=%~dp0"',
   // The launcher itself runs under the packaged Electron in Node mode; the

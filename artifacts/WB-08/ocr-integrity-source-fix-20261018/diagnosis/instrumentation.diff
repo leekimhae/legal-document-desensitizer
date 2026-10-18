@@ -1,0 +1,254 @@
+--- frozen/python-core/desensitizer_core/mineru_adapter.py
++++ diagnostic/python-core/desensitizer_core/mineru_adapter.py
+@@ -89,17 +89,24 @@
+ 
+ 
+ def _verify_runtime():
++    global _DIAG_STAGE, _DIAG_VERIFIER
++    _DIAG_STAGE = "platform"
+     if (sys.platform != 'win32' or sys.version_info[:3] != (3, 12, 10)
+             or sys.maxsize <= 2**32 or not sys.flags.isolated
+             or Path(sys.executable).absolute() != RUNTIME / 'python/python.exe'):
+         raise MineruError('RUNTIME_INTEGRITY')
++    _DIAG_STAGE = "sys-path"
+     allowed = {os.path.normcase(str(path)) for path in
+         (REPO / 'python-core', RUNTIME / 'python', RUNTIME / 'python/python312.zip')}
+     if any(os.path.normcase(str(Path(path).absolute())) not in allowed for path in sys.path):
+         raise MineruError('RUNTIME_INTEGRITY')
++    _DIAG_STAGE = "preloaded-modules"
+     if any(name.split('.')[0] in {'torch', 'transformers', 'mineru', 'mineru_vl_utils', 'safetensors', 'accelerate'} for name in sys.modules):
+         raise MineruError('RUNTIME_INTEGRITY')
++    _DIAG_STAGE = "verifier-import"
+     verifier = _integrity_module()
++    _DIAG_VERIFIER = verifier
++    _DIAG_STAGE = "load-lock"
+     lock = verifier.load_lock(REPO / 'references/mineru/runtime-lock.json')
+     def bound_json(name, expected):
+         with verifier.stable_open(REPO / 'references/mineru' / name) as source:
+@@ -109,14 +116,18 @@
+         return json.loads(data.decode('utf-8'), object_pairs_hook=verifier._unique_object)
+     if lock['policy']['productionReady'] is not False:
+         raise MineruError('RUNTIME_INTEGRITY')
++    _DIAG_STAGE = "policy-binding"
+     policy = bound_json('advisory-policy.json', lock['policy']['advisoryReviewSha256'])
+     snapshot = bound_json('vulnerability-review.json', lock['policy']['advisorySnapshotSha256'])
++    _DIAG_STAGE = "model-policy"
+     model_policy = _module('_mineru_private_model_policy', REPO / 'tools/mineru/model_policy.py')
+     model_policy.review_advisories(snapshot['packages'], policy)
+     if ({p['name']: p['version'] for p in snapshot['packages']} != {p['name']: p['version'] for p in lock['packages']}
+             or any(p['name'] == 'kernels' for p in lock['packages'])):
+         raise MineruError('RUNTIME_INTEGRITY')
++    _DIAG_STAGE = "verify-tree"
+     verifier.verify_tree(RUNTIME, lock['files'])
++    _DIAG_STAGE = "configuration"
+     configs = []
+     for name in ('config.json', 'tokenizer_config.json'):
+         with verifier.stable_open(RUNTIME / 'models' / name) as source:
+@@ -193,36 +204,64 @@
+     return client
+ 
+ 
++
++_DIAG_STAGE = 'not-started'
++_DIAG_VERIFIER = None
++_DIAG_CALLBACK = None
++
++def _diag_relative(path):
++    if path is None:
++        return None
++    try:
++        return Path(path).absolute().relative_to(REPO.absolute()).as_posix()
++    except BaseException:
++        return '<outside-install>'
++
++def _diag_error(error):
++    tags = ('File replaced during open', 'File changed during verification',
++            'Named data streams are forbidden', 'Cannot enumerate file streams',
++            'Installed file list mismatch', 'File size or SHA-256 mismatch',
++            'Expected regular file with one link', 'Links/reparse points are forbidden',
++            'Expected directory', 'Outside fixed installation boundary')
++    reason = next((tag for tag in tags if str(error).startswith(tag)), None)
++    trace, current = [], error.__traceback__
++    while current is not None and len(trace) < 12:
++        trace.append({'file': _diag_relative(current.tb_frame.f_code.co_filename),
++                      'function': current.tb_frame.f_code.co_name, 'line': current.tb_lineno})
++        current = current.tb_next
++    state = dict(getattr(_DIAG_VERIFIER, '_DIAG_STATE', {}))
++    differences = {}
++    for left, right in (('before', 'opened'), ('opened', 'after'), ('after', 'current')):
++        if left in state and right in state:
++            differences[left + '/' + right] = [key for key in state[left]
++                if state[left].get(key) != state[right].get(key)]
++    return {'diagnosticOnly': True, 'stage': _DIAG_STAGE,
++            'exception': type(error).__name__, 'errno': getattr(error, 'errno', None),
++            'winerror': getattr(error, 'winerror', None), 'reasonTag': reason,
++            'filename': _diag_relative(getattr(error, 'filename', None)),
++            'state': state, 'statDifferences': differences, 'trace': trace,
++            'isolated': sys.flags.isolated,
++            'pythonMatchesFixedRuntime': Path(sys.executable).absolute() == RUNTIME / 'python/python.exe',
++            'sysPath': [_diag_relative(path) for path in sys.path],
++            'stoppedBeforeModel': True}
++
+ def initialize(progress):
+-    global _client
++    global _DIAG_STAGE
+     if not is_confined_job():
+         raise MineruError('ISOLATION_REQUIRED')
+     progress('checking', 10)
+     try:
+         _verify_runtime()
+-    except MineruError:
+-        raise
+-    except MemoryError:
+-        raise MineruError('MEMORY_LIMIT') from None
+-    except BaseException:
++    except BaseException as error:
++        if _DIAG_CALLBACK is not None:
++            _DIAG_CALLBACK(_diag_error(error))
++        if isinstance(error, MineruError):
++            raise
++        if isinstance(error, MemoryError):
++            raise MineruError('MEMORY_LIMIT') from None
+         raise MineruError('RUNTIME_INTEGRITY') from None
+-    try:
+-        blocked_attempts = _install_offline_guards()
+-        progress('loading-model', 40)
+-        _client = _load_client()
+-        if blocked_attempts:
+-            _client = None
+-            raise MineruError('MODEL_LOAD_FAILED')
+-        return dict(READY)
+-    except MineruError:
+-        raise
+-    except MemoryError:
+-        raise MineruError('MEMORY_LIMIT') from None
+-    except BaseException as error:
+-        # A CPU allocator can raise torch.OutOfMemoryError rather than Python's
+-        # MemoryError. Inspect only the already imported, verified torch module;
+-        # never import dependencies on the error path or infer from private text.
+-        memory_type = getattr(sys.modules.get('torch'), 'OutOfMemoryError', None)
+-        if isinstance(memory_type, type) and issubclass(memory_type, BaseException) and isinstance(error, memory_type):
+-            raise MineruError('MEMORY_LIMIT') from None
+-        raise MineruError('MODEL_LOAD_FAILED') from None
++    if _DIAG_CALLBACK is not None:
++        _DIAG_CALLBACK({'diagnosticOnly': True, 'verifierResult': 'passed',
++                        'stage': _DIAG_STAGE, 'stoppedBeforeModel': True})
++    # Intentional diagnostic terminal. This probe must never import/load models.
++    raise MineruError('RUNTIME_INTEGRITY')
+--- frozen/python-core/desensitizer_core/mineru_worker.py
++++ diagnostic/python-core/desensitizer_core/mineru_worker.py
+@@ -26,8 +26,9 @@
+ 
+ def initialize(progress):
+     # Import only once stdout/stderr have been redirected by main().
+-    from desensitizer_core.mineru_adapter import initialize as load
+-    return load(progress)
++    from desensitizer_core import mineru_adapter as adapter
++    adapter._DIAG_CALLBACK = progress.diagnostic
++    return adapter.initialize(progress)
+ 
+ 
+ def ocr(params, progress):
+@@ -205,6 +206,33 @@
+             stage_index += 1
+             emit('progress', stage=stage, percent=percent)
+ 
++    def diagnostic(payload):
++        data = json.dumps(payload, ensure_ascii=True, separators=(',', ':')).encode('ascii')
++        if len(data) > 4096:
++            data = json.dumps({'diagnosticOnly': True, 'payloadExceededBudget': True,
++                               'stage': payload.get('stage'), 'exception': payload.get('exception')}).encode('ascii')
++        if request['method'] != 'mineru.ocr':
++            raise WorkerError('INVALID_REQUEST')
++        from desensitizer_core import sidecar_worker as safe_io
++        output = safe_io._path(request['params']['outputPath'])
++        directory = output.parent
++        if (output.name != 'ocr.json' or directory.name != request['jobId']
++                or directory.parent.name != '02_解析中间产物'
++                or directory.parent.parent.name != request['caseId']):
++            raise WorkerError('INVALID_REQUEST')
++        anchor = safe_io._open_verified(directory, request['params']['outputDirectoryIdentity'], True)
++        try:
++            target = directory / 'runtime-check-diagnostic.json'
++            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0))
++            with os.fdopen(fd, 'wb') as stream:
++                safe_io._plain(os.fstat(stream.fileno()))
++                stream.write(data)
++                stream.flush()
++                os.fsync(stream.fileno())
++        finally:
++            os.close(anchor)
++
++    progress.diagnostic = diagnostic
+     try:
+         with lock:
+             emit('progress', stage='starting', percent=0)
+--- frozen/tools/mineru/integrity.py
++++ diagnostic/tools/mineru/integrity.py
+@@ -143,7 +143,21 @@
+     return validate_lock(json.loads(data.decode("utf-8"), object_pairs_hook=_unique_object))
+ 
+ 
++_DIAG_STATE = {}
++
++def _diag_relative(path):
++    try:
++        return Path(path).absolute().relative_to(Path(__file__).absolute().parents[2]).as_posix()
++    except BaseException:
++        return '<outside-install>'
++
++def _diag_stat(info):
++    return {key: getattr(info, key, None) for key in
++            ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns',
++             'st_nlink', 'st_mode', 'st_file_attributes')}
++
+ def _check_node(path: Path, info, *, directory: bool) -> None:
++    _DIAG_STATE.update(checkNodePath=_diag_relative(path), checkNodeStat=_diag_stat(info))
+     if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & _REPARSE:
+         raise ValueError(f"Links/reparse points are forbidden: {path}")
+     if directory:
+@@ -189,6 +203,7 @@
+     close.argtypes = [wintypes.HANDLE]
+     close.restype = wintypes.BOOL
+     data = StreamData()
++    _DIAG_STATE.update(operation="enumerate-streams", path=_diag_relative(path))
+     handle = first(str(path), 0, ctypes.byref(data), 0)
+     if handle == ctypes.c_void_p(-1).value:
+         error = ctypes.get_last_error()
+@@ -218,21 +233,27 @@
+ def stable_open(path: Path):
+     """Hash and consume a file on one handle, with before/after identity checks."""
+     path = Path(path)
++    _DIAG_STATE.clear()
++    _DIAG_STATE.update(operation="stable-open", path=_diag_relative(path))
+     checked_directory(path.parent)
+     before = path.lstat()
++    _DIAG_STATE.update(before=_diag_stat(before))
+     _check_node(path, before, directory=False)
+     _reject_streams(path)
+     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+     descriptor = os.open(path, flags)
+     with os.fdopen(descriptor, "rb") as file:
+         opened = os.fstat(file.fileno())
++        _DIAG_STATE.update(opened=_diag_stat(opened))
+         _check_node(path, opened, directory=False)
+         if _identity(before) != _identity(opened):
+             raise ValueError(f"File replaced during open: {path}")
+         yield file
+         after = os.fstat(file.fileno())
++        _DIAG_STATE.update(after=_diag_stat(after))
+         _check_node(path, after, directory=False)
+         current = path.lstat()
++        _DIAG_STATE.update(current=_diag_stat(current))
+         _check_node(path, current, directory=False)
+         # Windows path stat/fstat differ for executable permission bits and,
+         # on some Python versions, creation-versus-change ctime semantics.
+@@ -280,6 +301,8 @@
+                 relative = path.relative_to(root).as_posix()
+                 # Windows DirEntry.stat caches directory-enumeration metadata,
+                 # whose st_ino/st_nlink can be zero; lstat queries the file.
++                _DIAG_STATE.clear()
++                _DIAG_STATE.update(operation="inventory-lstat", path=_diag_relative(path))
+                 info = path.lstat()
+                 is_directory = stat.S_ISDIR(info.st_mode)
+                 _check_node(path, info, directory=is_directory)

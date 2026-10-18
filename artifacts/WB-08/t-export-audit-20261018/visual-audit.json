@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "e1792137-b26b-45aa-8963-a779e716c70b",
+  "scope": "Two synthetic raster PDF pages only; whole-page manual comparison plus exact pixels against an independent reference render.",
+  "referencePdfSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+  "visualReferenceRenderer": "Poppler 144dpi, both full pages manually inspected",
+  "pixelReferenceRenderer": "pypdfium2 at scale 640 / longest PDF page edge, independent render from reference PDF",
+  "pages": [
+    {
+      "page": 1,
+      "exportPath": "assets/6936b3cebab2271f0b37083a33968a34d416f2bedc309d3fed45285dc009e751.png",
+      "exportSha256": "6936b3cebab2271f0b37083a33968a34d416f2bedc309d3fed45285dc009e751",
+      "size": [
+        481,
+        640
+      ],
+      "maskBox": [
+        29,
+        133,
+        228,
+        162
+      ],
+      "maskFullyOpaqueBlack": true,
+      "pixelsOutsideMaskExactlyMatchReferenceRender": true,
+      "differenceBbox": [
+        29,
+        133,
+        228,
+        162
+      ],
+      "manualVisualReview": {
+        "reviewedWholeOriginalAndSafePage": true,
+        "companyNameNotReadable": true,
+        "nonSensitiveLabelAlsoHidden": "当事人：",
+        "coarseMaskFinding": "Entire party line is hidden, including the non-sensitive label; redaction precision/readability improvement remains.",
+        "otherVisibleTextPreserved": true
+      }
+    },
+    {
+      "page": 2,
+      "exportPath": "assets/faec95d67bfbdcf972f982acf0cd70ba39e86e1de8f46b3710c380ccaba68a32.png",
+      "exportSha256": "faec95d67bfbdcf972f982acf0cd70ba39e86e1de8f46b3710c380ccaba68a32",
+      "size": [
+        481,
+        640
+      ],
+      "maskBox": [
+        29,
+        133,
+        227,
+        162
+      ],
+      "maskFullyOpaqueBlack": true,
+      "pixelsOutsideMaskExactlyMatchReferenceRender": true,
+      "differenceBbox": [
+        29,
+        133,
+        227,
+        162
+      ],
+      "manualVisualReview": {
+        "reviewedWholeOriginalAndSafePage": true,
+        "companyNameNotReadable": true,
+        "nonSensitiveLabelAlsoHidden": "当事人：",
+        "coarseMaskFinding": "Entire party line is hidden, including the non-sensitive label; redaction precision/readability improvement remains.",
+        "otherVisibleTextPreserved": true
+      }
+    }
+  ],
+  "companyNameHiddenOnBothPages": true,
+  "unchangedOutsideKnownMasks": true,
+  "redactionPrecisionNeedsImprovement": true,
+  "finding": "Both masks cover the full party line and also hide the non-sensitive party label.",
+  "productCodeChanged": false,
+  "overallFunctionalAcceptanceClaimed": false,
+  "realCaseAcceptanceClaimed": false
+}

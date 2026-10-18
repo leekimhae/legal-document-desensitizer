@@ -1,0 +1,52 @@
+{
+  "evidenceTask": "WB08-T-EXPORT-AUDIT-01",
+  "scopeStatus": "FOUR_SYNTHETIC_EXPORT_TEXT_AND_INTEGRITY_VERIFIED_IMAGE_MASKING_COARSE",
+  "source": "User UI screenshots and reported manual operations; original uploaded release ZIP independently inspected.",
+  "workflow": {
+    "recognizedMaterialCount": 4,
+    "suggestionCount": 2,
+    "entityCount": 1,
+    "conflictCount": 0,
+    "confirmedReplacements": 2,
+    "actor": "T01",
+    "firstPublishPlanBlocker": "PREVIEW_NOT_CONFIRMED",
+    "readinessMessageBeforeBlocker": "当前案件复核检查通过",
+    "previewConfirmationGuidanceThenUserScreenshotPublishable": true,
+    "publishedVersion": "e1792137-b26b-45aa-8963-a779e716c70b",
+    "previewReadinessMessageGapFixed": false
+  },
+  "findings": [
+    {
+      "id": "T-EXPORT-01",
+      "severity": "usability",
+      "status": "open",
+      "description": "复核就绪检查曾显示通过，但发布计划仍因 PREVIEW_NOT_CONFIRMED 阻断；人工确认后可发布。提示缺口未修复，发布守卫保留。"
+    },
+    {
+      "id": "T-EXPORT-02",
+      "severity": "readability",
+      "status": "open",
+      "description": "两页安全图片均遮住完整当事人行，敏感公司名已隐藏，但非敏感标签当事人也被遮挡，遮挡精度待优化。"
+    }
+  ],
+  "scopeConclusions": {
+    "exportedTextPassed": true,
+    "fileIntegrityPassed": true,
+    "imageCompanyHidden": true,
+    "imageMaskPrecisionIdeal": false,
+    "overallProductAcceptancePassed": false,
+    "oneGiBCapacityOnTCompleted": false,
+    "tPerformanceProblemResolved": false
+  },
+  "limitations": [
+    "参考原件来自原准备测试 ZIP；未取得 T 工作区原件及实时 head、过程 raw 回执或独立全包源码绑定。",
+    "本次内容与 ZIP 一致性核对不替代签署、映射、授权、恢复、重启、清理或干净环境验收。",
+    "发布成功只指本地生成该版本材料；不提升软件分发许可。"
+  ],
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "cleanEnvironmentVerified": false
+}

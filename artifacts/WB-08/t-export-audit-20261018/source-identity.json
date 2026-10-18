@@ -1,0 +1,37 @@
+{
+  "evidenceTask": "WB08-T-EXPORT-AUDIT-01",
+  "baseSourceCommit": "b937a3f5ac1a64b66aedfd671ebd561e83a16ec7",
+  "uploaded": {
+    "filename": "e1792137-b26b-45aa-8963-a779e716c70b.zip",
+    "bytes": 43527,
+    "sha256": "a877a04c3b2f44a21c12e9cd7aa35b4ae02190043cd11d396eba52025da41b5e"
+  },
+  "reference": {
+    "path": "releases/portable/WB08-BATCH-UX-20261018/test-inputs/01-基础功能测试-4份合成材料.zip",
+    "bytes": 37820,
+    "sha256": "f771a116ea9d8fd340976bb0a8d42a7a56ba5e778b1e825f42a33f35dcaf9fc2",
+    "copied": false
+  },
+  "fixtureDefinition": {
+    "path": "tests/fixtures/WB-04/synthetic-small-scan.json",
+    "contentLines": [
+      15,
+      20,
+      23,
+      28
+    ],
+    "generatorPath": "tools/portable/make-packaged-ipc-fixture.py",
+    "generatorContentLines": [
+      22,
+      25
+    ]
+  },
+  "releaseId": "e1792137-b26b-45aa-8963-a779e716c70b",
+  "workspaceId": "f88b74e5-fd67-4437-9fa2-138bdcbac142",
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "cleanEnvironmentVerified": false
+}

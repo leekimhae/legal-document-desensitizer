@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "e1792137-b26b-45aa-8963-a779e716c70b",
+  "scope": "Read-only exported text audit against the supplied preparation materials and authored raster PDF fixture.",
+  "txtChecks": [
+    {
+      "sourceName": "txt-utf8.txt",
+      "exportPath": "documents/dd56d0f3-eff1-441a-904c-7cc27a1c7608.md",
+      "sourceBytes": 116,
+      "exportBytes": 116,
+      "sourceSha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "exportSha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "byteForByteIdentical": true,
+      "strictUtf8": true,
+      "containsReplacementCharacter": false,
+      "nonBmpCharacterPreserved": true,
+      "tabPreserved": true,
+      "repeatedNaturalParagraphCount": 0,
+      "sourceRepeatedNaturalParagraphCount": 0
+    },
+    {
+      "sourceName": "UI-标题首段同文.txt",
+      "exportPath": "documents/bd8058c2-7918-4e15-a9aa-ab0d80802b58.md",
+      "sourceBytes": 49,
+      "exportBytes": 49,
+      "sourceSha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907",
+      "exportSha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907",
+      "byteForByteIdentical": true,
+      "strictUtf8": true,
+      "containsReplacementCharacter": false,
+      "nonBmpCharacterPreserved": null,
+      "tabPreserved": null,
+      "repeatedNaturalParagraphCount": 0,
+      "sourceRepeatedNaturalParagraphCount": 0
+    },
+    {
+      "sourceName": "UI-真实标题与重复.txt",
+      "exportPath": "documents/2f9b752e-114b-4a30-9c87-3e3c46215e5c.md",
+      "sourceBytes": 75,
+      "exportBytes": 75,
+      "sourceSha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266",
+      "exportSha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266",
+      "byteForByteIdentical": true,
+      "strictUtf8": true,
+      "containsReplacementCharacter": false,
+      "nonBmpCharacterPreserved": null,
+      "tabPreserved": null,
+      "repeatedNaturalParagraphCount": 2,
+      "sourceRepeatedNaturalParagraphCount": 2
+    }
+  ],
+  "pdfCheck": {
+    "sourceName": "synthetic-small-scan.pdf",
+    "sourceBytes": 46383,
+    "sourceSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+    "matchesFixturePdfSha256": true,
+    "expectedFixture": "tests/fixtures/WB-04/synthetic-small-scan.json:13",
+    "exportPath": "documents/8c0f0f61-1908-4cba-874c-b9eb120b3f4f.md",
+    "exportBytes": 261,
+    "exportSha256": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+    "expectedSafeSha256": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+    "exactExpectedText": true,
+    "byteForByteExpectedSafeText": true,
+    "companyOriginalOccurrences": 0,
+    "replacementOccurrences": 2,
+    "replacementLines": [
+      2,
+      8
+    ],
+    "lineCount": 12,
+    "strictUtf8": true,
+    "containsReplacementCharacter": false,
+    "note": "Compared with the authored synthetic raster PDF fixture; no OCR rerun or native/model invocation."
+  },
+  "passed": true,
+  "limitations": [
+    "The reference materials came from the original preparation ZIP, not a fresh export of the T workspace raw inputs.",
+    "Visual masking and PDF/image pixel comparison are outside this text-only subaudit.",
+    "This does not assert full product, production, distribution or clean-machine acceptance."
+  ]
+}

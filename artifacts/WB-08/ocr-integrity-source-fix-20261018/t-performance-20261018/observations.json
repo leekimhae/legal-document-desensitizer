@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "taskId": "WB08-OCR-INTEGRITY-01-T-PERFORMANCE",
+  "recordedDate": "2026-10-18",
+  "status": "T_INSTALL_AND_BATCH_UI_OBSERVED_PERFORMANCE_PENDING",
+  "evidenceScope": "User screenshots and direct user report only; not raw T installation/process/model-stage/cleanup records or independent package hashes.",
+  "repairSourceCommitFromPriorDelivery": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "repairIdentityBasis": "Conversation continuity; screenshot does not independently hash installed files.",
+  "screenshots": [
+    {
+      "file": "t-repair-applied.png",
+      "source": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-1180f9da-f203-4e0a-aeab-c15756afd4fe.png",
+      "bytes": 59858,
+      "sha256": "e7e710074da048009f01d542d6c612c230fa3943ab0c278b761e7b66a1469a35",
+      "width": 1177,
+      "height": 619,
+      "originalBytesPreserved": true
+    },
+    {
+      "file": "t-batch-pdf-details.png",
+      "source": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-3688e3d1-c400-46e4-9507-f707fbee4a3f.png",
+      "bytes": 378752,
+      "sha256": "4bfd9ebe16e7a6b0d2b582fe932bc24e097b7f0e6a7fb9abef8c35bb668130ff",
+      "width": 1365,
+      "height": 901,
+      "originalBytesPreserved": true
+    }
+  ],
+  "installation": {
+    "evidenceType": "UI_USER_SCREENSHOT",
+    "screenshot": "t-repair-applied.png",
+    "displayedResult": "APPLIED",
+    "displayedExitCode": 0,
+    "rawReportCollected": false
+  },
+  "batch": {
+    "evidenceType": "DIRECT_USER_REPORT_AND_UI_USER_SCREENSHOT",
+    "screenshot": "t-batch-pdf-details.png",
+    "userReport": "新测试案四件均解析完成，整批约10分钟",
+    "userReportedSucceeded": 4,
+    "userReportedApproxElapsedMinutes": 10,
+    "screenshotProcessed": 4,
+    "screenshotTotal": 4,
+    "screenshotVisibleResultNames": [
+      "synthetic-small-scan.pdf"
+    ],
+    "remainingThreeResultsIndividuallyVisible": false,
+    "rawBatchReceiptCollected": false,
+    "workspaceIdVisible": false
+  },
+  "pdf": {
+    "evidenceType": "UI_USER_SCREENSHOT",
+    "screenshot": "t-batch-pdf-details.png",
+    "material": "synthetic-small-scan.pdf",
+    "state": "succeeded",
+    "routeMode": "auto",
+    "displayedRouteModeLabel": "自动重试",
+    "routeModeLabelProvesActualRetry": false,
+    "completedAt": "2026-10-18T09:50:50.974Z",
+    "totalElapsedMs": 455983,
+    "sampledPages": [
+      1,
+      2
+    ],
+    "routeReasons": [
+      "IMAGE_DOMINANT",
+      "NO_TEXT_LAYER"
+    ],
+    "visibleAttempts": [
+      {
+        "engine": "MinerU",
+        "version": "3.4.5",
+        "elapsedMs": 400218,
+        "state": "succeeded"
+      }
+    ],
+    "timing": {
+      "mineruSharePercent": 87.77037740442077,
+      "mineruSharePercentRounded": 87.77,
+      "totalMinusMineruMs": 55765,
+      "residualSharePercentRounded": 12.23,
+      "residualAttribution": "UNRESOLVED: do not attribute all 55.765 seconds to sampling; T internal stages were not collected."
+    },
+    "quality": {
+      "blankPageRatePercent": 0,
+      "garbledRatePercent": 0,
+      "characters": 94,
+      "abnormalCharacters": 0,
+      "scoredBlocks": 12,
+      "totalBlocks": 12,
+      "averageTokenProbabilityPercent": 99.8,
+      "leastCertainTokenProbabilityPercent": 91.4,
+      "perplexity": 1,
+      "lowConfidencePages": [],
+      "ocrAccuracyMeasured": false,
+      "scope": "Token probabilities describe model confidence, not independently measured OCR accuracy or legal review.",
+      "pages": [
+        {
+          "page": 1,
+          "textLayerCharacters": 0,
+          "imageCoveragePercent": 100,
+          "ocrCharacters": 49,
+          "abnormalCharacters": 0
+        },
+        {
+          "page": 2,
+          "textLayerCharacters": 0,
+          "imageCoveragePercent": 100,
+          "ocrCharacters": 45,
+          "abnormalCharacters": 0
+        }
+      ]
+    }
+  },
+  "remainingEvidence": {
+    "rawTProcessReceipt": "NOT_COLLECTED",
+    "tModelStageTimings": "NOT_COLLECTED",
+    "tRuntimeAclProfileAndProcessCleanup": "NOT_COLLECTED",
+    "tBinaryAndSourceHashes": "NOT_COLLECTED",
+    "performanceOptimization": "PENDING; displayed MinerU attempt dominates visible PDF elapsed time, internal bottleneck not located."
+  },
+  "acceptance": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "cleanEnvironmentVerified": false,
+    "wb09HandoffReady": false
+  },
+  "history": {
+    "previousFailureEvidencePreserved": true,
+    "priorTRetestPendingSnapshotsPreserved": true,
+    "nativeOrModelOrFullSuiteRunInThisRecordTask": false
+  },
+  "hardwareObservation": {
+    "evidenceType": "MANUAL_TRANSCRIPTION_FROM_USER_SCREENSHOT",
+    "sourceScreenshotOutsideGit": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-47a5640a-f9d4-4d3f-8277-a6368fd0fa49.png",
+    "cpu": "Intel Core i5-10400 CPU @ 2.90GHz",
+    "installedRamDisplayGB": 8,
+    "usableRamDisplayGB": 7.84,
+    "systemArchitecture": "64-bit OS, x64-based processor",
+    "scope": "Static device specification only, not performance monitoring or evidence of paging; screenshot not copied into Git and unrelated device identifiers not transcribed."
+  }
+}

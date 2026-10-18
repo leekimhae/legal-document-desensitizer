@@ -1,0 +1,29 @@
+✖ invalid supported material cannot spend a slot needed by the 64th valid material (2262.9624ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2575.861
+
+✖ failing tests:
+
+test at tests\product\safe-import.test.mjs:219:1
+✖ invalid supported material cannot spend a slot needed by the 64th valid material (2262.9624ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  63 !== 64
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/safe-import.test.mjs:224:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 63,
+    expected: 64,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

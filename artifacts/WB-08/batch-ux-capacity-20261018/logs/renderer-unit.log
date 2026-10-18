@@ -1,0 +1,30 @@
+✔ batch monitor retains global busy without subscribers and releases only after terminal readback (114.8374ms)
+✔ duplicate start is suppressed before first reply and cancelling remains busy until drained (15.1545ms)
+✔ lost start reply is reconciled by known request batch ID without resending start (0.7683ms)
+✔ cross-case status is rejected without releasing busy; explicit recheck can recover (14.9502ms)
+✔ definitive rejected start releases busy without polling or starting a second batch (2.1737ms)
+✖ recognition starts with one disabled batch action and an explicit local prerequisite (499.3911ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 639.7794
+
+✖ failing tests:
+
+test at tests\product\parsing-panel.test.mjs:8:1
+✖ recognition starts with one disabled batch action and an explicit local prerequisite (499.3911ms)
+  Error: Missing getServerSnapshot, which is required for server-rendered content. Will revert to client rendering.
+      at Object.useSyncExternalStore (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:9749:19)
+      at process.env.NODE_ENV.exports.useSyncExternalStore (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react@19.2.8\node_modules\react\cjs\react.development.js:1270:34)
+      at RecognitionPanel (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/WB08-BATCH-UX-01/recognition-ssr/panel.mjs:2293:22)
+      at Object.react_stack_bottom_frame (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:9808:18)
+      at renderWithHooks (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:5062:19)
+      at renderElement (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:5497:23)
+      at retryNode (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:6417:31)
+      at performWork (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:7435:17)
+      at startWork (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:8270:7)
+      at renderToStringImpl (C:\Users\29628\Desktop\2026案件脱敏软件\node_modules\.pnpm\react-dom@19.2.8_react@19.2.8\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:8380:7)

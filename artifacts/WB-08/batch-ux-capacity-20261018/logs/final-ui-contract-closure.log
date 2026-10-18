@@ -1,0 +1,125 @@
+TAP version 13
+# Subtest: batch monitor retains global busy without subscribers and releases only after terminal readback
+ok 1 - batch monitor retains global busy without subscribers and releases only after terminal readback
+  ---
+  duration_ms: 117.8576
+  type: 'test'
+  ...
+# Subtest: duplicate start is suppressed before first reply and cancelling remains busy until drained
+ok 2 - duplicate start is suppressed before first reply and cancelling remains busy until drained
+  ---
+  duration_ms: 15.1905
+  type: 'test'
+  ...
+# Subtest: lost start reply is reconciled by known request batch ID without resending start
+ok 3 - lost start reply is reconciled by known request batch ID without resending start
+  ---
+  duration_ms: 0.7615
+  type: 'test'
+  ...
+# Subtest: cross-case status is rejected without releasing busy; explicit recheck can recover
+ok 4 - cross-case status is rejected without releasing busy; explicit recheck can recover
+  ---
+  duration_ms: 14.7849
+  type: 'test'
+  ...
+# Subtest: definitive rejected start releases busy without polling or starting a second batch
+ok 5 - definitive rejected start releases busy without polling or starting a second batch
+  ---
+  duration_ms: 2.25
+  type: 'test'
+  ...
+# Subtest: a delayed route-batch reply from A cannot replace B or release its busy lease
+ok 6 - a delayed route-batch reply from A cannot replace B or release its busy lease
+  ---
+  duration_ms: 0.673
+  type: 'test'
+  ...
+# Subtest: a delayed route-batch failure from A cannot replace B or release its busy lease
+ok 7 - a delayed route-batch failure from A cannot replace B or release its busy lease
+  ---
+  duration_ms: 0.4421
+  type: 'test'
+  ...
+# Subtest: a delayed route-batch-status reply from A cannot replace B or release its busy lease
+ok 8 - a delayed route-batch-status reply from A cannot replace B or release its busy lease
+  ---
+  duration_ms: 0.4585
+  type: 'test'
+  ...
+# Subtest: a delayed route-batch-status failure from A cannot replace B or release its busy lease
+ok 9 - a delayed route-batch-status failure from A cannot replace B or release its busy lease
+  ---
+  duration_ms: 0.5623
+  type: 'test'
+  ...
+# Subtest: a delayed route-batch-cancel reply from A cannot replace B or release its busy lease
+ok 10 - a delayed route-batch-cancel reply from A cannot replace B or release its busy lease
+  ---
+  duration_ms: 0.4739
+  type: 'test'
+  ...
+# Subtest: a delayed route-batch-cancel failure from A cannot replace B or release its busy lease
+ok 11 - a delayed route-batch-cancel failure from A cannot replace B or release its busy lease
+  ---
+  duration_ms: 0.3885
+  type: 'test'
+  ...
+# Subtest: A status finally cannot clear B status promise or permit duplicate B polls
+ok 12 - A status finally cannot clear B status promise or permit duplicate B polls
+  ---
+  duration_ms: 0.4393
+  type: 'test'
+  ...
+# Subtest: batch UI runs pending files once, survives navigation, retries failures and waits for cancel cleanup
+ok 13 - batch UI runs pending files once, survives navigation, retries failures and waits for cancel cleanup
+  ---
+  duration_ms: 5683.4006
+  type: 'test'
+  ...
+# Subtest: recognition starts with one disabled batch action and an explicit local prerequisite
+ok 14 - recognition starts with one disabled batch action and an explicit local prerequisite
+  ---
+  duration_ms: 523.7337
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 15 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 16.8495
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 16 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.9671
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 17 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.5808
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 18 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 3.0091
+  type: 'test'
+  ...
+# Subtest: every current test file belongs to a regression category without stale declarations
+ok 19 - every current test file belongs to a regression category without stale declarations
+  ---
+  duration_ms: 43.5204
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6897.532
+

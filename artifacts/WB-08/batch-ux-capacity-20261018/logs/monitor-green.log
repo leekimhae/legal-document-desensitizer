@@ -1,0 +1,13 @@
+✔ batch monitor retains global busy without subscribers and releases only after terminal readback (111.6227ms)
+✔ duplicate start is suppressed before first reply and cancelling remains busy until drained (14.4262ms)
+✔ lost start reply is reconciled by known request batch ID without resending start (1.1241ms)
+✔ cross-case status is rejected without releasing busy; explicit recheck can recover (14.6997ms)
+✔ definitive rejected start releases busy without polling or starting a second batch (2.4052ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.544

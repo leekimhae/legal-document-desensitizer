@@ -1,0 +1,61 @@
+...........FFF..F..F.F..............F.............
+======================================================================
+FAIL: test_four_formats_in_real_subprocesses (test_sidecar_worker.WorkerTests.test_four_formats_in_real_subprocesses) (format='docx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 435, in test_four_formats_in_real_subprocesses
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'protocolVersion': 1, 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'protocolVersion': 1, 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'protocolVersion': 1, 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'progress', 'sequence': 3, 'stage': 'converting', 'percent': 20}, {'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'protocolVersion': 1, 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'error', 'sequence': 4, 'error': {'code': 'INTERNAL_ERROR', 'message': '����δ����ɡ�'}}]
+
+======================================================================
+FAIL: test_four_formats_in_real_subprocesses (test_sidecar_worker.WorkerTests.test_four_formats_in_real_subprocesses) (format='html')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 435, in test_four_formats_in_real_subprocesses
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'progress', 'sequence': 3, 'stage': 'converting', 'percent': 20}, {'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'type': 'error', 'sequence': 4, 'error': {'code': 'INTERNAL_ERROR', 'message': '����δ����ɡ�'}}]
+
+======================================================================
+FAIL: test_four_formats_in_real_subprocesses (test_sidecar_worker.WorkerTests.test_four_formats_in_real_subprocesses) (format='pdf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 435, in test_four_formats_in_real_subprocesses
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'type': 'progress', 'sequence': 3, 'stage': 'converting', 'percent': 20}, {'requestId': '3ac18a27-7883-4aaf-8de7-9f0a1cdc5c58', 'jobId': 'e52fe9dc-41ca-40ec-9c58-adaf6a7c8cfe', 'protocolVersion': 1, 'caseId': 'ae63c57c-0e78-41a9-9cdc-49dbc7f55c6f', 'type': 'error', 'sequence': 4, 'error': {'code': 'INTERNAL_ERROR', 'message': '����δ����ɡ�'}}]
+
+======================================================================
+FAIL: test_imported_htm_extension_uses_the_html_converter (test_sidecar_worker.WorkerTests.test_imported_htm_extension_uses_the_html_converter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 290, in test_imported_htm_extension_uses_the_html_converter
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'caseId': '3e823db7-d858-4a9e-ad8e-7cd508f4bb9b', 'requestId': 'be57be2d-5c7a-4050-a23f-95146a61f63c', 'protocolVersion': 1, 'jobId': '1b6af7e6-ab03-4a57-8fe0-7f80566b7155', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'caseId': '3e823db7-d858-4a9e-ad8e-7cd508f4bb9b', 'requestId': 'be57be2d-5c7a-4050-a23f-95146a61f63c', 'protocolVersion': 1, 'jobId': '1b6af7e6-ab03-4a57-8fe0-7f80566b7155', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'caseId': '3e823db7-d858-4a9e-ad8e-7cd508f4bb9b', 'requestId': 'be57be2d-5c7a-4050-a23f-95146a61f63c', 'protocolVersion': 1, 'jobId': '1b6af7e6-ab03-4a57-8fe0-7f80566b7155', 'type': 'progress', 'sequence': 3, 'stage': 'converting', 'percent': 20}, {'caseId': '3e823db7-d858-4a9e-ad8e-7cd508f4bb9b', 'requestId': 'be57be2d-5c7a-4050-a23f-95146a61f63c', 'protocolVersion': 1, 'jobId': '1b6af7e6-ab03-4a57-8fe0-7f80566b7155', 'type': 'error', 'sequence': 4, 'error': {'code': 'INTERNAL_ERROR', 'message': '����δ����ɡ�'}}]
+
+======================================================================
+FAIL: test_pdf_sample_creates_only_strict_metadata_and_digest_result (test_sidecar_worker.WorkerTests.test_pdf_sample_creates_only_strict_metadata_and_digest_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 202, in test_pdf_sample_creates_only_strict_metadata_and_digest_result
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'protocolVersion': 1, 'requestId': 'd40c1c5f-5898-40e1-a34c-498be8ae006e', 'jobId': '484ea978-7e31-4ff8-aac9-4548dcaaddff', 'caseId': '7fdcc1d9-70d0-4a47-917d-99c998ad552c', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'protocolVersion': 1, 'requestId': 'd40c1c5f-5898-40e1-a34c-498be8ae006e', 'jobId': '484ea978-7e31-4ff8-aac9-4548dcaaddff', 'caseId': '7fdcc1d9-70d0-4a47-917d-99c998ad552c', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'protocolVersion': 1, 'requestId': 'd40c1c5f-5898-40e1-a34c-498be8ae006e', 'jobId': '484ea978-7e31-4ff8-aac9-4548dcaaddff', 'caseId': '7fdcc1d9-70d0-4a47-917d-99c998ad552c', 'type': 'progress', 'sequence': 3, 'stage': 'sampling', 'percent': 20}, {'protocolVersion': 1, 'requestId': 'd40c1c5f-5898-40e1-a34c-498be8ae006e', 'jobId': '484ea978-7e31-4ff8-aac9-4548dcaaddff', 'caseId': '7fdcc1d9-70d0-4a47-917d-99c998ad552c', 'type': 'error', 'sequence': 4, 'error': {'code': 'MARKITDOWN_RUNTIME_INTEGRITY', 'message': 'MarkItDown ���л���������У��ʧ�ܡ�'}}]
+
+======================================================================
+FAIL: test_pdf_scan_creates_only_durable_mineru_request_and_metadata (test_sidecar_worker.WorkerTests.test_pdf_scan_creates_only_durable_mineru_request_and_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 178, in test_pdf_scan_creates_only_durable_mineru_request_and_metadata
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'caseId': 'c831356a-d2c9-409e-9761-da6ce2ea16ce', 'protocolVersion': 1, 'requestId': '379e8480-1468-45d3-910e-79c5d6a43962', 'jobId': '7b653aae-1444-4359-a44c-f13ec4f3d9b0', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'caseId': 'c831356a-d2c9-409e-9761-da6ce2ea16ce', 'protocolVersion': 1, 'requestId': '379e8480-1468-45d3-910e-79c5d6a43962', 'jobId': '7b653aae-1444-4359-a44c-f13ec4f3d9b0', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'caseId': 'c831356a-d2c9-409e-9761-da6ce2ea16ce', 'protocolVersion': 1, 'requestId': '379e8480-1468-45d3-910e-79c5d6a43962', 'jobId': '7b653aae-1444-4359-a44c-f13ec4f3d9b0', 'type': 'progress', 'sequence': 3, 'stage': 'converting', 'percent': 20}, {'caseId': 'c831356a-d2c9-409e-9761-da6ce2ea16ce', 'protocolVersion': 1, 'requestId': '379e8480-1468-45d3-910e-79c5d6a43962', 'jobId': '7b653aae-1444-4359-a44c-f13ec4f3d9b0', 'type': 'error', 'sequence': 4, 'error': {'code': 'INTERNAL_ERROR', 'message': '����δ����ɡ�'}}]
+
+======================================================================
+FAIL: test_real_conversion_writes_private_markdown_and_only_digest_result (test_sidecar_worker.WorkerTests.test_real_conversion_writes_private_markdown_and_only_digest_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_sidecar_worker.py", line 276, in test_real_conversion_writes_private_markdown_and_only_digest_result
+    self.assertEqual(code, 0, output)
+AssertionError: 2 != 0 : [{'jobId': 'f310a777-4224-4106-9d7a-8242611c0e6d', 'protocolVersion': 1, 'requestId': 'a08ea227-a71c-4c8f-8590-7969cfe22bdd', 'caseId': 'f0770e87-62a9-4939-aa47-ec4418fc9d6d', 'type': 'progress', 'sequence': 1, 'stage': 'starting', 'percent': 0}, {'jobId': 'f310a777-4224-4106-9d7a-8242611c0e6d', 'protocolVersion': 1, 'requestId': 'a08ea227-a71c-4c8f-8590-7969cfe22bdd', 'caseId': 'f0770e87-62a9-4939-aa47-ec4418fc9d6d', 'type': 'progress', 'sequence': 2, 'stage': 'checking', 'percent': 10}, {'jobId': 'f310a777-4224-4106-9d7a-8242611c0e6d', 'protocolVersion': 1, 'requestId': 'a08ea227-a71c-4c8f-8590-7969cfe22bdd', 'caseId': 'f0770e87-62a9-4939-aa47-ec4418fc9d6d', 'type': 'progress', 'sequence': 3, 'stage': 'converting', 'percent': 20}, {'jobId': 'f310a777-4224-4106-9d7a-8242611c0e6d', 'protocolVersion': 1, 'requestId': 'a08ea227-a71c-4c8f-8590-7969cfe22bdd', 'caseId': 'f0770e87-62a9-4939-aa47-ec4418fc9d6d', 'type': 'error', 'sequence': 4, 'error': {'code': 'INTERNAL_ERROR', 'message': '����δ����ɡ�'}}]
+
+----------------------------------------------------------------------
+Ran 48 tests in 5.676s
+
+FAILED (failures=7)

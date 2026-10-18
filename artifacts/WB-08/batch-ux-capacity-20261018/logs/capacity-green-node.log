@@ -1,0 +1,13 @@
+✔ case-folder budgets allow 2 GiB per batch and 8 GiB per case while retaining file/count safeguards (0.57ms)
+✔ a folder above 1 GiB collects all 64 supported files and preserves cancellation (129.8217ms)
+✔ unsupported files do not spend supported-file byte or count budgets at the 2 GiB boundary (136.5769ms)
+✔ oversized and count-overflow candidates do not displace accepted files (134.4776ms)
+✔ import panel states actual aggregate limits and the 64-material analysis boundary (438.3107ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1083.1978

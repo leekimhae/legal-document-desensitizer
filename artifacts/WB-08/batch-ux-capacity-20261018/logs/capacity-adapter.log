@@ -1,0 +1,26 @@
+E....E.
+======================================================================
+ERROR: test_01_offline_import_and_four_real_converters (test_markitdown_adapter.AdapterTests.test_01_offline_import_and_four_real_converters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_markitdown_adapter.py", line 72, in test_01_offline_import_and_four_real_converters
+    result = convert_document("�����ı�֤��".encode(), "txt")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\markitdown_adapter.py", line 366, in convert_document
+    raise AdapterError("MARKITDOWN_RUNTIME_INTEGRITY") from None
+desensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY
+
+======================================================================
+ERROR: test_only_selected_upstream_converters_are_loaded (test_markitdown_adapter.AdapterTests.test_only_selected_upstream_converters_are_loaded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_markitdown_adapter.py", line 135, in test_only_selected_upstream_converters_are_loaded
+    convert_document(b"hello", "txt")
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\markitdown_adapter.py", line 366, in convert_document
+    raise AdapterError("MARKITDOWN_RUNTIME_INTEGRITY") from None
+desensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.059s
+
+FAILED (errors=2)

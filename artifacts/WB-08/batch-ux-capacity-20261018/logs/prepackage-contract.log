@@ -1,0 +1,47 @@
+node:fs:1795
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat 'C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026案件脱敏软件\releases\portable\legal-redactor-portable-core-0.1.0.zip'
+    at statSync (node:fs:1795:25)
+    at readCentralDirectory (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/zip-read.mjs:52:16)
+    at openArchive (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-package-contract.test.mjs:47:19)
+    at file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-package-contract.test.mjs:51:28
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\releases\\portable\\legal-redactor-portable-core-0.1.0.zip'
+}
+
+Node.js v24.19.0
+✖ tests\product\portable-package-contract.test.mjs (82.1542ms)
+✔ ZIP metadata keeps the CRC of a buffer beyond 2 GiB after small-entry warmup (1949.7588ms)
+✔ deflated file measurement preserves CRC beyond 2 GiB after file warmup (7513.0331ms)
+✔ CRC preserves standard bytes, continuation and empty-input seed (0.1824ms)
+✔ the count follows the requests themselves, and every release is idempotent (23.0446ms)
+✔ one listener that throws does not leave the others unwoken (1.4793ms)
+✔ the import panel counts after its suppression guard, and releases outside `live()` (369.7689ms)
+✔ the workspace panel counts its own requests the same way (7.8906ms)
+✔ App decides the buttons' usability from the channel count as well as the panels (0.8393ms)
+✔ the count is released for a panel that unmounted, since the request outlives it (3.0751ms)
+✔ a completed switch records received → beginDraining → reclaimAll → open → settle → answered (1.4478ms)
+✔ a second switch arriving in flight is refused with its own code, on the record (0.2707ms)
+✔ an open the controller refuses records the refusal, and the page is not told it succeeded (0.3327ms)
+✔ a recorder that fails does not change the answer it was observing, and recovers afterwards (0.2668ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10403.1668
+
+✖ failing tests:
+
+test at tests\product\portable-package-contract.test.mjs:1:1
+✖ tests\product\portable-package-contract.test.mjs (82.1542ms)
+  'test failed'

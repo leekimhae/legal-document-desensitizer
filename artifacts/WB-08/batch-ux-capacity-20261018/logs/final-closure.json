@@ -1,0 +1,34 @@
+[
+  {
+    "name": "ui-contract-closure",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/product/parsing-batch-ui.test.mjs",
+      "tests/product/parsing-batch-monitor.test.mjs",
+      "tests/product/parsing-panel.test.mjs",
+      "tests/product/regression-membership-completeness.test.mjs",
+      "tests/product/project-navigation.test.mjs"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 6981,
+    "error": null
+  },
+  {
+    "name": "batch-budget",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-name-pattern=batch parsing file",
+      "tests/product/regression-file-budget.test.mjs"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 182,
+    "error": null
+  }
+]

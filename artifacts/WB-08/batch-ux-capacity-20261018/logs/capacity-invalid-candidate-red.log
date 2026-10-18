@@ -1,0 +1,32 @@
+✔ case-folder budgets allow 2 GiB per batch and 8 GiB per case while retaining file/count safeguards (0.4493ms)
+✔ a folder above 1 GiB collects all 64 supported files and preserves cancellation (79.9292ms)
+✔ unsupported files do not spend supported-file byte or count budgets at the 2 GiB boundary (71.2492ms)
+✖ collection bounds individual files while leaving successful-import quotas to the copy stage (73.8419ms)
+✔ import panel states actual aggregate limits and the 64-material analysis boundary (404.8629ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 856.1193
+
+✖ failing tests:
+
+test at tests\product\import-capacity.test.mjs:52:1
+✖ collection bounds individual files while leaving successful-import quotas to the copy stage (73.8419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  64 !== 65
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/import-capacity.test.mjs:57:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 64,
+    expected: 65,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

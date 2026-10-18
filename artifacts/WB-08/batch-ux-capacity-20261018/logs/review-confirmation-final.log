@@ -1,0 +1,28 @@
+✔ recovery exposes first mapping creation before integrity verification (497.5603ms)
+✔ mapping status is explicit and missing grouping blocks creation (21.8455ms)
+✔ first creation sends a bound create-only request and never verifies or decrypts automatically (17.5565ms)
+✔ ready mapping cannot be re-created (14.0297ms)
+✔ invalid mapping cannot be re-created (21.3135ms)
+✔ malformed and mismatched replies never enable mapping creation or reveal extra fields (47.7387ms)
+✔ uncertain creation retries retain their token only for the same workspace and grouping (19.4179ms)
+✔ own busy feedback cannot cancel success and repeated clicks cannot start duplicate requests (156.8223ms)
+✔ a late response cannot restore mapping state after workspace changes or clear a newer operation busy state (19.3059ms)
+✔ unmount releases busy once and ignores the pending result (12.4327ms)
+✔ release tab switches preserve mapping retry state and mapping work locks sibling recovery actions (33.1573ms)
+✔ a receipt from another workspace cannot mark the current mapping ready (19.3691ms)
+✔ returning to a workspace cannot accept its previous mounted generation response (14.143ms)
+✔ starting mapping work clears the previous integrity result without clearing publication state (33.6719ms)
+✔ uncertain mapping creation uses the same token after a release tab round trip (34.2839ms)
+✔ lawyer preview confirmation is an explicit, tokened case write (3.4569ms)
+✔ confirmation response is bound to the digest the lawyer saw (0.4836ms)
+✔ confirmation requires its exact committed ledger side after restart (1.3219ms)
+✔ image storage refusals belong to the case channel, not the Python region engine (1.5379ms)
+✔ read-only review.readiness has a strict request and paired response (11.6266ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1885.3984

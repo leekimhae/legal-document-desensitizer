@@ -1,0 +1,31 @@
+✖ batch UI runs pending files once, survives navigation, retries failures and waits for cancel cleanup (2699.0232ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2805.924
+
+✖ failing tests:
+
+test at tests\product\parsing-batch-ui.test.mjs:2:1
+✖ batch UI runs pending files once, survives navigation, retries failures and waits for cancel cleanup (2699.0232ms)
+  AssertionError [ERR_ASSERTION]: 
+  Error: Error: successful single retry must replace prior batch cancelled label
+      at C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026案件脱敏软件\tests\product\fixtures\parsing-batch-electron.cjs:7:40
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/parsing-batch-ui.test.mjs:12:73)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

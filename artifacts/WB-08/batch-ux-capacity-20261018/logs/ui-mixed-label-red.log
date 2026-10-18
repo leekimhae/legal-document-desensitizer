@@ -1,0 +1,39 @@
+✔ novice navigation names the four user actions without executing them (1.0013ms)
+✔ review keeps the final preview path visible while manual additions are optional and mounted (5.3177ms)
+✔ review optional forms reveal conflicts and preserve batch plans and feedback (2.7363ms)
+✔ diagnostics are optional but running and failed checks expose feedback (1.1308ms)
+✔ readonly review keeps counts and failures visible with optional Chinese history rows (341.8271ms)
+✖ mixed text and OCR documents keep the same label across subsets and preview arrival (0.8512ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.515
+
+✖ failing tests:
+
+test at tests\product\novice-ui-disclosure.test.mjs:71:1
+✖ mixed text and OCR documents keep the same label across subsets and preview arrival (0.8512ms)
+  AssertionError [ERR_ASSERTION]: panels need one ID-based label function
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/novice-ui-disclosure.test.mjs:72:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

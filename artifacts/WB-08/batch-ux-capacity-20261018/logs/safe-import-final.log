@@ -1,0 +1,26 @@
+✔ imports a Chinese file unchanged, hashes both copies, protects copy and restores the source record (1384.1378ms)
+✔ folder imports report bad files individually and same names from separate selections never overwrite (1220.0461ms)
+✔ traversal, ADS, device and linked selections cannot be read or imported (3714.3455ms)
+✔ a linked child in a directory is rejected without traversing its target (740.4162ms)
+✔ internal roots, overlapping folder selections and destination directory collisions are refused (1688.3217ms)
+✔ oversized files and binary text are rejected before successful records are emitted (617.5477ms)
+✔ changing the source during copy is detected and never recorded as a successful import (721.1118ms)
+✔ mutated stored copies fail revalidation and never restore success after reopening (988.9866ms)
+✔ copy flush failures do not commit documents, and receipt failures cannot report success (1402.276ms)
+✔ existing batch directories and files are never replaced by colliding IDs (525.5975ms)
+✔ current source size must fit the remaining capacity at the actual copy boundary (207.9353ms)
+✔ reopening uses sequence even when the system clock moves backwards (1419.6018ms)
+✔ text validation scans beyond the header and accepts UTF-16 without altering its bytes (619.2403ms)
+✔ overflowing rejection reports fails explicitly instead of silently dropping failed files (817.5966ms)
+✔ readers see busy rather than corrupted data while another writer commits its receipt (887.3772ms)
+✔ a 1056 MiB supported folder imports atomically and reopens above the old case budget (15312.343ms)
+✔ invalid supported material cannot spend a slot needed by the 64th valid material (2562.8186ms)
+✔ successful copies still enforce 64 per batch and 256 per case after invalid candidates (14475.3262ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49709.3588

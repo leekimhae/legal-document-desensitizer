@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: a clean invalid PDF failure does not poison the same native worker for the next document
+ok 1 - a clean invalid PDF failure does not poison the same native worker for the next document
+  ---
+  duration_ms: 77419.9023
+  type: 'test'
+  ...
+# Subtest: small real batch cancellation drains source-bound workers and releases the case
+ok 2 - small real batch cancellation drains source-bound workers and releases the case
+  ---
+  duration_ms: 72576.4226
+  type: 'test'
+  ...
+# {"state":"cancelled","items":[{"state":"cancelled","errorCode":"CANCELLED"},{"state":"cancelled","errorCode":"CANCELLED"}]}
+# Subtest: real batch starts two isolated Python workers simultaneously and cancellation drains without rewriting prior results
+ok 3 - real batch starts two isolated Python workers simultaneously and cancellation drains without rewriting prior results
+  ---
+  duration_ms: 142140.3169
+  type: 'test'
+  ...
+# {"phase":"completed","overlap":true,"pids":[30624,31656],"state":"completed","items":[{"state":"succeeded"},{"state":"succeeded"}]}
+# {"phase":"cancel-result","state":"cancelled","items":[{"state":"cancelled","errorCode":"CANCELLED"},{"state":"cancelled","errorCode":"CANCELLED"}]}
+# {"phase":"cancelled","allPythonExited":true,"state":"cancelled","oldArtifactsUnchanged":4}
+# Subtest: native batch grants overlap, preserve sibling SID and block recovery until all workers drain
+ok 4 - native batch grants overlap, preserve sibling SID and block recovery until all workers drain
+  ---
+  duration_ms: 1844.6663
+  type: 'test'
+  ...
+# Subtest: selected lookup validates metadata but does not rehash unrelated source bytes
+ok 5 - selected lookup validates metadata but does not rehash unrelated source bytes
+  ---
+  duration_ms: 1451.9586
+  type: 'test'
+  ...
+# Subtest: restart recovers both immutable per-job journals after Main exits
+ok 6 - restart recovers both immutable per-job journals after Main exits
+  ---
+  duration_ms: 2237.9481
+  type: 'test'
+  ...
+# Subtest: pre-grant scope rejection closes its lifecycle lock and clean scoped reset never recovers siblings
+ok 7 - pre-grant scope rejection closes its lifecycle lock and clean scoped reset never recovers siblings
+  ---
+  duration_ms: 1294.8443
+  type: 'test'
+  ...
+# Subtest: a queued document stays bound to the initial bytes even when source and receipt change together
+ok 8 - a queued document stays bound to the initial bytes even when source and receipt change together
+  ---
+  duration_ms: 1196.5641
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 300961.2621

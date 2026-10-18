@@ -1,0 +1,455 @@
+✖ novice navigation names the four user actions without executing them (1.625ms)
+✖ review keeps the final preview path visible while manual additions are optional and mounted (3.9291ms)
+✖ review optional forms reveal conflicts and preserve batch plans and feedback (1.7522ms)
+✖ diagnostics are optional but running and failed checks expose feedback (2.4152ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 219.3684
+
+✖ failing tests:
+
+test at tests\product\novice-ui-disclosure.test.mjs:6:1
+✖ novice navigation names the four user actions without executing them (1.625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '导入材料',
+  +   '解析与识别',
+  +   '律师复核',
+  +   '发布给 Agent'
+  -   '添加材料',
+  -   '自动解析',
+  -   '复核结果',
+  -   '导出材料'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/novice-ui-disclosure.test.mjs:7:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '导入材料', '解析与识别', '律师复核', '发布给 Agent' ],
+    expected: [ '添加材料', '自动解析', '复核结果', '导出材料' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\novice-ui-disclosure.test.mjs:10:1
+✖ review keeps the final preview path visible while manual additions are optional and mounted (3.9291ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<details[^>]*data-manual-tools[\s\S]*?<ManualWorkbenchPanel[\s\S]*?<\/details>/. Input:
+  
+  "import { useEffect, useRef, useState, useSyncExternalStore } from 'react';\r\n" +
+    "import { networkSignal, stageFromHash, stages } from './shell-model.ts';\r\n" +
+    "import { StatusPanel } from './StatusPanel';\r\n" +
+    "import { WorkspacePanel } from './WorkspacePanel';\r\n" +
+    "import { MigrationPanel } from './MigrationPanel';\r\n" +
+    "import { ImportPanel } from './ImportPanel';\r\n" +
+    "import { RecognitionPanel } from './RecognitionPanel';\r\n" +
+    "import { CaseRecognitionPanel } from './CaseRecognitionPanel';\r\n" +
+    "import { ReviewPanel } from './ReviewPanel';\r\n" +
+    "import { CaseReviewActionsPanel } from './CaseReviewActionsPanel';\r\n" +
+    "import { ManualWorkbenchPanel } from './ManualWorkbenchPanel';\r\n" +
+    "import { RegionPlanPanel } from './RegionPlanPanel';\r\n" +
+    "import { ReleasePanel } from './ReleasePanel';\r\n" +
+    "import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';\r\n" +
+    "import { subscribeWorkspaceRequests, workspaceRequestsInFlight } from './workspace-inflight.ts';\r\n" +
+    '\r\n' +
+    'function subscribeRoute(listener: () => void): () => void {\r\n' +
+    "  window.addEventListener('hashchange', listener);\r\n" +
+    "  return () => window.removeEventListener('hashchange', listener);\r\n" +
+    '}\r\n' +
+    'const routeSnapshot = () => stageFromHash(window.location.hash);\r\n' +
+    'function subscribeNetwork(listener: () => void): () => void {\r\n' +
+    "  window.addEventListener('online', listener);\r\n" +
+    "  window.addEventListener('offline', listener);\r\n" +
+    '  return () => {\r\n' +
+    "    window.removeEventListener('online', listener);\r\n" +
+    "    window.removeEventListener('offline', listener);\r\n" +
+    '  };\r\n' +
+    '}\r\n' +
+    'const networkSnapshot = () => networkSignal(navigator.onLine);\r\n' +
+    "const networkLabels = { online: '系统网络可用', offline: '系统网络已断开', unknown: '系统网络状态未知' };\r\n" +
+    '\r\n' +
+    'export function App(): React.JSX.Element {\r\n' +
+    '  const [workspace, setWorkspace] = useState<WorkspaceSummary | null>(null);\r\n' +
+    '  const [workspaceBusy, setWorkspaceBusy] = useState(true);\r\n' +
+    '  const [migrationBusy,setMigrationBusy]=useState(false);\r\n' +
+    '  const [importBusy, setImportBusy] = useState(false);\r\n' +
+    '  const [recognitionBusy, setRecognitionBusy] = useState(false);\r\n' +
+    '  const [caseRecognitionBusy, setCaseRecognitionBusy] = useState(false);\r\n' +
+    '  const [reviewBusy, setReviewBusy] = useState(false);\r\n' +
+    '  const [reviewActionsBusy, setReviewActionsBusy] = useState(false);\r\n' +
+    '  const [manualBusy, setManualBusy] = useState(false);\r\n' +
+    '  const [regionBusy, setRegionBusy] = useState(false);\r\n' +
+    '  const [releaseBusy, setReleaseBusy] = useState(false);\r\n' +
+    '  const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);\r\n' +
+    '  const workspaceId = workspace?.workspaceId;\r\n' +
+    '  useEffect(() => { setWorkspaceToolsOpen(!workspaceId); }, [workspaceId]);\r\n' +
+    '  useEffect(() => {\r\n' +
+    '    // Keep failures and cancellation feedback visible after an operation finishes.\r\n' +
+    '    if (workspaceBusy || migrationBusy) setWorkspaceToolsOpen(true);\r\n' +
+    '  }, [workspaceBusy, migrationBusy]);\r\n' +
+    '  // The workspace controller is single-flight, so "is the channel busy" is part of the same decision\r\n' +
+    "  // as the panels' own claims - and it is the only term that survives a panel which unmounted while\r\n" +
+    '  // its request was still running.  Without it the buttons stay usable while Main would refuse the\r\n' +
+    '  // click: the 15e reading of 2026-09-23 is exactly that (`打开已有工作区` clicked with `disabled`\r\n' +
+    '  // false, refused `BUSY` by a `list-imports` the page itself had left in flight).  See\r\n' +
+    '  // `workspace-inflight.ts`.\r\n' +
+    '  const workspaceChannelBusy = useSyncExternalStore(subscribeWorkspaceRequests, workspaceRequestsInFlight) > 0;\r\n' +
+    '  const stage = useSyncExternalStore(subscribeRoute, routeSnapshot);\r\n' +
+    '  const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);\r\n' +
+    '  const index = stages.indexOf(stage);\r\n' +
+    '  const heading = useRef<HTMLHeadingElement>(null);\r\n' +
+    '  const previousStage = useRef(stage);\r\n' +
+    '  useEffect(() => {\r\n' +
+    '    if (previousStage.current !== stage) heading.current?.focus();\r\n' +
+    '    previousStage.current = stage;\r\n' +
+    '  }, [stage]);\r\n' +
+    '\r\n' +
+    '  return (\r\n' +
+    '    <div className="app-shell">\r\n' +
+    '      <a className="skip-link" href="#workspace-main" onClick={(event) => {\r\n' +
+    "        event.preventDefault(); document.getElementById('workspace-main')?.focus();\r\n" +
+    '      }}>跳到主要内容</a>\r\n' +
+    '      <header className="titlebar">\r\n' +
+    '        <div className="brand-lockup" aria-label="卷宗工作台">\r\n' +
+    '          <span className="brand-mark" aria-hidden="true">卷</span>\r\n' +
+    '          <div><strong>卷宗工作台</strong><span>案件材料脱敏工作区</span></div>\r\n' +
+    '        </div>\r\n' +
+    '        <div className="connection-state">\r\n' +
+    '          <div className="offline-state"><span aria-hidden="true" />离线工作模式</div>\r\n' +
+    '          <small className="network-signal" role="status" data-network={network}\r\n' +
+    '            title="仅为系统连接信号，未探测互联网；不影响本机功能。">{networkLabels[network]} · 无需联网</small>\r\n' +
+    '        </div>\r\n' +
+    '      </header>\r\n' +
+    '      <aside className="workflow-rail" aria-label="案件处理流程">\r\n' +
+    '        <div className="rail-heading"><p>处理流程</p><span>4 个步骤</span></div>\r\n' +
+    '        <nav aria-label="四步导航">\r\n' +
+    '          <ol>\r\n' +
+    '            {stages.map((item, itemIndex) => (\r\n' +
+    '              <li key={item.id}>\r\n' +
+    "                <a href={`#${item.id}`} aria-current={item === stage ? 'step' : undefined}>\r\n" +
+    `                  <span className="stage-index" aria-hidden="true">{String(itemIndex + 1).padStart(2, '0')}</span>\r\n` +
+    '                  <span className="stage-copy"><strong>{item.label}</strong><small>{item.note}</small></span>\r\n' +
+    '                </a>\r\n' +
+    '              </li>\r\n' +
+    '            ))}\r\n' +
+    '          </ol>\r\n' +
+    '        </nav>\r\n' +
+    '        <div className="rail-footnote">\r\n' +
+    '          <strong>隐私边界</strong><p>原始材料不会离开本机，发布前须经律师确认。</p>\r\n' +
+    '          {import.meta.env.DEV ? <small className="development-badge">开发模式</small> : null}\r\n' +
+    '        </div>\r\n' +
+    '      </aside>\r\n' +
+    '      <main id="workspace-main" className="workspace" tabIndex={-1}>\r\n' +
+    '        <div className="workspace-heading">\r\n' +
+    '          <div>\r\n' +
+    `            <p className="eyebrow">案件材料 / {String(index + 1).padStart(2, '0')}</p>\r\n` +
+    '            <h1 ref={heading} tabIndex={-1}>{stage.heading}</h1>\r\n' +
+    '            <p className="heading-copy">{stage.description}</p>\r\n' +
+    '          </div>\r\n' +
+    '          <p className="runtime-status"><span aria-hidden="true" />核心运行时：可在状态检查中查看</p>\r\n' +
+    '        </div>\r\n' +
+    '        <details className="workspace-tools" open={workspaceToolsOpen || workspaceBusy || migrationBusy}\r\n' +
+    '          onToggle={(event) => setWorkspaceToolsOpen(event.currentTarget.open)}>\r\n' +
+    '          <summary><strong>案件与工作区</strong>\r\n' +
+    "            <span>{workspace?.caseLabel ?? '创建或打开本地案件'}</span>\r\n" +
+    '            {workspaceId ? <code title={workspaceId} aria-label={`工作区编号：${workspaceId}`}>{workspaceId.slice(0, 8)}</code> : null}\r\n' +
+    '            {workspaceBusy || migrationBusy ? <small role="status">正在处理工作区操作…</small> : null}\r\n' +
+    '          </summary>\r\n' +
+    '          <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />\r\n' +
+    '          <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}\r\n' +
+    '            disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>\r\n' +
+    '        </details>\r\n' +
+    "        {workspace?.storageFormat!=='legacy-v1'&&!migrationBusy?<>\r\n" +
+    "        {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}\r\n" +
+    "        {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}\r\n" +
+    "        {stage.id === 'recognize' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}\r\n" +
+    '          onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy} /> : null}\r\n' +
+    "        {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy} /> : null}\r\n" +
+    "        {stage.id === 'review' && !workspaceBusy ? <CaseReviewActionsPanel workspace={workspace}\r\n" +
+    '          onBusyChange={setReviewActionsBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || manualBusy || regionBusy} /> : null}\r\n' +
+    "        {stage.id === 'review' && !workspaceBusy ? <ManualWorkbenchPanel workspace={workspace}\r\n" +
+    '          onBusyChange={setManualBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || regionBusy} /> : null}\r\n' +
+    "        {stage.id === 'review' && !workspaceBusy ? <RegionPlanPanel workspace={workspace}\r\n" +
+    '          onBusyChange={setRegionBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}\r\n' +
+    "        {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}\r\n" +
+    '          onBusyChange={setReleaseBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}\r\n' +
+    '        </>:null}\r\n' +
+    '        <StatusPanel />\r\n' +
+    '        <section className="assurance-strip" aria-label="处理原则">\r\n' +
+    '          <div><span>01</span><p><strong>本机处理</strong><small>材料不上传互联网</small></p></div>\r\n' +
+    '          <div><span>02</span><p><strong>律师复核</strong><small>替换结果逐项确认</small></p></div>\r\n' +
+    '          <div><span>03</span><p><strong>受控发布</strong><small>仅输出已确认材料</small></p></div>\r\n' +
+    '        </section>\r\n' +
+    '      </main>\r\n' +
+    '      <footer className="stage-navigation" aria-label="步骤切换">\r\n' +
+    '        <span>浏览步骤不会执行材料处理</span>\r\n' +
+    '        <div>\r\n' +
+    '          {index > 0 ? <a href={`#${stages[index - 1].id}`} className="text-link" data-action="previous-stage">← 上一步</a> : null}\r\n' +
+    '          {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="text-link" data-action="next-stage">查看下一步 →</a> : null}\r\n' +
+    '        </div>\r\n' +
+    '      </footer>\r\n' +
+    '    </div>\r\n' +
+    '  );\r\n' +
+    '}\r\n'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/novice-ui-disclosure.test.mjs:12:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import { useEffect, useRef, useState, useSyncExternalStore } from \'react\';\r\nimport { networkSignal, stageFromHash, stages } from \'./shell-model.ts\';\r\nimport { StatusPanel } from \'./StatusPanel\';\r\nimport { WorkspacePanel } from \'./WorkspacePanel\';\r\nimport { MigrationPanel } from \'./MigrationPanel\';\r\nimport { ImportPanel } from \'./ImportPanel\';\r\nimport { RecognitionPanel } from \'./RecognitionPanel\';\r\nimport { CaseRecognitionPanel } from \'./CaseRecognitionPanel\';\r\nimport { ReviewPanel } from \'./ReviewPanel\';\r\nimport { CaseReviewActionsPanel } from \'./CaseReviewActionsPanel\';\r\nimport { ManualWorkbenchPanel } from \'./ManualWorkbenchPanel\';\r\nimport { RegionPlanPanel } from \'./RegionPlanPanel\';\r\nimport { ReleasePanel } from \'./ReleasePanel\';\r\nimport type { WorkspaceSummary } from \'../../shared/workspace-contract.ts\';\r\nimport { subscribeWorkspaceRequests, workspaceRequestsInFlight } from \'./workspace-inflight.ts\';\r\n\r\nfunction subscribeRoute(listener: () => void): () => void {\r\n  window.addEventListener(\'hashchange\', listener);\r\n  return () => window.removeEventListener(\'hashchange\', listener);\r\n}\r\nconst routeSnapshot = () => stageFromHash(window.location.hash);\r\nfunction subscribeNetwork(listener: () => void): () => void {\r\n  window.addEventListener(\'online\', listener);\r\n  window.addEventListener(\'offline\', listener);\r\n  return () => {\r\n    window.removeEventListener(\'online\', listener);\r\n    window.removeEventListener(\'offline\', listener);\r\n  };\r\n}\r\nconst networkSnapshot = () => networkSignal(navigator.onLine);\r\nconst networkLabels = { online: \'系统网络可用\', offline: \'系统网络已断开\', unknown: \'系统网络状态未知\' };\r\n\r\nexport function App(): React.JSX.Element {\r\n  const [workspace, setWorkspace] = useState<WorkspaceSummary | null>(null);\r\n  const [workspaceBusy, setWorkspaceBusy] = useState(true);\r\n  const [migrationBusy,setMigrationBusy]=useState(false);\r\n  const [importBusy, setImportBusy] = useState(false);\r\n  const [recognitionBusy, setRecognitionBusy] = useState(false);\r\n  const [caseRecognitionBusy, setCaseRecognitionBusy] = useState(false);\r\n  const [reviewBusy, setReviewBusy] = useState(false);\r\n  const [reviewActionsBusy, setReviewActionsBusy] = useState(false);\r\n  const [manualBusy, setManualBusy] = useState(false);\r\n  const [regionBusy, setRegionBusy] = useState(false);\r\n  const [releaseBusy, setReleaseBusy] = useState(false);\r\n  const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);\r\n  const workspaceId = workspace?.workspaceId;\r\n  useEffect(() => { setWorkspaceToolsOpen(!workspaceId); }, [workspaceId]);\r\n  useEffect(() => {\r\n    // Keep failures and cancellation feedback visible after an operation finishes.\r\n    if (workspaceBusy || migrationBusy) setWorkspaceToolsOpen(true);\r\n  }, [workspaceBusy, migrationBusy]);\r\n  // The workspace controller is single-flight, so "is the channel busy" is part of the same decision\r\n  // as the panels\' own claims - and it is the only term that survives a panel which unmounted while\r\n  // its request was still running.  Without it the buttons stay usable while Main would refuse the\r\n  // click: the 15e reading of 2026-09-23 is exactly that (`打开已有工作区` clicked with `disabled`\r\n  // false, refused `BUSY` by a `list-imports` the page itself had left in flight).  See\r\n  // `workspace-inflight.ts`.\r\n  const workspaceChannelBusy = useSyncExternalStore(subscribeWorkspaceRequests, workspaceRequestsInFlight) > 0;\r\n  const stage = useSyncExternalStore(subscribeRoute, routeSnapshot);\r\n  const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);\r\n  const index = stages.indexOf(stage);\r\n  const heading = useRef<HTMLHeadingElement>(null);\r\n  const previousStage = useRef(stage);\r\n  useEffect(() => {\r\n    if (previousStage.current !== stage) heading.current?.focus();\r\n    previousStage.current = stage;\r\n  }, [stage]);\r\n\r\n  return (\r\n    <div className="app-shell">\r\n      <a className="skip-link" href="#workspace-main" onClick={(event) => {\r\n        event.preventDefault(); document.getElementById(\'workspace-main\')?.focus();\r\n      }}>跳到主要内容</a>\r\n      <header className="titlebar">\r\n        <div className="brand-lockup" aria-label="卷宗工作台">\r\n          <span className="brand-mark" aria-hidden="true">卷</span>\r\n          <div><strong>卷宗工作台</strong><span>案件材料脱敏工作区</span></div>\r\n        </div>\r\n        <div className="connection-state">\r\n          <div className="offline-state"><span aria-hidden="true" />离线工作模式</div>\r\n          <small className="network-signal" role="status" data-network={network}\r\n            title="仅为系统连接信号，未探测互联网；不影响本机功能。">{networkLabels[network]} · 无需联网</small>\r\n        </div>\r\n      </header>\r\n      <aside className="workflow-rail" aria-label="案件处理流程">\r\n        <div className="rail-heading"><p>处理流程</p><span>4 个步骤</span></div>\r\n        <nav aria-label="四步导航">\r\n          <ol>\r\n            {stages.map((item, itemIndex) => (\r\n              <li key={item.id}>\r\n                <a href={`#${item.id}`} aria-current={item === stage ? \'step\' : undefined}>\r\n                  <span className="stage-index" aria-hidden="true">{String(itemIndex + 1).padStart(2, \'0\')}</span>\r\n                  <span className="stage-copy"><strong>{item.label}</strong><small>{item.note}</small></span>\r\n                </a>\r\n              </li>\r\n            ))}\r\n          </ol>\r\n        </nav>\r\n        <div className="rail-footnote">\r\n          <strong>隐私边界</strong><p>原始材料不会离开本机，发布前须经律师确认。</p>\r\n          {import.meta.env.DEV ? <small className="development-badge">开发模式</small> : null}\r\n        </div>\r\n      </aside>\r\n      <main id="workspace-main" className="workspace" tabIndex={-1}>\r\n        <div className="workspace-heading">\r\n          <div>\r\n            <p className="eyebrow">案件材料 / {String(index + 1).padStart(2, \'0\')}</p>\r\n            <h1 ref={heading} tabIndex={-1}>{stage.heading}</h1>\r\n            <p className="heading-copy">{stage.description}</p>\r\n          </div>\r\n          <p className="runtime-status"><span aria-hidden="true" />核心运行时：可在状态检查中查看</p>\r\n        </div>\r\n        <details className="workspace-tools" open={workspaceToolsOpen || workspaceBusy || migrationBusy}\r\n          onToggle={(event) => setWorkspaceToolsOpen(event.currentTarget.open)}>\r\n          <summary><strong>案件与工作区</strong>\r\n            <span>{workspace?.caseLabel ?? \'创建或打开本地案件\'}</span>\r\n            {workspaceId ? <code title={workspaceId} aria-label={`工作区编号：${workspaceId}`}>{workspaceId.slice(0, 8)}</code> : null}\r\n            {workspaceBusy || migrationBusy ? <small role="status">正在处理工作区操作…</small> : null}\r\n          </summary>\r\n          <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />\r\n          <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}\r\n            disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>\r\n        </details>\r\n        {workspace?.storageFormat!==\'legacy-v1\'&&!migrationBusy?<>\r\n        {stage.id === \'import\' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}\r\n        {stage.id === \'recognize\' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}\r\n        {stage.id === \'recognize\' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}\r\n          onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy} /> : null}\r\n        {stage.id === \'review\' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy} /> : null}\r\n        {stage.id === \'review\' && !workspaceBusy ? <CaseReviewActionsPanel workspace={workspace}\r\n          onBusyChange={setReviewActionsBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || manualBusy || regionBusy} /> : null}\r\n        {stage.id === \'review\' && !workspaceBusy ? <ManualWorkbenchPanel workspace={workspace}\r\n          onBusyChange={setManualBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || regionBusy} /> : null}\r\n        {stage.id === \'review\' && !workspaceBusy ? <RegionPlanPanel workspace={workspace}\r\n          onBusyChange={setRegionBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}\r\n        {stage.id === \'publish\' && !workspaceBusy ? <ReleasePanel workspace={workspace}\r\n          onBusyChange={setReleaseBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}\r\n        </>:null}\r\n        <StatusPanel />\r\n        <section className="assurance-strip" aria-label="处理原则">\r\n          <div><span>01</span><p><strong>本机处理</strong><small>材料不上传互联网</small></p></div>\r\n          <div><span>02</span><p><strong>律师复核</strong><small>替换结果逐项确认</small></p></div>\r\n          <div><span>03</span><p><strong>受控发布</strong><small>仅输出已确认材料</small></p></div>\r\n        </section>\r\n      </main>\r\n      <footer className="stage-navigation" aria-label="步骤切换">\r\n        <span>浏览步骤不会执行材料处理</span>\r\n        <div>\r\n          {index > 0 ? <a href={`#${stages[index - 1].id}`} className="text-link" data-action="previous-stage">← 上一步</a> : null}\r\n          {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="text-link" data-action="next-stage">查看下一步 →</a> : null}\r\n        </div>\r\n      </footer>\r\n    </div>\r\n  );\r\n}\r\n',
+    expected: /<details[^>]*data-manual-tools[\s\S]*?<ManualWorkbenchPanel[\s\S]*?<\/details>/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\product\novice-ui-disclosure.test.mjs:20:1
+✖ review optional forms reveal conflicts and preserve batch plans and feedback (1.7522ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<details[^>]*data-grouping-tools[^>]*open=\{!resolution.resolved\}/. Input:
+  
+  "import { useEffect, useRef, useState } from 'react';\r\n" +
+    'import { caseReviewSnapshotSchema, caseScanReceiptViewSchema, matchesCaseResponse,\r\n' +
+    "  type CaseRequest } from '../../shared/case-contract.ts';\r\n" +
+    'import { sensitiveResolutionReceiptSchema, SENSITIVE_AMBIGUOUS_CATEGORY_IDS,\r\n' +
+    "  type SensitiveResolutionReceipt } from '../../shared/sensitive-contract.ts';\r\n" +
+    "import { decisionTrailDigest } from '../../shared/decision-contract.ts';\r\n" +
+    "import { reviewContextDigest } from '../../shared/review-context.ts';\r\n" +
+    "import { casePayloadDigest } from '../../shared/case-digest.ts';\r\n" +
+    'import { sensitiveBatchPlanSchema, sensitiveBatchRequestSchema,\r\n' +
+    "  type SensitiveBatchRequest } from '../../shared/batch-contract.ts';\r\n" +
+    "import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';\r\n" +
+    "import { resolutionRestatement } from './review-grouping.ts';\r\n" +
+    "import { readCaseAction } from './case-read-retry.ts';\r\n" +
+    '\r\n' +
+    'type Snapshot = ReturnType<typeof caseReviewSnapshotSchema.parse>;\r\n' +
+    'type ScanView = ReturnType<typeof caseScanReceiptViewSchema.parse>;\r\n' +
+    'type BatchPlan = ReturnType<typeof sensitiveBatchPlanSchema.parse>;\r\n' +
+    'type PendingBatch = { request: SensitiveBatchRequest; plan: BatchPlan;\r\n' +
+    '  expectedDecisionDigest: string; reviewContextDigest: string };\r\n' +
+    'const envelope = (workspaceId: string) => ({ protocolVersion: 1 as const,\r\n' +
+    '  requestId: crypto.randomUUID(), workspaceId });\r\n' +
+    'async function ask<T>(request: CaseRequest, schema: { parse(value: unknown): T }): Promise<T> {\r\n' +
+    '  const answer = await window.caseActions.request(request);\r\n' +
+    '  if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);\r\n' +
+    "  if (!matchesCaseResponse(request, answer)) throw new Error('应答与请求不一致（INVALID_RESPONSE）');\r\n" +
+    '  return schema.parse(answer.result);\r\n' +
+    '}\r\n' +
+    '\r\n' +
+    'export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {\r\n' +
+    '  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;\r\n' +
+    '}): React.JSX.Element {\r\n' +
+    '  const workspaceId = workspace?.workspaceId;\r\n' +
+    '  const currentId = useRef(workspaceId);\r\n' +
+    '  currentId.current = workspaceId;\r\n' +
+    '  const [scan, setScan] = useState<ScanView | null>(null);\r\n' +
+    '  const [resolution, setResolution] = useState<SensitiveResolutionReceipt | null>(null);\r\n' +
+    '  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);\r\n' +
+    '  const [categoryId, setCategoryId] = useState<string>(SENSITIVE_AMBIGUOUS_CATEGORY_IDS[0]);\r\n' +
+    '  const [assigned, setAssigned] = useState<Record<string, string>>({});\r\n' +
+    "  const [rowId, setRowId] = useState('');\r\n" +
+    "  const [kind, setKind] = useState<'confirm' | 'keep' | 'edit' | 'revoke'>('confirm');\r\n" +
+    "  const [token, setToken] = useState('');\r\n" +
+    "  const [actor, setActor] = useState('');\r\n" +
+    "  const [batchKind, setBatchKind] = useState<'replace' | 'merge'>('replace');\r\n" +
+    "  const [batchMethod, setBatchMethod] = useState<'confirm' | 'token'>('confirm');\r\n" +
+    "  const [axis, setAxis] = useState<'category' | 'document' | 'entity' | 'row' | 'risk'>('category');\r\n" +
+    '  const [values, setValues] = useState<string[]>([]);\r\n' +
+    "  const [batchToken, setBatchToken] = useState('');\r\n" +
+    '  const [pendingBatch, setPendingBatch] = useState<PendingBatch | null>(null);\r\n' +
+    '  const [busy, setBusy] = useState(false);\r\n' +
+    "  const [error, setError] = useState('');\r\n" +
+    "  const [message, setMessage] = useState('');\r\n" +
+    '  const locked = busy || disabled || !workspaceId;\r\n' +
+    '  useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);\r\n' +
+    '  useEffect(() => () => onBusyChange(false), [onBusyChange]);\r\n' +
+    '  useEffect(() => {\r\n' +
+    '    setScan(null); setResolution(null); setSnapshot(null); setAssigned({});\r\n' +
+    "    setRowId(''); setPendingBatch(null); setError(''); setMessage('');\r\n" +
+    '  }, [workspaceId]);\r\n' +
+    '\r\n' +
+    '  async function fetchCase(id: string) {\r\n' +
+    '    const read = async <T,>(request: CaseRequest, schema: { parse(value: unknown): T }): Promise<T> => {\r\n' +
+    '      const answer = await readCaseAction(request, (input) => window.caseActions.request(input),\r\n' +
+    '        { isCurrent: () => currentId.current === id });\r\n' +
+    '      if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);\r\n' +
+    '      return schema.parse(answer.result);\r\n' +
+    '    };\r\n' +
+    "    const currentScan = await read({ ...envelope(id), action: 'scan.receipt' }, caseScanReceiptViewSchema);\r\n" +
+    '    if (currentScan.stale || !currentScan.receipt) return { scan: currentScan, resolution: null, snapshot: null };\r\n' +
+    "    const request: CaseRequest = { ...envelope(id), action: 'resolve.receipt' };\r\n" +
+    '    const response = await readCaseAction(request, (input) => window.caseActions.request(input),\r\n' +
+    '      { isCurrent: () => currentId.current === id });\r\n' +
+    "    if (!response.ok && response.error.code === 'SENSITIVE_RESOLUTION_STALE')\r\n" +
+    '      return { scan: currentScan, resolution: null, snapshot: null };\r\n' +
+    '    if (!response.ok) throw new Error(`${response.error.message}（${response.error.code}）`);\r\n' +
+    "    if (!matchesCaseResponse(request, response)) throw new Error('应答与请求不一致（INVALID_RESPONSE）');\r\n" +
+    '    const currentResolution = sensitiveResolutionReceiptSchema.parse(response.result);\r\n' +
+    "    const currentSnapshot = await read({ ...envelope(id), action: 'review.snapshot' }, caseReviewSnapshotSchema);\r\n" +
+    '    return { scan: currentScan, resolution: currentResolution, snapshot: currentSnapshot };\r\n' +
+    '  }\r\n' +
+    '  function showCase(id: string, data: Awaited<ReturnType<typeof fetchCase>>) {\r\n' +
+    '    if (currentId.current !== id) return;\r\n' +
+    '    setScan(data.scan); setResolution(data.resolution); setSnapshot(data.snapshot); setPendingBatch(null);\r\n' +
+    "    setRowId(data.snapshot?.listing.rows[0]?.rowId ?? '');\r\n" +
+    '    if (data.resolution) {\r\n' +
+    '      const initial: Record<string, string> = {};\r\n' +
+    '      for (const finding of data.resolution.documents.flatMap((document) => document.findings)\r\n' +
+    '        .filter((item) => item.categoryId === categoryId))\r\n' +
+    '        initial[finding.mentionId] = finding.entityId ?? `待定-${finding.mentionId}`;\r\n' +
+    '      setAssigned(initial);\r\n' +
+    '    } else setAssigned({});\r\n' +
+    '  }\r\n' +
+    '  async function perform(work: (id: string) => Promise<void>) {\r\n' +
+    '    if (locked || !workspaceId) return;\r\n' +
+    "    setBusy(true); setError(''); setMessage('');\r\n" +
+    '    try { await work(workspaceId); }\r\n' +
+    '    catch (cause) { if (currentId.current === workspaceId)\r\n' +
+    "      setError(cause instanceof Error ? cause.message : '操作失败'); }\r\n" +
+    '    finally { setBusy(false); }\r\n' +
+    '  }\r\n' +
+    '  const load = () => perform(async (id) => showCase(id, await fetchCase(id)));\r\n' +
+    '  const runResolve = () => perform(async (id) => {\r\n' +
+    '    if (!scan?.receipt || scan.stale || resolution) return;\r\n' +
+    "    await ask({ ...envelope(id), action: 'resolve.run',\r\n" +
+    '      scanReceiptDigest: await casePayloadDigest(scan.receipt), clientToken: crypto.randomUUID() },\r\n' +
+    '    sensitiveResolutionReceiptSchema);\r\n' +
+    '    showCase(id, await fetchCase(id));\r\n' +
+    '  });\r\n' +
+    '  const decideGrouping = () => perform(async (id) => {\r\n' +
+    '    if (!resolution) return;\r\n' +
+    '    const decisions = resolutionRestatement(resolution, categoryId, assigned);\r\n' +
+    "    await ask({ ...envelope(id), action: 'resolve.decide', decisions,\r\n" +
+    '      expectedResolutionDigest: await casePayloadDigest(resolution),\r\n' +
+    '      clientToken: crypto.randomUUID() }, sensitiveResolutionReceiptSchema);\r\n' +
+    '    showCase(id, await fetchCase(id));\r\n' +
+    '  });\r\n' +
+    '  const row = snapshot?.listing.rows.find((item) => item.rowId === rowId);\r\n' +
+    '  const entry = snapshot?.decision.entries.find((item) => item.rowId === rowId);\r\n' +
+    '  const decideRow = () => perform(async (id) => {\r\n' +
+    '    if (!snapshot || !entry || !actor.trim()) return;\r\n' +
+    "    await ask({ ...envelope(id), action: 'review.decide', rowId,\r\n" +
+    "      kind, token: kind === 'edit' ? token.trim() : null,\r\n" +
+    "      revokes: kind === 'revoke' ? entry.seq : null, actor: actor.trim(),\r\n" +
+    '      expectedDecisionDigest: decisionTrailDigest(snapshot.decision),\r\n' +
+    '      reviewContextDigest: await reviewContextDigest(snapshot.listing),\r\n' +
+    '      clientToken: crypto.randomUUID() }, { parse: (value: unknown) => value });\r\n' +
+    '    showCase(id, await fetchCase(id));\r\n' +
+    '  });\r\n' +
+    '  const batchOptions = !snapshot ? [] : [...new Set(snapshot.listing.rows.map((item) =>\r\n' +
+    "    axis === 'category' ? item.categoryId : axis === 'document' ? item.documentId\r\n" +
+    "      : axis === 'entity' ? item.entityId : axis === 'row' ? item.rowId : item.risk)\r\n" +
+    '    .filter((item): item is string => item !== null))];\r\n' +
+    '  const planBatch = () => perform(async (id) => {\r\n' +
+    '    if (!snapshot) return;\r\n' +
+    '    const request = sensitiveBatchRequestSchema.parse({ kind: batchKind, method: batchMethod, axis,\r\n' +
+    "      values, token: batchMethod === 'token' ? batchToken.trim() : null });\r\n" +
+    "    const plan = await ask({ ...envelope(id), action: 'batch.plan', ...request }, sensitiveBatchPlanSchema);\r\n" +
+    '    if (currentId.current === id) setPendingBatch({ request, plan,\r\n' +
+    '      expectedDecisionDigest: decisionTrailDigest(snapshot.decision),\r\n' +
+    '      reviewContextDigest: await reviewContextDigest(snapshot.listing) });\r\n' +
+    '  });\r\n' +
+    '  const applyBatch = () => perform(async (id) => {\r\n' +
+    '    if (!pendingBatch || !actor.trim()) return;\r\n' +
+    "    await ask({ ...envelope(id), action: 'batch.apply', ...pendingBatch.request,\r\n" +
+    '      scopeDigest: pendingBatch.plan.scopeDigest, actor: actor.trim(),\r\n' +
+    '      expectedDecisionDigest: pendingBatch.expectedDecisionDigest,\r\n' +
+    '      reviewContextDigest: pendingBatch.reviewContextDigest,\r\n' +
+    '      clientToken: crypto.randomUUID() }, { parse: (value: unknown) => value });\r\n' +
+    '    showCase(id, await fetchCase(id));\r\n' +
+    '  });\r\n' +
+    '  const grouped = resolution?.documents.flatMap((document) => document.findings.map((finding) =>\r\n' +
+    '    ({ ...finding, documentId: document.documentId })))\r\n' +
+    '    .filter((finding) => finding.categoryId === categoryId) ?? [];\r\n' +
+    '  const changeBatch = () => setPendingBatch(null);\r\n' +
+    '\r\n' +
+    '  return <section className="import-card" data-case-review-actions\r\n' +
+    '    data-decision-record-count={snapshot?.decision.stats.recordCount ?? -1}\r\n' +
+    "    data-scan-read={scan ? 'true' : 'false'}\r\n" +
+    '    aria-labelledby="case-review-actions-title">\r\n' +
+    '    <div className="import-card-copy"><p className="card-kicker">律师决定</p>\r\n' +
+    '      <h2 id="case-review-actions-title">分组、逐项决定与批量计划</h2>\r\n' +
+    '      <p>每次写入都以当前读取的回执和决定链为前置条件；发布另需安全校验。</p></div>\r\n' +
+    '    {error ? <p role="alert" className="workspac'... 6449 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/novice-ui-disclosure.test.mjs:22:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import { useEffect, useRef, useState } from \'react\';\r\nimport { caseReviewSnapshotSchema, caseScanReceiptViewSchema, matchesCaseResponse,\r\n  type CaseRequest } from \'../../shared/case-contract.ts\';\r\nimport { sensitiveResolutionReceiptSchema, SENSITIVE_AMBIGUOUS_CATEGORY_IDS,\r\n  type SensitiveResolutionReceipt } from \'../../shared/sensitive-contract.ts\';\r\nimport { decisionTrailDigest } from \'../../shared/decision-contract.ts\';\r\nimport { reviewContextDigest } from \'../../shared/review-context.ts\';\r\nimport { casePayloadDigest } from \'../../shared/case-digest.ts\';\r\nimport { sensitiveBatchPlanSchema, sensitiveBatchRequestSchema,\r\n  type SensitiveBatchRequest } from \'../../shared/batch-contract.ts\';\r\nimport type { WorkspaceSummary } from \'../../shared/workspace-contract.ts\';\r\nimport { resolutionRestatement } from \'./review-grouping.ts\';\r\nimport { readCaseAction } from \'./case-read-retry.ts\';\r\n\r\ntype Snapshot = ReturnType<typeof caseReviewSnapshotSchema.parse>;\r\ntype ScanView = ReturnType<typeof caseScanReceiptViewSchema.parse>;\r\ntype BatchPlan = ReturnType<typeof sensitiveBatchPlanSchema.parse>;\r\ntype PendingBatch = { request: SensitiveBatchRequest; plan: BatchPlan;\r\n  expectedDecisionDigest: string; reviewContextDigest: string };\r\nconst envelope = (workspaceId: string) => ({ protocolVersion: 1 as const,\r\n  requestId: crypto.randomUUID(), workspaceId });\r\nasync function ask<T>(request: CaseRequest, schema: { parse(value: unknown): T }): Promise<T> {\r\n  const answer = await window.caseActions.request(request);\r\n  if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);\r\n  if (!matchesCaseResponse(request, answer)) throw new Error(\'应答与请求不一致（INVALID_RESPONSE）\');\r\n  return schema.parse(answer.result);\r\n}\r\n\r\nexport function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {\r\n  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;\r\n}): React.JSX.Element {\r\n  const workspaceId = workspace?.workspaceId;\r\n  const currentId = useRef(workspaceId);\r\n  currentId.current = workspaceId;\r\n  const [scan, setScan] = useState<ScanView | null>(null);\r\n  const [resolution, setResolution] = useState<SensitiveResolutionReceipt | null>(null);\r\n  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);\r\n  const [categoryId, setCategoryId] = useState<string>(SENSITIVE_AMBIGUOUS_CATEGORY_IDS[0]);\r\n  const [assigned, setAssigned] = useState<Record<string, string>>({});\r\n  const [rowId, setRowId] = useState(\'\');\r\n  const [kind, setKind] = useState<\'confirm\' | \'keep\' | \'edit\' | \'revoke\'>(\'confirm\');\r\n  const [token, setToken] = useState(\'\');\r\n  const [actor, setActor] = useState(\'\');\r\n  const [batchKind, setBatchKind] = useState<\'replace\' | \'merge\'>(\'replace\');\r\n  const [batchMethod, setBatchMethod] = useState<\'confirm\' | \'token\'>(\'confirm\');\r\n  const [axis, setAxis] = useState<\'category\' | \'document\' | \'entity\' | \'row\' | \'risk\'>(\'category\');\r\n  const [values, setValues] = useState<string[]>([]);\r\n  const [batchToken, setBatchToken] = useState(\'\');\r\n  const [pendingBatch, setPendingBatch] = useState<PendingBatch | null>(null);\r\n  const [busy, setBusy] = useState(false);\r\n  const [error, setError] = useState(\'\');\r\n  const [message, setMessage] = useState(\'\');\r\n  const locked = busy || disabled || !workspaceId;\r\n  useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);\r\n  useEffect(() => () => onBusyChange(false), [onBusyChange]);\r\n  useEffect(() => {\r\n    setScan(null); setResolution(null); setSnapshot(null); setAssigned({});\r\n    setRowId(\'\'); setPendingBatch(null); setError(\'\'); setMessage(\'\');\r\n  }, [workspaceId]);\r\n\r\n  async function fetchCase(id: string) {\r\n    const read = async <T,>(request: CaseRequest, schema: { parse(value: unknown): T }): Promise<T> => {\r\n      const answer = await readCaseAction(request, (input) => window.caseActions.request(input),\r\n        { isCurrent: () => currentId.current === id });\r\n      if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);\r\n      return schema.parse(answer.result);\r\n    };\r\n    const currentScan = await read({ ...envelope(id), action: \'scan.receipt\' }, caseScanReceiptViewSchema);\r\n    if (currentScan.stale || !currentScan.receipt) return { scan: currentScan, resolution: null, snapshot: null };\r\n    const request: CaseRequest = { ...envelope(id), action: \'resolve.receipt\' };\r\n    const response = await readCaseAction(request, (input) => window.caseActions.request(input),\r\n      { isCurrent: () => currentId.current === id });\r\n    if (!response.ok && response.error.code === \'SENSITIVE_RESOLUTION_STALE\')\r\n      return { scan: currentScan, resolution: null, snapshot: null };\r\n    if (!response.ok) throw new Error(`${response.error.message}（${response.error.code}）`);\r\n    if (!matchesCaseResponse(request, response)) throw new Error(\'应答与请求不一致（INVALID_RESPONSE）\');\r\n    const currentResolution = sensitiveResolutionReceiptSchema.parse(response.result);\r\n    const currentSnapshot = await read({ ...envelope(id), action: \'review.snapshot\' }, caseReviewSnapshotSchema);\r\n    return { scan: currentScan, resolution: currentResolution, snapshot: currentSnapshot };\r\n  }\r\n  function showCase(id: string, data: Awaited<ReturnType<typeof fetchCase>>) {\r\n    if (currentId.current !== id) return;\r\n    setScan(data.scan); setResolution(data.resolution); setSnapshot(data.snapshot); setPendingBatch(null);\r\n    setRowId(data.snapshot?.listing.rows[0]?.rowId ?? \'\');\r\n    if (data.resolution) {\r\n      const initial: Record<string, string> = {};\r\n      for (const finding of data.resolution.documents.flatMap((document) => document.findings)\r\n        .filter((item) => item.categoryId === categoryId))\r\n        initial[finding.mentionId] = finding.entityId ?? `待定-${finding.mentionId}`;\r\n      setAssigned(initial);\r\n    } else setAssigned({});\r\n  }\r\n  async function perform(work: (id: string) => Promise<void>) {\r\n    if (locked || !workspaceId) return;\r\n    setBusy(true); setError(\'\'); setMessage(\'\');\r\n    try { await work(workspaceId); }\r\n    catch (cause) { if (currentId.current === workspaceId)\r\n      setError(cause instanceof Error ? cause.message : \'操作失败\'); }\r\n    finally { setBusy(false); }\r\n  }\r\n  const load = () => perform(async (id) => showCase(id, await fetchCase(id)));\r\n  const runResolve = () => perform(async (id) => {\r\n    if (!scan?.receipt || scan.stale || resolution) return;\r\n    await ask({ ...envelope(id), action: \'resolve.run\',\r\n      scanReceiptDigest: await casePayloadDigest(scan.receipt), clientToken: crypto.randomUUID() },\r\n    sensitiveResolutionReceiptSchema);\r\n    showCase(id, await fetchCase(id));\r\n  });\r\n  const decideGrouping = () => perform(async (id) => {\r\n    if (!resolution) return;\r\n    const decisions = resolutionRestatement(resolution, categoryId, assigned);\r\n    await ask({ ...envelope(id), action: \'resolve.decide\', decisions,\r\n      expectedResolutionDigest: await casePayloadDigest(resolution),\r\n      clientToken: crypto.randomUUID() }, sensitiveResolutionReceiptSchema);\r\n    showCase(id, await fetchCase(id));\r\n  });\r\n  const row = snapshot?.listing.rows.find((item) => item.rowId === rowId);\r\n  const entry = snapshot?.decision.entries.find((item) => item.rowId === rowId);\r\n  const decideRow = () => perform(async (id) => {\r\n    if (!snapshot || !entry || !actor.trim()) return;\r\n    await ask({ ...envelope(id), action: \'review.decide\', rowId,\r\n      kind, token: kind === \'edit\' ? token.trim() : null,\r\n      revokes: kind === \'revoke\' ? entry.seq : null, actor: actor.trim(),\r\n      expectedDecisionDigest: decisionTrailDigest(snapshot.decision),\r\n      reviewContextDigest: await reviewContextDigest(snapshot.listing),\r\n      clientToken: crypto.randomUUID() }, { parse: (value: unknown) => value });\r\n    showCase(id, await fetchCase(id));\r\n  });\r\n  const batchOptions = !snapshot ? [] : [...new Set(snapshot.listing.rows.map((item) =>\r\n    axis === \'category\' ? item.categoryId : axis === \'document\' ? item.documentId\r\n      : axis === \'entity\' ? item.entityId : axis === \'row\' ? item.rowId : item.risk)\r\n    .filter((item): item is string => item !== null))];\r\n  const planBatch = () => perform(async (id) => {\r\n    if (!snapshot) return;\r\n    const request = sensitiveBatchRequestSchema.parse({ kind: batchKind, method: batchMethod, axis,\r\n      values, token: batchMethod === \'token\' ? batchToken.trim() : null });\r\n    const plan = await ask({ ...envelope(id), action: \'batch.plan\', ...request }, sensitiveBatchPlanSchema);\r\n    if (currentId.current === id) setPendingBatch({ request, plan,\r\n      expectedDecisionDigest: decisionTrailDigest(snapshot.decision),\r\n      reviewContextDigest: await reviewContextDigest(snapshot.listing) });\r\n  });\r\n  const applyBatch = () => perform(async (id) => {\r\n    if (!pendingBatch || !actor.trim()) return;\r\n    await ask({ ...envelope(id), action: \'batch.apply\', ...pendingBatch.request,\r\n      scopeDigest: pendingBatch.plan.scopeDigest, actor: actor.trim(),\r\n      expectedDecisionDigest: pendingBatch.expectedDecisionDigest,\r\n      reviewContextDigest: pendingBatch.reviewContextDigest,\r\n      clientToken: crypto.randomUUID() }, { parse: (value: unknown) => value });\r\n    showCase(id, await fetchCase(id));\r\n  });\r\n  const grouped = resolution?.documents.flatMap((document) => document.findings.map((finding) =>\r\n    ({ ...finding, documentId: document.documentId })))\r\n    .filter((finding) => finding.categoryId === categoryId) ?? [];\r\n  const changeBatch = () => setPendingBatch(null);\r\n\r\n  return <section className="import-card" data-case-review-actions\r\n    data-decision-record-count={snapshot?.decision.stats.recordCount ?? -1}\r\n    data-scan-read={scan ? \'true\' : \'false\'}\r\n    aria-labelledby="case-review-actions-title">\r\n    <div className="import-card-copy"><p className="card-kicker">律师决定</p>\r\n      <h2 id="case-review-actions-title">分组、逐项决定与批量计划</h2>\r\n      <p>每次写入都以当前读取的回执和决定链为前置条件；发布另需安全校验。</p></div>\r\n    {error ? <p role="alert" className="workspac'... 6449 more characters,
+    expected: /<details[^>]*data-grouping-tools[^>]*open=\{!resolution.resolved\}/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\product\novice-ui-disclosure.test.mjs:30:1
+✖ diagnostics are optional but running and failed checks expose feedback (2.4152ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<details[^>]*data-status-tools/. Input:
+  
+  "import { useEffect, useRef, useState, useSyncExternalStore } from 'react';\r\n" +
+    "import { applicationIpc } from './ipc.ts';\r\n" +
+    "import { createStatusTask, type TaskPhase } from './status-task.ts';\r\n" +
+    "import { ErrorNotice } from './ErrorNotice';\r\n" +
+    '\r\n' +
+    'const labels: Record<TaskPhase, string> = {\r\n' +
+    "  idle: '待检查', running: '检查中', succeeded: '检查完成', cancelled: '已取消', 'timed-out': '已超时', failed: '检查失败',\r\n" +
+    '};\r\n' +
+    'const descriptions: Record<TaskPhase, string> = {\r\n' +
+    "  idle: '检查桌面通信连接，不读取案件材料。', running: '正在等待应用响应，最长 5 秒；可随时取消。',\r\n" +
+    "  succeeded: '桌面 IPC 连接正常；未执行材料处理。', cancelled: '已停止本次状态检查，可重新检查。',\r\n" +
+    "  'timed-out': '未在时限内收到响应，可重试检查。', failed: '本次检查未成功，可查看提示后重试。',\r\n" +
+    '};\r\n' +
+    '\r\n' +
+    'export function StatusPanel(): React.JSX.Element {\r\n' +
+    '  const [task] = useState(() => createStatusTask((options) => applicationIpc.getStatus(options)));\r\n' +
+    '  const snapshot = useSyncExternalStore(task.subscribe, task.getSnapshot);\r\n' +
+    '  const [dismissed, setDismissed] = useState(false);\r\n' +
+    '  const action = useRef<HTMLButtonElement>(null);\r\n' +
+    '  useEffect(() => () => { task.dispose(); }, [task]);\r\n' +
+    '  const start = () => {\r\n' +
+    '    setDismissed(false);\r\n' +
+    '    void task.start();\r\n' +
+    "    // The error's retry button is about to unmount; retain keyboard access to cancellation.\r\n" +
+    '    action.current?.focus();\r\n' +
+    '  };\r\n' +
+    "  const showError = (snapshot.phase === 'failed' || snapshot.phase === 'timed-out') && !dismissed;\r\n" +
+    '  return (\r\n' +
+    '    <section className="task-section" aria-label="任务状态">\r\n' +
+    '      <div className="task-panel" data-task-phase={snapshot.phase}>\r\n' +
+    '        <div className="task-copy">\r\n' +
+    '          <div className="task-title"><h2>应用状态检查</h2><span className={`task-badge ${snapshot.phase}`} role="status" aria-live="polite">{labels[snapshot.phase]}</span></div>\r\n' +
+    '          <p>{descriptions[snapshot.phase]}</p>\r\n' +
+    '        </div>\r\n' +
+    '        <button type="button" className="secondary-button" ref={action}\r\n' +
+    "          data-action={snapshot.phase === 'running' ? 'cancel-check' : 'check-status'}\r\n" +
+    "          onClick={snapshot.phase === 'running' ? () => task.cancel() : start}>\r\n" +
+    "          {snapshot.phase === 'running' ? '取消检查' : snapshot.phase === 'idle' ? '检查应用状态' : '重新检查'}\r\n" +
+    '        </button>\r\n' +
+    '      </div>\r\n' +
+    '      {showError ? <ErrorNotice code={snapshot.errorCode} onRetry={start} onDismiss={() => {\r\n' +
+    '        setDismissed(true); action.current?.focus();\r\n' +
+    '      }} /> : null}\r\n' +
+    '    </section>\r\n' +
+    '  );\r\n' +
+    '}\r\n'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/novice-ui-disclosure.test.mjs:32:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import { useEffect, useRef, useState, useSyncExternalStore } from \'react\';\r\nimport { applicationIpc } from \'./ipc.ts\';\r\nimport { createStatusTask, type TaskPhase } from \'./status-task.ts\';\r\nimport { ErrorNotice } from \'./ErrorNotice\';\r\n\r\nconst labels: Record<TaskPhase, string> = {\r\n  idle: \'待检查\', running: \'检查中\', succeeded: \'检查完成\', cancelled: \'已取消\', \'timed-out\': \'已超时\', failed: \'检查失败\',\r\n};\r\nconst descriptions: Record<TaskPhase, string> = {\r\n  idle: \'检查桌面通信连接，不读取案件材料。\', running: \'正在等待应用响应，最长 5 秒；可随时取消。\',\r\n  succeeded: \'桌面 IPC 连接正常；未执行材料处理。\', cancelled: \'已停止本次状态检查，可重新检查。\',\r\n  \'timed-out\': \'未在时限内收到响应，可重试检查。\', failed: \'本次检查未成功，可查看提示后重试。\',\r\n};\r\n\r\nexport function StatusPanel(): React.JSX.Element {\r\n  const [task] = useState(() => createStatusTask((options) => applicationIpc.getStatus(options)));\r\n  const snapshot = useSyncExternalStore(task.subscribe, task.getSnapshot);\r\n  const [dismissed, setDismissed] = useState(false);\r\n  const action = useRef<HTMLButtonElement>(null);\r\n  useEffect(() => () => { task.dispose(); }, [task]);\r\n  const start = () => {\r\n    setDismissed(false);\r\n    void task.start();\r\n    // The error\'s retry button is about to unmount; retain keyboard access to cancellation.\r\n    action.current?.focus();\r\n  };\r\n  const showError = (snapshot.phase === \'failed\' || snapshot.phase === \'timed-out\') && !dismissed;\r\n  return (\r\n    <section className="task-section" aria-label="任务状态">\r\n      <div className="task-panel" data-task-phase={snapshot.phase}>\r\n        <div className="task-copy">\r\n          <div className="task-title"><h2>应用状态检查</h2><span className={`task-badge ${snapshot.phase}`} role="status" aria-live="polite">{labels[snapshot.phase]}</span></div>\r\n          <p>{descriptions[snapshot.phase]}</p>\r\n        </div>\r\n        <button type="button" className="secondary-button" ref={action}\r\n          data-action={snapshot.phase === \'running\' ? \'cancel-check\' : \'check-status\'}\r\n          onClick={snapshot.phase === \'running\' ? () => task.cancel() : start}>\r\n          {snapshot.phase === \'running\' ? \'取消检查\' : snapshot.phase === \'idle\' ? \'检查应用状态\' : \'重新检查\'}\r\n        </button>\r\n      </div>\r\n      {showError ? <ErrorNotice code={snapshot.errorCode} onRetry={start} onDismiss={() => {\r\n        setDismissed(true); action.current?.focus();\r\n      }} /> : null}\r\n    </section>\r\n  );\r\n}\r\n',
+    expected: /<details[^>]*data-status-tools/,
+    operator: 'match',
+    diff: 'simple'
+  }

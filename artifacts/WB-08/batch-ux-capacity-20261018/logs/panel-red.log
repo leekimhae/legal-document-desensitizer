@@ -1,0 +1,28 @@
+✖ recognition starts with one disabled batch action and an explicit local prerequisite (545.225ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 661.7813
+
+✖ failing tests:
+
+test at tests\product\parsing-panel.test.mjs:8:1
+✖ recognition starts with one disabled batch action and an explicit local prerequisite (545.225ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data-action="parse-pending"[^>]*disabled/. Input:
+  
+  '<section class="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy="false"><div class="import-card-copy"><p class="card-kicker">步骤 02</p><h2 id="recognition-title">本地解析与重试</h2><p>仅在点击后处理已导入材料。MinerU OCR 仅开放受控合成 PDF；正式案件 OCR 尚未开放。productionReady:false。</p><p>此处展示解析摘要；下方可选择敏感信息类别，律师复核在下一步进行。</p></div><p>请先创建或打开工作区。</p><ul class="recognition-list" aria-label="待解析材料"></ul></section>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/parsing-panel.test.mjs:14:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy="false"><div class="import-card-copy"><p class="card-kicker">步骤 02</p><h2 id="recognition-title">本地解析与重试</h2><p>仅在点击后处理已导入材料。MinerU OCR 仅开放受控合成 PDF；正式案件 OCR 尚未开放。productionReady:false。</p><p>此处展示解析摘要；下方可选择敏感信息类别，律师复核在下一步进行。</p></div><p>请先创建或打开工作区。</p><ul class="recognition-list" aria-label="待解析材料"></ul></section>',
+    expected: /data-action="parse-pending"[^>]*disabled/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,43 @@
+✔ novice navigation names the four user actions without executing them (1.4528ms)
+✔ review keeps the final preview path visible while manual additions are optional and mounted (3.8412ms)
+✔ review optional forms reveal conflicts and preserve batch plans and feedback (2.5525ms)
+✔ diagnostics are optional but running and failed checks expose feedback (0.9455ms)
+✔ readonly review keeps counts and failures visible with optional Chinese history rows (321.293ms)
+✔ mixed text and OCR documents keep the same label across subsets and preview arrival (1.6645ms)
+✔ novice tools stay mounted, force busy feedback visible and keep final preview reachable (2416.9986ms)
+✔ batch UI runs pending files once, survives navigation, retries failures and waits for cancel cleanup (2751.9473ms)
+✔ recognition starts with one disabled batch action and an explicit local prerequisite (517.7157ms)
+✔ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (1935.1772ms)
+✔ four allowlisted routes resolve on entry, reload and history; unknown input defaults safely (0.6461ms)
+✔ four stages keep honest prerequisites while the release stage is available (0.1781ms)
+✔ all IPC errors have fixed safe presentation; unknown values never echo exception data (0.1966ms)
+✔ network signal distinguishes online, offline and unavailable (0.0974ms)
+✔ task starts idle, publishes real success, prevents duplicate in-flight requests (0.2411ms)
+✔ cancel aborts, becomes terminal immediately, and ignores late success (0.112ms)
+✔ retry owns a new generation so a late cancelled result cannot overwrite it (0.2347ms)
+✔ task maps TIMEOUT to timed-out and permits explicit retry (0.3256ms)
+✔ task maps CANCELLED to cancelled and permits explicit retry (0.1437ms)
+✔ task maps INTERNAL_ERROR to failed and permits explicit retry (0.1514ms)
+✔ task maps TRANSPORT_ERROR to failed and permits explicit retry (0.0394ms)
+✔ unexpected sync/async transport exceptions are sanitized (0.2466ms)
+✔ cleanup aborts work, ignores old results, and allows StrictMode re-subscription (0.1521ms)
+✔ one read, one table, and no second source to reconcile (1303.8229ms)
+✔ the page carries no go-ahead, and no claim that a record is still in force (818.6513ms)
+✔ a case switch during the read leaves nothing to show (824.0103ms)
+✔ a refusal is the refusal, not an empty case (4.3017ms)
+✔ being busy blocks the read, and that is a behaviour rather than an attribute (2.7691ms)
+✔ what the page can call is one read and nothing that writes (2.5284ms)
+✔ a busy read is met again, and only busy is (838.1176ms)
+✔ a refusal that is not busy is returned as it came, without a second read (4.573ms)
+✔ a case switch stops the sequence, before the first attempt and between attempts (2.4197ms)
+✔ a switch during the wait is caught after the wait, before the next request (54.5488ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (2.4252ms)
+✔ all OCR and mixed region case chains are complete unique privacy members (1.5133ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13002.9203

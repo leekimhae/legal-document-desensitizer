@@ -1,0 +1,17 @@
+[
+  {
+    "name": "batch-native",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/product/parsing-session-native.test.mjs",
+      "tests/product/parsing-batch-native.test.mjs"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 301031,
+    "error": null
+  }
+]

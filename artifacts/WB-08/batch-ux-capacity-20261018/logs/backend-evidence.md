@@ -1,0 +1,22 @@
+# WB08 batch backend evidence (2026-10-18)
+
+Scope: Main-owned asynchronous batch parsing, two ordinary document workers and one shared OCR permit; scoped case lifecycle/mutation exclusion; independent grants, journals, jobs, outputs and receipts; metadata-only IPC polling/cancellation; immutable selected-source snapshot plus fresh per-use checks. Existing OCR synthetic-only gate and productionReady=false remain unchanged. No native C# source changes were necessary. No push or independent commit by the backend agent; root coordinates commits and final validation.
+
+## Verified local checks
+
+- Pure backend suite: `node --test tests/product/parsing-batch.test.mjs tests/product/document-routing.test.mjs tests/product/sidecar-service.test.mjs tests/product/sidecar-supervisor.test.mjs tests/product/case-session-epoch.test.mjs` — latest 64/64 passed, exit 0, about 3.1 seconds. Includes mixed BUSY/uncertain-recovery precedence, start-request identity, global admission, 2-worker overlap, OCR permit 1, drain/cancel, case guard, snapshot consistency, source binding and cancel request ordering.
+- `parsing-session-native.test.mjs` — 5/5 passed, exit 0, about 8.4 seconds: two live SID grants; revoking one preserves its sibling; recovery and other case writes blocked; stale/cross-case capability rejected; crash child leaves two journals and next recovery cleans both; source-only and coupled source+receipt mutation; pre-grant rejection releases lifecycle lock; clean scoped reset does not recover siblings; hard isolation taint refuses reset.
+- Heavy real Python test — passed exit 0, 112.0 seconds before final review refinements. Two generated HTML documents (~19.8 MiB each, 550,000 nodes) ran in distinct overlapping Python processes (PIDs 40600 and 6372); both succeeded. Subsequent cancellation drained both; all Python exited, no per-job lease journals or runtime recovery entries remained, case reopened and four previous output/route file hashes were unchanged. Parent will run final combined native suite against final source.
+- Focused small real cancellation after source-binding refinements — passed exit 0, 59.1 seconds, both items CANCELLED, all children exited, journals/runtime roots empty, case reopened. Per-document timeout 120 seconds includes runtime preparation.
+- Invalid PDF followed by valid TXT on the same native worker — final targeted GREEN passed exit 0, 66.6 seconds; the first sampling failure stayed INVALID_PDF and the next document succeeded. Full stdout is `backend-native-invalid-green.log`.
+
+## RED evidence and limitations
+
+- Initial overlap fixture with 170,000 HTML nodes completed before the second sandbox was ready. Increasing only generated fixture duration to 550,000 nodes established actual simultaneous process lifetimes; no serial run was reported as concurrency.
+- First heavy cancellation exposed supervisor ordering `[host.run,cancel,request]` when abort happened in onStarted. Pure regression reproduced it; fix sends initial request before pending cancel; heavy rerun passed.
+- First small cancellation used a 30-second per-document timeout and ended batch cancelled with at least one item not cancelled. The original item diagnostic was absent, so the exact individual error is not claimed. With a 120-second budget and terminal diagnostics, both items cancelled cleanly. This is not a speed/performance acceptance result.
+- Native invalid-PDF then valid TXT on the same router reproduced poisoned worker: second TXT returned TRANSPORT_ERROR with 0 ms engine duration. Clean RED run exited 1 in 37.6 seconds. First version asserted while holding a lifecycle session, which intentionally retained the fail-closed lock; only the identified test child PID was stopped. Assertions were moved outside the session and RED rerun exited normally.
+- Mixed recovery regression reproduced first BUSY hiding a second TRANSPORT_ERROR (RED); aggregate failure classification now lets uncertain cleanup dominate (GREEN).
+- Snapshot regression accepting failed batch without errorCode reproduced (RED); strict refinement now rejects it (GREEN).
+
+Tool output supplied the historical results above; full historical stdout was not separately saved. Latest native GREEN output is saved as `backend-native-invalid-green.log`; final consolidated logs are root-owned. These scoped checks do not assert functionalAcceptance, formalAcceptance, distributionAllowed or productionReady.

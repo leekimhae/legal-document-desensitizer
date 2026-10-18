@@ -1,0 +1,85 @@
+[
+  {
+    "name": "schema-export",
+    "command": [
+      "node",
+      "tools/ipc/export-schemas.mjs"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 335,
+    "error": null
+  },
+  {
+    "name": "schema-check",
+    "command": [
+      "node",
+      "tools/ipc/export-schemas.mjs",
+      "--check"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 332,
+    "error": null
+  },
+  {
+    "name": "types-node",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "desktop/tsconfig.node.json",
+      "--composite",
+      "false"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 3235,
+    "error": null
+  },
+  {
+    "name": "types-web",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "desktop/tsconfig.web.json",
+      "--composite",
+      "false"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 2317,
+    "error": null
+  },
+  {
+    "name": "lint",
+    "command": [
+      "node",
+      "node_modules/oxlint/bin/oxlint",
+      "desktop",
+      "tools",
+      "tests/product"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "durationMs": 127,
+    "error": null
+  },
+  {
+    "name": "build",
+    "command": [
+      "node",
+      "node_modules/electron-vite/bin/electron-vite.js",
+      "build",
+      "--config",
+      "desktop/electron.vite.config.ts"
+    ],
+    "exitCode": 1,
+    "signal": null,
+    "durationMs": 82,
+    "error": null
+  }
+]

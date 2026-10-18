@@ -1,0 +1,35 @@
+EF.E
+======================================================================
+ERROR: test_exact_32_mib_text_converts_and_one_extra_byte_is_rejected (__main__.ImportCapacityTests.test_exact_32_mib_text_converts_and_one_extra_byte_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_import_capacity.py", line 31, in test_exact_32_mib_text_converts_and_one_extra_byte_is_rejected
+    result = adapter.convert_document(data, 'txt')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\markitdown_adapter.py", line 315, in convert_document
+    raise AdapterError("DOCUMENT_LIMIT_EXCEEDED")
+desensitizer_core.markitdown_adapter.AdapterError: DOCUMENT_LIMIT_EXCEEDED
+
+======================================================================
+ERROR: test_worker_reads_exact_32_mib_and_refuses_oversize_or_hash_change (__main__.ImportCapacityTests.test_worker_reads_exact_32_mib_and_refuses_oversize_or_hash_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_import_capacity.py", line 66, in test_worker_reads_exact_32_mib_and_refuses_oversize_or_hash_change
+    self.assertEqual(worker.prepare_conversion(request, work), data)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 606, in prepare_conversion
+    raise WorkerError()
+desensitizer_core.sidecar_worker.WorkerError: INTERNAL_ERROR
+
+======================================================================
+FAIL: test_import_parser_and_worker_share_32_mib_input_limit (__main__.ImportCapacityTests.test_import_parser_and_worker_share_32_mib_input_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\.codex\worktrees\wb08-batch-ux-capacity\2026������������\python-core\tests\test_import_capacity.py", line 20, in test_import_parser_and_worker_share_32_mib_input_limit
+    self.assertEqual(adapter.MAX_INPUT_BYTES, 32 * 1024 ** 2)
+AssertionError: 16777216 != 33554432
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.078s
+
+FAILED (failures=1, errors=2)

@@ -1,0 +1,73 @@
+✔ batch monitor retains global busy without subscribers and releases only after terminal readback (113.1105ms)
+✔ duplicate start is suppressed before first reply and cancelling remains busy until drained (14.7044ms)
+✔ lost start reply is reconciled by known request batch ID without resending start (0.8439ms)
+✔ cross-case status is rejected without releasing busy; explicit recheck can recover (14.7797ms)
+✔ definitive rejected start releases busy without polling or starting a second batch (2.1895ms)
+✖ a delayed route-batch reply from A cannot replace B or release its busy lease (1.2453ms)
+✖ a delayed route-batch-status reply from A cannot replace B or release its busy lease (5.0496ms)
+✖ a delayed route-batch-cancel reply from A cannot replace B or release its busy lease (0.5412ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.1654
+
+✖ failing tests:
+
+test at tests\product\parsing-batch-monitor.test.mjs:74:2
+✖ a delayed route-batch reply from A cannot replace B or release its busy lease (1.2453ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '1c1d063a-63d1-499e-8f41-a00eb768a453'
+  - 'ce992541-f506-4bca-8a2f-661c1fcbff7f'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/parsing-batch-monitor.test.mjs:107:11)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1c1d063a-63d1-499e-8f41-a00eb768a453',
+    expected: 'ce992541-f506-4bca-8a2f-661c1fcbff7f',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\parsing-batch-monitor.test.mjs:74:2
+✖ a delayed route-batch-status reply from A cannot replace B or release its busy lease (5.0496ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(f.calls.some(call=>call.action==='route-batch-status'&&call.batchId===secondId))
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/parsing-batch-monitor.test.mjs:103:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\parsing-batch-monitor.test.mjs:74:2
+✖ a delayed route-batch-cancel reply from A cannot replace B or release its busy lease (0.5412ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7af045fa-6424-4393-bcb2-6caab4b77e8f'
+  - 'eaa6acc2-cb2b-425f-83a7-d0014d918b0c'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/parsing-batch-monitor.test.mjs:107:11)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '7af045fa-6424-4393-bcb2-6caab4b77e8f',
+    expected: 'eaa6acc2-cb2b-425f-83a7-d0014d918b0c',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

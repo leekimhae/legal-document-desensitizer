@@ -1,0 +1,24 @@
+✔ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (2026.1706ms)
+✔ four allowlisted routes resolve on entry, reload and history; unknown input defaults safely (0.666ms)
+✔ four stages keep honest prerequisites while the release stage is available (0.129ms)
+✔ all IPC errors have fixed safe presentation; unknown values never echo exception data (0.2149ms)
+✔ network signal distinguishes online, offline and unavailable (0.0903ms)
+✔ task starts idle, publishes real success, prevents duplicate in-flight requests (0.2234ms)
+✔ cancel aborts, becomes terminal immediately, and ignores late success (0.1065ms)
+✔ retry owns a new generation so a late cancelled result cannot overwrite it (0.14ms)
+✔ task maps TIMEOUT to timed-out and permits explicit retry (0.103ms)
+✔ task maps CANCELLED to cancelled and permits explicit retry (0.0784ms)
+✔ task maps INTERNAL_ERROR to failed and permits explicit retry (0.0509ms)
+✔ task maps TRANSPORT_ERROR to failed and permits explicit retry (0.0465ms)
+✔ unexpected sync/async transport exceptions are sanitized (0.1223ms)
+✔ cleanup aborts work, ignores old results, and allows StrictMode re-subscription (0.0931ms)
+✔ WB08 authorized reading preserves source repetitions and clears stale or refused content (2521.2439ms)
+✔ WB08 formal App keeps navigation stable and long content locally scrollable (6446.9323ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11458.8577

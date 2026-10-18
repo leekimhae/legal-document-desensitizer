@@ -1,0 +1,20 @@
+✔ batch monitor retains global busy without subscribers and releases only after terminal readback (114.2959ms)
+✔ duplicate start is suppressed before first reply and cancelling remains busy until drained (7.9047ms)
+✔ lost start reply is reconciled by known request batch ID without resending start (0.9835ms)
+✔ cross-case status is rejected without releasing busy; explicit recheck can recover (13.7756ms)
+✔ definitive rejected start releases busy without polling or starting a second batch (2.2527ms)
+✔ a delayed route-batch reply from A cannot replace B or release its busy lease (0.8371ms)
+✔ a delayed route-batch failure from A cannot replace B or release its busy lease (0.4999ms)
+✔ a delayed route-batch-status reply from A cannot replace B or release its busy lease (0.4274ms)
+✔ a delayed route-batch-status failure from A cannot replace B or release its busy lease (0.5718ms)
+✔ a delayed route-batch-cancel reply from A cannot replace B or release its busy lease (0.4628ms)
+✔ a delayed route-batch-cancel failure from A cannot replace B or release its busy lease (0.3946ms)
+✔ A status finally cannot clear B status promise or permit duplicate B polls (0.4956ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.0279

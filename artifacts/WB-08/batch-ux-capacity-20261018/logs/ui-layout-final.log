@@ -1,0 +1,28 @@
+✔ case-folder budgets allow 2 GiB per batch and 8 GiB per case while retaining file/count safeguards (0.5421ms)
+✔ a folder above 1 GiB collects all 64 supported files and preserves cancellation (101.2642ms)
+✔ unsupported files do not spend supported-file byte or count budgets at the 2 GiB boundary (80.0041ms)
+✔ collection bounds individual files while leaving successful-import quotas to the copy stage (79.8485ms)
+✔ import panel states actual aggregate limits and the 64-material analysis boundary (529.2931ms)
+✔ batch monitor retains global busy without subscribers and releases only after terminal readback (115.7663ms)
+✔ duplicate start is suppressed before first reply and cancelling remains busy until drained (14.4145ms)
+✔ lost start reply is reconciled by known request batch ID without resending start (0.8654ms)
+✔ cross-case status is rejected without releasing busy; explicit recheck can recover (14.7483ms)
+✔ definitive rejected start releases busy without polling or starting a second batch (2.3606ms)
+✔ a delayed route-batch reply from A cannot replace B or release its busy lease (0.7689ms)
+✔ a delayed route-batch failure from A cannot replace B or release its busy lease (0.4827ms)
+✔ a delayed route-batch-status reply from A cannot replace B or release its busy lease (0.4335ms)
+✔ a delayed route-batch-status failure from A cannot replace B or release its busy lease (0.5742ms)
+✔ a delayed route-batch-cancel reply from A cannot replace B or release its busy lease (0.4484ms)
+✔ a delayed route-batch-cancel failure from A cannot replace B or release its busy lease (0.4115ms)
+✔ A status finally cannot clear B status promise or permit duplicate B polls (0.4689ms)
+✔ batch UI runs pending files once, survives navigation, retries failures and waits for cancel cleanup (4134.2513ms)
+✔ WB08 authorized reading preserves source repetitions and clears stale or refused content (2358.856ms)
+✔ WB08 formal App keeps navigation stable and long content locally scrollable (6087.5688ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14224.3505

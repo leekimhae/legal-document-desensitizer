@@ -1,0 +1,158 @@
+✔ the artifact exists, aggregates its own status and names its failures in both directions (1.0832ms)
+✔ the three deliverables are read out of the task book rather than repeated from the runner (1.1813ms)
+✔ every declared requirement has exactly one reading, and no reading is an orphan (0.1617ms)
+✔ a requirement that is not a floor says so, and one that is a floor names where its number came from (1.6406ms)
+✖ the launcher shipped in the archive imports exactly the modules the board declares (3.5681ms)
+✔ the manifest inside the archive accounts for every entry and every byte (0.8753ms)
+✔ the archive on disk is the archive the artifact measured (153.1621ms)
+✔ the compression policy that shipped is the declared one, measured family by family (0.5013ms)
+✔ the shipped executables are 64-bit AMD64 images, re-derived on one of them (1.1225ms)
+✔ the document inside the archive states the archive own numbers (0.6472ms)
+✖ the archive excludes what the profile says it excludes, and nothing forbidden slipped in (0.9576ms)
+✔ the application imports only packages the archive carries, re-derived from the archive (124.7492ms)
+✔ the run put back everything it touched and left no temporary tree behind (0.4381ms)
+✔ every check says what it measured in one line, and a failed check does not read like a success (0.2009ms)
+✖ every bound source is the file on disk, including this contract test (0.5767ms)
+✖ the mutation report shows the board would have gone red, on a tree it put back (1.7247ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 12
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.3474
+
+✖ failing tests:
+
+test at tests\product\portable-package-contract.test.mjs:144:1
+✖ the launcher shipped in the archive imports exactly the modules the board declares (3.5681ms)
+  AssertionError [ERR_ASSERTION]: the launcher inside the archive is not the launcher in the repository
+  + actual - expected
+  ... Skipped lines
+  
+    "// The portable package's launcher, and the only thing in this board that runs\n" +
+      '// *inside* the archive.\n' +
+      '//\n' +
+      '// It is written against one assumption, and that assumption is checked rather\n' +
+      '// than trusted: **this file ships at `<package>/tools/portable-start.mjs`, so the\n' +
+  ...
+      "import { createHash } from 'node:crypto';\n" +
+  +   "import { existsSync, readFileSync, statSync } from 'node:fs';\n" +
+  -   "import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'node:fs';\n" +
+      "import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path';\n" +
+      "import { fileURLToPath } from 'node:url';\n" +
+      '\n' +
+      'const HERE = dirname(fileURLToPath(import.meta.url));\n' +
+      'const ROOT = dirname(HERE);\n' +
+  ...
+      '\n' +
+  +   "const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');\n" +
+  -   'function sha256(path) {\n' +
+  -   "  const descriptor = openSync(path, 'r');\n" +
+  -   '  try {\n' +
+  -   "    const hash = createHash('sha256');\n" +
+  -   '    const buffer = Buffer.allocUnsafe(64 * 1024);\n' +
+  -   '    for (;;) {\n' +
+  -   '      const count = readSync(descriptor, buffer, 0, buffer.length, null);\n' +
+  -   '      if (count === 0) break;\n' +
+  -   '      hash.update(buffer.subarray(0, count));\n' +
+  -   '    }\n' +
+  -   "    return hash.digest('hex');\n" +
+  -   '  } finally {\n' +
+  -   '    closeSync(descriptor);\n' +
+  -   '  }\n' +
+  -   '}\n' +
+      '\n' +
+      "const relativeOrNull = (path) => (insideRoot(path) ? relative(ROOT, path).split(sep).join('/') : null);\n" +
+      '\n' +
+      'function readManifest() {\n' +
+      "  return JSON.parse(readFileSync(MANIFEST, 'utf8'));\n" +
+  ...
+      "  if (electron.status !== 0) problems.push('the packaged electron runtime did not answer --version');\n" +
+  +   "  if (python.status !== 0) problems.push('the packaged python runtime did not answer -V');\n" +
+  +   '  if (!electron.version.endsWith(manifest.runtime.electron)) {\n' +
+  +   '    problems.push(`the packaged electron answers ${electron.version}, not ${manifest.runtime.electron}`);\n' +
+  +   '  }\n' +
+  +   '  if (!python.version.endsWith(manifest.runtime.python)) {\n' +
+  +   '    problems.push(`the packaged python answers ${python.version}, not ${manifest.runtime.python}`);\n'... 3011 more characters
+  -   "  if (python.status !== 0) problems.push('the packaged python runtim"... 3366 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-package-contract.test.mjs:157:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '// The portable package\'s launcher, and the only thing in this board that runs\n// *inside* the archive.\n//\n// It is written against one assumption, and that assumption is checked rather\n// than trusted: **this file ships at `<package>/tools/portable-start.mjs`, so the\n// package root is its parent directory**.  Nothing is read from the working\n// directory, nothing is looked up on `PATH`, and nothing is taken from the\n// machine\'s own Node or Python.  The launcher is itself executed by the runtime\n// that travelled with the package (`ELECTRON_RUN_AS_NODE=1` on the packaged\n// `electron.exe`), which is what makes "解压即可启动" a property of the first\n// thing the user touches: if the carried runtime is missing or wrong, the\n// launcher never gets to print anything.\n//\n// Two modes:\n//   (no arguments)   check that the launcher can see a payload, then start the\n//                    application with the packaged runtime.\n//   --self-check     verify every entry against `便携清单.json`, re-derive the\n//                    package totals, report the resolved runtime identities, run\n//                    one real engine job under the packaged interpreter, and\n//                    print a single machine-readable line.  This is the mode the\n//                    acceptance measures.\n//\n// One trap this file exists to close: an Electron started with\n// `ELECTRON_RUN_AS_NODE=1` in its environment refuses to create a window, because\n// it believes it *is* Node.  The launcher inherits that variable by design, so it\n// removes it again for the window it starts - otherwise "解压即可启动" fails with a\n// module-export error that looks like a broken build.\n//\n// A second trap, and the reason for the `process.noAsar` line below: Electron\n// patches `fs` so that any path containing `.asar` is treated as a path *inside*\n// an asar archive.  The payload contains `runtime/electron/resources/default_app.asar`,\n// which is a real file the manifest has to be able to hash, and hashing it under\n// the patched `fs` throws `ENOENT, not found in .../default_app.asar` because the\n// file part is empty.  This launcher only ever reads ordinary files, so the\n// interception is switched off for the whole process before anything is read.\nprocess.noAsar = true;\n\n//\n// Nothing printed by `--self-check` contains an absolute path: the evidence it\n// produces is supposed to be quotable outside this machine.\n\nimport { spawn, spawnSync } from \'node:child_process\';\nimport { createHash } from \'node:crypto\';\nimport { existsSync, readFileSync, statSync } from \'node:fs\';\nimport { basename, dirname, isAbsolute, join, relative, sep } from \'node:path\';\nimport { fileURLToPath } from \'node:url\';\n\nconst HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = dirname(HERE);\n\nconst MANIFEST = join(ROOT, \'便携清单.json\');\nconst APP_MANIFEST = join(ROOT, \'package.json\');\nconst ELECTRON = join(ROOT, \'runtime\', \'electron\', \'electron.exe\');\nconst PYTHON = join(ROOT, \'.runtime\', \'python\', \'python.exe\');\nconst ENGINE_CORE = join(ROOT, \'python-core\');\n\nconst MARKER = \'T09.3-SELF-CHECK \';\n\n/**\n * One real job for the packaged engine: the sensitive-information scanner, on a\n * document built in memory from an IANA-reserved example domain.\n *\n * It is a job and not an import test - a broken rule module, a missing catalogue\n * or a stale variant table fails it - and it reports counts and category ids\n * only, because a preflight has no business printing the text it scanned.  The\n * expected category is asserted rather than just counted: "one finding" would\n * also be satisfied by one finding of the *wrong* kind.\n */\nconst ENGINE_JOB = [\n  \'import json, sys, time\',\n  \'core = sys.argv[1]\',\n  \'sys.path.insert(0, core)\',\n  \'from desensitizer_core.sensitive import categories, scan\',\n  \'text = "\\u8054\\u7cfb\\u90ae\\u7bb1\\u4e3a " + "ops" + chr(64) + "example" + chr(46) + "com" + "\\uff0c\\u8bf7\\u52ff\\u8f6c\\u53d1\\u3002"\',\n  \'policy = {"policyVersion": categories.POLICY_VERSION, "enabled": ["email"]}\',\n  \'started = time.perf_counter()\',\n  \'receipt = scan(text, policy)\',\n  \'elapsed = (time.perf_counter() - started) * 1000.0\',\n  \'print(json.dumps({\',\n  \'    "policyVersion": receipt["policyVersion"],\',\n  \'    "ruleSetVersion": receipt["ruleSetVersion"],\',\n  \'    "catalogSize": len(categories.CATEGORIES),\',\n  \'    "implementedSize": len(categories.IMPLEMENTED_IDS),\',\n  \'    "findingCount": receipt["stats"]["findingCount"],\',\n  \'    "verifiedCount": receipt["stats"]["verifiedCount"],\',\n  \'    "categoriesFound": sorted({finding["categoryId"] for finding in receipt["findings"]}),\',\n  \'    "enabledCount": len(receipt["enabled"]),\',\n  \'    "disabledCount": len(receipt["disabled"]),\',\n  \'    "elapsedMs": round(elapsed, 3),\',\n  \'}))\',\n].join(\'\\n\');\n\nfunction insideRoot(path) {\n  if (!isAbsolute(path)) return false;\n  const prefix = ROOT.endsWith(sep) ? ROOT : ROOT + sep;\n  return path === ROOT || path.startsWith(prefix);\n}\n\nconst sha256 = (path) => createHash(\'sha256\').update(readFileSync(path)).digest(\'hex\');\n\nconst relativeOrNull = (path) => (insideRoot(path) ? relative(ROOT, path).split(sep).join(\'/\') : null);\n\nfunction readManifest() {\n  return JSON.parse(readFileSync(MANIFEST, \'utf8\'));\n}\n\n/**\n * Verify the payload against the manifest, and re-derive the totals the manifest\n * declares.  The second half is what makes the manifest a *reading* rather than a\n * claim: the archive\'s stated file count and byte total are compared with what is\n * actually on disk next to the manifest.\n */\nfunction verifyPayload(manifest) {\n  const missing = [];\n  const mismatched = [];\n  let verified = 0;\n  let bytes = 0;\n  let listsItself = false;\n  for (const entry of manifest.entries) {\n    if (entry.path === manifest.selfDigestExcluded) listsItself = true;\n    const path = join(ROOT, entry.path.split(\'/\').join(sep));\n    if (!existsSync(path)) {\n      missing.push(entry.path);\n      continue;\n    }\n    bytes += statSync(path).size;\n    if (sha256(path) !== entry.sha256) {\n      mismatched.push(entry.path);\n      continue;\n    }\n    verified += 1;\n  }\n  const manifestBytes = statSync(MANIFEST).size;\n  return {\n    verified,\n    bytes,\n    missing,\n    mismatched,\n    listsItself,\n    manifestBytes,\n    countedBytes: bytes + manifestBytes,\n    countedEntries: manifest.entries.length + 1,\n    declaredCountAgrees: manifest.declaredEntries === manifest.entries.length + 1,\n    declaredBytesAgrees: manifest.declaredBytes === bytes + manifestBytes,\n  };\n}\n\nfunction readVersion(program, args, env) {\n  const result = spawnSync(program, args, { encoding: \'utf8\', windowsHide: true, env, timeout: 60000 });\n  const line = `${result.stdout ?? \'\'}${result.stderr ?? \'\'}`.trim().split(\'\\n\').pop() ?? \'\';\n  return { status: result.status, version: line.trim().slice(0, 60) };\n}\n\n/**\n * The tail of a child\'s stderr, with this machine\'s directories taken out.\n *\n * "The packaged engine did not complete its job" is a conclusion, not a\n * diagnosis; the first line of a Python traceback is what turns it into one.  It\n * is scrubbed rather than dropped because the report promises not to carry\n * absolute paths, and a probe that hides its own failure is the trap this board\n * exists to avoid.\n */\nfunction scrub(text) {\n  return String(text ?? \'\')\n    .replace(/[A-Za-z]:[\\\\/][^\\s"\']*/g, \'<path>\')\n    .replace(/\\r?\\n/g, \' | \')\n    .trim()\n    .slice(0, 240);\n}\n\nfunction runEngineJob() {\n  const result = spawnSync(PYTHON, [\'-I\', \'-B\', \'-u\', \'-c\', ENGINE_JOB, ENGINE_CORE], {\n    encoding: \'utf8\',\n    windowsHide: true,\n    cwd: ROOT,\n    env: {\n      SystemRoot: process.env.SystemRoot ?? \'\',\n      SystemDrive: process.env.SystemDrive ?? \'\',\n    },\n    timeout: 120000,\n  });\n  const line = (result.stdout ?? \'\').trim().split(\'\\n\').pop() ?? \'\';\n  let report = null;\n  try {\n    report = JSON.parse(line);\n  } catch {\n    report = null;\n  }\n  return {\n    status: result.status,\n    report,\n    stderrBytes: (result.stderr ?? \'\').length,\n    stderrTail: scrub(result.stderr),\n    stdoutTail: scrub(result.stdout),\n  };\n}\n\nfunction launchCommand() {\n  return { program: ELECTRON, args: [ROOT] };\n}\n\n/** The environment a started window gets: the inherited one, minus the trap. */\nfunction launchEnvironment() {\n  const environment = { ...process.env };\n  delete environment.ELECTRON_RUN_AS_NODE;\n  return environment;\n}\n\nfunction selfCheck() {\n  const problems = [];\n  const manifest = readManifest();\n  const payload = verifyPayload(manifest);\n  if (payload.missing.length) problems.push(`payload missing: ${payload.missing.length}`);\n  if (payload.mismatched.length) problems.push(`payload changed: ${payload.mismatched.length}`);\n  if (payload.listsItself) problems.push(\'the manifest lists itself, so its own digest cannot be trusted\');\n  if (!payload.declaredCountAgrees) {\n    problems.push(`the declared file count ${manifest.declaredEntries} is not the ${payload.countedEntries} on disk`);\n  }\n  if (!payload.declaredBytesAgrees) {\n    problems.push(`the declared byte total ${manifest.declaredBytes} is not the ${payload.countedBytes} on disk`);\n  }\n  if (manifest.archiveRoot && basename(ROOT) !== manifest.archiveRoot) {\n    problems.push(`the package directory ${basename(ROOT)} is not the declared ${manifest.archiveRoot}`);\n  }\n\n  const electron = readVersion(ELECTRON, [\'--version\'], launchEnvironment());\n  const python = readVersion(PYTHON, [\'-I\', \'-B\', \'-V\'], {\n    SystemRoot: process.env.SystemRoot ?? \'\',\n    SystemDrive: process.env.SystemDrive ?? \'\',\n  });\n  if (electron.status !== 0) problems.push(\'the packaged electron runtime did not answer --version\');\n  if (python.status !== 0) problems.push(\'the packaged python runtime did not answer -V\');\n  if (!electron.version.endsWith(manifest.runtime.electron)) {\n    problems.push(`the packaged electron answers ${electron.version}, not ${manifest.runtime.electron}`);\n  }\n  if (!python.version.endsWith(manifest.runtime.python)) {\n    problems.push(`the packaged python answers ${python.version}, not ${manifest.runtime.python}`);\n'... 3011 more characters,
+    expected: '// The portable package\'s launcher, and the only thing in this board that runs\n// *inside* the archive.\n//\n// It is written against one assumption, and that assumption is checked rather\n// than trusted: **this file ships at `<package>/tools/portable-start.mjs`, so the\n// package root is its parent directory**.  Nothing is read from the working\n// directory, nothing is looked up on `PATH`, and nothing is taken from the\n// machine\'s own Node or Python.  The launcher is itself executed by the runtime\n// that travelled with the package (`ELECTRON_RUN_AS_NODE=1` on the packaged\n// `electron.exe`), which is what makes "解压即可启动" a property of the first\n// thing the user touches: if the carried runtime is missing or wrong, the\n// launcher never gets to print anything.\n//\n// Two modes:\n//   (no arguments)   check that the launcher can see a payload, then start the\n//                    application with the packaged runtime.\n//   --self-check     verify every entry against `便携清单.json`, re-derive the\n//                    package totals, report the resolved runtime identities, run\n//                    one real engine job under the packaged interpreter, and\n//                    print a single machine-readable line.  This is the mode the\n//                    acceptance measures.\n//\n// One trap this file exists to close: an Electron started with\n// `ELECTRON_RUN_AS_NODE=1` in its environment refuses to create a window, because\n// it believes it *is* Node.  The launcher inherits that variable by design, so it\n// removes it again for the window it starts - otherwise "解压即可启动" fails with a\n// module-export error that looks like a broken build.\n//\n// A second trap, and the reason for the `process.noAsar` line below: Electron\n// patches `fs` so that any path containing `.asar` is treated as a path *inside*\n// an asar archive.  The payload contains `runtime/electron/resources/default_app.asar`,\n// which is a real file the manifest has to be able to hash, and hashing it under\n// the patched `fs` throws `ENOENT, not found in .../default_app.asar` because the\n// file part is empty.  This launcher only ever reads ordinary files, so the\n// interception is switched off for the whole process before anything is read.\nprocess.noAsar = true;\n\n//\n// Nothing printed by `--self-check` contains an absolute path: the evidence it\n// produces is supposed to be quotable outside this machine.\n\nimport { spawn, spawnSync } from \'node:child_process\';\nimport { createHash } from \'node:crypto\';\nimport { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from \'node:fs\';\nimport { basename, dirname, isAbsolute, join, relative, sep } from \'node:path\';\nimport { fileURLToPath } from \'node:url\';\n\nconst HERE = dirname(fileURLToPath(import.meta.url));\nconst ROOT = dirname(HERE);\n\nconst MANIFEST = join(ROOT, \'便携清单.json\');\nconst APP_MANIFEST = join(ROOT, \'package.json\');\nconst ELECTRON = join(ROOT, \'runtime\', \'electron\', \'electron.exe\');\nconst PYTHON = join(ROOT, \'.runtime\', \'python\', \'python.exe\');\nconst ENGINE_CORE = join(ROOT, \'python-core\');\n\nconst MARKER = \'T09.3-SELF-CHECK \';\n\n/**\n * One real job for the packaged engine: the sensitive-information scanner, on a\n * document built in memory from an IANA-reserved example domain.\n *\n * It is a job and not an import test - a broken rule module, a missing catalogue\n * or a stale variant table fails it - and it reports counts and category ids\n * only, because a preflight has no business printing the text it scanned.  The\n * expected category is asserted rather than just counted: "one finding" would\n * also be satisfied by one finding of the *wrong* kind.\n */\nconst ENGINE_JOB = [\n  \'import json, sys, time\',\n  \'core = sys.argv[1]\',\n  \'sys.path.insert(0, core)\',\n  \'from desensitizer_core.sensitive import categories, scan\',\n  \'text = "\\u8054\\u7cfb\\u90ae\\u7bb1\\u4e3a " + "ops" + chr(64) + "example" + chr(46) + "com" + "\\uff0c\\u8bf7\\u52ff\\u8f6c\\u53d1\\u3002"\',\n  \'policy = {"policyVersion": categories.POLICY_VERSION, "enabled": ["email"]}\',\n  \'started = time.perf_counter()\',\n  \'receipt = scan(text, policy)\',\n  \'elapsed = (time.perf_counter() - started) * 1000.0\',\n  \'print(json.dumps({\',\n  \'    "policyVersion": receipt["policyVersion"],\',\n  \'    "ruleSetVersion": receipt["ruleSetVersion"],\',\n  \'    "catalogSize": len(categories.CATEGORIES),\',\n  \'    "implementedSize": len(categories.IMPLEMENTED_IDS),\',\n  \'    "findingCount": receipt["stats"]["findingCount"],\',\n  \'    "verifiedCount": receipt["stats"]["verifiedCount"],\',\n  \'    "categoriesFound": sorted({finding["categoryId"] for finding in receipt["findings"]}),\',\n  \'    "enabledCount": len(receipt["enabled"]),\',\n  \'    "disabledCount": len(receipt["disabled"]),\',\n  \'    "elapsedMs": round(elapsed, 3),\',\n  \'}))\',\n].join(\'\\n\');\n\nfunction insideRoot(path) {\n  if (!isAbsolute(path)) return false;\n  const prefix = ROOT.endsWith(sep) ? ROOT : ROOT + sep;\n  return path === ROOT || path.startsWith(prefix);\n}\n\nfunction sha256(path) {\n  const descriptor = openSync(path, \'r\');\n  try {\n    const hash = createHash(\'sha256\');\n    const buffer = Buffer.allocUnsafe(64 * 1024);\n    for (;;) {\n      const count = readSync(descriptor, buffer, 0, buffer.length, null);\n      if (count === 0) break;\n      hash.update(buffer.subarray(0, count));\n    }\n    return hash.digest(\'hex\');\n  } finally {\n    closeSync(descriptor);\n  }\n}\n\nconst relativeOrNull = (path) => (insideRoot(path) ? relative(ROOT, path).split(sep).join(\'/\') : null);\n\nfunction readManifest() {\n  return JSON.parse(readFileSync(MANIFEST, \'utf8\'));\n}\n\n/**\n * Verify the payload against the manifest, and re-derive the totals the manifest\n * declares.  The second half is what makes the manifest a *reading* rather than a\n * claim: the archive\'s stated file count and byte total are compared with what is\n * actually on disk next to the manifest.\n */\nfunction verifyPayload(manifest) {\n  const missing = [];\n  const mismatched = [];\n  let verified = 0;\n  let bytes = 0;\n  let listsItself = false;\n  for (const entry of manifest.entries) {\n    if (entry.path === manifest.selfDigestExcluded) listsItself = true;\n    const path = join(ROOT, entry.path.split(\'/\').join(sep));\n    if (!existsSync(path)) {\n      missing.push(entry.path);\n      continue;\n    }\n    bytes += statSync(path).size;\n    if (sha256(path) !== entry.sha256) {\n      mismatched.push(entry.path);\n      continue;\n    }\n    verified += 1;\n  }\n  const manifestBytes = statSync(MANIFEST).size;\n  return {\n    verified,\n    bytes,\n    missing,\n    mismatched,\n    listsItself,\n    manifestBytes,\n    countedBytes: bytes + manifestBytes,\n    countedEntries: manifest.entries.length + 1,\n    declaredCountAgrees: manifest.declaredEntries === manifest.entries.length + 1,\n    declaredBytesAgrees: manifest.declaredBytes === bytes + manifestBytes,\n  };\n}\n\nfunction readVersion(program, args, env) {\n  const result = spawnSync(program, args, { encoding: \'utf8\', windowsHide: true, env, timeout: 60000 });\n  const line = `${result.stdout ?? \'\'}${result.stderr ?? \'\'}`.trim().split(\'\\n\').pop() ?? \'\';\n  return { status: result.status, version: line.trim().slice(0, 60) };\n}\n\n/**\n * The tail of a child\'s stderr, with this machine\'s directories taken out.\n *\n * "The packaged engine did not complete its job" is a conclusion, not a\n * diagnosis; the first line of a Python traceback is what turns it into one.  It\n * is scrubbed rather than dropped because the report promises not to carry\n * absolute paths, and a probe that hides its own failure is the trap this board\n * exists to avoid.\n */\nfunction scrub(text) {\n  return String(text ?? \'\')\n    .replace(/[A-Za-z]:[\\\\/][^\\s"\']*/g, \'<path>\')\n    .replace(/\\r?\\n/g, \' | \')\n    .trim()\n    .slice(0, 240);\n}\n\nfunction runEngineJob() {\n  const result = spawnSync(PYTHON, [\'-I\', \'-B\', \'-u\', \'-c\', ENGINE_JOB, ENGINE_CORE], {\n    encoding: \'utf8\',\n    windowsHide: true,\n    cwd: ROOT,\n    env: {\n      SystemRoot: process.env.SystemRoot ?? \'\',\n      SystemDrive: process.env.SystemDrive ?? \'\',\n    },\n    timeout: 120000,\n  });\n  const line = (result.stdout ?? \'\').trim().split(\'\\n\').pop() ?? \'\';\n  let report = null;\n  try {\n    report = JSON.parse(line);\n  } catch {\n    report = null;\n  }\n  return {\n    status: result.status,\n    report,\n    stderrBytes: (result.stderr ?? \'\').length,\n    stderrTail: scrub(result.stderr),\n    stdoutTail: scrub(result.stdout),\n  };\n}\n\nfunction launchCommand() {\n  return { program: ELECTRON, args: [ROOT] };\n}\n\n/** The environment a started window gets: the inherited one, minus the trap. */\nfunction launchEnvironment() {\n  const environment = { ...process.env };\n  delete environment.ELECTRON_RUN_AS_NODE;\n  return environment;\n}\n\nfunction selfCheck() {\n  const problems = [];\n  const manifest = readManifest();\n  const payload = verifyPayload(manifest);\n  if (payload.missing.length) problems.push(`payload missing: ${payload.missing.length}`);\n  if (payload.mismatched.length) problems.push(`payload changed: ${payload.mismatched.length}`);\n  if (payload.listsItself) problems.push(\'the manifest lists itself, so its own digest cannot be trusted\');\n  if (!payload.declaredCountAgrees) {\n    problems.push(`the declared file count ${manifest.declaredEntries} is not the ${payload.countedEntries} on disk`);\n  }\n  if (!payload.declaredBytesAgrees) {\n    problems.push(`the declared byte total ${manifest.declaredBytes} is not the ${payload.countedBytes} on disk`);\n  }\n  if (manifest.archiveRoot && basename(ROOT) !== manifest.archiveRoot) {\n    problems.push(`the package directory ${basename(ROOT)} is not the declared ${manifest.archiveRoot}`);\n  }\n\n  const electron = readVersion(ELECTRON, [\'--version\'], launchEnvironment());\n  const python = readVersion(PYTHON, [\'-I\', \'-B\', \'-V\'], {\n    SystemRoot: process.env.SystemRoot ?? \'\',\n    SystemDrive: process.env.SystemDrive ?? \'\',\n  });\n  if (electron.status !== 0) problems.push(\'the packaged electron runtime did not answer --version\');\n  if (python.status !== 0) problems.push(\'the packaged python runtim'... 3366 more characters,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\portable-package-contract.test.mjs:309:1
+✖ the archive excludes what the profile says it excludes, and nothing forbidden slipped in (0.9576ms)
+  AssertionError [ERR_ASSERTION]: python-core/desensitizer_core/stdio_runtime.py: a declared seam is missing
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-package-contract.test.mjs:327:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\portable-package-contract.test.mjs:405:1
+✖ every bound source is the file on disk, including this contract test (0.5767ms)
+  AssertionError [ERR_ASSERTION]: tools/portable/profile.mjs: the bound digest is not the file on disk
+  + actual - expected
+  
+  + '8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607'
+  - 'b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-package-contract.test.mjs:423:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '8a3019cee78e3c979df3670b1b4772718dfccfd7499717fd2b28112c7315d607',
+    expected: 'b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\portable-package-contract.test.mjs:428:1
+✖ the mutation report shows the board would have gone red, on a tree it put back (1.7247ms)
+  AssertionError [ERR_ASSERTION]: tools/portable/portable-start.mjs: the report's digest is not the file on disk
+  + actual - expected
+  
+  + 'b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc'
+  - '7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-package-contract.test.mjs:462:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'b48804abd1257c5c97a312667262107d2cfb29a5a0d2b0bd89b8b9d20489cffc',
+    expected: '7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

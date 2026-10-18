@@ -1,0 +1,65 @@
+vite v7.2.6 building ssr environment for production...
+transforming...
+✓ 168 modules transformed.
+rendering chunks...
+out/main/chunks/acceptance-material-DlOrjlWm.js      1.68 kB
+out/main/index.js                                    1.96 kB
+out/main/chunks/acceptance-ocr-Bm_jXmpm.js           5.17 kB
+out/main/recovery-acceptance.js                      5.19 kB
+out/main/acceptance.js                               5.47 kB
+out/main/workspace-acceptance.js                    10.41 kB
+out/main/ipc-acceptance.js                          11.05 kB
+out/main/security-acceptance.js                     11.50 kB
+out/main/release-status-acceptance.js               14.30 kB
+out/main/import-acceptance.js                       14.38 kB
+out/main/release-sign-recovery-acceptance.js        16.26 kB
+out/main/shell-acceptance.js                        17.64 kB
+out/main/release-ipc-acceptance.js                  49.21 kB
+out/main/case-ipc-acceptance.js                     55.28 kB
+out/main/case-acceptance.js                         80.14 kB
+out/main/chunks/window-CRgHVNod.js               1,327.91 kB
+✓ built in 1.81s
+vite v7.2.6 building ssr environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 131 modules transformed.
+rendering chunks...
+out/preload/security-acceptance.js    0.22 kB
+out/preload/ipc-acceptance.js         0.28 kB
+out/preload/index.js                548.85 kB
+✓ built in 481ms
+vite v7.2.6 building client environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 175 modules transformed.
+rendering chunks...
+../../out/renderer/error-boundary-acceptance.html                  0.49 kB
+../../out/renderer/index.html                                      0.67 kB
+../../out/renderer/assets/index-pw1gFk_b.css                      15.89 kB
+../../out/renderer/assets/styles-ByVS3RDp.css                     25.11 kB
+../../out/renderer/assets/error-boundary-acceptance-DZ3k1DHE.js    0.72 kB
+../../out/renderer/assets/index-uxeVokJN.js                      480.37 kB
+../../out/renderer/assets/styles-CMEvOzeT.js                     749.77 kB
+✓ built in 842ms

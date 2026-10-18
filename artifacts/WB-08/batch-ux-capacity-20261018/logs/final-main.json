@@ -1,0 +1,30 @@
+[
+  {
+    "name": "affected-main",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/product/ipc-contract.test.mjs",
+      "tests/product/workspace-ipc.test.mjs",
+      "tests/product/workspace-store.test.mjs",
+      "tests/product/path-grants.test.mjs",
+      "tests/product/crash-recovery.test.mjs",
+      "tests/product/case-session-epoch.test.mjs",
+      "tests/product/case-session-envelope.test.mjs",
+      "tests/product/release-session-isolation.test.mjs",
+      "tests/product/document-routing.test.mjs",
+      "tests/product/pdf-routing.test.mjs",
+      "tests/product/sidecar-service.test.mjs",
+      "tests/product/sidecar-supervisor.test.mjs",
+      "tests/product/parsing-batch.test.mjs",
+      "tests/product/import-file-kind.test.mjs",
+      "tests/product/sidecar-protocol.test.mjs"
+    ],
+    "exitCode": 1,
+    "signal": null,
+    "durationMs": 165712,
+    "error": null
+  }
+]

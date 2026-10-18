@@ -1,0 +1,88 @@
+✖ case-folder budgets allow 2 GiB per batch and 8 GiB per case while retaining file/count safeguards (1.0194ms)
+✖ a folder above 1 GiB collects all 64 supported files and preserves cancellation (90.9912ms)
+✖ unsupported files do not spend supported-file byte or count budgets at the 2 GiB boundary (73.3641ms)
+✔ oversized and count-overflow candidates do not displace accepted files (71.2528ms)
+01:33:26 [vite] (client) Re-optimizing dependencies because lockfile has changed
+✖ import panel states actual aggregate limits and the 64-material analysis boundary (23748.9319ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24849.545
+
+✖ failing tests:
+
+test at tests\product\import-capacity.test.mjs:10:1
+✖ case-folder budgets allow 2 GiB per batch and 8 GiB per case while retaining file/count safeguards (1.0194ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 268435456
+  - 2147483648
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/import-capacity.test.mjs:11:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 268435456,
+    expected: 2147483648,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\import-capacity.test.mjs:35:1
+✖ a folder above 1 GiB collects all 64 supported files and preserves cancellation (90.9912ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  15 !== 64
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/import-capacity.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 15,
+    expected: 64,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\import-capacity.test.mjs:43:1
+✖ unsupported files do not spend supported-file byte or count budgets at the 2 GiB boundary (73.3641ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  8 !== 64
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/import-capacity.test.mjs:48:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 64,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\import-capacity.test.mjs:62:1
+✖ import panel states actual aggregate limits and the 64-material analysis boundary (23748.9319ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /32(?:\.0)? MiB/. Input:
+  
+  '<section class="import-card materials-panel" aria-labelledby="import-title" data-stage="import" data-import-state="empty"><div class="import-card-copy"><p class="card-kicker">步骤 01</p><h2 id="import-title">导入案件材料</h2><p>创建只读工作副本并记录来源校验值，原件保持不变。材料仅保存在本机内部区。</p></div><div class="material-actions"><button class="primary-button" type="button" data-action="select-files" disabled="">选择文件</button><button class="secondary-button" type="button" data-action="select-folder" disabled="">选择文件夹</button><span id="stage-prerequisite">请先创建或打开工作区</span></div><p class="workspace-help">单文件最多 32 MB，每批最多 64 份、256 MB；链接及异常路径会被拒绝。</p><div class="material-summary" role="status"><strong data-material-count="true">已导入 0 份</strong><span>尚未读取案件文件</span></div><div class="material-empty"><strong>将材料放入安全工作区</strong><p>导入后可查看文件清单和来源校验值，并在下一步运行解析与识别。</p></div></section>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/import-capacity.test.mjs:72:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="import-card materials-panel" aria-labelledby="import-title" data-stage="import" data-import-state="empty"><div class="import-card-copy"><p class="card-kicker">步骤 01</p><h2 id="import-title">导入案件材料</h2><p>创建只读工作副本并记录来源校验值，原件保持不变。材料仅保存在本机内部区。</p></div><div class="material-actions"><button class="primary-button" type="button" data-action="select-files" disabled="">选择文件</button><button class="secondary-button" type="button" data-action="select-folder" disabled="">选择文件夹</button><span id="stage-prerequisite">请先创建或打开工作区</span></div><p class="workspace-help">单文件最多 32 MB，每批最多 64 份、256 MB；链接及异常路径会被拒绝。</p><div class="material-summary" role="status"><strong data-material-count="true">已导入 0 份</strong><span>尚未读取案件文件</span></div><div class="material-empty"><strong>将材料放入安全工作区</strong><p>导入后可查看文件清单和来源校验值，并在下一步运行解析与识别。</p></div></section>',
+    expected: /32(?:\.0)? MiB/,
+    operator: 'match',
+    diff: 'simple'
+  }

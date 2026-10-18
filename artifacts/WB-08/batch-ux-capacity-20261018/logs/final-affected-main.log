@@ -1,0 +1,1199 @@
+TAP version 13
+# Subtest: the session moves by settling, and the channel answers for the case it is on
+ok 1 - the session moves by settling, and the channel answers for the case it is on
+  ---
+  duration_ms: 3220.0508
+  type: 'test'
+  ...
+# Subtest: preparing materials does not change the manifest version
+ok 2 - preparing materials does not change the manifest version
+  ---
+  duration_ms: 2797.8354
+  type: 'test'
+  ...
+# Subtest: the sequence closes the door before it sweeps the room
+ok 3 - the sequence closes the door before it sweeps the room
+  ---
+  duration_ms: 29.4562
+  type: 'test'
+  ...
+# Subtest: an unconfirmed reclaim blocks the session instead of moving the case
+ok 4 - an unconfirmed reclaim blocks the session instead of moving the case
+  ---
+  duration_ms: 0.3084
+  type: 'test'
+  ...
+# Subtest: a new case that cannot be opened leaves the session on the old one
+ok 5 - a new case that cannot be opened leaves the session on the old one
+  ---
+  duration_ms: 0.4985
+  type: 'test'
+  ...
+# Subtest: a switch already in flight rejects the next one rather than interleaving
+ok 6 - a switch already in flight rejects the next one rather than interleaving
+  ---
+  duration_ms: 0.3877
+  type: 'test'
+  ...
+# Subtest: the epoch and the case identity are separate conditions, and both are checked
+ok 7 - the epoch and the case identity are separate conditions, and both are checked
+  ---
+  duration_ms: 0.2635
+  type: 'test'
+  ...
+# Subtest: a channel that leaves stops being cancelled
+ok 8 - a channel that leaves stops being cancelled
+  ---
+  duration_ms: 0.17
+  type: 'test'
+  ...
+# Subtest: reopening rolls back an interrupted configuration and permits retry of the same revision
+ok 9 - reopening rolls back an interrupted configuration and permits retry of the same revision
+  ---
+  duration_ms: 1002.9677
+  type: 'test'
+  ...
+# Subtest: interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+ok 10 - interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+  ---
+  duration_ms: 1929.3493
+  type: 'test'
+  ...
+# Subtest: interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+ok 11 - interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+  ---
+  duration_ms: 646.5088
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:journal
+ok 12 - real process termination and fresh-process recovery: creation:journal
+  ---
+  duration_ms: 2030.2125
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:configuration
+ok 13 - real process termination and fresh-process recovery: creation:configuration
+  ---
+  duration_ms: 2019.7037
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:staged
+ok 14 - real process termination and fresh-process recovery: creation:staged
+  ---
+  duration_ms: 2103.9494
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:published
+ok 15 - real process termination and fresh-process recovery: creation:published
+  ---
+  duration_ms: 2041.0301
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:journal
+ok 16 - real configuration crash selects only its committed revision: configuration:journal
+  ---
+  duration_ms: 1974.9942
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:flushed
+ok 17 - real configuration crash selects only its committed revision: configuration:version:flushed
+  ---
+  duration_ms: 2127.7554
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:promoted
+ok 18 - real configuration crash selects only its committed revision: configuration:version:promoted
+  ---
+  duration_ms: 2103.9558
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:flushed
+ok 19 - real configuration crash selects only its committed revision: configuration:pointer:flushed
+  ---
+  duration_ms: 2146.9304
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:promoted
+ok 20 - real configuration crash selects only its committed revision: configuration:pointer:promoted
+  ---
+  duration_ms: 2082.3977
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:journal
+ok 21 - real import crash retains receipts and removes only uncommitted copies: import:journal
+  ---
+  duration_ms: 2171.6754
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:mkdir
+ok 22 - real import crash retains receipts and removes only uncommitted copies: import:mkdir
+  ---
+  duration_ms: 2081.239
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:directory
+ok 23 - real import crash retains receipts and removes only uncommitted copies: import:directory
+  ---
+  duration_ms: 2169.8407
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+ok 24 - real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+  ---
+  duration_ms: 2176.801
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+ok 25 - real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+  ---
+  duration_ms: 2288.1307
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+ok 26 - real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+  ---
+  duration_ms: 2465.4852
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+ok 27 - real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+  ---
+  duration_ms: 2262.9129
+  type: 'test'
+  ...
+# Subtest: recovery itself can be killed after rollback and safely repeated
+ok 28 - recovery itself can be killed after rollback and safely repeated
+  ---
+  duration_ms: 2366.0966
+  type: 'test'
+  ...
+# Subtest: a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+ok 29 - a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+  ---
+  duration_ms: 1805.4566
+  type: 'test'
+  ...
+# Subtest: a moved Agent file keeps the crash journal and blocks recovery
+ok 30 - a moved Agent file keeps the crash journal and blocks recovery
+  ---
+  duration_ms: 1790.1038
+  type: 'test'
+  ...
+# Subtest: planner crash recovery revokes named case-only ACLs and retains drifted journals
+ok 31 - planner crash recovery revokes named case-only ACLs and retains drifted journals
+  ---
+  duration_ms: 2004.4104
+  type: 'test'
+  ...
+# Subtest: publisher ACL journal recovers exact replaced files and committed version after a killed job
+ok 32 - publisher ACL journal recovers exact replaced files and committed version after a killed job
+  ---
+  duration_ms: 1723.9105
+  type: 'test'
+  ...
+# Subtest: rollback crash recovery revokes its named version read and refuses a forged sibling
+ok 33 - rollback crash recovery revokes its named version read and refuses a forged sibling
+  ---
+  duration_ms: 1830.9797
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: complete
+ok 34 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: complete
+  ---
+  duration_ms: 2773.2941
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: one-version-omitted
+ok 35 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: one-version-omitted
+  ---
+  duration_ms: 2745.4992
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: legacy-version-targets-omitted
+ok 36 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: legacy-version-targets-omitted
+  ---
+  duration_ms: 2777.4051
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: logs-and-versions-omitted
+ok 37 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: logs-and-versions-omitted
+  ---
+  duration_ms: 2758.2459
+  type: 'test'
+  ...
+# Subtest: publisher crash recovery revokes exact safe page and noninheriting case anchors
+ok 38 - publisher crash recovery revokes exact safe page and noninheriting case anchors
+  ---
+  duration_ms: 1649.1101
+  type: 'test'
+  ...
+# Subtest: rechecksummed safe-page ACL lease cannot redirect recovery to an invented page
+ok 39 - rechecksummed safe-page ACL lease cannot redirect recovery to an invented page
+  ---
+  duration_ms: 1714.8127
+  type: 'test'
+  ...
+# Subtest: rechecksummed legal safe-page name cannot leave the originally granted SID behind
+ok 40 - rechecksummed legal safe-page name cannot leave the originally granted SID behind
+  ---
+  duration_ms: 1587.8642
+  type: 'test'
+  ...
+# Subtest: publisher ACL recovery releases stable grants when an old safe page is deleted
+ok 41 - publisher ACL recovery releases stable grants when an old safe page is deleted
+  ---
+  duration_ms: 1586.5126
+  type: 'test'
+  ...
+# Subtest: publisher ACL recovery releases stable grants when an old safe page is replaced
+ok 42 - publisher ACL recovery releases stable grants when an old safe page is replaced
+  ---
+  duration_ms: 1557.1231
+  type: 'test'
+  ...
+# Subtest: rechecksummed publisher ACL journal cannot name an outside parent
+ok 43 - rechecksummed publisher ACL journal cannot name an outside parent
+  ---
+  duration_ms: 1663.3015
+  type: 'test'
+  ...
+# Subtest: publisher recovery accepts atomically replaced journal and ledger identities
+ok 44 - publisher recovery accepts atomically replaced journal and ledger identities
+  ---
+  duration_ms: 1562.5587
+  type: 'test'
+  ...
+# Subtest: corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+ok 45 - corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+  ---
+  duration_ms: 1876.6009
+  type: 'test'
+  ...
+# Subtest: links or directory replacement in uncommitted copies block recovery without touching outside files
+ok 46 - links or directory replacement in uncommitted copies block recovery without touching outside files
+  ---
+  duration_ms: 3588.2967
+  type: 'test'
+  ...
+# Subtest: a normal replacement directory cannot be mistaken for the interrupted import batch
+ok 47 - a normal replacement directory cannot be mistaken for the interrupted import batch
+  ---
+  duration_ms: 1766.7194
+  type: 'test'
+  ...
+# Subtest: module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+ok 48 - module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+  ---
+  duration_ms: 1927.8331
+  type: 'test'
+  ...
+# Subtest: a directory disguised as an abandoned creation temporary file is never recursively deleted
+ok 49 - a directory disguised as an abandoned creation temporary file is never recursively deleted
+  ---
+  duration_ms: 177.7341
+  type: 'test'
+  ...
+# Subtest: an import interrupted before directory identity is durable cannot delete newly added content
+ok 50 - an import interrupted before directory identity is durable cannot delete newly added content
+  ---
+  duration_ms: 985.1999
+  type: 'test'
+  ...
+# Subtest: batch source snapshot rejects a coupled receipt/source change before dispatch
+ok 51 - batch source snapshot rejects a coupled receipt/source change before dispatch
+  ---
+  duration_ms: 140.2001
+  type: 'test'
+  ...
+# Subtest: mixed recovery failure cannot hide uncertain cleanup behind ordinary contention
+ok 52 - mixed recovery failure cannot hide uncertain cleanup behind ordinary contention
+  ---
+  duration_ms: 0.8507
+  type: 'test'
+  ...
+# Subtest: deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+ok 53 - deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+  ---
+  duration_ms: 5.1548
+  type: 'test'
+  ...
+# Subtest: completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+ok 54 - completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+  ---
+  duration_ms: 6.5865
+  type: 'test'
+  ...
+# Subtest: text and scanned PDFs choose the sampled engine and expose metadata only
+ok 55 - text and scanned PDFs choose the sampled engine and expose metadata only
+  ---
+  duration_ms: 1.5626
+  type: 'test'
+  ...
+# Subtest: recoverable failures use the other engine once with a shared deadline
+ok 56 - recoverable failures use the other engine once with a shared deadline
+  ---
+  duration_ms: 1.4357
+  type: 'test'
+  ...
+# Subtest: every non-recoverable or unknown error terminates without fallback
+ok 57 - every non-recoverable or unknown error terminates without fallback
+  ---
+  duration_ms: 2.9432
+  type: 'test'
+  ...
+# Subtest: sample failure creates a zero-attempt final record and starts no engine
+ok 58 - sample failure creates a zero-attempt final record and starts no engine
+  ---
+  duration_ms: 0.3143
+  type: 'test'
+  ...
+# Subtest: forced engines skip sampling; non-PDF never reaches MinerU
+ok 59 - forced engines skip sampling; non-PDF never reaches MinerU
+  ---
+  duration_ms: 1.1026
+  type: 'test'
+  ...
+# Subtest: handoff records quality rejection and only automatic mode switches engine
+ok 60 - handoff records quality rejection and only automatic mode switches engine
+  ---
+  duration_ms: 1.4953
+  type: 'test'
+  ...
+# Subtest: busy rejection, close cancellation and pre-engine cancellation persist only safe records
+ok 61 - busy rejection, close cancellation and pre-engine cancellation persist only safe records
+  ---
+  duration_ms: 1.12
+  type: 'test'
+  ...
+# Subtest: a failed immutable commit blocks requests until successful recovery
+ok 62 - a failed immutable commit blocks requests until successful recovery
+  ---
+  duration_ms: 0.6519
+  type: 'test'
+  ...
+# Subtest: transient workspace contention stays retryable and never blocks the instance
+ok 63 - transient workspace contention stays retryable and never blocks the instance
+  ---
+  duration_ms: 0.6631
+  type: 'test'
+  ...
+# Subtest: a spent deadline or late cancellation cannot start a fallback or publish success
+ok 64 - a spent deadline or late cancellation cannot start a fallback or publish success
+  ---
+  duration_ms: 0.8639
+  type: 'test'
+  ...
+# Subtest: failed attempts preserve only validated real child identities
+ok 65 - failed attempts preserve only validated real child identities
+  ---
+  duration_ms: 0.7362
+  type: 'test'
+  ...
+# Subtest: child normalization never turns path or imported-source failures into recoverable transport errors
+ok 66 - child normalization never turns path or imported-source failures into recoverable transport errors
+  ---
+  duration_ms: 0.3405
+  type: 'test'
+  ...
+# Subtest: both child services classify final lease cleanup failure as isolation failure and remain blocked
+ok 67 - both child services classify final lease cleanup failure as isolation failure and remain blocked
+  ---
+  duration_ms: 1.8014
+  type: 'test'
+  ...
+# Subtest: isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+ok 68 - isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+  ---
+  duration_ms: 0.6283
+  type: 'test'
+  ...
+# Subtest: a source-mismatched sample is discarded before final failure persistence
+ok 69 - a source-mismatched sample is discarded before final failure persistence
+  ---
+  duration_ms: 0.3594
+  type: 'test'
+  ...
+# Subtest: recovery calls both children despite first failure and retries only failures after locks are released
+ok 70 - recovery calls both children despite first failure and retries only failures after locks are released
+  ---
+  duration_ms: 2.7048
+  type: 'test'
+  ...
+# Subtest: a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+ok 71 - a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+  ---
+  duration_ms: 1.0767
+  type: 'test'
+  ...
+# Subtest: recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+ok 72 - recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+  ---
+  duration_ms: 0.4679
+  type: 'test'
+  ...
+# Subtest: recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+ok 73 - recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+  ---
+  duration_ms: 0.7473
+  type: 'test'
+  ...
+# Subtest: a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+ok 74 - a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+  ---
+  duration_ms: 0.8231
+  type: 'test'
+  ...
+# Subtest: recognizes supported container signatures without extracting or executing document contents
+ok 75 - recognizes supported container signatures without extracting or executing document contents
+  ---
+  duration_ms: 1.968
+  type: 'test'
+  ...
+# Subtest: DOCX signature checks reject traversal, links, encryption, expansion bombs and mismatched headers
+ok 76 - DOCX signature checks reject traversal, links, encryption, expansion bombs and mismatched headers
+  ---
+  duration_ms: 2.2962
+  type: 'test'
+  ...
+# Subtest: workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout
+ok 77 - workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout
+  ---
+  duration_ms: 2.9867
+  type: 'test'
+  ...
+# Subtest: valid status request returns a schema-bound result with its correlation ID
+ok 78 - valid status request returns a schema-bound result with its correlation ID
+  ---
+  duration_ms: 2.7679
+  type: 'test'
+  ...
+# Subtest: malformed, unknown and version-mismatched requests never execute handlers
+ok 79 - malformed, unknown and version-mismatched requests never execute handlers
+  ---
+  duration_ms: 0.6382
+  type: 'test'
+  ...
+# Subtest: invalid handler output and exceptions cannot leak private details
+ok 80 - invalid handler output and exceptions cannot leak private details
+  ---
+  duration_ms: 1.3267
+  type: 'test'
+  ...
+# Subtest: timeout aborts work once and discards a late successful result
+ok 81 - timeout aborts work once and discards a late successful result
+  ---
+  duration_ms: 38.073
+  type: 'test'
+  ...
+# Subtest: cancellation settles the target and separately acknowledges whether it was active
+ok 82 - cancellation settles the target and separately acknowledges whether it was active
+  ---
+  duration_ms: 15.2139
+  type: 'test'
+  ...
+# Subtest: a window cannot cancel another window request even if it knows the ID
+ok 83 - a window cannot cancel another window request even if it knows the ID
+  ---
+  duration_ms: 0.3517
+  type: 'test'
+  ...
+# Subtest: duplicate IDs never execute again, including after cancellation and completion
+ok 84 - duplicate IDs never execute again, including after cancellation and completion
+  ---
+  duration_ms: 0.2593
+  type: 'test'
+  ...
+# Subtest: closing a document aborts pending work and blocks new calls
+ok 85 - closing a document aborts pending work and blocks new calls
+  ---
+  duration_ms: 14.6586
+  type: 'test'
+  ...
+# Subtest: cancelled but uncooperative handlers still occupy execution slots
+ok 86 - cancelled but uncooperative handlers still occupy execution slots
+  ---
+  duration_ms: 31.4955
+  type: 'test'
+  ...
+# Subtest: request-ID budget rejects excess traffic without evicting replay protection
+ok 87 - request-ID budget rejects excess traffic without evicting replay protection
+  ---
+  duration_ms: 49.6293
+  type: 'test'
+  ...
+# Subtest: document replacement does not release execution capacity still held by old handlers
+ok 88 - document replacement does not release execution capacity still held by old handlers
+  ---
+  duration_ms: 12.5178
+  type: 'test'
+  ...
+# Subtest: admitted work remains cancellable after request-ID capacity and no-op cancel traffic
+ok 89 - admitted work remains cancellable after request-ID capacity and no-op cancel traffic
+  ---
+  duration_ms: 61.0061
+  type: 'test'
+  ...
+# Subtest: batch overlaps two real asynchronous workers and drains before terminal status
+ok 90 - batch overlaps two real asynchronous workers and drains before terminal status
+  ---
+  duration_ms: 225.6016
+  type: 'test'
+  ...
+# Subtest: cancel drains active workers and never dispatches queued documents
+ok 91 - cancel drains active workers and never dispatches queued documents
+  ---
+  duration_ms: 1.3099
+  type: 'test'
+  ...
+# Subtest: security failure stops queued work, drains siblings, and stale identifiers fail closed
+ok 92 - security failure stops queued work, drains siblings, and stale identifiers fail closed
+  ---
+  duration_ms: 0.8875
+  type: 'test'
+  ...
+# Subtest: ordinary document failure retains independent results and progresses the queue
+ok 93 - ordinary document failure retains independent results and progresses the queue
+  ---
+  duration_ms: 0.3878
+  type: 'test'
+  ...
+# Subtest: case parsing guard closes writes and work starters but preserves safe reads
+ok 94 - case parsing guard closes writes and work starters but preserves safe reads
+  ---
+  duration_ms: 1.0703
+  type: 'test'
+  ...
+# Subtest: snapshot contract rejects contradictory, rebound and private progress payloads
+ok 95 - snapshot contract rejects contradictory, rebound and private progress payloads
+  ---
+  duration_ms: 1.2378
+  type: 'test'
+  ...
+# Subtest: shared OCR permit admits one engine while the global document bound stays two
+ok 96 - shared OCR permit admits one engine while the global document bound stays two
+  ---
+  duration_ms: 0.7985
+  type: 'test'
+  ...
+# Subtest: preflight failure is path-free, visible and blocks all dispatch
+ok 97 - preflight failure is path-free, visible and blocks all dispatch
+  ---
+  duration_ms: 0.5568
+  type: 'test'
+  ...
+# Subtest: pre-dispatch refusal releases admission and permits a corrected request
+ok 98 - pre-dispatch refusal releases admission and permits a corrected request
+  ---
+  duration_ms: 0.4231
+  type: 'test'
+  ...
+# Subtest: workspace batch IPC retains Main ownership, known batch identity, busy exclusion and stale-scope refusal
+ok 99 - workspace batch IPC retains Main ownership, known batch identity, busy exclusion and stale-scope refusal
+  ---
+  duration_ms: 50.2335
+  type: 'test'
+  ...
+# Subtest: publisher grant owns only its parent, publication and exact dynamic artifacts
+ok 100 - publisher grant owns only its parent, publication and exact dynamic artifacts
+  ---
+  duration_ms: 1318.9978
+  type: 'test'
+  ...
+# Subtest: rollback grant admits only an existing named version without parent tree write
+ok 101 - rollback grant admits only an existing named version without parent tree write
+  ---
+  duration_ms: 893.4756
+  type: 'test'
+  ...
+# Subtest: recovery lease reads every existing version once when adopt is false
+ok 102 - recovery lease reads every existing version once when adopt is false
+  ---
+  duration_ms: 905.0797
+  type: 'test'
+  ...
+# Subtest: recovery lease reads every existing version once when adopt is true
+ok 103 - recovery lease reads every existing version once when adopt is true
+  ---
+  duration_ms: 854.1121
+  type: 'test'
+  ...
+# Subtest: recovery grant names old staging and next files, then clears their ACLs
+ok 104 - recovery grant names old staging and next files, then clears their ACLs
+  ---
+  duration_ms: 862.6183
+  type: 'test'
+  ...
+# Subtest: recovery lease restores after restart from a scoped staging scan
+ok 105 - recovery lease restores after restart from a scoped staging scan
+  ---
+  duration_ms: 683.3854
+  type: 'test'
+  ...
+# Subtest: recovery lease recovers version reads omitted from a rechecksummed journal
+ok 106 - recovery lease recovers version reads omitted from a rechecksummed journal
+  ---
+  duration_ms: 699.5331
+  type: 'test'
+  ...
+# Subtest: large recovery lease remains readable after restart without widening ordinary record reads
+ok 107 - large recovery lease remains readable after restart without widening ordinary record reads
+  ---
+  duration_ms: 10788.9954
+  type: 'test'
+  ...
+# Subtest: path lease byte budget rejects multibyte overflow before producing a journal
+ok 108 - path lease byte budget rejects multibyte overflow before producing a journal
+  ---
+  duration_ms: 11.3031
+  type: 'test'
+  ...
+# Subtest: recovery version reads refuse a junction outside the publication root
+ok 109 - recovery version reads refuse a junction outside the publication root
+  ---
+  duration_ms: 798.1348
+  type: 'test'
+  ...
+# Subtest: recovery version reads refuse replacement after the Main snapshot
+ok 110 - recovery version reads refuse replacement after the Main snapshot
+  ---
+  duration_ms: 727.8593
+  type: 'test'
+  ...
+# Subtest: publisher may read only the safe pages named by Main, with no case subtree grant
+ok 111 - publisher may read only the safe pages named by Main, with no case subtree grant
+  ---
+  duration_ms: 1062.245
+  type: 'test'
+  ...
+# Subtest: publisher safe-text grant names exact files and never inherits onto later private files
+ok 112 - publisher safe-text grant names exact files and never inherits onto later private files
+  ---
+  duration_ms: 1700.2795
+  type: 'test'
+  ...
+# Subtest: planner ACL grants only named safe text and page reads, with no publication reach
+ok 113 - planner ACL grants only named safe text and page reads, with no publication reach
+  ---
+  duration_ms: 1015.54
+  type: 'test'
+  ...
+# Subtest: publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory
+ok 114 - publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory
+  ---
+  duration_ms: 796.7717
+  type: 'test'
+  ...
+# Subtest: publisher live revoke isolates selected safe page after it is renamed
+ok 115 - publisher live revoke isolates selected safe page after it is renamed
+  ---
+  duration_ms: 846.5689
+  type: 'test'
+  ...
+# Subtest: publisher live revoke isolates selected safe page after it is replaced
+ok 116 - publisher live revoke isolates selected safe page after it is replaced
+  ---
+  duration_ms: 794.4723
+  type: 'test'
+  ...
+# Subtest: module capabilities expose only selected input files and one job output directory
+ok 117 - module capabilities expose only selected input files and one job output directory
+  ---
+  duration_ms: 918.4264
+  type: 'test'
+  ...
+# Subtest: module lease renewal starts a fresh bounded execution window without reviving dead grants
+ok 118 - module lease renewal starts a fresh bounded execution window without reviving dead grants
+  ---
+  duration_ms: 1178.7381
+  type: 'test'
+  ...
+# Subtest: publisher renewal extends only a live grant with the original Main binding
+ok 119 - publisher renewal extends only a live grant with the original Main binding
+  ---
+  duration_ms: 929.7114
+  type: 'test'
+  ...
+# Subtest: Agent grant is read-only, disjoint and revocable; links cannot broaden it
+ok 120 - Agent grant is read-only, disjoint and revocable; links cannot broaden it
+  ---
+  duration_ms: 819.0346
+  type: 'test'
+  ...
+# Subtest: Agent material reference is bound to one listed document and live pointer
+ok 121 - Agent material reference is bound to one listed document and live pointer
+  ---
+  duration_ms: 929.522
+  type: 'test'
+  ...
+# Subtest: Agent ACL names only committed files and gives version directories no inheritable read
+ok 122 - Agent ACL names only committed files and gives version directories no inheritable read
+  ---
+  duration_ms: 1072.2053
+  type: 'test'
+  ...
+# Subtest: Agent file renamed during ACL lease retains journal until identity is restored
+ok 123 - Agent file renamed during ACL lease retains journal until identity is restored
+  ---
+  duration_ms: 999.6562
+  type: 'test'
+  ...
+# Subtest: Agent file replaced during ACL lease retains journal until identity is restored
+ok 124 - Agent file replaced during ACL lease retains journal until identity is restored
+  ---
+  duration_ms: 985.7884
+  type: 'test'
+  ...
+# Subtest: uncommitted inputs and reused job directories cannot obtain module grants
+ok 125 - uncommitted inputs and reused job directories cannot obtain module grants
+  ---
+  duration_ms: 1345.8125
+  type: 'test'
+  ...
+# Subtest: unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+ok 126 - unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+  ---
+  duration_ms: 895.8029
+  type: 'test'
+  ...
+# Subtest: concurrent grants cannot reuse one AppContainer SID across cases
+ok 127 - concurrent grants cannot reuse one AppContainer SID across cases
+  ---
+  duration_ms: 1021.7984
+  type: 'test'
+  ...
+# Subtest: Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+ok 128 - Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+  ---
+  duration_ms: 852.746
+  type: 'test'
+  ...
+# Subtest: current-release reads reject pointer changes and unlisted linked version paths
+ok 129 - current-release reads reject pointer changes and unlisted linked version paths
+  ---
+  duration_ms: 939.7067
+  type: 'test'
+  ...
+# Subtest: Agent Main read rejects same-byte replacement with a new native file identity
+ok 130 - Agent Main read rejects same-byte replacement with a new native file identity
+  ---
+  duration_ms: 911.5316
+  type: 'test'
+  ...
+# Subtest: Agent grant rejects manifest paths outside the Agent data policy before any direct ACL
+ok 131 - Agent grant rejects manifest paths outside the Agent data policy before any direct ACL
+  ---
+  duration_ms: 890.3008
+  type: 'test'
+  ...
+# Subtest: cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+ok 132 - cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+  ---
+  duration_ms: 1407.9012
+  type: 'test'
+  ...
+# Subtest: T04.4 fixed PDF sample positions and preferred engine are deterministic
+ok 133 - T04.4 fixed PDF sample positions and preferred engine are deterministic
+  ---
+  duration_ms: 1.0337
+  type: 'test'
+  ...
+# Subtest: T04.4 PDF sample schema binds exact pages, totals, reasons, engine and source
+ok 134 - T04.4 PDF sample schema binds exact pages, totals, reasons, engine and source
+  ---
+  duration_ms: 2.6313
+  type: 'test'
+  ...
+# Subtest: T04.4 ordinary sidecar exposes PDF sampling as a separate child job
+ok 135 - T04.4 ordinary sidecar exposes PDF sampling as a separate child job
+  ---
+  duration_ms: 3.0344
+  type: 'test'
+  ...
+# Subtest: T04.4 sample protocol preserves only fixed safe PDF failure codes
+ok 136 - T04.4 sample protocol preserves only fixed safe PDF failure codes
+  ---
+  duration_ms: 2.3469
+  type: 'test'
+  ...
+# Subtest: T03.4 real embedded PDF quality corpus
+ok 137 - T03.4 real embedded PDF quality corpus
+  ---
+  duration_ms: 21009.0241
+  type: 'test'
+  ...
+# Subtest: T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+ok 138 - T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+  ---
+  duration_ms: 2.5988
+  type: 'test'
+  ...
+# Subtest: T03.4 non-PDF requests cannot claim a MinerU handoff
+ok 139 - T03.4 non-PDF requests cannot claim a MinerU handoff
+  ---
+  duration_ms: 0.2417
+  type: 'test'
+  ...
+# Subtest: T03.4 real routing evidence binds current source and PDF corpus
+not ok 140 - T03.4 real routing evidence binds current source and PDF corpus
+  ---
+  duration_ms: 12.8119
+  type: 'test'
+  location: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\tests\\product\\pdf-routing.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    desktop/electron/sidecar/host-transport.ts
+    + actual - expected
+    
+    + '86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b'
+    - '5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4'
+  actual: '86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/pdf-routing.test.mjs:103:17)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: closed release session aborts an existing material lease after thrown cleanup failure
+ok 141 - closed release session aborts an existing material lease after thrown cleanup failure
+  ---
+  duration_ms: 9.3123
+  type: 'test'
+  ...
+# Subtest: closed release session aborts an existing material lease after returned cleanup failure
+ok 142 - closed release session aborts an existing material lease after returned cleanup failure
+  ---
+  duration_ms: 1.0672
+  type: 'test'
+  ...
+# Subtest: an authority issue already in flight cannot create a lease after the session closes
+ok 143 - an authority issue already in flight cannot create a lease after the session closes
+  ---
+  duration_ms: 0.8803
+  type: 'test'
+  ...
+# Subtest: sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+ok 144 - sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+  ---
+  duration_ms: 3.5899
+  type: 'test'
+  ...
+# Subtest: coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+ok 145 - coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+  ---
+  duration_ms: 1.7879
+  type: 'test'
+  ...
+# Subtest: Agent material conversation admits worker completion after checking
+ok 146 - Agent material conversation admits worker completion after checking
+  ---
+  duration_ms: 1.7143
+  type: 'test'
+  ...
+# Subtest: a named sensitive-engine refusal crosses the worker frame unchanged
+ok 147 - a named sensitive-engine refusal crosses the worker frame unchanged
+  ---
+  duration_ms: 0.9987
+  type: 'test'
+  ...
+# Subtest: invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+ok 148 - invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+  ---
+  duration_ms: 1.4886
+  type: 'test'
+  ...
+# Subtest: unapproved payloads cannot be encoded for a sidecar
+ok 149 - unapproved payloads cannot be encoded for a sidecar
+  ---
+  duration_ms: 0.3393
+  type: 'test'
+  ...
+# Subtest: publish sidecar methods require pinned root, a closed operation and no frame SID
+ok 150 - publish sidecar methods require pinned root, a closed operation and no frame SID
+  ---
+  duration_ms: 14.2887
+  type: 'test'
+  ...
+# Subtest: publish inspection accepts its complete progress stage before the terminal receipt
+ok 151 - publish inspection accepts its complete progress stage before the terminal receipt
+  ---
+  duration_ms: 0.3242
+  type: 'test'
+  ...
+# Subtest: publish recovery and rollback accept only their ordered progress stages
+ok 152 - publish recovery and rollback accept only their ordered progress stages
+  ---
+  duration_ms: 0.5009
+  type: 'test'
+  ...
+# Subtest: sealed publication accepts the engine checkpoints in order before its terminal receipt
+ok 153 - sealed publication accepts the engine checkpoints in order before its terminal receipt
+  ---
+  duration_ms: 2.2538
+  type: 'test'
+  ...
+# Subtest: case safe-text method has a closed small-frame reference and body-free receipt
+ok 154 - case safe-text method has a closed small-frame reference and body-free receipt
+  ---
+  duration_ms: 2.5914
+  type: 'test'
+  ...
+# Subtest: conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+ok 155 - conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+  ---
+  duration_ms: 0.4819
+  type: 'test'
+  ...
+# Subtest: progress cannot regress and cancellation prevents later success
+ok 156 - progress cannot regress and cancellation prevents later success
+  ---
+  duration_ms: 0.7841
+  type: 'test'
+  ...
+# Subtest: sidecar deadline emits timeout cancellation and demands termination after its grace period
+ok 157 - sidecar deadline emits timeout cancellation and demands termination after its grace period
+  ---
+  duration_ms: 0.2681
+  type: 'test'
+  ...
+# Subtest: cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+ok 158 - cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+  ---
+  duration_ms: 0.1308
+  type: 'test'
+  ...
+# Subtest: wire error codes cannot be paired with a contradictory fixed message
+ok 159 - wire error codes cannot be paired with a contradictory fixed message
+  ---
+  duration_ms: 0.3094
+  type: 'test'
+  ...
+# Subtest: concurrent calls awaiting recovery reserve exactly one Job and close waits for it
+ok 160 - concurrent calls awaiting recovery reserve exactly one Job and close waits for it
+  ---
+  duration_ms: 4.247
+  type: 'test'
+  ...
+# Subtest: closing during recovery prevents a waiting conversion from starting
+ok 161 - closing during recovery prevents a waiting conversion from starting
+  ---
+  duration_ms: 0.3684
+  type: 'test'
+  ...
+# Subtest: shutdown retries retained failed lease cleanup and releases successful retries
+ok 162 - shutdown retries retained failed lease cleanup and releases successful retries
+  ---
+  duration_ms: 0.1777
+  type: 'test'
+  ...
+# Subtest: native recovery failures block workspace requests until explicit retry succeeds
+ok 163 - native recovery failures block workspace requests until explicit retry succeeds
+  ---
+  duration_ms: 0.3394
+  type: 'test'
+  ...
+# Subtest: every quit request waits for cleanup, including repeated last-window closure
+ok 164 - every quit request waits for cleanup, including repeated last-window closure
+  ---
+  duration_ms: 1.6351
+  type: 'test'
+  ...
+# Subtest: case preparation after 60 seconds but within its bound runs the worker exactly once
+ok 165 - case preparation after 60 seconds but within its bound runs the worker exactly once
+  ---
+  duration_ms: 43.372
+  type: 'test'
+  ...
+# Subtest: case preparation beyond its bound refuses a late prepared event and waits for cleanup before TIMEOUT
+ok 166 - case preparation beyond its bound refuses a late prepared event and waits for cleanup before TIMEOUT
+  ---
+  duration_ms: 50.564
+  type: 'test'
+  ...
+# Subtest: case worker receives its full timeout from started after a long preparation
+ok 167 - case worker receives its full timeout from started after a long preparation
+  ---
+  duration_ms: 123.4825
+  type: 'test'
+  ...
+# Subtest: case cancellation during preparation never starts a worker and cleans before CANCELLED
+ok 168 - case cancellation during preparation never starts a worker and cleans before CANCELLED
+  ---
+  duration_ms: 28.7328
+  type: 'test'
+  ...
+# Subtest: an expired case grant refused at prepared prevents every worker frame and still cleans
+ok 169 - an expired case grant refused at prepared prevents every worker frame and still cleans
+  ---
+  duration_ms: 29.934
+  type: 'test'
+  ...
+# Subtest: case preparation timeout with failed revoke retains ISOLATION_REQUIRED precedence
+ok 170 - case preparation timeout with failed revoke retains ISOLATION_REQUIRED precedence
+  ---
+  duration_ms: 63.3465
+  type: 'test'
+  ...
+# Subtest: case preparation timeout with missing native cleanup cannot report ordinary TIMEOUT
+ok 171 - case preparation timeout with missing native cleanup cannot report ordinary TIMEOUT
+  ---
+  duration_ms: 175.7571
+  type: 'test'
+  ...
+# Subtest: cancel has a bounded grace period, terminates the Job, then waits for cleanup
+ok 172 - cancel has a bounded grace period, terminates the Job, then waits for cleanup
+  ---
+  duration_ms: 1011.7399
+  type: 'test'
+  ...
+# Subtest: timeout sends a protocol cancellation and reaps an unresponsive worker
+ok 173 - timeout sends a protocol cancellation and reaps an unresponsive worker
+  ---
+  duration_ms: 1038.1646
+  type: 'test'
+  ...
+# Subtest: cleanup failure overrides cancellation and keeps native recovery intent
+ok 174 - cleanup failure overrides cancellation and keeps native recovery intent
+  ---
+  duration_ms: 0.6791
+  type: 'test'
+  ...
+# Subtest: host loss during cancellation is a cleanup failure, not successful cancellation
+ok 175 - host loss during cancellation is a cleanup failure, not successful cancellation
+  ---
+  duration_ms: 0.3234
+  type: 'test'
+  ...
+# Subtest: a secret is offered after the worker exists and before its request frame
+ok 176 - a secret is offered after the worker exists and before its request frame
+  ---
+  duration_ms: 0.595
+  type: 'test'
+  ...
+# Subtest: cancellation at worker-start sends the initial request before its cancel frame
+ok 177 - cancellation at worker-start sends the initial request before its cancel frame
+  ---
+  duration_ms: 1.4526
+  type: 'test'
+  ...
+# Subtest: a burst exceeding the bounded pending-event queue terminates the Job
+ok 178 - a burst exceeding the bounded pending-event queue terminates the Job
+  ---
+  duration_ms: 2.8768
+  type: 'test'
+  ...
+# Subtest: raw stderr and malformed identities never become user-visible diagnostics
+ok 179 - raw stderr and malformed identities never become user-visible diagnostics
+  ---
+  duration_ms: 0.6563
+  type: 'test'
+  ...
+# Subtest: host decoder rejects oversized, truncated, duplicate and secret-bearing frames
+ok 180 - host decoder rejects oversized, truncated, duplicate and secret-bearing frames
+  ---
+  duration_ms: 1.2301
+  type: 'test'
+  ...
+# Subtest: supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors
+ok 181 - supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors
+  ---
+  duration_ms: 0.6386
+  type: 'test'
+  ...
+# Subtest: conversion protocol permits only bounded authorized descriptors and digest results
+ok 182 - conversion protocol permits only bounded authorized descriptors and digest results
+  ---
+  duration_ms: 3.337
+  type: 'test'
+  ...
+# Subtest: duplicate JSON keys are rejected instead of discarding hidden values
+ok 183 - duplicate JSON keys are rejected instead of discarding hidden values
+  ---
+  duration_ms: 0.151
+  type: 'test'
+  ...
+# Subtest: routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results
+ok 184 - routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results
+  ---
+  duration_ms: 60.9344
+  type: 'test'
+  ...
+# Subtest: routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data
+ok 185 - routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data
+  ---
+  duration_ms: 1.8657
+  type: 'test'
+  ...
+# Subtest: workspace boundary validates requests and responses before exposing any capability
+ok 186 - workspace boundary validates requests and responses before exposing any capability
+  ---
+  duration_ms: 0.871
+  type: 'test'
+  ...
+# Subtest: real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths
+ok 187 - real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths
+  ---
+  duration_ms: 1454.6061
+  type: 'test'
+  ...
+# Subtest: creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+ok 188 - creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+  ---
+  duration_ms: 913.1602
+  type: 'test'
+  ...
+# Subtest: a case the publisher has published into can still be opened
+ok 189 - a case the publisher has published into can still be opened
+  ---
+  duration_ms: 543.9066
+  type: 'test'
+  ...
+# Subtest: separate cases never reuse IDs or directories; existing publish root is untouched
+ok 190 - separate cases never reuse IDs or directories; existing publish root is untouched
+  ---
+  duration_ms: 598.5251
+  type: 'test'
+  ...
+# Subtest: configuration changes preserve immutable versions and reject stale concurrent saves
+ok 191 - configuration changes preserve immutable versions and reject stale concurrent saves
+  ---
+  duration_ms: 981.5222
+  type: 'test'
+  ...
+# Subtest: corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+ok 192 - corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+  ---
+  duration_ms: 1795.1157
+  type: 'test'
+  ...
+# Subtest: rejects intersecting roots, traversal IDs, junction parents and linked manifests
+ok 193 - rejects intersecting roots, traversal IDs, junction parents and linked manifests
+  ---
+  duration_ms: 345.467
+  type: 'test'
+  ...
+# Subtest: existing future revision is never overwritten or selected by a failed commit
+ok 194 - existing future revision is never overwritten or selected by a failed commit
+  ---
+  duration_ms: 480.3155
+  type: 'test'
+  ...
+# Subtest: a second case cannot be created inside another case publication tree
+ok 195 - a second case cannot be created inside another case publication tree
+  ---
+  duration_ms: 410.2801
+  type: 'test'
+  ...
+1..195
+# tests 195
+# suites 0
+# pass 194
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 165630.8467
+

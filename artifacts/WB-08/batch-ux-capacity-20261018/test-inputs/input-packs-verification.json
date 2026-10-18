@@ -1,0 +1,211 @@
+{
+  "task": "WB08-BATCH-UX-01-TINPUTS",
+  "status": "passed",
+  "scope": "synthetic archive generation and full CRC/size/SHA readback only",
+  "tRetest": "NOT_RUN",
+  "basic": {
+    "archive": "releases\\portable\\WB08-BATCH-UX-20261018\\test-inputs\\01-基础功能测试-4份合成材料.zip",
+    "archiveBytes": 37820,
+    "archiveSha256": "f771a116ea9d8fd340976bb0a8d42a7a56ba5e778b1e825f42a33f35dcaf9fc2",
+    "fileCount": 4,
+    "materialBytes": 46623,
+    "files": [
+      {
+        "path": "materials/synthetic-small-scan.pdf",
+        "bytes": 46383,
+        "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+      },
+      {
+        "path": "materials/txt-utf8.txt",
+        "bytes": 116,
+        "sha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff"
+      },
+      {
+        "path": "materials/UI-真实标题与重复.txt",
+        "bytes": 75,
+        "sha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266"
+      },
+      {
+        "path": "materials/UI-标题首段同文.txt",
+        "bytes": 49,
+        "sha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907"
+      }
+    ],
+    "crcSizeAndShaVerified": true
+  },
+  "capacityImportOnly": {
+    "archive": "releases\\portable\\WB08-BATCH-UX-20261018\\test-inputs\\02-容量测试-1056MiB-仅导入复开.zip",
+    "archiveBytes": 8060081,
+    "archiveSha256": "010937baf463917bafd016c7bfbdf3bb85ae734d980b1873aacedb224f0c0872",
+    "fileCount": 33,
+    "materialBytes": 1107296256,
+    "files": [
+      {
+        "path": "materials/capacity-01.txt",
+        "bytes": 33554432,
+        "sha256": "6fab3e42795fb68e7b7b303cb97189a2dceaaec5b4eeb14e31d506bf2384dc89"
+      },
+      {
+        "path": "materials/capacity-02.txt",
+        "bytes": 33554432,
+        "sha256": "2efdd17590a39a71ad0300ad093b8e102097d662a45c313852719809f24101ab"
+      },
+      {
+        "path": "materials/capacity-03.txt",
+        "bytes": 33554432,
+        "sha256": "36133e265f5225421a9fb67608d65417ecdfa27d30f6012280e70b1493c26095"
+      },
+      {
+        "path": "materials/capacity-04.txt",
+        "bytes": 33554432,
+        "sha256": "a37355971810a9f4497580d215cd06214d60ab5c83dc7ef8ba162b9593f9c61e"
+      },
+      {
+        "path": "materials/capacity-05.txt",
+        "bytes": 33554432,
+        "sha256": "39bdccf0fe225ce5dcc9fdf861d575903da4790d66673729cb3a7e7f099ee658"
+      },
+      {
+        "path": "materials/capacity-06.txt",
+        "bytes": 33554432,
+        "sha256": "4733fe2314fde694ba63ffdd6c561baa9ff1432077a707748de427ed44da1260"
+      },
+      {
+        "path": "materials/capacity-07.txt",
+        "bytes": 33554432,
+        "sha256": "c9cc8ea27bc6302ecf8d948b2c94b175eb0382158953c9e2afd2001a1fa98e15"
+      },
+      {
+        "path": "materials/capacity-08.txt",
+        "bytes": 33554432,
+        "sha256": "0563de99ba4045cdfdd968267c16cfb5523d5347f63055ef00c7596d768fe022"
+      },
+      {
+        "path": "materials/capacity-09.txt",
+        "bytes": 33554432,
+        "sha256": "ef4627e8dd2c76628eb6a47446a26a011474be798a664351957dd1174e5a230e"
+      },
+      {
+        "path": "materials/capacity-10.txt",
+        "bytes": 33554432,
+        "sha256": "df590ef2cd2894224a3cea89823c646f1790834e859f6401ad95fd34ad6574ce"
+      },
+      {
+        "path": "materials/capacity-11.txt",
+        "bytes": 33554432,
+        "sha256": "23511be72455151ba8580b5421f97f257d88867c8684298f892e7161fd6dea41"
+      },
+      {
+        "path": "materials/capacity-12.txt",
+        "bytes": 33554432,
+        "sha256": "5b2624b55def56cd2ea7b778dd5f0e3e27804d2c97c6741cdc53c6b85aea47b0"
+      },
+      {
+        "path": "materials/capacity-13.txt",
+        "bytes": 33554432,
+        "sha256": "3d901e2c31fa372947b2aeeef922e85c9823874e30dfd732eb82ed83d34fcac9"
+      },
+      {
+        "path": "materials/capacity-14.txt",
+        "bytes": 33554432,
+        "sha256": "e81267c38af6d128d124e28530c12d3d8115e2a1789ba7597082004f6c26af43"
+      },
+      {
+        "path": "materials/capacity-15.txt",
+        "bytes": 33554432,
+        "sha256": "75e61ad0a50f0424b7cfc034da493830aa0e1ecd5fe28df8d09fc092231a0289"
+      },
+      {
+        "path": "materials/capacity-16.txt",
+        "bytes": 33554432,
+        "sha256": "7e45540d78fd84554af88216a81785d7d414b2c6892f1883133dea8ee7644e58"
+      },
+      {
+        "path": "materials/capacity-17.txt",
+        "bytes": 33554432,
+        "sha256": "6ec814d2f1d866ce68ce5a9caac816f4fccc980cb886d19195524b7ed4de2431"
+      },
+      {
+        "path": "materials/capacity-18.txt",
+        "bytes": 33554432,
+        "sha256": "9b19871675d6f48e6e3eea6c32022ffecc5009b98a47119e3211b8a9d23b9924"
+      },
+      {
+        "path": "materials/capacity-19.txt",
+        "bytes": 33554432,
+        "sha256": "cc61da4c0f045bfcf47c2956ddcc94aefd92aca36542ba3756c513eafeeeeed8"
+      },
+      {
+        "path": "materials/capacity-20.txt",
+        "bytes": 33554432,
+        "sha256": "5cc0a492460aae17315571059809a87f4007457bca0db8020839e8345c58afb2"
+      },
+      {
+        "path": "materials/capacity-21.txt",
+        "bytes": 33554432,
+        "sha256": "343b04f3777ffa19346caa8cb7b4e696f3cd684adab16ec2ddd066af6709c48d"
+      },
+      {
+        "path": "materials/capacity-22.txt",
+        "bytes": 33554432,
+        "sha256": "3189ec06a9c2bc8a0787e6c207d774242340e3b10263599bc084362b5e1b226a"
+      },
+      {
+        "path": "materials/capacity-23.txt",
+        "bytes": 33554432,
+        "sha256": "b028c16a63b8bb9879d2337d6872c62b30bde06b60b2a2b6d0745757b85af082"
+      },
+      {
+        "path": "materials/capacity-24.txt",
+        "bytes": 33554432,
+        "sha256": "c02940e47e89c2c3f551653b0d65d5da58a02795b9ecc0954e37814c09cb8bb9"
+      },
+      {
+        "path": "materials/capacity-25.txt",
+        "bytes": 33554432,
+        "sha256": "1ee652989a9c6ae21d158b871c366b2fe0fa57b2df2642632248312d0c80b1cb"
+      },
+      {
+        "path": "materials/capacity-26.txt",
+        "bytes": 33554432,
+        "sha256": "3e0f15c26a88c45066bdcbfd02d2940c75db4a02ec18d712fd0456b394d97de5"
+      },
+      {
+        "path": "materials/capacity-27.txt",
+        "bytes": 33554432,
+        "sha256": "c8a8a9a03a3333e7f193e1b0ba0a9ad40d16cb182aaa9a19e34ee6f48a7429ba"
+      },
+      {
+        "path": "materials/capacity-28.txt",
+        "bytes": 33554432,
+        "sha256": "3263b7640c5c6bfffc57799808d91aad380c27bc7ca9725659c09141add0811d"
+      },
+      {
+        "path": "materials/capacity-29.txt",
+        "bytes": 33554432,
+        "sha256": "e51699d6044a9290590fa248e90958e6bd6a538bb4a3f7a92b2d329a51ee35b7"
+      },
+      {
+        "path": "materials/capacity-30.txt",
+        "bytes": 33554432,
+        "sha256": "3ea7ec2080dbd8ccc683d12a587b6c295b652127346d80b877c0079e8dee1aba"
+      },
+      {
+        "path": "materials/capacity-31.txt",
+        "bytes": 33554432,
+        "sha256": "a6fa6a9cd788ddf697c3c3883767ab6ab692e706d0a456834008c7ec8f487d10"
+      },
+      {
+        "path": "materials/capacity-32.txt",
+        "bytes": 33554432,
+        "sha256": "940c975667cb1a0c0ee22b81d921e66909537c6a00e607d9f33c722e808b1189"
+      },
+      {
+        "path": "materials/capacity-33.txt",
+        "bytes": 33554432,
+        "sha256": "b32983f06b371cd0708aa2d928541e057591219e4dc94e7051962fb6776e74a7"
+      }
+    ],
+    "crcSizeAndShaVerified": true
+  }
+}

@@ -1,0 +1,17 @@
+✔ readiness reads an empty case as named blockers without writing a candidate (849.2153ms)
+✔ internal confirmation preflight derives current facts without requiring an earlier confirmation (7.04ms)
+✔ public readiness cannot treat a freshly echoed preview digest as a committed confirmation (0.4841ms)
+✔ current committed confirmation restores readiness without a caller digest (0.5764ms)
+✔ committed previewDigest must match even when the caller echoes the fresh preview (0.3458ms)
+✔ committed contextDigest must match even when the caller echoes the fresh preview (0.2376ms)
+✔ committed renderDigest must match even when the caller echoes the fresh preview (0.2305ms)
+✔ confirmation binding preserves other blockers in contract order (0.386ms)
+✔ damaged case products cannot be downgraded to incomplete blockers (0.1217ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1600.3278

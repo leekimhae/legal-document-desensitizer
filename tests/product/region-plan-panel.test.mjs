@@ -29,6 +29,8 @@ test('mounted lawyer panel offers final plan, safe page and read-only readiness'
   prepared = prepared.replace("'./ImageRegionPanel'", `'${pathToFileURL(imageOutput).href}'`);
   prepared = prepared.replace("'./case-read-retry.ts'",
     `'${url('desktop/renderer/src/case-read-retry.ts')}'`);
+  prepared = prepared.replace("'./shell-model.ts'",
+    `'${url('desktop/renderer/src/shell-model.ts')}'`);
   const panel = await transformWithEsbuild(prepared, source,
     { loader: 'tsx', jsx: 'automatic', format: 'esm', target: 'esnext' });
   const compiled = join(out, 'RegionPlanPanel.mjs');
@@ -43,7 +45,7 @@ test('mounted lawyer panel offers final plan, safe page and read-only readiness'
   assert.match(markup, /核对当前文本预览/);
   assert.match(markup, /确认当前文本预览/);
   assert.match(markup, /复核就绪检查/);
-  assert.match(markup, /实际发布仍由下一阶段控制/);
+  assert.match(markup, /再明确确认当前预览。发布前还会重新检查/);
   assert.doesNotMatch(markup, /图片材料目前不能生成/);
   assert.equal((markup.match(/disabled=""/g) ?? []).length, 6);
 });

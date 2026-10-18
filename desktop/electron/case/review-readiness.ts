@@ -1,4 +1,20 @@
-import type { ReadinessFacts } from '../../shared/review-readiness-contract.ts';
+import { REVIEW_READINESS_BLOCKERS, reviewReadinessSchema,
+  type PreviewConfirmation, type ReadinessFacts, type ReviewReadiness,
+} from '../../shared/review-readiness-contract.ts';
+
+/** Public readiness needs a verified committed lawyer confirmation. Echoing a
+ * freshly read digest is only a freshness check, never evidence of that click.
+ * The internal confirmation preflight deliberately does not use this gate. */
+export function bindCommittedPreview(reading: ReviewReadiness,
+  witness: PreviewConfirmation | null): ReviewReadiness {
+  const present = new Set(reading.blockers);
+  if (witness === null) present.add('PREVIEW_NOT_CONFIRMED');
+  else if (witness.previewDigest !== reading.previewDigest
+    || witness.contextDigest !== reading.contextDigest
+    || witness.renderDigest !== reading.renderDigest) present.add('PREVIEW_STALE');
+  const blockers = REVIEW_READINESS_BLOCKERS.filter((blocker) => present.has(blocker));
+  return reviewReadinessSchema.parse({ ...reading, ready: blockers.length === 0, blockers });
+}
 
 /** Only recoverable incompleteness becomes a readiness blocker. A damaged
  * ledger, decision trail or image manifest must continue to raise its own

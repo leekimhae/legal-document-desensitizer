@@ -47,7 +47,7 @@ import { PublicationLockError } from '../release/publication-lock.ts';
 import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
 import { parseRegionManifest, readRegionPage, RegionArtifactError, stageRegionProduct,
   verifyRegionManifest } from './region-artifact-store.ts';
-import { readinessSourceProblem } from './review-readiness.ts';
+import { bindCommittedPreview, readinessSourceProblem } from './review-readiness.ts';
 import type { RegionSourceFile, RegionStagePayload } from './region-input-stage.ts';
 import { recheckSafeTextPackage, verifySafeTextPackage } from '../release/safe-text-package.ts';
 import type { SafeTextPackageReference } from '../release/safe-text-package.ts';
@@ -1408,18 +1408,31 @@ export function createCaseController(deps: CaseControllerDeps) {
     { action: 'review.readiness' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
     return await withCaseLock(caseRoot, async (broker) => {
-      return await reviewReadinessInLock(broker, caseRoot,
-        input.workspaceId, input.expectedPreviewDigest);
+      const witness = await committedPreviewWitnessInLock(broker, caseRoot, input.workspaceId);
+      const reading = await reviewReadinessInLock(broker, caseRoot,
+        input.workspaceId, input.expectedPreviewDigest ?? witness?.previewDigest ?? null);
+      return bindCommittedPreview(reading, witness);
     });
   }
 
-  async function previewWitnessInLock(broker: NativePathBroker, caseRoot: string,
-    workspaceId: string): Promise<{ expectedPreviewDigest: string }> {
+  async function committedPreviewWitnessInLock(broker: NativePathBroker, caseRoot: string,
+    workspaceId: string) {
     const stored = await readCommitted(broker, caseRoot, 'review.confirm-preview');
     if (stored.kind === 'refused') throw new CaseRefusal(stored.code);
     const ledger = await readCaseLedger(broker, caseRoot);
     if (!ledger.ok) throw new CaseRefusal(ledger.code);
-    const witness = verifyPreviewWitnessRecord(stored, ledger.rows, workspaceId);
+    try { return verifyPreviewWitnessRecord(stored, ledger.rows, workspaceId); }
+    catch (error) {
+      if (error instanceof PublicationLockError && error.blockers.length === 1
+        && error.blockers[0] === 'PREVIEW_NOT_CONFIRMED') return null;
+      throw error;
+    }
+  }
+
+  async function previewWitnessInLock(broker: NativePathBroker, caseRoot: string,
+    workspaceId: string): Promise<{ expectedPreviewDigest: string }> {
+    const witness = await committedPreviewWitnessInLock(broker, caseRoot, workspaceId);
+    if (witness === null) throw new PublicationLockError(['PREVIEW_NOT_CONFIRMED']);
     const current = await reviewReadinessInLock(broker, caseRoot, workspaceId,
       witness.previewDigest);
     if (current.contextDigest !== witness.contextDigest

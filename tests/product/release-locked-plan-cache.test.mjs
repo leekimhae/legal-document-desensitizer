@@ -37,7 +37,7 @@ function executable(name) {
   } }).outputText;
 }
 const CaseRefusal = new Function(executable('CaseRefusal') + '\nreturn CaseRefusal;')();
-const functions = ['finalPlanInLock', 'reviewReadinessInLock', 'previewWitnessInLock',
+const functions = ['finalPlanInLock', 'reviewReadinessInLock', 'committedPreviewWitnessInLock', 'previewWitnessInLock',
   'preparePublishSafeTextInLock', 'withReleasePlanSnapshot', 'withPublicationLock'];
 const sha256 = text => createHash('sha256').update(text).digest('hex');
 const digest = value => sha256(canonicalDecision(value));

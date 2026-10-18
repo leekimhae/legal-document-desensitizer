@@ -173,8 +173,8 @@ for(const storageVersion of [1,2])test(`${storageVersion===2?'WB05 v2 ':''}final
   const ready = await successful(controller, request(info, 'review.readiness', {
     expectedPreviewDigest: unconfirmed.previewDigest,
   }));
-  assert.equal(ready.ready, true);
-  assert.deepEqual(ready.blockers, []);
+  assert.equal(ready.ready, false, 'reading the preview is not a lawyer confirmation');
+  assert.deepEqual(ready.blockers, ['PREVIEW_NOT_CONFIRMED']);
   assert.equal(ready.contextDigest, unconfirmed.contextDigest);
   await assert.rejects(() => controller.readPublicationPreviewWitness(info.workspaceId),
     (error) => error.code === 'SENSITIVE_RELEASE_PLAN_STALE'
@@ -190,6 +190,18 @@ for(const storageVersion of [1,2])test(`${storageVersion===2?'WB05 v2 ':''}final
   })), confirmed);
   assert.deepEqual(await (await makeController(info)).readPublicationPreviewWitness(info.workspaceId),
     { expectedPreviewDigest: ready.previewDigest });
+  for (const owner of [controller, await makeController(info)]) {
+    for (const expectedPreviewDigest of [null, ready.previewDigest]) {
+      const persisted = await successful(owner, request(info, 'review.readiness', { expectedPreviewDigest }));
+      assert.equal(persisted.ready, true, 'a current saved confirmation survives controller recreation');
+      assert.deepEqual(persisted.blockers, []);
+      assert.equal(persisted.contextDigest, ready.contextDigest);
+    }
+    const staleCaller = await successful(owner, request(info, 'review.readiness', {
+      expectedPreviewDigest: 'f'.repeat(64),
+    }));
+    assert.deepEqual(staleCaller.blockers, ['PREVIEW_STALE']);
+  }
   const pagePath = join(directory, pages[0].image.path);
   const originalPage = await readFile(pagePath);
   await writeFile(pagePath, Buffer.concat([originalPage, Buffer.from([0])]));

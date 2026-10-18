@@ -23,7 +23,7 @@ test('readiness reads an empty case as named blockers without writing a candidat
   const second = await read(first.result.previewDigest);
   assert.equal(second.ok, true, JSON.stringify(second));
   assert.deepEqual(second.result.blockers,
-    ['OCR_SOURCE_CHANGED', 'IMAGE_NOT_RENDERED']);
+    ['OCR_SOURCE_CHANGED', 'PREVIEW_NOT_CONFIRMED', 'IMAGE_NOT_RENDERED']);
   assert.equal(second.result.contextDigest, first.result.contextDigest);
   assert.deepEqual(await readdir(join(info.caseRoot, '05_发布暂存')), before);
 });

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { verifyPreviewWitnessRecord } from '../../desktop/electron/case/case-controller.ts';
 import { bindCommittedPreview } from '../../desktop/electron/case/review-readiness.ts';
@@ -13,7 +15,10 @@ import { releaseErrorSchema } from '../../desktop/shared/release-contract.ts';
 // Execute the private production verifier with controlled disk facts. This
 // isolates error metadata without opening an AppContainer or weakening the
 // separate real disk/IPC acceptance tests.
-const source = await readFile(new URL('../../desktop/electron/case/case-controller.ts', import.meta.url), 'utf8');
+const sourceFile = process.env.WB08_PREVIEW_MAIN_SOURCE
+  ? pathToFileURL(resolve(process.env.WB08_PREVIEW_MAIN_SOURCE))
+  : new URL('../../desktop/electron/case/case-controller.ts', import.meta.url);
+const source = await readFile(sourceFile, 'utf8');
 const tree = ts.createSourceFile('case-controller.ts', source, ts.ScriptTarget.Latest, true);
 const declarations = new Map();
 function visit(node) {
@@ -30,9 +35,14 @@ function executable(name) {
   }).outputText;
 }
 const CaseRefusal = new Function(executable('CaseRefusal') + '\nreturn CaseRefusal;')();
+// Rollup disambiguates this local wrapper from the storage module's lock export.
+// Inject the boundary under its real emitted name; do not rewrite the handler.
+const caseLockName = declarations.get('handleReviewReadiness').getText(tree)
+  .match(/\bwithCaseLock(?:\$\d+)?(?=\s*\()/u)?.[0];
+assert.ok(caseLockName, 'production handler calls the case lock');
 const createHandlers = new Function('readCommitted', 'readCaseLedger', 'verifyPreviewWitnessRecord',
   'reviewReadinessInLock', 'CaseRefusal', 'PublicationLockError', 'REVIEW_READINESS_BLOCKERS',
-  'caseRootOf', 'withCaseLock', 'bindCommittedPreview', 'commitReplace',
+  'caseRootOf', caseLockName, 'bindCommittedPreview', 'commitReplace',
   ['committedPreviewWitnessInLock', 'previewWitnessInLock', 'handleReviewReadiness']
     .map(executable).join('\n')
     + '\nreturn { previewWitnessInLock, handleReviewReadiness };');

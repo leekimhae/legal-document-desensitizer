@@ -34,7 +34,7 @@
 **Interfaces:** committedPreviewWitnessInLock -> 已验证 PreviewConfirmation|null；bindCommittedPreview(ReviewReadiness, PreviewConfirmation|null) -> ReviewReadiness。内部原始预检与现有 publication verifier 保持。
 
 - [x] 修改实际空案回归，echo 摘要仍预期 PREVIEW_NOT_CONFIRMED；执行一次 RED，1 fail/0 skip，确认失败原因正是缺少此 blocker。
-- [ ] 实现锁内可信读取及三摘要绑定；补纯函数、private handler 与真实案件确认/重建回归。
+- [x] 实现锁内可信读取及三摘要绑定；补纯函数、private handler 与真实案件确认/重建回归。
 - [ ] 运行受影响定向测试、typecheck/lint/schema；独立审查，无跳过/超时后才记通过。
 - [ ] 更新范围记录/操作日志并创建对应本地 commit。
 
@@ -44,7 +44,11 @@
 
 **Interfaces:** 新构建 Main 四文件组映射回 C3 既有 chunk 路径；README/manifest 固定点重算；其余清单条目完全保持 C3。
 
-- [ ] 校验 C3 补丁视图112件以及4个Main闭包；构建后仅选 Main 输出，禁止带入性能 Python/native。
-- [ ] 制作六文件现有路径增量，复用成熟原子替换/逆序回滚/精确重试 installer。
-- [ ] 定向 installer/回滚/幂等/路径测试及ZIP逐件CRC/SHA，实际包范围验证。
+- [x] 校验 C3 补丁视图112件以及4个Main闭包；构建后仅选 Main 输出，禁止带入性能 Python/native。
+- [x] 制作六文件现有路径增量，复用成熟原子替换/逆序回滚/精确重试 installer。
+- [x] 定向 installer/回滚/幂等/路径测试及ZIP逐件CRC/SHA，实际包范围验证。
 - [ ] 更新文档/证据，本地 commit；给T安装及未确认→确认→重开明确步骤。
+
+## 2026-10-19 定稿接续
+
+本轮Main负例profile按root-verification.json完成实际Electron空案/自检/安装器/ZIP验证；额外完整区域链V1已通过、V2仍运行，未提前记全套完成。T收到本次小补丁后回读原确认并复核发布，继续保留未验门禁。

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "status": "SCOPED_MAIN_REPAIR_FINALIZED_ZIP_VERIFIED_T_RETEST_PENDING",
+  "profile": "WB08_PREVIEW_CONFIRM_MAIN_STATUS_ONLY",
+  "sourceHead": "20b56243bff53b72ff29b73a6261448e18130cbd",
+  "retainedRuntimeSourceCommit": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "baseManifestSha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1",
+  "candidateManifestSha256": "ccdb7576a1f440c46162d97ed1a9fb12f93cb657819d04b571d878fd77479e2e",
+  "finalBundle": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\final-bundle",
+  "archive": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\WB08-preview-confirm-repair-20b56243.zip",
+    "bytes": 1748595,
+    "sha256": "a79a891dd014f35b697c0f5cd5e98c65e7aa6b5ae1bd3f74881678812587d936",
+    "members": 11,
+    "crcSizeShaVerified": true
+  },
+  "rootVerificationReceipt": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\root-verification.json",
+    "bytes": 7153,
+    "sha256": "e4fa9ee23eaa9c7a6df38270534d7611cab33f7fe020ef0e138fd7296bad28c9"
+  },
+  "checks": {
+    "profile": "WB08_PREVIEW_CONFIRM_MAIN_STATUS_ONLY",
+    "verificationScope": "main-readiness-negative-empty-case-and-repair-installer",
+    "sourceHead": "20b56243bff53b72ff29b73a6261448e18130cbd",
+    "checksVerified": 5,
+    "evidenceFilesVerified": 10,
+    "evidence": [
+      {
+        "check": "portableSelfCheck",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\portable-self-check-node-exit.json",
+        "bytes": 98,
+        "sha256": "92571fed840e9b38426a2519bf0a8d931d2fde24f48f97f93a939157b3a625ef"
+      },
+      {
+        "check": "portableSelfCheck",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\portable-self-check-node-stdout.log",
+        "bytes": 1340,
+        "sha256": "8e77755fde255748515a3609df725305365d328bdcded75715bc811f9f5af640"
+      },
+      {
+        "check": "actualElectronEmptyProbe",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\actual-main-empty-probe-retest-exit.json",
+        "bytes": 163,
+        "sha256": "1f9a7135eacfed4a4a25530cc2046434701861af35206fcbc1a5e33737c003ea"
+      },
+      {
+        "check": "actualElectronEmptyProbe",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\actual-main-empty-probe-retest-stdout.log",
+        "bytes": 23654,
+        "sha256": "dda896927ccaa21314da05f3e0736e459a85db7db397ad9f273f13eec583674d"
+      },
+      {
+        "check": "actualElectronEmptyProbe",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\actual-main-empty-probe-retest-stderr.log",
+        "bytes": 7708,
+        "sha256": "ab82085fdc08764e46d3c0bb69b83724b4f7adbdea42cf246edf56237434a803"
+      },
+      {
+        "check": "actualElectronEmptyProbe",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\actual-main-empty-probe-source.txt",
+        "bytes": 13204,
+        "sha256": "c4836fd22b5d7831625c1f114d01309e2181a295c5bb7663141da64285160af7"
+      },
+      {
+        "check": "installerRegression",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\installer-regression.log",
+        "bytes": 2927,
+        "sha256": "1b5dba93473d29fc6b3948483d5c9b57a86eb51c95fca05fd2c9d16c48082695"
+      },
+      {
+        "check": "mappedPayloadHandlers",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\source-checks\\bundle-handler-green.log",
+        "bytes": 1987,
+        "sha256": "c35146498f88e056474d65aa75d6421fd1819df4bec1a60d1204323f8a8b24c8"
+      },
+      {
+        "check": "physicalPackagePins",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\physical-package-pins.json",
+        "bytes": 362,
+        "sha256": "98d891bd4ce9bc3a21b60e886685e2dab1c69cc03f1d20129e51b6ff8ada7022"
+      },
+      {
+        "check": "physicalPackagePins",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\preview-confirm-fix-20261018\\local-materialization.json",
+        "bytes": 2802,
+        "sha256": "97f57377e82f6070618b9c656faef40c3a4791da0944ff0c40b454acb3da8fa9"
+      }
+    ],
+    "actualPositiveConfirmationProven": false,
+    "wholeUiAcceptance": false,
+    "targetMachineRetest": "PENDING",
+    "signatureRetest": "PENDING",
+    "oldRegionChain": "NOT_COMPLETED_EXTRA_SCOPE",
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "finalFiles": [
+    {
+      "path": "apply-repair.ps1",
+      "bytes": 38615,
+      "sha256": "ef33d4bb6198e77d6fc5bfc66b90361ed126ef69733fd3d6907cd1cc3415e874"
+    },
+    {
+      "path": "apply-repair.cmd",
+      "bytes": 344,
+      "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+    },
+    {
+      "path": "repair-prerequisites.json",
+      "bytes": 18152,
+      "sha256": "f1ae04cd1dbd0f4861bbf3d608f8edfe5fd59bc4e967cb674fc171617881ebdd"
+    },
+    {
+      "path": "repair-contract.json",
+      "bytes": 21636,
+      "sha256": "01110d755a27aa70cd6faf9955c8ce1ce961af6dbb5ff3f74b0ae4a58335677f"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1030,
+      "sha256": "3d4be62e61e0ae7f4c002b8d36c27a12ce31c7b817f6fbd8a6548fec5dc72f4e"
+    },
+    {
+      "path": "payload/out/main/index.js",
+      "bytes": 1958,
+      "sha256": "3f9b185118be24dca0dd701755eed154100c7521b212b9851f56bae075e2ef5b"
+    },
+    {
+      "path": "payload/out/main/chunks/window-CRgHVNod.js",
+      "bytes": 1329085,
+      "sha256": "15b6f9387aa3a2c6f7d504981199ac65ff0a0bfb4b682cbc12fddbcad46ac43a"
+    },
+    {
+      "path": "payload/out/main/chunks/acceptance-material-DlOrjlWm.js",
+      "bytes": 1675,
+      "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03"
+    },
+    {
+      "path": "payload/out/main/chunks/acceptance-ocr-Bm_jXmpm.js",
+      "bytes": 5165,
+      "sha256": "8574dabe8bbf5df0eb9f95e8550437d6cdead15e8050b32567bedce1069f618c"
+    },
+    {
+      "path": "payload/使用说明.txt",
+      "bytes": 2884,
+      "sha256": "c61c8c501570e349437085c8f6b2b35f86da4d410fc4dc53134a72f9b351c1b2"
+    },
+    {
+      "path": "payload/便携清单.json",
+      "bytes": 7230988,
+      "sha256": "ccdb7576a1f440c46162d97ed1a9fb12f93cb657819d04b571d878fd77479e2e"
+    }
+  ],
+  "draftPreserved": true,
+  "actualPositiveConfirmationProvenByEmptyProbe": false,
+  "wholeUiAcceptance": false,
+  "targetMachineRetested": false,
+  "signatureRetested": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

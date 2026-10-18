@@ -1,0 +1,273 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { lstat, mkdir, readFile, readdir, realpath } from 'node:fs/promises';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { app } from 'electron';
+import { createOwnedTestRoot } from '../../tools/regression/owned-test-temp.mjs';
+
+// Run this file as Electron's main entry. It deliberately opens no window and
+// calls only review.readiness on a newly created, owned, activation-v2 case.
+const TASK_ROOT = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(TASK_ROOT, '../..');
+const PACKAGE_ROOT = join(REPO_ROOT, '.task-work', 'ocr-p', '法律文书脱敏助手-便携版');
+const CHUNK_PATH = join(PACKAGE_ROOT, 'out', 'main', 'chunks', 'window-CRgHVNod.js');
+const EXPECTED_BLOCKERS = ['OCR_SOURCE_CHANGED', 'PREVIEW_NOT_CONFIRMED', 'IMAGE_NOT_RENDERED'];
+const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+const sessions = [];
+let owned;
+let probeComplete = false;
+let exitCode = 1;
+const receipt = {
+  schemaVersion: 1,
+  task: 'WB08-PREVIEW-CONFIRM-01',
+  scope: 'actual-package-Electron-controller-empty-case-no-OCR',
+  status: 'running',
+  startedAt: new Date().toISOString(),
+  packageRoot: PACKAGE_ROOT,
+  mainChunk: CHUNK_PATH,
+  electronExecutable: process.execPath,
+  versions: { electron: process.versions.electron, node: process.versions.node },
+  stages: [],
+  queries: [],
+  limitations: {
+    emptyCaseOnly: true,
+    reopenedInSameElectronProcess: true,
+    importsRequested: false,
+    scanOrOcrRequested: false,
+    previewConfirmationRequested: false,
+    confirmedPreviewPositiveCaseVerified: false,
+    rendererOrFullUiVerified: false,
+    functionalAcceptance: false,
+    formalAcceptance: false,
+    distributionAllowed: false,
+    productionReady: false,
+  },
+  cleanup: { channelsReclaimed: false, ownedRootRemoved: false, errors: [] },
+};
+
+function stage(name, details = {}) {
+  const entry = { at: new Date().toISOString(), name, appReady: Boolean(app?.isReady?.()), ...details };
+  receipt.stages.push(entry);
+  process.stderr.write(`${JSON.stringify({ event: 'actual-main-empty-probe-stage', ...entry })}\n`);
+}
+
+function ownerIdentity(info) {
+  return { dev: String(info.dev), ino: String(info.ino), birthtimeNs: String(info.birthtimeNs) };
+}
+
+function fileMetadata(info) {
+  return { ...ownerIdentity(info), mode: String(info.mode), size: String(info.size),
+    mtimeNs: String(info.mtimeNs), ctimeNs: String(info.ctimeNs) };
+}
+
+function errorRecord(error) {
+  return { name: error?.name ?? 'Error', code: error?.code ?? null,
+    message: error?.message ?? String(error), stack: error?.stack ?? null };
+}
+
+async function snapshotTree(root) {
+  const rootCanonical = await realpath(root);
+  const ownCanonical = await realpath(owned.path);
+  const ownedPart = relative(ownCanonical, rootCanonical);
+  assert.ok(ownedPart && !isAbsolute(ownedPart) && ownedPart !== '..'
+    && !ownedPart.startsWith(`..\\`) && !ownedPart.startsWith('../'),
+  'snapshot root must remain within this invocation\'s owned directory');
+  const entries = [];
+  async function visit(path, name) {
+    const info = await lstat(path, { bigint: true });
+    assert.equal(info.isSymbolicLink(), false, `snapshot refuses a link: ${name}`);
+    if (info.isDirectory()) {
+      entries.push({ path: name, kind: 'directory', ...fileMetadata(info) });
+      for (const child of (await readdir(path)).sort())
+        await visit(join(path, child), name === '.' ? child : `${name}/${child}`);
+      return;
+    }
+    assert.equal(info.isFile(), true, `unexpected case object: ${name}`);
+    const bytes = await readFile(path);
+    const after = await lstat(path, { bigint: true });
+    assert.deepEqual(fileMetadata(after), fileMetadata(info), `file changed while snapshotting: ${name}`);
+    entries.push({ path: name, kind: 'file', ...fileMetadata(info), sha256: sha256(bytes) });
+  }
+  await visit(root, '.');
+  return entries;
+}
+
+async function snapshotCase(internalRoot, publishParent) {
+  // userData and engine recovery roots are separate from both case trees.
+  return { internal: await snapshotTree(internalRoot), publication: await snapshotTree(publishParent) };
+}
+
+async function queryReadiness(channel, workspaceId, expectedPreviewDigest, phase, roots) {
+  stage('query:snapshot-before:start', { phase });
+  const before = await snapshotCase(roots.internalRoot, roots.publishParent);
+  stage('query:snapshot-before:end', { phase });
+  const input = { protocolVersion: 1, requestId: randomUUID(), workspaceId,
+    action: 'review.readiness', expectedPreviewDigest };
+  stage('query:controller-handle:start', { phase, requestId: input.requestId });
+  const response = await channel.controller.handle(input, () => true);
+  stage('query:controller-handle:end', { phase, ok: response.ok });
+  const after = await snapshotCase(roots.internalRoot, roots.publishParent);
+  stage('query:snapshot-after:end', { phase });
+  const unchanged = isDeepStrictEqual(after, before);
+  receipt.queries.push({ phase, request: input, response, caseFilesUnchanged: unchanged,
+    snapshotBeforeSha256: sha256(JSON.stringify(before)),
+    snapshotAfterSha256: sha256(JSON.stringify(after)),
+    snapshotEntries: before.internal.length + before.publication.length,
+    ...(unchanged ? {} : { before, after }) });
+  assert.deepEqual(after, before, `${phase}: readiness query modified case files or metadata`);
+  assert.equal(response.protocolVersion, 1);
+  assert.equal(response.requestId, input.requestId);
+  assert.equal(response.ok, true, JSON.stringify(response));
+  assert.equal(response.result.ready, false);
+  assert.deepEqual(response.result.blockers, EXPECTED_BLOCKERS);
+  assert.match(response.result.previewDigest, /^[a-f0-9]{64}$/);
+  assert.match(response.result.contextDigest, /^[a-f0-9]{64}$/);
+  assert.equal(response.result.renderDigest, null);
+  stage('query:assertions-passed', { phase });
+  return response.result;
+}
+
+// Electron waits for the main ESM entry to finish evaluating before ready.
+// Starting this async function without awaiting it at module scope lets that
+// evaluation finish while runProbe waits for app.whenReady().
+async function runProbe() {
+try {
+  stage('entry');
+  assert.ok(process.versions.electron && app?.whenReady, 'execute with the portable Electron runtime, without ELECTRON_RUN_AS_NODE');
+  stage('owned-root:create:start');
+  owned = await createOwnedTestRoot('actual-main-empty-', TASK_ROOT);
+  const ownInfo = await lstat(owned.path, { bigint: true });
+  receipt.ownedRoot = { path: owned.path, canonicalPath: await realpath(owned.path),
+    identity: ownerIdentity(ownInfo) };
+  stage('owned-root:create:end', { path: owned.path });
+  const userData = join(owned.path, 'electron-user-data');
+  await mkdir(userData);
+  app.setPath('userData', userData);
+  stage('app-ready:wait', { userData });
+  await app.whenReady();
+  stage('app-ready:resolved');
+
+  const chunkBytes = await readFile(CHUNK_PATH);
+  receipt.mainChunkBytes = chunkBytes.length;
+  receipt.mainChunkSha256 = sha256(chunkBytes);
+  stage('main-chunk:import:start');
+  const { W: WorkspaceStore, n: nativeCaseChannel, A: nativeReleaseChannel,
+    w: withCaseLock, C: CaseSessionRegistry } = await import(pathToFileURL(CHUNK_PATH).href);
+  for (const exported of [WorkspaceStore, nativeCaseChannel, nativeReleaseChannel,
+    withCaseLock, CaseSessionRegistry]) assert.equal(typeof exported, 'function');
+  stage('main-chunk:import:end');
+  const packageMetadata = JSON.parse(await readFile(join(PACKAGE_ROOT, 'package.json'), 'utf8'));
+  assert.match(packageMetadata.version, /^\d+\.\d+\.\d+$/);
+  const internalRoot = join(owned.path, 'workspaces');
+  const publishParent = join(owned.path, 'publication-parent');
+  const recoveryRoot = join(owned.path, 'engine-recovery');
+  for (const path of [internalRoot, publishParent, recoveryRoot]) await mkdir(path);
+  stage('case-roots:created');
+  const roots = { installRoot: PACKAGE_ROOT, recoveryRoot };
+  const store = new WorkspaceStore(internalRoot, packageMetadata.version);
+  const session = new CaseSessionRegistry();
+  sessions.push(session);
+  stage('channels:initial:create:start');
+  const channel = nativeCaseChannel(store, roots, session);
+  const releases = nativeReleaseChannel(store, channel, roots);
+  assert.equal(channel.session, session);
+  assert.equal(releases.session, session);
+  stage('channels:initial:create:end');
+  // nativeCaseChannel enables the product storage policy before store.create.
+  stage('workspace:create:start');
+  const created = await store.create(publishParent, 'WB08 预览确认实际 Main 空案探针');
+  const workspaceId = created.workspaceId;
+  assert.equal(created.storageFormat, 'activation-v2');
+  receipt.createdCase = created;
+  stage('workspace:create:end', { workspaceId });
+  stage('session:initial:open:start');
+  assert.equal((await session.switchTo(workspaceId, {
+    prepare: async (id) => { await store.open(id); },
+  })).ok, true);
+  stage('session:initial:open:end');
+  const storage = await store.storageContext(workspaceId);
+  stage('native-owner-identity:start');
+  receipt.ownedRoot.nativeIdentity = await withCaseLock(storage.caseRoot,
+    async (broker) => (await broker.inspect(owned.path)).identity, storage);
+  stage('native-owner-identity:end');
+  receipt.initialCaseSnapshot = await snapshotCase(internalRoot, publishParent);
+  stage('snapshot:initial:complete');
+  const snapshotRoots = { internalRoot, publishParent };
+  const first = await queryReadiness(channel, workspaceId, null, 'initial-null', snapshotRoots);
+  const echo = await queryReadiness(channel, workspaceId, first.previewDigest, 'echo-fresh-digest', snapshotRoots);
+  assert.deepEqual(echo, first);
+
+  stage('session:initial:reclaim:start');
+  assert.equal(await session.reclaimAll(), true, 'first controller session did not reclaim');
+  stage('session:initial:reclaim:end');
+  const reopenedStore = new WorkspaceStore(internalRoot, packageMetadata.version);
+  const reopenedSession = new CaseSessionRegistry();
+  sessions.push(reopenedSession);
+  stage('channels:reconstructed:create:start');
+  const reopenedChannel = nativeCaseChannel(reopenedStore, roots, reopenedSession);
+  const reopenedReleases = nativeReleaseChannel(reopenedStore, reopenedChannel, roots);
+  assert.equal(reopenedReleases.session, reopenedSession);
+  assert.notEqual(reopenedSession.bootId, session.bootId);
+  stage('channels:reconstructed:create:end');
+  stage('session:reconstructed:open:start');
+  assert.equal((await reopenedSession.switchTo(workspaceId, {
+    prepare: async (id) => { await reopenedStore.open(id); },
+  })).ok, true);
+  stage('session:reconstructed:open:end');
+  assert.equal(await reopenedStore.storageFormat(workspaceId), 'activation-v2');
+  const reopened = await queryReadiness(reopenedChannel, workspaceId, null,
+    'reconstructed-store-and-channels-null', snapshotRoots);
+  assert.deepEqual(reopened, first);
+  receipt.reconstruction = { firstBootId: session.bootId, reopenedBootId: reopenedSession.bootId,
+    sameWorkspaceId: workspaceId, storeAndCaseAndReleaseChannelsRecreated: true };
+  probeComplete = true;
+  stage('probe:assertions-complete');
+} catch (error) {
+  receipt.error = errorRecord(error);
+  stage('probe:error', { error: receipt.error });
+} finally {
+  stage('cleanup:start');
+  let reclaimed = true;
+  for (const session of [...sessions].reverse()) {
+    try {
+      stage('cleanup:session-reclaim:start', { bootId: session.bootId });
+      if (!await session.reclaimAll()) {
+        reclaimed = false;
+        receipt.cleanup.errors.push({ message: 'case/release session did not reclaim', bootId: session.bootId });
+      }
+      stage('cleanup:session-reclaim:end', { bootId: session.bootId });
+    } catch (error) {
+      reclaimed = false;
+      receipt.cleanup.errors.push(errorRecord(error));
+    }
+  }
+  receipt.cleanup.channelsReclaimed = reclaimed;
+  if (owned && reclaimed) {
+    try {
+      // The helper checks the originally retained dev/ino, canonical parent and
+      // root identity before recursive removal. It never discovers by prefix.
+      stage('cleanup:owned-root-remove:start', { path: owned.path });
+      await owned.remove({ recursive: true });
+      receipt.cleanup.ownedRootRemoved = true;
+      stage('cleanup:owned-root-remove:end');
+    } catch (error) {
+      receipt.cleanup.errors.push(errorRecord(error));
+    }
+  }
+  exitCode = probeComplete && reclaimed && receipt.cleanup.ownedRootRemoved
+    && receipt.cleanup.errors.length === 0 ? 0 : 1;
+  receipt.status = exitCode === 0 ? 'passed-scoped-empty-case-only' : 'failed';
+  receipt.finishedAt = new Date().toISOString();
+  receipt.exitCode = exitCode;
+  stage('result:emit', { exitCode, status: receipt.status });
+  await new Promise((done) => process.stdout.write(`${JSON.stringify(receipt)}\n`, done));
+  app.exit(exitCode);
+}
+}
+
+void runProbe().catch((error) => {
+  process.stderr.write(`${JSON.stringify({ event: 'actual-main-empty-probe-finalizer-error', error: errorRecord(error) })}\n`);
+  app.exit(1);
+});

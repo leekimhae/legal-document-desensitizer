@@ -1,0 +1,25 @@
+✔ publication refuses missing and stale safe images with their named current blockers (1.738ms)
+✔ a missing render with an unchanged text preview produces a valid ordered IPC refusal (1.8768ms)
+✔ publication preserves the current policy reason when the confirmed context changes (0.1264ms)
+✔ an unchanged confirmed witness still supplies only its durable preview digest (0.1375ms)
+✔ public handler keeps an entirely absent confirmation unconfirmed for null and echoed caller digests (5.4275ms)
+✔ public handler restores a valid saved confirmation for null but preserves explicit caller staleness (2.4905ms)
+✔ public handler refuses a committed previewDigest mismatch even with the fresh caller preview (0.9503ms)
+✔ public handler refuses a committed contextDigest mismatch even with the fresh caller preview (4.09ms)
+✔ public handler refuses a committed renderDigest mismatch even with the fresh caller preview (0.7691ms)
+✔ public handler preserves refused confirmation storage as a hard refusal before computing readiness (0.689ms)
+✔ public handler preserves invalid ledger as a hard refusal before computing readiness (0.3972ms)
+✔ public handler preserves missing commit with a surviving ledger as a hard refusal before computing readiness (0.3136ms)
+✔ public handler preserves missing ledger with a surviving commit as a hard refusal before computing readiness (0.2759ms)
+✔ public handler preserves mismatched operation as a hard refusal before computing readiness (0.3152ms)
+✔ public handler preserves pending latest confirmation as a hard refusal before computing readiness (0.3267ms)
+✔ public handler preserves divergent confirmation payload as a hard refusal before computing readiness (0.3156ms)
+✔ public helper does not downgrade any near-match publication error to an absent confirmation (0.4921ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 654.6925

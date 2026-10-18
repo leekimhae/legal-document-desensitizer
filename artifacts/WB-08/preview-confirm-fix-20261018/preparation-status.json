@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "status": "MAIN_ONLY_DRAFT_PREPARED_ROOT_VERIFICATION_PENDING",
+  "sourceHead": "20b56243bff53b72ff29b73a6261448e18130cbd",
+  "retainedRuntimeSourceCommit": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "retainedC3ManifestSha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1",
+  "sourceBoundFiles": 182,
+  "changedMainSourcePaths": [
+    "desktop/electron/case/case-controller.ts",
+    "desktop/electron/case/review-readiness.ts"
+  ],
+  "payloadEntries": 6,
+  "prerequisites": 106,
+  "declaredEntries": 30449,
+  "declaredBytes": 3847362547,
+  "closureVerified": true,
+  "fixedPointVerified": true,
+  "unchangedC3ManifestEntriesVerified": true,
+  "pureTests": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "redExitCode": 1
+  },
+  "staticChecks": {
+    "javascriptFiles": 5,
+    "javascriptFailures": 0,
+    "windowsPowerShellMajor": 5,
+    "utf8ParseErrors": 0,
+    "firstAnsiParseFailurePreserved": true
+  },
+  "pending": [
+    "installer synthetic regression and bounded retry tests",
+    "root actual package flow and source/build execution binding",
+    "root finalization and exact ZIP CRC size SHA verification",
+    "T installation and targeted retest"
+  ],
+  "installerExecuted": false,
+  "nativeExecuted": false,
+  "physicalPackageModified": false,
+  "targetMachineRetested": false,
+  "finalized": false,
+  "zipCreated": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

@@ -1,0 +1,505 @@
+{
+  "checkedAt": "2026-10-18T06:27:06.158Z",
+  "passed": true,
+  "scope": "local six-payload materialization of actual delivered repair, real packaged Main IPC auto batch of four synthetic materials with full MinerU model; no diagnostic overlays",
+  "sourceCommit": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "productSourcesClean": true,
+  "appRoot": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\app",
+  "payloadChecks": [
+    {
+      "path": "tools/mineru/integrity.py",
+      "bytes": 14090,
+      "sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56",
+      "actualPayloadMatched": true
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 66560,
+      "sha256": "4d06323afeb41b689ca3dd25395f87153cdf0da451866f380edce154e13772cd",
+      "actualPayloadMatched": true
+    },
+    {
+      "path": "start-portable.cmd",
+      "bytes": 304,
+      "sha256": "c95fd0d5ecd3c924b15db62906a34fa1f62778ba89b37113d4ea0b25924d09f1",
+      "actualPayloadMatched": true
+    },
+    {
+      "path": "自检.cmd",
+      "bytes": 321,
+      "sha256": "e1e12c24019dd17d560b6dad422503d12f6aeb4900ce0b97eed2f50bbef28e94",
+      "actualPayloadMatched": true
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 2406,
+      "sha256": "6d62a92b756372c18768ab16d84e9ba5ca188da8fcd8ea2b31cfc5e0b1f4c711",
+      "actualPayloadMatched": true
+    },
+    {
+      "path": "便携清单.json",
+      "bytes": 7230988,
+      "sha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1",
+      "actualPayloadMatched": true
+    }
+  ],
+  "appChecks": [
+    {
+      "path": "out/main/chunks/acceptance-material-DlOrjlWm.js",
+      "bytes": 1675,
+      "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/main/chunks/acceptance-ocr-Bm_jXmpm.js",
+      "bytes": 5165,
+      "sha256": "8574dabe8bbf5df0eb9f95e8550437d6cdead15e8050b32567bedce1069f618c",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/main/chunks/window-CRgHVNod.js",
+      "bytes": 1327909,
+      "sha256": "9b02af1f5e876c9fef7633a84e5463dc88539f88841f3e89e34915962d3dbbd5",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/main/index.js",
+      "bytes": 1958,
+      "sha256": "3f9b185118be24dca0dd701755eed154100c7521b212b9851f56bae075e2ef5b",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/preload/index.js",
+      "bytes": 548847,
+      "sha256": "3b05e25726bf5e2effbb59fd97132a7ed565a11a9bdfaaf4bf9727370946fc77",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/renderer/assets/index-pw1gFk_b.css",
+      "bytes": 15894,
+      "sha256": "6866dd2965aa7bc155a7b6ee8a71a0091a686772eccb5d6850e6a712bc8743d0",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/renderer/assets/index-uxeVokJN.js",
+      "bytes": 480367,
+      "sha256": "d82df296af9e5eac808455d218cdec197c6852af34078bc8f6d029a1d609570d",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/renderer/assets/styles-ByVS3RDp.css",
+      "bytes": 25110,
+      "sha256": "b8a6959e26ea47d7ffe6ed29d86aecc824ed861a215474faf0a28eb77bfb27e1",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/renderer/assets/styles-CMEvOzeT.js",
+      "bytes": 749769,
+      "sha256": "59617a110388743cd4c214165074c8dcb454873be8d6b7aa5a1788dded9608ed",
+      "frozenSourceMatched": true
+    },
+    {
+      "path": "out/renderer/index.html",
+      "bytes": 672,
+      "sha256": "c9ed2763e6f55f027c25567b11027dbb7de4dc1767e69e7032e5082ceaf44b7e",
+      "frozenSourceMatched": true
+    }
+  ],
+  "repairBundle": {
+    "bytes": 1501119,
+    "sha256": "f7340af251d4a29c82d3df13a0b57635c12442b4ffbead54da4db749e58d62e3"
+  },
+  "driverExit": {
+    "exitCode": 0,
+    "signal": null,
+    "elapsedMs": 321165
+  },
+  "batch": {
+    "batchId": "52f8599c-eada-4f0a-9282-d126882b1acc",
+    "state": "completed",
+    "items": [
+      {
+        "materialId": "dd700981-ffe5-442d-8ead-3b8c1aee6058",
+        "state": "succeeded",
+        "engine": "mineru"
+      },
+      {
+        "materialId": "638472d0-b1eb-43cd-abf5-d687b5ed0993",
+        "state": "succeeded",
+        "engine": "markitdown"
+      },
+      {
+        "materialId": "4b32df1a-11a0-4d5b-b432-3fefe81a9f4e",
+        "state": "succeeded",
+        "engine": "markitdown"
+      },
+      {
+        "materialId": "18103caa-c837-4030-a1a8-e215b2667d93",
+        "state": "succeeded",
+        "engine": "markitdown"
+      }
+    ]
+  },
+  "pdf": {
+    "jobId": "50e1e942-e6f3-44ac-9f22-e25d00187bf1",
+    "materialId": "dd700981-ffe5-442d-8ead-3b8c1aee6058",
+    "bytes": 4200,
+    "sha256": "7b3dd4b118daad43227f1bbe88b3ed5c8f82652ddfb25089406674927a5c3d30",
+    "receiptMatched": true,
+    "sourceSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+    "pageCount": 2,
+    "blockCount": 12,
+    "totalChars": 94,
+    "blankRatePermille": 0,
+    "garbledRatePermille": 0,
+    "assets": [
+      {
+        "path": "document.md",
+        "bytes": 605,
+        "sha256": "6a610a572b1d4025b6a1852fd16da06d5f70afc13a1850e1a771a7cb0e4ed19c"
+      },
+      {
+        "path": "pages/page-0001.png",
+        "bytes": 30452,
+        "sha256": "5d779e19ef2770612ebe1f011c51c7a43abfef6041e3e03469a172e4198e809e"
+      },
+      {
+        "path": "pages/page-0002.png",
+        "bytes": 30845,
+        "sha256": "a00809b577663acb79a71ffa49b443463eea612fbeb076139d8c08b79c62cb56"
+      }
+    ]
+  },
+  "normalModelProgress": [
+    {
+      "at": "2026-10-18T06:17:13.041Z",
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "at": "2026-10-18T06:17:13.051Z",
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "at": "2026-10-18T06:18:08.627Z",
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "at": "2026-10-18T06:18:20.840Z",
+      "stage": "rendering",
+      "percent": 50
+    },
+    {
+      "at": "2026-10-18T06:18:20.968Z",
+      "stage": "recognizing",
+      "percent": 60
+    },
+    {
+      "at": "2026-10-18T06:20:25.478Z",
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "at": "2026-10-18T06:20:25.484Z",
+      "stage": "complete",
+      "percent": 100
+    }
+  ],
+  "native": [
+    {
+      "jobId": "f548e3fc-1404-42fb-add0-fbedd9b63753",
+      "engine": "markitdown",
+      "hostPid": 36336,
+      "workerPid": 35228,
+      "exited": {
+        "at": "2026-10-18T06:16:05.191Z",
+        "engine": "markitdown",
+        "hostPid": 36336,
+        "type": "host",
+        "event": "exited",
+        "jobId": "f548e3fc-1404-42fb-add0-fbedd9b63753",
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "cleaned": {
+        "at": "2026-10-18T06:16:24.710Z",
+        "engine": "markitdown",
+        "hostPid": 36336,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "f548e3fc-1404-42fb-add0-fbedd9b63753",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    },
+    {
+      "jobId": "461b9225-86d9-4658-aaf1-eaae7b3c9cb8",
+      "engine": "markitdown",
+      "hostPid": 30740,
+      "workerPid": 31292,
+      "exited": {
+        "at": "2026-10-18T06:16:16.197Z",
+        "engine": "markitdown",
+        "hostPid": 30740,
+        "type": "host",
+        "event": "exited",
+        "jobId": "461b9225-86d9-4658-aaf1-eaae7b3c9cb8",
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "cleaned": {
+        "at": "2026-10-18T06:16:37.128Z",
+        "engine": "markitdown",
+        "hostPid": 30740,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "461b9225-86d9-4658-aaf1-eaae7b3c9cb8",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    },
+    {
+      "jobId": "50e1e942-e6f3-44ac-9f22-e25d00187bf1",
+      "engine": "mineru",
+      "hostPid": 5184,
+      "workerPid": 35472,
+      "exited": {
+        "at": "2026-10-18T06:20:26.039Z",
+        "engine": "mineru",
+        "hostPid": 5184,
+        "type": "host",
+        "event": "exited",
+        "jobId": "50e1e942-e6f3-44ac-9f22-e25d00187bf1",
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "cleaned": {
+        "at": "2026-10-18T06:20:53.136Z",
+        "engine": "mineru",
+        "hostPid": 5184,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "50e1e942-e6f3-44ac-9f22-e25d00187bf1",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    },
+    {
+      "jobId": "1701086f-f672-43c0-9111-6abd0370cf16",
+      "engine": "markitdown",
+      "hostPid": 16320,
+      "workerPid": 34256,
+      "exited": {
+        "at": "2026-10-18T06:17:25.598Z",
+        "engine": "markitdown",
+        "hostPid": 16320,
+        "type": "host",
+        "event": "exited",
+        "jobId": "1701086f-f672-43c0-9111-6abd0370cf16",
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "cleaned": {
+        "at": "2026-10-18T06:17:36.678Z",
+        "engine": "markitdown",
+        "hostPid": 16320,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "1701086f-f672-43c0-9111-6abd0370cf16",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    },
+    {
+      "jobId": "5ab415e1-3d4d-44ff-a79b-b7cd752027d0",
+      "engine": "markitdown",
+      "hostPid": 34344,
+      "workerPid": 40420,
+      "exited": {
+        "at": "2026-10-18T06:17:54.540Z",
+        "engine": "markitdown",
+        "hostPid": 34344,
+        "type": "host",
+        "event": "exited",
+        "jobId": "5ab415e1-3d4d-44ff-a79b-b7cd752027d0",
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "cleaned": {
+        "at": "2026-10-18T06:18:03.675Z",
+        "engine": "markitdown",
+        "hostPid": 34344,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "5ab415e1-3d4d-44ff-a79b-b7cd752027d0",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    }
+  ],
+  "cleanup": {
+    "sidecarRuntime": [],
+    "mineruRuntime": [],
+    "caseLeaseFiles": []
+  },
+  "processesAfter": [],
+  "noTimeoutCancelSkip": true,
+  "packageUnchangedDuringRun": true,
+  "limitations": {
+    "tMachineRetestPerformed": false,
+    "tOnlyInstallerRealModeValidated": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "portableSelfCheck": {
+    "conclusion": "PORTABLE-SELF-CHECK-OK",
+    "exitCode": 0,
+    "signal": null,
+    "elapsedMs": 9146,
+    "scope": "targeted self-check using actual packaged runtime and manifest-declared physical package root; independent profile",
+    "problems": [],
+    "counts": {
+      "declaredEntries": 30449,
+      "declaredBytes": 3847360893,
+      "countedEntries": 30449,
+      "countedBytes": 3847360893,
+      "verifiedEntries": 30448,
+      "missingEntries": 0,
+      "mismatchedEntries": 0,
+      "manifestBytes": 7230988
+    },
+    "runtime": {
+      "electron": {
+        "path": "runtime/electron/electron.exe",
+        "insideRoot": true,
+        "status": 0,
+        "version": "v44.1.1"
+      },
+      "python": {
+        "path": ".runtime/python/python.exe",
+        "insideRoot": true,
+        "status": 0,
+        "version": "Python 3.12.10"
+      }
+    },
+    "engineStatus": 0,
+    "engineCategories": [
+      "email"
+    ],
+    "engineFindingCount": 1,
+    "launch": {
+      "program": "runtime/electron/electron.exe",
+      "programInsideRoot": true,
+      "argumentsInsideRoot": true,
+      "applicationManifestPresent": true
+    }
+  },
+  "relocation": {
+    "original": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\app",
+    "next": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\法律文书脱敏助手-便携版",
+    "fileBytesUnchanged": true,
+    "verifiedFileCount": 16,
+    "evidence": "relocation.json"
+  },
+  "currentAppRoot": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\法律文书脱敏助手-便携版",
+  "portableSelfCheckHistory": [
+    {
+      "conclusion": "PORTABLE-SELF-CHECK-FAILED",
+      "exitCode": 1,
+      "scope": "unchanged local materialization directory basename app",
+      "problems": [
+        "the package directory app is not the declared 法律文书脱敏助手-便携版"
+      ],
+      "counts": {
+        "declaredEntries": 30449,
+        "declaredBytes": 3847360893,
+        "countedEntries": 30449,
+        "countedBytes": 3847360893,
+        "verifiedEntries": 30448,
+        "missingEntries": 0,
+        "mismatchedEntries": 0,
+        "manifestBytes": 7230988
+      },
+      "runtime": {
+        "electron": {
+          "path": "runtime/electron/electron.exe",
+          "insideRoot": true,
+          "status": 0,
+          "version": "v44.1.1"
+        },
+        "python": {
+          "path": ".runtime/python/python.exe",
+          "insideRoot": true,
+          "status": 0,
+          "version": "Python 3.12.10"
+        }
+      },
+      "engineStatus": 0,
+      "engineCategories": [
+        "email"
+      ],
+      "engineFindingCount": 1,
+      "launch": {
+        "program": "runtime/electron/electron.exe",
+        "programInsideRoot": true,
+        "argumentsInsideRoot": true,
+        "applicationManifestPresent": true
+      }
+    },
+    {
+      "conclusion": "PORTABLE-SELF-CHECK-OK",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 9146,
+      "scope": "targeted self-check using actual packaged runtime and manifest-declared physical package root; independent profile",
+      "problems": [],
+      "counts": {
+        "declaredEntries": 30449,
+        "declaredBytes": 3847360893,
+        "countedEntries": 30449,
+        "countedBytes": 3847360893,
+        "verifiedEntries": 30448,
+        "missingEntries": 0,
+        "mismatchedEntries": 0,
+        "manifestBytes": 7230988
+      },
+      "runtime": {
+        "electron": {
+          "path": "runtime/electron/electron.exe",
+          "insideRoot": true,
+          "status": 0,
+          "version": "v44.1.1"
+        },
+        "python": {
+          "path": ".runtime/python/python.exe",
+          "insideRoot": true,
+          "status": 0,
+          "version": "Python 3.12.10"
+        }
+      },
+      "engineStatus": 0,
+      "engineCategories": [
+        "email"
+      ],
+      "engineFindingCount": 1,
+      "launch": {
+        "program": "runtime/electron/electron.exe",
+        "programInsideRoot": true,
+        "argumentsInsideRoot": true,
+        "applicationManifestPresent": true
+      }
+    }
+  ],
+  "sourceFreezeAfterRelocation": {
+    "head": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+    "productSourcesClean": true
+  }
+}

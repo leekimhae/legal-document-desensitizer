@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "frozen-six-file-payload-metadata-zip-and-normal-contract-only",
+  "sourceCommit": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "baseZipSha256": "9e577beceb8071de2dbe11f48df9c62dfefeff2e1afa0ee868703f9bdb598f3f",
+  "baseManifestSha256": "19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173",
+  "contract": {
+    "path": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\artifacts\\WB-08\\ocr-integrity-fix-20261018\\repair-bundle\\repair-contract.json",
+    "bytes": 21616,
+    "sha256": "061faa848c7fcea2ce65371f3642896faa2774195857ed9049380ffbae880ae8"
+  },
+  "bundle": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\artifacts\\WB-08\\ocr-integrity-fix-20261018\\repair-bundle",
+  "payload": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\artifacts\\WB-08\\ocr-integrity-fix-20261018\\repair-bundle\\payload",
+  "payloadRows": [
+    {
+      "path": "tools/mineru/integrity.py",
+      "bytes": 14090,
+      "sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56"
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 66560,
+      "sha256": "4d06323afeb41b689ca3dd25395f87153cdf0da451866f380edce154e13772cd"
+    },
+    {
+      "path": "start-portable.cmd",
+      "bytes": 304,
+      "sha256": "c95fd0d5ecd3c924b15db62906a34fa1f62778ba89b37113d4ea0b25924d09f1"
+    },
+    {
+      "path": "自检.cmd",
+      "bytes": 321,
+      "sha256": "e1e12c24019dd17d560b6dad422503d12f6aeb4900ce0b97eed2f50bbef28e94"
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 2406,
+      "sha256": "6d62a92b756372c18768ab16d84e9ba5ca188da8fcd8ea2b31cfc5e0b1f4c711"
+    },
+    {
+      "path": "便携清单.json",
+      "bytes": 7230988,
+      "sha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1"
+    }
+  ],
+  "archive": {
+    "path": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\artifacts\\WB-08\\ocr-integrity-fix-20261018\\WB08-ocr-integrity-repair-c3a96dd0.zip",
+    "bytes": 1501119,
+    "sha256": "f7340af251d4a29c82d3df13a0b57635c12442b4ffbead54da4db749e58d62e3"
+  },
+  "zipMembers": 11,
+  "allZipCrcSizeShaVerified": true,
+  "manifest": {
+    "bytes": 7230988,
+    "sha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1",
+    "entries": 30449,
+    "unpackedBytes": 3847360893
+  },
+  "newNativeHostPinsVerifier": true,
+  "normalContractCheck": {
+    "exitCode": 0,
+    "verified": true,
+    "targetWrites": false
+  },
+  "nativeOrModelRun": false,
+  "targetRun": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

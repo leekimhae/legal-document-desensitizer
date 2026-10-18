@@ -1,0 +1,234 @@
+{
+  "scope": "Local materialization of actual six-file repair payload; not installer real-mode validation",
+  "sourceCommit": "c3a96dd0770094fec36cf60e9a99ec94c4d29831",
+  "productSourcesClean": true,
+  "baseManifestSha256": "19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173",
+  "newManifestSha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1",
+  "baseNextVerified": [
+    "tools/mineru/integrity.py",
+    "out/native/MineruHost.exe",
+    "start-portable.cmd",
+    "自检.cmd",
+    "使用说明.txt",
+    "便携清单.json"
+  ],
+  "prerequisitesVerified": [
+    ".runtime/mineru-3.4.5-cpu/python/python.exe",
+    ".runtime/mineru-3.4.5-cpu/python/python312._pth",
+    ".runtime/python/python.exe",
+    ".runtime/python/python312._pth",
+    "out/main/chunks/acceptance-material-DlOrjlWm.js",
+    "out/main/chunks/acceptance-ocr-Bm_jXmpm.js",
+    "out/main/chunks/window-CRgHVNod.js",
+    "out/main/index.js",
+    "out/native/PathBroker.exe",
+    "out/native/SecretPrompt.exe",
+    "out/native/SidecarHost.exe",
+    "out/preload/index.js",
+    "out/renderer/assets/index-pw1gFk_b.css",
+    "out/renderer/assets/index-uxeVokJN.js",
+    "out/renderer/assets/styles-ByVS3RDp.css",
+    "out/renderer/assets/styles-CMEvOzeT.js",
+    "out/renderer/index.html",
+    "package.json",
+    "python-core/desensitizer_core/__main__.py",
+    "python-core/desensitizer_core/markitdown_adapter.py",
+    "python-core/desensitizer_core/markitdown_runtime.py",
+    "python-core/desensitizer_core/mineru_adapter.py",
+    "python-core/desensitizer_core/mineru_ocr.py",
+    "python-core/desensitizer_core/mineru_scored.py",
+    "python-core/desensitizer_core/mineru_worker.py",
+    "python-core/desensitizer_core/ocr_quality.py",
+    "python-core/desensitizer_core/publish/__init__.py",
+    "python-core/desensitizer_core/publish/agent_access.py",
+    "python-core/desensitizer_core/publish/agent_index.py",
+    "python-core/desensitizer_core/publish/atomic_release.py",
+    "python-core/desensitizer_core/publish/final_text.py",
+    "python-core/desensitizer_core/publish/publication_v2.py",
+    "python-core/desensitizer_core/publish/release_allowlist.py",
+    "python-core/desensitizer_core/publish/safe_markdown.py",
+    "python-core/desensitizer_core/publish/signature_v2.py",
+    "python-core/desensitizer_core/publish/windows_acl.py",
+    "python-core/desensitizer_core/sensitive/__init__.py",
+    "python-core/desensitizer_core/sensitive/audit.py",
+    "python-core/desensitizer_core/sensitive/batch.py",
+    "python-core/desensitizer_core/sensitive/categories.py",
+    "python-core/desensitizer_core/sensitive/checked_io.py",
+    "python-core/desensitizer_core/sensitive/container.py",
+    "python-core/desensitizer_core/sensitive/context.py",
+    "python-core/desensitizer_core/sensitive/decisions.py",
+    "python-core/desensitizer_core/sensitive/folding.py",
+    "python-core/desensitizer_core/sensitive/manual.py",
+    "python-core/desensitizer_core/sensitive/migration_v2.py",
+    "python-core/desensitizer_core/sensitive/passphrase.py",
+    "python-core/desensitizer_core/sensitive/preview.py",
+    "python-core/desensitizer_core/sensitive/recovery.py",
+    "python-core/desensitizer_core/sensitive/regions.py",
+    "python-core/desensitizer_core/sensitive/resolution.py",
+    "python-core/desensitizer_core/sensitive/review.py",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py",
+    "python-core/desensitizer_core/sensitive/rules/_entity.py",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py",
+    "python-core/desensitizer_core/sensitive/rules/_lexicon.py",
+    "python-core/desensitizer_core/sensitive/rules/account.py",
+    "python-core/desensitizer_core/sensitive/rules/address.py",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py",
+    "python-core/desensitizer_core/sensitive/rules/case_number.py",
+    "python-core/desensitizer_core/sensitive/rules/court.py",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py",
+    "python-core/desensitizer_core/sensitive/rules/email.py",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py",
+    "python-core/desensitizer_core/sensitive/rules/name.py",
+    "python-core/desensitizer_core/sensitive/rules/organization.py",
+    "python-core/desensitizer_core/sensitive/rules/phone.py",
+    "python-core/desensitizer_core/sensitive/rules/plate.py",
+    "python-core/desensitizer_core/sensitive/scan.py",
+    "python-core/desensitizer_core/sensitive/signature.py",
+    "python-core/desensitizer_core/sensitive/source_binding.py",
+    "python-core/desensitizer_core/sensitive/unicode_text.py",
+    "python-core/desensitizer_core/sensitive/vault.py",
+    "python-core/desensitizer_core/sensitive/verify.py",
+    "python-core/desensitizer_core/sidecar_worker.py",
+    "python-core/desensitizer_core/stdio_runtime.py",
+    "references/licenses/T00.2-license-baseline.json",
+    "references/markitdown/runtime-lock.json",
+    "references/mineru/acquisition.json",
+    "references/mineru/advisory-policy.json",
+    "references/mineru/licenses/cobble/BSD-2-Clause-template.txt",
+    "references/mineru/licenses/cobble/UPSTREAM-README.rst",
+    "references/mineru/licenses/et-xmlfile/LICENCE.python",
+    "references/mineru/licenses/et-xmlfile/LICENCE.rst",
+    "references/mineru/licenses/flatbuffers/LICENSE",
+    "references/mineru/licenses/loguru/LICENSE",
+    "references/mineru/licenses/magika/LICENSE",
+    "references/mineru/licenses/mineru-model/Apache-2.0.txt",
+    "references/mineru/licenses/mineru-model/UPSTREAM-README.md",
+    "references/mineru/licenses/mineru/Apache-2.0.txt",
+    "references/mineru/licenses/mineru/LICENSE.md",
+    "references/mineru/licenses/openpyxl/LICENCE.rst",
+    "references/mineru/licenses/tokenizers/LICENSE",
+    "references/mineru/ocr-policy.json",
+    "references/mineru/offline-bundle.json",
+    "references/mineru/README.md",
+    "references/mineru/runtime-lock.json",
+    "references/mineru/sbom.cdx.json",
+    "references/mineru/supplemental-licenses.json",
+    "references/mineru/vulnerability-review.json",
+    "references/runtime/python-3.12.10-embed-amd64.files.json",
+    "tools/mineru/model_policy.py",
+    "tools/portable-start.mjs"
+  ],
+  "unchangedAppSourceBindings": [
+    {
+      "path": "out/main/chunks/acceptance-material-DlOrjlWm.js",
+      "sha256": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03"
+    },
+    {
+      "path": "out/main/chunks/acceptance-ocr-Bm_jXmpm.js",
+      "sha256": "8574dabe8bbf5df0eb9f95e8550437d6cdead15e8050b32567bedce1069f618c"
+    },
+    {
+      "path": "out/main/chunks/window-CRgHVNod.js",
+      "sha256": "9b02af1f5e876c9fef7633a84e5463dc88539f88841f3e89e34915962d3dbbd5"
+    },
+    {
+      "path": "out/main/index.js",
+      "sha256": "3f9b185118be24dca0dd701755eed154100c7521b212b9851f56bae075e2ef5b"
+    },
+    {
+      "path": "out/preload/index.js",
+      "sha256": "3b05e25726bf5e2effbb59fd97132a7ed565a11a9bdfaaf4bf9727370946fc77"
+    },
+    {
+      "path": "out/renderer/assets/index-pw1gFk_b.css",
+      "sha256": "6866dd2965aa7bc155a7b6ee8a71a0091a686772eccb5d6850e6a712bc8743d0"
+    },
+    {
+      "path": "out/renderer/assets/index-uxeVokJN.js",
+      "sha256": "d82df296af9e5eac808455d218cdec197c6852af34078bc8f6d029a1d609570d"
+    },
+    {
+      "path": "out/renderer/assets/styles-ByVS3RDp.css",
+      "sha256": "b8a6959e26ea47d7ffe6ed29d86aecc824ed861a215474faf0a28eb77bfb27e1"
+    },
+    {
+      "path": "out/renderer/assets/styles-CMEvOzeT.js",
+      "sha256": "59617a110388743cd4c214165074c8dcb454873be8d6b7aa5a1788dded9608ed"
+    },
+    {
+      "path": "out/renderer/index.html",
+      "sha256": "c9ed2763e6f55f027c25567b11027dbb7de4dc1767e69e7032e5082ceaf44b7e"
+    }
+  ],
+  "nativeIdle": true,
+  "entries": [
+    {
+      "path": "tools/mineru/integrity.py",
+      "old": {
+        "bytes": 12730,
+        "sha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95"
+      },
+      "next": {
+        "bytes": 14090,
+        "sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56"
+      }
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "old": {
+        "bytes": 66560,
+        "sha256": "e10148c8d5ce5ae7317c3cb25a6a450f703ee4771dfa389a440eb5dafb6cb06f"
+      },
+      "next": {
+        "bytes": 66560,
+        "sha256": "4d06323afeb41b689ca3dd25395f87153cdf0da451866f380edce154e13772cd"
+      }
+    },
+    {
+      "path": "start-portable.cmd",
+      "old": {
+        "bytes": 295,
+        "sha256": "f907c07fdb24dabfc3749d738777db661523ae240ec776d3f36444811819a1c6"
+      },
+      "next": {
+        "bytes": 304,
+        "sha256": "c95fd0d5ecd3c924b15db62906a34fa1f62778ba89b37113d4ea0b25924d09f1"
+      }
+    },
+    {
+      "path": "自检.cmd",
+      "old": {
+        "bytes": 312,
+        "sha256": "71fb8417bb1ee01cc433faf192d1d883d3c0d322f7e12d348cdc1e3042f894c3"
+      },
+      "next": {
+        "bytes": 321,
+        "sha256": "e1e12c24019dd17d560b6dad422503d12f6aeb4900ce0b97eed2f50bbef28e94"
+      }
+    },
+    {
+      "path": "使用说明.txt",
+      "old": {
+        "bytes": 2406,
+        "sha256": "ec71cb363ab6dd45bc5ae7d84ab10d17c1a473792a388ce52ad8dcf414fbba44"
+      },
+      "next": {
+        "bytes": 2406,
+        "sha256": "6d62a92b756372c18768ab16d84e9ba5ca188da8fcd8ea2b31cfc5e0b1f4c711"
+      }
+    },
+    {
+      "path": "便携清单.json",
+      "old": {
+        "bytes": 7230988,
+        "sha256": "19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173"
+      },
+      "next": {
+        "bytes": 7230988,
+        "sha256": "4ccf966b7a0cb8fd927cfa49f8e19619be67815e8d64a10630486bb3a5199ae1"
+      }
+    }
+  ]
+}

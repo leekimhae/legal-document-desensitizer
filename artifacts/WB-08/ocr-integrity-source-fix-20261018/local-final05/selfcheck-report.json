@@ -1,0 +1,60 @@
+{
+  "conclusion": "PORTABLE-SELF-CHECK-FAILED",
+  "problems": [
+    "the package directory app is not the declared 法律文书脱敏助手-便携版"
+  ],
+  "profile": "full",
+  "appVersion": "0.1.0",
+  "rootIsLauncherParent": true,
+  "counts": {
+    "declaredEntries": 30449,
+    "declaredBytes": 3847360893,
+    "countedEntries": 30449,
+    "countedBytes": 3847360893,
+    "verifiedEntries": 30448,
+    "missingEntries": 0,
+    "mismatchedEntries": 0,
+    "manifestBytes": 7230988
+  },
+  "runtime": {
+    "electron": {
+      "path": "runtime/electron/electron.exe",
+      "insideRoot": true,
+      "status": 0,
+      "version": "v44.1.1"
+    },
+    "python": {
+      "path": ".runtime/python/python.exe",
+      "insideRoot": true,
+      "status": 0,
+      "version": "Python 3.12.10"
+    }
+  },
+  "engine": {
+    "coreInsideRoot": true,
+    "status": 0,
+    "report": {
+      "policyVersion": "sensitive-policy-v2",
+      "ruleSetVersion": "sensitive-rules-v4",
+      "catalogSize": 12,
+      "implementedSize": 12,
+      "findingCount": 1,
+      "verifiedCount": 1,
+      "categoriesFound": [
+        "email"
+      ],
+      "enabledCount": 1,
+      "disabledCount": 11,
+      "elapsedMs": 0.117
+    },
+    "stderrBytes": 0,
+    "stderrTail": "",
+    "stdoutTail": "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v4\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+  },
+  "launch": {
+    "program": "runtime/electron/electron.exe",
+    "programInsideRoot": true,
+    "argumentsInsideRoot": true,
+    "applicationManifestPresent": true
+  }
+}

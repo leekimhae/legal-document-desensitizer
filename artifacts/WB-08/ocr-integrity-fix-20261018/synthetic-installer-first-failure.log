@@ -1,0 +1,61 @@
+✔ installer is present before exercising any mutable synthetic target (0.719ms)
+✔ synthetic apply replaces exactly six existing files and retains six verified backups (1615.7696ms)
+✔ all-six candidate state is idempotent without a new backup or write (2612.5369ms)
+✔ four identical application bytes preserve original, interrupted and fully applied state classification (3792.7247ms)
+✔ one candidate mixed with four originals is rejected before backup or writes (1130.2532ms)
+✔ wrong original bytes and wrong payload SHA stop before all writes (2072.5461ms)
+✔ each missing or modified unchanged host prerequisite blocks original and already-applied states (87661.9246ms)
+✔ injected failure after each write restores all originals and keeps backup (10536.2326ms)
+✔ real SID/ProfileList plus LocalAppData account mismatch blocks synthetic writes (404.9849ms)
+✔ real junction in target ancestor blocks before backup and does not touch sibling data (523.8573ms)
+✔ live related process and unknown path stop without process termination (1053.4536ms)
+✔ incomplete, unsafe, null third-old, malformed types and open shapes are refused (5599.8763ms)
+✖ normal contract pins six baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints (404.1833ms)
+✔ script shares old repair mutex and UTF8 wrapper without kill or native operations (0.6534ms)
+✔ each interrupted one-through-five write prefix is refused before backup and writes (5442.2552ms)
+✔ the unchanged host prerequisite set is complete and excludes every replaced path (0.1946ms)
+✔ synthetic scope cannot name a sibling or a non-owned target (381.4949ms)
+✔ a reparse point in the payload is refused before backup and leaves target originals intact (1130.0107ms)
+✔ a non-final candidate contract is unavailable to the normal T apply path (369.5063ms)
+✔ replace helper exists with bounded 1175 retry before exercising native writes (1.3006ms)
+✔ 1175 once then actual atomic replacement succeeds after all guards run again (514.2877ms)
+✔ exhausted 1175 stops after four attempts without altering either file (1057.2494ms)
+✔ non1175 IOException is refused on its first attempt (375.7781ms)
+✔ same low word from another HRESULT facility is refused on its first attempt (382.3548ms)
+✔ source mutation between attempts refuses before another native replace (478.9164ms)
+✔ destination mutation between attempts refuses before another native replace (470.8345ms)
+✔ a newly active target process blocks the next attempt (463.7088ms)
+✔ a junction introduced between attempts is refused before another native replace (489.8788ms)
+✔ a real no-delete-share lock records its actual code and cannot weaken retry filtering (416.7721ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129554.3789
+
+✖ failing tests:
+
+test at artifacts\WB-08\ocr-integrity-fix-20261018\repair-bundle\apply-repair.test.mjs:135:1
+✖ normal contract pins six baseline files and the complete unchanged host prerequisites rather than trusting synthetic fingerprints (404.1833ms)
+  AssertionError [ERR_ASSERTION]: #< CLIXML
+  <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>����׼���״�ʹ��ģ�顣</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>����׼���״�ʹ��ģ�顣</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><S S="Error">CONTRACT_INVALID_x000D__x000A_</S><S S="Error">����λ�� ��:32 �ַ�: 177_x000D__x000A_</S><S S="Error">+ ... -or$Value.sha256-cnotmatch'^[a-f0-9]{64}$'){throw 'CONTRACT_INVALID'}_x000D__x000A_</S><S S="Error">+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~_x000D__x000A_</S><S S="Error">    + CategoryInfo          : OperationStopped: (CONTRACT_INVALID:String) [], RuntimeException_x000D__x000A_</S><S S="Error">    + FullyQualifiedErrorId : CONTRACT_INVALID_x000D__x000A_</S><S S="Error"> _x000D__x000A_</S></Objs>
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-batch-ux-capacity/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ocr-integrity-fix-20261018/repair-bundle/apply-repair.test.mjs:139:46)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

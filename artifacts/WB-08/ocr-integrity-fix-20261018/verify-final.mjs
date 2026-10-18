@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync,writeFileSync,lstatSync } from 'node:fs';
+import { dirname,join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { readCentralDirectory,readEntry } from '../../../tools/portable/zip-read.mjs';
+const here=dirname(fileURLToPath(import.meta.url)),bundle=join(here,'repair-bundle');
+const hash=raw=>createHash('sha256').update(raw).digest('hex');
+const pin=JSON.parse(readFileSync(join(here,'base-pin.json'))),delivery=JSON.parse(readFileSync(join(here,'delivery-identity.json'))),contractRaw=readFileSync(join(bundle,'repair-contract.json')),contract=JSON.parse(contractRaw);
+const paths=['tools/mineru/integrity.py','out/native/MineruHost.exe','start-portable.cmd','自检.cmd','使用说明.txt','便携清单.json'];
+assert.equal(contract.finalized,true);assert.equal(contract.productSourceCommit,'c3a96dd0770094fec36cf60e9a99ec94c4d29831');assert.equal(delivery.sourceCommit,contract.productSourceCommit);
+assert.equal(contract.baseZipSha256,'9e577beceb8071de2dbe11f48df9c62dfefeff2e1afa0ee868703f9bdb598f3f');assert.equal(pin.baseManifestSha256,'19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173');
+assert.deepEqual(contract.entries.map(row=>row.path),paths);assert.equal(contract.prerequisites.length,106);assert.deepEqual(contract.prerequisites,pin.prerequisites);
+const baseByPath=new Map(pin.entries.map(row=>[row.path,row])),payloadRows=[];
+for(const entry of contract.entries){const raw=readFileSync(join(bundle,'payload',entry.path)),old=baseByPath.get(entry.path);assert.deepEqual(entry.old,{bytes:old.bytes,sha256:old.sha256});assert.deepEqual(entry.next,{bytes:raw.length,sha256:hash(raw)});payloadRows.push({path:entry.path,...entry.next});}
+for(const value of [contract,delivery])for(const key of ['functionalAcceptance','distributionAllowed','productionReady'])assert.equal(value[key],false);
+assert.equal(delivery.formalAcceptance,false);
+const manifestRaw=readFileSync(join(bundle,'payload/便携清单.json')),manifest=JSON.parse(manifestRaw),rows=new Map(manifest.entries.map(row=>[row.path,row]));
+assert.equal(manifest.declaredEntries,30449);assert.equal(manifest.entries.length+1,30449);assert.equal(manifest.declaredBytes,manifest.entries.reduce((n,row)=>n+row.bytes,0)+manifestRaw.length);
+for(const entry of contract.entries.filter(row=>row.path!=='便携清单.json'))assert.deepEqual((({bytes,sha256})=>({bytes,sha256}))(rows.get(entry.path)),entry.next);
+for(const row of contract.prerequisites)assert.deepEqual((({bytes,sha256})=>({bytes,sha256}))(rows.get(row.path)),{bytes:row.bytes,sha256:row.sha256});
+assert.match(readFileSync(join(bundle,'payload/使用说明.txt'),'utf8'),new RegExp(String(manifest.declaredBytes)));
+for(const name of ['start-portable.cmd','自检.cmd'])assert.ok([...readFileSync(join(bundle,'payload',name))].every(byte=>byte<128),'CMD must be ASCII');
+const integrityHash=contract.entries.find(row=>row.path==='tools/mineru/integrity.py').next.sha256;
+assert.ok(readFileSync(join(bundle,'payload/out/native/MineruHost.exe')).includes(Buffer.from(integrityHash,'utf16le')),'new native host does not embed the new verifier hash');
+const archive=delivery.archive.path,info=lstatSync(archive);assert.ok(info.isFile()&&!info.isSymbolicLink());const zipRaw=readFileSync(archive);assert.equal(zipRaw.length,delivery.archive.bytes);assert.equal(hash(zipRaw),delivery.archive.sha256);
+const names=['apply-repair.ps1','apply-repair.cmd','repair-prerequisites.json','repair-contract.json','README.txt',...paths.map(path=>'payload/'+path)];
+assert.deepEqual(readCentralDirectory(archive).map(row=>row.name).sort(),names.toSorted());
+for(const name of names){const member=readEntry(archive,name);assert.equal(member.crcAgrees,true);assert.equal(member.sizeAgrees,true);assert.equal(member.sha256,hash(readFileSync(join(bundle,name))));}
+const quote=value=>"'"+value.replaceAll("'","''")+"'";
+const script=`$ErrorActionPreference='Stop'\n. ([scriptblock]::Create([IO.File]::ReadAllText(${quote(join(bundle,'apply-repair.ps1'))},[Text.Encoding]::UTF8))) -DefinitionsOnly\n$contract=Get-Content -LiteralPath ${quote(join(bundle,'repair-contract.json'))} -Raw -Encoding UTF8|ConvertFrom-Json\nAssert-RepairContract $contract $false\nWrite-Output 'FINAL_NORMAL_CONTRACT_OK'`;
+const check=spawnSync(join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:15000});assert.equal(check.error,undefined);assert.equal(check.status,0,check.stderr);assert.match(check.stdout,/FINAL_NORMAL_CONTRACT_OK/);
+const result={schemaVersion:1,status:'passed',scope:'frozen-six-file-payload-metadata-zip-and-normal-contract-only',sourceCommit:contract.productSourceCommit,baseZipSha256:contract.baseZipSha256,baseManifestSha256:pin.baseManifestSha256,contract:{path:join(bundle,'repair-contract.json'),bytes:contractRaw.length,sha256:hash(contractRaw)},bundle,payload:join(bundle,'payload'),payloadRows,archive:delivery.archive,zipMembers:names.length,allZipCrcSizeShaVerified:true,manifest:{bytes:manifestRaw.length,sha256:hash(manifestRaw),entries:manifest.declaredEntries,unpackedBytes:manifest.declaredBytes},newNativeHostPinsVerifier:true,normalContractCheck:{exitCode:check.status,verified:true,targetWrites:false},nativeOrModelRun:false,targetRun:false,functionalAcceptance:false,formalAcceptance:false,distributionAllowed:false,productionReady:false};
+writeFileSync(join(here,'final-verification.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

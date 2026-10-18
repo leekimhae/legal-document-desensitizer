@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-and-synthetic-tested-not-finalized",
+  "replacementFiles": 6,
+  "unchangedCriticalPrerequisites": 106,
+  "baseManifestSha256": "19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173",
+  "initialInstallerSuite": {
+    "tests": 29,
+    "passed": 28,
+    "failed": 1,
+    "log": "synthetic-installer-first-failure.log",
+    "failure": "extra Electron prerequisite exceeded unchanged 32MiB fingerprint budget"
+  },
+  "correction": "removed extra Electron runtime executable prerequisite; preserved all source IPC renderer native and policy prerequisites and the 32MiB budget",
+  "targetedAfterCorrection": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "synthetic-installer-targeted-green.log"
+  },
+  "builderAndZipAfterCorrection": {
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "builder-green.log"
+  },
+  "initialSuiteCoveredSixRollbackPoints": true,
+  "initialSuiteCoveredMixedStatesFingerprintsJunctionsCaseSentinelsAndExactHresult": true,
+  "failingEvidenceRetained": true,
+  "finalContractPresent": false,
+  "realPayloadPresent": false,
+  "nativeOrModelRun": false,
+  "realTargetRun": false,
+  "commitCreated": false,
+  "sourceHashes": [
+    {
+      "path": "build-repair.mjs",
+      "bytes": 14418,
+      "sha256": "893c67554765463a94520e2f7a1286c5eb9ba6b42520ce75ccba47ac84277a2e"
+    },
+    {
+      "path": "builder.test.mjs",
+      "bytes": 4966,
+      "sha256": "62691ed0c623e196be0225fe9170800b32d54b33248f843630b712dfef91792e"
+    },
+    {
+      "path": "zip-builder.test.mjs",
+      "bytes": 942,
+      "sha256": "1956d0007a8d60dbd3ff6e0368be8aa60009dd28517011b5d92321a51b1fbc12"
+    },
+    {
+      "path": "replace-retry.ps1",
+      "bytes": 1022,
+      "sha256": "3e51bb7c98b07960489841d7768983ab0e7af9719e1ab0d1682b832ab3e08799"
+    },
+    {
+      "path": "replace-retry.test.mjs",
+      "bytes": 8709,
+      "sha256": "1c9ed39eed0e8847e620a86b4e3d47ce46005ef27efd4425df10d3feb3addf3b"
+    },
+    {
+      "path": "repair-bundle/apply-repair.ps1",
+      "bytes": 38587,
+      "sha256": "b7a12e306164c8cd225bdee11c7d044a76225d9325c1d5fdb12929e532757967"
+    },
+    {
+      "path": "repair-bundle/apply-repair.cmd",
+      "bytes": 344,
+      "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+    },
+    {
+      "path": "repair-bundle/apply-repair.test.mjs",
+      "bytes": 18643,
+      "sha256": "25deed0a1440fabbc1a639094cb11c0faedf667d8f061cd0df5d5d2e5787fab8"
+    },
+    {
+      "path": "repair-bundle/repair-prerequisites.json",
+      "bytes": 18217,
+      "sha256": "2e0c41fc90e01705e59065ffe499a9ae62519bba52294a18f3c4eb6a16341c37"
+    },
+    {
+      "path": "base-pin.json",
+      "bytes": 20623,
+      "sha256": "4fe9b2ba39bf24266b6565e2d490d166e50f628b37c50893612693bf9b0bab3c"
+    }
+  ],
+  "remaining": [
+    "explicit final source commit from parent",
+    "frozen native host build and integration verification",
+    "finalize payload metadata and small ZIP",
+    "actual fixed OCR verification and T-machine retest"
+  ],
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "targetPathReview": {
+    "claimedDoubledSeparatorReproduced": false,
+    "implementationTargetChanged": false,
+    "sourceBackslashCharacters": 10,
+    "runtimeBackslashCharacters": 5,
+    "generatedPowershellLiteralBackslashCharacters": 5,
+    "normalAccountPrefixAndCanonicalProbeExitCode": 0,
+    "controlledDoubledSeparatorProbeExitCode": 1,
+    "targetWrites": false,
+    "independentExpectationRegression": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "exitCode": 0,
+      "log": "target-path-confirmed-green.log"
+    },
+    "evidence": "target-path-verification.json"
+  }
+}

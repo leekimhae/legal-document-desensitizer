@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "taskId": "WB08-BATCH-UX-01",
+  "recordedDate": "2026-10-18",
+  "status": "T_RETEST_IN_PROGRESS_OCR_RUNTIME_INTEGRITY_UNRESOLVED",
+  "scope": "User-supplied T-machine screenshots and direct user statements. No raw T process output, exit codes, current workspace UUID, or independent T disk-state collection.",
+  "candidate": {
+    "sourceCommit": "6f4936772307aa34b29f9f4d1d4b40925300b0a6",
+    "archiveSha256": "9e577beceb8071de2dbe11f48df9c62dfefeff2e1afa0ee868703f9bdb598f3f",
+    "identityBasis": "Conversation continuity with delivered candidate; T screenshot does not independently hash the running package.",
+    "tInstallRoot": "C:\\Users\\T\\Desktop\\WB08-1018简化\\法律文书脱敏助手-便携版",
+    "startCommand": "start-portable.cmd",
+    "startRootUserConfirmed": true,
+    "diskDeviceType": "NOT_INDEPENDENTLY_VERIFIED"
+  },
+  "batchObservation": {
+    "evidenceType": "UI_USER_SCREENSHOT",
+    "screenshot": "batch-failure.png",
+    "processed": 4,
+    "total": 4,
+    "displayedState": "本批异常停止",
+    "retryableDisplayedCount": 1,
+    "visibleMaterialResults": [
+      {
+        "name": "synthetic-small-scan.pdf",
+        "state": "failed",
+        "errorCode": "RUNTIME_INTEGRITY"
+      },
+      {
+        "name": "txt-utf8.txt",
+        "state": "succeeded"
+      }
+    ],
+    "remainingMaterialCount": 2,
+    "remainingMaterialResults": "NOT_VISIBLE_IN_SCREENSHOT",
+    "batchId": null,
+    "workspaceId": null
+  },
+  "ocrAttemptObservation": {
+    "evidenceType": "UI_USER_SCREENSHOT",
+    "screenshot": "mineru-attempt-details.png",
+    "completedAt": "2026-10-18T04:49:24.980Z",
+    "totalElapsedMs": 168154,
+    "sampledPages": [
+      1,
+      2
+    ],
+    "routeReasons": [
+      "IMAGE_DOMINANT",
+      "NO_TEXT_LAYER"
+    ],
+    "visibleAttempts": [
+      {
+        "engine": "MinerU",
+        "version": "3.4.5",
+        "elapsedMs": 126128,
+        "state": "failed",
+        "errorCode": "RUNTIME_INTEGRITY"
+      }
+    ],
+    "otherEngineAttemptVisible": false,
+    "scopeLimit": "Displayed receipt only; not raw host/worker telemetry or proof of the exact failing integrity branch."
+  },
+  "twoFilesStreamObservation": {
+    "evidenceType": "UI_USER_SCREENSHOT",
+    "screenshot": "two-files-streams.png",
+    "operation": "PowerShell Get-Item -LiteralPath <file> -Stream * | Select-Object Stream,Length",
+    "files": [
+      {
+        "relativePath": "references/mineru/runtime-lock.json",
+        "visibleStreams": [
+          {
+            "stream": ":$DATA",
+            "length": 5223939
+          }
+        ]
+      },
+      {
+        "relativePath": ".runtime/mineru-3.4.5-cpu/python/python.exe",
+        "visibleStreams": [
+          {
+            "stream": ":$DATA",
+            "length": 104952
+          }
+        ]
+      }
+    ],
+    "scopeLimit": "No additional named streams displayed for these two files; this does not enumerate all runtime streams or prove AppContainer readability."
+  },
+  "tOrdinaryIdentityTreeCheck": {
+    "evidenceType": "UI_USER_SCREENSHOT",
+    "screenshot": "runtime-tree-ok.png",
+    "interpreterRelativePath": ".runtime/mineru-3.4.5-cpu/python/python.exe",
+    "interpreterFlags": [
+      "-I",
+      "-B"
+    ],
+    "operation": "integrity.load_lock(root/references/mineru/runtime-lock.json); integrity.verify_tree(root/.runtime/mineru-3.4.5-cpu, lock[files])",
+    "visibleOutput": [
+      "CHECKING_LOCK",
+      "CHECKING_RUNTIME",
+      "RUNTIME_TREE_OK {'files': 25764, 'bytes': 3230830454}"
+    ],
+    "files": 25764,
+    "bytes": 3230830454,
+    "promptReturned": true,
+    "rawStdoutCollected": false,
+    "processExitCode": null,
+    "scopeLimit": "Ordinary user Python runtime-tree check reported success in screenshot. Does not exercise the native host, AppContainer identity, model loading, or OCR."
+  },
+  "localOrdinaryIdentityTreeCheck": {
+    "evidenceType": "PARENT_REPORTED_LOCAL_TOOL_RESULT",
+    "files": 25764,
+    "bytes": 3230830454,
+    "elapsedSeconds": 53.922,
+    "processExitCode": 0,
+    "scope": "Read-only verify_tree on exact locally extracted candidate; ordinary identity only. Parent to attach raw local evidence if retained."
+  },
+  "diagnosis": {
+    "rootCause": "UNRESOLVED",
+    "excludedClaims": [
+      "No claim that ZIP corruption is proved.",
+      "No claim that two-file ADS check excludes all security or permission issues.",
+      "No claim that ordinary-identity tree verification proves the isolated OCR path is healthy."
+    ],
+    "nextGate": "Local frozen-package isolated OCR now reproduces RUNTIME_INTEGRITY at checking 10 before model loading. Identify the exact precheck exception while preserving the T failure; no further T operations required at this point."
+  },
+  "acceptance": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "cleanEnvironmentVerified": false,
+    "wb09FreezeReady": false
+  },
+  "screenshots": [
+    {
+      "file": "batch-failure.png",
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-47d09d0b-1569-4edf-8d45-1403387a538a.png",
+      "evidenceType": "UI_USER_SCREENSHOT",
+      "scope": "BATCH_UI",
+      "bytes": 494047,
+      "sha256": "28652f5cc9b116eed9777cbc367b162f0d950859e4dbfff8d056adec9d6bee9f",
+      "width": 2400,
+      "height": 1284
+    },
+    {
+      "file": "mineru-attempt-details.png",
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-039163a7-518e-48bb-8272-2940116db11a.png",
+      "evidenceType": "UI_USER_SCREENSHOT",
+      "scope": "OCR_ATTEMPT_UI",
+      "bytes": 113763,
+      "sha256": "4243f51b85b427d177071338a8a83459ebd53a029fbd2a7245e1f8a77c3a3fef",
+      "width": 1189,
+      "height": 239
+    },
+    {
+      "file": "two-files-streams.png",
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-cd0cc831-cb41-49bd-8c69-29e788526297.png",
+      "evidenceType": "UI_USER_SCREENSHOT",
+      "scope": "ADS_POWERSHELL_UI",
+      "bytes": 187144,
+      "sha256": "5116364a33861199321882b1e987bdfc956d1e33adba943b01c84947d90cc5e0",
+      "width": 1046,
+      "height": 890
+    },
+    {
+      "file": "runtime-tree-ok.png",
+      "sourcePath": "C:\\Users\\29628\\AppData\\Local\\Temp\\codex-clipboard-865c3f18-e70c-449a-811e-d3913c62730f.png",
+      "evidenceType": "UI_USER_SCREENSHOT",
+      "scope": "RUNTIME_TREE_POWERSHELL_UI",
+      "bytes": 289229,
+      "sha256": "25f8b62899bcec176f9a513006ecf25b27186a594d853c7e6dd5c7be96088393",
+      "width": 1043,
+      "height": 529
+    }
+  ],
+  "localIsolatedBatchReproduction": {
+    "evidenceType": "LOCAL_AUTOMATED_FROZEN_PACKAGE_REPRODUCTION",
+    "scope": "Once-only actual frozen-package Main IPC four-material batch reproduction",
+    "status": "REPRODUCED_RUNTIME_INTEGRITY_BEFORE_MODEL_LOADING",
+    "summary": "local-frozen-repro/reproduction-summary.json",
+    "copyIdentity": "local-frozen-repro/copy-identity.json",
+    "transcript": "local-frozen-repro/run02/transcript.json",
+    "exit": "local-frozen-repro/run02/exit.json",
+    "processesAfter": "local-frozen-repro/run02/processes-after.json",
+    "window": "local-frozen-repro/run02/window.png",
+    "packageManifestSha256": "19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173",
+    "allCopiedMembersVerified": true,
+    "copiedFiles": 30449,
+    "copiedBytes": 3847359515,
+    "driverIdentityMatchesPackage": true,
+    "allNativeProgramsUnderPackage": true,
+    "exitCode": 2,
+    "elapsedMs": 160778,
+    "batchState": "failed",
+    "errorCode": "RUNTIME_INTEGRITY",
+    "workerLastProgress": "checking",
+    "workerLastPercent": 10,
+    "workerReachedModelLoading": false,
+    "checkingToErrorMs": 19814,
+    "items": [
+      {
+        "materialId": "3ab7c4b8-7a60-4a31-88e7-b11bfc4d3af9",
+        "state": "failed",
+        "errorCode": "RUNTIME_INTEGRITY",
+        "durationMs": 138554
+      },
+      {
+        "materialId": "c273a2b3-faa0-4621-b4d7-d27901ca90cc",
+        "state": "succeeded",
+        "durationMs": 39661
+      },
+      {
+        "materialId": "dec4a37c-7a8a-4c3e-9447-beed57e7b4b5",
+        "state": "succeeded",
+        "durationMs": 53636
+      },
+      {
+        "materialId": "df686365-8071-4a5d-bbb7-376162c734fa",
+        "state": "cancelled",
+        "errorCode": "CANCELLED",
+        "durationMs": 51664
+      }
+    ],
+    "cleanup": {
+      "sidecarRuntime": [],
+      "mineruRuntime": [],
+      "caseLeaseFiles": []
+    },
+    "noRelatedProcessesAfter": true,
+    "packageSelectedFilesUnchanged": true,
+    "driverErrors": [],
+    "fullOcrSucceeded": false,
+    "tComputerRetest": false,
+    "scopeLimit": "This is a local native Main IPC reproduction using an exact candidate copy and four synthetic inputs. It reproduces the error code before model loading; the precise precheck exception and equivalence to the T cause remain unresolved."
+  },
+  "separateDeepRootDiagnostic": {
+    "scope": "Separate initial diagnostic long-path issue, not the T failure reproduction",
+    "firstRecovery": "local-frozen-repro/deep-root-cleanup.json",
+    "successfulNativeRecovery": "local-frozen-repro/deep-root-cleanup-ps.json",
+    "unchangedHostByteMatchesPackage": true,
+    "finalExitCode": 0,
+    "recoveredJobs": 1,
+    "journalsAfter": [],
+    "countsAsTReproduction": false
+  },
+  "localRawEvidence": [
+    {
+      "file": "local-frozen-repro/reproduction-summary.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\reproduction-summary.json",
+      "bytes": 1715,
+      "sha256": "4f1f34e027262989952aca14f52313d70fc7d82fdbde780c9e6e26a7e9ec51b1"
+    },
+    {
+      "file": "local-frozen-repro/copy-identity.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\copy-identity.json",
+      "bytes": 861,
+      "sha256": "3fbf5ccc79759abd5ff9a1379f5248a70721f7a2bb83253a76ed50d65a2ee0ce"
+    },
+    {
+      "file": "local-frozen-repro/run02/transcript.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\run02\\transcript.json",
+      "bytes": 42301,
+      "sha256": "9a5db903e2da5b793590cad07bb431dfdccd019867296070df285cb33a2b6b99"
+    },
+    {
+      "file": "local-frozen-repro/run02/exit.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\run02\\exit.json",
+      "bytes": 48,
+      "sha256": "bb91a8d382c6ade540e72100688f40ff6b43d10101c62760a8e8660c2e910a8e"
+    },
+    {
+      "file": "local-frozen-repro/run02/processes-after.json",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\run02\\processes-after.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "local-frozen-repro/run02/window.png",
+      "sourcePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\ocr-p\\run02\\window.png",
+      "bytes": 89914,
+      "sha256": "8b320e72d541bd4c69d428df87a65ce85b35c2c7efe1cba89ffe0e01ce78e301"
+    },
+    {
+      "file": "local-frozen-repro/deep-root-cleanup.json",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-BATCH-UX-01\\ocr-local-probe-20261018\\deep-root-cleanup.json",
+      "bytes": 893,
+      "sha256": "709dba6f19e03917e3299ec9f2010da6494ce44caeb5bb6efe8ba970e043171b"
+    },
+    {
+      "file": "local-frozen-repro/deep-root-cleanup-ps.json",
+      "sourcePath": "C:\\Users\\29628\\.codex\\worktrees\\wb08-batch-ux-capacity\\2026案件脱敏软件\\.task-work\\WB08-BATCH-UX-01\\ocr-local-probe-20261018\\deep-root-cleanup-ps.json",
+      "bytes": 938,
+      "sha256": "487111d0b9d6c9ef44573639241f1ac869d1eca933a0c1883c8fa70b42e1a206"
+    }
+  ]
+}

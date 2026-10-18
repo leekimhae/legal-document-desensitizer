@@ -1,0 +1,53 @@
+{
+  "scope": "Once-only actual frozen-package Main IPC four-material batch reproduction",
+  "status": "reproduced failure",
+  "packageManifestSha256": "19b29689ebefab57b991ad1606f97f1a9df7b153b598a064abbf0b39e56a1173",
+  "allCopiedMembersVerified": true,
+  "copiedFiles": 30449,
+  "copiedBytes": 3847359515,
+  "driverIdentityMatchesPackage": true,
+  "allNativeProgramsUnderPackage": true,
+  "exitCode": 2,
+  "elapsedMs": 160778,
+  "batchState": "failed",
+  "errorCode": "RUNTIME_INTEGRITY",
+  "workerLastProgress": "checking",
+  "workerReachedModelLoading": false,
+  "checkingToErrorMs": 19814,
+  "items": [
+    {
+      "materialId": "3ab7c4b8-7a60-4a31-88e7-b11bfc4d3af9",
+      "state": "failed",
+      "errorCode": "RUNTIME_INTEGRITY",
+      "durationMs": 138554
+    },
+    {
+      "materialId": "c273a2b3-faa0-4621-b4d7-d27901ca90cc",
+      "state": "succeeded",
+      "durationMs": 39661
+    },
+    {
+      "materialId": "dec4a37c-7a8a-4c3e-9447-beed57e7b4b5",
+      "state": "succeeded",
+      "durationMs": 53636
+    },
+    {
+      "materialId": "df686365-8071-4a5d-bbb7-376162c734fa",
+      "state": "cancelled",
+      "errorCode": "CANCELLED",
+      "durationMs": 51664
+    }
+  ],
+  "cleanup": {
+    "sidecarRuntime": [],
+    "mineruRuntime": [],
+    "caseLeaseFiles": []
+  },
+  "packageSelectedFilesUnchanged": true,
+  "driverErrors": [],
+  "fullOcrSucceeded": false,
+  "formalAcceptance": false,
+  "tComputerRetest": false,
+  "evidence": "run02/transcript.json",
+  "deepRootFailedAttempt": "Separate diagnostic path length issue, not T failure; recovered via unchanged native recovery Main in longPathAware PowerShell, exit0/recovered1. See worktree ocr-local-probe-20261018/deep-root-cleanup-ps.json"
+}

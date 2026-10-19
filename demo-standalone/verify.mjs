@@ -124,6 +124,10 @@ for (const file of FILES) {
   check(`${tag} hash 路由四锚点`, ["id: 'import'", "id: 'recognize'", "id: 'review'", "id: 'publish'"]
     .every((h) => v3.includes(h)) && v3.includes('location.hash'),
     'stageFromHash 对齐');
+  check(`${tag} 步骤切换有 JS 兜底`, v3.includes('function gotoStage') && v3.includes('history.pushState')
+    && v3.includes("addEventListener('hashchange', renderRoute)")
+    && v3.includes("railNav.addEventListener('click'"),
+    '预览容器拦截 hash 跳转时点击仍可切换（已实测）');
   check(`${tag} 跳到主要内容在位`, v3.includes('跳到主要内容'), 'skip-link');
 
   // 9.4 折叠面板：案件与工作区 / 补充遗漏内容。

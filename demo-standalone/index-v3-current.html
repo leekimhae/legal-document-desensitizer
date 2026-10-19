@@ -673,6 +673,27 @@ function renderRoute() {
 }
 addEventListener('hashchange', renderRoute);
 
+/* 预览容器可能拦截 hash 跳转：点击改走 JS 直接渲染（地址栏 hash 同步更新） */
+function gotoStage(id) {
+  if (!stages.some((s) => s.id === id)) return;
+  if (`#${id}` !== location.hash) {
+    try { history.pushState(null, '', `#${id}`); } catch { location.hash = id; }
+  }
+  renderRoute();
+}
+railNav.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-route]');
+  if (!a) return;
+  e.preventDefault();
+  gotoStage(a.dataset.route);
+});
+document.querySelector('.stage-navigation').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-action]');
+  if (!a) return;
+  e.preventDefault();
+  gotoStage(a.getAttribute('href').replace('#', ''));
+});
+
 /* ============ 步骤 02：解析模拟 ============ */
 document.getElementById('btnParse').addEventListener('click', () => {
   const msg = document.getElementById('parseMsg');

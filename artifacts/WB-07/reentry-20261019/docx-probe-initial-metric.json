@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "status": "SYNTHETIC_CONVERSION_FEASIBILITY_ONLY",
+  "mammothJsVersion": "1.13.0",
+  "nodeVersion": "v24.19.0",
+  "existingDocxCases": 8,
+  "existingOracleResults": [
+    {
+      "id": "docx-structure",
+      "status": "pass",
+      "kind": "conversion-oracle",
+      "warningCount": 0
+    },
+    {
+      "id": "docx-unicode-break",
+      "status": "pass",
+      "kind": "conversion-oracle",
+      "warningCount": 0
+    },
+    {
+      "id": "docx-truncated",
+      "status": "pass",
+      "kind": "existing-preflight-rejection",
+      "error": "DOCUMENT_CONVERSION_FAILED"
+    },
+    {
+      "id": "docx-malformed-xml",
+      "status": "pass",
+      "kind": "existing-preflight-rejection",
+      "error": "DOCUMENT_CONVERSION_FAILED"
+    },
+    {
+      "id": "docx-empty",
+      "status": "pass",
+      "kind": "existing-preflight-rejection",
+      "error": "EMPTY_DOCUMENT"
+    },
+    {
+      "id": "docx-revision",
+      "status": "pass",
+      "kind": "existing-preflight-rejection",
+      "error": "UNSUPPORTED_DOCX_STRUCTURE"
+    },
+    {
+      "id": "docx-merged-table",
+      "status": "pass",
+      "kind": "existing-preflight-rejection",
+      "error": "UNSUPPORTED_DOCX_STRUCTURE"
+    },
+    {
+      "id": "docx-external-link",
+      "status": "pass",
+      "kind": "existing-preflight-rejection",
+      "error": "EXTERNAL_RESOURCE_DENIED"
+    }
+  ],
+  "additionalObservations": [
+    {
+      "kind": "footnote",
+      "scope": "observational-only-no-existing-product-oracle",
+      "markerRetained": false,
+      "warningCount": 0,
+      "inputSha256": "250ba628c3c15b3c8e1f217dff18b07291fe051b0c5c265e74988afd80fe713b",
+      "markdownSha256": "3e965ce1512842348e8d706c6a8eeedbde6c717cb3df986df24a443a71d59328"
+    },
+    {
+      "kind": "comment",
+      "scope": "observational-only-no-existing-product-oracle",
+      "markerRetained": false,
+      "warningCount": 0,
+      "inputSha256": "e2a162e166070358dfb925f2515d8c41ac3d7047870882bbe80cc6965c1781c3",
+      "markdownSha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784"
+    },
+    {
+      "kind": "header",
+      "scope": "observational-only-no-existing-product-oracle",
+      "markerRetained": false,
+      "warningCount": 0,
+      "inputSha256": "988663e27f735c1532699669715a37e8e9007ae0bc425bf45fe1db261c75202e",
+      "markdownSha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784"
+    }
+  ],
+  "pythonMammothOrCobbleModulesLoaded": [],
+  "productRuntimeModified": false,
+  "appContainerTested": false,
+  "mineruDependencyRemovalProven": false,
+  "transitiveLicensesApproved": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

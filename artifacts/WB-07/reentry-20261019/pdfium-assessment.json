@@ -1,0 +1,906 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "certificateKind": "independent-offline-evidence-assessment",
+  "generatedAt": "2026-10-19T12:32:13.120750+00:00",
+  "scope": "Fresh rehash of fixed saved evidence; no live runtime or full ZIP verification; no exhaustive legal determination",
+  "builds": [
+    {
+      "build": "7891",
+      "pypdfium2Version": "5.10.1",
+      "actualSelectedDll": {
+        "path": "artifacts/WB-07/license-followup-20261010/composite-review/actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/pdfium.dll",
+        "bytes": 7213568,
+        "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e"
+      },
+      "officialArchive": {
+        "archive": {
+          "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/pdfium-win-x64.tgz",
+          "bytes": 3735554,
+          "sha256": "1a5b95fde0eb446a5709ffc4a2e6691fa2b5ace224cee20dddd16c110c5ce60e"
+        },
+        "members": [
+          {
+            "name": "LICENSE",
+            "bytes": 1184,
+            "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/LICENSE",
+              "bytes": 1184,
+              "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+            }
+          },
+          {
+            "name": "VERSION",
+            "bytes": 37,
+            "sha256": "8a7be77acfc3bb7cc6cb9a195bba01da272baa97545b4334bf942ef954934c52",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/VERSION",
+              "bytes": 37,
+              "sha256": "8a7be77acfc3bb7cc6cb9a195bba01da272baa97545b4334bf942ef954934c52"
+            }
+          },
+          {
+            "name": "args.gn",
+            "bytes": 216,
+            "sha256": "161bf08999e403b7da9d924c45b7ee7bc8beb3038b08f9e174ba6761dd06a976",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/args.gn",
+              "bytes": 216,
+              "sha256": "161bf08999e403b7da9d924c45b7ee7bc8beb3038b08f9e174ba6761dd06a976"
+            }
+          },
+          {
+            "name": "bin/pdfium.dll",
+            "bytes": 7213568,
+            "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/bin/pdfium.dll",
+              "bytes": 7213568,
+              "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e"
+            }
+          },
+          {
+            "name": "licenses/freetype.txt",
+            "bytes": 6741,
+            "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/freetype.txt",
+              "bytes": 6741,
+              "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+            }
+          },
+          {
+            "name": "licenses/libpng.txt",
+            "bytes": 5479,
+            "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libpng.txt",
+              "bytes": 5479,
+              "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+            }
+          },
+          {
+            "name": "licenses/llvm-libc.txt",
+            "bytes": 15418,
+            "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/llvm-libc.txt",
+              "bytes": 15418,
+              "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+            }
+          },
+          {
+            "name": "licenses/zlib.txt",
+            "bytes": 1332,
+            "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/zlib.txt",
+              "bytes": 1332,
+              "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+            }
+          },
+          {
+            "name": "licenses/lcms.txt",
+            "bytes": 1353,
+            "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/lcms.txt",
+              "bytes": 1353,
+              "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+            }
+          },
+          {
+            "name": "licenses/abseil.txt",
+            "bytes": 11564,
+            "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/abseil.txt",
+              "bytes": 11564,
+              "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+            }
+          },
+          {
+            "name": "licenses/agg23.txt",
+            "bytes": 725,
+            "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/agg23.txt",
+              "bytes": 725,
+              "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+            }
+          },
+          {
+            "name": "licenses/icu.txt",
+            "bytes": 28286,
+            "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/icu.txt",
+              "bytes": 28286,
+              "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+            }
+          },
+          {
+            "name": "licenses/libtiff.txt",
+            "bytes": 1139,
+            "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libtiff.txt",
+              "bytes": 1139,
+              "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506"
+            }
+          },
+          {
+            "name": "licenses/fast_float.txt",
+            "bytes": 1106,
+            "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/fast_float.txt",
+              "bytes": 1106,
+              "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+            }
+          },
+          {
+            "name": "licenses/simdutf.txt",
+            "bytes": 1077,
+            "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/simdutf.txt",
+              "bytes": 1077,
+              "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+            }
+          },
+          {
+            "name": "licenses/pdfium.txt",
+            "bytes": 12818,
+            "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/pdfium.txt",
+              "bytes": 12818,
+              "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+            }
+          },
+          {
+            "name": "licenses/libjpeg_turbo.ijg",
+            "bytes": 13059,
+            "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.ijg",
+              "bytes": 13059,
+              "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+            }
+          },
+          {
+            "name": "licenses/libjpeg_turbo.md",
+            "bytes": 5755,
+            "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.md",
+              "bytes": 5755,
+              "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+            }
+          },
+          {
+            "name": "licenses/libopenjpeg.txt",
+            "bytes": 1794,
+            "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libopenjpeg.txt",
+              "bytes": 1794,
+              "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+            }
+          }
+        ],
+        "tarMemberCount": 51
+      },
+      "status": "pass",
+      "scope": "Saved selected DLL equals saved official tar member bytes"
+    },
+    {
+      "build": "7999",
+      "pypdfium2Version": "5.13.0",
+      "actualSelectedDll": {
+        "path": "artifacts/WB-07/license-followup-20261010/composite-review/actual/.runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+        "bytes": 7260672,
+        "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e"
+      },
+      "officialArchive": {
+        "archive": {
+          "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/pdfium-win-x64.tgz",
+          "bytes": 3762593,
+          "sha256": "55329d5cb5de8a379a2fc563106492d7f385a1f795d18970922c71f708f9fbb4"
+        },
+        "members": [
+          {
+            "name": "LICENSE",
+            "bytes": 1184,
+            "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/LICENSE",
+              "bytes": 1184,
+              "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+            }
+          },
+          {
+            "name": "VERSION",
+            "bytes": 37,
+            "sha256": "72cb3db17e83375aec11715db536a579e57069b3cd72899e2ede8d2fd448a670",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/VERSION",
+              "bytes": 37,
+              "sha256": "72cb3db17e83375aec11715db536a579e57069b3cd72899e2ede8d2fd448a670"
+            }
+          },
+          {
+            "name": "args.gn",
+            "bytes": 216,
+            "sha256": "161bf08999e403b7da9d924c45b7ee7bc8beb3038b08f9e174ba6761dd06a976",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/args.gn",
+              "bytes": 216,
+              "sha256": "161bf08999e403b7da9d924c45b7ee7bc8beb3038b08f9e174ba6761dd06a976"
+            }
+          },
+          {
+            "name": "bin/pdfium.dll",
+            "bytes": 7260672,
+            "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/bin/pdfium.dll",
+              "bytes": 7260672,
+              "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e"
+            }
+          },
+          {
+            "name": "licenses/lcms.txt",
+            "bytes": 1353,
+            "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/lcms.txt",
+              "bytes": 1353,
+              "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+            }
+          },
+          {
+            "name": "licenses/libpng.txt",
+            "bytes": 5479,
+            "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libpng.txt",
+              "bytes": 5479,
+              "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+            }
+          },
+          {
+            "name": "licenses/libjpeg_turbo.ijg",
+            "bytes": 13059,
+            "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.ijg",
+              "bytes": 13059,
+              "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+            }
+          },
+          {
+            "name": "licenses/simdutf.txt",
+            "bytes": 1077,
+            "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/simdutf.txt",
+              "bytes": 1077,
+              "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+            }
+          },
+          {
+            "name": "licenses/pdfium.txt",
+            "bytes": 12818,
+            "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/pdfium.txt",
+              "bytes": 12818,
+              "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+            }
+          },
+          {
+            "name": "licenses/libopenjpeg.txt",
+            "bytes": 1794,
+            "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libopenjpeg.txt",
+              "bytes": 1794,
+              "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+            }
+          },
+          {
+            "name": "licenses/fast_float.txt",
+            "bytes": 1106,
+            "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/fast_float.txt",
+              "bytes": 1106,
+              "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+            }
+          },
+          {
+            "name": "licenses/libtiff.txt",
+            "bytes": 1139,
+            "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libtiff.txt",
+              "bytes": 1139,
+              "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506"
+            }
+          },
+          {
+            "name": "licenses/llvm-libc.txt",
+            "bytes": 15418,
+            "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/llvm-libc.txt",
+              "bytes": 15418,
+              "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+            }
+          },
+          {
+            "name": "licenses/agg23.txt",
+            "bytes": 725,
+            "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/agg23.txt",
+              "bytes": 725,
+              "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+            }
+          },
+          {
+            "name": "licenses/abseil.txt",
+            "bytes": 11564,
+            "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/abseil.txt",
+              "bytes": 11564,
+              "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+            }
+          },
+          {
+            "name": "licenses/freetype.txt",
+            "bytes": 6741,
+            "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/freetype.txt",
+              "bytes": 6741,
+              "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+            }
+          },
+          {
+            "name": "licenses/zlib.txt",
+            "bytes": 1332,
+            "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/zlib.txt",
+              "bytes": 1332,
+              "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+            }
+          },
+          {
+            "name": "licenses/icu.txt",
+            "bytes": 28286,
+            "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/icu.txt",
+              "bytes": 28286,
+              "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+            }
+          },
+          {
+            "name": "licenses/libjpeg_turbo.md",
+            "bytes": 5755,
+            "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+            "selectedFile": {
+              "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.md",
+              "bytes": 5755,
+              "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+            }
+          }
+        ],
+        "tarMemberCount": 51
+      },
+      "status": "pass",
+      "scope": "Saved selected DLL equals saved official tar member bytes"
+    }
+  ],
+  "checkedInputs": [
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/cobble-review/frozen-inflection-0.3.1-LICENSE",
+      "bytes": 1062,
+      "sha256": "4a3f52ac1012a90db398e4c55f1d1bea501dddafef8a4b3adb7533b1d820e148"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/actual/.runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+      "bytes": 7260672,
+      "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/pdfium.dll",
+      "bytes": 7213568,
+      "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/build-match-analysis.json",
+      "bytes": 39649,
+      "sha256": "c8a4dc77f7a78cc411adf8d75c8f100190dd7a49d36353b14e5876ad2bf4a655"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/pdfium-win-x64.tgz",
+      "bytes": 3735554,
+      "sha256": "1a5b95fde0eb446a5709ffc4a2e6691fa2b5ace224cee20dddd16c110c5ce60e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/LICENSE",
+      "bytes": 1184,
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/VERSION",
+      "bytes": 37,
+      "sha256": "8a7be77acfc3bb7cc6cb9a195bba01da272baa97545b4334bf942ef954934c52"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/args.gn",
+      "bytes": 216,
+      "sha256": "161bf08999e403b7da9d924c45b7ee7bc8beb3038b08f9e174ba6761dd06a976"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/bin/pdfium.dll",
+      "bytes": 7213568,
+      "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/abseil.txt",
+      "bytes": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/fast_float.txt",
+      "bytes": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/lcms.txt",
+      "bytes": 1353,
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/pdfium.txt",
+      "bytes": 12818,
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/simdutf.txt",
+      "bytes": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7891/selected-members/licenses/zlib.txt",
+      "bytes": 1332,
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/pdfium-win-x64.tgz",
+      "bytes": 3762593,
+      "sha256": "55329d5cb5de8a379a2fc563106492d7f385a1f795d18970922c71f708f9fbb4"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/LICENSE",
+      "bytes": 1184,
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/VERSION",
+      "bytes": 37,
+      "sha256": "72cb3db17e83375aec11715db536a579e57069b3cd72899e2ede8d2fd448a670"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/args.gn",
+      "bytes": 216,
+      "sha256": "161bf08999e403b7da9d924c45b7ee7bc8beb3038b08f9e174ba6761dd06a976"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/bin/pdfium.dll",
+      "bytes": 7260672,
+      "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/abseil.txt",
+      "bytes": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/fast_float.txt",
+      "bytes": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/lcms.txt",
+      "bytes": 1353,
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/pdfium.txt",
+      "bytes": 12818,
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/simdutf.txt",
+      "bytes": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+    },
+    {
+      "path": "artifacts/WB-07/license-followup-20261010/composite-review/upstream/pdfium-binaries-7999/selected-members/licenses/zlib.txt",
+      "bytes": 1332,
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/compiler-rt-7891/full-CREDITS.TXT",
+      "bytes": 1049,
+      "sha256": "a9901f47a089da41e4690682d00ce4cedaa2baf41fedbe79beee366d43ac2461"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/compiler-rt-7891/full-LICENSE.TXT",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/compiler-rt-7999/full-CREDITS.TXT",
+      "bytes": 1049,
+      "sha256": "a9901f47a089da41e4690682d00ce4cedaa2baf41fedbe79beee366d43ac2461"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/compiler-rt-7999/full-LICENSE.TXT",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/icu-scope/7891-LICENSE.txt",
+      "bytes": 27718,
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/icu-scope/7999-LICENSE.txt",
+      "bytes": 27718,
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/libcxx/CREDITS.TXT",
+      "bytes": 4124,
+      "sha256": "054e099bf5954c8821b880f5751d2fbf221bf43cf7c57ac1c2c5ff6263d6d9c3"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/libcxx/LICENSE.TXT",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/libcxx/Ryu-common.h",
+      "bytes": 4492,
+      "sha256": "5d0df36eb16d08610f226cc206fe1dcabbfe23bde33a481068381312401baed3"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/libcxx/Ryu-notice.txt",
+      "bytes": 1959,
+      "sha256": "2e911be3944510f762205a041a2723e031650b64822cc3f026a4ab0e19f01dca"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/supplement-originals.json",
+      "bytes": 9081,
+      "sha256": "c50433f58bf78057ff1b3d85ab0de83b02bc61e8591772adf537a5ad0817011b"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/索引.json",
+      "bytes": 144169,
+      "sha256": "b7f31224b6e685c9e46c4c424a68316ad81c268705cb0e5cce24aa1a72f4cc14"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/cobble-0.1.4-inflection/LICENSE",
+      "bytes": 1062,
+      "sha256": "4a3f52ac1012a90db398e4c55f1d1bea501dddafef8a4b3adb7533b1d820e148"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7891-llvm/compiler-rt/CREDITS.TXT",
+      "bytes": 1049,
+      "sha256": "a9901f47a089da41e4690682d00ce4cedaa2baf41fedbe79beee366d43ac2461"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7891-llvm/compiler-rt/LICENSE.TXT",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7891-llvm/libcxx/CREDITS.TXT",
+      "bytes": 4124,
+      "sha256": "054e099bf5954c8821b880f5751d2fbf221bf43cf7c57ac1c2c5ff6263d6d9c3"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7891-llvm/libcxx/LICENSE.TXT",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7891-llvm/libcxx/Ryu-notice.txt",
+      "bytes": 1959,
+      "sha256": "2e911be3944510f762205a041a2723e031650b64822cc3f026a4ab0e19f01dca"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7999-llvm/compiler-rt/CREDITS.TXT",
+      "bytes": 1049,
+      "sha256": "a9901f47a089da41e4690682d00ce4cedaa2baf41fedbe79beee366d43ac2461"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7999-llvm/compiler-rt/LICENSE.TXT",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7999-llvm/libcxx/CREDITS.TXT",
+      "bytes": 4124,
+      "sha256": "054e099bf5954c8821b880f5751d2fbf221bf43cf7c57ac1c2c5ff6263d6d9c3"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7999-llvm/libcxx/LICENSE.TXT",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pdfium-7999-llvm/libcxx/Ryu-notice.txt",
+      "bytes": 1959,
+      "sha256": "2e911be3944510f762205a041a2723e031650b64822cc3f026a4ab0e19f01dca"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/LICENSE",
+      "bytes": 1184,
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/abseil.txt",
+      "bytes": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/fast_float.txt",
+      "bytes": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/lcms.txt",
+      "bytes": 1353,
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/pdfium.txt",
+      "bytes": 12818,
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/simdutf.txt",
+      "bytes": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+    },
+    {
+      "path": "artifacts/WB-07/upstream-resolution-20261010/release-full/licenses/附加原文/pypdfium2-5.10.1-pdfium-7891/licenses/zlib.txt",
+      "bytes": 1332,
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "saved-dll-official-archive-byte-identity",
+      "status": "pass",
+      "builds": [
+        "7891",
+        "7999"
+      ]
+    },
+    {
+      "id": "selected-archive-notices-and-supplements-rehashed",
+      "status": "pass"
+    },
+    {
+      "id": "complete-preserved-icu-text",
+      "status": "pass",
+      "scope": "Identified binary text-retention evidence only"
+    },
+    {
+      "id": "coordinate-accounting",
+      "status": "pass",
+      "externalCoordinates": 27,
+      "pdfiumExternalCoordinates": 26,
+      "inflectionCoordinates": 1,
+      "distinctSupplementSourceCoordinates": 7,
+      "scope": "Coordinates are not a count of distinct PDFium licenses or proof of exhaustive coverage"
+    },
+    {
+      "id": "actual-build-inputs",
+      "status": "unknown",
+      "missing": "Historical resolved checkout/effective args/toolchain library digest/input linkage"
+    },
+    {
+      "id": "exceptional-third-party-coverage",
+      "status": "unknown",
+      "missing": "Complete special subtree/header/data/license input coverage or a sufficient conservative input superset"
+    },
+    {
+      "id": "delivered-notice-reachability",
+      "status": "required-release-check",
+      "scope": "Exact complete notices must accompany the actual final delivered binaries"
+    },
+    {
+      "id": "behavior-dependent-conditions",
+      "status": "required-release-check",
+      "scope": "Applicable nonendorsement, ICOT and other behavior conditions require final release review"
+    }
+  ],
+  "technicalEvidenceStatus": "partial",
+  "historicalComparisonBooleansUsed": false,
+  "networkAccessPerformed": false,
+  "upstreamCodeExecuted": false,
+  "productCodeChanged": false,
+  "historicalEvidenceChanged": false,
+  "closed": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

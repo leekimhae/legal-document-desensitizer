@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 1 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 13.0409
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 2 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 2.2229
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+not ok 3 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.128
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\project-navigation.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'docs/项目导航.md exceeds its startup reading budget (8192 bytes)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:48:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 4 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 2.7889
+  type: 'test'
+  ...
+# Subtest: WB-07 offline evidence audit rejects substitution, path escape and unknown promotion
+ok 5 - WB-07 offline evidence audit rejects substitution, path escape and unknown promotion
+  ---
+  duration_ms: 127.0328
+  type: 'test'
+  ...
+# Subtest: WB-07 synthetic probe writes refuse real Windows junctions into product paths
+ok 6 - WB-07 synthetic probe writes refuse real Windows junctions into product paths
+  ---
+  duration_ms: 203.1736
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 443.9965

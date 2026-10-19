@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-07\reentry-20261019\run-docx-probe.py", line 126, in <module>
+    main()
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-07\reentry-20261019\run-docx-probe.py", line 92, in main
+    markdown, warnings = conversion(data, converter)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-07\reentry-20261019\run-docx-probe.py", line 35, in conversion
+    _preflight_docx(data)
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\markitdown_adapter.py", line 259, in _preflight_docx
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "zipfile\__init__.py", line 1354, in __init__
+  File "zipfile\__init__.py", line 1421, in _RealGetContents
+zipfile.BadZipFile: File is not a zip file

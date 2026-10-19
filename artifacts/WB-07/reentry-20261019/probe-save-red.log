@@ -1,0 +1,36 @@
+test_existing_bytes_are_not_silently_replaced (__main__.ProbePreparationTests.test_existing_bytes_are_not_silently_replaced) ... ok
+test_only_exact_scratch_is_writable (__main__.ProbePreparationTests.test_only_exact_scratch_is_writable) ... FAIL
+test_real_child_junction_cannot_redirect_to_product_directory (__main__.ProbePreparationTests.test_real_child_junction_cannot_redirect_to_product_directory) ... FAIL
+test_real_scratch_root_junction_is_rejected (__main__.ProbePreparationTests.test_real_scratch_root_junction_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_only_exact_scratch_is_writable (__main__.ProbePreparationTests.test_only_exact_scratch_is_writable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb07_probe_preparation.py", line 29, in test_only_exact_scratch_is_writable
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_real_child_junction_cannot_redirect_to_product_directory (__main__.ProbePreparationTests.test_real_child_junction_cannot_redirect_to_product_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb07_probe_preparation.py", line 54, in test_real_child_junction_cannot_redirect_to_product_directory
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_real_scratch_root_junction_is_rejected (__main__.ProbePreparationTests.test_real_scratch_root_junction_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb07_probe_preparation.py", line 63, in test_real_scratch_root_junction_is_rejected
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.059s
+
+FAILED (failures=3)

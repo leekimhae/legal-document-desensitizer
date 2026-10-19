@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "task": "WB07-REENTRY-01",
+  "generatedAt": "2026-10-19T12:48:51.147102+00:00",
+  "sourceHead": "9c5a263497a02d136c6a723a13ea2fdbb0dca1a0",
+  "scopedValidationPassed": true,
+  "freshSourceBindingsVerified": 105,
+  "wb07NodeAssertionsPassed": 2,
+  "pythonTestsPassed": 15,
+  "existingDocxOracleCasesPassed": 8,
+  "additionalDocxObservations": 3,
+  "navigationTargetedPassed": 4,
+  "initialCombinedTestExitCode": 1,
+  "initialCombinedFailure": "navigation startup size budget; redundant added entry removed; targeted retest passed",
+  "syntaxChecked": {
+    "python": 5,
+    "javascript": 2
+  },
+  "targetedOxlintExitCode": 0,
+  "downloadRetryExitCode": 0,
+  "offlinePreparationRecheckExitCode": 0,
+  "independentReview": "one P2 scratch-junction issue fixed; targeted review confirmed resolved",
+  "limitations": [
+    "saved PDFium evidence consistency only; actual build inputs and exceptional clause coverage unknown",
+    "conversion feasibility only; header/comment markers omitted without warning",
+    "no full product regression, AppContainer, OCR, package rebuild or T retest"
+  ],
+  "closed": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "cleanEnvironmentVerified": false,
+  "powerLossTested": false,
+  "wb09HandoffReady": false
+}

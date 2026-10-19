@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "taskId": "CLEANUP-20261019",
+  "status": "passed",
+  "completedAt": "2026-10-19T22:05:44.938388+08:00",
+  "apply": {
+    "logicalGiB": 5.8611863842234015,
+    "removedBytes": 6293400959,
+    "removedFiles": 114536,
+    "exitCode": 0
+  },
+  "tests": {
+    "command": "node --test --test-concurrency=1 artifacts/maintenance/CLEANUP-20261019/verify-cleanup.test.mjs",
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "passed": 4,
+    "log": "tests.log"
+  },
+  "protection": {
+    "preexistingTrackedDirty": 25,
+    "archiveLogsAndReceiptsUnchanged": true,
+    "mockResultJson": 1115,
+    "files": 1375
+  },
+  "preflight": {
+    "independentScopeReview": "957 unique authorized roots; no reparse or tracked target files",
+    "syntax": "passed after correcting an initial missing function terminator",
+    "totals": "explicitly summed before deletion; original null-total plan preserved as preflight-initial.json"
+  },
+  "scope": {
+    "productAcceptanceRun": false,
+    "pushedToGitHub": false,
+    "restore": "Retained ZIPs or synthetic fixture regeneration; Git commit records cleanup metadata, not deleted ignored bytes.",
+    "productCodeChanged": false
+  },
+  "lint": {
+    "exitCode": 0,
+    "command": "node node_modules/oxlint/bin/oxlint artifacts/maintenance/CLEANUP-20261019/verify-cleanup.test.mjs"
+  }
+}

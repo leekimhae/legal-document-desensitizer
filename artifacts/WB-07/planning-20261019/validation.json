@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "scope": "Implementation planning and documentation only",
+  "recordedAt": "2026-10-19T21:13:26.3118117+08:00",
+  "baseCommit": "cd0a02d259e33e515e7c6f6c6a6ad3b843aca7ec",
+  "plannedTasks": 8,
+  "implementationStarted": false,
+  "checks": [
+    {
+      "command": "node --test --test-reporter=tap tests/product/wb07-implementation-plan.test.mjs",
+      "phase": "expected-red-missing-documents",
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 3,
+      "log": "plan-contract-red.log"
+    },
+    {
+      "command": "node --test --test-reporter=tap tests/product/wb07-implementation-plan.test.mjs tests/product/project-navigation.test.mjs",
+      "phase": "green",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "log": "plan-contract-green.log"
+    },
+    {
+      "command": "node --check tests/product/wb07-implementation-plan.test.mjs",
+      "exitCode": 0,
+      "log": "syntax.log"
+    },
+    {
+      "command": "node node_modules/oxlint/bin/oxlint tests/product/wb07-implementation-plan.test.mjs",
+      "exitCode": 0,
+      "log": "lint.log"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "docs/superpowers/plans/2026-10-19-wb07-docx-worker.md",
+      "sha256": "11daede985a33148c44bd283f533ecabdb69931364e35b3e1903418df400ee6b"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-19-wb07-mineru-profile.md",
+      "sha256": "8af23e65619bc68a41cb48ec18ebac3a2805e5214f9d5957d65f0a6c6b2d23d9"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-19-wb07-pdfium-evidence.md",
+      "sha256": "c863f4a0a4fbd4164ff2885c43d5b570eff9b014935a83ea28743acc7b8199e4"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-19-wb07-dependency-exit-design.md",
+      "sha256": "79fa998a7e47919dc6c5de7200ed590c47b022a0f3361dc115e2cb39f5f3a017"
+    },
+    {
+      "path": "docs/产品设计与分阶段任务书.md",
+      "sha256": "8601293ecdc46895c2656f7c7cb35de41a0736b7a4d7a7ebdb0453966c67c26a"
+    },
+    {
+      "path": "docs/WorkBuddy交付收口任务书.md",
+      "sha256": "711464e5093d220160a931e1137c3166accf807eb1ef0b5f0216eced38d04e8d"
+    },
+    {
+      "path": "docs/verification/WB07-重新收口与依赖替换验证-20261019.md",
+      "sha256": "3f553679bea61f9740abc67c91cfda43e0f8c34a719c451f74181018820a1311"
+    },
+    {
+      "path": "docs/操作日志.md",
+      "sha256": "6667a14f9298c6826c71fb43677ad86742ab713dd2788ddf009a9ecc88dc570c"
+    },
+    {
+      "path": "tests/product/wb07-implementation-plan.test.mjs",
+      "sha256": "7f31c13d1df721641938d821186f668ad7843d41c99c3bf8fa6ec1c88667d172"
+    }
+  ],
+  "notRun": [
+    "production implementation",
+    "native build",
+    "model inference",
+    "full product regression",
+    "offline runtime rebuild",
+    "target machine retest"
+  ],
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09HandoffReady": false
+  }
+}

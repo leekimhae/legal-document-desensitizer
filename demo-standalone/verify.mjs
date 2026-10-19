@@ -94,6 +94,79 @@ for (const file of FILES) {
     '同名冲突分组、指定代称入口');
 }
 
+// 9. v3 现行产品对齐版：四步新名称、折叠面板、底部步骤栏、发布四分页、UI-R07 显示规则。
+{
+  const v3 = read('index-v3-current.html');
+  const tag = '[index-v3-current.html]';
+
+  // 9.1 自包含与虚构声明（与通用循环同标准）。
+  const externalRefs = v3.match(/(?:src|href)\s*=\s*"https?:\/\/[^"]*"/gi) ?? [];
+  check(`${tag} 无外部资源引用`, externalRefs.length === 0,
+    externalRefs.length ? `发现 ${externalRefs.length} 处：${externalRefs[0]}` : 'script/style 全部内联');
+  check(`${tag} 虚构数据声明在位`, v3.includes('数据均为虚构') && v3.includes('演示'), '演示横幅');
+
+  // 9.2 步骤改名（对齐 shell-model.ts；步骤名由 JS 数据渲染，断言数据层字面量）。
+  check(`${tag} 四步新名称在位`,
+    ['添加材料', '自动解析', '复核结果', '导出材料'].every((s) => v3.includes(`label: '${s}'`)),
+    '添加材料/自动解析/复核结果/导出材料');
+  check(`${tag} 步骤注解在位`,
+    ['添加待处理的案件文件', '点击开始，本机处理', '确认替换或保留原文', '检查后发布安全材料']
+      .every((s) => v3.includes(s)), 'rail note 与正式产品逐字一致');
+
+  // 9.3 外壳结构：标题栏/流程栏/仅主区滚动/底部步骤栏。
+  check(`${tag} 仅主区滚动`, v3.includes('html, body { height: 100%; overflow: hidden; }')
+    && v3.includes('.workspace { grid-column: 2; grid-row: 2; overflow-y: auto;'),
+    '顶栏、流程栏、底部步骤栏固定');
+  check(`${tag} 底部步骤栏在位`, v3.includes('<footer class="stage-navigation"')
+    && v3.includes('浏览步骤不会执行材料处理')
+    && v3.includes('data-action="previous-stage"') && v3.includes('data-action="next-stage"'),
+    'stage-navigation 与上一步/下一步');
+  check(`${tag} hash 路由四锚点`, ["id: 'import'", "id: 'recognize'", "id: 'review'", "id: 'publish'"]
+    .every((h) => v3.includes(h)) && v3.includes('location.hash'),
+    'stageFromHash 对齐');
+  check(`${tag} 跳到主要内容在位`, v3.includes('跳到主要内容'), 'skip-link');
+
+  // 9.4 折叠面板：案件与工作区 / 补充遗漏内容。
+  check(`${tag} 案件与工作区折叠面板在位`, v3.includes('<details class="workspace-tools"')
+    && v3.includes('<strong>案件与工作区</strong>'), 'workspace-tools details');
+  check(`${tag} 人工工具折叠在位`, v3.includes('<details class="advanced-tools" data-manual-tools>')
+    && v3.includes('补充遗漏内容（人工选词与规则）'), 'advanced-tools 默认收起');
+
+  // 9.5 配色令牌（对齐 styles.css）。
+  check(`${tag} 配色令牌在位`,
+    ['--brand-blue: #003452', '--page-background: #f7f5f1', '--focus-blue: #0c447c', '--gold: #C9A96A']
+      .every((t) => v3.includes(t)), '品牌蓝/象牙白/焦点蓝/香槟金');
+
+  // 9.6 发布页四分页与相位。
+  check(`${tag} 发布四分页在位`,
+    ['data-tab="publish"', 'data-tab="sign"', 'data-tab="access"', 'data-tab="recover"']
+      .every((t) => v3.includes(t)) && v3.includes('切换标签页不会执行发布或恢复'),
+    '发布/签署/授权读取/恢复');
+  check(`${tag} 发布后改动可重新检查`, v3.includes('重新检查并生成新版本') && v3.includes('旧版本保持不变'),
+    '方案 v2 UI-R04（沿用）');
+  check(`${tag} 授权 TTL 为 5 分钟`, v3.includes('授权有效期 5 分钟') && v3.includes('5 * 60 * 1000')
+    && !v3.includes('30 分钟'), '方案 v2 UI-R05（沿用）');
+  check(`${tag} 复核人标识无默认值`, v3.includes('placeholder="请输入复核人标识"')
+    && v3.includes('value=""'), '必填、不预填姓名（UI-R05）');
+  check(`${tag} 授权到期清除显示`, v3.includes('本次授权已到期，已清除显示内容'), 'ReleasePanel 文案一致');
+
+  // 9.7 UI-R07：授权正文按 headingOrigin 只显示一次标题。
+  check(`${tag} headingOrigin 规则在位`, v3.includes('headingOrigin: first-paragraph')
+    && v3.includes('标题只显示一次'), 'UI-R07 授权正文不重复标题');
+
+  // 9.8 长材料与 v2 修正沿用。
+  check(`${tag} hidden 不留可见盒`, v3.includes('[hidden] { display: none !important; }'), 'UI-R06');
+  check(`${tag} 长材料锚点在位`, v3.includes('187 页') && v3.includes('paper-scroll') && v3.includes('共 18 项'),
+    '187 页扫描件 / 18 项清单 / 长文书栏内滚动');
+  check(`${tag} 批量为计划+确认两步`, v3.includes('生成批量应用计划') && v3.includes('确认应用计划')
+    && v3.includes('btnBatchApply'), 'UI-R01（沿用）');
+  check(`${tag} 查看范围与识别策略分离`, v3.includes('查看范围') && v3.includes('不改变识别策略'), 'UI-R03（沿用）');
+  check(`${tag} 清单定位联动在位`, v3.includes('data-mark=') && v3.includes('scrollIntoView'),
+    '点击条目 → 双栏定位高亮');
+  check(`${tag} 冲突分组与指定代称在位`, v3.includes('data-group=') && v3.includes('data-alias='),
+    '同名冲突分组、指定代称入口');
+}
+
 let failed = 0;
 for (const c of checks) {
   console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name} — ${c.detail}`);

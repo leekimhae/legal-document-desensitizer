@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷宗工作台 · 独立演示 v3（对齐当前正式产品）</title>
+<style>
+/* ============ 令牌（对齐 desktop/renderer/src/styles.css） ============ */
+:root {
+  --brand-blue: #003452;
+  --page-background: #f7f5f1;
+  --focus-blue: #0c447c;
+  --gold: #C9A96A;
+  --gold-deep: #B3944F;
+  --ink: #1c2733;
+  --ink-2: #586572;
+  --line: #dce3e7;
+  --card: #ffffff;
+  /* 状态四色（对比度均 ≥ 4.5:1） */
+  --warn-bg: #FAEEDA; --warn-ink: #854F0B;
+  --ok-bg: #EAF3DE; --ok-ink: #27500A;
+  --keep-bg: #F1EFE8; --keep-ink: #444441;
+  --manual-bg: #E6F1FB; --manual-ink: #0C447C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--page-background); color: var(--ink); font-size: 14px; line-height: 1.6;
+}
+button { font: inherit; cursor: pointer; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+:focus-visible { outline: 2px solid var(--focus-blue); outline-offset: 2px; }
+
+/* ============ 外壳：仅主区滚动，顶栏/流程栏/底部步骤栏固定 ============ */
+.app-shell {
+  display: grid; height: 100%;
+  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 30;
+  background: var(--brand-blue); color: #fff; padding: 8px 14px; border-radius: 4px;
+}
+.skip-link:focus { left: 8px; }
+
+/* ---- 顶部标题栏（固定） ---- */
+.titlebar {
+  grid-column: 1 / -1; grid-row: 1;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 24px; background: var(--brand-blue); color: #fff;
+}
+.brand-lockup { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 6px;
+  color: var(--brand-blue); background: var(--gold); border: 1px solid var(--gold-deep);
+  font-weight: 700; font-size: 17px;
+}
+.brand-lockup strong { display: block; font-size: 15px; letter-spacing: 1px; }
+.brand-lockup span:not(.brand-mark) { font-size: 11px; opacity: .75; }
+.connection-state { text-align: right; }
+.offline-state { display: flex; align-items: center; gap: 7px; font-size: 12px; justify-content: flex-end; }
+.offline-state span { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.network-signal { font-size: 11px; opacity: .7; }
+
+/* ---- 左侧流程栏（固定，不随主区滚动） ---- */
+.workflow-rail {
+  grid-column: 1; grid-row: 2 / 4;
+  display: flex; flex-direction: column;
+  background: var(--brand-blue); color: #dbe6ee;
+  padding: 20px 0; overflow-y: auto;
+}
+.rail-heading { display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px 12px; }
+.rail-heading p { font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 2px; }
+.rail-heading span { font-size: 11px; opacity: .6; }
+.workflow-rail ol { list-style: none; }
+.workflow-rail li > a {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 20px; color: #b8c9d6; text-decoration: none;
+  border-left: 3px solid transparent;
+}
+.workflow-rail li > a:hover { background: rgb(255 255 255 / 5%); color: #fff; }
+.workflow-rail a[aria-current="step"] {
+  background: rgb(255 255 255 / 8%); color: #fff; border-left-color: var(--gold);
+}
+.stage-index {
+  font-size: 11px; color: var(--gold); font-weight: 700; padding-top: 3px;
+  font-family: Consolas, monospace;
+}
+.stage-copy strong { display: block; font-size: 13.5px; }
+.stage-copy small { font-size: 11px; opacity: .65; }
+.rail-footnote { margin-top: auto; padding: 16px 20px 4px; border-top: 1px solid rgb(255 255 255 / 12%); }
+.rail-footnote strong { font-size: 12px; color: var(--gold); }
+.rail-footnote p { font-size: 11px; opacity: .7; margin-top: 4px; }
+
+/* ---- 主工作区（唯一滚动区） ---- */
+.workspace { grid-column: 2; grid-row: 2; overflow-y: auto; padding: 24px 28px 40px; }
+.workspace-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 16px; }
+.eyebrow { font-size: 11px; letter-spacing: 2px; color: var(--ink-2); text-transform: uppercase; }
+.workspace-heading h1 { font-size: 21px; color: var(--brand-blue); margin: 2px 0 4px; }
+.heading-copy { font-size: 13px; color: var(--ink-2); max-width: 640px; }
+.runtime-status { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--ink-2); white-space: nowrap; padding-top: 6px; }
+.runtime-status span { width: 8px; height: 8px; border-radius: 50%; background: #5b9e6f; }
+
+/* ---- 演示横幅 ---- */
+.demo-banner {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--manual-bg); border: 1px solid #b9d4ee; border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 16px; font-size: 12px; color: var(--manual-ink);
+}
+.demo-banner strong { white-space: nowrap; }
+
+/* ---- 折叠面板（案件与工作区 / 补充遗漏内容） ---- */
+details.workspace-tools, details.advanced-tools {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px;
+}
+details > summary {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 11px 16px; cursor: pointer; user-select: none; list-style: none; font-size: 13px;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸'; color: var(--brand-blue); font-size: 12px; }
+details[open] > summary::before { content: '▾'; }
+details > summary strong { color: var(--brand-blue); }
+details > summary span { color: var(--ink-2); font-size: 12px; }
+details > summary code { background: var(--keep-bg); padding: 2px 7px; border-radius: 4px; color: var(--keep-ink); }
+details > .details-body { padding: 4px 16px 16px; border-top: 1px dashed var(--line); }
+
+/* ---- 卡片与通用元素 ---- */
+.import-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.card-kicker { font-size: 11px; letter-spacing: 2px; color: var(--gold-deep); font-weight: 700; }
+.import-card h2 { font-size: 16px; color: var(--brand-blue); margin: 2px 0 6px; }
+.import-card > p { font-size: 12.5px; color: var(--ink-2); margin-bottom: 12px; }
+.primary-button {
+  background: var(--brand-blue); border: 1px solid var(--brand-blue); color: #fff;
+  padding: 8px 18px; border-radius: 6px; font-weight: 600;
+}
+.primary-button:disabled { opacity: .45; cursor: not-allowed; }
+button:not(.primary-button):not(.chip):not(.row-toggle):not(.tab-btn) {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; color: var(--ink);
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+.text-button { background: transparent !important; border-color: transparent !important; color: var(--brand-blue) !important; }
+.release-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.notice { font-size: 12px; padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+.notice.ok { background: var(--ok-bg); color: var(--ok-ink); }
+.notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.notice.info { background: var(--manual-bg); color: var(--manual-ink); }
+
+/* ---- 状态 chips ---- */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; padding: 2px 9px; border-radius: 999px; border: none;
+}
+.chip.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.chip.ok { background: var(--ok-bg); color: var(--ok-ink); }
+.chip.keep { background: var(--keep-bg); color: var(--keep-ink); }
+.chip.manual { background: var(--manual-bg); color: var(--manual-ink); }
+
+/* ---- 材料表 ---- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; color: var(--ink-2); font-weight: 600; letter-spacing: 1px; }
+td .sub { display: block; font-size: 11px; color: var(--ink-2); }
+
+/* ---- 复核清单（单行可展开） ---- */
+.scope-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+.scope-bar .chip { cursor: pointer; border: 1px solid transparent; }
+.scope-bar .chip.off { opacity: .38; text-decoration: line-through; }
+.findings { display: flex; flex-direction: column; gap: 6px; }
+.finding-row { border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.finding-line {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  cursor: pointer; font-size: 12.5px;
+}
+.finding-line .no { font-family: Consolas, monospace; font-size: 11px; color: var(--ink-2); min-width: 26px; }
+.finding-line .val { font-weight: 600; color: var(--brand-blue); }
+.finding-line .arrow { color: var(--ink-2); }
+.finding-line .repl { color: var(--ink); }
+.finding-line .spacer { flex: 1; }
+.row-toggle { background: none; border: none; color: var(--ink-2); font-size: 11px; padding: 2px 6px; }
+.finding-detail { padding: 4px 12px 12px 48px; font-size: 12px; color: var(--ink-2); border-top: 1px dashed var(--line); }
+.finding-detail .ctx {
+  background: var(--page-background); border-radius: 6px; padding: 8px 12px; margin: 8px 0;
+  font-size: 12px; color: var(--ink);
+}
+.finding-detail .ctx mark { background: var(--warn-bg); color: var(--warn-ink); padding: 0 2px; border-radius: 2px; }
+.finding-detail .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.group-header {
+  font-size: 11.5px; color: var(--warn-ink); background: var(--warn-bg);
+  border-radius: 6px; padding: 6px 12px; margin-top: 4px;
+}
+
+/* ---- 双栏预览 ---- */
+.preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.paper { border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+.doc-bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--brand-blue); color: #fff; font-size: 12px; padding: 8px 14px;
+}
+.doc-bar .tag { font-size: 10.5px; opacity: .75; }
+.paper-scroll { max-height: 460px; overflow-y: auto; padding: 18px 22px; font-size: 12.5px; line-height: 1.85; }
+.paper-scroll h3 { font-size: 15px; text-align: center; margin-bottom: 12px; color: var(--ink); }
+.paper-scroll p { margin-bottom: 10px; text-indent: 2em; }
+.paper-scroll .noindent { text-indent: 0; }
+mark[data-mark] { background: var(--warn-bg); color: var(--warn-ink); padding: 0 2px; border-radius: 2px; }
+.paper-sanitized mark[data-mark] { background: var(--ok-bg); color: var(--ok-ink); }
+mark.flash { outline: 2px solid var(--gold); outline-offset: 1px; background: #fdf0d0 !important; color: #7a4a00 !important; transition: outline .2s; }
+
+/* ---- 发布页四分页 ---- */
+.release-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.release-tabs button {
+  border: none !important; background: none !important; padding: 9px 16px; font-size: 13px;
+  color: var(--ink-2); border-bottom: 2px solid transparent !important; border-radius: 0 !important;
+}
+.release-tabs button[aria-current="page"] { color: var(--brand-blue); border-bottom-color: var(--gold) !important; font-weight: 700; }
+.release-read-result {
+  background: #10222f; color: #cfe3f0; font-size: 11.5px; line-height: 1.7;
+  border-radius: 8px; padding: 14px 16px; max-height: 260px; overflow: auto;
+  white-space: pre-wrap; font-family: Consolas, monospace; margin-top: 10px;
+}
+dl.kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; font-size: 12.5px; margin: 8px 0; }
+dl.kv dt { color: var(--ink-2); }
+input[type="text"], input[type="password"], select {
+  font: inherit; font-size: 12.5px; padding: 7px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
+}
+label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); margin: 8px 0; }
+
+/* ---- 状态检查与处理原则 ---- */
+.status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.status-cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: #fff; font-size: 12px; }
+.status-cell strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
+.assurance-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+.assurance-strip > div {
+  display: flex; gap: 12px; align-items: center;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 12px 16px;
+}
+.assurance-strip span { font-family: Consolas, monospace; color: var(--gold-deep); font-weight: 700; font-size: 13px; }
+.assurance-strip strong { display: block; font-size: 12.5px; color: var(--brand-blue); }
+.assurance-strip small { font-size: 11px; color: var(--ink-2); }
+
+/* ---- 底部步骤栏（固定） ---- */
+.stage-navigation {
+  display: flex; grid-column: 2; grid-row: 3;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  min-height: 64px; padding: 12px 24px;
+  border-top: 1px solid var(--line); background: #fff;
+  font-size: 12px; color: var(--ink-2);
+}
+.stage-navigation > div { display: flex; gap: 12px; }
+.text-link { color: var(--brand-blue); text-decoration: none; padding: 8px 0; font-weight: 600; }
+.text-link:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0,1fr) auto; }
+  .workflow-rail { grid-column: 1; grid-row: 2; flex-direction: row; padding: 6px 12px; overflow-x: auto; }
+  .rail-heading, .rail-footnote { display: none; }
+  .workflow-rail ol { display: flex; }
+  .preview-grid, .status-grid, .assurance-strip { grid-template-columns: 1fr; }
+  .workspace { grid-column: 1; grid-row: 3; }
+  .stage-navigation { grid-column: 1; grid-row: 4; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#workspace-main">跳到主要内容</a>
+<div class="app-shell">
+
+  <!-- ============ 顶部标题栏 ============ -->
+  <header class="titlebar">
+    <div class="brand-lockup" aria-label="卷宗工作台">
+      <span class="brand-mark" aria-hidden="true">卷</span>
+      <div><strong>卷宗工作台</strong><span>案件材料脱敏工作区</span></div>
+    </div>
+    <div class="connection-state">
+      <div class="offline-state"><span aria-hidden="true"></span>离线工作模式</div>
+      <small class="network-signal" role="status">本机信号 · 无需联网</small>
+    </div>
+  </header>
+
+  <!-- ============ 左侧流程栏 ============ -->
+  <aside class="workflow-rail" aria-label="案件处理流程">
+    <div class="rail-heading"><p>处理流程</p><span>4 个步骤</span></div>
+    <nav aria-label="四步导航"><ol id="railNav"></ol></nav>
+    <div class="rail-footnote">
+      <strong>隐私边界</strong><p>原始材料不会离开本机，发布前须经律师确认。</p>
+    </div>
+  </aside>
+
+  <!-- ============ 主工作区 ============ -->
+  <main id="workspace-main" class="workspace" tabindex="-1">
+    <div class="workspace-heading">
+      <div>
+        <p class="eyebrow" id="eyebrow">案件材料 / 01</p>
+        <h1 id="stageHeading" tabindex="-1">从案件材料开始</h1>
+        <p class="heading-copy" id="stageCopy"></p>
+      </div>
+      <p class="runtime-status"><span aria-hidden="true"></span>核心运行时：可在状态检查中查看</p>
+    </div>
+
+    <div class="demo-banner">
+      <strong>独立演示 v3</strong>
+      <span>本页为静态演示，布局与文案对齐当前正式产品（四步：添加材料 / 自动解析 / 复核结果 / 导出材料）。所有案件、人名、证件号、账号等数据均为虚构，点击按钮不会读写任何真实文件。</span>
+    </div>
+
+    <!-- 案件与工作区（折叠面板，默认展开） -->
+    <details class="workspace-tools" open>
+      <summary><strong>案件与工作区</strong>
+        <span>房屋买卖合同纠纷（演示案件）</span>
+        <code title="9f4ac2e1-b07d-4c3a-9e55-7d2f0a91c6d3" aria-label="工作区编号：9f4ac2e1-b07d-4c3a-9e55-7d2f0a91c6d3">9f4ac2e1</code>
+      </summary>
+      <div class="details-body">
+        <div class="release-actions">
+          <label class="field" style="min-width:260px">案件名称
+            <input type="text" value="房屋买卖合同纠纷（演示案件）" aria-label="案件名称">
+          </label>
+          <span style="align-self:flex-end; display:flex; gap:8px;">
+            <button type="button" data-demo-note>创建案件工作区</button>
+            <button type="button" data-demo-note>打开已有工作区</button>
+          </span>
+        </div>
+        <p style="font-size:11.5px; color:var(--ink-2)">工作区保存于本机内部目录；创建工作区只建立空目录与记录，不读取任何材料。</p>
+      </div>
+    </details>
+
+    <!-- ========== 步骤 01 添加材料 ========== -->
+    <section data-stage="import">
+      <div class="import-card">
+        <p class="card-kicker">步骤 01</p><h2>导入案件材料</h2>
+        <p>建立一份仅在本机处理的安全工作副本，再进入脱敏流程。材料仅在本机处理，不会上传互联网；导入时创建只读副本，并保存 SHA-256 来源记录。</p>
+        <div class="release-actions">
+          <button type="button" class="primary-button" data-demo-note>选择文件</button>
+          <span class="notice info" style="margin:0; align-self:center">演示已预置 5 份材料（含 1 份 187 页长扫描件与 1 份被拒绝的压缩包）。</span>
+        </div>
+        <table aria-label="已导入材料">
+          <thead><tr><th>材料</th><th>文件</th><th>大小</th><th>解析方式（自动选择）</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>材料 3f8a1c92…b7e04d1a</td>
+              <td>民事起诉状（原告方修订稿）.docx<span class="sub">SHA-256：8c1f…e2a7（来源记录已保存）</span></td>
+              <td>46 KB / 6 页</td><td>Office 文档解析</td><td><span class="chip ok">已导入</span></td>
+            </tr>
+            <tr>
+              <td>材料 77d2b510…0f9c3e86</td>
+              <td>房屋买卖合同扫描件.pdf<span class="sub">SHA-256：2a9d…51c0（来源记录已保存）</span></td>
+              <td>18.2 MB / 34 页</td><td>MinerU 版面分析（扫描件）</td><td><span class="chip ok">已导入</span></td>
+            </tr>
+            <tr>
+              <td>材料 e5b6a908…4c77d2f1</td>
+              <td>证据卷宗第一册扫描件（银行流水、往来函电及会议纪要）.pdf<span class="sub">SHA-256：f04b…9d33（来源记录已保存）· 超长材料</span></td>
+              <td>214.6 MB / 187 页</td><td>MinerU 版面分析（扫描件）</td><td><span class="chip ok">已导入</span></td>
+            </tr>
+            <tr>
+              <td>材料 1a0c4e6b…d3589f02</td>
+              <td>微信聊天记录导出.txt<span class="sub">SHA-256：77be…0a4f（来源记录已保存）</span></td>
+              <td>312 KB</td><td>纯文本提取</td><td><span class="chip ok">已导入</span></td>
+            </tr>
+            <tr>
+              <td>—</td>
+              <td>现场照片汇总.zip<span class="sub">拒绝原因：不支持的容器格式；请解压后逐个导入图片</span></td>
+              <td>96.4 MB</td><td>—</td><td><span class="chip keep">已拒绝</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== 步骤 02 自动解析 ========== -->
+    <section data-stage="recognize" hidden>
+      <div class="import-card">
+        <p class="card-kicker">步骤 02</p><h2>解析与识别</h2>
+        <p>点击开始后自动选择解析方式，再核对敏感信息建议。仅处理已安全导入的内部副本；识别建议不等于最终脱敏决定。</p>
+        <div class="release-actions">
+          <button type="button" class="primary-button" id="btnParse">开始解析</button>
+          <span class="notice info" id="parseMsg" style="margin:0; align-self:center">尚未执行识别；4 份材料可解析（1 份已拒绝的压缩包不参与）。</span>
+        </div>
+        <div id="parseResult" hidden>
+          <table aria-label="识别建议汇总">
+            <thead><tr><th>类别</th><th>建议数</th><th>示例（虚构）</th><th>出现材料</th></tr></thead>
+            <tbody id="catSummary"></tbody>
+          </table>
+          <p style="font-size:11.5px; color:var(--ink-2); margin-top:8px">共 18 项识别建议，覆盖 12 个敏感类别；同名实体已在案件级识别中合并分组（如「周明远」3 处）。</p>
+        </div>
+      </div>
+      <div class="import-card">
+        <p class="card-kicker">案件级识别</p><h2>跨材料合并</h2>
+        <p>同一当事人在多份材料中出现时合并为一组，避免重复复核。解析方式按材料自动选择，不在此处手动指定。</p>
+        <p style="font-size:12px">已合并实体组：<strong>周明远</strong>（3 处：起诉状、合同扫描件、聊天记录）· <strong>李慧敏</strong>（2 处）· <strong>深圳市福田区人民法院</strong>（2 处）。</p>
+      </div>
+    </section>
+
+    <!-- ========== 步骤 03 复核结果 ========== -->
+    <section data-stage="review" hidden>
+      <div class="import-card">
+        <p class="card-kicker">步骤 03</p><h2>律师复核</h2>
+        <p>核对识别建议与上下文，逐项确认替换结果。律师保留最终决定权；未经确认的材料不能进入发布区。</p>
+
+        <p style="font-size:12px; margin-bottom:4px"><strong>查看范围</strong>（仅筛选下方清单显示，不改变识别策略）：</p>
+        <div class="scope-bar" id="catGrid" role="group" aria-label="查看范围筛选"></div>
+
+        <div class="findings" id="findings" aria-label="待复核清单"></div>
+
+        <div class="release-actions" style="margin-top:14px">
+          <button type="button" id="btnBatchPlan">生成批量应用计划</button>
+          <button type="button" class="primary-button" id="btnConfirmReview" disabled>确认复核（0/18）</button>
+        </div>
+        <div id="batchPlan" hidden>
+          <div class="notice warn">批量计划已生成：将对 <strong>3</strong> 个分组共 7 处应用「替换为建议代称」。计划不直接写决定，确认后才生效。</div>
+          <div class="release-actions">
+            <button type="button" class="primary-button" id="btnBatchApply">确认应用计划</button>
+            <button type="button" id="btnBatchCancel">取消计划</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 双栏预览 -->
+      <div class="import-card">
+        <p class="card-kicker">确认预览</p><h2>原文 / 脱敏后对照（节选自 187 页证据卷宗·第 52 页会议纪要）</h2>
+        <p>点击左侧清单条目可在此定位高亮；长文书在栏内独立滚动，栏目标题固定。</p>
+        <div class="preview-grid">
+          <div class="paper">
+            <div class="doc-bar"><span>原文（内部区，不发布）</span><span class="tag">卷宗第一册 · 第 52 页</span></div>
+            <div class="paper-scroll" id="docOriginal"></div>
+          </div>
+          <div class="paper paper-sanitized">
+            <div class="doc-bar"><span>脱敏后（待确认）</span><span class="tag">随复核决定实时更新</span></div>
+            <div class="paper-scroll" id="docSanitized"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 人工工具（折叠，默认收起） -->
+      <details class="advanced-tools" data-manual-tools>
+        <summary>补充遗漏内容（人工选词与规则）</summary>
+        <div class="details-body">
+          <p style="font-size:12px; margin:8px 0">在预览中选词后添加为人工识别项，或按规则（如「所有 11 位手机号」）批量补充。人工项在清单中以蓝色标记。</p>
+          <div class="release-actions">
+            <button type="button" data-demo-note>添加选词为敏感项</button>
+            <button type="button" data-demo-note>新建补充规则</button>
+          </div>
+        </div>
+      </details>
+      <details class="advanced-tools">
+        <summary>区域遮盖计划（扫描件圈选区域）</summary>
+        <div class="details-body">
+          <p style="font-size:12px; margin:8px 0">对扫描件中的签名、手印、印章等无法文本化的区域圈选遮盖；遮盖区域随发布版本一并记录。</p>
+          <div class="release-actions"><button type="button" data-demo-note>圈选遮盖区域</button></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ========== 步骤 04 导出材料 ========== -->
+    <section data-stage="publish" hidden>
+      <div class="import-card release-panel" data-release-panel aria-label="受控发布">
+        <p class="card-kicker">步骤 04</p><h2>受控发布给 Agent</h2>
+        <p>只使用已确认的安全材料。切换标签页不会执行发布或恢复。</p>
+
+        <nav class="release-tabs" aria-label="发布操作">
+          <button type="button" class="tab-btn" data-tab="publish" aria-current="page">发布</button>
+          <button type="button" class="tab-btn" data-tab="sign">签署</button>
+          <button type="button" class="tab-btn" data-tab="access">授权读取</button>
+          <button type="button" class="tab-btn" data-tab="recover">恢复</button>
+        </nav>
+
+        <!-- 发布 -->
+        <div class="release-tab-panel" data-release-tab="publish">
+          <div class="release-actions">
+            <button type="button" id="btnReadStatus">读取发布状态</button>
+            <button type="button" class="primary-button" id="btnInspectPlan">检查发布计划</button>
+          </div>
+          <p id="planLine">安全检查：<span class="chip keep">尚未运行</span></p>
+          <div id="planDetail" hidden>
+            <div class="notice ok" id="planOk">计划已生成。发布时会重新核验全部输入。待发布版本 <code id="planReleaseId">rel-20261015-003</code>。</div>
+            <div class="notice warn" id="planStale" hidden>复核决定已在上次检查后变更：安全检查有阻断项，请重新检查并生成新版本，旧版本保持不变、不会被覆盖。</div>
+            <div class="release-actions">
+              <button type="button" class="primary-button" id="btnPublish" disabled>发布当前计划</button>
+              <label style="font-size:12px; color:var(--ink-2); align-self:center">回退到已发布版本
+                <select><option>rel-20261015-001</option><option>rel-20261015-002</option></select>
+              </label>
+            </div>
+          </div>
+          <div id="publishDone" hidden>
+            <div class="notice ok">已发布版本 <code id="publishedId"></code>。发布后改动复核决定，需重新检查并生成新版本。</div>
+            <div class="release-actions"><button type="button" id="btnSimulateChange">演示：改动一条复核决定</button></div>
+          </div>
+        </div>
+
+        <!-- 签署 -->
+        <div class="release-tab-panel" data-release-tab="sign" hidden>
+          <p>签署记录绑定当前版本、清单、安全报告与有效复核状态。复核人填写标识，不填写姓名。</p>
+          <details class="advanced-tools" data-signature-details>
+            <summary>签署版本与校验摘要</summary>
+            <div class="details-body">
+              <dl class="kv">
+                <dt>发布版本</dt><dd id="signReleaseId">尚未读取可签署版本</dd>
+                <dt>清单摘要</dt><dd><code>sha256:9ab1…c4e0</code></dd>
+                <dt>安全报告摘要</dt><dd><code>sha256:51f7…08bd</code></dd>
+              </dl>
+            </div>
+          </details>
+          <label class="field" style="max-width:320px">复核人标识（必填，非姓名）
+            <input type="text" id="reviewerInput" value="" placeholder="请输入复核人标识" autocomplete="off">
+          </label>
+          <button type="button" class="primary-button" id="btnSign" disabled>签署当前版本</button>
+          <div class="notice ok" id="signDone" hidden></div>
+        </div>
+
+        <!-- 授权读取 -->
+        <div class="release-tab-panel" data-release-tab="access" hidden>
+          <p>授权固定在签发时的当前版本；发布或回退后需重新授权。授权有效期 5 分钟，到期自动失效。</p>
+          <button type="button" class="primary-button" id="btnGrant">授权读取当前版本</button>
+          <div id="grantArea" hidden>
+            <p style="margin-top:10px">授权版本：<code id="grantReleaseId"></code></p>
+            <p>本机显示截止：<strong id="grantExpiry"></strong>（剩余 <span id="grantCountdown">5:00</span>）；实际有效性以读取时校验为准。</p>
+            <div class="release-actions">
+              <button type="button" id="btnListMaterials">列出已导入材料</button>
+              <label style="font-size:12px; color:var(--ink-2); align-self:center">选择要读取的内容
+                <select id="readSelect">
+                  <option value="AGENTS.md">Agent 使用说明</option>
+                  <option value="current.json">当前版本标记</option>
+                  <option value="meeting.md">会议纪要（脱敏后，第 52 页节选）</option>
+                </select>
+              </label>
+            </div>
+            <div class="release-actions">
+              <button type="button" id="btnReadAccess">读取授权材料</button>
+              <button type="button" id="btnRevoke">撤销授权</button>
+            </div>
+          </div>
+          <div class="notice warn" id="grantExpired" hidden>本次授权已到期，已清除显示内容；请重新授权后读取。</div>
+          <pre class="release-read-result" id="readResult" tabindex="0" aria-label="本次授权读取内容" hidden></pre>
+        </div>
+
+        <!-- 恢复 -->
+        <div class="release-tab-panel" data-release-tab="recover" hidden>
+          <h3 style="font-size:14px; margin-bottom:6px">恢复内部映射</h3>
+          <p>恢复文件含明文，仅供律师在案件内部使用。需先读取恢复警示，再输入口令。</p>
+          <div class="release-actions">
+            <button type="button" id="btnRecoverWarn">读取恢复警示</button>
+          </div>
+          <div id="recoverWarn" hidden>
+            <div class="notice warn">恢复将在内部区还原真实姓名、证件号与账号的对应关系。请确认当前环境无无关人员旁观，且恢复文件使用后将按所内规范妥善保管或删除。</div>
+            <label class="field" style="max-width:320px">恢复口令
+              <input type="password" placeholder="请输入恢复口令" autocomplete="off">
+            </label>
+            <button type="button" class="primary-button" data-demo-note>输入口令并恢复映射</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 状态检查 -->
+    <div class="import-card">
+      <p class="card-kicker">状态检查</p><h2>本机运行状态</h2>
+      <div class="status-grid">
+        <div class="status-cell"><strong>核心运行时</strong><span class="chip ok">正常</span> <span class="sub">Python sidecar 已连接</span></div>
+        <div class="status-cell"><strong>原生宿主</strong><span class="chip ok">正常</span> <span class="sub">完整性校验通过</span></div>
+        <div class="status-cell"><strong>MinerU 引擎</strong><span class="chip ok">可用</span> <span class="sub">测试版仅供合成材料验收</span></div>
+      </div>
+    </div>
+
+    <section class="assurance-strip" aria-label="处理原则">
+      <div><span>01</span><p><strong>本机处理</strong><small>材料不上传互联网</small></p></div>
+      <div><span>02</span><p><strong>律师复核</strong><small>替换结果逐项确认</small></p></div>
+      <div><span>03</span><p><strong>受控发布</strong><small>仅输出已确认材料</small></p></div>
+    </section>
+  </main>
+
+  <!-- ============ 底部步骤栏（固定） ============ -->
+  <footer class="stage-navigation" aria-label="步骤切换">
+    <span>浏览步骤不会执行材料处理</span>
+    <div>
+      <a href="#import" class="text-link" data-action="previous-stage" id="navPrev" hidden>← 上一步</a>
+      <a href="#recognize" class="text-link" data-action="next-stage" id="navNext">查看下一步 →</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ============ 步骤定义（对齐 shell-model.ts） ============ */
+const stages = [
+  { id: 'import',    label: '添加材料', note: '添加待处理的案件文件', heading: '从案件材料开始',
+    description: '建立一份仅在本机处理的安全工作副本，再进入脱敏流程。' },
+  { id: 'recognize', label: '自动解析', note: '点击开始，本机处理', heading: '查看解析与识别建议',
+    description: '点击开始后自动选择解析方式，再核对敏感信息建议。测试版的 MinerU 仅供合成材料验收。' },
+  { id: 'review',    label: '复核结果', note: '确认替换或保留原文', heading: '每一处替换，由你确认',
+    description: '核对识别建议与上下文，逐项确认替换结果。' },
+  { id: 'publish',   label: '导出材料', note: '检查后发布安全材料', heading: '只交付已确认的材料',
+    description: '在安全检查通过后，仅发布经律师确认的脱敏材料。' },
+];
+
+/* ============ 类别（12 类）与识别建议（18 项，全部虚构） ============ */
+const CATS = new Map([['person', '姓名'], ['company', '单位名称'], ['court', '法院'], ['caseNo', '案号'],
+  ['address', '住址'], ['account', '银行账号'], ['idNumber', '身份证号'], ['phone', '手机号'],
+  ['bankCard', '银行卡号'], ['email', '电子邮箱'], ['plate', '车牌号'], ['uscc', '统一社会信用代码']]);
+
+const FINDINGS = [
+  { id: 1,  cat: 'person',  val: '周明远', repl: '原告甲', group: '周明远（3 处）', status: 'pending',
+    ctx: '原告<mark>周明远</mark>与被告李慧敏于 2024 年 3 月 12 日签订《房屋买卖合同》……' },
+  { id: 2,  cat: 'person',  val: '周明远', repl: '原告甲', group: '周明远（3 处）', status: 'pending',
+    ctx: '……买受人<mark>周明远</mark>应于过户当日支付尾款人民币壹佰捌拾万元整……' },
+  { id: 3,  cat: 'person',  val: '周明远', repl: '原告甲', group: '周明远（3 处）', status: 'pending',
+    ctx: '微信记录 2024-05-02 21:14「<mark>周明远</mark>：定金我已转到中介监管账户。」' },
+  { id: 4,  cat: 'person',  val: '李慧敏', repl: '被告乙', status: 'pending',
+    ctx: '被告<mark>李慧敏</mark>未按约配合办理过户手续……' },
+  { id: 5,  cat: 'person',  val: '张启航', repl: '证人丙', status: 'manual',
+    ctx: '居间方经办人<mark>张启航</mark>出庭作证（人工补充项）。' },
+  { id: 6,  cat: 'court',  val: '深圳市福田区人民法院', repl: '受理法院', status: 'keep',
+    ctx: '本案由<mark>深圳市福田区人民法院</mark>管辖。' },
+  { id: 7,  cat: 'caseNo', val: '（2026）粤0304民初4821号', repl: '本案案号', status: 'keep',
+    ctx: '案号：<mark>（2026）粤0304民初4821号</mark>。' },
+  { id: 8,  cat: 'address', val: '深圳市福田区星河发展中心大厦 23 楼 2301 室', repl: '某市某区某大厦', status: 'pending',
+    ctx: '送达地址：<mark>深圳市福田区星河发展中心大厦 23 楼 2301 室</mark>。' },
+  { id: 9,  cat: 'account', val: '6222 0212 3456 7890 123', repl: '尾号 0123 账户', status: 'pending',
+    ctx: '定金转入监管账户 <mark>6222 0212 3456 7890 123</mark>（银行流水第 14 页）。' },
+  { id: 10, cat: 'idNumber', val: '44030519880312****', repl: '身份证号已遮蔽', status: 'confirmed',
+    ctx: '原告身份证号：<mark>44030519880312****</mark>。' },
+  { id: 11, cat: 'phone',  val: '139 2288 4417', repl: '139****4417', status: 'pending',
+    ctx: '联系电话 <mark>139 2288 4417</mark>（会议纪要签到表）。' },
+  { id: 12, cat: 'bankCard', val: '6217 0013 2005 8877 456', repl: '银行卡已遮蔽', status: 'confirmed',
+    ctx: '退款银行卡号 <mark>6217 0013 2005 8877 456</mark>。' },
+  { id: 13, cat: 'email',  val: 'zhoumy1988@example-mail.cn', repl: '电子邮箱已遮蔽', status: 'pending',
+    ctx: '往来函电发件人 <mark>zhoumy1988@example-mail.cn</mark>。' },
+  { id: 14, cat: 'company', val: '深圳市安晟置业有限公司', repl: '居间方公司', status: 'pending',
+    ctx: '居间方：<mark>深圳市安晟置业有限公司</mark>。' },
+  { id: 15, cat: 'uscc',   val: '91440300MA5F2K8X7T', repl: '统一代码已遮蔽', status: 'pending',
+    ctx: '统一社会信用代码 <mark>91440300MA5F2K8X7T</mark>。' },
+  { id: 16, cat: 'plate',  val: '粤B·D77Q21', repl: '车牌已遮蔽', status: 'pending',
+    ctx: '现场照片显示车辆 <mark>粤B·D77Q21</mark> 停放于小区出入口。' },
+  { id: 17, cat: 'address', val: '深圳市南山区桃源街道某花园 3 栋 1502', repl: '涉案房屋地址', status: 'confirmed',
+    ctx: '涉案房屋坐落于<mark>深圳市南山区桃源街道某花园 3 栋 1502</mark>。' },
+  { id: 18, cat: 'person', val: '王秀兰', repl: '案外人丁', alias: true, status: 'pending',
+    ctx: '共有人<mark>王秀兰</mark>主张其未同意出售（需指定代称）。' },
+];
+
+/* ============ 路由（hash 驱动，对齐正式产品 stageFromHash） ============ */
+const railNav = document.getElementById('railNav');
+railNav.innerHTML = stages.map((s, i) => `
+  <li><a href="#${s.id}" data-route="${s.id}">
+    <span class="stage-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+    <span class="stage-copy"><strong>${s.label}</strong><small>${s.note}</small></span>
+  </a></li>`).join('');
+
+function currentStage() {
+  return stages.find((s) => `#${s.id}` === location.hash) ?? stages[0];
+}
+function renderRoute() {
+  const stage = currentStage();
+  const index = stages.indexOf(stage);
+  document.querySelectorAll('[data-stage]').forEach((el) => { el.hidden = el.dataset.stage !== stage.id; });
+  document.querySelectorAll('[data-route]').forEach((a) => {
+    if (a.dataset.route === stage.id) a.setAttribute('aria-current', 'step');
+    else a.removeAttribute('aria-current');
+  });
+  document.getElementById('eyebrow').textContent = `案件材料 / ${String(index + 1).padStart(2, '0')}`;
+  const h1 = document.getElementById('stageHeading');
+  h1.textContent = stage.heading; h1.focus();
+  document.getElementById('stageCopy').textContent = stage.description;
+  const prev = document.getElementById('navPrev');
+  const next = document.getElementById('navNext');
+  prev.hidden = index === 0;
+  if (index > 0) prev.href = `#${stages[index - 1].id}`;
+  next.hidden = index === stages.length - 1;
+  if (index < stages.length - 1) next.href = `#${stages[index + 1].id}`;
+}
+addEventListener('hashchange', renderRoute);
+
+/* ============ 步骤 02：解析模拟 ============ */
+document.getElementById('btnParse').addEventListener('click', () => {
+  const msg = document.getElementById('parseMsg');
+  msg.textContent = '正在本机解析：Office 文档 1 份、纯文本 1 份、MinerU 扫描件 2 份（含 187 页长卷宗）……';
+  setTimeout(() => {
+    msg.textContent = '解析完成：共 18 项识别建议，等待律师复核。';
+    document.getElementById('parseResult').hidden = false;
+    const counts = new Map();
+    FINDINGS.forEach((f) => counts.set(f.cat, (counts.get(f.cat) ?? 0) + 1));
+    const exampleOf = {};
+    FINDINGS.forEach((f) => { exampleOf[f.cat] ??= f.val; });
+    document.getElementById('catSummary').innerHTML = [...counts.entries()].map(([cat, n]) =>
+      `<tr><td>${CATS.get(cat)}</td><td>${n}</td><td>${exampleOf[cat]}</td><td>起诉状 / 合同 / 卷宗 / 聊天记录</td></tr>`).join('');
+  }, 900);
+});
+
+/* ============ 步骤 03：复核清单 ============ */
+const STATUS = {
+  pending:   { chip: 'warn',   text: '待确认' },
+  confirmed: { chip: 'ok',     text: '已确认替换' },
+  keep:      { chip: 'keep',   text: '保留原文' },
+  manual:    { chip: 'manual', text: '人工添加·待确认' },
+};
+const visibleCats = new Set(CATS.keys());
+const findingsEl = document.getElementById('findings');
+
+document.getElementById('catGrid').innerHTML = [...CATS.entries()].map(([id, name]) =>
+  `<button type="button" class="chip keep" data-cat="${id}" aria-pressed="true">${name}</button>`).join('');
+document.getElementById('catGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-cat]');
+  if (!btn) return;
+  const cat = btn.dataset.cat;
+  if (visibleCats.has(cat)) { visibleCats.delete(cat); btn.classList.add('off'); btn.setAttribute('aria-pressed', 'false'); }
+  else { visibleCats.add(cat); btn.classList.remove('off'); btn.setAttribute('aria-pressed', 'true'); }
+  renderFindings();
+});
+
+function renderFindings() {
+  let html = '';
+  let lastGroup = null;
+  FINDINGS.forEach((f) => {
+    if (!visibleCats.has(f.cat)) return;
+    if (f.group && f.group !== lastGroup) {
+      html += `<div class="group-header" data-group="${f.group}">同名合并组：${f.group} — 决定将对组内各处分别生效</div>`;
+    }
+    lastGroup = f.group ?? null;
+    const st = STATUS[f.status];
+    html += `
+    <div class="finding-row" data-finding="${f.id}">
+      <div class="finding-line" data-toggle-find="${f.id}" role="button" tabindex="0" aria-expanded="false">
+        <span class="no">#${String(f.id).padStart(2, '0')}</span>
+        <span class="chip keep">${CATS.get(f.cat)}</span>
+        <span class="val">${f.val}</span>
+        <span class="arrow">→</span>
+        <span class="repl">${f.repl}</span>
+        <span class="spacer"></span>
+        <span class="chip ${st.chip}">${st.text}</span>
+        <button type="button" class="row-toggle" aria-label="展开详情">▾</button>
+      </div>
+      <div class="finding-detail" hidden>
+        <div class="ctx">${f.ctx}</div>
+        <div class="row-actions">
+          <button type="button" data-decide="confirmed" data-id="${f.id}">确认替换</button>
+          <button type="button" data-decide="keep" data-id="${f.id}">保留原文</button>
+          ${f.alias ? `<button type="button" data-alias="${f.id}">指定代称…</button>` : ''}
+          <button type="button" class="text-button" data-locate="${f.id}">在预览中定位</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  findingsEl.innerHTML = html;
+  refreshReviewButton();
+}
+function refreshReviewButton() {
+  const done = FINDINGS.filter((f) => f.status === 'confirmed' || f.status === 'keep').length;
+  const btn = document.getElementById('btnConfirmReview');
+  btn.textContent = `确认复核（${done}/18）`;
+  btn.disabled = done < FINDINGS.length;
+}
+findingsEl.addEventListener('click', (e) => {
+  const toggle = e.target.closest('[data-toggle-find]');
+  const decide = e.target.closest('[data-decide]');
+  const locate = e.target.closest('[data-locate]');
+  const alias = e.target.closest('[data-alias]');
+  if (decide) {
+    const f = FINDINGS.find((x) => x.id === Number(decide.dataset.id));
+    f.status = decide.dataset.decide;
+    renderFindings(); renderSanitized();
+    markPlanStale();
+    return;
+  }
+  if (alias) {
+    const f = FINDINGS.find((x) => x.id === Number(alias.dataset.id));
+    const name = prompt('为该处指定代称（演示）：', f.repl);
+    if (name) { f.repl = name; f.status = 'confirmed'; renderFindings(); renderSanitized(); markPlanStale(); }
+    return;
+  }
+  if (locate) { locateInPreview(locate.dataset.locate); return; }
+  if (toggle) {
+    const detail = toggle.parentElement.querySelector('.finding-detail');
+    detail.hidden = !detail.hidden;
+    toggle.setAttribute('aria-expanded', String(!detail.hidden));
+  }
+});
+findingsEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const toggle = e.target.closest('[data-toggle-find]');
+    if (toggle) { e.preventDefault(); toggle.click(); }
+  }
+});
+
+/* ---- 批量计划（两步：计划 → 确认） ---- */
+document.getElementById('btnBatchPlan').addEventListener('click', () => {
+  document.getElementById('batchPlan').hidden = false;
+});
+document.getElementById('btnBatchCancel').addEventListener('click', () => {
+  document.getElementById('batchPlan').hidden = true;
+});
+document.getElementById('btnBatchApply').addEventListener('click', () => {
+  FINDINGS.forEach((f) => { if (f.status === 'pending' && (f.group || f.cat === 'person')) f.status = 'confirmed'; });
+  document.getElementById('batchPlan').hidden = true;
+  renderFindings(); renderSanitized(); markPlanStale();
+});
+document.getElementById('btnConfirmReview').addEventListener('click', () => {
+  alert('演示：复核已确认。可进入「导出材料」步骤检查发布计划。');
+});
+
+/* ---- 双栏预览（长文书节选 + 定位高亮） ---- */
+const DOC_PARAS = [
+  'noindent|<h3>会议纪要（节选）</h3>',
+  'p|时间：2024 年 5 月 2 日 15 时；地点：居间方会议室。出席：买受人 {f:1}、出卖人 {f:4}、居间方经办人 {f:5}。',
+  'p|一、双方确认《房屋买卖合同》（合同编号 AJ-2024-0312）项下定金人民币贰拾万元已由 {f:1} 支付至监管账户 {f:9}，银行流水见卷宗第一册第 14 页。',
+  'p|二、出卖人 {f:4} 称涉案房屋（{f:17}）尚有共有权人 {f:18} 未出具书面同意，需会后补充。买受人联系电话 {f:11}，电子邮箱 {f:13}。',
+  'p|三、居间方 {f:14}（统一社会信用代码 {f:15}）承诺于五个工作日内协调双方办理网签备案；若协商不成，任何一方可向 {f:6} 提起诉讼（案号 {f:7}）。',
+  'p|四、会后现场照片显示，{f:4} 名下车辆 {f:16} 于当日 17 时 40 分驶离小区；签收表所载送达地址为 {f:8}。',
+  'p|（本纪要共两页，节选自证据卷宗第一册第 52 页；卷宗全册 187 页，含银行流水、往来函电及其余会议纪要。）',
+];
+function docHtml(sanitized) {
+  return DOC_PARAS.map((line) => {
+    const [kind, text] = [line.slice(0, line.indexOf('|')), line.slice(line.indexOf('|') + 1)];
+    const body = text.replace(/\{f:(\d+)\}/g, (_, id) => {
+      const f = FINDINGS.find((x) => x.id === Number(id));
+      const show = sanitized && (f.status === 'confirmed') ? f.repl : f.val;
+      return `<mark data-mark="f${id}">${show}</mark>`;
+    });
+    return kind === 'noindent' ? body : `<p>${body}</p>`;
+  }).join('');
+}
+function renderSanitized() {
+  document.getElementById('docOriginal').innerHTML = docHtml(false);
+  document.getElementById('docSanitized').innerHTML = docHtml(true);
+}
+function locateInPreview(id) {
+  ['docOriginal', 'docSanitized'].forEach((boxId) => {
+    const mark = document.querySelector(`#${boxId} mark[data-mark="f${id}"]`);
+    if (mark) {
+      mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      mark.classList.add('flash');
+      setTimeout(() => mark.classList.remove('flash'), 1600);
+    }
+  });
+}
+
+/* ============ 步骤 04：发布四相位（check → publish → stale） ============ */
+let planChecked = false;
+let published = false;
+let stale = false;
+let releaseSeq = 3;
+const rid = () => `rel-20261015-${String(releaseSeq).padStart(3, '0')}`;
+
+document.getElementById('btnReadStatus').addEventListener('click', () => {
+  document.getElementById('planLine').innerHTML = '安全检查：<span class="chip keep">尚未运行</span>（已读取当前发布状态）';
+});
+document.getElementById('btnInspectPlan').addEventListener('click', () => {
+  planChecked = true;
+  document.getElementById('planDetail').hidden = false;
+  document.getElementById('planReleaseId').textContent = rid();
+  refreshPlanView();
+});
+function refreshPlanView() {
+  const okEl = document.getElementById('planOk');
+  const staleEl = document.getElementById('planStale');
+  const btn = document.getElementById('btnPublish');
+  if (stale) {
+    document.getElementById('planLine').innerHTML = '安全检查：<span class="chip warn">有阻断项</span>';
+    okEl.hidden = true; staleEl.hidden = false; btn.disabled = true;
+  } else {
+    document.getElementById('planLine').innerHTML = '安全检查：<span class="chip ok">可发布</span>';
+    okEl.hidden = false; staleEl.hidden = true; btn.disabled = !planChecked;
+  }
+}
+function markPlanStale() {
+  if (!published && !planChecked) return;
+  stale = true;
+  if (planChecked) refreshPlanView();
+}
+document.getElementById('btnPublish').addEventListener('click', () => {
+  if (!confirm('确认发布当前已复核的安全材料？发布后 Agent 可按授权读取。')) return;
+  published = true; stale = false;
+  document.getElementById('publishedId').textContent = rid();
+  document.getElementById('publishDone').hidden = false;
+  document.getElementById('signReleaseId').textContent = rid();
+});
+document.getElementById('btnSimulateChange').addEventListener('click', () => {
+  const f = FINDINGS.find((x) => x.id === 4);
+  f.status = 'keep';
+  releaseSeq += 1;
+  stale = true;
+  renderFindings(); renderSanitized(); refreshPlanView();
+  document.getElementById('planReleaseId').textContent = rid();
+  alert(`演示：已将「李慧敏」改回「保留原文」。安全检查出现阻断项，需重新检查后生成新版本 ${rid()}，旧版本保持不变。`);
+});
+
+/* ---- 签署 ---- */
+document.getElementById('reviewerInput').addEventListener('input', (e) => {
+  document.getElementById('btnSign').disabled = !e.target.value.trim() || !published;
+});
+document.getElementById('btnSign').addEventListener('click', () => {
+  const who = document.getElementById('reviewerInput').value.trim();
+  const el = document.getElementById('signDone');
+  el.textContent = `版本 ${rid()} 已签署；复核人标识 ${who}；记录摘要 sha256:d310…7aa4。`;
+  el.hidden = false;
+});
+
+/* ---- 授权读取（5 分钟 TTL） ---- */
+let grantTimer = null;
+document.getElementById('btnGrant').addEventListener('click', () => {
+  if (!published) { alert('演示：请先完成发布，再授权读取。'); return; }
+  const expires = Date.now() + 5 * 60 * 1000;
+  document.getElementById('grantReleaseId').textContent = rid();
+  document.getElementById('grantExpiry').textContent = new Date(expires).toLocaleTimeString();
+  document.getElementById('grantArea').hidden = false;
+  document.getElementById('grantExpired').hidden = true;
+  clearInterval(grantTimer);
+  const tick = () => {
+    const left = Math.max(0, expires - Date.now());
+    const m = Math.floor(left / 60000);
+    const s = Math.floor((left % 60000) / 1000);
+    document.getElementById('grantCountdown').textContent = `${m}:${String(s).padStart(2, '0')}`;
+    if (left <= 0) {
+      clearInterval(grantTimer);
+      document.getElementById('grantArea').hidden = true;
+      document.getElementById('readResult').hidden = true;
+      document.getElementById('grantExpired').hidden = false;
+    }
+  };
+  tick();
+  grantTimer = setInterval(tick, 1000);
+});
+document.getElementById('btnRevoke').addEventListener('click', () => {
+  clearInterval(grantTimer);
+  document.getElementById('grantArea').hidden = true;
+  document.getElementById('readResult').hidden = true;
+  alert('演示：授权已撤销。');
+});
+document.getElementById('btnListMaterials').addEventListener('click', () => {
+  alert('演示：已发布版本含 4 份脱敏材料（被拒压缩包不在发布范围）。');
+});
+const READ_CONTENT = {
+  'AGENTS.md': '# Agent 使用说明\n\n本目录为已发布的安全材料。你只可读取本目录内容；\n原始材料与映射表不在你的可及范围。\n\n版本：' + rid() + '\n材料数：4（脱敏后）',
+  'current.json': '{\n  "releaseId": "' + rid() + '",\n  "signed": true,\n  "materials": 4\n}',
+  'meeting.md': '会议纪要（节选）\n\n时间：2024 年 5 月 2 日 15 时；地点：居间方会议室。出席：买受人 原告甲、出卖人 被告乙……\n\n（headingOrigin: first-paragraph —— 正文首段即标题，授权读取时标题只显示一次，不与材料标题字段重复。）',
+};
+document.getElementById('btnReadAccess').addEventListener('click', () => {
+  const key = document.getElementById('readSelect').value;
+  const pre = document.getElementById('readResult');
+  pre.textContent = READ_CONTENT[key];
+  pre.hidden = false;
+});
+
+/* ---- 恢复警示 ---- */
+document.getElementById('btnRecoverWarn').addEventListener('click', () => {
+  document.getElementById('recoverWarn').hidden = false;
+});
+
+/* ---- 发布页四分页切换 ---- */
+document.querySelectorAll('.release-tabs .tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.release-tabs .tab-btn').forEach((b) => b.removeAttribute('aria-current'));
+    btn.setAttribute('aria-current', 'page');
+    document.querySelectorAll('[data-release-tab]').forEach((panel) => {
+      panel.hidden = panel.dataset.releaseTab !== btn.dataset.tab;
+    });
+  });
+});
+
+/* ---- 演示占位按钮 ---- */
+document.querySelectorAll('[data-demo-note]').forEach((btn) => {
+  btn.addEventListener('click', () => alert('演示环境：该操作不会读写真实文件或工作区。'));
+});
+
+/* ---- 初始化 ---- */
+renderFindings();
+renderSanitized();
+renderRoute();
+</script>
+</body>
+</html>

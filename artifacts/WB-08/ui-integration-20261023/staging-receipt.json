@@ -1,0 +1,82 @@
+{
+  "task": "WB08-UI-INTEGRATION-20261023",
+  "status": "passed",
+  "sourceCommit": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+  "sourceCommitVerification": "caller-supplied-unverified-by-staging",
+  "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\WB07-MINIMAL-20261023\\法律文书脱敏助手-便携版",
+  "build": "C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\.task-work\\WB08-UI-INTEGRATION-20261023\\build\\renderer",
+  "destination": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\WB08-UI-20261023\\法律文书脱敏助手-便携版",
+  "evidence": "C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\.task-work\\WB08-UI-INTEGRATION-20261023\\staging-receipt.json",
+  "softwareOnly": true,
+  "companionNoticesCopied": false,
+  "noticePolicy": "Only manifest-listed software notices are retained; sibling notice directories and unlisted root files are not merged. No inflection ZIP composition.",
+  "sourceManifest": {
+    "bytes": 7230988,
+    "sha256": "ccdb7576a1f440c46162d97ed1a9fb12f93cb657819d04b571d878fd77479e2e"
+  },
+  "candidateManifest": {
+    "bytes": 7230988,
+    "sha256": "807585020a4f22b03a5cbfcdfb6f1f90fc8856bcdaafb71513b2d7db37e740be"
+  },
+  "excludedSourceFiles": [],
+  "excludedBuildFiles": [
+    {
+      "path": "assets/error-boundary-acceptance-B27tco9p.js",
+      "bytes": 724,
+      "sha256": "5f3351c1a89bad39283dbb4dd6d0f7e63d4bb09e8fc1b6b57f8c9a2ab16f6ab8"
+    },
+    {
+      "path": "error-boundary-acceptance.html",
+      "bytes": 493,
+      "sha256": "5b80dc023fd2fa56800ea2883425738a15e8c022bdde8f1028a8fcfcf27b0475"
+    }
+  ],
+  "replacedRenderer": [
+    "out/renderer/assets/index-pw1gFk_b.css",
+    "out/renderer/assets/index-uxeVokJN.js",
+    "out/renderer/assets/styles-ByVS3RDp.css",
+    "out/renderer/assets/styles-CMEvOzeT.js",
+    "out/renderer/index.html"
+  ],
+  "rendererEntries": [
+    {
+      "path": "out/renderer/assets/index-C96D3Qye.js",
+      "role": "app",
+      "bytes": 483930,
+      "sha256": "94a8053f4eee6936681d881d6bcb5752ab27e059ced5735aed3bb07166147d1b"
+    },
+    {
+      "path": "out/renderer/assets/index-pw1gFk_b.css",
+      "role": "app",
+      "bytes": 15894,
+      "sha256": "6866dd2965aa7bc155a7b6ee8a71a0091a686772eccb5d6850e6a712bc8743d0"
+    },
+    {
+      "path": "out/renderer/assets/styles-BOxm9Eay.css",
+      "role": "app",
+      "bytes": 40165,
+      "sha256": "076d7a46c9294c4c6c5d00564bed7f30a82d51f8d01f4aba2982a0e9630e72e5"
+    },
+    {
+      "path": "out/renderer/assets/styles-Dmp4pNmv.js",
+      "role": "app",
+      "bytes": 749769,
+      "sha256": "59617a110388743cd4c214165074c8dcb454873be8d6b7aa5a1788dded9608ed"
+    },
+    {
+      "path": "out/renderer/index.html",
+      "role": "app",
+      "bytes": 672,
+      "sha256": "c5c71af48dc79e9acbcc3ae3361860cebab78053e2a9f3138062fdd5d98dfd80"
+    }
+  ],
+  "unchangedEntries": 30442,
+  "candidateEntries": 30449,
+  "candidateBytes": 3847381633,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "sourceReverified": true,
+  "candidatePayloadVerified": 30448
+}

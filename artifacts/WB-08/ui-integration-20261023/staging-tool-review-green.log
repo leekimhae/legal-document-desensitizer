@@ -1,0 +1,21 @@
+✔ stages only reachable production renderer and preserves every other payload byte (89.7122ms)
+✔ rejects corrupted source bytes before creating destination (19.7972ms)
+✔ rejects wrong manifest totals (18.2233ms)
+✔ rejects traversal, duplicate and case-colliding manifest members (51.8458ms)
+✔ rejects source, renderer, destination and evidence overlaps (45.0435ms)
+✔ rejects existing output locations without overwriting them (35.1009ms)
+✔ rejects missing, remote and escaping renderer references and missing module entry (100.4114ms)
+✔ rejects missing transitive modules and invalid JavaScript (48.562ms)
+✔ rejects symlink source ancestors and renderer members (34.3162ms)
+✔ requires exact source commit and a correctly named destination root (32.7818ms)
+✔ rejects unsupported HTML resource loading outside the production module graph (23.8285ms)
+✔ labels caller-supplied commit and prefixes candidate limits without replacing historical acceptance text (88.2819ms)
+✔ preserves a partial destination and failed receipt when source disappears after copying begins (46.8161ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 864.8333

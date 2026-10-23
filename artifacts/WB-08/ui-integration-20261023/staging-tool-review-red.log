@@ -1,0 +1,42 @@
+✔ stages only reachable production renderer and preserves every other payload byte (88.3091ms)
+✔ rejects corrupted source bytes before creating destination (22.4196ms)
+✔ rejects wrong manifest totals (17.6957ms)
+✔ rejects traversal, duplicate and case-colliding manifest members (54.2728ms)
+✔ rejects source, renderer, destination and evidence overlaps (44.7494ms)
+✔ rejects existing output locations without overwriting them (34.9759ms)
+✔ rejects missing, remote and escaping renderer references and missing module entry (101.6418ms)
+✔ rejects missing transitive modules and invalid JavaScript (50.3808ms)
+✔ rejects symlink source ancestors and renderer members (36.1003ms)
+✔ requires exact source commit and a correctly named destination root (33.2731ms)
+✔ rejects unsupported HTML resource loading outside the production module graph (23.5997ms)
+✖ labels caller-supplied commit and prefixes candidate limits without replacing historical acceptance text (57.9295ms)
+✔ preserves a partial destination and failed receipt when source disappears after copying begins (48.3459ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 849.3597
+
+✖ failing tests:
+
+test at tests\product\wb08-ui-candidate.test.mjs:121:1
+✖ labels caller-supplied commit and prefixes candidate limits without replacing historical acceptance text (57.9295ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'caller-supplied-unverified-by-staging'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-ui-candidate.test.mjs:124:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'caller-supplied-unverified-by-staging',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

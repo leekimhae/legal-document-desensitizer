@@ -1,0 +1,103 @@
+{
+  "scope": "local actual portable Main/preload/renderer navigation and empty-case states; no functional or clean-machine acceptance",
+  "packageRoot": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\WB08-UI-20261023\\法律文书脱敏助手-便携版",
+  "args": [
+    "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\WB08-UI-20261023\\法律文书脱敏助手-便携版",
+    "--remote-debugging-address=127.0.0.1",
+    "--remote-debugging-port=0",
+    "--user-data-dir=C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\.task-work\\WB08-UI-INTEGRATION-20261023\\production-window\\profile"
+  ],
+  "pid": 30408,
+  "startedAt": "2026-10-23T13:57:50.186Z",
+  "scenarios": [
+    {
+      "stage": "import",
+      "url": "file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/releases/portable/WB08-UI-20261023/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html#import",
+      "title": "从案件材料开始",
+      "board": "添加材料",
+      "text": "案件材料 / 01从案件材料开始建立一份仅在本机处理的安全工作副本，再进入脱敏流程。核心运行时：可在状态检查中查看案件与工作区创建或打开本地案件本地工作区尚未打开内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。案件代号创建工作区打开已有工作区创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。步骤 01导入案件材料创建只读工作副本并记录来源校验值，原件保持不变。材料仅保存在本机内部区。选择文件选择文件夹请先创建或打开工作区单文件最多 32.0 MiB，每批最多 64 份、2.0 GiB；案件累计最多 256 份、8.0 GiB。超限时请缩小批次或拆分案件；链接及异常路径会被拒绝。识别与归并当前最多支持 64 份材料，超过时请拆分案件。扫描件 OCR 仍仅限合成测试材料，页数、输出及解压保护限额继续适用。已导入 0 份累计 0 B / 8.0 GiB尚未读取案件文件将材料放入安全工作区导入后可查看文件清单和来源校验值，并在下一步运行解析与识别。应用状态与诊断 待检查应用状态检查待检查检查桌面通信连接，不读取案件材料。检查应用状态",
+      "viewport": {
+        "width": 1184,
+        "height": 741
+      },
+      "horizontalOverflow": 0,
+      "screenshot": "import.png"
+    },
+    {
+      "stage": "recognize",
+      "url": "file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/releases/portable/WB08-UI-20261023/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html#recognize",
+      "title": "查看解析与识别建议",
+      "board": "自动解析",
+      "text": "案件材料 / 02查看解析与识别建议点击开始后自动选择解析方式，再核对敏感信息建议。测试版的 MinerU 仅供合成材料验收。核心运行时：可在状态检查中查看案件与工作区创建或打开本地案件本地工作区尚未打开内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。案件代号创建工作区打开已有工作区创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。步骤 02批量解析案件材料点击一次处理全部待解析材料。普通文档最多同时处理 2 份，扫描识别最多 1 份；完成的材料会保留。测试版：扫描件 OCR 目前仅支持受控合成 PDF；实际案件扫描件尚未开放。解析完成后，再选择下方的敏感信息类别。解析全部待处理（0）请先创建或打开工作区。敏感信息识别选择类别并查看识别建议类别由律师选择。扫描只处理当前案件的内部材料；结果仍需逐项复核。请先打开案件。应用状态与诊断 待检查应用状态检查待检查检查桌面通信连接，不读取案件材料。检查应用状态",
+      "viewport": {
+        "width": 1184,
+        "height": 741
+      },
+      "horizontalOverflow": 0,
+      "screenshot": "recognize.png"
+    },
+    {
+      "stage": "review",
+      "url": "file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/releases/portable/WB08-UI-20261023/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html#review",
+      "title": "每一处替换，由你确认",
+      "board": "复核结果",
+      "text": "案件材料 / 03每一处替换，由你确认核对识别建议与上下文，逐项确认替换结果。核心运行时：可在状态检查中查看案件与工作区创建或打开本地案件本地工作区尚未打开内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。案件代号创建工作区打开已有工作区创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。律师复核本页暂停读取尚未打开案件，本页没有可读取的内容。当前仅供查看：复核有效性校验尚未完成，暂不能据此发布。律师决定逐项核对替换建议选择一处建议，确认替换或保留原文。完成后继续核对下方最终预览。请先打开案件。补充遗漏内容（人工选词与规则）人工选词选择原文并先看影响范围规则会写入本案件的审计日记。发布仍需完成全部复核与安全检查。请先打开案件。复核最后一步核对最终结果与预览生成最终计划，核对文本和安全图片，再明确确认当前预览。发布前还会重新检查。重算最终遮挡计划生成安全图片核对当前文本预览确认当前文本预览复核就绪检查图片坐标建议与区块明细（按需查看）生成 OCR 坐标建议应用状态与诊断 待检查应用状态检查待检查检查桌面通信连接，不读取案件材料。检查应用状态",
+      "viewport": {
+        "width": 1184,
+        "height": 741
+      },
+      "horizontalOverflow": 0,
+      "screenshot": "review.png"
+    },
+    {
+      "stage": "publish",
+      "url": "file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/releases/portable/WB08-UI-20261023/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html#publish",
+      "title": "只交付已确认的材料",
+      "board": "导出材料",
+      "text": "案件材料 / 04只交付已确认的材料在安全检查通过后，仅发布经律师确认的脱敏材料。核心运行时：可在状态检查中查看案件与工作区创建或打开本地案件本地工作区尚未打开内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。案件代号创建工作区打开已有工作区创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。步骤 04受控发布给 Agent只使用已确认的安全材料。切换标签页不会执行发布或恢复。发布签署授权读取恢复请先创建或打开工作区。读取发布状态检查发布计划当前版本：尚未读取发布状态安全检查：尚未运行复核人标识 仅限 1–64 位英文字母、数字、点、下划线或连字符；请填写实际复核人标识。发布当前计划版本管理与回退（按需操作）回退到已发布版本 选择版本回退到所选版本创建加密映射映射状态：尚未读取首次创建会打开两次本机口令窗口，用于设置口令和再次确认。请自行设置并记住口令，应用不提供默认口令。读取映射状态创建加密映射审计与映射校验读取审计记录校验映射三项完整性恢复内部映射恢复文件含明文，仅供律师在案件内部使用。读取恢复警示输入口令并恢复映射处置发布候选检查待处置版本当前版本：尚未读取发布状态；待认领候选：0待处置候选 选择候选认领为当前发布清理中断暂存清理暂存不会删除已形成的版本目录。认领前会重新检查复核状态和候选内容。版本内容不可变；current.json 是唯一当前指针。应用状态与诊断 待检查应用状态检查待检查检查桌面通信连接，不读取案件材料。检查应用状态",
+      "viewport": {
+        "width": 1184,
+        "height": 741
+      },
+      "horizontalOverflow": 0,
+      "screenshot": "publish.png"
+    }
+  ],
+  "passed": true,
+  "initial": "{\"url\":\"file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/releases/portable/WB08-UI-20261023/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html\",\"softCards\":true,\"preload\":true,\"caseLabel\":\"未打开案件\",\"developmentBadge\":false}",
+  "workspaceStatus": {
+    "protocolVersion": 1,
+    "requestId": "6b8c838e-2a53-445d-b368-d1fd20cf6e84",
+    "ok": true,
+    "workspace": null,
+    "cancelled": false
+  },
+  "rendererResources": [],
+  "boundEntries": [
+    {
+      "path": "package.json",
+      "bytes": 183,
+      "sha256": "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75"
+    },
+    {
+      "path": "out/main/index.js",
+      "bytes": 1958,
+      "sha256": "3f9b185118be24dca0dd701755eed154100c7521b212b9851f56bae075e2ef5b"
+    },
+    {
+      "path": "out/preload/index.js",
+      "bytes": 548847,
+      "sha256": "3b05e25726bf5e2effbb59fd97132a7ed565a11a9bdfaaf4bf9727370946fc77"
+    },
+    {
+      "path": "out/renderer/index.html",
+      "bytes": 672,
+      "sha256": "c5c71af48dc79e9acbcc3ae3361860cebab78053e2a9f3138062fdd5d98dfd80"
+    }
+  ],
+  "process": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2026-10-23T13:58:03.198Z"
+}

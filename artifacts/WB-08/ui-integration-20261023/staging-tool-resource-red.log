@@ -1,0 +1,36 @@
+✔ stages only reachable production renderer and preserves every other payload byte (88.0774ms)
+✔ rejects corrupted source bytes before creating destination (21.0534ms)
+✔ rejects wrong manifest totals (17.5204ms)
+✔ rejects traversal, duplicate and case-colliding manifest members (239.3564ms)
+✔ rejects source, renderer, destination and evidence overlaps (44.4348ms)
+✔ rejects existing output locations without overwriting them (34.6873ms)
+✔ rejects missing, remote and escaping renderer references and missing module entry (99.1996ms)
+✔ rejects missing transitive modules and invalid JavaScript (50.9576ms)
+✔ rejects symlink source ancestors and renderer members (37.1811ms)
+✔ requires exact source commit and a correctly named destination root (32.2976ms)
+✖ rejects unsupported HTML resource loading outside the production module graph (73.7905ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 969.793
+
+✖ failing tests:
+
+test at tests\product\wb08-ui-candidate.test.mjs:113:1
+✖ rejects unsupported HTML resource loading outside the production module graph (73.7905ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async rejected (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-ui-candidate.test.mjs:54:39)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-ui-candidate.test.mjs:116:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /RENDERER_HTML_RESOURCE/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

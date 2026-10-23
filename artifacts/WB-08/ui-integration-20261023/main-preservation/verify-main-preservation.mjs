@@ -1,0 +1,17 @@
+import {readFileSync, existsSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+const dir=resolve('.task-work/WB08-UI-INTEGRATION-20261023');
+const baseline=JSON.parse(readFileSync(resolve(dir,'main-baseline.json'),'utf8'));
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const checks=baseline.files.map(item=>({...item,actual:existsSync(item.path)?hash(item.path):null}));
+const python='python-core/desensitizer_core/publish/agent_index.py';
+checks.push({path:python,sha256:'7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee',actual:hash(python)});
+const failures=checks.filter(item=>item.actual!==item.sha256);
+const status=execFileSync('git',['status','--short','-uno'],{encoding:'utf8'}).trimEnd();
+const result={checkedAt:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),initialHead:baseline.head,scope:'Preserve 24 initial diff paths plus raw-byte python file whose status was dirty without a content diff.',checks,failures,status};
+const output=resolve(dir,process.argv[2]||'main-preservation-current.json');
+writeFileSync(output,JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({output,paths:checks.length,failures:failures.length,head:result.head}));
+process.exitCode=failures.length?1:0;

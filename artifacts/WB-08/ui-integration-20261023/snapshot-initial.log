@@ -1,0 +1,35 @@
+✖ artifact index binds every fixed file and excludes itself without external paths (0.6996ms)
+✔ external source-build binding supplies commit provenance without promoting staging (5.059ms)
+✔ baseline and candidate manifests preserve non-renderer payload and bind candidate bytes (169.4803ms)
+✔ software-only ZIP and local self-check receipts agree without accessing the original archive (42.7296ms)
+✔ production window binds real package entries and only four empty-case pages (52.492ms)
+✔ layout and populated snapshots preserve DOM scopes, screenshots and the rejected old-frame attempt (12.2113ms)
+✔ snapshot does not promote gates or claim full regression, clean machine or visual acceptance (1.616ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 404.3465
+
+✖ failing tests:
+
+test at artifacts\WB-08\ui-integration-20261023\snapshot.test.mjs:29:1
+✖ artifact index binds every fixed file and excludes itself without external paths (0.6996ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\artifact-index.json'
+      at Object.openSync (node:fs:622:18)
+      at readFileSync (node:fs:488:35)
+      at bytes (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/snapshot.test.mjs:9:19)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/snapshot.test.mjs:10:29)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/snapshot.test.mjs:30:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\artifact-index.json'
+  }

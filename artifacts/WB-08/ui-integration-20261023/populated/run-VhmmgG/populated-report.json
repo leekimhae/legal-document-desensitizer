@@ -1,0 +1,1236 @@
+{
+  "scope": "real-app-populated-mock-ipc-layout-only",
+  "scenarios": [
+    {
+      "name": "1366x768-zoom1",
+      "controls": [
+        {
+          "label": "重算最终遮挡计划",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "生成安全图片",
+          "width": 108,
+          "height": 36.84375
+        },
+        {
+          "label": "查看 材料 p1 第 1 页安全图片",
+          "width": 202.796875,
+          "height": 36.84375
+        },
+        {
+          "label": "核对当前文本预览",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "确认当前文本预览",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "读取发布状态",
+          "width": 108,
+          "height": 36.84375
+        },
+        {
+          "label": "授权读取",
+          "width": 82,
+          "height": 36.84375
+        },
+        {
+          "label": "授权读取当前版本",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "列出已导入材料",
+          "width": 121,
+          "height": 36.84375
+        },
+        {
+          "label": "读取授权材料",
+          "width": 108,
+          "height": 36.84375
+        },
+        {
+          "label": "撤销授权",
+          "width": 82,
+          "height": 36.84375
+        }
+      ],
+      "image": {
+        "naturalWidth": 800,
+        "naturalHeight": 1000,
+        "fits": true,
+        "visibleCenter": true,
+        "geometry": [
+          0.09999258373205742,
+          0.11998087954110899,
+          0.29997846889952157,
+          0.059990439770554495
+        ],
+        "source": true
+      },
+      "preview": {
+        "textsMatch": true,
+        "characters": [
+          1104,
+          1106,
+          1101
+        ],
+        "tailReachable": true
+      },
+      "reviewLayout": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "main": {
+          "top": 174.890625,
+          "bottom": 660.0625,
+          "left": 270,
+          "right": 1240,
+          "width": 970,
+          "height": 485.171875
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 3241,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "release": {
+        "textMatches": true,
+        "characters": 11099,
+        "overflow": "auto",
+        "localOnly": true,
+        "scrollTop": 7297,
+        "atBottom": true,
+        "scrollable": true
+      },
+      "releaseLayout": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "main": {
+          "top": 174.890625,
+          "bottom": 660.0625,
+          "left": 270,
+          "right": 1240,
+          "width": 970,
+          "height": 485.171875
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 736,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "state": {
+        "unexpected": [],
+        "calls": [
+          {
+            "channel": "workspace",
+            "action": "status"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          }
+        ],
+        "confirmationDigest": "e235f8e1436434d697ae00c2b2ee7263b3034643de1a7e7d35f7946838409ebf",
+        "noGrantControls": true
+      }
+    },
+    {
+      "name": "1366x768-zoom1.5",
+      "controls": [
+        {
+          "label": "重算最终遮挡计划",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "生成安全图片",
+          "width": 107.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "查看 材料 p1 第 1 页安全图片",
+          "width": 202.125,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "核对当前文本预览",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "确认当前文本预览",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "读取发布状态",
+          "width": 107.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "授权读取",
+          "width": 81.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "授权读取当前版本",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "列出已导入材料",
+          "width": 120.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "读取授权材料",
+          "width": 107.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "撤销授权",
+          "width": 81.33333587646484,
+          "height": 36.177085876464844
+        }
+      ],
+      "image": {
+        "naturalWidth": 800,
+        "naturalHeight": 1000,
+        "fits": true,
+        "visibleCenter": true,
+        "geometry": [
+          0.09991551312649165,
+          0.11991087786259542,
+          0.2997470167064439,
+          0.059955534351145034
+        ],
+        "source": true
+      },
+      "preview": {
+        "textsMatch": true,
+        "characters": [
+          1104,
+          1106,
+          1101
+        ],
+        "tailReachable": true
+      },
+      "reviewLayout": {
+        "viewport": {
+          "width": 911,
+          "height": 512
+        },
+        "main": {
+          "top": 188.6666717529297,
+          "bottom": 420.87501525878906,
+          "left": 8,
+          "right": 902.6666870117188,
+          "width": 894.6666870117188,
+          "height": 232.20834350585938
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 3516.666748046875,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "release": {
+        "textMatches": true,
+        "characters": 11099,
+        "overflow": "auto",
+        "localOnly": true,
+        "scrollTop": 7300,
+        "atBottom": true,
+        "scrollable": true
+      },
+      "releaseLayout": {
+        "viewport": {
+          "width": 911,
+          "height": 512
+        },
+        "main": {
+          "top": 188.6666717529297,
+          "bottom": 420.87501525878906,
+          "left": 8,
+          "right": 902.6666870117188,
+          "width": 894.6666870117188,
+          "height": 232.20834350585938
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 948,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "state": {
+        "unexpected": [],
+        "calls": [
+          {
+            "channel": "workspace",
+            "action": "status"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          }
+        ],
+        "confirmationDigest": "e235f8e1436434d697ae00c2b2ee7263b3034643de1a7e7d35f7946838409ebf",
+        "noGrantControls": true
+      }
+    },
+    {
+      "name": "960x640-zoom1",
+      "controls": [
+        {
+          "label": "重算最终遮挡计划",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "生成安全图片",
+          "width": 108,
+          "height": 36.84375
+        },
+        {
+          "label": "查看 材料 p1 第 1 页安全图片",
+          "width": 202.796875,
+          "height": 36.84375
+        },
+        {
+          "label": "核对当前文本预览",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "确认当前文本预览",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "读取发布状态",
+          "width": 108,
+          "height": 36.84375
+        },
+        {
+          "label": "授权读取",
+          "width": 82,
+          "height": 36.84375
+        },
+        {
+          "label": "授权读取当前版本",
+          "width": 134,
+          "height": 36.84375
+        },
+        {
+          "label": "列出已导入材料",
+          "width": 121,
+          "height": 36.84375
+        },
+        {
+          "label": "读取授权材料",
+          "width": 108,
+          "height": 36.84375
+        },
+        {
+          "label": "撤销授权",
+          "width": 82,
+          "height": 36.84375
+        }
+      ],
+      "image": {
+        "naturalWidth": 800,
+        "naturalHeight": 1000,
+        "fits": true,
+        "visibleCenter": true,
+        "geometry": [
+          0.09999258373205742,
+          0.11998087954110899,
+          0.29997846889952157,
+          0.059990439770554495
+        ],
+        "source": true
+      },
+      "preview": {
+        "textsMatch": true,
+        "characters": [
+          1104,
+          1106,
+          1101
+        ],
+        "tailReachable": true
+      },
+      "reviewLayout": {
+        "viewport": {
+          "width": 960,
+          "height": 640
+        },
+        "main": {
+          "top": 303.0625,
+          "bottom": 508.0625,
+          "left": 12,
+          "right": 948,
+          "width": 936,
+          "height": 205
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 3590,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "release": {
+        "textMatches": true,
+        "characters": 11099,
+        "overflow": "auto",
+        "localOnly": true,
+        "scrollTop": 7297,
+        "atBottom": true,
+        "scrollable": true
+      },
+      "releaseLayout": {
+        "viewport": {
+          "width": 960,
+          "height": 640
+        },
+        "main": {
+          "top": 303.0625,
+          "bottom": 508.0625,
+          "left": 12,
+          "right": 948,
+          "width": 936,
+          "height": 205
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 1016,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "state": {
+        "unexpected": [],
+        "calls": [
+          {
+            "channel": "workspace",
+            "action": "status"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          }
+        ],
+        "confirmationDigest": "e235f8e1436434d697ae00c2b2ee7263b3034643de1a7e7d35f7946838409ebf",
+        "noGrantControls": true
+      }
+    },
+    {
+      "name": "960x640-zoom1.5",
+      "controls": [
+        {
+          "label": "重算最终遮挡计划",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "生成安全图片",
+          "width": 107.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "查看 材料 p1 第 1 页安全图片",
+          "width": 202.125,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "核对当前文本预览",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "确认当前文本预览",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "读取发布状态",
+          "width": 107.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "授权读取",
+          "width": 81.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "授权读取当前版本",
+          "width": 133.33334350585938,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "列出已导入材料",
+          "width": 120.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "读取授权材料",
+          "width": 107.33333587646484,
+          "height": 36.177085876464844
+        },
+        {
+          "label": "撤销授权",
+          "width": 81.33333587646484,
+          "height": 36.177085876464844
+        }
+      ],
+      "image": {
+        "naturalWidth": 800,
+        "naturalHeight": 1000,
+        "fits": true,
+        "visibleCenter": true,
+        "geometry": [
+          0.09991551312649165,
+          0.11991087786259542,
+          0.2997470167064439,
+          0.059955534351145034
+        ],
+        "source": true
+      },
+      "preview": {
+        "textsMatch": true,
+        "characters": [
+          1104,
+          1106,
+          1101
+        ],
+        "tailReachable": true
+      },
+      "reviewLayout": {
+        "viewport": {
+          "width": 640,
+          "height": 427
+        },
+        "main": {
+          "top": 202,
+          "bottom": 339.9375,
+          "left": 8,
+          "right": 632,
+          "width": 624,
+          "height": 137.9375
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 4443.33349609375,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "release": {
+        "textMatches": true,
+        "characters": 11099,
+        "overflow": "auto",
+        "localOnly": true,
+        "scrollTop": 9190,
+        "atBottom": true,
+        "scrollable": true
+      },
+      "releaseLayout": {
+        "viewport": {
+          "width": 640,
+          "height": 427
+        },
+        "main": {
+          "top": 202,
+          "bottom": 339.9375,
+          "left": 8,
+          "right": 632,
+          "width": 624,
+          "height": 137.9375
+        },
+        "mainOverflow": "auto",
+        "mainScrollable": true,
+        "mainScrollTop": 1114.6666259765625,
+        "horizontalOverflow": 0,
+        "pageOverflow": 0,
+        "pageScrollTop": 0,
+        "chromeStable": true,
+        "chromeInside": true
+      },
+      "state": {
+        "unexpected": [],
+        "calls": [
+          {
+            "channel": "workspace",
+            "action": "status"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.final-plan"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.render"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "region.page"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "case",
+            "action": "review.confirm-preview"
+          },
+          {
+            "channel": "case",
+            "action": "review.snapshot"
+          },
+          {
+            "channel": "release",
+            "action": "release.status"
+          },
+          {
+            "channel": "release",
+            "action": "access.grant"
+          },
+          {
+            "channel": "workspace",
+            "action": "list-imports"
+          },
+          {
+            "channel": "release",
+            "action": "access.read"
+          },
+          {
+            "channel": "release",
+            "action": "access.revoke"
+          }
+        ],
+        "confirmationDigest": "e235f8e1436434d697ae00c2b2ee7263b3034643de1a7e7d35f7946838409ebf",
+        "noGrantControls": true
+      }
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Synthetic successful IPC, no engine/native acceptance",
+    "Actual App final-text/safe-image/access paths; no unmounted side-by-side preview",
+    "Electron zoom is not Windows system DPI",
+    "No clean-machine, persistence or publication acceptance"
+  ]
+}

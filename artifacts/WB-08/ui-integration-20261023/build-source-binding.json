@@ -1,0 +1,654 @@
+{
+  "sourceCommit": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+  "uiCommit": "104a42ac1ff7e55b1fd317fe39ac96cd812482a6",
+  "buildCommand": "node node_modules/electron-vite/bin/electron-vite.js build --config .task-work/WB08-UI-INTEGRATION-20261023/renderer-only.config.mjs --ignoreConfigWarning",
+  "buildExitCode": 0,
+  "buildLogSha256": "27b9f8183a284d5d3debaf5729910651cba111ceae8cc1fc84b36865028b732a",
+  "buildConfigSha256": "b9e1088af20d871d043d0248b8b08df6dd844f9edf6b35114bb6cf18b297fcdf",
+  "node": "v24.19.0",
+  "inputs": [
+    {
+      "path": "desktop/electron.vite.config.ts",
+      "bytes": 2903,
+      "sha256": "194ccb6daa239a473b205f1a20304dc73abcebcb75a29a9f7fd91ea3e704b49c",
+      "committedSha256": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/error-boundary-acceptance.html",
+      "bytes": 316,
+      "sha256": "64f7f6a35fccdd06351510c6144987c7d17a1073cc6c2591285293249eb8cc74",
+      "committedSha256": "1418af2b702f7606e27a202c1d4728510e575d9a63108c7a2f0ed997eb773fda",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/index.html",
+      "bytes": 418,
+      "sha256": "cbd6de5167815326337f1396fd1f152a8822f061f7562b04699624b095b4c34a",
+      "committedSha256": "9e8a80d784000d005dc212d55f809805e1357f001cbf61dd9a375135edf7e04a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/App.tsx",
+      "bytes": 12879,
+      "sha256": "e8302b6b3f333d8222303674f27e6a27023cbc9df07026df2a006733392ab4af",
+      "committedSha256": "e8302b6b3f333d8222303674f27e6a27023cbc9df07026df2a006733392ab4af",
+      "comparison": "exact-bytes"
+    },
+    {
+      "path": "desktop/renderer/src/CaseRecognitionPanel.tsx",
+      "bytes": 7396,
+      "sha256": "963df9ca2a527dec45f7be68a8a8814c7f7549253f1256b20100785765946f35",
+      "committedSha256": "41dd8ac4323e8c01f8ded427ea94d873af4829c773a8d0c1ee9c300720e62d1a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/CaseReviewActionsPanel.tsx",
+      "bytes": 19758,
+      "sha256": "3a5a9e5b1c40f7f9a089d3fe56c5b1b49a999d1ab98289d355a213c5f4e61647",
+      "committedSha256": "33c2f998a9ddf21b0334c882d859ff37dd47299c0fb1236714eaeb948d48860a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ErrorNotice.tsx",
+      "bytes": 1889,
+      "sha256": "146051ccbcf4db95c0792e64828baf2ebcb38f7a95a537ec50d3ed67d4a89d67",
+      "committedSha256": "b906713a198d90771890f6f205b05d46b6c89096c395a701a2719ea53db5e3d7",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/FindingsPanel.tsx",
+      "bytes": 14831,
+      "sha256": "42d34d9ca3195985097d92f168c39798ca0d83130b532fa008aaced55b7a00db",
+      "committedSha256": "65dcc90a00336f2305f125daf724190dd4aa58d19ffdae7978a9f02cdaec6ad9",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ImageRegionPanel.tsx",
+      "bytes": 21174,
+      "sha256": "2f23be807cc5862deeb6ef322f2c940c4fd0ec8bdf3b11294171aec519c46362",
+      "committedSha256": "12f928eb3038fee73f0928638a6463ece4d6c9234ab2c57d48fbd2bcedd3a2c8",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ImportPanel.tsx",
+      "bytes": 10084,
+      "sha256": "53f21258c7e3140e0883d1eb697a3b9cf5fd7093be50ac06ce10035c9b91b084",
+      "committedSha256": "43696eea148157156536ad94784822821814efc658e04088066b7297a88604bc",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ManualRulePanel.tsx",
+      "bytes": 30476,
+      "sha256": "108d26c8213a87fe89fa6825e0ca60a822b9b53b9b0d0c93093e8eb833145127",
+      "committedSha256": "9dc4c8e888bd89362c199b05c11e9a6d30b405f5d32891f0ea80547daf7f6c5f",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ManualWorkbenchPanel.tsx",
+      "bytes": 7958,
+      "sha256": "74bf70f89393449b8cab1e073d33c09b84642fb89685d68a9a7674ac804f5e34",
+      "committedSha256": "94eb6af21cdd5fbbacf7020f771aa29e6265749c6ee1e6f631f3d30dac340dec",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/MappingVaultPanel.tsx",
+      "bytes": 7175,
+      "sha256": "2113fee5f6e2791fa977b53302091b5abff6aeab12515d70aa1824ffdd727978",
+      "committedSha256": "5256233f63436665bfa3a899b9f9747d53ab88db1fdb2f9d5cdfd529000eb231",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/MigrationPanel.tsx",
+      "bytes": 10054,
+      "sha256": "f4fefe99848cfcfd2542e77391562c3067867f34cc41c4801cbbb145004b1c0b",
+      "committedSha256": "4285e6ccbc76c7338c9d6b7de387072c7d9944dd3d50459ddfb360c723216d68",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/PreviewPanel.tsx",
+      "bytes": 17102,
+      "sha256": "67fb675e4fe4c6543fa70c1e3f4d03044595796e9414de859711d39f8e1319e1",
+      "committedSha256": "f83176621990d0c0de0ae075e71187ec7c21347ef79a10033feafbf53e854e95",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/RecognitionPanel.tsx",
+      "bytes": 15993,
+      "sha256": "418b1664a209ae99a18853320ecd822be4ba3176cd951a13bf20523fb634c63b",
+      "committedSha256": "89f5dc7d6e9d88bf32429b4a07defb43c7cdc7c42b9fd01f984431bb71f685e0",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/RegionPlanPanel.tsx",
+      "bytes": 14087,
+      "sha256": "c6ddc9b4fed028b3b1c7db1747258a937c8ea3236e7f132354fe9cd4048ffddb",
+      "committedSha256": "4ef4b90cab78373906aaca380fa36d45161d624dfb11bdc87ddbd4326514141a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ReleasePanel.tsx",
+      "bytes": 30526,
+      "sha256": "629c42a7339ed6c77f086abdc76e1bf676070c2de27bfaa94c6302d8a8f52aed",
+      "committedSha256": "37c43eb6b758eeac931c9901863c022990aa1e69a0b78418341d8aedac75dbf3",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ReviewPanel.tsx",
+      "bytes": 10129,
+      "sha256": "ca684555ccf4cbe24d0207d3f8c9d60f26b498e723c2b8db3951470a95c333e8",
+      "committedSha256": "e36d16400b8d6fd59d9c94fb0e9a6bc1144798530190b36f204ce5ec54abee5f",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/StatusPanel.tsx",
+      "bytes": 3039,
+      "sha256": "cd10afe05a47a2fb59b1d53a32fc071bbf28cc2fc75b82b6ac0f1d3f115b6072",
+      "committedSha256": "d2cb117fafe526fdc7b410de07b428891e1008521f493c55b1210200047fe889",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/WorkspacePanel.tsx",
+      "bytes": 8982,
+      "sha256": "a9130476ae393eff1bfb69afd3bca12fbb129f233fe4ec2807dcf50fbcb37437",
+      "committedSha256": "3f5fac136465c986d2acdcd18e95aded37cdde334952d7d7e04ca4cbe41678bb",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/acceptance/error-boundary.tsx",
+      "bytes": 688,
+      "sha256": "1eb2056177d3555167e90a8482b09c89ec7d93575964feeeced060b574ca58a1",
+      "committedSha256": "5641da0e6628916fc5df2a06b05abb23da5f1aa1268e3726e6589247cca392fd",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/case-read-retry.ts",
+      "bytes": 1333,
+      "sha256": "a9c4150a17eaaae9b508a984612607fc16a7704b372e0c9bd2920903786af94b",
+      "committedSha256": "527eeafb2cd00ed4a6575d3c1c289068db7a0c10c86d1466407fccf507ae3c3b",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/findings.css",
+      "bytes": 4453,
+      "sha256": "145165aa99d3a714375b6a568c2621e6a935635362aba4f9fdb0938fa4b4530c",
+      "committedSha256": "e8c4ef68440ed7f84f5872ec563f944ed439e138e8ff9cfe5b025360dc72d27a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/ipc.ts",
+      "bytes": 519,
+      "sha256": "95041f71d466096e22c55822860a3d9fec56074d55fafcc3cb4d36b8d47e7864",
+      "committedSha256": "30fe5264c78084dcc2c134de7d6c99242ad2c13e051412eeb1e52f3ebf058e08",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/main.tsx",
+      "bytes": 540,
+      "sha256": "eb00f30819055b181fcf236a258a8a678b5e399824683da61bb8d76b8434d627",
+      "committedSha256": "fb37dfa2a3b88feffa4dd3d412502aed9f34e873897f8377c211dfa8012d1844",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/manual-selection.ts",
+      "bytes": 796,
+      "sha256": "4240d5c9266043ca6a921a6c304cc23449fee975c8fce02e0b0e2b16550b14ab",
+      "committedSha256": "78479a7aef103dee823ad4c829620a1107fb10911801a54560d30731ed480405",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/manual.css",
+      "bytes": 8113,
+      "sha256": "04210bf4146fb9154cc590b6f4d29a87947c438df248a08966853bf5ec70d5c1",
+      "committedSha256": "c6911837e23980a75035de16bec8ffa6f9508efd198a13e1e2a565ef10564bdf",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/parsing-batch-monitor.ts",
+      "bytes": 6723,
+      "sha256": "f4158241c04d7e7daaf045598a76dc5e4ce754c19b79ce965b904320b9dfec28",
+      "committedSha256": "f2ac6bddc98c00f09eec5b95796c78e28bdc8772ab8324bf992d6cea6f6bf4a7",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/preview.css",
+      "bytes": 6555,
+      "sha256": "06ac42db6ee5b5c4e6c460ad8681053310e81f5acbced4b50d56e7e9329c6f95",
+      "committedSha256": "2a0b792259dbbdcb9204a77066b7382a337f9e4134217c4b2ea046ffa8e95d4c",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/publication-view.ts",
+      "bytes": 1660,
+      "sha256": "c10c07fbbca8f1f8da9e4db72b0716a0b7cf52465c47c2d0404f94a1a51ab5a4",
+      "committedSha256": "743894d020a798549ac12c33b67a8114882b6625591cb5e17577c89112bbda9d",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/region.css",
+      "bytes": 6054,
+      "sha256": "3fb48c9f1766c98c4a874898ee9f19acbdecbb851ae41b24feb6cef69d30e157",
+      "committedSha256": "24191d9699f9f24b2ab1069e60d6df440de9e82a1ff78ee7b2902b771b8e16fa",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/release.css",
+      "bytes": 1727,
+      "sha256": "ac97b8681949433cd2b592add67035b47be7c889521d52c579c95aa142a7c7f5",
+      "committedSha256": "1dd287e1620801654948d3db02196e5a6db7680f534599dfd17079983914519d",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/review-grouping.ts",
+      "bytes": 1934,
+      "sha256": "0c832d92b21fe23c528915c04b1293e5f864691cef5b5676962343cd822bcb0b",
+      "committedSha256": "9d262c9fe084c99325a307c93ad3949e76c5ed3695afa8960f299ae2e80e6439",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/shell-model.ts",
+      "bytes": 3868,
+      "sha256": "23b3eb1703be62499e2e69b0ae6ac6455691a6338682b444d7ccad1920e267f2",
+      "committedSha256": "de630cccddbf47c74d8230503ff564aae79d065358f77f119a4cf108b549340e",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/status-task.ts",
+      "bytes": 2227,
+      "sha256": "f7dd81d232aad4e7a2c13f81cd35152389c8fe877a51dfbfff35b600b2945878",
+      "committedSha256": "74d3063d86f4c50d4a9057da9b9c35fb7df8e0e8da8d823f550b56a426736e1a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/renderer/src/styles.css",
+      "bytes": 40165,
+      "sha256": "076d7a46c9294c4c6c5d00564bed7f30a82d51f8d01f4aba2982a0e9630e72e5",
+      "committedSha256": "076d7a46c9294c4c6c5d00564bed7f30a82d51f8d01f4aba2982a0e9630e72e5",
+      "comparison": "exact-bytes"
+    },
+    {
+      "path": "desktop/renderer/src/workspace-inflight.ts",
+      "bytes": 3206,
+      "sha256": "75f57c7eccf91d20e6489b005c2186cd81c77f8b1807aaeebe7a6a1450f8fa2d",
+      "committedSha256": "e2d09aaba4c0c23b618faeb57ae660d702fdef9abbbbf6e5e7bc3bf61947061f",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/activation-contract.ts",
+      "bytes": 6582,
+      "sha256": "2a4b5fb073b847c54fa381c660c57cdd33bd45495242234d36080f72e771b8bf",
+      "committedSha256": "6d9683bcf69c6cf43194dc394b8f3cd1cd4e8ce65952a93ccd457ffe79a49614",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/agent-access-contract.ts",
+      "bytes": 44665,
+      "sha256": "c0debab962d59821acb2d8427bff5d665649cbd16251ee825b40ac7f724cb6bd",
+      "committedSha256": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/agent-index-contract.ts",
+      "bytes": 26619,
+      "sha256": "12fab32bdfe3bcda84976b8f2a077212ce5db0a072d87da87920d9b856f6f6f2",
+      "committedSha256": "010fa1e4f533f3481e4788d95d18f5fd9428a9900c190c2ea3037ed93ee82e93",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/agent-instructions.ts",
+      "bytes": 6308,
+      "sha256": "fd843f42a1e84b44833d44ea570c7dd4ca9e1bc17067cf1fbe029e2b28ce6467",
+      "committedSha256": "0c4e1bc5770015969a9e13afe39f52c9f3d8f3e9ebddc8a1634d801a7667982f",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/agent-policy.ts",
+      "bytes": 7467,
+      "sha256": "1237567c9042352e72dbe4043695ecbd7333897844f7051cda106eba4cecc6fc",
+      "committedSha256": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/atomic-release-contract.ts",
+      "bytes": 23289,
+      "sha256": "e7b0cb3ffeb8c59cfd9a071b6b479a93084be95483463f825332f30351c6307d",
+      "committedSha256": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/batch-contract.ts",
+      "bytes": 19800,
+      "sha256": "c89fe4634e55394b54dbf668bc78d6c31545ea6832abcabbed0518e388b4d08e",
+      "committedSha256": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/case-client.ts",
+      "bytes": 1212,
+      "sha256": "8917bb55caecbd8bfec2f84d28b4b7c042b9458f7f70c5a32ae609b439c50f0a",
+      "committedSha256": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/case-contract.ts",
+      "bytes": 34343,
+      "sha256": "a44abb53ed25eca9dbecb2e12d0563249bf7f2587243cb60019cbc5c42524aab",
+      "committedSha256": "0a7c119a3b9f38943d1c79a629729c9b7a524bd058dcec051f87bb9616468753",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/case-digest.ts",
+      "bytes": 854,
+      "sha256": "6af2c5d382c18196b1098258fc53debd9dfc56d69c7ca79e9737cdc2763c8d59",
+      "committedSha256": "4e7ee94fb599841ca5436cba4ad240585e88d16232e4fc8162f515b6efbfde24",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/decision-contract.ts",
+      "bytes": 24123,
+      "sha256": "3a40abe6b2d35e9896434ba73d9b45d99e355d1173de792edb50ee5f6f32d5fd",
+      "committedSha256": "3a40abe6b2d35e9896434ba73d9b45d99e355d1173de792edb50ee5f6f32d5fd",
+      "comparison": "exact-bytes"
+    },
+    {
+      "path": "desktop/shared/final-region-contract.ts",
+      "bytes": 6670,
+      "sha256": "12a75f8f8baa7ff3218d690786d56e531a642c0726c93f4283ae9e23200ab171",
+      "committedSha256": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/import-contract.ts",
+      "bytes": 3656,
+      "sha256": "215f1fded7983b8c32536bd79fc60d138a6e5b0d8424280d5648be91220e4549",
+      "committedSha256": "1313f28838c647f580d56387c4fbc28c80780d04eae9b87f639fdb3c8b7e6812",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/ipc-client.ts",
+      "bytes": 4033,
+      "sha256": "7653de21f923a55cd5584c7779cad73dd813bb1b7d51fb9692c141573d197840",
+      "committedSha256": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/ipc-contract.ts",
+      "bytes": 4661,
+      "sha256": "969e35f4fa0ecd1784677869c8e629badac6c7cb8dd634a4f04eb08b5244e9d3",
+      "committedSha256": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/manual-contract.ts",
+      "bytes": 56845,
+      "sha256": "92fdf8767c2ebe457411cb69ee734cbee8ae3e8bf993c698d7b566ed476eddc2",
+      "committedSha256": "ffd002da8eb5ec57f566329ae4cd8ec5810339a7d521793ee39440cb109d9610",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/migration-contract.ts",
+      "bytes": 2397,
+      "sha256": "c574d93c10288a181d41865d3502acd591f2303cae85aad8de68761a7f00e609",
+      "committedSha256": "c4059c03da84009bb13a7ee355fcea731d5325ea4200d10b024a8fc23a785596",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/ocr-contract.ts",
+      "bytes": 9989,
+      "sha256": "7062b892e0d98df96396b32ed56845b77937629904725cf083692fd33f1d3683",
+      "committedSha256": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/parsing-batch-contract.ts",
+      "bytes": 2109,
+      "sha256": "27a08bec1972c3c8be0dad98fb368d8034170a8a8b02055dac9b460c907648b6",
+      "committedSha256": "73d5323f375911529e507c623f836ad7798697ecaae3c133b5a56957843b50da",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/pdf-routing-contract.ts",
+      "bytes": 3171,
+      "sha256": "0515348f06ecaa8bdee757e265035731a51a32806120bfc94f4f0880ae67822b",
+      "committedSha256": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/preview-contract.ts",
+      "bytes": 32960,
+      "sha256": "158bba486e31296ea2cebb9cf5629668b33a2a406351437d6308705e7ac6d336",
+      "committedSha256": "06efcb4cb4a68c8928883a1783594057f95bd0df94f19dd386e26f8227ce84d7",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/publication-generation-contract.ts",
+      "bytes": 1702,
+      "sha256": "07e3e87a1bc8b75fff778584da481dd471f2cff83f94800184ad8db270f6f4ae",
+      "committedSha256": "9df7adb7035d2e01ef9a99280be243130cc9e61e68cbc00e327219cc6c6e5ebc",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/region-contract.ts",
+      "bytes": 42177,
+      "sha256": "a91ef0d71232e02819545b556e676df9c2a3abbe865850a8fdfb72cecb185b36",
+      "committedSha256": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/region-render-contract.ts",
+      "bytes": 2957,
+      "sha256": "b85a76e15f816fec190ab6996ddc10d1f4ba3c041b2009a26b32e88c087d196d",
+      "committedSha256": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/release-actions-contract.ts",
+      "bytes": 28027,
+      "sha256": "09a9e89c75f6f5bded817591cfb5c09b53a19ae4c38b72bee80d76ddb5eed7d0",
+      "committedSha256": "a6104d3e59f79c2d8f26add8c63a4d25e91930f3c3afb08e38e20202a05a356e",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/release-allowlist-contract.ts",
+      "bytes": 17294,
+      "sha256": "6cb0c4a5e8453c2e65665c314d7368d572ffeca947ec780b02e1de220a566998",
+      "committedSha256": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/release-audit-contract.ts",
+      "bytes": 2986,
+      "sha256": "c8ed840605f2f8e34ca057f524aff79844af0841b945b3e172fd51780ba2d5bd",
+      "committedSha256": "ca062115e932f3dca73f003298e463072b227488f6d4175a971f8278f1f61d91",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/release-client.ts",
+      "bytes": 1246,
+      "sha256": "f37c0dba554359631c1790b63dc1667422f910c36788b7f66012b12bd014033d",
+      "committedSha256": "7a096fe47c32de0925f681aa881bc2d7642f1288b652462a52ca946cf8ecb12b",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/release-contract.ts",
+      "bytes": 16685,
+      "sha256": "c83a21cec3063d5ac07a0fb8fe40c0f5c2266bde1d0d6f120e889863cc927ace",
+      "committedSha256": "059ac38d277a7e3ab5d650292163278743d25219df906f2365e44d121fb47e92",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/review-context.ts",
+      "bytes": 1430,
+      "sha256": "69c227625f0fa3ddf662891220e2d5479bb7c6fd1813236379ab34d140612154",
+      "committedSha256": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/review-contract.ts",
+      "bytes": 32333,
+      "sha256": "adc8d2ae1aa80dc8068234e774ec579697306cf6c5d70f73c4c072f3983d9a4a",
+      "committedSha256": "537b289a7881e56d85fd67fa066d401669ef2c2ca859dc70c9a160ff832eabca",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/review-readiness-contract.ts",
+      "bytes": 4423,
+      "sha256": "8bc11b93e91668cf788a767e7f444249bc325a8d0516cafc557b45334a05635f",
+      "committedSha256": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/routing-contract.ts",
+      "bytes": 7092,
+      "sha256": "272d0e0146eb028dbb3b73ff93b4faf9310f2b86c4f519114e8bbdb4049713ce",
+      "committedSha256": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/safe-markdown-contract.ts",
+      "bytes": 31769,
+      "sha256": "5302988dcade904cb803ab76722632c8b0695df8836fa77bc00d8faae8156339",
+      "committedSha256": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/sensitive-contract.ts",
+      "bytes": 143867,
+      "sha256": "693c499dfb086edec79c20cf8c91693cfab9d1da812e048fbe37d887702f3ad9",
+      "committedSha256": "8ca09b0300b01e6fd99a9e24530d801ba5386b4a161cde7819525f058ab147d6",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/sidecar-contract.ts",
+      "bytes": 23851,
+      "sha256": "3b919416d562d7dad6ff5930de02f30d08cdd7f193db13c23e9668e8c21545fb",
+      "committedSha256": "3a7ee51acf049514df54ad7888febb6e5e78d1450d963c99a9d1f7885fe9cc42",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/signature-v2-contract.ts",
+      "bytes": 1701,
+      "sha256": "77381456fc9c6bde6d68a281dcb6cb7deb62a402cba0e52d6207d48e7f41405f",
+      "committedSha256": "aed5d4f8fa741e323661a0066b63716ae3e3e74ac3b95b4932b75ba9debaa27e",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/source-binding.ts",
+      "bytes": 3225,
+      "sha256": "ed494d92e37674a8640e9c24212cec5f0a04126298f537bd090b593d7f593cf3",
+      "committedSha256": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/unicode-text.ts",
+      "bytes": 1507,
+      "sha256": "16362b14a7c4fad60913d8dde073b97589b4f31256aca805300947ba9c607308",
+      "committedSha256": "a620e5c1a181d67b61acf44139b4db406187feafb60d657f322a1ddd7e824df8",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/workspace-client.ts",
+      "bytes": 1051,
+      "sha256": "1aa9e9e79032714a9e790154e6949882c5aaf54140989f3585211799769f8266",
+      "committedSha256": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "desktop/shared/workspace-contract.ts",
+      "bytes": 8146,
+      "sha256": "c8c89fd07ccf511aba1752dd57311587c6b3929fdf55d5c0468abab0a8662099",
+      "committedSha256": "8e84c3def5d0c0239a89803a5ee420b15a4f2b25e8d1dfb73a6d6d867c9beccc",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3035,
+      "sha256": "64600511dc7873ee891dc498a97dd7de3e6061a92622b45d6b7474c786c5eae6",
+      "committedSha256": "a19b61d5988b65a4d272be48e88e463667a549b29281131ba7fa8c585587e3a9",
+      "comparison": "checkout-CRLF-only"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 51383,
+      "sha256": "245fc4d02a46d5fa5ac0333b1f0a53f3a1ada659afc6567028e48dc14c1d11a9",
+      "committedSha256": "a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7",
+      "comparison": "checkout-CRLF-only"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "assets/error-boundary-acceptance-B27tco9p.js",
+      "bytes": 724,
+      "sha256": "5f3351c1a89bad39283dbb4dd6d0f7e63d4bb09e8fc1b6b57f8c9a2ab16f6ab8"
+    },
+    {
+      "path": "assets/index-C96D3Qye.js",
+      "bytes": 483930,
+      "sha256": "94a8053f4eee6936681d881d6bcb5752ab27e059ced5735aed3bb07166147d1b"
+    },
+    {
+      "path": "assets/index-pw1gFk_b.css",
+      "bytes": 15894,
+      "sha256": "6866dd2965aa7bc155a7b6ee8a71a0091a686772eccb5d6850e6a712bc8743d0"
+    },
+    {
+      "path": "assets/styles-BOxm9Eay.css",
+      "bytes": 40165,
+      "sha256": "076d7a46c9294c4c6c5d00564bed7f30a82d51f8d01f4aba2982a0e9630e72e5"
+    },
+    {
+      "path": "assets/styles-Dmp4pNmv.js",
+      "bytes": 749769,
+      "sha256": "59617a110388743cd4c214165074c8dcb454873be8d6b7aa5a1788dded9608ed"
+    },
+    {
+      "path": "error-boundary-acceptance.html",
+      "bytes": 493,
+      "sha256": "5b80dc023fd2fa56800ea2883425738a15e8c022bdde8f1028a8fcfcf27b0475"
+    },
+    {
+      "path": "index.html",
+      "bytes": 672,
+      "sha256": "c5c71af48dc79e9acbcc3ae3361860cebab78053e2a9f3138062fdd5d98dfd80"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "electron-vite",
+      "version": "5.0.0",
+      "manifestSha256": "76a61d3f06a16c4b0f7de7f0915e5c251de0060a75b3259ef3da2a5125b4ecca"
+    },
+    {
+      "name": "vite",
+      "version": "7.2.6",
+      "manifestSha256": "17d55c1905be706e19d7129b7256b8a6fe291107dc2ebf1e51649cb451868b49"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "manifestSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    {
+      "name": "react",
+      "version": "19.2.8",
+      "manifestSha256": "e40c3ed9b633c9ecf188e09a4be309780a1ea0a9c068278a30ff6a27e7b2dbb6"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.2.8",
+      "manifestSha256": "7c82f0967114d4b5d38b1f07e543af87c9919e8d3243f9604004819319cb2200"
+    },
+    {
+      "name": "zod",
+      "version": "4.5.4",
+      "manifestSha256": "5a1983857f982cc7d69336f32053ac7e38780de313d9e18ca3f7b9b7f2f94298"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "5.1.1",
+      "manifestSha256": "74076a96645c61dec2018dff0d843a12ae02a577f160b6386419135f495363a3"
+    }
+  ],
+  "dependencyLockWarning": "Existing node_modules workspace structure differs from lock; no installation performed; actual package manifests recorded.",
+  "bindingScope": "Post-build committed input equality (checkout CRLF accounted for) plus raw input/output hashes. UI inputs unchanged between build and receipt."
+}

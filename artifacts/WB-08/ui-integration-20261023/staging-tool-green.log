@@ -1,0 +1,18 @@
+✔ stages only reachable production renderer and preserves every other payload byte (108.8144ms)
+✔ rejects corrupted source bytes before creating destination (27.8379ms)
+✔ rejects wrong manifest totals (22.2571ms)
+✔ rejects traversal, duplicate and case-colliding manifest members (72.3452ms)
+✔ rejects source, renderer, destination and evidence overlaps (52.9736ms)
+✔ rejects existing output locations without overwriting them (44.2097ms)
+✔ rejects missing, remote and escaping renderer references and missing module entry (323.5041ms)
+✔ rejects missing transitive modules and invalid JavaScript (81.4411ms)
+✔ rejects symlink source ancestors and renderer members (39.4295ms)
+✔ requires exact source commit and a correctly named destination root (39.1076ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1070.4102

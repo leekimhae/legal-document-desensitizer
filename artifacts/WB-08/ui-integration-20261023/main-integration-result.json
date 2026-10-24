@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "2130c863627d507919ce4185e6e9dfb925a3b7a3",
+  "meaning": "Actual merged source tested in main checkout. A later evidence-only commit may record these results without changing product/test/tool inputs.",
+  "checks": {
+    "evidenceAndNavigation": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "selectedSymPy": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "exitCode": 0,
+      "scope": "SymPy-filtered subset only"
+    },
+    "preExistingPaths": {
+      "checked": 25,
+      "changed": 0
+    }
+  },
+  "originalFullProductRegression": {
+    "tests": 2198,
+    "pass": 2134,
+    "fail": 64,
+    "exitCode": 1
+  },
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false,
+  "evidence": [
+    {
+      "path": "main-preservation/main-final-verification.log",
+      "bytes": 2125,
+      "sha256": "1862d74517ae610c9fbc9603ffdd45895f1d966cba7cc144bd7708e8f58dc799"
+    },
+    {
+      "path": "main-preservation/main-sympy-green.log",
+      "bytes": 649,
+      "sha256": "7cc2a08f9475081c8bcde131841755e712759f2081713849d6d6c1f9f862afcb"
+    },
+    {
+      "path": "main-preservation/main-sympy-restoration.json",
+      "bytes": 1618,
+      "sha256": "1495156348428abe0f63852c5ebe9fd42a1e57c3bba3de6d6c5a61e11bf46b3b"
+    },
+    {
+      "path": "main-preservation/main-preservation-final-before.json",
+      "bytes": 7466,
+      "sha256": "6ca0df194ee393cb1af2791acd7747bda572f3abab00a079d2799c0048c653f3"
+    },
+    {
+      "path": "main-preservation/main-preservation-final-after.json",
+      "bytes": 7466,
+      "sha256": "f54eb4118cac782115ee2bc2e912516c51eb55e2e678ffa9143134606bec3a85"
+    }
+  ]
+}

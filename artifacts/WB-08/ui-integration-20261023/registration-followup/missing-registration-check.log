@@ -1,0 +1,42 @@
+{
+  "task": "WB08-UI-INTEGRATION-01 registration-only follow-up",
+  "checkedAt": "2026-10-23T14:26:30.653Z",
+  "scope": "Prepare only while full pnpm test is running. No source or historical receipt mutation. Targeted check is separate evidence.",
+  "fullRunStartSource": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+  "currentMembershipSha256": "0cf29b855707c4e8bcc368f8ea3fe532743ecf34a0494f4390741eec4b388113",
+  "checks": [
+    {
+      "id": "tests/product/wb08-ui-candidate.test.mjs registered once in 单元",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   '单元'\n- ]\n"
+    },
+    {
+      "id": "tests/product/wb08-ui-populated.test.mjs registered once in 端到端",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   '端到端'\n- ]\n"
+    },
+    {
+      "id": "only the two requested registrations change",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    '单元': [\n      'tests/product/case-parsed-source.test.mjs',\n      'tests/product/import-capacity.test.mjs',\n      'tests/product/parsing-batch.test.mjs',\n...\n      'tests/product/portable-capture-page.test.mjs',\n-     'tests/product/wb08-ui-candidate.test.mjs',\n      'tests/product/release-client.test.mjs',\n      'tests/product/release-plan-controller.test.mjs',\n      'tests/product/release-sign-controller.test.mjs',\n      'tests/product/release-recovery-controller.test.mjs',\n      'tests/product/release-audit-controller.test.mjs',\n...\n      'tests/product/wb08-layout.test.mjs',\n-     'tests/product/wb08-ui-populated.test.mjs',\n      'tests/product/workspace-channel-busy.test.mjs',\n      'demo/tests/manual-redaction.test.mjs',\n      'demo/tests/offline-demo.test.mjs'\n    ],\n    '隐私': [\n"
+    },
+    {
+      "id": "the six pre-existing unclaimed suites remain separate",
+      "ok": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'python-core/tests/test_mineru_integrity.py',\n    'python-core/tests/test_wb07_probe_preparation.py',\n    'python-core/tests/test_wb07_reentry_audit.py',\n    'tests/product/portable-command.test.mjs',\n    'tests/product/wb07-implementation-plan.test.mjs',\n    'tests/product/wb07-reentry-audit.test.mjs',\n+   'tests/product/wb08-ui-candidate.test.mjs',\n+   'tests/product/wb08-ui-populated.test.mjs'\n  ]\n"
+    }
+  ],
+  "passed": false,
+  "discovered": 451,
+  "claimed": 443,
+  "unclaimed": [
+    "python-core/tests/test_mineru_integrity.py",
+    "python-core/tests/test_wb07_probe_preparation.py",
+    "python-core/tests/test_wb07_reentry_audit.py",
+    "tests/product/portable-command.test.mjs",
+    "tests/product/wb07-implementation-plan.test.mjs",
+    "tests/product/wb07-reentry-audit.test.mjs",
+    "tests/product/wb08-ui-candidate.test.mjs",
+    "tests/product/wb08-ui-populated.test.mjs"
+  ]
+}

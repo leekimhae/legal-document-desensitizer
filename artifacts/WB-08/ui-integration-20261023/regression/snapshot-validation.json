@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "command": "node --test artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs",
+  "exitCode": 0,
+  "tests": 7,
+  "pass": 7,
+  "fail": 0,
+  "reportedDurationMs": 146.7201,
+  "scope": "Archive consistency tests only. The underlying product regression remains failed; other-computer target remains NOT_RUN; no gate promotion.",
+  "redPhase": {
+    "exitCode": 1,
+    "reason": "Required archive inputs were absent before copying the completed evidence; ENOENT failures retained."
+  },
+  "logs": [
+    {
+      "path": "snapshot-red.log",
+      "bytes": 13228,
+      "sha256": "43e25308cb23c43556838f56d3129af79e8737f8d2bbb5d0df7f9f11245b84d9"
+    },
+    {
+      "path": "snapshot-tests.log",
+      "bytes": 893,
+      "sha256": "b4299e98df98453ee3cadab64766536dd1378345be8fee4c96f52b3990fbb8b8"
+    }
+  ],
+  "testScript": {
+    "path": "regression-snapshot.test.mjs",
+    "sha256": "d05c29d10d54e4f7cf6edc14c650388a0497a10114d84823379c2f2c17945c85"
+  }
+}

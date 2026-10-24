@@ -1,0 +1,63 @@
+{
+  "task": "WB08 SymPy fixture checkout line-ending follow-up",
+  "verifiedAt": "2026-10-24T03:06:35.054Z",
+  "scope": "Two local LF checkout attributes and exact Git blob restoration only; no license investigation or changes to license terms, pins, product code or old receipts.",
+  "changes": [
+    "references/release-licenses/sympy/1.14.0/.gitattributes: two explicit text eol=lf entries",
+    "Restore the two working-tree fixtures from e918e709 blobs after exact normalized pin checks; Git license-content diff is empty."
+  ],
+  "red": {
+    "exitCode": 1,
+    "counts": {
+      "tests": 6,
+      "pass": 5,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "green": {
+    "exitCode": 0,
+    "counts": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "testBoundary": "--test-name-pattern=SymPy selects six tests. Actual skipped count is zero in this Node version; nonmatching tests are filtered out, not executed. This is not a full-file or full-regression pass.",
+  "pinChecks": [
+    {
+      "path": "references/release-licenses/sympy/1.14.0/LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "matchesPin": true,
+      "crLf": 0
+    },
+    {
+      "path": "references/release-licenses/sympy/1.14.0/LICENSE-latex.txt",
+      "bytes": 1075,
+      "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+      "matchesPin": true,
+      "crLf": 0
+    }
+  ],
+  "diffCheckExitCode": 0,
+  "protectedUnchanged": true,
+  "guard": {
+    "file": "restore-sympy-fixtures.mjs",
+    "preflight": "node <guard-path> <absolute-repository-path>",
+    "apply": "node <guard-path> <absolute-repository-path> --apply",
+    "requirements": [
+      "Local attributes for both paths must report text:set and eol:lf.",
+      "Both current files normalized from CRLF to LF must exactly match the pinned bytes before either write.",
+      "Both fixed e918e709 blobs must match the same pinned sizes and SHA-256.",
+      "Only the two literal fixture paths can be written; already matching files are left untouched."
+    ],
+    "mainCheckout": "A fast-forward adding .gitattributes may leave existing CRLF working-tree bytes. Run the archived guard against the main repository once after merge, then rerun the same SymPy subset."
+  },
+  "statusNote": "Git status may still mark restored files modified while its stat cache is stale; the saved Git content diff is empty and both actual bytes equal fixed Git blobs. No index refresh or staging was performed."
+}

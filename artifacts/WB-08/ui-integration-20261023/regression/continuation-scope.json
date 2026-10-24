@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-UI-INTEGRATION-20261023",
+  "snapshotAt": "2026-10-24T03:03:30.555Z",
+  "scope": "Completed local regression evidence continuation. This snapshot verifies receipt and log integrity; it does not establish functional, other-computer, clean-machine, release or WB09 acceptance.",
+  "regressionStatus": "FAILED",
+  "allRequiredTestsPassed": false,
+  "productResult": {
+    "exitCode": 1,
+    "tests": 2198,
+    "pass": 2134,
+    "fail": 64
+  },
+  "demoResult": {
+    "exitCode": 0,
+    "tests": 81,
+    "pass": 81,
+    "fail": 0
+  },
+  "runStart": {
+    "command": "pnpm test",
+    "startedAt": "2026-10-23T13:50:27.276Z",
+    "pid": 7120,
+    "sourceCommit": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+    "cwd": "C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件"
+  },
+  "sourceContext": {
+    "documentationAndEvidenceCommit": "1db4959c1d23f5ef51cf3db5e77f3b5c7c016f05",
+    "productTestToolInputsStableDuringRun": true,
+    "fullTreePinnedForEntireRun": false,
+    "currentWorkingTreeValidated": false,
+    "current": {
+      "path": "full-run-input-stability.json",
+      "bytes": 316,
+      "sha256": "972c52052bf40e6a81d259e18bf36bd4f8a0b98bc1f5d34be818360ce2a8a6e5",
+      "record": {
+        "CheckedAt": "2026-10-24T10:58:20.7464757+08:00",
+        "ProductTestToolInputsUnchangedSinceRunStart": true,
+        "DiffExitCode": 0,
+        "CurrentHead": "1db4959c1d23f5ef51cf3db5e77f3b5c7c016f05",
+        "Note": "Documentation and archived evidence were committed during the run; no product/test/tool inputs changed."
+      }
+    },
+    "during": {
+      "path": "full-run-input-stability-during.json",
+      "bytes": 263,
+      "sha256": "c37edb35592d36320b354dd9ff809969df3a6cd0349201d11e5e94a6c345a485",
+      "record": {
+        "ProductTestToolInputsUnchangedSinceRunStart": true,
+        "DiffExitCode": 0,
+        "CurrentHead": "1db4959c1d23f5ef51cf3db5e77f3b5c7c016f05",
+        "Note": "Documentation and archived evidence were committed during the run; no product/test/tool inputs changed."
+      }
+    },
+    "interpretation": "These saved assertions record product/test/tool input stability for this run. Documentation and fixed evidence were committed during the run, from the f5 run-start commit to documentation/evidence commit 1db. The entire tree was not fixed throughout. This is not a claim about the current working tree; archive tests do not replay external Git checks."
+  },
+  "otherComputerTarget": {
+    "status": "NOT_RUN",
+    "meaning": "No run on the other target computer or clean-machine verification is established by this local regression archive."
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "wb09HandoffReady": false
+  },
+  "softwareOnly": true,
+  "companionNoticesMerged": false,
+  "pausedInflectionCompositionResumed": false,
+  "preservedInitialSnapshot": {
+    "path": "../archive-scope.json",
+    "bytes": 1596,
+    "sha256": "fc1131bfd460896f8830fd9d545f41b822dc2fd156ec4b93d9421a6cac0b634b"
+  },
+  "initialSnapshotInterpretation": "The original archive-scope.json remains the unchanged historical snapshot taken while full regression was still running. This continuation supplies the terminal failed result without rewriting that history.",
+  "filePolicy": "Only 15 named completed driver, receipt, report and raw log files are copied. No runtime, software ZIP, workspace data or live outputs are included. run-full.mjs is preserved as evidence and is never executed by the snapshot test.",
+  "files": [
+    {
+      "path": "demo-test-result.json",
+      "bytes": 177,
+      "sha256": "b933cc2bac961418efdc78846b2e77fb05844aba527aa035e818af26b1948a0d"
+    },
+    {
+      "path": "demo-test-start.json",
+      "bytes": 253,
+      "sha256": "1345c1cc55f8a2544f278872dee1a126bc6555f6e60b4ee69eb60df5497b6076"
+    },
+    {
+      "path": "demo-test.stderr.log",
+      "bytes": 31,
+      "sha256": "ef9a654b271729a3456978ad9d8c644f96fc38a50765e4600a61517d31f97cde"
+    },
+    {
+      "path": "demo-test.stdout.log",
+      "bytes": 7100,
+      "sha256": "2b2671467dc0b58c00e49ab87fc0bf0b454688710791cc10cc09e2e41810fd40"
+    },
+    {
+      "path": "failure-details.md",
+      "bytes": 218272,
+      "sha256": "33fe4e65eb8767a4abd63dfb2dd8a21a43a88e251c74eaed0b6b264a60903824"
+    },
+    {
+      "path": "full-run-input-stability-during.json",
+      "bytes": 263,
+      "sha256": "c37edb35592d36320b354dd9ff809969df3a6cd0349201d11e5e94a6c345a485"
+    },
+    {
+      "path": "full-run-input-stability.json",
+      "bytes": 316,
+      "sha256": "972c52052bf40e6a81d259e18bf36bd4f8a0b98bc1f5d34be818360ce2a8a6e5"
+    },
+    {
+      "path": "full-test-result.json",
+      "bytes": 165,
+      "sha256": "1dc514d3d7c7491297dcd277dcea360e5b4e05c1fb7863bbdd55c8c635619c59"
+    },
+    {
+      "path": "full-test-start.json",
+      "bytes": 241,
+      "sha256": "8649bf60ccbd11b436d29012d1561570adaabe7c9e5bd42ba5380441555678a4"
+    },
+    {
+      "path": "full-test.stderr.log",
+      "bytes": 283,
+      "sha256": "f75952665b6107ca616321e43712b317e016d1b70b820cd57f30d6ab7cf402a5"
+    },
+    {
+      "path": "full-test.stdout.log",
+      "bytes": 528519,
+      "sha256": "5044810e4e06e889a3dea8ffb63eb2725288d1f7e3b5c661680413fa44f88863"
+    },
+    {
+      "path": "regression-result.json",
+      "bytes": 482,
+      "sha256": "1dad1958ac8a9701f9bc05f12186470b00f6ca4de22e0779065171b1c1ca5f93"
+    },
+    {
+      "path": "regression-summary.json",
+      "bytes": 681872,
+      "sha256": "05ef41d9c5b5ad16df26f52feda3f8aaaffd2e8a4811d7e6fab24fa5dca59b3f"
+    },
+    {
+      "path": "run-full.mjs",
+      "bytes": 1905,
+      "sha256": "8822041bdb28eb3e0c6764a764313eb5c8bcd43a2b88668b4b1ce48b18615397"
+    },
+    {
+      "path": "summarize-regression.mjs",
+      "bytes": 14646,
+      "sha256": "a1884e1d8b7c954a52ea30ed9b8366f88e548a430b024d36ec2d9eecb6962cfd"
+    }
+  ]
+}

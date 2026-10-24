@@ -1,0 +1,148 @@
+✖ 15 named completed source files retain raw bytes and the initial scope snapshot is unchanged (0.6986ms)
+✖ terminal and start receipts match log hashes, commands, process identities and actual durations (0.2369ms)
+✖ reported product and Demo counts match the complete raw Node summary groups (0.1725ms)
+✖ all 64 final failure blocks, source locations and raw errors match stdout and the readable report (0.2023ms)
+✖ archived pure parser reproduces stored counts and failure extraction without launching or writing (0.2096ms)
+✖ source context retains both stability receipts and distinguishes f5 run start from 1db documentation commits (0.6187ms)
+✖ failed regression and NOT_RUN target cannot promote any acceptance or distribution gate (0.1873ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.7641
+
+✖ failing tests:
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:56:1
+✖ 15 named completed source files retain raw bytes and the initial scope snapshot is unchanged (0.6986ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\continuation-scope.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:57:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\continuation-scope.json'
+  }
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:71:1
+✖ terminal and start receipts match log hashes, commands, process identities and actual durations (0.2369ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\regression-summary.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:72:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\regression-summary.json'
+  }
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:115:1
+✖ reported product and Demo counts match the complete raw Node summary groups (0.1725ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\regression-summary.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:116:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\regression-summary.json'
+  }
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:145:1
+✖ all 64 final failure blocks, source locations and raw errors match stdout and the readable report (0.2023ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\regression-summary.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:146:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\regression-summary.json'
+  }
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:197:1
+✖ archived pure parser reproduces stored counts and failure extraction without launching or writing (0.2096ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\regression-summary.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:198:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\regression-summary.json'
+  }
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:208:1
+✖ source context retains both stability receipts and distinguishes f5 run start from 1db documentation commits (0.6187ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\continuation-scope.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:209:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\continuation-scope.json'
+  }
+
+test at artifacts\WB-08\ui-integration-20261023\regression\regression-snapshot.test.mjs:241:1
+✖ failed regression and NOT_RUN target cannot promote any acceptance or distribution gate (0.1873ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\Users\29628\.codex\worktrees\wb08-ui-integration\2026案件脱敏软件\artifacts\WB-08\ui-integration-20261023\regression\continuation-scope.json'
+      at lstatSync (node:fs:1771:25)
+      at read (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:13:13)
+      at json (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:16:33)
+      at TestContext.<anonymous> (file:///C:/Users/29628/.codex/worktrees/wb08-ui-integration/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/ui-integration-20261023/regression/regression-snapshot.test.mjs:242:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\Users\\29628\\.codex\\worktrees\\wb08-ui-integration\\2026案件脱敏软件\\artifacts\\WB-08\\ui-integration-20261023\\regression\\continuation-scope.json'
+  }

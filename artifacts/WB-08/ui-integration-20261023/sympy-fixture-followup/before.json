@@ -1,0 +1,40 @@
+{
+  "task": "WB08 SymPy fixture checkout line-ending follow-up",
+  "createdAt": "2026-10-24T03:03:46.487Z",
+  "sourceHead": "1db4959c1d23f5ef51cf3db5e77f3b5c7c016f05",
+  "fullRunStartSource": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+  "rows": [
+    {
+      "name": "LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "path": "references/release-licenses/sympy/1.14.0/LICENSE",
+      "checkoutBytes": 8038,
+      "checkoutSha256": "a0ef93035534cf37739872568a3fef18cbbf20667e48b44cbbf9f005f9a6dcf5",
+      "checkoutCrLf": 153,
+      "gitBaselineMatchesPin": true,
+      "gitFullRunStartMatchesPin": true,
+      "onlyCrLfDifference": true
+    },
+    {
+      "name": "LICENSE-latex.txt",
+      "bytes": 1075,
+      "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+      "path": "references/release-licenses/sympy/1.14.0/LICENSE-latex.txt",
+      "checkoutBytes": 1096,
+      "checkoutSha256": "6ec5a918f1e9677e4ddcc4a6cb9c6865b67b2ba33cdef0c1f9b5a84b46c876ff",
+      "checkoutCrLf": 21,
+      "gitBaselineMatchesPin": true,
+      "gitFullRunStartMatchesPin": true,
+      "onlyCrLfDifference": true
+    }
+  ],
+  "protectedHashes": {
+    ".gitattributes": "722bbfa813276238ebd9c3cb00dbcf8a197794f0806fba7f5fd67ae136e1dd50",
+    "references/release-licenses/sympy/1.14.0/provenance.json": "7e3fdb42a28b23d23a2c1a074776908efa6ce8c1a7ef83e351ac3ce20c95d277",
+    "tools/release/manifest.mjs": "43f2f6671a68e959bfa69a4a5811ad86b4344a680562d0de6f8ab2738052f5db",
+    "tests/product/release-supplementary.test.mjs": "04ddb13e8daa01401cc689ac2267fd9b101c87dcd775d4616043696535a7e0bf",
+    "artifacts/T09.1/full-regression-acceptance.json": "4ee92c065b3c3a66306e0988720f09b2c2ed525d184dea24377bdd76a8f1f84b"
+  },
+  "scope": "Only the two source fixtures and a local .gitattributes; no product, license terms, pin, historical receipt, or broader fixture normalization."
+}

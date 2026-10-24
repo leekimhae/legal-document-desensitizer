@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: SymPy exact original bundle expresses simultaneously shipped BSD and MIT with AND
+ok 1 - SymPy exact original bundle expresses simultaneously shipped BSD and MIT with AND
+  ---
+  duration_ms: 21.0393
+  type: 'test'
+  ...
+# Subtest: SymPy reviewed aggregate is not inherited with another version
+ok 2 - SymPy reviewed aggregate is not inherited with another version
+  ---
+  duration_ms: 8.4281
+  type: 'test'
+  ...
+# Subtest: SymPy reviewed aggregate is not inherited with changed main original
+ok 3 - SymPy reviewed aggregate is not inherited with changed main original
+  ---
+  duration_ms: 8.1856
+  type: 'test'
+  ...
+# Subtest: SymPy reviewed aggregate is not inherited with missing LaTeX original
+ok 4 - SymPy reviewed aggregate is not inherited with missing LaTeX original
+  ---
+  duration_ms: 7.3509
+  type: 'test'
+  ...
+# Subtest: SymPy reviewed aggregate is not inherited with changed LaTeX original
+ok 5 - SymPy reviewed aggregate is not inherited with changed LaTeX original
+  ---
+  duration_ms: 7.1299
+  type: 'test'
+  ...
+# Subtest: SymPy reviewed aggregate is not inherited with one invalid runtime copy
+ok 6 - SymPy reviewed aggregate is not inherited with one invalid runtime copy
+  ---
+  duration_ms: 10.1662
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159.3268

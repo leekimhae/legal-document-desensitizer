@@ -1,0 +1,51 @@
+{
+  "task": "WB08-UI-INTEGRATION-01 registration-only follow-up",
+  "verifiedAt": "2026-10-24T03:01:48.536Z",
+  "sourceHead": "1db4959c1d23f5ef51cf3db5e77f3b5c7c016f05",
+  "originalFullRunStartSource": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+  "sourceChangeAfterFullRunExit": true,
+  "scope": "Only two new test registrations; follow-up evidence does not rewrite the original full-run result or historical T09.1 receipt.",
+  "diff": "2\t0\ttools/regression/categories.mjs",
+  "checks": {
+    "targeted": {
+      "passed": 4,
+      "total": 4,
+      "exitCode": 0,
+      "log": "registered-check.log"
+    },
+    "originalRed": {
+      "passed": 0,
+      "total": 4,
+      "exitCode": 1,
+      "log": "missing-registration-check.log"
+    },
+    "lint": {
+      "exitCode": 0,
+      "stdout": "lint-direct.stdout.log",
+      "stderr": "lint-direct.stderr.log",
+      "note": "Both captured channels are empty; actual CLI entry and exit code are recorded in lint-direct-result.json."
+    },
+    "diffCheck": {
+      "exitCode": 0,
+      "log": "diff-check.log"
+    },
+    "historicalReceiptUnchanged": true
+  },
+  "current": {
+    "discovered": 451,
+    "claimed": 445,
+    "unclaimed": [
+      "python-core/tests/test_mineru_integrity.py",
+      "python-core/tests/test_wb07_probe_preparation.py",
+      "python-core/tests/test_wb07_reentry_audit.py",
+      "tests/product/portable-command.test.mjs",
+      "tests/product/wb07-implementation-plan.test.mjs",
+      "tests/product/wb07-reentry-audit.test.mjs"
+    ]
+  },
+  "limitations": [
+    "The six pre-existing unclaimed suites are unchanged.",
+    "Historical T09.1 freshness checks remain stale and were not relabeled.",
+    "The original completed full regression remains failed; this targeted fix does not promote it to passed."
+  ]
+}

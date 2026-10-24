@@ -1,0 +1,338 @@
+Updating e918e709..1db4959c
+Fast-forward
+ README.md                                          |      4 +-
+ .../WB-08/ui-integration-20261023/.gitattributes   |      6 +
+ .../ui-integration-20261023/archive-scope.json     |     25 +
+ .../ui-integration-20261023/artifact-index.json    |    777 +
+ .../ui-integration-20261023/attributes-check.log   |      6 +
+ .../build-binding-initial-failure.json             |      7 +
+ .../build-source-binding.json                      |    654 +
+ .../assets/error-boundary-acceptance-B27tco9p.js   |      9 +
+ .../build/renderer/assets/index-C96D3Qye.js        |   8967 +
+ .../build/renderer/assets/index-pw1gFk_b.css       |    178 +
+ .../build/renderer/assets/styles-BOxm9Eay.css      |   1063 +
+ .../build/renderer/assets/styles-Dmp4pNmv.js       |  18648 ++
+ .../build/renderer/error-boundary-acceptance.html  |      8 +
+ .../build/renderer/index.html                      |     17 +
+ .../copy-markitdown-0.1.7.log                      |     29 +
+ .../copy-mineru-3.4.5-cpu.log                      |     29 +
+ .../WB-08/ui-integration-20261023/copy-python.log  |     29 +
+ .../drivers/package-software.py                    |     39 +
+ .../tests/product/fixtures/preview-case.mjs        |     67 +
+ .../product/fixtures/preview-cleared-receipt.json  |    504 +
+ .../product/fixtures/wb08-ui-populated-browser.tsx |    157 +
+ .../fixtures/wb08-ui-populated-electron.cjs        |    207 +
+ .../tests/product/wb08-ui-populated.test.mjs       |     55 +
+ .../drivers/production-window.mjs                  |     35 +
+ .../drivers/renderer-only.config.mjs               |      3 +
+ .../ui-integration-20261023/drivers/run-full.mjs   |     19 +
+ .../WB-08/ui-integration-20261023/full-build.log   |     68 +
+ .../ui-integration-20261023/independent-review.md  |     66 +
+ .../WB-08/ui-integration-20261023/layout-red.log   |     41 +
+ .../layout/1366x768-zoom1-import.png               |    Bin 0 -> 258559 bytes
+ .../layout/1366x768-zoom1-publish.png              |    Bin 0 -> 250621 bytes
+ .../layout/1366x768-zoom1-recognize.png            |    Bin 0 -> 268375 bytes
+ .../layout/1366x768-zoom1-review.png               |    Bin 0 -> 251089 bytes
+ .../layout/1366x768-zoom1.25-import.png            |    Bin 0 -> 301841 bytes
+ .../layout/1366x768-zoom1.25-publish.png           |    Bin 0 -> 307010 bytes
+ .../layout/1366x768-zoom1.25-recognize.png         |    Bin 0 -> 323260 bytes
+ .../layout/1366x768-zoom1.25-review.png            |    Bin 0 -> 304560 bytes
+ .../layout/1366x768-zoom1.5-import.png             |    Bin 0 -> 259101 bytes
+ .../layout/1366x768-zoom1.5-publish.png            |    Bin 0 -> 256132 bytes
+ .../layout/1366x768-zoom1.5-recognize.png          |    Bin 0 -> 265899 bytes
+ .../layout/1366x768-zoom1.5-review.png             |    Bin 0 -> 257894 bytes
+ .../layout/1920x1080-zoom1-import.png              |    Bin 0 -> 408164 bytes
+ .../layout/1920x1080-zoom1-publish.png             |    Bin 0 -> 389593 bytes
+ .../layout/1920x1080-zoom1-recognize.png           |    Bin 0 -> 410392 bytes
+ .../layout/1920x1080-zoom1-review.png              |    Bin 0 -> 398462 bytes
+ .../layout/1920x1080-zoom1.25-import.png           |    Bin 0 -> 438690 bytes
+ .../layout/1920x1080-zoom1.25-publish.png          |    Bin 0 -> 409326 bytes
+ .../layout/1920x1080-zoom1.25-recognize.png        |    Bin 0 -> 447188 bytes
+ .../layout/1920x1080-zoom1.25-review.png           |    Bin 0 -> 413729 bytes
+ .../layout/1920x1080-zoom1.5-import.png            |    Bin 0 -> 472819 bytes
+ .../layout/1920x1080-zoom1.5-publish.png           |    Bin 0 -> 468359 bytes
+ .../layout/1920x1080-zoom1.5-recognize.png         |    Bin 0 -> 481342 bytes
+ .../layout/1920x1080-zoom1.5-review.png            |    Bin 0 -> 459179 bytes
+ .../layout/960x640-zoom1-import.png                |    Bin 0 -> 160182 bytes
+ .../layout/960x640-zoom1-publish.png               |    Bin 0 -> 159412 bytes
+ .../layout/960x640-zoom1-recognize.png             |    Bin 0 -> 165746 bytes
+ .../layout/960x640-zoom1-review.png                |    Bin 0 -> 160163 bytes
+ .../layout/960x640-zoom1.25-import.png             |    Bin 0 -> 171249 bytes
+ .../layout/960x640-zoom1.25-publish.png            |    Bin 0 -> 171062 bytes
+ .../layout/960x640-zoom1.25-recognize.png          |    Bin 0 -> 189116 bytes
+ .../layout/960x640-zoom1.25-review.png             |    Bin 0 -> 170639 bytes
+ .../layout/960x640-zoom1.5-import.png              |    Bin 0 -> 210654 bytes
+ .../layout/960x640-zoom1.5-publish.png             |    Bin 0 -> 208155 bytes
+ .../layout/960x640-zoom1.5-recognize.png           |    Bin 0 -> 217512 bytes
+ .../layout/960x640-zoom1.5-review.png              |    Bin 0 -> 210052 bytes
+ .../ui-integration-20261023/layout/index.html      |      1 +
+ .../layout/latest-process.log                      |      2 +
+ .../layout/layout-report.json                      |   2332 +
+ .../ui-integration-20261023/layout/layout.css      |      1 +
+ .../WB-08/ui-integration-20261023/layout/layout.js |     64 +
+ artifacts/WB-08/ui-integration-20261023/lint.log   |     72 +
+ .../main-preservation/main-baseline.json           |    101 +
+ .../main-preservation-before-merge.json            |    135 +
+ .../main-preservation/verify-main-preservation.mjs |     17 +
+ .../manifests/baseline-readme.txt                  |     55 +
+ .../manifests/baseline.json                        | 182716 ++++++++++++++++++
+ .../manifests/candidate-readme.txt                 |     61 +
+ .../manifests/candidate.json                       | 182716 ++++++++++++++++++
+ .../ui-integration-20261023/navigation-current.log |     32 +
+ .../navigation-final-green.log                     |     12 +
+ .../navigation-final-red.log                       |     32 +
+ .../ui-integration-20261023/navigation-fixed.log   |     12 +
+ .../package-probes/package-self-check-exit.json    |     11 +
+ .../package-probes/package-self-check.log          |      2 +
+ .../run-B74eDX/1366x768-zoom1-authorized-read.png  |    Bin 0 -> 223718 bytes
+ .../populated/run-B74eDX/1366x768-zoom1-review.png |    Bin 0 -> 219156 bytes
+ .../run-B74eDX/1366x768-zoom1-safe-page.png        |    Bin 0 -> 219507 bytes
+ .../1366x768-zoom1.5-authorized-read.png           |    Bin 0 -> 202985 bytes
+ .../run-B74eDX/1366x768-zoom1.5-review.png         |    Bin 0 -> 323160 bytes
+ .../run-B74eDX/1366x768-zoom1.5-safe-page.png      |    Bin 0 -> 202928 bytes
+ .../run-B74eDX/960x640-zoom1-authorized-read.png   |    Bin 0 -> 133622 bytes
+ .../populated/run-B74eDX/960x640-zoom1-review.png  |    Bin 0 -> 125974 bytes
+ .../run-B74eDX/960x640-zoom1-safe-page.png         |    Bin 0 -> 112172 bytes
+ .../run-B74eDX/960x640-zoom1.5-authorized-read.png |    Bin 0 -> 159019 bytes
+ .../run-B74eDX/960x640-zoom1.5-review.png          |    Bin 0 -> 201071 bytes
+ .../run-B74eDX/960x640-zoom1.5-safe-page.png       |    Bin 0 -> 144581 bytes
+ .../populated/run-B74eDX/index.html                |      1 +
+ .../populated/run-B74eDX/populated-report.json     |   1236 +
+ .../populated/run-B74eDX/populated.css             |      1 +
+ .../populated/run-B74eDX/populated.js              |     66 +
+ .../populated/run-B74eDX/process.log               |      2 +
+ .../populated/run-B74eDX/source-bindings.json      |     50 +
+ .../run-VhmmgG/1366x768-zoom1-authorized-read.png  |    Bin 0 -> 212648 bytes
+ .../populated/run-VhmmgG/1366x768-zoom1-review.png |    Bin 0 -> 179464 bytes
+ .../run-VhmmgG/1366x768-zoom1-safe-page.png        |    Bin 0 -> 246527 bytes
+ .../1366x768-zoom1.5-authorized-read.png           |    Bin 0 -> 205204 bytes
+ .../run-VhmmgG/1366x768-zoom1.5-review.png         |    Bin 0 -> 200778 bytes
+ .../run-VhmmgG/1366x768-zoom1.5-safe-page.png      |    Bin 0 -> 223718 bytes
+ .../run-VhmmgG/960x640-zoom1-authorized-read.png   |    Bin 0 -> 124513 bytes
+ .../populated/run-VhmmgG/960x640-zoom1-review.png  |    Bin 0 -> 126489 bytes
+ .../run-VhmmgG/960x640-zoom1-safe-page.png         |    Bin 0 -> 154092 bytes
+ .../run-VhmmgG/960x640-zoom1.5-authorized-read.png |    Bin 0 -> 164406 bytes
+ .../run-VhmmgG/960x640-zoom1.5-review.png          |    Bin 0 -> 153772 bytes
+ .../run-VhmmgG/960x640-zoom1.5-safe-page.png       |    Bin 0 -> 119602 bytes
+ .../populated/run-VhmmgG/index.html                |      1 +
+ .../populated/run-VhmmgG/populated-report.json     |   1236 +
+ .../populated/run-VhmmgG/populated.css             |      1 +
+ .../populated/run-VhmmgG/populated.js              |     66 +
+ .../populated/run-VhmmgG/process.log               |      2 +
+ .../populated/run-VhmmgG/source-bindings.json      |     50 +
+ .../ui-integration-20261023/production-window.log  |      1 +
+ .../production-window/import.png                   |    Bin 0 -> 200700 bytes
+ .../production-window/publish.png                  |    Bin 0 -> 201422 bytes
+ .../production-window/receipt.json                 |    103 +
+ .../production-window/recognize.png                |    Bin 0 -> 215446 bytes
+ .../production-window/review.png                   |    Bin 0 -> 202256 bytes
+ .../production-window/stderr.log                   |      2 +
+ .../production-window/stdout.log                   |      1 +
+ .../raw-evidence-whitespace-check.log              |     52 +
+ .../ui-integration-20261023/refresh-index.mjs      |     24 +
+ .../ui-integration-20261023/renderer-build.log     |     24 +
+ artifacts/WB-08/ui-integration-20261023/schema.log |      3 +
+ .../ui-integration-20261023/selfcheck-driver.log   |      1 +
+ .../ui-integration-20261023/snapshot-initial.log   |     35 +
+ .../ui-integration-20261023/snapshot-lint.log      |      0
+ .../ui-integration-20261023/snapshot-tests.log     |     16 +
+ .../snapshot-validation.json                       |     11 +
+ .../ui-integration-20261023/snapshot.test.mjs      |    113 +
+ .../ui-integration-20261023/staging-receipt.json   |     82 +
+ .../staging-tool-green-final.log                   |     19 +
+ .../ui-integration-20261023/staging-tool-green.log |     18 +
+ .../staging-tool-lint-final.log                    |      0
+ .../ui-integration-20261023/staging-tool-lint.log  |      2 +
+ .../staging-tool-readme-red.log                    |     28 +
+ .../ui-integration-20261023/staging-tool-red.log   |     35 +
+ .../staging-tool-resource-red.log                  |     36 +
+ .../staging-tool-review-green.log                  |     21 +
+ .../staging-tool-review-lint.log                   |      0
+ .../staging-tool-review-red.log                    |     42 +
+ .../WB-08/ui-integration-20261023/staging.log      |      1 +
+ .../target-machine-plan.json                       |     14 +
+ .../WB-08/ui-integration-20261023/typecheck.log    |      2 +
+ .../WB-08/ui-integration-20261023/ui-tests.log     |     34 +
+ .../WB-08/ui-integration-20261023/zip-receipt.json |     23 +
+ artifacts/WB-08/ui-integration-20261023/zip.log    |     15 +
+ desktop/renderer/src/App.tsx                       |    129 +-
+ desktop/renderer/src/styles.css                    |    197 +
+ ...217\243\344\273\273\345\212\241\344\271\246.md" |      2 +
+ .../plans/2026-10-23-wb08-ui-integration.md        |     38 +
+ .../WB-08-\351\252\214\346\224\266.md"             |      4 +
+ ...44\270\216\346\216\245\347\273\255-20261023.md" |     56 +
+ ...47\273\255\346\270\205\345\215\225-20261023.md" |     45 +
+ ...256\265\344\273\273\345\212\241\344\271\246.md" |      2 +
+ ...223\215\344\275\234\346\227\245\345\277\227.md" |     16 +
+ ...241\271\347\233\256\345\257\274\350\210\252.md" |      4 +-
+ tests/product/fixtures/wb08-layout-browser.tsx     |     52 +-
+ tests/product/fixtures/wb08-layout-electron.cjs    |    208 +-
+ .../product/fixtures/wb08-ui-populated-browser.tsx |    157 +
+ .../fixtures/wb08-ui-populated-electron.cjs        |    207 +
+ tests/product/wb08-layout.test.mjs                 |     14 +-
+ tests/product/wb08-ui-candidate.test.mjs           |    150 +
+ tests/product/wb08-ui-populated.test.mjs           |     55 +
+ tools/wb08/stage-ui-candidate.mjs                  |    197 +
+ 173 files changed, 404963 insertions(+), 131 deletions(-)
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/.gitattributes
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/archive-scope.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/artifact-index.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/attributes-check.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build-binding-initial-failure.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build-source-binding.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/assets/error-boundary-acceptance-B27tco9p.js
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/assets/index-C96D3Qye.js
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/assets/index-pw1gFk_b.css
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/assets/styles-BOxm9Eay.css
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/assets/styles-Dmp4pNmv.js
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/error-boundary-acceptance.html
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/build/renderer/index.html
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/copy-markitdown-0.1.7.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/copy-mineru-3.4.5-cpu.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/copy-python.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/package-software.py
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/populated/tests/product/fixtures/preview-case.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/populated/tests/product/fixtures/preview-cleared-receipt.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/populated/tests/product/fixtures/wb08-ui-populated-browser.tsx
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/populated/tests/product/fixtures/wb08-ui-populated-electron.cjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/populated/tests/product/wb08-ui-populated.test.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/production-window.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/renderer-only.config.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/drivers/run-full.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/full-build.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/independent-review.md
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout-red.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.25-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.25-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.25-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.25-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.5-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.5-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.5-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1366x768-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.25-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.25-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.25-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.25-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.5-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.5-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.5-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/1920x1080-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.25-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.25-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.25-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.25-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.5-import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.5-publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.5-recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/960x640-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/index.html
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/latest-process.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/layout-report.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/layout.css
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/layout/layout.js
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/lint.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/main-preservation/main-baseline.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/main-preservation/main-preservation-before-merge.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/main-preservation/verify-main-preservation.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/manifests/baseline-readme.txt
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/manifests/baseline.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/manifests/candidate-readme.txt
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/manifests/candidate.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/navigation-current.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/navigation-final-green.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/navigation-final-red.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/navigation-fixed.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/package-probes/package-self-check-exit.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/package-probes/package-self-check.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/1366x768-zoom1-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/1366x768-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/1366x768-zoom1-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/1366x768-zoom1.5-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/1366x768-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/1366x768-zoom1.5-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/960x640-zoom1-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/960x640-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/960x640-zoom1-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/960x640-zoom1.5-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/960x640-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/960x640-zoom1.5-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/index.html
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/populated-report.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/populated.css
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/populated.js
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/process.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-B74eDX/source-bindings.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/1366x768-zoom1-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/1366x768-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/1366x768-zoom1-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/1366x768-zoom1.5-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/1366x768-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/1366x768-zoom1.5-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/960x640-zoom1-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/960x640-zoom1-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/960x640-zoom1-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/960x640-zoom1.5-authorized-read.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/960x640-zoom1.5-review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/960x640-zoom1.5-safe-page.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/index.html
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/populated-report.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/populated.css
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/populated.js
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/process.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/populated/run-VhmmgG/source-bindings.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/import.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/publish.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/receipt.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/recognize.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/review.png
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/stderr.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/production-window/stdout.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/raw-evidence-whitespace-check.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/refresh-index.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/renderer-build.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/schema.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/selfcheck-driver.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/snapshot-initial.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/snapshot-lint.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/snapshot-tests.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/snapshot-validation.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/snapshot.test.mjs
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-receipt.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-green-final.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-green.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-lint-final.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-lint.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-readme-red.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-red.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-resource-red.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-review-green.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-review-lint.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging-tool-review-red.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/staging.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/target-machine-plan.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/typecheck.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/ui-tests.log
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/zip-receipt.json
+ create mode 100644 artifacts/WB-08/ui-integration-20261023/zip.log
+ create mode 100644 docs/superpowers/plans/2026-10-23-wb08-ui-integration.md
+ create mode 100644 "docs/verification/WB08-UI-\345\220\210\345\205\245\344\270\216\346\216\245\347\273\255-20261023.md"
+ create mode 100644 "docs/verification/WB08-\346\226\260UI\347\233\256\346\240\207\346\234\272\346\216\245\347\273\255\346\270\205\345\215\225-20261023.md"
+ create mode 100644 tests/product/fixtures/wb08-ui-populated-browser.tsx
+ create mode 100644 tests/product/fixtures/wb08-ui-populated-electron.cjs
+ create mode 100644 tests/product/wb08-ui-candidate.test.mjs
+ create mode 100644 tests/product/wb08-ui-populated.test.mjs
+ create mode 100644 tools/wb08/stage-ui-candidate.mjs

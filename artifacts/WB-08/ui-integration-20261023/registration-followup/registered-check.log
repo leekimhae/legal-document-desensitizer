@@ -1,0 +1,36 @@
+{
+  "task": "WB08-UI-INTEGRATION-01 registration-only follow-up",
+  "checkedAt": "2026-10-24T03:00:01.285Z",
+  "scope": "Prepare only while full pnpm test is running. No source or historical receipt mutation. Targeted check is separate evidence.",
+  "fullRunStartSource": "f5e6498a2c079ab46a7e9dd421ffe7ad0d48ef39",
+  "currentMembershipSha256": "fbce196b17026650cec76f1b59d86371b0449c26e7c469ad5aa5082bdf5d83b4",
+  "checks": [
+    {
+      "id": "tests/product/wb08-ui-candidate.test.mjs registered once in 单元",
+      "ok": true
+    },
+    {
+      "id": "tests/product/wb08-ui-populated.test.mjs registered once in 端到端",
+      "ok": true
+    },
+    {
+      "id": "only the two requested registrations change",
+      "ok": true
+    },
+    {
+      "id": "the six pre-existing unclaimed suites remain separate",
+      "ok": true
+    }
+  ],
+  "passed": true,
+  "discovered": 451,
+  "claimed": 445,
+  "unclaimed": [
+    "python-core/tests/test_mineru_integrity.py",
+    "python-core/tests/test_wb07_probe_preparation.py",
+    "python-core/tests/test_wb07_reentry_audit.py",
+    "tests/product/portable-command.test.mjs",
+    "tests/product/wb07-implementation-plan.test.mjs",
+    "tests/product/wb07-reentry-audit.test.mjs"
+  ]
+}

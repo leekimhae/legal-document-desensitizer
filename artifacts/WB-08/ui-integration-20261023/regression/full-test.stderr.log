@@ -1,0 +1,2 @@
+$ pnpm build:native && node --test --test-concurrency=1 tests/product/*.test.mjs && pnpm --dir demo test
+$ node tools/windows/build-path-broker.mjs && node tools/windows/build-sidecar-host.mjs && node tools/windows/build-mineru-host.mjs && node tools/windows/build-secret-prompt.mjs

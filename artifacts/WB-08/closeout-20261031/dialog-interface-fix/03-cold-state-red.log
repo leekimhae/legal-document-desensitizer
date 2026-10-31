@@ -1,0 +1,50 @@
+✔ fixtures exactly match both real fixed-source option expressions (3.2725ms)
+✔ original adapter misreads BrowserWindow.title and delegates real picker (0.4599ms)
+✔ create uses exact second options argument despite BrowserWindow.title (0.7908ms)
+✔ material selection requires completed create and preserves four fixed paths in order (0.4489ms)
+✔ materials cannot be selected before create or before its bound reply (0.5136ms)
+✔ duplicate create or material calls cannot open a real picker (0.338ms)
+✔ both unplanned directory and unplanned file dialogs are refused without OS fallback (0.3261ms)
+✔ wrong owner, one-argument overload and nonplain options are refused (0.2368ms)
+✔ a duplicate or stale create IPC and wrong workspace reply refuse import (0.3389ms)
+✔ a refusal locks all later dialog selections instead of retrying (0.2481ms)
+✖ create requires an earlier real successful empty status receipt (0.4495ms)
+✖ import requires the create reply before its own request in the passive trace (0.2101ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.6864
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:38:1
+✖ create requires an earlier real successful empty status receipt (0.4495ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:38:116)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:39:1
+✖ import requires the create reply before its own request in the passive trace (0.2101ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:39:230)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

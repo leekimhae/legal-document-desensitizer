@@ -1,0 +1,157 @@
+✔ fixtures exactly match both real fixed-source option expressions (3.2774ms)
+✔ original adapter misreads BrowserWindow.title and delegates real picker (0.3188ms)
+✖ create uses exact second options argument despite BrowserWindow.title (0.9591ms)
+✖ material selection requires completed create and preserves four fixed paths in order (0.3293ms)
+✖ materials cannot be selected before create or before its bound reply (0.3053ms)
+✖ duplicate create or material calls cannot open a real picker (0.171ms)
+✖ both unplanned directory and unplanned file dialogs are refused without OS fallback (0.1881ms)
+✖ wrong owner, one-argument overload and nonplain options are refused (0.1987ms)
+✖ a duplicate or stale create IPC and wrong workspace reply refuse import (0.2006ms)
+✖ a refusal locks all later dialog selections instead of retrying (0.1976ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.4993
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:30:1
+✖ create uses exact second options argument despite BrowserWindow.title (0.9591ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   canceled: true,
+  +   filePaths: []
+  -   canceled: false,
+  -   filePaths: [
+  -     'E:\\owned\\run\\publish-parent'
+  -   ]
+    }
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:30:179)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { canceled: true, filePaths: [] },
+    expected: { canceled: false, filePaths: [ 'E:\\owned\\run\\publish-parent' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:31:1
+✖ material selection requires completed create and preserves four fixed paths in order (0.3293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   canceled: true,
+  +   filePaths: []
+  -   canceled: false,
+  -   filePaths: [
+  -     'E:\\inputs\\a.pdf',
+  -     'E:\\inputs\\b.txt',
+  -     'E:\\inputs\\c.txt',
+  -     'E:\\inputs\\d.txt'
+  -   ]
+    }
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:31:260)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { canceled: true, filePaths: [] },
+    expected: { canceled: false, filePaths: [ 'E:\\inputs\\a.pdf', 'E:\\inputs\\b.txt', 'E:\\inputs\\c.txt', 'E:\\inputs\\d.txt' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:32:1
+✖ materials cannot be selected before create or before its bound reply (0.3053ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:32:237)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:33:1
+✖ duplicate create or material calls cannot open a real picker (0.171ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:33:274)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:34:1
+✖ both unplanned directory and unplanned file dialogs are refused without OS fallback (0.1881ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:34:351)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:35:1
+✖ wrong owner, one-argument overload and nonplain options are refused (0.1987ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:35:284)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:36:1
+✖ a duplicate or stale create IPC and wrong workspace reply refuse import (0.2006ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:36:382)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\dialog-interface-fix\dialog-interface.test.mjs:37:1
+✖ a refusal locks all later dialog selections instead of retrying (0.1976ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/dialog-interface-fix/dialog-interface.test.mjs:37:98)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /DIALOG_INTERFACE_REFUSED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

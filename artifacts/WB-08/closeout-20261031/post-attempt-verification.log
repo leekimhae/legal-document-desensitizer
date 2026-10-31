@@ -1,0 +1,37 @@
+✔ sealed 41 originals still match their raw pins and retained source files (11.3565ms)
+✔ one claimed launch failed before import and top parse; failure is never relabelled (1.8546ms)
+✖ startup recovery events cannot be counted as real G tasks or cleanup timings (3.7938ms)
+✔ missing screenshot and case-level postcheck remain explicit failures (0.9213ms)
+✔ cold audit and independent review keep G, full and both WB gates closed (0.7451ms)
+✔ delivery ZIP retains verified exact members and its unchanged SHA (0.6224ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.1901
+
+✖ failing tests:
+
+test at artifacts\WB-08\closeout-20261031\verify-closeout.test.mjs:42:1
+✖ startup recovery events cannot be counted as real G tasks or cleanup timings (3.7938ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(commands.every(e=>e.packet.command==='host.recover'))
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/verify-closeout.test.mjs:47:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

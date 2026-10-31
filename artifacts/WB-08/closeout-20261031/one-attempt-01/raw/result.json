@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "scope": "WB08-BATCH-OBS-01",
+  "sourceCommit": "7b59e84c4de3c500e41376752c944cc3a1739638",
+  "configSha": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc",
+  "clock": {
+    "source": "process.hrtime.bigint",
+    "process": "electron-main"
+  },
+  "finished": false,
+  "unsafeClosure": true,
+  "faults": [
+    {
+      "code": "DRIVER_FAILURE",
+      "message": "UI_READY_MISSING",
+      "unsafeClosure": true
+    },
+    {
+      "code": "POSTCHECK_INCOMPLETE"
+    },
+    {
+      "code": "SCREENSHOT",
+      "message": "UnknownVizError"
+    }
+  ],
+  "captureComplete": true,
+  "rawObserverComplete": true,
+  "postchecksComplete": false,
+  "files": [
+    {
+      "name": "observer-25160.stdout.bin",
+      "bytes": 4269,
+      "rawSha256": "c33d37d17cb0a66c890348b78246d92cd2610887dddda01e47504a7cbaa78c43"
+    },
+    {
+      "name": "observer-25160.stderr.bin",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observer-30156.stdout.bin",
+      "bytes": 4264,
+      "rawSha256": "b8fa29cb89c13cbc17023ddcca655d67aeb56fb14bceb0b3b0535e4281aa3400"
+    },
+    {
+      "name": "observer-30156.stderr.bin",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "capture.json",
+      "bytes": 18745,
+      "rawSha256": "b2ad99e657e218375151a643b13b4935743e1040bb45f7a9022ef5328504d24a"
+    },
+    {
+      "name": "ipc.json",
+      "bytes": 769,
+      "rawSha256": "417913b79008b6ce9969fc81547b8b188b2b3108dc345bf628456b072d397fa6"
+    },
+    {
+      "name": "ui-events.json",
+      "bytes": 208,
+      "rawSha256": "c73283b23a7e59c5b5b264cf8147fd040b3932ded726b1b4cf2bab3c42b65453"
+    },
+    {
+      "name": "ui-receipt.json",
+      "bytes": 658,
+      "rawSha256": "a5ce9dbcc0a2c9537e6756bdfd35ced058b9f6bcf4b1e2e9c82812458d247bf2"
+    },
+    {
+      "name": "registrations.json",
+      "bytes": 108,
+      "rawSha256": "d08167e63e75e25c3047c235e7e4c7ad1a58a1cd686c5b0a988a31cbb27c482d"
+    },
+    {
+      "name": "postchecks.json",
+      "bytes": 24,
+      "rawSha256": "9718ff1859cbd0804b0e4522d054bdc3e177f46e859736462f4e0ec08876c353"
+    }
+  ],
+  "GPassed": false,
+  "WB08": false,
+  "WB09": false
+}

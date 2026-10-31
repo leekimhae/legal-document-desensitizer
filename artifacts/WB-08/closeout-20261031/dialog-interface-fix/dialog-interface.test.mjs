@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {runInNewContext} from 'node:vm';
+import {win32,join} from 'node:path';
+import {createHash} from 'node:crypto';
+const fixture=JSON.parse(readFileSync(new URL('./source-options.fixture.json',import.meta.url)));
+const before=readFileSync(new URL('./main.before.mjs',import.meta.url),'utf8');
+const begin=before.indexOf(' const originalDialog=dialog.showOpenDialog;'),end=before.indexOf(' await import(pathToFileURL',begin);
+assert.ok(begin>=0&&end>begin,'exact original dialog adapter block');
+const legacyFactory=runInNewContext(`(function(dialog,config,selectionPaths,retain,uiEvents,join){${before.slice(begin,end)};return dialog.showOpenDialog;})`);
+function legacyAdapter({getWindow,getIpcRecords,publishParent,selectionPaths,record,onFault,originalDialog}){return legacyFactory({showOpenDialog:originalDialog},{runRoot:win32.dirname(publishParent)},selectionPaths,(_target,event)=>record(event),[],win32.join);}
+let createDialogInterface=legacyAdapter;try{({createDialogInterface}=await import('./dialog-interface.mjs'));}catch(error){if(error.code!=='ERR_MODULE_NOT_FOUND')throw error;}
+const req=(action,id)=>({kind:'request',value:{protocolVersion:1,requestId:id,action}});
+const reply=(action,id,workspace=null)=>({kind:'reply',action,requestId:id,value:{protocolVersion:1,requestId:id,ok:true,cancelled:false,workspace}});
+const copy=x=>JSON.parse(JSON.stringify(x));
+const workspace={workspaceId:'00000000-0000-4000-8000-000000000001'};
+function setup(factory=createDialogInterface){
+ let realCalls=0;const expectedWindow={get title(){return fixture.windowTitle;}},events=[],faults=[],ipc=[req('status','status-1'),reply('status','status-1'),req('create','create-1')],paths=['E:\\inputs\\a.pdf','E:\\inputs\\b.txt','E:\\inputs\\c.txt','E:\\inputs\\d.txt'];
+ const adapter=factory({getWindow:()=>expectedWindow,getIpcRecords:()=>ipc,publishParent:'E:\\owned\\run\\publish-parent',selectionPaths:paths,record:e=>events.push(e),onFault:e=>faults.push(e),originalDialog(){realCalls++;return Promise.resolve({canceled:true,filePaths:[]});}});
+ return {adapter,expectedWindow,events,faults,ipc,paths,realCalls:()=>realCalls,created(){ipc.push(reply('create','create-1',workspace),req('status','status-2'),reply('status','status-2',workspace),req('list-imports','list-1'),reply('list-imports','list-1',workspace),req('import-files','import-1'));}};
+}
+test('fixtures exactly match both real fixed-source option expressions',()=>{
+ const source=readFileSync('E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/'+fixture.owner);assert.equal(createHash('sha256').update(source).digest('hex'),fixture.ownerRawSha256);
+ const expressions=[...source.toString('utf8').matchAll(/dialog\.showOpenDialog\(window,\s*(\{[\s\S]*?\})\s*\);/gu)].map(x=>x[1]);assert.equal(expressions.length,2);
+ const actual=(index,kind)=>copy(runInNewContext('('+expressions[index]+')',{kind,store:{internalRoot:'E:\\internal'}}));assert.deepEqual(actual(0,'create'),fixture.create);assert.deepEqual(actual(1,'files'),fixture.files);assert.deepEqual(actual(1,'folder'),fixture.folder);
+});
+test('original adapter misreads BrowserWindow.title and delegates real picker',async()=>{const s=setup(legacyAdapter);const result=await s.adapter(s.expectedWindow,copy(fixture.create));assert.equal(result.canceled,true);assert.equal(s.realCalls(),1);assert.equal(s.events[0].title,fixture.windowTitle);});
+test('create uses exact second options argument despite BrowserWindow.title',async()=>{const s=setup();const result=await s.adapter(s.expectedWindow,copy(fixture.create));assert.deepEqual(result,{canceled:false,filePaths:['E:\\owned\\run\\publish-parent']});assert.equal(s.realCalls(),0);assert.equal(s.faults.length,0);});
+test('material selection requires completed create and preserves four fixed paths in order',async()=>{const s=setup();await s.adapter(s.expectedWindow,copy(fixture.create));s.created();const result=await s.adapter(s.expectedWindow,copy(fixture.files));assert.deepEqual(result,{canceled:false,filePaths:s.paths});assert.notEqual(result.filePaths,s.paths);assert.equal(s.realCalls(),0);assert.equal(s.faults.length,0);assert.equal(s.events.filter(x=>x.kind==='file-dialog-selection').length,2);});
+test('materials cannot be selected before create or before its bound reply',async()=>{for(const stage of ['before-create','before-reply']){const s=setup();if(stage==='before-reply')await s.adapter(s.expectedWindow,copy(fixture.create));await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture.files))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);assert.equal(s.faults.length,1);}});
+test('duplicate create or material calls cannot open a real picker',async()=>{for(const kind of ['create','files']){const s=setup();await s.adapter(s.expectedWindow,copy(fixture.create));if(kind==='files'){s.created();await s.adapter(s.expectedWindow,copy(fixture.files));}await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture[kind]))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);}});
+test('both unplanned directory and unplanned file dialogs are refused without OS fallback',async()=>{for(const options of [fixture.folder,{...fixture.files,title:'另选文件'},{...fixture.create,title:'打开已有工作区'},{...fixture.create,properties:['openDirectory','createDirectory']},{...fixture.files,filters:[{name:'all',extensions:['*']}]}]){const s=setup();await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(options))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);assert.equal(s.events.at(-1).kind,'unexpected-dialog');assert.equal(s.faults.length,1);}});
+test('wrong owner, one-argument overload and nonplain options are refused',async()=>{for(const args of [s=>[copy(fixture.create)],s=>[{title:fixture.windowTitle},copy(fixture.create)],s=>[s.expectedWindow,Object.assign(Object.create({unsafe:true}),fixture.create)]]){const s=setup();await assert.rejects(Promise.resolve().then(()=>s.adapter(...args(s))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);}});
+test('a duplicate or stale create IPC and wrong workspace reply refuse import',async()=>{for(const mutation of [s=>s.ipc.push(req('create','create-2')),s=>{s.ipc.at(-4).value.workspace={workspaceId:'00000000-0000-4000-8000-000000000002'};},s=>s.ipc.push(req('route-batch','batch-1'))]){const s=setup();await s.adapter(s.expectedWindow,copy(fixture.create));s.created();mutation(s);await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture.files))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);}});
+test('a refusal locks all later dialog selections instead of retrying',async()=>{const s=setup();await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture.folder))),/DIALOG_INTERFACE_REFUSED/);await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture.create))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.events.filter(x=>x.kind==='file-dialog-selection').length,0);assert.equal(s.realCalls(),0);});
+test('create requires an earlier real successful empty status receipt',async()=>{const s=setup();s.ipc.splice(0,2);await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture.create))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);});
+test('import requires the create reply before its own request in the passive trace',async()=>{const s=setup();await s.adapter(s.expectedWindow,copy(fixture.create));s.created();const [answer]=s.ipc.splice(3,1);s.ipc.push(answer);await assert.rejects(Promise.resolve().then(()=>s.adapter(s.expectedWindow,copy(fixture.files))),/DIALOG_INTERFACE_REFUSED/);assert.equal(s.realCalls(),0);});

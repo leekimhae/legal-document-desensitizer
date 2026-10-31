@@ -1,0 +1,133 @@
+✔ the fixed v2 raw plan is accepted without executing its package code (9.698ms)
+✔ raw plan alteration and v1 bytes are rejected before interpretation (1.8291ms)
+✔ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (263.3543ms)
+✔ raw lock drift is rejected even if its package text looks unchanged (0.3202ms)
+✔ lock integrity must occur in the exact package block and packages section (0.2986ms)
+✔ wrong cache key, package version and per-store membership are rejected (23.9761ms)
+✔ counts, duplicate paths and partial existing target members cannot alter the approved copy set (57.8449ms)
+✔ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (182.7322ms)
+✔ new alias target and cache blob must stay in their separately approved roots (45.4131ms)
+✔ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2974ms)
+✔ a correct private cache blob passes both digests and byte-size checks (0.6779ms)
+✔ cache content, byte size, SHA512 and SHA256 drift each reject (0.8823ms)
+✔ the locked executable blob uses its approved -exec cache suffix without executing it (0.3107ms)
+✔ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.7705ms)
+✔ an existing empty plain package directory is allowed (0.5091ms)
+✔ extra file, junction, linked child and hardlinked file reject in a target package (0.7536ms)
+✔ receipt must be absent and every existing parent plain with its canonical realpath (0.6166ms)
+✔ only an absent approved new alias may be created, never an existing file or dangling link (0.608ms)
+✔ existing junction preserves its literal target and refuses another main-root location (0.4276ms)
+✔ post-copy tree demands the exact expected files, bytes, digests and private links (1.866ms)
+✖ the unique preserved update package accepts its 8 published files plus exactly the 3 generated shims (0.304ms)
+✖ unknown preserved extras, shim links and hardlinks still reject (0.1256ms)
+✖ published proof drift and any generated shim content, identity or membership change reject after admission (0.1184ms)
+✖ the generated shim exception is restricted to the unique preserved package and never recovery targets (0.0839ms)
+✔ direct apply and check each reject altered fixed-plan bytes before any output (4.9332ms)
+✔ direct API reentry rejects an existing receipt before creating package files or aliases (10.7538ms)
+✔ import has no execution, package imports, subprocesses, network or implicit check (0.6299ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 23
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 715.2523
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:190:1
+✖ the unique preserved update package accepts its 8 published files plus exactly the 3 generated shims (0.304ms)
+  AssertionError [ERR_ASSERTION]: verifyPreservedPackage is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:191:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:201:1
+✖ unknown preserved extras, shim links and hardlinks still reject (0.1256ms)
+  AssertionError [ERR_ASSERTION]: verifyPreservedPackage is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:202:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:209:1
+✖ published proof drift and any generated shim content, identity or membership change reject after admission (0.1184ms)
+  AssertionError [ERR_ASSERTION]: verifyPreservedPackage is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:210:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:218:1
+✖ the generated shim exception is restricted to the unique preserved package and never recovery targets (0.0839ms)
+  AssertionError [ERR_ASSERTION]: verifyPreservedPackage is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:219:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

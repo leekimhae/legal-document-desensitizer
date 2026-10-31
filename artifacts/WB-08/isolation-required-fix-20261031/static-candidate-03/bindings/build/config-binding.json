@@ -1,0 +1,99 @@
+{
+  "originalConfigRawSha256": "194ccb6daa239a473b205f1a20304dc73abcebcb75a29a9f7fd91ea3e704b49c",
+  "configFile": "E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件/desktop/electron.vite.config.ts",
+  "configFileDependencies": [
+    "desktop/electron.vite.config.ts"
+  ],
+  "targets": {
+    "main": {
+      "root": null,
+      "outDir": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-03\\candidate\\out\\main",
+      "cacheDir": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-03\\cache\\main",
+      "inputs": {
+        "index": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\main.ts",
+        "acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\acceptance.ts",
+        "security-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\security-acceptance.ts",
+        "ipc-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\ipc-acceptance.ts",
+        "shell-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\shell-acceptance.ts",
+        "workspace-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\workspace-acceptance.ts",
+        "import-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\import-acceptance.ts",
+        "recovery-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\recovery-acceptance.ts",
+        "case-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\case-acceptance.ts",
+        "case-ipc-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\case-ipc-acceptance.ts",
+        "release-status-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\release-status-acceptance.ts",
+        "release-ipc-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\release-ipc-acceptance.ts",
+        "release-sign-recovery-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\release-sign-recovery-acceptance.ts"
+      },
+      "output": null,
+      "externalizeDeps": null,
+      "pluginNames": [
+        "vite:electron-main-config-preset",
+        "vite:electron-main-config-validator",
+        "vite:node-asset",
+        "vite:node-worker",
+        "vite:module-path",
+        "vite:import-meta",
+        "vite:esm-shim",
+        "vite:externalize-deps",
+        "build-native-path-broker",
+        "wb08-candidate-bind-main"
+      ],
+      "watch": null
+    },
+    "preload": {
+      "root": null,
+      "outDir": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-03\\candidate\\out\\preload",
+      "cacheDir": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-03\\cache\\preload",
+      "inputs": {
+        "index": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\preload.ts",
+        "ipc-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\ipc-acceptance-preload.ts",
+        "security-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\electron\\security-acceptance-preload.ts"
+      },
+      "output": {
+        "format": "cjs",
+        "entryFileNames": "[name].js"
+      },
+      "externalizeDeps": {
+        "exclude": [
+          "zod"
+        ]
+      },
+      "pluginNames": [
+        "vite:electron-preload-config-preset",
+        "vite:electron-preload-config-validator",
+        "vite:node-asset",
+        "vite:import-meta",
+        "vite:esm-shim",
+        "vite:externalize-deps",
+        null,
+        "wb08-candidate-bind-preload"
+      ],
+      "watch": null
+    },
+    "renderer": {
+      "root": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\renderer",
+      "outDir": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-03\\candidate\\out\\renderer",
+      "cacheDir": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-03\\cache\\renderer",
+      "inputs": {
+        "index": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\renderer\\index.html",
+        "error-boundary-acceptance": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\desktop\\renderer\\error-boundary-acceptance.html"
+      },
+      "output": null,
+      "externalizeDeps": null,
+      "pluginNames": [
+        "vite:electron-renderer-config-preset",
+        "vite:electron-renderer-config-validator",
+        null,
+        "wb08-candidate-bind-renderer"
+      ],
+      "watch": null
+    }
+  },
+  "nativeOrder": [
+    "buildSecretPrompt (explicit before main)",
+    "buildPathBroker",
+    "buildSidecarHost",
+    "buildMineruHost"
+  ],
+  "loaderTemporaryModule": "Official electron-vite loader creates and removes a timestamped module in W2 root; no old out/cache destination is used."
+}

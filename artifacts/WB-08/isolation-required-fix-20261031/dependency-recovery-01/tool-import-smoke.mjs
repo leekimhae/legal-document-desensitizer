@@ -1,0 +1,4 @@
+import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';import fs from 'node:fs';import {createHash} from 'node:crypto';
+if(process.version!=='v24.19.0'||process.execArgv.length||process.env.NODE_OPTIONS)throw Error('FIXED_NODE_NO_HOOKS');
+process.env.NODE_ENV='production';const require=createRequire(pathToFileURL('E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件/package.json'));
+for(const name of ['electron-vite','vite','@vitejs/plugin-react']){try{const entry=fs.realpathSync.native(require.resolve(name)),raw=fs.readFileSync(entry);await import(pathToFileURL(entry).href);console.log(JSON.stringify({name,entry,bytes:raw.length,rawSha256:createHash('sha256').update(raw).digest('hex'),imported:true,GCount:0,appExecuted:false}));}catch(error){console.error(JSON.stringify({name,imported:false,code:error.code,message:error.message,GCount:0,appExecuted:false,compilerExecuted:false}));process.exitCode=1;break;}}

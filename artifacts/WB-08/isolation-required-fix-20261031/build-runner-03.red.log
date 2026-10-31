@@ -1,0 +1,130 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.8797ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.9044ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4486ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.6703ms)
+✔ fixed fresh paths are all inside the new main task directory (0.2955ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8731ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.8991ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.0026ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.7026ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.6329ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.4763ms)
+✔ build failure stops later targets and never retries (0.4187ms)
+✖ resolved output audit rejects a plugin redirect to old out or old cache (0.3783ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.3711ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.2104ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1316ms)
+✔ tool versions reject drift before records or builds can be created (0.2659ms)
+✔ caller cannot redirect even one fixed output or record path (0.4505ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.3446ms)
+✔ current installed build tools resolve by ownership without importing or executing them (6.5825ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.1057ms)
+✔ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.1322ms)
+✔ SystemRoot and esbuild executable override cannot redirect a verified tool (0.2162ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.4213ms)
+✔ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.1003ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (0.4238ms)
+✔ current CSC and esbuild files match the frozen real-path byte pins without executing them (11.4027ms)
+✖ Vite7 resolved no-reload shape requires undefined path, false inline input and empty dependency list for all targets (0.3594ms)
+✖ resolved reload provenance rejects loaded paths, raw false, absent inline evidence or any file dependencies (0.3313ms)
+✔ raw adapter input still rejects normalized/implicit config-file values before build admission (1.2969ms)
+✔ 01 and 02 runner/test/failure bytes remain sealed during this private metadata fix (0.7072ms)
+✖ real local Vite7.2.6 resolveConfig normalizes a no-config input without building or creating a task (215.0533ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 28
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 433.4419
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-03.test.mjs:91:1
+✖ resolved output audit rejects a plugin redirect to old out or old cache (0.3783ms)
+  AssertionError [ERR_ASSERTION]: CONFIG_RELOAD_FORBIDDEN:main
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at Module.assertResolvedPaths (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.mjs:119:10)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.test.mjs:94:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-03.test.mjs:168:1
+✖ Vite7 resolved no-reload shape requires undefined path, false inline input and empty dependency list for all targets (0.3594ms)
+  AssertionError [ERR_ASSERTION]: CONFIG_RELOAD_FORBIDDEN:main
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at Module.assertResolvedPaths (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.mjs:119:10)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.test.mjs:171:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-03.test.mjs:174:1
+✖ resolved reload provenance rejects loaded paths, raw false, absent inline evidence or any file dependencies (0.3313ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.test.mjs:176:367)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-03.vite-resolution.test.mjs:8:1
+✖ real local Vite7.2.6 resolveConfig normalizes a no-config input without building or creating a task (215.0533ms)
+  AssertionError [ERR_ASSERTION]: CONFIG_RELOAD_FORBIDDEN:main
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at assertResolvedPaths (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.mjs:119:10)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.vite-resolution.test.mjs:21:18)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,101 @@
+{
+  "kind": "STATIC_BUILD_RUNNER_02_LITERAL_ONLY_CONTINUATION",
+  "staticChecks": [
+    {
+      "file": "build-runner-02.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "build-runner-02.test.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "build-runner-02.continuation.test.mjs",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "limitations": [
+    "Pre-build freshness assertions intentionally require the 02 task directory to remain absent until parent-owned execution.",
+    "Initial unprivileged red-absent log records EPERM resolving the workspace alias; escalation red logs preserve the genuine failures.",
+    "No dependency restore or node_modules mutation performed."
+  ],
+  "changes": {
+    "changedBytes": 1,
+    "from": "ISOLATION-ROOT-20261031-01",
+    "to": "ISOLATION-ROOT-20261031-02",
+    "otherRunnerBytesUnchanged": true,
+    "occurrences": 1
+  },
+  "executions": {
+    "model": 0,
+    "commit": 0,
+    "plan": 0,
+    "build": 0,
+    "install": 0,
+    "Native": 0,
+    "G": 0,
+    "app": 0
+  },
+  "files": [
+    {
+      "file": "build-runner.mjs",
+      "bytes": 22607,
+      "rawSha256": "fb5957131bdf6863be727dd5607b6141b68a828007b1538f36e992645336c4a3"
+    },
+    {
+      "file": "build-runner.test.mjs",
+      "bytes": 16508,
+      "rawSha256": "2b1e31cd4ee4e78c7ecd374b16ffc2657c2084d4b1ebbbd3e854e30fc0e848e8"
+    },
+    {
+      "file": "build-runner-02.mjs",
+      "bytes": 22607,
+      "rawSha256": "c738705b6399d945ec68aa57af1c969b01991018ec5b288943107ec9ebad74d4"
+    },
+    {
+      "file": "build-runner-02.test.mjs",
+      "bytes": 16511,
+      "rawSha256": "4633748755b6913683f2497e9ab8bcda2a42faff37e3e4916e2b89122548382b"
+    },
+    {
+      "file": "build-runner-02.continuation.test.mjs",
+      "bytes": 4221,
+      "rawSha256": "68436a8a157d05027643daa3e5757aa8a06d52c86b4ad9c50c957c38bfaa7613"
+    },
+    {
+      "file": "build-runner-02.red-baseline.log",
+      "bytes": 7261,
+      "rawSha256": "d9c47c165116f3d39db32f400a834c387c2db18e3150019ea8d14dc40ed2a455"
+    },
+    {
+      "file": "build-runner-02.green.log",
+      "bytes": 3021,
+      "rawSha256": "aed111dc84e7a93977c988fe8a5a6345434f06614bda3ad0ed794b4d27a8d638"
+    },
+    {
+      "file": "build-runner-02.patch",
+      "bytes": 1413,
+      "rawSha256": "42524a558c8cbf2ab4393dee8db142a9f514e8e703eae796e6fb4e0aa3b565e5"
+    }
+  ],
+  "newTaskAbsent": true,
+  "tests": {
+    "continuationTests": 3,
+    "red": {
+      "fail": 3,
+      "exit": 1,
+      "pass": 27,
+      "tests": 30
+    },
+    "baselineTests": 27,
+    "green": {
+      "fail": 0,
+      "exit": 0,
+      "pass": 30,
+      "tests": 30
+    }
+  }
+}

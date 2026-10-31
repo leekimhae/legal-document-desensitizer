@@ -1,0 +1,38 @@
+✔ 02 runner differs from the reviewed 01 runner by exactly one task-directory literal (3.0926ms)
+✔ 02 pre-build destination is fresh and disjoint while the original Node path stays fixed (4.4106ms)
+✔ 01 runner, tests, raw failure records and their copied originals remain byte-for-byte preserved (4.6326ms)
+✔ commit/node/config policy accepts only the fixed clean source (0.8714ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.9697ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4417ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.7002ms)
+✔ fixed fresh paths are all inside the new main task directory (0.3184ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8379ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.9392ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.0149ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.8058ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.6635ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.4639ms)
+✔ build failure stops later targets and never retries (0.4826ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.5136ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.5237ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.1953ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1473ms)
+✔ tool versions reject drift before records or builds can be created (0.4552ms)
+✔ caller cannot redirect even one fixed output or record path (0.5137ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.5371ms)
+✔ current installed build tools resolve by ownership without importing or executing them (9.6305ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.1317ms)
+✔ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.1488ms)
+✔ SystemRoot and esbuild executable override cannot redirect a verified tool (0.2388ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.4716ms)
+✔ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.0991ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (0.4378ms)
+✔ current CSC and esbuild files match the frozen real-path byte pins without executing them (10.6748ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.9666

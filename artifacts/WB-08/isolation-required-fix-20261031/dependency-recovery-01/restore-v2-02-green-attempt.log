@@ -1,0 +1,244 @@
+✔ the fixed v2 raw plan is accepted without executing its package code (25.1792ms)
+✔ raw plan alteration and v1 bytes are rejected before interpretation (2.0446ms)
+✖ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (35.6834ms)
+✔ raw lock drift is rejected even if its package text looks unchanged (0.3026ms)
+✔ lock integrity must occur in the exact package block and packages section (0.3128ms)
+✔ wrong cache key, package version and per-store membership are rejected (30.5787ms)
+✖ counts, duplicate paths and partial existing target members cannot alter the approved copy set (34.0503ms)
+✖ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (25.8078ms)
+✔ new alias target and cache blob must stay in their separately approved roots (32.6602ms)
+✔ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2514ms)
+✔ a correct private cache blob passes both digests and byte-size checks (0.6707ms)
+✔ cache content, byte size, SHA512 and SHA256 drift each reject (0.7828ms)
+✔ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.7419ms)
+✔ an existing empty plain package directory is allowed (0.3895ms)
+✔ extra file, junction, linked child and hardlinked file reject in a target package (0.7464ms)
+✔ receipt must be absent and every existing parent plain with its canonical realpath (0.6267ms)
+✔ only an absent approved new alias may be created, never an existing file or dangling link (0.8298ms)
+✔ existing junction preserves its literal target and refuses another main-root location (0.4353ms)
+✔ post-copy tree demands the exact expected files, bytes, digests and private links (13.1147ms)
+✔ direct apply and check each reject altered fixed-plan bytes before any output (5.506ms)
+✔ direct API reentry rejects an existing receipt before creating package files or aliases (10.264ms)
+✖ import has no execution, package imports, subprocesses, network or implicit check (0.9503ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 18
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.8943
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:78:1
+✖ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (35.6834ms)
+  Error: BLOB_SOURCE_PATH
+      at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+      at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:89:35)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:79:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:100:1
+✖ counts, duplicate paths and partial existing target members cannot alter the approved copy set (34.0503ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /COUNT|DUPLICATE|MISSING|TARGET/. Input:
+  
+  'Error: BLOB_SOURCE_PATH'
+  
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:102:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: BLOB_SOURCE_PATH
+        at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+        at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:89:35)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:85
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:102:35)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /COUNT|DUPLICATE|MISSING|TARGET/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:105:1
+✖ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (25.8078ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PATH_|TARGET_/. Input:
+  
+  'Error: BLOB_SOURCE_PATH'
+  
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:107:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: BLOB_SOURCE_PATH
+        at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+        at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:89:35)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:85
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:107:54)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /PATH_|TARGET_/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:187:1
+✖ import has no execution, package imports, subprocesses, network or implicit check (0.9503ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /from ['"](?:node:child_process|https?|net|tls|[^.'"]+\/)/. Input:
+  
+  "import assert from 'node:assert/strict';\n" +
+    "import fs from 'node:fs';\n" +
+    "import path from 'node:path';\n" +
+    "import { createHash } from 'node:crypto';\n" +
+    "import { fileURLToPath } from 'node:url';\n" +
+    '\n' +
+    'const win = path.win32;\n' +
+    "const MAIN = 'E:/CodexData/Projects/2026案件脱敏软件';\n" +
+    'const PNPM = `${MAIN}/node_modules/.pnpm`;\n' +
+    'const RECORD = `${MAIN}/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01`;\n' +
+    'const PLAN = `${RECORD}/babel-recovery-plan.v2.json`;\n' +
+    'const RECEIPT = `${RECORD}/restore-v2.json`;\n' +
+    "const PLAN_SHA = 'b1913ac277ee90c897d78e4b04e7df41d77c454ff5e354b99e6e673df5844bc1';\n" +
+    "const LOCK_SHA = 'a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7';\n" +
+    "const STORES = [`${MAIN}/.pnpm-store/v11`, 'C:/Users/29628/AppData/Local/pnpm/store/v11'];\n" +
+    "const DESKTOP_ALIAS = 'C:/Users/29628/Desktop/2026案件脱敏软件';\n" +
+    "const sha = (bytes, algorithm = 'sha256') => createHash(algorithm).update(bytes).digest('hex');\n" +
+    'const requireThat = (condition, code) => { if (!condition) throw Error(code); };\n' +
+    "const canon = value => win.resolve(value).replaceAll('\\\\', '/').toLowerCase();\n" +
+    "const same = (a, b) => typeof a === 'string' && typeof b === 'string' && canon(a) === canon(b);\n" +
+    'const within = (base, file) => same(base, file) || canon(file).startsWith(`${canon(base)}/`);\n' +
+    "const identity = stat => Object.fromEntries(['dev', 'ino', 'mode', 'nlink', 'size', 'mtimeMs', 'ctimeMs'].map(k => [k, stat[k]]));\n" +
+    "const absentError = error => error.code === 'ENOENT';\n" +
+    'function statOrNull(io, file) { try { return io.lstatSync(file); } catch (error) { if (absentError(error)) return null; throw error; } }\n' +
+    'function safeAbsolute(value) {\n' +
+    "  requireThat(typeof value === 'string' && /^[A-Za-z]:[\\\\/]/u.test(value), 'PATH_ABSOLUTE');\n" +
+    '  const parts = value.slice(3).split(/[\\\\/]/u);\n' +
+    `  requireThat(parts.every(p => p && p !== '.' && p !== '..' && !/[<>:"|?*\\x00-\\x1f]/u.test(p) && !/[ .]$/u.test(p) && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/iu.test(p)), 'PATH_COMPONENT');\n` +
+    '  return value;\n' +
+    '}\n' +
+    "function targetPath(value) { safeAbsolute(value); requireThat(within(PNPM, value) && !same(PNPM, value), 'TARGET_ROOT'); return value; }\n" +
+    'function relativePath(value) {\n' +
+    `  requireThat(typeof value === 'string' && !value.includes('\\\\') && value.split('/').every(p => p && p !== '.' && p !== '..' && !/[<>:"|?*\\x00-\\x1f]/u.test(p) && !/[ .]$/u.test(p)), 'PATH_RELATIVE');\n` +
+    '  return value;\n' +
+    '}\n' +
+    'function unique(items, code) { requireThat(new Set(items.map(canon)).size === items.length, code); }\n' +
+    "function encodedInstance(instance) { return instance.replace(/\\)$/u, '').replaceAll('/', '+').replace(/[()]/gu, '_'); }\n" +
+    "function packageTarget(instance, name) { return win.join(PNPM, encodedInstance(instance), 'node_modules', name); }\n" +
+    '\n' +
+    'export function validateRawPlan(raw) {\n' +
+    "  requireThat(Buffer.isBuffer(raw) && sha(raw) === PLAN_SHA, 'FIXED_PLAN_RAW_SHA');\n" +
+    "  return JSON.parse(raw.toString('utf8'));\n" +
+    '}\n' +
+    'export function lockedIntegrity(text, name, version) {\n' +
+    "  const lines = String(text).split(/\\r?\\n/u), starts = lines.flatMap((line, i) => line === 'packages:' ? [i] : []);\n" +
+    "  requireThat(starts.length === 1, 'LOCK_PACKAGE_BLOCK');\n" +
+    '  const start = starts[0] + 1;\n' +
+    '  let end = lines.findIndex((line, i) => i >= start && /^\\S/u.test(line)); if (end < 0) end = lines.length;\n' +
+    '  const headers = [];\n' +
+    "  for (let i = start; i < end; i++) { const m = /^  (?:'([^']+)'|([^\\s'][^:]*)):\\s*$/u.exec(lines[i]); if (m) headers.push({ key: m[1] ?? m[2], line: i }); }\n" +
+    '  const matching = headers.filter(h => h.key === `${name}@${version}`);\n' +
+    "  requireThat(matching.length === 1, 'LOCK_PACKAGE_BLOCK');\n" +
+    '  const index = headers.indexOf(matching[0]), stop = headers[index + 1]?.line ?? end;\n' +
+    '  const found = lines.slice(matching[0].line + 1, stop).flatMap(line => {\n' +
+    '    const m = /^    resolution: \\{integrity: (sha512-[A-Za-z0-9+/]+=*)\\}\\s*$/u.exec(line); return m ? [m[1]] : [];\n' +
+    '  });\n' +
+    "  requireThat(found.length === 1, 'LOCK_PACKAGE_BLOCK'); return found[0];\n" +
+    '}\n' +
+    'export function validatePolicy(plan, lock) {\n' +
+    "  requireThat(sha(lock) === LOCK_SHA && plan.lock?.rawSha256 === LOCK_SHA && same(plan.lock.path, `${MAIN}/pnpm-lock.yaml`), 'LOCK_RAW_SHA');\n" +
+    "  requireThat(plan.schemaVersion === 1 && plan.status === 'READ_ONLY_BABEL_RUNTIME_RECOVERY_PLAN_V2_ONLY' && plan.rootPackage === '@babel/core@7.29.7', 'FIXED_PLAN_POLICY');\n" +
+    "  requireThat(plan.packageCount === 14 && plan.recoveryPackages.length === 14 && plan.fileCount === 765 && plan.copyFileCount === 765 && plan.totalBytes === 8145858 && plan.copyBytes === 8145858, 'PLAN_COUNT');\n" +
+    "  requireThat(plan.newDirectories.length === 73 && plan.missingRuntimeAliases.length === 11 && plan.existingRuntimeAliases.length === 54 && plan.ownerJunctions.length === 2 && plan.aliasConflicts.length === 0, 'PLAN_COUNT');\n" +
+    '  const rows = [], roots = [], closureTargets = new Set(plan.checkedRuntimeClosure.map(p => canon(targetPath(p.target))));\n' +
+    "  requireThat(plan.checkedRuntimeClosure.length === 39 && closureTargets.size === 39, 'CLOSURE_COUNT');\n" +
+    '  for (const pkg of plan.recoveryPackages) {\n' +
+    "    requireThat(pkg.instance === `${pkg.name}@${pkg.lockedVersion}` && pkg.lockedVersion.split('(')[0] === pkg.version, 'PACKAGE_VERSION');\n" +
+    "    requireThat(lockedIntegrity(lock, pkg.name, pkg.version) === pkg.lockedIntegrity, 'LOCK_PACKAGE_INTEGRITY');\n" +
+    "    targetPath(pkg.target); requireThat(same(pkg.target, packageTarget(pkg.instance, pkg.name)) && closureTargets.has(canon(pkg.target)), 'PACKAGE_TARGET');\n" +
+    '    roots.push(pkg.target);\n' +
+    "    requireThat(pkg.fileCount === pkg.files.length && pkg.copyFileCount === pkg.fileCount && pkg.totalBytes === pkg.files.reduce((n, f) => n + f.expectedBytes, 0) && pkg.copyBytes === pkg.totalBytes, 'PACKAGE_COUNT');\n" +
+    "    requireThat(pkg.stores.length === 2 && pkg.stores.every((s, i) => same(s.root, STORES[i])), 'CACHE_ROOTS');\n" +
+    "    unique(pkg.files.map(f => f.target), 'DUPLICATE_TARGET');\n" +
+    '    const byRelative = new Map();\n' +
+    '    for (const row of pkg.files) {\n' +
+    '      relativePath(row.relative); targetPath(row.target);\n' +
+    "      requireThat(same(row.target, win.join(pkg.target, row.relative)), 'PACKAGE_MEMBER_TARGET');\n" +
+    "      requireThat(row.targetState === 'missing' && Number.isSafeInteger(row.expectedBytes) && row.expectedBytes >= 0 && /^[a-f0-9]{128}$/u.test(row.expectedSha512) && /^[a-f0-9]{64}$/u.test(row.rawSha256), 'MEMBER_MISSING_OR_PROOF');\n" +
+    "      requireThat(!byRelative.has(row.relative), 'DUPLICATE_MEMBER'); byRelative.set(row.relative, row); rows.push(row);\n" +
+    '    }\n' +
+    '    for (const [index, store] of pkg.stores.entries()) {\n' +
+    "      requireThat(store.complete === true && store.indexKey === `${pkg.lockedIntegrity}\\t${pkg.name}@${pkg.version}` && Number.isSafeInteger(store.indexEntryBytes) && store.indexEntryBytes > 0 && /^[a-f0-9]{64}$/u.test(store.indexEntrySha256), 'CACHE_INDEX_ASSOCIATION');\n" +
+    "      requireThat(store.files.length === pkg.files.length, 'CACHE_MEMBER_COUNT');\n" +
+    '      const names = new Set();\n' +
+    '      for (const proof of store.files) {\n' +
+    "        const row = byRelative.get(proof.relative); requireThat(row && !names.has(proof.relative), 'CACHE_MEMBER_SET'); names.add(proof.relative);\n" +
+    "        requireThat(proof.expectedBytes === row.expectedBytes && proof.expectedSha512 === row.expectedSha512 && proof.rawSha256 === row.rawSha256 && proof.matches === true && proof.exists === true && proof.sourceNlink === 1, 'CACHE_MEMBER_PROOF');\n" +
+    "        const blob = win.join(STORES[index], 'files', row.expectedSha512.slice(0, 2), row.expectedSha512.slice(2));\n" +
+    "        safeAbsolute(proof.blob); requireThat(same(proof.blob, blob), 'BLOB_SOURCE_PATH');\n" +
+    "        if (index === 0) requireThat(same(row.blob, proof.blob), 'BLOB_SELECTED_SOURCE');\n" +
+    '      }\n' +
+    '    }\n' +
+    "    requireThat(same(pkg.packageJsonSource, byRelative.get('package.json')?.blob), 'PACKAGE_JSON_SOURCE');\n" +
+    '  }\n' +
+    "  unique(roots, 'DUPLICATE_PACKAGE_TARGET'); unique(rows.map(f => f.target), 'DUPLICATE_TARGET');\n" +
+    "  requireThat(rows.length === 765 && rows.reduce((n, r) => n + r.expectedBytes, 0) === 8145858, 'TOTAL_COUNT');\n" +
+    '  const aliases = plan.missingRuntimeAliases;\n' +
+    '  for (const alias of [...aliases, ...plan.existingRuntimeAliases]) {\n' +
+    '    targetPath(alias.path); targetPath(alias.target);\n' +
+    "    requireThat(same(alias.path, win.join(PNPM, encodedInstance(alias.owner), 'node_modules', alias.name)) && closureTargets.has(canon(alias.target)), 'ALIAS_TARGET_ASSOCIATION');\n" +
+    '  }\n' +
+    "  requireThat(aliases.every(a => a.state === 'missing' && a.actualLink === null) && plan.existingRuntimeAliases.every(a => a.state === 'existing-junction' && typeof a.actualLink === 'string'), 'ALIAS_STATE');\n" +
+    "  unique([...aliases, ...plan.existingRuntimeAliases].map(a => a.path), 'DUPLICATE_ALIAS');\n" +
+    '  const preservedLinks = [...plan.existingRuntimeAliases, ...plan.ownerJunctions.map(a => ({ path: a.path, target: a.intendedRealpath, actualLink: a.target }))];\n' +
+    "  for (const alias of preservedLinks) { targetPath(alias.path); targetPath(alias.target); requireThat(typeof alias.actualLink === 'string', 'ALIAS_LITERAL'); }\n" +
+    '  const newDirectories = plan.newDirectories;\n' +
+    "  unique(newDirectories, 'DUPLICATE_DIRECTORY');\n" +
+    '  const intended = [...rows.map(f => f.target), ...aliases.map(a => a.path)];\n' +
+    "  for (const dir of newDirectories) { targetPath(dir); requireThat(intended.some(file => within(dir, win.dirname(file))), 'TARGET_UNRELATED_DIRECTORY'); }\n" +
+    "  requireThat(!newDirectories.some(dir => [...aliases, ...preservedLinks].some(a => same(a.path, dir))), 'DIRECTORY_ALIAS_COLLISION');\n" +
+    "  requireThat(plan.alreadyCompletePreserve.length === 1, 'PRESERVE_COUNT');\n" +
+    '  const preserved = plan.alreadyCompletePreserve[0];\n' +
+    "  requireThat(preserved.instance === 'update-browserslist-db@1.3.2(browserslist@4.28.8)' && preserved.fileCount === 8 && preserved.files.length === 8 && preserved.totalBytes === 17937 && preserved.action === 'PRESERVE_ALL_EXISTING_MEMBERS', 'PRESERVE_COUNT');\n" +
+    "  targetPath(preserved.target); requireThat(same(preserved.target, packageTarget(preserved.instance, 'update-browserslist-db')), 'PRESERVE_TARGET');\n" +
+    '  for (const row of preserved.files) { relativePath(row.relative); targetPath(row.target); requireThat(same(row.target, win.join'... 10174 more characters
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:190:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import assert from \'node:assert/strict\';\nimport fs from \'node:fs\';\nimport path from \'node:path\';\nimport { createHash } from \'node:crypto\';\nimport { fileURLToPath } from \'node:url\';\n\nconst win = path.win32;\nconst MAIN = \'E:/CodexData/Projects/2026案件脱敏软件\';\nconst PNPM = `${MAIN}/node_modules/.pnpm`;\nconst RECORD = `${MAIN}/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01`;\nconst PLAN = `${RECORD}/babel-recovery-plan.v2.json`;\nconst RECEIPT = `${RECORD}/restore-v2.json`;\nconst PLAN_SHA = \'b1913ac277ee90c897d78e4b04e7df41d77c454ff5e354b99e6e673df5844bc1\';\nconst LOCK_SHA = \'a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7\';\nconst STORES = [`${MAIN}/.pnpm-store/v11`, \'C:/Users/29628/AppData/Local/pnpm/store/v11\'];\nconst DESKTOP_ALIAS = \'C:/Users/29628/Desktop/2026案件脱敏软件\';\nconst sha = (bytes, algorithm = \'sha256\') => createHash(algorithm).update(bytes).digest(\'hex\');\nconst requireThat = (condition, code) => { if (!condition) throw Error(code); };\nconst canon = value => win.resolve(value).replaceAll(\'\\\\\', \'/\').toLowerCase();\nconst same = (a, b) => typeof a === \'string\' && typeof b === \'string\' && canon(a) === canon(b);\nconst within = (base, file) => same(base, file) || canon(file).startsWith(`${canon(base)}/`);\nconst identity = stat => Object.fromEntries([\'dev\', \'ino\', \'mode\', \'nlink\', \'size\', \'mtimeMs\', \'ctimeMs\'].map(k => [k, stat[k]]));\nconst absentError = error => error.code === \'ENOENT\';\nfunction statOrNull(io, file) { try { return io.lstatSync(file); } catch (error) { if (absentError(error)) return null; throw error; } }\nfunction safeAbsolute(value) {\n  requireThat(typeof value === \'string\' && /^[A-Za-z]:[\\\\/]/u.test(value), \'PATH_ABSOLUTE\');\n  const parts = value.slice(3).split(/[\\\\/]/u);\n  requireThat(parts.every(p => p && p !== \'.\' && p !== \'..\' && !/[<>:"|?*\\x00-\\x1f]/u.test(p) && !/[ .]$/u.test(p) && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/iu.test(p)), \'PATH_COMPONENT\');\n  return value;\n}\nfunction targetPath(value) { safeAbsolute(value); requireThat(within(PNPM, value) && !same(PNPM, value), \'TARGET_ROOT\'); return value; }\nfunction relativePath(value) {\n  requireThat(typeof value === \'string\' && !value.includes(\'\\\\\') && value.split(\'/\').every(p => p && p !== \'.\' && p !== \'..\' && !/[<>:"|?*\\x00-\\x1f]/u.test(p) && !/[ .]$/u.test(p)), \'PATH_RELATIVE\');\n  return value;\n}\nfunction unique(items, code) { requireThat(new Set(items.map(canon)).size === items.length, code); }\nfunction encodedInstance(instance) { return instance.replace(/\\)$/u, \'\').replaceAll(\'/\', \'+\').replace(/[()]/gu, \'_\'); }\nfunction packageTarget(instance, name) { return win.join(PNPM, encodedInstance(instance), \'node_modules\', name); }\n\nexport function validateRawPlan(raw) {\n  requireThat(Buffer.isBuffer(raw) && sha(raw) === PLAN_SHA, \'FIXED_PLAN_RAW_SHA\');\n  return JSON.parse(raw.toString(\'utf8\'));\n}\nexport function lockedIntegrity(text, name, version) {\n  const lines = String(text).split(/\\r?\\n/u), starts = lines.flatMap((line, i) => line === \'packages:\' ? [i] : []);\n  requireThat(starts.length === 1, \'LOCK_PACKAGE_BLOCK\');\n  const start = starts[0] + 1;\n  let end = lines.findIndex((line, i) => i >= start && /^\\S/u.test(line)); if (end < 0) end = lines.length;\n  const headers = [];\n  for (let i = start; i < end; i++) { const m = /^  (?:\'([^\']+)\'|([^\\s\'][^:]*)):\\s*$/u.exec(lines[i]); if (m) headers.push({ key: m[1] ?? m[2], line: i }); }\n  const matching = headers.filter(h => h.key === `${name}@${version}`);\n  requireThat(matching.length === 1, \'LOCK_PACKAGE_BLOCK\');\n  const index = headers.indexOf(matching[0]), stop = headers[index + 1]?.line ?? end;\n  const found = lines.slice(matching[0].line + 1, stop).flatMap(line => {\n    const m = /^    resolution: \\{integrity: (sha512-[A-Za-z0-9+/]+=*)\\}\\s*$/u.exec(line); return m ? [m[1]] : [];\n  });\n  requireThat(found.length === 1, \'LOCK_PACKAGE_BLOCK\'); return found[0];\n}\nexport function validatePolicy(plan, lock) {\n  requireThat(sha(lock) === LOCK_SHA && plan.lock?.rawSha256 === LOCK_SHA && same(plan.lock.path, `${MAIN}/pnpm-lock.yaml`), \'LOCK_RAW_SHA\');\n  requireThat(plan.schemaVersion === 1 && plan.status === \'READ_ONLY_BABEL_RUNTIME_RECOVERY_PLAN_V2_ONLY\' && plan.rootPackage === \'@babel/core@7.29.7\', \'FIXED_PLAN_POLICY\');\n  requireThat(plan.packageCount === 14 && plan.recoveryPackages.length === 14 && plan.fileCount === 765 && plan.copyFileCount === 765 && plan.totalBytes === 8145858 && plan.copyBytes === 8145858, \'PLAN_COUNT\');\n  requireThat(plan.newDirectories.length === 73 && plan.missingRuntimeAliases.length === 11 && plan.existingRuntimeAliases.length === 54 && plan.ownerJunctions.length === 2 && plan.aliasConflicts.length === 0, \'PLAN_COUNT\');\n  const rows = [], roots = [], closureTargets = new Set(plan.checkedRuntimeClosure.map(p => canon(targetPath(p.target))));\n  requireThat(plan.checkedRuntimeClosure.length === 39 && closureTargets.size === 39, \'CLOSURE_COUNT\');\n  for (const pkg of plan.recoveryPackages) {\n    requireThat(pkg.instance === `${pkg.name}@${pkg.lockedVersion}` && pkg.lockedVersion.split(\'(\')[0] === pkg.version, \'PACKAGE_VERSION\');\n    requireThat(lockedIntegrity(lock, pkg.name, pkg.version) === pkg.lockedIntegrity, \'LOCK_PACKAGE_INTEGRITY\');\n    targetPath(pkg.target); requireThat(same(pkg.target, packageTarget(pkg.instance, pkg.name)) && closureTargets.has(canon(pkg.target)), \'PACKAGE_TARGET\');\n    roots.push(pkg.target);\n    requireThat(pkg.fileCount === pkg.files.length && pkg.copyFileCount === pkg.fileCount && pkg.totalBytes === pkg.files.reduce((n, f) => n + f.expectedBytes, 0) && pkg.copyBytes === pkg.totalBytes, \'PACKAGE_COUNT\');\n    requireThat(pkg.stores.length === 2 && pkg.stores.every((s, i) => same(s.root, STORES[i])), \'CACHE_ROOTS\');\n    unique(pkg.files.map(f => f.target), \'DUPLICATE_TARGET\');\n    const byRelative = new Map();\n    for (const row of pkg.files) {\n      relativePath(row.relative); targetPath(row.target);\n      requireThat(same(row.target, win.join(pkg.target, row.relative)), \'PACKAGE_MEMBER_TARGET\');\n      requireThat(row.targetState === \'missing\' && Number.isSafeInteger(row.expectedBytes) && row.expectedBytes >= 0 && /^[a-f0-9]{128}$/u.test(row.expectedSha512) && /^[a-f0-9]{64}$/u.test(row.rawSha256), \'MEMBER_MISSING_OR_PROOF\');\n      requireThat(!byRelative.has(row.relative), \'DUPLICATE_MEMBER\'); byRelative.set(row.relative, row); rows.push(row);\n    }\n    for (const [index, store] of pkg.stores.entries()) {\n      requireThat(store.complete === true && store.indexKey === `${pkg.lockedIntegrity}\\t${pkg.name}@${pkg.version}` && Number.isSafeInteger(store.indexEntryBytes) && store.indexEntryBytes > 0 && /^[a-f0-9]{64}$/u.test(store.indexEntrySha256), \'CACHE_INDEX_ASSOCIATION\');\n      requireThat(store.files.length === pkg.files.length, \'CACHE_MEMBER_COUNT\');\n      const names = new Set();\n      for (const proof of store.files) {\n        const row = byRelative.get(proof.relative); requireThat(row && !names.has(proof.relative), \'CACHE_MEMBER_SET\'); names.add(proof.relative);\n        requireThat(proof.expectedBytes === row.expectedBytes && proof.expectedSha512 === row.expectedSha512 && proof.rawSha256 === row.rawSha256 && proof.matches === true && proof.exists === true && proof.sourceNlink === 1, \'CACHE_MEMBER_PROOF\');\n        const blob = win.join(STORES[index], \'files\', row.expectedSha512.slice(0, 2), row.expectedSha512.slice(2));\n        safeAbsolute(proof.blob); requireThat(same(proof.blob, blob), \'BLOB_SOURCE_PATH\');\n        if (index === 0) requireThat(same(row.blob, proof.blob), \'BLOB_SELECTED_SOURCE\');\n      }\n    }\n    requireThat(same(pkg.packageJsonSource, byRelative.get(\'package.json\')?.blob), \'PACKAGE_JSON_SOURCE\');\n  }\n  unique(roots, \'DUPLICATE_PACKAGE_TARGET\'); unique(rows.map(f => f.target), \'DUPLICATE_TARGET\');\n  requireThat(rows.length === 765 && rows.reduce((n, r) => n + r.expectedBytes, 0) === 8145858, \'TOTAL_COUNT\');\n  const aliases = plan.missingRuntimeAliases;\n  for (const alias of [...aliases, ...plan.existingRuntimeAliases]) {\n    targetPath(alias.path); targetPath(alias.target);\n    requireThat(same(alias.path, win.join(PNPM, encodedInstance(alias.owner), \'node_modules\', alias.name)) && closureTargets.has(canon(alias.target)), \'ALIAS_TARGET_ASSOCIATION\');\n  }\n  requireThat(aliases.every(a => a.state === \'missing\' && a.actualLink === null) && plan.existingRuntimeAliases.every(a => a.state === \'existing-junction\' && typeof a.actualLink === \'string\'), \'ALIAS_STATE\');\n  unique([...aliases, ...plan.existingRuntimeAliases].map(a => a.path), \'DUPLICATE_ALIAS\');\n  const preservedLinks = [...plan.existingRuntimeAliases, ...plan.ownerJunctions.map(a => ({ path: a.path, target: a.intendedRealpath, actualLink: a.target }))];\n  for (const alias of preservedLinks) { targetPath(alias.path); targetPath(alias.target); requireThat(typeof alias.actualLink === \'string\', \'ALIAS_LITERAL\'); }\n  const newDirectories = plan.newDirectories;\n  unique(newDirectories, \'DUPLICATE_DIRECTORY\');\n  const intended = [...rows.map(f => f.target), ...aliases.map(a => a.path)];\n  for (const dir of newDirectories) { targetPath(dir); requireThat(intended.some(file => within(dir, win.dirname(file))), \'TARGET_UNRELATED_DIRECTORY\'); }\n  requireThat(!newDirectories.some(dir => [...aliases, ...preservedLinks].some(a => same(a.path, dir))), \'DIRECTORY_ALIAS_COLLISION\');\n  requireThat(plan.alreadyCompletePreserve.length === 1, \'PRESERVE_COUNT\');\n  const preserved = plan.alreadyCompletePreserve[0];\n  requireThat(preserved.instance === \'update-browserslist-db@1.3.2(browserslist@4.28.8)\' && preserved.fileCount === 8 && preserved.files.length === 8 && preserved.totalBytes === 17937 && preserved.action === \'PRESERVE_ALL_EXISTING_MEMBERS\', \'PRESERVE_COUNT\');\n  targetPath(preserved.target); requireThat(same(preserved.target, packageTarget(preserved.instance, \'update-browserslist-db\')), \'PRESERVE_TARGET\');\n  for (const row of preserved.files) { relativePath(row.relative); targetPath(row.target); requireThat(same(row.target, win.join'... 10174 more characters,
+    expected: /from ['"](?:node:child_process|https?|net|tls|[^.'"]+\/)/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

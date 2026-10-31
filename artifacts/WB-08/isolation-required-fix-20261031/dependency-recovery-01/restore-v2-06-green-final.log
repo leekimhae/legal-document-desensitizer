@@ -1,0 +1,31 @@
+✔ the fixed v2 raw plan is accepted without executing its package code (8.7731ms)
+✔ raw plan alteration and v1 bytes are rejected before interpretation (1.7503ms)
+✔ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (260.4473ms)
+✔ raw lock drift is rejected even if its package text looks unchanged (0.2677ms)
+✔ lock integrity must occur in the exact package block and packages section (0.2939ms)
+✔ wrong cache key, package version and per-store membership are rejected (25.1994ms)
+✔ counts, duplicate paths and partial existing target members cannot alter the approved copy set (56.732ms)
+✔ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (171.808ms)
+✔ new alias target and cache blob must stay in their separately approved roots (45.2937ms)
+✔ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2819ms)
+✔ a correct private cache blob passes both digests and byte-size checks (0.6969ms)
+✔ cache content, byte size, SHA512 and SHA256 drift each reject (0.7325ms)
+✔ the locked executable blob uses its approved -exec cache suffix without executing it (0.2758ms)
+✔ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.7223ms)
+✔ an existing empty plain package directory is allowed (0.3848ms)
+✔ extra file, junction, linked child and hardlinked file reject in a target package (0.7488ms)
+✔ receipt must be absent and every existing parent plain with its canonical realpath (0.5686ms)
+✔ only an absent approved new alias may be created, never an existing file or dangling link (0.588ms)
+✔ existing junction preserves its literal target and refuses another main-root location (0.4152ms)
+✔ post-copy tree demands the exact expected files, bytes, digests and private links (1.8189ms)
+✔ direct apply and check each reject altered fixed-plan bytes before any output (5.036ms)
+✔ direct API reentry rejects an existing receipt before creating package files or aliases (10.7506ms)
+✔ import has no execution, package imports, subprocesses, network or implicit check (0.9957ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 695.0521

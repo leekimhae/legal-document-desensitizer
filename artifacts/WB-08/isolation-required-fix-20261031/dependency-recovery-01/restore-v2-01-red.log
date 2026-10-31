@@ -1,0 +1,566 @@
+✖ the fixed v2 raw plan is accepted without executing its package code (1.1431ms)
+✖ raw plan alteration and v1 bytes are rejected before interpretation (0.578ms)
+✖ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (0.1085ms)
+✖ raw lock drift is rejected even if its package text looks unchanged (0.1165ms)
+✖ lock integrity must occur in the exact package block and packages section (0.1166ms)
+✖ wrong cache key, package version and per-store membership are rejected (13.3355ms)
+✖ counts, duplicate paths and partial existing target members cannot alter the approved copy set (4.5389ms)
+✖ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (4.2901ms)
+✖ new alias target and cache blob must stay in their separately approved roots (4.3738ms)
+✖ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2578ms)
+✖ a correct private cache blob passes both digests and byte-size checks (0.7398ms)
+✖ cache content, byte size, SHA512 and SHA256 drift each reject (0.3407ms)
+✖ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.2441ms)
+✖ an existing empty plain package directory is allowed (0.3605ms)
+✖ extra file, junction, linked child and hardlinked file reject in a target package (0.3164ms)
+✖ receipt must be absent and every existing parent plain with its canonical realpath (0.1485ms)
+✖ only an absent approved new alias may be created, never an existing file or dangling link (0.1355ms)
+✖ existing junction preserves its literal target and refuses another main-root location (0.1447ms)
+✖ post-copy tree demands the exact expected files, bytes, digests and private links (0.2142ms)
+✖ direct apply and check each reject altered fixed-plan bytes before any output (0.1763ms)
+✖ direct API reentry rejects an existing receipt before creating package files or aliases (0.1137ms)
+✖ import has no execution, package imports, subprocesses, network or implicit check (0.113ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 0
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.5582
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:71:1
+✖ the fixed v2 raw plan is accepted without executing its package code (1.1431ms)
+  AssertionError [ERR_ASSERTION]: validateRawPlan is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:72:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:74:1
+✖ raw plan alteration and v1 bytes are rejected before interpretation (0.578ms)
+  AssertionError [ERR_ASSERTION]: validateRawPlan is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:75:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:78:1
+✖ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (0.1085ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:79:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:82:1
+✖ raw lock drift is rejected even if its package text looks unchanged (0.1165ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:83:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:85:1
+✖ lock integrity must occur in the exact package block and packages section (0.1166ms)
+  AssertionError [ERR_ASSERTION]: lockedIntegrity is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:86:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:95:1
+✖ wrong cache key, package version and per-store membership are rejected (13.3355ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:97:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:100:1
+✖ counts, duplicate paths and partial existing target members cannot alter the approved copy set (4.5389ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:102:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:105:1
+✖ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (4.2901ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:107:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:110:1
+✖ new alias target and cache blob must stay in their separately approved roots (4.3738ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:112:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:115:1
+✖ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2578ms)
+  AssertionError [ERR_ASSERTION]: parseArgs is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:116:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:120:1
+✖ a correct private cache blob passes both digests and byte-size checks (0.7398ms)
+  AssertionError [ERR_ASSERTION]: verifyBlob is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:121:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:123:1
+✖ cache content, byte size, SHA512 and SHA256 drift each reject (0.3407ms)
+  AssertionError [ERR_ASSERTION]: verifyBlob is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:125:41)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:128:1
+✖ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.2441ms)
+  AssertionError [ERR_ASSERTION]: verifyBlob is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:134:44)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:136:1
+✖ an existing empty plain package directory is allowed (0.3605ms)
+  AssertionError [ERR_ASSERTION]: verifyEmptyTarget is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:138:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:140:1
+✖ extra file, junction, linked child and hardlinked file reject in a target package (0.3164ms)
+  AssertionError [ERR_ASSERTION]: verifyEmptyTarget is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:55)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:143:63)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:146:1
+✖ receipt must be absent and every existing parent plain with its canonical realpath (0.1485ms)
+  AssertionError [ERR_ASSERTION]: assertReceiptFresh is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:147:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:152:1
+✖ only an absent approved new alias may be created, never an existing file or dangling link (0.1355ms)
+  AssertionError [ERR_ASSERTION]: verifyAlias is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:154:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:160:1
+✖ existing junction preserves its literal target and refuses another main-root location (0.1447ms)
+  AssertionError [ERR_ASSERTION]: verifyAlias is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:162:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:166:1
+✖ post-copy tree demands the exact expected files, bytes, digests and private links (0.2142ms)
+  AssertionError [ERR_ASSERTION]: verifyPackageTree is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:169:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:175:1
+✖ direct apply and check each reject altered fixed-plan bytes before any output (0.1763ms)
+  AssertionError [ERR_ASSERTION]: apply is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:177:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:181:1
+✖ direct API reentry rejects an existing receipt before creating package files or aliases (0.1137ms)
+  AssertionError [ERR_ASSERTION]: apply is required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fn (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:11:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:183:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:187:1
+✖ import has no execution, package imports, subprocesses, network or implicit check (0.113ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:188:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

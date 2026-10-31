@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-ISOLATION-ROOT-01",
+  "status": "REPAIR_TEST_REVIEW_STATIC_INTEGRATION_COMPLETE_NO_G",
+  "at": "2026-10-31T10:13:35.0013008Z",
+  "mainProductCommit": "dd53bda1dc457bfbbbf8087e98f62881a225b96b",
+  "sourceWorktreeCommit": "dfe9f486feb7b93861dbcb953db14a9431309856",
+  "mainBusinessDelta": [
+    "desktop/electron/sidecar/supervisor.ts",
+    "tests/product/sidecar-prepare-drain.test.mjs"
+  ],
+  "historicalBranchBusinessDifferencesRetained": 161,
+  "diagnosis": "Native synchronous preparation cannot consume terminate until it returns; the previous 15s force-kill left cleanup incomplete. Slow verification reproduced separately; unique underlying OS/cold-read cause remains unproved.",
+  "repair": "Keep preparation timeout and original G criteria; bound all late preparation/revoke/cleanup/actual-close work by the original absolute preparation deadline plus existing cleanup budget. Never run late jobs; retain ISO on incomplete cleanup.",
+  "targetedPureTestGroups": [
+    {
+      "log": {
+        "relative": "implementation/10-final-affected-pure-green.log",
+        "bytes": 8111,
+        "rawSha256": "83d0096918458f2455c9e6509076e2de2b976bcc198a1c2ae42c7330ec550014"
+      },
+      "tests": 81,
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    },
+    {
+      "log": {
+        "relative": "main-affected-pure-01.log",
+        "bytes": 7572,
+        "rawSha256": "f6bbd9b6df208d3c369f6abc07a769cb0c940bb4b482286a17c1c46201f0833d"
+      },
+      "tests": 77,
+      "passed": 77,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    },
+    {
+      "log": {
+        "relative": "build-runner-03.green.log",
+        "bytes": 3287,
+        "rawSha256": "2e10eeeb16e0a50b127f1986f7c064f61682875df288e29343aef2d5212094b5"
+      },
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    },
+    {
+      "log": {
+        "relative": "dependency-recovery-01/restore-v2-10-preserved-shims-green.log",
+        "bytes": 2731,
+        "rawSha256": "b947b5bc914aa77af1589c9172a7e9d2c8c439e3a8e5eaed8c6b65fc0d589b54"
+      },
+      "tests": 27,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    },
+    {
+      "log": {
+        "relative": "dependency-recovery-01/prototype-retirement-green.log",
+        "bytes": 926,
+        "rawSha256": "444ff8c2fe3b5c1dd4cb737a311b259f1fd0f594bfb6f287a7dec0b493b977e9"
+      },
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    },
+    {
+      "log": {
+        "relative": "static-artifact.log",
+        "bytes": 4214,
+        "rawSha256": "ab086a5fe2cc340acad747b927b72dafa31f915f98170e9b4645bc5d2b0db6d2"
+      },
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    },
+    {
+      "log": {
+        "relative": "final-preservation-navigation.log",
+        "bytes": 1107,
+        "rawSha256": "b4ab287ffeddbf112566e7b82aa6ea9e80112bd5dd11e54c857c43338996f20b"
+      },
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "latestRunExitCode": 0
+    }
+  ],
+  "postRecoveryTypeChecks": {
+    "exitCodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "logs": [
+      {
+        "relative": "main-typecheck-node-post-restore.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "main-typecheck-node-post-restore.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "main-typecheck-web-post-restore.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "main-typecheck-web-post-restore.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "w2-typecheck-node-post-restore.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "w2-typecheck-node-post-restore.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "w2-typecheck-web-post-restore.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "relative": "w2-typecheck-web-post-restore.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "schemaChecks": {
+    "main": 0,
+    "w2": 0,
+    "schemas": 15
+  },
+  "lint": {
+    "mainExitCode": 0,
+    "w2ExitCode": 0,
+    "mainExistingWarnings": 70,
+    "w2ExistingWarnings": 73,
+    "changedFilesWarnings": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "sources": 1363,
+    "tools": 32,
+    "moduleMembers": 314,
+    "outputs": 33,
+    "mainParsed": 169,
+    "mainEmitted": 169,
+    "sourceBeforeAfterEqual": true,
+    "toolsBeforeAfterEqual": true,
+    "nativeCompiledOnly": true,
+    "receipt": {
+      "relative": "static-candidate-03/bindings/build/receipt.json",
+      "bytes": 9691,
+      "rawSha256": "30ff5247ff38b4c11360682d1302c80216ecbf992de8c1e74ccf8d1b5ac87802"
+    },
+    "independentResolvedJsonOriginalsExist": false
+  },
+  "dependencies": {
+    "offlineOnly": true,
+    "installs": 0,
+    "network": 0,
+    "upgraded": false,
+    "packages": 14,
+    "restoredFiles": 765,
+    "bytes": 8145858,
+    "newDirectories": 73,
+    "newLinks": 11,
+    "preservedLinks": 56,
+    "preservedPublishedFiles": 8,
+    "preservedLocalShims": 3,
+    "receipt": {
+      "relative": "dependency-recovery-01/restore-v2.json",
+      "bytes": 746286,
+      "rawSha256": "f90d91d9d7eeddd80b5e44ae91ddca2a9ed9047629da2ffce86c20971f1c65a0"
+    }
+  },
+  "artifact": {
+    "zip": {
+      "relative": "WB08-ISOLATION-静态核验包-20261031.zip",
+      "bytes": 1523163,
+      "rawSha256": "412bec4342f824ff07a4b0b335c4d3ebc93e2ecf930b1ffb49975faf2b64ed67"
+    },
+    "members": 53,
+    "sourceMembers": 52,
+    "rawRoundtrip": true,
+    "standaloneRuntimePackage": false,
+    "runtimeIncluded": false,
+    "manifest": {
+      "relative": "static-candidate-03/manifest.json",
+      "bytes": 18056,
+      "rawSha256": "5946317c58c38712076df4a70e1872f11b855de20a881ccdbd1ef1a353b75733"
+    },
+    "review": {
+      "relative": "static-seal-review.json",
+      "bytes": 2111,
+      "rawSha256": "c1c718363cbb2aeec0de2af03bc3d984e053e8bd38527ab0710c07035436f4f3"
+    }
+  },
+  "reviews": {
+    "productCode": "PASS_NO_P1_P2",
+    "actualBuildAndRestore": "PASS_NO_P1_P2",
+    "sealedArtifact": "PASS_NO_P1_P2",
+    "finalDocumentation": "PASS_NO_P1_P2",
+    "oldFailurePreservation": "PASS",
+    "record": {
+      "relative": "final-independent-reviews.md",
+      "bytes": 2130,
+      "rawSha256": "91166da66b58af8f3a90a9a3aa972c28e1d273b58576c772f7e81703f0d6d903"
+    }
+  },
+  "preservation": {
+    "C01": "FAILED_RETAINED",
+    "G03": "FAIL_ORIGINAL_G_NOT_ACCEPTED",
+    "priorTrackedPaths": 25,
+    "C01ExactFiles": 18,
+    "G03OriginalFiles": 60,
+    "G03OriginalBytes": 1422174,
+    "generationExactFiles": 8,
+    "residueExactFiles": 28,
+    "priorMarkersUnchanged": true,
+    "originalSourceSceneUnchanged": true,
+    "originalGCriteriaUnchanged": true,
+    "build01": "FAILED_RETAINED",
+    "build02": "FAILED_RETAINED"
+  },
+  "scope": {
+    "newRealGExecutions": 0,
+    "newUIBatches": 0,
+    "fullRegressionExecutions": 0,
+    "nativeProductMainOrAppExecutions": 0,
+    "freeze": false,
+    "GPassed": false,
+    "WB08": false,
+    "WB09": false,
+    "targetMachine": "DESKTOP-86A9ATK",
+    "targetRetest": "DEFERRED_UNTIL_BOOT",
+    "cleanMachine": "PENDING",
+    "githubPush": 0
+  },
+  "processPostcheck": {
+    "relative": "final-process-postcheck.json",
+    "bytes": 252,
+    "rawSha256": "bfa039cb0cd85b84c018dbdace80662262fa148840645e6370d96551cd0bd55b"
+  },
+  "limitations": [
+    "No new real batch or runtime qualification was authorized or run.",
+    "Static artifact binds W2 repair branch; main only received identical two-file fix.",
+    "Cold-read/OS slowdown is not uniquely diagnosed or claimed resolved.",
+    "Formal G, same-version full regression, target/clean-machine verification and freeze remain pending."
+  ]
+}

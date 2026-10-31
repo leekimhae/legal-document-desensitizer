@@ -1,0 +1,52 @@
+diff --git "a/C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\dependency-recovery-01\\before-preserved-shims\\restore-locked-build-deps.mjs" "b/C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\dependency-recovery-01\\restore-locked-build-deps.mjs"
+index f67486e0..bffa99eb 100644
+--- "a/C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\dependency-recovery-01\\before-preserved-shims\\restore-locked-build-deps.mjs"
++++ "b/C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\dependency-recovery-01\\restore-locked-build-deps.mjs"
+@@ -164,6 +164,26 @@ export function verifyPackageTree(io, target, rows) {
+   assert.deepEqual(tree.files.map(canon).sort(), rows.map(row => canon(row.target)).sort(), 'TARGET_EXACT_FILE_SET');
+   return rows.map(row => { requireThat(within(target, row.target), 'TARGET_MEMBER_ESCAPE'); const value = contentProof(io, row.target, row); return { relative: row.relative, path: row.target, bytes: value.data.length, rawSha256: sha(value.data), sha512: sha(value.data, 'sha512'), identity: value.identity }; });
+ }
++export function verifyPreservedPackage(io, preserved, before = null) {
++  const instance = 'update-browserslist-db@1.3.2(browserslist@4.28.8)';
++  requireThat(preserved.instance === instance && same(preserved.target, packageTarget(instance, 'update-browserslist-db')) && preserved.fileCount === 8 && preserved.files.length === 8, 'PRESERVED_FIXED_PACKAGE');
++  const generatedNames = ['node_modules/.bin/browserslist', 'node_modules/.bin/browserslist.cmd', 'node_modules/.bin/browserslist.ps1'];
++  const generatedTargets = generatedNames.map(relative => win.join(preserved.target, relative));
++  const tree = scanTree(io, preserved.target);
++  assert.deepEqual(tree.files.map(canon).sort(), [...preserved.files.map(row => canon(row.target)), ...generatedTargets.map(canon)].sort(), 'PRESERVED_EXACT_FILE_SET');
++  const published = preserved.files.map(row => {
++    requireThat(same(row.target, win.join(preserved.target, relativePath(row.relative))), 'PRESERVED_MEMBER_TARGET');
++    const value = contentProof(io, row.target, row);
++    return { relative: row.relative, path: row.target, bytes: value.data.length, rawSha256: sha(value.data), sha512: sha(value.data, 'sha512'), identity: value.identity };
++  });
++  const generated = generatedTargets.map((file, index) => {
++    const value = readPrivate(io, file);
++    return { relative: generatedNames[index], path: file, bytes: value.data.length, rawSha256: sha(value.data), sha512: sha(value.data, 'sha512'), identity: value.identity, provenance: 'LOCAL_INSTALLATION_GENERATED_FILE_NOT_CACHE_PAYLOAD' };
++  });
++  const snapshot = { published, generated };
++  if (before !== null) assert.deepEqual(snapshot, before, 'PRESERVED_PACKAGE_CHANGED');
++  return snapshot;
++}
+ function logicalLink(raw) {
+   const value = raw.replace(/^\\\\\?\\/u, ''); safeAbsolute(value);
+   return within(DESKTOP_ALIAS, value) ? win.join(MAIN, win.relative(DESKTOP_ALIAS, value)) : value;
+@@ -189,7 +209,7 @@ function admission(io) {
+   for (const pkg of plan.recoveryPackages) verifyEmptyTarget(io, pkg.target);
+   for (const alias of spec.aliases) verifyAlias(io, alias, false);
+   const preservedLinks = spec.preservedLinks.map(alias => verifyAlias(io, alias, true));
+-  const preservedFiles = verifyPackageTree(io, spec.preserved.target, spec.preserved.files);
++  const preservedFiles = verifyPreservedPackage(io, spec.preserved);
+   const buffers = new Map(); let checkedBlobs = 0;
+   for (const pkg of plan.recoveryPackages) {
+     for (const [index, store] of pkg.stores.entries()) for (const row of store.files) { const data = verifyBlob(io, row); checkedBlobs++; if (index === 0) buffers.set(canon(win.join(pkg.target, row.relative)), data); }
+@@ -224,9 +244,9 @@ export function apply(options = {}) {
+     const aliases = spec.aliases.map(alias => verifyAlias(io, { path: alias.path, target: alias.target }, true, true));
+     const existing = spec.preservedLinks.map(alias => verifyAlias(io, alias, true, true));
+     assert.deepEqual(existing.map(({ realpath, ...rest }) => rest), current.preservedLinks.map(({ realpath, ...rest }) => rest), 'PRESERVED_ALIASES_CHANGED');
+-    assert.deepEqual(verifyPackageTree(io, spec.preserved.target, spec.preserved.files), current.preservedFiles, 'PRESERVED_PACKAGE_CHANGED');
++    verifyPreservedPackage(io, spec.preserved, current.preservedFiles);
+     requireThat(sha(readPrivate(io, PLAN).data) === PLAN_SHA && sha(readPrivate(io, `${MAIN}/pnpm-lock.yaml`).data) === LOCK_SHA, 'POST_PLAN_OR_LOCK_CHANGED');
+-    result = { schemaVersion: 1, status: 'RESTORED_LOCKED_BUILD_DEPS_V2_NO_EXECUTION', planSha256: PLAN_SHA, lockSha256: LOCK_SHA, packages: 14, files, bytes: 8145858, cacheBlobsChecked: current.checkedBlobs, created, aliases, preservedLinks: existing, preservedFiles: current.preservedFiles, installationPerformed: false, packageCodeExecuted: false, NativeCount: 0, modelCount: 0, GCount: 0, UICount: 0, fullCount: 0 };
++    result = { schemaVersion: 1, status: 'RESTORED_LOCKED_BUILD_DEPS_V2_NO_EXECUTION', planSha256: PLAN_SHA, lockSha256: LOCK_SHA, packages: 14, files, bytes: 8145858, cacheBlobsChecked: current.checkedBlobs, created, aliases, preservedLinks: existing, preservedFiles: current.preservedFiles.published, preservedInstallationGeneratedFiles: current.preservedFiles.generated, installationPerformed: false, packageCodeExecuted: false, NativeCount: 0, modelCount: 0, GCount: 0, UICount: 0, fullCount: 0 };
+   } catch (error) {
+     result = { schemaVersion: 1, status: 'FAILED_PARTIAL_NO_RETRY', planSha256: PLAN_SHA, message: error.message, created, installationPerformed: false, packageCodeExecuted: false, NativeCount: 0, modelCount: 0, GCount: 0, UICount: 0, fullCount: 0 };
+     throw error;

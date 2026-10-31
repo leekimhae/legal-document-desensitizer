@@ -1,0 +1,68 @@
+✔ exact locked cache package targets only its expected main package directory (1.1844ms)
+✔ changed lock, wrong index association or incomplete store are refused (1.2966ms)
+✔ outside, neighboring package and symlink-style target redirection cannot be requested (0.19ms)
+✔ traversal, ADS, duplicate case-insensitive names and unlisted byte counts are refused (0.4329ms)
+✔ every body must match size and both expected cryptographic hashes (0.1502ms)
+✔ file or aggregate payload count cannot exceed the explicitly checked plan (0.229ms)
+✔ restoration requires an explicit absolute plan, raw SHA and new task receipt (0.1608ms)
+✖ package lock identity must be exact, never a version prefix or neighboring block (0.5388ms)
+✖ the superseded generic prototype has no filesystem mutation API (0.5779ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.8314
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\recover-package.test.mjs:13:1
+✖ package lock identity must be exact, never a version prefix or neighboring block (0.5388ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/recover-package.test.mjs:13:395)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\recover-package.test.mjs:14:1
+✖ the superseded generic prototype has no filesystem mutation API (0.5779ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SUPERSEDED/u. Input:
+  
+  "Error: ENOENT: no such file or directory, open 'E:\\unapproved-plan-do-not-exist.json'"
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/recover-package.test.mjs:14:84)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: ENOENT: no such file or directory, open 'E:\unapproved-plan-do-not-exist.json'
+        at Object.openSync (node:fs:622:18)
+        at Object.readFileSync (node:fs:488:35)
+        at apply (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/recover-package.mjs:23:19)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/recover-package.test.mjs:14:95
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/recover-package.test.mjs:14:84)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /SUPERSEDED/u,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "gate_audit",
+  "status": "PASS_INDEPENDENT_STATIC_SEAL_REVIEW",
+  "reviewedAtUtc": "2026-10-31T10:04:39.3805060Z",
+  "zip": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\WB08-ISOLATION-静态核验包-20261031.zip",
+    "bytes": 1523163,
+    "rawSha256": "412bec4342f824ff07a4b0b335c4d3ebc93e2ecf930b1ffb49975faf2b64ed67",
+    "members": 53
+  },
+  "manifest": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\static-candidate-03\\manifest.json",
+    "bytes": 18056,
+    "rawSha256": "5946317c58c38712076df4a70e1872f11b855de20a881ccdbd1ef1a353b75733",
+    "sourceMembers": 52,
+    "sourceBytes": 7698413
+  },
+  "checks": [
+    "all52CurrentSourcesEqualDirectoryRawBytes",
+    "all53ZipMembersEqualDirectoryRawBytes",
+    "exact53DirectoryAndZipFileSets",
+    "safeUniqueZipMemberNamesNoLinks",
+    "W2dfe9SourceCommitAndOriginalConfig194ccb",
+    "build33MembersBoundToReceiptAndCurrentSource",
+    "sourceBeforeAfter1363Identical",
+    "toolsBeforeAfter32IdenticalAndCurrentRawMatched",
+    "supervisorF959ParsedAndEmitted",
+    "staticOnlyNoRuntimeOrExecutionClaims"
+  ],
+  "sourceCommit": "dfe9f486feb7b93861dbcb953db14a9431309856",
+  "builtMembers": 33,
+  "toolFiles": 32,
+  "sourceFiles": 1363,
+  "standaloneRuntimePackage": false,
+  "runtimeIncluded": false,
+  "productExecuted": false,
+  "newGCount": 0,
+  "newUICount": 0,
+  "newFullCount": 0,
+  "GPassed": false,
+  "WB08": false,
+  "WB09": false,
+  "limitations": [
+    "Static archive review only; no product,Native,G,UI,model,full or target-machine execution.",
+    "No separate as-run per-target resolved JSON originals; the sealed package states the assertions/build-success evidence limit.",
+    "No runtime payload hashing or restoration was performed."
+  ],
+  "outputsCreated": [
+    "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\static-seal-review.json"
+  ]
+}

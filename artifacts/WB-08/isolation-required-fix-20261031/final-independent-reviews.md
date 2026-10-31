@@ -1,0 +1,11 @@
+# Final independent integration and preservation reviews
+
+c02_review: PASS. Original25 paths preserved (23 raw files,2 deletions); C0118-file exact set and23 historical pins unchanged. G03 original60 files/1422174B and archive match, generation8 and residue28 exact sets unchanged, once/spec preserved, init1/G1/exit1 FAILED_RETAINED. Immutable S still7b/clean,131 closure pins and old33 build pins unchanged. Main/W2 source f959 and test714 identical; commitsdd53bda1/dfe9f486 only two business/test files+local operation log; no161-file historical branch merge. Reviewer did not test/execute/write or read runtime payload.
+
+gate_audit: PASS actual static build03. Current1363 sources,32 tools,314 module members and33 outputs independently checked against before/after/member tables; main parsed169/emitted169 includes the exact supervisor f959. Source and tools snapshots unchanged, W2dfe9 clean, originalconfig194ccb unchanged. Build receipt30ff5247ff38b4c11360682d1302c80216ecbf992de8c1e74ccf8d1b5ac87802. Source snapshots8b246189a373bbaa814c5f160cbd18b20ce4db781b0aa9794c08859e777cac24, tools snapshotsf7433210c0e8f36ba9ab9c09bfe00786d21ad96b86e52f9be85ef5fbb4b6642c. Native4 exe+2integrity compiled only.
+
+Recovered build dependencies after build: current765 files/8145858B exact SHA256+512/identity/nlink1,14 package file sets;56 preserved+11 new directory links unchanged/canonical,8 published+3 local generated shim files unchanged. Fixed system-managed CSC nlink2 exception applies only to its exact approved path/bytes/SHA. Restore receiptf90d91d9d7eeddd80b5e44ae91ddca2a9ed9047629da2ffce86c20971f1c65a0.
+
+Evidence limit: build record has10 JSON files(9 record pins+receipt). It has config-binding and reviewed configResolved three-way assertions that ran during successful build; no separate three resolved.json originals exist or are claimed. Runtime6GB not rehashed. Reviewer did not execute product, Native, tests, model, G or full. New actualG/app/full=0. Original failedG/all acceptance gates remain false.
+
+Root recorded received final reviews; review PASS is static code/artifact binding and preservation only.

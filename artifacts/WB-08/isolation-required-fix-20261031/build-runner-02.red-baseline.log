@@ -1,0 +1,116 @@
+✖ 02 runner differs from the reviewed 01 runner by exactly one task-directory literal (14.2815ms)
+✖ 02 pre-build destination is fresh and disjoint while the original Node path stays fixed (7.4784ms)
+✔ 01 runner, tests, raw failure records and their copied originals remain byte-for-byte preserved (4.6159ms)
+✔ commit/node/config policy accepts only the fixed clean source (1.7718ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (1.647ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.8445ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (1.7804ms)
+✖ fixed fresh paths are all inside the new main task directory (1.0204ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (1.0898ms)
+✔ each original input path and target shape is mandatory before any builder can run (7.0776ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.4794ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (1.4162ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (1.1261ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.7023ms)
+✔ build failure stops later targets and never retries (1.0745ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.7695ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.8363ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.349ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.2548ms)
+✔ tool versions reject drift before records or builds can be created (0.5726ms)
+✔ caller cannot redirect even one fixed output or record path (0.7767ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (1.0102ms)
+✔ current installed build tools resolve by ownership without importing or executing them (107.576ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.1417ms)
+✔ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.1702ms)
+✔ SystemRoot and esbuild executable override cannot redirect a verified tool (0.2365ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.4527ms)
+✔ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.144ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (0.5009ms)
+✔ current CSC and esbuild files match the frozen real-path byte pins without executing them (11.4444ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 27
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.8765
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-02.continuation.test.mjs:16:1
+✖ 02 runner differs from the reviewed 01 runner by exactly one task-directory literal (14.2815ms)
+  AssertionError [ERR_ASSERTION]: only the fixed task-directory literal may change
+  + actual - expected
+  ... Skipped lines
+  
+    Buffer(22607) [Uint8Array] [
+      105,
+      109,
+      112,
+      111,
+  ...
+      48,
+  +   49,
+  -   50,
+      39,
+      41,
+      59,
+      10,
+      32,
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.continuation.test.mjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 69 6d 70 6f 72 74 20 61 73 73 65 72 74 20 66 72 6f 6d 20 27 6e 6f 64 65 3a 61 73 73 65 72 74 2f 73 74 72 69 63 74 27 3b 0a 69 6d 70 6f 72 74 20 66 73 ... 22557 more bytes>,
+    expected: <Buffer 69 6d 70 6f 72 74 20 61 73 73 65 72 74 20 66 72 6f 6d 20 27 6e 6f 64 65 3a 61 73 73 65 72 74 2f 73 74 72 69 63 74 27 3b 0a 69 6d 70 6f 72 74 20 66 73 ... 22557 more bytes>,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-02.continuation.test.mjs:27:1
+✖ 02 pre-build destination is fresh and disjoint while the original Node path stays fixed (7.4784ms)
+  AssertionError [ERR_ASSERTION]: task
+  + actual - expected
+  
+  + 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-01'
+  - 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-02'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.continuation.test.mjs:36:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-01',
+    expected: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\ISOLATION-ROOT-20261031-02',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner-02.test.mjs:41:1
+✖ fixed fresh paths are all inside the new main task directory (1.0204ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'E:/CodexData/Projects/2026案件脱敏软件/.task-work/ISOLATION-ROOT-20261031-01/candidate/out'
+  - 'E:/CodexData/Projects/2026案件脱敏软件/.task-work/ISOLATION-ROOT-20261031-02/candidate/out'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.test.mjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'E:/CodexData/Projects/2026案件脱敏软件/.task-work/ISOLATION-ROOT-20261031-01/candidate/out',
+    expected: 'E:/CodexData/Projects/2026案件脱敏软件/.task-work/ISOLATION-ROOT-20261031-02/candidate/out',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,13 @@
+diff --git "a/C:\\Users\\29628\\Desktop\\2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266\\artifacts\\WB-08\\isolation-required-fix-20261031\\build-runner.mjs" "b/C:\\Users\\29628\\Desktop\\2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266\\artifacts\\WB-08\\isolation-required-fix-20261031\\build-runner-02.mjs"
+index 4940459e..33869981 100644
+--- "a/C:\\Users\\29628\\Desktop\\2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266\\artifacts\\WB-08\\isolation-required-fix-20261031\\build-runner.mjs"
++++ "b/C:\\Users\\29628\\Desktop\\2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266\\artifacts\\WB-08\\isolation-required-fix-20261031\\build-runner-02.mjs"
+@@ -28,7 +28,7 @@ const ownFile = fileURLToPath(import.meta.url);
+ const fail = code => { throw Error(code); };
+ 
+ export function fixedPaths() {
+-  const task = path.win32.join(MAIN,'.task-work/ISOLATION-ROOT-20261031-01');
++  const task = path.win32.join(MAIN,'.task-work/ISOLATION-ROOT-20261031-02');
+   const candidate = path.win32.join(task,'candidate'), out = path.win32.join(candidate,'out'), cache = path.win32.join(task,'cache');
+   return {task,candidate,out,cache,record:path.win32.join(task,'build-record-01'),temp:path.win32.join(task,'temporary'),
+     ...Object.fromEntries([...TARGETS,'native'].map(k=>[k,path.win32.join(out,k)])),

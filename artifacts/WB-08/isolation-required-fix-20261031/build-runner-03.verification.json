@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "RUNNER03_METADATA_AUDIT_FIX_PREPARED_NOT_EXECUTED",
+  "baseRunner": {
+    "name": "build-runner-02.mjs",
+    "rawSha256": "c738705b6399d945ec68aa57af1c969b01991018ec5b288943107ec9ebad74d4"
+  },
+  "allowedDelta": [
+    "fixed task root 02 to independent 03",
+    "only resolved-phase no-reload guard: undefined normalized path + explicit false inline provenance + empty configFileDependencies"
+  ],
+  "rawAdapterConfigFalseGuardUnchanged": true,
+  "otherOutputCacheWatchRollupAndNativePoliciesUnchanged": true,
+  "localVite": {
+    "version": "7.2.6",
+    "source": "node_modules/vite/dist/node/chunks/config.js",
+    "rawSha256": "48f07966f407d4091eebaddf78872f642d827a93cd28ace76812c3617f849b93",
+    "normalizationLines": [
+      35403,
+      35404,
+      35578,
+      35579,
+      35580
+    ]
+  },
+  "red": {
+    "exitCode": 1,
+    "tests": 32,
+    "pass": 28,
+    "fail": 4,
+    "subject": "02 sealed runner; includes real local minimal Vite resolveConfig regression"
+  },
+  "green": {
+    "exitCode": 0,
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "subject": "03 runner"
+  },
+  "syntaxExitCode": 0,
+  "inertImportExitCode": 0,
+  "actualViteResolution": {
+    "configFileFalseInput": true,
+    "normalizedPathUndefined": true,
+    "inlineFalsePreserved": true,
+    "dependenciesEmpty": true,
+    "productPlugins": 0,
+    "entrySpecified": false,
+    "buildCalled": false,
+    "taskCreated": false
+  },
+  "planExecuted": false,
+  "buildExecuted": false,
+  "nativeCompilerOrProductExecuted": false,
+  "GCount": 0,
+  "task03Exists": false,
+  "files": [
+    {
+      "name": "build-runner-03.mjs",
+      "bytes": 22810,
+      "rawSha256": "329562a56f231379a16b6c813f4764ccd8e50b7aeeff59110ff5f86ee675f888"
+    },
+    {
+      "name": "build-runner-03.test.mjs",
+      "bytes": 18827,
+      "rawSha256": "aa0ddfcd0bf691c1b46600ba182df33af941e6695ee5218082794db14c5b1b8a"
+    },
+    {
+      "name": "build-runner-03.vite-resolution.test.mjs",
+      "bytes": 1624,
+      "rawSha256": "caa41388eabfe4135bc9a0b3152c59a1440a9470c92db4ebc64ffd43adbab60b"
+    },
+    {
+      "name": "build-runner-03.patch",
+      "bytes": 2297,
+      "rawSha256": "076535cf79301ff39643e6c34fa1e122601298d223452c12d18ed0a22c28093b"
+    },
+    {
+      "name": "build-runner-03.red.log",
+      "bytes": 8561,
+      "rawSha256": "e44b930baa3bb8bf25557891fa7aee756ad38bc2c799710de470cdd958c7d764"
+    },
+    {
+      "name": "build-runner-03.green.log",
+      "bytes": 3287,
+      "rawSha256": "2e10eeeb16e0a50b127f1986f7c064f61682875df288e29343aef2d5212094b5"
+    },
+    {
+      "name": "build-runner-03.syntax.log",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-runner-03.inert.log",
+      "bytes": 17,
+      "rawSha256": "af593e96405ecd204970d309ce7445135099c4485cf7cb15cee5201ef9edc933"
+    }
+  ]
+}

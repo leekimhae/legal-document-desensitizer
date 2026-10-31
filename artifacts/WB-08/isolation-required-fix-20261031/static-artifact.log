@@ -1,0 +1,110 @@
+TAP version 13
+# node:fs:2848
+#       const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+#                             ^
+# Error: EPERM: operation not permitted, lstat 'E:\\CodexData\\Projects'
+#     at Object.realpathSync (node:fs:2848:29)
+#     at toRealPath (node:internal/modules/helpers:63:13)
+#     at Module._findPath (node:internal/modules/cjs/loader:803:22)
+#     at resolveMainPath (node:internal/modules/run_main:35:21)
+#     at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:146:20)
+#     at node:internal/main/run_main_module:33:47 {
+#   errno: -4048,
+#   code: 'EPERM',
+#   syscall: 'lstat',
+#   path: 'E:\\\\CodexData\\\\Projects'
+# }
+# Node.js v24.19.0
+# Subtest: C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\static-artifact.test.mjs
+not ok 1 - C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\static-artifact.test.mjs
+  ---
+  duration_ms: 62.3197
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\static-artifact.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.2952
+
+# Authorized read access rerun after startup EPERM; previous output retained.
+TAP version 13
+# Subtest: static manifest freezes 52 members and explicitly grants zero runtime/G/UI/full authority
+ok 1 - static manifest freezes 52 members and explicitly grants zero runtime/G/UI/full authority
+  ---
+  duration_ms: 3.1159
+  type: 'test'
+  ...
+# Subtest: all 52 source files and sealed copies retain exact original bytes and SHA
+ok 2 - all 52 source files and sealed copies retain exact original bytes and SHA
+  ---
+  duration_ms: 19.8396
+  type: 'test'
+  ...
+# Subtest: ZIP has exactly 53 unique safe regular-file names and valid independent CRC/size records
+ok 3 - ZIP has exactly 53 unique safe regular-file names and valid independent CRC/size records
+  ---
+  duration_ms: 41.4617
+  type: 'test'
+  ...
+# Subtest: all 53 ZIP payloads independently roundtrip to sealed raw bytes without extraction
+ok 4 - all 53 ZIP payloads independently roundtrip to sealed raw bytes without extraction
+  ---
+  duration_ms: 5.4045
+  type: 'test'
+  ...
+# Subtest: successful static receipt binds 33 candidate outputs, its nine records and no product execution
+ok 5 - successful static receipt binds 33 candidate outputs, its nine records and no product execution
+  ---
+  duration_ms: 9.9215
+  type: 'test'
+  ...
+# Subtest: all 1363 source pins are unchanged before/after and still bind the current W2 sources
+ok 6 - all 1363 source pins are unchanged before/after and still bind the current W2 sources
+  ---
+  duration_ms: 82.4074
+  type: 'test'
+  ...
+# Subtest: all 32 tool pins are unchanged before/after and remain byte-bound to actual tools
+ok 7 - all 32 tool pins are unchanged before/after and remain byte-bound to actual tools
+  ---
+  duration_ms: 158.3258
+  type: 'test'
+  ...
+# Subtest: actual module graph and 314 module pins include the reviewed supervisor in the emitted main graph
+ok 8 - actual module graph and 314 module pins include the reviewed supervisor in the emitted main graph
+  ---
+  duration_ms: 18.0174
+  type: 'test'
+  ...
+# Subtest: Main/W2 repair bytes and original 194ccb config remain identical to the sealed sources and config binding
+ok 9 - Main/W2 repair bytes and original 194ccb config remain identical to the sealed sources and config binding
+  ---
+  duration_ms: 0.9016
+  type: 'test'
+  ...
+# Subtest: build failures 01/02 remain immutable raw originals plus private copies, including partial compiler output
+ok 10 - build failures 01/02 remain immutable raw originals plus private copies, including partial compiler output
+  ---
+  duration_ms: 94.8717
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 525.8339

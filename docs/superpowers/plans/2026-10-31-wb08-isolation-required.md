@@ -14,7 +14,7 @@
 
 - G/UI执行0；full0；WB08/WB09全部false；不push。
 - S的7b/source/generation/残留不变；C01、G03原件和marker保全；原25dirty不动。
-- W2 branch baseline cf1a1d93，复用managed隔离；不重装依赖。
+- W2 branch baseline cf1a1d93，复用managed隔离；不重装依赖，仅按已审固定清单从本地缓存恢复缺失的锁定构建文件/链接。
 - G时长/时序/双权限、coordinator/profile/fixtures/proof及60秒prepared约束完全不改。
 - ordinary cleanup仍120000；准备失败共用该现有预算，prepared/cleanup不能续期。其他运行期终止15秒不变。
 - 无证据的冷读原因不宣称解决，不进行猜测性的buffer或ACL放宽。
@@ -45,8 +45,9 @@
 
 ### Task 3: Integration, artifact binding and closeout
 
-- [ ] 相关静态检查/类型检查与新候选构建核源码、工具、配置、产物；不重写任何旧receipt。不需要时不重编unchanged Native。
-- [ ] 独审失败保护与全部G条件未变；当前25/C01/G03原SHA/标记再核。
-- [ ] 主目录文档、task状态、操作日志、验证/修复patch与W2提交关联；相关导航/封存守卫通过，本地提交。
-- [ ] 报候选修复及仍需未来授权的真实G/目标/干净机边界；不得宣称G/完整回归或冻结通过。
-源码阶段提交：W2 dfe9f486feb7b93861dbcb953db14a9431309856，主最小同步dd53bda1，均相关纯测通过。工具runner经P2后27/27和独审PASS；Root静态build尚未执行。
+- [x] 相关静态检查/类型检查与新候选构建核源码、工具、配置、产物；不重写旧receipt。build03按原配置编译Native，仅新目录输出。
+- [x] 独审失败保护与全部G条件未变；当前25/C01/G03原SHA/标记再核。
+- [x] 主目录文档、task状态、操作日志、验证/修复patch与W2提交关联；相关导航/封存守卫通过，本地提交。
+- [x] 记录候选修复及仍需未来授权的真实G/目标/干净机边界；不宣称G/完整回归或冻结通过。
+
+源码阶段提交：W2 dfe9f486feb7b93861dbcb953db14a9431309856，主最小同步dd53bda1，均相关纯测通过。工具03经32/32和独审PASS；实际静态build03 exit0、33输出，53成员封存ZIP逐字节回读。build01缺依赖与build02配置规范化守卫失败均独立保留；恢复工具27/27及独审后按固定清单离线恢复765文件，不安装、不联网。后续真实G、同版本完整回归、目标机/干净机与冻结不在本轮授权范围。

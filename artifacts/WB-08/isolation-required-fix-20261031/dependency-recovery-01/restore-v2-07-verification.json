@@ -1,0 +1,67 @@
+{
+  "limits": [
+    "Fixed raw plan authenticates cache-index proofs; no SQLite requery. Both caches are rehashed by actual admission, which has not been called.",
+    "Tests read the approved plan and lock for static policy, and use in-memory IO for filesystem guards.",
+    "Concurrent external filesystem mutation is rejected when observed; Node cannot provide Windows handle-relative directory traversal atomicity.",
+    "Failed or interrupted apply preserves fixed receipt and partial files, without retry or rollback."
+  ],
+  "tests": {
+    "final": 23,
+    "redFailed": 22,
+    "failed": 0,
+    "red": 22,
+    "passed": 23,
+    "fixtureIOOnly": true
+  },
+  "executions": {
+    "actualApply": 0,
+    "Native": 0,
+    "actualCheck": 0,
+    "model": 0,
+    "install": 0,
+    "commit": 0,
+    "UI": 0,
+    "full": 0,
+    "build": 0,
+    "G": 0
+  },
+  "checks": [
+    {
+      "syntaxExit": 0,
+      "file": "restore-locked-build-deps.mjs"
+    },
+    {
+      "syntaxExit": 0,
+      "file": "restore-locked-build-deps.test.mjs"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 20304,
+      "name": "restore-locked-build-deps.mjs",
+      "rawSha256": "5ebe1d8ce45a157e04c8cd3f47ab2635f2ba6e9d8b77e7e4214973d1dd86994c"
+    },
+    {
+      "bytes": 14150,
+      "name": "restore-locked-build-deps.test.mjs",
+      "rawSha256": "1e8f30bd60715a6f768248dafe9df9b64000170c4baa1fdae19ccdbf1af898e6"
+    },
+    {
+      "bytes": 34884,
+      "name": "restore-v2-01-red.log",
+      "rawSha256": "556186e274d2229276cd4601ef82ac587032faedc8543d3ab2692a1d1a6b2d9e"
+    },
+    {
+      "bytes": 10842,
+      "name": "restore-v2-03-exec-blob-red.log",
+      "rawSha256": "fa30d41a37e975e2850de31cb5ed37b024d79342a5c3a72c2401b77716bfddbc"
+    },
+    {
+      "bytes": 2290,
+      "name": "restore-v2-06-green-final.log",
+      "rawSha256": "b6110323209f7b799bb54f81803328feb42a0e2fb9df0812121f9451efee53eb"
+    }
+  ],
+  "kind": "FIXED_BABEL_V2_RESTORER_PREPARATION_ONLY",
+  "fixedPlanSha256": "b1913ac277ee90c897d78e4b04e7df41d77c454ff5e354b99e6e673df5844bc1"
+}

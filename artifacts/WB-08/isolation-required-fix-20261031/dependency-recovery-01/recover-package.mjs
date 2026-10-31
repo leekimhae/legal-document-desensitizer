@@ -1,0 +1,23 @@
+import fs from 'node:fs';import {win32 as p} from 'node:path';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+const MAIN='E:/CodexData/Projects/2026案件脱敏软件',RECORD=MAIN+'/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01',STORE=MAIN+'/.pnpm-store/v11';
+const eq=(a,b)=>p.normalize(a).toLowerCase()===p.normalize(b).toLowerCase(),hash=(b,a='sha256')=>createHash(a).update(b).digest('hex'),check=(v,m)=>{if(!v)throw Error(m);};
+const inside=(root,x)=>{const rel=p.relative(root,x);return !!rel&&!p.isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+p.sep);};
+function relative(x){check(typeof x==='string'&&x&&!x.includes('\\')&&!p.isAbsolute(x),'RELATIVE');for(const s of x.split('/'))check(s&&s!=='.'&&s!=='..'&&!/[<>:"|?*\x00-\x1f]/u.test(s)&&!/[. ]$/u.test(s)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/iu.test(s),'RELATIVE');return x;}
+export function verifyBlob(raw,row){check(Buffer.isBuffer(raw)&&raw.length===row.expectedBytes&&hash(raw,'sha512')===row.expectedSha512&&hash(raw)===row.rawSha256,'BLOB_PIN');}
+export function validatePlan(plan,lock){
+ check(plan?.schemaVersion===1&&plan.status==='READ_ONLY_OFFLINE_RECOVERY_PLAN_ONLY','PLAN');const name=plan.package,version=plan.version;
+ check(typeof name==='string'&&/^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+$/u.test(name)&&!name.includes('..')&&/^\d+\.\d+\.\d+(?:[-+][a-zA-Z0-9.-]+)?$/u.test(version??''),'IDENTITY');
+ check(eq(plan.lockEvidence?.file??'',MAIN+'/pnpm-lock.yaml')&&hash(lock)===plan.lockEvidence.rawSha256,'LOCK_PIN');
+ const lines=lock.toString('utf8').split(/\r?\n/u),line=plan.lockEvidence.packageLine;check(Number.isSafeInteger(line)&&line>=1&&line<=lines.length,'LOCK_LINE');const key=name+'@'+version,heading=lines[line-1];check([`  ${key}:`,`  '${key}':`,`  "${key}":`].includes(heading),'EXACT_LOCK_HEADING');let end=line;while(end<lines.length&&(!lines[end].trim()||lines[end].startsWith('    ')))end++;const block=lines.slice(line,end);check(/^sha512-[A-Za-z0-9+/]+=*$/u.test(plan.lockedIntegrity)&&block.includes('    resolution: {integrity: '+plan.lockedIntegrity+'}'),'EXACT_LOCK_INTEGRITY');
+ const target=MAIN+'/node_modules/.pnpm/'+name.replace('/','+')+'@'+version+'/node_modules/'+name;check(eq(plan.target?.path??'',target),'FIXED_PACKAGE_TARGET');check(eq(plan.selectedStore??'',STORE),'FIXED_STORE');
+ const selected=plan.stores.find(x=>eq(x.root,STORE));check(selected?.complete===true&&selected.indexKey===plan.lockedIntegrity+'\t'+name+'@'+version&&selected.manifest?.name===name&&selected.manifest.version===version,'CACHE_ASSOCIATION');
+ const rows=selected.files;check(Array.isArray(rows)&&rows.length>0&&rows.length<=1000&&rows.length===plan.fileCount,'FILE_COUNT');let bytes=0;const seen=new Set();
+ for(const row of rows){relative(row.relative);check(!seen.has(row.relative.toLowerCase()),'DUPLICATE');seen.add(row.relative.toLowerCase());check(Number.isSafeInteger(row.expectedBytes)&&row.expectedBytes>=0&&/^[a-f0-9]{128}$/u.test(row.expectedSha512)&&/^[a-f0-9]{64}$/u.test(row.rawSha256),'FILE_PIN_SHAPE');check(inside(STORE+'/files',row.blob),'BLOB_SCOPE');bytes+=row.expectedBytes;}
+ check(seen.has('package.json')&&bytes===plan.totalBytes&&bytes<=64*1024*1024,'TOTAL_BYTES');return {target,rows,bytes,name,version};
+}
+export function parseArgs(args){check(args.length===6&&args[0]==='--plan'&&args[2]==='--plan-sha'&&args[4]==='--receipt'&&p.isAbsolute(args[1])&&p.isAbsolute(args[5])&&inside(RECORD,args[1])&&inside(RECORD,args[5])&&/^[a-f0-9]{64}$/u.test(args[3]),'EXPLICIT_PLAN_SHA_RECEIPT');return {planPath:args[1],planSha:args[3],receiptPath:args[5]};}
+function plainDir(path){const st=fs.lstatSync(path);check(st.isDirectory()&&!st.isSymbolicLink()&&eq(fs.realpathSync.native(path),path),'PLAIN_DIRECTORY:'+path);return st;}
+function ensureDirectories(path,created){const absent=[];let at=path;while(!fs.existsSync(at)){absent.push(at);at=p.dirname(at);}for(let cur=at;;cur=p.dirname(cur)){plainDir(cur);if(p.dirname(cur)===cur)break;}for(const next of absent.reverse()){check(inside(MAIN+'/node_modules/.pnpm',next),'NEW_DIRECTORY_SCOPE');fs.mkdirSync(next);plainDir(next);created.push(next);}}
+function writeNew(path,raw){const fd=fs.openSync(path,'wx');try{fs.writeFileSync(fd,raw);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}}
+export function apply(){throw Error('SUPERSEDED_UNEXECUTABLE_USE_FIXED_V2_RESTORER');}
+if(process.argv[1]&&eq(p.resolve(process.argv[1]),p.resolve(fileURLToPath(import.meta.url)))){try{const r=apply(parseArgs(process.argv.slice(2)));console.log(JSON.stringify({status:r.status,package:r.package,files:r.files.length,bytes:r.bytes}));}catch(e){console.error(e.stack??String(e));process.exitCode=1;}}

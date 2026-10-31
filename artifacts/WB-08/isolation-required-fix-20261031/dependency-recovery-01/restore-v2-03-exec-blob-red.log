@@ -1,0 +1,123 @@
+✔ the fixed v2 raw plan is accepted without executing its package code (8.9277ms)
+✔ raw plan alteration and v1 bytes are rejected before interpretation (1.8242ms)
+✖ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (35.2621ms)
+✔ raw lock drift is rejected even if its package text looks unchanged (0.1956ms)
+✔ lock integrity must occur in the exact package block and packages section (0.227ms)
+✔ wrong cache key, package version and per-store membership are rejected (28.6328ms)
+✖ counts, duplicate paths and partial existing target members cannot alter the approved copy set (32.4552ms)
+✖ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (25.4392ms)
+✔ new alias target and cache blob must stay in their separately approved roots (33.1805ms)
+✔ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2479ms)
+✔ a correct private cache blob passes both digests and byte-size checks (0.6869ms)
+✔ cache content, byte size, SHA512 and SHA256 drift each reject (0.7913ms)
+✖ the locked executable blob uses its approved -exec cache suffix without executing it (0.1878ms)
+✔ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.7166ms)
+✔ an existing empty plain package directory is allowed (0.3955ms)
+✔ extra file, junction, linked child and hardlinked file reject in a target package (0.756ms)
+✔ receipt must be absent and every existing parent plain with its canonical realpath (0.8263ms)
+✔ only an absent approved new alias may be created, never an existing file or dangling link (0.6211ms)
+✔ existing junction preserves its literal target and refuses another main-root location (0.6583ms)
+✔ post-copy tree demands the exact expected files, bytes, digests and private links (1.8182ms)
+✔ direct apply and check each reject altered fixed-plan bytes before any output (5.4093ms)
+✔ direct API reentry rejects an existing receipt before creating package files or aliases (14.0257ms)
+✔ import has no execution, package imports, subprocesses, network or implicit check (0.7646ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 19
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.9931
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:78:1
+✖ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (35.2621ms)
+  Error: BLOB_SOURCE_PATH
+      at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+      at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:89:35)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:79:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:100:1
+✖ counts, duplicate paths and partial existing target members cannot alter the approved copy set (32.4552ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /COUNT|DUPLICATE|MISSING|TARGET/. Input:
+  
+  'Error: BLOB_SOURCE_PATH'
+  
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:102:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: BLOB_SOURCE_PATH
+        at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+        at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:89:35)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:85
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:102:35)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /COUNT|DUPLICATE|MISSING|TARGET/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:105:1
+✖ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (25.4392ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PATH_|TARGET_/. Input:
+  
+  'Error: BLOB_SOURCE_PATH'
+  
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:107:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: BLOB_SOURCE_PATH
+        at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+        at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:89:35)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:85
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:107:54)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /PATH_|TARGET_/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:128:1
+✖ the locked executable blob uses its approved -exec cache suffix without executing it (0.1878ms)
+  Error: BLOB_SOURCE_PATH
+      at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+      at verifyBlob (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:145:3)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:130:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

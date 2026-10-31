@@ -1,0 +1,65 @@
+✔ the fixed v2 raw plan is accepted without executing its package code (8.8747ms)
+✔ raw plan alteration and v1 bytes are rejected before interpretation (2.0528ms)
+✔ the approved policy has exactly 14 packages, 765 files, 73 dirs and 11 new aliases (266.2088ms)
+✔ raw lock drift is rejected even if its package text looks unchanged (0.2428ms)
+✔ lock integrity must occur in the exact package block and packages section (0.2874ms)
+✔ wrong cache key, package version and per-store membership are rejected (24.7389ms)
+✔ counts, duplicate paths and partial existing target members cannot alter the approved copy set (56.2195ms)
+✔ lexical traversal, streams, source-root and prefix-sibling outputs are rejected (177.2127ms)
+✖ new alias target and cache blob must stay in their separately approved roots (48.4877ms)
+✔ the CLI permits one explicit fixed mode and no paths, retry flags or extra arguments (0.2441ms)
+✔ a correct private cache blob passes both digests and byte-size checks (0.7312ms)
+✔ cache content, byte size, SHA512 and SHA256 drift each reject (0.8047ms)
+✔ the locked executable blob uses its approved -exec cache suffix without executing it (0.2662ms)
+✔ source symlink, hardlink, linked ancestor and realpath escape reject without writes (0.8352ms)
+✔ an existing empty plain package directory is allowed (0.5655ms)
+✔ extra file, junction, linked child and hardlinked file reject in a target package (0.7582ms)
+✔ receipt must be absent and every existing parent plain with its canonical realpath (0.6274ms)
+✔ only an absent approved new alias may be created, never an existing file or dangling link (0.5791ms)
+✔ existing junction preserves its literal target and refuses another main-root location (0.4203ms)
+✔ post-copy tree demands the exact expected files, bytes, digests and private links (1.6181ms)
+✔ direct apply and check each reject altered fixed-plan bytes before any output (5.0674ms)
+✔ direct API reentry rejects an existing receipt before creating package files or aliases (10.2133ms)
+✔ import has no execution, package imports, subprocesses, network or implicit check (0.6121ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 715.7669
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\dependency-recovery-01\restore-locked-build-deps.test.mjs:110:1
+✖ new alias target and cache blob must stay in their separately approved roots (48.4877ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PATH_|CACHE_|BLOB_/. Input:
+  
+  'Error: TARGET_ROOT'
+  
+      at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:112:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: TARGET_ROOT
+        at requireThat (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:18:66)
+        at targetPath (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:31:51)
+        at validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.mjs:100:29)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:85
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at rejection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:23:72)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/dependency-recovery-01/restore-locked-build-deps.test.mjs:112:35)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25),
+    expected: /PATH_|CACHE_|BLOB_/,
+    operator: 'throws',
+    diff: 'simple'
+  }

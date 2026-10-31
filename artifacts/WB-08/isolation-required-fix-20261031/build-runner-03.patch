@@ -1,0 +1,24 @@
+diff --git "a/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.mjs" "b/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.mjs"
+index 33869981..277f6a85 100644
+--- "a/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/isolation-required-fix-20261031/build-runner-02.mjs"
++++ "b/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.mjs"
+@@ -28,7 +28,7 @@ const ownFile = fileURLToPath(import.meta.url);
+ const fail = code => { throw Error(code); };
+ 
+ export function fixedPaths() {
+-  const task = path.win32.join(MAIN,'.task-work/ISOLATION-ROOT-20261031-02');
++  const task = path.win32.join(MAIN,'.task-work/ISOLATION-ROOT-20261031-03');
+   const candidate = path.win32.join(task,'candidate'), out = path.win32.join(candidate,'out'), cache = path.win32.join(task,'cache');
+   return {task,candidate,out,cache,record:path.win32.join(task,'build-record-01'),temp:path.win32.join(task,'temporary'),
+     ...Object.fromEntries([...TARGETS,'native'].map(k=>[k,path.win32.join(out,k)])),
+@@ -116,7 +116,9 @@ export function assertResolvedPaths(target,config,paths) {
+   assert(same(config.build?.outDir,paths[target]),`RESOLVED_OUTDIR:${target}`);
+   assert(same(config.cacheDir,paths[`cache${target[0].toUpperCase()}${target.slice(1)}`]),`RESOLVED_CACHE:${target}`);
+   assert.equal(config.build.watch,null,`WATCH_FORBIDDEN:${target}`);
+-  assert.equal(config.configFile,false,`CONFIG_RELOAD_FORBIDDEN:${target}`);
++  assert.equal(config.configFile,undefined,`CONFIG_RELOAD_FORBIDDEN:${target}`);
++  assert.equal(config.inlineConfig?.configFile,false,`CONFIG_INLINE_RELOAD_FORBIDDEN:${target}`);
++  assert.deepEqual(config.configFileDependencies,[],`CONFIG_FILE_DEPENDENCIES_FORBIDDEN:${target}`);
+   const output=config.build.rollupOptions?.output;
+   for(const item of (Array.isArray(output)?output:[output]).filter(Boolean)) {
+     assert.equal(item.file,undefined,'ROLLUP_OUTPUT_FILE_FORBIDDEN');

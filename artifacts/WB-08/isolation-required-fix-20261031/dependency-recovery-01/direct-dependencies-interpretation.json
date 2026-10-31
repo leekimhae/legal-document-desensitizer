@@ -1,0 +1,41 @@
+{
+  "status": "DIRECT_DEPENDENCY_METADATA_INTERPRETATION_ONLY",
+  "runtimeMissing": {
+    "package": "@babel/core",
+    "version": "7.29.7",
+    "lockedIntegrity": "sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==",
+    "lockLine": 59,
+    "target": "E:/CodexData/Projects/2026案件脱敏软件/node_modules/.pnpm/@babel+core@7.29.7/node_modules/@babel/core",
+    "targetExists": false,
+    "ownerJunctionsPresent": true,
+    "ownerJunctionTargetsUseCurrentMain": true,
+    "parentPlain": true,
+    "indexEntries": [
+      {
+        "root": "E:/CodexData/Projects/2026案件脱敏软件/.pnpm-store/v11",
+        "indexKey": "sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==\t@babel/core@7.29.7",
+        "indexEntryBytes": 23256,
+        "entryPresent": true,
+        "allPayloadFilesVerified": false
+      },
+      {
+        "root": "C:/Users/29628/AppData/Local/pnpm/store/v11",
+        "indexKey": "sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==\t@babel/core@7.29.7",
+        "indexEntryBytes": 23256,
+        "entryPresent": true,
+        "allPayloadFilesVerified": false
+      }
+    ],
+    "nextStep": "A separate bounded cache-payload verification and recovery plan is required before writing Babel files; this record does not authorize package restoration."
+  },
+  "typeOnlyFalsePositive": {
+    "package": "@types/babel__core",
+    "version": "7.20.5",
+    "packageJsonPresent": true,
+    "indexDtsPresent": true,
+    "interpretation": "require.resolve(package) expects a JavaScript entry and is not a valid missing-runtime test for this declarations package; no runtime restoration is needed based on this diagnostic."
+  },
+  "caveat": "Only declared dependencies of electron-vite, vite and @vitejs/plugin-react were inspected; transitive runtime closure is not proven. Root should use its authorized import smoke before any build02.",
+  "nodeModulesWrites": 0,
+  "compilerOrProductExecuted": false
+}

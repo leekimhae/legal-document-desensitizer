@@ -1,0 +1,34 @@
+// Root-owned actual read-only collection. No qualification claim/init/G/full.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+const MAIN='E:/CodexData/Projects/2026案件脱敏软件';
+const DIR=MAIN+'/artifacts/WB-08/formal-g04-20261031';
+const NODE=MAIN+'/.task-work/RG64-20261024/dependency-repair-20261031-01/toolchain-preparation/toolchain/node/bin/node.exe';
+const GIT='E:/CodexData/Runtimes/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';
+assert.equal(process.execArgv.length,0);
+assert(!process.env.NODE_OPTIONS&&!process.env.NODE_PATH&&!process.env.NODE_TEST_CONTEXT);
+assert.equal(process.version,'v24.19.0');
+assert.equal(fs.realpathSync.native(process.execPath).toLowerCase(),path.win32.normalize(NODE).toLowerCase());
+assert(!fs.existsSync(DIR+'/admission-facts.json'),'FACTS_ALREADY_EXIST');
+assert.equal(JSON.parse(fs.readFileSync(DIR+'/post-install-affected-checks.json')).pass,81);
+for(const key of Object.keys(process.env))if(/^(NODE_|GIT_)/iu.test(key))delete process.env[key];
+process.env.PATH=[path.dirname(NODE),path.dirname(GIT),process.env.PATH??''].join(';');
+const verifier=DIR+'/admission-readonly.mjs',vraw=fs.readFileSync(verifier);
+assert.equal(vraw.length,53761);
+assert.equal(createHash('sha256').update(vraw).digest('hex'),'3a4216ff80244069422b80823707299e0d834c6de2fcc5db681fbf8cf8726766');
+const executable='C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe';
+const query="$ErrorActionPreference='Stop'; @(Get-CimInstance Win32_Process | Where-Object {$_.Name -in @('MineruHost.exe','SidecarHost.exe','PathBroker.exe','SecretPrompt.exe')} | Select-Object Name,ProcessId,ParentProcessId,ExecutablePath) | ConvertTo-Json -Compress";
+const result=execFileSync(executable,['-NoProfile','-NonInteractive','-Command',query],{encoding:'utf8',windowsHide:true}).trim();
+const parsed=result===''?[]:JSON.parse(result),processes=Array.isArray(parsed)?parsed:[parsed];
+assert.equal(processes.length,0,'NATIVE_SLOTS_NOT_CLEAR');
+const snapshot={schemaVersion:1,complete:true,capturedAtUtc:new Date().toISOString(),queryExecutable:executable,processNames:['MineruHost.exe','SidecarHost.exe','PathBroker.exe','SecretPrompt.exe'],processes};
+const {collectReadOnlyAdmissionFacts}=await import(pathToFileURL(verifier).href);
+const facts=await collectReadOnlyAdmissionFacts(snapshot);
+const raw=Buffer.from(JSON.stringify(facts,null,2)+'\n'),file=DIR+'/admission-facts.json';
+const fd=fs.openSync(file,'wx');try{fs.writeFileSync(fd,raw);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
+assert(fs.readFileSync(file).equals(raw));
+console.log(JSON.stringify({path:file,bytes:raw.length,rawSha256:createHash('sha256').update(raw).digest('hex'),status:facts.status,GCount:0}));

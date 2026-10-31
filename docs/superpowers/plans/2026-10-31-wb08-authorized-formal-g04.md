@@ -22,8 +22,8 @@
 
 ## Tasks
 
-1. [ ] Complete fresh local dfe9 scene at E:/CodexData/Projects/WB08G04-20261031, record exact path/HEAD and original config; independently restore required plain runtime/dependencies and bind fresh out without changing old scenes.
-2. [ ] Prepare fixed G04 authorization/spec/admission/one-shot control; relevant negative/pure tests, original binding/proof checks, path budgets and old failure preservation; independent review and local preparation commit.
+1. [x] Complete fresh local scene at E:/CodexData/Projects/WB08G04-20261031, fixed HEAD2264; original config, independent runtime/Zod and installed33 are bound. Record S36 raw-byte recovery with new identities separately.
+2. [x] Prepare fixed G04 authorization/spec/admission/one-shot control; negative/pure tests, original binding/proof/path checks, old failure preservation, real81/static/admit, independent review and local preparation commits.
 3. [ ] Root alone claim once, init once, then original no-flags G once. Preserve raw process streams, Native/permission events, all failures and postclose checks; no UI screenshot fabrication for a CLI-only G.
 4. [ ] Independently recompute same-run/same-job durations, strict inequalities, overlap, two permissions, original format/results/parent-child terminals and cleanup. Original owning reader/assert must accept. Seal raw evidence and commit formal result.
 5. [ ] Only after formal G acceptance: recheck exact candidate/source/package identity, prepare original full-regression prerequisites, execute one same-version complete regression and preserve actual failures.
@@ -44,3 +44,5 @@ Ruling after actual runtime-check01 failure: oldS .git is currently absent and i
 Superseding observation: real archived-helper integration found S entirely empty, so the preceding archived-scene/data route cannot be used. Original G does not consume old S code; metadata cannot replace actual payload. Independent audit confirmed all60 sealed bytes/ZIP/C01/markers/25, with36 S source locations missing. Fixed EXCL recovery restored36/353700B; actual recovery and independent fullraw review passed, new full-Ns identities honestly tagged NON_ORIGINAL and historical gap retained. No old status/capsule/ZIP/marker was overwritten.
 
 Final preparation route: actual W14 live7b/clean with original5 runtime roots. Use88df.sourceIdentity and keep858 donorW14/targetS as historical provenance; all raw/identity/exact/independent-copy conditions remain. Actual metadata check02 exit0; source prehash/copy/posthash process running, no G claim. Zod comes from55257.source Main locked package payload, sourceCommit=null and target2264 identity separate. Runtime29/Zod13/build32/install11/control68/recovery5/registration3 checks and non-author reviews complete; affected81-after-install and Native-empty remain mandatory Root procedural gates before admission/G. No extra machine guard is falsely claimed.
+
+Pre-run actual closure complete: runtime30144 fullraw/independent copy, build33/install33, Zod828, affected81/81 and Native-empty, types/schema15/lint0(73existing warnings), actual collector0/admit0. Independent review current spec/facts/dynamic identity/raw inputs/freshness passed (3ac4f0b2...); all reviewer preparation IO stopped. No claim/init/G/full yet. Root next commits actual evidence then performs only one original G.

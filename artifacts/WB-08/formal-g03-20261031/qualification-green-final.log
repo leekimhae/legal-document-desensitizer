@@ -1,0 +1,34 @@
+✔ CLI is explicit admit/run only with exact absolute spec and SHA flags (1.0751ms)
+✔ raw pin compares actual bytes and refuses unchanged-size tampering (0.4469ms)
+✔ only the exact source, profile, tools, budgets and two original commands validate (2.126ms)
+✔ read-only admit verifies source, original marker, admission and imports without claiming or writing (1.008ms)
+✔ spec raw hash is checked before facts, source or a claim (0.5249ms)
+✔ source refusal leaves the once and all outputs absent (0.5553ms)
+✔ metadata refusal leaves the once and all outputs absent (0.5211ms)
+✔ native refusal leaves the once and all outputs absent (0.4278ms)
+✔ existing oncePath refuses before any claim/init/G (0.4211ms)
+✔ existing generationRoot refuses before any claim/init/G (0.8045ms)
+✔ existing executionRoot refuses before any claim/init/G (0.2781ms)
+✔ existing tempRoot refuses before any claim/init/G (0.301ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.4192ms)
+✔ existing resultPath refuses before any claim/init/G (0.2317ms)
+✔ original old marker pin refusal prevents any new attempt (0.3157ms)
+✔ claim is durable before preparation/init, init failure records G=0 and stops (1.0531ms)
+✔ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.6206ms)
+✔ once prevents a second invocation after a completed failed qualification (0.7099ms)
+✔ G zero with reader/proof failure does not become a qualification pass (0.5124ms)
+✔ only init then original no-flags G then reader/proof can reach qualification success (0.7323ms)
+✔ a signalled or launch-error G cannot use its numeric zero as success (0.7389ms)
+✔ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2751ms)
+✔ CLI entry recognizes the C alias by physical identity without running when merely imported (0.227ms)
+✔ real parent rejects execArgv, NODE_OPTIONS or test context injection before admission (0.1422ms)
+✔ prepare failure consumes the once but starts neither init nor G and preserves failure result (0.4665ms)
+✔ post-run preservation-pin drift invalidates qualification success without repeating G (0.6838ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.3591

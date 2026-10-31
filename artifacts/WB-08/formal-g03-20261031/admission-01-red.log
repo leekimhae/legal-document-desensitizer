@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: matching current metadata and exact sets accepted
+not ok 1 - matching current metadata and exact sets accepted
+  ---
+  duration_ms: 0.9915
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "NOT_IMPLEMENTED"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'NOT_IMPLEMENTED'
+  stack: |-
+    todo (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.mjs:1:23)
+    file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:7:106
+    getActual (node:assert:611:5)
+    strict.doesNotThrow (node:assert:779:32)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:7:89)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:7:89)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: current runtime metadata drift dev rejected
+ok 2 - current runtime metadata drift dev rejected
+  ---
+  duration_ms: 0.1905
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift ino rejected
+ok 3 - current runtime metadata drift ino rejected
+  ---
+  duration_ms: 0.071
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift mtimeNs rejected
+ok 4 - current runtime metadata drift mtimeNs rejected
+  ---
+  duration_ms: 0.0645
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift ctimeNs rejected
+ok 5 - current runtime metadata drift ctimeNs rejected
+  ---
+  duration_ms: 0.0753
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift bytes rejected
+ok 6 - current runtime metadata drift bytes rejected
+  ---
+  duration_ms: 0.0637
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift nlink rejected
+ok 7 - current runtime metadata drift nlink rejected
+  ---
+  duration_ms: 0.0742
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects missing-file
+ok 8 - exact snapshot rejects missing-file
+  ---
+  duration_ms: 0.1178
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects extra-file
+ok 9 - exact snapshot rejects extra-file
+  ---
+  duration_ms: 0.0791
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects extra-empty-dir
+ok 10 - exact snapshot rejects extra-empty-dir
+  ---
+  duration_ms: 0.1066
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects missing-dir
+ok 11 - exact snapshot rejects missing-dir
+  ---
+  duration_ms: 0.0654
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects duplicate
+ok 12 - exact snapshot rejects duplicate
+  ---
+  duration_ms: 0.0719
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects case-collision
+ok 13 - exact snapshot rejects case-collision
+  ---
+  duration_ms: 0.0438
+  type: 'test'
+  ...
+# Subtest: path escape and Windows aliases rejected before binding
+not ok 14 - path escape and Windows aliases rejected before binding
+  ---
+  duration_ms: 0.1323
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: 'NOT_IMPLEMENTED'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    todo (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.mjs:1:23)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:10:209)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: reparse and hardlink runtime snapshots rejected
+ok 15 - reparse and hardlink runtime snapshots rejected
+  ---
+  duration_ms: 0.1433
+  type: 'test'
+  ...
+# Subtest: managed CSC hardlink exception is exact-system-path and exact-content only
+not ok 16 - managed CSC hardlink exception is exact-system-path and exact-content only
+  ---
+  duration_ms: 0.6794
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "NOT_IMPLEMENTED"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'NOT_IMPLEMENTED'
+  stack: |-
+    todo (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.mjs:1:23)
+    file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:14:26
+    getActual (node:assert:611:5)
+    strict.doesNotThrow (node:assert:779:32)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:14:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:14:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: old generation, once, execution, TEMP or owner collision rejects claim admission
+not ok 17 - old generation, once, execution, TEMP or owner collision rejects claim admission
+  ---
+  duration_ms: 0.1481
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "NOT_IMPLEMENTED"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'NOT_IMPLEMENTED'
+  stack: |-
+    todo (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.mjs:1:23)
+    file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:16:188
+    getActual (node:assert:611:5)
+    strict.doesNotThrow (node:assert:779:32)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:16:171)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:16:171)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: header rejects wrong source, G profile, fixture counts, runtime counts and gate promotion
+not ok 18 - header rejects wrong source, G profile, fixture counts, runtime counts and gate promotion
+  ---
+  duration_ms: 0.1876
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "NOT_IMPLEMENTED"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'NOT_IMPLEMENTED'
+  stack: |-
+    todo (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.mjs:1:23)
+    file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:18:127
+    getActual (node:assert:611:5)
+    strict.doesNotThrow (node:assert:779:32)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:18:110)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/admission-readonly.test.mjs:18:110)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 13
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.836

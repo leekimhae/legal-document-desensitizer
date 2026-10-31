@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: matching current metadata and exact sets accepted
+ok 1 - matching current metadata and exact sets accepted
+  ---
+  duration_ms: 1.6351
+  type: 'test'
+  ...
+# Subtest: manifest identity key order does not change identical filesystem values
+ok 2 - manifest identity key order does not change identical filesystem values
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift dev rejected
+ok 3 - current runtime metadata drift dev rejected
+  ---
+  duration_ms: 0.2293
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift ino rejected
+ok 4 - current runtime metadata drift ino rejected
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift mtimeNs rejected
+ok 5 - current runtime metadata drift mtimeNs rejected
+  ---
+  duration_ms: 0.1088
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift ctimeNs rejected
+ok 6 - current runtime metadata drift ctimeNs rejected
+  ---
+  duration_ms: 0.1053
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift bytes rejected
+ok 7 - current runtime metadata drift bytes rejected
+  ---
+  duration_ms: 0.0847
+  type: 'test'
+  ...
+# Subtest: current runtime metadata drift nlink rejected
+ok 8 - current runtime metadata drift nlink rejected
+  ---
+  duration_ms: 0.0735
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects missing-file
+ok 9 - exact snapshot rejects missing-file
+  ---
+  duration_ms: 0.1312
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects extra-file
+ok 10 - exact snapshot rejects extra-file
+  ---
+  duration_ms: 0.1138
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects extra-empty-dir
+ok 11 - exact snapshot rejects extra-empty-dir
+  ---
+  duration_ms: 0.1178
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects missing-dir
+ok 12 - exact snapshot rejects missing-dir
+  ---
+  duration_ms: 0.0711
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects duplicate
+ok 13 - exact snapshot rejects duplicate
+  ---
+  duration_ms: 0.0427
+  type: 'test'
+  ...
+# Subtest: exact snapshot rejects case-collision
+ok 14 - exact snapshot rejects case-collision
+  ---
+  duration_ms: 0.0524
+  type: 'test'
+  ...
+# Subtest: path escape and Windows aliases rejected before binding
+ok 15 - path escape and Windows aliases rejected before binding
+  ---
+  duration_ms: 0.1765
+  type: 'test'
+  ...
+# Subtest: reparse and hardlink runtime snapshots rejected
+ok 16 - reparse and hardlink runtime snapshots rejected
+  ---
+  duration_ms: 0.2575
+  type: 'test'
+  ...
+# Subtest: managed CSC hardlink exception is exact-system-path and exact-content only
+ok 17 - managed CSC hardlink exception is exact-system-path and exact-content only
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+# Subtest: old generation, once, execution, TEMP or owner collision rejects claim admission
+ok 18 - old generation, once, execution, TEMP or owner collision rejects claim admission
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+# Subtest: header rejects wrong source, G profile, fixture counts, runtime counts and gate promotion
+ok 19 - header rejects wrong source, G profile, fixture counts, runtime counts and gate promotion
+  ---
+  duration_ms: 0.3797
+  type: 'test'
+  ...
+# Subtest: 131 owning G bindings mean 126 normalized sources plus five raw binary-domain files
+ok 20 - 131 owning G bindings mean 126 normalized sources plus five raw binary-domain files
+  ---
+  duration_ms: 1.1529
+  type: 'test'
+  ...
+# Subtest: owning currentBindings domains remain distinct and every closure digest must agree
+ok 21 - owning currentBindings domains remain distinct and every closure digest must agree
+  ---
+  duration_ms: 1.6068
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.3074

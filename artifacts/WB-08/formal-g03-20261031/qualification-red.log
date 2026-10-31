@@ -1,0 +1,212 @@
+✖ CLI is explicit admit/run only with exact absolute spec and SHA flags (1.2168ms)
+✖ raw pin compares actual bytes and refuses unchanged-size tampering (0.3344ms)
+✖ only the exact source, profile, tools, budgets and two original commands validate (0.7848ms)
+✖ read-only admit verifies source, original marker, admission and imports without claiming or writing (0.3042ms)
+✖ spec raw hash is checked before facts, source or a claim (1.0512ms)
+✔ source refusal leaves the once and all outputs absent (0.3643ms)
+✔ metadata refusal leaves the once and all outputs absent (0.2978ms)
+✔ native refusal leaves the once and all outputs absent (0.245ms)
+✔ existing oncePath refuses before any claim/init/G (0.2218ms)
+✔ existing generationRoot refuses before any claim/init/G (0.2733ms)
+✔ existing executionRoot refuses before any claim/init/G (0.176ms)
+✔ existing tempRoot refuses before any claim/init/G (0.1942ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.1774ms)
+✔ existing resultPath refuses before any claim/init/G (0.1317ms)
+✖ original old marker pin refusal prevents any new attempt (0.3316ms)
+✖ claim is durable before preparation/init, init failure records G=0 and stops (0.2302ms)
+✖ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.1633ms)
+✖ once prevents a second invocation after a completed failed qualification (0.1651ms)
+✖ G zero with reader/proof failure does not become a qualification pass (0.3766ms)
+✖ only init then original no-flags G then reader/proof can reach qualification success (0.186ms)
+✖ a signalled or launch-error G cannot use its numeric zero as success (0.1671ms)
+✖ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2375ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 9
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.5549
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:34:1
+✖ CLI is explicit admit/run only with exact absolute spec and SHA flags (1.2168ms)
+  Error: NOT_IMPLEMENTED
+      at parseArgs (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:5:35)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:35:53)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:38:1
+✖ raw pin compares actual bytes and refuses unchanged-size tampering (0.3344ms)
+  Error: NOT_IMPLEMENTED
+      at verifyRawPin (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:7:38)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:39:92)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:41:1
+✖ only the exact source, profile, tools, budgets and two original commands validate (0.7848ms)
+  Error: NOT_IMPLEMENTED
+      at validateSpec (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:6:38)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:42:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:45:1
+✖ read-only admit verifies source, original marker, admission and imports without claiming or writing (0.3042ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:46:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:48:1
+✖ spec raw hash is checked before facts, source or a claim (1.0512ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /RAW_PIN/. Input:
+  
+  'Error: NOT_IMPLEMENTED'
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:49:20)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: NOT_IMPLEMENTED
+        at execute (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:10:39)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:49:41)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /RAW_PIN/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:57:1
+✖ original old marker pin refusal prevents any new attempt (0.3316ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /OLD_MARKER_DRIFT/. Input:
+  
+  'Error: NOT_IMPLEMENTED'
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:58:122)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: NOT_IMPLEMENTED
+        at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:58:143)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /OLD_MARKER_DRIFT/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:60:1
+✖ claim is durable before preparation/init, init failure records G=0 and stops (0.2302ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:61:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:65:1
+✖ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.1633ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:66:136)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:69:1
+✖ once prevents a second invocation after a completed failed qualification (0.1651ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:70:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:72:1
+✖ G zero with reader/proof failure does not become a qualification pass (0.3766ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:73:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:75:1
+✖ only init then original no-flags G then reader/proof can reach qualification success (0.186ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:76:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:79:1
+✖ a signalled or launch-error G cannot use its numeric zero as success (0.1671ms)
+  Error: NOT_IMPLEMENTED
+      at qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:9:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:80:211)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:82:1
+✖ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2375ms)
+  Error: NOT_IMPLEMENTED
+      at childEnvironment (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:83:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

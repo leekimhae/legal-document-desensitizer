@@ -1,0 +1,74 @@
+✔ CLI is explicit admit/run only with exact absolute spec and SHA flags (0.945ms)
+✔ raw pin compares actual bytes and refuses unchanged-size tampering (0.3777ms)
+✔ only the exact source, profile, tools, budgets and two original commands validate (1.9605ms)
+✔ read-only admit verifies source, original marker, admission and imports without claiming or writing (1.0459ms)
+✔ spec raw hash is checked before facts, source or a claim (0.604ms)
+✔ source refusal leaves the once and all outputs absent (0.5271ms)
+✔ metadata refusal leaves the once and all outputs absent (0.7144ms)
+✔ native refusal leaves the once and all outputs absent (0.5218ms)
+✔ existing oncePath refuses before any claim/init/G (0.406ms)
+✔ existing generationRoot refuses before any claim/init/G (0.7444ms)
+✔ existing executionRoot refuses before any claim/init/G (0.3445ms)
+✔ existing tempRoot refuses before any claim/init/G (0.273ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.3581ms)
+✔ existing resultPath refuses before any claim/init/G (0.3006ms)
+✔ original old marker pin refusal prevents any new attempt (0.384ms)
+✔ claim is durable before preparation/init, init failure records G=0 and stops (0.7745ms)
+✔ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.5778ms)
+✔ once prevents a second invocation after a completed failed qualification (0.8154ms)
+✔ G zero with reader/proof failure does not become a qualification pass (0.547ms)
+✔ only init then original no-flags G then reader/proof can reach qualification success (0.7861ms)
+✔ a signalled or launch-error G cannot use its numeric zero as success (0.6196ms)
+✔ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2779ms)
+✖ CLI entry recognizes the C alias by physical identity without running when merely imported (0.6876ms)
+✖ real parent rejects execArgv, NODE_OPTIONS or test context injection before admission (0.1614ms)
+✔ prepare failure consumes the once but starts neither init nor G and preserves failure result (0.3998ms)
+✔ post-run preservation-pin drift invalidates qualification success without repeating G (0.397ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 24
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.9336
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:85:1
+✖ CLI entry recognizes the C alias by physical identity without running when merely imported (0.6876ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:86:58)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:91:1
+✖ real parent rejects execArgv, NODE_OPTIONS or test context injection before admission (0.1614ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:92:58)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

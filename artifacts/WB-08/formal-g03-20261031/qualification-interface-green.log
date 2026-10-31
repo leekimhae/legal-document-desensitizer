@@ -1,0 +1,38 @@
+✔ CLI is explicit admit/run only with exact absolute spec and SHA flags (0.8932ms)
+✔ raw pin compares actual bytes and refuses unchanged-size tampering (0.4861ms)
+✔ only the exact source, profile, tools, budgets and two original commands validate (2.1085ms)
+✔ read-only admit verifies source, original marker, admission and imports without claiming or writing (1.6188ms)
+✔ spec raw hash is checked before facts, source or a claim (0.8612ms)
+✔ source refusal leaves the once and all outputs absent (0.6766ms)
+✔ metadata refusal leaves the once and all outputs absent (0.7348ms)
+✔ native refusal leaves the once and all outputs absent (0.6564ms)
+✔ existing oncePath refuses before any claim/init/G (0.3717ms)
+✔ existing generationRoot refuses before any claim/init/G (0.9666ms)
+✔ existing executionRoot refuses before any claim/init/G (0.7764ms)
+✔ existing tempRoot refuses before any claim/init/G (0.2977ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.2869ms)
+✔ existing resultPath refuses before any claim/init/G (0.2583ms)
+✔ original old marker pin refusal prevents any new attempt (0.4266ms)
+✔ claim is durable before preparation/init, init failure records G=0 and stops (0.7399ms)
+✔ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.5543ms)
+✔ once prevents a second invocation after a completed failed qualification (0.5738ms)
+✔ G zero with reader/proof failure does not become a qualification pass (0.5559ms)
+✔ only init then original no-flags G then reader/proof can reach qualification success (0.731ms)
+✔ a signalled or launch-error G cannot use its numeric zero as success (0.7519ms)
+✔ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2975ms)
+✔ CLI entry recognizes the C alias by physical identity without running when merely imported (0.1468ms)
+✔ real parent rejects execArgv, NODE_OPTIONS or test context injection before admission (0.2024ms)
+✔ prepare failure consumes the once but starts neither init nor G and preserves failure result (0.5512ms)
+✔ post-run preservation-pin drift invalidates qualification success without repeating G (0.4077ms)
+✔ admission preserves the original logical generationRoot and resolves it under the bound source (0.5014ms)
+✔ actual checker-style E:/ file pins retain exact bytes/hash and accept only the same fixed target (3.2647ms)
+✔ old UI marker specification keeps the actual authorized 412 bytes (0.1818ms)
+✔ parent SystemRoot cannot point the original Native builders away from pinned C Windows CSC (0.1439ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.8024

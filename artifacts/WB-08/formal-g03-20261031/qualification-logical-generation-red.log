@@ -1,0 +1,48 @@
+✔ CLI is explicit admit/run only with exact absolute spec and SHA flags (1.0917ms)
+✔ raw pin compares actual bytes and refuses unchanged-size tampering (0.3787ms)
+✔ only the exact source, profile, tools, budgets and two original commands validate (1.6579ms)
+✔ read-only admit verifies source, original marker, admission and imports without claiming or writing (1.1418ms)
+✔ spec raw hash is checked before facts, source or a claim (0.738ms)
+✔ source refusal leaves the once and all outputs absent (0.5857ms)
+✔ metadata refusal leaves the once and all outputs absent (0.5312ms)
+✔ native refusal leaves the once and all outputs absent (0.4485ms)
+✔ existing oncePath refuses before any claim/init/G (0.3879ms)
+✔ existing generationRoot refuses before any claim/init/G (0.7427ms)
+✔ existing executionRoot refuses before any claim/init/G (0.2816ms)
+✔ existing tempRoot refuses before any claim/init/G (0.2711ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.2928ms)
+✔ existing resultPath refuses before any claim/init/G (0.2174ms)
+✔ original old marker pin refusal prevents any new attempt (0.286ms)
+✔ claim is durable before preparation/init, init failure records G=0 and stops (0.6807ms)
+✔ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.5158ms)
+✔ once prevents a second invocation after a completed failed qualification (0.8185ms)
+✔ G zero with reader/proof failure does not become a qualification pass (0.8247ms)
+✔ only init then original no-flags G then reader/proof can reach qualification success (0.8602ms)
+✔ a signalled or launch-error G cannot use its numeric zero as success (0.619ms)
+✔ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2822ms)
+✔ CLI entry recognizes the C alias by physical identity without running when merely imported (0.1364ms)
+✔ real parent rejects execArgv, NODE_OPTIONS or test context injection before admission (0.1202ms)
+✔ prepare failure consumes the once but starts neither init nor G and preserves failure result (0.5942ms)
+✔ post-run preservation-pin drift invalidates qualification success without repeating G (0.4948ms)
+✖ admission preserves the original logical generationRoot and resolves it under the bound source (0.3787ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.6777
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:101:1
+✖ admission preserves the original logical generationRoot and resolves it under the bound source (0.3787ms)
+  Error: ADMISSION_CONFIG
+      at check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:10:108)
+      at validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:46:2)
+      at preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:58:55)
+      at async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:66:17)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:102:120)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

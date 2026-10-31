@@ -1,0 +1,23 @@
+{
+  "productSource": "7b59e84c4de3c500e41376752c944cc3a1739638",
+  "owner": "desktop/electron/workspace/register.ts",
+  "ownerRawSha256": "9707b50fd3f1ef1b8b9a1b4b55e3b71872960821225f48e86698e4fb9e3a7fea",
+  "overload": "showOpenDialog(window, options)",
+  "windowTitle": "卷宗工作台",
+  "create": {
+    "title": "选择发布父目录（将新建 02_Agent脱敏材料）",
+    "buttonLabel": "在此创建发布区",
+    "properties": ["openDirectory", "dontAddToRecent"]
+  },
+  "files": {
+    "title": "选择要安全导入的案件材料",
+    "buttonLabel": "安全导入",
+    "properties": ["openFile", "multiSelections", "dontAddToRecent"],
+    "filters": [{"name": "支持的案件材料", "extensions": ["pdf", "docx", "txt", "html", "htm"]}]
+  },
+  "folder": {
+    "title": "选择要安全导入的材料文件夹",
+    "buttonLabel": "安全导入",
+    "properties": ["openDirectory", "dontAddToRecent"]
+  }
+}

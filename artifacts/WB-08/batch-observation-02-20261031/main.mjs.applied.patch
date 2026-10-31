@@ -1,0 +1,49 @@
+diff --git "a/C:\\Users\\29628\\Desktop\\2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266\\artifacts\\WB-08\\batch-observation-02-20261031\\application\\before\\main.mjs" "b/E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/RG64-20261024/batch-observation-01/control-02/main.mjs"
+index 48f71150..729506aa 100644
+--- "a/C:\\Users\\29628\\Desktop\\2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266\\artifacts\\WB-08\\batch-observation-02-20261031\\application\\before\\main.mjs"
++++ "b/E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/RG64-20261024/batch-observation-01/control-02/main.mjs"
+@@ -9,6 +9,7 @@ import {startAclRoots} from './acl-roots.mjs';
+ import {observeIpc,createRawObserverTee} from './passive-ipc.mjs';
+ import {driveUiFlow,checkUiReceipt,waitForUiResponse} from './ui-flow.mjs';
+ import {verifyPin,validateConfigShape} from './prepare-scene.mjs';
++import {createDialogInterface} from './dialog-interface.mjs';
+ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ export async function captureWindow(window,timeoutMs=60000){return (await waitForUiResponse(()=>window.webContents.capturePage(),timeoutMs,'UI_CAPTURE_TIMEOUT')).toPNG();}
+ export function assembleUiReceipt(flow,selectionPaths,records){
+@@ -36,12 +37,7 @@ export async function bootstrap(){
+  try{await observer.ready;if(faults.length)throw Error('OBSERVER_NOT_READY');
+  childProcess.spawn=capture.wrapSpawn(originalSpawn);syncBuiltinESMExports();
+  app.on('browser-window-created',(_event,created)=>{if(window){faults.push('UNEXPECTED_WINDOW');return;}window=created;observeIpc(created.webContents.ipc,x=>retain(ipcRecords,x));created.webContents.once('did-finish-load',()=>{loaded=true;});created.on('closed',()=>{closed=true;});});
+- const originalDialog=dialog.showOpenDialog;let createDialogs=0,materialDialogs=0;
+- dialog.showOpenDialog=function(...args){const options=args.find(a=>a&&typeof a==='object'&&typeof a.title==='string');let paths;
+-  if(options?.title==='选择发布父目录（将新建 02_Agent脱敏材料）'&&++createDialogs===1)paths=[join(config.runRoot,'publish-parent')];
+-  else if(options?.title==='选择要安全导入的案件材料'&&++materialDialogs===1)paths=[...selectionPaths];
+-  else{retain(uiEvents,{kind:'unexpected-dialog',title:options?.title??null});return Reflect.apply(originalDialog,this,args);}
+-  retain(uiEvents,{kind:'file-dialog-selection',title:options.title,paths});return Promise.resolve({canceled:false,filePaths:paths});};
++ dialog.showOpenDialog=createDialogInterface({getWindow:()=>window,getIpcRecords:()=>ipcRecords,publishParent:join(config.runRoot,'publish-parent'),selectionPaths,record:event=>retain(uiEvents,event),onFault:fault=>faults.push(fault)});
+  await import(pathToFileURL(join(config.sourceRoot,'out/main/index.js')).href);
+  const loadDeadline=Date.now()+60000;while(!loaded){if(closed||Date.now()>loadDeadline||faults.length)throw Error('PRODUCTION_WINDOW_NOT_READY');await pause(50);}
+  flow=await driveUiFlow(window,{beforeParse(){if(faults.length||!capture.snapshot().diagnostics.complete||!raw.snapshot().complete)throw Error('OBSERVER_FAULT_BEFORE_CLICK');}},x=>retain(uiEvents,x));
+@@ -75,8 +71,8 @@ export async function bootstrap(){
+  // Product before-quit lifecycle owns cancellation/drain. Never app.exit/kill owned product processes.
+  app.quit();
+ }
+-if(process.versions.electron&&process.type==='browser')bootstrap().catch(async error=>{console.error('WB08 bootstrap failed',error);process.exitCode=4;const {app}=await import('electron');app.quit();});
+-
++if(process.versions.electron&&process.type==='browser')bootstrap().catch(async error=>{console.error('WB08 bootstrap failed',error);process.exitCode=4;const {app}=await import('electron');app.quit();});
++
+ export function collectPostchecks(config,receipt){
+  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if(!uuid.test(receipt.workspaceId??''))throw Error('POSTCHECK_WORKSPACE_ID');
+@@ -90,7 +86,7 @@ export function collectPostchecks(config,receipt){
+   routeRecords.push({path,bytes:raw.length,rawSha256:createHash('sha256').update(raw).digest('hex'),rawBase64:raw.toString('base64'),record:JSON.parse(raw)});
+  }
+  return {complete:!!audit.names&&!!sidecarRuntime.names&&!!mineruRuntime.names,sidecarRuntime,mineruRuntime,audit,leaseNames:audit.names?.filter(n=>n.startsWith('.path-lease'))??null,routeRecords};
+-}
+-
+-
+-
++}
++
++
++

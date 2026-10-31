@@ -1,0 +1,83 @@
+✔ CLI is explicit admit/run only with exact absolute spec and SHA flags (0.9267ms)
+✔ raw pin compares actual bytes and refuses unchanged-size tampering (0.3945ms)
+✔ only the exact source, profile, tools, budgets and two original commands validate (1.6959ms)
+✔ read-only admit verifies source, original marker, admission and imports without claiming or writing (1.5251ms)
+✔ spec raw hash is checked before facts, source or a claim (0.7302ms)
+✔ source refusal leaves the once and all outputs absent (0.5095ms)
+✔ metadata refusal leaves the once and all outputs absent (0.4442ms)
+✔ native refusal leaves the once and all outputs absent (0.5995ms)
+✔ existing oncePath refuses before any claim/init/G (0.4124ms)
+✔ existing generationRoot refuses before any claim/init/G (0.9116ms)
+✔ existing executionRoot refuses before any claim/init/G (0.4118ms)
+✔ existing tempRoot refuses before any claim/init/G (0.2454ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.4764ms)
+✔ existing resultPath refuses before any claim/init/G (0.2201ms)
+✔ original old marker pin refusal prevents any new attempt (0.3434ms)
+✔ claim is durable before preparation/init, init failure records G=0 and stops (0.6797ms)
+✔ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.474ms)
+✔ once prevents a second invocation after a completed failed qualification (0.7476ms)
+✔ G zero with reader/proof failure does not become a qualification pass (0.5878ms)
+✔ only init then original no-flags G then reader/proof can reach qualification success (0.7302ms)
+✔ a signalled or launch-error G cannot use its numeric zero as success (0.5922ms)
+✔ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.2757ms)
+✔ CLI entry recognizes the C alias by physical identity without running when merely imported (0.1395ms)
+✔ real parent rejects execArgv, NODE_OPTIONS or test context injection before admission (0.1571ms)
+✔ prepare failure consumes the once but starts neither init nor G and preserves failure result (0.4375ms)
+✔ post-run preservation-pin drift invalidates qualification success without repeating G (0.4207ms)
+✔ admission preserves the original logical generationRoot and resolves it under the bound source (0.3522ms)
+✖ actual checker-style E:/ file pins retain exact bytes/hash and accept only the same fixed target (0.455ms)
+✖ old UI marker specification keeps the actual authorized 412 bytes (0.6756ms)
+✖ parent SystemRoot cannot point the original Native builders away from pinned C Windows CSC (0.177ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 27
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.4135
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:105:1
+✖ actual checker-style E:/ file pins retain exact bytes/hash and accept only the same fixed target (0.455ms)
+  Error: ADMISSION_CONFIG
+      at check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:10:108)
+      at validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:46:2)
+      at preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:58:55)
+      at async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.mjs:66:17)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:107:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:112:1
+✖ old UI marker specification keeps the actual authorized 412 bytes (0.6756ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:112:135)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\qualification.test.mjs:113:1
+✖ parent SystemRoot cannot point the original Native builders away from pinned C Windows CSC (0.177ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/qualification.test.mjs:114:187)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

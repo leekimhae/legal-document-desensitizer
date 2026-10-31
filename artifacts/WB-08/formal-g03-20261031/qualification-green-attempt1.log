@@ -1,0 +1,30 @@
+✔ CLI is explicit admit/run only with exact absolute spec and SHA flags (0.9587ms)
+✔ raw pin compares actual bytes and refuses unchanged-size tampering (0.4063ms)
+✔ only the exact source, profile, tools, budgets and two original commands validate (1.6025ms)
+✔ read-only admit verifies source, original marker, admission and imports without claiming or writing (1.0126ms)
+✔ spec raw hash is checked before facts, source or a claim (0.4999ms)
+✔ source refusal leaves the once and all outputs absent (0.4655ms)
+✔ metadata refusal leaves the once and all outputs absent (0.4903ms)
+✔ native refusal leaves the once and all outputs absent (0.4317ms)
+✔ existing oncePath refuses before any claim/init/G (0.5199ms)
+✔ existing generationRoot refuses before any claim/init/G (0.8812ms)
+✔ existing executionRoot refuses before any claim/init/G (0.2969ms)
+✔ existing tempRoot refuses before any claim/init/G (0.545ms)
+✔ existing tempOwnerPath refuses before any claim/init/G (0.4896ms)
+✔ existing resultPath refuses before any claim/init/G (0.2162ms)
+✔ original old marker pin refusal prevents any new attempt (0.3224ms)
+✔ claim is durable before preparation/init, init failure records G=0 and stops (0.7031ms)
+✔ G exit 2 remains not-reproduced/2, preserves one actual attempt and never invokes reader (0.4825ms)
+✔ once prevents a second invocation after a completed failed qualification (0.8204ms)
+✔ G zero with reader/proof failure does not become a qualification pass (0.5602ms)
+✔ only init then original no-flags G then reader/proof can reach qualification success (0.6976ms)
+✔ a signalled or launch-error G cannot use its numeric zero as success (0.6351ms)
+✔ environment uses fresh owned TEMP and removes Node/Git injection while retaining normal system config (0.3056ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.2858

@@ -1,0 +1,287 @@
+✖ commit/node/config policy accepts only the fixed clean source (18.5116ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.7815ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4843ms)
+✖ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.1237ms)
+✖ fixed fresh paths are all inside the new main task directory (0.1153ms)
+✖ config adaptation preserves all original entry maps, renderer root and preload policy (0.2248ms)
+✔ each original input path and target shape is mandatory before any builder can run (0.9847ms)
+✔ missing, duplicate or non-callable original native hook is rejected (0.7665ms)
+✖ native replacement calls exactly the original three builders with the new explicit directory (0.1773ms)
+✖ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.2388ms)
+✖ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.2558ms)
+✖ build failure stops later targets and never retries (0.1396ms)
+✖ resolved output audit rejects a plugin redirect to old out or old cache (0.1183ms)
+✖ generated member policy rejects traversal, links, shared files and unexpected output files (0.3067ms)
+✖ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.0853ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 4
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.9242
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:26:1
+✖ commit/node/config policy accepts only the fixed clean source (18.5116ms)
+  AssertionError [ERR_ASSERTION]: validatePolicy policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:26:90)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:33:1
+✖ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.1237ms)
+  AssertionError [ERR_ASSERTION]: parseArgs policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:34:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:38:1
+✖ fixed fresh paths are all inside the new main task directory (0.1153ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:39:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:43:1
+✖ config adaptation preserves all original entry maps, renderer root and preload policy (0.2248ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:44:41)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:69:1
+✖ native replacement calls exactly the original three builders with the new explicit directory (0.1773ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:70:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:74:1
+✖ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.2388ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:75:56)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:78:1
+✖ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.2558ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:79:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:83:1
+✖ build failure stops later targets and never retries (0.1396ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:84:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:88:1
+✖ resolved output audit rejects a plugin redirect to old out or old cache (0.1183ms)
+  AssertionError [ERR_ASSERTION]: fixedPaths policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:89:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:93:1
+✖ generated member policy rejects traversal, links, shared files and unexpected output files (0.3067ms)
+  AssertionError [ERR_ASSERTION]: assertMember policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:96:154)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:98:1
+✖ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.0853ms)
+  AssertionError [ERR_ASSERTION]: assertSupervisorGraph policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:100:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

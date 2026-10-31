@@ -1,0 +1,20 @@
+{
+  "originalSourceSha256": "8c7418c73b7efaebcc4213f19fd85ebe15f2f17238e2b9099ca6170c2c11e5e6",
+  "instrumentedOnly": true,
+  "algorithmChanged": false,
+  "productionChanged": false,
+  "onlyInvoked": [
+    "VerifyRuntime",
+    "ReleasePins"
+  ],
+  "noMain": true,
+  "noPrepare": true,
+  "noAcl": true,
+  "noProfile": true,
+  "noJob": true,
+  "replacements": [
+    "    static string Digest(Stream stream) {",
+    "    static string Relative(string value)",
+    "static FileStream PinFile(string path) { PinDirectories(Path.GetDirectoryName(path));SafeFileHandle handle=PinOne(path,false);var stream=new FileStream(handle,FileAccess.Read);Pins.Add(stream);return stream; }"
+  ]
+}

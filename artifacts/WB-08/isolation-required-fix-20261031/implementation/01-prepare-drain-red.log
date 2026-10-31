@@ -1,0 +1,299 @@
+✖ 114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work (783.0413ms)
+✖ late prepared at the 60s boundary checks the absolute deadline even before polling (4.5008ms)
+✖ onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline (37.8346ms)
+✖ pending onPrepared is included in the same deadline; its late completion sends nothing (157.5141ms)
+✖ one large clock jump past original 60+120 cannot grant a fresh cleanup window (179.9896ms)
+✖ no prepared remains bounded by 60+120; terminate command is never repeated (168.944ms)
+✖ default cleanup budget stays 30000 rather than a hardcoded ordinary 120000 (90.4385ms)
+✖ prepared and native cleanup do not reset the shared deadline (160.7287ms)
+✖ cleaned just before the shared deadline fails only TIMEOUT, never succeeds (208.4687ms)
+✔ cleaned exactly at the shared deadline cannot race the polling timer into success/TIMEOUT (168.6763ms)
+✖ pending revoke consumes the same deadline and cannot send cleanup after it expires (103.178ms)
+✖ an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation (169.7767ms)
+✖ late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work (71.9334ms)
+✔ nonzero native close after late cleanup is still ISOLATION_REQUIRED (69.8827ms)
+✔ wrong job cannot complete timed-out preparation or cause work (164.5056ms)
+✔ forged cleaned cannot complete timed-out preparation or cause work (157.9551ms)
+✔ worker started cannot complete timed-out preparation or cause work (160.2328ms)
+✖ duplicate prepared does not reapply case grants or restart the preparation drain (155.1079ms)
+✖ started queued after the preparation deadline cannot deliver secret callback or first request (79.9325ms)
+✔ prepared/start/result within the bound still follows the normal successful path (70.0592ms)
+✔ preparation fatal before its deadline retains the existing 15-second termination rule (14.191ms)
+✖ started received after an earlier abort never calls secret hook or sends the first request (2.9545ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 7
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18368.0028
+
+✖ failing tests:
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:27:1
+✖ 114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work (783.0413ms)
+  AssertionError [ERR_ASSERTION]: the preparation drain must not use the running 15s kill
+  
+  1500 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:28:165)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1500,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:31:1
+✖ late prepared at the 60s boundary checks the absolute deadline even before polling (4.5008ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:32:103)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:34:1
+✖ onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline (37.8346ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at Object.noWork (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:24:27)
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:35:225)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:37:1
+✖ pending onPrepared is included in the same deadline; its late completion sends nothing (157.5141ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:38:167)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:40:1
+✖ one large clock jump past original 60+120 cannot grant a fresh cleanup window (179.9896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:41:79)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:43:1
+✖ no prepared remains bounded by 60+120; terminate command is never repeated (168.944ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  11999 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:44:102)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 11999,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:46:1
+✖ default cleanup budget stays 30000 rather than a hardcoded ordinary 120000 (90.4385ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2999 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:47:75)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2999,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:49:1
+✖ prepared and native cleanup do not reset the shared deadline (160.7287ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  11900 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:50:121)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 11900,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:52:1
+✖ cleaned just before the shared deadline fails only TIMEOUT, never succeeds (208.4687ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'ISOLATION_REQUIRED'
+  -   code: 'TIMEOUT'
+    }
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:53:132)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: 缺少必要的进程隔离。
+        at file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:90:24,
+    expected: { code: 'TIMEOUT' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:58:1
+✖ pending revoke consumes the same deadline and cannot send cleanup after it expires (103.178ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:59:166)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:61:1
+✖ an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation (169.7767ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:62:229)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:64:1
+✖ late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work (71.9334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:65:207)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:73:1
+✖ duplicate prepared does not reapply case grants or restart the preparation drain (155.1079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:74:172)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:76:1
+✖ started queued after the preparation deadline cannot deliver secret callback or first request (79.9325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:77:247)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:85:1
+✖ started received after an earlier abort never calls secret hook or sends the first request (2.9545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:86:146)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

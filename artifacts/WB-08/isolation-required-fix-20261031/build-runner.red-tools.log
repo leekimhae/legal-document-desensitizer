@@ -1,0 +1,76 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.795ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.8935ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4268ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.6589ms)
+✔ fixed fresh paths are all inside the new main task directory (0.2897ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8009ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.7502ms)
+✔ missing, duplicate or non-callable original native hook is rejected (0.9924ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.4498ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.886ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.4686ms)
+✔ build failure stops later targets and never retries (0.4491ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.5233ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.4445ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.2171ms)
+✖ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1824ms)
+✖ tool versions reject drift before records or builds can be created (0.0908ms)
+✔ caller cannot redirect even one fixed output or record path (0.4191ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.3265
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:103:1
+✖ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1824ms)
+  AssertionError [ERR_ASSERTION]: resolveToolEntries policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:105:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:108:1
+✖ tool versions reject drift before records or builds can be created (0.0908ms)
+  AssertionError [ERR_ASSERTION]: validateToolVersions policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:8:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:110:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

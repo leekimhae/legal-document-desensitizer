@@ -1,0 +1,29 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.8272ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.9125ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4325ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (1.0039ms)
+✔ fixed fresh paths are all inside the new main task directory (0.299ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8564ms)
+✔ each original input path and target shape is mandatory before any builder can run (4.1261ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.1807ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.4509ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.9109ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.5556ms)
+✔ build failure stops later targets and never retries (0.5234ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.698ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.655ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.3299ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1327ms)
+✔ tool versions reject drift before records or builds can be created (0.2286ms)
+✔ caller cannot redirect even one fixed output or record path (0.4444ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.3765ms)
+✔ current installed build tools resolve by ownership without importing or executing them (8.0571ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.1455ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.5639

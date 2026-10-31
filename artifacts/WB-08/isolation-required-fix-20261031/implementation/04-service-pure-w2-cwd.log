@@ -1,0 +1,26 @@
+✔ MinerU Main only accepts bounded initialization and rejects caller paths before spawning (2.7139ms)
+✔ MinerU Main serializes model jobs and returns ready only after native cleanup (8.1869ms)
+✔ MinerU close cancels the active job and waits for its cleanup (2.1751ms)
+✔ a clean model error remains normalized and does not disable subsequent jobs (1.43ms)
+✔ all concurrent callers observe the same fixed recovery failure (0.4833ms)
+✔ native integrity failures become specific errors only after successful recovery (1.1012ms)
+✔ Main refuses unprocessed recovery records even after a recovered event (2156.3628ms)
+✔ concurrent calls awaiting recovery reserve exactly one Job and close waits for it (5.9004ms)
+✔ closing during recovery prevents a waiting conversion from starting (0.3295ms)
+✔ shutdown retries retained failed lease cleanup and releases successful retries (0.266ms)
+✔ native recovery failures block workspace requests until explicit retry succeeds (0.3583ms)
+✔ every quit request waits for cleanup, including repeated last-window closure (0.8328ms)
+(node:37576) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ sidecar recovery uses its injected host factory (24.4547ms)
+✔ sidecar recovery keeps its default host constructor (18.1833ms)
+✔ sidecar normal uses its injected host factory (19.3107ms)
+✔ sidecar normal keeps its default host constructor (18.1018ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2586.5224

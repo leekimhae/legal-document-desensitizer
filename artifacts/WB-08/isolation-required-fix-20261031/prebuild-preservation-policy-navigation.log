@@ -1,0 +1,79 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.9327ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (1.05ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4626ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.8824ms)
+✔ fixed fresh paths are all inside the new main task directory (0.374ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (1.9701ms)
+✔ each original input path and target shape is mandatory before any builder can run (4.8059ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.3352ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.5043ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (1.0899ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.5197ms)
+✔ build failure stops later targets and never retries (0.45ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.5704ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.5564ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.2045ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1641ms)
+✔ tool versions reject drift before records or builds can be created (0.301ms)
+✔ caller cannot redirect even one fixed output or record path (0.4517ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.5055ms)
+✔ current installed build tools resolve by ownership without importing or executing them (12.171ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.184ms)
+✔ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.1656ms)
+✔ SystemRoot and esbuild executable override cannot redirect a verified tool (0.3185ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.6104ms)
+✔ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.1072ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (1.1226ms)
+✔ current CSC and esbuild files match the frozen real-path byte pins without executing them (14.9518ms)
+✔ C01 and G03 original failure hashes and one-shot markers remain unchanged (3344.0733ms)
+✔ the same ordinary job exceeded preparation then was forcibly closed without successful cleanup (1.1702ms)
+✔ no-ACL verification independently crossed prepare budget but warm retest is not claimed as an optimization (331.8418ms)
+✔ restricted filesystem refusal is kept separate from the actual product failure (79.0729ms)
+✔ original strict G evaluator and sources remain exactly pinned in immutable S (373.7732ms)
+✔ original 25 tracked dirty files and deletions are still preserved (117.8668ms)
+✔ sealed 41 originals still match their raw pins and retained source files (11220.4565ms)
+✔ one claimed launch failed before import and top parse; failure is never relabelled (3.4706ms)
+✔ startup recovery events cannot be counted as real G tasks or cleanup timings (1.2777ms)
+✔ missing screenshot and case-level postcheck remain explicit failures (1.1653ms)
+✔ cold audit and independent review keep G, full and both WB gates closed (44.9528ms)
+✔ delivery ZIP retains verified exact members and its unchanged SHA (0.9752ms)
+✔ all raw capsule members still match both originals and recorded SHA, including failure residue (2740.2639ms)
+✔ ZIP has unique safe member names and every member independently roundtrips to its original (5029.9822ms)
+✔ new budget is claimed once and exactly original init then no-flags G were actually executed (0.9694ms)
+✔ failed parent/worker and all four raw log members bind to this same actual run (1.6149ms)
+✔ isolation failure and missing ordinary proof remain failures even though Native rebuild matched (0.3467ms)
+✔ original previous failure and all 25 pre-existing dirty paths are preserved (6.6084ms)
+✔ empty Native postcheck cannot promote failed cleanup or authorize full/freeze (1.7564ms)
+✔ independent original proof and actual owning reader refuse this failed run (0.7095ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (8865.3104ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (112.4701ms)
+✖ initial project guidance remains bounded as historical records accumulate (1.2286ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (70.9607ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 50
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11572.6789
+
+✖ failing tests:
+
+test at tests\product\project-navigation.test.mjs:45:1
+✖ initial project guidance remains bounded as historical records accumulate (1.2286ms)
+  AssertionError [ERR_ASSERTION]: docs/项目导航.md exceeds its startup reading budget (8192 bytes)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:48:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

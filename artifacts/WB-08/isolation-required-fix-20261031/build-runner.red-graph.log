@@ -1,0 +1,63 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.8999ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.9973ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4514ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.7195ms)
+✔ fixed fresh paths are all inside the new main task directory (0.325ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8853ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.849ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.1641ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.4601ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.9262ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.4822ms)
+✔ build failure stops later targets and never retries (0.442ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.6101ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.4312ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.2193ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1303ms)
+✔ tool versions reject drift before records or builds can be created (0.2574ms)
+✔ caller cannot redirect even one fixed output or record path (0.5048ms)
+✖ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.5634ms)
+✔ current installed build tools resolve by ownership without importing or executing them (953.4592ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1060.8711
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:119:1
+✖ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.5634ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'main',
+        'emitted',
+  +     'E:/removed.ts'
+  +   ],
+  +   [
+  +     'main',
+  +     'emitted',
+        'E:/used.ts'
+      ]
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:123:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'main', 'emitted', 'E:/removed.ts' ], [ 'main', 'emitted', 'E:/used.ts' ] ],
+    expected: [ [ 'main', 'emitted', 'E:/used.ts' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

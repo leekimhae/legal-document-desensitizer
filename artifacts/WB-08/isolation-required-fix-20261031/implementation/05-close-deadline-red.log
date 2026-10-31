@@ -1,0 +1,52 @@
+✔ 114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work (62.101ms)
+✔ late prepared at the 60s boundary checks the absolute deadline even before polling (0.8696ms)
+✔ onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline (25.858ms)
+✔ pending onPrepared is included in the same deadline; its late completion sends nothing (27.5195ms)
+✔ one large clock jump past original 60+120 cannot grant a fresh cleanup window (0.5569ms)
+✔ no prepared remains bounded by 60+120; terminate command is never repeated (81.0608ms)
+✔ default cleanup budget stays 30000 rather than a hardcoded ordinary 120000 (64.4258ms)
+✔ prepared and native cleanup do not reset the shared deadline (88.7272ms)
+✔ cleaned just before the shared deadline fails only TIMEOUT, never succeeds (94.9206ms)
+✔ cleaned exactly at the shared deadline cannot race the polling timer into success/TIMEOUT (102.8477ms)
+✔ pending revoke consumes the same deadline and cannot send cleanup after it expires (63.4821ms)
+✔ an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation (47.1656ms)
+✔ late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work (47.6488ms)
+✔ nonzero native close after late cleanup is still ISOLATION_REQUIRED (54.3427ms)
+✔ wrong job cannot complete timed-out preparation or cause work (47.9767ms)
+✔ forged cleaned cannot complete timed-out preparation or cause work (48.1802ms)
+✔ worker started cannot complete timed-out preparation or cause work (46.4947ms)
+✔ duplicate prepared does not reapply case grants or restart the preparation drain (97.0308ms)
+✔ started queued after the preparation deadline cannot deliver secret callback or first request (54.9663ms)
+✔ prepared/start/result within the bound still follows the normal successful path (49.2899ms)
+✔ preparation fatal before its deadline retains the existing 15-second termination rule (7.6269ms)
+✔ started received after an earlier abort never calls secret hook or sends the first request (7.6906ms)
+✖ actual close at the shared deadline is isolation failure even when cleaned arrived earlier and poll has not run (97.0695ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1523.5137
+
+✖ failing tests:
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:88:1
+✖ actual close at the shared deadline is isolation failure even when cleaned arrived earlier and poll has not run (97.0695ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'TIMEOUT'
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:89:258)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'TIMEOUT',
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

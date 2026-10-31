@@ -1,0 +1,61 @@
+{
+  "scope": "WB08-ISOLATION-ROOT-01",
+  "worktree": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件",
+  "head": "cf1a1d93ea694841111ce31a45cbbf501cfed87b",
+  "files": [
+    {
+      "file": "desktop/electron/sidecar/supervisor.ts",
+      "bytes": 9440,
+      "rawSha256": "f9593ae1d9b488842beeb2ae2f4d88dedecae2d9261957b5d8ad9339830695dc"
+    },
+    {
+      "file": "tests/product/sidecar-prepare-drain.test.mjs",
+      "bytes": 14062,
+      "rawSha256": "714236ade7a72b8f4d95faefbaf9746bdcac51bfab9e68ed5b7200ea38735309"
+    }
+  ],
+  "existingSupervisorTestUnchanged": true,
+  "finalTests": {
+    "failed": 0,
+    "tests": 81,
+    "passed": 81,
+    "exitCode": 0,
+    "files": 5,
+    "log": "10-final-affected-pure-green.log",
+    "skipped": 0
+  },
+  "newBehaviorTests": 30,
+  "staticChecks": [
+    {
+      "file": "desktop/electron/sidecar/supervisor.ts",
+      "exitCode": 0,
+      "output": []
+    },
+    {
+      "file": "tests/product/sidecar-prepare-drain.test.mjs",
+      "exitCode": 0,
+      "output": []
+    },
+    {
+      "kind": "git-diff-check",
+      "exitCode": 0,
+      "output": []
+    }
+  ],
+  "patch": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\isolation-required-fix-20261031\\implementation\\supervisor-prepare-drain-final.patch",
+    "rawSha256": "f5ff497c31b33eea14712a8549690c6a9b7b1d962168173c75673e964b0d8f03"
+  },
+  "cwdCorrection": "03 was run from Main and read Main-relative fixtures; original failures retained. Correct W2 run04 16/16; final run10 W2 81/81.",
+  "nativeExecuted": false,
+  "modelsExecuted": false,
+  "GExecuted": false,
+  "UIExecuted": false,
+  "fullRegressionExecuted": false,
+  "committed": false,
+  "limits": [
+    "No C# or performance optimization",
+    "No production/G timing acceptance",
+    "Root owns independent review, integration, build and commits"
+  ]
+}

@@ -1,0 +1,18 @@
+# WB08-ISOLATION-ROOT-01：准备超时后的安全收束修复
+
+用户要求：查明并修复G03的ISOLATION_REQUIRED；测试、独审、集成核验。真实G/UI批次预算均0，不跑完整回归、不冻结，目标机等开机。旧C01与G03原件/marker/源码现场不动。
+
+已证实链条：普通prepare未到prepared，约60秒发terminate、再约15秒强杀，close(null)和journal残留使supervisor正确按未完成隔离清理报ISOLATION_REQUIRED。Native Main同步Prepare，校验未返回前读不到terminate。只读原VerifyRuntime独立耗时114644.1212ms，超过60秒；CPU3484ms。后续同原二进制1695.5775ms，缓存状态未知，不能据此声称buffer优化或OS扫描根因；没有证据命名Defender/磁盘/mutex为唯一原因。
+
+修复设计：保持原prepareTimeout/default60000和实际ordinary cleanup120000全部不变。准备期限到达后立即记TIMEOUT、发一次host.terminate，但为尚未返回prepared的原生准备保留一个已配置cleanupTimeout窗口。这个窗口锚定原准备绝对截止起算，在迟到prepared、case撤权和native cleanup之间共用，不因事件重置。迟到prepared仅进入原清理路径；禁止host.run/request/成功结果。若窗口耗尽、revoke失败、cleaned/close0缺失，仍ISOLATION_REQUIRED。正常作业和已进入运行阶段的取消/终止15秒逻辑不变。不跳SHA、不绕权限、不把慢准备作业视为成功。
+
+选择理由：这是已证实的强杀与残留链条的直接修复；不对未证实的文件读缓冲/硬件原因进行猜测性性能改造。慢准备仍失败TIMEOUT，G依旧必须满足所有原条件，未来真实实跑另行授权。
+
+实施：复用W2（cf1a1d93，业务scope与7b相同且clean）。仅supervisor.ts、相应纯单元测试和本次文档/记录。S继续固定7b，C01和G03所有标记原样。新产物只进新任务目录，不覆盖旧33文件/旧收据。
+
+验收：模拟原114.6秒准备→原60秒已拒绝→一个共用清理窗口内清理关闭后只能TIMEOUT；无ready、迟到临界、撤权失败、close非0、伪造cleaned、重复prepared等保持失败；正常路径不变。相关产品单元/静态集成、独审与新候选构建绑定核验，不运行整套pnpm test/full或任何acceptance:G/UI入口。
+独审补充边界：过期prepared不得调用新增ACL的onPrepared；已进入onPrepared但跨准备截止，返回后也禁止run。started在期限后/已有失败时不发secret或request。共用期限覆盖pending hook和实际close，未触发timer也必须在最终settle核绝对时间。到期锁ISO，迟到hook/cleaned/close不得改回TIMEOUT或续发命令；协议异常不新建drain。
+
+集成版本说明：主分支相对7b有161份历史业务差异，不能合并迁移。W2基于7b实施并构建本次候选；Root仅将已审同一supervisor与新测试同步到主工作区另行验证，原25dirty及其他历史差异保持。候选receipt如实绑定W2具体提交，不宣称主分支与W2全量同版。
+
+协议异常收束：onPrepared异步异常显式沿原撤权清理处理；非法帧/错job/错误状态不能创建准备排空窗口。若已有排空窗口，后续协议fatal不得被TIMEOUT吞掉，有效截止取原截止与fault后15秒的较早值，绝不延长；ISO保持最高优先。

@@ -1,0 +1,199 @@
+diff --git a/desktop/electron/sidecar/supervisor.ts b/desktop/electron/sidecar/supervisor.ts
+index 3dfc0c9c..cf6af23c 100644
+--- a/desktop/electron/sidecar/supervisor.ts
++++ b/desktop/electron/sidecar/supervisor.ts
+@@ -30,10 +30,25 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
+     let phase:'preparing'|'starting'|'running'|'exited'|'cleaning'|'cleaned'='preparing';
+     let conversation:SidecarConversation|null=null,terminal:Terminal|null=null,reason:string|null=null;
+     let finished=false,prepared=false,exited=false,cancelSent=false,terminated=false,caseCleaned=false,requestSent=false;
+-    let queue=Promise.resolve(),queued=0;let deadline=performance.now()+(hooks.prepareTimeoutMs??60_000);
++    let queue=Promise.resolve(),queued=0;const prepareDeadline=performance.now()+(hooks.prepareTimeoutMs??60_000);let deadline=prepareDeadline;
++    let preparationDrainDeadline:number|null=null,preparationDrainExpired=false;
+     const control=(type:string)=>({protocolVersion:1,type,jobId:input.jobId});
+-    const send=(message:unknown)=>{try {host.send(message);}catch {host.terminate();}};
+-    const terminate=()=>{if(terminated)return;terminated=true;send(control('host.terminate'));deadline=performance.now()+15_000;};
++    const send=(message:unknown)=>{if(finished||preparationDrainExpired)return;try {host.send(message);}catch {host.terminate();}};
++    const terminate=()=>{if(finished||terminated)return;terminated=true;send(control('host.terminate'));deadline=performance.now()+15_000;};
++    const expirePreparationDrain=()=>{
++      if(preparationDrainDeadline===null||performance.now()<preparationDrainDeadline)return false;
++      if(finished)return true;
++      preparationDrainExpired=true;reason='ISOLATION_REQUIRED';host.terminate();settleClose(null);return true;
++    };
++    const checkPreparationDeadline=()=>{
++      if(phase==='preparing'&&!terminated&&performance.now()>=prepareDeadline){
++        reason??='TIMEOUT';terminated=true;
++        // One existing cleanup budget covers pending preparation, case revocation and native cleanup.
++        preparationDrainDeadline=prepareDeadline+(hooks.cleanupTimeoutMs??30_000);deadline=preparationDrainDeadline;
++        send(control('host.terminate'));
++      }
++      return expirePreparationDrain();
++    };
+     const cancel=(code:'CANCELLED'|'TIMEOUT')=>{
+       if(finished||phase==='cleaned'||phase==='cleaning'||exited)return;
+       reason??=code;
+@@ -41,24 +56,30 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
+     };
+     const fatal=()=>{reason??='PROTOCOL_ERROR';terminate();};
+     const cleanup=async()=>{
+-      if(phase==='cleaning'||phase==='cleaned')return;
+-      phase='cleaning';deadline=performance.now()+(hooks.cleanupTimeoutMs??30_000);
+-      try {await hooks.onExited(reason?null:terminal);caseCleaned=true;}catch {reason='ISOLATION_REQUIRED';host.terminate();return;}
++      if(finished||expirePreparationDrain()||phase==='cleaning'||phase==='cleaned')return;
++      phase='cleaning';deadline=preparationDrainDeadline??performance.now()+(hooks.cleanupTimeoutMs??30_000);
++      try {await hooks.onExited(reason?null:terminal);if(finished||expirePreparationDrain())return;caseCleaned=true;}catch {if(finished)return;reason='ISOLATION_REQUIRED';host.terminate();return;}
+       send(control('host.cleanup'));
+     };
+     const onMessage=async(raw:unknown)=>{
++      if(finished||expirePreparationDrain())return;
+       const native=hostEventSchema.safeParse(raw);
+       if(native.success) {
+         const message=native.data;
+         if(message.event==='failed'){reason??='TRANSPORT_ERROR';terminate();return;}
+         if(message.event==='recovered'||message.jobId!==input.jobId)throw Error();
+         if(message.event==='prepared') {
+-          if(prepared||phase!=='preparing')throw Error();prepared=true;
++          if(prepared||phase!=='preparing')throw Error();
++          if(checkPreparationDeadline())return;prepared=true;
++          if(reason||hooks.signal.aborted){reason??='CANCELLED';await cleanup();return;}
+           await hooks.onPrepared(message.sid);
++          if(finished||checkPreparationDeadline())return;
+           if(reason||hooks.signal.aborted){reason??='CANCELLED';await cleanup();return;}
+           phase='starting';send({...control('host.run'),...(hooks.workingDirectory?{workingDirectory:hooks.workingDirectory}:{})});
+         } else if(message.event==='started') {
+-          if(phase!=='starting')throw Error();phase='running';conversation=new SidecarConversation(input);deadline=Infinity;
++          if(phase!=='starting')throw Error();
++          if(reason||hooks.signal.aborted||performance.now()>=deadline){reason??=hooks.signal.aborted?'CANCELLED':'TIMEOUT';terminate();return;}
++          phase='running';conversation=new SidecarConversation(input);deadline=Infinity;
+           hooks.onStarted?.(message.pid);
+           send(input);requestSent=true;if(reason==='CANCELLED'||reason==='TIMEOUT')cancel(reason);
+         } else if(message.event==='exited') {
+@@ -79,20 +100,24 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
+       else if(message?.type==='recovery.state') hooks.onRecovery?.(message);
+     };
+     const listener=(message:unknown)=>{if(queued>=128){fatal();return;}queued++;queue=queue.then(()=>onMessage(message)).catch(async()=>{
++      if(finished||expirePreparationDrain())return;
+       reason??='PROTOCOL_ERROR';if(prepared&&phase==='preparing')await cleanup();else terminate();
+     }).finally(()=>{queued--;});};
+     const abort=()=>cancel('CANCELLED');
+-    const close=(code:number|null)=>{void queue.then(()=>{
+-      if(finished)return;finished=true;clearInterval(timer);hooks.signal.removeEventListener('abort',abort);
++    const settleClose=(code:number|null)=>{
++      if(finished)return;
++      if(preparationDrainDeadline!==null&&performance.now()>=preparationDrainDeadline)reason='ISOLATION_REQUIRED';
++      finished=true;clearInterval(timer);hooks.signal.removeEventListener('abort',abort);
+       host.removeListener('message',listener);host.removeListener('fault',fatal);host.removeListener('close',close);
+       // Cleanup failures take precedence over a user cancellation or timeout.
+       if(phase!=='cleaned'||!caseCleaned||code!==0)reason='ISOLATION_REQUIRED';
+       if(reason)reject(new SidecarError(reason));else if(terminal)resolve(terminal);else reject(new SidecarError('TRANSPORT_ERROR'));
+-    });};
++    };
++    const close=(code:number|null)=>{if(preparationDrainExpired)settleClose(code);else void queue.then(()=>settleClose(code));};
+     const timer=setInterval(()=>{
+       if(finished)return;
+       if(conversation&&!terminal&&!exited) {const state=conversation.poll();if(state.cancel){reason??='TIMEOUT';cancelSent=true;send(state.cancel);}if(state.terminate)terminate();}
+-      if(performance.now()>=deadline) {reason??='TIMEOUT';if(terminated||phase==='cleaning'||phase==='cleaned')host.terminate();else terminate();}
++      if(performance.now()>=deadline) {reason??='TIMEOUT';if(checkPreparationDeadline()||preparationDrainDeadline!==null)return;if(terminated||phase==='cleaning'||phase==='cleaned')host.terminate();else terminate();}
+     },10);
+     host.on('message',listener);host.on('fault',fatal);host.on('close',close);
+     hooks.signal.addEventListener('abort',abort,{once:true});if(hooks.signal.aborted)abort();
+diff --git a/tests/product/sidecar-prepare-drain.test.mjs b/tests/product/sidecar-prepare-drain.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/product/sidecar-prepare-drain.test.mjs
+@@ -0,0 +1,96 @@
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {EventEmitter} from 'node:events';
++import test from 'node:test';
++import {superviseConversation} from '../../desktop/electron/sidecar/supervisor.ts';
++const tick=()=>new Promise(resolve=>setImmediate(resolve));
++const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
++class Host extends EventEmitter {
++ sent=[];kills=0;closes=0;closed=false;closeCode=0;autoClose=true;
++ send(message){this.sent.push(message);}
++ close(){this.closes++;if(this.autoClose&&!this.closed){this.closed=true;this.emit('close',this.closeCode);}}
++ terminate(){this.kills++;if(!this.closed){this.closed=true;this.emit('close',1);}}
++}
++function scenario(t,{cleanupTimeoutMs,onPrepared=async()=>{},onExited=async()=>{},onStarted=()=>{}}={}){
++ let now=0,preparedCalls=0,revokeCalls=0,startedCalls=0,outcome;
++ t.mock.method(performance,'now',()=>now);t.mock.timers.enable({apis:['setInterval']});
++ const host=new Host(),abort=new AbortController(),input={protocolVersion:1,type:'request',requestId:randomUUID(),jobId:randomUUID(),caseId:randomUUID(),method:'core.status',params:{},timeoutMs:5000};
++ const result=superviseConversation(host,input,{signal:abort.signal,cleanupTimeoutMs,onStarted:pid=>{startedCalls++;onStarted(pid);},onPrepared:async sid=>{preparedCalls++;await onPrepared(sid);},onExited:async terminal=>{revokeCalls++;await onExited(terminal);}});
++ result.then(value=>{outcome={value};},error=>{outcome={error};});
++ t.after(()=>{if(host.listenerCount('message'))host.terminate();});
++ const advance=async(ms,timers=true)=>{now+=ms;if(timers)t.mock.timers.tick(ms);await tick();};
++ const event=async(event,extra={})=>{host.emit('message',{protocolVersion:1,type:'host',event,jobId:input.jobId,...extra});await tick();};
++ const prepared=()=>event('prepared',{sid:'S-1-15-2-1-2-3-4-5-6-7'}),cleaned=()=>event('cleaned',{runtimeAclRemoved:true,profileDeleted:true});
++ const noWork=()=>{assert.equal(host.sent.some(x=>x.type==='host.run'||x.type==='request'),false);};
++ return {host,abort,input,result,advance,event,prepared,cleaned,noWork,get outcome(){return outcome;},get startedCalls(){return startedCalls;},get preparedCalls(){return preparedCalls;},get revokeCalls(){return revokeCalls;}};
++}
++test('114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);assert.deepEqual(s.host.sent.map(x=>x.type),['host.terminate']);await s.advance(15000);assert.equal(s.host.kills,0,'the preparation drain must not use the running 15s kill');
++ await s.advance(39644);await s.prepared();assert.equal(s.preparedCalls,0);assert.equal(s.revokeCalls,1);assert.deepEqual(s.host.sent.map(x=>x.type),['host.terminate','host.cleanup']);assert.equal(s.outcome,undefined);s.noWork();await s.cleaned();await assert.rejects(s.result,{code:'TIMEOUT'});
++});
++test('late prepared at the 60s boundary checks the absolute deadline even before polling',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000,false);await s.prepared();assert.equal(s.preparedCalls,0);assert.deepEqual(s.host.sent.map(x=>x.type),['host.terminate','host.cleanup']);s.noWork();await s.cleaned();await assert.rejects(s.result,{code:'TIMEOUT'});
++});
++test('onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline',async t=>{
++ const grant=deferred(),s=scenario(t,{cleanupTimeoutMs:120000,onPrepared:()=>grant.promise});await s.advance(59990);await s.prepared();assert.equal(s.preparedCalls,1);await s.advance(20,false);grant.resolve();await tick();s.noWork();assert.deepEqual(s.host.sent.map(x=>x.type),['host.terminate','host.cleanup']);await s.cleaned();await assert.rejects(s.result,{code:'TIMEOUT'});
++});
++test('pending onPrepared is included in the same deadline; its late completion sends nothing',async t=>{
++ const grant=deferred(),s=scenario(t,{cleanupTimeoutMs:120000,onPrepared:()=>grant.promise});await s.advance(59990);await s.prepared();await s.advance(120010);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');const sent=s.host.sent.length;grant.resolve();await tick();assert.equal(s.host.sent.length,sent);s.noWork();
++});
++test('one large clock jump past original 60+120 cannot grant a fresh cleanup window',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(200000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');assert.equal(s.host.sent.filter(x=>x.type==='host.terminate').length,1);assert.equal(s.host.kills,1);s.noWork();
++});
++test('no prepared remains bounded by 60+120; terminate command is never repeated',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);await s.advance(119999);assert.equal(s.host.kills,0);await s.advance(1);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');assert.equal(s.host.sent.filter(x=>x.type==='host.terminate').length,1);s.noWork();
++});
++test('default cleanup budget stays 30000 rather than a hardcoded ordinary 120000',async t=>{
++ const s=scenario(t);await s.advance(60000);await s.advance(29999);assert.equal(s.host.kills,0);await s.advance(1);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');
++});
++test('prepared and native cleanup do not reset the shared deadline',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);await s.advance(119000);await s.prepared();assert.equal(s.host.kills,0);await s.advance(1000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');s.noWork();
++});
++test('cleaned just before the shared deadline fails only TIMEOUT, never succeeds',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);await s.advance(119990);await s.prepared();await s.cleaned();await assert.rejects(s.result,{code:'TIMEOUT'});assert.equal(s.host.kills,0);s.noWork();
++});
++test('cleaned exactly at the shared deadline cannot race the polling timer into success/TIMEOUT',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);await s.advance(119990);await s.prepared();await s.advance(10,false);await s.cleaned();assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');s.noWork();
++});
++test('pending revoke consumes the same deadline and cannot send cleanup after it expires',async t=>{
++ const revoke=deferred(),s=scenario(t,{cleanupTimeoutMs:120000,onExited:()=>revoke.promise});await s.advance(60000);await s.advance(40000);await s.prepared();assert.equal(s.revokeCalls,1);await s.advance(80000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');const sent=s.host.sent.length;revoke.resolve();await tick();assert.equal(s.host.sent.length,sent);assert.equal(s.host.sent.some(x=>x.type==='host.cleanup'),false);s.noWork();
++});
++test('an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation',async t=>{
++ const revoke=deferred(),s=scenario(t,{cleanupTimeoutMs:120000,onExited:()=>revoke.promise});await s.advance(60000);await s.prepared();s.host.close();await tick();assert.equal(s.outcome,undefined);await s.advance(120000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');const sent=s.host.sent.length;revoke.resolve();await tick();assert.equal(s.host.sent.length,sent);s.noWork();
++});
++test('late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000,onExited:async()=>{throw Error('revoke refused');}});await s.advance(60000);await s.prepared();await assert.rejects(s.result,{code:'ISOLATION_REQUIRED'});assert.equal(s.preparedCalls,0);assert.equal(s.host.sent.some(x=>x.type==='host.cleanup'),false);s.noWork();
++});
++test('nonzero native close after late cleanup is still ISOLATION_REQUIRED',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});s.host.closeCode=9;await s.advance(60000);await s.prepared();await s.cleaned();await assert.rejects(s.result,{code:'ISOLATION_REQUIRED'});s.noWork();
++});
++for(const [name,event] of [['wrong job',{event:'prepared',jobId:'00000000-0000-4000-8000-000000000099',sid:'S-1-15-2-1-2-3-4-5-6-7'}],['forged cleaned',{event:'cleaned',runtimeAclRemoved:false,profileDeleted:true}],['worker started',{event:'started',pid:55}]])test(name+' cannot complete timed-out preparation or cause work',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);const {event:kind,...rest}=event;await s.event(kind,rest);await s.advance(120000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');s.noWork();
++});
++test('duplicate prepared does not reapply case grants or restart the preparation drain',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);await s.advance(119000);await s.prepared();await s.prepared();assert.equal(s.preparedCalls,0);assert.equal(s.revokeCalls,1);await s.advance(1000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');s.noWork();
++});
++test('started queued after the preparation deadline cannot deliver secret callback or first request',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(59990);await s.prepared();assert.equal(s.preparedCalls,1);assert.deepEqual(s.host.sent.map(x=>x.type),['host.run']);await s.advance(10,false);await s.event('started',{pid:44});assert.equal(s.startedCalls,0);assert.equal(s.host.sent.some(x=>x.type==='request'),false);await s.advance(15000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');
++});
++test('prepared/start/result within the bound still follows the normal successful path',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(59990);await s.prepared();await s.event('started',{pid:100});assert.deepEqual(s.host.sent.map(x=>x.type),['host.run','request']);s.host.emit('message',{protocolVersion:1,type:'result',requestId:s.input.requestId,jobId:s.input.jobId,caseId:s.input.caseId,sequence:1,result:{core:'ready'}});await tick();await s.event('exited',{exitCode:0,stderrBytes:0,treeReaped:true});await s.cleaned();assert.equal((await s.result).result.core,'ready');
++});
++test('preparation fatal before its deadline retains the existing 15-second termination rule',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(1000);s.host.emit('fault',Error('framing'));await tick();await s.advance(14999);assert.equal(s.host.kills,0);await s.advance(1);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');
++});
++test('started received after an earlier abort never calls secret hook or sends the first request',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(1000);await s.prepared();s.abort.abort();await s.event('started',{pid:44});assert.equal(s.startedCalls,0);assert.equal(s.host.sent.some(x=>x.type==='request'),false);await s.advance(15000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');
++});
++test('actual close at the shared deadline is isolation failure even when cleaned arrived earlier and poll has not run',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});s.host.autoClose=false;await s.advance(60000);await s.advance(119990);await s.prepared();await s.cleaned();assert.equal(s.outcome,undefined);await s.advance(10,false);s.host.emit('close',0);await tick();assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');s.noWork();
++});
++for(const [label,event] of [['wrong-job',{event:'prepared',jobId:'00000000-0000-4000-8000-000000000099',sid:'S-1-15-2-1-2-3-4-5-6-7'}],['invalid-schema',{event:'prepared',sid:'invalid'}]])test('protocol '+label+' at 70s before polling cannot acquire a fresh preparation drain',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(70000,false);const {event:kind,...rest}=event;await s.event(kind,rest);assert.deepEqual(s.host.sent.map(x=>x.type),['host.terminate']);await s.advance(14999);assert.equal(s.host.kills,0);await s.advance(1);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');assert.equal(s.preparedCalls,0);s.noWork();
++});
++test('a bad frame in an existing preparation drain cannot extend the original fixed deadline or cause work',async t=>{
++ const s=scenario(t,{cleanupTimeoutMs:120000});await s.advance(60000);await s.advance(119000);s.host.emit('message',{invalid:'frame'});await tick();await s.advance(1000);assert.equal(s.outcome?.error?.code,'ISOLATION_REQUIRED');assert.equal(s.host.sent.filter(x=>x.type==='host.terminate').length,1);s.noWork();
++});

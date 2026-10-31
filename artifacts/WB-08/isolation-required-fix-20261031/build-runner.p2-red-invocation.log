@@ -1,0 +1,163 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.8716ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.9395ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.494ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.7359ms)
+✔ fixed fresh paths are all inside the new main task directory (0.3116ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8541ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.9715ms)
+✔ missing, duplicate or non-callable original native hook is rejected (0.9818ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.4621ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (1.2807ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.4817ms)
+✔ build failure stops later targets and never retries (0.4739ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.6397ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.4509ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.1943ms)
+✖ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.2419ms)
+✖ tool versions reject drift before records or builds can be created (0.2876ms)
+✔ caller cannot redirect even one fixed output or record path (0.4257ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.3481ms)
+✖ current installed build tools resolve by ownership without importing or executing them (6.3335ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.1384ms)
+✖ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.1295ms)
+✖ SystemRoot and esbuild executable override cannot redirect a verified tool (0.1924ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.2721ms)
+✖ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.0683ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (0.2784ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 20
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.9958
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:105:1
+✖ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.2419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'E:/nested/@esbuild/win32-x64/esbuild.exe'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:112:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'E:/nested/@esbuild/win32-x64/esbuild.exe',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:114:1
+✖ tool versions reject drift before records or builds can be created (0.2876ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:117:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:129:1
+✖ current installed build tools resolve by ownership without importing or executing them (6.3335ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined
+      at Object.statSync (node:fs:1796:5)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:131:132)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:148:1
+✖ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.1295ms)
+  AssertionError [ERR_ASSERTION]: validateBinaryPins policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:10:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:148:104)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:149:1
+✖ SystemRoot and esbuild executable override cannot redirect a verified tool (0.1924ms)
+  AssertionError [ERR_ASSERTION]: validateBinaryPins policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:10:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:151:80)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\isolation-required-fix-20261031\build-runner.test.mjs:156:1
+✖ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.0683ms)
+  AssertionError [ERR_ASSERTION]: validateInvocation policy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:10:42)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/isolation-required-fix-20261031/build-runner.test.mjs:156:118)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

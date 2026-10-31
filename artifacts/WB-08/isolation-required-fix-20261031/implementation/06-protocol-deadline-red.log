@@ -1,0 +1,93 @@
+✔ 114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work (65.0441ms)
+✔ late prepared at the 60s boundary checks the absolute deadline even before polling (0.8056ms)
+✔ onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline (26.9144ms)
+✔ pending onPrepared is included in the same deadline; its late completion sends nothing (27.3865ms)
+✔ one large clock jump past original 60+120 cannot grant a fresh cleanup window (0.5033ms)
+✔ no prepared remains bounded by 60+120; terminate command is never repeated (83.3237ms)
+✔ default cleanup budget stays 30000 rather than a hardcoded ordinary 120000 (67.6904ms)
+✔ prepared and native cleanup do not reset the shared deadline (92.1028ms)
+✔ cleaned just before the shared deadline fails only TIMEOUT, never succeeds (96.3317ms)
+✔ cleaned exactly at the shared deadline cannot race the polling timer into success/TIMEOUT (99.0024ms)
+✔ pending revoke consumes the same deadline and cannot send cleanup after it expires (66.5244ms)
+✔ an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation (45.1788ms)
+✔ late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work (48.2459ms)
+✔ nonzero native close after late cleanup is still ISOLATION_REQUIRED (53.3937ms)
+✔ wrong job cannot complete timed-out preparation or cause work (44.3702ms)
+✔ forged cleaned cannot complete timed-out preparation or cause work (47.6973ms)
+✔ worker started cannot complete timed-out preparation or cause work (45.79ms)
+✔ duplicate prepared does not reapply case grants or restart the preparation drain (95.1408ms)
+✔ started queued after the preparation deadline cannot deliver secret callback or first request (53.2649ms)
+✔ prepared/start/result within the bound still follows the normal successful path (47.8123ms)
+✔ preparation fatal before its deadline retains the existing 15-second termination rule (7.6051ms)
+✔ started received after an earlier abort never calls secret hook or sends the first request (7.5662ms)
+✖ actual close at the shared deadline is isolation failure even when cleaned arrived earlier and poll has not run (94.975ms)
+✖ protocol wrong-job at 70s before polling cannot acquire a fresh preparation drain (7.017ms)
+✖ protocol invalid-schema at 70s before polling cannot acquire a fresh preparation drain (7.0363ms)
+✔ a bad frame in an existing preparation drain cannot extend the original fixed deadline or cause work (98.3696ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 23
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1606.7491
+
+✖ failing tests:
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:88:1
+✖ actual close at the shared deadline is isolation failure even when cleaned arrived earlier and poll has not run (94.975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'TIMEOUT'
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:89:258)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'TIMEOUT',
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:91:189
+✖ protocol wrong-job at 70s before polling cannot acquire a fresh preparation drain (7.017ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:92:277)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:91:189
+✖ protocol invalid-schema at 70s before polling cannot acquire a fresh preparation drain (7.0363ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:92:277)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

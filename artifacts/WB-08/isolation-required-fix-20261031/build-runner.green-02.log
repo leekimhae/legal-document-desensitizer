@@ -1,0 +1,26 @@
+✔ commit/node/config policy accepts only the fixed clean source (0.8044ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (1.063ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.4465ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.6655ms)
+✔ fixed fresh paths are all inside the new main task directory (0.303ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (0.8089ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.5525ms)
+✔ missing, duplicate or non-callable original native hook is rejected (0.9226ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.4164ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.8329ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.4594ms)
+✔ build failure stops later targets and never retries (0.4199ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.5613ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.4271ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.2042ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1148ms)
+✔ tool versions reject drift before records or builds can be created (0.2249ms)
+✔ caller cannot redirect even one fixed output or record path (0.3876ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.2432

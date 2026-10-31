@@ -1,0 +1,126 @@
+✔ 114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work (67.2929ms)
+✔ late prepared at the 60s boundary checks the absolute deadline even before polling (0.8583ms)
+✔ onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline (26.543ms)
+✔ pending onPrepared is included in the same deadline; its late completion sends nothing (30.4689ms)
+✔ one large clock jump past original 60+120 cannot grant a fresh cleanup window (0.5778ms)
+✔ no prepared remains bounded by 60+120; terminate command is never repeated (87.2373ms)
+✔ default cleanup budget stays 30000 rather than a hardcoded ordinary 120000 (67.1293ms)
+✔ prepared and native cleanup do not reset the shared deadline (94.4797ms)
+✔ cleaned just before the shared deadline fails only TIMEOUT, never succeeds (99.4496ms)
+✔ cleaned exactly at the shared deadline cannot race the polling timer into success/TIMEOUT (110.361ms)
+✔ pending revoke consumes the same deadline and cannot send cleanup after it expires (70.981ms)
+✔ an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation (49.3335ms)
+✔ late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work (50.199ms)
+✔ nonzero native close after late cleanup is still ISOLATION_REQUIRED (54.6086ms)
+✔ wrong job cannot complete timed-out preparation or cause work (53.5181ms)
+✔ forged cleaned cannot complete timed-out preparation or cause work (48.9436ms)
+✔ worker started cannot complete timed-out preparation or cause work (48.852ms)
+✔ duplicate prepared does not reapply case grants or restart the preparation drain (105.0199ms)
+✔ started queued after the preparation deadline cannot deliver secret callback or first request (57.9988ms)
+✔ prepared/start/result within the bound still follows the normal successful path (49.9375ms)
+✔ preparation fatal before its deadline retains the existing 15-second termination rule (8.1575ms)
+✔ started received after an earlier abort never calls secret hook or sends the first request (8.2446ms)
+✔ actual close at the shared deadline is isolation failure even when cleaned arrived earlier and poll has not run (100.3135ms)
+✔ protocol wrong-job at 70s before polling cannot acquire a fresh preparation drain (6.8848ms)
+✔ protocol invalid-schema at 70s before polling cannot acquire a fresh preparation drain (7.2405ms)
+✔ a bad frame in an existing preparation drain cannot extend the original fixed deadline or cause work (106.2196ms)
+✖ protocol fatal inside an existing preparation drain retains a 15s maximum without renewing the original budget (61.4288ms)
+✖ protocol fatal cannot be hidden by earlier TIMEOUT when native cleanup closes safely (51.4397ms)
+✖ protocol fatal cannot be hidden by earlier CANCELLED when native cleanup closes safely (50.6702ms)
+✖ onPrepared ACL rejection after crossing its deadline retains local cleanup and the original shared budget (49.0953ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 26
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1925.1342
+
+✖ failing tests:
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:97:1
+✖ protocol fatal inside an existing preparation drain retains a 15s maximum without renewing the original budget (61.4288ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'ISOLATION_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:98:226)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ISOLATION_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:100:44
+✖ protocol fatal cannot be hidden by earlier TIMEOUT when native cleanup closes safely (51.4397ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'TIMEOUT'
+  -   code: 'PROTOCOL_ERROR'
+    }
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:101:223)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: 操作已超时。
+        at settleClose (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:114:24)
+        at file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:116:108,
+    expected: { code: 'PROTOCOL_ERROR' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:100:44
+✖ protocol fatal cannot be hidden by earlier CANCELLED when native cleanup closes safely (50.6702ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'CANCELLED'
+  -   code: 'PROTOCOL_ERROR'
+    }
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:101:223)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: 操作已取消。
+        at settleClose (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:114:24)
+        at file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:116:108,
+    expected: { code: 'PROTOCOL_ERROR' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Home\worktrees\wb08-rg64-current-02\2026案件脱敏软件\tests\product\sidecar-prepare-drain.test.mjs:103:1
+✖ onPrepared ACL rejection after crossing its deadline retains local cleanup and the original shared budget (49.0953ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'host.terminate',
+      'host.cleanup'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-prepare-drain.test.mjs:104:225)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'host.cleanup' ],
+    expected: [ 'host.terminate', 'host.cleanup' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

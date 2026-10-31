@@ -1,0 +1,30 @@
+✔ 114644ms prepare exceeds unchanged 60s but drains within ordinary existing 120s, without new case grants or work (65.8553ms)
+✔ late prepared at the 60s boundary checks the absolute deadline even before polling (0.8141ms)
+✔ onPrepared entered before 60s cannot run after its awaited ACL hook crosses the deadline (26.9221ms)
+✔ pending onPrepared is included in the same deadline; its late completion sends nothing (28.6948ms)
+✔ one large clock jump past original 60+120 cannot grant a fresh cleanup window (0.638ms)
+✔ no prepared remains bounded by 60+120; terminate command is never repeated (92.4583ms)
+✔ default cleanup budget stays 30000 rather than a hardcoded ordinary 120000 (67.2008ms)
+✔ prepared and native cleanup do not reset the shared deadline (90.4518ms)
+✔ cleaned just before the shared deadline fails only TIMEOUT, never succeeds (111.8411ms)
+✔ cleaned exactly at the shared deadline cannot race the polling timer into success/TIMEOUT (103.7654ms)
+✔ pending revoke consumes the same deadline and cannot send cleanup after it expires (67.7848ms)
+✔ an early close waiting on revoke still settles isolation at the shared deadline, with no late continuation (47.1485ms)
+✔ late prepared with revoke failure remains ISOLATION_REQUIRED and never requests native cleanup/work (47.5873ms)
+✔ nonzero native close after late cleanup is still ISOLATION_REQUIRED (53.2849ms)
+✔ wrong job cannot complete timed-out preparation or cause work (46.6792ms)
+✔ forged cleaned cannot complete timed-out preparation or cause work (45.3884ms)
+✔ worker started cannot complete timed-out preparation or cause work (47.154ms)
+✔ duplicate prepared does not reapply case grants or restart the preparation drain (96.0693ms)
+✔ started queued after the preparation deadline cannot deliver secret callback or first request (55.0021ms)
+✔ prepared/start/result within the bound still follows the normal successful path (50.2188ms)
+✔ preparation fatal before its deadline retains the existing 15-second termination rule (7.4602ms)
+✔ started received after an earlier abort never calls secret hook or sends the first request (8.4709ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1475.8323

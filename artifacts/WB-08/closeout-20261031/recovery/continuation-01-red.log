@@ -1,0 +1,183 @@
+✖ continuation is explicitly selected and plan remains default (1.6467ms)
+✖ only this exact precompiler failure state is resumable (0.2132ms)
+✖ failure acceptance cannot silently promote any gate or actual batch (0.1239ms)
+✖ compiler artifacts or an earlier continuation refuse a second attempt (0.1074ms)
+✖ all 29 restored nonexecutables must still match before compiling (0.6914ms)
+✖ one existing executable refuses a supposed compiled0 continuation (0.1499ms)
+✖ frozen initial evidence rejects changed raw bytes (0.0985ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.0435
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:12:1
+✖ continuation is explicitly selected and plan remains default (1.6467ms)
+  AssertionError [ERR_ASSERTION]: parseContinuationMode implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:12:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:13:1
+✖ only this exact precompiler failure state is resumable (0.2132ms)
+  AssertionError [ERR_ASSERTION]: assertResumeReceipt implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:13:80)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:14:1
+✖ failure acceptance cannot silently promote any gate or actual batch (0.1239ms)
+  AssertionError [ERR_ASSERTION]: assertResumeReceipt implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:14:93)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:15:1
+✖ compiler artifacts or an earlier continuation refuse a second attempt (0.1074ms)
+  AssertionError [ERR_ASSERTION]: assertInitialStageNames implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:15:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:16:1
+✖ all 29 restored nonexecutables must still match before compiling (0.6914ms)
+  AssertionError [ERR_ASSERTION]: verifyPartialOut implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:16:89)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:17:1
+✖ one existing executable refuses a supposed compiled0 continuation (0.1499ms)
+  AssertionError [ERR_ASSERTION]: verifyPartialOut implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:17:90)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\continue-executables.test.mjs:18:1
+✖ frozen initial evidence rejects changed raw bytes (0.0985ms)
+  AssertionError [ERR_ASSERTION]: verifyFrozenEvidence implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:10:30)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/continue-executables.test.mjs:18:74)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

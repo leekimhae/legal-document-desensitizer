@@ -1,0 +1,47 @@
+✔ explicit CLI requires absolute config/output and SHA, with audit opt in only (0.9696ms)
+✔ valid raw closure remains read only and is distinct from missing timing coverage (5.7452ms)
+✔ raw tampering fails closure: capture.json (1.2804ms)
+✔ raw tampering fails closure: ipc.json (1.0017ms)
+✔ raw tampering fails closure: ui-events.json (1.0229ms)
+✔ raw tampering fails closure: ui-receipt.json (1.7566ms)
+✔ raw tampering fails closure: registrations.json (1.0878ms)
+✔ raw tampering fails closure: postchecks.json (0.998ms)
+✔ raw tampering fails closure: observer-201.stdout.bin (0.8886ms)
+✔ raw tampering fails closure: observer-201.stderr.bin (0.864ms)
+✔ raw tampering fails closure: window.png (0.7862ms)
+✔ config raw hash is verified before following an alternate runRoot (1.0411ms)
+✔ missing final independent pin fails: at-product-quit.sha256.json (0.9423ms)
+✔ missing final independent pin fails: postquit-checks.sha256.json (0.6954ms)
+✔ correctly repinned quit still fails lost close tail (0.8225ms)
+✔ correctly repinned quit still fails changed capture prefix (0.7462ms)
+✔ correctly repinned quit still fails lost IPC tail (0.6317ms)
+✔ correctly repinned quit still fails changed IPC prefix (0.6834ms)
+✔ correctly repinned quit still fails unsafe closure (1.1386ms)
+✔ initial registrations cannot be shortened or changed at quit (0.7007ms)
+✔ failed exit cannot be relabeled as complete (0.893ms)
+✔ signal exit cannot be relabeled as complete (0.7539ms)
+✔ launch error cannot be relabeled as complete (0.6921ms)
+✔ electron log bytes must match exit.electronLog pin (0.6733ms)
+✔ nonzero postquit residuals survive audit and invalidate coverage even if initial postchecks are empty (1.0104ms)
+✔ closure/residual gates override an otherwise satisfied timing predicate (0.1107ms)
+✔ changed current postquit directory cannot borrow an earlier empty snapshot (1.0005ms)
+✔ result pins must include every fixed file and exactly two paired observer stdout/stderr streams (2.672ms)
+✔ policy/source/config/claim/completion bindings are enforced independently of pure timing evaluation (3.7835ms)
+✔ only explicit audit writes one new file; collision preserves existing audit (1.7632ms)
+✔ audit output is never allowed inside the raw runRoot (0.2695ms)
+✔ malformed final events object is reported as missing evidence without throwing (0.707ms)
+✔ malformed final null event is reported as missing evidence without throwing (1.1963ms)
+✔ malformed final faults array is reported as missing evidence without throwing (0.6809ms)
+✔ raw-pinned malformed config paths fail closed without following them (0.7696ms)
+✔ raw-pinned config null cannot be an empty successful closure (0.4485ms)
+✔ raw-pinned config false cannot be an empty successful closure (0.3792ms)
+✔ raw-pinned config 0 cannot be an empty successful closure (0.3805ms)
+✔ complete synthetic protocol reaches the unchanged evaluator and measures both parent intervals without promoting G (4.2749ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.8061

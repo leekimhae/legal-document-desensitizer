@@ -1,0 +1,383 @@
+✖ plan is the default and restore requires its exact explicit flag (1.1803ms)
+✖ pin paths reject traversal, ADS, absolute paths and Windows aliases (0.1639ms)
+✖ pins reject case collisions, empty sets, wrong hashes and byte sizes (0.5687ms)
+✖ exact source tree rejects missing, extra and byte-drift files (0.2329ms)
+✖ residual Electron tree accepts only identical approved members (0.166ms)
+✖ source and target hardlinks are rejected (0.1077ms)
+✖ exclusive copy verifies source and creates independent exact target (0.1075ms)
+✖ copy refuses a mismatching source before target creation (0.0958ms)
+✖ copy cannot escape its target root (0.122ms)
+✖ exact Python restoration preserves before bytes and uses pinned HEAD only (0.1703ms)
+✖ unexpected Python raw bytes fail without any write (0.1259ms)
+✖ incorrect archived HEAD bytes are rejected without modifying Python (0.0972ms)
+✖ before record collision cannot overwrite original evidence (0.0803ms)
+✖ compiler environment strips injection and isolates TEMP without changing budgets (0.0718ms)
+✖ only the four original compiler entry points can be selected (0.0969ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 0
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.1529
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:13:1
+✖ plan is the default and restore requires its exact explicit flag (1.1803ms)
+  AssertionError [ERR_ASSERTION]: parseMode implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:14:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:17:1
+✖ pin paths reject traversal, ADS, absolute paths and Windows aliases (0.1639ms)
+  AssertionError [ERR_ASSERTION]: normalizePins implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:18:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:22:1
+✖ pins reject case collisions, empty sets, wrong hashes and byte sizes (0.5687ms)
+  AssertionError [ERR_ASSERTION]: normalizePins implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:23:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:26:1
+✖ exact source tree rejects missing, extra and byte-drift files (0.2329ms)
+  AssertionError [ERR_ASSERTION]: assertPinnedTree implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:27:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:31:1
+✖ residual Electron tree accepts only identical approved members (0.166ms)
+  AssertionError [ERR_ASSERTION]: assertPinnedTree implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:32:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:35:1
+✖ source and target hardlinks are rejected (0.1077ms)
+  AssertionError [ERR_ASSERTION]: verifyPinFile implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:36:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:38:1
+✖ exclusive copy verifies source and creates independent exact target (0.1075ms)
+  AssertionError [ERR_ASSERTION]: copyPinnedExclusive implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:39:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:43:1
+✖ copy refuses a mismatching source before target creation (0.0958ms)
+  AssertionError [ERR_ASSERTION]: copyPinnedExclusive implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:44:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:46:1
+✖ copy cannot escape its target root (0.122ms)
+  AssertionError [ERR_ASSERTION]: copyPinnedExclusive implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:47:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:49:1
+✖ exact Python restoration preserves before bytes and uses pinned HEAD only (0.1703ms)
+  AssertionError [ERR_ASSERTION]: restoreExactFile implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:50:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:53:1
+✖ unexpected Python raw bytes fail without any write (0.1259ms)
+  AssertionError [ERR_ASSERTION]: restoreExactFile implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:54:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:56:1
+✖ incorrect archived HEAD bytes are rejected without modifying Python (0.0972ms)
+  AssertionError [ERR_ASSERTION]: restoreExactFile implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:57:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:59:1
+✖ before record collision cannot overwrite original evidence (0.0803ms)
+  AssertionError [ERR_ASSERTION]: restoreExactFile implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:60:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:62:1
+✖ compiler environment strips injection and isolates TEMP without changing budgets (0.0718ms)
+  AssertionError [ERR_ASSERTION]: compilerEnvironment implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:63:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:65:1
+✖ only the four original compiler entry points can be selected (0.0969ms)
+  AssertionError [ERR_ASSERTION]: nativeBuildCommands implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:66:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

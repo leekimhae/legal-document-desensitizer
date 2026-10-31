@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "WB08-BATCH-OBS-01",
+  "sourceRoot": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件",
+  "sourceCommit": "7b59e84c4de3c500e41376752c944cc3a1739638",
+  "controlRoot": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control",
+  "runRoot": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run",
+  "materialsRoot": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\batch-inputs",
+  "materialsManifest": {
+    "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\g-user-workflow-20261031\\batch-observation-reuse.json",
+    "bytes": 3037,
+    "rawSha256": "109b948fb58d05fbe624017385b2beb2ee50c9d56501edb8bb14a70fc5358936"
+  },
+  "runtimeReceipt": {
+    "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\.task-work\\WB08-BATCH-OBS-01\\runtime-inputs\\validation.json",
+    "bytes": 3961,
+    "rawSha256": "85842149e3dec71edf3634e0cb868cf0e61296fe233c1be7a8bd4cbc712d36b1"
+  },
+  "buildReceipt": {
+    "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\.task-work\\WB08-BATCH-OBS-01\\build\\receipt.json",
+    "bytes": 7004,
+    "rawSha256": "6a27f9f7e3ca42803ce912df45280ea46f7f8b465331390e04723b8ffb469063"
+  },
+  "nativePrograms": {
+    "ordinary": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\out\\native\\SidecarHost.exe",
+    "mineru": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\out\\native\\MineruHost.exe"
+  },
+  "aclRoots": {
+    "ordinary": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.runtime\\markitdown-0.1.7",
+    "mineru": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.runtime\\mineru-3.4.5-cpu"
+  },
+  "electronExecutable": "E:\\CodexData\\Home\\worktrees\\wb08-deps-repair-01\\2026案件脱敏软件\\node_modules\\.pnpm\\electron@44.1.1\\node_modules\\electron\\dist\\electron.exe",
+  "controlPins": [
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\capture.mjs",
+      "bytes": 8723,
+      "rawSha256": "91bb2ed2f26be6d78e49449d732454e83a991aeb53892709b5a30f9ac094ff3b"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.mjs",
+      "bytes": 9923,
+      "rawSha256": "31fa500b782f6c9a84ae3052037ae874121cb1fbd5588bc77a2a5e9edb02d19f"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.ps1",
+      "bytes": 6944,
+      "rawSha256": "8211f9de773c0c2ba6d2e396efa278fe84c19f59a20fd6fd1733ad89076c4ca8"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\passive-ipc.mjs",
+      "bytes": 2035,
+      "rawSha256": "2bcb45d34e5c4c9f0ea3cdbe38a7eda8c7ee0b5ae37b1e0900b7937ee9e24b8a"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\prepare-scene.mjs",
+      "bytes": 9191,
+      "rawSha256": "510c892eb10405dfdb865533dbfa7475a618f1525d3d71a80b7ae4ea16597c07"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\ui-flow.mjs",
+      "bytes": 5015,
+      "rawSha256": "b33ea4b5d8608970da1782b5b874ec6db58bedb31486dfa6c29ab68d7a60a81f"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\main.mjs",
+      "bytes": 12362,
+      "rawSha256": "607e3de7171315ae040ceb6501a49a1f578c2e72d3ab5d0c1c942bb2a3224b6c"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\run.mjs",
+      "bytes": 10362,
+      "rawSha256": "5859dc1444fa6cbd6df6fe9db41d2e7ae1586acb09388759d1118c8b0881507c"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\package.json",
+      "bytes": 109,
+      "rawSha256": "4ed60986c8c14e3615eb13fda70637a6266c2a91e5fd9158809815317104e5da"
+    },
+    {
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-deps-repair-01\\2026案件脱敏软件\\node_modules\\.pnpm\\electron@44.1.1\\node_modules\\electron\\dist\\electron.exe",
+      "bytes": 245289472,
+      "rawSha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+    }
+  ],
+  "attemptMarker": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\.task-work\\WB08-BATCH-OBS-01\\batch-attempt.json",
+  "expectedHostname": "LEE"
+}

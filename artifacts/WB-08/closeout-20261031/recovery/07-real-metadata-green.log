@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: explicit plan/restore only; no implicit retry or alternate root
+ok 1 - explicit plan/restore only; no implicit retry or alternate root
+  ---
+  duration_ms: 0.9893
+  type: 'test'
+  ...
+# Subtest: relative member paths reject Windows escapes, ADS, aliases and parent traversal
+ok 2 - relative member paths reject Windows escapes, ADS, aliases and parent traversal
+  ---
+  duration_ms: 0.4853
+  type: 'test'
+  ...
+# Subtest: destination is strict descendant of the fixed runtime root
+ok 3 - destination is strict descendant of the fixed runtime root
+  ---
+  duration_ms: 0.1712
+  type: 'test'
+  ...
+# Subtest: exact inventory rejects missing, additional, duplicate and case-colliding members
+ok 4 - exact inventory rejects missing, additional, duplicate and case-colliding members
+  ---
+  duration_ms: 0.207
+  type: 'test'
+  ...
+# Subtest: stable identity rejects link count, inode, ctime and content-size changes
+ok 5 - stable identity rejects link count, inode, ctime and content-size changes
+  ---
+  duration_ms: 0.1555
+  type: 'test'
+  ...
+# Subtest: closed five-root manifest enforces 30144 files, bytes, 99 artifact pins and empty directory set
+ok 6 - closed five-root manifest enforces 30144 files, bytes, 99 artifact pins and empty directory set
+  ---
+  duration_ms: 966.6292
+  type: 'test'
+  ...
+# Subtest: closed runtime permits hash-pinned zero-byte files without changing exact root byte totals
+ok 7 - closed runtime permits hash-pinned zero-byte files without changing exact root byte totals
+  ---
+  duration_ms: 667.7684
+  type: 'test'
+  ...
+# Subtest: actual SHA-pinned four-root directory schema consumes fifth-root sealed member parents
+ok 8 - actual SHA-pinned four-root directory schema consumes fifth-root sealed member parents
+  ---
+  duration_ms: 4769.6358
+  type: 'test'
+  ...
+# Subtest: missing ordinary-root inventory or missing fifth-root epoch count remains a hard failure
+ok 9 - missing ordinary-root inventory or missing fifth-root epoch count remains a hard failure
+  ---
+  duration_ms: 2666.9791
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects hash
+ok 10 - closed manifest rejects hash
+  ---
+  duration_ms: 68.1699
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects size
+ok 11 - closed manifest rejects size
+  ---
+  duration_ms: 12.2973
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects path
+ok 12 - closed manifest rejects path
+  ---
+  duration_ms: 17.8442
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects source
+ok 13 - closed manifest rejects source
+  ---
+  duration_ms: 73.4395
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects link
+ok 14 - closed manifest rejects link
+  ---
+  duration_ms: 83.2697
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects missing-dir
+ok 15 - closed manifest rejects missing-dir
+  ---
+  duration_ms: 347.0545
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects extra-dir
+ok 16 - closed manifest rejects extra-dir
+  ---
+  duration_ms: 332.7291
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects duplicate
+ok 17 - closed manifest rejects duplicate
+  ---
+  duration_ms: 13.7938
+  type: 'test'
+  ...
+# Subtest: restore refuses collision before any target or output write
+ok 18 - restore refuses collision before any target or output write
+  ---
+  duration_ms: 0.4846
+  type: 'test'
+  ...
+# Subtest: specific copy failure is sealed, original partial target retained and never retried
+ok 19 - specific copy failure is sealed, original partial target retained and never retried
+  ---
+  duration_ms: 0.5904
+  type: 'test'
+  ...
+# Subtest: success receipt follows verification; verification failure cannot create success
+ok 20 - success receipt follows verification; verification failure cannot create success
+  ---
+  duration_ms: 0.3368
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10176.0667

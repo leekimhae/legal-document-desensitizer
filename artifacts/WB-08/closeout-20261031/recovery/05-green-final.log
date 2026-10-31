@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: explicit plan/restore only; no implicit retry or alternate root
+ok 1 - explicit plan/restore only; no implicit retry or alternate root
+  ---
+  duration_ms: 0.859
+  type: 'test'
+  ...
+# Subtest: relative member paths reject Windows escapes, ADS, aliases and parent traversal
+ok 2 - relative member paths reject Windows escapes, ADS, aliases and parent traversal
+  ---
+  duration_ms: 0.3813
+  type: 'test'
+  ...
+# Subtest: destination is strict descendant of the fixed runtime root
+ok 3 - destination is strict descendant of the fixed runtime root
+  ---
+  duration_ms: 0.1772
+  type: 'test'
+  ...
+# Subtest: exact inventory rejects missing, additional, duplicate and case-colliding members
+ok 4 - exact inventory rejects missing, additional, duplicate and case-colliding members
+  ---
+  duration_ms: 0.2006
+  type: 'test'
+  ...
+# Subtest: stable identity rejects link count, inode, ctime and content-size changes
+ok 5 - stable identity rejects link count, inode, ctime and content-size changes
+  ---
+  duration_ms: 0.1563
+  type: 'test'
+  ...
+# Subtest: closed five-root manifest enforces 30144 files, bytes, 99 artifact pins and empty directory set
+ok 6 - closed five-root manifest enforces 30144 files, bytes, 99 artifact pins and empty directory set
+  ---
+  duration_ms: 692.5097
+  type: 'test'
+  ...
+# Subtest: closed runtime permits hash-pinned zero-byte files without changing exact root byte totals
+ok 7 - closed runtime permits hash-pinned zero-byte files without changing exact root byte totals
+  ---
+  duration_ms: 676.2467
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects hash
+ok 8 - closed manifest rejects hash
+  ---
+  duration_ms: 49.2677
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects size
+ok 9 - closed manifest rejects size
+  ---
+  duration_ms: 10.6009
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects path
+ok 10 - closed manifest rejects path
+  ---
+  duration_ms: 9.9899
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects source
+ok 11 - closed manifest rejects source
+  ---
+  duration_ms: 81.6047
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects link
+ok 12 - closed manifest rejects link
+  ---
+  duration_ms: 47.3881
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects missing-dir
+ok 13 - closed manifest rejects missing-dir
+  ---
+  duration_ms: 208.4058
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects extra-dir
+ok 14 - closed manifest rejects extra-dir
+  ---
+  duration_ms: 203.9292
+  type: 'test'
+  ...
+# Subtest: closed manifest rejects duplicate
+ok 15 - closed manifest rejects duplicate
+  ---
+  duration_ms: 6.262
+  type: 'test'
+  ...
+# Subtest: restore refuses collision before any target or output write
+ok 16 - restore refuses collision before any target or output write
+  ---
+  duration_ms: 0.9793
+  type: 'test'
+  ...
+# Subtest: specific copy failure is sealed, original partial target retained and never retried
+ok 17 - specific copy failure is sealed, original partial target retained and never retried
+  ---
+  duration_ms: 0.3523
+  type: 'test'
+  ...
+# Subtest: success receipt follows verification; verification failure cannot create success
+ok 18 - success receipt follows verification; verification failure cannot create success
+  ---
+  duration_ms: 0.1616
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2123.0796

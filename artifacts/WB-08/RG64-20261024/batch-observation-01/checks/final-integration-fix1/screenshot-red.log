@@ -1,0 +1,54 @@
+✖ a suspended screenshot cannot block failure sealing and late image is ignored (1.2962ms)
+✖ an on-time screenshot preserves its PNG bytes (0.1695ms)
+✔ launcher isolates all app/cache/compiler temp roots and rejects CLI guesses (0.3807ms)
+✔ receipt uses passive raw UI replies and actual route request with import source hashes (0.7356ms)
+✔ postchecks preserve actual route source hash and detect leftover lease without fabricating cleanup pass (8.8118ms)
+✔ completion accepts complete bound postchecks and actual closed final capture (4.85ms)
+✔ completion refuses actual postchecks false (3.8945ms)
+✔ completion refuses postchecks claim false (3.2156ms)
+✔ completion refuses missing final quit artifact (2.7935ms)
+✔ completion refuses missing final quit hash (7.4506ms)
+✔ completion refuses corrupt final quit artifact (4.2471ms)
+✔ completion refuses changed quit raw hash (3.404ms)
+✔ completion refuses incomplete final capture (4.744ms)
+✔ completion refuses window not closed (3.6399ms)
+✔ completion refuses missing native close (3.7694ms)
+✔ completion refuses wrong quit source binding (3.4793ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.4477
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\main.test.mjs:9:1
+✖ a suspended screenshot cannot block failure sealing and late image is ignored (1.2962ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /UI_CAPTURE_TIMEOUT/. Input:
+  
+  'driver.captureWindow is not a function'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/main.test.mjs:13:51)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'driver.captureWindow is not a function',
+    expected: /UI_CAPTURE_TIMEOUT/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\main.test.mjs:16:1
+✖ an on-time screenshot preserves its PNG bytes (0.1695ms)
+  TypeError: driver.captureWindow is not a function
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/main.test.mjs:17:59)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

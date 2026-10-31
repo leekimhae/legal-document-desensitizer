@@ -1,0 +1,25 @@
+✔ plan is the default and restore requires its exact explicit flag (0.8925ms)
+✔ pin paths reject traversal, ADS, absolute paths and Windows aliases (0.9699ms)
+✔ pins reject case collisions, empty sets, wrong hashes and byte sizes (0.2172ms)
+✔ exact source tree rejects missing, extra and byte-drift files (9.5306ms)
+✔ residual Electron tree accepts only identical approved members (7.1625ms)
+✔ source and target hardlinks are rejected (3.2211ms)
+✔ junction ancestors are refused before reading or copying a source asset (4.4822ms)
+✔ exclusive copy verifies source and creates independent exact target (14.3143ms)
+✔ copy refuses a mismatching source before target creation (3.5632ms)
+✔ copy cannot escape its target root (1.6051ms)
+✔ exact Python restoration preserves before bytes and uses pinned HEAD only (13.4224ms)
+✔ unexpected Python raw bytes fail without any write (2.7439ms)
+✔ incorrect archived HEAD bytes are rejected without modifying Python (2.3848ms)
+✔ before record collision cannot overwrite original evidence (3.4069ms)
+✔ compiler environment strips injection and isolates TEMP without changing budgets (0.3711ms)
+✔ only the four original compiler entry points can be selected (0.8814ms)
+✔ only the exact system compiler permits managed hardlinks without copying (6.691ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.3444

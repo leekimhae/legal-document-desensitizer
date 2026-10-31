@@ -1,0 +1,105 @@
+✔ explicit CLI requires absolute config/output and SHA, with audit opt in only (1.0693ms)
+✔ valid raw closure remains read only and is distinct from missing timing coverage (5.736ms)
+✔ raw tampering fails closure: capture.json (1.393ms)
+✔ raw tampering fails closure: ipc.json (1.0527ms)
+✔ raw tampering fails closure: ui-events.json (1.0245ms)
+✔ raw tampering fails closure: ui-receipt.json (1.7245ms)
+✔ raw tampering fails closure: registrations.json (0.9941ms)
+✔ raw tampering fails closure: postchecks.json (1.0421ms)
+✔ raw tampering fails closure: observer-201.stdout.bin (0.8407ms)
+✔ raw tampering fails closure: observer-201.stderr.bin (0.9047ms)
+✔ raw tampering fails closure: window.png (0.7984ms)
+✔ config raw hash is verified before following an alternate runRoot (0.9864ms)
+✔ missing final independent pin fails: at-product-quit.sha256.json (0.9893ms)
+✔ missing final independent pin fails: postquit-checks.sha256.json (0.6804ms)
+✔ correctly repinned quit still fails lost close tail (0.8157ms)
+✔ correctly repinned quit still fails changed capture prefix (0.7673ms)
+✔ correctly repinned quit still fails lost IPC tail (0.7058ms)
+✔ correctly repinned quit still fails changed IPC prefix (0.6577ms)
+✔ correctly repinned quit still fails unsafe closure (1.1559ms)
+✔ initial registrations cannot be shortened or changed at quit (0.8168ms)
+✔ failed exit cannot be relabeled as complete (0.8734ms)
+✔ signal exit cannot be relabeled as complete (0.7725ms)
+✔ launch error cannot be relabeled as complete (0.926ms)
+✔ electron log bytes must match exit.electronLog pin (0.7418ms)
+✔ nonzero postquit residuals survive audit and invalidate coverage even if initial postchecks are empty (1.0298ms)
+✔ closure/residual gates override an otherwise satisfied timing predicate (0.1973ms)
+✔ changed current postquit directory cannot borrow an earlier empty snapshot (1.1615ms)
+✔ result pins must include every fixed file and exactly two paired observer stdout/stderr streams (2.8666ms)
+✔ policy/source/config/claim/completion bindings are enforced independently of pure timing evaluation (3.5562ms)
+✔ only explicit audit writes one new file; collision preserves existing audit (2.2547ms)
+✔ audit output is never allowed inside the raw runRoot (0.3361ms)
+✖ malformed final events object is reported as missing evidence without throwing (0.8244ms)
+✖ malformed final null event is reported as missing evidence without throwing (10.2688ms)
+✖ malformed final faults array is reported as missing evidence without throwing (1.6598ms)
+✖ raw-pinned malformed config paths fail closed without following them (0.8079ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 31
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.388
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:128:170
+✖ malformed final events object is reported as missing evidence without throwing (0.8244ms)
+  TypeError [Error]: archives.quit?.capture?.events?.filter is not a function
+      at auditBatchResult (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.mjs:140:96)
+      at probe (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:52:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:129:88)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:128:170
+✖ malformed final null event is reported as missing evidence without throwing (10.2688ms)
+  TypeError [Error]: Cannot read properties of null (reading 'kind')
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.mjs:116:58
+      at Array.filter (<anonymous>)
+      at auditBatchResult (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.mjs:116:38)
+      at probe (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:52:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:129:88)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:128:170
+✖ malformed final faults array is reported as missing evidence without throwing (1.6598ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:129:104)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:131:1
+✖ raw-pinned malformed config paths fail closed without following them (0.8079ms)
+  TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received type number (42)
+      at Object.isAbsolute (node:path:488:5)
+      at auditBatchResult (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.mjs:84:13)
+      at probe (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:52:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:132:166)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }

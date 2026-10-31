@@ -1,0 +1,100 @@
+✔ explicit CLI requires absolute config/output and SHA, with audit opt in only (1.1273ms)
+✔ valid raw closure remains read only and is distinct from missing timing coverage (5.4372ms)
+✔ raw tampering fails closure: capture.json (1.3194ms)
+✔ raw tampering fails closure: ipc.json (0.9816ms)
+✔ raw tampering fails closure: ui-events.json (0.9637ms)
+✔ raw tampering fails closure: ui-receipt.json (1.4687ms)
+✔ raw tampering fails closure: registrations.json (0.9702ms)
+✔ raw tampering fails closure: postchecks.json (0.8868ms)
+✔ raw tampering fails closure: observer-201.stdout.bin (0.9002ms)
+✔ raw tampering fails closure: observer-201.stderr.bin (0.9157ms)
+✔ raw tampering fails closure: window.png (0.9205ms)
+✔ config raw hash is verified before following an alternate runRoot (0.9554ms)
+✔ missing final independent pin fails: at-product-quit.sha256.json (1.0252ms)
+✔ missing final independent pin fails: postquit-checks.sha256.json (0.7244ms)
+✔ correctly repinned quit still fails lost close tail (0.7651ms)
+✔ correctly repinned quit still fails changed capture prefix (0.8132ms)
+✔ correctly repinned quit still fails lost IPC tail (0.6229ms)
+✔ correctly repinned quit still fails changed IPC prefix (0.9425ms)
+✔ correctly repinned quit still fails unsafe closure (1.0282ms)
+✔ initial registrations cannot be shortened or changed at quit (0.7323ms)
+✔ failed exit cannot be relabeled as complete (0.6888ms)
+✔ signal exit cannot be relabeled as complete (0.6527ms)
+✔ launch error cannot be relabeled as complete (0.7117ms)
+✔ electron log bytes must match exit.electronLog pin (0.6633ms)
+✔ nonzero postquit residuals survive audit and invalidate coverage even if initial postchecks are empty (1.0007ms)
+✔ closure/residual gates override an otherwise satisfied timing predicate (0.112ms)
+✔ changed current postquit directory cannot borrow an earlier empty snapshot (1.0809ms)
+✔ result pins must include every fixed file and exactly two paired observer stdout/stderr streams (3.6329ms)
+✔ policy/source/config/claim/completion bindings are enforced independently of pure timing evaluation (4.6255ms)
+✔ only explicit audit writes one new file; collision preserves existing audit (2.0412ms)
+✔ audit output is never allowed inside the raw runRoot (0.2877ms)
+✔ malformed final events object is reported as missing evidence without throwing (0.6406ms)
+✔ malformed final null event is reported as missing evidence without throwing (1.1023ms)
+✔ malformed final faults array is reported as missing evidence without throwing (0.6135ms)
+✔ raw-pinned malformed config paths fail closed without following them (0.8192ms)
+✖ raw-pinned config null cannot be an empty successful closure (0.9037ms)
+✖ raw-pinned config false cannot be an empty successful closure (0.5874ms)
+✖ raw-pinned config 0 cannot be an empty successful closure (0.5309ms)
+✔ complete synthetic protocol reaches the unchanged evaluator and measures both parent intervals without promoting G (4.5032ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 36
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.3334
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:134:35
+✖ raw-pinned config null cannot be an empty successful closure (0.9037ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:135:163)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:134:35
+✖ raw-pinned config false cannot be an empty successful closure (0.5874ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:135:163)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\audit-batch-result.test.mjs:134:35
+✖ raw-pinned config 0 cannot be an empty successful closure (0.5309ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/audit-batch-result.test.mjs:135:163)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

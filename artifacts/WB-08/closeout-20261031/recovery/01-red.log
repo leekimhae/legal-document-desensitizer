@@ -1,0 +1,38 @@
+TAP version 13
+# node:fs:2872
+#       const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+#                             ^
+# Error: EPERM: operation not permitted, lstat 'E:\\CodexData\\Projects'
+#     at Object.realpathSync (node:fs:2872:29)
+#     at toRealPath (node:internal/modules/helpers:67:13)
+#     at Module._findPath (node:internal/modules/cjs/loader:850:22)
+#     at resolveMainPath (node:internal/modules/run_main:35:21)
+#     at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:146:20)
+#     at node:internal/main/run_main_module:33:47 {
+#   errno: -4048,
+#   code: 'EPERM',
+#   syscall: 'lstat',
+#   path: 'E:\\\\CodexData\\\\Projects'
+# }
+# Node.js v24.22.1
+# Subtest: artifacts\\WB-08\\closeout-20261031\\recovery\\restore-runtime.test.mjs
+not ok 1 - artifacts\\WB-08\\closeout-20261031\\recovery\\restore-runtime.test.mjs
+  ---
+  duration_ms: 82.7227
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\recovery\\restore-runtime.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97.3387

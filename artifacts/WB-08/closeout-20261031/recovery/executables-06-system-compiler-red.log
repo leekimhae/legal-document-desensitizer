@@ -1,0 +1,50 @@
+✔ plan is the default and restore requires its exact explicit flag (0.9278ms)
+✔ pin paths reject traversal, ADS, absolute paths and Windows aliases (0.9471ms)
+✔ pins reject case collisions, empty sets, wrong hashes and byte sizes (0.2303ms)
+✔ exact source tree rejects missing, extra and byte-drift files (10.4302ms)
+✔ residual Electron tree accepts only identical approved members (6.646ms)
+✔ source and target hardlinks are rejected (3.7477ms)
+✔ exclusive copy verifies source and creates independent exact target (13.4021ms)
+✔ copy refuses a mismatching source before target creation (4.7226ms)
+✔ copy cannot escape its target root (1.272ms)
+✔ exact Python restoration preserves before bytes and uses pinned HEAD only (12.3949ms)
+✔ unexpected Python raw bytes fail without any write (2.3537ms)
+✔ incorrect archived HEAD bytes are rejected without modifying Python (2.0585ms)
+✔ before record collision cannot overwrite original evidence (4.0778ms)
+✔ compiler environment strips injection and isolates TEMP without changing budgets (0.2145ms)
+✔ only the four original compiler entry points can be selected (0.6459ms)
+✖ only the exact system compiler permits managed hardlinks without copying (0.7714ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.2372
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\closeout-20261031\recovery\restore-executables.test.mjs:68:1
+✖ only the exact system compiler permits managed hardlinks without copying (0.7714ms)
+  AssertionError [ERR_ASSERTION]: verifyCompilerFile implementation required
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at required (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:11:32)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/closeout-20261031/recovery/restore-executables.test.mjs:69:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,188 @@
+✖ a suspended snapshot evaluation rejects within the UI budget without retry (262.083ms)
+✖ a suspended case label evaluation rejects within the UI budget without retry (259.6061ms)
+✖ a suspended create click evaluation rejects within the UI budget without retry (262.1967ms)
+✖ a suspended import click evaluation rejects within the UI budget without retry (259.3767ms)
+✖ a suspended recognition link evaluation rejects within the UI budget without retry (262.3983ms)
+✖ a suspended parse click evaluation rejects within the UI budget without retry (260.8238ms)
+✖ a ready response received after its deadline cannot advance to UI mutations (31.0133ms)
+✖ readiness polling ends at its phase deadline without starting another evaluation (59.9779ms)
+✖ an expired queued click refuses to mutate the renderer even when delivered late (45.3814ms)
+✔ refused parse click is attempted once and never recorded as successful (0.4983ms)
+✔ driver waits real readiness and clicks once in production UI order; receipt preserves order (0.6758ms)
+✔ disabled/not-ready batch never clicked; no automated retry after failure (59.0104ms)
+✔ receipt rejects order mismatch duplicate submit wrong auto mode and missing import (0.5154ms)
+✔ last-minute observer guard refuses actual parse click after UI becomes ready (0.1635ms)
+✔ natural import reorder is retained while submitted order must match DOM (0.1095ms)
+✔ receipt does not accept another batch terminal or substituted workspace (0.1117ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 7
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1885.2003
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:12:3
+✖ a suspended snapshot evaluation rejects within the UI budget without retry (262.083ms)
+  AssertionError [ERR_ASSERTION]: renderer promise exceeded the injected 10ms budget
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:12:3
+✖ a suspended case label evaluation rejects within the UI budget without retry (259.6061ms)
+  AssertionError [ERR_ASSERTION]: renderer promise exceeded the injected 10ms budget
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:12:3
+✖ a suspended create click evaluation rejects within the UI budget without retry (262.1967ms)
+  AssertionError [ERR_ASSERTION]: renderer promise exceeded the injected 10ms budget
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:12:3
+✖ a suspended import click evaluation rejects within the UI budget without retry (259.3767ms)
+  AssertionError [ERR_ASSERTION]: renderer promise exceeded the injected 10ms budget
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:12:3
+✖ a suspended recognition link evaluation rejects within the UI budget without retry (262.3983ms)
+  AssertionError [ERR_ASSERTION]: renderer promise exceeded the injected 10ms budget
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:12:3
+✖ a suspended parse click evaluation rejects within the UI budget without retry (260.8238ms)
+  AssertionError [ERR_ASSERTION]: renderer promise exceeded the injected 10ms budget
+  + actual - expected
+  
+  + true
+  - undefined
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:16:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:21:1
+✖ a ready response received after its deadline cannot advance to UI mutations (31.0133ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /UI_.*TIMEOUT/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:25:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /UI_.*TIMEOUT/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:27:1
+✖ readiness polling ends at its phase deadline without starting another evaluation (59.9779ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:29:94)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\RG64-20261024\batch-observation-01\checks\final-integration-fix1\work\control\ui-flow.test.mjs:31:1
+✖ an expired queued click refuses to mutate the renderer even when delivered late (45.3814ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/RG64-20261024/batch-observation-01/checks/final-integration-fix1/work/control/ui-flow.test.mjs:35:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /UI_EVAL_EXPIRED/,
+    operator: 'throws',
+    diff: 'simple'
+  }

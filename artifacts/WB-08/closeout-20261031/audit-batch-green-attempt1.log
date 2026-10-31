@@ -1,0 +1,39 @@
+✔ explicit CLI requires absolute config/output and SHA, with audit opt in only (24.8925ms)
+✔ valid raw closure remains read only and is distinct from missing timing coverage (94.8405ms)
+✔ raw tampering fails closure: capture.json (1.7126ms)
+✔ raw tampering fails closure: ipc.json (1.1217ms)
+✔ raw tampering fails closure: ui-events.json (1.1845ms)
+✔ raw tampering fails closure: ui-receipt.json (1.7738ms)
+✔ raw tampering fails closure: registrations.json (1.0897ms)
+✔ raw tampering fails closure: postchecks.json (1.1166ms)
+✔ raw tampering fails closure: observer-201.stdout.bin (0.8806ms)
+✔ raw tampering fails closure: observer-201.stderr.bin (0.9192ms)
+✔ raw tampering fails closure: window.png (0.901ms)
+✔ config raw hash is verified before following an alternate runRoot (0.7001ms)
+✔ missing final independent pin fails: at-product-quit.sha256.json (1.97ms)
+✔ missing final independent pin fails: postquit-checks.sha256.json (0.8222ms)
+✔ correctly repinned quit still fails lost close tail (0.9298ms)
+✔ correctly repinned quit still fails changed capture prefix (1.026ms)
+✔ correctly repinned quit still fails lost IPC tail (0.7211ms)
+✔ correctly repinned quit still fails changed IPC prefix (1.1601ms)
+✔ correctly repinned quit still fails unsafe closure (1.834ms)
+✔ initial registrations cannot be shortened or changed at quit (1.0487ms)
+✔ failed exit cannot be relabeled as complete (0.7532ms)
+✔ signal exit cannot be relabeled as complete (0.8599ms)
+✔ launch error cannot be relabeled as complete (0.7747ms)
+✔ electron log bytes must match exit.electronLog pin (0.7303ms)
+✔ nonzero postquit residuals survive audit and invalidate coverage even if initial postchecks are empty (1.3757ms)
+✔ closure/residual gates override an otherwise satisfied timing predicate (0.2027ms)
+✔ changed current postquit directory cannot borrow an earlier empty snapshot (1.7523ms)
+✔ result pins must include every fixed file and exactly two paired observer stdout/stderr streams (3.3951ms)
+✔ policy/source/config/claim/completion bindings are enforced independently of pure timing evaluation (4.1775ms)
+✔ only explicit audit writes one new file; collision preserves existing audit (2.1889ms)
+✔ audit output is never allowed inside the raw runRoot (0.4075ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 622.0912

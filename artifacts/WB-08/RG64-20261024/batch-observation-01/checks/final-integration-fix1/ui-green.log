@@ -1,0 +1,24 @@
+✔ a suspended snapshot evaluation rejects within the UI budget without retry (45.6753ms)
+✔ a suspended case label evaluation rejects within the UI budget without retry (44.4215ms)
+✔ a suspended create click evaluation rejects within the UI budget without retry (45.9738ms)
+✔ a suspended import click evaluation rejects within the UI budget without retry (45.7959ms)
+✔ a suspended recognition link evaluation rejects within the UI budget without retry (46.9769ms)
+✔ a suspended parse click evaluation rejects within the UI budget without retry (45.5701ms)
+✔ a ready response received after its deadline cannot advance to UI mutations (61.5012ms)
+✔ readiness polling ends at its phase deadline without starting another evaluation (16.7115ms)
+✔ an expired queued click refuses to mutate the renderer even when delivered late (45.9611ms)
+✔ refused parse click is attempted once and never recorded as successful (0.5091ms)
+✔ driver waits real readiness and clicks once in production UI order; receipt preserves order (0.7107ms)
+✔ disabled/not-ready batch never clicked; no automated retry after failure (14.4596ms)
+✔ receipt rejects order mismatch duplicate submit wrong auto mode and missing import (0.7427ms)
+✔ last-minute observer guard refuses actual parse click after UI becomes ready (0.3862ms)
+✔ natural import reorder is retained while submitted order must match DOM (0.547ms)
+✔ receipt does not accept another batch terminal or substituted workspace (0.1817ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.0469

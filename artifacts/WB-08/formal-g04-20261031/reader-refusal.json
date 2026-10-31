@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_G04_OWNING_READER_REFUSAL",
+  "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+  "sourceRoot": "E:\\CodexData\\Projects\\WB08G04-20261031",
+  "sourceCommit": "22642772a40daa7119657db4a26029c430c7acb0",
+  "reader": {
+    "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\tools\\acceptance\\sidecar-contention-generation.mjs",
+    "bytes": 17627,
+    "rawSha256": "f29447d989ceae82feb92dd3e81ae89c0bfaa0ddff24fbd6f434b10109ac3b32"
+  },
+  "accepted": false,
+  "error": {
+    "name": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "message": "Expected values to be strictly equal:\n\n'failed' !== 'passed'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'failed' !== 'passed'\n\n    at Module.readCurrentContentionInputs (file:///E:/CodexData/Projects/WB08G04-20261031/tools/acceptance/sidecar-contention-generation.mjs:127:265)\n    at async [stdin]:17:22"
+  },
+  "pureAssert": {
+    "accepted": false,
+    "error": {
+      "name": "AssertionError",
+      "code": "ERR_ASSERTION",
+      "message": "current contention proof must be internally complete\n+ actual - expected\n\n+ [\n+   'actual outer producer terminal',\n+   'complete cleanup',\n+   'exact real job set',\n+   'unique actual jobs',\n+   'unique host/started/7b13a5aa-5034-4134-9497-73d274928b50',\n+   'unique host/exited/7b13a5aa-5034-4134-9497-73d274928b50',\n+   'unique worker-terminal/undefined/7b13a5aa-5034-4134-9497-73d274928b50',\n+   'one actual request per job',\n+   'one actual native run command',\n+   'unique host/started/f54f399f-dccb-48a6-b82b-443e3a9d9e2d',\n+   'unique host/exited/f54f399f-dccb-48a6-b82b-443e3a9d9e2d',\n+   'unique worker-terminal/undefined/f54f399f-dccb-48a6-b82b-443e3a9d9e2d',\n+   'one actual request per job',\n+   'one actual native run command',\n+   'all four formats',\n+   'distinct four format jobs',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'real MinerU initialization result'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: current contention proof must be internally complete\n+ actual - expected\n\n+ [\n+   'actual outer producer terminal',\n+   'complete cleanup',\n+   'exact real job set',\n+   'unique actual jobs',\n+   'unique host/started/7b13a5aa-5034-4134-9497-73d274928b50',\n+   'unique host/exited/7b13a5aa-5034-4134-9497-73d274928b50',\n+   'unique worker-terminal/undefined/7b13a5aa-5034-4134-9497-73d274928b50',\n+   'one actual request per job',\n+   'one actual native run command',\n+   'unique host/started/f54f399f-dccb-48a6-b82b-443e3a9d9e2d',\n+   'unique host/exited/f54f399f-dccb-48a6-b82b-443e3a9d9e2d',\n+   'unique worker-terminal/undefined/f54f399f-dccb-48a6-b82b-443e3a9d9e2d',\n+   'one actual request per job',\n+   'one actual native run command',\n+   'all four formats',\n+   'distinct four format jobs',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'format mapped to ordinary native job',\n+   'unchanged format checks/progress',\n+   'actual fixture input binding',\n+   'real MinerU initialization result'\n+ ]\n- []\n\n    at Module.assertCurrentContention (file:///E:/CodexData/Projects/WB08G04-20261031/tools/acceptance/sidecar-contention-proof.mjs:176:10)\n    at [stdin]:20:59"
+    }
+  },
+  "inspector": {
+    "valid": false,
+    "reproduced": false,
+    "errors": [
+      "actual outer producer terminal",
+      "complete cleanup",
+      "exact real job set",
+      "unique actual jobs",
+      "unique host/started/7b13a5aa-5034-4134-9497-73d274928b50",
+      "unique host/exited/7b13a5aa-5034-4134-9497-73d274928b50",
+      "unique worker-terminal/undefined/7b13a5aa-5034-4134-9497-73d274928b50",
+      "one actual request per job",
+      "one actual native run command",
+      "unique host/started/f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+      "unique host/exited/f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+      "unique worker-terminal/undefined/f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+      "one actual request per job",
+      "one actual native run command",
+      "all four formats",
+      "distinct four format jobs",
+      "format mapped to ordinary native job",
+      "unchanged format checks/progress",
+      "actual fixture input binding",
+      "format mapped to ordinary native job",
+      "unchanged format checks/progress",
+      "actual fixture input binding",
+      "format mapped to ordinary native job",
+      "unchanged format checks/progress",
+      "actual fixture input binding",
+      "format mapped to ordinary native job",
+      "unchanged format checks/progress",
+      "actual fixture input binding",
+      "real MinerU initialization result"
+    ],
+    "waits": []
+  },
+  "actualExpectedTerminal": {
+    "exitCode": 1,
+    "signal": null,
+    "timedOut": false
+  },
+  "invocation": {
+    "method": "direct exported readCurrentContentionInputs; then pure inspectCurrentContention/assertCurrentContention; no capture/init/CLI",
+    "node": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\RG64-20261024\\dependency-repair-20261031-01\\toolchain-preparation\\toolchain\\node\\bin\\node.exe",
+    "nodeVersion": "v24.19.0",
+    "execArgv": [],
+    "argv1Absent": true,
+    "pathFixed": true,
+    "stderrSource": {
+      "kind": "Caught real JavaScript API error object; no reader subprocess or synthesized stderr",
+      "originalGStderr": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "noNativeModelBuildOrBatchStarted": true
+}

@@ -24,10 +24,10 @@
 
 1. [x] Complete fresh local scene at E:/CodexData/Projects/WB08G04-20261031, fixed HEAD2264; original config, independent runtime/Zod and installed33 are bound. Record S36 raw-byte recovery with new identities separately.
 2. [x] Prepare fixed G04 authorization/spec/admission/one-shot control; negative/pure tests, original binding/proof/path checks, old failure preservation, real81/static/admit, independent review and local preparation commits.
-3. [ ] Root alone claim once, init once, then original no-flags G once. Preserve raw process streams, Native/permission events, all failures and postclose checks; no UI screenshot fabrication for a CLI-only G.
-4. [ ] Independently recompute same-run/same-job durations, strict inequalities, overlap, two permissions, original format/results/parent-child terminals and cleanup. Original owning reader/assert must accept. Seal raw evidence and commit formal result.
+3. [x] Root alone claimed once, init once(exit0), original no-flags G once(natural exit1). All streams/Native/permission events and postclose checks retained; CLI-only run had no UI screenshot.
+4. [x] Independent original reader/assert and same-job proof review completed FAIL; seal raw evidence and commit the formal failure result. Never mark acceptance as passed.
 5. [ ] Only after formal G acceptance: recheck exact candidate/source/package identity, prepare original full-regression prerequisites, execute one same-version complete regression and preserve actual failures.
-6. [ ] Update roadmap/navigation/operation log, validation and local rollback commits; keep target/clean-machine/freeze gates pending.
+6. [x] Update roadmap/navigation/operation log and failure archive validation; retain local rollback commits. Target/clean-machine/freeze gates remain pending. Final actual test/review pins are in final-verification.json.
 
 ## Ledger
 
@@ -46,3 +46,5 @@ Superseding observation: real archived-helper integration found S entirely empty
 Final preparation route: actual W14 live7b/clean with original5 runtime roots. Use88df.sourceIdentity and keep858 donorW14/targetS as historical provenance; all raw/identity/exact/independent-copy conditions remain. Actual metadata check02 exit0; source prehash/copy/posthash process running, no G claim. Zod comes from55257.source Main locked package payload, sourceCommit=null and target2264 identity separate. Runtime29/Zod13/build32/install11/control68/recovery5/registration3 checks and non-author reviews complete; affected81-after-install and Native-empty remain mandatory Root procedural gates before admission/G. No extra machine guard is falsely claimed.
 
 Pre-run actual closure complete: runtime30144 fullraw/independent copy, build33/install33, Zod828, affected81/81 and Native-empty, types/schema15/lint0(73existing warnings), actual collector0/admit0. Independent review current spec/facts/dynamic identity/raw inputs/freshness passed (3ac4f0b2...); all reviewer preparation IO stopped. No claim/init/G/full yet. Root next commits actual evidence then performs only one original G.
+
+Actual result: preparation committed7620083b. Root init1/G1 consumed the entire authorization, natural G exit1, run919adc13-b7dc-43f6-8a67-7014a3585d1c. Ordinary TXT TIMEOUT, prepare100289.5272ms, no run/request/started/exited; ordinary cleanup18531.9323ms, overlap false, firstACE0/0, formats0/4, fiveaggregatecleanupfalse. Original reader/assert rejected, inspectorfalse/false with29errors/waits[]. Gate independent formal FAIL; postclose Native0 and listed job-ACE0 do not change original flags. New residual27/217427B retained. Full is NOT_STARTED_G_FAILED; no further attempt/freeze. Capsule89 raw files3574557B plus manifest and ZIP90members927326B are sealed failure evidence only; source/raw identity checks and ZIP roundtrip passed. Final guard/review pins are in final-verification.json.

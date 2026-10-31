@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "kind": "G04_FINAL_SEAL_INDEPENDENT_REVIEW_NOT_ACCEPTANCE",
+  "status": "SEAL_AND_PRESERVATION_PASS_FORMAL_G04_STILL_FAILED",
+  "reviewer": "non-author c02_review",
+  "createdAt": "2026-10-31T13:32:04.700Z",
+  "findings": [],
+  "actualCapsuleReview": {
+    "status": "INDEPENDENT_SEAL_RAW_AND_IDENTITY_PASS_G_STILL_FAILED",
+    "at": "2026-10-31T13:30:38.073Z",
+    "manifest": {
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g04-20261031/capsule/manifest.json",
+      "bytes": 133816,
+      "rawSha256": "6cfcfce9c4736ba83db9d52c98ba8b610eb38eec2def7570e3fbcb25786c7586"
+    },
+    "archive": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\WB08-G04-失败原件-20261031.zip",
+      "bytes": 927326,
+      "rawSha256": "56f2ab3c528650faf700e9d8bb8580d848359ce73d3b5462b48eddc56a3cb84f"
+    },
+    "reviewedTool": {
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g04-20261031/seal-run.mjs",
+      "bytes": 25326,
+      "rawSha256": "b2a6c8022463aeda70801dc1bdf5d60ff0389d2f6104632edfaf8deb83cdc23f"
+    },
+    "reviewedTest": {
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g04-20261031/verify-sealed-run.test.mjs",
+      "bytes": 8336,
+      "rawSha256": "98c7c4adf8f5faaf545297c16f388ae83e89cdacada3e6052218eb57d2fe8140"
+    },
+    "files": 89,
+    "bytes": 3574557,
+    "zipMembers": 90,
+    "sourceAndCopyRawMatched": true,
+    "sourceBeforeAfterAndCurrentCopyNsMatched": true,
+    "independentFileSetExact": true,
+    "reviewedModuleCapsuleResult": {
+      "schemaVersion": 1,
+      "status": "SEALED_FAILED_G04_RAW_ONLY_NOT_ACCEPTANCE",
+      "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+      "files": 89,
+      "bytes": 3574557,
+      "generationFiles": 8,
+      "residualFiles": 27,
+      "residualBytes": 217427,
+      "executionFiles": 8,
+      "sourceAndCopyRawIdentityVerified": true,
+      "NativeCount": 0,
+      "GCount": 0,
+      "fullCount": 0
+    },
+    "reviewedModuleZipResult": {
+      "members": 90,
+      "allMembersRawMatched": true
+    },
+    "oldC01Controls": 18,
+    "oldC01ConfigAndZipRawMatched": true,
+    "oldG03Capsule": 60,
+    "oldG03CapsuleBytes": 1422174,
+    "oldG03OriginalLocationsNowRawMatch": 60,
+    "oldMarkersAndZipRawMatched": true,
+    "recoveredSFiles": 36,
+    "recoveredSBytes": 353700,
+    "recoveredSCurrentNsMatched": true,
+    "originalIdentitiesPreserved": false,
+    "continuousRetentionClaimed": false,
+    "historicalGapRemainsRecorded": true,
+    "sourceBindingBasis": {
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g04-20261031/review/post-g-binding-preservation.json",
+      "bytes": 17115,
+      "rawSha256": "e2b50e61cb2ae46dfc131558075b1a0c6a0ca2ff688ca2dc3168e7ea3c508028",
+      "sourceHead": "22642772a40daa7119657db4a26029c430c7acb0",
+      "scopedClean": true,
+      "sourceRawFiles": 1363,
+      "outputMembers": 33,
+      "sourceClosure": 131,
+      "codeAndFixtureRawDrift": false
+    },
+    "failure": {
+      "status": "FAIL_ORIGINAL_G_NOT_ACCEPTED",
+      "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+      "initAttempts": 1,
+      "gAttempts": 1,
+      "exitCode": 1,
+      "failure": {
+        "phase": "ordinary-txt",
+        "code": "TIMEOUT"
+      },
+      "allAggregateCleanupFalse": true,
+      "GPassed": false,
+      "full": "NOT_STARTED_G_FAILED"
+    },
+    "gates": {
+      "GPassed": false,
+      "full": false,
+      "WB08": false,
+      "WB09": false
+    },
+    "executionByThisAudit": {
+      "Native": 0,
+      "G": 0,
+      "full": 0,
+      "reader": 0,
+      "admission": 0
+    },
+    "entries": [
+      {
+        "member": "generation/.gitattributes",
+        "bytes": 8,
+        "rawSha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      },
+      {
+        "member": "generation/generation-descriptor.json",
+        "bytes": 329,
+        "rawSha256": "d3f1fcd3096fbb5fced41196238709aaa01e915095a1d359c088fb84177bc2d8"
+      },
+      {
+        "member": "generation/generation-initialization.json",
+        "bytes": 1063,
+        "rawSha256": "14fa4ae60762b5961552ffb9d562395ae8f7fb71a4513146eb92294b70ff4a98"
+      },
+      {
+        "member": "generation/artifacts/T04.2/sidecar-host-contention/events.jsonl",
+        "bytes": 14620,
+        "rawSha256": "06bf7fe449d729b9935c842528a1452ce8ade076863cd781b951ada343d09cc6"
+      },
+      {
+        "member": "generation/artifacts/T04.2/sidecar-host-contention/producer-terminal.json",
+        "bytes": 52988,
+        "rawSha256": "c8926a3d83f51ae8adf6ecf7dbb536e4c2214cf919e5f2c98aee405f2c28b4fc"
+      },
+      {
+        "member": "generation/artifacts/T04.2/sidecar-host-contention/producer.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "generation/artifacts/T04.2/sidecar-host-contention/producer.stdout.jsonl",
+        "bytes": 14620,
+        "rawSha256": "06bf7fe449d729b9935c842528a1452ce8ade076863cd781b951ada343d09cc6"
+      },
+      {
+        "member": "generation/artifacts/T04.2/sidecar-host-contention/receipt.json",
+        "bytes": 54221,
+        "rawSha256": "b96724fd4926480cbf738845c42cd3c98bf606c4bd256d5c1a5d629f6847d90c"
+      },
+      {
+        "member": "outer/execution/g.close.json",
+        "bytes": 1084,
+        "rawSha256": "95ff8179bd1e12a93f470c6a7c04e2858da12aa17c1d8bd95f1cc46e33565948"
+      },
+      {
+        "member": "outer/execution/g.start.json",
+        "bytes": 604,
+        "rawSha256": "9c977d5075e0cc898cd2c1675341920c6d75d2ac4d7a95dd7f17532541d4a1b3"
+      },
+      {
+        "member": "outer/execution/g.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/execution/g.stdout.bin",
+        "bytes": 14737,
+        "rawSha256": "56917acd6f6f44b590fb15c9d1d1585a8ff9a9a07bff953ae839eec9c1b3f6bc"
+      },
+      {
+        "member": "outer/execution/init.close.json",
+        "bytes": 1168,
+        "rawSha256": "8612d29a722ff9dc4a1874f884a65de645c276a4ebe8c76cc223ae6c503fbbd8"
+      },
+      {
+        "member": "outer/execution/init.start.json",
+        "bytes": 684,
+        "rawSha256": "fab508b2e0b680b16039d688633485b203208a53a9bf2ae9bc2cec955d1e60fb"
+      },
+      {
+        "member": "outer/execution/init.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/execution/init.stdout.bin",
+        "bytes": 950,
+        "rawSha256": "621e48166e14a203857cbd6f2a9699f406dd267f4b2ca2e7dd34bc6d86a41ee2"
+      },
+      {
+        "member": "residual/.contention-run.json",
+        "bytes": 284,
+        "rawSha256": "0f8afcb18a5168d6efbc4773dd7b1fc7c0d7595fcce5c2128597ce31443862c3"
+      },
+      {
+        "member": "residual/path-budget.json",
+        "bytes": 8021,
+        "rawSha256": "cfff44dab5bce75798979697dbc06d294187c60ded2cb9741795ad9a292cf458"
+      },
+      {
+        "member": "residual/fixtures/source.docx",
+        "bytes": 1994,
+        "rawSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+      },
+      {
+        "member": "residual/fixtures/source.html",
+        "bytes": 433,
+        "rawSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565"
+      },
+      {
+        "member": "residual/fixtures/source.pdf",
+        "bytes": 593,
+        "rawSha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+      },
+      {
+        "member": "residual/fixtures/source.txt",
+        "bytes": 134,
+        "rawSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21"
+      },
+      {
+        "member": "residual/internal/.v2-creation-54f07ac6-1abe-4b8a-999c-2b1680108b3d/complete.json",
+        "bytes": 243,
+        "rawSha256": "4d3024c813b5cc53265ac1f9419712ea76b50e8486e0e4f72396d069bd9768cc"
+      },
+      {
+        "member": "residual/internal/.v2-creation-54f07ac6-1abe-4b8a-999c-2b1680108b3d/intent.json",
+        "bytes": 519,
+        "rawSha256": "e16c1b4a135c60cd7bb3a6b4d4a219fbe42a37006eda2f2fb90ffef4826364de"
+      },
+      {
+        "member": "residual/internal/.v2-creation-54f07ac6-1abe-4b8a-999c-2b1680108b3d/publication.json",
+        "bytes": 202,
+        "rawSha256": "78032e7714b698aa46a25f88ac827689aea518f2959202d1594de5b58671fb91"
+      },
+      {
+        "member": "residual/internal/.v2-creation-54f07ac6-1abe-4b8a-999c-2b1680108b3d/root.json",
+        "bytes": 202,
+        "rawSha256": "2c3c9dba05cb4f43cc4cbbce707b634e8d1de912d6ce085cdb1b67d90d1be491"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/storage-format.v2.json",
+        "bytes": 256,
+        "rawSha256": "dc42d2fa4fca932d9e809010d1022d08715eb3fab7a55dc74880b2adb6f0b66d"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/00_任务配置/current.json",
+        "bytes": 187,
+        "rawSha256": "4884bfa26a41a1e9fdc3c0c11c52552dee1d77f2036803f4e3624d3eba572931"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/00_任务配置/publication-root.json",
+        "bytes": 285,
+        "rawSha256": "324b988012930ad2f5c4c962aec1f0daba2ed1aa131246703864604158ac83d4"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/00_任务配置/imports/2617375f-636c-452c-952e-445fce8dc1d8.json",
+        "bytes": 3734,
+        "rawSha256": "936755cacff2a9527a1a0f50a28fb64835371233666eeb304fa300e677bd460b"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/00_任务配置/versions/00000001.json",
+        "bytes": 1022,
+        "rawSha256": "0e8a61aa1d450bd0e2c435a77cddde50a0b2908e6911654e99b9542e1ce0febd"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/01_原始材料/2617375f-636c-452c-952e-445fce8dc1d8/0307e60f-4a21-4d4c-9a46-350e4fd09d89.pdf",
+        "bytes": 593,
+        "rawSha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/01_原始材料/2617375f-636c-452c-952e-445fce8dc1d8/aefb3f7f-ca5f-47a3-b85e-55ae7c14ac71.docx",
+        "bytes": 1994,
+        "rawSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/01_原始材料/2617375f-636c-452c-952e-445fce8dc1d8/d4ea3d98-38dc-4e1c-8355-51ae650be568.txt",
+        "bytes": 134,
+        "rawSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/01_原始材料/2617375f-636c-452c-952e-445fce8dc1d8/fa22c702-1d81-4c24-b50d-d521ed839a80.html",
+        "bytes": 433,
+        "rawSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/04_审计与恢复/state-v2/.idempotency.append.v2.jsonl",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "residual/internal/54f07ac6-1abe-4b8a-999c-2b1680108b3d/04_审计与恢复/state-v2/.idempotency.v2.jsonl",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "residual/native-build/MineruHost.exe",
+        "bytes": 66560,
+        "rawSha256": "adcb91128bcfd0d59c843c08ee9905d6ab3d773725efb466aab8a6342e6a903f"
+      },
+      {
+        "member": "residual/native-build/MineruIntegrity.cs",
+        "bytes": 1706,
+        "rawSha256": "29048ff570012485ed84b418a1eff18d98ecf2bd01c21b6b5e3bb479bcbd6827"
+      },
+      {
+        "member": "residual/native-build/PathBroker.exe",
+        "bytes": 41984,
+        "rawSha256": "3a702a5310c7b0c1f9d57e8112ce72080d0033a3b3121b6d04f5fe15997cfb40"
+      },
+      {
+        "member": "residual/native-build/SidecarHost.exe",
+        "bytes": 78336,
+        "rawSha256": "0a74e9aa3301516ed5ea9340156f0d5677a89f5b11d5f5895559d0ee4dc3d953"
+      },
+      {
+        "member": "residual/native-build/SidecarIntegrity.cs",
+        "bytes": 7369,
+        "rawSha256": "ff2f9799e700204189a7896fde141da37c59eef3a5bba3f62cbef16f0f0c8861"
+      },
+      {
+        "member": "residual/publish/02_Agent脱敏材料/publication-format.v2.json",
+        "bytes": 209,
+        "rawSha256": "34111b63cd3936eeb1e955d7656effb1a6c84e3d390b8adea0f2838bef356a70"
+      },
+      {
+        "member": "outer/seal-run.mjs",
+        "bytes": 25326,
+        "rawSha256": "b2a6c8022463aeda70801dc1bdf5d60ff0389d2f6104632edfaf8deb83cdc23f"
+      },
+      {
+        "member": "outer/verify-sealed-run.test.mjs",
+        "bytes": 8336,
+        "rawSha256": "98c7c4adf8f5faaf545297c16f388ae83e89cdacada3e6052218eb57d2fe8140"
+      },
+      {
+        "member": "outer/formal-result.json",
+        "bytes": 2757,
+        "rawSha256": "fd3e6b7a550b2359519cfaba18fb85e296af74bd8270baf822b1fe627fdd83b6"
+      },
+      {
+        "member": "outer/review/s36-recovery-independent.md",
+        "bytes": 1718,
+        "rawSha256": "d4a00caa3c1cd0b6b58bfa1da5b2397d08a02125f2151e03c1d5b53ab28a202c"
+      },
+      {
+        "member": "outer/authorization-request.json",
+        "bytes": 783,
+        "rawSha256": "ad6f8d6e82b5ca90af422f592df817593a23b723e6240abe8a5460416fe6e091"
+      },
+      {
+        "member": "outer/authorization.json",
+        "bytes": 1630,
+        "rawSha256": "ed0d938ee8f16f69ff742e97833aa4eb4a8a0cee940cc63eaa33058bb2374930"
+      },
+      {
+        "member": "outer/spec.json",
+        "bytes": 3514,
+        "rawSha256": "a2abc26e6a35c6594c277c68a294d52fd44d18ef7fabf2cf052481f6528fb373"
+      },
+      {
+        "member": "outer/qualification-once.json",
+        "bytes": 2186,
+        "rawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2"
+      },
+      {
+        "member": "outer/execution.json",
+        "bytes": 3778,
+        "rawSha256": "72405725c80477b7ce80f682fd9b7e974caf839c1f7f4e651d96506a3509f0fe"
+      },
+      {
+        "member": "outer/temp-owner.json",
+        "bytes": 419,
+        "rawSha256": "df69b2a12f0cb800707571f6f6ff13fa6272d3dbc9390668d6e2fed4458fd31e"
+      },
+      {
+        "member": "outer/qualification.mjs",
+        "bytes": 25095,
+        "rawSha256": "bb91fb39accc6077debcee3ac8f48dfc94bfbf71dec4a735eb6743ea8a9ad8c1"
+      },
+      {
+        "member": "outer/qualification.test.mjs",
+        "bytes": 18175,
+        "rawSha256": "eee3badc4fbf7c9e20dd1f723d25228349224bea5037d42561b3089f32054577"
+      },
+      {
+        "member": "outer/admission-readonly.mjs",
+        "bytes": 53761,
+        "rawSha256": "3a4216ff80244069422b80823707299e0d834c6de2fcc5db681fbf8cf8726766"
+      },
+      {
+        "member": "outer/admission-readonly.test.mjs",
+        "bytes": 24554,
+        "rawSha256": "74cd0e2e43c7ca39fad60d5ab8e62ee8d937c91c4659a8c7d83c010e68e9d14c"
+      },
+      {
+        "member": "outer/admission-facts.json",
+        "bytes": 826430,
+        "rawSha256": "525ea495f206aba5bf1e65fe43457be46c3a9a02c2dbea67cec52248bbac8657"
+      },
+      {
+        "member": "outer/run-01.console.stdout.log",
+        "bytes": 3170,
+        "rawSha256": "f72fb37d2b4720bc306bb1bd7932b94eb700b5a0a7a927b8505fb01fffe3902c"
+      },
+      {
+        "member": "outer/run-01.console.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/actual-admit-01.stdout.log",
+        "bytes": 757,
+        "rawSha256": "d18b1b1298efead215b256101ccf2079b7d04c302f0802d843afa9d936814736"
+      },
+      {
+        "member": "outer/actual-admit-01.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/postclose.json",
+        "bytes": 2299,
+        "rawSha256": "9b77046c8c3718a910cd6e6f99239df7692ea9bc995e08db1c7e351fb2da0513"
+      },
+      {
+        "member": "outer/post-install-affected-checks.json",
+        "bytes": 1471,
+        "rawSha256": "bc11ce18ae8f449f8df9f0013f22452dd880f27034e9e498be0d14b04afda2c0"
+      },
+      {
+        "member": "outer/scene-affected-after-install.log",
+        "bytes": 8018,
+        "rawSha256": "41c5b3ae19c484cbd257d09c2aea7a7df79c147fcd08613aab9e31540bf5dd22"
+      },
+      {
+        "member": "outer/scene-affected-after-install.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/scene-typecheck-node.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/scene-typecheck-node.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/scene-typecheck-web.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/scene-typecheck-web.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/scene-schema.log",
+        "bytes": 86,
+        "rawSha256": "26281b036c7206cae3c87db7ce1abe19a7ad87e06d9e6a71d41634a0fac42df2"
+      },
+      {
+        "member": "outer/scene-schema.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/scene-lint.log",
+        "bytes": 16105,
+        "rawSha256": "236da21e4a4865a43f64423dea100b90f5aa87b166d78d0cccfd1140e1629031"
+      },
+      {
+        "member": "outer/scene-lint.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "member": "outer/review/pre-run-actual.json",
+        "bytes": 514904,
+        "rawSha256": "3ac4f0b268885da6ef88334d5d96c9e300cf530184ef9eb61a7d94a4d50a99d1"
+      },
+      {
+        "member": "outer/review/post-g-binding-preservation.json",
+        "bytes": 17115,
+        "rawSha256": "e2b50e61cb2ae46dfc131558075b1a0c6a0ca2ff688ca2dc3168e7ea3c508028"
+      },
+      {
+        "member": "review/independent-g-review.json",
+        "bytes": 27701,
+        "rawSha256": "f0f0bac60749a107e0ced935236c0286b73ed8505674332489d1e8a35b283b14"
+      },
+      {
+        "member": "review/independent-g-review.md",
+        "bytes": 2529,
+        "rawSha256": "97ea905384b66c65ef4156dff905cfca3e0e3714a0c7129272c4808c35699715"
+      },
+      {
+        "member": "review/reader-refusal.json",
+        "bytes": 6427,
+        "rawSha256": "7060c61127aa274a0f44a47334994ac89ad1253baa1feb2102680f90c42acbc5"
+      },
+      {
+        "member": "preparation/build-receipt.json",
+        "bytes": 9643,
+        "rawSha256": "286fd96d0c969b2432a9521faac46164272530bd44279732677841ec7c6db5b4"
+      },
+      {
+        "member": "preparation/runtime-copy-01/receipt.json",
+        "bytes": 3780,
+        "rawSha256": "85cf48501568d17034e4e3a78523f6caf57924f5a86478a8bdb653f548ac32ce"
+      },
+      {
+        "member": "preparation/zod-copy-01/receipt.json",
+        "bytes": 1006445,
+        "rawSha256": "9492607717dc14aa4a8f12c0ca1b6fc6691e7dcef4fb2625bc4ddd7729a46cc9"
+      },
+      {
+        "member": "preparation/installed-candidate/receipt.json",
+        "bytes": 41319,
+        "rawSha256": "b5706b6015fdee7f9e649c59dce25586a208a55247e1b55d56eb093fcc58ac5c"
+      },
+      {
+        "member": "preparation/prior-failure-recovery-01/receipt.json",
+        "bytes": 68495,
+        "rawSha256": "ecd85c1486a8f3a51bff044008078c17f900800fb4a4f61f2fd34114601b8a09"
+      },
+      {
+        "member": "preparation/prior-failure-recovery-01/claim.json",
+        "bytes": 1635,
+        "rawSha256": "4ef4bb9ab7592532df45d0380175c98a8e0f6185d6a5a6b273ac2944161fb187"
+      },
+      {
+        "member": "prior/old-ui-marker.json",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+      },
+      {
+        "member": "prior/old-g03-marker.json",
+        "bytes": 2007,
+        "rawSha256": "0825e03bbd2c800c541b73801b4b4714426ace6145693d245a8d355a6f90b8f6"
+      },
+      {
+        "member": "prior/old-g03-failure.zip",
+        "bytes": 376420,
+        "rawSha256": "775f566466fd98479efd53a2a92f7d8af8707fe1eeecad607f1722c232127ce7"
+      },
+      {
+        "member": "prior/old-ui-failure.zip",
+        "bytes": 90854,
+        "rawSha256": "a6cd0213f885d0e85022b652de1bff2312797378bba56a47fa13973e79c33ea4"
+      }
+    ]
+  },
+  "independentZipReview": {
+    "status": "INDEPENDENT_STDLIB_ZIP_CRC_AND_RAW_ROUNDTRIP_PASS_NOT_ACCEPTANCE",
+    "members": 90,
+    "explicitDirectories": 0,
+    "casefoldUnique": true,
+    "prefix": "capsule/",
+    "zipCrcAllPassed": true,
+    "allArchiveMemberBytesMatchCapsuleAndOriginals": true,
+    "expandedBytes": 3708373,
+    "archiveBytes": 927326,
+    "archiveRawSha256": "56f2ab3c528650faf700e9d8bb8580d848359ce73d3b5462b48eddc56a3cb84f",
+    "manifestRawSha256": "6cfcfce9c4736ba83db9d52c98ba8b610eb38eec2def7570e3fbcb25786c7586",
+    "productExecuted": false,
+    "GCount": 0
+  },
+  "documentationReview": {
+    "status": "PASS_NO_ACCEPTANCE_PROMOTION",
+    "pins": [
+      {
+        "rawSha256": "2fcd5d47190a23bfcf2e3d816109dbad9db5c79b42d64f74faf90bde73ae139f",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\docs\\verification\\WB08-原规格G04资格-20261031.md",
+        "bytes": 8197
+      },
+      {
+        "rawSha256": "5537d5b9cd14c6e621d7ea6974e8453009d1ba3ed6d3094d5a1c7270a9e9d324",
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\docs\\操作日志.md",
+        "bytes": 1192733
+      }
+    ],
+    "scope": "G04 qualification document lines 1-25 and current operation-log G04 entry lines 1-9; preparation zero counts explicitly retained as historical state.",
+    "observations": [
+      "The document opens with FAIL_ORIGINAL_G_NOT_ACCEPTED, init1 exit0 / G1 exit1, no retry, full not started, WB08/WB09 not frozen.",
+      "Ordinary cleaned and close0 are described only as local safe closure; all five original aggregate cleanup flags remain false.",
+      "Successful sealing, archive roundtrip, 81 affected tests and final navigation/seal tests are not promoted to formal G pass.",
+      "Preparation zero-count paragraphs are explicitly labelled historical in the qualification document."
+    ],
+    "gates": {
+      "GPassed": false,
+      "full": false,
+      "freeze": false,
+      "WB08": false,
+      "WB09": false
+    }
+  },
+  "finalTests": {
+    "logPin": {
+      "rawSha256": "e44eb9ae4d81e52b6a861f5e48b2b5516bf2f854af0cea3774b23f6016ef9e6a",
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\final-seal-navigation-tests.stdout.log",
+      "bytes": 1713
+    },
+    "observedStdout": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0
+    },
+    "exitCodeReportedByRoot": 0,
+    "rerunByThisAudit": false
+  },
+  "boundaries": {
+    "NativeExecutedByThisAudit": 0,
+    "GExecutedByThisAudit": 0,
+    "fullExecutedByThisAudit": 0,
+    "owningReaderExecutedByThisAudit": 0,
+    "admissionExecutedByThisAudit": 0,
+    "sealExecutedByThisAudit": 0,
+    "originalEvidenceModified": false,
+    "runtimePayloadRehashed": false,
+    "onlyNewReviewFilesWritten": true,
+    "formalGAccepted": false,
+    "fullAllowed": false,
+    "freezeAllowed": false
+  },
+  "limitations": [
+    "This PASS is limited to sealed evidence, file bindings, ZIP roundtrip and truthful documentation.",
+    "G04 remains FAIL_ORIGINAL_G_NOT_ACCEPTED / FAILED_RETAINED; no failed measurement, cleanup flag or once marker was changed.",
+    "Current product source binding relies on the pinned post-G independent 1363-source/33-output audit; this final audit does not repeat 6GB runtime hashing or original reader execution."
+  ]
+}

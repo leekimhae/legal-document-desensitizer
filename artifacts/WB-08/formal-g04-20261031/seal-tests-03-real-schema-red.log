@@ -1,0 +1,70 @@
+✔ only explicit fixed plan or seal modes and exact qualification roots are allowed (1.6393ms)
+✔ member paths reject traversal, ADS, slash aliases, reserved names and case duplicates (0.7919ms)
+✔ fixed source inventories include generation8, residue27/217427 and execution8 with no extra members (1.8154ms)
+✔ failure remains ordinary TIMEOUT with five false aggregates despite partial native cleanup (5.0962ms)
+✔ all source checks precede exclusive claim/copy and a stale source cannot create a partial capsule (0.3604ms)
+✔ copy failure retains claim/failure and a second seal is rejected without copying (0.1788ms)
+✔ sealed protocol finishes only after readback and records no G/Native/full execution (0.1212ms)
+✖ actual independent-review shape binds source.currentHead rather than a phantom top-level sourceCommit (0.2378ms)
+✖ every capsule member must retain its one fixed original source path (0.1315ms)
+﹣ actual capsule raw copies, source identities, exact membership and failed G evidence verify (0.1156ms) # not sealed yet; pure guards do not claim an actual capsule
+﹣ actual ZIP independently roundtrips every sealed capsule byte (0.0558ms) # ZIP not produced yet; no actual roundtrip claim
+ℹ tests 11
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 103.029
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\verify-sealed-run.test.mjs:17:1
+✖ actual independent-review shape binds source.currentHead rather than a phantom top-level sourceCommit (0.2378ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '22642772a40daa7119657db4a26029c430c7acb0'
+  
+      at Module.validateRunFailure (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/seal-run.mjs:20:1990)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/verify-sealed-run.test.mjs:6:103)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/verify-sealed-run.test.mjs:17:295)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '22642772a40daa7119657db4a26029c430c7acb0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\verify-sealed-run.test.mjs:18:1
+✖ every capsule member must retain its one fixed original source path (0.1315ms)
+  AssertionError [ERR_ASSERTION]: fixedEntries missing
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/verify-sealed-run.test.mjs:6:36)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/verify-sealed-run.test.mjs:18:92)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

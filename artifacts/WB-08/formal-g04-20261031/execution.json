@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "qualificationId": "WB08-FORMAL-G04-20261031",
+  "status": "FAILED_RETAINED",
+  "sourceRoot": "E:\\CodexData\\Projects\\WB08G04-20261031",
+  "sourceCommit": "22642772a40daa7119657db4a26029c430c7acb0",
+  "profile": "ordinary-prepare-dispatch-immediate-v4",
+  "specRawSha256": "a2abc26e6a35c6594c277c68a294d52fd44d18ef7fabf2cf052481f6528fb373",
+  "claimRawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2",
+  "startedAt": "2026-10-31T13:01:41.010Z",
+  "initAttempts": 1,
+  "gAttempts": 1,
+  "phases": [
+    {
+      "phase": "init",
+      "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\RG64-20261024\\dependency-repair-20261031-01\\toolchain-preparation\\toolchain\\node\\bin\\node.exe",
+      "argv": [
+        "tools/acceptance/generation-lifecycle-cli.mjs",
+        "init",
+        "--root",
+        "E:\\CodexData\\Projects\\WB08G04-20261031"
+      ],
+      "cwd": "E:\\CodexData\\Projects\\WB08G04-20261031",
+      "pid": 35940,
+      "parentPid": 37224,
+      "startedAt": "2026-10-31T13:01:41.055Z",
+      "endedAt": "2026-10-31T13:01:43.046Z",
+      "exitCode": 0,
+      "signal": null,
+      "launchError": null,
+      "claimRawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2",
+      "stdout": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\init.stdout.bin",
+        "bytes": 950,
+        "rawSha256": "621e48166e14a203857cbd6f2a9699f406dd267f4b2ca2e7dd34bc6d86a41ee2"
+      },
+      "stderr": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\init.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "phase": "g",
+      "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\RG64-20261024\\dependency-repair-20261031-01\\toolchain-preparation\\toolchain\\node\\bin\\node.exe",
+      "argv": [
+        "tools/acceptance/run-sidecar-contention.mjs"
+      ],
+      "cwd": "E:\\CodexData\\Projects\\WB08G04-20261031",
+      "pid": 30404,
+      "parentPid": 37224,
+      "startedAt": "2026-10-31T13:01:43.074Z",
+      "endedAt": "2026-10-31T13:05:56.245Z",
+      "exitCode": 1,
+      "signal": null,
+      "launchError": null,
+      "claimRawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2",
+      "stdout": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stdout.bin",
+        "bytes": 14737,
+        "rawSha256": "56917acd6f6f44b590fb15c9d1d1585a8ff9a9a07bff953ae839eec9c1b3f6bc"
+      },
+      "stderr": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "readerProofAccepted": false,
+  "independentReview": false,
+  "exitCode": 1,
+  "GPassed": false,
+  "full": false,
+  "WB08": false,
+  "WB09": false,
+  "tempOwner": {
+    "schemaVersion": 1,
+    "qualificationId": "WB08-FORMAL-G04-20261031",
+    "sourceRoot": "E:\\CodexData\\Projects\\WB08G04-20261031",
+    "tempRoot": "E:\\CodexData\\Projects\\formal-g04-temp",
+    "claimRawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2",
+    "createdAt": "2026-10-31T13:01:41.012Z",
+    "parentPid": 37224,
+    "dev": "3187016573",
+    "ino": "562949953777125",
+    "noDeletion": true,
+    "ownerProofRawSha256": "df69b2a12f0cb800707571f6f6ff13fa6272d3dbc9390668d6e2fed4458fd31e"
+  },
+  "finishedAt": "2026-10-31T13:05:56.260Z"
+}

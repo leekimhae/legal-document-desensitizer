@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "qualificationId": "WB08-FORMAL-G04-20261031",
+  "status": "FAIL_ORIGINAL_G_NOT_ACCEPTED",
+  "sourceRoot": "E:\\CodexData\\Projects\\WB08G04-20261031",
+  "sourceCommit": "22642772a40daa7119657db4a26029c430c7acb0",
+  "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+  "ordinaryJobId": "7b13a5aa-5034-4134-9497-73d274928b50",
+  "mineruJobId": "f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+  "initAttempts": 1,
+  "gAttempts": 1,
+  "initExit": 0,
+  "gExit": 1,
+  "signal": null,
+  "timedOut": false,
+  "naturalExit": true,
+  "retried": false,
+  "failure": {
+    "phase": "ordinary-txt",
+    "code": "TIMEOUT"
+  },
+  "originalStrictConditionsUnchanged": true,
+  "sameJobTiming": {
+    "ordinaryPrepareMs": 100289.5272,
+    "prepareLimitMs": 60000,
+    "cleanupCommandToCleanedMs": 18531.9323,
+    "exitedToCleanedMs": null,
+    "exitedObserved": false,
+    "strictLowerMs": 30000,
+    "strictUpperMs": 120000,
+    "qualified": false
+  },
+  "overlapSatisfied": false,
+  "mineruPreparedAfterOrdinaryCleanedMs": 91061.7938,
+  "firstAceCounts": {
+    "ordinary": 0,
+    "mineru": 0
+  },
+  "formatsCompleted": 0,
+  "formatsRequired": 4,
+  "mineruBusinessResultAbsent": true,
+  "originalAggregateCleanupAllFalse": true,
+  "localCleanupWitness": {
+    "ordinaryLatePreparedDidNotRunWorker": true,
+    "ordinaryCleaned": true,
+    "ordinaryClose": 0,
+    "notFormalGAcceptance": true,
+    "notAClaimThatColdVerificationSpeedWasFixed": true
+  },
+  "originalReaderAccepted": false,
+  "originalAssertAccepted": false,
+  "inspection": {
+    "valid": false,
+    "reproduced": false,
+    "errors": 29,
+    "waits": []
+  },
+  "independentReviewCompleted": true,
+  "review": {
+    "relative": "independent-g-review.json",
+    "bytes": 27701,
+    "rawSha256": "f0f0bac60749a107e0ced935236c0286b73ed8505674332489d1e8a35b283b14"
+  },
+  "readerRefusal": {
+    "relative": "reader-refusal.json",
+    "bytes": 6427,
+    "rawSha256": "7060c61127aa274a0f44a47334994ac89ad1253baa1feb2102680f90c42acbc5"
+  },
+  "postclose": {
+    "relative": "postclose.json",
+    "bytes": 2299,
+    "rawSha256": "9b77046c8c3718a910cd6e6f99239df7692ea9bc995e08db1c7e351fb2da0513"
+  },
+  "preservation": {
+    "relative": "review/post-g-binding-preservation.json",
+    "bytes": 17115,
+    "rawSha256": "e2b50e61cb2ae46dfc131558075b1a0c6a0ca2ff688ca2dc3168e7ea3c508028"
+  },
+  "oldS36RestoredAsNonOriginalIdentities": true,
+  "oldFailuresAndMarkersUnchanged": true,
+  "GPassed": false,
+  "formalGClosedAsPassed": false,
+  "full": "NOT_STARTED_G_FAILED",
+  "WB08": false,
+  "WB09": false,
+  "freeze": false,
+  "targetRetest": "DEFERRED_UNTIL_BOOT",
+  "cleanMachine": "PENDING",
+  "githubPush": 0
+}

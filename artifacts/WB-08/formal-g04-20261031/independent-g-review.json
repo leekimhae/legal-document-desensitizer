@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_G04_INDEPENDENT_FORMAL_G_REVIEW",
+  "reviewer": "/root/gate_audit",
+  "independent": true,
+  "reviewedAt": "2026-10-31T13:13:29.663Z",
+  "verdict": "FAIL",
+  "decision": "FAIL_ORIGINAL_G_NOT_ACCEPTED",
+  "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+  "qualificationId": "WB08-FORMAL-G04-20261031",
+  "claimRawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2",
+  "source": {
+    "root": "E:\\CodexData\\Projects\\WB08G04-20261031",
+    "expectedCommit": "22642772a40daa7119657db4a26029c430c7acb0",
+    "currentHead": "22642772a40daa7119657db4a26029c430c7acb0",
+    "trackedBusinessClean": true,
+    "untrackedBusinessEmpty": true,
+    "currentBindingMatches": {
+      "terminalBefore": true,
+      "terminalAfter": true,
+      "receiptSources": true,
+      "receiptBinaries": true,
+      "receiptRaw": true
+    },
+    "currentBindingsCounts": {
+      "sources": 126,
+      "binaries": 5,
+      "raw": 77
+    }
+  },
+  "rawPins": {
+    "execution": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution.json",
+      "bytes": 3778,
+      "rawSha256": "72405725c80477b7ce80f682fd9b7e974caf839c1f7f4e651d96506a3509f0fe"
+    },
+    "claim": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification-once.json",
+      "bytes": 2186,
+      "rawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2"
+    },
+    "spec": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\spec.json",
+      "bytes": 3514,
+      "rawSha256": "a2abc26e6a35c6594c277c68a294d52fd44d18ef7fabf2cf052481f6528fb373"
+    },
+    "authorization": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\authorization.json",
+      "bytes": 1630,
+      "rawSha256": "ed0d938ee8f16f69ff742e97833aa4eb4a8a0cee940cc63eaa33058bb2374930"
+    },
+    "postclose": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\postclose.json",
+      "bytes": 2299,
+      "rawSha256": "9b77046c8c3718a910cd6e6f99239df7692ea9bc995e08db1c7e351fb2da0513"
+    },
+    "initStdout": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\init.stdout.bin",
+      "bytes": 950,
+      "rawSha256": "621e48166e14a203857cbd6f2a9699f406dd267f4b2ca2e7dd34bc6d86a41ee2"
+    },
+    "initStderr": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\init.stderr.bin",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gStdout": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stdout.bin",
+      "bytes": 14737,
+      "rawSha256": "56917acd6f6f44b590fb15c9d1d1585a8ff9a9a07bff953ae839eec9c1b3f6bc"
+    },
+    "gStderr": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stderr.bin",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initialization": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\generation-initialization.json",
+      "bytes": 1063,
+      "rawSha256": "14fa4ae60762b5961552ffb9d562395ae8f7fb71a4513146eb92294b70ff4a98"
+    },
+    "descriptor": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\generation-descriptor.json",
+      "bytes": 329,
+      "rawSha256": "d3f1fcd3096fbb5fced41196238709aaa01e915095a1d359c088fb84177bc2d8"
+    },
+    "receipt": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\receipt.json",
+      "bytes": 54221,
+      "rawSha256": "b96724fd4926480cbf738845c42cd3c98bf606c4bd256d5c1a5d629f6847d90c"
+    },
+    "events": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\events.jsonl",
+      "bytes": 14620,
+      "rawSha256": "06bf7fe449d729b9935c842528a1452ce8ade076863cd781b951ada343d09cc6"
+    },
+    "terminal": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\producer-terminal.json",
+      "bytes": 52988,
+      "rawSha256": "c8926a3d83f51ae8adf6ecf7dbb536e4c2214cf919e5f2c98aee405f2c28b4fc"
+    },
+    "stdout": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\producer.stdout.jsonl",
+      "bytes": 14620,
+      "rawSha256": "06bf7fe449d729b9935c842528a1452ce8ade076863cd781b951ada343d09cc6"
+    },
+    "stderr": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\producer.stderr.log",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reader": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\tools\\acceptance\\sidecar-contention-generation.mjs",
+      "bytes": 17627,
+      "rawSha256": "f29447d989ceae82feb92dd3e81ae89c0bfaa0ddff24fbd6f434b10109ac3b32"
+    },
+    "proof": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\tools\\acceptance\\sidecar-contention-proof.mjs",
+      "bytes": 24183,
+      "rawSha256": "b136598e2ae0d13a92ebe03a92453be8a1cd1f243183fd3a9e36bcf6283725ac"
+    },
+    "coordination": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\tools\\acceptance\\sidecar-contention-coordination.mjs",
+      "bytes": 11346,
+      "rawSha256": "c700ac9930c72aebc1f2cfb4cf3ec7a910b13c1fb7bfbb7e9cca98d90f414b04"
+    },
+    "config": {
+      "path": "E:\\CodexData\\Projects\\WB08G04-20261031\\contracts\\acceptance\\current-generation.json",
+      "bytes": 4541,
+      "rawSha256": "a75db16a28d75923583f7ce5e32f66989bf8f43e6d14dd027c2f9306d1c2e0f1"
+    }
+  },
+  "originalsUnchangedByReview": true,
+  "initialization": {
+    "attempts": 1,
+    "exitCode": 0,
+    "sourceCommit": "22642772a40daa7119657db4a26029c430c7acb0",
+    "originRoot": "E:\\CodexData\\Projects\\WB08G04-20261031",
+    "generationId": "generation-01",
+    "configRawSha256": "a75db16a28d75923583f7ce5e32f66989bf8f43e6d14dd027c2f9306d1c2e0f1"
+  },
+  "terminal": {
+    "outerExecutionStatus": "FAILED_RETAINED",
+    "gAttempts": 1,
+    "outerG": {
+      "phase": "g",
+      "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\RG64-20261024\\dependency-repair-20261031-01\\toolchain-preparation\\toolchain\\node\\bin\\node.exe",
+      "argv": [
+        "tools/acceptance/run-sidecar-contention.mjs"
+      ],
+      "cwd": "E:\\CodexData\\Projects\\WB08G04-20261031",
+      "pid": 30404,
+      "parentPid": 37224,
+      "startedAt": "2026-10-31T13:01:43.074Z",
+      "endedAt": "2026-10-31T13:05:56.245Z",
+      "exitCode": 1,
+      "signal": null,
+      "launchError": null,
+      "claimRawSha256": "4b9e7c693cda359c93f611ef9ecd696c889d5106b5f777158a124fe94dffe5a2",
+      "stdout": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stdout.bin",
+        "bytes": 14737,
+        "rawSha256": "56917acd6f6f44b590fb15c9d1d1585a8ff9a9a07bff953ae839eec9c1b3f6bc"
+      },
+      "stderr": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\execution\\g.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "parent": {
+      "kind": "actual-sidecar-contention-child-close",
+      "parentPid": 30404,
+      "childPid": 37508,
+      "sourceHeadBefore": "22642772a40daa7119657db4a26029c430c7acb0",
+      "sourceHeadAfter": "22642772a40daa7119657db4a26029c430c7acb0",
+      "startedAt": "2026-10-31T13:01:43.944Z",
+      "endedAt": "2026-10-31T13:05:55.674Z",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "launcherExitCode": 1,
+      "status": "failed",
+      "workerResult": {
+        "type": "capture-result",
+        "coordinationProfile": "ordinary-prepare-dispatch-immediate-v4",
+        "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+        "generationId": "generation-01",
+        "exitCode": 1,
+        "status": "failed"
+      },
+      "membersMatched": {
+        "receipt": true,
+        "events": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    "receipt": {
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false
+    },
+    "noManualIntervention": "Parent reports natural completion; raw original terminal records no signal/no timeout. Reviewer performed no batch/retry/interruption."
+  },
+  "eventIntegrity": {
+    "count": 31,
+    "rawBytes": 14620,
+    "rawSha256": "06bf7fe449d729b9935c842528a1452ce8ade076863cd781b951ada343d09cc6",
+    "stdoutEqualsEvents": true,
+    "continuousSequence": true,
+    "monotonicOrder": true,
+    "allSameRun": true,
+    "withinParentUtc": true
+  },
+  "nativeBuild": {
+    "verified": true,
+    "binaryMatches": {
+      "out/native/SidecarHost.exe": "0a74e9aa3301516ed5ea9340156f0d5677a89f5b11d5f5895559d0ee4dc3d953",
+      "out/native/MineruHost.exe": "adcb91128bcfd0d59c843c08ee9905d6ab3d773725efb466aab8a6342e6a903f",
+      "out/native/PathBroker.exe": "3a702a5310c7b0c1f9d57e8112ce72080d0033a3b3121b6d04f5fe15997cfb40",
+      "out/native/SidecarIntegrity.cs": "ff2f9799e700204189a7896fde141da37c59eef3a5bba3f62cbef16f0f0c8861",
+      "out/native/MineruIntegrity.cs": "29048ff570012485ed84b418a1eff18d98ecf2bd01c21b6b5e3bb479bcbd6827"
+    }
+  },
+  "recoveries": [
+    {
+      "role": "mineru",
+      "command": {
+        "sequence": 2,
+        "utc": "2026-10-31T13:01:53.370Z",
+        "monotonicNs": "37527080454300"
+      },
+      "recovered": {
+        "schemaVersion": 1,
+        "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+        "generationId": "generation-01",
+        "bindingId": "877985c48a55b9fe8f9252ba61ecc0b58b8c65c0d9fcf17d1fb87f09683b7f0c",
+        "sequence": 3,
+        "utc": "2026-10-31T13:01:53.472Z",
+        "monotonicNs": "37527182178100",
+        "kind": "host",
+        "role": "mineru",
+        "transportId": "c2f2303a-cc45-4127-93e3-febd93040d39",
+        "event": "recovered",
+        "jobs": 0
+      },
+      "closed": {
+        "schemaVersion": 1,
+        "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+        "generationId": "generation-01",
+        "bindingId": "877985c48a55b9fe8f9252ba61ecc0b58b8c65c0d9fcf17d1fb87f09683b7f0c",
+        "sequence": 4,
+        "utc": "2026-10-31T13:01:53.476Z",
+        "monotonicNs": "37527186188700",
+        "kind": "transport-close",
+        "role": "mineru",
+        "transportId": "c2f2303a-cc45-4127-93e3-febd93040d39",
+        "code": 0
+      },
+      "beforeFirstPrepare": true
+    },
+    {
+      "role": "ordinary",
+      "command": {
+        "sequence": 5,
+        "utc": "2026-10-31T13:01:53.684Z",
+        "monotonicNs": "37527394103700"
+      },
+      "recovered": {
+        "schemaVersion": 1,
+        "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+        "generationId": "generation-01",
+        "bindingId": "877985c48a55b9fe8f9252ba61ecc0b58b8c65c0d9fcf17d1fb87f09683b7f0c",
+        "sequence": 6,
+        "utc": "2026-10-31T13:01:53.779Z",
+        "monotonicNs": "37527489306400",
+        "kind": "host",
+        "role": "ordinary",
+        "transportId": "9e327f32-d9bd-4a98-beb5-9e22c3880811",
+        "event": "recovered",
+        "jobs": 0
+      },
+      "closed": {
+        "schemaVersion": 1,
+        "runId": "919adc13-b7dc-43f6-8a67-7014a3585d1c",
+        "generationId": "generation-01",
+        "bindingId": "877985c48a55b9fe8f9252ba61ecc0b58b8c65c0d9fcf17d1fb87f09683b7f0c",
+        "sequence": 7,
+        "utc": "2026-10-31T13:01:53.785Z",
+        "monotonicNs": "37527495359600",
+        "kind": "transport-close",
+        "role": "ordinary",
+        "transportId": "9e327f32-d9bd-4a98-beb5-9e22c3880811",
+        "code": 0
+      },
+      "beforeFirstPrepare": true
+    }
+  ],
+  "actualJobs": [
+    {
+      "role": "ordinary",
+      "jobId": "7b13a5aa-5034-4134-9497-73d274928b50",
+      "transportId": "4c314b5b-72ed-40b4-bba4-4d6c3fc2d0b8",
+      "prepare": {
+        "sequence": 10,
+        "utc": "2026-10-31T13:01:59.584Z",
+        "monotonicNs": "37533294147000"
+      },
+      "prepared": {
+        "sequence": 23,
+        "utc": "2026-10-31T13:03:39.873Z",
+        "monotonicNs": "37633583674200",
+        "sid": "S-1-15-2-2682942830-2270008947-2811692682-2370362384-1343970305-1525970268-4143419897"
+      },
+      "started": null,
+      "exited": null,
+      "cleanup": {
+        "sequence": 25,
+        "utc": "2026-10-31T13:03:39.873Z",
+        "monotonicNs": "37633584457000"
+      },
+      "cleaned": {
+        "sequence": 26,
+        "utc": "2026-10-31T13:03:58.405Z",
+        "monotonicNs": "37652116389300",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      },
+      "closed": {
+        "sequence": 27,
+        "utc": "2026-10-31T13:03:58.410Z",
+        "monotonicNs": "37652121413500",
+        "code": 0
+      },
+      "hostRunCount": 0,
+      "requestCount": 0,
+      "workerTerminalCount": 0,
+      "prepareToPrepared": {
+        "ns": "100289527200",
+        "ms": 100289.5272
+      },
+      "nativeCleanup": {
+        "ns": "18531932300",
+        "ms": 18531.9323
+      },
+      "exitToCleaned": null
+    },
+    {
+      "role": "mineru",
+      "jobId": "f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+      "transportId": "93cb0cb5-aaac-4ddd-a8ec-48ae21fd8198",
+      "prepare": {
+        "sequence": 15,
+        "utc": "2026-10-31T13:02:00.575Z",
+        "monotonicNs": "37534285729300"
+      },
+      "prepared": {
+        "sequence": 28,
+        "utc": "2026-10-31T13:05:29.467Z",
+        "monotonicNs": "37743178183100",
+        "sid": "S-1-15-2-2540606446-881919803-3075868085-3184106247-2088966357-1157938786-295501927"
+      },
+      "started": null,
+      "exited": null,
+      "cleanup": {
+        "sequence": 29,
+        "utc": "2026-10-31T13:05:29.468Z",
+        "monotonicNs": "37743178436200"
+      },
+      "cleaned": {
+        "sequence": 30,
+        "utc": "2026-10-31T13:05:54.908Z",
+        "monotonicNs": "37768619091800",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      },
+      "closed": {
+        "sequence": 31,
+        "utc": "2026-10-31T13:05:54.918Z",
+        "monotonicNs": "37768629270500",
+        "code": 0
+      },
+      "hostRunCount": 0,
+      "requestCount": 0,
+      "workerTerminalCount": 0,
+      "prepareToPrepared": {
+        "ns": "208892453800",
+        "ms": 208892.4538
+      },
+      "nativeCleanup": {
+        "ns": "25440655600",
+        "ms": 25440.6556
+      },
+      "exitToCleaned": null
+    }
+  ],
+  "jobSet": {
+    "requiredOrdinary": 4,
+    "actualOrdinary": 1,
+    "requiredMineru": 1,
+    "actualMineru": 1,
+    "requiredTotal": 5,
+    "actualTotal": 2,
+    "hostRunCount": 0,
+    "actualRequests": 0,
+    "started": 0,
+    "exited": 0,
+    "workerTerminals": 0
+  },
+  "formats": {
+    "required": [
+      "txt",
+      "docx",
+      "html",
+      "pdf"
+    ],
+    "successful": [],
+    "successfulCount": 0,
+    "fixturePins": {
+      "txt": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21",
+      "docx": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+      "html": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565",
+      "pdf": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+    },
+    "actualMineruReadyResult": null,
+    "firstBusinessFailure": {
+      "phase": "ordinary-txt",
+      "code": "TIMEOUT"
+    },
+    "interpretation": "Failure during ordinary TXT preparation; no business convert or MinerU initialize request issued. This is not four parser failures."
+  },
+  "timing": {
+    "strictRule": "one SAME complete ordinary job: exit-to-cleaned AND native-cleanup both >30000000000ns and <120000000000ns, plus overlap and BOTH fresh ACE before its cleanup",
+    "ordinaryPrepareToPrepared": {
+      "ns": "100289527200",
+      "ms": 100289.5272
+    },
+    "ordinaryObserverSpawnToDelivery": {
+      "ns": "101274759200",
+      "ms": 101274.7592
+    },
+    "delivery": {
+      "sequence": 24,
+      "utc": "2026-10-31T13:03:39.873Z",
+      "monotonicNs": "37633583897800",
+      "reason": "aborted",
+      "causeSequence": 23,
+      "witnessSequence": null,
+      "reasonMustBe": "native-prepared",
+      "reasonPass": false,
+      "withinOriginal60000ms": false
+    },
+    "ordinaryExitToCleaned": null,
+    "ordinaryNativeCleanup": {
+      "ns": "18531932300",
+      "ms": 18531.9323
+    },
+    "ordinaryBothStrictDurationsPass": false,
+    "mineruPrepareToPrepared": {
+      "ns": "208892453800",
+      "ms": 208892.4538
+    },
+    "mineruNativeCleanup": {
+      "ns": "25440655600",
+      "ms": 25440.6556
+    },
+    "requiredOverlap": "M.prepare <= O.cleanup < M.prepared <= O.cleaned",
+    "overlap": false,
+    "mineruPreparedAfterOrdinaryCleaned": {
+      "ns": "91061793800",
+      "ms": 91061.7938
+    },
+    "dualAceBeforeOrdinaryCleanup": false,
+    "completeQualifyingJobCount": 0
+  },
+  "aclObservers": {
+    "events": 10,
+    "requiredFirstAceEvents": 2,
+    "actualFirstAceEvents": 0,
+    "failedEvents": 2,
+    "completeLifecycles": 0,
+    "observers": [
+      {
+        "role": "ordinary",
+        "pid": 9368,
+        "events": [
+          {
+            "event": "spawn",
+            "sequence": 8,
+            "utc": "2026-10-31T13:01:58.599Z",
+            "monotonicNs": "37532309138600",
+            "pid": 9368
+          },
+          {
+            "event": "ready",
+            "sequence": 9,
+            "utc": "2026-10-31T13:01:59.583Z",
+            "monotonicNs": "37533293847200",
+            "pid": 9368,
+            "packet": {
+              "reason": "armed-baseline",
+              "expectedSid": "S-1-15-2-2682942830-2270008947-2811692682-2370362384-1343970305-1525970268-4143419897",
+              "present": false,
+              "matches": [],
+              "daclSha256": "14734a121b750dc611278db1f6d65cb47ab5f2b6ec2dabc37f5bd9f58d0b7ec7",
+              "jobId": "7b13a5aa-5034-4134-9497-73d274928b50",
+              "kind": "ready",
+              "utc": "2026-10-31T13:01:59.5621549Z",
+              "observerTicks": 90263,
+              "frequency": 10000000
+            }
+          },
+          {
+            "event": "failed",
+            "sequence": 16,
+            "utc": "2026-10-31T13:02:58.597Z",
+            "monotonicNs": "37592307798100",
+            "pid": 9368,
+            "code": "ABORTED"
+          },
+          {
+            "event": "stopped",
+            "sequence": 19,
+            "utc": "2026-10-31T13:02:58.598Z",
+            "monotonicNs": "37592308950200",
+            "pid": 9368,
+            "packet": {
+              "reason": "after-cleaned-stop",
+              "expectedSid": "S-1-15-2-2682942830-2270008947-2811692682-2370362384-1343970305-1525970268-4143419897",
+              "present": false,
+              "matches": [],
+              "daclSha256": "14734a121b750dc611278db1f6d65cb47ab5f2b6ec2dabc37f5bd9f58d0b7ec7",
+              "jobId": "7b13a5aa-5034-4134-9497-73d274928b50",
+              "kind": "stopped",
+              "utc": "2026-10-31T13:02:58.5973052Z",
+              "observerTicks": 590446420,
+              "frequency": 10000000
+            }
+          },
+          {
+            "event": "close",
+            "sequence": 22,
+            "utc": "2026-10-31T13:02:58.647Z",
+            "monotonicNs": "37592357824000",
+            "pid": 9368,
+            "code": 0,
+            "signal": null
+          }
+        ],
+        "firstAceCount": 0,
+        "failedCount": 1,
+        "stoppedBeforeActualCleaned": true,
+        "closedSuccessfully": true,
+        "readyStoppedSidMatchesPrepared": true,
+        "completeRequiredLifecycle": false
+      },
+      {
+        "role": "mineru",
+        "pid": 5424,
+        "events": [
+          {
+            "event": "spawn",
+            "sequence": 13,
+            "utc": "2026-10-31T13:01:59.597Z",
+            "monotonicNs": "37533307153000",
+            "pid": 5424
+          },
+          {
+            "event": "ready",
+            "sequence": 14,
+            "utc": "2026-10-31T13:02:00.575Z",
+            "monotonicNs": "37534285627000",
+            "pid": 5424,
+            "packet": {
+              "reason": "armed-baseline",
+              "expectedSid": "S-1-15-2-2540606446-881919803-3075868085-3184106247-2088966357-1157938786-295501927",
+              "present": false,
+              "matches": [],
+              "daclSha256": "14734a121b750dc611278db1f6d65cb47ab5f2b6ec2dabc37f5bd9f58d0b7ec7",
+              "jobId": "f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+              "kind": "ready",
+              "utc": "2026-10-31T13:02:00.5551535Z",
+              "observerTicks": 46427,
+              "frequency": 10000000
+            }
+          },
+          {
+            "event": "failed",
+            "sequence": 17,
+            "utc": "2026-10-31T13:02:58.597Z",
+            "monotonicNs": "37592308129300",
+            "pid": 5424,
+            "code": "ABORTED"
+          },
+          {
+            "event": "stopped",
+            "sequence": 20,
+            "utc": "2026-10-31T13:02:58.598Z",
+            "monotonicNs": "37592309161800",
+            "pid": 5424,
+            "packet": {
+              "reason": "after-cleaned-stop",
+              "expectedSid": "S-1-15-2-2540606446-881919803-3075868085-3184106247-2088966357-1157938786-295501927",
+              "present": false,
+              "matches": [],
+              "daclSha256": "14734a121b750dc611278db1f6d65cb47ab5f2b6ec2dabc37f5bd9f58d0b7ec7",
+              "jobId": "f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+              "kind": "stopped",
+              "utc": "2026-10-31T13:02:58.5973052Z",
+              "observerTicks": 580477511,
+              "frequency": 10000000
+            }
+          },
+          {
+            "event": "close",
+            "sequence": 21,
+            "utc": "2026-10-31T13:02:58.646Z",
+            "monotonicNs": "37592357131800",
+            "pid": 5424,
+            "code": 0,
+            "signal": null
+          }
+        ],
+        "firstAceCount": 0,
+        "failedCount": 1,
+        "stoppedBeforeActualCleaned": true,
+        "closedSuccessfully": true,
+        "readyStoppedSidMatchesPrepared": true,
+        "completeRequiredLifecycle": false
+      }
+    ],
+    "limitation": "Both stopped before prepared/cleaned. Packet label after-cleaned-stop does not override real event sequence; absence at stop cannot substitute live dual ACE."
+  },
+  "cleanup": {
+    "originalAggregate": {
+      "ordinaryJournalsAbsent": false,
+      "mineruJournalAbsent": false,
+      "caseJournalsAbsent": false,
+      "servicesClosed": false,
+      "ownedTemporaryRemoved": false
+    },
+    "allFiveTrue": false,
+    "perHostCleanedEvents": [
+      {
+        "role": "ordinary",
+        "jobId": "7b13a5aa-5034-4134-9497-73d274928b50",
+        "sequence": 26,
+        "utc": "2026-10-31T13:03:58.405Z",
+        "monotonicNs": "37652116389300",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true,
+        "transportClose": {
+          "sequence": 27,
+          "utc": "2026-10-31T13:03:58.410Z",
+          "monotonicNs": "37652121413500",
+          "code": 0
+        }
+      },
+      {
+        "role": "mineru",
+        "jobId": "f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+        "sequence": 30,
+        "utc": "2026-10-31T13:05:54.908Z",
+        "monotonicNs": "37768619091800",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true,
+        "transportClose": {
+          "sequence": 31,
+          "utc": "2026-10-31T13:05:54.918Z",
+          "monotonicNs": "37768629270500",
+          "code": 0
+        }
+      }
+    ],
+    "ownedTemporary": {
+      "originPath": "E:\\CodexData\\Projects\\WB08G04-20261031\\.t04.2-contention-KYlwa2",
+      "originRelative": ".t04.2-contention-KYlwa2",
+      "removed": false
+    },
+    "postcloseEvidence": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\postclose.json",
+      "bytes": 2299,
+      "rawSha256": "9b77046c8c3718a910cd6e6f99239df7692ea9bc995e08db1c7e351fb2da0513"
+    },
+    "postcloseDoesNotRewriteG": true,
+    "interpretation": "Both prepare-only hosts eventually emitted cleaned ACLRemoved/profileDeleted=true and close0. Original five aggregate flags remain false; no successful five-job cleanup proof or owned temporary removal."
+  },
+  "owningEvaluation": {
+    "readerAccepted": false,
+    "readerError": {
+      "name": "AssertionError",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n'failed' !== 'passed'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'failed' !== 'passed'\n\n    at Module.readCurrentContentionInputs (file:///E:/CodexData/Projects/WB08G04-20261031/tools/acceptance/sidecar-contention-generation.mjs:127:265)\n    at async [stdin]:17:22"
+    },
+    "pureAssertionAccepted": false,
+    "inspector": {
+      "valid": false,
+      "reproduced": false,
+      "errors": [
+        "actual outer producer terminal",
+        "complete cleanup",
+        "exact real job set",
+        "unique actual jobs",
+        "unique host/started/7b13a5aa-5034-4134-9497-73d274928b50",
+        "unique host/exited/7b13a5aa-5034-4134-9497-73d274928b50",
+        "unique worker-terminal/undefined/7b13a5aa-5034-4134-9497-73d274928b50",
+        "one actual request per job",
+        "one actual native run command",
+        "unique host/started/f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+        "unique host/exited/f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+        "unique worker-terminal/undefined/f54f399f-dccb-48a6-b82b-443e3a9d9e2d",
+        "one actual request per job",
+        "one actual native run command",
+        "all four formats",
+        "distinct four format jobs",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "real MinerU initialization result"
+      ],
+      "waits": []
+    },
+    "refusalFile": "reader-refusal.json",
+    "expectedTerminalFromActualOriginal": {
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false
+    }
+  },
+  "gates": {
+    "GPassed": false,
+    "fullAllowed": false,
+    "fullStarted": false,
+    "WB08": false,
+    "WB09": false,
+    "freezeAllowed": false
+  },
+  "limits": [
+    "Read-only original evidence/current small source closure verification. No runtime payload rehash, Native/model/product/UI/G/full run.",
+    "Root postclose evidence is supplementary and cannot establish running ACE or missing job clocks.",
+    "New real G requires explicit new authorization; preserve this failure and claim."
+  ]
+}

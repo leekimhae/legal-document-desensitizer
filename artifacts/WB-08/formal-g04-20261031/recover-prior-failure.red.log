@@ -1,0 +1,135 @@
+✖ fixed recovery requires explicit mode and keeps imports inert (1.2968ms)
+✖ the fixed sealed manifest selects only generation8 plus residue28 and preserves the other24 (0.2708ms)
+✖ freshness, paths and file identity guards reject overwrite, aliases, sharing and drift (0.2274ms)
+✖ all sealed-source and preserved-original preflight completes before any claim or destination write (30.5794ms)
+✖ success is explicitly non-original identities; partial failure is retained once without retry (0.3546ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.4657
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\recover-prior-failure.test.mjs:9:1
+✖ fixed recovery requires explicit mode and keeps imports inert (1.2968ms)
+  AssertionError [ERR_ASSERTION]: parseArgs guard is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:5:36)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:10:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\recover-prior-failure.test.mjs:18:1
+✖ the fixed sealed manifest selects only generation8 plus residue28 and preserves the other24 (0.2708ms)
+  AssertionError [ERR_ASSERTION]: selectFixedPlan guard is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:5:36)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:19:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\recover-prior-failure.test.mjs:28:1
+✖ freshness, paths and file identity guards reject overwrite, aliases, sharing and drift (0.2274ms)
+  AssertionError [ERR_ASSERTION]: assertFresh guard is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:5:36)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:29:84)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\recover-prior-failure.test.mjs:40:1
+✖ all sealed-source and preserved-original preflight completes before any claim or destination write (30.5794ms)
+  AssertionError [ERR_ASSERTION]: performRecovery guard is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:5:36)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:43:30
+      at waitForActual (node:assert:632:21)
+      at strict.rejects (node:assert:769:31)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:43:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\recover-prior-failure.test.mjs:47:1
+✖ success is explicitly non-original identities; partial failure is retained once without retry (0.3546ms)
+  AssertionError [ERR_ASSERTION]: performRecovery guard is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:5:36)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/recover-prior-failure.test.mjs:49:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,40 @@
+✔ commit/node/config policy accepts only the fixed clean source (1.4769ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (1.3506ms)
+✔ wrong toolchain, source root, raw config hash and occupied target are rejected (0.6783ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.8246ms)
+✔ fixed fresh paths are all inside the new main task directory (0.3777ms)
+✔ config adaptation preserves all original entry maps, renderer root and preload policy (1.156ms)
+✔ each original input path and target shape is mandatory before any builder can run (4.5308ms)
+✔ missing, duplicate or non-callable original native hook is rejected (1.7856ms)
+✔ native replacement calls exactly the original three builders with the new explicit directory (0.6771ms)
+✔ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.8072ms)
+✔ SecretPrompt is explicit first and official main/preload/renderer order is preserved (1.0068ms)
+✔ build failure stops later targets and never retries (0.4919ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.6777ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.5042ms)
+✔ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.3119ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.3043ms)
+✔ tool versions reject drift before records or builds can be created (0.3877ms)
+✔ caller cannot redirect even one fixed output or record path (0.791ms)
+✔ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.4241ms)
+✔ locked main build-donor tools resolve without candidate admission or execution (7.1407ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.2519ms)
+✔ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.2044ms)
+✔ SystemRoot and esbuild executable override cannot redirect a verified tool (0.345ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.4948ms)
+✔ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.143ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (0.5317ms)
+✔ current CSC and esbuild files match the frozen real-path byte pins without executing them (12.8492ms)
+✔ Vite7 resolved no-reload shape requires undefined path, false inline input and empty dependency list for all targets (0.4125ms)
+✔ resolved reload provenance rejects loaded paths, raw false, absent inline evidence or any file dependencies (0.9218ms)
+✔ raw adapter input still rejects normalized/implicit config-file values before build admission (1.3956ms)
+✔ 01 and 02 runner/test/failure bytes remain sealed during this private metadata fix (0.7478ms)
+✔ real local Vite7.2.6 resolveConfig normalizes a no-config input without building or creating a task (223.5041ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.899

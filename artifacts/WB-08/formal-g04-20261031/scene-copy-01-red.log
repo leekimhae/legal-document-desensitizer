@@ -1,0 +1,585 @@
+✖ CLI is explicit, fixed and cannot accept roots, retries or extra flags (1.1846ms)
+✖ fixed physical donor/target never address old markers or old runtime output (0.183ms)
+✖ safe relative paths reject traversal, roots, ADS, reserved names and trailing aliases (0.1178ms)
+✖ checked destinations cannot escape their fixed tree (0.11ms)
+✖ exact inventories reject duplicates, missing files and unlisted empty directories (0.234ms)
+✖ the real sealed closed metadata yields 30144 files, five exact roots and the 99-member two-dir exception (0.1108ms)
+✖ all 648 real zero-byte members retain the genuine empty SHA rather than being rejected (2.8187ms)
+✔ closed metadata tampering, a sixth root, duplicate paths and wrong byte totals reject (0.8141ms)
+✖ the original four-root directory inventory remains mandatory and cannot gain an extra empty directory (0.4359ms)
+✖ sealed provenance ignores historical ctime only; current per-operation identity remains strict (0.2379ms)
+✖ stream hashing checks bytes and identities without reading an entire file into one buffer (4.9351ms)
+✖ zero-byte stream hashing produces the empty digest and preserves its handle lifetime (2.2618ms)
+✖ source hardlinks and reparse parents cannot be hashed or copied (2.9697ms)
+✖ a copied member is private, independent, byte exact and freshly stream rehashed on both sides (2.4718ms)
+✖ an existing destination is never overwritten and remains byte exact after failure (2.2675ms)
+✖ a changed source rejects before destination creation (2.1948ms)
+✖ a hash mismatch retains its new failed output rather than deleting it or retrying (2.1672ms)
+✖ a target junction cannot redirect a new copy outside its plain parent (2.1942ms)
+✖ current exact inventory detects extra empty dirs and rejects linked children (1.8309ms)
+✖ orchestration performs all source prehash checks before any mutative claim (0.199ms)
+✖ orchestration preserves a mutative failure with a new failure record and never retries (0.135ms)
+✖ orchestration seals a verified manifest/receipt only after copy and verification (0.1014ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 1
+ℹ fail 21
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 610.8839
+
+✖ failing tests:
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:27:1
+✖ CLI is explicit, fixed and cannot accept roots, retries or extra flags (1.1846ms)
+  AssertionError [ERR_ASSERTION]: parseArgs is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:28:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:31:1
+✖ fixed physical donor/target never address old markers or old runtime output (0.183ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:32:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:37:1
+✖ safe relative paths reject traversal, roots, ADS, reserved names and trailing aliases (0.1178ms)
+  AssertionError [ERR_ASSERTION]: safeRelative is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:38:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:41:1
+✖ checked destinations cannot escape their fixed tree (0.11ms)
+  AssertionError [ERR_ASSERTION]: checkedDestination is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:42:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:45:1
+✖ exact inventories reject duplicates, missing files and unlisted empty directories (0.234ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "assertExact is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  "
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: assertExact is not implemented
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+        at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:46:27
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:46:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:49:1
+✖ the real sealed closed metadata yields 30144 files, five exact roots and the 99-member two-dir exception (0.1108ms)
+  AssertionError [ERR_ASSERTION]: describeRuntime is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:50:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:55:1
+✖ all 648 real zero-byte members retain the genuine empty SHA rather than being rejected (2.8187ms)
+  AssertionError [ERR_ASSERTION]: describeRuntime is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:57:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:66:1
+✖ the original four-root directory inventory remains mandatory and cannot gain an extra empty directory (0.4359ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /DIRECTORIES/u. Input:
+  
+  'AssertionError [ERR_ASSERTION]: describeRuntime is not implemented\n' +
+    '+ actual - expected\n' +
+    '\n' +
+    "+ 'undefined'\n" +
+    "- 'function'\n"
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: describeRuntime is not implemented
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+        at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:68:21
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:68:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12),
+    expected: /DIRECTORIES/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:71:1
+✖ sealed provenance ignores historical ctime only; current per-operation identity remains strict (0.2379ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "assertSealedDonorIdentity is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  "
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:73:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: assertSealedDonorIdentity is not implemented
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+        at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:73:27
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:73:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:76:1
+✖ stream hashing checks bytes and identities without reading an entire file into one buffer (4.9351ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:77:64)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:81:1
+✖ zero-byte stream hashing produces the empty digest and preserves its handle lifetime (2.2618ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:82:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:84:1
+✖ source hardlinks and reparse parents cannot be hashed or copied (2.9697ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:86:28
+      at waitForActual (node:assert:632:21)
+      at strict.rejects (node:assert:769:31)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:86:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:90:1
+✖ a copied member is private, independent, byte exact and freshly stream rehashed on both sides (2.4718ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:91:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:96:1
+✖ an existing destination is never overwritten and remains byte exact after failure (2.2675ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:97:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:101:1
+✖ a changed source rejects before destination creation (2.1948ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:102:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:105:1
+✖ a hash mismatch retains its new failed output rather than deleting it or retrying (2.1672ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:106:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:110:1
+✖ a target junction cannot redirect a new copy outside its plain parent (2.1942ms)
+  AssertionError [ERR_ASSERTION]: hashStable is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:111:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:115:1
+✖ current exact inventory detects extra empty dirs and rejects linked children (1.8309ms)
+  AssertionError [ERR_ASSERTION]: inventory is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:116:87)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:120:1
+✖ orchestration performs all source prehash checks before any mutative claim (0.199ms)
+  AssertionError [ERR_ASSERTION]: performCopy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:122:28
+      at waitForActual (node:assert:632:21)
+      at strict.rejects (node:assert:769:31)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:122:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:124:1
+✖ orchestration preserves a mutative failure with a new failure record and never retries (0.135ms)
+  AssertionError [ERR_ASSERTION]: performCopy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:126:28
+      at waitForActual (node:assert:632:21)
+      at strict.rejects (node:assert:769:31)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:126:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:128:1
+✖ orchestration seals a verified manifest/receipt only after copy and verification (0.1014ms)
+  AssertionError [ERR_ASSERTION]: performCopy is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:130:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

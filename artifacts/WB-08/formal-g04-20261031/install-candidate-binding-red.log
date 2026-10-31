@@ -1,0 +1,53 @@
+✔ only this new source commit and separately built output qualify for a fresh install (3.1065ms)
+✔ configuration and complete build record index are mandatory (1.0135ms)
+✖ record names, bytes and SHA must bind the same complete nine-file index before installation (1.8393ms)
+✖ the installer refuses empty compiled output members before claiming its destination (1.1475ms)
+✔ all 33 names and Native helpers are mandatory, unique and path bounded (0.6347ms)
+✔ bad pins, runtime execution claims or a non-static build cannot be silently installed (1.9637ms)
+✔ Windows path aliases, streams and special names cannot become output members (0.1593ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.8341
+
+✖ failing tests:
+
+test at artifacts\WB-08\formal-g04-20261031\install-candidate.test.mjs:17:1
+✖ record names, bytes and SHA must bind the same complete nine-file index before installation (1.8393ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/install-candidate.test.mjs:18:152)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /BUILD_RECORDS/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\install-candidate.test.mjs:20:1
+✖ the installer refuses empty compiled output members before claiming its destination (1.1475ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/install-candidate.test.mjs:21:49)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /MEMBER_PIN/,
+    operator: 'throws',
+    diff: 'simple'
+  }

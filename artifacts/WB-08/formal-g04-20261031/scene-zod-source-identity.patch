@@ -1,0 +1,13 @@
+diff --git a/artifacts/WB-08/formal-g04-20261031/zod-before-source-identity-fix/scene-zod-copy.mjs b/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs
+index cdc5c5a7..2b46d299 100644
+--- a/artifacts/WB-08/formal-g04-20261031/zod-before-source-identity-fix/scene-zod-copy.mjs
++++ b/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs
+@@ -41,7 +41,7 @@ export function makeZodReceipt(files,head){
+   for(const row of files){safeRelative(row.relative);check(norm(row.source.path)===norm(p.join(SOURCE_ZOD,row.relative))&&norm(row.target.path)===norm(p.join(TARGET_ZOD,row.relative)),'ZOD_RECEIPT_SCOPE');
+     check(row.source.bytes===row.bytes&&row.target.bytes===row.bytes&&row.source.rawSha256===row.rawSha256&&row.target.rawSha256===row.rawSha256&&/^[a-f0-9]{64}$/u.test(row.rawSha256),'ZOD_RECEIPT_RAW');
+     check(validIdentity(row.source.identity,row.bytes)&&validIdentity(row.target.identity,row.bytes)&&row.source.identity.dev+':'+row.source.identity.ino!==row.target.identity.dev+':'+row.target.identity.ino,'ZOD_RECEIPT_INDEPENDENCE');}
+-  return {schemaVersion:1,status:'G04_ZOD_INDEPENDENT_RAW_COPY_VERIFIED_NO_EXECUTION',sourceRoot:DONOR_ROOT,sourceCommit:head,donorHead:DONOR_HEAD,donorZodRoot:SOURCE_ZOD,targetSourceRoot:TARGET_ROOT,targetRoot:TARGET_ZOD,targetHead:head,files,bytes:5797652,directories:29,provenance:OLD,targetPlainIndependent:true,allRawMatched:true,sourcePrehashVerified:true,sourcePosthashVerified:true,targetPosthashVerified:true,sourceBeforeAfterStable:true,installationPerformed:false,packageCodeExecuted:false,automaticRetry:false,oldReceiptsOverwritten:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0};
++  return {schemaVersion:1,status:'G04_ZOD_INDEPENDENT_RAW_COPY_VERIFIED_NO_EXECUTION',sourceRoot:DONOR_ROOT,sourceCommit:DONOR_HEAD,donorHead:DONOR_HEAD,donorZodRoot:SOURCE_ZOD,targetSourceRoot:TARGET_ROOT,productSourceCommit:head,targetRoot:TARGET_ZOD,targetHead:head,files,bytes:5797652,directories:29,provenance:OLD,targetPlainIndependent:true,allRawMatched:true,sourcePrehashVerified:true,sourcePosthashVerified:true,targetPosthashVerified:true,sourceBeforeAfterStable:true,installationPerformed:false,packageCodeExecuted:false,automaticRetry:false,oldReceiptsOverwritten:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0};
+ }
+ function plainDirectory(dir){const s=fs.lstatSync(dir);check(s.isDirectory()&&!s.isSymbolicLink()&&norm(fs.realpathSync.native(dir))===norm(dir),'ZOD_PLAIN_PARENT');}
+ function parents(dir){let at=p.resolve(dir);for(;;){plainDirectory(at);const next=p.dirname(at);if(next===at)break;at=next;}}

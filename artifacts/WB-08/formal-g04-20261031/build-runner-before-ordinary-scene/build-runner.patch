@@ -1,0 +1,22 @@
+diff --git "a/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.mjs" "b/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/formal-g04-20261031/build-runner.mjs"
+index 277f6a85..e7665617 100644
+--- "a/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/isolation-required-fix-20261031/build-runner-03.mjs"
++++ "b/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/formal-g04-20261031/build-runner.mjs"
+@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
+ import { spawnSync } from 'node:child_process';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ 
+-export const SOURCE = 'E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件';
++export const SOURCE = 'E:/CodexData/Home/worktrees/wb08-g04/2026案件脱敏软件';
+ export const MAIN = 'E:/CodexData/Projects/2026案件脱敏软件';
+ export const NODE = `${MAIN}/.task-work/RG64-20261024/dependency-repair-20261031-01/toolchain-preparation/toolchain/node/bin/node.exe`;
+ const GIT = 'E:/CodexData/Runtimes/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';
+@@ -28,7 +28,7 @@ const ownFile = fileURLToPath(import.meta.url);
+ const fail = code => { throw Error(code); };
+ 
+ export function fixedPaths() {
+-  const task = path.win32.join(MAIN,'.task-work/ISOLATION-ROOT-20261031-03');
++  const task = path.win32.join(MAIN,'.task-work/WB08-G04-BUILD-20261031-01');
+   const candidate = path.win32.join(task,'candidate'), out = path.win32.join(candidate,'out'), cache = path.win32.join(task,'cache');
+   return {task,candidate,out,cache,record:path.win32.join(task,'build-record-01'),temp:path.win32.join(task,'temporary'),
+     ...Object.fromEntries([...TARGETS,'native'].map(k=>[k,path.win32.join(out,k)])),

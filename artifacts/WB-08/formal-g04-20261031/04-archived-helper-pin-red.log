@@ -1,0 +1,236 @@
+TAP version 13
+# Subtest: G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile
+ok 1 - G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile
+  ---
+  duration_ms: 0.8014
+  type: 'test'
+  ...
+# Subtest: CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags
+ok 2 - CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags
+  ---
+  duration_ms: 0.3841
+  type: 'test'
+  ...
+# Subtest: raw SHA rejects same-size tampering before any source or fact query
+ok 3 - raw SHA rejects same-size tampering before any source or fact query
+  ---
+  duration_ms: 1.4658
+  type: 'test'
+  ...
+# Subtest: exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins
+not ok 4 - exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins
+  ---
+  duration_ms: 1.5416
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:31:628)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once
+ok 5 - both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once
+  ---
+  duration_ms: 0.9
+  type: 'test'
+  ...
+# Subtest: admit is read-only and existing protected old markers do not consume or replace the fresh G04 once
+ok 6 - admit is read-only and existing protected old markers do not consume or replace the fresh G04 once
+  ---
+  duration_ms: 8.1356
+  type: 'test'
+  ...
+# Subtest: source refusal leaves new once absent and performs no launch
+ok 7 - source refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 0.7595
+  type: 'test'
+  ...
+# Subtest: metadata refusal leaves new once absent and performs no launch
+ok 8 - metadata refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 1.1737
+  type: 'test'
+  ...
+# Subtest: native refusal leaves new once absent and performs no launch
+ok 9 - native refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 0.8146
+  type: 'test'
+  ...
+# Subtest: existing oncePath refuses before claim or init/G
+ok 10 - existing oncePath refuses before claim or init/G
+  ---
+  duration_ms: 0.5088
+  type: 'test'
+  ...
+# Subtest: existing generationRoot refuses before claim or init/G
+ok 11 - existing generationRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.328
+  type: 'test'
+  ...
+# Subtest: existing executionRoot refuses before claim or init/G
+ok 12 - existing executionRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.286
+  type: 'test'
+  ...
+# Subtest: existing tempRoot refuses before claim or init/G
+ok 13 - existing tempRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.2911
+  type: 'test'
+  ...
+# Subtest: existing tempOwnerPath refuses before claim or init/G
+ok 14 - existing tempOwnerPath refuses before claim or init/G
+  ---
+  duration_ms: 0.3477
+  type: 'test'
+  ...
+# Subtest: existing resultPath refuses before claim or init/G
+ok 15 - existing resultPath refuses before claim or init/G
+  ---
+  duration_ms: 0.4517
+  type: 'test'
+  ...
+# Subtest: both original marker verification failures block the new attempt
+ok 16 - both original marker verification failures block the new attempt
+  ---
+  duration_ms: 0.6724
+  type: 'test'
+  ...
+# Subtest: facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub
+ok 17 - facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub
+  ---
+  duration_ms: 1.7839
+  type: 'test'
+  ...
+# Subtest: live source check must report the same exact reviewed three-file business delta
+ok 18 - live source check must report the same exact reviewed three-file business delta
+  ---
+  duration_ms: 0.3134
+  type: 'test'
+  ...
+# Subtest: facts reject external candidate/old owning out, old code HEAD and old runtime target identities
+ok 19 - facts reject external candidate/old owning out, old code HEAD and old runtime target identities
+  ---
+  duration_ms: 1.8159
+  type: 'test'
+  ...
+# Subtest: new absolute path projection remains fixed and the Windows maximum cannot be raised
+ok 20 - new absolute path projection remains fixed and the Windows maximum cannot be raised
+  ---
+  duration_ms: 1.0091
+  type: 'test'
+  ...
+# Subtest: claim is before prepare/init and init failure consumes it while keeping G=0/full=false
+ok 21 - claim is before prepare/init and init failure consumes it while keeping G=0/full=false
+  ---
+  duration_ms: 0.5338
+  type: 'test'
+  ...
+# Subtest: prepare exception consumes once without init/G and cannot be retried
+ok 22 - prepare exception consumes once without init/G and cannot be retried
+  ---
+  duration_ms: 0.468
+  type: 'test'
+  ...
+# Subtest: G exit 1 is retained, never invokes reader/full, and cannot rerun
+ok 23 - G exit 1 is retained, never invokes reader/full, and cannot rerun
+  ---
+  duration_ms: 0.5371
+  type: 'test'
+  ...
+# Subtest: G exit 2 is retained, never invokes reader/full, and cannot rerun
+ok 24 - G exit 2 is retained, never invokes reader/full, and cannot rerun
+  ---
+  duration_ms: 0.6053
+  type: 'test'
+  ...
+# Subtest: G numeric zero with signal or launch error cannot request reader/full
+ok 25 - G numeric zero with signal or launch error cannot request reader/full
+  ---
+  duration_ms: 1.0577
+  type: 'test'
+  ...
+# Subtest: G zero still fails on actual owning reader refusal and cannot start full
+ok 26 - G zero still fails on actual owning reader refusal and cannot start full
+  ---
+  duration_ms: 0.8554
+  type: 'test'
+  ...
+# Subtest: only init then original no-flags G then reader can reach pending independent review; full and all gates remain false
+ok 27 - only init then original no-flags G then reader can reach pending independent review; full and all gates remain false
+  ---
+  duration_ms: 0.4825
+  type: 'test'
+  ...
+# Subtest: post-run drift of either old marker invalidates qualification and still never repeats G
+ok 28 - post-run drift of either old marker invalidates qualification and still never repeats G
+  ---
+  duration_ms: 0.8099
+  type: 'test'
+  ...
+# Subtest: forward-slash fact pins accept only identical canonical target bytes/hash
+ok 29 - forward-slash fact pins accept only identical canonical target bytes/hash
+  ---
+  duration_ms: 0.4002
+  type: 'test'
+  ...
+# Subtest: child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config
+ok 30 - child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config
+  ---
+  duration_ms: 0.3212
+  type: 'test'
+  ...
+# Subtest: direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot
+ok 31 - direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot
+  ---
+  duration_ms: 0.1511
+  type: 'test'
+  ...
+# Subtest: archived donor helper is a mandatory third control pin and cannot be omitted or substituted
+not ok 32 - archived donor helper is a mandatory third control pin and cannot be omitted or substituted
+  ---
+  duration_ms: 0.3167
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:91:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:91:388)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: authorization cannot remove no-retry/formal-independent/full/source-output or deferment constraints
+ok 33 - authorization cannot remove no-retry/formal-independent/full/source-output or deferment constraints
+  ---
+  duration_ms: 1.9726
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 31
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.2431

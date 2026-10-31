@@ -1,0 +1,32 @@
+✔ CLI is explicit, fixed and cannot accept roots, retries or extra flags (0.8799ms)
+✔ fixed physical donor/target never address old markers or old runtime output (0.2581ms)
+✔ safe relative paths reject traversal, roots, ADS, reserved names and trailing aliases (0.3618ms)
+✔ checked destinations cannot escape their fixed tree (0.1406ms)
+✔ exact inventories reject duplicates, missing files and unlisted empty directories (1.8908ms)
+✔ the real sealed closed metadata yields 30144 files, five exact roots and the 99-member two-dir exception (117.1199ms)
+✔ all 648 real zero-byte members retain the genuine empty SHA rather than being rejected (128.2362ms)
+✔ closed metadata tampering, a sixth root, duplicate paths and wrong byte totals reject (55.9484ms)
+✔ the original four-root directory inventory remains mandatory and cannot gain an extra empty directory (52.2672ms)
+✔ an unsealed fifth original inventory cannot replace the explicit models/wheels derivation (0.279ms)
+✔ sealed provenance ignores historical ctime only; current per-operation identity remains strict (0.2418ms)
+✔ stream hashing checks bytes and identities without reading an entire file into one buffer (13.2369ms)
+✔ zero-byte stream hashing produces the empty digest and preserves its handle lifetime (4.773ms)
+✔ source hardlinks and reparse parents cannot be hashed or copied (5.3594ms)
+✔ a copied member is private, independent, byte exact and freshly stream rehashed on both sides (15.1269ms)
+✔ an existing destination is never overwritten and remains byte exact after failure (9.5627ms)
+✔ a changed source rejects before destination creation (7.5266ms)
+✔ a hash mismatch retains its new failed output rather than deleting it or retrying (14.4328ms)
+✔ a target junction cannot redirect a new copy outside its plain parent (7.6564ms)
+✔ current exact inventory detects extra empty dirs and rejects linked children (7.8466ms)
+✔ orchestration performs all source prehash checks before any mutative claim (0.2692ms)
+✔ orchestration preserves a mutative failure with a new failure record and never retries (0.1592ms)
+✔ a failed stage records the last attempted member and verified count without reporting success (0.1286ms)
+✔ orchestration seals a verified manifest/receipt only after copy and verification (0.1033ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 628.8428

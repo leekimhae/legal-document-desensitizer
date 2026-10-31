@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_HEAD_FIXED_FOR_G04_AND_CONDITIONAL_FULL",
+  "root": "E:\\CodexData\\Projects\\WB08G04-20261031",
+  "repositoryKind": "INDEPENDENT_LOCAL_REPOSITORY",
+  "baselineRepairCommit": "dfe9f486feb7b93861dbcb953db14a9431309856",
+  "sourceCommit": "22642772a40daa7119657db4a26029c430c7acb0",
+  "localRollbackRef": "refs/heads/codex/wb08-g04-scene-20261031",
+  "rollbackRefStoredInMain": true,
+  "businessDeltaFromBaseline": [
+    "tools/regression/categories.mjs"
+  ],
+  "addedProductionTest": "tests/product/sidecar-prepare-drain.test.mjs",
+  "membershipGuards": 3,
+  "planBeforeExit": 1,
+  "planAfterExit": 0,
+  "planAfterChecks": "9/9",
+  "regressionSuitesExecuted": 0,
+  "incompleteEnvironmentTestRun": {
+    "tests": 81,
+    "pass": 80,
+    "fail": 1,
+    "reason": "Recovery test requires out/native/PathBroker.exe; fresh scene has not installed its native build yet",
+    "rerunAfterInstall": true
+  },
+  "GCount": 0,
+  "initCount": 0,
+  "fullCount": 0,
+  "githubSync": false,
+  "existingMainAuthorIdentityCopiedLocally": true
+}

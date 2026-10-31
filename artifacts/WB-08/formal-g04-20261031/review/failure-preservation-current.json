@@ -1,0 +1,1999 @@
+{
+  "schemaVersion": 1,
+  "status": "SEALED_FAILURE_ARCHIVES_PRESERVED_ORIGINAL_S_CONTENTS_NOW_ABSENT",
+  "at": "2026-10-31T11:28:17.250Z",
+  "summary": {
+    "capsule60": {
+      "files": 60,
+      "bytes": 1422174,
+      "matches": 60,
+      "exactFileSet": true
+    },
+    "g03Zip": {
+      "members": 64,
+      "bytes": 376420,
+      "rawSha256": "775f566466fd98479efd53a2a92f7d8af8707fe1eeecad607f1722c232127ce7",
+      "all64RawMatchStoredCapsuleAndReviews": true
+    },
+    "originalSourceRows": {
+      "matches": 24,
+      "missing": 36,
+      "driftOrError": []
+    },
+    "subsets": {
+      "generation/": {
+        "files": 8,
+        "bytes": 134502,
+        "capsuleMatches": 8,
+        "originalMatches": 0,
+        "originalMissing": 8,
+        "otherOriginal": []
+      },
+      "residual/": {
+        "files": 28,
+        "bytes": 219198,
+        "capsuleMatches": 28,
+        "originalMatches": 0,
+        "originalMissing": 28,
+        "otherOriginal": []
+      },
+      "outer/": {
+        "files": 21,
+        "bytes": 971894,
+        "capsuleMatches": 21,
+        "originalMatches": 21,
+        "originalMissing": 0,
+        "otherOriginal": []
+      },
+      "prior/": {
+        "files": 3,
+        "bytes": 96580,
+        "capsuleMatches": 3,
+        "originalMatches": 3,
+        "originalMissing": 0,
+        "otherOriginal": []
+      }
+    },
+    "c01": {
+      "controlExact18": true,
+      "controlMatches": 18,
+      "sealed41Matches": 41,
+      "source41Matches": 41,
+      "source41Missing": 0,
+      "zip46RawPinMatch": true,
+      "allSealed41ZipMembersMatch": true
+    },
+    "priorDirty": {
+      "total": 25,
+      "rawFilesUnchanged": 23,
+      "deletionsPreserved": 2
+    },
+    "markers": {
+      "C01": {
+        "path": "E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件/.task-work/WB08-BATCH-OBS-01/batch-attempt.json",
+        "status": "MATCH",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+      },
+      "G03": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/qualification-once.json",
+        "status": "MATCH",
+        "bytes": 2007,
+        "rawSha256": "0825e03bbd2c800c541b73801b4b4714426ace6145693d245a8d355a6f90b8f6"
+      },
+      "spec": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/spec.json",
+        "status": "MATCH",
+        "bytes": 3376,
+        "rawSha256": "71b31d2bf10f91b60ed442c198f55deaaa68b6bd1370387ef8c882419604c4c2"
+      }
+    },
+    "oldS": {
+      "root": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件",
+      "exists": true,
+      "isDirectory": true,
+      "isSymbolicLink": false,
+      "realpath": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件",
+      "topEntries": [],
+      "absentExpectedRoots": [
+        {
+          "relative": ".git",
+          "exists": false
+        },
+        {
+          "relative": ".runtime",
+          "exists": false
+        },
+        {
+          "relative": "out",
+          "exists": false
+        },
+        {
+          "relative": "artifacts/WB-08/RG64-20261024/generation-01",
+          "exists": false
+        },
+        {
+          "relative": ".t04.2-contention-FbjKjS",
+          "exists": false
+        }
+      ]
+    }
+  },
+  "g03Rows": [
+    {
+      "member": "generation/.gitattributes",
+      "expectedBytes": 8,
+      "expectedSha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/.gitattributes",
+        "status": "MATCH",
+        "bytes": 8,
+        "rawSha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\.gitattributes",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/artifacts/T04.2/sidecar-host-contention/events.jsonl",
+      "expectedBytes": 12801,
+      "expectedSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/artifacts/T04.2/sidecar-host-contention/events.jsonl",
+        "status": "MATCH",
+        "bytes": 12801,
+        "rawSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\events.jsonl",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/artifacts/T04.2/sidecar-host-contention/producer-terminal.json",
+      "expectedBytes": 53108,
+      "expectedSha256": "75c3f7235f37778e00dd6528c1924d4d7627e390c75fb74e7b96a4589b9b6d9c",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/artifacts/T04.2/sidecar-host-contention/producer-terminal.json",
+        "status": "MATCH",
+        "bytes": 53108,
+        "rawSha256": "75c3f7235f37778e00dd6528c1924d4d7627e390c75fb74e7b96a4589b9b6d9c"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\producer-terminal.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/artifacts/T04.2/sidecar-host-contention/producer.stderr.log",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/artifacts/T04.2/sidecar-host-contention/producer.stderr.log",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\producer.stderr.log",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/artifacts/T04.2/sidecar-host-contention/producer.stdout.jsonl",
+      "expectedBytes": 12801,
+      "expectedSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/artifacts/T04.2/sidecar-host-contention/producer.stdout.jsonl",
+        "status": "MATCH",
+        "bytes": 12801,
+        "rawSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\producer.stdout.jsonl",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/artifacts/T04.2/sidecar-host-contention/receipt.json",
+      "expectedBytes": 54272,
+      "expectedSha256": "5c299c1554982cec2f297004e0a1f8d89ebca603ed66cc4a85c21eed09274dee",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/artifacts/T04.2/sidecar-host-contention/receipt.json",
+        "status": "MATCH",
+        "bytes": 54272,
+        "rawSha256": "5c299c1554982cec2f297004e0a1f8d89ebca603ed66cc4a85c21eed09274dee"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\artifacts\\T04.2\\sidecar-host-contention\\receipt.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/generation-descriptor.json",
+      "expectedBytes": 409,
+      "expectedSha256": "ab11c476cd4ae19f0ea4a272650116765921ce78b372a0a6fd7d8a67b2f0f4c7",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/generation-descriptor.json",
+        "status": "MATCH",
+        "bytes": 409,
+        "rawSha256": "ab11c476cd4ae19f0ea4a272650116765921ce78b372a0a6fd7d8a67b2f0f4c7"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\generation-descriptor.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "generation/generation-initialization.json",
+      "expectedBytes": 1103,
+      "expectedSha256": "a2e5dbcf6ba1b1bb4ad427e778874d1437ba0fb70a01467240a45f3d7be6c52a",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/generation/generation-initialization.json",
+        "status": "MATCH",
+        "bytes": 1103,
+        "rawSha256": "a2e5dbcf6ba1b1bb4ad427e778874d1437ba0fb70a01467240a45f3d7be6c52a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\generation-01\\generation-initialization.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/.contention-run.json",
+      "expectedBytes": 324,
+      "expectedSha256": "6953d5f992c8aac1153e1daf8345bed96cd221eb2a612c58f08e2813d763d7c4",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/.contention-run.json",
+        "status": "MATCH",
+        "bytes": 324,
+        "rawSha256": "6953d5f992c8aac1153e1daf8345bed96cd221eb2a612c58f08e2813d763d7c4"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\.contention-run.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/fixtures/source.docx",
+      "expectedBytes": 1994,
+      "expectedSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/fixtures/source.docx",
+        "status": "MATCH",
+        "bytes": 1994,
+        "rawSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\fixtures\\source.docx",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/fixtures/source.html",
+      "expectedBytes": 433,
+      "expectedSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/fixtures/source.html",
+        "status": "MATCH",
+        "bytes": 433,
+        "rawSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\fixtures\\source.html",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/fixtures/source.pdf",
+      "expectedBytes": 593,
+      "expectedSha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/fixtures/source.pdf",
+        "status": "MATCH",
+        "bytes": 593,
+        "rawSha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\fixtures\\source.pdf",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/fixtures/source.txt",
+      "expectedBytes": 134,
+      "expectedSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/fixtures/source.txt",
+        "status": "MATCH",
+        "bytes": 134,
+        "rawSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\fixtures\\source.txt",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/.sidecar-runtime/f7642a24-db80-40cb-989c-682040fb7b5a.sidecar.json",
+      "expectedBytes": 162,
+      "expectedSha256": "c68ebe87ed50c9b68669597febd63383ebf965af8662e5072474560bab862949",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/.sidecar-runtime/f7642a24-db80-40cb-989c-682040fb7b5a.sidecar.json",
+        "status": "MATCH",
+        "bytes": 162,
+        "rawSha256": "c68ebe87ed50c9b68669597febd63383ebf965af8662e5072474560bab862949"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\.sidecar-runtime\\f7642a24-db80-40cb-989c-682040fb7b5a.sidecar.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/complete.json",
+      "expectedBytes": 243,
+      "expectedSha256": "a124c44f69cbbae00c88465f8956860c4eeae5b063d9564e28a30850fe4152c4",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/complete.json",
+        "status": "MATCH",
+        "bytes": 243,
+        "rawSha256": "a124c44f69cbbae00c88465f8956860c4eeae5b063d9564e28a30850fe4152c4"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f\\complete.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/intent.json",
+      "expectedBytes": 559,
+      "expectedSha256": "d0ed08e2ff9e5bb04810667120082208c98ff3091513a23f195a5c1ba4efb446",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/intent.json",
+        "status": "MATCH",
+        "bytes": 559,
+        "rawSha256": "d0ed08e2ff9e5bb04810667120082208c98ff3091513a23f195a5c1ba4efb446"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f\\intent.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/publication.json",
+      "expectedBytes": 202,
+      "expectedSha256": "1931802b961cbf046c1f562e1756f799d5caa20d8b0c53bf3ba3009857e3c997",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/publication.json",
+        "status": "MATCH",
+        "bytes": 202,
+        "rawSha256": "1931802b961cbf046c1f562e1756f799d5caa20d8b0c53bf3ba3009857e3c997"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f\\publication.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/root.json",
+      "expectedBytes": 202,
+      "expectedSha256": "d5ec71e77d8a48ed0499aa74062a92ba86ecfaaeef044f239fd0687bffde977f",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f/root.json",
+        "status": "MATCH",
+        "bytes": 202,
+        "rawSha256": "d5ec71e77d8a48ed0499aa74062a92ba86ecfaaeef044f239fd0687bffde977f"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\.v2-creation-f7080bc4-dbe1-43a0-b376-d49942767e6f\\root.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/current.json",
+      "expectedBytes": 187,
+      "expectedSha256": "22a87cd01ccaeed6819b303d49eebe01282ad5820f1348f62772246f391e90a3",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/current.json",
+        "status": "MATCH",
+        "bytes": 187,
+        "rawSha256": "22a87cd01ccaeed6819b303d49eebe01282ad5820f1348f62772246f391e90a3"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\00_任务配置\\current.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/imports/a2ba76cf-1a44-45a6-aa32-d9c42661850f.json",
+      "expectedBytes": 4052,
+      "expectedSha256": "c35e75d8b289bd708e3d488e82d83b1fe8f9fffe91283bff8fb4ca9ad5951d71",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/imports/a2ba76cf-1a44-45a6-aa32-d9c42661850f.json",
+        "status": "MATCH",
+        "bytes": 4052,
+        "rawSha256": "c35e75d8b289bd708e3d488e82d83b1fe8f9fffe91283bff8fb4ca9ad5951d71"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\00_任务配置\\imports\\a2ba76cf-1a44-45a6-aa32-d9c42661850f.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/publication-root.json",
+      "expectedBytes": 285,
+      "expectedSha256": "90bbe01a6b68f2212de873f8dc7ec08e8af065149ecaae014535529a2b989743",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/publication-root.json",
+        "status": "MATCH",
+        "bytes": 285,
+        "rawSha256": "90bbe01a6b68f2212de873f8dc7ec08e8af065149ecaae014535529a2b989743"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\00_任务配置\\publication-root.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/versions/00000001.json",
+      "expectedBytes": 1062,
+      "expectedSha256": "9e04d3f60a5561c9d1582580f400decca7c7bf06a2f77da532a9084e88148857",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/00_任务配置/versions/00000001.json",
+        "status": "MATCH",
+        "bytes": 1062,
+        "rawSha256": "9e04d3f60a5561c9d1582580f400decca7c7bf06a2f77da532a9084e88148857"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\00_任务配置\\versions\\00000001.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/131d1de7-88b0-42d9-bc3e-f7f0fc182aef.docx",
+      "expectedBytes": 1994,
+      "expectedSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/131d1de7-88b0-42d9-bc3e-f7f0fc182aef.docx",
+        "status": "MATCH",
+        "bytes": 1994,
+        "rawSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\01_原始材料\\a2ba76cf-1a44-45a6-aa32-d9c42661850f\\131d1de7-88b0-42d9-bc3e-f7f0fc182aef.docx",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/52cb421a-c716-4c54-a049-7a507e4937d7.html",
+      "expectedBytes": 433,
+      "expectedSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/52cb421a-c716-4c54-a049-7a507e4937d7.html",
+        "status": "MATCH",
+        "bytes": 433,
+        "rawSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\01_原始材料\\a2ba76cf-1a44-45a6-aa32-d9c42661850f\\52cb421a-c716-4c54-a049-7a507e4937d7.html",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/c7c52a2d-e889-4732-8e82-643048148638.txt",
+      "expectedBytes": 134,
+      "expectedSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/c7c52a2d-e889-4732-8e82-643048148638.txt",
+        "status": "MATCH",
+        "bytes": 134,
+        "rawSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\01_原始材料\\a2ba76cf-1a44-45a6-aa32-d9c42661850f\\c7c52a2d-e889-4732-8e82-643048148638.txt",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/dc552a6d-e201-4197-b466-d125eac7645f.pdf",
+      "expectedBytes": 593,
+      "expectedSha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/01_原始材料/a2ba76cf-1a44-45a6-aa32-d9c42661850f/dc552a6d-e201-4197-b466-d125eac7645f.pdf",
+        "status": "MATCH",
+        "bytes": 593,
+        "rawSha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\01_原始材料\\a2ba76cf-1a44-45a6-aa32-d9c42661850f\\dc552a6d-e201-4197-b466-d125eac7645f.pdf",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/04_审计与恢复/state-v2/.idempotency.append.v2.jsonl",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/04_审计与恢复/state-v2/.idempotency.append.v2.jsonl",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\04_审计与恢复\\state-v2\\.idempotency.append.v2.jsonl",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/04_审计与恢复/state-v2/.idempotency.v2.jsonl",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/04_审计与恢复/state-v2/.idempotency.v2.jsonl",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\04_审计与恢复\\state-v2\\.idempotency.v2.jsonl",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/storage-format.v2.json",
+      "expectedBytes": 256,
+      "expectedSha256": "0f1adcffef3ac725ea4f0f504edc99009458bf118cd5771212b488ecdf889a82",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/internal/f7080bc4-dbe1-43a0-b376-d49942767e6f/storage-format.v2.json",
+        "status": "MATCH",
+        "bytes": 256,
+        "rawSha256": "0f1adcffef3ac725ea4f0f504edc99009458bf118cd5771212b488ecdf889a82"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\internal\\f7080bc4-dbe1-43a0-b376-d49942767e6f\\storage-format.v2.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/native-build/MineruHost.exe",
+      "expectedBytes": 66560,
+      "expectedSha256": "35c59e3f190dea85610dcc9d826b4a2bf3539c83ff9357fec38f50d046a4574f",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/native-build/MineruHost.exe",
+        "status": "MATCH",
+        "bytes": 66560,
+        "rawSha256": "35c59e3f190dea85610dcc9d826b4a2bf3539c83ff9357fec38f50d046a4574f"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\native-build\\MineruHost.exe",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/native-build/MineruIntegrity.cs",
+      "expectedBytes": 1706,
+      "expectedSha256": "29048ff570012485ed84b418a1eff18d98ecf2bd01c21b6b5e3bb479bcbd6827",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/native-build/MineruIntegrity.cs",
+        "status": "MATCH",
+        "bytes": 1706,
+        "rawSha256": "29048ff570012485ed84b418a1eff18d98ecf2bd01c21b6b5e3bb479bcbd6827"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\native-build\\MineruIntegrity.cs",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/native-build/PathBroker.exe",
+      "expectedBytes": 41984,
+      "expectedSha256": "aedfbc6d12ba0df2351b12f6be83456ff664fc92bcd921609dccce7b0a037d5a",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/native-build/PathBroker.exe",
+        "status": "MATCH",
+        "bytes": 41984,
+        "rawSha256": "aedfbc6d12ba0df2351b12f6be83456ff664fc92bcd921609dccce7b0a037d5a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\native-build\\PathBroker.exe",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/native-build/SidecarHost.exe",
+      "expectedBytes": 78336,
+      "expectedSha256": "cf25f887b8420bf75e7a9ba9d3cdfe73d6ca77c8c2110674d4bac6d3b4106225",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/native-build/SidecarHost.exe",
+        "status": "MATCH",
+        "bytes": 78336,
+        "rawSha256": "cf25f887b8420bf75e7a9ba9d3cdfe73d6ca77c8c2110674d4bac6d3b4106225"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\native-build\\SidecarHost.exe",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/native-build/SidecarIntegrity.cs",
+      "expectedBytes": 7369,
+      "expectedSha256": "61aa42f41627f757416329d08bf3cad818588a8a1de413d82933b7ff9d1e8c88",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/native-build/SidecarIntegrity.cs",
+        "status": "MATCH",
+        "bytes": 7369,
+        "rawSha256": "61aa42f41627f757416329d08bf3cad818588a8a1de413d82933b7ff9d1e8c88"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\native-build\\SidecarIntegrity.cs",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/path-budget.json",
+      "expectedBytes": 9192,
+      "expectedSha256": "76e38c9f75eba4c5f6986afa33b1f2c2de367c1c0183187413367044739f9ecf",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/path-budget.json",
+        "status": "MATCH",
+        "bytes": 9192,
+        "rawSha256": "76e38c9f75eba4c5f6986afa33b1f2c2de367c1c0183187413367044739f9ecf"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\path-budget.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "residual/publish/02_Agent脱敏材料/publication-format.v2.json",
+      "expectedBytes": 209,
+      "expectedSha256": "57bfed6341404420e21508250980e9abab217a6e11a07886a3b9f9c3b2e126f2",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/residual/publish/02_Agent脱敏材料/publication-format.v2.json",
+        "status": "MATCH",
+        "bytes": 209,
+        "rawSha256": "57bfed6341404420e21508250980e9abab217a6e11a07886a3b9f9c3b2e126f2"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS\\publish\\02_Agent脱敏材料\\publication-format.v2.json",
+        "status": "MISSING"
+      }
+    },
+    {
+      "member": "outer/authorization.json",
+      "expectedBytes": 983,
+      "expectedSha256": "420b07993f231393b8e20a3e52b59d09b2a7c4ded358427875b48010b086661c",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/authorization.json",
+        "status": "MATCH",
+        "bytes": 983,
+        "rawSha256": "420b07993f231393b8e20a3e52b59d09b2a7c4ded358427875b48010b086661c"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\authorization.json",
+        "status": "MATCH",
+        "bytes": 983,
+        "rawSha256": "420b07993f231393b8e20a3e52b59d09b2a7c4ded358427875b48010b086661c"
+      }
+    },
+    {
+      "member": "outer/spec.json",
+      "expectedBytes": 3376,
+      "expectedSha256": "71b31d2bf10f91b60ed442c198f55deaaa68b6bd1370387ef8c882419604c4c2",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/spec.json",
+        "status": "MATCH",
+        "bytes": 3376,
+        "rawSha256": "71b31d2bf10f91b60ed442c198f55deaaa68b6bd1370387ef8c882419604c4c2"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\spec.json",
+        "status": "MATCH",
+        "bytes": 3376,
+        "rawSha256": "71b31d2bf10f91b60ed442c198f55deaaa68b6bd1370387ef8c882419604c4c2"
+      }
+    },
+    {
+      "member": "outer/qualification.mjs",
+      "expectedBytes": 20811,
+      "expectedSha256": "56f8ec6b0b02a86bac73b1565106439274c00cbfa3b88c1785b92cb08bff68ec",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/qualification.mjs",
+        "status": "MATCH",
+        "bytes": 20811,
+        "rawSha256": "56f8ec6b0b02a86bac73b1565106439274c00cbfa3b88c1785b92cb08bff68ec"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\qualification.mjs",
+        "status": "MATCH",
+        "bytes": 20811,
+        "rawSha256": "56f8ec6b0b02a86bac73b1565106439274c00cbfa3b88c1785b92cb08bff68ec"
+      }
+    },
+    {
+      "member": "outer/qualification.test.mjs",
+      "expectedBytes": 16667,
+      "expectedSha256": "f64ab42161958d277e97c0c9708ea00bf2e16b253dc85dae3eb33ece7e10a7a5",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/qualification.test.mjs",
+        "status": "MATCH",
+        "bytes": 16667,
+        "rawSha256": "f64ab42161958d277e97c0c9708ea00bf2e16b253dc85dae3eb33ece7e10a7a5"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\qualification.test.mjs",
+        "status": "MATCH",
+        "bytes": 16667,
+        "rawSha256": "f64ab42161958d277e97c0c9708ea00bf2e16b253dc85dae3eb33ece7e10a7a5"
+      }
+    },
+    {
+      "member": "outer/admission-readonly.mjs",
+      "expectedBytes": 25219,
+      "expectedSha256": "b94f14b4a10b79945c8717876e1cc6075c520003fe8ea5dda3b889c17879ecbc",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/admission-readonly.mjs",
+        "status": "MATCH",
+        "bytes": 25219,
+        "rawSha256": "b94f14b4a10b79945c8717876e1cc6075c520003fe8ea5dda3b889c17879ecbc"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.mjs",
+        "status": "MATCH",
+        "bytes": 25219,
+        "rawSha256": "b94f14b4a10b79945c8717876e1cc6075c520003fe8ea5dda3b889c17879ecbc"
+      }
+    },
+    {
+      "member": "outer/admission-readonly.test.mjs",
+      "expectedBytes": 6343,
+      "expectedSha256": "68dc304a0dfe8b4061d3b1d2b45cb917290d818efcff6b6846aea753d05ea79d",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/admission-readonly.test.mjs",
+        "status": "MATCH",
+        "bytes": 6343,
+        "rawSha256": "68dc304a0dfe8b4061d3b1d2b45cb917290d818efcff6b6846aea753d05ea79d"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.test.mjs",
+        "status": "MATCH",
+        "bytes": 6343,
+        "rawSha256": "68dc304a0dfe8b4061d3b1d2b45cb917290d818efcff6b6846aea753d05ea79d"
+      }
+    },
+    {
+      "member": "outer/admission-facts.json",
+      "expectedBytes": 857459,
+      "expectedSha256": "c61f60bd692a064c30a4a82b838474f99fceb39d39e84c8016a000c2b3e4ab83",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/admission-facts.json",
+        "status": "MATCH",
+        "bytes": 857459,
+        "rawSha256": "c61f60bd692a064c30a4a82b838474f99fceb39d39e84c8016a000c2b3e4ab83"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-facts.json",
+        "status": "MATCH",
+        "bytes": 857459,
+        "rawSha256": "c61f60bd692a064c30a4a82b838474f99fceb39d39e84c8016a000c2b3e4ab83"
+      }
+    },
+    {
+      "member": "outer/preparation-review.md",
+      "expectedBytes": 1315,
+      "expectedSha256": "4cbb80e2cdd16a4e11dbe413deaf8799ddf06986fe2b771b5e0c373b04877661",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/preparation-review.md",
+        "status": "MATCH",
+        "bytes": 1315,
+        "rawSha256": "4cbb80e2cdd16a4e11dbe413deaf8799ddf06986fe2b771b5e0c373b04877661"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\preparation-review.md",
+        "status": "MATCH",
+        "bytes": 1315,
+        "rawSha256": "4cbb80e2cdd16a4e11dbe413deaf8799ddf06986fe2b771b5e0c373b04877661"
+      }
+    },
+    {
+      "member": "outer/qualification-once.json",
+      "expectedBytes": 2007,
+      "expectedSha256": "0825e03bbd2c800c541b73801b4b4714426ace6145693d245a8d355a6f90b8f6",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/qualification-once.json",
+        "status": "MATCH",
+        "bytes": 2007,
+        "rawSha256": "0825e03bbd2c800c541b73801b4b4714426ace6145693d245a8d355a6f90b8f6"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\qualification-once.json",
+        "status": "MATCH",
+        "bytes": 2007,
+        "rawSha256": "0825e03bbd2c800c541b73801b4b4714426ace6145693d245a8d355a6f90b8f6"
+      }
+    },
+    {
+      "member": "outer/temp-owner.json",
+      "expectedBytes": 492,
+      "expectedSha256": "a396855b169b0e73f94fc2e9e47a8fab4e33ec550089ce7d8746c189aadcb5db",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/temp-owner.json",
+        "status": "MATCH",
+        "bytes": 492,
+        "rawSha256": "a396855b169b0e73f94fc2e9e47a8fab4e33ec550089ce7d8746c189aadcb5db"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\temp-owner.json",
+        "status": "MATCH",
+        "bytes": 492,
+        "rawSha256": "a396855b169b0e73f94fc2e9e47a8fab4e33ec550089ce7d8746c189aadcb5db"
+      }
+    },
+    {
+      "member": "outer/execution.json",
+      "expectedBytes": 4009,
+      "expectedSha256": "cfe6f58e74193dcd65eb41fdeed62888434bbb0ad61ece9c5f2fc13a59b47417",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution.json",
+        "status": "MATCH",
+        "bytes": 4009,
+        "rawSha256": "cfe6f58e74193dcd65eb41fdeed62888434bbb0ad61ece9c5f2fc13a59b47417"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution.json",
+        "status": "MATCH",
+        "bytes": 4009,
+        "rawSha256": "cfe6f58e74193dcd65eb41fdeed62888434bbb0ad61ece9c5f2fc13a59b47417"
+      }
+    },
+    {
+      "member": "outer/postclose-processes.json",
+      "expectedBytes": 488,
+      "expectedSha256": "fa3aedaa5f9d2964a4347b31ed63988693f03078d2ccc18feb36e2a2a16f5b32",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/postclose-processes.json",
+        "status": "MATCH",
+        "bytes": 488,
+        "rawSha256": "fa3aedaa5f9d2964a4347b31ed63988693f03078d2ccc18feb36e2a2a16f5b32"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\postclose-processes.json",
+        "status": "MATCH",
+        "bytes": 488,
+        "rawSha256": "fa3aedaa5f9d2964a4347b31ed63988693f03078d2ccc18feb36e2a2a16f5b32"
+      }
+    },
+    {
+      "member": "outer/prior-dirty-preservation.json",
+      "expectedBytes": 15041,
+      "expectedSha256": "8485a3400bdead4cdf4132e80ab9b99a14a2e9d66ff98d96065788878d31b3f7",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/prior-dirty-preservation.json",
+        "status": "MATCH",
+        "bytes": 15041,
+        "rawSha256": "8485a3400bdead4cdf4132e80ab9b99a14a2e9d66ff98d96065788878d31b3f7"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\prior-dirty-preservation.json",
+        "status": "MATCH",
+        "bytes": 15041,
+        "rawSha256": "8485a3400bdead4cdf4132e80ab9b99a14a2e9d66ff98d96065788878d31b3f7"
+      }
+    },
+    {
+      "member": "outer/execution/g.close.json",
+      "expectedBytes": 1123,
+      "expectedSha256": "9bf0bcc94f2438c05e9eaedd4a6c64e23925cdf9fb0eb26435d56871eaf39823",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/g.close.json",
+        "status": "MATCH",
+        "bytes": 1123,
+        "rawSha256": "9bf0bcc94f2438c05e9eaedd4a6c64e23925cdf9fb0eb26435d56871eaf39823"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\g.close.json",
+        "status": "MATCH",
+        "bytes": 1123,
+        "rawSha256": "9bf0bcc94f2438c05e9eaedd4a6c64e23925cdf9fb0eb26435d56871eaf39823"
+      }
+    },
+    {
+      "member": "outer/execution/g.start.json",
+      "expectedBytes": 643,
+      "expectedSha256": "19a80508d06484789703fa843b7eaf255a4a933444791c03643bfb232335e117",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/g.start.json",
+        "status": "MATCH",
+        "bytes": 643,
+        "rawSha256": "19a80508d06484789703fa843b7eaf255a4a933444791c03643bfb232335e117"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\g.start.json",
+        "status": "MATCH",
+        "bytes": 643,
+        "rawSha256": "19a80508d06484789703fa843b7eaf255a4a933444791c03643bfb232335e117"
+      }
+    },
+    {
+      "member": "outer/execution/g.stderr.bin",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/g.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\g.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "member": "outer/execution/g.stdout.bin",
+      "expectedBytes": 12918,
+      "expectedSha256": "d601579c362257c92a003a2a6e7c1841f2f25c03858330cb1f5bdd8b98f3ec57",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/g.stdout.bin",
+        "status": "MATCH",
+        "bytes": 12918,
+        "rawSha256": "d601579c362257c92a003a2a6e7c1841f2f25c03858330cb1f5bdd8b98f3ec57"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\g.stdout.bin",
+        "status": "MATCH",
+        "bytes": 12918,
+        "rawSha256": "d601579c362257c92a003a2a6e7c1841f2f25c03858330cb1f5bdd8b98f3ec57"
+      }
+    },
+    {
+      "member": "outer/execution/init.close.json",
+      "expectedBytes": 1247,
+      "expectedSha256": "7156bebb6b7ccc2df138d0aeafdc27660fb8e2d4aa0eea54af228eb0bb9fc8eb",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/init.close.json",
+        "status": "MATCH",
+        "bytes": 1247,
+        "rawSha256": "7156bebb6b7ccc2df138d0aeafdc27660fb8e2d4aa0eea54af228eb0bb9fc8eb"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\init.close.json",
+        "status": "MATCH",
+        "bytes": 1247,
+        "rawSha256": "7156bebb6b7ccc2df138d0aeafdc27660fb8e2d4aa0eea54af228eb0bb9fc8eb"
+      }
+    },
+    {
+      "member": "outer/execution/init.start.json",
+      "expectedBytes": 763,
+      "expectedSha256": "43e8c913e2a0ea22746bf0e96bfeef863d97743eecd93bd56b80ed2ffe3e9b1f",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/init.start.json",
+        "status": "MATCH",
+        "bytes": 763,
+        "rawSha256": "43e8c913e2a0ea22746bf0e96bfeef863d97743eecd93bd56b80ed2ffe3e9b1f"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\init.start.json",
+        "status": "MATCH",
+        "bytes": 763,
+        "rawSha256": "43e8c913e2a0ea22746bf0e96bfeef863d97743eecd93bd56b80ed2ffe3e9b1f"
+      }
+    },
+    {
+      "member": "outer/execution/init.stderr.bin",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/init.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\init.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "member": "outer/execution/init.stdout.bin",
+      "expectedBytes": 990,
+      "expectedSha256": "a60603e0edd6ac304373c85d8cf0ae21158dd85e5f3681edd5bc081ec034a348",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/outer/execution/init.stdout.bin",
+        "status": "MATCH",
+        "bytes": 990,
+        "rawSha256": "a60603e0edd6ac304373c85d8cf0ae21158dd85e5f3681edd5bc081ec034a348"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\init.stdout.bin",
+        "status": "MATCH",
+        "bytes": 990,
+        "rawSha256": "a60603e0edd6ac304373c85d8cf0ae21158dd85e5f3681edd5bc081ec034a348"
+      }
+    },
+    {
+      "member": "prior/old-ui-marker.json",
+      "expectedBytes": 412,
+      "expectedSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/prior/old-ui-marker.json",
+        "status": "MATCH",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\.task-work\\WB08-BATCH-OBS-01\\batch-attempt.json",
+        "status": "MATCH",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+      }
+    },
+    {
+      "member": "prior/old-ui-config.raw.json",
+      "expectedBytes": 5314,
+      "expectedSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/prior/old-ui-config.raw.json",
+        "status": "MATCH",
+        "bytes": 5314,
+        "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\config.final.raw.json",
+        "status": "MATCH",
+        "bytes": 5314,
+        "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc"
+      }
+    },
+    {
+      "member": "prior/old-ui-failure.zip",
+      "expectedBytes": 90854,
+      "expectedSha256": "a6cd0213f885d0e85022b652de1bff2312797378bba56a47fa13973e79c33ea4",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/capsule/prior/old-ui-failure.zip",
+        "status": "MATCH",
+        "bytes": 90854,
+        "rawSha256": "a6cd0213f885d0e85022b652de1bff2312797378bba56a47fa13973e79c33ea4"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\WB08-唯一启动失败原件-20261031.zip",
+        "status": "MATCH",
+        "bytes": 90854,
+        "rawSha256": "a6cd0213f885d0e85022b652de1bff2312797378bba56a47fa13973e79c33ea4"
+      }
+    }
+  ],
+  "c01Rows": [
+    {
+      "relative": "raw/admission.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/admission.json",
+        "status": "MATCH",
+        "bytes": 13422,
+        "rawSha256": "73f82cb346aa139056de4c44e596c07ec17ad4066bc6ff8430bcb7ec0e45ae8f"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\admission.json",
+        "status": "MATCH",
+        "bytes": 13422,
+        "rawSha256": "73f82cb346aa139056de4c44e596c07ec17ad4066bc6ff8430bcb7ec0e45ae8f"
+      }
+    },
+    {
+      "relative": "raw/at-product-quit.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/at-product-quit.json",
+        "status": "MATCH",
+        "bytes": 14075,
+        "rawSha256": "a3b4edbf5082c66e15637901234f1a796b6a093742d992bbfa0ba6014b98dee0"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\at-product-quit.json",
+        "status": "MATCH",
+        "bytes": 14075,
+        "rawSha256": "a3b4edbf5082c66e15637901234f1a796b6a093742d992bbfa0ba6014b98dee0"
+      }
+    },
+    {
+      "relative": "raw/at-product-quit.sha256.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/at-product-quit.sha256.json",
+        "status": "MATCH",
+        "bytes": 95,
+        "rawSha256": "a4d80b7635dd5d98780f57e13b11dc2bcd2558020b246f37ae90f625c2222a09"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\at-product-quit.sha256.json",
+        "status": "MATCH",
+        "bytes": 95,
+        "rawSha256": "a4d80b7635dd5d98780f57e13b11dc2bcd2558020b246f37ae90f625c2222a09"
+      }
+    },
+    {
+      "relative": "raw/capture.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/capture.json",
+        "status": "MATCH",
+        "bytes": 18745,
+        "rawSha256": "b2ad99e657e218375151a643b13b4935743e1040bb45f7a9022ef5328504d24a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\capture.json",
+        "status": "MATCH",
+        "bytes": 18745,
+        "rawSha256": "b2ad99e657e218375151a643b13b4935743e1040bb45f7a9022ef5328504d24a"
+      }
+    },
+    {
+      "relative": "raw/completion.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/completion.json",
+        "status": "MATCH",
+        "bytes": 220,
+        "rawSha256": "c96c57d55a75d203f7118613884f658a864ca7e361e88402954532fe44278283"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\completion.json",
+        "status": "MATCH",
+        "bytes": 220,
+        "rawSha256": "c96c57d55a75d203f7118613884f658a864ca7e361e88402954532fe44278283"
+      }
+    },
+    {
+      "relative": "raw/electron.log",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/electron.log",
+        "status": "MATCH",
+        "bytes": 2,
+        "rawSha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\electron.log",
+        "status": "MATCH",
+        "bytes": 2,
+        "rawSha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      }
+    },
+    {
+      "relative": "raw/exit.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/exit.json",
+        "status": "MATCH",
+        "bytes": 189,
+        "rawSha256": "9ba8de16fc8222426b3e624479c394e7de6c4f9414bf333dae67fbde71aba8d4"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\exit.json",
+        "status": "MATCH",
+        "bytes": 189,
+        "rawSha256": "9ba8de16fc8222426b3e624479c394e7de6c4f9414bf333dae67fbde71aba8d4"
+      }
+    },
+    {
+      "relative": "raw/ipc.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/ipc.json",
+        "status": "MATCH",
+        "bytes": 769,
+        "rawSha256": "417913b79008b6ce9969fc81547b8b188b2b3108dc345bf628456b072d397fa6"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\ipc.json",
+        "status": "MATCH",
+        "bytes": 769,
+        "rawSha256": "417913b79008b6ce9969fc81547b8b188b2b3108dc345bf628456b072d397fa6"
+      }
+    },
+    {
+      "relative": "raw/launch.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/launch.json",
+        "status": "MATCH",
+        "bytes": 717,
+        "rawSha256": "46f8d84909cd66f0d08f7d03935e75dade06484c3b4179d270fc685b13c9af2a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\launch.json",
+        "status": "MATCH",
+        "bytes": 717,
+        "rawSha256": "46f8d84909cd66f0d08f7d03935e75dade06484c3b4179d270fc685b13c9af2a"
+      }
+    },
+    {
+      "relative": "raw/native-postflight.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/native-postflight.json",
+        "status": "MATCH",
+        "bytes": 40,
+        "rawSha256": "4e81987b41dd60453a02e703b558bb3c746e4ad99d6e10f1caed4ed510c3afab"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\native-postflight.json",
+        "status": "MATCH",
+        "bytes": 40,
+        "rawSha256": "4e81987b41dd60453a02e703b558bb3c746e4ad99d6e10f1caed4ed510c3afab"
+      }
+    },
+    {
+      "relative": "raw/observer-25160.stderr.bin",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/observer-25160.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\observer-25160.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "relative": "raw/observer-25160.stdout.bin",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/observer-25160.stdout.bin",
+        "status": "MATCH",
+        "bytes": 4269,
+        "rawSha256": "c33d37d17cb0a66c890348b78246d92cd2610887dddda01e47504a7cbaa78c43"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\observer-25160.stdout.bin",
+        "status": "MATCH",
+        "bytes": 4269,
+        "rawSha256": "c33d37d17cb0a66c890348b78246d92cd2610887dddda01e47504a7cbaa78c43"
+      }
+    },
+    {
+      "relative": "raw/observer-30156.stderr.bin",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/observer-30156.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\observer-30156.stderr.bin",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "relative": "raw/observer-30156.stdout.bin",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/observer-30156.stdout.bin",
+        "status": "MATCH",
+        "bytes": 4264,
+        "rawSha256": "b8fa29cb89c13cbc17023ddcca655d67aeb56fb14bceb0b3b0535e4281aa3400"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\observer-30156.stdout.bin",
+        "status": "MATCH",
+        "bytes": 4264,
+        "rawSha256": "b8fa29cb89c13cbc17023ddcca655d67aeb56fb14bceb0b3b0535e4281aa3400"
+      }
+    },
+    {
+      "relative": "raw/postchecks.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/postchecks.json",
+        "status": "MATCH",
+        "bytes": 24,
+        "rawSha256": "9718ff1859cbd0804b0e4522d054bdc3e177f46e859736462f4e0ec08876c353"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\postchecks.json",
+        "status": "MATCH",
+        "bytes": 24,
+        "rawSha256": "9718ff1859cbd0804b0e4522d054bdc3e177f46e859736462f4e0ec08876c353"
+      }
+    },
+    {
+      "relative": "raw/postquit-checks.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/postquit-checks.json",
+        "status": "MATCH",
+        "bytes": 392,
+        "rawSha256": "53c548895147af1a682d58e5f27ad9e08a46503ce9ebeb4bc03e1d3c694a9a78"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\postquit-checks.json",
+        "status": "MATCH",
+        "bytes": 392,
+        "rawSha256": "53c548895147af1a682d58e5f27ad9e08a46503ce9ebeb4bc03e1d3c694a9a78"
+      }
+    },
+    {
+      "relative": "raw/postquit-checks.sha256.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/postquit-checks.sha256.json",
+        "status": "MATCH",
+        "bytes": 93,
+        "rawSha256": "d7a805dbadbb1d0d21ed8673f25f87cb70ec2fab7f31962e9a0c1c46bc7adeeb"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\postquit-checks.sha256.json",
+        "status": "MATCH",
+        "bytes": 93,
+        "rawSha256": "d7a805dbadbb1d0d21ed8673f25f87cb70ec2fab7f31962e9a0c1c46bc7adeeb"
+      }
+    },
+    {
+      "relative": "raw/registrations.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/registrations.json",
+        "status": "MATCH",
+        "bytes": 108,
+        "rawSha256": "d08167e63e75e25c3047c235e7e4c7ad1a58a1cd686c5b0a988a31cbb27c482d"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\registrations.json",
+        "status": "MATCH",
+        "bytes": 108,
+        "rawSha256": "d08167e63e75e25c3047c235e7e4c7ad1a58a1cd686c5b0a988a31cbb27c482d"
+      }
+    },
+    {
+      "relative": "raw/result.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/result.json",
+        "status": "MATCH",
+        "bytes": 2301,
+        "rawSha256": "ab351c30553848df5cf925af81174828d3a4d20546f05edee1570bf3c3fb444e"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\result.json",
+        "status": "MATCH",
+        "bytes": 2301,
+        "rawSha256": "ab351c30553848df5cf925af81174828d3a4d20546f05edee1570bf3c3fb444e"
+      }
+    },
+    {
+      "relative": "raw/ui-events.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/ui-events.json",
+        "status": "MATCH",
+        "bytes": 208,
+        "rawSha256": "c73283b23a7e59c5b5b264cf8147fd040b3932ded726b1b4cf2bab3c42b65453"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\ui-events.json",
+        "status": "MATCH",
+        "bytes": 208,
+        "rawSha256": "c73283b23a7e59c5b5b264cf8147fd040b3932ded726b1b4cf2bab3c42b65453"
+      }
+    },
+    {
+      "relative": "raw/ui-receipt.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/raw/ui-receipt.json",
+        "status": "MATCH",
+        "bytes": 658,
+        "rawSha256": "a5ce9dbcc0a2c9537e6756bdfd35ced058b9f6bcf4b1e2e9c82812458d247bf2"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\observation-run\\ui-receipt.json",
+        "status": "MATCH",
+        "bytes": 658,
+        "rawSha256": "a5ce9dbcc0a2c9537e6756bdfd35ced058b9f6bcf4b1e2e9c82812458d247bf2"
+      }
+    },
+    {
+      "relative": "batch-attempt.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/batch-attempt.json",
+        "status": "MATCH",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\.task-work\\WB08-BATCH-OBS-01\\batch-attempt.json",
+        "status": "MATCH",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+      }
+    },
+    {
+      "relative": "config.as-run.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/config.as-run.json",
+        "status": "MATCH",
+        "bytes": 5314,
+        "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc"
+      },
+      "original": {
+        "path": "E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/batch-observation-01/control/config.actual.json",
+        "status": "MATCH",
+        "bytes": 5314,
+        "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc"
+      }
+    },
+    {
+      "relative": "control-as-run/capture.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/capture.mjs",
+        "status": "MATCH",
+        "bytes": 8723,
+        "rawSha256": "91bb2ed2f26be6d78e49449d732454e83a991aeb53892709b5a30f9ac094ff3b"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\capture.mjs",
+        "status": "MATCH",
+        "bytes": 8723,
+        "rawSha256": "91bb2ed2f26be6d78e49449d732454e83a991aeb53892709b5a30f9ac094ff3b"
+      }
+    },
+    {
+      "relative": "control-as-run/acl-roots.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/acl-roots.mjs",
+        "status": "MATCH",
+        "bytes": 9923,
+        "rawSha256": "31fa500b782f6c9a84ae3052037ae874121cb1fbd5588bc77a2a5e9edb02d19f"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.mjs",
+        "status": "MATCH",
+        "bytes": 9923,
+        "rawSha256": "31fa500b782f6c9a84ae3052037ae874121cb1fbd5588bc77a2a5e9edb02d19f"
+      }
+    },
+    {
+      "relative": "control-as-run/acl-roots.ps1",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/acl-roots.ps1",
+        "status": "MATCH",
+        "bytes": 6944,
+        "rawSha256": "8211f9de773c0c2ba6d2e396efa278fe84c19f59a20fd6fd1733ad89076c4ca8"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.ps1",
+        "status": "MATCH",
+        "bytes": 6944,
+        "rawSha256": "8211f9de773c0c2ba6d2e396efa278fe84c19f59a20fd6fd1733ad89076c4ca8"
+      }
+    },
+    {
+      "relative": "control-as-run/passive-ipc.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/passive-ipc.mjs",
+        "status": "MATCH",
+        "bytes": 2035,
+        "rawSha256": "2bcb45d34e5c4c9f0ea3cdbe38a7eda8c7ee0b5ae37b1e0900b7937ee9e24b8a"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\passive-ipc.mjs",
+        "status": "MATCH",
+        "bytes": 2035,
+        "rawSha256": "2bcb45d34e5c4c9f0ea3cdbe38a7eda8c7ee0b5ae37b1e0900b7937ee9e24b8a"
+      }
+    },
+    {
+      "relative": "control-as-run/prepare-scene.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/prepare-scene.mjs",
+        "status": "MATCH",
+        "bytes": 9191,
+        "rawSha256": "510c892eb10405dfdb865533dbfa7475a618f1525d3d71a80b7ae4ea16597c07"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\prepare-scene.mjs",
+        "status": "MATCH",
+        "bytes": 9191,
+        "rawSha256": "510c892eb10405dfdb865533dbfa7475a618f1525d3d71a80b7ae4ea16597c07"
+      }
+    },
+    {
+      "relative": "control-as-run/ui-flow.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/ui-flow.mjs",
+        "status": "MATCH",
+        "bytes": 5015,
+        "rawSha256": "b33ea4b5d8608970da1782b5b874ec6db58bedb31486dfa6c29ab68d7a60a81f"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\ui-flow.mjs",
+        "status": "MATCH",
+        "bytes": 5015,
+        "rawSha256": "b33ea4b5d8608970da1782b5b874ec6db58bedb31486dfa6c29ab68d7a60a81f"
+      }
+    },
+    {
+      "relative": "control-as-run/main.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/main.mjs",
+        "status": "MATCH",
+        "bytes": 12362,
+        "rawSha256": "607e3de7171315ae040ceb6501a49a1f578c2e72d3ab5d0c1c942bb2a3224b6c"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\main.mjs",
+        "status": "MATCH",
+        "bytes": 12362,
+        "rawSha256": "607e3de7171315ae040ceb6501a49a1f578c2e72d3ab5d0c1c942bb2a3224b6c"
+      }
+    },
+    {
+      "relative": "control-as-run/run.mjs",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/run.mjs",
+        "status": "MATCH",
+        "bytes": 10362,
+        "rawSha256": "5859dc1444fa6cbd6df6fe9db41d2e7ae1586acb09388759d1118c8b0881507c"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\run.mjs",
+        "status": "MATCH",
+        "bytes": 10362,
+        "rawSha256": "5859dc1444fa6cbd6df6fe9db41d2e7ae1586acb09388759d1118c8b0881507c"
+      }
+    },
+    {
+      "relative": "control-as-run/package.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/control-as-run/package.json",
+        "status": "MATCH",
+        "bytes": 109,
+        "rawSha256": "4ed60986c8c14e3615eb13fda70637a6266c2a91e5fd9158809815317104e5da"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\package.json",
+        "status": "MATCH",
+        "bytes": 109,
+        "rawSha256": "4ed60986c8c14e3615eb13fda70637a6266c2a91e5fd9158809815317104e5da"
+      }
+    },
+    {
+      "relative": "inputs/synthetic-small-scan.pdf",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/inputs/synthetic-small-scan.pdf",
+        "status": "MATCH",
+        "bytes": 46383,
+        "rawSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\batch-inputs\\synthetic-small-scan.pdf",
+        "status": "MATCH",
+        "bytes": 46383,
+        "rawSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+      }
+    },
+    {
+      "relative": "inputs/txt-utf8.txt",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/inputs/txt-utf8.txt",
+        "status": "MATCH",
+        "bytes": 116,
+        "rawSha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\batch-inputs\\txt-utf8.txt",
+        "status": "MATCH",
+        "bytes": 116,
+        "rawSha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff"
+      }
+    },
+    {
+      "relative": "inputs/UI-标题首段同文.txt",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/inputs/UI-标题首段同文.txt",
+        "status": "MATCH",
+        "bytes": 49,
+        "rawSha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\batch-inputs\\UI-标题首段同文.txt",
+        "status": "MATCH",
+        "bytes": 49,
+        "rawSha256": "71216daf4460e3a7e987a23c6968ecefbbe9bfadd213cb8e5b3bc265b1943907"
+      }
+    },
+    {
+      "relative": "inputs/UI-真实标题与重复.txt",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/inputs/UI-真实标题与重复.txt",
+        "status": "MATCH",
+        "bytes": 75,
+        "rawSha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\batch-inputs\\UI-真实标题与重复.txt",
+        "status": "MATCH",
+        "bytes": 75,
+        "rawSha256": "f6cf44b2a4221d7453930acf6d40980eb68b79abe527138ae05c163db1284266"
+      }
+    },
+    {
+      "relative": "independent-review.md",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/independent-review.md",
+        "status": "MATCH",
+        "bytes": 6699,
+        "rawSha256": "127ca23bba7d93944a4d7f6218ad48ec2642b2f497b0aefbca2cd3a505efa227"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\one-attempt-independent-review.md",
+        "status": "MATCH",
+        "bytes": 6699,
+        "rawSha256": "127ca23bba7d93944a4d7f6218ad48ec2642b2f497b0aefbca2cd3a505efa227"
+      }
+    },
+    {
+      "relative": "outer/one-batch.exit.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/outer/one-batch.exit.json",
+        "status": "MATCH",
+        "bytes": 198,
+        "rawSha256": "bc8ba8723e70e4c6022361033903e99bc0a39ef622d7b7e2faf7986d15ecb0f8"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\one-batch.exit.json",
+        "status": "MATCH",
+        "bytes": 198,
+        "rawSha256": "bc8ba8723e70e4c6022361033903e99bc0a39ef622d7b7e2faf7986d15ecb0f8"
+      }
+    },
+    {
+      "relative": "outer/one-batch.stdout.log",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/outer/one-batch.stdout.log",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\one-batch.stdout.log",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "relative": "outer/one-batch.stderr.log",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/outer/one-batch.stderr.log",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\one-batch.stderr.log",
+        "status": "MATCH",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "relative": "outer/before-one-batch-processes.json",
+      "capsule": {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/one-attempt-01/outer/before-one-batch-processes.json",
+        "status": "MATCH",
+        "bytes": 215,
+        "rawSha256": "e80b8aece15ccb1427a9728d9c4484f52686a56f488eceaacd7dafa8459c6463"
+      },
+      "original": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\closeout-20261031\\before-one-batch-processes.json",
+        "status": "MATCH",
+        "bytes": 215,
+        "rawSha256": "e80b8aece15ccb1427a9728d9c4484f52686a56f488eceaacd7dafa8459c6463"
+      }
+    }
+  ],
+  "c01ControlRows": [
+    {
+      "name": "acl-roots.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.mjs",
+      "status": "MATCH",
+      "bytes": 9923,
+      "rawSha256": "31fa500b782f6c9a84ae3052037ae874121cb1fbd5588bc77a2a5e9edb02d19f"
+    },
+    {
+      "name": "acl-roots.ps1",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.ps1",
+      "status": "MATCH",
+      "bytes": 6944,
+      "rawSha256": "8211f9de773c0c2ba6d2e396efa278fe84c19f59a20fd6fd1733ad89076c4ca8"
+    },
+    {
+      "name": "acl-roots.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.test.mjs",
+      "status": "MATCH",
+      "bytes": 9628,
+      "rawSha256": "be248134edba6776206335dfcb6b9549928ac573aa0b27de61937accba62c3f0"
+    },
+    {
+      "name": "capture.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\capture.mjs",
+      "status": "MATCH",
+      "bytes": 8723,
+      "rawSha256": "91bb2ed2f26be6d78e49449d732454e83a991aeb53892709b5a30f9ac094ff3b"
+    },
+    {
+      "name": "capture.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\capture.test.mjs",
+      "status": "MATCH",
+      "bytes": 11749,
+      "rawSha256": "f903a8c8c49e982e41397b3a644b4571fbee29f6d1667b25aaace5d5e5f05d89"
+    },
+    {
+      "name": "evaluate.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\evaluate.mjs",
+      "status": "MATCH",
+      "bytes": 20841,
+      "rawSha256": "c60f212855ebec7db7ec1c7b8a388d1d8834b52e090b4a5f698efa8ea47576b0"
+    },
+    {
+      "name": "evaluate.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\evaluate.test.mjs",
+      "status": "MATCH",
+      "bytes": 20442,
+      "rawSha256": "ef48f784268651566f61fa25579cc05311cbe108fe5a8a67bf8d4aa6cdcbc2b1"
+    },
+    {
+      "name": "main.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\main.mjs",
+      "status": "MATCH",
+      "bytes": 12362,
+      "rawSha256": "607e3de7171315ae040ceb6501a49a1f578c2e72d3ab5d0c1c942bb2a3224b6c"
+    },
+    {
+      "name": "main.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\main.test.mjs",
+      "status": "MATCH",
+      "bytes": 10799,
+      "rawSha256": "d36612ec2c81fd8cc0f38a138c7031096eef440e7b652d9fa8b3bd6169954b6e"
+    },
+    {
+      "name": "package.json",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\package.json",
+      "status": "MATCH",
+      "bytes": 109,
+      "rawSha256": "4ed60986c8c14e3615eb13fda70637a6266c2a91e5fd9158809815317104e5da"
+    },
+    {
+      "name": "passive-ipc.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\passive-ipc.mjs",
+      "status": "MATCH",
+      "bytes": 2035,
+      "rawSha256": "2bcb45d34e5c4c9f0ea3cdbe38a7eda8c7ee0b5ae37b1e0900b7937ee9e24b8a"
+    },
+    {
+      "name": "passive-ipc.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\passive-ipc.test.mjs",
+      "status": "MATCH",
+      "bytes": 2429,
+      "rawSha256": "9f2b907f1be7d3908602d1d09ced98027fc61fd62067841607875c2175cecc54"
+    },
+    {
+      "name": "prepare-scene.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\prepare-scene.mjs",
+      "status": "MATCH",
+      "bytes": 9191,
+      "rawSha256": "510c892eb10405dfdb865533dbfa7475a618f1525d3d71a80b7ae4ea16597c07"
+    },
+    {
+      "name": "prepare-scene.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\prepare-scene.test.mjs",
+      "status": "MATCH",
+      "bytes": 5412,
+      "rawSha256": "aec080d44e2bebcc71a98ce17d31c5713aaea89c7863efb04b5784090d54d601"
+    },
+    {
+      "name": "run.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\run.mjs",
+      "status": "MATCH",
+      "bytes": 10362,
+      "rawSha256": "5859dc1444fa6cbd6df6fe9db41d2e7ae1586acb09388759d1118c8b0881507c"
+    },
+    {
+      "name": "ui-flow.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\ui-flow.mjs",
+      "status": "MATCH",
+      "bytes": 5015,
+      "rawSha256": "b33ea4b5d8608970da1782b5b874ec6db58bedb31486dfa6c29ab68d7a60a81f"
+    },
+    {
+      "name": "ui-flow.test.mjs",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\ui-flow.test.mjs",
+      "status": "MATCH",
+      "bytes": 7772,
+      "rawSha256": "829e5a8992379e524a5dfb09d2a4ee8e8f51130edc331062d6217bd2a5f0e770"
+    },
+    {
+      "name": "config.actual.json",
+      "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\config.actual.json",
+      "status": "MATCH",
+      "bytes": 5314,
+      "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc"
+    }
+  ],
+  "priorDirtyRows": [
+    {
+      "relative": "artifacts/T02.5/recovered-1366x768.png",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T02.5/recovered-1366x768.png",
+      "status": "MATCH",
+      "bytes": 140874,
+      "rawSha256": "a58fbe2489c1caeb1eff77a625c7b4a8d0f7d13c66bf378c46d9f6380b0d222e"
+    },
+    {
+      "relative": "artifacts/T02.5/recovery-window.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T02.5/recovery-window.json",
+      "status": "MATCH",
+      "bytes": 3523,
+      "rawSha256": "121421a91e88df632f1bbda8edd00c23eac7653aa708c0118e8842ac2a357387"
+    },
+    {
+      "relative": "artifacts/T03.2/sidecar-service-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T03.2/sidecar-service-acceptance.json",
+      "status": "MATCH",
+      "bytes": 12391,
+      "rawSha256": "7f3b7b864d2cd262136d813653a6f27a15800dd8337e8d9d2eeee11cda06ce10"
+    },
+    {
+      "relative": "artifacts/T03.3/office-service-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T03.3/office-service-acceptance.json",
+      "status": "MATCH",
+      "bytes": 12423,
+      "rawSha256": "80a934b805242a09762fec956355c147bc22aa43d6612a65f2f3cea9b0cc1d28"
+    },
+    {
+      "relative": "artifacts/T03.4/pdf-routing-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T03.4/pdf-routing-acceptance.json",
+      "status": "MATCH",
+      "bytes": 12391,
+      "rawSha256": "0a1809ad6fb8bee92a5d094145ef48a51ea2010e743d9afb0a133908f6ae6bd3"
+    },
+    {
+      "relative": "artifacts/T04.2/native-tree.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T04.2/native-tree.json",
+      "status": "MATCH",
+      "bytes": 7871,
+      "rawSha256": "13d33bb9207107229dbfba040f84b68b365649c4b407227c467f768f8b002b16"
+    },
+    {
+      "relative": "artifacts/T04.4/routing-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T04.4/routing-acceptance.json",
+      "status": "MATCH",
+      "bytes": 29026,
+      "rawSha256": "3c84826767513ee2e7abf0bb7ad51a184bd70cd6e09b794f2f0d693a621dd3eb"
+    },
+    {
+      "relative": "artifacts/T06.1/findings-list-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T06.1/findings-list-acceptance.json",
+      "status": "MATCH",
+      "bytes": 20789,
+      "rawSha256": "8eb3e1ec96a78f7d798d472e7c2914e21db5ce2fbad9113edd5d3a628b88bedb"
+    },
+    {
+      "relative": "artifacts/T06.1/findings-ui/task3/findings.png",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T06.1/findings-ui/task3/findings.png",
+      "status": "MATCH",
+      "bytes": 91435,
+      "rawSha256": "8aa6318cfd53a6380fe58a2897db6114310871aa6af03757c435798c3ca3219b"
+    },
+    {
+      "relative": "artifacts/T06.1/findings-window.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T06.1/findings-window.json",
+      "status": "MATCH",
+      "bytes": 16255,
+      "rawSha256": "dd04c81f235ccdae7657ef55a8883b330982b9d30e4792b988e49c7712a52517"
+    },
+    {
+      "relative": "artifacts/T06.2/preview-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T06.2/preview-acceptance.json",
+      "status": "MATCH",
+      "bytes": 19530,
+      "rawSha256": "7e987d18fc03f1895b5676b064d83d474359b02f3ee32fd53be7adb56941e3cd"
+    },
+    {
+      "relative": "artifacts/T06.2/preview-window.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T06.2/preview-window.json",
+      "status": "MATCH",
+      "bytes": 34568,
+      "rawSha256": "ca748dd5ff4b08b714a6b5c8ff079e895d62fb6eb5bc56b1405d0a3bb0a82f20"
+    },
+    {
+      "relative": "artifacts/T07.1/safe-markdown-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T07.1/safe-markdown-acceptance.json",
+      "status": "MATCH",
+      "bytes": 52430,
+      "rawSha256": "e4eb56c5083caa6f75a38d00442ebe6a7a9d3d6ade8b8d4db5742277d2a45597"
+    },
+    {
+      "relative": "artifacts/T07.2/agent-index-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T07.2/agent-index-acceptance.json",
+      "status": "MATCH",
+      "bytes": 53685,
+      "rawSha256": "b89b6111d27ba26c300f0dc65c5bcc19d3c2059aeeaef7367fdebd3cc820b1a7"
+    },
+    {
+      "relative": "artifacts/T07.3/release-allowlist-acceptance.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T07.3/release-allowlist-acceptance.json",
+      "status": "MATCH",
+      "bytes": 80140,
+      "rawSha256": "22aaed1b59355163b8f0d6d12eacbc5943540978e6f952484463ddfd3be6125b"
+    },
+    {
+      "relative": "artifacts/T09.4/engine-agent-read.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T09.4/engine-agent-read.json",
+      "status": "MATCH",
+      "bytes": 7203,
+      "rawSha256": "ac8d9276c43b960cc39e7e63b10ecf8555a6281dea472857d84e96d013d5416c"
+    },
+    {
+      "relative": "artifacts/T09.4/engine-review-publish.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T09.4/engine-review-publish.json",
+      "status": "MATCH",
+      "bytes": 4858,
+      "rawSha256": "d0cded24f186a1fb233a44ed28558eb07958e34e430307727a32b7e89b4e38a4"
+    },
+    {
+      "relative": "artifacts/T09.4/session-first.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T09.4/session-first.json",
+      "status": "MATCH",
+      "bytes": 10146,
+      "rawSha256": "9b163d45bffd5755b516bc292f798123269c87c391af175cc08385e4a7dfa5cd"
+    },
+    {
+      "relative": "artifacts/T09.4/session-restart-after-publish.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T09.4/session-restart-after-publish.json",
+      "status": "MATCH",
+      "bytes": 9185,
+      "rawSha256": "38227b2380aa190007aff76133d10e7b0dd0dffffd8166abfaa817c15ea0658e"
+    },
+    {
+      "relative": "artifacts/T09.4/session-restart-before-publish.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/T09.4/session-restart-before-publish.json",
+      "status": "MATCH",
+      "bytes": 9185,
+      "rawSha256": "7656caaeb51c5d2bae47f95306f5b893f3d8505ee6f34c19321e257f04dba347"
+    },
+    {
+      "relative": "artifacts/WB-05/publication-capacity-measurement.json",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-05/publication-capacity-measurement.json",
+      "status": "MATCH",
+      "bytes": 975,
+      "rawSha256": "02975cd4e1190ef33ed3611b9f75709685f4ed343b0b83d988e4561eb38970ec"
+    },
+    {
+      "relative": "artifacts/WB-05/publication-dashboard-stdout.log",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-05/publication-dashboard-stdout.log",
+      "status": "MATCH",
+      "bytes": 24,
+      "rawSha256": "d497b9befb1eee8975a7fa4dd4fdc24b500d58c7e0c879c5653b55d3741d51dd"
+    },
+    {
+      "relative": "artifacts/WB-08/mapping-bootstrap-fix-20261015/WB08-mapping-bootstrap-repair-65674e67.zip",
+      "status": "EXPECTED_DELETION_PRESERVED"
+    },
+    {
+      "relative": "artifacts/WB-08/mixed-region-fix-20261015/WB08-mixed-region-repair-0787366b.zip",
+      "status": "EXPECTED_DELETION_PRESERVED"
+    },
+    {
+      "relative": "python-core/desensitizer_core/publish/agent_index.py",
+      "path": "E:/CodexData/Projects/2026案件脱敏软件/python-core/desensitizer_core/publish/agent_index.py",
+      "status": "MATCH",
+      "bytes": 45422,
+      "rawSha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee"
+    }
+  ],
+  "methods": [
+    "Direct file size and SHA256 against existing fixed manifests",
+    "Read-only ZIP central directory and in-memory inflate; no extraction",
+    "No old reader or Git-dependent admission",
+    "Old S only top-level metadata and declared source-path existence"
+  ],
+  "mutationsToOldScenes": 0,
+  "runtimePayloadRead": false,
+  "restorationPerformed": false,
+  "productOrNativeExecuted": false,
+  "G04ClaimedByThisAudit": false
+}

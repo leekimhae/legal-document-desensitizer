@@ -1,0 +1,211 @@
+✔ CLI is explicit, fixed and cannot accept roots, retries or extra flags (1.1435ms)
+✔ fixed physical donor/target never address old markers or old runtime output (0.2446ms)
+✔ safe relative paths reject traversal, roots, ADS, reserved names and trailing aliases (0.3396ms)
+✔ checked destinations cannot escape their fixed tree (0.1484ms)
+✔ exact inventories reject duplicates, missing files and unlisted empty directories (1.3761ms)
+✔ the real sealed closed metadata yields 30144 files, five exact roots and the 99-member two-dir exception (124.9052ms)
+✔ all 648 real zero-byte members retain the genuine empty SHA rather than being rejected (118.6268ms)
+✔ closed metadata tampering, a sixth root, duplicate paths and wrong byte totals reject (57.7731ms)
+✔ the original four-root directory inventory remains mandatory and cannot gain an extra empty directory (109.2541ms)
+✔ sealed provenance ignores historical ctime only; current per-operation identity remains strict (0.3706ms)
+✖ stream hashing checks bytes and identities without reading an entire file into one buffer (7.0813ms)
+✖ zero-byte stream hashing produces the empty digest and preserves its handle lifetime (3.6461ms)
+✖ source hardlinks and reparse parents cannot be hashed or copied (3.8876ms)
+✖ a copied member is private, independent, byte exact and freshly stream rehashed on both sides (3.2076ms)
+✖ an existing destination is never overwritten and remains byte exact after failure (3.7415ms)
+✖ a changed source rejects before destination creation (3.915ms)
+✖ a hash mismatch retains its new failed output rather than deleting it or retrying (3.4312ms)
+✖ a target junction cannot redirect a new copy outside its plain parent (3.585ms)
+✖ current exact inventory detects extra empty dirs and rejects linked children (3.7339ms)
+✔ orchestration performs all source prehash checks before any mutative claim (0.2842ms)
+✔ orchestration preserves a mutative failure with a new failure record and never retries (0.1843ms)
+✔ orchestration seals a verified manifest/receipt only after copy and verification (0.1595ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 13
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 652.7237
+
+✖ failing tests:
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:76:1
+✖ stream hashing checks bytes and identities without reading an entire file into one buffer (7.0813ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:77:64)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:81:1
+✖ zero-byte stream hashing produces the empty digest and preserves its handle lifetime (3.6461ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:82:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:84:1
+✖ source hardlinks and reparse parents cannot be hashed or copied (3.8876ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /HARDLINK/u. Input:
+  
+  "Error: EPERM: operation not permitted, realpath 'C:\\Users\\29628'"
+  
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:86:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+        at realpathSync.native (node:fs:2910:18)
+        at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+        at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+        at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+        at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:86:28
+        at waitForActual (node:assert:632:21)
+        at strict.rejects (node:assert:769:31)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:86:16)
+        at Test.runInAsyncScope (node:async_hooks:227:14),
+    expected: /HARDLINK/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:90:1
+✖ a copied member is private, independent, byte exact and freshly stream rehashed on both sides (3.2076ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:91:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:96:1
+✖ an existing destination is never overwritten and remains byte exact after failure (3.7415ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:97:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:101:1
+✖ a changed source rejects before destination creation (3.915ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:102:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:105:1
+✖ a hash mismatch retains its new failed output rather than deleting it or retrying (3.4312ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:106:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:110:1
+✖ a target junction cannot redirect a new copy outside its plain parent (3.585ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.hashStable (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:71:3)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:111:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-copy.test.mjs:115:1
+✖ current exact inventory detects extra empty dirs and rejects linked children (3.7339ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628'
+      at realpathSync.native (node:fs:2910:18)
+      at plain (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:67:263)
+      at ancestors (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:68:67)
+      at Module.inventory (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs:69:33)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:10:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-copy.test.mjs:116:87)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628'
+  }

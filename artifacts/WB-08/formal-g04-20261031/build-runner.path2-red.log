@@ -1,0 +1,255 @@
+✖ commit/node/config policy accepts only the fixed clean source (1.2632ms)
+✔ missing, abbreviated, mismatched expected commit and dirty state fail closed (0.7793ms)
+✖ wrong toolchain, source root, raw config hash and occupied target are rejected (0.3786ms)
+✔ CLI is explicit and rejects implicit execution, repeated flags and unexpected arguments (0.7748ms)
+✔ fixed fresh paths are all inside the new main task directory (0.3202ms)
+✖ config adaptation preserves all original entry maps, renderer root and preload policy (0.6517ms)
+✔ each original input path and target shape is mandatory before any builder can run (3.5582ms)
+✔ missing, duplicate or non-callable original native hook is rejected (0.9484ms)
+✖ native replacement calls exactly the original three builders with the new explicit directory (0.4444ms)
+✖ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.4948ms)
+✖ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.3198ms)
+✖ build failure stops later targets and never retries (0.2696ms)
+✔ resolved output audit rejects a plugin redirect to old out or old cache (0.8196ms)
+✔ generated member policy rejects traversal, links, shared files and unexpected output files (0.6784ms)
+✖ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.1794ms)
+✔ transitive esbuild resolves from electron-vite ownership instead of an undeclared top-level dependency (0.1752ms)
+✔ tool versions reject drift before records or builds can be created (0.3845ms)
+✔ caller cannot redirect even one fixed output or record path (1.1731ms)
+✖ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.2981ms)
+✔ locked main build-donor tools resolve without candidate admission or execution (199.1118ms)
+✔ import guard treats missing or unrelated caller paths as inert instead of starting a build (0.1682ms)
+✔ only exact Windows CSC and locked esbuild entry/platform raw pins are accepted (0.3077ms)
+✔ SystemRoot and esbuild executable override cannot redirect a verified tool (0.3216ms)
+✔ compiler and esbuild path, byte size or SHA drift each fail closed (0.439ms)
+✔ clean fixed-Node invocation has no ambient options, loaders, module paths or external caches (0.0924ms)
+✔ ambient Node preload/import/loader and cache settings prevent any build admission (0.5489ms)
+✔ current CSC and esbuild files match the frozen real-path byte pins without executing them (280.4162ms)
+✔ Vite7 resolved no-reload shape requires undefined path, false inline input and empty dependency list for all targets (0.3727ms)
+✔ resolved reload provenance rejects loaded paths, raw false, absent inline evidence or any file dependencies (1.5535ms)
+✖ raw adapter input still rejects normalized/implicit config-file values before build admission (0.7089ms)
+✔ 01 and 02 runner/test/failure bytes remain sealed during this private metadata fix (382.2889ms)
+✔ real local Vite7.2.6 resolveConfig normalizes a no-config input without building or creating a task (1541.1874ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 22
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2692.8621
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:29:1
+✖ commit/node/config policy accepts only the fixed clean source (1.2632ms)
+  AssertionError [ERR_ASSERTION]: FIXED_SOURCE_ROOT
+      at Module.validatePolicy (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:44:3)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:29:90)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:33:1
+✖ wrong toolchain, source root, raw config hash and occupied target are rejected (0.3786ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:34:400)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:46:1
+✖ config adaptation preserves all original entry maps, renderer root and preload policy (0.6517ms)
+  AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+      at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+      at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:48:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:72:1
+✖ native replacement calls exactly the original three builders with the new explicit directory (0.4444ms)
+  AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+      at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+      at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:73:41)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:77:1
+✖ native hook may execute only once; repeated invocation cannot rebuild or overwrite (0.4948ms)
+  AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+      at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+      at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:78:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:81:1
+✖ SecretPrompt is explicit first and official main/preload/renderer order is preserved (0.3198ms)
+  AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+      at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+      at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:82:59)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:86:1
+✖ build failure stops later targets and never retries (0.2696ms)
+  AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+      at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+      at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:87:59)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:102:1
+✖ module graph proves the exact supervisor is in emitted main chunks, not only parsed (0.1794ms)
+  AssertionError [ERR_ASSERTION]: SUPERVISOR_NOT_PARSED
+      at Module.assertSupervisorGraph (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:168:44)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:104:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:125:1
+✖ graph evidence excludes parsed modules whose entire code was removed from the emitted chunk (0.2981ms)
+  AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+      at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+      at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+      at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:126:40)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\build-runner.test.mjs:178:1
+✖ raw adapter input still rejects normalized/implicit config-file values before build admission (0.7089ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /CONFIG_RELOAD_FORBIDDEN:main/. Input:
+  
+  'AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:179:109)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: INPUT_PATH:main:index
+        at assertInputMaps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:106:48)
+        at Module.adaptConfig (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.mjs:130:21)
+        at call (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:11:132)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:179:120
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/build-runner.test.mjs:179:109)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18),
+    expected: /CONFIG_RELOAD_FORBIDDEN:main/,
+    operator: 'throws',
+    diff: 'simple'
+  }

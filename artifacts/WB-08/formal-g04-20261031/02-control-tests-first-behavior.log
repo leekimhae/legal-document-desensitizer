@@ -1,0 +1,454 @@
+TAP version 13
+# Subtest: matching current identities/exact sets retain key-order independence
+ok 1 - matching current identities/exact sets retain key-order independence
+  ---
+  duration_ms: 1.6437
+  type: 'test'
+  ...
+# Subtest: new target metadata drift dev is rejected
+ok 2 - new target metadata drift dev is rejected
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: new target metadata drift ino is rejected
+ok 3 - new target metadata drift ino is rejected
+  ---
+  duration_ms: 0.1249
+  type: 'test'
+  ...
+# Subtest: new target metadata drift mtimeNs is rejected
+ok 4 - new target metadata drift mtimeNs is rejected
+  ---
+  duration_ms: 0.1005
+  type: 'test'
+  ...
+# Subtest: new target metadata drift ctimeNs is rejected
+ok 5 - new target metadata drift ctimeNs is rejected
+  ---
+  duration_ms: 0.1238
+  type: 'test'
+  ...
+# Subtest: new target metadata drift bytes is rejected
+ok 6 - new target metadata drift bytes is rejected
+  ---
+  duration_ms: 0.1063
+  type: 'test'
+  ...
+# Subtest: new target metadata drift nlink is rejected
+ok 7 - new target metadata drift nlink is rejected
+  ---
+  duration_ms: 0.0749
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject missing-file
+ok 8 - exact runtime sets reject missing-file
+  ---
+  duration_ms: 0.1082
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject extra-file
+ok 9 - exact runtime sets reject extra-file
+  ---
+  duration_ms: 0.0777
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject extra-empty-dir
+ok 10 - exact runtime sets reject extra-empty-dir
+  ---
+  duration_ms: 0.1325
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject missing-dir
+ok 11 - exact runtime sets reject missing-dir
+  ---
+  duration_ms: 0.0781
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject duplicate
+ok 12 - exact runtime sets reject duplicate
+  ---
+  duration_ms: 0.0627
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject case-collision
+ok 13 - exact runtime sets reject case-collision
+  ---
+  duration_ms: 0.0516
+  type: 'test'
+  ...
+# Subtest: relative paths refuse traversal, drives, ADS, separator aliases and reserved names
+ok 14 - relative paths refuse traversal, drives, ADS, separator aliases and reserved names
+  ---
+  duration_ms: 0.2465
+  type: 'test'
+  ...
+# Subtest: reparse/non-file/hardlink target rows fail closed
+ok 15 - reparse/non-file/hardlink target rows fail closed
+  ---
+  duration_ms: 0.1965
+  type: 'test'
+  ...
+# Subtest: managed CSC exception remains exact path/content and cannot apply to copied payloads
+ok 16 - managed CSC exception remains exact path/content and cannot apply to copied payloads
+  ---
+  duration_ms: 0.1459
+  type: 'test'
+  ...
+# Subtest: any current generation/once/output/scratch collision blocks fresh admission
+ok 17 - any current generation/once/output/scratch collision blocks fresh admission
+  ---
+  duration_ms: 0.1273
+  type: 'test'
+  ...
+# Subtest: G04 header rejects old roots/HEAD/generation, count/profile/path changes and gate promotions
+ok 18 - G04 header rejects old roots/HEAD/generation, count/profile/path changes and gate promotions
+  ---
+  duration_ms: 7.2782
+  type: 'test'
+  ...
+# Subtest: reviewed business delta is exactly supervisor/new-test/full-membership and raw hashes; ordering is immaterial
+ok 19 - reviewed business delta is exactly supervisor/new-test/full-membership and raw hashes; ordering is immaterial
+  ---
+  duration_ms: 0.3002
+  type: 'test'
+  ...
+# Subtest: 126 normalized sources and five raw binaries remain distinct; owning raw closure is mandatory
+ok 20 - 126 normalized sources and five raw binaries remain distinct; owning raw closure is mandatory
+  ---
+  duration_ms: 2.6244
+  type: 'test'
+  ...
+# Subtest: installed33 chain binds original candidate source and fresh owning out paths, content and independent identities
+ok 21 - installed33 chain binds original candidate source and fresh owning out paths, content and independent identities
+  ---
+  duration_ms: 8.1634
+  type: 'test'
+  ...
+# Subtest: installed33 rejects stale build root/HEAD/config and changed origin members even when install flags say true
+ok 22 - installed33 rejects stale build root/HEAD/config and changed origin members even when install flags say true
+  ---
+  duration_ms: 3.7184
+  type: 'test'
+  ...
+# Subtest: build record index requires all nine original names and exact fixed record-root paths without duplicates
+ok 23 - build record index requires all nine original names and exact fixed record-root paths without duplicates
+  ---
+  duration_ms: 0.5997
+  type: 'test'
+  ...
+# Subtest: G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile
+ok 24 - G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile
+  ---
+  duration_ms: 0.8811
+  type: 'test'
+  ...
+# Subtest: CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags
+ok 25 - CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags
+  ---
+  duration_ms: 0.3585
+  type: 'test'
+  ...
+# Subtest: raw SHA rejects same-size tampering before any source or fact query
+ok 26 - raw SHA rejects same-size tampering before any source or fact query
+  ---
+  duration_ms: 1.5059
+  type: 'test'
+  ...
+# Subtest: exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins
+ok 27 - exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins
+  ---
+  duration_ms: 1.3512
+  type: 'test'
+  ...
+# Subtest: both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once
+ok 28 - both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once
+  ---
+  duration_ms: 0.6767
+  type: 'test'
+  ...
+# Subtest: admit is read-only and existing protected old markers do not consume or replace the fresh G04 once
+not ok 29 - admit is read-only and existing protected old markers do not consume or replace the fresh G04 once
+  ---
+  duration_ms: 7.4159
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:37:111)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: source refusal leaves new once absent and performs no launch
+ok 30 - source refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 0.6079
+  type: 'test'
+  ...
+# Subtest: metadata refusal leaves new once absent and performs no launch
+ok 31 - metadata refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 0.7891
+  type: 'test'
+  ...
+# Subtest: native refusal leaves new once absent and performs no launch
+ok 32 - native refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 1.0647
+  type: 'test'
+  ...
+# Subtest: existing oncePath refuses before claim or init/G
+ok 33 - existing oncePath refuses before claim or init/G
+  ---
+  duration_ms: 0.5004
+  type: 'test'
+  ...
+# Subtest: existing generationRoot refuses before claim or init/G
+ok 34 - existing generationRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.3752
+  type: 'test'
+  ...
+# Subtest: existing executionRoot refuses before claim or init/G
+ok 35 - existing executionRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.3379
+  type: 'test'
+  ...
+# Subtest: existing tempRoot refuses before claim or init/G
+ok 36 - existing tempRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.2762
+  type: 'test'
+  ...
+# Subtest: existing tempOwnerPath refuses before claim or init/G
+ok 37 - existing tempOwnerPath refuses before claim or init/G
+  ---
+  duration_ms: 0.5039
+  type: 'test'
+  ...
+# Subtest: existing resultPath refuses before claim or init/G
+ok 38 - existing resultPath refuses before claim or init/G
+  ---
+  duration_ms: 0.3265
+  type: 'test'
+  ...
+# Subtest: both original marker verification failures block the new attempt
+ok 39 - both original marker verification failures block the new attempt
+  ---
+  duration_ms: 0.6535
+  type: 'test'
+  ...
+# Subtest: facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub
+ok 40 - facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub
+  ---
+  duration_ms: 2.0439
+  type: 'test'
+  ...
+# Subtest: live source check must report the same exact reviewed three-file business delta
+ok 41 - live source check must report the same exact reviewed three-file business delta
+  ---
+  duration_ms: 0.2954
+  type: 'test'
+  ...
+# Subtest: facts reject external candidate/old owning out, old code HEAD and old runtime target identities
+ok 42 - facts reject external candidate/old owning out, old code HEAD and old runtime target identities
+  ---
+  duration_ms: 1.3819
+  type: 'test'
+  ...
+# Subtest: new absolute path projection remains fixed and the Windows maximum cannot be raised
+ok 43 - new absolute path projection remains fixed and the Windows maximum cannot be raised
+  ---
+  duration_ms: 0.475
+  type: 'test'
+  ...
+# Subtest: claim is before prepare/init and init failure consumes it while keeping G=0/full=false
+not ok 44 - claim is before prepare/init and init failure consumes it while keeping G=0/full=false
+  ---
+  duration_ms: 0.3227
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:61:85)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: prepare exception consumes once without init/G and cannot be retried
+not ok 45 - prepare exception consumes once without init/G and cannot be retried
+  ---
+  duration_ms: 0.3247
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:64:84)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: G exit 1 is retained, never invokes reader/full, and cannot rerun
+not ok 46 - G exit 1 is retained, never invokes reader/full, and cannot rerun
+  ---
+  duration_ms: 0.6185
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:66:25'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:67:130)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: G exit 2 is retained, never invokes reader/full, and cannot rerun
+not ok 47 - G exit 2 is retained, never invokes reader/full, and cannot rerun
+  ---
+  duration_ms: 0.2387
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:66:25'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:67:130)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: G numeric zero with signal or launch error cannot request reader/full
+not ok 48 - G numeric zero with signal or launch error cannot request reader/full
+  ---
+  duration_ms: 0.3201
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:70:202)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: G zero still fails on actual owning reader refusal and cannot start full
+not ok 49 - G zero still fails on actual owning reader refusal and cannot start full
+  ---
+  duration_ms: 0.295
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:73:46)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: only init then original no-flags G then reader can reach pending independent review; full and all gates remain false
+not ok 50 - only init then original no-flags G then reader can reach pending independent review; full and all gates remain false
+  ---
+  duration_ms: 0.3474
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:76:22)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: post-run drift of either old marker invalidates qualification and still never repeats G
+not ok 51 - post-run drift of either old marker invalidates qualification and still never repeats G
+  ---
+  duration_ms: 0.3544
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:78:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:79:192)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: forward-slash fact pins accept only identical canonical target bytes/hash
+not ok 52 - forward-slash fact pins accept only identical canonical target bytes/hash
+  ---
+  duration_ms: 0.3313
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g04-20261031\\qualification.test.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: 'ADMISSION_FACTS_KIND'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+    validateFacts (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:46:2)
+    preflight (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:62:55)
+    async qualify (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:70:17)
+    async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:82:262)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config
+ok 53 - child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config
+  ---
+  duration_ms: 0.3224
+  type: 'test'
+  ...
+# Subtest: direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot
+ok 54 - direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot
+  ---
+  duration_ms: 0.1749
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 44
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.4229

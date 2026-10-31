@@ -1,0 +1,382 @@
+TAP version 13
+# Subtest: matching current identities/exact sets retain key-order independence
+ok 1 - matching current identities/exact sets retain key-order independence
+  ---
+  duration_ms: 1.7883
+  type: 'test'
+  ...
+# Subtest: new target metadata drift dev is rejected
+ok 2 - new target metadata drift dev is rejected
+  ---
+  duration_ms: 0.2804
+  type: 'test'
+  ...
+# Subtest: new target metadata drift ino is rejected
+ok 3 - new target metadata drift ino is rejected
+  ---
+  duration_ms: 0.1403
+  type: 'test'
+  ...
+# Subtest: new target metadata drift mtimeNs is rejected
+ok 4 - new target metadata drift mtimeNs is rejected
+  ---
+  duration_ms: 0.1098
+  type: 'test'
+  ...
+# Subtest: new target metadata drift ctimeNs is rejected
+ok 5 - new target metadata drift ctimeNs is rejected
+  ---
+  duration_ms: 0.1026
+  type: 'test'
+  ...
+# Subtest: new target metadata drift bytes is rejected
+ok 6 - new target metadata drift bytes is rejected
+  ---
+  duration_ms: 0.0904
+  type: 'test'
+  ...
+# Subtest: new target metadata drift nlink is rejected
+ok 7 - new target metadata drift nlink is rejected
+  ---
+  duration_ms: 0.0863
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject missing-file
+ok 8 - exact runtime sets reject missing-file
+  ---
+  duration_ms: 0.1191
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject extra-file
+ok 9 - exact runtime sets reject extra-file
+  ---
+  duration_ms: 0.0942
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject extra-empty-dir
+ok 10 - exact runtime sets reject extra-empty-dir
+  ---
+  duration_ms: 0.1262
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject missing-dir
+ok 11 - exact runtime sets reject missing-dir
+  ---
+  duration_ms: 0.1073
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject duplicate
+ok 12 - exact runtime sets reject duplicate
+  ---
+  duration_ms: 0.0833
+  type: 'test'
+  ...
+# Subtest: exact runtime sets reject case-collision
+ok 13 - exact runtime sets reject case-collision
+  ---
+  duration_ms: 0.0599
+  type: 'test'
+  ...
+# Subtest: relative paths refuse traversal, drives, ADS, separator aliases and reserved names
+ok 14 - relative paths refuse traversal, drives, ADS, separator aliases and reserved names
+  ---
+  duration_ms: 0.1964
+  type: 'test'
+  ...
+# Subtest: reparse/non-file/hardlink target rows fail closed
+ok 15 - reparse/non-file/hardlink target rows fail closed
+  ---
+  duration_ms: 0.1917
+  type: 'test'
+  ...
+# Subtest: managed CSC exception remains exact path/content and cannot apply to copied payloads
+ok 16 - managed CSC exception remains exact path/content and cannot apply to copied payloads
+  ---
+  duration_ms: 0.1419
+  type: 'test'
+  ...
+# Subtest: any current generation/once/output/scratch collision blocks fresh admission
+ok 17 - any current generation/once/output/scratch collision blocks fresh admission
+  ---
+  duration_ms: 0.1332
+  type: 'test'
+  ...
+# Subtest: G04 header rejects old roots/HEAD/generation, count/profile/path changes and gate promotions
+ok 18 - G04 header rejects old roots/HEAD/generation, count/profile/path changes and gate promotions
+  ---
+  duration_ms: 7.4793
+  type: 'test'
+  ...
+# Subtest: reviewed business delta is exactly supervisor/new-test/full-membership and raw hashes; ordering is immaterial
+ok 19 - reviewed business delta is exactly supervisor/new-test/full-membership and raw hashes; ordering is immaterial
+  ---
+  duration_ms: 0.2719
+  type: 'test'
+  ...
+# Subtest: 126 normalized sources and five raw binaries remain distinct; owning raw closure is mandatory
+ok 20 - 126 normalized sources and five raw binaries remain distinct; owning raw closure is mandatory
+  ---
+  duration_ms: 3.3855
+  type: 'test'
+  ...
+# Subtest: installed33 chain binds original candidate source and fresh owning out paths, content and independent identities
+ok 21 - installed33 chain binds original candidate source and fresh owning out paths, content and independent identities
+  ---
+  duration_ms: 7.9461
+  type: 'test'
+  ...
+# Subtest: installed33 rejects stale build root/HEAD/config and changed origin members even when install flags say true
+ok 22 - installed33 rejects stale build root/HEAD/config and changed origin members even when install flags say true
+  ---
+  duration_ms: 2.0842
+  type: 'test'
+  ...
+# Subtest: build record index requires all nine original names and exact fixed record-root paths without duplicates
+ok 23 - build record index requires all nine original names and exact fixed record-root paths without duplicates
+  ---
+  duration_ms: 0.407
+  type: 'test'
+  ...
+# Subtest: archived envelope distinguishes historical source identity from absent current Git and requires helper/history pins
+ok 24 - archived envelope distinguishes historical source identity from absent current Git and requires helper/history pins
+  ---
+  duration_ms: 0.6967
+  type: 'test'
+  ...
+# Subtest: runtime copy profile requires new target2264, archived donor7b, three actual raw passes and unchanged exact roots
+ok 25 - runtime copy profile requires new target2264, archived donor7b, three actual raw passes and unchanged exact roots
+  ---
+  duration_ms: 1.4053
+  type: 'test'
+  ...
+# Subtest: runtime rows retain sealed historical identity except ctime and require distinct new target identities
+ok 26 - runtime rows retain sealed historical identity except ctime and require distinct new target identities
+  ---
+  duration_ms: 0.6448
+  type: 'test'
+  ...
+# Subtest: zod receipt truthfully separates null current sourceCommit, historical7b and live target2264
+ok 27 - zod receipt truthfully separates null current sourceCommit, historical7b and live target2264
+  ---
+  duration_ms: 66.6405
+  type: 'test'
+  ...
+# Subtest: zod per-file path/content/independent identity checks cannot be replaced by true booleans
+ok 28 - zod per-file path/content/independent identity checks cannot be replaced by true booleans
+  ---
+  duration_ms: 28.8304
+  type: 'test'
+  ...
+# Subtest: drive-less root aliases cannot inherit the current drive and impersonate a fixed owning root
+ok 29 - drive-less root aliases cannot inherit the current drive and impersonate a fixed owning root
+  ---
+  duration_ms: 3.6495
+  type: 'test'
+  ...
+# Subtest: G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile
+ok 30 - G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile
+  ---
+  duration_ms: 0.7432
+  type: 'test'
+  ...
+# Subtest: CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags
+ok 31 - CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags
+  ---
+  duration_ms: 0.5438
+  type: 'test'
+  ...
+# Subtest: raw SHA rejects same-size tampering before any source or fact query
+ok 32 - raw SHA rejects same-size tampering before any source or fact query
+  ---
+  duration_ms: 1.6338
+  type: 'test'
+  ...
+# Subtest: exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins
+ok 33 - exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins
+  ---
+  duration_ms: 1.283
+  type: 'test'
+  ...
+# Subtest: both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once
+ok 34 - both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once
+  ---
+  duration_ms: 0.8091
+  type: 'test'
+  ...
+# Subtest: admit is read-only and existing protected old markers do not consume or replace the fresh G04 once
+ok 35 - admit is read-only and existing protected old markers do not consume or replace the fresh G04 once
+  ---
+  duration_ms: 8.486
+  type: 'test'
+  ...
+# Subtest: source refusal leaves new once absent and performs no launch
+ok 36 - source refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 1.0546
+  type: 'test'
+  ...
+# Subtest: metadata refusal leaves new once absent and performs no launch
+ok 37 - metadata refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 1.3769
+  type: 'test'
+  ...
+# Subtest: native refusal leaves new once absent and performs no launch
+ok 38 - native refusal leaves new once absent and performs no launch
+  ---
+  duration_ms: 0.7371
+  type: 'test'
+  ...
+# Subtest: existing oncePath refuses before claim or init/G
+ok 39 - existing oncePath refuses before claim or init/G
+  ---
+  duration_ms: 0.4891
+  type: 'test'
+  ...
+# Subtest: existing generationRoot refuses before claim or init/G
+ok 40 - existing generationRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.3164
+  type: 'test'
+  ...
+# Subtest: existing executionRoot refuses before claim or init/G
+ok 41 - existing executionRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.3221
+  type: 'test'
+  ...
+# Subtest: existing tempRoot refuses before claim or init/G
+ok 42 - existing tempRoot refuses before claim or init/G
+  ---
+  duration_ms: 0.3423
+  type: 'test'
+  ...
+# Subtest: existing tempOwnerPath refuses before claim or init/G
+ok 43 - existing tempOwnerPath refuses before claim or init/G
+  ---
+  duration_ms: 0.4121
+  type: 'test'
+  ...
+# Subtest: existing resultPath refuses before claim or init/G
+ok 44 - existing resultPath refuses before claim or init/G
+  ---
+  duration_ms: 0.4695
+  type: 'test'
+  ...
+# Subtest: both original marker verification failures block the new attempt
+ok 45 - both original marker verification failures block the new attempt
+  ---
+  duration_ms: 0.6555
+  type: 'test'
+  ...
+# Subtest: facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub
+ok 46 - facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub
+  ---
+  duration_ms: 1.6077
+  type: 'test'
+  ...
+# Subtest: live source check must report the same exact reviewed three-file business delta
+ok 47 - live source check must report the same exact reviewed three-file business delta
+  ---
+  duration_ms: 0.3418
+  type: 'test'
+  ...
+# Subtest: facts reject external candidate/old owning out, old code HEAD and old runtime target identities
+ok 48 - facts reject external candidate/old owning out, old code HEAD and old runtime target identities
+  ---
+  duration_ms: 1.7065
+  type: 'test'
+  ...
+# Subtest: new absolute path projection remains fixed and the Windows maximum cannot be raised
+ok 49 - new absolute path projection remains fixed and the Windows maximum cannot be raised
+  ---
+  duration_ms: 0.9473
+  type: 'test'
+  ...
+# Subtest: claim is before prepare/init and init failure consumes it while keeping G=0/full=false
+ok 50 - claim is before prepare/init and init failure consumes it while keeping G=0/full=false
+  ---
+  duration_ms: 0.5512
+  type: 'test'
+  ...
+# Subtest: prepare exception consumes once without init/G and cannot be retried
+ok 51 - prepare exception consumes once without init/G and cannot be retried
+  ---
+  duration_ms: 0.4999
+  type: 'test'
+  ...
+# Subtest: G exit 1 is retained, never invokes reader/full, and cannot rerun
+ok 52 - G exit 1 is retained, never invokes reader/full, and cannot rerun
+  ---
+  duration_ms: 0.5786
+  type: 'test'
+  ...
+# Subtest: G exit 2 is retained, never invokes reader/full, and cannot rerun
+ok 53 - G exit 2 is retained, never invokes reader/full, and cannot rerun
+  ---
+  duration_ms: 0.4218
+  type: 'test'
+  ...
+# Subtest: G numeric zero with signal or launch error cannot request reader/full
+ok 54 - G numeric zero with signal or launch error cannot request reader/full
+  ---
+  duration_ms: 2.0599
+  type: 'test'
+  ...
+# Subtest: G zero still fails on actual owning reader refusal and cannot start full
+ok 55 - G zero still fails on actual owning reader refusal and cannot start full
+  ---
+  duration_ms: 0.601
+  type: 'test'
+  ...
+# Subtest: only init then original no-flags G then reader can reach pending independent review; full and all gates remain false
+ok 56 - only init then original no-flags G then reader can reach pending independent review; full and all gates remain false
+  ---
+  duration_ms: 0.5649
+  type: 'test'
+  ...
+# Subtest: post-run drift of either old marker invalidates qualification and still never repeats G
+ok 57 - post-run drift of either old marker invalidates qualification and still never repeats G
+  ---
+  duration_ms: 0.8859
+  type: 'test'
+  ...
+# Subtest: forward-slash fact pins accept only identical canonical target bytes/hash
+ok 58 - forward-slash fact pins accept only identical canonical target bytes/hash
+  ---
+  duration_ms: 0.5821
+  type: 'test'
+  ...
+# Subtest: child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config
+ok 59 - child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config
+  ---
+  duration_ms: 0.5511
+  type: 'test'
+  ...
+# Subtest: direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot
+ok 60 - direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot
+  ---
+  duration_ms: 0.1579
+  type: 'test'
+  ...
+# Subtest: archived donor helper is a mandatory third control pin and cannot be omitted or substituted
+ok 61 - archived donor helper is a mandatory third control pin and cannot be omitted or substituted
+  ---
+  duration_ms: 0.4824
+  type: 'test'
+  ...
+# Subtest: authorization cannot remove no-retry/formal-independent/full/source-output or deferment constraints
+ok 62 - authorization cannot remove no-retry/formal-independent/full/source-output or deferment constraints
+  ---
+  duration_ms: 2.6533
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 247.1762

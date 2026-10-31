@@ -1,0 +1,17 @@
+node:fs:2848
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: EPERM: operation not permitted, lstat 'E:\CodexData\Projects'
+    at Object.realpathSync (node:fs:2848:29)
+    at toRealPath (node:internal/modules/helpers:63:13)
+    at Module._findPath (node:internal/modules/cjs/loader:790:24)
+    at node:internal/modules/cjs/loader:1502:27
+    at node:internal/main/check_syntax:33:20 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'lstat',
+  path: 'E:\\CodexData\\Projects'
+}
+
+Node.js v24.19.0

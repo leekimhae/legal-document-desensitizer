@@ -1,0 +1,75 @@
+diff --git a/artifacts/WB-08/formal-g04-20261031/scene-before-archived-donor/scene-copy.mjs b/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs
+index 634511a5..51fc3b27 100644
+--- a/artifacts/WB-08/formal-g04-20261031/scene-before-archived-donor/scene-copy.mjs
++++ b/artifacts/WB-08/formal-g04-20261031/scene-copy.mjs
+@@ -10,11 +10,12 @@ import {fileURLToPath} from 'node:url';
+ 
+ const p=path.win32;
+ export const MAIN='E:/CodexData/Projects/2026案件脱敏软件';
+-export const DONOR_ROOT='E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件';
++export const DONOR_ROOT='E:/CodexData/Home/worktrees/wb08-rg64-current-14/2026案件脱敏软件';
+ export const TARGET_ROOT='E:/CodexData/Projects/WB08G04-20261031';
+ export const TARGET_HEAD='22642772a40daa7119657db4a26029c430c7acb0';
+ export const OUTPUT_ROOT=MAIN+'/artifacts/WB-08/formal-g04-20261031/runtime-copy-01';
+ const DONOR_HEAD='7b59e84c4de3c500e41376752c944cc3a1739638';
++const HISTORICAL_TARGET_ROOT='E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件';
+ const CLOSED_ROOT=MAIN+'/artifacts/WB-08/closeout-20261031/recovery/runtime-restored-01';
+ const PINS={manifest:{path:CLOSED_ROOT+'/raw-manifest.json',bytes:21553020,rawSha256:'88df8ace64ff10ba3b35aade281fc1ca85068bfdec94091cb745b5a5e9517056'},
+   directories:{path:CLOSED_ROOT+'/original-directories.json',bytes:8034184,rawSha256:'ed3f5fa8016ca9f1b14b5072e64b0c142a01d9a3bdbf83296fceabcc92705944'},
+@@ -50,7 +51,7 @@ export function describeRuntime(manifest,original){
+   assertExact(members.map(x=>x.logical),members.map(x=>x.logical),'closed unique files');
+   for(const row of members){safeRelative(row.logical);check(row.logical.startsWith('.runtime/')&&Number.isSafeInteger(row.bytes)&&row.bytes>=0&&/^[a-f0-9]{64}$/u.test(row.rawSha256),'MEMBER_PIN');
+     check(row.bytes!==0||row.rawSha256==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','EMPTY_HASH');
+-    const i=row.targetIdentity;check(i?.kind==='file'&&i.nlink===1&&i.bytes===row.bytes&&['dev','ino','mtimeNs','ctimeNs'].every(k=>typeof i[k]==='string'&&/^\d+$/u.test(i[k])),'SEALED_TARGET_IDENTITY');}
++    const i=row.sourceIdentity;check(i?.kind==='file'&&i.nlink===1&&i.bytes===row.bytes&&['dev','ino','mtimeNs','ctimeNs'].every(k=>typeof i[k]==='string'&&/^\d+$/u.test(i[k])),'SEALED_SOURCE_IDENTITY');}
+   const roots=EXPECTED.map(([name,files,bytes,directories])=>{
+     const prefix='.runtime/'+name+'/',rows=members.filter(x=>x.logical.startsWith(prefix));
+     check(rows.length===files&&rows.reduce((n,x)=>n+x.bytes,0)===bytes,'ROOT_TOTALS:'+name);
+@@ -66,6 +67,12 @@ export function describeRuntime(manifest,original){
+   check(roots.reduce((n,x)=>n+x.files,0)===members.length,'UNEXPECTED_RUNTIME_ROOT');
+   return {files:30144,bytes:6120074386,pins99:99,roots};
+ }
++export function validateRestorationProvenance(validation,plan){
++  check(validation?.sourceCommit===DONOR_HEAD&&norm(validation.donorRoot??'')===norm(DONOR_ROOT)&&norm(validation.targetRoot??'')===norm(HISTORICAL_TARGET_ROOT)&&validation.files===30144&&validation.bytes===6120074386&&validation.pins99===99&&validation.rawManifest?.rawSha256===PINS.manifest.rawSha256&&validation.originalDirectories?.rawSha256===PINS.directories.rawSha256,'OLD_RECEIPT_PROVENANCE');
++  check(Array.isArray(validation.roots)&&validation.roots.length===5,'SEALED_ROOT_PROVENANCE');
++  for(const root of plan.roots){const found=validation.roots.filter(x=>x.name===root.name);check(found.length===1&&found[0].files===root.files&&found[0].bytes===root.bytes&&found[0].directories===root.directories&&found[0].sourceStable===true&&found[0].targetPlainAndIndependent===true&&norm(found[0].source)===norm(p.join(DONOR_ROOT,'.runtime',root.name))&&norm(found[0].target)===norm(p.join(HISTORICAL_TARGET_ROOT,'.runtime',root.name)),'SEALED_ROOT_PROVENANCE');}
++  return true;
++}
+ function plain(file,kind){const s=fs.lstatSync(file,{bigint:true});check(!s.isSymbolicLink(),'REPARSE:'+file);check(kind==='directory'?s.isDirectory():s.isFile(),'NOT_PLAIN:'+file);if(kind==='file')check(s.nlink===1n,'HARDLINK:'+file);check(norm(fs.realpathSync.native(file))===norm(file),'REALPATH_ESCAPE:'+file);return s;}
+ function ancestors(directory){let at=p.resolve(directory);for(;;){plain(at,'directory');const parent=p.dirname(at);if(parent===at)break;at=parent;}}
+ export function inventory(root){ancestors(root);const files=[],dirs=[];function walk(relative){const directory=relative?checkedDestination(root,relative):root;for(const name of fs.readdirSync(directory)){safeRelative(name);const rel=relative?relative+'/'+name:name,full=checkedDestination(root,rel),s=fs.lstatSync(full,{bigint:true});check(!s.isSymbolicLink(),'REPARSE:'+full);if(s.isDirectory()){plain(full,'directory');dirs.push(rel);walk(rel);}else{plain(full,'file');files.push(rel);}}}walk('');return {files:files.sort(),dirs:dirs.sort()};}
+@@ -106,11 +113,10 @@ function loadPlan(){
+   check(sha(fs.readFileSync(NODE))==='3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237','NODE_RAW_PIN');check(sha(fs.readFileSync(GIT))==='c53279919fdea03474bb23b465b3a82287157491f1bd69a5eb82dd9831582333','GIT_RAW_PIN');
+   assertFresh();ancestors(DONOR_ROOT);const donorBefore=gitState(DONOR_ROOT,DONOR_HEAD),targetBefore=gitState(TARGET_ROOT,TARGET_HEAD);
+   const manifest=JSON.parse(pinRead(PINS.manifest)),original=JSON.parse(pinRead(PINS.directories)),validation=JSON.parse(pinRead(PINS.validation));
+-  check(validation.sourceCommit===DONOR_HEAD&&norm(validation.targetRoot)===norm(DONOR_ROOT)&&validation.files===30144&&validation.bytes===6120074386&&validation.pins99===99&&validation.rawManifest.rawSha256===PINS.manifest.rawSha256&&validation.originalDirectories.rawSha256===PINS.directories.rawSha256,'OLD_RECEIPT_PROVENANCE');
+-  const plan=describeRuntime(manifest,original);for(const root of plan.roots){const proof=validation.roots.filter(x=>x.name===root.name);check(proof.length===1&&proof[0].files===root.files&&proof[0].bytes===root.bytes&&proof[0].directories===root.directories&&proof[0].sourceStable===true&&proof[0].targetPlainAndIndependent===true,'SEALED_ROOT_PROVENANCE');}
++  const plan=describeRuntime(manifest,original);validateRestorationProvenance(validation,plan);
+   rejectReparse([p.join(DONOR_ROOT,'.runtime')]);assertExact(fs.readdirSync(p.join(DONOR_ROOT,'.runtime')),EXPECTED.map(x=>x[0]),'donor runtime roots');
+   const currentSources=[];for(const root of plan.roots){const inv=inventory(p.join(DONOR_ROOT,'.runtime',root.name));assertExact(inv.files,root.fileNames,root.name+' donor files');assertExact(inv.dirs,root.dirs,root.name+' donor dirs');
+-    for(const row of root.rows){const current=identity(plain(checkedDestination(DONOR_ROOT,row.logical),'file'));assertSealedDonorIdentity(row.targetIdentity,current);currentSources.push({logical:row.logical,identity:current});}}
++    for(const row of root.rows){const current=identity(plain(checkedDestination(DONOR_ROOT,row.logical),'file'));assertSealedDonorIdentity(row.sourceIdentity,current);currentSources.push({logical:row.logical,identity:current});}}
+   return {...plan,donorBefore,targetBefore,currentSources,provenance:PINS};
+ }
+ function adapter(){const rows=[];let lastAttemptedLogical=null;return {
+@@ -119,7 +125,7 @@ function adapter(){const rows=[];let lastAttemptedLogical=null;return {
+   async prehash(plan){const pinned=new Map(plan.roots.flatMap(r=>r.rows).map(x=>[x.logical,x]));for(const row of plan.currentSources){const expected=pinned.get(row.logical);const result=await hashStable(checkedDestination(DONOR_ROOT,row.logical),row.identity);check(result.rawSha256===expected.rawSha256&&result.identity.bytes===expected.bytes,'SOURCE_HASH:'+row.logical);}return {currentSources:plan.currentSources,donorBefore:plan.donorBefore,targetBefore:plan.targetBefore,sourceSnapshotSha256:sha(Buffer.from(JSON.stringify(plan.currentSources)))};},
+   assertBeforeWrite(plan,before){assertFresh();for(const pin of Object.values(PINS))pinRead(pin);assertStable(before.donorBefore,gitState(DONOR_ROOT,DONOR_HEAD));assertStable(before.targetBefore,gitState(TARGET_ROOT,TARGET_HEAD));for(const row of before.currentSources)assertStable(row.identity,identity(plain(checkedDestination(DONOR_ROOT,row.logical),'file')));rejectReparse([p.join(DONOR_ROOT,'.runtime')]);},
+   createOutput(){fs.mkdirSync(OUTPUT_ROOT);},
+-  claim(plan,before){saveNew('claim.json',{schemaVersion:1,kind:'G04_RUNTIME_COPY_ONCE_CLAIM_NOT_G',donorRoot:DONOR_ROOT,donorHead:DONOR_HEAD,targetRoot:TARGET_ROOT,targetHead:TARGET_HEAD,files:plan.files,bytes:plan.bytes,sourceSnapshotSha256:before.sourceSnapshotSha256,provenance:PINS,claimedAtUtc:new Date().toISOString(),NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0});},
++  claim(plan,before){saveNew('claim.json',{schemaVersion:1,kind:'G04_RUNTIME_COPY_ONCE_CLAIM_NOT_G',donorKind:'LIVE_GIT_RUNTIME_DONOR',donorRoot:DONOR_ROOT,donorHead:DONOR_HEAD,donorGitBefore:before.donorBefore,targetRoot:TARGET_ROOT,targetHead:TARGET_HEAD,files:plan.files,bytes:plan.bytes,sourceSnapshotSha256:before.sourceSnapshotSha256,provenance:PINS,claimedAtUtc:new Date().toISOString(),NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0});},
+   save:saveNew,
+   async copy(plan,before){fs.mkdirSync(p.join(TARGET_ROOT,'.runtime'));const prior=new Map(before.currentSources.map(x=>[x.logical,x.identity]));
+     for(const root of plan.roots){const target=p.join(TARGET_ROOT,'.runtime',root.name);fs.mkdirSync(target);for(const dir of [...root.dirs].sort((a,b)=>a.split('/').length-b.split('/').length||a.localeCompare(b)))fs.mkdirSync(checkedDestination(target,dir));
+@@ -127,9 +133,9 @@ function adapter(){const rows=[];let lastAttemptedLogical=null;return {
+   async verify(plan,before){rejectReparse([p.join(DONOR_ROOT,'.runtime'),p.join(TARGET_ROOT,'.runtime')]);assertExact(fs.readdirSync(p.join(TARGET_ROOT,'.runtime')),EXPECTED.map(x=>x[0]),'target runtime roots');
+     for(const root of plan.roots)for(const base of [DONOR_ROOT,TARGET_ROOT]){const inv=inventory(p.join(base,'.runtime',root.name));assertExact(inv.files,root.fileNames,'final files '+root.name);assertExact(inv.dirs,root.dirs,'final dirs '+root.name);}
+     check(rows.length===30144,'FINAL_MEMBER_COUNT');for(const row of rows){assertStable(row.sourceIdentity,identity(plain(checkedDestination(DONOR_ROOT,row.logical),'file')));assertStable(row.targetIdentity,identity(plain(checkedDestination(TARGET_ROOT,row.logical),'file')));}
+-    assertStable(before.donorBefore,gitState(DONOR_ROOT,DONOR_HEAD));assertStable(before.targetBefore,gitState(TARGET_ROOT,TARGET_HEAD));for(const pin of Object.values(PINS))pinRead(pin);
++    const donorGitAfter=gitState(DONOR_ROOT,DONOR_HEAD);assertStable(before.donorBefore,donorGitAfter);assertStable(before.targetBefore,gitState(TARGET_ROOT,TARGET_HEAD));for(const pin of Object.values(PINS))pinRead(pin);
+     const rawManifest=saveNew('raw-manifest.json',{schemaVersion:1,files:rows});
+-    return {schemaVersion:1,status:'G04_RUNTIME_SCENE_INDEPENDENT_RAW_COPY_VERIFIED_NO_EXECUTION',donorRoot:DONOR_ROOT,donorHead:DONOR_HEAD,targetRoot:TARGET_ROOT,targetHead:TARGET_HEAD,files:30144,bytes:6120074386,pins99:99,roots:plan.roots.map(({rows,fileNames,dirs,...r})=>({...r,sourceStable:true,targetPlainAndIndependent:true})),rawManifest,provenance:PINS,sourceSnapshotSha256:before.sourceSnapshotSha256,sourcePrehashVerified:true,sourcePosthashVerified:true,targetPosthashVerified:true,sourceBeforeAfterStable:true,targetPlainIndependent:true,lastAttemptedLogical,automaticRetry:false,oldReceiptsOverwritten:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0};}
++    return {schemaVersion:1,status:'G04_RUNTIME_SCENE_INDEPENDENT_RAW_COPY_VERIFIED_NO_EXECUTION',donorKind:'LIVE_GIT_RUNTIME_DONOR',donorRoot:DONOR_ROOT,donorHead:DONOR_HEAD,donorGitBefore:before.donorBefore,donorGitAfter,targetRoot:TARGET_ROOT,targetHead:TARGET_HEAD,files:30144,bytes:6120074386,pins99:99,roots:plan.roots.map(({rows,fileNames,dirs,...r})=>({...r,sourceStable:true,targetPlainAndIndependent:true})),rawManifest,provenance:PINS,sourceSnapshotSha256:before.sourceSnapshotSha256,sourcePrehashVerified:true,sourcePosthashVerified:true,targetPosthashVerified:true,sourceBeforeAfterStable:true,targetPlainIndependent:true,lastAttemptedLogical,automaticRetry:false,oldReceiptsOverwritten:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0};}
+ };}
+ export async function main(args){const mode=parseArgs(args),plan=loadPlan();if(mode==='check'){console.log(JSON.stringify({status:'G04_RUNTIME_METADATA_CHECKED_PAYLOAD_NOT_REHASHED',donorRoot:DONOR_ROOT,targetRoot:TARGET_ROOT,targetHead:TARGET_HEAD,files:plan.files,bytes:plan.bytes,pins99:99,roots:plan.roots.map(({rows,fileNames,dirs,...r})=>r),provenance:PINS,copyOccurred:false,rawPayloadHashRepeated:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0}));return;}
+   const receipt=await performCopy(plan,adapter());console.log(JSON.stringify({status:receipt.status,files:receipt.files,bytes:receipt.bytes,rawManifest:receipt.rawManifest,NativeCount:0,GCount:0}));}

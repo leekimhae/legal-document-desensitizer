@@ -1,0 +1,215 @@
+✖ Zod CLI uses only fixed check/copy modes and the agreed separate output root (1.734ms)
+✖ the original 828-member closed proof yields exact 5797652 bytes and 29 nonempty directories (0.3397ms)
+✖ MAIN package provenance selects historical .source identity, never old S .target identity (0.1614ms)
+✖ fixed lock, exact zod package block/integrity and package-json raw pin authenticate version4.5.4 (0.1665ms)
+✖ missing, duplicate or an extra member cannot alter the closed Zod copy set (0.1342ms)
+✔ historical source cache and donor-target sizes/digests must agree for every member (1.3948ms)
+✔ donor paths cannot be relabeled to another package or source root (0.8501ms)
+✔ traversal, stream names, aliases and file-directory collisions are rejected (0.4106ms)
+✖ receipt keeps the agreed 828 nested source/target pin rows and explicit donor/product commits (11.1273ms)
+✔ receipt refuses incomplete rows, wrong target scope, shared identities and unbound final commits (23.1599ms)
+✔ runtime and Zod tools share the same fixed new source root without invoking either CLI (0.7827ms)
+✖ MAIN payload has no live-Git source claim and no archived-S helper in its active path (0.8039ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 5
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 384.2399
+
+✖ failing tests:
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:14:1
+✖ Zod CLI uses only fixed check/copy modes and the agreed separate output root (1.734ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'E:/CodexData/Home/worktrees/wb08-rg64-current-14/2026案件脱敏软件'
+  - 'E:/CodexData/Projects/2026案件脱敏软件/node_modules/.pnpm/zod@4.5.4/node_modules/zod'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:17:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'E:/CodexData/Home/worktrees/wb08-rg64-current-14/2026案件脱敏软件',
+    expected: 'E:/CodexData/Projects/2026案件脱敏软件/node_modules/.pnpm/zod@4.5.4/node_modules/zod',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:19:1
+✖ the original 828-member closed proof yields exact 5797652 bytes and 29 nonempty directories (0.3397ms)
+  Error: ZOD_DONOR_PATH
+      at check (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:21:137)
+      at Module.describeZod (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:29:5)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:6:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:20:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ZOD_DONOR_PATH'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:23:1
+✖ MAIN package provenance selects historical .source identity, never old S .target identity (0.1614ms)
+  Error: ZOD_DONOR_PATH
+      at check (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:21:137)
+      at Module.describeZod (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:29:5)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:6:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:24:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ZOD_DONOR_PATH'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:28:1
+✖ fixed lock, exact zod package block/integrity and package-json raw pin authenticate version4.5.4 (0.1665ms)
+  AssertionError [ERR_ASSERTION]: validateZodPackagePins is not implemented
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:6:36)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:29:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:33:1
+✖ missing, duplicate or an extra member cannot alter the closed Zod copy set (0.1342ms)
+  Error: ZOD_DONOR_PATH
+      at check (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:21:137)
+      at Module.describeZod (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:29:5)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:6:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:34:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ZOD_DONOR_PATH'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:49:1
+✖ receipt keeps the agreed 828 nested source/target pin rows and explicit donor/product commits (11.1273ms)
+  Error: ZOD_RECEIPT_SCOPE
+      at check (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:21:137)
+      at Module.makeZodReceipt (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.mjs:42:54)
+      at call (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:6:116)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:50:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ZOD_RECEIPT_SCOPE'
+  }
+
+test at artifacts\WB-08\formal-g04-20261031\scene-zod-copy.test.mjs:66:1
+✖ MAIN payload has no live-Git source claim and no archived-S helper in its active path (0.8039ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /archived-donor-provenance|gitState\(DONOR_ROOT|gitState\(MAIN|\bdonorHead:/u. Input:
+  
+  '// Fixed Zod input copy, not an installer. Inert import; no product, package code,\n' +
+    '// Native host, model, G, UI, build, network, deletion, overwrite or automatic retry.\n' +
+    "import assert from 'node:assert/strict';\n" +
+    "import fs from 'node:fs';\n" +
+    "import {win32 as p,posix} from 'node:path';\n" +
+    "import {createHash} from 'node:crypto';\n" +
+    "import {execFileSync} from 'node:child_process';\n" +
+    "import {fileURLToPath} from 'node:url';\n" +
+    "import {MAIN,DONOR_ROOT,TARGET_ROOT,TARGET_HEAD,hashStable,copyPinnedOne,performCopy,inventory,safeRelative,assertExact,assertStable,isDirectExecution} from './scene-copy.mjs';\n" +
+    "import {DONOR_KIND,readArchivedDonorProvenance,getArchivedDonorProvenanceHelperPin,assertSameArchivedDonorProvenance} from './archived-donor-provenance.mjs';\n" +
+    '\n' +
+    'export const DONOR_SOURCE_ROOT=DONOR_ROOT,TARGET_SOURCE_ROOT=TARGET_ROOT;\n' +
+    "export const OUTPUT_ROOT=MAIN+'/artifacts/WB-08/formal-g04-20261031/zod-copy-01';\n" +
+    "const SOURCE_ZOD=p.join(DONOR_ROOT,'node_modules/zod'),TARGET_ZOD=p.join(TARGET_ROOT,'node_modules/zod');\n" +
+    "const ORIGINAL_CACHE=p.join(MAIN,'node_modules/.pnpm/zod@4.5.4/node_modules/zod');\n" +
+    "const OLD={path:MAIN+'/artifacts/WB-08/closeout-20261031/recovery/executable-restore-01/continuation-01/zod-copy.json',bytes:781894,rawSha256:'55257da6b931d81e2a1387cf725e694adbacc7de19a526f5d566b3370f38c997'};\n" +
+    "const DONOR_HEAD='7b59e84c4de3c500e41376752c944cc3a1739638';\n" +
+    "const NODE=MAIN+'/.task-work/RG64-20261024/dependency-repair-20261031-01/toolchain-preparation/toolchain/node/bin/node.exe';\n" +
+    "const GIT='E:/CodexData/Runtimes/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';\n" +
+    "const SCOPES=['desktop','python-core','tests','tools','contracts','references','templates','package.json','pnpm-lock.yaml'];\n" +
+    "const norm=x=>p.resolve(x).toLowerCase(),sha=b=>createHash('sha256').update(b).digest('hex'),check=(v,code)=>{if(!v)throw Object.assign(Error(code),{code});};\n" +
+    "const missing=file=>{try{fs.lstatSync(file);return false;}catch(e){if(e.code==='ENOENT')return true;throw e;}};\n" +
+    '\n' +
+    "export function parseArgs(args){check(args.length===1&&['--check','--copy'].includes(args[0]),'EXPLICIT_FIXED_CHECK_OR_COPY');return args[0].slice(2);}\n" +
+    'export function describeZod(proof){\n' +
+    "  check(Array.isArray(proof)&&proof.length===828,'ZOD_FILE_COUNT');const rows=[],dirs=new Set(),names=[];let bytes=0;\n" +
+    '  for(const old of proof){const relative=safeRelative(old.relative),source=old.source,target=old.target;names.push(relative);\n' +
+    "    check(source&&target&&Number.isSafeInteger(target.bytes)&&target.bytes>=0&&/^[a-f0-9]{64}$/u.test(target.rawSha256)&&source.bytes===target.bytes&&source.rawSha256===target.rawSha256,'ZOD_HISTORICAL_RAW_PROOF');\n" +
+    "    check(norm(target.path)===norm(p.join(SOURCE_ZOD,relative)),'ZOD_DONOR_PATH');check(norm(source.path)===norm(p.join(ORIGINAL_CACHE,relative)),'ZOD_CACHE_PATH');\n" +
+    "    const i=target.identity;check(i&&i.nlink===1&&i.bytes===target.bytes&&['dev','ino'].every(k=>typeof i[k]==='string'&&/^\\d+$/u.test(i[k]))&&Number.isFinite(i.mtimeMs),'ZOD_SEALED_IDENTITY');\n" +
+    "    rows.push({relative,logical:'node_modules/zod/'+relative,bytes:target.bytes,rawSha256:target.rawSha256,sealedDonorIdentity:i});bytes+=target.bytes;\n" +
+    "    let parent=posix.dirname(relative);while(parent!=='.'){dirs.add(parent);parent=posix.dirname(parent);}\n" +
+    '  }\n' +
+    "  assertExact(names,names,'Zod unique members');const directoryNames=[...dirs].sort();assertExact(directoryNames,directoryNames,'Zod unique directories');\n" +
+    "  check(!names.some(x=>dirs.has(x)),'ZOD_FILE_DIRECTORY_COLLISION');check(bytes===5797652&&dirs.size===29&&names.includes('package.json'),'ZOD_TOTALS');\n" +
+    '  return {files:828,bytes,rows,dirs:directoryNames,fileNames:names.sort()};\n' +
+    '}\n' +
+    "function validIdentity(i,bytes){return i?.kind==='file'&&i.nlink===1&&i.bytes===bytes&&['dev','ino','mtimeNs','ctimeNs'].every(k=>typeof i[k]==='string'&&/^\\d+$/u.test(i[k]));}\n" +
+    'export function makeZodReceipt(files,head,donorProvenance,donorProvenanceHelperPin){\n' +
+    "  check(/^[a-f0-9]{40}$/u.test(head??'')&&Array.isArray(files)&&files.length===828&&files.reduce((n,x)=>n+x.bytes,0)===5797652,'ZOD_RECEIPT_COUNT_OR_HEAD');\n" +
+    "  assertExact(files.map(x=>x.relative),files.map(x=>x.relative),'Zod receipt unique');\n" +
+    "  for(const row of files){safeRelative(row.relative);check(norm(row.source.path)===norm(p.join(SOURCE_ZOD,row.relative))&&norm(row.target.path)===norm(p.join(TARGET_ZOD,row.relative)),'ZOD_RECEIPT_SCOPE');\n" +
+    "    check(row.source.bytes===row.bytes&&row.target.bytes===row.bytes&&row.source.rawSha256===row.rawSha256&&row.target.rawSha256===row.rawSha256&&/^[a-f0-9]{64}$/u.test(row.rawSha256),'ZOD_RECEIPT_RAW');\n" +
+    "    check(validIdentity(row.source.identity,row.bytes)&&validIdentity(row.target.identity,row.bytes)&&row.source.identity.dev+':'+row.source.identity.ino!==row.target.identity.dev+':'+row.target.identity.ino,'ZOD_RECEIPT_INDEPENDENCE');}\n" +
+    '  assertSameArchivedDonorProvenance(donorProvenance,donorProvenance);\n' +
+    "  check(norm(donorProvenanceHelperPin?.path??'')===norm(MAIN+'/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs')&&Number.isSafeInteger(donorProvenanceHelperPin.bytes)&&donorProvenanceHelperPin.bytes>0&&/^[a-f0-9]{64}$/u.test(donorProvenanceHelperPin.rawSha256),'ZOD_ARCHIVE_HELPER_PIN');\n" +
+    "  return {schemaVersion:1,status:'G04_ZOD_INDEPENDENT_RAW_COPY_VERIFIED_NO_EXECUTION',sourceRoot:DONOR_ROOT,sourceCommit:null,sourceKind:DONOR_KIND,historicalSourceCommit:DONOR_HEAD,donorHistoricalHead:DONOR_HEAD,donorProvenance,donorProvenanceHelperPin,donorZodRoot:SOURCE_ZOD,targetSourceRoot:TARGET_ROOT,productSourceCommit:head,targetRoot:TARGET_ZOD,targetHead:head,files,bytes:5797652,directories:29,provenance:OLD,targetPlainIndependent:true,allRawMatched:true,sourcePrehashVerified:true,sourcePosthashVerified:true,targetPosthashVerified:true,sourceBeforeAfterStable:true,installationPerformed:false,packageCodeExecuted:false,automaticRetry:false,oldReceiptsOverwritten:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0};\n" +
+    '}\n' +
+    "function plainDirectory(dir){const s=fs.lstatSync(dir);check(s.isDirectory()&&!s.isSymbolicLink()&&norm(fs.realpathSync.native(dir))===norm(dir),'ZOD_PLAIN_PARENT');}\n" +
+    'function parents(dir){let at=p.resolve(dir);for(;;){plainDirectory(at);const next=p.dirname(at);if(next===at)break;at=next;}}\n' +
+    "function fresh(){parents(TARGET_ROOT);parents(p.dirname(OUTPUT_ROOT));check(missing(OUTPUT_ROOT),'ZOD_OUTPUT_EXISTS');check(missing(TARGET_ZOD),'ZOD_TARGET_EXISTS');const parent=p.dirname(TARGET_ZOD);if(!missing(parent))parents(parent);}\n" +
+    "function pinRead(){parents(p.dirname(OLD.path));const s=fs.lstatSync(OLD.path);check(s.isFile()&&!s.isSymbolicLink()&&s.nlink===1,'ZOD_PROOF_PLAIN');const raw=fs.readFileSync(OLD.path);check(raw.length===OLD.bytes&&sha(raw)===OLD.rawSha256,'ZOD_PROOF_RAW_PIN');return raw;}\n" +
+    "function saveNew(name,value){safeRelative(name);check(!name.includes('/'),'OUTPUT_MEMBER');const raw=Buffer.from(JSON.stringify(value,null,2)+'\\n'),file=p.join(OUTPUT_ROOT,name),fd=fs.openSync(file,'wx');try{fs.writeFileSync(fd,raw);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}return {path:file,bytes:raw.length,rawSha256:sha(raw)};}\n" +
+    "function gitState(root,head){const env={...process.env};for(const k of Object.keys(env))if(/^(GIT_|NODE_)/iu.test(k))delete env[k];const run=args=>execFileSync(GIT,['-c','maintenance.auto=false','-c','gc.auto=0','--no-optional-locks','-C',root,...args],{env,encoding:'utf8',windowsHide:true}).trim();check(run(['rev-parse','HEAD'])===head&&norm(run(['rev-parse','--show-toplevel']))===norm(root),'ZOD_SOURCE_HEAD_ROOT');run(['diff','--quiet','HEAD','--',...SCOPES]);check(run(['ls-files','--others','--exclude-standard','--',...SCOPES])==='','ZOD_SOURCE_UNTRACKED');return {root,head,clean:true};}\n" +
+    `function rejectReparse(roots){const quote=x=>"'"+x.replaceAll("'","''")+"'",code="$ErrorActionPreference='Stop';$s=[Collections.Generic.Stack[string]]::new();@("+roots.map(quote).join(',')+")|%{$s.Push($_)};while($s.Count){$p=$s.Pop();$a=[IO.File]::GetAttributes($p);if(($a-band[IO.FileAttributes]::ReparsePoint)-ne 0){throw 'ZOD_REPARSE'};if(($a-band[IO.FileAttributes]::Directory)-ne 0){foreach($x in [IO.Directory]::EnumerateFileSystemEntries($p)){$s.Push($x)}}}";execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',['-NoProfile','-NonInteractive','-Command',code],{windowsHide:true,encoding:'utf8',maxBuffer:1024*1024});}\n` +
+    'function donorArchive(){const donorProvenanceHelperPin=getArchivedDonorProvenanceHelperPin(),donorProvenance=readArchivedDonorProvenance();assertStable(donorProvenanceHelperPin,getArchivedDonorProvenanceHelperPin());return {donorProvenance,donorProvenanceHelperPin};}\n' +
+    'function assertDonorUnchanged(before){const current=donorArchive();assertStable(before.donorProvenanceHelperPin,current.donorProvenanceHelperPin);assertSameArchivedDonorProvenance(before.donorProvenance,current.donorProvenance);}\n' +
+    'async function loadPlan(){\n' +
+    "  check(/^[a-f0-9]{40}$/u.test(TARGET_HEAD),'FINAL_TARGET_HEAD_NOT_BOUND');check(process.platform==='win32'&&process.arch==='x64'&&process.versions.node==='24.19.0'&&norm(fs.realpathSync.native(process.execPath))===norm(NODE),'ZOD_NODE_RUNTIME');\n" +
+    "  check(process.execArgv.length===0&&!process.env.NODE_TEST_CONTEXT,'ZOD_NODE_ARGS');for(const k of ['NODE_OPTIONS','NODE_PATH','NODE_REPL_EXTERNAL_MODULE','NODE_V8_COVERAGE','NODE_COMPILE_CACHE'])check(!process.env[k],'ZOD_AMBIENT_NODE_HOOK');\n" +
+    "  check(sha(fs.readFileSync(NODE))==='3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237'&&sha(fs.readFileSync(GIT))==='c53279919fdea03474bb23b465b3a82287157491f1bd69a5eb82dd9831582333','ZOD_TOOL_PIN');\n" +
+    '  fresh();const donor=donorArchive(),targetBefore=gitState(TARGET_ROOT,TARGET_HEAD),plan=describeZod(JSON.parse(pinRead()));\n' +
+    "  rejectReparse([SOURCE_ZOD]);const inv=inventory(SOURCE_ZOD);assertExact(inv.files,plan.fileNames,'Zod donor files');assertExact(inv.dirs,plan.dirs,'Zod donor dirs');\n" +
+    '  const currentSources=[];for(const row of plan.rows){const file=p.join(SOURCE_ZOD,row.relative),s=fs.lstatSync(file),sealed=row.sealedDonorIdentity;check(s.isFile()&&'... 4607 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/scene-zod-copy.test.mjs:67:93)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `// Fixed Zod input copy, not an installer. Inert import; no product, package code,\n// Native host, model, G, UI, build, network, deletion, overwrite or automatic retry.\nimport assert from 'node:assert/strict';\nimport fs from 'node:fs';\nimport {win32 as p,posix} from 'node:path';\nimport {createHash} from 'node:crypto';\nimport {execFileSync} from 'node:child_process';\nimport {fileURLToPath} from 'node:url';\nimport {MAIN,DONOR_ROOT,TARGET_ROOT,TARGET_HEAD,hashStable,copyPinnedOne,performCopy,inventory,safeRelative,assertExact,assertStable,isDirectExecution} from './scene-copy.mjs';\nimport {DONOR_KIND,readArchivedDonorProvenance,getArchivedDonorProvenanceHelperPin,assertSameArchivedDonorProvenance} from './archived-donor-provenance.mjs';\n\nexport const DONOR_SOURCE_ROOT=DONOR_ROOT,TARGET_SOURCE_ROOT=TARGET_ROOT;\nexport const OUTPUT_ROOT=MAIN+'/artifacts/WB-08/formal-g04-20261031/zod-copy-01';\nconst SOURCE_ZOD=p.join(DONOR_ROOT,'node_modules/zod'),TARGET_ZOD=p.join(TARGET_ROOT,'node_modules/zod');\nconst ORIGINAL_CACHE=p.join(MAIN,'node_modules/.pnpm/zod@4.5.4/node_modules/zod');\nconst OLD={path:MAIN+'/artifacts/WB-08/closeout-20261031/recovery/executable-restore-01/continuation-01/zod-copy.json',bytes:781894,rawSha256:'55257da6b931d81e2a1387cf725e694adbacc7de19a526f5d566b3370f38c997'};\nconst DONOR_HEAD='7b59e84c4de3c500e41376752c944cc3a1739638';\nconst NODE=MAIN+'/.task-work/RG64-20261024/dependency-repair-20261031-01/toolchain-preparation/toolchain/node/bin/node.exe';\nconst GIT='E:/CodexData/Runtimes/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';\nconst SCOPES=['desktop','python-core','tests','tools','contracts','references','templates','package.json','pnpm-lock.yaml'];\nconst norm=x=>p.resolve(x).toLowerCase(),sha=b=>createHash('sha256').update(b).digest('hex'),check=(v,code)=>{if(!v)throw Object.assign(Error(code),{code});};\nconst missing=file=>{try{fs.lstatSync(file);return false;}catch(e){if(e.code==='ENOENT')return true;throw e;}};\n\nexport function parseArgs(args){check(args.length===1&&['--check','--copy'].includes(args[0]),'EXPLICIT_FIXED_CHECK_OR_COPY');return args[0].slice(2);}\nexport function describeZod(proof){\n  check(Array.isArray(proof)&&proof.length===828,'ZOD_FILE_COUNT');const rows=[],dirs=new Set(),names=[];let bytes=0;\n  for(const old of proof){const relative=safeRelative(old.relative),source=old.source,target=old.target;names.push(relative);\n    check(source&&target&&Number.isSafeInteger(target.bytes)&&target.bytes>=0&&/^[a-f0-9]{64}$/u.test(target.rawSha256)&&source.bytes===target.bytes&&source.rawSha256===target.rawSha256,'ZOD_HISTORICAL_RAW_PROOF');\n    check(norm(target.path)===norm(p.join(SOURCE_ZOD,relative)),'ZOD_DONOR_PATH');check(norm(source.path)===norm(p.join(ORIGINAL_CACHE,relative)),'ZOD_CACHE_PATH');\n    const i=target.identity;check(i&&i.nlink===1&&i.bytes===target.bytes&&['dev','ino'].every(k=>typeof i[k]==='string'&&/^\\d+$/u.test(i[k]))&&Number.isFinite(i.mtimeMs),'ZOD_SEALED_IDENTITY');\n    rows.push({relative,logical:'node_modules/zod/'+relative,bytes:target.bytes,rawSha256:target.rawSha256,sealedDonorIdentity:i});bytes+=target.bytes;\n    let parent=posix.dirname(relative);while(parent!=='.'){dirs.add(parent);parent=posix.dirname(parent);}\n  }\n  assertExact(names,names,'Zod unique members');const directoryNames=[...dirs].sort();assertExact(directoryNames,directoryNames,'Zod unique directories');\n  check(!names.some(x=>dirs.has(x)),'ZOD_FILE_DIRECTORY_COLLISION');check(bytes===5797652&&dirs.size===29&&names.includes('package.json'),'ZOD_TOTALS');\n  return {files:828,bytes,rows,dirs:directoryNames,fileNames:names.sort()};\n}\nfunction validIdentity(i,bytes){return i?.kind==='file'&&i.nlink===1&&i.bytes===bytes&&['dev','ino','mtimeNs','ctimeNs'].every(k=>typeof i[k]==='string'&&/^\\d+$/u.test(i[k]));}\nexport function makeZodReceipt(files,head,donorProvenance,donorProvenanceHelperPin){\n  check(/^[a-f0-9]{40}$/u.test(head??'')&&Array.isArray(files)&&files.length===828&&files.reduce((n,x)=>n+x.bytes,0)===5797652,'ZOD_RECEIPT_COUNT_OR_HEAD');\n  assertExact(files.map(x=>x.relative),files.map(x=>x.relative),'Zod receipt unique');\n  for(const row of files){safeRelative(row.relative);check(norm(row.source.path)===norm(p.join(SOURCE_ZOD,row.relative))&&norm(row.target.path)===norm(p.join(TARGET_ZOD,row.relative)),'ZOD_RECEIPT_SCOPE');\n    check(row.source.bytes===row.bytes&&row.target.bytes===row.bytes&&row.source.rawSha256===row.rawSha256&&row.target.rawSha256===row.rawSha256&&/^[a-f0-9]{64}$/u.test(row.rawSha256),'ZOD_RECEIPT_RAW');\n    check(validIdentity(row.source.identity,row.bytes)&&validIdentity(row.target.identity,row.bytes)&&row.source.identity.dev+':'+row.source.identity.ino!==row.target.identity.dev+':'+row.target.identity.ino,'ZOD_RECEIPT_INDEPENDENCE');}\n  assertSameArchivedDonorProvenance(donorProvenance,donorProvenance);\n  check(norm(donorProvenanceHelperPin?.path??'')===norm(MAIN+'/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs')&&Number.isSafeInteger(donorProvenanceHelperPin.bytes)&&donorProvenanceHelperPin.bytes>0&&/^[a-f0-9]{64}$/u.test(donorProvenanceHelperPin.rawSha256),'ZOD_ARCHIVE_HELPER_PIN');\n  return {schemaVersion:1,status:'G04_ZOD_INDEPENDENT_RAW_COPY_VERIFIED_NO_EXECUTION',sourceRoot:DONOR_ROOT,sourceCommit:null,sourceKind:DONOR_KIND,historicalSourceCommit:DONOR_HEAD,donorHistoricalHead:DONOR_HEAD,donorProvenance,donorProvenanceHelperPin,donorZodRoot:SOURCE_ZOD,targetSourceRoot:TARGET_ROOT,productSourceCommit:head,targetRoot:TARGET_ZOD,targetHead:head,files,bytes:5797652,directories:29,provenance:OLD,targetPlainIndependent:true,allRawMatched:true,sourcePrehashVerified:true,sourcePosthashVerified:true,targetPosthashVerified:true,sourceBeforeAfterStable:true,installationPerformed:false,packageCodeExecuted:false,automaticRetry:false,oldReceiptsOverwritten:false,NativeCount:0,modelCount:0,GCount:0,UICount:0,fullCount:0};\n}\nfunction plainDirectory(dir){const s=fs.lstatSync(dir);check(s.isDirectory()&&!s.isSymbolicLink()&&norm(fs.realpathSync.native(dir))===norm(dir),'ZOD_PLAIN_PARENT');}\nfunction parents(dir){let at=p.resolve(dir);for(;;){plainDirectory(at);const next=p.dirname(at);if(next===at)break;at=next;}}\nfunction fresh(){parents(TARGET_ROOT);parents(p.dirname(OUTPUT_ROOT));check(missing(OUTPUT_ROOT),'ZOD_OUTPUT_EXISTS');check(missing(TARGET_ZOD),'ZOD_TARGET_EXISTS');const parent=p.dirname(TARGET_ZOD);if(!missing(parent))parents(parent);}\nfunction pinRead(){parents(p.dirname(OLD.path));const s=fs.lstatSync(OLD.path);check(s.isFile()&&!s.isSymbolicLink()&&s.nlink===1,'ZOD_PROOF_PLAIN');const raw=fs.readFileSync(OLD.path);check(raw.length===OLD.bytes&&sha(raw)===OLD.rawSha256,'ZOD_PROOF_RAW_PIN');return raw;}\nfunction saveNew(name,value){safeRelative(name);check(!name.includes('/'),'OUTPUT_MEMBER');const raw=Buffer.from(JSON.stringify(value,null,2)+'\\n'),file=p.join(OUTPUT_ROOT,name),fd=fs.openSync(file,'wx');try{fs.writeFileSync(fd,raw);fs.fsyncSync(fd);}finally{fs.closeSync(fd);}return {path:file,bytes:raw.length,rawSha256:sha(raw)};}\nfunction gitState(root,head){const env={...process.env};for(const k of Object.keys(env))if(/^(GIT_|NODE_)/iu.test(k))delete env[k];const run=args=>execFileSync(GIT,['-c','maintenance.auto=false','-c','gc.auto=0','--no-optional-locks','-C',root,...args],{env,encoding:'utf8',windowsHide:true}).trim();check(run(['rev-parse','HEAD'])===head&&norm(run(['rev-parse','--show-toplevel']))===norm(root),'ZOD_SOURCE_HEAD_ROOT');run(['diff','--quiet','HEAD','--',...SCOPES]);check(run(['ls-files','--others','--exclude-standard','--',...SCOPES])==='','ZOD_SOURCE_UNTRACKED');return {root,head,clean:true};}\nfunction rejectReparse(roots){const quote=x=>"'"+x.replaceAll("'","''")+"'",code="$ErrorActionPreference='Stop';$s=[Collections.Generic.Stack[string]]::new();@("+roots.map(quote).join(',')+")|%{$s.Push($_)};while($s.Count){$p=$s.Pop();$a=[IO.File]::GetAttributes($p);if(($a-band[IO.FileAttributes]::ReparsePoint)-ne 0){throw 'ZOD_REPARSE'};if(($a-band[IO.FileAttributes]::Directory)-ne 0){foreach($x in [IO.Directory]::EnumerateFileSystemEntries($p)){$s.Push($x)}}}";execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',['-NoProfile','-NonInteractive','-Command',code],{windowsHide:true,encoding:'utf8',maxBuffer:1024*1024});}\nfunction donorArchive(){const donorProvenanceHelperPin=getArchivedDonorProvenanceHelperPin(),donorProvenance=readArchivedDonorProvenance();assertStable(donorProvenanceHelperPin,getArchivedDonorProvenanceHelperPin());return {donorProvenance,donorProvenanceHelperPin};}\nfunction assertDonorUnchanged(before){const current=donorArchive();assertStable(before.donorProvenanceHelperPin,current.donorProvenanceHelperPin);assertSameArchivedDonorProvenance(before.donorProvenance,current.donorProvenance);}\nasync function loadPlan(){\n  check(/^[a-f0-9]{40}$/u.test(TARGET_HEAD),'FINAL_TARGET_HEAD_NOT_BOUND');check(process.platform==='win32'&&process.arch==='x64'&&process.versions.node==='24.19.0'&&norm(fs.realpathSync.native(process.execPath))===norm(NODE),'ZOD_NODE_RUNTIME');\n  check(process.execArgv.length===0&&!process.env.NODE_TEST_CONTEXT,'ZOD_NODE_ARGS');for(const k of ['NODE_OPTIONS','NODE_PATH','NODE_REPL_EXTERNAL_MODULE','NODE_V8_COVERAGE','NODE_COMPILE_CACHE'])check(!process.env[k],'ZOD_AMBIENT_NODE_HOOK');\n  check(sha(fs.readFileSync(NODE))==='3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237'&&sha(fs.readFileSync(GIT))==='c53279919fdea03474bb23b465b3a82287157491f1bd69a5eb82dd9831582333','ZOD_TOOL_PIN');\n  fresh();const donor=donorArchive(),targetBefore=gitState(TARGET_ROOT,TARGET_HEAD),plan=describeZod(JSON.parse(pinRead()));\n  rejectReparse([SOURCE_ZOD]);const inv=inventory(SOURCE_ZOD);assertExact(inv.files,plan.fileNames,'Zod donor files');assertExact(inv.dirs,plan.dirs,'Zod donor dirs');\n  const currentSources=[];for(const row of plan.rows){const file=p.join(SOURCE_ZOD,row.relative),s=fs.lstatSync(file),sealed=row.sealedDonorIdentity;check(s.isFile()&&`... 4607 more characters,
+    expected: /archived-donor-provenance|gitState\(DONOR_ROOT|gitState\(MAIN|\bdonorHead:/u,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

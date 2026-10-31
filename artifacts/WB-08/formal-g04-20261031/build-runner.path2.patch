@@ -1,0 +1,13 @@
+diff --git "a/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/formal-g04-20261031/build-runner-before-ordinary-scene/build-runner.mjs" "b/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/formal-g04-20261031/build-runner.mjs"
+index e7665617..8f790c11 100644
+--- "a/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/formal-g04-20261031/build-runner-before-ordinary-scene/build-runner.mjs"
++++ "b/E:/CodexData/Projects/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/artifacts/WB-08/formal-g04-20261031/build-runner.mjs"
+@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
+ import { spawnSync } from 'node:child_process';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ 
+-export const SOURCE = 'E:/CodexData/Home/worktrees/wb08-g04/2026案件脱敏软件';
++export const SOURCE = 'E:/CodexData/Projects/WB08G04-20261031';
+ export const MAIN = 'E:/CodexData/Projects/2026案件脱敏软件';
+ export const NODE = `${MAIN}/.task-work/RG64-20261024/dependency-repair-20261031-01/toolchain-preparation/toolchain/node/bin/node.exe`;
+ const GIT = 'E:/CodexData/Runtimes/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';

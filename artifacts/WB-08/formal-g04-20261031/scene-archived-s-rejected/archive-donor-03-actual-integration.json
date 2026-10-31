@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "status": "FAILED_READ_ONLY_ARCHIVED_DONOR_SCHEMA_INTEGRATION",
+  "observedAtUtc": "2026-10-31T11:19:41.609Z",
+  "code": "ENOENT",
+  "message": "ENOENT: no such file or directory, lstat 'E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\contracts\\acceptance'",
+  "stack": "Error: ENOENT: no such file or directory, lstat 'E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\contracts\\acceptance'\n    at Object.lstatSync (node:fs:1771:25)\n    at parents (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs:38:79)\n    at plainRead (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs:40:3)\n    at readArchivedMember (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs:45:15)\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs:53:106\n    at Array.map (<anonymous>)\n    at Module.readArchivedDonorProvenance (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/archived-donor-provenance.mjs:53:97)\n    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/[eval1]:6:30\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "newTargetRead": false,
+  "runtimePayloadRead": false,
+  "actualCopy": 0,
+  "NativeCount": 0,
+  "modelCount": 0,
+  "GCount": 0,
+  "UICount": 0,
+  "fullCount": 0
+}

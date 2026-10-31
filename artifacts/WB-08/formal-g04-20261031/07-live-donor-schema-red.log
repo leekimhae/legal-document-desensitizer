@@ -1,0 +1,210 @@
+✔ matching current identities/exact sets retain key-order independence (1.5494ms)
+✔ new target metadata drift dev is rejected (0.2725ms)
+✔ new target metadata drift ino is rejected (0.1528ms)
+✔ new target metadata drift mtimeNs is rejected (0.1254ms)
+✔ new target metadata drift ctimeNs is rejected (0.1216ms)
+✔ new target metadata drift bytes is rejected (0.1098ms)
+✔ new target metadata drift nlink is rejected (0.0932ms)
+✔ exact runtime sets reject missing-file (0.1373ms)
+✔ exact runtime sets reject extra-file (0.0995ms)
+✔ exact runtime sets reject extra-empty-dir (0.1452ms)
+✔ exact runtime sets reject missing-dir (0.1457ms)
+✔ exact runtime sets reject duplicate (0.0628ms)
+✔ exact runtime sets reject case-collision (0.1054ms)
+✔ relative paths refuse traversal, drives, ADS, separator aliases and reserved names (0.1907ms)
+✔ reparse/non-file/hardlink target rows fail closed (0.1948ms)
+✔ managed CSC exception remains exact path/content and cannot apply to copied payloads (0.1837ms)
+✔ any current generation/once/output/scratch collision blocks fresh admission (0.16ms)
+✔ G04 header rejects old roots/HEAD/generation, count/profile/path changes and gate promotions (7.7511ms)
+✔ reviewed business delta is exactly supervisor/new-test/full-membership and raw hashes; ordering is immaterial (0.2685ms)
+✔ 126 normalized sources and five raw binaries remain distinct; owning raw closure is mandatory (2.2569ms)
+✔ installed33 chain binds original candidate source and fresh owning out paths, content and independent identities (7.9568ms)
+✔ installed33 rejects stale build root/HEAD/config and changed origin members even when install flags say true (2.5612ms)
+✔ build record index requires all nine original names and exact fixed record-root paths without duplicates (0.589ms)
+✖ runtime donor is the live W14 Git scene and records the same clean7b identity before and after copying (0.631ms)
+✔ runtime copy requires fixed new target2264, three actual raw passes and unchanged exact roots (0.3719ms)
+✖ runtime rows bind original W14 sourceIdentity, allowing only historical ctime change and requiring independent new targets (0.3056ms)
+✖ sealed zero-byte runtime files retain valid raw hashes and independent identities (0.1011ms)
+✖ Zod truthfully binds the locked local package payload without a Git source claim (5.4707ms)
+✔ Zod per-file source identity and both path/content/independence checks cannot be replaced by true booleans (39.0856ms)
+✖ Zod historical numeric mtimeMs is checked from numeric fs stats rather than a lossy Ns conversion (0.6752ms)
+✔ drive-less root aliases cannot inherit the current drive and impersonate a fixed owning root (74.0315ms)
+✔ G04 fixes new physical scene and final metadata HEAD while preserving the reviewed repair and original profile (0.7314ms)
+✔ CLI permits only explicit admit/run with fixed absolute spec and raw SHA flags (0.343ms)
+✔ raw SHA rejects same-size tampering before any source or fact query (1.7766ms)
+✔ exact schema rejects old source/HEAD, changed profile, extra commands, budgets and tool/config pins (1.501ms)
+✔ both old C01 and G03 once markers are mandatory exact pins and cannot alias the new once (0.9184ms)
+✔ admit is read-only and existing protected old markers do not consume or replace the fresh G04 once (7.7335ms)
+✔ source refusal leaves new once absent and performs no launch (0.5731ms)
+✔ metadata refusal leaves new once absent and performs no launch (0.8737ms)
+✔ native refusal leaves new once absent and performs no launch (0.6658ms)
+✔ existing oncePath refuses before claim or init/G (0.4348ms)
+✔ existing generationRoot refuses before claim or init/G (0.3263ms)
+✔ existing executionRoot refuses before claim or init/G (0.3028ms)
+✔ existing tempRoot refuses before claim or init/G (0.3906ms)
+✔ existing tempOwnerPath refuses before claim or init/G (0.5253ms)
+✔ existing resultPath refuses before claim or init/G (0.8395ms)
+✔ both original marker verification failures block the new attempt (1.1263ms)
+✔ facts reject a fourth business change, missing category declaration, or wrong repair hash even with an accepting verifier stub (2.0976ms)
+✔ live source check must report the same exact reviewed three-file business delta (0.2981ms)
+✔ facts reject external candidate/old owning out, old code HEAD and old runtime target identities (1.9455ms)
+✔ new absolute path projection remains fixed and the Windows maximum cannot be raised (1.0577ms)
+✔ claim is before prepare/init and init failure consumes it while keeping G=0/full=false (0.6629ms)
+✔ prepare exception consumes once without init/G and cannot be retried (0.5701ms)
+✔ G exit 1 is retained, never invokes reader/full, and cannot rerun (0.5542ms)
+✔ G exit 2 is retained, never invokes reader/full, and cannot rerun (0.4235ms)
+✔ G numeric zero with signal or launch error cannot request reader/full (1.0722ms)
+✔ G zero still fails on actual owning reader refusal and cannot start full (0.422ms)
+✔ only init then original no-flags G then reader can reach pending independent review; full and all gates remain false (0.429ms)
+✔ post-run drift of either old marker invalidates qualification and still never repeats G (0.7486ms)
+✔ forward-slash fact pins accept only identical canonical target bytes/hash (0.4512ms)
+✔ child environment strips Node/Git injection and pins fresh owned temp while preserving required OS config (0.4038ms)
+✔ direct entry and parent-runtime guards are inert on import and refuse injected arguments/test context/SystemRoot (0.1713ms)
+✖ the active control chain requires qualification and admission, without the abandoned archived-S helper (0.8718ms)
+✔ authorization cannot remove no-retry/formal-independent/full/source-output or deferment constraints (2.3673ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 58
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 413.5545
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\admission-readonly.test.mjs:46:1
+✖ runtime donor is the live W14 Git scene and records the same clean7b identity before and after copying (0.631ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "RUNTIME_ROOT_AND_COUNTS"
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:46:123)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: RUNTIME_ROOT_AND_COUNTS
+        at ensure (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:26:55)
+        at validateRuntimeCopyReceipt (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:164:2)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:46:140
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:46:123)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\admission-readonly.test.mjs:49:1
+✖ runtime rows bind original W14 sourceIdentity, allowing only historical ctime change and requiring independent new targets (0.3056ms)
+  Error: RUNTIME_HISTORICAL_IDENTITY
+      at ensure (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:26:55)
+      at validateRuntimeCopyRows (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:174:673)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:49:175)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'RUNTIME_HISTORICAL_IDENTITY'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\admission-readonly.test.mjs:50:1
+✖ sealed zero-byte runtime files retain valid raw hashes and independent identities (0.1011ms)
+  Error: RUNTIME_TARGET_PAYLOAD_PROVENANCE
+      at ensure (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:26:55)
+      at validateRuntimeCopyRows (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:174:188)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:50:400)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'RUNTIME_TARGET_PAYLOAD_PROVENANCE'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\admission-readonly.test.mjs:52:1
+✖ Zod truthfully binds the locked local package payload without a Git source claim (5.4707ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "ZOD_COPY_PROFILE"
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:52:122)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: ZOD_COPY_PROFILE
+        at ensure (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:26:55)
+        at validateZodCopyReceipt (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.mjs:178:2)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:52:139
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:52:122)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\admission-readonly.test.mjs:54:1
+✖ Zod historical numeric mtimeMs is checked from numeric fs stats rather than a lossy Ns conversion (0.6752ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/admission-readonly.test.mjs:54:172)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g04-20261031\qualification.test.mjs:91:1
+✖ the active control chain requires qualification and admission, without the abandoned archived-S helper (0.8718ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "CONTROL_PINS_REQUIRED"
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:91:240)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: CONTROL_PINS_REQUIRED
+        at check (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:10:108)
+        at validateSpec (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.mjs:36:2)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:91:257
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g04-20261031/qualification.test.mjs:91:240)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }

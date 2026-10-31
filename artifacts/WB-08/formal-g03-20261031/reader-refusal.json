@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-owning-reader-refusal-readonly",
+  "qualificationId": "WB08-FORMAL-G03-20261031",
+  "runId": "4748b7e4-e26c-43a5-ae28-8f3f81f801c6",
+  "calledAt": "2026-10-31T06:27:50.728Z",
+  "sourceRoot": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件",
+  "reader": {
+    "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/tools/acceptance/sidecar-contention-generation.mjs",
+    "bytes": 17627,
+    "rawSha256": "f29447d989ceae82feb92dd3e81ae89c0bfaa0ddff24fbd6f434b10109ac3b32"
+  },
+  "call": "await readCurrentContentionInputs({sourceRoot: S})",
+  "readerRejected": true,
+  "code": "ERR_ASSERTION",
+  "message": "Expected values to be strictly equal:\n\n'failed' !== 'passed'\n",
+  "name": "AssertionError",
+  "actual": "failed",
+  "expected": "passed",
+  "operator": "strictEqual",
+  "sourceFrame": "at readCurrentContentionInputs (file:///E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/sidecar-contention-generation.mjs:127:265)",
+  "gates": {
+    "GPassed": false,
+    "full": false,
+    "WB08": false,
+    "WB09": false
+  },
+  "noAdmitInitGNativeRetryOrModification": true,
+  "provenance": "Exact fields observed from the actual read-only owning reader call. This supplement records that prior call; it does not invoke the reader again or construct a successful reader result."
+}

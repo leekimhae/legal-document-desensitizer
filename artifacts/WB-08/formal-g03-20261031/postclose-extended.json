@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-31T06:37:31.0778203Z",
+  "runId": "4748b7e4-e26c-43a5-ae28-8f3f81f801c6",
+  "method": "Read-only exact owned temporary/journal listings and source-root DACL",
+  "sourceRoot": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件",
+  "expectedJobSids": {
+    "ordinary": "S-1-15-2-1342516720-268316893-1998871865-2682206385-2765204516-1766707756-3023913200",
+    "mineru": "S-1-15-2-873450348-2404268950-3674522588-3154434552-1858980008-3419075406-3874910404"
+  },
+  "currentTargetSidAces": [],
+  "ownedTemporaryExists": true,
+  "ordinaryJournalExists": true,
+  "mineruRecoveryEntries": [],
+  "sourceRootSddl": "O:S-1-5-21-236398971-2336516974-3509494105-1001G:S-1-5-21-236398971-2336516974-3509494105-1001D:AI(A;OICI;0x1301bf;;;S-1-5-21-4104584149-1783240902-560044241-1229348709)(A;OICI;0x1301bf;;;S-1-5-21-155210279-1472420593-685930920-3297135991)(A;OICI;0x1301bf;;;S-1-5-21-236398971-2336516974-3509494105-1002)(A;OICIID;0x1200a9;;;S-1-5-21-236398971-2336516974-3509494105-1002)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;S-1-5-21-236398971-2336516974-3509494105-1001)",
+  "mutations": 0,
+  "GPassed": false,
+  "full": false,
+  "WB08": false,
+  "WB09": false,
+  "limitations": [
+    "Post-run SID absence cannot replace the missing first-ACE observations during this G.",
+    "Existing ordinary journal and failed receipt flags are retained, not cleared.",
+    "No private root, permission, profile, journal or process was removed."
+  ]
+}

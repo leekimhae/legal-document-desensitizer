@@ -1,0 +1,41 @@
+✔ all raw capsule members still match both originals and recorded SHA, including failure residue (14.712ms)
+✔ ZIP has unique safe member names and every member independently roundtrips to its original (15.5167ms)
+✔ new budget is claimed once and exactly original init then no-flags G were actually executed (0.547ms)
+✔ failed parent/worker and all four raw log members bind to this same actual run (0.9382ms)
+✖ isolation failure and missing ordinary proof remain failures even though Native rebuild matched (0.7298ms)
+✔ original previous failure and all 25 pre-existing dirty paths are preserved (0.7898ms)
+✔ empty Native postcheck cannot promote failed cleanup or authorize full/freeze (0.3181ms)
+✔ independent original proof and actual owning reader refuse this failed run (0.5042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.6182
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\formal-g03-20261031\verify-sealed-run.test.mjs:16:1
+✖ isolation failure and missing ordinary proof remain failures even though Native rebuild matched (0.7298ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/formal-g03-20261031/verify-sealed-run.test.mjs:16:236)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

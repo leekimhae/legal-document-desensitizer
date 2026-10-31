@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-formal-g03-actual-run-review",
+  "reviewedAt": "2026-10-31T06:27:19.708Z",
+  "qualificationId": "WB08-FORMAL-G03-20261031",
+  "runId": "4748b7e4-e26c-43a5-ae28-8f3f81f801c6",
+  "generationId": "generation-01",
+  "sourceRoot": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件",
+  "sourceCommit": "7b59e84c4de3c500e41376752c944cc3a1739638",
+  "profile": "ordinary-prepare-dispatch-immediate-v4",
+  "decision": "FAIL_ORIGINAL_G_NOT_ACCEPTED",
+  "classification": "ACTUAL_EXECUTION_FAILED_NOT_MERELY_NOT_REPRODUCED",
+  "summary": "ordinary-txt returned ISOLATION_REQUIRED; four-format business results and complete cleanup/dual-ACE/ordinary same-job timing proof are absent. Retain the failure; do not run full regression.",
+  "outer": {
+    "status": "FAILED_RETAINED",
+    "exitCode": 1,
+    "initAttempts": 1,
+    "gAttempts": 1,
+    "initExitCode": 0,
+    "gExitCode": 1,
+    "gSignal": null,
+    "gLaunchError": null,
+    "claimRawShaMatches": true,
+    "specRawShaMatches": true,
+    "onceLimits": {
+      "maxFormalG": 1,
+      "maxUiDiagnostic": 0
+    },
+    "phaseCloseMatches": [
+      {
+        "phase": "init",
+        "matches": true
+      },
+      {
+        "phase": "g",
+        "matches": true
+      }
+    ],
+    "phaseLogPins": [
+      {
+        "phase": "init",
+        "stream": "stdout",
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\init.stdout.bin",
+        "bytes": 990,
+        "rawSha256": "a60603e0edd6ac304373c85d8cf0ae21158dd85e5f3681edd5bc081ec034a348",
+        "phasePinMatches": true
+      },
+      {
+        "phase": "init",
+        "stream": "stderr",
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\init.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "phasePinMatches": true
+      },
+      {
+        "phase": "g",
+        "stream": "stdout",
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\g.stdout.bin",
+        "bytes": 12918,
+        "rawSha256": "d601579c362257c92a003a2a6e7c1841f2f25c03858330cb1f5bdd8b98f3ec57",
+        "phasePinMatches": true
+      },
+      {
+        "phase": "g",
+        "stream": "stderr",
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\execution\\g.stderr.bin",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "phasePinMatches": true
+      }
+    ]
+  },
+  "parent": {
+    "status": "failed",
+    "exitCode": 1,
+    "signal": null,
+    "timedOut": false,
+    "launcherExitCode": 1,
+    "parentPid": 18916,
+    "childPid": 24136,
+    "outerGParentPidMatches": true,
+    "sourceHeadBefore": "7b59e84c4de3c500e41376752c944cc3a1739638",
+    "sourceHeadAfter": "7b59e84c4de3c500e41376752c944cc3a1739638",
+    "sourceHeadUnchanged": true,
+    "currentBindingsMatch": true,
+    "workerResult": {
+      "type": "capture-result",
+      "coordinationProfile": "ordinary-prepare-dispatch-immediate-v4",
+      "runId": "4748b7e4-e26c-43a5-ae28-8f3f81f801c6",
+      "generationId": "generation-01",
+      "exitCode": 1,
+      "status": "failed"
+    },
+    "allRawMembersMatch": true,
+    "members": {
+      "receipt": {
+        "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/receipt.json",
+        "bytes": 54272,
+        "rawSha256": "5c299c1554982cec2f297004e0a1f8d89ebca603ed66cc4a85c21eed09274dee",
+        "parentMemberMatches": true
+      },
+      "events": {
+        "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/events.jsonl",
+        "bytes": 12801,
+        "rawSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a",
+        "parentMemberMatches": true
+      },
+      "stdout": {
+        "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/producer.stdout.jsonl",
+        "bytes": 12801,
+        "rawSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a",
+        "parentMemberMatches": true
+      },
+      "stderr": {
+        "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/producer.stderr.log",
+        "bytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "parentMemberMatches": true
+      }
+    },
+    "stdoutEqualsEvents": true,
+    "outerStdoutHasExactProducerPrefix": true,
+    "outerStdoutOneTerminalLine": true,
+    "outerStdoutTerminal": {
+      "kind": "sidecar-contention-terminal",
+      "runId": "4748b7e4-e26c-43a5-ae28-8f3f81f801c6",
+      "status": "failed",
+      "exitCode": 1
+    }
+  },
+  "criteria": {
+    "fourFormats": {
+      "passed": false,
+      "actualFormats": [],
+      "requiredFormats": [
+        "txt",
+        "docx",
+        "html",
+        "pdf"
+      ],
+      "businessResults": 0
+    },
+    "ordinaryTiming": {
+      "proven": false,
+      "jobId": "f7642a24-db80-40cb-989c-682040fb7b5a",
+      "exitToCleanedMs": null,
+      "nativeCleanupMs": null,
+      "reason": "No ordinary host prepared/started/exited/cleaned lifecycle, worker-terminal, request, run or cleanup command; same-job durations cannot be computed."
+    },
+    "mineruOverlap": {
+      "proven": false,
+      "reason": "No ordinary cleanup and cleaned endpoints."
+    },
+    "dualAce": {
+      "passed": false,
+      "firstAceCounts": {
+        "ordinary": 0,
+        "mineru": 0
+      },
+      "reason": "Both observer lifecycles contain ABORTED and no first-ace; stopped/close do not replace missing ACE evidence."
+    },
+    "businessAndCleanup": {
+      "passed": false,
+      "receiptFailure": {
+        "phase": "ordinary-txt",
+        "code": "ISOLATION_REQUIRED"
+      },
+      "cleanup": {
+        "ordinaryJournalsAbsent": false,
+        "mineruJournalAbsent": false,
+        "caseJournalsAbsent": false,
+        "servicesClosed": false,
+        "ownedTemporaryRemoved": false
+      },
+      "measurements": [],
+      "ownedTemporary": {
+        "originPath": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\.t04.2-contention-FbjKjS",
+        "originRelative": ".t04.2-contention-FbjKjS",
+        "removed": false
+      },
+      "ownedTemporaryStillExists": true
+    },
+    "actualParentFailureClosure": {
+      "present": true,
+      "acceptedAsSuccessfulG": false
+    }
+  },
+  "eventEvidence": {
+    "count": 27,
+    "ordinary": {
+      "jobId": "f7642a24-db80-40cb-989c-682040fb7b5a",
+      "events": [
+        {
+          "sequence": 8,
+          "kind": "acl-observer",
+          "event": "spawn",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13232812202900"
+        },
+        {
+          "sequence": 9,
+          "kind": "acl-observer",
+          "event": "ready",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13233853130200"
+        },
+        {
+          "sequence": 10,
+          "kind": "command",
+          "event": null,
+          "command": "host.prepare",
+          "code": null,
+          "monotonicNs": "13233853311900"
+        },
+        {
+          "sequence": 11,
+          "kind": "prepare-dispatched",
+          "event": null,
+          "command": null,
+          "code": null,
+          "monotonicNs": "13233853395700"
+        },
+        {
+          "sequence": 12,
+          "kind": "trigger",
+          "event": null,
+          "command": null,
+          "code": null,
+          "monotonicNs": "13233853458000"
+        },
+        {
+          "sequence": 16,
+          "kind": "acl-observer",
+          "event": "failed",
+          "command": null,
+          "code": "ABORTED",
+          "monotonicNs": "13292811994600"
+        },
+        {
+          "sequence": 18,
+          "kind": "command",
+          "event": null,
+          "command": "host.terminate",
+          "code": null,
+          "monotonicNs": "13292812554200"
+        },
+        {
+          "sequence": 20,
+          "kind": "acl-observer",
+          "event": "stopped",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13292813349600"
+        },
+        {
+          "sequence": 22,
+          "kind": "acl-observer",
+          "event": "close",
+          "command": null,
+          "code": 0,
+          "monotonicNs": "13292851048600"
+        },
+        {
+          "sequence": 23,
+          "kind": "transport-close",
+          "event": null,
+          "command": null,
+          "code": null,
+          "monotonicNs": "13307917356600"
+        }
+      ]
+    },
+    "mineru": {
+      "jobId": "566a5e81-8e83-4524-876d-2681375779b8",
+      "events": [
+        {
+          "sequence": 13,
+          "kind": "acl-observer",
+          "event": "spawn",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13233864390400"
+        },
+        {
+          "sequence": 14,
+          "kind": "acl-observer",
+          "event": "ready",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13234838170000"
+        },
+        {
+          "sequence": 15,
+          "kind": "command",
+          "event": null,
+          "command": "host.prepare",
+          "code": null,
+          "monotonicNs": "13234838282100"
+        },
+        {
+          "sequence": 17,
+          "kind": "acl-observer",
+          "event": "failed",
+          "command": null,
+          "code": "ABORTED",
+          "monotonicNs": "13292812360900"
+        },
+        {
+          "sequence": 19,
+          "kind": "acl-observer",
+          "event": "stopped",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13292813184300"
+        },
+        {
+          "sequence": 21,
+          "kind": "acl-observer",
+          "event": "close",
+          "command": null,
+          "code": 0,
+          "monotonicNs": "13292849174300"
+        },
+        {
+          "sequence": 24,
+          "kind": "host",
+          "event": "prepared",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13578477245700"
+        },
+        {
+          "sequence": 25,
+          "kind": "command",
+          "event": null,
+          "command": "host.cleanup",
+          "code": null,
+          "monotonicNs": "13578477565800"
+        },
+        {
+          "sequence": 26,
+          "kind": "host",
+          "event": "cleaned",
+          "command": null,
+          "code": null,
+          "monotonicNs": "13623150027100"
+        },
+        {
+          "sequence": 27,
+          "kind": "transport-close",
+          "event": null,
+          "command": null,
+          "code": 0,
+          "monotonicNs": "13623160673200"
+        }
+      ]
+    },
+    "mineruCleanupMs": 44672.4613,
+    "mineruTimingNotOrdinaryProof": true
+  },
+  "originalValidator": {
+    "module": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/tools/acceptance/sidecar-contention-proof.mjs",
+    "expectedFromFreshCurrentBindings": true,
+    "inspect": {
+      "valid": false,
+      "reproduced": false,
+      "errors": [
+        "actual outer producer terminal",
+        "complete cleanup",
+        "exact real job set",
+        "unique actual jobs",
+        "unique host/prepared/f7642a24-db80-40cb-989c-682040fb7b5a",
+        "unique host/started/f7642a24-db80-40cb-989c-682040fb7b5a",
+        "unique host/exited/f7642a24-db80-40cb-989c-682040fb7b5a",
+        "unique host/cleaned/f7642a24-db80-40cb-989c-682040fb7b5a",
+        "unique worker-terminal/undefined/f7642a24-db80-40cb-989c-682040fb7b5a",
+        "one actual request per job",
+        "one actual native run command",
+        "one native cleanup command",
+        "unique host/started/566a5e81-8e83-4524-876d-2681375779b8",
+        "unique host/exited/566a5e81-8e83-4524-876d-2681375779b8",
+        "unique worker-terminal/undefined/566a5e81-8e83-4524-876d-2681375779b8",
+        "one actual request per job",
+        "one actual native run command",
+        "all four formats",
+        "distinct four format jobs",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "format mapped to ordinary native job",
+        "unchanged format checks/progress",
+        "actual fixture input binding",
+        "real MinerU initialization result"
+      ],
+      "waits": []
+    },
+    "assertCurrentContentionRejected": true,
+    "assertionMessage": "current contention proof must be internally complete"
+  },
+  "preservation": {
+    "allHistoricalPinsMatch": true,
+    "pins": [
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.mjs",
+        "bytes": 9923,
+        "rawSha256": "31fa500b782f6c9a84ae3052037ae874121cb1fbd5588bc77a2a5e9edb02d19f",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.ps1",
+        "bytes": 6944,
+        "rawSha256": "8211f9de773c0c2ba6d2e396efa278fe84c19f59a20fd6fd1733ad89076c4ca8",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\acl-roots.test.mjs",
+        "bytes": 9628,
+        "rawSha256": "be248134edba6776206335dfcb6b9549928ac573aa0b27de61937accba62c3f0",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\capture.mjs",
+        "bytes": 8723,
+        "rawSha256": "91bb2ed2f26be6d78e49449d732454e83a991aeb53892709b5a30f9ac094ff3b",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\capture.test.mjs",
+        "bytes": 11749,
+        "rawSha256": "f903a8c8c49e982e41397b3a644b4571fbee29f6d1667b25aaace5d5e5f05d89",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\config.actual.json",
+        "bytes": 5314,
+        "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\evaluate.mjs",
+        "bytes": 20841,
+        "rawSha256": "c60f212855ebec7db7ec1c7b8a388d1d8834b52e090b4a5f698efa8ea47576b0",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\evaluate.test.mjs",
+        "bytes": 20442,
+        "rawSha256": "ef48f784268651566f61fa25579cc05311cbe108fe5a8a67bf8d4aa6cdcbc2b1",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\main.mjs",
+        "bytes": 12362,
+        "rawSha256": "607e3de7171315ae040ceb6501a49a1f578c2e72d3ab5d0c1c942bb2a3224b6c",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\main.test.mjs",
+        "bytes": 10799,
+        "rawSha256": "d36612ec2c81fd8cc0f38a138c7031096eef440e7b652d9fa8b3bd6169954b6e",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\package.json",
+        "bytes": 109,
+        "rawSha256": "4ed60986c8c14e3615eb13fda70637a6266c2a91e5fd9158809815317104e5da",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\passive-ipc.mjs",
+        "bytes": 2035,
+        "rawSha256": "2bcb45d34e5c4c9f0ea3cdbe38a7eda8c7ee0b5ae37b1e0900b7937ee9e24b8a",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\passive-ipc.test.mjs",
+        "bytes": 2429,
+        "rawSha256": "9f2b907f1be7d3908602d1d09ced98027fc61fd62067841607875c2175cecc54",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\prepare-scene.mjs",
+        "bytes": 9191,
+        "rawSha256": "510c892eb10405dfdb865533dbfa7475a618f1525d3d71a80b7ae4ea16597c07",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\prepare-scene.test.mjs",
+        "bytes": 5412,
+        "rawSha256": "aec080d44e2bebcc71a98ce17d31c5713aaea89c7863efb04b5784090d54d601",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\run.mjs",
+        "bytes": 10362,
+        "rawSha256": "5859dc1444fa6cbd6df6fe9db41d2e7ae1586acb09388759d1118c8b0881507c",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\ui-flow.mjs",
+        "bytes": 5015,
+        "rawSha256": "b33ea4b5d8608970da1782b5b874ec6db58bedb31486dfa6c29ab68d7a60a81f",
+        "matches": true
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\artifacts\\WB-08\\RG64-20261024\\batch-observation-01\\control\\ui-flow.test.mjs",
+        "bytes": 7772,
+        "rawSha256": "829e5a8992379e524a5dfb09d2a4ee8e8f51130edc331062d6217bd2a5f0e770",
+        "matches": true
+      },
+      {
+        "path": "E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件/.task-work/WB08-BATCH-OBS-01/batch-attempt.json",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4",
+        "matches": true
+      },
+      {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/authorization.json",
+        "bytes": 983,
+        "rawSha256": "420b07993f231393b8e20a3e52b59d09b2a7c4ded358427875b48010b086661c",
+        "matches": true
+      },
+      {
+        "path": "E:/CodexData/Home/worktrees/wb08-rg64-current-02/2026案件脱敏软件/.task-work/WB08-BATCH-OBS-01/batch-attempt.json",
+        "bytes": 412,
+        "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4",
+        "matches": true
+      },
+      {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/config.final.raw.json",
+        "bytes": 5314,
+        "rawSha256": "82cfca8e6638714f3a3bdf0a7a3139b2a0ebb1dbcbccb1bbf954a0a6d4b441dc",
+        "matches": true
+      },
+      {
+        "path": "E:/CodexData/Projects/2026案件脱敏软件/artifacts/WB-08/closeout-20261031/WB08-唯一启动失败原件-20261031.zip",
+        "bytes": 90854,
+        "rawSha256": "a6cd0213f885d0e85022b652de1bff2312797378bba56a47fa13973e79c33ea4",
+        "matches": true
+      }
+    ]
+  },
+  "gates": {
+    "GPassed": false,
+    "full": false,
+    "WB08": false,
+    "WB09": false
+  },
+  "verificationBasis": [
+    "Original inspectCurrentContention and assertCurrentContention on unmodified receipt/events using freshly read owning currentBindings.",
+    "Raw parent members, outer logs, close records, once/spec SHA, historical C01/marker/config/ZIP pins and current source/binary bindings checked.",
+    "Read-only review; no admit, init, G, Native, retry, product UI, model, cleanup or source modification."
+  ],
+  "limitations": [
+    "ISOLATION_REQUIRED is the observed receipt code; this review does not establish its operating-system root cause.",
+    "False cleanup receipt flags are incomplete/negative acceptance evidence; they are not a fresh audit proving each journal currently exists.",
+    "MinerU cleanup timing cannot be used as the required ordinary same-job exit-to-cleaned and native-cleanup pair."
+  ],
+  "rawInputs": [
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/receipt.json",
+      "bytes": 54272,
+      "rawSha256": "5c299c1554982cec2f297004e0a1f8d89ebca603ed66cc4a85c21eed09274dee"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/events.jsonl",
+      "bytes": 12801,
+      "rawSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/producer.stdout.jsonl",
+      "bytes": 12801,
+      "rawSha256": "d0ea49e18bd6edecf9648b3af3e69afcba7d21128c46ce3fe2e64afaa2d6381a"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/producer.stderr.log",
+      "bytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/artifacts/WB-08/RG64-20261024/generation-01/artifacts/T04.2/sidecar-host-contention/producer-terminal.json",
+      "bytes": 53108,
+      "rawSha256": "75c3f7235f37778e00dd6528c1924d4d7627e390c75fb74e7b96a4589b9b6d9c"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/execution.json",
+      "bytes": 4009,
+      "rawSha256": "cfe6f58e74193dcd65eb41fdeed62888434bbb0ad61ece9c5f2fc13a59b47417"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/qualification-once.json",
+      "bytes": 2007,
+      "rawSha256": "0825e03bbd2c800c541b73801b4b4714426ace6145693d245a8d355a6f90b8f6"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/spec.json",
+      "bytes": 3376,
+      "rawSha256": "71b31d2bf10f91b60ed442c198f55deaaa68b6bd1370387ef8c882419604c4c2"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/authorization.json",
+      "bytes": 983,
+      "rawSha256": "420b07993f231393b8e20a3e52b59d09b2a7c4ded358427875b48010b086661c"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/tools/acceptance/sidecar-contention-proof.mjs",
+      "bytes": 24183,
+      "rawSha256": "b136598e2ae0d13a92ebe03a92453be8a1cd1f243183fd3a9e36bcf6283725ac"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-batch-observation-01/2026案件脱敏软件/tools/acceptance/sidecar-contention-generation.mjs",
+      "bytes": 17627,
+      "rawSha256": "f29447d989ceae82feb92dd3e81ae89c0bfaa0ddff24fbd6f434b10109ac3b32"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/execution/init.start.json",
+      "bytes": 763,
+      "rawSha256": "43e8c913e2a0ea22746bf0e96bfeef863d97743eecd93bd56b80ed2ffe3e9b1f"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/execution/init.close.json",
+      "bytes": 1247,
+      "rawSha256": "7156bebb6b7ccc2df138d0aeafdc27660fb8e2d4aa0eea54af228eb0bb9fc8eb"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/execution/g.start.json",
+      "bytes": 643,
+      "rawSha256": "19a80508d06484789703fa843b7eaf255a4a933444791c03643bfb232335e117"
+    },
+    {
+      "path": "C:/Users/29628/Desktop/2026案件脱敏软件/artifacts/WB-08/formal-g03-20261031/execution/g.close.json",
+      "bytes": 1123,
+      "rawSha256": "9bf0bcc94f2438c05e9eaedd4a6c64e23925cdf9fb0eb26435d56871eaf39823"
+    }
+  ]
+}

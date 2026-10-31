@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "qualificationId": "WB08-FORMAL-G03-20261031",
+  "sourceRoot": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件",
+  "sourceCommit": "7b59e84c4de3c500e41376752c944cc3a1739638",
+  "recordRoot": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031",
+  "profile": "ordinary-prepare-dispatch-immediate-v4",
+  "limits": {
+    "formalG": 1,
+    "uiDiagnostic": 0,
+    "init": 1
+  },
+  "commands": {
+    "init": [
+      "tools/acceptance/generation-lifecycle-cli.mjs",
+      "init",
+      "--root",
+      "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件"
+    ],
+    "g": [
+      "tools/acceptance/run-sidecar-contention.mjs"
+    ]
+  },
+  "authorization": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\authorization.json",
+    "bytes": 983,
+    "rawSha256": "420b07993f231393b8e20a3e52b59d09b2a7c4ded358427875b48010b086661c"
+  },
+  "priorUiMarker": {
+    "path": "E:\\CodexData\\Home\\worktrees\\wb08-rg64-current-02\\2026案件脱敏软件\\.task-work\\WB08-BATCH-OBS-01\\batch-attempt.json",
+    "bytes": 412,
+    "rawSha256": "ae8075fd14e4917443a50b0ade9830d4408fe684c217b0fcab0c8c51e11c54d4"
+  },
+  "generationConfig": {
+    "path": "E:\\CodexData\\Home\\worktrees\\wb08-batch-observation-01\\2026案件脱敏软件\\contracts\\acceptance\\current-generation.json",
+    "bytes": 4541,
+    "rawSha256": "a75db16a28d75923583f7ce5e32f66989bf8f43e6d14dd027c2f9306d1c2e0f1"
+  },
+  "admissionFacts": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-facts.json",
+    "bytes": 857459,
+    "rawSha256": "c61f60bd692a064c30a4a82b838474f99fceb39d39e84c8016a000c2b3e4ab83"
+  },
+  "admissionVerifier": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.mjs",
+    "bytes": 25219,
+    "rawSha256": "b94f14b4a10b79945c8717876e1cc6075c520003fe8ea5dda3b889c17879ecbc"
+  },
+  "toolchain": {
+    "node": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\RG64-20261024\\dependency-repair-20261031-01\\toolchain-preparation\\toolchain\\node\\bin\\node.exe",
+      "bytes": 92825416,
+      "rawSha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+    },
+    "git": {
+      "path": "E:\\CodexData\\Runtimes\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+      "bytes": 46464,
+      "rawSha256": "c53279919fdea03474bb23b465b3a82287157491f1bd69a5eb82dd9831582333"
+    },
+    "csc": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+      "bytes": 2569832,
+      "rawSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00"
+    }
+  },
+  "controlPins": [
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\qualification.mjs",
+      "bytes": 20811,
+      "rawSha256": "56f8ec6b0b02a86bac73b1565106439274c00cbfa3b88c1785b92cb08bff68ec"
+    },
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g03-20261031\\admission-readonly.mjs",
+      "bytes": 25219,
+      "rawSha256": "b94f14b4a10b79945c8717876e1cc6075c520003fe8ea5dda3b889c17879ecbc"
+    }
+  ]
+}

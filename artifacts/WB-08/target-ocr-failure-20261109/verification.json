@@ -1,0 +1,49 @@
+{
+  "taskId": "WB08-FIELD-OFFLINE-20261109",
+  "scope": "POST_CLOSE_EVIDENCE_AND_READ_ONLY_DIAGNOSIS",
+  "receivedZipSha256": "976c840ab2abd588627b441fb671a93ba040337822700ab7da1e929373b1836f",
+  "rawPinsVerified": 44,
+  "archiveEntries": 83,
+  "archiveFiles": 31,
+  "archiveSubdirectories": 51,
+  "photosPreserved": 12,
+  "importsAndSourceBindings": 6,
+  "routeRecords": 6,
+  "successfulTextOutputsVerified": 5,
+  "firstOcrFailurePreserved": 1,
+  "checks": {
+    "diffCheckExit": 0,
+    "skipped": 0,
+    "newEvidenceTests": 8,
+    "existingSelfCheckAndNetworkScopeTests": 8,
+    "syntaxExit": 0,
+    "navigationTests": 4,
+    "portableEmptyDirectoryRecheck": {
+      "passed": 8,
+      "reason": "Use archive directory entries rather than relying on Git materializing empty folders",
+      "sourceLog": "git-portable-evidence-recheck.log",
+      "failed": 0
+    },
+    "failed": 0,
+    "totalUniquePassed": 20,
+    "jointLog": "checks.log"
+  },
+  "protectedExistingTrackedPaths": 25,
+  "readOnlyReviews": {
+    "finalScopeReview": "verify_delivery_gates: no material misattribution or gate promotion",
+    "failureSourceBoundaries": "ocr_isolation_cause",
+    "contentAndBindings": "verify_delivery_gates"
+  },
+  "uniqueCauseKnown": false,
+  "originalProgressKnown": false,
+  "sourceBindings": 10,
+  "candidateExecutionsByAgent": 0,
+  "diagnosticProbeExecutions": 0,
+  "newG": 0,
+  "newFullRegression": 0,
+  "softwareChanged": false,
+  "firewallChanged": false,
+  "networkScopeChangedAgain": false,
+  "historicalAcceptanceGatesUnchanged": true,
+  "githubSynchronized": false
+}

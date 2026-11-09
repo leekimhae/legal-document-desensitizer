@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: post-close archive and 12 original UI photos retain their received bytes
+ok 1 - post-close archive and 12 original UI photos retain their received bytes
+  ---
+  duration_ms: 73.5033
+  type: 'test'
+  ...
+# Subtest: the saved tree contains one case and the two empty runtime roots, without other cases
+ok 2 - the saved tree contains one case and the two empty runtime roots, without other cases
+  ---
+  duration_ms: 13.0592
+  type: 'test'
+  ...
+# Subtest: case identity, immutable configuration digest and six distinct imports are consistent
+ok 3 - case identity, immutable configuration digest and six distinct imports are consistent
+  ---
+  duration_ms: 3.3481
+  type: 'test'
+  ...
+# Subtest: six route records bind to their source bytes and all five successful output receipts
+ok 4 - six route records bind to their source bytes and all five successful output receipts
+  ---
+  duration_ms: 4.0591
+  type: 'test'
+  ...
+# Subtest: fixed text samples, DOCX paragraphs, HTML table and PDF text retain their declared content
+ok 5 - fixed text samples, DOCX paragraphs, HTML table and PDF text retain their declared content
+  ---
+  duration_ms: 2.5411
+  type: 'test'
+  ...
+# Subtest: failed OCR remains one engine-stage failure with no completed OCR artifacts
+ok 6 - failed OCR remains one engine-stage failure with no completed OCR artifacts
+  ---
+  duration_ms: 2.6868
+  type: 'test'
+  ...
+# Subtest: diagnosis retains unknown substages and actual long prepare budget rather than assuming a 120s timeout
+ok 7 - diagnosis retains unknown substages and actual long prepare budget rather than assuming a 120s timeout
+  ---
+  duration_ms: 0.4916
+  type: 'test'
+  ...
+# Subtest: post-close preservation and network scope never imply cleanup, retries or delivery acceptance
+ok 8 - post-close preservation and network scope never imply cleanup, retries or delivery acceptance
+  ---
+  duration_ms: 0.5301
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 227.0596

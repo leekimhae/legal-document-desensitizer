@@ -1,0 +1,257 @@
+{
+    "mode":  "Prepare",
+    "scope":  "PREPARATION_ONLY",
+    "startedAt":  "2026-11-09T03:16:18.5347542Z",
+    "status":  "PREPARED_FOR_MANUAL_TEST_NOT_ACCEPTANCE",
+    "observation":  {
+                        "machineClean":  null,
+                        "offlineConfirmed":  null,
+                        "functionalPass":  false,
+                        "GPassed":  false,
+                        "fullPassed":  false,
+                        "WB08":  false,
+                        "WB09":  false,
+                        "freeze":  false,
+                        "newGInvocations":  0,
+                        "fullInvocations":  0,
+                        "productInvocationsByTool":  0
+                    },
+    "candidateVerified":  true,
+    "sampleVerification":  [
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\01-同名甲-合成.txt",
+                                   "bytes":  212,
+                                   "sha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                   "creationUtcTicks":  639291845505133859,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               },
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\02-同名乙-合成.txt",
+                                   "bytes":  250,
+                                   "sha256":  "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+                                   "creationUtcTicks":  639291845505143832,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               },
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\03-文书-合成.docx",
+                                   "bytes":  940,
+                                   "sha256":  "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d",
+                                   "creationUtcTicks":  639291845505143832,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               },
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\04-表格-合成.html",
+                                   "bytes":  324,
+                                   "sha256":  "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5",
+                                   "creationUtcTicks":  639291845505153806,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               },
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\05-文字-合成.pdf",
+                                   "bytes":  2274,
+                                   "sha256":  "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+                                   "creationUtcTicks":  639291845505153806,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               },
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\06-两页扫描-合成.pdf",
+                                   "bytes":  46383,
+                                   "sha256":  "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+                                   "creationUtcTicks":  639291845505163773,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               },
+                               {
+                                   "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本\\07-损坏输入-负例.pdf",
+                                   "bytes":  35,
+                                   "sha256":  "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30",
+                                   "creationUtcTicks":  639291845505173753,
+                                   "lastWriteUtcTicks":  639291281480000000,
+                                   "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                               }
+                           ],
+    "roots":  [
+
+              ],
+    "errors":  [
+
+               ],
+    "copies":  [
+                   {
+                       "source":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\CURRENT.txt",
+                       "destination":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\20261109-111618-ef8d84236db541e0929ec68669e93fcd\\previous-selection.txt",
+                       "bytes":  50,
+                       "sourceSha256":  "b69f9d58f07a317ffb521a48c47e4a3ecbabf4ab51ca74fc88008f372fa6007f",
+                       "copySha256":  "b69f9d58f07a317ffb521a48c47e4a3ecbabf4ab51ca74fc88008f372fa6007f",
+                       "sourceCreationUtcTicks":  639291862292056124,
+                       "sourceLastWriteUtcTicks":  639291862292066091,
+                       "sourceStable":  true,
+                       "independentByteCopy":  true,
+                       "method":  "FileStream/CreateNew, held source read handle denies write/delete, destination readback SHA256; no links copied"
+                   },
+                   {
+                       "source":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\候选身份.json",
+                       "destination":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\20261109-111618-ef8d84236db541e0929ec68669e93fcd\\候选身份.json",
+                       "bytes":  1586,
+                       "sourceSha256":  "cd443f8daff708363ae71fa61c7bae9bd6c4d3231dfad54ddcd5e2e7bd5391b8",
+                       "copySha256":  "cd443f8daff708363ae71fa61c7bae9bd6c4d3231dfad54ddcd5e2e7bd5391b8",
+                       "sourceCreationUtcTicks":  639291845505103941,
+                       "sourceLastWriteUtcTicks":  639291282060000000,
+                       "sourceStable":  true,
+                       "independentByteCopy":  true,
+                       "method":  "FileStream/CreateNew, held source read handle denies write/delete, destination readback SHA256; no links copied"
+                   },
+                   {
+                       "source":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\样本清单.json",
+                       "destination":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\20261109-111618-ef8d84236db541e0929ec68669e93fcd\\样本清单.json",
+                       "bytes":  1631,
+                       "sourceSha256":  "c3261d83235039a5ed0e2e2553f429316738999f8c06ca275f1f1fdc4421bf1a",
+                       "copySha256":  "c3261d83235039a5ed0e2e2553f429316738999f8c06ca275f1f1fdc4421bf1a",
+                       "sourceCreationUtcTicks":  639291845505173753,
+                       "sourceLastWriteUtcTicks":  639291281480000000,
+                       "sourceStable":  true,
+                       "independentByteCopy":  true,
+                       "method":  "FileStream/CreateNew, held source read handle denies write/delete, destination readback SHA256; no links copied"
+                   },
+                   {
+                       "source":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮路径.json",
+                       "destination":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\20261109-111618-ef8d84236db541e0929ec68669e93fcd\\本轮路径.json",
+                       "bytes":  192,
+                       "sourceSha256":  "695cd87b3d4446914c735708ffefca5c18c018fa651544ecfea242453cd52313",
+                       "copySha256":  "695cd87b3d4446914c735708ffefca5c18c018fa651544ecfea242453cd52313",
+                       "sourceCreationUtcTicks":  639291845505123886,
+                       "sourceLastWriteUtcTicks":  639291282060000000,
+                       "sourceStable":  true,
+                       "independentByteCopy":  true,
+                       "method":  "FileStream/CreateNew, held source read handle denies write/delete, destination readback SHA256; no links copied"
+                   },
+                   {
+                       "source":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\操作清单.csv",
+                       "destination":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\20261109-111618-ef8d84236db541e0929ec68669e93fcd\\操作清单.csv",
+                       "bytes":  7584,
+                       "sourceSha256":  "976e8b2413bc62ed1cb63ff13cf0c2dd66c446a32d85881c5fe59adfc1af38a8",
+                       "copySha256":  "976e8b2413bc62ed1cb63ff13cf0c2dd66c446a32d85881c5fe59adfc1af38a8",
+                       "sourceCreationUtcTicks":  639291845505123886,
+                       "sourceLastWriteUtcTicks":  639291283200000000,
+                       "sourceStable":  true,
+                       "independentByteCopy":  true,
+                       "method":  "FileStream/CreateNew, held source read handle denies write/delete, destination readback SHA256; no links copied"
+                   },
+                   {
+                       "source":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\问题记录.csv",
+                       "destination":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\本轮证据\\20261109-111618-ef8d84236db541e0929ec68669e93fcd\\问题记录.csv",
+                       "bytes":  320,
+                       "sourceSha256":  "330b24ef283c670fcb66542bbd512b7b4ab242ad616b5e5715ace661349473ce",
+                       "copySha256":  "330b24ef283c670fcb66542bbd512b7b4ab242ad616b5e5715ace661349473ce",
+                       "sourceCreationUtcTicks":  639291845505193693,
+                       "sourceLastWriteUtcTicks":  639291274720000000,
+                       "sourceStable":  true,
+                       "independentByteCopy":  true,
+                       "method":  "FileStream/CreateNew, held source read handle denies write/delete, destination readback SHA256; no links copied"
+                   }
+               ],
+    "limits":  [
+                   "No product launch or self-check is performed by this tool.",
+                   "Production launcher is detached; its exit code is not the application result.",
+                   "Continuous native stdout/stderr and permission events are not captured; this is not G evidence.",
+                   "Missing source or query failure is incomplete, never a successful zero.",
+                   "No passwords or process command lines are collected by this tool; review screenshots before sharing."
+               ],
+    "package":  {
+                    "path":  "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\载荷\\WB08-REPAIR-20261101.zip",
+                    "bytes":  2386317515,
+                    "sha256":  "49286776fc49b23569767766202111e6616474924d54a847eebd2cdc41b16c80",
+                    "creationUtcTicks":  639291845505193693,
+                    "lastWriteUtcTicks":  639291056140000000,
+                    "sharing":  "Read only; concurrent write/delete denied while read handle is open"
+                },
+    "machine":  {
+                    "at":  "2026-11-09T03:16:39.9799118Z",
+                    "computerName":  "DESKTOP-86A9ATK",
+                    "userName":  "T",
+                    "isElevated":  false,
+                    "os":  {
+                               "Caption":  "Microsoft Windows 10 专业版",
+                               "Version":  "10.0.18362",
+                               "BuildNumber":  "18362",
+                               "OSArchitecture":  "64 位"
+                           },
+                    "computer":  {
+                                     "Manufacturer":  "ASUS",
+                                     "Model":  "System Product Name",
+                                     "TotalPhysicalMemory":  8419979264
+                                 },
+                    "cpu":  [
+                                {
+                                    "Name":  "Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz",
+                                    "NumberOfCores":  6,
+                                    "NumberOfLogicalProcessors":  12
+                                }
+                            ],
+                    "kitDrive":  {
+                                     "Name":  "C",
+                                     "Root":  "C:\\",
+                                     "Used":  91042340864,
+                                     "Free":  93816360960
+                                 },
+                    "networkInterfaces":  [
+                                              {
+                                                  "Name":  "WLAN",
+                                                  "InterfaceDescription":  "MERCURY Wireless USB Adapter",
+                                                  "Status":  "Disconnected",
+                                                  "LinkSpeed":  "258 Mbps"
+                                              },
+                                              {
+                                                  "Name":  "以太网",
+                                                  "InterfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "Status":  "Disconnected",
+                                                  "LinkSpeed":  "0 bps"
+                                              }
+                                          ],
+                    "detectedDevelopmentCommands":  [
+                                                        {
+                                                            "name":  "python",
+                                                            "source":  "C:\\Users\\T\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+                                                            "type":  "Application"
+                                                        }
+                                                    ],
+                    "issues":  [
+
+                               ],
+                    "offlineConfirmed":  null,
+                    "machineClean":  null,
+                    "note":  "接口状态不证明断网；命令发现不证明完整安装或卸载。普通用户、系统初始状态、分辨率/缩放、磁盘空间与断网时段须另存截图/人工记录。"
+                },
+    "processBefore":  {
+                          "observedAt":  "2026-11-09T03:16:39.9865508Z",
+                          "querySucceeded":  true,
+                          "nativeHostCount":  0,
+                          "electronCount":  0,
+                          "processes":  [
+
+                                        ],
+                          "processesTerminatedByThisCheck":  0,
+                          "scope":  "Names/PIDs/paths only; no command lines or continuous observation"
+                      },
+    "processAfter":  {
+                         "observedAt":  "2026-11-09T03:16:40.0611123Z",
+                         "querySucceeded":  true,
+                         "nativeHostCount":  0,
+                         "electronCount":  0,
+                         "processes":  [
+
+                                       ],
+                         "processesTerminatedByThisCheck":  0,
+                         "scope":  "Names/PIDs/paths only; no command lines or continuous observation"
+                     },
+    "endedAt":  "2026-11-09T03:16:40.1201191Z",
+    "toolTranscript":  {
+                           "started":  true,
+                           "scope":  "PowerShell tool console transcript after new run directory selection; not separated raw OS stdout/stderr, not product native logs; CMD footer is outside this transcript"
+                       }
+}

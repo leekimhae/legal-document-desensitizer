@@ -1,0 +1,47 @@
+{
+  "taskId": "WB08-FIELD-OFFLINE-20261109",
+  "scope": "EVIDENCE_AND_DOCUMENTATION_ONLY",
+  "requiredChecks": {
+    "totalUniquePassed": 11,
+    "diffCheckExit": 0,
+    "failed": 0,
+    "skipped": 0,
+    "evidenceTests": {
+      "passed": 7,
+      "sourceLog": "evidence-byte-policy-recheck.log",
+      "failed": 0
+    },
+    "navigationTests": {
+      "passed": 4,
+      "sourceLog": "navigation-recheck.log",
+      "failed": 0
+    },
+    "syntaxExit": 0
+  },
+  "initialJointRun": {
+    "originalLog": "document-checks.log",
+    "reason": "Navigation normalized size 8210 exceeded 8192 bytes",
+    "passed": 10,
+    "resolution": "Shortened navigation wording to 8184 bytes; only affected navigation checks rerun",
+    "failed": 1
+  },
+  "auxiliaryWhitespaceProbe": {
+    "exit": 2,
+    "reason": "An invocation overriding core.autocrlf=false interpreted existing CRLF lines as whitespace; files were not normalized; ordinary repository diff check then exited 0"
+  },
+  "lint": {
+    "reason": "No local oxlint.cmd shim; changed JS passed node syntax and the scoped evidence tests; no dependency installation",
+    "run": false
+  },
+  "preservedExistingTrackedPaths": 25,
+  "productSelfCheckRerunByAgent": 0,
+  "actualTargetSelfCheckEvidence": "TARGET_OFFLINE_SELF_CHECK_PASSED_MANUAL_NETWORK_CORROBORATED",
+  "normalOfflineLaunch": "PENDING",
+  "newG": 0,
+  "newFullRegression": 0,
+  "modelsInstalled": 0,
+  "githubSynchronized": false,
+  "independentEvidenceReview": "Seven sample metadata entries and six received copy members independently checked by verify_delivery_gates; no post-self-check process or independent clean-machine claim",
+  "evidenceRecheckReason": "Preservation test now verifies pinned before/after records instead of freezing future live source; Git attributes disable byte conversion",
+  "immutableEvidenceGitPolicy": "Case files retain exact bytes (-text) and are diffed as binary (-diff); raw CRLF/console spacing is not normalized to satisfy code whitespace rules"
+}

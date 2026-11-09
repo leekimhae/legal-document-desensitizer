@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "taskId": "WB08-FIELD-OFFLINE-20261109",
+  "runId": "20261109-111618-ef8d84236db541e0929ec68669e93fcd",
+  "machine": "DESKTOP-86A9ATK",
+  "verdict": "TARGET_OFFLINE_SELF_CHECK_PASSED_MANUAL_NETWORK_CORROBORATED",
+  "candidateId": "8f288c563470b46c675dfdf218f104f6366e10f80008802ff3e370b9f2c6e120",
+  "packageSha256": "49286776fc49b23569767766202111e6616474924d54a847eebd2cdc41b16c80",
+  "packageBytes": 2386317515,
+  "selfCheckLogMemberTimesLocal": {
+    "stdout": "2026-11-09T12:45:52+08:00",
+    "stderr": "2026-11-09T12:45:32+08:00",
+    "note": "ZIP member modification times, not independently measured process start/end"
+  },
+  "networkEvidence": {
+    "continuousCapture": false,
+    "prepareInterfaces": [
+      "WLAN:Disconnected",
+      "以太网:Disconnected"
+    ],
+    "kind": "PREPARE_SNAPSHOT_USER_STATEMENT_AND_LATER_PHOTO",
+    "laterPhotoText": "未连接；你未连接到任何网络。",
+    "laterPhotoSystemLocalTime": "2026-11-09 12:51",
+    "prepareSnapshotUtc": "2026-11-09T03:16:39.9799118Z",
+    "userStatement": "网络一直断开"
+  },
+  "processEvidenceScope": "PREPARE_ONLY_NOT_POST_SELF_CHECK",
+  "sampleBodiesIndependentlyRehashed": false,
+  "zipNameDecoding": "CP936 for non-UTF8 member names; original archive preserved unchanged",
+  "normalOfflineLaunch": "PENDING",
+  "historicalG": "FAIL_NOT_REPRODUCED",
+  "historicalFull": "FULL_FAILED",
+  "historicalFullFailedFiles": 49,
+  "historicalFullNonGFailedFiles": 48,
+  "gBudget": 0,
+  "fullBudget": 0,
+  "deliveryGates": {
+    "powerLossTested": false,
+    "wb09HandoffReady": false,
+    "distributionAllowed": false,
+    "cleanEnvironmentVerified": false,
+    "productionReady": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false
+  },
+  "limits": [
+    "Existing used target machine, not an independent clean-machine test.",
+    "Prepare process snapshots are not a post-self-check cleanup proof.",
+    "Network continuity is user-reported and photograph-corroborated, not continuously captured.",
+    "Self-check verifies one enabled synthetic email category, not all categories or OCR.",
+    "No new G, full regression, software change, freeze, or GitHub synchronization."
+  ],
+  "files": [
+    {
+      "path": "raw/current-run.zip",
+      "bytes": 12874,
+      "sha256": "ae4d3ac8a3be828e49c2bdca71350c0c35880f8b1476321a179369ec29a6d564"
+    },
+    {
+      "path": "raw/prior-self-check.zip",
+      "bytes": 929,
+      "sha256": "4c7bf7304874d2e3b85accbaf2852c65f429731140b59e7487ea38d1c32c355c"
+    },
+    {
+      "path": "raw/photos/preparation.jpg",
+      "bytes": 133565,
+      "sha256": "cbc4653f3008ce99dec4c3fdf0c0138617f74d1ac5db3dc86d476f488b974211"
+    },
+    {
+      "path": "raw/photos/prepare-properties.jpg",
+      "bytes": 10903821,
+      "sha256": "25c01d07be7f7d32da9b2f602f09e250ecb4322be04821cf5dcce600c331fb54"
+    },
+    {
+      "path": "raw/photos/self-check-return.jpg",
+      "bytes": 8122100,
+      "sha256": "0ecb04658f67ddd9b29023b6ef38b117b945486120ebc1343d82243de53c3065"
+    },
+    {
+      "path": "raw/photos/network-disconnected.jpg",
+      "bytes": 165482,
+      "sha256": "cd45afe975954bb929410b0b31fd70d13ca8f563f3d711ed6687ccbca2ae1e51"
+    },
+    {
+      "path": "target-run/prepare-report.json",
+      "bytes": 17621,
+      "sha256": "17776854b8f28b07174b1814275b9580023d9d95ac53620b5123181e9573eebb"
+    },
+    {
+      "path": "target-run/previous-selection.txt",
+      "bytes": 50,
+      "sha256": "b69f9d58f07a317ffb521a48c47e4a3ecbabf4ab51ca74fc88008f372fa6007f"
+    },
+    {
+      "path": "target-run/self-check-01.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "target-run/self-check-01.stdout.log",
+      "bytes": 1362,
+      "sha256": "da7610a94ab76b88b9e5b2493018d63663db7505db5c72614f209ad643d0644d"
+    },
+    {
+      "path": "target-run/tool-console.txt",
+      "bytes": 1126,
+      "sha256": "4584da6d0d855a4043a10ccc9910942d52e486794d24f2ca31f06b06dd50b755"
+    },
+    {
+      "path": "target-run/本轮路径.json",
+      "bytes": 192,
+      "sha256": "695cd87b3d4446914c735708ffefca5c18c018fa651544ecfea242453cd52313"
+    },
+    {
+      "path": "target-run/操作清单.csv",
+      "bytes": 7584,
+      "sha256": "976e8b2413bc62ed1cb63ff13cf0c2dd66c446a32d85881c5fe59adfc1af38a8"
+    },
+    {
+      "path": "target-run/候选身份.json",
+      "bytes": 1586,
+      "sha256": "cd443f8daff708363ae71fa61c7bae9bd6c4d3231dfad54ddcd5e2e7bd5391b8"
+    },
+    {
+      "path": "target-run/问题记录.csv",
+      "bytes": 320,
+      "sha256": "330b24ef283c670fcb66542bbd512b7b4ab242ad616b5e5715ace661349473ce"
+    },
+    {
+      "path": "target-run/样本清单.json",
+      "bytes": 1631,
+      "sha256": "c3261d83235039a5ed0e2e2553f429316738999f8c06ca275f1f1fdc4421bf1a"
+    }
+  ],
+  "preservation": {
+    "before": {
+      "bytes": 4862,
+      "sha256": "5c020e8cf320fd7135236b3b7bdf4355a6a7e8f0299ec146aa8e6865e326104f",
+      "path": "protected-before.json"
+    },
+    "after": {
+      "bytes": 4862,
+      "sha256": "5c020e8cf320fd7135236b3b7bdf4355a6a7e8f0299ec146aa8e6865e326104f",
+      "path": "protected-after.json"
+    }
+  }
+}

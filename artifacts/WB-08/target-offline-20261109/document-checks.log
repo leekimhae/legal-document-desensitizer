@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 1 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 1935.6876
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 2 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 40.1878
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+not ok 3 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 2.2147
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\project-navigation.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'docs/项目导航.md exceeds its startup reading budget (8192 bytes)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:48:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 4 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 96.3172
+  type: 'test'
+  ...
+# Subtest: received evidence bytes remain pinned, including separately supplied photographs
+ok 5 - received evidence bytes remain pinned, including separately supplied photographs
+  ---
+  duration_ms: 18.6776
+  type: 'test'
+  ...
+# Subtest: prepare report binds the existing ordinary-user target and exact candidate
+ok 6 - prepare report binds the existing ordinary-user target and exact candidate
+  ---
+  duration_ms: 1.5035
+  type: 'test'
+  ...
+# Subtest: all six reported preparation copies match actual received member bytes
+ok 7 - all six reported preparation copies match actual received member bytes
+  ---
+  duration_ms: 1.2477
+  type: 'test'
+  ...
+# Subtest: seven sample report entries match their manifest without claiming sample-body rehash
+ok 8 - seven sample report entries match their manifest without claiming sample-body rehash
+  ---
+  duration_ms: 0.746
+  type: 'test'
+  ...
+# Subtest: fresh self-check has an explicit success verdict, empty stderr and limited engine scope
+ok 9 - fresh self-check has an explicit success verdict, empty stderr and limited engine scope
+  ---
+  duration_ms: 0.6015
+  type: 'test'
+  ...
+# Subtest: manual network evidence never promotes clean-machine, post-self-check process or delivery gates
+ok 10 - manual network evidence never promotes clean-machine, post-self-check process or delivery gates
+  ---
+  duration_ms: 0.5361
+  type: 'test'
+  ...
+# Subtest: the 25 pre-existing tracked modifications and deletions remain untouched
+ok 11 - the 25 pre-existing tracked modifications and deletions remain untouched
+  ---
+  duration_ms: 7.4428
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2174.3548

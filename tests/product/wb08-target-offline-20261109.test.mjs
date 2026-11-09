@@ -122,3 +122,21 @@ test('recorded before/after fingerprints preserve 25 existing changes without fr
   assert.equal(before.length, 25);
   assert.deepEqual(after, before);
 });
+
+test('user network-scope decision removes duplicate whole-machine tests without promoting unrelated gates', () => {
+  const decision = json('network-scope-decision.json');
+  assert.equal(decision.authority, 'USER_EXPLICIT_SCOPE_CHANGE');
+  assert.equal(decision.acceptanceCriterion, 'APPLICATION_CANNOT_ACCESS_NETWORK');
+  assert.equal(decision.futureMethod, 'APPLICATION_NETWORK_BLOCK_WITH_UU_RETAINED');
+  assert.equal(decision.separateWholeMachineOfflineTestRequired, false);
+  assert.equal(decision.repeatCompletedNetworkTests, false);
+  assert.equal(decision.recordActualNetworkMethod, true);
+  assert.equal(decision.historicalEvidenceReclassified, false);
+  assert.equal(decision.technicalEquivalenceClaim, false);
+  assert.equal(decision.independentCleanEnvironmentTestRequired, true);
+  for (const key of ['authorizesNewG', 'authorizesNewFullRegression', 'authorizesRetryOfFailedOcr',
+    'promotesDeliveryGates', 'changesFirewallByThisRecord']) assert.equal(decision[key], false, key);
+  const record = readFileSync(resolve(root, 'docs/verification/WB08-现场离线-20261109.md'), 'utf8');
+  assert.match(record, /不再单独安排整机断网测试/);
+  assert.match(record, /不重复已完成的断网项目/);
+});

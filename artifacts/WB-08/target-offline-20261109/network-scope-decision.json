@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "taskId": "WB08-FIELD-OFFLINE-20261109",
+  "authority": "USER_EXPLICIT_SCOPE_CHANGE",
+  "decisionDateLocal": "2026-11-09",
+  "userInstruction": "好的，不过应用禁网测试和整机断网测试是一样的效果，不需要再单独安排其他的断网测试了，不需要再浪费时间",
+  "acceptanceCriterion": "APPLICATION_CANNOT_ACCESS_NETWORK",
+  "futureMethod": "APPLICATION_NETWORK_BLOCK_WITH_UU_RETAINED",
+  "separateWholeMachineOfflineTestRequired": false,
+  "repeatCompletedNetworkTests": false,
+  "recordActualNetworkMethod": true,
+  "historicalEvidenceReclassified": false,
+  "technicalEquivalenceClaim": false,
+  "independentCleanEnvironmentTestRequired": true,
+  "authorizesNewG": false,
+  "authorizesNewFullRegression": false,
+  "authorizesRetryOfFailedOcr": false,
+  "promotesDeliveryGates": false,
+  "changesFirewallByThisRecord": false
+}

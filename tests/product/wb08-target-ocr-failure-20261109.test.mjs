@@ -213,3 +213,17 @@ test('post-close preservation and network scope never imply cleanup, retries or 
   assert.equal(diagnosis.contentReview.visualLayoutVerified, false);
   assert.equal(diagnosis.contentReview.sensitiveDetectionVerified, false);
 });
+
+test('authorized single-scan diagnostics remain paused before delivery and target execution', () => {
+  const checkpoint = JSON.parse(readFileSync(resolve(root,
+    'artifacts/WB-08/ocr-min-diagnostics-20261109/pause-checkpoint.json'), 'utf8'));
+  assert.equal(checkpoint.status, 'PAUSED_BY_USER_UNTIL_TOMORROW');
+  assert.equal(checkpoint.singleScanAuthorized, true);
+  assert.equal(checkpoint.workspaceId, '679743d2-82ea-442b-bdd2-e07ab9d1a392');
+  assert.equal(checkpoint.materialId, 'ad2f1b77-485d-4e5b-a151-798a43fc8d03');
+  for (const key of ['finalPackageReady', 'targetModified', 'scanRetried',
+    'firstFiveRerun', 'additionalNetworkScene', 'deliveryGatesPromoted']) assert.equal(checkpoint[key], false);
+  assert.equal(checkpoint.pendingWorkingFiles.length, 3);
+  assert.ok(checkpoint.remaining.includes('MAIN_DIAGNOSTIC_BURST_FIX'));
+  assert.equal(checkpoint.mainProtectedFilesVerified, 25);
+});

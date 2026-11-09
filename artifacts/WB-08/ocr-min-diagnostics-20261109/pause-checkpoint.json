@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-OCR-DIAG-01",
+  "recordedAt": "2026-11-09T13:18:52.224Z",
+  "status": "PAUSED_BY_USER_UNTIL_TOMORROW",
+  "userPause": "明天再处理了",
+  "singleScanAuthorized": true,
+  "workspaceId": "679743d2-82ea-442b-bdd2-e07ab9d1a392",
+  "materialId": "ad2f1b77-485d-4e5b-a151-798a43fc8d03",
+  "sourceSha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+  "worktree": "E:/CodexData/Home/worktrees/wb08-ocr-diag-20261109/2026案件脱敏软件",
+  "sourceBase": "10fbcbd2e2f4e432421711d16f49b0a86c3234fc",
+  "checkpointHead": "eb1449abb2bda67a4fedfaa6167e32b5b7b76c3a",
+  "commits": [
+    "61790b79a8dc2e49238857adcec3c58b59c933da",
+    "f35bc8871ad4f642f79e4242c58c5bf242893d07",
+    "648200f27784e4ebc65ca923e95e337a99d7cc99",
+    "2172c14d7ccadcd057e592db49366816529bec73",
+    "ed658180ca1825fb217fd3d4a97a22caeb4c2b6f",
+    "cd4a56d4e1b8f230c0f2670ddcd76b88dd967f4f",
+    "eb1449abb2bda67a4fedfaa6167e32b5b7b76c3a"
+  ],
+  "pendingWorkingFiles": [
+    {
+      "path": "tests/product/mineru-diagnostic-integration.test.mjs",
+      "bytes": 9989,
+      "sha256": "ce86c6e4a62ba7dd768d35166d49387d22657a534e1ce7557eb1c2fcfd4b92a0"
+    },
+    {
+      "path": "tests/product/wb08-ocr-diagnostic-patch.test.mjs",
+      "bytes": 10531,
+      "sha256": "530d73f1edd816e74273ce96ebd102e34f44b0749990b007469946713bc93236"
+    },
+    {
+      "path": "tools/wb08/ocr-diagnostic-tools.ps1",
+      "bytes": 19076,
+      "sha256": "59f6fa28c41d3314b5dd241c3b07f1bc3002303f6c338d9201985c59449575d4"
+    }
+  ],
+  "finalPackageReady": false,
+  "targetModified": false,
+  "scanRetried": false,
+  "firstFiveRerun": false,
+  "additionalNetworkScene": false,
+  "deliveryGatesPromoted": false,
+  "newG": 0,
+  "newFullRegression": 0,
+  "remaining": [
+    "MAIN_DIAGNOSTIC_BURST_FIX",
+    "INDEPENDENT_FIX_AND_TOOL_REVIEW",
+    "COMMIT_VALIDATED_TOOL_TWEAK",
+    "PINNED_PRODUCTION_BUILD_AND_PATCH_VERIFICATION",
+    "TARGET_SINGLE_SCAN_ONCE"
+  ],
+  "mainProtectedFilesVerified": 25,
+  "protectedBeforeSha256": "5c020e8cf320fd7135236b3b7bdf4355a6a7e8f0299ec146aa8e6865e326104f",
+  "reportDirectory": "E:/CodexData/Home/worktrees/wb08-ocr-diag-20261109/2026案件脱敏软件/.superpowers/sdd/2026-11-09-wb08-ocr-min-diagnostics",
+  "legacyOcrWrapper": "NOT_PASS_UNCHANGED_TRANSFORMERS_TORCH_IMPORT_TIMEOUT_PRESERVED",
+  "note": "Historical pause checkpoint; three working files are intentionally unfinished. No final build, installation or field test occurred."
+}

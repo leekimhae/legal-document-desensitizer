@@ -1,0 +1,290 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { cm17R2FieldPatchEngineBytes } from './cm17-text-r2-helpers.mjs';
+
+const moduleRoot = fileURLToPath(new URL('../../', import.meta.url));
+export const patchId = 'WB08-CM17-TEXT-20261111-R2';
+export const archiveName = 'WB08-CM17-TXT修复包-R2-20261111.zip';
+export const packageRoot = 'WB08-CM17-R2';
+export const r1SourceCommit = '9f025e5d7d1734edbc896a53b3f096b799462b11';
+const r1Sha = '240609329466a8f3e66445ae1c74a5e73d810a9557144816bf5ea87720b5e00c';
+const cm13Sha = '025373bcd4e95f558a5ebca27853a4ec44419ae22f1cccd0646853ab2b1ade0e';
+const ocrSha = '74bc1e0a6f98bfe2c9d5f2a67da4f6aecaf0f57933222ce312476b157d7233ff';
+const workerPath = 'python-core/desensitizer_core/sidecar_worker.py';
+const regionsPath = 'python-core/desensitizer_core/sensitive/regions.py';
+const hostPath = 'out/native/SidecarHost.exe';
+const oldJs = 'out/renderer/assets/index-DutlJ44t.js';
+const oldCss = 'out/renderer/assets/index-DBCRBZm5.css';
+const expectedProductChanges = [
+  'desktop/electron/case/case-controller.ts', 'desktop/electron/case/region-input-stage.ts',
+  'desktop/shared/final-region-contract.ts', 'desktop/shared/region-render-contract.ts',
+  regionsPath, workerPath,
+].sort();
+const productScopes = ['desktop', 'python-core/desensitizer_core', 'package.json', 'pnpm-lock.yaml',
+  'tools/windows', 'tools/wb08/cm13-field.vite.config.mjs'];
+const fixedPaths = ['out/main/index.js', 'out/preload/index.js', 'out/renderer/index.html',
+  workerPath, regionsPath, hostPath, '使用说明.txt', '便携清单.json'];
+const sentinelPaths = [oldJs, oldCss, 'python-core/desensitizer_core/sensitive/rules/name.py',
+  'out/native/MineruHost.exe', 'python-core/desensitizer_core/mineru_adapter.py',
+  'python-core/desensitizer_core/mineru_worker.py'];
+const fingerprint = raw => ({ bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') });
+const json = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
+const load = (root, path) => import(pathToFileURL(join(root, path)));
+const pinRows = raw => {
+  const rows = [...raw.toString('utf8').matchAll(/\{"([^"]+)","([0-9a-f]{64})"\}/g)]
+    .map(match => [match[1], match[2]]);
+  const pins = new Map(rows);
+  assert.equal(rows.length, 57, 'TRUSTED_SET_CHANGED');
+  assert.equal(pins.size, 57, 'DUPLICATE_TRUSTED_PIN');
+  return pins;
+};
+
+export const fieldGuide = Buffer.from('\uFEFF' + [
+  'CM17 R2：继续现有独立CM17案件（2026-11-11）',
+  '本包只修复纯文本最终计划与空安全图片清单通道。不重做此前CM12—16；不要重新导入、重新识别、重新分组或重建案件。旧案及原17条决定保持。',
+  '',
+  '1. 正常退出卷宗工作台。保留已安装R1及其完整state/backup。本R2 ZIP完整解压到新的独立文件夹，普通用户双击01-apply.cmd；看到APPLIED和Exit code: 0后，保留显示的R2 receipt.json。版本或文件不符即停止，保留错误。',
+  '2. 从原软件入口启动，继续本次现有独立CM17案件；对照此前记录的新UUID和案件代号。不要打开旧案679743d2-82ea-442b-bdd2-e07ab9d1a392执行操作。保持现有单TXT和已接受的4处决定，不重复前置。',
+  '3. 点“重算最终遮挡计划”，预期0份图片材料、0页；再点一次“生成安全图片”，预期成功提交空清单。本步骤不运行OCR，也不会生成页图。错误持续时保留现场，停止依赖步骤，不编辑JSON。',
+  '4. 点“核对当前文本预览”，核对全文及4处有效替换。尚未确认本版预览时，可检查实际PREVIEW_NOT_CONFIRMED；若已有本版确认，不为制造阻断而修改案件。',
+  '5. 正文核对无误后点“确认当前文本预览”，再点“复核就绪检查”，记录实际通过或阻断。类别、分组、决定改变后须重新完成计划、空清单、预览与确认，不能沿用旧确认。',
+  '6. 仅实际就绪通过后，在本次独立案件原已授权的专用发布父目录检查发布计划，再受控本地发布并读取当前版本。不要切换到其它发布根；已有候选或输出保留，不删除、不强行认领或重复发布。',
+  '7. 填写本包结果记录.csv，保留R2安装收据、实际新UUID、计划/空清单/就绪/发布结果与版本。结束后正常退出，一次回交本次新UUID工作区副本、本次专用发布子目录和2—3张最终截图；只复制本案，不用旧UUID收集器，不收共享userData或其它旧案。',
+  '8. 需要恢复软件时退出产品，在同一R2目录双击02-rollback.cmd；它只恢复R1软件字节，保留所有案件与输出。保留两个版本的state/backup；如之后需要回滚R1，先完成R2回滚。',
+  '',
+  '安装工具不启动产品、模型、解析或G/full，不修改网络。本次只确认现有单TXT独立案件的CM17；旧专项及功能、正式、分发、生产等整体门禁不自动提升。未运行步骤如实记未运行。',
+  '',
+].join('\r\n'), 'utf8');
+
+export async function readR1Baseline({ sourceRoot = moduleRoot,
+  baselineFixturesRoot = join(moduleRoot, 'tests/product/fixtures/cm17-text-r2/baseline') } = {}) {
+  const { readEntry } = await load(sourceRoot, 'tools/portable/zip-read.mjs');
+  const archives = {
+    r1: join(sourceRoot, 'artifacts/WB-08/cm17-field-20261111/WB08-CM17-安装修复包-20261111.zip'),
+    cm13: join(sourceRoot, 'artifacts/WB-08/cm13-retest-20261110/WB08-CM13-原机复验补丁.zip'),
+    ocr: join(sourceRoot, 'artifacts/WB-08/ocr-diagnostic-20261110/WB08-OCR-诊断补丁.zip'),
+  };
+  for (const [name, sha] of [['r1', r1Sha], ['cm13', cm13Sha], ['ocr', ocrSha]]) {
+    assert.equal(fingerprint(await readFile(archives[name])).sha256, sha, 'BASE_ARCHIVE_' + name);
+  }
+  const read = (name, path) => {
+    const entry = readEntry(archives[name], (name === 'r1' ? packageRoot.replace('-R2', '') + '/payload/' : 'payload/') + path);
+    assert.ok(entry.crcAgrees && entry.sizeAgrees, 'BASE_CRC ' + path);
+    return entry.data;
+  };
+  const manifestBytes = read('r1', '便携清单.json');
+  assert.deepEqual(fingerprint(manifestBytes), { bytes: 7231587, sha256: '406a75c7779a3f7bbd499e6e1610cfba6405d7939715d52f61ab3060fc107626' });
+  const manifest = JSON.parse(manifestBytes), rows = new Map(manifest.entries.map(row => [row.path, row]));
+  assert.equal(manifest.declaredEntries, 30452); assert.equal(rows.size, manifest.entries.length);
+  const before = new Map();
+  for (const path of fixedPaths) {
+    const raw = path === workerPath || path === regionsPath
+      ? await readFile(join(baselineFixturesRoot, path.split('/').at(-1)))
+      : read(path.startsWith('out/') && path !== hostPath ? 'cm13' : 'r1', path);
+    const expected = path === '便携清单.json' ? fingerprint(manifestBytes) : rows.get(path);
+    assert.deepEqual(fingerprint(raw), { bytes: expected.bytes, sha256: expected.sha256 }, 'BASELINE_FILE ' + path);
+    before.set(path, raw);
+  }
+  const unchanged = new Map(sentinelPaths.map(path => [path, read(path === sentinelPaths[2] ? 'r1'
+    : path.startsWith('out/renderer/') ? 'cm13' : 'ocr', path)]));
+  for (const [path, raw] of unchanged) {
+    const row = rows.get(path); assert.deepEqual(fingerprint(raw), { bytes: row.bytes, sha256: row.sha256 }, 'BASE_SENTINEL ' + path);
+  }
+  const integrity = await readFile(join(sourceRoot, 'artifacts/WB-08/cm17-field-20261111/SidecarIntegrity.cs'));
+  assert.equal(fingerprint(integrity).sha256, '814e19a0e31711d7751f111f2fc18a887d60cf9731bda0b40df9dd166f6f7383', 'R1_INTEGRITY');
+  const trustedPins = pinRows(integrity);
+  for (const [path, sha] of trustedPins) assert.equal(rows.get(path)?.sha256, sha, 'R1_PIN_TABLE ' + path);
+  return { archives, manifestBytes, manifest, rows, before, unchanged, integrity, trustedPins,
+    readme: before.get('使用说明.txt') };
+}
+
+async function freshDirectory(path) {
+  await mkdir(path, { recursive: true });
+  assert.equal((await readdir(path)).length, 0, 'FRESH_BUILD_DIRECTORY');
+}
+
+export async function buildR2Application({ sourceRoot = moduleRoot, buildRoot, baseline, electronBuild } = {}) {
+  assert.ok(buildRoot && baseline, 'BUILD_INPUT_REQUIRED');
+  await freshDirectory(buildRoot);
+  const app = join(buildRoot, 'app'), configFile = join(buildRoot, 'cm17-r2.config.mjs');
+  const config = 'import base from ' + JSON.stringify(pathToFileURL(join(sourceRoot, 'tools/wb08/cm13-field.vite.config.mjs')).href) + ';\n'
+    + 'export default {\n'
+    + 'main: {...base.main, build: {...base.main.build, outDir: ' + JSON.stringify(join(app, 'main')) + '}},\n'
+    + 'preload: {...base.preload, build: {...base.preload.build, outDir: ' + JSON.stringify(join(app, 'preload')) + '}},\n'
+    + 'renderer: {...base.renderer, build: {...base.renderer.build, outDir: ' + JSON.stringify(join(app, 'renderer')) + '}}\n};\n';
+  await writeFile(configFile, config, { flag: 'wx' });
+  const build = electronBuild ?? (await import(await resolveDependency(sourceRoot, 'electron-vite'))).build;
+  await build({ root: sourceRoot, configFile });
+  const { mainClosure } = await load(sourceRoot, 'tools/wb08/ocr-diagnostic-patch.mjs');
+  assert.deepEqual([...(await mainClosure(join(app, 'main'))).keys()], ['index.js'], 'MAIN_CLOSURE_CHANGED');
+  const html = await readFile(join(app, 'renderer/index.html'));
+  const refs = [...html.toString('utf8').matchAll(/\b(?:src|href)="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(refs.length, 2, 'RENDERER_REFS');
+  assert.ok(refs.every(ref => /^\.\/assets\/index-[A-Za-z0-9_-]+\.(js|css)$/.test(ref)), 'RENDERER_REF_PATH');
+  const js = refs.filter(ref => ref.endsWith('.js')), css = refs.filter(ref => ref.endsWith('.css'));
+  assert.equal(js.length, 1); assert.equal(css.length, 1);
+  const jsPath = 'out/renderer/' + js[0].slice(2), cssPath = 'out/renderer/' + css[0].slice(2);
+  assert.ok(![...baseline.rows.keys()].some(path => path.toLowerCase() === jsPath.toLowerCase()), 'NEW_RENDERER_ASSET_REQUIRED');
+  assert.equal(cssPath, oldCss, 'CSS_CHANGED');
+  assert.ok((await readFile(join(app, 'renderer', css[0].slice(2)))).equals(baseline.unchanged.get(oldCss)), 'CSS_CHANGED');
+  return new Map([
+    ['out/main/index.js', await readFile(join(app, 'main/index.js'))],
+    ['out/preload/index.js', await readFile(join(app, 'preload/index.js'))],
+    ['out/renderer/index.html', html], [jsPath, await readFile(join(app, 'renderer', js[0].slice(2)))],
+  ]);
+}
+
+async function resolveDependency(sourceRoot, name) {
+  // Resolve from the checkout with its existing dependency installation, including when this producer is staged elsewhere.
+  const { createRequire } = await import('node:module');
+  return pathToFileURL(createRequire(join(sourceRoot, 'package.json')).resolve(name)).href;
+}
+
+export async function buildR2Native({ sourceRoot = moduleRoot, buildRoot, baseline, sourceFiles, hostBuild } = {}) {
+  assert.ok(buildRoot && baseline, 'BUILD_INPUT_REQUIRED');
+  await freshDirectory(buildRoot);
+  const build = hostBuild ?? (await load(sourceRoot, 'tools/windows/build-sidecar-host.mjs')).buildSidecarHost;
+  const firstDir = join(buildRoot, 'first'), secondDir = join(buildRoot, 'second');
+  await build({ outDir: firstDir }); await build({ outDir: secondDir });
+  const first = await readFile(join(firstDir, 'SidecarHost.exe')), second = await readFile(join(secondDir, 'SidecarHost.exe'));
+  const integrity = await readFile(join(firstDir, 'SidecarIntegrity.cs'));
+  assert.ok(first.equals(second), 'NATIVE_REPRO');
+  assert.ok(integrity.equals(await readFile(join(secondDir, 'SidecarIntegrity.cs'))), 'INTEGRITY_REPRO');
+  assert.equal(first.subarray(0, 2).toString(), 'MZ', 'NATIVE_PE');
+  const nextPins = pinRows(integrity);
+  assert.deepEqual([...nextPins.keys()].sort(), [...baseline.trustedPins.keys()].sort(), 'TRUSTED_SET_CHANGED');
+  const changed = [...nextPins].filter(([path, sha]) => sha !== baseline.trustedPins.get(path)).map(([path]) => path).sort();
+  assert.deepEqual(changed, [regionsPath, workerPath].sort(), 'UNEXPECTED_ENGINE_DELTA');
+  const current = sourceFiles ?? new Map(await Promise.all([...nextPins.keys()]
+    .map(async path => [path, await readFile(join(sourceRoot, path))])));
+  const trustedPins = [];
+  for (const [path, sha256] of nextPins) {
+    assert.ok(current.has(path), 'SOURCE_MISSING ' + path);
+    assert.equal(fingerprint(current.get(path)).sha256, sha256, 'SOURCE_PIN ' + path);
+    trustedPins.push({ path, sha256, baselineSha256: baseline.trustedPins.get(path) });
+  }
+  return { hostBytes: first, integrity, trustedPins,
+    sourceFiles: [...current].map(([path, raw]) => ({ path, ...fingerprint(raw) })),
+    native: { ...fingerprint(first), deterministic: true, integrityPinCount: trustedPins.length },
+    nativeRepro: { first: fingerprint(first), second: fingerprint(second), equal: true, integritySha256: fingerprint(integrity).sha256 } };
+}
+
+export async function makeR2Payload({ sourceRoot = moduleRoot, baseline, applicationFiles, engineFiles, hostBytes } = {}) {
+  const appPaths = [...applicationFiles.keys()];
+  const knownPaths = new Set([...baseline.rows.keys()].map(path => path.toLowerCase()));
+  const additions = appPaths.filter(path => /^out\/renderer\/assets\/index-[A-Za-z0-9_-]+\.js$/.test(path) && !knownPaths.has(path.toLowerCase()));
+  assert.equal(additions.length, 1, 'APP_PAYLOAD_ALLOWLIST');
+  assert.deepEqual(appPaths.sort(), ['out/main/index.js', 'out/preload/index.js', 'out/renderer/index.html', additions[0]].sort(), 'APP_PAYLOAD_ALLOWLIST');
+  assert.deepEqual([...engineFiles.keys()].sort(), [regionsPath, workerPath].sort(), 'ENGINE_PAYLOAD_ALLOWLIST');
+  for (const [path, raw] of engineFiles) assert.notEqual(fingerprint(raw).sha256, baseline.rows.get(path).sha256, 'ENGINE_UNCHANGED');
+  const payload = new Map([...applicationFiles, ...engineFiles, [hostPath, hostBytes]]);
+  const template = baseline.readme.toString('utf8').replace(/^CM17 独立合成案复验修复版\r?\n[^\n]*\n\r?\n/u, '');
+  assert.notEqual(template, baseline.readme.toString('utf8'), 'R1_NOTICE');
+  const { metadata } = await load(sourceRoot, 'tools/wb08/ocr-diagnostic-patch.mjs');
+  const next = metadata(baseline.manifest, Buffer.from(template), payload, {
+    notice: 'CM17 单TXT空安全图片通道修复 R2\n继续现有独立CM17案件；目标机结果待回交。\n\n',
+    allowNewPath: path => path === additions[0],
+  });
+  payload.set('使用说明.txt', next.readme); payload.set('便携清单.json', next.manifestBytes);
+  assert.equal(payload.size, 9, 'PAYLOAD_COUNT');
+  const changes = [...payload].map(([path, raw]) => ({ path,
+    before: baseline.before.has(path) ? fingerprint(baseline.before.get(path)) : null,
+    after: fingerprint(raw) }));
+  assert.deepEqual(changes.filter(row => row.before === null).map(row => row.path), additions, 'NEW_PATH_BOUNDARY');
+  for (const path of baseline.unchanged.keys()) assert.deepEqual(next.manifest.entries.find(row => row.path === path), baseline.rows.get(path), 'SENTINEL_ROW_CHANGED');
+  return { payload, changes, manifest: next.manifest };
+}
+
+const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true }).trim();
+function checkProductSources(sourceRoot, sourceCommit) {
+  assert.match(sourceCommit ?? '', /^[0-9a-f]{40}$/, 'SOURCE_COMMIT_REQUIRED');
+  assert.equal(git(sourceRoot, ['rev-parse', sourceCommit + '^{commit}']), sourceCommit, 'SOURCE_COMMIT_REQUIRED');
+  const changed = git(sourceRoot, ['diff', '--name-only', r1SourceCommit, sourceCommit, '--', ...productScopes]).split('\n').filter(Boolean).sort();
+  assert.deepEqual(changed, expectedProductChanges, 'UNEXPECTED_PRODUCT_DELTA');
+  assert.equal(git(sourceRoot, ['diff', '--name-only', sourceCommit, '--', ...productScopes]), '', 'PRODUCT_SOURCE_CHANGED');
+  assert.equal(git(sourceRoot, ['ls-files', '--others', '--exclude-standard', '--', ...productScopes]), '', 'UNTRACKED_PRODUCT_SOURCE');
+}
+
+async function captureSources(sourceRoot, baseline) {
+  const tracked = git(sourceRoot, ['ls-files', '-z', '--', ...productScopes]).split('\0').filter(Boolean);
+  const paths = [...new Set([...tracked, ...baseline.trustedPins.keys(),
+    'tools/wb08/cm13-field-tools.ps1', 'tools/wb08/ocr-diagnostic-tools.ps1', 'tools/wb08/cm13-field-helpers.mjs'])].sort();
+  return Promise.all(paths.map(async path => ({ path, ...fingerprint(await readFile(join(sourceRoot, path))) })));
+}
+
+function launcher(action) {
+  return Buffer.from(['@echo off', 'setlocal',
+    'powershell.exe -NoProfile -NoLogo -ExecutionPolicy Bypass -File "%~dp0cm17-text-r2-tools.ps1" -Action ' + action,
+    'set "rc=%errorlevel%"', 'echo Exit code: %rc%', 'pause', 'exit /b %rc%', ''].join('\r\n'), 'ascii');
+}
+
+export async function packageCm17TextR2(destination, { sourceCommit, sourceRoot = moduleRoot,
+  baselineFixturesRoot, buildRoot, electronBuild, hostBuild } = {}) {
+  checkProductSources(sourceRoot, sourceCommit);
+  const baseline = await readR1Baseline({ sourceRoot, baselineFixturesRoot });
+  const sourceFiles = await captureSources(sourceRoot, baseline);
+  const captureTooling = () => Promise.all(['cm17-text-r2-handoff.mjs', 'cm17-text-r2-helpers.mjs', 'cm17-text-r2-tools.ps1']
+    .map(async name => ({ path: 'tools/wb08/' + name,
+      ...fingerprint(await readFile(join(moduleRoot, 'tools/wb08', name))) })));
+  const toolingSourceFiles = await captureTooling();
+  await freshDirectory(destination);
+  const work = buildRoot ?? await mkdtemp(join(dirname(resolve(destination)), '.cm17-r2-build-'));
+  if (buildRoot) await freshDirectory(work);
+  const applicationFiles = await buildR2Application({ sourceRoot, buildRoot: join(work, 'application'), baseline, electronBuild });
+  const native = await buildR2Native({ sourceRoot, buildRoot: join(work, 'native'), baseline, hostBuild });
+  const engineFiles = new Map(await Promise.all([workerPath, regionsPath].map(async path => [path, await readFile(join(sourceRoot, path))])));
+  for (const [path, raw] of engineFiles) assert.equal(fingerprint(raw).sha256,
+    native.trustedPins.find(row => row.path === path)?.sha256, 'PAYLOAD_HOST_PIN ' + path);
+  assert.notEqual(fingerprint(native.hostBytes).sha256, fingerprint(baseline.before.get(hostPath)).sha256, 'HOST_UNCHANGED');
+  const next = await makeR2Payload({ sourceRoot, baseline, applicationFiles, engineFiles, hostBytes: native.hostBytes });
+  const sentinels = [...baseline.unchanged].map(([path, raw]) => ({ path, ...fingerprint(raw) }));
+  const manifest = { schemaVersion: 1, patchId, sourceCommit, targetTested: false, files: next.changes, sentinels };
+  const { fieldPatchHelperBytes } = await load(sourceRoot, 'tools/wb08/cm13-field-helpers.mjs');
+  const files = new Map([
+    ['patch-manifest.json', json(manifest)], ['cm17-text-r2-tools.ps1', await readFile(join(moduleRoot, 'tools/wb08/cm17-text-r2-tools.ps1'))],
+    ['field-patch-files.ps1', fieldPatchHelperBytes()], ['field-patch-engine.ps1', cm17R2FieldPatchEngineBytes({ sourceRoot })],
+    ['01-apply.cmd', launcher('Apply')], ['02-rollback.cmd', launcher('Rollback')], ['现场步骤.txt', fieldGuide],
+    ['先看这里.txt', Buffer.from('\uFEFFCM17 R2：退出产品后普通用户运行01-apply.cmd，继续现有独立CM17案件。\r\n请按现场步骤.txt从最终计划、空清单继续，不重复导入或前序专项。\r\n回滚R2只恢复R1软件；两个state/backup与所有案件输出保留。\r\n')],
+    ['结果记录.csv', Buffer.from('\uFEFF项目,实际结果或未运行原因\r\nR2安装收据路径,\r\n现有CM17新UUID,\r\n最终计划0材料0页,\r\n空安全图片清单摘要,\r\n当前文本预览与确认,\r\n复核就绪结果,\r\n本次专用发布父目录,\r\n发布结果与当前版本,\r\n')],
+  ]);
+  for (const [path, raw] of next.payload) files.set('payload/' + path, raw);
+  assert.equal(files.size, 18, 'PACKAGE_MEMBERS');
+  checkProductSources(sourceRoot, sourceCommit);
+  assert.deepEqual(await captureSources(sourceRoot, baseline), sourceFiles, 'SOURCE_CHANGED_DURING_BUILD');
+  assert.deepEqual(await captureTooling(), toolingSourceFiles, 'TOOLING_CHANGED_DURING_BUILD');
+  const { measureBuffer, writeArchive } = await load(sourceRoot, 'tools/portable/zip-write.mjs');
+  const { readEntry, readCentralDirectory } = await load(sourceRoot, 'tools/portable/zip-read.mjs');
+  const archivePath = join(destination, archiveName);
+  await writeArchive(archivePath, [...files].map(([path, raw]) => ({ name: packageRoot + '/' + path, ...measureBuffer(raw, 'deflate') })));
+  const directory = readCentralDirectory(archivePath); assert.equal(directory.length, 18);
+  for (const [path, raw] of files) {
+    const entry = readEntry(archivePath, packageRoot + '/' + path, directory);
+    assert.ok(entry.crcAgrees && entry.sizeAgrees && entry.data.equals(raw), 'ZIP_READBACK ' + path);
+  }
+  checkProductSources(sourceRoot, sourceCommit);
+  assert.deepEqual(await captureSources(sourceRoot, baseline), sourceFiles, 'SOURCE_CHANGED_AFTER_ARCHIVE');
+  assert.deepEqual(await captureTooling(), toolingSourceFiles, 'TOOLING_CHANGED_AFTER_ARCHIVE');
+  const summary = { patchId, sourceCommit, packagingHead: git(sourceRoot, ['rev-parse', 'HEAD']), archiveName, packageRoot,
+    ...fingerprint(await readFile(archivePath)), packageMembers: files.size, applicationChanges: next.changes.map(row => row.path),
+    portableEntries: next.manifest.declaredEntries, portableBytes: next.manifest.declaredBytes, native: native.native,
+    sampleCount: 0, targetInstalled: false, targetTested: false, fieldScope: 'CM17_ONLY_RESUME_EXISTING_CASE', productOrModelLaunched: false };
+  await writeFile(join(destination, 'SidecarIntegrity.cs'), native.integrity, { flag: 'wx' });
+  await writeFile(join(destination, 'source-evidence.json'), json({ schemaVersion: 1, productSourceCommit: sourceCommit,
+    priorR1Zip: { sha256: r1Sha }, priorR1IntegritySha256: fingerprint(baseline.integrity).sha256,
+    trustedPins: native.trustedPins, nativeRepro: native.nativeRepro, sourceFiles, toolingSourceFiles,
+    applicationChanges: summary.applicationChanges, sourceClosureDifferences: expectedProductChanges }), { flag: 'wx' });
+  await writeFile(join(destination, 'build-summary.json'), json(summary), { flag: 'wx' });
+  await writeFile(join(destination, archiveName + '.sha256.txt'), summary.sha256 + '  ' + archiveName + '\r\n', { flag: 'wx' });
+  return summary;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  assert.ok(process.argv[2] && process.argv[3], 'Supply a new destination and the immutable product fix commit');
+  console.log(await packageCm17TextR2(resolve(process.argv[2]), {
+    sourceCommit: process.argv[3], sourceRoot: process.env.CM17_R2_REPO_ROOT ?? moduleRoot,
+  }));
+}

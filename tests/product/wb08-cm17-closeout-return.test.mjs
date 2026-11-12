@@ -78,7 +78,7 @@ test('prior dirty fingerprints and authoritative remainder are preserved within 
  const p=json('preexisting-preservation.json');assert.equal(p.coveredByPriorBaseline,24);assert.equal(p.deletedStillAbsent,2);assert.equal(p.allCoveredEntriesMatch,true);
  for(const row of p.rows){const file=resolve(root,row.path);if(row.expectedSha256===null)assert.equal(existsSync(file),false);else assert.equal(sha(readFileSync(file)),row.expectedSha256,row.path);}
  assert.equal(p.otherPreexistingDirtySource.initialRawSha256Captured,false);assert.equal(p.otherPreexistingDirtySource.unchangedBytesNotIndependentlyClaimed,true);
- const before=bytes('record-preimages/产品设计与分阶段任务书.md').toString('utf8').split('\n');const after=readFileSync(resolve(root,'docs/产品设计与分阶段任务书.md'),'utf8').split('\n');assert.deepEqual(after.slice(3),before.slice(3));
+ const before=bytes('record-preimages/产品设计与分阶段任务书.md').toString('utf8').split('\n');const after=readFileSync(resolve(root,'docs/产品设计与分阶段任务书.md'),'utf8');assert.ok(after.endsWith(before.slice(3).join('\n')),'new status entries may be prepended; the historical remainder must retain its original bytes');
 });
 
 test('current records report raw closeout and keep deferred work and missing lifecycle tests explicit',()=>{

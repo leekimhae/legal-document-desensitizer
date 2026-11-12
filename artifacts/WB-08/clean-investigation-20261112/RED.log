@@ -1,0 +1,106 @@
+✖ investigation binds the archived R2 patch and both distinct manifests to actual Git bytes (0.7666ms)
+✖ archived prerequisite fingerprints are preserved without claiming a full R2 package exists (0.1942ms)
+✖ unobserved clean-environment results stay empty and cannot upgrade any gate (0.1833ms)
+✖ every remaining gap has evidence, version, next check and ownership (0.2138ms)
+✖ investigation navigation resolves and distinguishes preparation from field execution (0.2144ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.3336
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-clean-investigation-20261112.test.mjs:19:1
+✖ investigation binds the archived R2 patch and both distinct manifests to actual Git bytes (0.7666ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\clean-investigation-20261112\baseline-evidence.json'
+      at readFileSync (node:fs:483:20)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:14:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:15:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:20:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\clean-investigation-20261112\\baseline-evidence.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-clean-investigation-20261112.test.mjs:58:1
+✖ archived prerequisite fingerprints are preserved without claiming a full R2 package exists (0.1942ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\clean-investigation-20261112\baseline-evidence.json'
+      at readFileSync (node:fs:483:20)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:14:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:15:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:59:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\clean-investigation-20261112\\baseline-evidence.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-clean-investigation-20261112.test.mjs:70:1
+✖ unobserved clean-environment results stay empty and cannot upgrade any gate (0.1833ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\clean-investigation-20261112\run-template.json'
+      at readFileSync (node:fs:483:20)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:14:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:15:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:71:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\clean-investigation-20261112\\run-template.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-clean-investigation-20261112.test.mjs:80:1
+✖ every remaining gap has evidence, version, next check and ownership (0.2138ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\docs\verification\WB08-剩余缺口与干净环境调查-20261112.md'
+      at readFileSync (node:fs:483:20)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:14:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:81:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\docs\\verification\\WB08-剩余缺口与干净环境调查-20261112.md'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-clean-investigation-20261112.test.mjs:99:1
+✖ investigation navigation resolves and distinguishes preparation from field execution (0.2144ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\docs\verification\WB08-剩余缺口与干净环境调查-20261112.md'
+      at readFileSync (node:fs:483:20)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:14:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-clean-investigation-20261112.test.mjs:100:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\docs\\verification\\WB08-剩余缺口与干净环境调查-20261112.md'
+  }

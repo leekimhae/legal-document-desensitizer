@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "WB08-CLEAN-INVESTIGATION-20261112",
+  "status": "PREPARATION_ONLY",
+  "sourceGit": "c1c30fb2",
+  "productSource": "6e9975e6c563c71a968fd728514551b0a66574ab",
+  "patch": {
+    "path": "artifacts/WB-08/cm17-text-r2-20261111/package/WB08-CM17-TXT修复包-R2-20261111.zip",
+    "bytes": 2176439,
+    "sha256": "971bda47cc35f6e10953a0d804a98db65327ec453df5fde841ea76ba398e7d8d",
+    "entries": 18,
+    "allMemberCrcAndSizeValid": true
+  },
+  "patchManifest": {
+    "member": "WB08-CM17-R2/patch-manifest.json",
+    "bytes": 4112,
+    "sha256": "ea15b5134e7ece4c03d68b92323ce26ae10b2eb7c12744447c2f38ad7e945223"
+  },
+  "portableManifest": {
+    "member": "WB08-CM17-R2/payload/便携清单.json",
+    "bytes": 7231783,
+    "sha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b",
+    "declaredEntries": 30453,
+    "declaredBytes": 3851285760
+  },
+  "runtime": {
+    "electron": "44.1.1",
+    "python": "3.12.10"
+  },
+  "selectedEntries": [
+    {
+      "path": "out/main/index.js",
+      "role": "app",
+      "bytes": 1347068,
+      "sha256": "ba6936a2a2f98ae362368b1ef4ab89b449e740b0574bc7c0728490350c621731"
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "role": "native",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+    },
+    {
+      "path": "out/native/PathBroker.exe",
+      "role": "native",
+      "bytes": 41984,
+      "sha256": "74ce9f01ebec940191c753f8f4eb0c9004671239bdedac049b393f97fb01fd29"
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "role": "native",
+      "bytes": 82944,
+      "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0"
+    },
+    {
+      "path": "references/markitdown/runtime-lock.json",
+      "role": "basis",
+      "bytes": 771221,
+      "sha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a"
+    },
+    {
+      "path": "references/mineru/runtime-lock.json",
+      "role": "basis",
+      "bytes": 5223939,
+      "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa"
+    }
+  ],
+  "prerequisitePatches": [
+    {
+      "name": "OCR diagnostic",
+      "sha256": "74bc1e0a6f98bfe2c9d5f2a67da4f6aecaf0f57933222ce312476b157d7233ff"
+    },
+    {
+      "name": "CM13",
+      "sha256": "025373bcd4e95f558a5ebca27853a4ec44419ae22f1cccd0646853ab2b1ade0e"
+    },
+    {
+      "name": "CM17 R1",
+      "sha256": "240609329466a8f3e66445ae1c74a5e73d810a9557144816bf5ea87720b5e00c"
+    }
+  ],
+  "completeCandidate": {
+    "path": null,
+    "sha256": null,
+    "readyToInstall": false
+  },
+  "targetInstallationReRead": false,
+  "independentCleanRunPerformed": false,
+  "sources": [
+    {
+      "git": "c1c30fb2",
+      "path": "docs/verification/WB08-OCR诊断补丁与复验-20261110.md",
+      "snapshot": "source-evidence/ocr-20261110.md",
+      "bytes": 6517,
+      "sha256": "b242b397f347e6b917bf47bbc3c1eda901adbd99f3a2391037f647b76ac71b2d"
+    },
+    {
+      "git": "c1c30fb2",
+      "path": "docs/verification/WB08-CM17-R2-原机验收收尾-20261111.md",
+      "snapshot": "source-evidence/r2-closeout-20261111.md",
+      "bytes": 4205,
+      "sha256": "dd34ed8d5ca9ed3ae72fd5a55caef030da50dd212c58e6720aa1391f31d62bd9"
+    },
+    {
+      "git": "c1c30fb2",
+      "path": "artifacts/WB-08/cm17-text-r2-20261111/package/build-summary.json",
+      "snapshot": "source-evidence/r2-build-summary.json",
+      "bytes": 1135,
+      "sha256": "568b92134244ee0517066930ad0475ba1989f9cdc27da6728a5b4be10631dc89"
+    },
+    {
+      "git": "c1c30fb2",
+      "path": "tools/wb08/cm17-text-r2-handoff.mjs",
+      "snapshot": "source-evidence/r2-loader.mjs.txt",
+      "bytes": 23015,
+      "sha256": "118ec5ccbe9cfac8f0f1e1932d7d310091b7d8b640257c3c08622c633e5b3d97"
+    },
+    {
+      "git": "c1c30fb2",
+      "path": "artifacts/WB-08/ocr-diagnostic-20261110/field/scan-job.jsonl",
+      "snapshot": "source-evidence/ocr-scan-job.jsonl",
+      "bytes": 17366,
+      "sha256": "e3225c9b1f4707eca5521dab18f73736573e3dcc504b80ec47cf7cc776fecb65"
+    },
+    {
+      "git": "c1c30fb2",
+      "path": "artifacts/WB-08/cm12-repair-20261111/formal-blocker.json",
+      "snapshot": "source-evidence/formal-blocker.json",
+      "bytes": 593,
+      "sha256": "4f180ca46dd9ad4b7bda2fd956e7fdaa65edb859aaa97c2bb671cc5b8b7100a4"
+    },
+    {
+      "git": "c1c30fb2",
+      "path": "artifacts/WB-08/ocr-diagnostic-20261110/patch-manifest.json",
+      "snapshot": "source-evidence/ocr-patch-manifest.json",
+      "bytes": 2246,
+      "sha256": "62a97912f48fc51b5787731fa39ad801f415983417ed702da639d1480fa1c26b"
+    }
+  ],
+  "supervisorInheritance": {
+    "path": "desktop/electron/sidecar/supervisor.ts",
+    "blobs": {
+      "38fbaa0b": "71de5de24ddcfad46fcb26c29992eb6e14e19705",
+      "57aee4a8": "71de5de24ddcfad46fcb26c29992eb6e14e19705",
+      "6e9975e6": "71de5de24ddcfad46fcb26c29992eb6e14e19705",
+      "c1c30fb2": "71de5de24ddcfad46fcb26c29992eb6e14e19705"
+    }
+  },
+  "ocrSentinelInheritance": [
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_adapter.py",
+      "bytes": 14256,
+      "sha256": "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f"
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "bytes": 13441,
+      "sha256": "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "patchId": "WB08-OCR-DIAG-20261109",
+  "sourceCommit": "57aee4a867e6e7f5bfdd930202d7de2849e1493c",
+  "baseZip": {
+    "sha256": "49286776fc49b23569767766202111e6616474924d54a847eebd2cdc41b16c80"
+  },
+  "targetTested": false,
+  "files": [
+    {
+      "path": "out/main/index.js",
+      "before": {
+        "bytes": 1958,
+        "sha256": "c63f1e2a4a765e6d727e588e2b46c166a122072af0c40368251ac28bb979b4b9"
+      },
+      "after": {
+        "bytes": 1341648,
+        "sha256": "f7b1b658494afff943da641448786ec5f5eb98a3b0cf9b02f054289de3c4ff13"
+      }
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_adapter.py",
+      "before": {
+        "bytes": 11082,
+        "sha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86"
+      },
+      "after": {
+        "bytes": 14256,
+        "sha256": "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f"
+      }
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "before": {
+        "bytes": 12203,
+        "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+      },
+      "after": {
+        "bytes": 13441,
+        "sha256": "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd"
+      }
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "before": {
+        "bytes": 67072,
+        "sha256": "0292667fc5c7098c6f918eaa4fa3cb9c9a2c2643ebe4a13bc19b8861496aec2f"
+      },
+      "after": {
+        "bytes": 71680,
+        "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+      }
+    },
+    {
+      "path": "使用说明.txt",
+      "before": {
+        "bytes": 2406,
+        "sha256": "b8405c88d70695d5a209f3a21b847e826e7768c046d1aaca11056910c986c618"
+      },
+      "after": {
+        "bytes": 2561,
+        "sha256": "21c1a3a0295946c9f35dd18faa86dcec087e2c8073907a7d5c7ccef2d7b237de"
+      }
+    },
+    {
+      "path": "便携清单.json",
+      "before": {
+        "bytes": 7231193,
+        "sha256": "1fc499e5cb84ef6ae88c46a2a8e21f4bcab0139c7a0be0ab6e06e06782805cef"
+      },
+      "after": {
+        "bytes": 7231196,
+        "sha256": "ef2151f6c2dd20fe0770d52eb3621581be4cc0b1f29c7c9162330e071f9a1f3c"
+      }
+    }
+  ]
+}

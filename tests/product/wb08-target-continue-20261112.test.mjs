@@ -75,3 +75,36 @@ test('restart readback binds the same accepted publication without claiming sign
   assert.equal(restart.signatureLedgerIndependentlyVerified, false);
   assert.equal(restart.gateUpgrades, false);
 });
+
+test('authorized TXT read and revocation screenshots retain their separate original bytes', () => {
+  const access = json(resolve(evidence, 'access-receipt.json'));
+  const expected = new Map([
+    ['authorized-txt-read.png', '4a443812020623a6a9b35a541ff9d02bf0d136099a9aa46e2ad785868ddf18f2'],
+    ['authorization-revoked.png', 'e1353013fef68a7e01974451015ef40f0443fd6329390f82fe3128763a244ff7'],
+  ]);
+  assert.equal(access.images.length, expected.size);
+  for (const image of access.images) {
+    const bytes = readFileSync(resolve(evidence, image.path));
+    assert.equal(bytes.length, image.bytes);
+    assert.equal(hash(bytes), expected.get(image.path));
+    assert.equal(image.sha256, hash(bytes));
+  }
+});
+
+test('read and revoke UI evidence does not substitute for backend denial, audit or expiry tests', () => {
+  const access = json(resolve(evidence, 'access-receipt.json'));
+  assert.equal(access.caseName, receipt.case.name);
+  assert.equal(access.expectedReleaseId, receipt.case.releaseId);
+  assert.equal(access.authorizedRead.material, '01-同名甲-合成.txt');
+  assert.deepEqual(access.authorizedRead.aliasesVisible, ['企业1', '姓名1', '邮箱1', '姓名2']);
+  assert.equal(access.authorizedRead.rawOutputIndependentlyCompared, false);
+  assert.equal(access.revocation.message, '授权已撤销。');
+  assert.equal(access.revocation.bodyCleared, true);
+  assert.equal(access.revocation.readControlsCleared, true);
+  assert.equal(access.revocation.postRevocationReadAttempted, false);
+  assert.equal(access.revocation.backendRejectionVerified, false);
+  assert.equal(access.revocation.rawAuditIndependentlyVerified, false);
+  assert.equal(access.expiryCovered, false);
+  assert.equal(access.versionChangeCovered, false);
+  assert.equal(access.gateUpgrades, false);
+});

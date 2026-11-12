@@ -1,0 +1,9 @@
+# 原失败工具目录核收
+
+16459B原ZIP/SHA256 `f1ed826b14ef017f264f48f69ad08840377706b9f12b476a318ef0126bd77ba0`原字节保全。9文件/3目录，所有文件CRC与大小吻合；六个原交付文件内容SHA均与已封存13031B包对应，包括core344a76b6…dfd98f3、plan2dc6f088…ef9f6。中文文件名未置UTF8标志，检查按内容摘要及稳定ASCII成员路径绑定角色，未重编码原ZIP或按上传名称任意解压/执行。
+
+唯一report4506B/SHA964fef6a…4165b8，管理员T/固定机器、原根/七程序/pin相同，ERROR/persistent-created-readback/Name消息与截图相同；attempted=created=[01]，owned/afterRules/removed均空，firewallChanged=true。state3269B、journal104B，仅一条APPLY_INTENT01，无created-01或其它创建基线。因此报告能支持一次失败只记录创建01，不能证明当前01仍存在，也不能代替其完整规则/七filter快照。
+
+实际上传core与含已证CIM/ETS缺陷的交付版相同，失败阶段及消息与真实内存CIM复现对应。rootcause修复必须保留Name/Group/Profile以及Program/Service/身份等其它ETS字段和全部原生语义，不能只给Name补空值或关闭StrictMode。
+
+接续设计独立审查认可在既有七程序禁网/恢复范围内采用01，但采用前必须核当前两Store与七filter；采用时记录新观察基线，不伪造原创建基线，未来Restore同时严格校验采用及新建候选。现有原包缺此快照，本轮先交仅Inspect工具，不猜默认值或自动删除重建。旧目录/state/journal全部保留且不修改，原产品/模型/OCR/G/full不执行，实际流量拒绝和全部整体门禁不提升。

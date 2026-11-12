@@ -1,0 +1,278 @@
+✔ WB08 rule inspection has a dedicated builder and fixed seven-program trust anchor (4.5297ms)
+✔ inspection plan keeps the original seven pins and rejects configuration drift (205.3217ms)
+✖ inspection ZIP has only five approved members and preserves original source and receipts (24.2488ms)
+ℹ Failed fixture/package retained: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21114c3a-b3b8-496a-8662-922404f521e4}\Temp\wb08-network-inspect-kit-SgXHAq
+✖ inspection CLI works through the active checkout alias and builds reproducible ZIPs (113.5533ms)
+ℹ Failed fixture/package retained: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21114c3a-b3b8-496a-8662-922404f521e4}\Temp\wb08-network-inspect-kit-HzfJ1P
+✔ inspection builder refuses source, plan and original-tool overrides before output (2.1218ms)
+✔ inspection builder CLI refuses Apply, Restore and Continue action selection (289.0305ms)
+✔ inspection PowerShell stand-in cannot interpret the nonexistent core (259.4355ms)
+✖ read-only CMD only invokes the inert mock and preserves exit 0, 1 and 2 in special-character paths (1.6132ms)
+ℹ Failed fixture/package retained: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21114c3a-b3b8-496a-8662-922404f521e4}\Temp\wb08-network-inspect-kit-AY1iLK
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1034.0727
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-inspect-kit.test.mjs:111:1
+✖ inspection ZIP has only five approved members and preserves original source and receipts (24.2488ms)
+  AssertionError [ERR_ASSERTION]: CORE_INSPECT_ENTRY_REQUIRED
+      at Module.buildAppNetworkInspectKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-inspect-kit.mjs:96:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:114:29
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:31:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:112:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `﻿[CmdletBinding()]\nparam([ValidateSet('Apply', 'Restore')][string]$Action = 'Apply')\n\nSet-StrictMode -Version 2.0\n$ErrorActionPreference = 'Stop'\n$script:WB08NetworkSetupToolDirectory = $PSScriptRoot\n\n\n# Shared verbatim with the launcher. Reflection.Emit creates only an in-memory\n# system-API declaration; it never compiles source or writes compiler/TMP files.\nfunction Get-WB08PathNativeType {\n    $existing = 'WB08.Readonly.PathNative' -as [type]\n    if ($null -ne $existing) { return $existing }\n    $name = New-Object Reflection.AssemblyName('WB08ReadonlyPathIdentity')\n    $access = [Reflection.Emit.AssemblyBuilderAccess]::Run\n    if ([Reflection.Emit.AssemblyBuilder].GetMethods().Name -contains 'DefineDynamicAssembly') {\n        $assembly = [Reflection.Emit.AssemblyBuilder]::DefineDynamicAssembly($name, $access)\n    } else { $assembly = [AppDomain]::CurrentDomain.DefineDynamicAssembly($name, $access) }\n    $module = $assembly.DefineDynamicModule('PathIdentity')\n    $type = $module.DefineType('WB08.Readonly.PathNative', [Reflection.TypeAttributes]'Public, Abstract, Sealed')\n    $methods = @(\n        @{ Name = 'CreateFileW'; Result = [IntPtr]; Arguments = [type[]]@([string], [uint32], [uint32], [IntPtr], [uint32], [uint32], [IntPtr]) },\n        @{ Name = 'GetFinalPathNameByHandleW'; Result = [uint32]; Arguments = [type[]]@([IntPtr], [Text.StringBuilder], [uint32], [uint32]) },\n        @{ Name = 'CloseHandle'; Result = [bool]; Arguments = [type[]]@([IntPtr]) }\n    )\n    foreach ($declaration in $methods) {\n        $method = $type.DefinePInvokeMethod($declaration.Name, 'kernel32.dll',\n            [Reflection.MethodAttributes]'Public, Static, PinvokeImpl', [Reflection.CallingConventions]::Standard,\n            $declaration.Result, $declaration.Arguments, [Runtime.InteropServices.CallingConvention]::Winapi,\n            [Runtime.InteropServices.CharSet]::Unicode)\n        $method.SetImplementationFlags([Reflection.MethodImplAttributes]::PreserveSig)\n    }\n    return $type.CreateType()\n}\n\nfunction Assert-WB08PlainPathChain([string]$Path) {\n    $current = $Path\n    while (-not [string]::IsNullOrEmpty($current)) {\n        $attributes = $null\n        try { $attributes = [IO.File]::GetAttributes($current) }\n        catch [IO.FileNotFoundException] { }\n        catch [IO.DirectoryNotFoundException] { }\n        if ($null -ne $attributes -and ($attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {\n            throw "REPARSE_PATH_ANCESTOR: $current"\n        }\n        $current = [IO.Path]::GetDirectoryName($current)\n    }\n}\n\nfunction Get-WB08PhysicalPathIdentity([string]$Path) {\n    # Check the original chain before resolving aliases; a link must never vanish\n    # merely because its final target has an otherwise acceptable physical name.\n    Assert-WB08PlainPathChain $Path\n    $pending = New-Object 'System.Collections.Generic.Stack[string]'\n    $existing = $Path\n    while (-not [IO.Directory]::Exists($existing) -and -not [IO.File]::Exists($existing)) {\n        $pending.Push([IO.Path]::GetFileName($existing))\n        $parent = [IO.Path]::GetDirectoryName($existing)\n        if ([string]::IsNullOrEmpty($parent)) { throw 'PATH_IDENTITY_EXISTING_ANCESTOR_REQUIRED' }\n        $existing = $parent\n    }\n    $native = Get-WB08PathNativeType\n    # Metadata-only open, share read/write/delete, OPEN_EXISTING and directory support.\n    $handle = $native::CreateFileW($existing, 0, 7, [IntPtr]::Zero, 3, 0x02000000, [IntPtr]::Zero)\n    if ($handle -eq [IntPtr]::Zero -or $handle -eq [IntPtr](-1)) { throw 'PATH_IDENTITY_HANDLE_OPEN_FAILED' }\n    try {\n        $capacity = 512\n        do {\n            $buffer = New-Object Text.StringBuilder($capacity)\n            # VOLUME_NAME_GUID makes both DOS short names and SUBST drives converge.\n            $length = $native::GetFinalPathNameByHandleW($handle, $buffer, $capacity, 1)\n            if ($length -eq 0) { throw 'PATH_IDENTITY_FINAL_NAME_FAILED' }\n            $complete = $length -lt $capacity\n            if (-not $complete) { $capacity = [int]$length + 1 }\n        } while (-not $complete)\n        $identity = $buffer.ToString().TrimEnd([char[]]'\\/')\n    } finally { [void]$native::CloseHandle($handle) }\n    Assert-WB08PlainPathChain $Path\n    while ($pending.Count -gt 0) { $identity += '\\' + $pending.Pop() }\n    return $identity\n}\n\n\nfunction Get-WB08NetworkSetupToolRoot { return $script:WB08NetworkSetupToolDirectory }\n\nfunction Get-WB08Digest([byte[]]$Bytes) {\n    $algorithm = [Security.Cryptography.SHA256]::Create()\n    try { return ([BitConverter]::ToString($algorithm.ComputeHash($Bytes))).Replace('-', '').ToLowerInvariant() }\n    finally { $algorithm.Dispose() }\n}\n\nfunction Get-WB08NetworkSetupPlan {\n    $path = Join-Path (Get-WB08NetworkSetupToolRoot) 'seven-programs.json'\n    Assert-WB08PlainPathChain $path\n    $bytes = [IO.File]::ReadAllBytes($path)\n    $anchor = '2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6'\n    if ((Get-WB08Digest $bytes) -cne $anchor) { throw 'TRUSTED_SEVEN_PROGRAM_PLAN_DIGEST_MISMATCH' }\n    try { $plan = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json }\n    catch { throw 'TRUSTED_PLAN_JSON_INVALID' }\n    if ($plan.schemaVersion -ne 1 -or $plan.task -cne 'WB08-APP-NETWORK-20261112-R2' -or\n        $plan.targetMachine -cne 'DESKTOP-86A9ATK' -or $plan.groupPrefix -cne 'WB08-APP-NETWORK-20261112-R2' -or\n        $plan.trustedR2ManifestSha256 -cne '1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b' -or\n        @($plan.programs).Count -ne 7) { throw 'TRUSTED_PLAN_SCOPE_INVALID' }\n    return [pscustomobject]@{ plan = $plan; sha256 = $anchor }\n}\n\nfunction Get-WB08NetworkSetupIdentity {\n    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()\n    $principal = New-Object Security.Principal.WindowsPrincipal($identity)\n    return [pscustomobject]@{ name = $identity.Name; machine = [Environment]::MachineName\n        isAdministrator = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }\n}\n\nfunction Get-WB08FwProfiles { return @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop) }\nfunction Get-WB08FwRules([string]$Store) { return @(Get-NetFirewallRule -PolicyStore $Store -ErrorAction Stop) }\n\nfunction Test-WB08ProgramSame([string]$Left, [string]$Right) {\n    if ($Left.Equals($Right, [StringComparison]::OrdinalIgnoreCase)) { return $true }\n    $expanded = [Environment]::ExpandEnvironmentVariables($Left)\n    if ($expanded -notmatch '^[A-Za-z]:[\\\\/]' -or -not [IO.File]::Exists($expanded)) { return $false }\n    return (Get-WB08PhysicalPathIdentity ([IO.Path]::GetFullPath($expanded))).Equals(\n        (Get-WB08PhysicalPathIdentity $Right), [StringComparison]::OrdinalIgnoreCase)\n}\n\nfunction Get-WB08FwProgramAssociations([string]$Store, $Programs) {\n    foreach ($filter in @(Get-NetFirewallApplicationFilter -PolicyStore $Store -ErrorAction Stop)) {\n        foreach ($program in $Programs) {\n            if (Test-WB08ProgramSame ([string]$filter.Program) $program) {\n                $associated = @($filter | Get-NetFirewallRule -ErrorAction Stop)\n                if ($associated.Count -eq 0) { throw 'PROGRAM_FILTER_ASSOCIATION_MISSING' }\n                foreach ($rule in $associated) { [pscustomobject]@{ Name = [string]$rule.Name; Program = [string]$filter.Program } }\n                break\n            }\n        }\n    }\n}\n\nfunction Get-WB08FwSnapshot($Rule) {\n    return [ordered]@{ rule = $Rule; filters = [ordered]@{\n        application = @($Rule | Get-NetFirewallApplicationFilter -ErrorAction Stop)\n        address = @($Rule | Get-NetFirewallAddressFilter -ErrorAction Stop)\n        port = @($Rule | Get-NetFirewallPortFilter -ErrorAction Stop)\n        service = @($Rule | Get-NetFirewallServiceFilter -ErrorAction Stop)\n        interface = @($Rule | Get-NetFirewallInterfaceFilter -ErrorAction Stop)\n        interfaceType = @($Rule | Get-NetFirewallInterfaceTypeFilter -ErrorAction Stop)\n        security = @($Rule | Get-NetFirewallSecurityFilter -ErrorAction Stop)\n    } }\n}\n\nfunction ConvertTo-WB08SemanticValue($Value) {\n    if ($null -eq $Value) { return $null }\n    if ($Value -is [string] -or $Value -is [bool] -or $Value -is [ValueType]) {\n        if ($Value -is [enum]) { return [string]$Value }\n        if ($Value -is [DateTime]) { return $Value.ToUniversalTime().ToString('o') }\n        return $Value\n    }\n    if ($Value -is [Collections.IDictionary]) {\n        $result = [ordered]@{}\n        foreach ($key in @($Value.Keys | Sort-Object)) { $result[[string]$key] = ConvertTo-WB08SemanticValue $Value[$key] }\n        return $result\n    }\n    if ($Value -is [Collections.IEnumerable]) {\n        $items = @(); foreach ($item in $Value) { $items += ,(ConvertTo-WB08SemanticValue $item) }\n        return ,$items\n    }\n    $properties = $Value.PSObject.Properties\n    $result = [ordered]@{}\n    # Only provider transport metadata and explicitly dynamic status are excluded.\n    $dynamic = @('CimClass', 'CimInstanceProperties', 'CimSystemProperties', 'PSComputerName', 'PSShowComputerName',\n        'RunspaceId', 'Status', 'StatusCode', 'PrimaryStatus', 'EnforcementStatus')\n    if ($null -ne $Value.PSObject.Properties['CimInstanceProperties']) {\n        $native = [ordered]@{}\n        foreach ($property in @($Value.CimInstanceProperties | Sort-Object Name)) {\n            if ($dynamic -notcontains $property.Name) {\n                $native[$property.Name] = ConvertTo-WB08SemanticValue $property.Value\n                $result[$property.Name] = $native[$property.Name]\n            }\n        }\n        # ETS may translate a same-named numeric native property into an enum,\n        # or expose another name (Name/Group/Profile/Program/Service/etc.). Keep\n        # the complete native semantics as well as all visible ETS semantics.\n        $result['nativeCimProperties'] = $native\n    }\n    foreach ($property in @($properties | Sort-Object Name)) {\n        if ($dynamic -notcontains $property.Name) {\n            $result[$property.Name] = Co`... 19899 more characters,
+    expected: /ValidateSet\([^)]*['"]Inspect['"]/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-inspect-kit.test.mjs:172:1
+✖ inspection CLI works through the active checkout alias and builds reproducible ZIPs (113.5533ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/run_main:107
+      triggerUncaughtException(
+      ^
+  
+  AssertionError [ERR_ASSERTION]: CORE_INSPECT_ENTRY_REQUIRED
+      at buildAppNetworkInspectKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-inspect-kit.mjs:96:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-inspect-kit.mjs:138:25
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '﻿[CmdletBinding()]\n' +
+      "param([ValidateSet('Apply', 'Restore')][string]$Action = 'Apply')\n" +
+      '\n' +
+      'Set-StrictMode -Version 2.0\n' +
+      "$ErrorActionPreference = 'Stop'\n" +
+      '$script:WB08NetworkSetupToolDirectory = $PSScriptRoot\n' +
+      '\n' +
+      '\n' +
+      '# Shared verbatim with the launcher. Reflection.Emit creates only an in-memory\n' +
+      '# system-API declaration; it never compiles source or writes compiler/TMP files.\n' +
+      'function Get-WB08PathNativeType {\n' +
+      "    $existing = 'WB08.Readonly.PathNative' -as [type]\n" +
+      '    if ($null -ne $existing) { return $existing }\n' +
+      "    $name = New-Object Reflection.AssemblyName('WB08ReadonlyPathIdentity')\n" +
+      '    $access = [Reflection.Emit.AssemblyBuilderAccess]::Run\n' +
+      "    if ([Reflection.Emit.AssemblyBuilder].GetMethods().Name -contains 'DefineDynamicAssembly') {\n" +
+      '        $assembly = [Reflection.Emit.AssemblyBuilder]::DefineDynamicAssembly($name, $access)\n' +
+      '    } else { $assembly = [AppDomain]::CurrentDomain.DefineDynamicAssembly($name, $access) }\n' +
+      "    $module = $assembly.DefineDynamicModule('PathIdentity')\n" +
+      "    $type = $module.DefineType('WB08.Readonly.PathNative', [Reflection.TypeAttributes]'Public, Abstract, Sealed')\n" +
+      '    $methods = @(\n' +
+      "        @{ Name = 'CreateFileW'; Result = [IntPtr]; Arguments = [type[]]@([string], [uint32], [uint32], [IntPtr], [uint32], [uint32], [IntPtr]) },\n" +
+      "        @{ Name = 'GetFinalPathNameByHandleW'; Result = [uint32]; Arguments = [type[]]@([IntPtr], [Text.StringBuilder], [uint32], [uint32]) },\n" +
+      "        @{ Name = 'CloseHandle'; Result = [bool]; Arguments = [type[]]@([IntPtr]) }\n" +
+      '    )\n' +
+      '    foreach ($declaration in $methods) {\n' +
+      "        $method = $type.DefinePInvokeMethod($declaration.Name, 'kernel32.dll',\n" +
+      "            [Reflection.MethodAttributes]'Public, Static, PinvokeImpl', [Reflection.CallingConventions]::Standard,\n" +
+      '            $declaration.Result, $declaration.Arguments, [Runtime.InteropServices.CallingConvention]::Winapi,\n' +
+      '            [Runtime.InteropServices.CharSet]::Unicode)\n' +
+      '        $method.SetImplementationFlags([Reflection.MethodImplAttributes]::PreserveSig)\n' +
+      '    }\n' +
+      '    return $type.CreateType()\n' +
+      '}\n' +
+      '\n' +
+      'function Assert-WB08PlainPathChain([string]$Path) {\n' +
+      '    $current = $Path\n' +
+      '    while (-not [string]::IsNullOrEmpty($current)) {\n' +
+      '        $attributes = $null\n' +
+      '        try { $attributes = [IO.File]::GetAttributes($current) }\n' +
+      '        catch [IO.FileNotFoundException] { }\n' +
+      '        catch [IO.DirectoryNotFoundException] { }\n' +
+      '        if ($null -ne $attributes -and ($attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {\n' +
+      '            throw "REPARSE_PATH_ANCESTOR: $current"\n' +
+      '        }\n' +
+      '        $current = [IO.Path]::GetDirectoryName($current)\n' +
+      '    }\n' +
+      '}\n' +
+      '\n' +
+      'function Get-WB08PhysicalPathIdentity([string]$Path) {\n' +
+      '    # Check the original chain before resolving aliases; a link must never vanish\n' +
+      '    # merely because its final target has an otherwise acceptable physical name.\n' +
+      '    Assert-WB08PlainPathChain $Path\n' +
+      "    $pending = New-Object 'System.Collections.Generic.Stack[string]'\n" +
+      '    $existing = $Path\n' +
+      '    while (-not [IO.Directory]::Exists($existing) -and -not [IO.File]::Exists($existing)) {\n' +
+      '        $pending.Push([IO.Path]::GetFileName($existing))\n' +
+      '        $parent = [IO.Path]::GetDirectoryName($existing)\n' +
+      "        if ([string]::IsNullOrEmpty($parent)) { throw 'PATH_IDENTITY_EXISTING_ANCESTOR_REQUIRED' }\n" +
+      '        $existing = $parent\n' +
+      '    }\n' +
+      '    $native = Get-WB08PathNativeType\n' +
+      '    # Metadata-only open, share read/write/delete, OPEN_EXISTING and directory support.\n' +
+      '    $handle = $native::CreateFileW($existing, 0, 7, [IntPtr]::Zero, 3, 0x02000000, [IntPtr]::Zero)\n' +
+      "    if ($handle -eq [IntPtr]::Zero -or $handle -eq [IntPtr](-1)) { throw 'PATH_IDENTITY_HANDLE_OPEN_FAILED' }\n" +
+      '    try {\n' +
+      '        $capacity = 512\n' +
+      '        do {\n' +
+      '            $buffer = New-Object Text.StringBuilder($capacity)\n' +
+      '            # VOLUME_NAME_GUID makes both DOS short names and SUBST drives converge.\n' +
+      '            $length = $native::GetFinalPathNameByHandleW($handle, $buffer, $capacity, 1)\n' +
+      "            if ($length -eq 0) { throw 'PATH_IDENTITY_FINAL_NAME_FAILED' }\n" +
+      '            $complete = $length -lt $capacity\n' +
+      '            if (-not $complete) { $capacity = [int]$length + 1 }\n' +
+      '        } while (-not $complete)\n' +
+      "        $identity = $buffer.ToString().TrimEnd([char[]]'\\/')\n" +
+      '    } finally { [void]$native::CloseHandle($handle) }\n' +
+      '    Assert-WB08PlainPathChain $Path\n' +
+      "    while ($pending.Count -gt 0) { $identity += '\\' + $pending.Pop() }\n" +
+      '    return $identity\n' +
+      '}\n' +
+      '\n' +
+      '\n' +
+      'function Get-WB08NetworkSetupToolRoot { return $script:WB08NetworkSetupToolDirectory }\n' +
+      '\n' +
+      'function Get-WB08Digest([byte[]]$Bytes) {\n' +
+      '    $algorithm = [Security.Cryptography.SHA256]::Create()\n' +
+      "    try { return ([BitConverter]::ToString($algorithm.ComputeHash($Bytes))).Replace('-', '').ToLowerInvariant() }\n" +
+      '    finally { $algorithm.Dispose() }\n' +
+      '}\n' +
+      '\n' +
+      'function Get-WB08NetworkSetupPlan {\n' +
+      "    $path = Join-Path (Get-WB08NetworkSetupToolRoot) 'seven-programs.json'\n" +
+      '    Assert-WB08PlainPathChain $path\n' +
+      '    $bytes = [IO.File]::ReadAllBytes($path)\n' +
+      "    $anchor = '2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6'\n" +
+      "    if ((Get-WB08Digest $bytes) -cne $anchor) { throw 'TRUSTED_SEVEN_PROGRAM_PLAN_DIGEST_MISMATCH' }\n" +
+      '    try { $plan = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json }\n' +
+      "    catch { throw 'TRUSTED_PLAN_JSON_INVALID' }\n" +
+      "    if ($plan.schemaVersion -ne 1 -or $plan.task -cne 'WB08-APP-NETWORK-20261112-R2' -or\n" +
+      "        $plan.targetMachine -cne 'DESKTOP-86A9ATK' -or $plan.groupPrefix -cne 'WB08-APP-NETWORK-20261112-R2' -or\n" +
+      "        $plan.trustedR2ManifestSha256 -cne '1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b' -or\n" +
+      "        @($plan.programs).Count -ne 7) { throw 'TRUSTED_PLAN_SCOPE_INVALID' }\n" +
+      '    return [pscustomobject]@{ plan = $plan; sha256 = $anchor }\n' +
+      '}\n' +
+      '\n' +
+      'function Get-WB08NetworkSetupIdentity {\n' +
+      '    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()\n' +
+      '    $principal = New-Object Security.Principal.WindowsPrincipal($identity)\n' +
+      '    return [pscustomobject]@{ name = $identity.Name; machine = [Environment]::MachineName\n' +
+      '        isAdministrator = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }\n' +
+      '}\n' +
+      '\n' +
+      'function Get-WB08FwProfiles { return @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop) }\n' +
+      'function Get-WB08FwRules([string]$Store) { return @(Get-NetFirewallRule -PolicyStore $Store -ErrorAction Stop) }\n' +
+      '\n' +
+      'function Test-WB08ProgramSame([string]$Left, [string]$Right) {\n' +
+      '    if ($Left.Equals($Right, [StringComparison]::OrdinalIgnoreCase)) { return $true }\n' +
+      '    $expanded = [Environment]::ExpandEnvironmentVariables($Left)\n' +
+      "    if ($expanded -notmatch '^[A-Za-z]:[\\\\/]' -or -not [IO.File]::Exists($expanded)) { return $false }\n" +
+      '    return (Get-WB08PhysicalPathIdentity ([IO.Path]::GetFullPath($expanded))).Equals(\n' +
+      '        (Get-WB08PhysicalPathIdentity $Right), [StringComparison]::OrdinalIgnoreCase)\n' +
+      '}\n' +
+      '\n' +
+      'function Get-WB08FwProgramAssociations([string]$Store, $Programs) {\n' +
+      '    foreach ($filter in @(Get-NetFirewallApplicationFilter -PolicyStore $Store -ErrorAction Stop)) {\n' +
+      '        foreach ($program in $Programs) {\n' +
+      '            if (Test-WB08ProgramSame ([string]$filter.Program) $program) {\n' +
+      '                $associated = @($filter | Get-NetFirewallRule -ErrorAction Stop)\n' +
+      "                if ($associated.Count -eq 0) { throw 'PROGRAM_FILTER_ASSOCIATION_MISSING' }\n" +
+      '                foreach ($rule in $associated) { [pscustomobject]@{ Name = [string]$rule.Name; Program = [string]$filter.Program } }\n' +
+      '                break\n' +
+      '            }\n' +
+      '        }\n' +
+      '    }\n' +
+      '}\n' +
+      '\n' +
+      'function Get-WB08FwSnapshot($Rule) {\n' +
+      '    return [ordered]@{ rule = $Rule; filters = [ordered]@{\n' +
+      '        application = @($Rule | Get-NetFirewallApplicationFilter -ErrorAction Stop)\n' +
+      '        address = @($Rule | Get-NetFirewallAddressFilter -ErrorAction Stop)\n' +
+      '        port = @($Rule | Get-NetFirewallPortFilter -ErrorAction Stop)\n' +
+      '        service = @($Rule | Get-NetFirewallServiceFilter -ErrorAction Stop)\n' +
+      '        interface = @($Rule | Get-NetFirewallInterfaceFilter -ErrorAction Stop)\n' +
+      '        interfaceType = @($Rule | Get-NetFirewallInterfaceTypeFilter -ErrorAction Stop)\n' +
+      '        security = @($Rule | Get-NetFirewallSecurityFilter -ErrorAction Stop)\n' +
+      '    } }\n' +
+      '}\n' +
+      '\n' +
+      'function ConvertTo-WB08SemanticValue($Value) {\n' +
+      '    if ($null -eq $Value) { return $null }\n' +
+      '    if ($Value -is [string] -or $Value -is [bool] -or $Value -is [ValueType]) {\n' +
+      '        if ($Value -is [enum]) { return [string]$Value }\n' +
+      "        if ($Value -is [DateTime]) { return $Value.ToUniversalTime().ToString('o') }\n" +
+      '        return $Value\n' +
+      '    }\n' +
+      '    if ($Value -is [Collections.IDictionary]) {\n' +
+      '        $result = [ordered]@{}\n' +
+      '        foreach ($key in @($Value.Keys | Sort-Object)) { $result[[string]$key] = ConvertTo-WB08SemanticValue $Value[$key] }\n' +
+      '        return $result\n' +
+      '    }\n' +
+      '    if ($Value -is [Collections.IEnumerable]) {\n' +
+      '        $items = @(); foreach ($item in $Value) { $items += ,(ConvertTo-WB08SemanticValue $item) }\n' +
+      '        return ,$items\n' +
+      '    }\n' +
+      '    $properties = $Value.PSObject.Properties\n' +
+      '    $result = [ordered]@{}\n' +
+      '    # Only provider transport metadata and explicitly dynamic status are excluded.\n' +
+      "    $dynamic = @('CimClass', 'CimInstanceProperties', 'CimSystemProperties', 'PSComputerName', 'PSShowComputerName',\n" +
+      "        'RunspaceId', 'Status', 'StatusCode', 'PrimaryStatus', 'EnforcementStatus')\n" +
+      "    if ($null -ne $Value.PSObject.Properties['CimInstanceProperties']) {\n" +
+      '        $native = [ordered]@{}\n' +
+      '        foreach ($property in @($Value.CimInstanceProperties | Sort-Object Name)) {\n' +
+      '            if ($dynamic -notcontains $property.Name) {\n' +
+      '                $native[$property.Name] = ConvertTo-WB08SemanticValue $property.Value\n' +
+      '                $result[$property.Name] = $native[$property.Name]\n' +
+      '            }\n' +
+      '        }\n' +
+      '        # ETS may translate a same-named numeric native property into an enum,\n' +
+      '        # or expose another name (Name/Group/Profile/Program/Service/etc.). Keep\n' +
+      '        # the complete native semantics as well as all visible ETS semantics.\n' +
+      "        $result['nativeCimProperties'] = $native\n" +
+      '    }\n' +
+      '    foreach ($property in @($properties | Sort-Object Name)) {\n' +
+      '        if ($dynamic -notcontains $property.Name) {\n' +
+      '            $result[$property.Name] = Co'... 19899 more characters,
+    expected: /ValidateSet\([^)]*['"]Inspect['"]/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+  
+  Node.js v24.22.1
+  
+  
+  1 !== 0
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:178:12
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:31:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:173:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-inspect-kit.test.mjs:218:1
+✖ read-only CMD only invokes the inert mock and preserves exit 0, 1 and 2 in special-character paths (1.6132ms)
+  AssertionError [ERR_ASSERTION]: CORE_INSPECT_ENTRY_REQUIRED
+      at Module.buildAppNetworkInspectKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-inspect-kit.mjs:96:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:220:29
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:31:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-inspect-kit.test.mjs:219:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `﻿[CmdletBinding()]\nparam([ValidateSet('Apply', 'Restore')][string]$Action = 'Apply')\n\nSet-StrictMode -Version 2.0\n$ErrorActionPreference = 'Stop'\n$script:WB08NetworkSetupToolDirectory = $PSScriptRoot\n\n\n# Shared verbatim with the launcher. Reflection.Emit creates only an in-memory\n# system-API declaration; it never compiles source or writes compiler/TMP files.\nfunction Get-WB08PathNativeType {\n    $existing = 'WB08.Readonly.PathNative' -as [type]\n    if ($null -ne $existing) { return $existing }\n    $name = New-Object Reflection.AssemblyName('WB08ReadonlyPathIdentity')\n    $access = [Reflection.Emit.AssemblyBuilderAccess]::Run\n    if ([Reflection.Emit.AssemblyBuilder].GetMethods().Name -contains 'DefineDynamicAssembly') {\n        $assembly = [Reflection.Emit.AssemblyBuilder]::DefineDynamicAssembly($name, $access)\n    } else { $assembly = [AppDomain]::CurrentDomain.DefineDynamicAssembly($name, $access) }\n    $module = $assembly.DefineDynamicModule('PathIdentity')\n    $type = $module.DefineType('WB08.Readonly.PathNative', [Reflection.TypeAttributes]'Public, Abstract, Sealed')\n    $methods = @(\n        @{ Name = 'CreateFileW'; Result = [IntPtr]; Arguments = [type[]]@([string], [uint32], [uint32], [IntPtr], [uint32], [uint32], [IntPtr]) },\n        @{ Name = 'GetFinalPathNameByHandleW'; Result = [uint32]; Arguments = [type[]]@([IntPtr], [Text.StringBuilder], [uint32], [uint32]) },\n        @{ Name = 'CloseHandle'; Result = [bool]; Arguments = [type[]]@([IntPtr]) }\n    )\n    foreach ($declaration in $methods) {\n        $method = $type.DefinePInvokeMethod($declaration.Name, 'kernel32.dll',\n            [Reflection.MethodAttributes]'Public, Static, PinvokeImpl', [Reflection.CallingConventions]::Standard,\n            $declaration.Result, $declaration.Arguments, [Runtime.InteropServices.CallingConvention]::Winapi,\n            [Runtime.InteropServices.CharSet]::Unicode)\n        $method.SetImplementationFlags([Reflection.MethodImplAttributes]::PreserveSig)\n    }\n    return $type.CreateType()\n}\n\nfunction Assert-WB08PlainPathChain([string]$Path) {\n    $current = $Path\n    while (-not [string]::IsNullOrEmpty($current)) {\n        $attributes = $null\n        try { $attributes = [IO.File]::GetAttributes($current) }\n        catch [IO.FileNotFoundException] { }\n        catch [IO.DirectoryNotFoundException] { }\n        if ($null -ne $attributes -and ($attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {\n            throw "REPARSE_PATH_ANCESTOR: $current"\n        }\n        $current = [IO.Path]::GetDirectoryName($current)\n    }\n}\n\nfunction Get-WB08PhysicalPathIdentity([string]$Path) {\n    # Check the original chain before resolving aliases; a link must never vanish\n    # merely because its final target has an otherwise acceptable physical name.\n    Assert-WB08PlainPathChain $Path\n    $pending = New-Object 'System.Collections.Generic.Stack[string]'\n    $existing = $Path\n    while (-not [IO.Directory]::Exists($existing) -and -not [IO.File]::Exists($existing)) {\n        $pending.Push([IO.Path]::GetFileName($existing))\n        $parent = [IO.Path]::GetDirectoryName($existing)\n        if ([string]::IsNullOrEmpty($parent)) { throw 'PATH_IDENTITY_EXISTING_ANCESTOR_REQUIRED' }\n        $existing = $parent\n    }\n    $native = Get-WB08PathNativeType\n    # Metadata-only open, share read/write/delete, OPEN_EXISTING and directory support.\n    $handle = $native::CreateFileW($existing, 0, 7, [IntPtr]::Zero, 3, 0x02000000, [IntPtr]::Zero)\n    if ($handle -eq [IntPtr]::Zero -or $handle -eq [IntPtr](-1)) { throw 'PATH_IDENTITY_HANDLE_OPEN_FAILED' }\n    try {\n        $capacity = 512\n        do {\n            $buffer = New-Object Text.StringBuilder($capacity)\n            # VOLUME_NAME_GUID makes both DOS short names and SUBST drives converge.\n            $length = $native::GetFinalPathNameByHandleW($handle, $buffer, $capacity, 1)\n            if ($length -eq 0) { throw 'PATH_IDENTITY_FINAL_NAME_FAILED' }\n            $complete = $length -lt $capacity\n            if (-not $complete) { $capacity = [int]$length + 1 }\n        } while (-not $complete)\n        $identity = $buffer.ToString().TrimEnd([char[]]'\\/')\n    } finally { [void]$native::CloseHandle($handle) }\n    Assert-WB08PlainPathChain $Path\n    while ($pending.Count -gt 0) { $identity += '\\' + $pending.Pop() }\n    return $identity\n}\n\n\nfunction Get-WB08NetworkSetupToolRoot { return $script:WB08NetworkSetupToolDirectory }\n\nfunction Get-WB08Digest([byte[]]$Bytes) {\n    $algorithm = [Security.Cryptography.SHA256]::Create()\n    try { return ([BitConverter]::ToString($algorithm.ComputeHash($Bytes))).Replace('-', '').ToLowerInvariant() }\n    finally { $algorithm.Dispose() }\n}\n\nfunction Get-WB08NetworkSetupPlan {\n    $path = Join-Path (Get-WB08NetworkSetupToolRoot) 'seven-programs.json'\n    Assert-WB08PlainPathChain $path\n    $bytes = [IO.File]::ReadAllBytes($path)\n    $anchor = '2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6'\n    if ((Get-WB08Digest $bytes) -cne $anchor) { throw 'TRUSTED_SEVEN_PROGRAM_PLAN_DIGEST_MISMATCH' }\n    try { $plan = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json }\n    catch { throw 'TRUSTED_PLAN_JSON_INVALID' }\n    if ($plan.schemaVersion -ne 1 -or $plan.task -cne 'WB08-APP-NETWORK-20261112-R2' -or\n        $plan.targetMachine -cne 'DESKTOP-86A9ATK' -or $plan.groupPrefix -cne 'WB08-APP-NETWORK-20261112-R2' -or\n        $plan.trustedR2ManifestSha256 -cne '1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b' -or\n        @($plan.programs).Count -ne 7) { throw 'TRUSTED_PLAN_SCOPE_INVALID' }\n    return [pscustomobject]@{ plan = $plan; sha256 = $anchor }\n}\n\nfunction Get-WB08NetworkSetupIdentity {\n    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()\n    $principal = New-Object Security.Principal.WindowsPrincipal($identity)\n    return [pscustomobject]@{ name = $identity.Name; machine = [Environment]::MachineName\n        isAdministrator = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }\n}\n\nfunction Get-WB08FwProfiles { return @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop) }\nfunction Get-WB08FwRules([string]$Store) { return @(Get-NetFirewallRule -PolicyStore $Store -ErrorAction Stop) }\n\nfunction Test-WB08ProgramSame([string]$Left, [string]$Right) {\n    if ($Left.Equals($Right, [StringComparison]::OrdinalIgnoreCase)) { return $true }\n    $expanded = [Environment]::ExpandEnvironmentVariables($Left)\n    if ($expanded -notmatch '^[A-Za-z]:[\\\\/]' -or -not [IO.File]::Exists($expanded)) { return $false }\n    return (Get-WB08PhysicalPathIdentity ([IO.Path]::GetFullPath($expanded))).Equals(\n        (Get-WB08PhysicalPathIdentity $Right), [StringComparison]::OrdinalIgnoreCase)\n}\n\nfunction Get-WB08FwProgramAssociations([string]$Store, $Programs) {\n    foreach ($filter in @(Get-NetFirewallApplicationFilter -PolicyStore $Store -ErrorAction Stop)) {\n        foreach ($program in $Programs) {\n            if (Test-WB08ProgramSame ([string]$filter.Program) $program) {\n                $associated = @($filter | Get-NetFirewallRule -ErrorAction Stop)\n                if ($associated.Count -eq 0) { throw 'PROGRAM_FILTER_ASSOCIATION_MISSING' }\n                foreach ($rule in $associated) { [pscustomobject]@{ Name = [string]$rule.Name; Program = [string]$filter.Program } }\n                break\n            }\n        }\n    }\n}\n\nfunction Get-WB08FwSnapshot($Rule) {\n    return [ordered]@{ rule = $Rule; filters = [ordered]@{\n        application = @($Rule | Get-NetFirewallApplicationFilter -ErrorAction Stop)\n        address = @($Rule | Get-NetFirewallAddressFilter -ErrorAction Stop)\n        port = @($Rule | Get-NetFirewallPortFilter -ErrorAction Stop)\n        service = @($Rule | Get-NetFirewallServiceFilter -ErrorAction Stop)\n        interface = @($Rule | Get-NetFirewallInterfaceFilter -ErrorAction Stop)\n        interfaceType = @($Rule | Get-NetFirewallInterfaceTypeFilter -ErrorAction Stop)\n        security = @($Rule | Get-NetFirewallSecurityFilter -ErrorAction Stop)\n    } }\n}\n\nfunction ConvertTo-WB08SemanticValue($Value) {\n    if ($null -eq $Value) { return $null }\n    if ($Value -is [string] -or $Value -is [bool] -or $Value -is [ValueType]) {\n        if ($Value -is [enum]) { return [string]$Value }\n        if ($Value -is [DateTime]) { return $Value.ToUniversalTime().ToString('o') }\n        return $Value\n    }\n    if ($Value -is [Collections.IDictionary]) {\n        $result = [ordered]@{}\n        foreach ($key in @($Value.Keys | Sort-Object)) { $result[[string]$key] = ConvertTo-WB08SemanticValue $Value[$key] }\n        return $result\n    }\n    if ($Value -is [Collections.IEnumerable]) {\n        $items = @(); foreach ($item in $Value) { $items += ,(ConvertTo-WB08SemanticValue $item) }\n        return ,$items\n    }\n    $properties = $Value.PSObject.Properties\n    $result = [ordered]@{}\n    # Only provider transport metadata and explicitly dynamic status are excluded.\n    $dynamic = @('CimClass', 'CimInstanceProperties', 'CimSystemProperties', 'PSComputerName', 'PSShowComputerName',\n        'RunspaceId', 'Status', 'StatusCode', 'PrimaryStatus', 'EnforcementStatus')\n    if ($null -ne $Value.PSObject.Properties['CimInstanceProperties']) {\n        $native = [ordered]@{}\n        foreach ($property in @($Value.CimInstanceProperties | Sort-Object Name)) {\n            if ($dynamic -notcontains $property.Name) {\n                $native[$property.Name] = ConvertTo-WB08SemanticValue $property.Value\n                $result[$property.Name] = $native[$property.Name]\n            }\n        }\n        # ETS may translate a same-named numeric native property into an enum,\n        # or expose another name (Name/Group/Profile/Program/Service/etc.). Keep\n        # the complete native semantics as well as all visible ETS semantics.\n        $result['nativeCimProperties'] = $native\n    }\n    foreach ($property in @($properties | Sort-Object Name)) {\n        if ($dynamic -notcontains $property.Name) {\n            $result[$property.Name] = Co`... 19899 more characters,
+    expected: /ValidateSet\([^)]*['"]Inspect['"]/u,
+    operator: 'match',
+    diff: 'simple'
+  }

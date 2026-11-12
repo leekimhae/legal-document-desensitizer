@@ -87,7 +87,7 @@ test('current handoff distinguishes rule setup from ordinary startup and keeps r
   assert.match(doc, /实际网络拒绝.*未验证/);
 });
 
-test('the shipped corrected kit is bound to the reviewed source while all target and product gates remain pending', () => {
+test('the historical shipped kit remains bound to its archived reviewed core and ship-time pending gates', () => {
   const base = 'artifacts/WB-08/app-network-setup-20261112';
   const receipt = json(`${base}/delivery-receipt.json`);
   assert.equal(receipt.status, 'TOOL_READY_TARGET_APPLY_PENDING');
@@ -96,7 +96,8 @@ test('the shipped corrected kit is bound to the reviewed source while all target
   const raw = read(`${base}/${receipt.package.path}`);
   assert.equal(raw.length, receipt.package.bytes);
   assert.equal(sha(raw), receipt.package.sha256);
-  assert.equal(receipt.coreSha256, sha(read('tools/wb08/set-target-app-network.ps1')));
+  const archivedCore = readEntry(resolve(root, base, receipt.package.path), 'WB08-App-Network-Setup/set-target-app-network.ps1');
+  assert.equal(receipt.coreSha256, archivedCore.sha256);
   assert.equal(receipt.coreSha256, '344a76b68a7cef7e6089e0c04511a42b5def14296fb7c26649a046b61dfd98f3');
   assert.equal(receipt.trustedPlanSha256, sha(read(`${base}/trusted-seven-programs.json`)));
   assert.equal(receipt.independentReview.hardlinkP1, 'ADDRESSED');

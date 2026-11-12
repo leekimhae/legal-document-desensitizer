@@ -1,0 +1,32 @@
+✔ the failed target return retains all original ZIP bytes and every file passes CRC and size checks (9.6994ms)
+✔ the raw report records exactly one created rule while journal and state contain no complete creation baseline (1.6288ms)
+✖ returned script and scope match the exact historical delivery, without claiming current rule contents (0.937ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.385
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-failed-return.test.mjs:59:1
+✖ returned script and scope match the exact historical delivery, without claiming current rule contents (0.937ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\app-network-continue-20261112\returned-01\receipt.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-failed-return.test.mjs:11:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-failed-return.test.mjs:12:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-failed-return.test.mjs:69:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\app-network-continue-20261112\\returned-01\\receipt.json'
+  }

@@ -1,0 +1,167 @@
+{
+  "engine": "7.6.9",
+  "sourceClass": "Microsoft.Management.Infrastructure.CimInstance",
+  "etsName": "WB08-APP-NETWORK-20261112-R2-01",
+  "etsGroup": "WB08-APP-NETWORK-20261112-R2",
+  "etsProfile": "Any",
+  "error": null,
+  "snapshot": {
+    "filters": {
+      "address": [
+        {
+          "LocalAddress": "Any",
+          "RemoteAddress": "Any",
+          "nativeCimProperties": {
+            "LocalAddress": [
+              "Any"
+            ],
+            "RemoteAddress": [
+              "Any"
+            ]
+          },
+          "LocalIP": "Any",
+          "RemoteIP": "Any"
+        }
+      ],
+      "application": [
+        {
+          "AppPath": "<synthetic-program>",
+          "Package": "Any",
+          "nativeCimProperties": {
+            "AppPath": "<synthetic-program>",
+            "Package": "Any"
+          },
+          "Program": "<synthetic-program>"
+        }
+      ],
+      "interface": [
+        {
+          "InterfaceAlias": "Any",
+          "nativeCimProperties": {
+            "InterfaceAlias": [
+              "Any"
+            ]
+          }
+        }
+      ],
+      "interfaceType": [
+        {
+          "InterfaceType": "Any",
+          "nativeCimProperties": {
+            "InterfaceType": 0
+          }
+        }
+      ],
+      "port": [
+        {
+          "DynamicTransport": "Any",
+          "IcmpType": "Any",
+          "LocalPort": "Any",
+          "Protocol": "Any",
+          "RemotePort": "Any",
+          "nativeCimProperties": {
+            "DynamicTransport": 0,
+            "IcmpType": [
+              "Any"
+            ],
+            "LocalPort": [
+              "Any"
+            ],
+            "Protocol": "Any",
+            "RemotePort": [
+              "Any"
+            ]
+          },
+          "DynamicTarget": "Any"
+        }
+      ],
+      "security": [
+        {
+          "Authentication": "NotRequired",
+          "Encryption": "NotRequired",
+          "LocalUsers": "Any",
+          "OverrideBlockRules": false,
+          "RemoteMachines": "Any",
+          "RemoteUsers": "Any",
+          "nativeCimProperties": {
+            "Authentication": 0,
+            "Encryption": 0,
+            "LocalUsers": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachines": "Any",
+            "RemoteUsers": "Any"
+          },
+          "LocalUser": "Any",
+          "RemoteMachine": "Any",
+          "RemoteUser": "Any"
+        }
+      ],
+      "service": [
+        {
+          "ServiceName": "Any",
+          "nativeCimProperties": {
+            "ServiceName": "Any"
+          },
+          "Service": "Any"
+        }
+      ]
+    },
+    "rule": {
+      "Action": "Block",
+      "Description": "synthetic-memory-only",
+      "Direction": "Outbound",
+      "DisplayName": "Synthetic rule",
+      "EdgeTraversalPolicy": "Block",
+      "ElementName": "Synthetic rule",
+      "Enabled": "True",
+      "FutureNativeCondition": "preserve-this-native-condition",
+      "InstanceID": "WB08-APP-NETWORK-20261112-R2-01",
+      "LocalOnlyMapping": false,
+      "LooseSourceMapping": false,
+      "Owner": "",
+      "Platforms": [],
+      "PolicyStoreSource": "",
+      "PolicyStoreSourceType": "Local",
+      "Profiles": 0,
+      "RuleGroup": "WB08-APP-NETWORK-20261112-R2",
+      "nativeCimProperties": {
+        "Action": 4,
+        "Description": "synthetic-memory-only",
+        "Direction": 2,
+        "DisplayName": "Synthetic rule",
+        "EdgeTraversalPolicy": 0,
+        "ElementName": "Synthetic rule",
+        "Enabled": 1,
+        "FutureNativeCondition": "preserve-this-native-condition",
+        "InstanceID": "WB08-APP-NETWORK-20261112-R2-01",
+        "LocalOnlyMapping": false,
+        "LooseSourceMapping": false,
+        "Owner": "",
+        "Platforms": [],
+        "PolicyStoreSource": "",
+        "PolicyStoreSourceType": 1,
+        "Profiles": 0,
+        "RuleGroup": "WB08-APP-NETWORK-20261112-R2"
+      },
+      "Group": "WB08-APP-NETWORK-20261112-R2",
+      "ID": "WB08-APP-NETWORK-20261112-R2-01",
+      "LSM": false,
+      "Name": "WB08-APP-NETWORK-20261112-R2-01",
+      "Platform": [],
+      "Profile": "Any"
+    }
+  },
+  "digest": "19210c51a0440abd249e603569a3e754bc19f7688661bb2d046c81a5f87dc678",
+  "roundTripDigest": "19210c51a0440abd249e603569a3e754bc19f7688661bb2d046c81a5f87dc678",
+  "changedDigests": {
+    "application": "e9fc11b8da08c78a5f6cf6d21305e5d407f893b81f2f6e6dd2e93704a2074e51",
+    "address": "0b882d8a02d363d4748b92ff2733fe0ee543a61962cc9b99f10b915f4739f6d7",
+    "port": "19fe65264e45946bba4fa2315b0403e03ceffbea13c0f4243afe8f6d61c09cd3",
+    "service": "1fd64409d90a452bee71961580e96b1d0960f5ef463cb64f000ad8070f102a8b",
+    "interface": "0af43fe12957f704b4e554df7a92780612d4a2c13c0c05f9c466a47fa09ff409",
+    "interfaceType": "1bcc985b37c79aee51dce3ed0040b6785b6fb48b4286d0277fbeed209065345a",
+    "security": "c381591db7a070e49c311d215fd34df4bb6a8237b04482b4b2f15ac1d46cbc9b"
+  },
+  "dynamicStatusDigest": "19210c51a0440abd249e603569a3e754bc19f7688661bb2d046c81a5f87dc678",
+  "getterFailureRejected": true
+}

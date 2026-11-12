@@ -1,0 +1,107 @@
+✔ real CIM/ETS semantic snapshot is identical across Windows PowerShell and PowerShell 7 (1734.3415ms)
+✔ powershell.exe: inspect-default-action reads existing snapshots without state, journal or firewall writes (785.6278ms)
+✔ powershell.exe: inspect-filter-query-failure preserves partial receipt and cannot claim completion (760.9696ms)
+✖ powershell.exe: inspect-getter-failure preserves partial receipt and cannot claim completion (778.8938ms)
+✖ powershell.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (815.2884ms)
+✔ pwsh.exe: inspect-default-action reads existing snapshots without state, journal or firewall writes (925.6927ms)
+✔ pwsh.exe: inspect-filter-query-failure preserves partial receipt and cannot claim completion (846.8829ms)
+✖ pwsh.exe: inspect-getter-failure preserves partial receipt and cannot claim completion (846.6178ms)
+✖ pwsh.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (840.0687ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 5
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8447.5648
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:397:5
+✖ powershell.exe: inspect-getter-failure preserves partial receipt and cannot claim completion (778.8938ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{19041777-db53-463d-973c-225b8fcdb15f}\Temp\wb08-app-network-setup-iyFgkL\���� & 100% !\results\run-Inspect-20261112-092406-923-bf51359c60924c5fbe48242dbea45730\report.json
+  STATUS: INSPECTED_RULES_ONLY; exit=0
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:398:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:403:3
+✖ powershell.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (815.2884ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:417:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:397:5
+✖ pwsh.exe: inspect-getter-failure preserves partial receipt and cannot claim completion (846.6178ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{19041777-db53-463d-973c-225b8fcdb15f}\Temp\wb08-app-network-setup-829ro0\���� & 100% !\results\run-Inspect-20261112-092410-342-c17e1b20ce5a4415a97c4ceb67681417\report.json
+  STATUS: INSPECTED_RULES_ONLY; exit=0
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:398:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:403:3
+✖ pwsh.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (840.0687ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:417:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

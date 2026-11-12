@@ -1,0 +1,8 @@
+BOM=true
+SCRIPT_SHA256=59a5da5e76d15f1adb2601fd53e314e5f5fdb189b7a0c21b328eef8d5d597529
+powershell.exe AST_EXIT=0 AST_OK_ActionOnly_DefaultInspect
+powershell.exe FIXED_FIVE_EVIDENCE_PINS_MATCH_ORIGINAL_ZIP=PASS
+pwsh.exe AST_EXIT=0 AST_OK_ActionOnly_DefaultInspect
+pwsh.exe FIXED_FIVE_EVIDENCE_PINS_MATCH_ORIGINAL_ZIP=PASS
+--check tests/product/wb08-app-network-setup.test.mjs EXIT=0  
+node_modules/oxlint/bin/oxlint tests/product/wb08-app-network-setup.test.mjs EXIT=0  

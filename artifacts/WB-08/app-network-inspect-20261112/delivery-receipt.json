@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "INSPECT_TOOL_READY_TARGET_SNAPSHOT_PENDING",
+  "package": {
+    "path": "package/WB08-现有禁网规则只读快照-20261112.zip",
+    "bytes": 13453,
+    "sha256": "262a9141cff4b51d5cc4f606c2b1c019b8858b3efcc7e686496808d2ad50c5b0",
+    "members": 5
+  },
+  "coreSha256": "59a5da5e76d15f1adb2601fd53e314e5f5fdb189b7a0c21b328eef8d5d597529",
+  "planSha256": "2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6",
+  "reportedOldCreatedRuleCount": 1,
+  "oldCreationBaselineAvailable": false,
+  "oldEvidenceArchive": "../app-network-continue-20261112/returned-01/original-return.zip",
+  "oldEvidenceArchiveSha256": "f1ed826b14ef017f264f48f69ad08840377706b9f12b476a318ef0126bd77ba0",
+  "tests": {
+    "coreMockAndRealMemoryCim": { "passed": 116, "failed": 0, "skipped": 0, "log": "../app-network-continue-20261112/core-cim-inspect-final-green.log" },
+    "newAndOldKit": { "passed": 16, "failed": 0, "skipped": 0, "log": "task2-kit-new8-old8-GREEN.log" },
+    "recordsAndDelivery": { "passed": 59, "failed": 0, "skipped": 0, "log": "root-records-delivery-final-green.log" }
+  },
+  "independentReview": "independent-review.md",
+  "independentTargetedMockCasesPassed": 6,
+  "independentReviewBlockers": 0,
+  "artifactVerification": "root-final-artifact-verification.json",
+  "actualTargetInspectExecuted": false,
+  "actualRulesSnapshotReceived": false,
+  "actualFirewallChangedByAgent": false,
+  "mayAdoptOrRestoreOldRule": false,
+  "mayLaunchProduct": false,
+  "actualTrafficDenialVerified": false,
+  "next": "Keep original tool directory in place; extract this kit elsewhere and run only 01-只读快照.cmd as administrator once, then return the entire new Inspect folder in one ZIP.",
+  "expectedSuccessStatus": "INSPECTED_RULES_ONLY",
+  "successMeansRulesApprovedOrProductMayStart": false,
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "independentEnvironmentVerified": false,
+    "wb08Accepted": false,
+    "wb09Ready": false
+  }
+}

@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([ValidateSet('Apply', 'Restore')][string]$Action = 'Apply')
+param([ValidateSet('Apply', 'Restore', 'Inspect')][string]$Action = 'Inspect')
 
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
@@ -111,6 +111,19 @@ function Get-WB08NetworkSetupIdentity {
         isAdministrator = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }
 }
 
+function Get-WB08NetworkSetupLegacyEvidence {
+    return [pscustomobject]@{
+        root = 'C:\Users\T\Desktop\wb-08-禁网\WB08-App-Network-Setup'
+        files = @(
+            [pscustomobject]@{ relativePath = 'set-target-app-network.ps1'; bytes = 29488; sha256 = '344a76b68a7cef7e6089e0c04511a42b5def14296fb7c26649a046b61dfd98f3' },
+            [pscustomobject]@{ relativePath = 'seven-programs.json'; bytes = 1625; sha256 = '2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6' },
+            [pscustomobject]@{ relativePath = 'state/state.json'; bytes = 3269; sha256 = '0a7e01640c8b14f7b40b0644c5d031b2b22457a6a218d409b2e88146a8bbd394' },
+            [pscustomobject]@{ relativePath = 'state/journal.jsonl'; bytes = 104; sha256 = 'a2d0bd6329ac63bc56cfbe14762fe7bd99b3033a6a1cdcc5a8f08799e6e63552' },
+            [pscustomobject]@{ relativePath = 'results/run-Apply-20261112-085805-691-00dc854f9dc7475ca6047bc7eae4936b/report.json'; bytes = 4506; sha256 = '964fef6a9d37b7eebde29af7d43883db7d54f1e4e26562cb4e0113ba9f4165b8' }
+        )
+    }
+}
+
 function Get-WB08FwProfiles { return @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop) }
 function Get-WB08FwRules([string]$Store) { return @(Get-NetFirewallRule -PolicyStore $Store -ErrorAction Stop) }
 
@@ -164,17 +177,28 @@ function ConvertTo-WB08SemanticValue($Value) {
         return ,$items
     }
     $properties = $Value.PSObject.Properties
-    if ($null -ne $Value.PSObject.Properties['CimInstanceProperties']) { $properties = $Value.CimInstanceProperties }
     $result = [ordered]@{}
     # Only provider transport metadata and explicitly dynamic status are excluded.
     $dynamic = @('CimClass', 'CimInstanceProperties', 'CimSystemProperties', 'PSComputerName', 'PSShowComputerName',
         'RunspaceId', 'Status', 'StatusCode', 'PrimaryStatus', 'EnforcementStatus')
+    if ($null -ne $Value.PSObject.Properties['CimInstanceProperties']) {
+        $native = [ordered]@{}
+        foreach ($property in @($Value.CimInstanceProperties | Sort-Object Name)) {
+            if ($dynamic -notcontains $property.Name) {
+                $native[$property.Name] = ConvertTo-WB08SemanticValue ($property.PSObject.Properties['Value'].get_Value())
+                $result[$property.Name] = $native[$property.Name]
+            }
+        }
+        # ETS may translate a same-named numeric native property into an enum,
+        # or expose another name (Name/Group/Profile/Program/Service/etc.). Keep
+        # the complete native semantics as well as all visible ETS semantics.
+        $result['nativeCimProperties'] = $native
+    }
     foreach ($property in @($properties | Sort-Object Name)) {
         if ($dynamic -notcontains $property.Name) {
-            $propertyValue = $property.Value
-            $adapted = $Value.PSObject.Properties[$property.Name]
-            if ($null -ne $adapted) { $propertyValue = $adapted.Value }
-            $result[$property.Name] = ConvertTo-WB08SemanticValue $propertyValue
+            # PS's normal .Value binder silently returns null for a throwing
+            # ScriptProperty getter. Calling the accessor preserves the failure.
+            $result[$property.Name] = ConvertTo-WB08SemanticValue ($property.get_Value())
         }
     }
     return $result
@@ -316,11 +340,11 @@ function Assert-WB08RuleScope($Snapshot, $Specification, $Plan) {
 }
 
 function Invoke-WB08TargetAppNetwork {
-    param([ValidateSet('Apply', 'Restore')][string]$Action)
-    $exitCode = 2; $stage = 'trusted-plan'; $output = $null; $plan = $null; $journalStream = $null
+    param([ValidateSet('Apply', 'Restore', 'Inspect')][string]$Action)
+    $exitCode = 2; $stage = 'trusted-plan'; $output = $null; $plan = $null; $journalStream = $null; $legacyEvidence = $null
     $report = [ordered]@{ schemaVersion = 1; action = $Action; status = 'REJECTED'; utc = [DateTime]::UtcNow.ToString('o')
         identity = $null; planSha256 = $null; softwareRoot = $null; programs = @(); profiles = @(); beforeRules = @(); afterRules = @()
-        attempted = @(); created = @(); owned = @(); removed = @(); absent = @(); errors = @()
+        attempted = @(); created = @(); owned = @(); removed = @(); absent = @(); errors = @(); inspect = $null
         productExecuted = $false; firewallChanged = $false; globalProfilesChanged = $false; actualConnectivityTested = $false
         gates = [ordered]@{ functionalAcceptance = $false; formalAcceptance = $false; cleanEnvironmentVerified = $false
             distributionAllowed = $false; productionReady = $false; powerLossTested = $false; wb09HandoffReady = $false } }
@@ -337,9 +361,19 @@ function Invoke-WB08TargetAppNetwork {
         foreach ($spec in $specifications) { Assert-WB08PlainPathChain $spec.program }
         $results = Join-Path $tool 'results'
         Assert-WB08WritePath $results $plan.softwareRoot
+        if ($Action -eq 'Inspect') {
+            $legacyEvidence = Get-WB08NetworkSetupLegacyEvidence
+            $report.inspect = [ordered]@{ legacyRoot = $legacyEvidence.root; evidence = @(); stores = @(); completedQueries = @(); queriesComplete = $false }
+            Assert-WB08PlainPathChain $legacyEvidence.root
+            if (-not [IO.Directory]::Exists($legacyEvidence.root)) { throw 'FIXED_OLD_TOOL_ROOT_MISSING' }
+            Assert-WB08WritePath $tool $legacyEvidence.root
+            Assert-WB08WritePath $results $legacyEvidence.root
+            foreach ($file in $legacyEvidence.files) { Assert-WB08PlainPathChain (Join-Path $legacyEvidence.root $file.relativePath) }
+        }
         [void][IO.Directory]::CreateDirectory($results)
         $output = Join-Path $results ('run-' + $Action + '-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff') + '-' + [Guid]::NewGuid().ToString('N'))
         Assert-WB08WritePath $output $plan.softwareRoot
+        if ($Action -eq 'Inspect') { Assert-WB08WritePath $output $legacyEvidence.root }
         $null = New-Item -Path $output -ItemType Directory -ErrorAction Stop
         $stage = 'identity'
         $identity = Get-WB08NetworkSetupIdentity; $report.identity = $identity
@@ -347,7 +381,61 @@ function Invoke-WB08TargetAppNetwork {
         if ([string]$identity.machine -cne [string]$plan.targetMachine) { throw 'FIXED_TARGET_MACHINE_REQUIRED' }
         $scope = [ordered]@{ task = $plan.task; machine = $plan.targetMachine; softwareRoot = $plan.softwareRoot
             groupPrefix = $plan.groupPrefix; programs = @($plan.programs) }
-        if ($Action -eq 'Apply') {
+        if ($Action -eq 'Inspect') {
+            # The old tool and every old receipt remain input data, never code or
+            # writable state. This branch never opens a journal or checks exe pins.
+            $stage = 'inspect-fixed-old-evidence'
+            foreach ($file in $legacyEvidence.files) {
+                $path = Join-Path $legacyEvidence.root $file.relativePath
+                Assert-WB08PlainPathChain $path
+                $observed = [ordered]@{ relativePath = $file.relativePath; expectedBytes = $file.bytes; expectedSha256 = $file.sha256
+                    actualBytes = $null; actualSha256 = $null; matched = $false }
+                $report.inspect.evidence += @($observed)
+                if (-not [IO.File]::Exists($path)) { throw 'FIXED_OLD_EVIDENCE_FILE_MISSING' }
+                $exitCode = 1
+                $stream = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+                try {
+                    $observed.actualBytes = $stream.Length
+                    $algorithm = [Security.Cryptography.SHA256]::Create()
+                    try { $observed.actualSha256 = ([BitConverter]::ToString($algorithm.ComputeHash($stream))).Replace('-', '').ToLowerInvariant() }
+                    finally { $algorithm.Dispose() }
+                } finally { $stream.Dispose() }
+                $exitCode = 2
+                $observed.matched = $observed.actualBytes -eq $file.bytes -and $observed.actualSha256 -ceq $file.sha256
+                if (-not $observed.matched) { throw 'FIXED_OLD_EVIDENCE_BYTES_CHANGED_NO_MUTATION' }
+                $report.inspect.completedQueries += @('old-evidence:' + $file.relativePath)
+            }
+            $exitCode = 1
+            foreach ($store in @('PersistentStore', 'ActiveStore')) {
+                $stage = 'inspect-' + $store + '-rules'
+                $rules = @(Get-WB08FwRules $store)
+                $report.inspect.completedQueries += @($store + ':rules')
+                $stage = 'inspect-' + $store + '-program-associations'
+                $associations = @(Get-WB08FwProgramAssociations $store @($specifications | ForEach-Object { $_.program }))
+                $report.inspect.completedQueries += @($store + ':program-associations')
+                $storeReport = [ordered]@{ store = $store; programAssociations = $associations; rules = @() }
+                $report.inspect.stores += @($storeReport)
+                foreach ($rule in $rules) {
+                    $name = [string]$rule.Name; $group = [string]$rule.Group
+                    $relevant = $name.StartsWith($plan.groupPrefix, [StringComparison]::OrdinalIgnoreCase) -or
+                        $group.StartsWith($plan.groupPrefix, [StringComparison]::OrdinalIgnoreCase) -or
+                        $name.StartsWith('WB08-OCR-DIAG-20261109', [StringComparison]::OrdinalIgnoreCase) -or
+                        $group.StartsWith('WB08-OCR-DIAG-20261109', [StringComparison]::OrdinalIgnoreCase) -or
+                        @($associations | Where-Object { [string]$_.Name -ceq $name }).Count -gt 0
+                    if (-not $relevant) { continue }
+                    $stage = 'inspect-' + $store + '-snapshot:' + $name
+                    $snapshot = ConvertTo-WB08SemanticValue (Get-WB08FwSnapshot $rule)
+                    $entry = [ordered]@{ store = $store; sourceType = $rule.GetType().FullName; etsTypeNames = @($rule.PSObject.TypeNames); snapshot = $snapshot }
+                    $storeReport.rules += @($entry)
+                    foreach ($kind in @('application', 'address', 'port', 'service', 'interface', 'interfaceType', 'security')) {
+                        if (@($snapshot.filters.$kind).Count -eq 0) { throw ('INSPECT_FILTER_QUERY_INCOMPLETE:' + $kind) }
+                    }
+                    $report.inspect.completedQueries += @($store + ':snapshot:' + $name)
+                }
+            }
+            $report.inspect.queriesComplete = $true
+            $report.status = 'INSPECTED_RULES_ONLY'; $exitCode = 0
+        } elseif ($Action -eq 'Apply') {
             if ([IO.Directory]::Exists($stateDirectory) -or [IO.File]::Exists($stateDirectory)) { throw 'EXISTING_STATE_REFUSE_REPEAT_APPLY' }
             $stage = 'seven-program-pins'; Assert-WB08CurrentPins $specifications
             $stage = 'profiles'; $exitCode = 1; $profiles = @(Get-WB08FwProfiles); $exitCode = 2
@@ -461,7 +549,10 @@ function Invoke-WB08TargetAppNetwork {
         if ($exitCode -eq 2) { $report.status = 'REJECTED' } else { $report.status = 'ERROR' }
     } finally { if ($null -ne $journalStream) { $journalStream.Dispose() } }
     if ($null -ne $output -and [IO.Directory]::Exists($output)) {
-        try { Write-WB08NewJson (Join-Path $output 'report.json') $report $plan.softwareRoot }
+        try {
+            if ($Action -eq 'Inspect') { Assert-WB08WritePath (Join-Path $output 'report.json') $legacyEvidence.root }
+            Write-WB08NewJson (Join-Path $output 'report.json') $report $plan.softwareRoot
+        }
         catch { $exitCode = 1; Write-Host ('REPORT_WRITE_ERROR: ' + $_.Exception.Message) }
         Write-Host ('REPORT: ' + (Join-Path $output 'report.json'))
     }

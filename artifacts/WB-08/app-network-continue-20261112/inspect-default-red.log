@@ -1,0 +1,55 @@
+✖ powershell.exe: inspect-default-action reads existing snapshots without state, journal or firewall writes (716.5932ms)
+✖ pwsh.exe: inspect-default-action reads existing snapshots without state, journal or firewall writes (867.3247ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1690.5927
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:371:5
+✖ powershell.exe: inspect-default-action reads existing snapshots without state, journal or firewall writes (716.5932ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{b264b468-0c18-4315-ac3d-ebde39b08aa7}\Temp\wb08-app-network-setup-mihD2y\���� & 100% !\results\run-Apply-20261112-092316-119-dd437e2118bf439e9b25d2d51ac7766a\report.json
+  STATUS: REJECTED; exit=2
+  preexisting-rules: EXISTING_DEDICATED_RULE_COLLISION
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:372:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:371:5
+✖ pwsh.exe: inspect-default-action reads existing snapshots without state, journal or firewall writes (867.3247ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{b264b468-0c18-4315-ac3d-ebde39b08aa7}\Temp\wb08-app-network-setup-3y9w9E\���� & 100% !\results\run-Apply-20261112-092316-960-4f73db5bb1dd4080a0f922439002f286\report.json
+  STATUS: REJECTED; exit=2
+  preexisting-rules: EXISTING_DEDICATED_RULE_COLLISION
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:372:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

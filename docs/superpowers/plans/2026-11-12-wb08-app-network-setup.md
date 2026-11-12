@@ -49,6 +49,8 @@
 
 ## 审阅接续
 
+当前接续：失败原ZIP已收，report仅01创建、无完整baseline；CIM/ETS修复及仅Inspect工具已备，见[新只读计划](2026-11-12-wb08-app-network-inspect.md)。本旧设置/恢复计划保留历史，原01/02不重跑，产品首页暂停；现场完整规则/七filter快照回交前不进行Continue或旧Restore。
+
 **最新原T停点：实际Apply ERROR/exit1，persistent-created-readback缺Name；已暂停普通首页和原Apply/Restore。** 截图及内存CIM＋ETS最小复现见[失败定位](../../../artifacts/WB-08/app-network-setup-20261112/returned-failure-01/diagnosis.md)。实现遗漏NetSecurity ETS字段在双引擎已复现，原81项mock未覆盖该形状；尚未修实现，实际创建数量/完整状态与目标唯一根因待整个原工具目录回交。下面勾选仅代表历史工具准备，不能作为现场成功或继续启动准入。
 
 首版core `963e099a…628fd7` 的75项mock虽通过，独审仍在PS5.1/7合成复现journal硬链接写源P1；未交付ZIP `f7bee213…49c23c`已封存至`task2-blocked-candidate/`，原失败、复现与报告保留。按上面新增的句柄检查要求定点修复、补反例及复审，最终包身份以随后交付记录为准。未实际设置原机或开发机规则。

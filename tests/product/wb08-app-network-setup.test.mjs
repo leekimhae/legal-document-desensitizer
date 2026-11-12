@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,107 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const quote = value => `'${value.replaceAll("'", "''")}'`;
 const members = ['runtime/electron/electron.exe', '.runtime/python/python.exe', '.runtime/mineru-3.4.5-cpu/python/python.exe',
   'out/native/MineruHost.exe', 'out/native/SidecarHost.exe', 'out/native/PathBroker.exe', 'out/native/SecretPrompt.exe'];
+
+function invokeRealCimSemantics(engine) {
+  const home = mkdtempSync(join(tmpdir(), 'wb08-network-real-cim-'));
+  const output = join(home, 'observed.json'); const harness = join(home, 'cim-fixture.ps1');
+  writeFileSync(harness, '\uFEFF' + `
+$ErrorActionPreference='Stop'
+. ${quote(source)}
+$systemModule=Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/Modules/NetSecurity'
+# Load only static system formatting helpers and type metadata. Never import
+# NetSecurity or query a CIM/firewall provider. Enum definitions are emitted in memory.
+[void][Reflection.Assembly]::LoadFrom((Join-Path $systemModule 'Microsoft.Windows.Firewall.Commands.dll'))
+[xml]$cdxml=[IO.File]::ReadAllText((Join-Path $systemModule 'NetFirewallRule.cmdletDefinition.cdxml'))
+$assemblyName=[Reflection.AssemblyName]::new('WB08FixtureNetSecurityEnums')
+if([Reflection.Emit.AssemblyBuilder].GetMethods().Name -contains 'DefineDynamicAssembly'){$assembly=[Reflection.Emit.AssemblyBuilder]::DefineDynamicAssembly($assemblyName,[Reflection.Emit.AssemblyBuilderAccess]::Run)}
+else{$assembly=[AppDomain]::CurrentDomain.DefineDynamicAssembly($assemblyName,[Reflection.Emit.AssemblyBuilderAccess]::Run)}
+$module=$assembly.DefineDynamicModule('Enums')
+foreach($definition in $cdxml.PowerShellMetadata.Enums.Enum){
+ $underlying=[type]([string]$definition.UnderlyingType)
+ $enum=$module.DefineEnum(('Microsoft.PowerShell.Cmdletization.GeneratedTypes.'+$definition.EnumName),[Reflection.TypeAttributes]::Public,$underlying)
+ if($definition.HasAttribute('BitwiseFlags') -and $definition.BitwiseFlags -eq 'true'){
+  $flags=[Reflection.Emit.CustomAttributeBuilder]::new([FlagsAttribute].GetConstructor([type[]]@()),[object[]]@());$enum.SetCustomAttribute($flags)
+ }
+ foreach($literal in $definition.Value){[void]$enum.DefineLiteral([string]$literal.Name,[Convert]::ChangeType([string]$literal.Value,$underlying,[Globalization.CultureInfo]::InvariantCulture))}
+ [void]$enum.CreateType()
+}
+Update-TypeData -PrependPath (Join-Path $systemModule 'NetSecurity.types.ps1xml') -ErrorAction Stop
+function New-MemoryCim([string]$Class,$Properties){
+ $instance=[Microsoft.Management.Infrastructure.CimInstance]::new($Class,'root/standardcimv2')
+ foreach($key in $Properties.Keys){$instance.CimInstanceProperties.Add([Microsoft.Management.Infrastructure.CimProperty]::Create($key,$Properties[$key],[Microsoft.Management.Infrastructure.CimFlags]::None))}
+ return $instance
+}
+$group='WB08-APP-NETWORK-20261112-R2';$program=Join-Path ${quote(home)} 'inert.exe'
+$rule=New-MemoryCim 'MSFT_NetFirewallRule' ([ordered]@{
+ InstanceID=$group+'-01';RuleGroup=$group;DisplayName='Synthetic rule';ElementName='Synthetic rule';Description='synthetic-memory-only'
+ Enabled=[uint16]1;Profiles=[uint16]0;Platforms=[string[]]@();Direction=[uint16]2;Action=[uint16]4;EdgeTraversalPolicy=[uint16]0
+ LooseSourceMapping=$false;LocalOnlyMapping=$false;Owner='';PolicyStoreSource='';PolicyStoreSourceType=[uint16]1
+ PrimaryStatus=[uint16]1;Status='OK';StatusCode=[uint32]0;EnforcementStatus=[uint16[]]@(1);FutureNativeCondition='preserve-this-native-condition'
+})
+$script:MemoryFilters=[ordered]@{
+ application=New-MemoryCim 'MSFT_NetApplicationFilter' ([ordered]@{AppPath=$program;Package='Any'})
+ address=New-MemoryCim 'MSFT_NetAddressFilter' ([ordered]@{LocalAddress=[string[]]@('Any');RemoteAddress=[string[]]@('Any')})
+ port=New-MemoryCim 'MSFT_NetProtocolPortFilter' ([ordered]@{Protocol='Any';LocalPort=[string[]]@('Any');RemotePort=[string[]]@('Any');IcmpType=[string[]]@('Any');DynamicTransport=[uint32]0})
+ service=New-MemoryCim 'MSFT_NetServiceFilter' ([ordered]@{ServiceName='Any'})
+ interface=New-MemoryCim 'MSFT_NetInterfaceFilter' ([ordered]@{InterfaceAlias=[string[]]@('Any')})
+ interfaceType=New-MemoryCim 'MSFT_NetInterfaceTypeFilter' ([ordered]@{InterfaceType=[uint32]0})
+ security=New-MemoryCim 'MSFT_NetNetworkLayerSecurityFilter' ([ordered]@{Authentication=[uint16]0;Encryption=[uint16]0;OverrideBlockRules=$false;LocalUsers='Any';RemoteUsers='Any';RemoteMachines='Any'})
+}
+# Exercise the production snapshot adapter with every provider cmdlet mocked.
+function Get-NetFirewallApplicationFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.application}}
+function Get-NetFirewallAddressFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.address}}
+function Get-NetFirewallPortFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.port}}
+function Get-NetFirewallServiceFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.service}}
+function Get-NetFirewallInterfaceFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.interface}}
+function Get-NetFirewallInterfaceTypeFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.interfaceType}}
+function Get-NetFirewallSecurityFilter {param([Parameter(ValueFromPipeline)]$InputObject)process{$script:MemoryFilters.security}}
+function Get-NetFirewallRule {throw 'REAL_FIREWALL_PROVIDER_FORBIDDEN'}
+function Get-NetFirewallProfile {throw 'REAL_FIREWALL_PROVIDER_FORBIDDEN'}
+function New-NetFirewallRule {throw 'REAL_FIREWALL_MUTATION_FORBIDDEN'}
+function Remove-NetFirewallRule {throw 'REAL_FIREWALL_MUTATION_FORBIDDEN'}
+$observed=[ordered]@{engine=$PSVersionTable.PSVersion.ToString();sourceClass=$rule.GetType().FullName;etsName=[string]$rule.Name;etsGroup=[string]$rule.Group;etsProfile=[string]$rule.Profile;error=$null}
+try{
+ $snapshot=ConvertTo-WB08SemanticValue (Get-WB08FwSnapshot $rule)
+ Assert-WB08RuleScope $snapshot ([pscustomobject]@{name=$group+'-01';program=$program}) ([pscustomobject]@{groupPrefix=$group})
+ $roundTrip=($snapshot|ConvertTo-Json -Depth 50)|ConvertFrom-Json
+ Assert-WB08RuleScope $roundTrip ([pscustomobject]@{name=$group+'-01';program=$program}) ([pscustomobject]@{groupPrefix=$group})
+ $observed.snapshot=$snapshot;$observed.digest=Get-WB08SemanticDigest $snapshot;$observed.roundTripDigest=Get-WB08SemanticDigest $roundTrip
+ $changes=[ordered]@{}
+ foreach($change in @(@('application','AppPath','other.exe'),@('address','RemoteAddress',[string[]]@('10.0.0.1')),@('port','RemotePort',[string[]]@('443')),@('service','ServiceName','other-service'),@('interface','InterfaceAlias',[string[]]@('Ethernet')),@('interfaceType','InterfaceType',[uint32]1),@('security','RemoteMachines','changed-security'))){
+  $filter=$script:MemoryFilters[$change[0]];$original=$filter.CimInstanceProperties[$change[1]].Value
+  $filter.CimInstanceProperties[$change[1]].Value=$change[2]
+  $changes[$change[0]]=(Get-WB08SemanticDigest (ConvertTo-WB08SemanticValue (Get-WB08FwSnapshot $rule)))
+  $filter.CimInstanceProperties[$change[1]].Value=$original
+ }
+ $observed.changedDigests=$changes
+ $rule.CimInstanceProperties['Status'].Value='transient-provider-status'
+ $observed.dynamicStatusDigest=Get-WB08SemanticDigest (ConvertTo-WB08SemanticValue (Get-WB08FwSnapshot $rule))
+ $rule|Add-Member -MemberType ScriptProperty -Name FailingVisibleCondition -Value {throw 'SYNTHETIC_ETS_GETTER_FAILED'}
+ $observed.getterFailureRejected=$false
+ try{[void](ConvertTo-WB08SemanticValue $rule)}catch{$observed.getterFailureRejected=$true}
+}catch{$observed.error=[ordered]@{message=$_.Exception.Message;stack=$_.ScriptStackTrace}}
+[IO.File]::WriteAllText(${quote(output)},($observed|ConvertTo-Json -Depth 50),[Text.UTF8Encoding]::new($false))
+`, 'utf8');
+  try {
+    const run = spawnSync(engine, ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', harness], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+    assert.ifError(run.error); assert.equal(run.status, 0, run.stdout + run.stderr);
+    const observed = JSON.parse(readFileSync(output, 'utf8'));
+    const recorded = structuredClone(observed);
+    if (recorded.snapshot) {
+      for (const row of recorded.snapshot.filters.application) {
+        row.Program = '<synthetic-program>';
+        if (row.nativeCimProperties) row.nativeCimProperties.AppPath = '<synthetic-program>';
+        row.AppPath = '<synthetic-program>';
+      }
+    }
+    writeFileSync(resolve(repo, `artifacts/WB-08/app-network-continue-20261112/cim-${engine}-observed.json`), JSON.stringify(recorded, null, 2));
+    return { ...observed, normalizedSnapshot: recorded.snapshot };
+  } finally {
+    assert.equal(dirname(resolve(home)), resolve(tmpdir())); assert.ok(basename(home).startsWith('wb08-network-real-cim-'));
+    rmSync(home, { recursive: true });
+  }
+}
 
 function snapshot(folder) {
   return readdirSync(folder).sort().flatMap(name => {
@@ -44,6 +145,39 @@ function invoke(engine, scenario = 'apply') {
   }
   let tool = kit;
   let substDrive;
+  let legacy = null;
+  if (scenario.startsWith('inspect-')) {
+    legacy = { root: join(home, 'Original Tool Root'), files: [] }; mkdirSync(legacy.root);
+    for (const name of ['set-target-app-network.ps1', 'seven-programs.json', 'state/state.json', 'state/journal.jsonl', 'results/original/report.json']) {
+      const path = join(legacy.root, name); mkdirSync(dirname(path), { recursive: true });
+      const bytes = Buffer.from(`synthetic immutable old evidence: ${name}`); writeFileSync(path, bytes);
+      legacy.files.push({ relativePath: name, bytes: bytes.length, sha256: sha(bytes) });
+    }
+    if (scenario === 'inspect-evidence-drift') writeFileSync(join(legacy.root, 'state/state.json'), 'changed legacy evidence');
+    if (scenario === 'inspect-without-executables') for (const member of members) unlinkSync(join(app, member));
+    if (scenario === 'inspect-tool-inside-legacy' || scenario === 'inspect-tool-short-legacy') {
+      const inside = join(legacy.root, 'new-inspector'); mkdirSync(inside);
+      tool = scenario === 'inspect-tool-short-legacy' ? join(shortPath(legacy.root), 'new-inspector') : inside;
+    }
+    if (scenario === 'inspect-legacy-inside-tool') {
+      const previous = legacy.root; legacy.root = join(kit, 'Original Tool Root');
+      mkdirSync(legacy.root);
+      for (const file of legacy.files) { const path = join(legacy.root, file.relativePath); mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, readFileSync(join(previous, file.relativePath))); }
+    }
+    if (scenario === 'inspect-legacy-junction') {
+      const link = join(home, 'old-root-link'); symlinkSync(legacy.root, link, 'junction'); legacy.root = link;
+    }
+    if (scenario === 'inspect-tool-subst-legacy' || scenario === 'inspect-legacy-subst-tool') {
+      const inside = join(legacy.root, 'new-inspector'); mkdirSync(inside);
+      for (const letter of ['Z', 'Y', 'X', 'W', 'V', 'U']) {
+        if (spawnSync('subst.exe', [`${letter}:`, home], { windowsHide: true }).status === 0) { substDrive = `${letter}:`; break; }
+      }
+      assert.ok(substDrive);
+      const aliasRoot = join(substDrive + '\\', basename(legacy.root));
+      if (scenario === 'inspect-tool-subst-legacy') tool = join(aliasRoot, 'new-inspector');
+      else { legacy.root = aliasRoot; tool = inside; }
+    }
+  }
   if (scenario === 'tool-inside-source') { tool = join(app, 'inside-kit'); mkdirSync(tool); }
   if (scenario === 'tool-short-source') { const inside = join(app, 'inside-kit'); mkdirSync(inside); tool = join(shortPath(app), 'inside-kit'); }
   if (scenario === 'tool-junction') { tool = join(home, 'linked-kit'); symlinkSync(kit, tool, 'junction'); }
@@ -62,9 +196,10 @@ function invoke(engine, scenario = 'apply') {
   if (scenario === 'pin-mismatch') writeFileSync(join(app, members[3]), 'changed pin');
   if (scenario === 'pin-hash-mismatch') writeFileSync(join(app, members[6]), Buffer.alloc(readFileSync(join(app, members[6])).length, 0));
   if (scenario === 'existing-state') { mkdirSync(join(kit, 'state')); writeFileSync(join(kit, 'state', 'state.json'), 'keep original'); }
-  const fixtureFile = join(home, 'fixture.json'); writeFileSync(fixtureFile, JSON.stringify({ scenario, plan, tool }));
+  const fixtureFile = join(home, 'fixture.json'); writeFileSync(fixtureFile, JSON.stringify({ scenario, plan, tool, legacy }));
   const summary = join(home, 'summary.json'); const harness = join(home, 'fixture.ps1');
   const before = snapshot(app);
+  const legacyBefore = legacy ? snapshot(legacy.root) : null;
   writeFileSync(harness, '\uFEFF' + `
 $ErrorActionPreference='Stop'
 . ${quote(source)}
@@ -73,11 +208,27 @@ $script:Rules=@();$script:Creates=@();$script:Removes=@();$script:Unsafe=0
 $script:RestorePhase=$false;$script:LateLinkCreated=$null;$script:ReplacementBlocked=$null;$script:LateLinkBefore=$null
 function Get-WB08NetworkSetupToolRoot {$script:F.tool}
 function Get-WB08NetworkSetupPlan {[pscustomobject]@{plan=$script:F.plan;sha256='${'a'.repeat(64)}'}}
-function Get-WB08NetworkSetupIdentity {[pscustomobject]@{name='SYNTHETIC\\tester';machine=$(if($script:F.scenario -eq 'wrong-host'){'OTHER'}else{'SYNTHETIC-HOST'});isAdministrator=($script:F.scenario -ne 'non-admin')}}
+function Get-WB08NetworkSetupLegacyEvidence {$script:F.legacy}
+function Get-WB08NetworkSetupIdentity {[pscustomobject]@{name='SYNTHETIC\\tester';machine=$(if($script:F.scenario -in @('wrong-host','inspect-wrong-host')){'OTHER'}else{'SYNTHETIC-HOST'});isAdministrator=($script:F.scenario -notin @('non-admin','inspect-non-admin'))}}
 function Get-WB08FwProfiles {
  foreach($name in @('Domain','Private','Public')){[pscustomobject]@{Name=$name;Enabled=$(if($script:F.scenario -eq 'profile-disabled'){'False'}else{'True'});DefaultOutboundAction='Allow';AllowLocalFirewallRules=$(if($script:F.scenario -eq 'profile-local-denied'){'False'}else{'True'})}}
 }
 function Get-WB08FwRules {param($Store)
+ if($script:F.scenario -like 'inspect-*'){
+  if($script:F.scenario -eq 'inspect-query-failure' -and $Store -eq 'ActiveStore'){throw 'SYNTHETIC_ACTIVE_STORE_QUERY_FAILED'}
+  if($script:Rules.Count -eq 0){
+   $program=Join-Path $script:F.plan.softwareRoot 'runtime/electron/electron.exe'
+   foreach($name in @($script:F.plan.groupPrefix+'-01','UU-synthetic-allowed')){
+    $rule=[pscustomobject]@{Name=$name;Group=$(if($name -like 'UU-*'){'unrelated'}else{$script:F.plan.groupPrefix});Description='observed-memory-only';Enabled='True';Profile='Any';Direction='Outbound';Action='Block'}
+    $filters=[pscustomobject]@{application=@([pscustomobject]@{Program=$program;Package='Any'})}
+    foreach($kind in @('address','port','service','interface','interfaceType','security')){$filters|Add-Member -MemberType NoteProperty -Name $kind -Value @([pscustomobject]@{Synthetic='Any'})}
+    $script:Rules+=@([pscustomobject]@{rule=$rule;filters=$filters})
+   }
+   if($script:F.scenario -eq 'inspect-unexpected-rule'){
+    $extra=($script:Rules[0]|ConvertTo-Json -Depth 30)|ConvertFrom-Json;$extra.rule.Name=$script:F.plan.groupPrefix+'-99';$extra.rule.Action='Allow';$extra.rule.Profile='Private';$script:Rules+=@($extra)
+   }
+  }
+ }
  if($script:F.scenario -eq 'restore-journal-late-hardlink' -and $script:RestorePhase -and $Store -eq 'PersistentStore' -and $null -eq $script:LateLinkCreated){
   $journal=Join-Path $script:F.tool 'state/journal.jsonl';$sourceJournal=Join-Path $script:F.plan.softwareRoot 'source-journal.jsonl'
   try {New-Item -ItemType HardLink -Path $sourceJournal -Target $journal -ErrorAction Stop|Out-Null;$script:LateLinkCreated=$true}
@@ -91,13 +242,16 @@ function Get-WB08FwRules {param($Store)
  }
 }
 function Get-WB08FwProgramAssociations {param($Store,$Programs)
+ if($script:F.scenario -like 'inspect-*'){[pscustomobject]@{Name=$script:F.plan.groupPrefix+'-01';Program=$Programs[0]}}
  if($script:F.scenario -eq 'existing-program'){[pscustomobject]@{Name='unrelated-program-rule';Program=$Programs[0]}}
 }
 function Get-WB08FwSnapshot {param($Rule)
+ if($script:F.scenario -eq 'inspect-filter-query-failure'){throw 'SYNTHETIC_FILTER_QUERY_FAILED'}
  $row=@($script:Rules|Where-Object{$_.rule.Name -eq $Rule.Name})
  if($row.Count -ne 1){throw 'MOCK_SNAPSHOT_MISSING'}
  $copy=($row[0]|ConvertTo-Json -Depth 30)|ConvertFrom-Json
  $copy.rule=$Rule
+ if($script:F.scenario -eq 'inspect-getter-failure'){$copy.rule|Add-Member -MemberType ScriptProperty -Name FailingCondition -Value {throw 'SYNTHETIC_ETS_GETTER_FAILED'}}
  $copy
 }
 function New-NetFirewallRule {
@@ -129,7 +283,7 @@ function Set-NetFirewallProfile {$script:Unsafe++;throw 'GLOBAL_PROFILE_MUTATION
 function Set-NetFirewallRule {$script:Unsafe++;throw 'EXISTING_RULE_MUTATION_FORBIDDEN'}
 function Get-NetFirewallRule {throw 'REAL_FIREWALL_READ_FORBIDDEN_USE_ADAPTER'}
 function Get-NetFirewallProfile {throw 'REAL_FIREWALL_READ_FORBIDDEN_USE_ADAPTER'}
-$first=Invoke-WB08TargetAppNetwork -Action Apply
+$first=Invoke-WB08TargetAppNetwork -Action $(if($script:F.scenario -eq 'inspect-default-action'){$Action}elseif($script:F.scenario -like 'inspect-*'){'Inspect'}else{'Apply'})
 $second=$null
 $hardLinkUnchanged=$null
 if($script:F.scenario -like 'restore-*' -or $script:F.scenario -in @('partial-restore','repeat-apply','partial-create-restore','create-then-throw-restore')){
@@ -176,6 +330,7 @@ $converted=ConvertTo-WB08SemanticValue $cimLike
     assert.ifError(run.error); assert.equal(run.status, 0, run.stdout + run.stderr);
     const result = JSON.parse(readFileSync(summary, 'utf8').replace(/^\uFEFF/u, ''));
     assert.equal(result.unsafe, 0);
+    if (legacy) assert.deepEqual(snapshot(legacy.root), legacyBefore, 'old tool, state, journal and receipts must stay byte-for-byte unchanged');
     if (scenario === 'restore-journal-source-hardlink' || scenario === 'restore-journal-late-hardlink') {
       const after = snapshot(app).filter(row => row[0] !== 'source-journal.jsonl');
       assert.deepEqual(after, before, 'pre-existing source tree/bytes/mtime must not change');
@@ -209,7 +364,59 @@ $converted=ConvertTo-WB08SemanticValue $cimLike
 
 test('app-only firewall setup source exists and has no automatic dot-source execution', () => assert.ok(existsSync(source), 'missing app-only network setup core'));
 
+test('real CIM/ETS semantic snapshot is identical across Windows PowerShell and PowerShell 7', () => {
+  const first = invokeRealCimSemantics('powershell.exe');
+  const second = invokeRealCimSemantics('pwsh.exe');
+  assert.equal(first.error, null, JSON.stringify(first.error)); assert.equal(second.error, null, JSON.stringify(second.error));
+  assert.deepEqual(first.normalizedSnapshot, second.normalizedSnapshot);
+});
+
 for (const engine of ['powershell.exe', 'pwsh.exe']) {
+  for (const kind of ['inspect-success', 'inspect-default-action', 'inspect-without-executables', 'inspect-unexpected-rule']) {
+    test(`${engine}: ${kind} reads existing snapshots without state, journal or firewall writes`, () => {
+      const run = invoke(engine, kind); assert.equal(run.first, 0, run.stdout);
+      assert.deepEqual(run.creates, []); assert.deepEqual(run.removes, []); assert.equal(run.state, null); assert.deepEqual(run.journal, []);
+      const report = run.reports[0]; assert.equal(report.status, 'INSPECTED_RULES_ONLY'); assert.equal(report.firewallChanged, false);
+      assert.equal(report.actualConnectivityTested, false); assert.equal(report.inspect.evidence.every(row => row.matched), true);
+      assert.deepEqual(report.inspect.stores.map(row => row.store).sort(), ['ActiveStore', 'PersistentStore']);
+      for (const store of report.inspect.stores) {
+        assert.equal(store.rules.length, kind === 'inspect-unexpected-rule' ? 2 : 1);
+        assert.ok(!store.rules.some(row => row.snapshot.rule.Name === 'UU-synthetic-allowed'));
+        if (kind === 'inspect-unexpected-rule') {
+          const extra = store.rules.find(row => row.snapshot.rule.Name.endsWith('-99')); assert.equal(extra.snapshot.rule.Action, 'Allow'); assert.equal(extra.snapshot.rule.Profile, 'Private');
+        }
+      }
+    });
+  }
+  for (const kind of ['inspect-evidence-drift', 'inspect-tool-inside-legacy', 'inspect-tool-short-legacy', 'inspect-legacy-inside-tool', 'inspect-tool-subst-legacy', 'inspect-legacy-subst-tool', 'inspect-legacy-junction', 'inspect-non-admin', 'inspect-wrong-host']) {
+    test(`${engine}: ${kind} refuses Inspect with zero mutation and untouched old evidence`, () => {
+      const run = invoke(engine, kind); assert.equal(run.first, 2, run.stdout); assert.deepEqual(run.creates, []); assert.deepEqual(run.removes, []);
+    });
+  }
+  for (const kind of ['inspect-query-failure', 'inspect-filter-query-failure', 'inspect-getter-failure']) {
+    test(`${engine}: ${kind} preserves partial receipt and cannot claim completion`, () => {
+      const run = invoke(engine, kind); assert.equal(run.first, 1, run.stdout);
+      assert.deepEqual(run.creates, []); assert.deepEqual(run.removes, []); assert.equal(run.reports[0].status, 'ERROR'); assert.equal(run.reports[0].firewallChanged, false);
+      assert.equal(run.reports[0].inspect.queriesComplete, false);
+    });
+  }
+  test(`${engine}: real CIM/ETS snapshots retain full native and visible rule/filter semantics`, () => {
+    const observed = invokeRealCimSemantics(engine);
+    assert.equal(observed.error, null, JSON.stringify(observed.error));
+    assert.equal(observed.sourceClass, 'Microsoft.Management.Infrastructure.CimInstance');
+    const snapshot = observed.snapshot;
+    assert.equal(snapshot.rule.Name, observed.etsName); assert.equal(snapshot.rule.Group, observed.etsGroup); assert.equal(snapshot.rule.Profile, 'Any');
+    assert.equal(snapshot.rule.nativeCimProperties.Enabled, 1); assert.equal(snapshot.rule.Enabled, 'True');
+    assert.equal(snapshot.rule.nativeCimProperties.FutureNativeCondition, 'preserve-this-native-condition');
+    assert.equal(snapshot.rule.FutureNativeCondition, 'preserve-this-native-condition');
+    assert.equal(snapshot.filters.application[0].Program, snapshot.filters.application[0].AppPath);
+    assert.equal(snapshot.filters.service[0].Service, snapshot.filters.service[0].ServiceName);
+    assert.equal(snapshot.filters.security[0].RemoteMachine, snapshot.filters.security[0].RemoteMachines);
+    assert.equal(observed.digest, observed.roundTripDigest);
+    assert.equal(observed.digest, observed.dynamicStatusDigest);
+    assert.equal(observed.getterFailureRejected, true);
+    for (const digest of Object.values(observed.changedDigests)) assert.notEqual(digest, observed.digest);
+  });
   test(`${engine}: Restore refuses a source hardlink journal before writes or any removal`, () => {
     const run = invoke(engine, 'restore-journal-source-hardlink');
     assert.equal(run.first, 0); assert.equal(run.second, 2, run.stdout);

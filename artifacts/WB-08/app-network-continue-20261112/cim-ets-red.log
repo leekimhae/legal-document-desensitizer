@@ -1,0 +1,61 @@
+✖ powershell.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (575.4071ms)
+✖ pwsh.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (737.7876ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1416.9809
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:311:3
+✖ powershell.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (575.4071ms)
+  AssertionError [ERR_ASSERTION]: {"message":"对命令多次定义了名为“ErrorAction”的参数。","stack":"在 Get-WB08FwSnapshot、E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1 中: 第 140 行\r\n在 <ScriptBlock>、C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a4659f5b-fee8-4426-822e-bb4f970688c8}\\Temp\\wb08-network-real-cim-4hhOsb\\cim-fixture.ps1 中: 第 58 行"}
+  + actual - expected
+  
+  + {
+  +   message: '对命令多次定义了名为“ErrorAction”的参数。',
+  +   stack: '在 Get-WB08FwSnapshot、E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1 中: 第 140 行\r\n' +
+  +     '在 <ScriptBlock>、C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a4659f5b-fee8-4426-822e-bb4f970688c8}\\Temp\\wb08-network-real-cim-4hhOsb\\cim-fixture.ps1 中: 第 58 行'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:313:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { message: '对命令多次定义了名为“ErrorAction”的参数。', stack: '在 Get-WB08FwSnapshot、E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1 中: 第 140 行\r\n在 <ScriptBlock>、C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a4659f5b-fee8-4426-822e-bb4f970688c8}\\Temp\\wb08-network-real-cim-4hhOsb\\cim-fixture.ps1 中: 第 58 行' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:311:3
+✖ pwsh.exe: real CIM/ETS snapshots retain full native and visible rule/filter semantics (737.7876ms)
+  AssertionError [ERR_ASSERTION]: {"message":"A parameter with the name 'ErrorAction' was defined multiple times for the command.","stack":"at Get-WB08FwSnapshot, E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1: line 140\r\nat <ScriptBlock>, C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a4659f5b-fee8-4426-822e-bb4f970688c8}\\Temp\\wb08-network-real-cim-Z8S1OG\\cim-fixture.ps1: line 58"}
+  + actual - expected
+  
+  + {
+  +   message: "A parameter with the name 'ErrorAction' was defined multiple times for the command.",
+  +   stack: 'at Get-WB08FwSnapshot, E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1: line 140\r\n' +
+  +     'at <ScriptBlock>, C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a4659f5b-fee8-4426-822e-bb4f970688c8}\\Temp\\wb08-network-real-cim-Z8S1OG\\cim-fixture.ps1: line 58'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:313:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { message: "A parameter with the name 'ErrorAction' was defined multiple times for the command.", stack: 'at Get-WB08FwSnapshot, E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1: line 140\r\nat <ScriptBlock>, C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a4659f5b-fee8-4426-822e-bb4f970688c8}\\Temp\\wb08-network-real-cim-Z8S1OG\\cim-fixture.ps1: line 58' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

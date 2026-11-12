@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "WB08-TARGET-CONTINUE-20261112",
+  "date": "2026-11-12",
+  "environment": "original-target-machine-not-clean-machine",
+  "referenceCommit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+  "installedProductSource": "6e9975e6c563c71a968fd728514551b0a66574ab",
+  "case": {
+    "name": "WB08-CM17-RETEST-20261111",
+    "workspaceId": "36f12f6c-caab-43a4-afe8-70a4ab965483",
+    "releaseId": "e4464c6c-8601-4a68-a554-bbda9b676e8c",
+    "workspaceIdEvidence": "prior-CM17-accepted-return-not-visible-in-this-screenshot"
+  },
+  "initialReopen": {
+    "result": "user-reported-matching-current-release",
+    "afterThisSignature": false
+  },
+  "signature": {
+    "result": "UI_SUCCESS_RAW_LEDGER_PENDING",
+    "reviewer": "WB08-test-001",
+    "displayedRecordDigest": "23204378f74b7e482611ee87ccb8da6f",
+    "ledgerIndependentlyVerified": false,
+    "postSignatureRestartVerified": false
+  },
+  "image": {
+    "path": "signature-success.png",
+    "bytes": 650119,
+    "sha256": "c3edb0eb8f28960ebee6efda332bdde5ded548dfd0104942ce47360ae1fb9f80",
+    "width": 1920,
+    "height": 1080,
+    "origin": "user-supplied-original-clipboard-image"
+  },
+  "deferredIssue": {
+    "id": "WB08-UI-03",
+    "status": "DEFERRED_UNTIL_CURRENT_TEST_ROUND_ENDS",
+    "tabs": ["发布", "签署", "授权读取", "恢复"],
+    "observed": "selected-blue-background-with-blue-text",
+    "requestedSelectedText": "white",
+    "requestedUnselectedText": "blue",
+    "productChanged": false
+  },
+  "scope": {
+    "repeatCM12To16": false,
+    "repeatCM17Publication": false,
+    "newGOrFullRun": false,
+    "cleanMachineTested": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false
+  }
+}

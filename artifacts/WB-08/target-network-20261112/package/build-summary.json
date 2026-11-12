@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-TARGET-NETWORK-STATE-20261112",
+  "archive": "WB08-应用禁网现状查看-20261112.zip",
+  "zip": {
+    "bytes": 4320,
+    "sha256": "2c694b1b76248c64a488256d268350ef9463b277c0ef88c9cb293c894ac2dd3d"
+  },
+  "members": [
+    {
+      "path": "01-run.cmd",
+      "bytes": 290,
+      "sha256": "a3c7fa914a2a9dac33b7b2a58c35dec995de954c7e4dc262ec122bd07313f001",
+      "crc32": 2120202205
+    },
+    {
+      "path": "collect-target-network.ps1",
+      "bytes": 7788,
+      "sha256": "a7fc753b39248ee6dbb26a5324132509548e5c42efd1026fa1a1a3e9738b7312",
+      "crc32": 3618767534
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 1816,
+      "sha256": "a06b97dafd8d036c93f1ea4c54fbb126e364f0fb816500373044bd6dd3fe0f5c",
+      "crc32": 549877679
+    }
+  ],
+  "source": {
+    "path": "tools/wb08/collect-target-network.ps1",
+    "bytes": 7788,
+    "sha256": "a7fc753b39248ee6dbb26a5324132509548e5c42efd1026fa1a1a3e9738b7312"
+  },
+  "targetExecuted": false,
+  "actualFirewallQueried": false,
+  "firewallChanged": false,
+  "productExecuted": false
+}

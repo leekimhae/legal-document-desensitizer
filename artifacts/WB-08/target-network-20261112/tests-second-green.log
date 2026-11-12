@@ -1,0 +1,209 @@
+✔ network collector exists, has UTF8 BOM, and contains only read-only firewall commands (1.3305ms)
+✖ powershell.exe: zero relevant rules is OK after successful queries (522.3346ms)
+✖ powershell.exe: dedicated group and name-prefix collisions outside the app remain visible (498.1251ms)
+✖ powershell.exe: program associations include exactly the seven fixed paths (486.2368ms)
+✔ powershell.exe: cim errors keep an ERROR report and fail (480.42ms)
+✔ powershell.exe: profiles errors keep an ERROR report and fail (503.0384ms)
+✔ powershell.exe: emptyProfiles errors keep an ERROR report and fail (506.1193ms)
+✔ powershell.exe: rules errors keep an ERROR report and fail (481.2421ms)
+✔ powershell.exe: filters errors keep an ERROR report and fail (459.5394ms)
+✔ powershell.exe: association errors keep an ERROR report and fail (496.8988ms)
+✔ powershell.exe: existing output is refused without replacement (446.4561ms)
+✖ powershell.exe: reparse desktop is refused without creating output (2.1913ms)
+✖ pwsh.exe: zero relevant rules is OK after successful queries (724.0964ms)
+✖ pwsh.exe: dedicated group and name-prefix collisions outside the app remain visible (615.0143ms)
+✖ pwsh.exe: program associations include exactly the seven fixed paths (588.2817ms)
+✔ pwsh.exe: cim errors keep an ERROR report and fail (3618.6977ms)
+✔ pwsh.exe: profiles errors keep an ERROR report and fail (625.923ms)
+✔ pwsh.exe: emptyProfiles errors keep an ERROR report and fail (613.5318ms)
+✔ pwsh.exe: rules errors keep an ERROR report and fail (624.2003ms)
+✔ pwsh.exe: filters errors keep an ERROR report and fail (619.3536ms)
+✔ pwsh.exe: association errors keep an ERROR report and fail (491.8969ms)
+✔ pwsh.exe: existing output is refused without replacement (481.9561ms)
+✖ pwsh.exe: reparse desktop is refused without creating output (2.6824ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 15
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14003.3693
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:120:3
+✖ powershell.exe: zero relevant rules is OK after successful queries (522.3346ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-FthApr\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  [{"stage":"active-firewall-rules","type":"System.Management.Automation.MetadataException","id":"ParameterNameAlreadyExistsForCommand","message":"对命令多次定义了名为“ErrorAction”的参数。"}]
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:122:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:129:3
+✖ powershell.exe: dedicated group and name-prefix collisions outside the app remain visible (498.1251ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-NHA69N\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  [{"stage":"active-firewall-rules","type":"System.Management.Automation.MetadataException","id":"ParameterNameAlreadyExistsForCommand","message":"对命令多次定义了名为“ErrorAction”的参数。"}]
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:133:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:139:3
+✖ powershell.exe: program associations include exactly the seven fixed paths (486.2368ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-jx9bvs\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  [{"stage":"active-firewall-rules","type":"System.Management.Automation.MetadataException","id":"ParameterNameAlreadyExistsForCommand","message":"对命令多次定义了名为“ErrorAction”的参数。"}]
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:145:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:169:3
+✖ powershell.exe: reparse desktop is refused without creating output (2.1913ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-rHDSh5\真实测试桌面' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-rHDSh5\合成桌面'
+      at symlinkSync (node:fs:1937:11)
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:30:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:170:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\\Temp\\wb08-network-collector-rHDSh5\\真实测试桌面',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\\Temp\\wb08-network-collector-rHDSh5\\合成桌面'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:120:3
+✖ pwsh.exe: zero relevant rules is OK after successful queries (724.0964ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-5mLL3O\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  [{"stage":"active-firewall-rules","type":"System.Management.Automation.MetadataException","id":"ParameterNameAlreadyExistsForCommand","message":"A parameter with the name 'ErrorAction' was defined multiple times for the command."}]
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:122:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:129:3
+✖ pwsh.exe: dedicated group and name-prefix collisions outside the app remain visible (615.0143ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-yxV3tn\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  [{"stage":"active-firewall-rules","type":"System.Management.Automation.MetadataException","id":"ParameterNameAlreadyExistsForCommand","message":"A parameter with the name 'ErrorAction' was defined multiple times for the command."}]
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:133:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:139:3
+✖ pwsh.exe: program associations include exactly the seven fixed paths (588.2817ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-VE16Gz\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  [{"stage":"active-firewall-rules","type":"System.Management.Automation.MetadataException","id":"ParameterNameAlreadyExistsForCommand","message":"A parameter with the name 'ErrorAction' was defined multiple times for the command."}]
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:145:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:169:3
+✖ pwsh.exe: reparse desktop is refused without creating output (2.6824ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-4OqZ74\真实测试桌面' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\Temp\wb08-network-collector-4OqZ74\合成桌面'
+      at symlinkSync (node:fs:1937:11)
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:30:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:170:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\\Temp\\wb08-network-collector-4OqZ74\\真实测试桌面',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{25455253-c404-4bf9-9929-c75fb4e558b2}\\Temp\\wb08-network-collector-4OqZ74\\合成桌面'
+  }

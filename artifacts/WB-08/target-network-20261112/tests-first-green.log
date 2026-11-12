@@ -1,0 +1,233 @@
+✔ network collector exists, has UTF8 BOM, and contains only read-only firewall commands (1.4009ms)
+✖ powershell.exe: zero relevant rules is OK after successful queries (603.0968ms)
+✖ powershell.exe: dedicated group and name-prefix collisions outside the app remain visible (514.2073ms)
+✖ powershell.exe: program associations include exactly the seven fixed paths (495.3747ms)
+✖ powershell.exe: cim errors keep an ERROR report and fail (464.9276ms)
+✔ powershell.exe: profiles errors keep an ERROR report and fail (468.5466ms)
+✔ powershell.exe: emptyProfiles errors keep an ERROR report and fail (4549.8417ms)
+✔ powershell.exe: rules errors keep an ERROR report and fail (493.156ms)
+✔ powershell.exe: filters errors keep an ERROR report and fail (499.9792ms)
+✔ powershell.exe: association errors keep an ERROR report and fail (500.6882ms)
+✔ powershell.exe: existing output is refused without replacement (445.1666ms)
+✖ powershell.exe: reparse desktop is refused without creating output (2.0387ms)
+✖ pwsh.exe: zero relevant rules is OK after successful queries (655.632ms)
+✖ pwsh.exe: dedicated group and name-prefix collisions outside the app remain visible (616.2461ms)
+✖ pwsh.exe: program associations include exactly the seven fixed paths (595.9984ms)
+✖ pwsh.exe: cim errors keep an ERROR report and fail (580.2341ms)
+✔ pwsh.exe: profiles errors keep an ERROR report and fail (599.1301ms)
+✔ pwsh.exe: emptyProfiles errors keep an ERROR report and fail (569.719ms)
+✔ pwsh.exe: rules errors keep an ERROR report and fail (495.3876ms)
+✔ pwsh.exe: filters errors keep an ERROR report and fail (505.3183ms)
+✔ pwsh.exe: association errors keep an ERROR report and fail (486.7871ms)
+✔ pwsh.exe: existing output is refused without replacement (437.2403ms)
+✖ pwsh.exe: reparse desktop is refused without creating output (2.1376ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 13
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14693.663
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:116:3
+✖ powershell.exe: zero relevant rules is OK after successful queries (603.0968ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-haLbZ8\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:118:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:125:3
+✖ powershell.exe: dedicated group and name-prefix collisions outside the app remain visible (514.2073ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-5H10mF\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:129:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:135:3
+✖ powershell.exe: program associations include exactly the seven fixed paths (495.3747ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-UEadD1\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:141:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:150:5
+✖ powershell.exe: cim errors keep an ERROR report and fail (464.9276ms)
+  TypeError [Error]: Cannot read properties of null (reading 'sessionId')
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:102:35)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:153:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:165:3
+✖ powershell.exe: reparse desktop is refused without creating output (2.0387ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-ft16rL\真实测试桌面' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-ft16rL\合成桌面'
+      at symlinkSync (node:fs:1937:11)
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:30:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:166:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\\Temp\\wb08-network-collector-ft16rL\\真实测试桌面',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\\Temp\\wb08-network-collector-ft16rL\\合成桌面'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:116:3
+✖ pwsh.exe: zero relevant rules is OK after successful queries (655.632ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-x2lo7N\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:118:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:125:3
+✖ pwsh.exe: dedicated group and name-prefix collisions outside the app remain visible (616.2461ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-9aZ6rt\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:129:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:135:3
+✖ pwsh.exe: program associations include exactly the seven fixed paths (595.9984ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-YlZ8eE\�ϳ�����\WB08-network-state-00000000000000000000000000000001.json
+  STATUS: ERROR
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:141:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:150:5
+✖ pwsh.exe: cim errors keep an ERROR report and fail (580.2341ms)
+  TypeError [Error]: Cannot read properties of null (reading 'sessionId')
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:102:35)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:153:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-target-network-collector.test.mjs:165:3
+✖ pwsh.exe: reparse desktop is refused without creating output (2.1376ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-qdtXNT\真实测试桌面' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\Temp\wb08-network-collector-qdtXNT\合成桌面'
+      at symlinkSync (node:fs:1937:11)
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:30:39)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-target-network-collector.test.mjs:166:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\\Temp\\wb08-network-collector-qdtXNT\\真实测试桌面',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{920f80b1-aa49-4ad9-bdb7-b5191249ae5e}\\Temp\\wb08-network-collector-qdtXNT\\合成桌面'
+  }

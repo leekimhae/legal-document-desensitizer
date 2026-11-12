@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "independent-subagent-network-collector-review",
+  "scope": "source-and-package-static-only",
+  "findings": [],
+  "zip": {
+    "bytes": 4320,
+    "sha256": "2c694b1b76248c64a488256d268350ef9463b277c0ef88c9cb293c894ac2dd3d",
+    "independentParser": true,
+    "members": 3,
+    "crcAndSizeVerified": true,
+    "memberSha256Verified": true,
+    "sourceBytesMatch": true
+  },
+  "powershellAst": {
+    "windowsPowerShell51Errors": 0,
+    "powerShell7Errors": 0
+  },
+  "conclusions": [
+    "Query errors produce ERROR and nonzero exit; zero relevant rules only means completed queries.",
+    "Output is limited to dedicated group/name-prefix and seven fixed program associations; out-of-root dedicated collisions remain visible.",
+    "Fixed T desktop, GUID, CreateNew and reparse-parent rejection are present; no software reads or firewall mutations."
+  ],
+  "targetExecuted": false,
+  "actualFirewallQueried": false,
+  "firewallChanged": false,
+  "productExecuted": false
+}

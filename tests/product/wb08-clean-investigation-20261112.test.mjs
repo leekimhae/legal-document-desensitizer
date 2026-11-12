@@ -148,7 +148,8 @@ test('investigation navigation resolves and distinguishes preparation from field
     'docs/产品设计与分阶段任务书.md', 'README.md']) assert.ok(read(entry).includes('WB08-剩余缺口与干净环境调查-20261112.md'), entry);
   assert.match(doc, /修复前调查不计最终候选验收/);
   assert.match(doc, /旧数据隔离为用户报告/);
-  assert.match(doc, /等待原机单次执行[\s\S]*尚未核目标全树/);
+  assert.match(doc, /目标工具汇总报告已收/);
+  assert.match(doc, /代理未独立重算目标全部文件/);
   const plan = read('docs/superpowers/plans/2026-11-12-wb08-new-ui-closeout.md');
   assert.match(plan, /Task 2[\s\S]*\[ \] 四步界面/);
   assert.match(plan, /Task 3[\s\S]*\[ \] 本案原始记录/);

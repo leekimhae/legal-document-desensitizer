@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-TARGET-NETWORK-STATE-20261112",
+  "tests": {
+    "command": "node --test --test-concurrency=1 tests/product/wb08-target-network-collector.test.mjs",
+    "engines": [
+      "Windows PowerShell 5.1",
+      "PowerShell 7"
+    ],
+    "exitCode": 0,
+    "tests": 27,
+    "passed": 27,
+    "failed": 0,
+    "log": "tests-final.log",
+    "firewallQueries": "mock-only"
+  },
+  "lint": {
+    "command": "node node_modules/oxlint/bin/oxlint tests/product/wb08-target-network-collector.test.mjs",
+    "exitCode": 0,
+    "log": "lint.log"
+  },
+  "targetExecuted": false,
+  "actualFirewallQueried": false,
+  "firewallChanged": false,
+  "productExecuted": false
+}

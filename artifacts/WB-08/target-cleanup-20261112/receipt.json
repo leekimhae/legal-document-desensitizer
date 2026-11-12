@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "WB08-TARGET-CLEANUP-20261112",
+  "status": "ORIGINAL_TARGET_DATA_ISOLATED_USER_REPORTED_CANDIDATE_PENDING",
+  "environment": "original-target-no-reinstall",
+  "manualWorkflow": "group-related-steps-then-report-once",
+  "backup": {
+    "sourceDisplayedSize": "1.03GB",
+    "copyDisplayedSize": "1.03GB",
+    "sameFileCountUserReported": true,
+    "exactFileCount": null,
+    "byteHashesIndependentlyVerified": false,
+    "expectedFolderName": "WB08-清理前完整备份-20261112",
+    "actualBackupPathIndependentlyVerified": false
+  },
+  "oldData": {
+    "originalPath": "C:\\Users\\T\\AppData\\Local\\CaseRedactor",
+    "instructedNewName": "CaseRedactor-旧测试保留-20261112",
+    "renameUserReported": true,
+    "renameIndependentlyObserved": false,
+    "originalEvidenceRetainedUserReported": true
+  },
+  "oldSoftware": {
+    "path": "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版",
+    "pathSource": "user-report",
+    "completeManifestReadBack": false,
+    "sourceCommitExpected": "6e9975e6",
+    "sourceCommitFreshlyVerified": false
+  },
+  "image": {
+    "path": "installed-programs-original.png",
+    "bytes": 766813,
+    "sha256": "0e339472e7e1fa42a0cd08af565ddada6c33be89ec6418fdb6dd3b8a37f5d1e0",
+    "originalUnedited": true
+  },
+  "installedPrograms": {
+    "visibleCount": 12,
+    "visibleNames": [
+      "Google Chrome",
+      "MERCURY Wireless USB Adapter driver install",
+      "Microsoft Edge WebView2 Runtime",
+      "Microsoft OneDrive",
+      "Microsoft Update Health Tools",
+      "Microsoft Visual C++ v14 Redistributable (x64)",
+      "UU远程",
+      "WinRAR 6.02 (64位)",
+      "WPS Office",
+      "搜狗输入法",
+      "腾讯电脑管家",
+      "微信"
+    ],
+    "visibleDevelopmentToolFound": false,
+    "portableToolsAndPathChecked": false,
+    "otherUsersAndStoreAppsChecked": false,
+    "globalRuntimeDependencyAbsent": false,
+    "visualCppVersionVisible": "14.51.36247.0",
+    "interpretation": "installed-program list only; not a registry export or proof of absence"
+  },
+  "deletionAuthorizedByReceipt": false,
+  "softwareCandidateReadyToLaunch": false,
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "wb09HandoffReady": false
+  },
+  "budgets": {
+    "G": 0,
+    "full": 0,
+    "originalSixthPdf": 0,
+    "syntheticOcr": null
+  },
+  "newSoftwareRootCreatedUserReported": null
+}

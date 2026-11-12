@@ -146,8 +146,49 @@ test('investigation navigation resolves and distinguishes preparation from field
   for (const entry of ['docs/项目导航.md', 'docs/verification/WB08-原机接续验收-20261112.md',
     'docs/产品设计与分阶段任务书.md', 'README.md']) assert.ok(read(entry).includes('WB08-剩余缺口与干净环境调查-20261112.md'), entry);
   assert.match(doc, /修复前调查不计最终候选验收/);
-  assert.match(doc, /先只选择环境/);
+  assert.match(doc, /原机旧数据隔离/);
   const plan = read('docs/superpowers/plans/2026-11-12-wb08-new-ui-closeout.md');
   assert.match(plan, /Task 2[\s\S]*\[ \] 四步界面/);
   assert.match(plan, /Task 3[\s\S]*\[ \] 本案原始记录/);
+});
+
+test('original-target cleanup keeps rounded backup observations separate from byte verification', () => {
+  const field = json('artifacts/WB-08/target-cleanup-20261112/receipt.json');
+  assert.equal(field.environment, 'original-target-no-reinstall');
+  assert.equal(field.backup.sourceDisplayedSize, '1.03GB');
+  assert.equal(field.backup.copyDisplayedSize, '1.03GB');
+  assert.equal(field.backup.sameFileCountUserReported, true);
+  assert.equal(field.backup.exactFileCount, null);
+  assert.equal(field.backup.byteHashesIndependentlyVerified, false);
+  assert.equal(field.oldData.renameUserReported, true);
+  assert.equal(field.oldData.originalPath, 'C:\\Users\\T\\AppData\\Local\\CaseRedactor');
+  assert.equal(field.oldData.renameIndependentlyObserved, false);
+  assert.equal(field.oldSoftware.path, 'C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版');
+  assert.equal(field.oldSoftware.completeManifestReadBack, false);
+});
+
+test('installed-program screenshot remains exact and does not prove the machine has no development residue', () => {
+  const field = json('artifacts/WB-08/target-cleanup-20261112/receipt.json');
+  const raw = readFileSync(resolve(root, 'artifacts/WB-08/target-cleanup-20261112', field.image.path));
+  assert.equal(raw.length, 766813);
+  assert.equal(sha(raw), '0e339472e7e1fa42a0cd08af565ddada6c33be89ec6418fdb6dd3b8a37f5d1e0');
+  assert.equal(field.image.sha256, sha(raw));
+  assert.equal(field.installedPrograms.visibleCount, 12);
+  assert.equal(field.installedPrograms.visibleNames.length, 12);
+  assert.equal(field.installedPrograms.visibleDevelopmentToolFound, false);
+  assert.equal(field.installedPrograms.portableToolsAndPathChecked, false);
+  assert.equal(field.installedPrograms.globalRuntimeDependencyAbsent, false);
+});
+
+test('field preparation preserves closed gates and the requested grouped manual workflow', () => {
+  const field = json('artifacts/WB-08/target-cleanup-20261112/receipt.json');
+  for (const value of Object.values(field.gates)) assert.equal(value, false);
+  assert.equal(field.deletionAuthorizedByReceipt, false);
+  assert.equal(field.softwareCandidateReadyToLaunch, false);
+  assert.equal(field.manualWorkflow, 'group-related-steps-then-report-once');
+  const doc = read(docPath);
+  assert.match(doc, /1\.03GB/);
+  assert.match(doc, /不等于逐文件SHA/);
+  assert.match(doc, /一次给一组/);
+  assert.match(doc, /独立干净环境.*未通过/);
 });

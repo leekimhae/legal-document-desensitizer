@@ -56,3 +56,22 @@ test('preexisting tracked changes and deletions retain their captured bytes', ()
     else assert.equal(hash(readFileSync(path)), entry.sha256, entry.path);
   }
 });
+
+test('restart screenshot retains its exact original bytes', () => {
+  const restart = json(resolve(evidence, 'restart-receipt.json'));
+  const bytes = readFileSync(resolve(evidence, restart.image.path));
+  assert.equal(hash(bytes), '34cb764e41e3ce61caf1c82ba4ff8fc84bc454a60b381b36ee5c03b797a13e67');
+  assert.equal(restart.image.sha256, hash(bytes));
+  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+});
+
+test('restart readback binds the same accepted publication without claiming signature ledger verification', () => {
+  const restart = json(resolve(evidence, 'restart-receipt.json'));
+  assert.equal(restart.caseName, receipt.case.name);
+  assert.equal(restart.releaseId, receipt.case.releaseId);
+  assert.equal(restart.manifestDigest, '3958b81dea0190b4e76ca516d9951fd9d33755537bf482fcb3764ae4c98d10f2');
+  assert.equal(restart.reportDigest, 'ae18ca063e2be565d82c6915f770b7e19416e116286ae8c9b9822db4652b7824');
+  assert.equal(restart.processExitIndependentlyObserved, false);
+  assert.equal(restart.signatureLedgerIndependentlyVerified, false);
+  assert.equal(restart.gateUpgrades, false);
+});

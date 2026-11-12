@@ -1,0 +1,33 @@
+✖ refuses stale log filenames before creating a new payload and preserves old evidence (20.8158ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.8772
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-payload-materialize.test.mjs:74:1
+✖ refuses stale log filenames before creating a new payload and preserves old evidence (20.8158ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /LOG_COLLISION/. Input:
+  
+  "Error: EEXIST: file already exists, open 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{961ec56b-bfa8-4037-be65-10030f0bf831}\\Temp\\wb08-final-materialize-X0MXi1\\logs\\materialize-files.jsonl'"
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-payload-materialize.test.mjs:78:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: EEXIST: file already exists, open 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{961ec56b-bfa8-4037-be65-10030f0bf831}\Temp\wb08-final-materialize-X0MXi1\logs\materialize-files.jsonl'
+        at openSync (node:fs:621:18)
+        at Module.materializePayload (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/materialize-final-r2-payload.mjs:221:19)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-payload-materialize.test.mjs:78:39)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),
+    expected: /LOG_COLLISION/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

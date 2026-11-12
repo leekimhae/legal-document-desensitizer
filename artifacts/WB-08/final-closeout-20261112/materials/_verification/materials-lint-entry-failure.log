@@ -1,0 +1,4 @@
+The first lint invocation attempted node_modules/.bin/oxlint.cmd.
+PowerShell reported CommandNotFound because this checkout has no node_modules/.bin directory.
+The wrapper's LASTEXITCODE was unset, so the outer shell exit 0 was not a lint pass.
+No lint process ran in that attempt. The package.json-owned direct bin entry is used next.

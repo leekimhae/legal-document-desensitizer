@@ -1,0 +1,196 @@
+✖ writes sorted UTF8, empty and file entries readable by independent ZIP reader (0.8999ms)
+✖ is deterministic across entry order and source mtime, including empty archive (0.2915ms)
+✖ rejects unsafe paths, extraction aliases and case insensitive duplicate names before creating output (0.3099ms)
+✖ requires exactly one payload source and well formed measured metadata (0.2891ms)
+✖ metadata drift fails with an incomplete retained ZIP and unchanged source (0.297ms)
+✖ never overwrites output or an input source and closes failed output handles (0.2722ms)
+✖ refuses ZIP64 sentinels, total uncompressed overflow, oversized names and entry count (0.2669ms)
+✖ streams synthetic 32MiB incompressible source under an allocation ceiling (123.6308ms)
+✖ Windows .NET independently extracts Unicode paths, empty file and payload bytes (0.5303ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.5571
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:24:1
+✖ writes sorted UTF8, empty and file entries readable by independent ZIP reader (0.8999ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:59:1
+✖ is deterministic across entry order and source mtime, including empty archive (0.2915ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:72:1
+✖ rejects unsafe paths, extraction aliases and case insensitive duplicate names before creating output (0.3099ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:88:1
+✖ requires exactly one payload source and well formed measured metadata (0.2891ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:106:1
+✖ metadata drift fails with an incomplete retained ZIP and unchanged source (0.297ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:124:1
+✖ never overwrites output or an input source and closes failed output handles (0.2722ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:140:1
+✖ refuses ZIP64 sentinels, total uncompressed overflow, oversized names and entry count (0.2669ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:155:1
+✖ streams synthetic 32MiB incompressible source under an allocation ceiling (123.6308ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/esm/resolve:272
+      throw new ERR_MODULE_NOT_FOUND(
+            ^
+  
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from C:\Users\29628\Desktop\2026案件脱敏软件\[eval1]
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }
+  
+  Node.js v24.22.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/stream-zip.test.mjs:193:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs:204:1
+✖ Windows .NET independently extracts Unicode paths, empty file and payload bytes (0.5303ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\CodexData\Projects\2026案件脱敏软件\tools\portable\stream-zip.mjs' imported from E:\CodexData\Projects\2026案件脱敏软件\tests\product\stream-zip.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+      at moduleResolve (node:internal/modules/esm/resolve:879:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+      at #resolve (node:internal/modules/esm/loader:687:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+      at node:internal/modules/esm/loader:636:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:370:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/stream-zip.mjs'
+  }

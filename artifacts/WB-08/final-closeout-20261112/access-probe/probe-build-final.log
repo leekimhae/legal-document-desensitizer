@@ -1,0 +1,9 @@
+file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/final-access-probe.mjs:214
+   if(smoke){const result=await window.webContents.executeJavaScript(`(async()=>{const requestId=crypto.randomUUID();const r=await window.caseRelease.request({protocolVersion:1,requestId,workspaceId:crypto.randomUUID(),action:'release.status'});return {overlay:window.__wb08FinalProbe?.ready===true,workspaceBridge:typeof window.caseWorkspace?.request==='function',releaseBridge:typeof window.caseRelease?.request==='function',ok:r.ok,code:r.error?.code,correlated:r.requestId===requestId};})()`);
+                                                                      ^
+
+TypeError: String.raw(...) is not a function
+    at buildProbe (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/final-access-probe.mjs:214:71)
+    at async file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/final-access-probe.mjs:241:30
+
+Node.js v24.22.1

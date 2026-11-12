@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "MATERIALIZATION_RECEIPT_AND_ALL_FILE_LOG_PINS_VERIFIED",
+  "receiptPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\materialize-run-05\\materialize-receipt.json",
+  "receiptBytes": 6033,
+  "receiptSha256": "47696b7393a0cd6819b9c559382fffe4bcaaea15388a1d0b416ca38de7bacc2f",
+  "outputRootAtMaterialization": "E:\\CodexData\\Projects\\2026案件脱敏软件\\releases\\wb08-final-20261112\\r2-payload-05\\法律文书脱敏助手-便携版",
+  "materializationCompletedAt": "2026-11-12T10:55:39.031Z",
+  "verifiedManifestEntries": 30452,
+  "totalFilesWithManifest": 30453,
+  "totalBytesWithManifest": 3851285760,
+  "sources": [
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+      "kind": "main",
+      "files": 25915,
+      "bytes": 3644312113,
+      "verifiedRowsDigestSha256": "0d8c50f59ed099b9075e6741b5a17f852c520125eef6a0dc591713cf6d923952"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\releases\\portable\\WB08-UI-20261023-software-only.zip",
+      "kind": "zip",
+      "files": 4515,
+      "bytes": 192259584,
+      "verifiedRowsDigestSha256": "326d1906d00f718882120e17263b3887f291894dfbcf058a509711b37f25b240"
+    },
+    {
+      "source": "E:\\CodexData\\Home\\worktrees\\wb08-g04\\2026案件脱敏软件\\releases\\portable\\WB08-REPAIR-20261101.zip",
+      "kind": "zip",
+      "files": 8,
+      "bytes": 2674457,
+      "verifiedRowsDigestSha256": "0ce925b96e4b8f61c3fa81a62beae687c5b333099046cf0899c46dac668f9818"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\carrier-sources\\WB08-CM13-原机复验补丁.zip",
+      "kind": "zip",
+      "files": 2,
+      "bytes": 1291976,
+      "verifiedRowsDigestSha256": "b092ebe2b58eacbc3cdc75c70846f6f6ca3d87bfb076832eda2a82223ce5ec2f"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\WB08-CM17-TXT修复包-R2-20261111.zip",
+      "kind": "zip",
+      "files": 8,
+      "bytes": 3410694,
+      "verifiedRowsDigestSha256": "298b5a160af8f49a372b18332acb055db6fa531051ff11470445db445d31fc65"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\carrier-sources\\WB08-OCR-诊断补丁.zip",
+      "kind": "zip",
+      "files": 3,
+      "bytes": 99377,
+      "verifiedRowsDigestSha256": "3a9b3f4c93d7e35fed771a0d5e84a737aee66ea28d6b4a57e10e78003002c9ca"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\WB08-CM17-安装修复包-20261111.zip",
+      "kind": "zip",
+      "files": 1,
+      "bytes": 5776,
+      "verifiedRowsDigestSha256": "7e74b597815ae2ddb93146523b80e29e6ac905d8cda076b440f61b9b9a330e7b"
+    },
+    {
+      "kind": "manifest",
+      "source": "trusted-r2-manifest.json original bytes from trusted audit ZIP",
+      "files": 1,
+      "bytes": 7231783,
+      "sha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b"
+    }
+  ],
+  "logs": [
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\materialize-run-05\\materialize-files.jsonl",
+      "bytes": 8911455,
+      "sha256": "0ad09656d51405ba40f42ab1718c79db26cb59dc2e8fdcf4a6691d81abc55cf1"
+    },
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\materialize-run-05\\materialize-zip-files.jsonl",
+      "bytes": 1793885,
+      "sha256": "30576519acd3c09edcb6d7267755b9cd7a2e05cfbe4ea900a961afd01a1fbbf4"
+    }
+  ],
+  "native": [
+    {
+      "kind": "zip",
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e",
+      "path": "out/native/MineruHost.exe",
+      "bytes": 71680,
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\carrier-sources\\WB08-OCR-诊断补丁.zip",
+      "member": "payload/out/native/MineruHost.exe"
+    },
+    {
+      "kind": "zip",
+      "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0",
+      "path": "out/native/SidecarHost.exe",
+      "bytes": 82944,
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\WB08-CM17-TXT修复包-R2-20261111.zip",
+      "member": "WB08-CM17-R2/payload/out/native/SidecarHost.exe"
+    }
+  ],
+  "noCurrentPayloadReread": true,
+  "scope": "Immutable materialization receipt and every streaming file log checked against original trusted manifest. Root may subsequently overlay the clean UI03 renderer; this is not a claim about a later changed tree.",
+  "modelReread": false,
+  "productExecuted": false,
+  "sourceWritten": false,
+  "passed": true
+}

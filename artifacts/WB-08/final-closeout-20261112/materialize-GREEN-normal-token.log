@@ -1,0 +1,17 @@
+✔ copies exact manifest bytes and source bytes into a new isolated payload (15.7217ms)
+✔ rejects a wrong trusted-manifest pin before creating the output (3.3092ms)
+✔ rejects path escape and case-insensitive duplicate destinations (3.156ms)
+✔ refuses an existing destination and preserves its original bytes (5.0785ms)
+✔ preserves failed stage and refuses source SHA drift without fallback (10.2302ms)
+✔ refuses source junctions and output paths outside the designated delivery root (7.0401ms)
+✔ streams a pinned ZIP member and gives it priority over mismatched Main bytes (455.0928ms)
+✔ rejects a forged carrier pin before extracting or replacing Main (4.2804ms)
+✔ CLI binds the production manifest and fixed output directory (0.4601ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 600.7531

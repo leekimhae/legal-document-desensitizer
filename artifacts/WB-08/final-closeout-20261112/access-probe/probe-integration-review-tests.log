@@ -1,0 +1,16 @@
+✔ A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata (8.8986ms)
+✔ a refusal carrying a body never passes even when its error code looks correct (1.0905ms)
+✔ A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded (0.9367ms)
+✔ A3 waits until the actual publication changes and refuses navigation-contaminated evidence (0.9423ms)
+✔ grant failure blocks the chain and exceptions never leak their messages into reports (0.6334ms)
+✔ a failed A3 positive read revokes its own capability instead of leaving a fourteen-minute lease (0.5981ms)
+✔ old-grant denials reject a private message or optional error payload even if the code is expected (1.0826ms)
+✔ blocked A3 retires the prepared grant and clears pending state so a new valid preparation can start (0.7438ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.7082

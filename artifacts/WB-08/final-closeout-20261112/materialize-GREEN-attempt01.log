@@ -1,0 +1,37 @@
+✔ copies exact manifest bytes and source bytes into a new isolated payload (30.1325ms)
+✔ rejects a wrong trusted-manifest pin before creating the output (4.7616ms)
+✔ rejects path escape and case-insensitive duplicate destinations (4.3946ms)
+✔ refuses an existing destination and preserves its original bytes (8.4769ms)
+✔ preserves failed stage and refuses source SHA drift without fallback (20.3905ms)
+✖ refuses source junctions and output paths outside the designated delivery root (5.4277ms)
+✔ streams a pinned ZIP member and gives it priority over mismatched Main bytes (680.1864ms)
+✔ rejects a forged carrier pin before extracting or replacing Main (8.2732ms)
+✔ CLI binds the production manifest and fixed output directory (1.0048ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 863.3812
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-payload-materialize.test.mjs:80:1
+✖ refuses source junctions and output paths outside the designated delivery root (5.4277ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{26b2592e-a25b-4797-b04f-df5609c9f0a4}\Temp\wb08-final-materialize-XuDF98\outside' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{26b2592e-a25b-4797-b04f-df5609c9f0a4}\Temp\wb08-final-materialize-XuDF98\source\linked'
+      at symlinkSync (node:fs:1937:11)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-payload-materialize.test.mjs:85:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26b2592e-a25b-4797-b04f-df5609c9f0a4}\\Temp\\wb08-final-materialize-XuDF98\\outside',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26b2592e-a25b-4797-b04f-df5609c9f0a4}\\Temp\\wb08-final-materialize-XuDF98\\source\\linked'
+  }

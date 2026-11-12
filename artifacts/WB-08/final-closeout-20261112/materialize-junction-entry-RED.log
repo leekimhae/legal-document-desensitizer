@@ -1,0 +1,18 @@
+✖ direct invocation recognizes the real tool through the project junction alias (2.9059ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.1006
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-payload-materialize.test.mjs:134:1
+✖ direct invocation recognizes the real tool through the project junction alias (2.9059ms)
+  TypeError [Error]: m.isDirectInvocation is not a function
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-payload-materialize.test.mjs:136:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

@@ -1,0 +1,17 @@
+✔ writes sorted UTF8, empty and file entries readable by independent ZIP reader (15.5836ms)
+✔ is deterministic across entry order and source mtime, including empty archive (11.3246ms)
+✔ rejects unsafe paths, extraction aliases and case insensitive duplicate names before creating output (3.4946ms)
+✔ requires exactly one payload source and well formed measured metadata (2.316ms)
+✔ metadata drift fails with an incomplete retained ZIP and unchanged source (7.7322ms)
+✔ never overwrites output or an input source and closes failed output handles (3.9894ms)
+✔ refuses ZIP64 sentinels, total uncompressed overflow, oversized names and entry count (8.6441ms)
+✔ streams synthetic 32MiB incompressible source under an allocation ceiling (684.0905ms)
+✔ Windows .NET independently extracts Unicode paths, empty file and payload bytes (530.0185ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1371.8751

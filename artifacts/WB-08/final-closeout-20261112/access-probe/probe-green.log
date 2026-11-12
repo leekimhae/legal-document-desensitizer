@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata
+ok 1 - A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata
+  ---
+  duration_ms: 7.7602
+  type: 'test'
+  ...
+# Subtest: a refusal carrying a body never passes even when its error code looks correct
+ok 2 - a refusal carrying a body never passes even when its error code looks correct
+  ---
+  duration_ms: 0.9297
+  type: 'test'
+  ...
+# Subtest: A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded
+ok 3 - A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded
+  ---
+  duration_ms: 0.9133
+  type: 'test'
+  ...
+# Subtest: A3 waits until the actual publication changes and refuses navigation-contaminated evidence
+ok 4 - A3 waits until the actual publication changes and refuses navigation-contaminated evidence
+  ---
+  duration_ms: 1.118
+  type: 'test'
+  ...
+# Subtest: grant failure blocks the chain and exceptions never leak their messages into reports
+ok 5 - grant failure blocks the chain and exceptions never leak their messages into reports
+  ---
+  duration_ms: 0.6174
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.4913

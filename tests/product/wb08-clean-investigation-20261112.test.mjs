@@ -144,8 +144,12 @@ test('investigation navigation resolves and distinguishes preparation from field
     const target = resolve(root, dirname(docPath), link.split('#')[0]);
     assert.ok(existsSync(target), link);
   }
-  for (const entry of ['docs/项目导航.md', 'docs/verification/WB08-原机接续验收-20261112.md',
-    'docs/产品设计与分阶段任务书.md', 'README.md']) assert.ok(read(entry).includes('WB08-剩余缺口与干净环境调查-20261112.md'), entry);
+  assert.ok(read('docs/verification/WB08-原机接续验收-20261112.md').includes('WB08-剩余缺口与干净环境调查-20261112.md'));
+  for (const entry of ['docs/项目导航.md', 'docs/产品设计与分阶段任务书.md', 'README.md']) {
+    assert.ok(read(entry).includes('WB08-完整候选复测-20261112.md'), entry);
+  }
+  assert.match(doc, /用户已取消下述基础检查/);
+  assert.ok(read('docs/verification/WB08-完整候选复测-20261112.md').includes('WB08-剩余缺口与干净环境调查-20261112.md'));
   assert.match(doc, /修复前调查不计最终候选验收/);
   assert.match(doc, /旧数据隔离为用户报告/);
   assert.match(doc, /目标工具汇总报告已收/);

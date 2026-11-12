@@ -1,0 +1,68 @@
+✔ final candidate application firewall kit has its own immutable builder (8.0518ms)
+✔ final kit fixes the new software path, new namespace and raw plan digest while preserving all seven R2 pins (14.6492ms)
+✔ derived core changes only plan task/group/anchor and the five old evidence references (12.8501ms)
+✔ builder rejects option overrides and existing output without modifying any existing member (12.7933ms)
+✔ powershell.exe: new-plan AST, raw digest and default Inspect remain compatible (551.2636ms)
+✔ pwsh.exe: new-plan AST, raw digest and default Inspect remain compatible (678.3572ms)
+✔ powershell.exe: round-trip uses only mocked firewall APIs and preserves new namespace, pins and UU (1478.9093ms)
+✔ powershell.exe: external-change uses only mocked firewall APIs and preserves new namespace, pins and UU (1196.972ms)
+✔ powershell.exe: inspect uses only mocked firewall APIs and preserves new namespace, pins and UU (686.2579ms)
+✔ pwsh.exe: round-trip uses only mocked firewall APIs and preserves new namespace, pins and UU (1431.3992ms)
+✔ pwsh.exe: external-change uses only mocked firewall APIs and preserves new namespace, pins and UU (1288.727ms)
+✔ pwsh.exe: inspect uses only mocked firewall APIs and preserves new namespace, pins and UU (821.1302ms)
+✖ 01-设置本包禁网.cmd: ASCII command preserves true exit codes and arguments in special-character paths (320.2179ms)
+ℹ Failed fixture retained: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\Temp\wb08-final-network-zy663h
+✖ 99-恢复本包规则.cmd: ASCII command preserves true exit codes and arguments in special-character paths (262.3731ms)
+ℹ Failed fixture retained: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\Temp\wb08-final-network-mpo8u6
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8882.2802
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-network-kit.test.mjs:263:3
+✖ 01-设置本包禁网.cmd: ASCII command preserves true exit codes and arguments in special-character paths (320.2179ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\Users\\29628\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-zy663h\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1'
+  - 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-zy663h\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1'
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-network-kit.test.mjs:275:16
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-network-kit.test.mjs:32:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-network-kit.test.mjs:264:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Users\\29628\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-zy663h\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1',
+    expected: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-zy663h\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-network-kit.test.mjs:263:3
+✖ 99-恢复本包规则.cmd: ASCII command preserves true exit codes and arguments in special-character paths (262.3731ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\Users\\29628\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-mpo8u6\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1'
+  - 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-mpo8u6\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1'
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-network-kit.test.mjs:275:16
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-network-kit.test.mjs:32:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-network-kit.test.mjs:264:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Users\\29628\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-mpo8u6\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1',
+    expected: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4d39fe86-60bb-4f4b-8b96-d39f6ab13c18}\\Temp\\wb08-final-network-mpo8u6\\应用 & 100% ! 工具\\files\\set-target-app-network.ps1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

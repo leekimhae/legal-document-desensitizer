@@ -1,0 +1,19 @@
+{
+  "sandboxAttempt": {"pid": 31472, "exit": 2147483651, "stdout": "CRLF only", "stderrBytes": 0, "casesCreated": 0},
+  "firstUnsandboxedAttempt": {
+    "pid": 1876,
+    "exit": 0,
+    "overlay": true,
+    "workspaceBridge": true,
+    "releaseBridge": true,
+    "correlated": true,
+    "realReleaseError": "WORKSPACE_CONFLICT",
+    "verifierPassed": false,
+    "reason": "The first verifier incorrectly assumed a closed registry. R2 CaseSessionRegistry starts state=open with workspaceId=null; release.status for a random UUID therefore returns WORKSPACE_CONFLICT. Owning source confirms this branch. No product change was made."
+  },
+  "builderFailures": [
+    "The first CLI compared C: junction spelling against E: real import URL and silently returned. A failing CLI regression was added before realpath normalization.",
+    "The newly activated builder exposed an unescaped nested template delimiter in its generated-main template. Its original failure log was retained before correction."
+  ],
+  "scope": "NO_NEW_CASE_NO_MODEL_NO_OCR_NO_G_NO_FULL"
+}

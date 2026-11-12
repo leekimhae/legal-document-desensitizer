@@ -1,0 +1,20 @@
+node:fs:621
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open 'E:\CodexData\Home\worktrees\wb08-final-candidate-20261112\2026案件脱敏软件\out\main\chunks\acceptance-generation-L98r6wVS.js'
+    at Object.openSync (node:fs:621:18)
+    at readFileSync (node:fs:487:35)
+    at read (file:///E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/build-portable.mjs:271:40)
+    at specifiersAcross (file:///E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/deps.mjs:223:34)
+    at declaredDependencyReading (file:///E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/build-portable.mjs:270:19)
+    at Module.composeArchive (file:///E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/build-portable.mjs:314:3)
+    at buildFinalBundle (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-final-retest-bundle.mjs:118:28)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/[eval1]:2:14 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\out\\main\\chunks\\acceptance-generation-L98r6wVS.js'
+}
+
+Node.js v24.22.1

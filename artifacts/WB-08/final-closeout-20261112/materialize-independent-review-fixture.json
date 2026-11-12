@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "fixtureRoot": "C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d053f666-3ac4-4aa5-8012-011c0449f606}\\Temp\\wb08-independent-review-UqliCJ",
+  "retainedForReview": true,
+  "scope": "Synthetic fixture bytes only; real PowerShell ZIP_CORE; no production materialization, model or product execution",
+  "results": [
+    {
+      "name": "real ZIP worker streams >1 MiB and overrides mismatched Main",
+      "passed": true
+    },
+    {
+      "name": "zip-missing fails closed and preserves failure receipt",
+      "passed": true
+    },
+    {
+      "name": "zip-duplicate fails closed and preserves failure receipt",
+      "passed": true
+    },
+    {
+      "name": "zip-crc fails closed and preserves failure receipt",
+      "passed": true
+    },
+    {
+      "name": "ZIP SHA mismatch retains copied mismatch and does not fall back to Main",
+      "passed": true
+    },
+    {
+      "name": "stale main log rejects without a new structured failure receipt",
+      "passed": true
+    },
+    {
+      "name": "CLI rejects extra arguments before loading any production payload",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "completedAt": "2026-11-12T10:55:47.953Z"
+}

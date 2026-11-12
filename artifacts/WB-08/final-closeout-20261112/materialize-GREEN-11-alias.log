@@ -1,0 +1,19 @@
+✔ copies exact manifest bytes and source bytes into a new isolated payload (17.6059ms)
+✔ rejects a wrong trusted-manifest pin before creating the output (4.1033ms)
+✔ rejects path escape and case-insensitive duplicate destinations (4.7406ms)
+✔ refuses an existing destination and preserves its original bytes (5.3419ms)
+✔ preserves failed stage and refuses source SHA drift without fallback (10.6255ms)
+✔ refuses source junctions and output paths outside the designated delivery root (7.4361ms)
+✔ streams a pinned ZIP member and gives it priority over mismatched Main bytes (454.0095ms)
+✔ rejects a forged carrier pin before extracting or replacing Main (4.2404ms)
+✔ CLI binds the production manifest and fixed output directory (1.0322ms)
+✔ production input loader reads the actual small trusted ZIP and pins the carrier map (756.1494ms)
+✔ direct invocation recognizes the real tool through the project junction alias (0.92ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1376.6728

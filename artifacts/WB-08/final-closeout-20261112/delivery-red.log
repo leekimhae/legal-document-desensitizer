@@ -1,0 +1,50 @@
+✖ delivered archive has independent exact-entry streaming proof and keeps target gates closed (0.7501ms)
+✖ archive binds the seven declared materials and all reviewed helper members without QA debris (0.2573ms)
+✔ current instructions cancel the basic check and permit no-dependency T without formatting (1.4755ms)
+✔ pre-existing dirty source and evidence remain exactly preserved (6.286ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.1313
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-delivery.test.mjs:14:1
+✖ delivered archive has independent exact-entry streaming proof and keeps target gates closed (0.7501ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\final-closeout-20261112\full-bundle-receipt.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-delivery.test.mjs:11:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-delivery.test.mjs:15:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\full-bundle-receipt.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-delivery.test.mjs:35:1
+✖ archive binds the seven declared materials and all reviewed helper members without QA debris (0.2573ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\final-closeout-20261112\bundle-entry-manifest.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-delivery.test.mjs:11:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-delivery.test.mjs:36:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\bundle-entry-manifest.json'
+  }

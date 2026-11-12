@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata
+ok 1 - A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata
+  ---
+  duration_ms: 9.1096
+  type: 'test'
+  ...
+# Subtest: a refusal carrying a body never passes even when its error code looks correct
+ok 2 - a refusal carrying a body never passes even when its error code looks correct
+  ---
+  duration_ms: 1.0728
+  type: 'test'
+  ...
+# Subtest: A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded
+ok 3 - A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded
+  ---
+  duration_ms: 1.0306
+  type: 'test'
+  ...
+# Subtest: A3 waits until the actual publication changes and refuses navigation-contaminated evidence
+ok 4 - A3 waits until the actual publication changes and refuses navigation-contaminated evidence
+  ---
+  duration_ms: 1.0387
+  type: 'test'
+  ...
+# Subtest: grant failure blocks the chain and exceptions never leak their messages into reports
+ok 5 - grant failure blocks the chain and exceptions never leak their messages into reports
+  ---
+  duration_ms: 0.711
+  type: 'test'
+  ...
+# Subtest: the CLI builds a pinned five-file kit even when the checkout path is a Windows junction
+ok 6 - the CLI builds a pinned five-file kit even when the checkout path is a Windows junction
+  ---
+  duration_ms: 109.046
+  type: 'test'
+  ...
+# Subtest: a failed A3 positive read revokes its own capability instead of leaving a fourteen-minute lease
+ok 7 - a failed A3 positive read revokes its own capability instead of leaving a fourteen-minute lease
+  ---
+  duration_ms: 0.9201
+  type: 'test'
+  ...
+# Subtest: old-grant denials reject a private message or optional error payload even if the code is expected
+ok 8 - old-grant denials reject a private message or optional error payload even if the code is expected
+  ---
+  duration_ms: 1.251
+  type: 'test'
+  ...
+# Subtest: blocked A3 retires the prepared grant and clears pending state so a new valid preparation can start
+ok 9 - blocked A3 retires the prepared grant and clears pending state so a new valid preparation can start
+  ---
+  duration_ms: 0.9264
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.9291

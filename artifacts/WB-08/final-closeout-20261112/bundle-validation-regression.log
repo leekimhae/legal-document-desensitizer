@@ -1,0 +1,33 @@
+✔ resumed write refuses omitted software before creating any archive (10.5188ms)
+✔ prepared software binds totals, manifest bytes and its exact path, role and digest set (4.0266ms)
+✔ material files retain the declared content and positive or negative role (3.9771ms)
+✔ network inclusion requires the six pinned files and all seven matching software executables (23.3986ms)
+✔ final bundle validates Windows extraction paths before writing (0.6427ms)
+✖ packaging source projection keeps source-only Electron and launcher inputs outside the software tree (7.7089ms)
+✔ software selection drops stale renderer and generated metadata while preserving fixed runtime sources (2.4483ms)
+✔ generated files must reproduce the measured bytes and cannot silently lose their data (0.8556ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.6324
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-retest-bundle.test.mjs:107:1
+✖ packaging source projection keeps source-only Electron and launcher inputs outside the software tree (7.7089ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{96f313bc-e185-4fef-86a7-d6e4f2319182}\Temp\wb08-final-projection-FKpo3L\software\out' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{96f313bc-e185-4fef-86a7-d6e4f2319182}\Temp\wb08-final-projection-FKpo3L\projection\out'
+      at symlinkSync (node:fs:1937:11)
+      at packagingProjection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-final-retest-bundle.mjs:175:45)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-retest-bundle.test.mjs:116:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{96f313bc-e185-4fef-86a7-d6e4f2319182}\\Temp\\wb08-final-projection-FKpo3L\\software\\out',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{96f313bc-e185-4fef-86a7-d6e4f2319182}\\Temp\\wb08-final-projection-FKpo3L\\projection\\out'
+  }

@@ -1,0 +1,138 @@
+✔ result collector builder exists (1.0714ms)
+✔ kit contains four pinned members and a literal CMD entry point (23.8652ms)
+✖ powershell.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (650.6242ms)
+✔ powershell.exe: rejects unknown-case without modifying sources (595.2744ms)
+✔ powershell.exe: rejects pointer-hash without modifying sources (590.4851ms)
+✔ powershell.exe: rejects wrong-publish-root without modifying sources (629.0374ms)
+✔ powershell.exe: rejects unknown-field without modifying sources (607.4859ms)
+✔ powershell.exe: rejects lock without modifying sources (613.8166ms)
+✔ powershell.exe: rejects collision without modifying sources (578.6766ms)
+✔ powershell.exe: rejects source-drift without modifying sources (588.3792ms)
+✖ powershell.exe: rejects junction without modifying sources (478.9083ms)
+✔ powershell.exe: rejects alias-overlap without modifying sources (523.095ms)
+✖ pwsh.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (757.6072ms)
+✔ pwsh.exe: rejects unknown-case without modifying sources (655.3979ms)
+✔ pwsh.exe: rejects pointer-hash without modifying sources (629.8843ms)
+✔ pwsh.exe: rejects wrong-publish-root without modifying sources (625.9221ms)
+✔ pwsh.exe: rejects unknown-field without modifying sources (653.0703ms)
+✔ pwsh.exe: rejects lock without modifying sources (658.8077ms)
+✔ pwsh.exe: rejects collision without modifying sources (650.4ms)
+✔ pwsh.exe: rejects source-drift without modifying sources (696.7665ms)
+✖ pwsh.exe: rejects junction without modifying sources (701.3044ms)
+✔ pwsh.exe: rejects alias-overlap without modifying sources (646.6809ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 18
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12671.2503
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:72:3
+✖ powershell.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (650.6242ms)
+  AssertionError [ERR_ASSERTION]: 
+  COLLECTION_FAILED
+  At C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{57ff4e4d-8933-41e4-aec7-46d025bf1c2e}
+  \Temp\wb08-collector-fixture-NJ95la\fixture.ps1:5 char:39
+  + if ($result.status -ne 'COLLECTED') { throw 'COLLECTION_FAILED' }
+  +                                       ~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (COLLECTION_FAILED:String) [], RuntimeException
+      + FullyQualifiedErrorId : COLLECTION_FAILED
+   
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:73:20
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:102:5
+✖ powershell.exe: rejects junction without modifying sources (478.9083ms)
+  AssertionError [ERR_ASSERTION]: 
+  New-Item : Access is denied
+  At C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{57ff4e4d-8933-41e4-aec7-46d025bf1c2e}
+  \Temp\wb08-collector-fixture-rC9jn5\fixture.ps1:3 char:1
+  + New-Item -ItemType Junction -Path 'C:\Users\29628\AppData\Local\Packa ...
+  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : WriteError: (C:\Users\29628\...aaaaaaaa\linked:String) [New-Item], Win32Exception
+      + FullyQualifiedErrorId : NewItemCreateIOError,Microsoft.PowerShell.Commands.NewItemCommand
+   
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:117:7
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:72:3
+✖ pwsh.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (757.6072ms)
+  AssertionError [ERR_ASSERTION]: 
+  Exception: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{57ff4e4d-8933-41e4-aec7-46d025bf1c2e}\Temp\wb08-collector-fixture-ZtLafV\fixture.ps1:5
+  Line |
+     5 |  if ($result.status -ne 'COLLECTED') { throw 'COLLECTION_FAILED' }
+       |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~
+       | COLLECTION_FAILED
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:73:20
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:102:5
+✖ pwsh.exe: rejects junction without modifying sources (701.3044ms)
+  AssertionError [ERR_ASSERTION]: 
+  New-Item: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{57ff4e4d-8933-41e4-aec7-46d025bf1c2e}\Temp\wb08-collector-fixture-AbxwV3\fixture.ps1:3
+  Line |
+     3 |  New-Item -ItemType Junction -Path 'C:\Users\29628\AppData\Local\Packa …
+       |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       | 拒绝访问。
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:117:7
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

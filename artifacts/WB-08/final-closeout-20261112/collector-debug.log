@@ -1,0 +1,76 @@
+✖ powershell.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (667.4975ms)
+✖ pwsh.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (786.8877ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1562.509
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:72:3
+✖ powershell.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (667.4975ms)
+  AssertionError [ERR_ASSERTION]: 
+  COLLECTION_FAILED: {"schemaVersion":1,"task":"WB08-FINAL-20261112","runId":"run-20261112T010203Z-11111111-1111-4111-811
+  1-111111111111","status":"REJECTED","createdAt":"2026-11-12T11:28:40.3802703Z","sources":[],"missing":[],"files":[],"zi
+  p":null,"counts":{"files":0,"bytes":0},"errorCode":"IO_SCHEMA_OR_LOCK_FAILURE","productExecuted":false,"sourceModified"
+  :false,"processCleanup":{"status":"NOT_MEASURED","explanation":"Close the application normally before collection. No pr
+  ocess, privileged cleanup or global cache measurement is performed."},"functionalAcceptance":false,"formalAcceptance":f
+  alse,"cleanEnvironmentVerified":false,"wb09HandoffReady":false}
+  At C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{079f305e-57ec-409b-a3af-fa50f714fb37}
+  \Temp\wb08-collector-fixture-NHjiny\fixture.ps1:5 char:39
+  + ... LLECTED') { throw ('COLLECTION_FAILED: ' + ($result | ConvertTo-Json  ...
+  +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (COLLECTION_FAIL...ffReady":false}:String) [], RuntimeException
+      + FullyQualifiedErrorId : COLLECTION_FAILED: {"schemaVersion":1,"task":"WB08-FINAL-20261112","runId":"run-20261112 
+     T010203Z-11111111-1111-4111-8111-111111111111","status":"REJECTED","createdAt":"2026-11-12T11:28:40.3802703Z","sou  
+    rces":[],"missing":[],"files":[],"zip":null,"counts":{"files":0,"bytes":0},"errorCode":"IO_SCHEMA_OR_LOCK_FAILURE"   
+   ,"productExecuted":false,"sourceModified":false,"processCleanup":{"status":"NOT_MEASURED","explanation":"Close the    
+   application normally before collection. No process, privileged cleanup or global cache measurement is performed."    }
+  ,"functionalAcceptance":false,"formalAcceptance":false,"cleanEnvironmentVerified":false,"wb09HandoffReady":false}
+   
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:73:20
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:72:3
+✖ pwsh.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (786.8877ms)
+  AssertionError [ERR_ASSERTION]: 
+  Exception: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{079f305e-57ec-409b-a3af-fa50f714fb37}\Temp\wb08-collector-fixture-hS1s6j\fixture.ps1:5
+  Line |
+     5 |  … LLECTED') { throw ('COLLECTION_FAILED: ' + ($result | ConvertTo-Json  …
+       |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       | COLLECTION_FAILED:
+       | {"schemaVersion":1,"task":"WB08-FINAL-20261112","runId":"run-20261112T010203Z-11111111-1111-4111-8111-111111111111","status":"REJECTED","createdAt":"2026-11-12T11:28:41.0630348Z","sources":[],"missing":[],"files":[],"zip":null,"counts":{"files":0,"bytes":0},"errorCode":"IO_SCHEMA_OR_LOCK_FAILURE","productExecuted":false,"sourceModified":false,"processCleanup":{"status":"NOT_MEASURED","explanation":"Close the application normally before collection. No process, privileged cleanup or global cache measurement is performed."},"functionalAcceptance":false,"formalAcceptance":false,"cleanEnvironmentVerified":false,"wb09HandoffReady":false}
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:73:20
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

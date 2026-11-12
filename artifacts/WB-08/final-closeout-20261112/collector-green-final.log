@@ -1,0 +1,38 @@
+✔ result collector builder exists (0.7276ms)
+✔ kit contains four pinned members and a literal CMD entry point (17.7948ms)
+✔ powershell.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (660.0161ms)
+✔ powershell.exe: rejects unknown-case without modifying sources (546.224ms)
+✔ powershell.exe: rejects pointer-hash without modifying sources (500.2766ms)
+✔ powershell.exe: rejects wrong-publish-root without modifying sources (519.5254ms)
+✔ powershell.exe: rejects unknown-field without modifying sources (502.3416ms)
+✔ powershell.exe: rejects lock without modifying sources (452.349ms)
+✔ powershell.exe: rejects writer-lease without modifying sources (622.1078ms)
+✔ powershell.exe: rejects collision without modifying sources (482.6712ms)
+✔ powershell.exe: rejects source-drift without modifying sources (687.5065ms)
+✔ powershell.exe: rejects junction without modifying sources (559.1308ms)
+✔ powershell.exe: rejects alias-overlap without modifying sources (385.1182ms)
+✔ powershell.exe: rejects physical-alias without modifying sources (425.4496ms)
+✔ powershell.exe: both exact case names and legacy-v1 manifest are supported; global caches are excluded (639.8262ms)
+✔ powershell.exe: unsafe local path forms and invocation profile are rejected (267.6814ms)
+✔ pwsh.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (686.9812ms)
+✔ pwsh.exe: rejects unknown-case without modifying sources (521.1811ms)
+✔ pwsh.exe: rejects pointer-hash without modifying sources (488.5692ms)
+✔ pwsh.exe: rejects wrong-publish-root without modifying sources (532.1389ms)
+✔ pwsh.exe: rejects unknown-field without modifying sources (532.112ms)
+✔ pwsh.exe: rejects lock without modifying sources (484.0501ms)
+✔ pwsh.exe: rejects writer-lease without modifying sources (580.6668ms)
+✔ pwsh.exe: rejects collision without modifying sources (472.1431ms)
+✔ pwsh.exe: rejects source-drift without modifying sources (680.7692ms)
+✔ pwsh.exe: rejects junction without modifying sources (592.7489ms)
+✔ pwsh.exe: rejects alias-overlap without modifying sources (460.3279ms)
+✔ pwsh.exe: rejects physical-alias without modifying sources (455.8447ms)
+✔ pwsh.exe: both exact case names and legacy-v1 manifest are supported; global caches are excluded (651.5382ms)
+✔ pwsh.exe: unsafe local path forms and invocation profile are rejected (272.7803ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14777.0811

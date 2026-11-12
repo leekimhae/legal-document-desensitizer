@@ -1,0 +1,44 @@
+✔ auxiliary kits reject drift, omissions, extra members and escaping pins before streaming (14.7084ms)
+✖ resumed write refuses omitted software before creating any archive (1.7824ms)
+✔ prepared software binds totals, manifest bytes and its exact path, role and digest set (2.8439ms)
+✔ material files retain the declared content and positive or negative role (2.6636ms)
+✔ network inclusion requires the six pinned files and all seven matching software executables (12.6946ms)
+✔ final bundle validates Windows extraction paths before writing (0.4248ms)
+✔ packaging source projection keeps source-only Electron and launcher inputs outside the software tree (13.565ms)
+✔ software selection drops stale renderer and generated metadata while preserving fixed runtime sources (2.4646ms)
+✔ generated files must reproduce the measured bytes and cannot silently lose their data (0.6701ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.9245
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-retest-bundle.test.mjs:44:1
+✖ resumed write refuses omitted software before creating any archive (1.7824ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SOFTWARE_RECORD_COUNT/. Input:
+  
+  'AssertionError [ERR_ASSERTION]: OWNED_RELEASE_PATH_REQUIRED'
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-retest-bundle.test.mjs:48:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: OWNED_RELEASE_PATH_REQUIRED
+        at assertWithin (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-final-retest-bundle.mjs:158:10)
+        at writePreparedBundle (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-final-retest-bundle.mjs:269:3)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-retest-bundle.test.mjs:48:30
+        at waitForActual (node:assert:632:21)
+        at strict.rejects (node:assert:769:31)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-retest-bundle.test.mjs:48:16)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /SOFTWARE_RECORD_COUNT/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

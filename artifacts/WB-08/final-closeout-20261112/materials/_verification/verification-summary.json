@@ -1,0 +1,31 @@
+{
+  "scope": "MATERIAL_PREPARATION_ONLY",
+  "sourceCommit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+  "newScanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+  "newScanBytes": 42675,
+  "positiveInputs": 6,
+  "negativeInputs": 1,
+  "formatRoutes": ["txt", "docx", "html", "pdf_text", "pdf_scan"],
+  "red": {"exit": 1, "passed": 0, "failed": 4, "log": "materials-red.log", "reason": "The materials manifest did not yet exist."},
+  "green": {"exit": 0, "passed": 4, "failed": 0, "skipped": 0, "log": "materials-green-final.log"},
+  "lint": {"exit": 0, "command": "node node_modules/oxlint/bin/oxlint tests/product/wb08-final-materials.test.mjs", "log": "materials-lint.log", "firstEntryFailureRetained": "materials-lint-entry-failure.log"},
+  "structure": {"scanPages": 2, "scanImagePages": 2, "embeddedTextPages": 0, "embeddedImageSize": [480, 640], "docxExternalRelationships": 0, "oldScanReused": false},
+  "visual": {"reviewedPages": 2, "passed": true, "record": "visual-review.json", "renderedPixelSize": [481, 640]},
+  "generationInterpreter": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1111-574-0_26.1111.574.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe",
+  "generationLibraries": ["existing PIL", "existing pypdf", "existing pypdfium2 for independent PDF rendering"],
+  "testInterpreter": ".runtime/mineru-3.4.5-cpu/python/python.exe with explicit package path; only pypdf and PIL imported",
+  "packagesInstalled": false,
+  "windowsAppsPythonAliasExecuted": false,
+  "productExecutions": 0,
+  "modelLoads": 0,
+  "ocrExecutions": 0,
+  "gExecutions": 0,
+  "fullExecutions": 0,
+  "committed": false,
+  "limitations": [
+    "Only the new material test file and its lint were executed; no whole-project green result is claimed.",
+    "The fixtures are structurally suitable positive inputs, not proof that this final product candidate has parsed, published or signed them.",
+    "Final product candidate identity and the CM22/CM23 field IPC probe are supplied by the parent task.",
+    "TXT02 preserves its approved non-ID decoy text as a detection negative control; only corrupt PDF is a separate negative input."
+  ]
+}

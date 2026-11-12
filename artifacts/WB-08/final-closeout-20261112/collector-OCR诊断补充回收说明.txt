@@ -1,0 +1,28 @@
+本轮OCR诊断补充回收说明（现有完整测试ZIP不变）
+
+结果收集器故意跳过全局 .mineru-diagnostics；自动生成的 results.zip 不含这些诊断记录。
+案内 route.json 记录失败错误码、jobId等摘要；成功 ocr-complete.json 记录结果收据。
+两者均不替代 worker-network-denial、native-failure 等阶段诊断。
+
+只有本轮出现OCR失败，或需要补充应用离线证据时，再随现有结果手工补交：
+
+1. 正常关闭软件，保留第一次失败，不为取日志重跑OCR，不改变网络规则。
+2. 打开本轮 collection-report.json，在 sources 中找到案件名称（caseCode）恰为：
+   WB08-FINAL-20261112-原T 或 WB08-FINAL-20261112-损坏负例。
+   对应 sourceId 的 workspace: 后面36位UUID就是本轮案件UUID。
+   若收集器被拒绝、报告无sources，请先回交报告/截图，由核验者确认本轮UUID；不要猜选旧案目录。
+3. 仅复制以下路径中与已核定本轮UUID对应的子目录，另行随结果ZIP回交：
+   C:\Users\T\AppData\Local\CaseRedactor\workspaces\.mineru-diagnostics\<本轮UUID>
+   子目录内通常为 <jobUUID>.jsonl。两个本轮案件只取各自UUID，不复制整个全局诊断根。
+4. 源只复制、不移动、不删除、不编辑；不存在、空目录、无法读取均照实说明，不伪造日志。
+   不收旧案、.sidecar-runtime、.mineru-runtime、软件或模型目录，不索取/附送口令。
+
+这些JSONL是经schema筛选、带容量上限的诊断记录，并非完整原始管道帧；可能有truncated、
+writeFailed或rejected标记。文件存在或有网络检查事件不自动等于功能、清理或所有网络拒绝通过。
+本说明仅补回收边界，不授权重试、不更改测试要求，也不提升任何验收门禁。
+
+源码依据（候选源码提交5c1108ac）：
+- desktop/electron/sidecar/mineru-diagnostics.ts:72、74：全局UUID/jobUUID.jsonl路径；85—89、101：记录内容与写入。
+- desktop/electron/sidecar/mineru-ocr-service.ts:96、118：建立trace并接收onDiagnostic；68：案内成功结果收据。
+- desktop/electron/sidecar/document-routing-service.ts:83—84：失败attempt仅错误码/jobId等摘要。
+- desktop/electron/sidecar/route-record-store.ts:73—77：案内02_解析中间产物/<routeJobId>/route.json。

@@ -1,0 +1,94 @@
+{
+  "root": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\stream-zip-review-probe-rz8iVF\\fault-run-JYhc9V",
+  "results": [
+    {
+      "mode": "short-write",
+      "status": "success",
+      "outputBytes": 150,
+      "hasEOCD": true,
+      "writeCalls": 26,
+      "closed": 1,
+      "syncCalled": 1,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 0,
+      "maximumReadAhead": 0
+    },
+    {
+      "mode": "write-error",
+      "status": "rejected",
+      "failure": "INJECTED_WRITE_FAILURE",
+      "outputBytes": 43,
+      "hasEOCD": false,
+      "writeCalls": 3,
+      "closed": 1,
+      "syncCalled": 0,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 0,
+      "maximumReadAhead": 0
+    },
+    {
+      "mode": "zero-write",
+      "status": "rejected",
+      "failure": "ZIP_OUTPUT: short write",
+      "outputBytes": 43,
+      "hasEOCD": false,
+      "writeCalls": 3,
+      "closed": 1,
+      "syncCalled": 0,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 0,
+      "maximumReadAhead": 0
+    },
+    {
+      "mode": "read-error",
+      "status": "rejected",
+      "failure": "INJECTED_READ_FAILURE",
+      "outputBytes": 43,
+      "hasEOCD": false,
+      "writeCalls": 2,
+      "closed": 1,
+      "syncCalled": 0,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 131072,
+      "maximumReadAhead": 131072
+    },
+    {
+      "mode": "slow-write",
+      "status": "success",
+      "outputBytes": 2097921,
+      "hasEOCD": true,
+      "writeCalls": 71,
+      "closed": 1,
+      "syncCalled": 1,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 2097152,
+      "maximumReadAhead": 196608
+    },
+    {
+      "mode": "sync-error",
+      "status": "rejected",
+      "failure": "INJECTED_SYNC_FAILURE",
+      "outputBytes": 2097921,
+      "hasEOCD": true,
+      "writeCalls": 71,
+      "closed": 1,
+      "syncCalled": 1,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 0,
+      "maximumReadAhead": 0
+    },
+    {
+      "mode": "close-error",
+      "status": "rejected",
+      "failure": "INJECTED_CLOSE_FAILURE",
+      "outputBytes": 2097921,
+      "hasEOCD": true,
+      "writeCalls": 71,
+      "closed": 1,
+      "syncCalled": 1,
+      "maximumActiveWrites": 1,
+      "sourceBytes": 0,
+      "maximumReadAhead": 0
+    }
+  ]
+}

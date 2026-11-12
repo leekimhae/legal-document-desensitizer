@@ -1,0 +1,29 @@
+✔ final bundle validates Windows extraction paths before writing (4.7202ms)
+✖ packaging source projection keeps source-only Electron and launcher inputs outside the software tree (10.6378ms)
+✔ software selection drops stale renderer and generated metadata while preserving fixed runtime sources (9.192ms)
+✔ generated files must reproduce the measured bytes and cannot silently lose their data (1.4091ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.4312
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-retest-bundle.test.mjs:21:1
+✖ packaging source projection keeps source-only Electron and launcher inputs outside the software tree (10.6378ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{00df3036-4898-4f86-a79d-196a1f2012a9}\Temp\wb08-final-projection-Va14BH\software\out' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{00df3036-4898-4f86-a79d-196a1f2012a9}\Temp\wb08-final-projection-Va14BH\projection\out'
+      at symlinkSync (node:fs:1937:11)
+      at packagingProjection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-final-retest-bundle.mjs:91:45)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-retest-bundle.test.mjs:30:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{00df3036-4898-4f86-a79d-196a1f2012a9}\\Temp\\wb08-final-projection-Va14BH\\software\\out',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{00df3036-4898-4f86-a79d-196a1f2012a9}\\Temp\\wb08-final-projection-Va14BH\\projection\\out'
+  }

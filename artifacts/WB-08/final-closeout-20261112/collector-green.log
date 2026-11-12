@@ -1,0 +1,92 @@
+✔ result collector builder exists (0.837ms)
+✔ kit contains four pinned members and a literal CMD entry point (19.8046ms)
+✔ powershell.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (677.2651ms)
+✔ powershell.exe: rejects unknown-case without modifying sources (538.4764ms)
+✔ powershell.exe: rejects pointer-hash without modifying sources (502.411ms)
+✔ powershell.exe: rejects wrong-publish-root without modifying sources (526.9682ms)
+✔ powershell.exe: rejects unknown-field without modifying sources (507.2657ms)
+✔ powershell.exe: rejects lock without modifying sources (478.9359ms)
+✔ powershell.exe: rejects writer-lease without modifying sources (610.0277ms)
+✔ powershell.exe: rejects collision without modifying sources (454.4676ms)
+✖ powershell.exe: rejects source-drift without modifying sources (635.336ms)
+✔ powershell.exe: rejects junction without modifying sources (589.7424ms)
+✔ powershell.exe: rejects alias-overlap without modifying sources (404.3037ms)
+✔ powershell.exe: rejects physical-alias without modifying sources (456.0592ms)
+✔ powershell.exe: both exact case names and legacy-v1 manifest are supported; global caches are excluded (681.433ms)
+✔ powershell.exe: unsafe local path forms and invocation profile are rejected (315.4411ms)
+✔ pwsh.exe: collects exact synthetic case, fixed outputs and receipts; ZIP hashes and source immutability (724.6835ms)
+✔ pwsh.exe: rejects unknown-case without modifying sources (589.3789ms)
+✔ pwsh.exe: rejects pointer-hash without modifying sources (577.6722ms)
+✔ pwsh.exe: rejects wrong-publish-root without modifying sources (602.5593ms)
+✔ pwsh.exe: rejects unknown-field without modifying sources (566.8614ms)
+✔ pwsh.exe: rejects lock without modifying sources (527.2286ms)
+✔ pwsh.exe: rejects writer-lease without modifying sources (659.2446ms)
+✔ pwsh.exe: rejects collision without modifying sources (569.0257ms)
+✖ pwsh.exe: rejects source-drift without modifying sources (686.2822ms)
+✔ pwsh.exe: rejects junction without modifying sources (591.6162ms)
+✔ pwsh.exe: rejects alias-overlap without modifying sources (463.2076ms)
+✔ pwsh.exe: rejects physical-alias without modifying sources (488.4747ms)
+✔ pwsh.exe: both exact case names and legacy-v1 manifest are supported; global caches are excluded (730.1988ms)
+✔ pwsh.exe: unsafe local path forms and invocation profile are rejected (329.631ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 28
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15612.0384
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:102:5
+✖ powershell.exe: rejects source-drift without modifying sources (635.336ms)
+  AssertionError [ERR_ASSERTION]: 
+  WRONG_REJECTION: IO_SCHEMA_OR_LOCK_FAILURE
+  At C:\Users\29628\AppData\Local\Temp\wb08-collector-fixture-UAUYI4\fixture.ps1:8 char:50
+  + ... URCE_INVENTORY_DRIFT') { throw ('WRONG_REJECTION: ' + $r.errorCode) }
+  +                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (WRONG_REJECTION...OR_LOCK_FAILURE:String) [], RuntimeException
+      + FullyQualifiedErrorId : WRONG_REJECTION: IO_SCHEMA_OR_LOCK_FAILURE
+   
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:123:7
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-final-result-collector.test.mjs:102:5
+✖ pwsh.exe: rejects source-drift without modifying sources (686.2822ms)
+  AssertionError [ERR_ASSERTION]: 
+  Exception: C:\Users\29628\AppData\Local\Temp\wb08-collector-fixture-CsU63Q\fixture.ps1:8
+  Line |
+     8 |  … URCE_INVENTORY_DRIFT') { throw ('WRONG_REJECTION: ' + $r.errorCode) }
+       |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       | WRONG_REJECTION: IO_SCHEMA_OR_LOCK_FAILURE
+  
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:52:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:123:7
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-result-collector.test.mjs:44:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

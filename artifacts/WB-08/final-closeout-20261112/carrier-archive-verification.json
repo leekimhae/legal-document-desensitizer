@@ -1,0 +1,66 @@
+{
+  "mapPath": "artifacts/WB-08/final-closeout-20261112/carrier-archive-map.json",
+  "mapBytes": 3313931,
+  "mapSha256": "0639c02ab828bcd4bf61c2bdfde7b8d28903ea517279ce954c2fbbe041431a8a",
+  "mapRows": 4279,
+  "verifiedContentBytes": 197551328,
+  "originalMissingPaths": 4224,
+  "originalMissingCovered": 4224,
+  "nonruntimeManifestEntries": 369,
+  "nonruntimeMainMatched": 301,
+  "mainWrongBytesExisting": 54,
+  "mainAbsentDirectPaths": 14,
+  "missingCount": 0,
+  "allResolved": true,
+  "sourceArchiveCount": 6,
+  "smallArchivePins": [
+    {
+      "file": "WB08-CM17-TXT修复包-R2-20261111.zip",
+      "bytes": 2176439,
+      "sha256": "971bda47cc35f6e10953a0d804a98db65327ec453df5fde841ea76ba398e7d8d",
+      "expectedSha256": "971bda47cc35f6e10953a0d804a98db65327ec453df5fde841ea76ba398e7d8d",
+      "matches": true
+    },
+    {
+      "file": "WB08-CM17-安装修复包-20261111.zip",
+      "bytes": 1493729,
+      "sha256": "240609329466a8f3e66445ae1c74a5e73d810a9557144816bf5ea87720b5e00c",
+      "expectedSha256": "240609329466a8f3e66445ae1c74a5e73d810a9557144816bf5ea87720b5e00c",
+      "matches": true
+    },
+    {
+      "file": "artifacts/WB-08/final-closeout-20261112/carrier-sources/WB08-OCR-诊断补丁.zip",
+      "bytes": 1771248,
+      "sha256": "74bc1e0a6f98bfe2c9d5f2a67da4f6aecaf0f57933222ce312476b157d7233ff",
+      "expectedSha256": "74bc1e0a6f98bfe2c9d5f2a67da4f6aecaf0f57933222ce312476b157d7233ff",
+      "matches": true
+    },
+    {
+      "file": "artifacts/WB-08/final-closeout-20261112/carrier-sources/WB08-CM13-原机复验补丁.zip",
+      "bytes": 2100051,
+      "sha256": "025373bcd4e95f558a5ebca27853a4ec44419ae22f1cccd0646853ab2b1ade0e",
+      "expectedSha256": "025373bcd4e95f558a5ebca27853a4ec44419ae22f1cccd0646853ab2b1ade0e",
+      "matches": true
+    }
+  ],
+  "native": [
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e",
+      "verifiedZip": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\final-closeout-20261112\\carrier-sources\\WB08-OCR-诊断补丁.zip",
+      "member": "payload/out/native/MineruHost.exe"
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "bytes": 82944,
+      "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0",
+      "verifiedZip": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\WB08-CM17-TXT修复包-R2-20261111.zip",
+      "member": "WB08-CM17-R2/payload/out/native/SidecarHost.exe"
+    }
+  ],
+  "mainLargeMineruModelRead": false,
+  "contentHashVerifiedByBuilder": "Each selected ZIP member stream was read with independent CRC32, size and SHA256; this verification checks manifest/map coverage and separately recomputes four small carrier outer SHA256 values, without re-reading 197MB payload or large existing models.",
+  "errors": [],
+  "passed": true
+}

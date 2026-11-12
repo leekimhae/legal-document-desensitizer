@@ -1,0 +1,24 @@
+✔ writes sorted UTF8, empty and file entries readable by independent ZIP reader (20.8163ms)
+✔ is deterministic across entry order and source mtime, including empty archive (15.448ms)
+✔ rejects unsafe paths, extraction aliases and case insensitive duplicate names before creating output (3.7116ms)
+✔ requires exactly one payload source and well formed measured metadata (2.5892ms)
+✔ metadata drift fails with an incomplete retained ZIP and unchanged source (10.8212ms)
+✔ never overwrites output or an input source and closes failed output handles (6.592ms)
+✔ refuses ZIP64 sentinels, total uncompressed overflow, oversized names and entry count (9.9971ms)
+✔ streams synthetic 32MiB incompressible source under an allocation ceiling (749.3051ms)
+✔ Windows .NET independently extracts Unicode paths, empty file and payload bytes (892.881ms)
+✔ final materials retain the exact approved source bytes instead of silently altering the business case (777.7168ms)
+✔ the import list covers five routes and keeps broken input and reviewer truth out of the positive case (51.1067ms)
+✔ the new scan is two genuine image pages with no embedded text, external actions or reused old payload (988.9031ms)
+✔ reviewer expectations expose identity decisions and preserve the decoy as a negative control rather than a false ID (0.9403ms)
+✔ final bundle validates Windows extraction paths before writing (5.0293ms)
+✔ software selection drops stale renderer and generated metadata while preserving fixed runtime sources (9.4661ms)
+✔ generated files must reproduce the measured bytes and cannot silently lose their data (1.394ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2023.7376

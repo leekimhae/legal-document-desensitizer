@@ -1,0 +1,116 @@
+{
+  "scope": "metadata-only; no runtime or model body read",
+  "softwareManifestSha256": "893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4",
+  "softwareRecords": 30448,
+  "softwareManifestListedRows": 30447,
+  "declaredBytes": 3848758518,
+  "manifestMatchesPreparedRecords": true,
+  "allSevenMaterialPinsMatch": true,
+  "allExtractionPathsValid": true,
+  "preloadFiles": [
+    "out/preload/index.js"
+  ],
+  "requiredStartFiles": true,
+  "exeFiles": [
+    {
+      "path": ".runtime/markitdown-0.1.7/magika-0.6.3.data/scripts/magika.exe",
+      "bytes": 23801856,
+      "sha256": "b4cf47e3b46679bb49b932d70d239786b78631e6ad891c923df9fea2754c8e98"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/magika-1.0.3.data/scripts/magika.exe",
+      "bytes": 24358400,
+      "sha256": "4313114250d9c412cddb1a53e9d4ca41b900a4904eee065ae4b2bf4a1be6fec5"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/cli-32.exe",
+      "bytes": 11776,
+      "sha256": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/cli-64.exe",
+      "bytes": 14336,
+      "sha256": "bbb3de5707629e6a60a0c238cd477b28f07f0066982fda953fa6fcec39073a4a"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/cli-arm64.exe",
+      "bytes": 13824,
+      "sha256": "b9a7d08da880dfac8bcf548eba4b06fb59b6f09b17d33148a0f6618328926c61"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/cli.exe",
+      "bytes": 11776,
+      "sha256": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/gui-32.exe",
+      "bytes": 11776,
+      "sha256": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/gui-64.exe",
+      "bytes": 14336,
+      "sha256": "3471b6140eadc6412277dbbefe3fef8c345a0f1a59776086b80a3618c3a83e3b"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/gui-arm64.exe",
+      "bytes": 13824,
+      "sha256": "e694f4743405c8b5926ff457db6fe7f1a12dec7c16a9c3864784d3f4e07ae097"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/gui.exe",
+      "bytes": 11776,
+      "sha256": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch/bin/protoc.exe",
+      "bytes": 2800640,
+      "sha256": "281a8d8b13235071e02310f0ec61201ccc4514fbc412aefbb315273e0bfe0bae"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/python/python.exe",
+      "bytes": 104952,
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+    },
+    {
+      "path": ".runtime/mineru-3.4.5-cpu/python/pythonw.exe",
+      "bytes": 104304,
+      "sha256": "d72294fb338bc2fc8896d25a7395a4db466425427e1559e77185d5135a830681"
+    },
+    {
+      "path": ".runtime/python/python.exe",
+      "bytes": 104952,
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+    },
+    {
+      "path": ".runtime/python/pythonw.exe",
+      "bytes": 104304,
+      "sha256": "d72294fb338bc2fc8896d25a7395a4db466425427e1559e77185d5135a830681"
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+    },
+    {
+      "path": "out/native/PathBroker.exe",
+      "bytes": 41984,
+      "sha256": "74ce9f01ebec940191c753f8f4eb0c9004671239bdedac049b393f97fb01fd29"
+    },
+    {
+      "path": "out/native/SecretPrompt.exe",
+      "bytes": 10752,
+      "sha256": "a89c4b95a2b3bbcace21eccc60cc5ba0634b23762b844b9fee1606f704991482"
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "bytes": 82944,
+      "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0"
+    },
+    {
+      "path": "runtime/electron/electron.exe",
+      "bytes": 245289472,
+      "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+    }
+  ]
+}

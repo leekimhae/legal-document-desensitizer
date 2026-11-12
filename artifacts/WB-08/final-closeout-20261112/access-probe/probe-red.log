@@ -1,0 +1,123 @@
+TAP version 13
+# Subtest: A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata
+not ok 1 - A1 uses a real positive material read then revokes and reads the same grant, reporting only metadata
+  ---
+  duration_ms: 1.5283
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-final-access-probe.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: 'the real IPC probe implementation must exist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    setup (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:15:10)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:59:39)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: a refusal carrying a body never passes even when its error code looks correct
+not ok 2 - a refusal carrying a body never passes even when its error code looks correct
+  ---
+  duration_ms: 0.3651
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-final-access-probe.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: 'the real IPC probe implementation must exist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    setup (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:15:10)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:76:39)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded
+not ok 3 - A2 requests the legal 1ms API TTL and waits real elapsed time without editing clocks or pretending a read succeeded
+  ---
+  duration_ms: 0.3124
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-final-access-probe.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: 'the real IPC probe implementation must exist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    setup (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:15:10)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:83:39)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: A3 waits until the actual publication changes and refuses navigation-contaminated evidence
+not ok 4 - A3 waits until the actual publication changes and refuses navigation-contaminated evidence
+  ---
+  duration_ms: 0.2949
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-final-access-probe.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: 'the real IPC probe implementation must exist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    setup (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:15:10)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:95:39)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: grant failure blocks the chain and exceptions never leak their messages into reports
+not ok 5 - grant failure blocks the chain and exceptions never leak their messages into reports
+  ---
+  duration_ms: 0.8133
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-final-access-probe.test.mjs:108:1'
+  failureType: 'testCodeFailure'
+  error: 'the real IPC probe implementation must exist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    setup (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:15:10)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-final-access-probe.test.mjs:109:39)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.267

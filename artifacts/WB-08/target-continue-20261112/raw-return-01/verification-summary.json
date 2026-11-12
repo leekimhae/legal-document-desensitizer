@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "SCOPED_RECORD_VERIFICATION_AND_REVIEW_PASSED",
+  "recordsAndNavigation": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "log": "record-verification-first.log"
+  },
+  "javascriptSyntax": {
+    "exitCode": 0,
+    "log": "syntax-check.log"
+  },
+  "pythonSyntax": {
+    "exitCode": 0,
+    "controls": 6,
+    "log": "python-syntax-check.log",
+    "productModulesExecuted": false
+  },
+  "scopedLint": {
+    "exitCode": 0,
+    "version": "1.76.0",
+    "entry": "node_modules/oxlint/bin/oxlint",
+    "log": "scoped-lint-direct.log",
+    "normalBinEntryMissing": true,
+    "normalEntryFailure": "scoped-lint-entry-failure.json",
+    "dependencyInstallationOrRepairPerformed": false,
+    "normalPnpmHealthClaimed": false
+  },
+  "currentRecordLinks": {
+    "checked": 20,
+    "valid": true
+  },
+  "mappingChecks": {
+    "passed": 44,
+    "total": 44
+  },
+  "signatureNegativeControls": {
+    "passed": 7,
+    "total": 7
+  },
+  "independentReviews": {
+    "signature": "PASS_SCOPED",
+    "mapping": "PASS_SCOPED",
+    "integration": "PASS_SCOPED"
+  },
+  "originalZipUnchangedAtAuditEnd": true,
+  "rawReturnReceiptSha256": "483053adfeef569761b45705ab967ba685e625ad6e2c76c767b0e080b134a649",
+  "productActions": 0,
+  "overallGatesUpgraded": false
+}

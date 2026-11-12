@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_SIGNATURE_AND_RECOVERY_AUDIT_METADATA_NOT_ACCEPTANCE",
+  "method": "independent-stdlib-closed-schema-and-canonical-digest-recomputation",
+  "sourceChecks": [
+    {
+      "path": "python-core/desensitizer_core/publish/signature_v2.py",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "b465a24fb4cf690d4ec9f351e2ab0c7d2804ab6af328d837d165f36b02c90a6e"
+    },
+    {
+      "path": "python-core/desensitizer_core/publish/publication_v2.py",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "38e0d394718dda2c269a8fdc21a63c9cb2337b84ee2e3b490048e69852641d9f"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/signature.py",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/audit.py",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/categories.py",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f"
+    },
+    {
+      "path": "desktop/electron/release/publication-generation-store.ts",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "3087151af5ed793381bcb0b9b04cb1cee5d551ee0d6f0e7cacf3ac9fc5feec91"
+    },
+    {
+      "path": "desktop/shared/activation-contract.ts",
+      "installedSourceGit": "6e9975e6",
+      "rawSha256": "6d9683bcf69c6cf43194dc394b8f3cd1cd4e8ce65952a93ccd457ffe79a49614"
+    }
+  ],
+  "archive": {
+    "bytes": 89469,
+    "rawSha256": "21992ce83d3010652cf33fb136c8554dbc6cf3ef56bb06200572fea39dc10a6a",
+    "unchangedAfterRead": true,
+    "legacyFilenameDecode": "gbk"
+  },
+  "signatureLedger": {
+    "workspaceRelativePath": "04_审计与恢复/release-signatures.jsonl",
+    "bytes": 954,
+    "rawSha256": "5e765385a7977d2c9d210720058f879d47c09cb420b631e6ac9126c11ec7a763",
+    "records": 1,
+    "newlineTerminated": true,
+    "fieldCount": 18,
+    "fieldNames": [
+      "correlationId",
+      "epochId",
+      "headDigest",
+      "manifestDigest",
+      "materialCount",
+      "materialRoot",
+      "policyVersion",
+      "recordDigest",
+      "recordVersion",
+      "releaseId",
+      "reportDigest",
+      "reportDocumentCount",
+      "reportRefusedCount",
+      "reviewer",
+      "ruleSetVersion",
+      "signedAt",
+      "sourcePlanDigest",
+      "workspaceId"
+    ],
+    "record": {
+      "correlationId": "a8660f6c-f128-42ff-a88e-e4ec8d77e23d",
+      "epochId": "c003fd1f-f89b-4959-9df2-589f45a87959",
+      "headDigest": "c8b7cb0fa62b92d9410d9ad5b227fff58b05ee57cc0ad0ae89e786b8b09e9c2f",
+      "manifestDigest": "3958b81dea0190b4e76ca516d9951fd9d33755537bf482fcb3764ae4c98d10f2",
+      "materialCount": 3,
+      "materialRoot": "9061b223eb68deda2b7b073cd411428f5ea62cc0592f05d769232ec605898edd",
+      "policyVersion": "sensitive-policy-v2",
+      "recordDigest": "23204378f74b7e482611ee87ccb8da6f",
+      "recordVersion": "release-signature-v2",
+      "releaseId": "e4464c6c-8601-4a68-a554-bbda9b676e8c",
+      "reportDigest": "ae18ca063e2be565d82c6915f770b7e19416e116286ae8c9b9822db4652b7824",
+      "reportDocumentCount": 1,
+      "reportRefusedCount": 0,
+      "reviewer": "WB08-test-001",
+      "ruleSetVersion": "sensitive-rules-v4",
+      "signedAt": "2026-11-12T01:27:33.200Z",
+      "sourcePlanDigest": "f85a8aacf17ba20ae528c0a4f84809b6bb63956f544a88101b06869e3f34b72c",
+      "workspaceId": "36f12f6c-caab-43a4-afe8-70a4ab965483"
+    },
+    "fingerprint": {
+      "algorithm": "sha256-first-32-hex",
+      "excludedField": "recordDigest",
+      "canonicalBodyBytes": 868,
+      "fullSha256": "23204378f74b7e482611ee87ccb8da6fc2943539dc5b5a206cda70bc491c34f1",
+      "storedDigest": "23204378f74b7e482611ee87ccb8da6f"
+    },
+    "uiReviewerAndWhole32HexDigestMatch": true,
+    "uniquenessKey": [
+      "36f12f6c-caab-43a4-afe8-70a4ab965483",
+      "c003fd1f-f89b-4959-9df2-589f45a87959",
+      "c8b7cb0fa62b92d9410d9ad5b227fff58b05ee57cc0ad0ae89e786b8b09e9c2f"
+    ]
+  },
+  "recoveryAudit": {
+    "workspaceRelativePath": "04_审计与恢复/audit-log.jsonl",
+    "bytes": 418,
+    "rawSha256": "8d350154db0e392dcd538b2efa946ecd848b628a06c2a73ba17e4e4e3bf41fed",
+    "records": 1,
+    "newlineTerminated": true,
+    "fieldCount": 13,
+    "fieldNames": [
+      "action",
+      "actor",
+      "caseId",
+      "categoryId",
+      "correlationId",
+      "entryDigest",
+      "entryVersion",
+      "objectId",
+      "occurredAt",
+      "outcome",
+      "recordCount",
+      "redactedCount",
+      "redactionLabels"
+    ],
+    "record": {
+      "action": "mapping-recovered",
+      "actor": "WB08-test-001",
+      "caseId": "36f12f6c-caab-43a4-afe8-70a4ab965483",
+      "categoryId": null,
+      "correlationId": "aaedea63-983a-4067-bcae-9ade6c2bfa95",
+      "entryDigest": "75cda81ea2322c53196184cd6e27693b",
+      "entryVersion": "audit-entry-v1",
+      "objectId": null,
+      "occurredAt": "2026-11-12T01:59:39.905586Z",
+      "outcome": "succeeded",
+      "recordCount": 4,
+      "redactedCount": 0,
+      "redactionLabels": []
+    },
+    "fingerprint": {
+      "algorithm": "sha256-first-32-hex",
+      "excludedField": "entryDigest",
+      "canonicalBodyBytes": 343,
+      "fullSha256": "75cda81ea2322c53196184cd6e27693b8f2e3f9b8c430e83310f0c11ce5227e8",
+      "storedDigest": "75cda81ea2322c53196184cd6e27693b"
+    },
+    "allSuppliedAuditUiFieldsMatch": true
+  },
+  "publicationBinding": {
+    "workspaceId": "36f12f6c-caab-43a4-afe8-70a4ab965483",
+    "publicationEpochId": "c003fd1f-f89b-4959-9df2-589f45a87959",
+    "caseStorageEpochId": "1adb1cf1-4471-4599-a169-5d017ea49d87",
+    "separatePublicationFormatBytes": 209,
+    "separatePublicationFormatRawSha256": "8ad484ae256980eda1e669089b13100733f4c4afcaf8ad4b717b53d5668c4bed",
+    "separatePublicationFormatWorkspaceAndEpochMatch": true,
+    "historicalPublicationOriginalsIndependentlyRehashed": true,
+    "crosscheck": {
+      "baselineGit": "c1c30fb2",
+      "archiveBytes": 7655,
+      "archiveRawSha256": "ca702289c404f2dca84343e10cad70a4d5b81e4395e50e3f4ea68aaccc90bd64",
+      "formatBytes": 209,
+      "formatRawSha256": "8ad484ae256980eda1e669089b13100733f4c4afcaf8ad4b717b53d5668c4bed",
+      "genesisDigest": "d35fb79113f634767aa4ec1c5073baf6812b605598a186f600c110438a47f0fc",
+      "successorLinks": 1,
+      "activationBytes": 866,
+      "activationRawSha256": "c8b7cb0fa62b92d9410d9ad5b227fff58b05ee57cc0ad0ae89e786b8b09e9c2f",
+      "signatureHeadDigestMatchesArchivedActivation": true,
+      "manifestBytes": 1012,
+      "manifestRawSha256": "3958b81dea0190b4e76ca516d9951fd9d33755537bf482fcb3764ae4c98d10f2",
+      "allThreeMaterialSizesAndRawHashesMatch": true,
+      "materialByteTotal": 7150,
+      "materials": [
+        {
+          "path": "documents/24546848-d2d2-4fdd-86da-6a3bc1749690.md",
+          "bytes": 217,
+          "rawSha256": "7ae7d336ac788f9120f1e645bd05d35dd52b8e258dd5f3d3de17b43fee7696b6"
+        },
+        {
+          "path": "safety-report.json",
+          "bytes": 3368,
+          "rawSha256": "0dfee73dac2cbba9127a6ec5c3e795f3976eb325e6b20edfd91c34c7ad212bae"
+        },
+        {
+          "path": "案件材料索引.md",
+          "bytes": 3565,
+          "rawSha256": "92773fe7a5f1b615717e3fdb436814b1fce71ba3c59774108c08b33c87cb446e"
+        }
+      ],
+      "reportRawSha256": "0dfee73dac2cbba9127a6ec5c3e795f3976eb325e6b20edfd91c34c7ad212bae",
+      "reportSemanticDigest": "ae18ca063e2be565d82c6915f770b7e19416e116286ae8c9b9822db4652b7824",
+      "reportConverged": true,
+      "reportDocumentCount": 1,
+      "reportRefusedReferenceCount": 0,
+      "sourcePlanDigestCrossReferencesMatch": true,
+      "sourcePlanPreimageRecomputed": false,
+      "structuredIndexDigestClaim": "1cc7fc27cee4887d7643c17a78e508321bf3c8c898948a1792de5ed871c18a4c",
+      "structuredIndexPreimageRecomputed": false,
+      "indexMarkdownRawSha256": "92773fe7a5f1b615717e3fdb436814b1fce71ba3c59774108c08b33c87cb446e",
+      "currentTargetPublicationFilesystemRead": false,
+      "nativeJournalIdentityElectionRerun": false
+    }
+  },
+  "priorCaseCopy": {
+    "rawSha256": "4d30ea1c6f4be27f32f8200c1525764e8df5199279103e2ac6b7303226a7f387",
+    "signatureLedgerPresent": false,
+    "auditLogPresent": false,
+    "embeddedPublicationAnchorRejectedAsUnrelated": {
+      "workspaceId": "679743d2-82ea-442b-bdd2-e07ab9d1a392",
+      "epochId": "2a27c486-3e8b-4004-800a-2585755594f0",
+      "rawSha256": "2609dcc6540091c7d2a2db3fd3ccb7a8ea3bc18c0f72400dc8f69eb34f791bd0",
+      "matchesThisSignature": false
+    },
+    "initialControlAssumption": "First run failed before result write because its prior-return embedded publication anchor was assumed to be the current case; corrected to reject it and use the separately preserved correct publication ZIP."
+  },
+  "controlCorrection": "Second run stopped before result write on an invalid assumption that provenance.indexDigest hashes Markdown bytes; raw Markdown is instead covered by its material digest. The structured index semantic digest preimage was not reconstructed.",
+  "chainConclusion": "Both ledgers are individually fingerprinted records, not predecessor-hash chains. Signature headDigest binds a publication activation claim; it is not a prior-signature digest.",
+  "negativeControls": {
+    "signatureSingleFieldChangeDetected": true,
+    "auditSingleFieldChangeDetected": true,
+    "signatureUnknownFieldDetected": true,
+    "signatureMissingBindingFieldDetected": true,
+    "boolIsNotMaterialCount": true,
+    "duplicateJsonKeyDetected": true,
+    "truncatedJsonlDetected": true
+  },
+  "appOrWorkerStarted": false,
+  "productModuleImported": false,
+  "decryptionOrRecoveryPerformed": false,
+  "gatesUpgraded": false,
+  "limits": [
+    "Self-consistency and returned-copy persistence do not authenticate the reviewer or make these unkeyed digests unforgeable.",
+    "No original-machine NTFS identity/ACL or continuously observed clean process exit is proved by this manual ZIP copy.",
+    "Current ZIP omits published output bytes. Its signature references match separately preserved c1c30fb2 publication originals; this is not a fresh read of current target-machine publication files.",
+    "The archived one-link publication content chain was rehashed; native-held identity/journal election was not rerun. Source-plan digest cross-references match but source-plan and structured-index semantic digest preimages were not reconstructed.",
+    "No authorization revocation rejection, expiry, version replacement, clean environment, G/full, formal/distribution/production or power-loss acceptance is claimed."
+  ]
+}

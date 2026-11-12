@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "WB08-CM17-CLOSEOUT-RETURN-20261112-01",
+  "status": "PASS_SCOPED_RETURNED_COPY_SIGNATURE_MAPPING_AND_RECOVERY_RECORDS",
+  "scope": "single-TXT-original-target-returned-copy-only",
+  "case": {
+    "workspaceId": "36f12f6c-caab-43a4-afe8-70a4ab965483",
+    "caseLabel": "WB08-CM17-RETEST-20261111",
+    "releaseId": "e4464c6c-8601-4a68-a554-bbda9b676e8c",
+    "installedR2Source": "6e9975e6",
+    "publicationBaselineGit": "c1c30fb2"
+  },
+  "archive": {
+    "path": "original-return.zip",
+    "bytes": 89469,
+    "rawSha256": "21992ce83d3010652cf33fb136c8554dbc6cf3ef56bb06200572fea39dc10a6a",
+    "entries": 165,
+    "files": 63,
+    "directories": 102,
+    "uncompressedBytes": 116137,
+    "allCrcsValid": true,
+    "legacyFilenameEncoding": "GBK",
+    "originalBytesUnchanged": true,
+    "onlyCurrentCase": true
+  },
+  "continuity": {
+    "previousCaseFiles": 47,
+    "currentCaseFiles": 63,
+    "unchanged": 45,
+    "journalAppends": 2,
+    "newFiles": 16,
+    "removed": 0,
+    "coreImmutableFilesUnchanged": 10,
+    "bothOldJournalPrefixesRetained": true,
+    "currentWorkspaceManifestBindingValid": true
+  },
+  "signature": {
+    "records": 1,
+    "reviewer": "WB08-test-001",
+    "signedAt": "2026-11-12T01:27:33.200Z",
+    "recordDigest": "23204378f74b7e482611ee87ccb8da6f",
+    "rawSha256": "5e765385a7977d2c9d210720058f879d47c09cb420b631e6ac9126c11ec7a763",
+    "fingerprintRecomputed": true,
+    "returnedCopyPersistenceVerified": true,
+    "sameReleaseAndArchivedPublicationBindingVerified": true,
+    "unforgeableAuthenticationVerified": false,
+    "ledgerHasPredecessorHashChain": false
+  },
+  "recovery": {
+    "records": 4,
+    "values": 4,
+    "categoryCounts": {
+      "email": 1,
+      "name": 2,
+      "organization": 1
+    },
+    "rawSha256": "81937c812c867866823fc76afdc518f514b3aa859758190c2a7fabaeae2375a8",
+    "recoveredValuesAndDigestsMatchOriginalTxtAndDecisions": true,
+    "mappingEnvelopeAndV2HeadMetadataVerified": true,
+    "inputDigestRecomputed": true,
+    "sourcePlanPreimageRecomputed": false,
+    "originalRecoveryGrantRequestReconstructed": false,
+    "passwordRequested": false,
+    "decryptionOrGcmTagRecomputed": false
+  },
+  "audit": {
+    "records": 1,
+    "actor": "WB08-test-001",
+    "action": "mapping-recovered",
+    "outcome": "succeeded",
+    "occurredAt": "2026-11-12T01:59:39.905586Z",
+    "recordCount": 4,
+    "entryDigest": "75cda81ea2322c53196184cd6e27693b",
+    "rawSha256": "8d350154db0e392dcd538b2efa946ecd848b628a06c2a73ba17e4e4e3bf41fed",
+    "fingerprintRecomputed": true,
+    "uiFieldsMatch": true,
+    "ledgerHasPredecessorHashChain": false
+  },
+  "checks": {
+    "mapping": 44,
+    "signatureNegativeControls": 7,
+    "signatureNegativeControlsAllPassed": true
+  },
+  "references": [
+    {
+      "path": "intake.json",
+      "bytes": 594,
+      "rawSha256": "c0c1b48e922fdefff9d4c7275ff7998c1a65bcce828794795ecc90422e541736"
+    },
+    {
+      "path": "zip-inventory-gbk.json",
+      "bytes": 125876,
+      "rawSha256": "d2a457f47419756f82b675675db36aca99e6b3758074000a41fd42570f839ced"
+    },
+    {
+      "path": "snapshot-comparison.json",
+      "bytes": 13071,
+      "rawSha256": "dbc6613032d0b40683c09fae4ea0124ad9423a63efda8e3b34ff2cf12c878fe1"
+    },
+    {
+      "path": "journal-continuity.json",
+      "bytes": 892,
+      "rawSha256": "f0be59da677c67f23e84a079fc442fc1ec11230cb2a2984e4b0a5f610cd6fa12"
+    },
+    {
+      "path": "controls/signature-audit-result.json",
+      "bytes": 11009,
+      "rawSha256": "6379affd13cbdb5bb5b2ccf9eb639cfbda817d9890d95e6e0607478b166f96ad"
+    },
+    {
+      "path": "controls/mapping-audit-final.json",
+      "bytes": 6583,
+      "rawSha256": "e0970d32f22bbe737790f487fb8af130c127bbc4bc2af2d6276d65cd38e6e0df"
+    },
+    {
+      "path": "reviews/signature-audit.md",
+      "bytes": 9743,
+      "rawSha256": "4beaa97e26d45f1304dc6d0260e7f2b92df34e06fa02d1c8e2d31d16c6c032f7"
+    },
+    {
+      "path": "reviews/mapping-audit.md",
+      "bytes": 7909,
+      "rawSha256": "e8fa19849d12f75ce0da7bdb2c490266a6764f6871d855fe108c6b797d45ea70"
+    }
+  ],
+  "limits": {
+    "freshCurrentTargetPublicationFilesystemVerified": false,
+    "originalNtfsOrAclVerified": false,
+    "continuousProcessExitObserved": false,
+    "authorizationBackendRejectionVerified": false,
+    "expiryOrVersionReplacementVerified": false,
+    "ciphertextToPlaintextEqualityIndependentlyDecrypted": false,
+    "sourcePlanOrStructuredIndexPreimagesRecomputed": false
+  },
+  "actions": {
+    "productStarted": false,
+    "productSourceChanged": false,
+    "reSigned": false,
+    "rePublished": false,
+    "recoveryExecuted": false,
+    "ocrExecuted": false,
+    "GExecuted": false,
+    "fullExecuted": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "independentCleanMachine": false,
+    "WB09Frozen": false
+  },
+  "remaining": [
+    "撤销后真实拒读",
+    "CM23到期/换版",
+    "第六份扫描PDF隔离失败专项",
+    "WB08-UI-03及受影响UI复验",
+    "独立干净环境及最终候选验收",
+    "原G与同版本full及其它正式前置"
+  ]
+}

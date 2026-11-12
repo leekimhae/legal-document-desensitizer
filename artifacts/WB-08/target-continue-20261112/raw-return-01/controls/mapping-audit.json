@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "recovery.closed-shape",
+      "passed": true
+    },
+    {
+      "id": "recovery.canonical-raw",
+      "passed": true
+    },
+    {
+      "id": "recovery.self-digest",
+      "passed": true
+    },
+    {
+      "id": "recovery.stable-digest",
+      "passed": true
+    },
+    {
+      "id": "mapping.closed-shape",
+      "passed": true
+    },
+    {
+      "id": "mapping.canonical-raw",
+      "passed": true
+    },
+    {
+      "id": "mapping.self-digest",
+      "passed": true
+    },
+    {
+      "id": "mapping.stable-digest",
+      "passed": true
+    },
+    {
+      "id": "raw.recovery-binding",
+      "passed": true
+    },
+    {
+      "id": "raw.mapping-binding",
+      "passed": true
+    },
+    {
+      "id": "raw.transport-binding",
+      "passed": true
+    },
+    {
+      "id": "mapping.transport-equals-envelope",
+      "passed": true
+    },
+    {
+      "id": "mapping.envelope-shape",
+      "passed": true
+    },
+    {
+      "id": "mapping.hex-lengths",
+      "passed": true
+    },
+    {
+      "id": "mapping.receipt-recomputed",
+      "passed": true
+    },
+    {
+      "id": "recovery.payload-closed-shape",
+      "passed": true
+    },
+    {
+      "id": "recovery.records-shape",
+      "passed": true
+    },
+    {
+      "id": "recovery.result-counts-and-identity",
+      "passed": true
+    },
+    {
+      "id": "recovery.envelope-counts-and-plaintext-size",
+      "passed": true
+    },
+    {
+      "id": "salt-record.canonical-and-fingerprint",
+      "passed": true
+    },
+    {
+      "id": "salt-record.domain-separated",
+      "passed": true
+    },
+    {
+      "id": "recovery.input-digest-recomputed",
+      "passed": true
+    },
+    {
+      "id": "recovery.warning-digest-recomputed",
+      "passed": true
+    },
+    {
+      "id": "resolve.closed-shape",
+      "passed": true
+    },
+    {
+      "id": "resolve.canonical-raw",
+      "passed": true
+    },
+    {
+      "id": "resolve.self-digest",
+      "passed": true
+    },
+    {
+      "id": "resolve.stable-digest",
+      "passed": true
+    },
+    {
+      "id": "recovery.records-equal-resolved-entities",
+      "passed": true
+    },
+    {
+      "id": "mapping.input-digest-recomputed",
+      "passed": true
+    },
+    {
+      "id": "source.import-hash-and-parse",
+      "passed": true
+    },
+    {
+      "id": "source.resolved-document-binding",
+      "passed": true
+    },
+    {
+      "id": "source.resolved-spans-and-values",
+      "passed": true
+    },
+    {
+      "id": "decisions.header-and-salt",
+      "passed": true
+    },
+    {
+      "id": "decisions.four-record-chain",
+      "passed": true
+    },
+    {
+      "id": "decisions.original-value-and-document-bindings",
+      "passed": true
+    },
+    {
+      "id": "decisions.entity-context-bindings-and-confirmed",
+      "passed": true
+    },
+    {
+      "id": "mapping.successor-authority",
+      "passed": true
+    },
+    {
+      "id": "mapping.successor-object-binding",
+      "passed": true
+    },
+    {
+      "id": "mapping.ledger-crosslinks",
+      "passed": true
+    },
+    {
+      "id": "recovery.ledger-crosslinks",
+      "passed": true
+    },
+    {
+      "id": "recovery.audit-identity-and-timestamp",
+      "passed": true
+    },
+    {
+      "id": "source-plan.stored-provenance-consistent",
+      "passed": false
+    }
+  ],
+  "counts": {
+    "passed": 41,
+    "total": 42
+  },
+  "metadata": {
+    "caseId": "36f12f6c-caab-43a4-afe8-70a4ab965483",
+    "recordCount": 4,
+    "valueCount": 4,
+    "categoryCounts": {
+      "email": 1,
+      "name": 2,
+      "organization": 1
+    },
+    "recoveryRawSha256": "81937c812c867866823fc76afdc518f514b3aa859758190c2a7fabaeae2375a8",
+    "recoveryContainerSha256": "08041ec2314c7dbe5a745fc4942ab459fc2706cd946ee015612e09f2c23c727a",
+    "recoveryStableDigest": "543592e8e81f210ad1f9acccb5a22d4576f14a3ab085da8d0d6d9ae05d1e9580",
+    "recoveryInputDigest": "c838bb3d9dda6715e19dc75285536c198fb031e1232f2ecbb6bc880a94290c7d",
+    "mappingRawSha256": "f9516ea29bade17aa72d1cd2133bb81d56c1331197d2815dc8d2771b00d2510d",
+    "mappingContainerSha256": "d3ce112080acb44f22a21459df13887ea51291a9199eb22960b0d53511b2a45f",
+    "envelopeSha256": "66b8e77d5a9dd9473fc502d6ff236c3eafac5efa9a662496184f73da8de48705",
+    "mappingHeadDigest": "f2032d9c6a78cdacc3f36c6228610138b415f90f6cc678246a313bdb85a1537a",
+    "decisionHeaderRawSha256": "a2c6b67b4e03344e153b1082c6d26ce0ef2456877761f8731c5be04c4af7b472",
+    "decisionChainLastDigest": "52c3836f4bf1b32668eb26902395ac693e102eb18bd1b96e5bdf5247b3ce88b9",
+    "resolutionPayloadDigest": "78f9af42bad08d05beba1c2a5626b0ab59ad8de21166cc7378d1c31d73568af4",
+    "sourcePlanDigest": "f85a8aacf17ba20ae528c0a4f84809b6bb63956f544a88101b06869e3f34b72c",
+    "recoveryOperationId": "32cf0ccc-4af5-446f-a5af-d609eac6c833",
+    "mappingOperationId": "d3fccc6f-0d59-42e5-b21f-e29f120d1af5",
+    "recoveryStartedAt": "2026-11-12T01:59:39.890Z",
+    "recoverySettledAt": "2026-11-12T01:59:41.206Z",
+    "auditAt": "2026-11-12T01:59:39.905586Z"
+  },
+  "limitations": [
+    "No passphrase/key derivation, AES-GCM open, tag recomputation, or recovery invocation was performed.",
+    "Ciphertext-to-recovered-plaintext equality is not independently proven by metadata and equal byte counts.",
+    "Request digests crosslink to stored ledgers; missing original recovery grant/request prevents semantic request recomputation.",
+    "Stored sourcePlanDigest was crosschecked to signature provenance, not recomputed from an external publication area.",
+    "Copied identity strings and timestamps do not prove original NTFS identity, ACLs, uninterrupted process history, or a clean machine."
+  ],
+  "productInvoked": false,
+  "decryptionInvoked": false,
+  "plaintextValuesEmitted": false
+}

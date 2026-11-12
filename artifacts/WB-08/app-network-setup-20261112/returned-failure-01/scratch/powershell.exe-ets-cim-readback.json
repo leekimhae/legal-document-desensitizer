@@ -1,0 +1,53 @@
+{
+    "engine":  "5.1.26100.9711",
+    "scope":  "memory-only-CIM-and-ETS-no-firewall-provider",
+    "defaultAdapterMatchCount":  1,
+    "matchedType":  "Microsoft.Management.Infrastructure.CimInstance",
+    "aliasName":  "WB08-APP-NETWORK-20261112-R2-01",
+    "aliasGroup":  "WB08-APP-NETWORK-20261112-R2",
+    "aliasProfile":  "Any",
+    "nativePropertyNames":  [
+                                "InstanceID",
+                                "RuleGroup",
+                                "Profiles",
+                                "Enabled",
+                                "Direction",
+                                "Action"
+                            ],
+    "nativePropertyElementTypes":  [
+                                       "Microsoft.Management.Infrastructure.Internal.Data.CimPropertyOfInstance"
+                                   ],
+    "etsPropertyNames":  [
+                             "Name",
+                             "Group",
+                             "Profile",
+                             "InstanceID",
+                             "RuleGroup",
+                             "Profiles",
+                             "Enabled",
+                             "Direction",
+                             "Action",
+                             "PSComputerName",
+                             "CimClass",
+                             "CimInstanceProperties",
+                             "CimSystemProperties"
+                         ],
+    "serializedRuleKeys":  [
+                               "Action",
+                               "Direction",
+                               "Enabled",
+                               "InstanceID",
+                               "Profiles",
+                               "RuleGroup"
+                           ],
+    "nameRetained":  false,
+    "groupRetained":  false,
+    "profileRetained":  false,
+    "assertScopeSucceeded":  false,
+    "error":  {
+                  "message":  "在此对象上找不到属性“Name”。请确认该属性存在。",
+                  "id":  "PropertyNotFoundStrict",
+                  "scriptStackTrace":  "在 Assert-WB08RuleScope、C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1 中: 第 306 行\r\n在 \u003cScriptBlock\u003e、C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\app-network-setup-20261112\\returned-failure-01\\scratch\\ets-cim-readback-repro.ps1 中: 第 46 行",
+                  "position":  "所在位置 C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1:306 字符: 9\r\n+     if ([string]$rule.Name -cne $Specification.name -or [string]$rule ...\r\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+              }
+}

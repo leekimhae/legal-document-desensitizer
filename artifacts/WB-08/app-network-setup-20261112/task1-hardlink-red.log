@@ -1,0 +1,62 @@
+✖ powershell.exe: Restore refuses a source hardlink journal before writes or any removal (921.8647ms)
+✖ pwsh.exe: Restore refuses a source hardlink journal before writes or any removal (933.752ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1952.2096
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:197:3
+✖ powershell.exe: Restore refuses a source hardlink journal before writes or any removal (921.8647ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-umEa3f\���� & 100% !\results\run-Apply-20261112-083938-380-ba56ab7ae75e44aabcbe32d5978820e9\report.json
+  STATUS: APPLIED_RULES_READBACK; exit=0
+  REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-umEa3f\���� & 100% !\results\run-Restore-20261112-083938-694-73415237d3604e3daa001d82ea5600c8\report.json
+  STATUS: RESTORED_RULES_READBACK; exit=0
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:199:40)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:197:3
+✖ pwsh.exe: Restore refuses a source hardlink journal before writes or any removal (933.752ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-wnUok9\���� & 100% !\results\run-Apply-20261112-083939-341-22fb992324c04fd7b8728d1392dccf28\report.json
+  STATUS: APPLIED_RULES_READBACK; exit=0
+  REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-wnUok9\���� & 100% !\results\run-Restore-20261112-083939-610-122c677fe4424484be38d3e0121c42bf\report.json
+  STATUS: RESTORED_RULES_READBACK; exit=0
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:199:40)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at node:internal/test_runner/test:1305:31
+      at node:internal/process/task_queues:151:7
+      at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+      at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

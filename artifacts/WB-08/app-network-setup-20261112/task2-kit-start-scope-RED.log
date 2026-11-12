@@ -1,0 +1,71 @@
+✖ production ZIP has only approved members and copies core and fixed plan byte for byte (22.6475ms)
+ℹ Failed fixture and package retained: C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{9de06980-a6d2-44f3-ab59-755665b1243a}\Temp\wb08-network-kit-6eukCr
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.7831
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup-kit.test.mjs:110:1
+✖ production ZIP has only approved members and copies core and fixed plan byte for byte (22.6475ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /普通 T.*start-portable\.cmd.*无参数/u. Input:
+  
+  'WB08 原 T 电脑应用专属禁网设置（2026-11-12）\r\n' +
+    '\r\n' +
+    '用途：仅为固定软件目录的七个 exe 设置应用出站阻止规则，保持 UU 远程连接。\r\n' +
+    '固定机器：DESKTOP-86A9ATK\r\n' +
+    '固定软件目录：C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版\r\n' +
+    '本包不含软件、模型或安装程序，不启动目标软件，不导入或解析材料。\r\n' +
+    '不创建全局规则，不修改防火墙 Profiles、网络适配器、系统时间或其它程序的规则。\r\n' +
+    '只快检七个 exe 的大小和 SHA256，共 245706736 字节（约 245MB）；不重复完整目录扫描。\r\n' +
+    '机器、权限、文件摘要、Profiles 或已有规则/收据不符合条件时会拒绝；请勿编辑 seven-programs.json。\r\n' +
+    '\r\n' +
+    '本次按这一组步骤操作一次：\r\n' +
+    '1. 先在普通 T 用户桌面关闭法律文书脱敏助手，保持 UU 在线。\r\n' +
+    '2. 完整解压到软件目录之外的一个全新独立目录，例如桌面“WB08应用禁网设置”。\r\n' +
+    '   工具目录、软件目录不能互相包含，不使用联接、符号链接、SUBST 或 8.3 别名路径。\r\n' +
+    '   不要在 ZIP 预览内执行，不要覆盖旧工具目录或删除任何旧规则、旧收据。\r\n' +
+    '3. 仅以管理员身份运行“01-设置禁网.cmd”一次，等待七条规则全部读回。\r\n' +
+    '   只有状态 APPLIED_RULES_READBACK 且退出码 0 才表示本次设置及七条规则读回完成。\r\n' +
+    '   此状态不替代实际流量阻断测试，也不代表软件功能、独立环境或其它验收通过。\r\n' +
+    '4. 收到 APPLIED_RULES_READBACK 后，保留窗口和收据；按后续给定的普通用户范围启动观察。\r\n' +
+    '   失败、拒绝或只完成一部分时请停止，不启动软件，不重复运行 01，不清理任何规则或收据。\r\n' +
+    '5. 一次回交本工具目录下的 state 整个目录和本次 results 运行目录中的 report.json。\r\n' +
+    '   路径为 results\\run-Apply-时间-GUID\\report.json；终端会显示实际路径。\r\n' +
+    '   若没有新报告，请回交终端完整错误截图。state 和报告不包含口令或材料正文。\r\n' +
+    '\r\n' +
+    '受控恢复入口（现在即可查看，02 不要现在运行）：\r\n' +
+    '测试结束后按后续指导，以管理员身份运行同一个完整工具目录的“02-恢复本包规则.cmd”。\r\n' +
+    '此入口只读取本包 state 中保存的恢复依据，并逐条核对后移除本包记录的规则子集。\r\n' +
+    '恢复不按通配组或程序路径批量删除，不修改其它规则，也不要求软件仍保持旧版本摘要。\r\n' +
+    'state\\state.json、state\\journal.jsonl、state\\created-01.json 等必须和脚本一起保留，不要编辑、移动或删除。\r\n' +
+    '如规则已被外部改写、状态不明或恢复失败，请停止并回交收据；不要自行删除或反复运行。\r\n' +
+    '恢复运行报告位于 results\\run-Restore-时间-GUID\\report.json。\r\n' +
+    '只有 RESTORED_RULES_READBACK 且退出码 0 才表示本包恢复读回完成。\r\n' +
+    '\r\n' +
+    '退出码 0：仅相应设置/恢复规则读回完成。\r\n' +
+    '退出码 1：执行异常、部分变化或结果未能完整核实；已创建子集保留，不自动删除或重试。\r\n' +
+    '退出码 2：预检或安全条件不满足，拒绝继续；保留已有规则和历史收据。\r\n' +
+    'productExecuted=false、globalProfilesChanged=false；产品/独立环境/G/full/WB09 门禁保持关闭。\r\n' +
+    '管理员权限只用于本包精确的应用规则设置或恢复；本包不会自动请求提权或启动软件。\r\n' +
+    'CMD 中 ExecutionPolicy Bypass 仅适用于本次 PowerShell 进程，不修改系统执行策略。\r\n' +
+    'kit-manifest.json 记录其余成员的原始大小与 SHA256，ZIP 摘要另附交付。\r\n'
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:153:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:34:3)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:111:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'WB08 原 T 电脑应用专属禁网设置（2026-11-12）\r\n\r\n用途：仅为固定软件目录的七个 exe 设置应用出站阻止规则，保持 UU 远程连接。\r\n固定机器：DESKTOP-86A9ATK\r\n固定软件目录：C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版\r\n本包不含软件、模型或安装程序，不启动目标软件，不导入或解析材料。\r\n不创建全局规则，不修改防火墙 Profiles、网络适配器、系统时间或其它程序的规则。\r\n只快检七个 exe 的大小和 SHA256，共 245706736 字节（约 245MB）；不重复完整目录扫描。\r\n机器、权限、文件摘要、Profiles 或已有规则/收据不符合条件时会拒绝；请勿编辑 seven-programs.json。\r\n\r\n本次按这一组步骤操作一次：\r\n1. 先在普通 T 用户桌面关闭法律文书脱敏助手，保持 UU 在线。\r\n2. 完整解压到软件目录之外的一个全新独立目录，例如桌面“WB08应用禁网设置”。\r\n   工具目录、软件目录不能互相包含，不使用联接、符号链接、SUBST 或 8.3 别名路径。\r\n   不要在 ZIP 预览内执行，不要覆盖旧工具目录或删除任何旧规则、旧收据。\r\n3. 仅以管理员身份运行“01-设置禁网.cmd”一次，等待七条规则全部读回。\r\n   只有状态 APPLIED_RULES_READBACK 且退出码 0 才表示本次设置及七条规则读回完成。\r\n   此状态不替代实际流量阻断测试，也不代表软件功能、独立环境或其它验收通过。\r\n4. 收到 APPLIED_RULES_READBACK 后，保留窗口和收据；按后续给定的普通用户范围启动观察。\r\n   失败、拒绝或只完成一部分时请停止，不启动软件，不重复运行 01，不清理任何规则或收据。\r\n5. 一次回交本工具目录下的 state 整个目录和本次 results 运行目录中的 report.json。\r\n   路径为 results\\run-Apply-时间-GUID\\report.json；终端会显示实际路径。\r\n   若没有新报告，请回交终端完整错误截图。state 和报告不包含口令或材料正文。\r\n\r\n受控恢复入口（现在即可查看，02 不要现在运行）：\r\n测试结束后按后续指导，以管理员身份运行同一个完整工具目录的“02-恢复本包规则.cmd”。\r\n此入口只读取本包 state 中保存的恢复依据，并逐条核对后移除本包记录的规则子集。\r\n恢复不按通配组或程序路径批量删除，不修改其它规则，也不要求软件仍保持旧版本摘要。\r\nstate\\state.json、state\\journal.jsonl、state\\created-01.json 等必须和脚本一起保留，不要编辑、移动或删除。\r\n如规则已被外部改写、状态不明或恢复失败，请停止并回交收据；不要自行删除或反复运行。\r\n恢复运行报告位于 results\\run-Restore-时间-GUID\\report.json。\r\n只有 RESTORED_RULES_READBACK 且退出码 0 才表示本包恢复读回完成。\r\n\r\n退出码 0：仅相应设置/恢复规则读回完成。\r\n退出码 1：执行异常、部分变化或结果未能完整核实；已创建子集保留，不自动删除或重试。\r\n退出码 2：预检或安全条件不满足，拒绝继续；保留已有规则和历史收据。\r\nproductExecuted=false、globalProfilesChanged=false；产品/独立环境/G/full/WB09 门禁保持关闭。\r\n管理员权限只用于本包精确的应用规则设置或恢复；本包不会自动请求提权或启动软件。\r\nCMD 中 ExecutionPolicy Bypass 仅适用于本次 PowerShell 进程，不修改系统执行策略。\r\nkit-manifest.json 记录其余成员的原始大小与 SHA256，ZIP 摘要另附交付。\r\n',
+    expected: /普通 T.*start-portable\.cmd.*无参数/u,
+    operator: 'match',
+    diff: 'simple'
+  }

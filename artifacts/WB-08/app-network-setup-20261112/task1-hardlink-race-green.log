@@ -1,0 +1,68 @@
+✔ powershell.exe: Restore refuses a source hardlink journal before writes or any removal (846.4876ms)
+✔ powershell.exe: held Apply journal cannot be replaced during rule creation (829.9437ms)
+✖ powershell.exe: Restore rechecks journal handle after a late hardlink attempt (894.9001ms)
+✔ pwsh.exe: Restore refuses a source hardlink journal before writes or any removal (860.752ms)
+✔ pwsh.exe: held Apply journal cannot be replaced during rule creation (784.4231ms)
+✖ pwsh.exe: Restore rechecks journal handle after a late hardlink attempt (941.9192ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5268.6339
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:223:3
+✖ powershell.exe: Restore rechecks journal handle after a late hardlink attempt (894.9001ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-KJxLWC\���� & 100% !\results\run-Apply-20261112-084230-174-c48a356f6640488fb1ce739cd529b6e4\report.json
+  STATUS: APPLIED_RULES_READBACK; exit=0
+  REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-KJxLWC\���� & 100% !\results\run-Restore-20261112-084230-515-f827ee6a0f0d49f0b0c01e1d5c5d39f1\report.json
+  STATUS: REJECTED; exit=2
+  restore-state-validation: JOURNAL_HARD_LINKS_FORBIDDEN
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:228:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup.test.mjs:223:3
+✖ pwsh.exe: Restore rechecks journal handle after a late hardlink attempt (941.9192ms)
+  AssertionError [ERR_ASSERTION]: REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-OJCJIV\���� & 100% !\results\run-Apply-20261112-084232-740-f71767f73a8347b3a7c07f40572f0e81\report.json
+  STATUS: APPLIED_RULES_READBACK; exit=0
+  REPORT: C:\Users\29628\AppData\Local\Temp\wb08-app-network-setup-OJCJIV\���� & 100% !\results\run-Restore-20261112-084233-049-3e57100d841c4002882fad4fef32b005\report.json
+  STATUS: REJECTED; exit=2
+  restore-state-validation: JOURNAL_HARD_LINKS_FORBIDDEN
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup.test.mjs:228:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

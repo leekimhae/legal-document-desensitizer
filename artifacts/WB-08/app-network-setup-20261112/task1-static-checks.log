@@ -1,0 +1,7 @@
+BOM=true
+SCRIPT_SHA256=963e099a3407ebf66256c392066563f29bcdd01579f3bdf250649d21aa628fd7
+powershell.exe AST_EXIT=0 AST_OK_ActionOnly
+pwsh.exe AST_EXIT=0 AST_OK_ActionOnly
+--check tests/product/wb08-app-network-setup.test.mjs EXIT=0  
+node_modules/oxlint/bin/oxlint tests/product/wb08-app-network-setup.test.mjs EXIT=0 tests/product/wb08-app-network-setup.test.mjs:6:35: warning eslint(no-unused-vars): Identifier 'relative' is imported but never used. help: Consider removing this import. 
+FINAL_OXLINT_EXIT=0; unused import removed; zero output/warnings

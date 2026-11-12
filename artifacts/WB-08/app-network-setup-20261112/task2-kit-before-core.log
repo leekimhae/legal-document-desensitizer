@@ -1,0 +1,106 @@
+✔ WB08 application network setup kit has a dedicated builder with an immutable seven-program plan (4.1975ms)
+✔ fixed seven-program plan matches the trusted R2 manifest and rejects altered configuration bytes (2662.8648ms)
+✖ production ZIP has only approved members and copies core and fixed plan byte for byte (4.0085ms)
+✖ CLI works through the active checkout alias and repeated builds reproduce the ZIP (105.826ms)
+✔ builder refuses source/configuration override options before writing output (2.6671ms)
+✖ 01-设置禁网.cmd invokes only the inert PowerShell mock and preserves exit 0, 1 and 2 in special-character paths (2.6136ms)
+✖ 02-恢复本包规则.cmd invokes only the inert PowerShell mock and preserves exit 0, 1 and 2 in special-character paths (2.0361ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 3
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3079.0129
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup-kit.test.mjs:104:1
+✖ production ZIP has only approved members and copies core and fixed plan byte for byte (4.0085ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\tools\wb08\set-target-app-network.ps1'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at Module.buildAppNetworkSetupKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-setup-kit.mjs:107:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:106:29
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:29:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:105:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup-kit.test.mjs:158:1
+✖ CLI works through the active checkout alias and repeated builds reproduce the ZIP (105.826ms)
+  AssertionError [ERR_ASSERTION]: node:fs:621
+    return binding.open(
+                   ^
+  
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\tools\wb08\set-target-app-network.ps1'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at buildAppNetworkSetupKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-setup-kit.mjs:107:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-setup-kit.mjs:149:25
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1'
+  }
+  
+  Node.js v24.22.1
+  
+  
+  1 !== 0
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:166:12
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:29:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:159:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup-kit.test.mjs:185:3
+✖ 01-设置禁网.cmd invokes only the inert PowerShell mock and preserves exit 0, 1 and 2 in special-character paths (2.6136ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\tools\wb08\set-target-app-network.ps1'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at Module.buildAppNetworkSetupKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-setup-kit.mjs:107:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:187:31
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:29:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:186:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-app-network-setup-kit.test.mjs:185:3
+✖ 02-恢复本包规则.cmd invokes only the inert PowerShell mock and preserves exit 0, 1 and 2 in special-character paths (2.0361ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\tools\wb08\set-target-app-network.ps1'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at Module.buildAppNetworkSetupKit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/build-app-network-setup-kit.mjs:107:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:187:31
+      at fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:29:9)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-app-network-setup-kit.test.mjs:186:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\set-target-app-network.ps1'
+  }

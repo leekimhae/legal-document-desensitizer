@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "TOOL_READY_TARGET_APPLY_PENDING",
+  "task": "WB08-APP-NETWORK-20261112-R2",
+  "package": {
+    "path": "package/WB08-应用专属禁网设置-20261112.zip",
+    "bytes": 13031,
+    "sha256": "afcac7e4ad2aa428fce72f53ecfc6424b87eaf1362ad4276075dd06ec89a02f3",
+    "members": 6
+  },
+  "coreSha256": "344a76b68a7cef7e6089e0c04511a42b5def14296fb7c26649a046b61dfd98f3",
+  "trustedPlanSha256": "2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6",
+  "trustedR2ManifestSha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b",
+  "programCount": 7,
+  "programBytes": 245706736,
+  "tests": {
+    "coreMock": { "passed": 81, "failed": 0, "skipped": 0, "log": "task1-hardlink-final-green.log" },
+    "kit": { "passed": 8, "failed": 0, "skipped": 0, "log": "task2-kit-hardlink-fix-GREEN.log" },
+    "records": { "passed": 50, "failed": 0, "skipped": 0, "log": "root-records-delivery-final-green.log" }
+  },
+  "independentReview": {
+    "initial": "independent-review.md",
+    "hardlinkP1": "ADDRESSED",
+    "rereview": "independent-hardlink-rereview.md",
+    "remainingBlockers": 0,
+    "ps51And7OriginalHardlinkReproRejected": true,
+    "reproRemovedRules": 0,
+    "reproSourceBytesAndShaUnchanged": true,
+    "globalMaliciousConcurrencyIsolationProven": false
+  },
+  "artifactVerification": "root-final-artifact-verification.json",
+  "ordinaryStartupScope": "ordinary-start-scope.md",
+  "firstAction": "Run 01-设置禁网.cmd as administrator once on the fixed original T computer.",
+  "conditionalNext": "Only after APPLIED_RULES_READBACK and exit=0, return to ordinary T desktop and launch original start-portable.cmd without arguments; stop at the no-case homepage.",
+  "returnTogether": "Entire state and results folders in one ZIP, plus homepage or error screenshot.",
+  "restoreEntryReservedForLater": "02-恢复本包规则.cmd",
+  "actualApplyOrRestoreExecuted": false,
+  "actualTrafficDenialVerified": false,
+  "productModelOcrGFullExecuted": false,
+  "protectedDirtyEntriesUnchanged": 25,
+  "junctionPreserved": true,
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "independentEnvironmentVerified": false,
+    "wb08Accepted": false,
+    "wb09Ready": false
+  }
+}

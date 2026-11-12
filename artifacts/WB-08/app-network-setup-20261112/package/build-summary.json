@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "archiveName": "WB08-应用专属禁网设置-20261112.zip",
+  "zipPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\app-network-setup-20261112\\package\\WB08-应用专属禁网设置-20261112.zip",
+  "bytes": 13031,
+  "sha256": "afcac7e4ad2aa428fce72f53ecfc6424b87eaf1362ad4276075dd06ec89a02f3",
+  "core": {
+    "path": "tools/wb08/set-target-app-network.ps1",
+    "bytes": 29488,
+    "sha256": "344a76b68a7cef7e6089e0c04511a42b5def14296fb7c26649a046b61dfd98f3"
+  },
+  "plan": {
+    "path": "seven-programs.json",
+    "bytes": 1625,
+    "sha256": "2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6",
+    "targetMachine": "DESKTOP-86A9ATK",
+    "programCount": 7,
+    "programBytes": 245706736,
+    "trustedR2ManifestSha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b"
+  },
+  "verifiedMembers": [
+    {
+      "path": "01-设置禁网.cmd",
+      "bytes": 297,
+      "crc32": 2113041445,
+      "sha256": "446144acd8a6e57dce036a6c2c3d0355a794247b7778acd3706cb08d876692a5"
+    },
+    {
+      "path": "02-恢复本包规则.cmd",
+      "bytes": 299,
+      "crc32": 505146646,
+      "sha256": "49fcf147f27569ab8f6f33531dae70c5d377eee9761d8b90f41306283543df2d"
+    },
+    {
+      "path": "set-target-app-network.ps1",
+      "bytes": 29488,
+      "crc32": 3836831076,
+      "sha256": "344a76b68a7cef7e6089e0c04511a42b5def14296fb7c26649a046b61dfd98f3"
+    },
+    {
+      "path": "seven-programs.json",
+      "bytes": 1625,
+      "crc32": 1960906845,
+      "sha256": "2dc6f08889e86f90d8bdcc2d412068ea6d627f82118808fd06711947e80ef9f6"
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 4224,
+      "crc32": 556065143,
+      "sha256": "d5c630874619a2ba4e8d73eaf9b8a159bea3bb62aa0ea55f5ca7cc9750467d06"
+    },
+    {
+      "path": "kit-manifest.json",
+      "bytes": 994,
+      "crc32": 1096410071,
+      "sha256": "786eb07c7d84029607a5c5507d36ce92d6397f7438655c9c9b78d6264257f05d"
+    }
+  ],
+  "firewallModified": false,
+  "globalProfilesChanged": false,
+  "productExecuted": false,
+  "gates": {
+    "productAcceptance": false,
+    "cleanEnvironmentAcceptance": false,
+    "distribution": false,
+    "WB09": false
+  }
+}

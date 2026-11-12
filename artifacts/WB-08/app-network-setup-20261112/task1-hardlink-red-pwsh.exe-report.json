@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "action": "Restore",
+  "status": "RESTORED_RULES_READBACK",
+  "utc": "2026-11-12T08:39:39.5993413Z",
+  "identity": {
+    "name": "SYNTHETIC\\tester",
+    "machine": "SYNTHETIC-HOST",
+    "isAdministrator": true
+  },
+  "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "softwareRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory",
+  "programs": [
+    {
+      "relativePath": "runtime/electron/electron.exe",
+      "bytes": 41,
+      "sha256": "eceecc2ed7cef041326cbbf1568983b373ae8721e8f99bb0ae37f7fa20eff94f"
+    },
+    {
+      "relativePath": ".runtime/python/python.exe",
+      "bytes": 41,
+      "sha256": "b4949301ddeed7d3db8ed7570933c22e49a2c74682267d5fc41a7784a7e69a26"
+    },
+    {
+      "relativePath": ".runtime/mineru-3.4.5-cpu/python/python.exe",
+      "bytes": 41,
+      "sha256": "8e1de52d9837dd52be5088aa23bbb7d6e5033e689ecacfd77b32648b88c717bd"
+    },
+    {
+      "relativePath": "out/native/MineruHost.exe",
+      "bytes": 41,
+      "sha256": "939d63621d7448115ce104d184f6a9e73ea47b2cb49d43a2b15a7e35100afcb3"
+    },
+    {
+      "relativePath": "out/native/SidecarHost.exe",
+      "bytes": 41,
+      "sha256": "9807c7a26f9ac1ccbfef6dfb9849efe69f78f78cb2779fa47b292578cac4b55d"
+    },
+    {
+      "relativePath": "out/native/PathBroker.exe",
+      "bytes": 41,
+      "sha256": "80aeaf6dddb23fd624f22157157da32e24a9b5f34ec2bd04e6cf1929aaa11f2c"
+    },
+    {
+      "relativePath": "out/native/SecretPrompt.exe",
+      "bytes": 41,
+      "sha256": "de4e92410d81667e0a831b791d69637f1b01b33187922d54aec2efcd0a05e688"
+    }
+  ],
+  "profiles": [],
+  "beforeRules": [
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\runtime\\electron\\electron.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-01",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-01",
+        "Profile": "Any"
+      }
+    },
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\.runtime\\python\\python.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-02",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-02",
+        "Profile": "Any"
+      }
+    },
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\.runtime\\mineru-3.4.5-cpu\\python\\python.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-03",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-03",
+        "Profile": "Any"
+      }
+    },
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\out\\native\\MineruHost.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-04",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-04",
+        "Profile": "Any"
+      }
+    },
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\out\\native\\SidecarHost.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-05",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-05",
+        "Profile": "Any"
+      }
+    },
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\out\\native\\PathBroker.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-06",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-06",
+        "Profile": "Any"
+      }
+    },
+    {
+      "filters": {
+        "address": [
+          {
+            "LocalAddress": "Any",
+            "RemoteAddress": "Any"
+          }
+        ],
+        "application": [
+          {
+            "Package": "Any",
+            "Program": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb08-app-network-setup-wnUok9\\Application Long Directory\\out\\native\\SecretPrompt.exe"
+          }
+        ],
+        "interface": [
+          {
+            "InterfaceAlias": "Any"
+          }
+        ],
+        "interfaceType": [
+          {
+            "InterfaceType": "Any"
+          }
+        ],
+        "port": [
+          {
+            "IcmpType": "Any",
+            "LocalPort": "Any",
+            "Protocol": "Any",
+            "RemotePort": "Any"
+          }
+        ],
+        "security": [
+          {
+            "Authentication": "NotRequired",
+            "Encryption": "NotRequired",
+            "LocalUser": "Any",
+            "OverrideBlockRules": false,
+            "RemoteMachine": "Any",
+            "RemoteUser": "Any"
+          }
+        ],
+        "service": [
+          {
+            "Service": "Any"
+          }
+        ]
+      },
+      "rule": {
+        "Action": "Block",
+        "Description": "WB08 application-only outbound block; preserve remote access",
+        "Direction": "Outbound",
+        "DisplayName": "WB08-APP-NETWORK-20261112-R2-07",
+        "Enabled": "True",
+        "Group": "WB08-APP-NETWORK-20261112-R2",
+        "Name": "WB08-APP-NETWORK-20261112-R2-07",
+        "Profile": "Any"
+      }
+    }
+  ],
+  "afterRules": [],
+  "attempted": [
+    "WB08-APP-NETWORK-20261112-R2-01",
+    "WB08-APP-NETWORK-20261112-R2-02",
+    "WB08-APP-NETWORK-20261112-R2-03",
+    "WB08-APP-NETWORK-20261112-R2-04",
+    "WB08-APP-NETWORK-20261112-R2-05",
+    "WB08-APP-NETWORK-20261112-R2-06",
+    "WB08-APP-NETWORK-20261112-R2-07"
+  ],
+  "created": [],
+  "owned": [
+    "WB08-APP-NETWORK-20261112-R2-01",
+    "WB08-APP-NETWORK-20261112-R2-02",
+    "WB08-APP-NETWORK-20261112-R2-03",
+    "WB08-APP-NETWORK-20261112-R2-04",
+    "WB08-APP-NETWORK-20261112-R2-05",
+    "WB08-APP-NETWORK-20261112-R2-06",
+    "WB08-APP-NETWORK-20261112-R2-07"
+  ],
+  "removed": [
+    "WB08-APP-NETWORK-20261112-R2-01",
+    "WB08-APP-NETWORK-20261112-R2-02",
+    "WB08-APP-NETWORK-20261112-R2-03",
+    "WB08-APP-NETWORK-20261112-R2-04",
+    "WB08-APP-NETWORK-20261112-R2-05",
+    "WB08-APP-NETWORK-20261112-R2-06",
+    "WB08-APP-NETWORK-20261112-R2-07"
+  ],
+  "absent": [],
+  "errors": [],
+  "productExecuted": false,
+  "firewallChanged": true,
+  "globalProfilesChanged": false,
+  "actualConnectivityTested": false,
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "wb09HandoffReady": false
+  }
+}

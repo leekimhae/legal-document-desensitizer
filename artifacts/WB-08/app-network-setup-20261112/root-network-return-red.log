@@ -1,0 +1,192 @@
+✖ network return preserves the exact original report and six successful queries (0.7507ms)
+✖ the snapshot reports enabled profiles and no scoped rules without claiming traffic denial (0.1769ms)
+✖ all seven setup pins come from the previously trusted R2 manifest, with exactly the returned paths (42.125ms)
+✖ receipt accepts the completed nonadmin query without requiring another collection or upgrading gates (0.2179ms)
+✖ current handoff distinguishes rule setup from ordinary startup and keeps restoration for later (1.0361ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.0257
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-network-return-20261112.test.mjs:15:1
+✖ network return preserves the exact original report and six successful queries (0.7507ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\target-network-20261112\returned-01\original-report.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:11:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:16:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\target-network-20261112\\returned-01\\original-report.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-network-return-20261112.test.mjs:30:1
+✖ the snapshot reports enabled profiles and no scoped rules without claiming traffic denial (0.1769ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\target-network-20261112\returned-01\original-report.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:11:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:12:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:31:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\target-network-20261112\\returned-01\\original-report.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-network-return-20261112.test.mjs:42:1
+✖ all seven setup pins come from the previously trusted R2 manifest, with exactly the returned paths (42.125ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\target-network-20261112\returned-01\original-report.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:11:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:12:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:58:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\target-network-20261112\\returned-01\\original-report.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-network-return-20261112.test.mjs:63:1
+✖ receipt accepts the completed nonadmin query without requiring another collection or upgrading gates (0.2179ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\target-network-20261112\returned-01\receipt.json'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:11:22)
+      at json (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:12:33)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:64:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\target-network-20261112\\returned-01\\receipt.json'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-network-return-20261112.test.mjs:80:1
+✖ current handoff distinguishes rule setup from ordinary startup and keeps restoration for later (1.0361ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /网络快照已收/. Input:
+  
+  '# WB08-CLEAN-INVESTIGATION-20261112：剩余缺口与干净环境调查\n' +
+    '\n' +
+    '状态：**原T电脑旧数据隔离为用户报告；目标工具汇总报告已收，PASS/30453项/3851285760B，清单锚相同且零差异。代理未独立重算目标全部文件，仅核回交汇总与可信清单对应；本次文件核对结束，不重复扫描。启动前的当前应用禁网状态仍待回收，不启动产品/模型/OCR/G/full。独立环境及整体门禁仍未通过，Task 2 尚未全部完成。** 本文接续[原机记录](WB08-原机接续验收-20261112.md)与[四步计划](../superpowers/plans/2026-11-12-wb08-new-ui-closeout.md)，不重复已完成的单 TXT 案。\n' +
+    '\n' +
+    '## 本次核对改变了什么\n' +
+    '\n' +
+    '1. **OCR 旧停点已被后续记录接续。** 11 月 9 日暂停是历史；Git `c1c30fb2` 中 11 月 10 日记录及43条阶段日志显示原第六份单件复验完成，单次预算已消耗。本次未重算未入Git的原取证ZIP。原失败保留，首次根因仍未知，不能再次安排原单件重试。相关 Main 队列隔离已在 `38fbaa0b` 修复；`57aee4a8` 与 R2 `6e9975e6` 的 supervisor blob 相同；R2的MineruHost/adapter/worker三哨兵与诊断补丁after字节指纹一致。主目录旧诊断文件不再单独代表最新停点。\n' +
+    '2. **R2 是增量补丁。** 已重新只读核对 Git 原包 2176439B、18 成员的 CRC/大小，以及补丁和便携清单两种不同摘要。旧 `49286776…` full ZIP、旧调查控制器都不能直接当 R2 完整候选或启动入口。没有从主目录旧源码重建 R2。\n' +
+    '3. **原机与独立环境继续分开。** 原机 CM17 单 TXT 已核范围保留；修复前调查不计最终候选验收。所有整体、分发、生产、断电和 WB09 门禁继续未通过。\n' +
+    '\n' +
+    '## 固定身份与可复核材料\n' +
+    '\n' +
+    '[身份收据](../../artifacts/WB-08/clean-investigation-20261112/baseline-evidence.json)保存 Git 来源、所选运行时/Native 条目与摘要；[初版空白调查模板](../../artifacts/WB-08/clean-investigation-20261112/run-template.json)保留历史原字节，不回填通过。最新原机准备事实另见[清理准备收据](../../artifacts/WB-08/target-cleanup-20261112/receipt.json)。下表为归档包身份，不是此次重新读取原机安装目录。\n' +
+    '\n' +
+    '| 对象 | 固定值 / 当前缺口 |\n' +
+    '| --- | --- |\n' +
+    '| 产品来源 | `6e9975e6c563c71a968fd728514551b0a66574ab`；归档证据 Git `c1c30fb2` |\n' +
+    '| R2 补丁 | SHA256 `971bda47cc35f6e10953a0d804a98db65327ec453df5fde841ea76ba398e7d8d`；2176439B / 18 成员 |\n' +
+    '| patch-manifest.json | 4112B / SHA256 `ea15b5134e7ece4c03d68b92323ce26ae10b2eb7c12744447c2f38ad7e945223`；这是安装收据所用摘要 |\n' +
+    '| 便携清单.json | 7231783B / SHA256 `1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b`；30452 文件行加清单自身共30453项 / 3851285760B |\n' +
+    '| 运行时与模型 | 清单声明 Electron 44.1.1 / Python 3.12.10；MarkItDown / MinerU runtime-lock 与三个 Native 摘要已入收据；完整清单约束模型文件，尚未逐文件核新环境实际副本 |\n' +
+    '| 前置层 | R2 loader 固定 OCR 诊断补丁 `74bc1e0a…d7233ff`、CM13 `025373bc…b1ade0e`、R1 `24060932…0b5e00c`；完整摘要见收据。这里只读核 loader 的依赖关系，不运行历史安装脚本 |\n' +
+    '| 可安装完整候选 | **尚未核定路径、完整包 SHA256、逐文件匹配及还原步骤。** Agent 下一步只读定位已有完整物理副本及必要原包；若需组合候选，先定源码/载荷闭包和备份回滚，不复制开发目录冒充便携包 |\n' +
+    '\n' +
+    '已原字节保存的后续 owning 记录：[11/10 OCR 结果](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/ocr-20261110.md)、[11/11 CM17 收尾](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/r2-closeout-20261111.md)、[R2 构建摘要](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/r2-build-summary.json)。快照中“目标端操作”是历史指令，不是本轮待执行步骤；不执行 ZIP 内任何内容。每个快照的来源路径、Git 版本、字节与 SHA256 均在身份收据中。\n' +
+    '\n' +
+    '## 剩余缺口清单\n' +
+    '\n' +
+    '责任中的“Agent”指工程核对/修复及独审；“现场”指用户在选定 Windows 环境按单步操作并留原始证据。未选择的环境不预填操作者、系统或通过结果。\n' +
+    '\n' +
+    '| 编号 | 当前证据与状态 | 影响版本 / 尚未知 | 下一项检查与应交证据 | 责任 |\n' +
+    '| --- | --- | --- | --- | --- |\n' +
+    '| ACCESS-REVOKE | [原机记录](WB08-原机接续验收-20261112.md)：CM22 只收 UI 撤销/收起控件，未发旧授权读取 | R2 现场未覆盖；内存授权不产生案内持久授权台账 | 先在绑定 R2 源码的隔离检出核现有 controller/session 测试及可观测入口；另用合成案保留旧 grant，撤销后实际读取应拒绝且不返回正文。入口未备好不让用户重新授权旧案 | Agent 准备，现场后续执行，独审核原始应答 |\n' +
+    '| CM23 | [原机记录](WB08-原机接续验收-20261112.md)：到期/换版未覆盖 | R2；普通 UI 是否能保留旧 grant 与自然到期时长需先核 | 拆成自然到期、发布代切换两项；固定 TTL/时间与旧 grant/发布代，再请求应拒绝；不改系统时间，不用主动撤销代替。换版只用新合成案及专用输出，不改已收 CM17 案 | Agent 定入口与预期，现场单步，独审 |\n' +
+    '| OCR-06 | [11/10 后续记录](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/ocr-20261110.md)与[43条原日志](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/ocr-scan-job.jsonl)：新增且仅新增一次成功 route；2页94字/4200B，10013及清理 passed；首次失败保留 | 首次失败业务源9dbbd2ff；成功构建38fbaa0b/工具57aee4a8；已核R2队列blob与三OCR哨兵继承，不称R2现场新跑通过；首次根因未知 | 继续核最终候选模型闭包、其余受影响差异及三处修正的独立复审单（本轮未找到，不补记已独审）。原第六份单次预算已消耗，新合成 OCR 另定样本/次数/时限及失败停点；不重跑前五份或全部材料 | Agent 先只读核对；新执行范围由用户核定 |\n' +
+    '| UI03 | [原机记录](WB08-原机接续验收-20261112.md)：发布/签署/授权读取/恢复四页签对比度待修 | R2 实际界面；截图不足以定 CSS 根因 | Task 3 在正确源码检出修复选中白字、未选中蓝字；覆盖四页签切换及真实窗口可读性，再绑定新候选 | Agent 修复/测试；现场受影响复验 |\n' +
+    '| UI01-02 | [旧 UI 实测收据](../../artifacts/WB-08/t-ui-observation-20261016/README.md)：仅有限系统 DPI 观察，UI-A14/15未完；[当前整合要求](WB08-UI-合入与接续-20261023.md) | 旧8a0187a3/a6979c1e不能移算 R2；完整矩阵未验 | 在固定候选先列四步与辅助入口变化；实测125%/150%系统缩放及960×640、1366×768、1920×1080要求，记录系统DPI/实际CSS视口/滚动与焦点；物理屏幕达不到即记未覆盖，不用Electron zoom冒充系统DPI | Agent 列矩阵/自动化；现场实际窗口 |\n' +
+    '| G | [最新现场历史门禁](WB08-现场离线-20261109.md)：FAIL_NOT_REPRODUCED、余额0；不是新候选结果 | 旧G04/G05及9dbbd2ff业务基线，不等于 R2 已测 | 先只读失败与准入材料，修复后另核真实G范围和预算；原条件为同任务自然两段各严格 >30 且 <120 秒、时序重叠、双权限。不拖长清理、不重置标记；新失败封存并停止 | Agent 准备及独审；用户另核预算/现场 |\n' +
+    '| FULL | [最新现场历史门禁](WB08-现场离线-20261109.md)：FULL_FAILED，49失败文件/48非G，余额0 | 旧11/1执行ec18c69d，业务9dbbd2ff/工具d1d249b9/软件49286776…；非R2同版结果 | 只读归类产品失败、环境失败、证据归属，生成修复与验证清单；新G正式收口后，另核同最终业务版本的full预算；不启动旧控制器 | Agent 归类/修复；用户另核预算 |\n' +
+    '| ORIGIN | [11/11正式代阻断原件](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/formal-blocker.json)及R2 owning记录仍保留6项DESCRIPTOR_ORIGIN_MISMATCH，不以CM17成功覆盖 | wb08-g04来源与wb08-ocr-diag执行根不同，不能直接归因R2产品 | 核源码/正式代/目录归属及产生工具；先提出可验证归属方案，不能改代、改预期、篡历史收据来通过 | Agent 定点核对/独审 |\n' +
+    '| CAPACITY | [整案容量/性能记录](WB08-批量解析与整案容量-20261018.md)：本机与T范围不同，目标大容量/性能未整体收口 | 旧批次/候选；R2单TXT不覆盖1GiB或并发性能 | 核已有33件导入/重开及真实耗时证据和R2差异，定义剩余容量样本、资源上限/次数后再安排；不顺带启动大批模型回归 | Agent 核证据/定范围；现场后续 |\n' +
+    '| CLEAN | [原机网络范围](WB08-现场离线-20261109.md)与本页最新准备收据：原机旧数据已隔离，仅用户报告 | 用户选择不格式化原T电脑；不是新OS或独立干净环境通过，R2完整候选未就绪 | 继续核PATH/便携工具、候选完整字节、普通用户与实际禁网；原机整理后结果与独立环境分别建run，最终候选复验另记 | 现场操作/事实；Agent绑定/独审 |\n' +
+    '| RECOVERY | [11/12单案返回核验](WB08-原机接续验收-20261112.md)：签署/恢复摘要已核；未重解密，未证原NTFS/ACL、连续退出、断电 | R2限本TXT返回副本；无全流程独立环境或断电结论 | 只读拆分正式必要项与未授权专项；候选受控恢复另留非秘密原始应答/摘要、实际退出和清理；断电等另定范围，不收口令、不复做已收原案链 | Agent 证据清单；现场后续；独审 |\n' +
+    '| WB07 | [重新收口验证](WB07-重新收口与依赖替换验证-20261019.md)：依赖与分发前置仍有未知，distributionAllowed=false | 与功能测试单独登记；不因R2内部正例放行分发 | 核PDFium组成/许可及Mammoth转换边界的最新owner与候选组成；只推进已授权本地资料核对，不联系外部或自动替换依赖 | Agent；涉及新实施范围另核 |\n' +
+    '| WB09 | [执行附件](../WorkBuddy交付收口任务书.md)：等待WB08/UI/正式与独立交接条件 | 最终候选尚未固定，不冻结 | 前项完成后固定源码/依赖/runtime/模型/Native/包SHA及文档、失败和回滚索引；独立终验。冻结不自动等于分发/生产获准 | Agent 备交接；独审终验 |\n' +
+    '\n' +
+    '## 独立干净环境调查的执行卡\n' +
+    '\n' +
+    '**最新原机准备（2026-11-12）：** 用户先询问格式化可行性，随后明确不格式化，选择清理原T电脑；未把询问当作格式化授权。用户报告整个workspaces已复制到独立桌面备份，两边均显示1.03GB且文件数量一致；没有提供精确文件数，不等于逐文件SHA或备份字节完整性已独立核实。随后报告原`%LOCALAPPDATA%\\CaseRedactor`已按指导改名保留；未收到改名后的目录原始清单，记用户报告，不记代理实测。这里不删除旧案、旧包、安装state/backup、发布输出或旧失败。\n' +
+    '\n' +
+    '用户明确给出的旧软件根为`C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版`；只是定位，不等于重新核全量清单/源码/真实安装字节。新增空测试目录是否已创建尚未明确回报，不预填完成。\n' +
+    '\n' +
+    '[候选定点调查](../../artifacts/WB-08/target-cleanup-20261112/candidate-reconnaissance.md)当时未核到完整物理R2候选，已知旧诊断工作树不存在，但不宣称全盘没有其它副本。现有增量安装验证器不核全树，portable `--self-check`会执行解释器/真实引擎，本轮不能使用。该历史调查所提纯哈希工具现已制作，见下节；不加载目标脚本/二进制，不新增安装、补丁或旧数据搬入新目录。\n' +
+    '\n' +
+    '[原始程序列表截图](../../artifacts/WB-08/target-cleanup-20261112/installed-programs-original.png)为766813B，SHA256 `0e339472e7e1fa42a0cd08af565ddada6c33be89ec6418fdb6dd3b8a37f5d1e0`，12项可见程序未列Python/Node/Anaconda/Git/Visual Studio；Visual C++ v14 Redistributable是已存在的全局运行库，不是Visual Studio开发环境。该图不排除便携工具、PATH/PYTHONPATH、其他用户或Store安装。现有程序先保留，不卸载系统运行库、Office、驱动、UU或安全软件。\n' +
+    '\n' +
+    '**PATH查看已收后续：** [单行命令原图](../../artifacts/WB-08/target-cleanup-20261112/path-check-original.png)203317B/SHA `1a2d51e38d9bda533a6cce1185359a55f6f1efd2427261ad48c01e3f05dd9286`显示Windows `10.0.18362.1256`；python只命中`C:\\Users\\T\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe`，py/node/git/conda四项where均未命中，PYTHONHOME/PYTHONPATH/NODE_PATH保持变量原文（当前CMD会话未设置）。[收据](../../artifacts/WB-08/target-cleanup-20261112/path-receipt.json)区分已见路径与尚未实查的入口：WindowsApps通常为系统执行别名，可参考[微软说明](https://learn.microsoft.com/en-us/windows/python/beginners)，本轮未执行或鉴别该exe，不删除WindowsApps，不把此结果当作整机所有用户/目录均无开发依赖。最初多行粘贴合成verwhere的[失败原图](../../artifacts/WB-08/target-cleanup-20261112/path-multiline-failed-original.png)保留为输入错误，不记产品失败；已用单行命令接续，不重复要求查看PATH。\n' +
+    '\n' +
+    '**节奏调整：** 用户明确要求一次给一组相关步骤、操作完统一回报，不再每个小动作都核验。备份数量/大小按上述边界登记；只有必要的版本/字节准入、破坏性操作或真实报错才单独停。原机整理不等于独立干净环境验收，独立项继续未通过；后续如选择另一台无开发依赖Windows或全新VM，另建独立run，不自动安装虚拟机。\n' +
+    '\n' +
+    '## 只读R2全树核对工具交接\n' +
+    '\n' +
+    '[核对工具ZIP](../../artifacts/WB-08/readonly-r2-audit-20261112/package/WB08-只读版本核对-20261112.zip)1451349B / SHA256 `d22d853441fb34f78412a68361c8136c8ac0c2f797c65298b4987d03280b92b5`，7个成员；这是外部文件哈希工具，不是完整软件候选或安装补丁。默认核上面用户提供的70字符软件根，全部30452条清单行最长完整路径240字符；本次不引入额外长路径I/O变更。\n' +
+    '\n' +
+    '[交付收据](../../artifacts/WB-08/readonly-r2-audit-20261112/delivery-receipt.json)、[构建摘要](../../artifacts/WB-08/readonly-r2-audit-20261112/package/build-summary.json)与[独立审查](../../artifacts/WB-08/readonly-r2-audit-20261112/independent-review.md)固定可信清单、脚本和包身份。包内core SHA256 `5d946b63a485bfba2ba4c808a82a82db48a10d6896e2ac622e212002a5d36855`与审核源码原字节一致。正常匹配exit0；缺失/变化/多余/不可读exit1；输入/路径安全拒绝exit2。报告只含路径、大小、摘要和差异，不收正文/口令。\n' +
+    '\n' +
+    '独审曾在合成目录实证8.3/SUBST物理别名绕过，旧包未交付且已封存。修复后core与入口共用内存系统元数据帮助段：先拒绝原输入链重解析，再比较真实VolumeGUID物理身份，未调用Add-Type或外部编译器写TMP。新增20项双引擎反例与原87项联合107/107通过；定点复审重做原8.3反例，在PS5.1/7均拒绝且源无新增，P1已处理。不得以这些合成测试替代原机真实报告。\n' +
+    '\n' +
+    '现场成组步骤：保持产品关闭→将工具完整解压至软件目录外的全新独立普通目录→普通用户双击`01-run.cmd`一次→等待终态→回交工具旁`results/run-时间-GUID/report.json`。不能在ZIP预览里运行，不需要管理员或额外依赖。目录不合法等可能在任何写入前拒绝、没有报告，此时只回终端完整报错，不自行改路径反复重试。不重做已收PATH、旧案或扫描件。\n' +
+    '\n' +
+    '工具只写自己的外部结果目录，不改源/旧案/系统配置，不启动目标软件、其Python运行时、模型或G/full。即使exit0，也只说明该次完整目录文件身份；不证明原NTFS/ACL、功能、独立环境、分发或WB09。完整候选仍待本次原始报告核收后另行准备。\n' +
+    '\n' +
+    '### 本次原机汇总报告核收\n' +
+    '\n' +
+    '[回交原报告](../../artifacts/WB-08/readonly-r2-audit-20261112/returned-01/original-report.json)1444B，SHA256 `129281339292ca2bab93d4e335bd77013eb83cf9f4b6b7906cd6acfd58dd0b1c`；[范围收据](../../artifacts/WB-08/readonly-r2-audit-20261112/returned-01/receipt.json)与[独立范围核对](../../artifacts/WB-08/readonly-r2-audit-20261112/returned-01/independent-scope-review.md)保存结论。报告AppRoot为用户已给定原软件目录；manifest预期/实际均为`1bfd4497…90380b`，expected/actual/matched均30453，expected/actualBytes均3851285760，missing/extra/mismatched/reparsePoints/errors五数组为空，status=PASS、productExecuted=false、七门禁false。\n' +
+    '\n' +
+    'Agent另读交付包内可信清单，独立重算行数加自身及字节总数，与此汇总吻合；没有再次读取原机30453文件。报告没有runId、运行时间、实际执行工具hash或逐文件成功digest，不把它写成Agent独立重哈希、现场连续观察或完整运行认证；这些字段未输出也不判报告失败，不要求用户补跑。本次可作为原机已装R2目录的报告性基线，不再卸载、重装或重复文件核对；不称已制作完整可安装ZIP。\n' +
+    '\n' +
+    '旧交付收据的`TOOL_READY_TARGET_RUN_PENDING`是历史快照，原字节保留，由本节接续。下一项仅回收当前专属网络规则及Profiles，再决定禁网启动；11/10“已恢复”不替代今日读回，不盲跑旧`02-block-network.cmd`、不改名/删除旧收据绕过碰撞。新工具只查看规则，不写防火墙；G/full及原第六份预算仍0。\n' +
+    '\n' +
+    '### 下一组：只读回收应用禁网现状\n' +
+    '\n' +
+    '[现状查看ZIP](../../artifacts/WB-08/target-network-20261112/package/WB08-应用禁网现状查看-20261112.zip)4320B / SHA256 `2c694b1b76248c64a488256d268350ef9463b277c0ef88c9cb293c894ac2dd3d`，仅3成员；[构建摘要](../../artifacts/WB-08/target-network-20261112/package/build-summary.json)、[验证摘要](../../artifacts/WB-08/target-network-20261112/v'... 2352 more characters
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-network-return-20261112.test.mjs:82:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# WB08-CLEAN-INVESTIGATION-20261112：剩余缺口与干净环境调查\n\n状态：**原T电脑旧数据隔离为用户报告；目标工具汇总报告已收，PASS/30453项/3851285760B，清单锚相同且零差异。代理未独立重算目标全部文件，仅核回交汇总与可信清单对应；本次文件核对结束，不重复扫描。启动前的当前应用禁网状态仍待回收，不启动产品/模型/OCR/G/full。独立环境及整体门禁仍未通过，Task 2 尚未全部完成。** 本文接续[原机记录](WB08-原机接续验收-20261112.md)与[四步计划](../superpowers/plans/2026-11-12-wb08-new-ui-closeout.md)，不重复已完成的单 TXT 案。\n\n## 本次核对改变了什么\n\n1. **OCR 旧停点已被后续记录接续。** 11 月 9 日暂停是历史；Git `c1c30fb2` 中 11 月 10 日记录及43条阶段日志显示原第六份单件复验完成，单次预算已消耗。本次未重算未入Git的原取证ZIP。原失败保留，首次根因仍未知，不能再次安排原单件重试。相关 Main 队列隔离已在 `38fbaa0b` 修复；`57aee4a8` 与 R2 `6e9975e6` 的 supervisor blob 相同；R2的MineruHost/adapter/worker三哨兵与诊断补丁after字节指纹一致。主目录旧诊断文件不再单独代表最新停点。\n2. **R2 是增量补丁。** 已重新只读核对 Git 原包 2176439B、18 成员的 CRC/大小，以及补丁和便携清单两种不同摘要。旧 `49286776…` full ZIP、旧调查控制器都不能直接当 R2 完整候选或启动入口。没有从主目录旧源码重建 R2。\n3. **原机与独立环境继续分开。** 原机 CM17 单 TXT 已核范围保留；修复前调查不计最终候选验收。所有整体、分发、生产、断电和 WB09 门禁继续未通过。\n\n## 固定身份与可复核材料\n\n[身份收据](../../artifacts/WB-08/clean-investigation-20261112/baseline-evidence.json)保存 Git 来源、所选运行时/Native 条目与摘要；[初版空白调查模板](../../artifacts/WB-08/clean-investigation-20261112/run-template.json)保留历史原字节，不回填通过。最新原机准备事实另见[清理准备收据](../../artifacts/WB-08/target-cleanup-20261112/receipt.json)。下表为归档包身份，不是此次重新读取原机安装目录。\n\n| 对象 | 固定值 / 当前缺口 |\n| --- | --- |\n| 产品来源 | `6e9975e6c563c71a968fd728514551b0a66574ab`；归档证据 Git `c1c30fb2` |\n| R2 补丁 | SHA256 `971bda47cc35f6e10953a0d804a98db65327ec453df5fde841ea76ba398e7d8d`；2176439B / 18 成员 |\n| patch-manifest.json | 4112B / SHA256 `ea15b5134e7ece4c03d68b92323ce26ae10b2eb7c12744447c2f38ad7e945223`；这是安装收据所用摘要 |\n| 便携清单.json | 7231783B / SHA256 `1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b`；30452 文件行加清单自身共30453项 / 3851285760B |\n| 运行时与模型 | 清单声明 Electron 44.1.1 / Python 3.12.10；MarkItDown / MinerU runtime-lock 与三个 Native 摘要已入收据；完整清单约束模型文件，尚未逐文件核新环境实际副本 |\n| 前置层 | R2 loader 固定 OCR 诊断补丁 `74bc1e0a…d7233ff`、CM13 `025373bc…b1ade0e`、R1 `24060932…0b5e00c`；完整摘要见收据。这里只读核 loader 的依赖关系，不运行历史安装脚本 |\n| 可安装完整候选 | **尚未核定路径、完整包 SHA256、逐文件匹配及还原步骤。** Agent 下一步只读定位已有完整物理副本及必要原包；若需组合候选，先定源码/载荷闭包和备份回滚，不复制开发目录冒充便携包 |\n\n已原字节保存的后续 owning 记录：[11/10 OCR 结果](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/ocr-20261110.md)、[11/11 CM17 收尾](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/r2-closeout-20261111.md)、[R2 构建摘要](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/r2-build-summary.json)。快照中“目标端操作”是历史指令，不是本轮待执行步骤；不执行 ZIP 内任何内容。每个快照的来源路径、Git 版本、字节与 SHA256 均在身份收据中。\n\n## 剩余缺口清单\n\n责任中的“Agent”指工程核对/修复及独审；“现场”指用户在选定 Windows 环境按单步操作并留原始证据。未选择的环境不预填操作者、系统或通过结果。\n\n| 编号 | 当前证据与状态 | 影响版本 / 尚未知 | 下一项检查与应交证据 | 责任 |\n| --- | --- | --- | --- | --- |\n| ACCESS-REVOKE | [原机记录](WB08-原机接续验收-20261112.md)：CM22 只收 UI 撤销/收起控件，未发旧授权读取 | R2 现场未覆盖；内存授权不产生案内持久授权台账 | 先在绑定 R2 源码的隔离检出核现有 controller/session 测试及可观测入口；另用合成案保留旧 grant，撤销后实际读取应拒绝且不返回正文。入口未备好不让用户重新授权旧案 | Agent 准备，现场后续执行，独审核原始应答 |\n| CM23 | [原机记录](WB08-原机接续验收-20261112.md)：到期/换版未覆盖 | R2；普通 UI 是否能保留旧 grant 与自然到期时长需先核 | 拆成自然到期、发布代切换两项；固定 TTL/时间与旧 grant/发布代，再请求应拒绝；不改系统时间，不用主动撤销代替。换版只用新合成案及专用输出，不改已收 CM17 案 | Agent 定入口与预期，现场单步，独审 |\n| OCR-06 | [11/10 后续记录](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/ocr-20261110.md)与[43条原日志](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/ocr-scan-job.jsonl)：新增且仅新增一次成功 route；2页94字/4200B，10013及清理 passed；首次失败保留 | 首次失败业务源9dbbd2ff；成功构建38fbaa0b/工具57aee4a8；已核R2队列blob与三OCR哨兵继承，不称R2现场新跑通过；首次根因未知 | 继续核最终候选模型闭包、其余受影响差异及三处修正的独立复审单（本轮未找到，不补记已独审）。原第六份单次预算已消耗，新合成 OCR 另定样本/次数/时限及失败停点；不重跑前五份或全部材料 | Agent 先只读核对；新执行范围由用户核定 |\n| UI03 | [原机记录](WB08-原机接续验收-20261112.md)：发布/签署/授权读取/恢复四页签对比度待修 | R2 实际界面；截图不足以定 CSS 根因 | Task 3 在正确源码检出修复选中白字、未选中蓝字；覆盖四页签切换及真实窗口可读性，再绑定新候选 | Agent 修复/测试；现场受影响复验 |\n| UI01-02 | [旧 UI 实测收据](../../artifacts/WB-08/t-ui-observation-20261016/README.md)：仅有限系统 DPI 观察，UI-A14/15未完；[当前整合要求](WB08-UI-合入与接续-20261023.md) | 旧8a0187a3/a6979c1e不能移算 R2；完整矩阵未验 | 在固定候选先列四步与辅助入口变化；实测125%/150%系统缩放及960×640、1366×768、1920×1080要求，记录系统DPI/实际CSS视口/滚动与焦点；物理屏幕达不到即记未覆盖，不用Electron zoom冒充系统DPI | Agent 列矩阵/自动化；现场实际窗口 |\n| G | [最新现场历史门禁](WB08-现场离线-20261109.md)：FAIL_NOT_REPRODUCED、余额0；不是新候选结果 | 旧G04/G05及9dbbd2ff业务基线，不等于 R2 已测 | 先只读失败与准入材料，修复后另核真实G范围和预算；原条件为同任务自然两段各严格 >30 且 <120 秒、时序重叠、双权限。不拖长清理、不重置标记；新失败封存并停止 | Agent 准备及独审；用户另核预算/现场 |\n| FULL | [最新现场历史门禁](WB08-现场离线-20261109.md)：FULL_FAILED，49失败文件/48非G，余额0 | 旧11/1执行ec18c69d，业务9dbbd2ff/工具d1d249b9/软件49286776…；非R2同版结果 | 只读归类产品失败、环境失败、证据归属，生成修复与验证清单；新G正式收口后，另核同最终业务版本的full预算；不启动旧控制器 | Agent 归类/修复；用户另核预算 |\n| ORIGIN | [11/11正式代阻断原件](../../artifacts/WB-08/clean-investigation-20261112/source-evidence/formal-blocker.json)及R2 owning记录仍保留6项DESCRIPTOR_ORIGIN_MISMATCH，不以CM17成功覆盖 | wb08-g04来源与wb08-ocr-diag执行根不同，不能直接归因R2产品 | 核源码/正式代/目录归属及产生工具；先提出可验证归属方案，不能改代、改预期、篡历史收据来通过 | Agent 定点核对/独审 |\n| CAPACITY | [整案容量/性能记录](WB08-批量解析与整案容量-20261018.md)：本机与T范围不同，目标大容量/性能未整体收口 | 旧批次/候选；R2单TXT不覆盖1GiB或并发性能 | 核已有33件导入/重开及真实耗时证据和R2差异，定义剩余容量样本、资源上限/次数后再安排；不顺带启动大批模型回归 | Agent 核证据/定范围；现场后续 |\n| CLEAN | [原机网络范围](WB08-现场离线-20261109.md)与本页最新准备收据：原机旧数据已隔离，仅用户报告 | 用户选择不格式化原T电脑；不是新OS或独立干净环境通过，R2完整候选未就绪 | 继续核PATH/便携工具、候选完整字节、普通用户与实际禁网；原机整理后结果与独立环境分别建run，最终候选复验另记 | 现场操作/事实；Agent绑定/独审 |\n| RECOVERY | [11/12单案返回核验](WB08-原机接续验收-20261112.md)：签署/恢复摘要已核；未重解密，未证原NTFS/ACL、连续退出、断电 | R2限本TXT返回副本；无全流程独立环境或断电结论 | 只读拆分正式必要项与未授权专项；候选受控恢复另留非秘密原始应答/摘要、实际退出和清理；断电等另定范围，不收口令、不复做已收原案链 | Agent 证据清单；现场后续；独审 |\n| WB07 | [重新收口验证](WB07-重新收口与依赖替换验证-20261019.md)：依赖与分发前置仍有未知，distributionAllowed=false | 与功能测试单独登记；不因R2内部正例放行分发 | 核PDFium组成/许可及Mammoth转换边界的最新owner与候选组成；只推进已授权本地资料核对，不联系外部或自动替换依赖 | Agent；涉及新实施范围另核 |\n| WB09 | [执行附件](../WorkBuddy交付收口任务书.md)：等待WB08/UI/正式与独立交接条件 | 最终候选尚未固定，不冻结 | 前项完成后固定源码/依赖/runtime/模型/Native/包SHA及文档、失败和回滚索引；独立终验。冻结不自动等于分发/生产获准 | Agent 备交接；独审终验 |\n\n## 独立干净环境调查的执行卡\n\n**最新原机准备（2026-11-12）：** 用户先询问格式化可行性，随后明确不格式化，选择清理原T电脑；未把询问当作格式化授权。用户报告整个workspaces已复制到独立桌面备份，两边均显示1.03GB且文件数量一致；没有提供精确文件数，不等于逐文件SHA或备份字节完整性已独立核实。随后报告原`%LOCALAPPDATA%\\CaseRedactor`已按指导改名保留；未收到改名后的目录原始清单，记用户报告，不记代理实测。这里不删除旧案、旧包、安装state/backup、发布输出或旧失败。\n\n用户明确给出的旧软件根为`C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版`；只是定位，不等于重新核全量清单/源码/真实安装字节。新增空测试目录是否已创建尚未明确回报，不预填完成。\n\n[候选定点调查](../../artifacts/WB-08/target-cleanup-20261112/candidate-reconnaissance.md)当时未核到完整物理R2候选，已知旧诊断工作树不存在，但不宣称全盘没有其它副本。现有增量安装验证器不核全树，portable `--self-check`会执行解释器/真实引擎，本轮不能使用。该历史调查所提纯哈希工具现已制作，见下节；不加载目标脚本/二进制，不新增安装、补丁或旧数据搬入新目录。\n\n[原始程序列表截图](../../artifacts/WB-08/target-cleanup-20261112/installed-programs-original.png)为766813B，SHA256 `0e339472e7e1fa42a0cd08af565ddada6c33be89ec6418fdb6dd3b8a37f5d1e0`，12项可见程序未列Python/Node/Anaconda/Git/Visual Studio；Visual C++ v14 Redistributable是已存在的全局运行库，不是Visual Studio开发环境。该图不排除便携工具、PATH/PYTHONPATH、其他用户或Store安装。现有程序先保留，不卸载系统运行库、Office、驱动、UU或安全软件。\n\n**PATH查看已收后续：** [单行命令原图](../../artifacts/WB-08/target-cleanup-20261112/path-check-original.png)203317B/SHA `1a2d51e38d9bda533a6cce1185359a55f6f1efd2427261ad48c01e3f05dd9286`显示Windows `10.0.18362.1256`；python只命中`C:\\Users\\T\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe`，py/node/git/conda四项where均未命中，PYTHONHOME/PYTHONPATH/NODE_PATH保持变量原文（当前CMD会话未设置）。[收据](../../artifacts/WB-08/target-cleanup-20261112/path-receipt.json)区分已见路径与尚未实查的入口：WindowsApps通常为系统执行别名，可参考[微软说明](https://learn.microsoft.com/en-us/windows/python/beginners)，本轮未执行或鉴别该exe，不删除WindowsApps，不把此结果当作整机所有用户/目录均无开发依赖。最初多行粘贴合成verwhere的[失败原图](../../artifacts/WB-08/target-cleanup-20261112/path-multiline-failed-original.png)保留为输入错误，不记产品失败；已用单行命令接续，不重复要求查看PATH。\n\n**节奏调整：** 用户明确要求一次给一组相关步骤、操作完统一回报，不再每个小动作都核验。备份数量/大小按上述边界登记；只有必要的版本/字节准入、破坏性操作或真实报错才单独停。原机整理不等于独立干净环境验收，独立项继续未通过；后续如选择另一台无开发依赖Windows或全新VM，另建独立run，不自动安装虚拟机。\n\n## 只读R2全树核对工具交接\n\n[核对工具ZIP](../../artifacts/WB-08/readonly-r2-audit-20261112/package/WB08-只读版本核对-20261112.zip)1451349B / SHA256 `d22d853441fb34f78412a68361c8136c8ac0c2f797c65298b4987d03280b92b5`，7个成员；这是外部文件哈希工具，不是完整软件候选或安装补丁。默认核上面用户提供的70字符软件根，全部30452条清单行最长完整路径240字符；本次不引入额外长路径I/O变更。\n\n[交付收据](../../artifacts/WB-08/readonly-r2-audit-20261112/delivery-receipt.json)、[构建摘要](../../artifacts/WB-08/readonly-r2-audit-20261112/package/build-summary.json)与[独立审查](../../artifacts/WB-08/readonly-r2-audit-20261112/independent-review.md)固定可信清单、脚本和包身份。包内core SHA256 `5d946b63a485bfba2ba4c808a82a82db48a10d6896e2ac622e212002a5d36855`与审核源码原字节一致。正常匹配exit0；缺失/变化/多余/不可读exit1；输入/路径安全拒绝exit2。报告只含路径、大小、摘要和差异，不收正文/口令。\n\n独审曾在合成目录实证8.3/SUBST物理别名绕过，旧包未交付且已封存。修复后core与入口共用内存系统元数据帮助段：先拒绝原输入链重解析，再比较真实VolumeGUID物理身份，未调用Add-Type或外部编译器写TMP。新增20项双引擎反例与原87项联合107/107通过；定点复审重做原8.3反例，在PS5.1/7均拒绝且源无新增，P1已处理。不得以这些合成测试替代原机真实报告。\n\n现场成组步骤：保持产品关闭→将工具完整解压至软件目录外的全新独立普通目录→普通用户双击`01-run.cmd`一次→等待终态→回交工具旁`results/run-时间-GUID/report.json`。不能在ZIP预览里运行，不需要管理员或额外依赖。目录不合法等可能在任何写入前拒绝、没有报告，此时只回终端完整报错，不自行改路径反复重试。不重做已收PATH、旧案或扫描件。\n\n工具只写自己的外部结果目录，不改源/旧案/系统配置，不启动目标软件、其Python运行时、模型或G/full。即使exit0，也只说明该次完整目录文件身份；不证明原NTFS/ACL、功能、独立环境、分发或WB09。完整候选仍待本次原始报告核收后另行准备。\n\n### 本次原机汇总报告核收\n\n[回交原报告](../../artifacts/WB-08/readonly-r2-audit-20261112/returned-01/original-report.json)1444B，SHA256 `129281339292ca2bab93d4e335bd77013eb83cf9f4b6b7906cd6acfd58dd0b1c`；[范围收据](../../artifacts/WB-08/readonly-r2-audit-20261112/returned-01/receipt.json)与[独立范围核对](../../artifacts/WB-08/readonly-r2-audit-20261112/returned-01/independent-scope-review.md)保存结论。报告AppRoot为用户已给定原软件目录；manifest预期/实际均为`1bfd4497…90380b`，expected/actual/matched均30453，expected/actualBytes均3851285760，missing/extra/mismatched/reparsePoints/errors五数组为空，status=PASS、productExecuted=false、七门禁false。\n\nAgent另读交付包内可信清单，独立重算行数加自身及字节总数，与此汇总吻合；没有再次读取原机30453文件。报告没有runId、运行时间、实际执行工具hash或逐文件成功digest，不把它写成Agent独立重哈希、现场连续观察或完整运行认证；这些字段未输出也不判报告失败，不要求用户补跑。本次可作为原机已装R2目录的报告性基线，不再卸载、重装或重复文件核对；不称已制作完整可安装ZIP。\n\n旧交付收据的`TOOL_READY_TARGET_RUN_PENDING`是历史快照，原字节保留，由本节接续。下一项仅回收当前专属网络规则及Profiles，再决定禁网启动；11/10“已恢复”不替代今日读回，不盲跑旧`02-block-network.cmd`、不改名/删除旧收据绕过碰撞。新工具只查看规则，不写防火墙；G/full及原第六份预算仍0。\n\n### 下一组：只读回收应用禁网现状\n\n[现状查看ZIP](../../artifacts/WB-08/target-network-20261112/package/WB08-应用禁网现状查看-20261112.zip)4320B / SHA256 `2c694b1b76248c64a488256d268350ef9463b277c0ef88c9cb293c894ac2dd3d`，仅3成员；[构建摘要](../../artifacts/WB-08/target-network-20261112/package/build-summary.json)、[验证摘要](../../artifacts/WB-08/target-network-20261112/v'... 2352 more characters,
+    expected: /网络快照已收/,
+    operator: 'match',
+    diff: 'simple'
+  }

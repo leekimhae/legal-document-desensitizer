@@ -1,0 +1,8 @@
+UTF8_BOM=true
+SCRIPT_SHA256=5d946b63a485bfba2ba4c808a82a82db48a10d6896e2ac622e212002a5d36855
+powershell.exe AST_EXIT=0 PowerShell syntax OK
+pwsh.exe AST_EXIT=0 PowerShell syntax OK
+node --check tools/wb08/build-readonly-r2-audit-kit.mjs EXIT=0
+node --check tests/product/wb08-readonly-r2-audit.test.mjs EXIT=0
+node --check tests/product/wb08-readonly-r2-audit-kit.test.mjs EXIT=0
+targeted oxlint EXIT=0  

@@ -1,0 +1,278 @@
+✖ powershell.exe: physical identity rejects 8.3 source-long-output-short before creating new ancestors (717.9246ms)
+✔ powershell.exe: physical identity rejects 8.3 source-short-output-long before creating new ancestors (488.4633ms)
+✔ powershell.exe: physical identity rejects 8.3 manifest-short before creating new ancestors (571.4336ms)
+✖ powershell.exe: physical identity rejects source-real-output-subst without writing to source (579.8738ms)
+✖ powershell.exe: physical identity rejects source-subst-output-real without writing to source (513.8418ms)
+✔ pwsh.exe: physical identity rejects 8.3 source-long-output-short before creating new ancestors (596.162ms)
+✔ pwsh.exe: physical identity rejects 8.3 source-short-output-long before creating new ancestors (606.0204ms)
+✔ pwsh.exe: physical identity rejects 8.3 manifest-short before creating new ancestors (668.6437ms)
+✖ pwsh.exe: physical identity rejects source-real-output-subst without writing to source (588.6252ms)
+✖ pwsh.exe: physical identity rejects source-subst-output-real without writing to source (3607.069ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 5
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9043.6554
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:138:5
+✖ powershell.exe: physical identity rejects 8.3 source-long-output-short before creating new ancestors (717.9246ms)
+  AssertionError [ERR_ASSERTION]: audit must leave every source file byte/mtime/mode unchanged
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '',
+        'directory'
+      ],
+  ...
+      [
+  +     'new-parent',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt\\report.json',
+  +     1417,
+  +     1794463712313.5046,
+  +     33206,
+  +     '40c2081ec87322c2049fcd8c1e3b5945b7f3bbffe3953f2d1a55c5d47775e5b1'
+  +   ],
+  +   [
+        '不可执行.ps1',
+        114,
+        1794463711629.5413,
+        33206,
+        'df16620618fb3dd15c2be97494c6f6a28814027144f23b0024944b288d6c7fa1'
+  
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:110:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:144:19
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:126:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:138:103)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463711628.5415, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463711629.5413, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ 'new-parent', 'directory' ], [ 'new-parent\\receipt', 'directory' ], [ 'new-parent\\receipt\\report.json', 1417, 1794463712313.5046, 33206, '40c2081ec87322c2049fcd8c1e3b5945b7f3bbffe3953f2d1a55c5d47775e5b1' ], [ '不可执行.ps1', 114, 1794463711629.5413, 33206, 'df16620618fb3dd15c2be97494c6f6a28814027144f23b0024944b288d6c7fa1' ], [ '便携清单.json', 1067, 1794463711631.5417, 33206, '07f19be825f512d8d3fee258b8c427851a9769501bca1744c392e210003d5cab' ], [ '隐藏文件.txt', 31, 1794463711627.5422, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    expected: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463711628.5415, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463711629.5413, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ '不可执行.ps1', 114, 1794463711629.5413, 33206, 'df16620618fb3dd15c2be97494c6f6a28814027144f23b0024944b288d6c7fa1' ], [ '便携清单.json', 1067, 1794463711631.5417, 33206, '07f19be825f512d8d3fee258b8c427851a9769501bca1744c392e210003d5cab' ], [ '隐藏文件.txt', 31, 1794463711627.5422, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:151:5
+✖ powershell.exe: physical identity rejects source-real-output-subst without writing to source (579.8738ms)
+  AssertionError [ERR_ASSERTION]: audit must leave every source file byte/mtime/mode unchanged
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '',
+        'directory'
+      ],
+  ...
+      [
+  +     'new-parent',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt\\report.json',
+  +     1417,
+  +     1794463713907.7322,
+  +     33206,
+  +     'd1d73ed7a556f6e2f74af8af18c8de4af7c8764e12a54651704b67134da98c6a'
+  +   ],
+  +   [
+        '不可执行.ps1',
+        114,
+        1794463713407.1978,
+        33206,
+        'fd0cf9e7bce7bc5313de7dbc06fccfa64c0466af05c5a0c0d666eac9f4380a6a'
+  
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:110:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:157:19
+      at withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:32:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:112
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:126:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463713406.1523, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463713407.1978, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ 'new-parent', 'directory' ], [ 'new-parent\\receipt', 'directory' ], [ 'new-parent\\receipt\\report.json', 1417, 1794463713907.7322, 33206, 'd1d73ed7a556f6e2f74af8af18c8de4af7c8764e12a54651704b67134da98c6a' ], [ '不可执行.ps1', 114, 1794463713407.1978, 33206, 'fd0cf9e7bce7bc5313de7dbc06fccfa64c0466af05c5a0c0d666eac9f4380a6a' ], [ '便携清单.json', 1067, 1794463713408.2444, 33206, '417288589dfd4d1da94e5605c38c0cefec3302807bc4a12dfd96dc25c650f39a' ], [ '隐藏文件.txt', 31, 1794463713405.1516, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    expected: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463713406.1523, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463713407.1978, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ '不可执行.ps1', 114, 1794463713407.1978, 33206, 'fd0cf9e7bce7bc5313de7dbc06fccfa64c0466af05c5a0c0d666eac9f4380a6a' ], [ '便携清单.json', 1067, 1794463713408.2444, 33206, '417288589dfd4d1da94e5605c38c0cefec3302807bc4a12dfd96dc25c650f39a' ], [ '隐藏文件.txt', 31, 1794463713405.1516, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:151:5
+✖ powershell.exe: physical identity rejects source-subst-output-real without writing to source (513.8418ms)
+  AssertionError [ERR_ASSERTION]: audit must leave every source file byte/mtime/mode unchanged
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '',
+        'directory'
+      ],
+  ...
+      [
+  +     'new-parent',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt\\report.json',
+  +     1351,
+  +     1794463714422.3318,
+  +     33206,
+  +     '4c7dc68acfad550a4af09459fa5fa5f46d279aa28b5773487ddb3c0faa35a8ad'
+  +   ],
+  +   [
+        '不可执行.ps1',
+        114,
+        1794463713987.5369,
+        33206,
+        'f0e0a400ed9e9dbbc48286637ec11f12dc1d65b905375973a081abb666fe3a46'
+  
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:110:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:157:19
+      at withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:32:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:112
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:126:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463713986.5374, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463713987.5369, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ 'new-parent', 'directory' ], [ 'new-parent\\receipt', 'directory' ], [ 'new-parent\\receipt\\report.json', 1351, 1794463714422.3318, 33206, '4c7dc68acfad550a4af09459fa5fa5f46d279aa28b5773487ddb3c0faa35a8ad' ], [ '不可执行.ps1', 114, 1794463713987.5369, 33206, 'f0e0a400ed9e9dbbc48286637ec11f12dc1d65b905375973a081abb666fe3a46' ], [ '便携清单.json', 1067, 1794463713988.5374, 33206, '2d549465cef9565ae041126ed2159504acda6e4ee4067f8d3291d3211f25a2a8' ], [ '隐藏文件.txt', 31, 1794463713985.5378, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    expected: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463713986.5374, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463713987.5369, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ '不可执行.ps1', 114, 1794463713987.5369, 33206, 'f0e0a400ed9e9dbbc48286637ec11f12dc1d65b905375973a081abb666fe3a46' ], [ '便携清单.json', 1067, 1794463713988.5374, 33206, '2d549465cef9565ae041126ed2159504acda6e4ee4067f8d3291d3211f25a2a8' ], [ '隐藏文件.txt', 31, 1794463713985.5378, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:151:5
+✖ pwsh.exe: physical identity rejects source-real-output-subst without writing to source (588.6252ms)
+  AssertionError [ERR_ASSERTION]: audit must leave every source file byte/mtime/mode unchanged
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '',
+        'directory'
+      ],
+  ...
+      [
+  +     'new-parent',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt\\report.json',
+  +     991,
+  +     1794463716848.3264,
+  +     33206,
+  +     'ebd594b8cfaceaf40dc254f15f3d542be11681eef06786f590b1847d13f1101a'
+  +   ],
+  +   [
+        '不可执行.ps1',
+        114,
+        1794463716371.8403,
+        33206,
+        'a8d09a3b20322591991057baf522e52687f51998cdbbfcd9d08ac60c48fdb550'
+  
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:110:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:157:19
+      at withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:32:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:112
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:126:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463716370.8408, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463716371.8403, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ 'new-parent', 'directory' ], [ 'new-parent\\receipt', 'directory' ], [ 'new-parent\\receipt\\report.json', 991, 1794463716848.3264, 33206, 'ebd594b8cfaceaf40dc254f15f3d542be11681eef06786f590b1847d13f1101a' ], [ '不可执行.ps1', 114, 1794463716371.8403, 33206, 'a8d09a3b20322591991057baf522e52687f51998cdbbfcd9d08ac60c48fdb550' ], [ '便携清单.json', 1067, 1794463716372.8413, 33206, '3d51f8595ec7174b757cd93c93db53f88776daa3b0e4ba7299945d7ec52d395b' ], [ '隐藏文件.txt', 31, 1794463716370.8408, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    expected: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463716370.8408, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463716371.8403, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ '不可执行.ps1', 114, 1794463716371.8403, 33206, 'a8d09a3b20322591991057baf522e52687f51998cdbbfcd9d08ac60c48fdb550' ], [ '便携清单.json', 1067, 1794463716372.8413, 33206, '3d51f8595ec7174b757cd93c93db53f88776daa3b0e4ba7299945d7ec52d395b' ], [ '隐藏文件.txt', 31, 1794463716370.8408, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:151:5
+✖ pwsh.exe: physical identity rejects source-subst-output-real without writing to source (3607.069ms)
+  AssertionError [ERR_ASSERTION]: audit must leave every source file byte/mtime/mode unchanged
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '',
+        'directory'
+      ],
+  ...
+      [
+  +     'new-parent',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt\\report.json',
+  +     925,
+  +     1794463720453.255,
+  +     33206,
+  +     'b36dfd7246a29a14ba4b3a6fc8371b47a0221397b42bb318e706bb0018a9392f'
+  +   ],
+  +   [
+        '不可执行.ps1',
+        114,
+        1794463716960.9336,
+        33206,
+        '3b3b55f54b1ac368fe5db513a6f0bfdf0de23de620b2faa0d9073e8f8fc552bf'
+  
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:110:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:157:19
+      at withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:32:16)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:112
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:126:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:151:95)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463716960.4, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463716961.4485, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ 'new-parent', 'directory' ], [ 'new-parent\\receipt', 'directory' ], [ 'new-parent\\receipt\\report.json', 925, 1794463720453.255, 33206, 'b36dfd7246a29a14ba4b3a6fc8371b47a0221397b42bb318e706bb0018a9392f' ], [ '不可执行.ps1', 114, 1794463716960.9336, 33206, '3b3b55f54b1ac368fe5db513a6f0bfdf0de23de620b2faa0d9073e8f8fc552bf' ], [ '便携清单.json', 1067, 1794463716962.4954, 33206, '5ad3931dbe84d9adedf1a719a4c12cad67963a2256f53815a0ad94cfab17e6de' ], [ '隐藏文件.txt', 31, 1794463716959.2703, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    expected: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463716960.4, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463716961.4485, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ '不可执行.ps1', 114, 1794463716960.9336, 33206, '3b3b55f54b1ac368fe5db513a6f0bfdf0de23de620b2faa0d9073e8f8fc552bf' ], [ '便携清单.json', 1067, 1794463716962.4954, 33206, '5ad3931dbe84d9adedf1a719a4c12cad67963a2256f53815a0ad94cfab17e6de' ], [ '隐藏文件.txt', 31, 1794463716959.2703, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "toolAndPackaging": {
+    "passed": 107,
+    "failed": 0,
+    "skipped": 0,
+    "exit": 0,
+    "log": "task1-core-kit-physical-final.log"
+  },
+  "recordsAndDelivery": {
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "exit": 0,
+    "log": "records-delivery-final.log"
+  },
+  "distinctScopedTests": 148,
+  "initialCombined": {
+    "passed": 147,
+    "failed": 1,
+    "cause": "local-link checker treated official HTTPS citation as a local file",
+    "log": "combined-first-failed.log"
+  },
+  "laterRecordOnlyFailure": {
+    "passed": 40,
+    "failed": 1,
+    "cause": "stale wording assertion replaced with reported-isolation and target-pending boundary",
+    "log": "records-wording-first-failed.log"
+  },
+  "unchangedToolingNotRerunAfterRecordOnlyFix": true,
+  "syntaxAndDirectLintExit": 0,
+  "physicalAliasReview": "ADDRESSED; PS5.1 and PS7 independent reproduction rejected with no source writes",
+  "targetApplicationRun": false,
+  "modelOcrGFullRun": false,
+  "productGatesUpgraded": false
+}

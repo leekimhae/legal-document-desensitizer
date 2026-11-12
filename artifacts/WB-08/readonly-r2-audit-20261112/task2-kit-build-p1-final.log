@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "zipPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\readonly-r2-audit-20261112\\package\\WB08-只读版本核对-20261112.zip",
+  "archiveName": "WB08-只读版本核对-20261112.zip",
+  "bytes": 1451349,
+  "sha256": "d22d853441fb34f78412a68361c8136c8ac0c2f797c65298b4987d03280b92b5",
+  "testFixture": false,
+  "sourceZip": {
+    "gitCommit": "c1c30fb2",
+    "gitPath": "artifacts/WB-08/cm17-text-r2-20261111/package/WB08-CM17-TXT修复包-R2-20261111.zip",
+    "bytes": 2176439,
+    "sha256": "971bda47cc35f6e10953a0d804a98db65327ec453df5fde841ea76ba398e7d8d",
+    "verifiedMembers": 18
+  },
+  "manifest": {
+    "bytes": 7231783,
+    "sha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b",
+    "rows": 30452,
+    "totalEntries": 30453,
+    "totalBytes": 3851285760
+  },
+  "verifiedMembers": [
+    {
+      "path": "01-run.cmd",
+      "bytes": 270,
+      "crc32": 3274870645,
+      "sha256": "eef3e206c6a6a9117253b99c56a4d6014e12fe10397d1bcdd2ef440f02191877"
+    },
+    {
+      "path": "run-audit.ps1",
+      "bytes": 6809,
+      "crc32": 1216883923,
+      "sha256": "f2304d16e9c5beb1f4e7c4fefdc70086872e790291274754e8618da160c54976"
+    },
+    {
+      "path": "audit-installed-r2.ps1",
+      "bytes": 20287,
+      "crc32": 3877074762,
+      "sha256": "5d946b63a485bfba2ba4c808a82a82db48a10d6896e2ac622e212002a5d36855"
+    },
+    {
+      "path": "trusted-r2-manifest.json",
+      "bytes": 7231783,
+      "crc32": 2029614239,
+      "sha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b"
+    },
+    {
+      "path": "config.json",
+      "bytes": 183,
+      "crc32": 2000732352,
+      "sha256": "75f42852df711ead4080a62ee3071ede95b7b39cc0eeaffb968d1e7356662dd2"
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 2459,
+      "crc32": 3009351395,
+      "sha256": "6caa149d6cb4a9b4bf93cbad2165aef09bbd63b7332a0e781a4ade558c24d400"
+    },
+    {
+      "path": "kit-manifest.json",
+      "bytes": 1154,
+      "crc32": 1747652606,
+      "sha256": "11ae037df28e555557f11ada4a2aee92924e4e4d339a4d32c8b4c9b71a717820"
+    }
+  ],
+  "productExecuted": false,
+  "gates": {
+    "productAcceptance": false,
+    "cleanEnvironmentAcceptance": false,
+    "distribution": false,
+    "WB09": false
+  }
+}

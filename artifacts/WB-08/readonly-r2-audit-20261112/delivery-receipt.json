@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "WB08-READONLY-R2-AUDIT-20261112",
+  "status": "TOOL_READY_TARGET_RUN_PENDING",
+  "archive": {
+    "path": "package/WB08-只读版本核对-20261112.zip",
+    "bytes": 1451349,
+    "sha256": "d22d853441fb34f78412a68361c8136c8ac0c2f797c65298b4987d03280b92b5",
+    "members": 7
+  },
+  "reviewedCoreSha256": "5d946b63a485bfba2ba4c808a82a82db48a10d6896e2ac622e212002a5d36855",
+  "sourceBase": "2f68e02f",
+  "trustedProductSource": "6e9975e6",
+  "trustedManifestSha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b",
+  "pathAliasFinding": "ADDRESSED_AND_SCOPED_REVIEW_APPROVED",
+  "initialFindingEvidence": "synthetic 8.3/SUBST source write and wrapper spy execution; no real target used",
+  "physicalIdentityImplementation": "shared memory-only system metadata helper; raw reparse chain rejected before physical identity comparison",
+  "targetDirectoryAudited": false,
+  "completeSoftwareCandidateReady": false,
+  "productModelOcrGFullExecuted": false,
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "cleanEnvironmentVerified": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "wb09HandoffReady": false
+  }
+}

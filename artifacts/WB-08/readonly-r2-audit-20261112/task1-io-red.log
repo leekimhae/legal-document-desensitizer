@@ -1,0 +1,64 @@
+✔ powershell.exe: source-file sharing failure yields exit 1 and an IO receipt (634.0162ms)
+✖ powershell.exe: trusted-manifest sharing failure yields exit 1 and an IO receipt (502.9121ms)
+✔ pwsh.exe: source-file sharing failure yields exit 1 and an IO receipt (756.0594ms)
+✖ pwsh.exe: trusted-manifest sharing failure yields exit 1 and an IO receipt (590.7938ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2593.081
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:167:5
+✖ powershell.exe: trusted-manifest sharing failure yields exit 1 and an IO receipt (502.9121ms)
+  AssertionError [ERR_ASSERTION]: Read-only R2 audit: REJECTED; expected=0, actual=0, matched=0; exit=2.
+  Error [manifest]: ʹ�á�4�����������á�Open��ʱ�����쳣:���ļ���C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{0c89e39d-ebb8-4931-b0ef-47f6a2c6eff2}\Temp\wb08-readonly-r2-test-19Nkwv\trusted-r2-manifest.json��������һ����ʹ�ã���˸ý����޷����ʴ��ļ�����
+  
+  
+  2 !== 1
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:170:14
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:101:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:167:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:167:5
+✖ pwsh.exe: trusted-manifest sharing failure yields exit 1 and an IO receipt (590.7938ms)
+  AssertionError [ERR_ASSERTION]: Read-only R2 audit: REJECTED; expected=0, actual=0, matched=0; exit=2.
+  Error [manifest]: Exception calling "Open" with "4" argument(s): "The process cannot access the file 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{0c89e39d-ebb8-4931-b0ef-47f6a2c6eff2}\Temp\wb08-readonly-r2-test-CvxnOT\trusted-r2-manifest.json' because it is being used by another process."
+  
+  
+  2 !== 1
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:170:14
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:101:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:167:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

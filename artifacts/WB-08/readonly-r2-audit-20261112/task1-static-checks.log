@@ -1,0 +1,6 @@
+UTF8_BOM=true
+SCRIPT_SHA256=f33658ba6759bdc03d250419a94e5cd69aa052f6df53dba44960c04153b13d02
+powershell.exe AST_EXIT=0 PowerShell syntax OK
+pwsh.exe AST_EXIT=0 PowerShell syntax OK
+--check tests/product/wb08-readonly-r2-audit.test.mjs EXIT=0  
+node_modules/oxlint/bin/oxlint tests/product/wb08-readonly-r2-audit.test.mjs EXIT=0  

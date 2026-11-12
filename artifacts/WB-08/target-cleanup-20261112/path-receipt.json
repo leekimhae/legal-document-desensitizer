@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "WB08-TARGET-PATH-20261112",
+  "status": "CURRENT_CMD_SESSION_OBSERVED_NOT_CLEAN_MACHINE_ACCEPTANCE",
+  "environment": "original-target-no-reinstall",
+  "image": {
+    "path": "path-check-original.png",
+    "bytes": 203317,
+    "sha256": "1a2d51e38d9bda533a6cce1185359a55f6f1efd2427261ad48c01e3f05dd9286",
+    "originalUnedited": true
+  },
+  "priorFailedPaste": {
+    "image": {
+      "path": "path-multiline-failed-original.png",
+      "bytes": 161044,
+      "sha256": "2e37cffe845f0b500f7b2125f06f5774c939c9702b033fcbea484d915416a2ba",
+      "originalUnedited": true
+    },
+    "joinedCommand": "verwhere",
+    "commandExecuted": false,
+    "productFailure": false
+  },
+  "os": {
+    "ver": "10.0.18362.1256",
+    "source": "visible ver output",
+    "osReinstalled": false
+  },
+  "commands": {
+    "form": "single-line-cmd-ampersand-separators",
+    "python": [
+      "C:\\Users\\T\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
+    ],
+    "pyFound": false,
+    "nodeFound": false,
+    "gitFound": false,
+    "condaFound": false
+  },
+  "environmentVariables": {
+    "PYTHONHOME": "unset-in-current-session",
+    "PYTHONPATH": "unset-in-current-session",
+    "NODE_PATH": "unset-in-current-session"
+  },
+  "interpretation": {
+    "pythonAliasLikely": true,
+    "aliasIndependentlyInspected": false,
+    "pythonExecuted": false,
+    "noDevelopmentDependenciesMachineWideProven": false,
+    "otherUsersAndOffPathPortableToolsChecked": false,
+    "source": "https://learn.microsoft.com/en-us/windows/python/beginners"
+  },
+  "actions": {
+    "deleted": false,
+    "uninstalled": false,
+    "networkChanged": false,
+    "productLaunched": false,
+    "modelOrOcrGFullExecuted": false
+  },
+  "gates": {
+    "cleanEnvironmentVerified": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09HandoffReady": false
+  }
+}

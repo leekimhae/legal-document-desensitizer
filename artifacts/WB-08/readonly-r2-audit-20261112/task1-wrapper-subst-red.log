@@ -1,0 +1,106 @@
+✖ powershell.exe launcher physical identity rejects app-subst-kit-real before executing source tools (438.8631ms)
+✖ powershell.exe launcher physical identity rejects app-real-kit-subst before executing source tools (419.132ms)
+✖ pwsh.exe launcher physical identity rejects app-subst-kit-real before executing source tools (518.9823ms)
+✖ pwsh.exe launcher physical identity rejects app-real-kit-subst before executing source tools (509.571ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1987.0428
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit-kit.test.mjs:186:5
+✖ powershell.exe launcher physical identity rejects app-subst-kit-real before executing source tools (438.8631ms)
+  AssertionError [ERR_ASSERTION]: Audit exit code: 0
+  Report (if created): C:\Users\29628\AppData\Local\Temp\wb08-task2-kit-3fnAhM\�ϳ�Դ & 100% ! Ŀ¼\Toolkit Long Directory\results\run-20261112-141112-203-4cb4ef12df4f4f1fab44006727908693\report.json
+  
+  
+  0 !== 2
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:198:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:75:16)
+      at async fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:90:3)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:187:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit-kit.test.mjs:186:5
+✖ powershell.exe launcher physical identity rejects app-real-kit-subst before executing source tools (419.132ms)
+  AssertionError [ERR_ASSERTION]: Audit exit code: 0
+  Report (if created): Z:\�ϳ�Դ & 100% ! Ŀ¼\Toolkit Long Directory\results\run-20261112-141112-640-2fc2960706c44c50904fd92485855951\report.json
+  
+  
+  0 !== 2
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:198:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:75:16)
+      at async fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:90:3)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:187:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit-kit.test.mjs:186:5
+✖ pwsh.exe launcher physical identity rejects app-subst-kit-real before executing source tools (518.9823ms)
+  AssertionError [ERR_ASSERTION]: Audit exit code: 0
+  Report (if created): C:\Users\29628\AppData\Local\Temp\wb08-task2-kit-29BUTo\�ϳ�Դ & 100% ! Ŀ¼\Toolkit Long Directory\results\run-20261112-141113-123-3e04657a411245bbae59f680f3c2fbff\report.json
+  
+  
+  0 !== 2
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:198:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:75:16)
+      at async fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:90:3)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:187:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit-kit.test.mjs:186:5
+✖ pwsh.exe launcher physical identity rejects app-real-kit-subst before executing source tools (509.571ms)
+  AssertionError [ERR_ASSERTION]: Audit exit code: 0
+  Report (if created): Z:\�ϳ�Դ & 100% ! Ŀ¼\Toolkit Long Directory\results\run-20261112-141113-639-b8a2bcaf790449109666ac3144129b19\report.json
+  
+  
+  0 !== 2
+  
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:198:16
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withSubst (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:75:16)
+      at async fixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:90:3)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit-kit.test.mjs:187:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

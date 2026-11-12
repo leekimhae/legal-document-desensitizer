@@ -140,13 +140,15 @@ test('this preparation preserves the newly captured dirty bytes and historical a
 test('investigation navigation resolves and distinguishes preparation from field execution', () => {
   const doc = read(docPath);
   for (const [, link] of doc.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)) {
+    if (/^https?:\/\//.test(link)) continue;
     const target = resolve(root, dirname(docPath), link.split('#')[0]);
     assert.ok(existsSync(target), link);
   }
   for (const entry of ['docs/项目导航.md', 'docs/verification/WB08-原机接续验收-20261112.md',
     'docs/产品设计与分阶段任务书.md', 'README.md']) assert.ok(read(entry).includes('WB08-剩余缺口与干净环境调查-20261112.md'), entry);
   assert.match(doc, /修复前调查不计最终候选验收/);
-  assert.match(doc, /原机旧数据隔离/);
+  assert.match(doc, /旧数据隔离为用户报告/);
+  assert.match(doc, /等待原机单次执行[\s\S]*尚未核目标全树/);
   const plan = read('docs/superpowers/plans/2026-11-12-wb08-new-ui-closeout.md');
   assert.match(plan, /Task 2[\s\S]*\[ \] 四步界面/);
   assert.match(plan, /Task 3[\s\S]*\[ \] 本案原始记录/);
@@ -191,4 +193,31 @@ test('field preparation preserves closed gates and the requested grouped manual 
   assert.match(doc, /不等于逐文件SHA/);
   assert.match(doc, /一次给一组/);
   assert.match(doc, /独立干净环境.*未通过/);
+});
+
+test('the current PATH screenshot records only visible CMD lookup results without executing Python', () => {
+  const field = json('artifacts/WB-08/target-cleanup-20261112/path-receipt.json');
+  const raw = readFileSync(resolve(root, 'artifacts/WB-08/target-cleanup-20261112', field.image.path));
+  assert.equal(raw.length, 203317);
+  assert.equal(sha(raw), '1a2d51e38d9bda533a6cce1185359a55f6f1efd2427261ad48c01e3f05dd9286');
+  assert.equal(field.os.ver, '10.0.18362.1256');
+  assert.deepEqual(field.commands.python, ['C:\\Users\\T\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe']);
+  for (const key of ['pyFound', 'nodeFound', 'gitFound', 'condaFound']) assert.equal(field.commands[key], false);
+  for (const value of Object.values(field.environmentVariables)) assert.equal(value, 'unset-in-current-session');
+  assert.equal(field.interpretation.aliasIndependentlyInspected, false);
+  assert.equal(field.interpretation.pythonExecuted, false);
+  assert.equal(field.interpretation.noDevelopmentDependenciesMachineWideProven, false);
+  for (const value of Object.values(field.actions)) assert.equal(value, false);
+  for (const value of Object.values(field.gates)) assert.equal(value, false);
+});
+
+test('the failed joined multiline paste is preserved as a command-entry error, separate from the later result', () => {
+  const field = json('artifacts/WB-08/target-cleanup-20261112/path-receipt.json');
+  const failed = field.priorFailedPaste;
+  assert.equal(failed.joinedCommand, 'verwhere');
+  assert.equal(failed.commandExecuted, false);
+  assert.equal(failed.productFailure, false);
+  assert.notEqual(failed.image.path, field.image.path);
+  const raw = readFileSync(resolve(root, 'artifacts/WB-08/target-cleanup-20261112', failed.image.path));
+  assert.equal(sha(raw), failed.image.sha256);
 });

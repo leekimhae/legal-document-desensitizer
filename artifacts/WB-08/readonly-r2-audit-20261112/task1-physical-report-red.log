@@ -1,0 +1,62 @@
+✖ powershell.exe: physical identity rejects 8.3 source-long-output-short before creating new ancestors (652.2415ms)
+✔ pwsh.exe: physical identity rejects 8.3 source-long-output-short before creating new ancestors (604.6188ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1353.5661
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:142:5
+✖ powershell.exe: physical identity rejects 8.3 source-long-output-short before creating new ancestors (652.2415ms)
+  AssertionError [ERR_ASSERTION]: audit must leave every source file byte/mtime/mode unchanged
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '',
+        'directory'
+      ],
+  ...
+      [
+  +     'new-parent',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt',
+  +     'directory'
+  +   ],
+  +   [
+  +     'new-parent\\receipt\\report.json',
+  +     1417,
+  +     1794463774012.0222,
+  +     33206,
+  +     'df9e4ad71ad36497fbdb9217441e7be481fef00df03318596cd3bbce3b7bbb3f'
+  +   ],
+  +   [
+        '不可执行.ps1',
+        114,
+        1794463773392.5935,
+        33206,
+        '321b6d98e6c9b42360955bf917a50c7199a874c30c82ae7d1e57e5fd2f56d859'
+  
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:114:10)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:148:19
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:130:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:142:103)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463773392.5935, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463773393.5974, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ 'new-parent', 'directory' ], [ 'new-parent\\receipt', 'directory' ], [ 'new-parent\\receipt\\report.json', 1417, 1794463774012.0222, 33206, 'df9e4ad71ad36497fbdb9217441e7be481fef00df03318596cd3bbce3b7bbb3f' ], [ '不可执行.ps1', 114, 1794463773392.5935, 33206, '321b6d98e6c9b42360955bf917a50c7199a874c30c82ae7d1e57e5fd2f56d859' ], [ '便携清单.json', 1067, 1794463773394.5972, 33206, 'f8378b624a95653cf8ce163070e2ee36d9bb338962e664955e808254fe1033a2' ], [ '隐藏文件.txt', 31, 1794463773392.002, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    expected: [ [ '', 'directory' ], [ '.runtime', 'directory' ], [ '.runtime\\nested', 'directory' ], [ '.runtime\\nested\\model.bin', 5, 1794463773392.5935, 33206, 'e3a900fde4e52eea4ebedc82e7790ccf830552111fca7172c30561558d86d827' ], [ 'launch.cmd', 20, 1794463773393.5974, 33206, '335bb9c9c728e73339c5cdc96efb578377a12b642f1e58e3c1affbb22a78fba2' ], [ '不可执行.ps1', 114, 1794463773392.5935, 33206, '321b6d98e6c9b42360955bf917a50c7199a874c30c82ae7d1e57e5fd2f56d859' ], [ '便携清单.json', 1067, 1794463773394.5972, 33206, 'f8378b624a95653cf8ce163070e2ee36d9bb338962e664955e808254fe1033a2' ], [ '隐藏文件.txt', 31, 1794463773392.002, 33206, 'def2318d00ec74e22f065f1498faf523aed7bfc4c5e35f48dca7049622579175' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

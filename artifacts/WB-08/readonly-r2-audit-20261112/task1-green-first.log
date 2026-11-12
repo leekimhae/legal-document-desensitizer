@@ -1,0 +1,299 @@
+✔ read-only R2 auditor is present (1.231ms)
+✔ powershell.exe: exact complete file identity, Chinese paths, inert scripts and new output parents (808.0923ms)
+✔ powershell.exe: missing fails while retaining a difference receipt and preserving source (575.4838ms)
+✔ powershell.exe: mutated fails while retaining a difference receipt and preserving source (573.821ms)
+✔ powershell.exe: extra fails while retaining a difference receipt and preserving source (571.0751ms)
+✔ powershell.exe: self-manifest-mutated fails while retaining a difference receipt and preserving source (574.4076ms)
+✔ powershell.exe: hidden-extra fails while retaining a difference receipt and preserving source (736.6792ms)
+✔ powershell.exe: rejects wrong-anchor before trusting manifest entries (500.6552ms)
+✔ powershell.exe: rejects default-anchor before trusting manifest entries (479.9721ms)
+✔ powershell.exe: rejects invalid-json before trusting manifest entries (522.5713ms)
+✔ powershell.exe: rejects traversal before trusting manifest entries (534.5496ms)
+✔ powershell.exe: rejects absolute before trusting manifest entries (555.0541ms)
+✔ powershell.exe: rejects ads before trusting manifest entries (524.6884ms)
+✔ powershell.exe: rejects duplicate-case before trusting manifest entries (521.1548ms)
+✔ powershell.exe: rejects backslash before trusting manifest entries (525.984ms)
+✔ powershell.exe: rejects reserved-name before trusting manifest entries (524.4392ms)
+✔ powershell.exe: rejects self-row before trusting manifest entries (546.9636ms)
+✔ powershell.exe: rejects directory-file-collision before trusting manifest entries (545.5421ms)
+✔ powershell.exe: rejects wrong-totals before trusting manifest entries (548.2228ms)
+✔ powershell.exe: rejects invalid-size before trusting manifest entries (526.1987ms)
+✖ powershell.exe: rejects existing without overwriting existing locations (417.0702ms)
+✔ powershell.exe: rejects inside-app without overwriting existing locations (370.5464ms)
+✔ powershell.exe: rejects ancestor-app without overwriting existing locations (372.6909ms)
+✔ powershell.exe: rejects manifest-inside-app without overwriting existing locations (494.097ms)
+✔ powershell.exe: rejects missing-app without overwriting existing locations (474.0084ms)
+✔ powershell.exe: rejects missing-manifest without overwriting existing locations (447.4947ms)
+✖ powershell.exe: rejects source-root junction without following it (13.3074ms)
+✖ powershell.exe: rejects source-ancestor junction without following it (9.3374ms)
+✖ powershell.exe: rejects child-directory junction without following it (8.634ms)
+✖ powershell.exe: rejects output-ancestor junction without following it (9.0083ms)
+✖ powershell.exe: rejects manifest-ancestor junction without following it (13.2815ms)
+✔ pwsh.exe: exact complete file identity, Chinese paths, inert scripts and new output parents (597.0709ms)
+✔ pwsh.exe: missing fails while retaining a difference receipt and preserving source (523.362ms)
+✔ pwsh.exe: mutated fails while retaining a difference receipt and preserving source (527.0664ms)
+✔ pwsh.exe: extra fails while retaining a difference receipt and preserving source (534.7309ms)
+✔ pwsh.exe: self-manifest-mutated fails while retaining a difference receipt and preserving source (532.0303ms)
+✔ pwsh.exe: hidden-extra fails while retaining a difference receipt and preserving source (559.1712ms)
+✔ pwsh.exe: rejects wrong-anchor before trusting manifest entries (477.676ms)
+✔ pwsh.exe: rejects default-anchor before trusting manifest entries (492.5682ms)
+✔ pwsh.exe: rejects invalid-json before trusting manifest entries (524.7955ms)
+✔ pwsh.exe: rejects traversal before trusting manifest entries (519.374ms)
+✔ pwsh.exe: rejects absolute before trusting manifest entries (505.3335ms)
+✔ pwsh.exe: rejects ads before trusting manifest entries (494.9232ms)
+✔ pwsh.exe: rejects duplicate-case before trusting manifest entries (498.5497ms)
+✔ pwsh.exe: rejects backslash before trusting manifest entries (508.5599ms)
+✔ pwsh.exe: rejects reserved-name before trusting manifest entries (498.8366ms)
+✔ pwsh.exe: rejects self-row before trusting manifest entries (639.3523ms)
+✔ pwsh.exe: rejects directory-file-collision before trusting manifest entries (535.681ms)
+✔ pwsh.exe: rejects wrong-totals before trusting manifest entries (519.1481ms)
+✔ pwsh.exe: rejects invalid-size before trusting manifest entries (497.6136ms)
+✖ pwsh.exe: rejects existing without overwriting existing locations (405.4035ms)
+✔ pwsh.exe: rejects inside-app without overwriting existing locations (422.802ms)
+✔ pwsh.exe: rejects ancestor-app without overwriting existing locations (400.718ms)
+✔ pwsh.exe: rejects manifest-inside-app without overwriting existing locations (493.8948ms)
+✔ pwsh.exe: rejects missing-app without overwriting existing locations (475.0081ms)
+✔ pwsh.exe: rejects missing-manifest without overwriting existing locations (498.8979ms)
+✖ pwsh.exe: rejects source-root junction without following it (10.851ms)
+✖ pwsh.exe: rejects source-ancestor junction without following it (8.9975ms)
+✖ pwsh.exe: rejects child-directory junction without following it (15.2024ms)
+✖ pwsh.exe: rejects output-ancestor junction without following it (9.957ms)
+✖ pwsh.exe: rejects manifest-ancestor junction without following it (9.1512ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 49
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26186.7671
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:167:5
+✖ powershell.exe: rejects existing without overwriting existing locations (417.0702ms)
+  SyntaxError [Error]: Unexpected token 'e', "existing receipt" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:83:19)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:176:19
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:167:85)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ powershell.exe: rejects source-root junction without following it (13.3074ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-0Z9HuU\应用 根' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-0Z9HuU\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-0Z9HuU\\应用 根',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-0Z9HuU\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ powershell.exe: rejects source-ancestor junction without following it (9.3374ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-kL2mNG\应用 根' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-kL2mNG\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-kL2mNG\\应用 根',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-kL2mNG\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ powershell.exe: rejects child-directory junction without following it (8.634ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-VQOfdN\external' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-VQOfdN\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-VQOfdN\\external',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-VQOfdN\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ powershell.exe: rejects output-ancestor junction without following it (9.0083ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-9Z4NCg\external' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-9Z4NCg\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-9Z4NCg\\external',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-9Z4NCg\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ powershell.exe: rejects manifest-ancestor junction without following it (13.2815ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-B4uiZT\external' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-B4uiZT\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-B4uiZT\\external',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-B4uiZT\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:167:5
+✖ pwsh.exe: rejects existing without overwriting existing locations (405.4035ms)
+  SyntaxError [Error]: Unexpected token 'e', "existing receipt" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at invoke (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:83:19)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:176:19
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:167:85)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ pwsh.exe: rejects source-root junction without following it (10.851ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-NgSmBd\应用 根' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-NgSmBd\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-NgSmBd\\应用 根',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-NgSmBd\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ pwsh.exe: rejects source-ancestor junction without following it (8.9975ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-I6tA8V\应用 根' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-I6tA8V\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-I6tA8V\\应用 根',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-I6tA8V\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ pwsh.exe: rejects child-directory junction without following it (15.2024ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-a9LkVx\external' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-a9LkVx\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-a9LkVx\\external',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-a9LkVx\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ pwsh.exe: rejects output-ancestor junction without following it (9.957ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-RMDZip\external' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-RMDZip\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-RMDZip\\external',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-RMDZip\\junction'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-readonly-r2-audit.test.mjs:184:5
+✖ pwsh.exe: rejects manifest-ancestor junction without following it (9.1512ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-miDEpH\external' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\Temp\wb08-readonly-r2-test-miDEpH\junction'
+      at symlinkSync (node:fs:1937:11)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:186:46
+      at withFixture (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:95:16)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-readonly-r2-audit.test.mjs:184:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-miDEpH\\external',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{3db3818d-9683-483f-b061-96a41db4afd4}\\Temp\\wb08-readonly-r2-test-miDEpH\\junction'
+  }

@@ -1,6 +1,6 @@
 # WB08 失败后规则只读快照与 CIM 兼容修复
 
-状态：工具准备完成，原机快照待回交；原T实际规则现状待只读回交，不进行Continue或旧Restore。
+状态：原机Inspect已回交并限范围核收，两Store各仅01 Electron规则。用户要求加快，网络专项暂停，不进行Continue/旧Restore；普通界面及新合成TXT改按NETWORK_UNVERIFIED立即安排，见[当前测试](../../verification/WB08-普通界面与单TXT调查-20261112.md)。下文保留本工具准备历史，不作为普通测试开始前置。
 
 目标：保全用户16459B原ZIP，核实一次失败只报告创建01且未存完整基线；修复实际CIM/ETS序列化缺口，并交付仅Inspect入口，一次收齐Win10现场规则及七类filter，供下一轮明确采用/补齐/恢复边界。
 

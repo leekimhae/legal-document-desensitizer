@@ -1,0 +1,69 @@
+{
+  "status": "INSPECTED_RULES_ONLY",
+  "action": "Inspect",
+  "queriesComplete": true,
+  "completedQueries": 11,
+  "errors": [],
+  "evidenceMatches": true,
+  "stores": [
+    {
+      "store": "PersistentStore",
+      "associations": [
+        {
+          "Name": "WB08-APP-NETWORK-20261112-R2-01",
+          "Program": "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe"
+        }
+      ],
+      "rules": [
+        {
+          "name": "WB08-APP-NETWORK-20261112-R2-01",
+          "action": "Block",
+          "direction": "Outbound",
+          "enabled": "True",
+          "profile": "Any",
+          "program": "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+          "filterCounts": {
+            "address": 1,
+            "application": 1,
+            "interface": 1,
+            "interfaceType": 1,
+            "port": 1,
+            "security": 1,
+            "service": 1
+          }
+        }
+      ]
+    },
+    {
+      "store": "ActiveStore",
+      "associations": [
+        {
+          "Name": "WB08-APP-NETWORK-20261112-R2-01",
+          "Program": "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe"
+        }
+      ],
+      "rules": [
+        {
+          "name": "WB08-APP-NETWORK-20261112-R2-01",
+          "action": "Block",
+          "direction": "Outbound",
+          "enabled": "True",
+          "profile": "Any",
+          "program": "C:\\Users\\T\\Desktop\\WB08验收-20261102\\WB08-干净机交接-20261102\\软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+          "filterCounts": {
+            "address": 1,
+            "application": 1,
+            "interface": 1,
+            "interfaceType": 1,
+            "port": 1,
+            "security": 1,
+            "service": 1
+          }
+        }
+      ]
+    }
+  ],
+  "productExecuted": false,
+  "firewallChanged": false,
+  "actualConnectivityTested": false
+}

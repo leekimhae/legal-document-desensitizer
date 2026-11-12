@@ -49,6 +49,8 @@
 
 ## 审阅接续
 
+最新用户方向：Inspect已回交，当前两Store各仅01 Electron；用户要求加快，网络专项暂停，不继续造接续/恢复工具，普通界面与新合成TXT不等待禁网，按[当前组](../../verification/WB08-普通界面与单TXT调查-20261112.md)登记NETWORK_UNVERIFIED。下面网络工具停点均为历史，离线门禁仍未通过。
+
 当前接续：失败原ZIP已收，report仅01创建、无完整baseline；CIM/ETS修复及仅Inspect工具已备，见[新只读计划](2026-11-12-wb08-app-network-inspect.md)。本旧设置/恢复计划保留历史，原01/02不重跑，产品首页暂停；现场完整规则/七filter快照回交前不进行Continue或旧Restore。
 
 **最新原T停点：实际Apply ERROR/exit1，persistent-created-readback缺Name；已暂停普通首页和原Apply/Restore。** 截图及内存CIM＋ETS最小复现见[失败定位](../../../artifacts/WB-08/app-network-setup-20261112/returned-failure-01/diagnosis.md)。实现遗漏NetSecurity ETS字段在双引擎已复现，原81项mock未覆盖该形状；尚未修实现，实际创建数量/完整状态与目标唯一根因待整个原工具目录回交。下面勾选仅代表历史工具准备，不能作为现场成功或继续启动准入。

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "INSPECT_RETURN_ACCEPTED_NETWORK_WORK_PAUSED_ORDINARY_TESTS_READY",
+  "archiveBytes": 20580,
+  "archiveSha256": "aa1ddfb13e994299b166bf354090d223181d0208216e9567da787ad0149f0f38",
+  "reportBytes": 127752,
+  "reportSha256": "bd731ffb76edca91c0a56e7ccc0c307f3f95631fd160f9a307f606a2a94c73a6",
+  "reportedQueriesComplete": true,
+  "reportedQueryCount": 11,
+  "oldEvidenceMatches": 5,
+  "reportedRulesPerStore": 1,
+  "reportedRule": "WB08-APP-NETWORK-20261112-R2-01",
+  "reportedProgram": "runtime/electron/electron.exe",
+  "agentIndependentlyQueriedTarget": false,
+  "networkCondition": "NETWORK_UNVERIFIED",
+  "sevenProgramOfflineVerified": false,
+  "networkWorkPausedForOrdinaryTests": true,
+  "nextNetworkToolRequiredBeforeOrdinaryTests": false,
+  "mayStartOrdinaryUiAndSyntheticTxt": true,
+  "actualFirewallChangedByAgent": false,
+  "ordinaryTestExecuted": false,
+  "scopeReview": "scope-review.md",
+  "userSteering": "User asked to stop spending time on networking when it is not required and arrange tests quickly; ordinary UI/synthetic TXT tests proceed without counting as offline acceptance.",
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "independentEnvironmentVerified": false,
+    "wb08Accepted": false,
+    "wb09Ready": false
+  }
+}

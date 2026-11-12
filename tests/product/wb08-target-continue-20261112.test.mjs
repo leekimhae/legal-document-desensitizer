@@ -108,3 +108,53 @@ test('read and revoke UI evidence does not substitute for backend denial, audit 
   assert.equal(access.versionChangeCovered, false);
   assert.equal(access.gateUpgrades, false);
 });
+
+test('mapping state, integrity, warning, recovery and audit originals retain all six byte identities', () => {
+  const mapping = json(resolve(evidence, 'mapping-receipt.json'));
+  const expected = new Map([
+    ['mapping-missing.png', '8ae17b77824f4082e612a350e02e2f5676fcd2b7b65b3e1627cf960dc539d051'],
+    ['mapping-created.png', 'aac96f41119fcf85328f5a032be385c3c60c19dcdafc005cff436ff18f1fdc99'],
+    ['mapping-integrity.png', '455dc62d19e1257de51b0d0f962af37ae3fbc89a7227522c2f92c1eb6a775bb8'],
+    ['mapping-warning.png', '6ef0d07e79f5a335ce3195245b6dc0259c9ef67edfa6974584d13e5652135b56'],
+    ['mapping-recovered.png', '9278296b3be8edb2752f6344bbf1008edfae8c153dee929dc76053c4e5600ba8'],
+    ['mapping-audit.png', 'be6ae1225c9f0d6eba26d933828042c86d16b39d1033f6d686d5b8309cd2b62d'],
+  ]);
+  assert.equal(mapping.images.length, expected.size);
+  for (const image of mapping.images) {
+    const bytes = readFileSync(resolve(evidence, image.path));
+    assert.equal(bytes.length, image.bytes);
+    assert.equal(hash(bytes), expected.get(image.path));
+    assert.equal(image.sha256, hash(bytes));
+  }
+});
+
+test('mapping warning, restoration counts and audit actor bind the same single TXT case', () => {
+  const mapping = json(resolve(evidence, 'mapping-receipt.json'));
+  assert.equal(mapping.caseName, receipt.case.name);
+  assert.equal(mapping.workspaceId, receipt.case.workspaceId);
+  assert.deepEqual(mapping.integrityUiClaims, { tokens: true, envelope: true, binding: true });
+  assert.equal(mapping.warning.recordCount, 4);
+  assert.equal(mapping.warning.valueCount, 4);
+  assert.equal(mapping.warning.recordCount, mapping.recovery.recordCount);
+  assert.equal(mapping.warning.valueCount, mapping.recovery.valueCount);
+  assert.equal(mapping.recovery.target, '04_审计与恢复/recovered-mapping.json');
+  assert.equal(mapping.auditUi.actor, receipt.signature.reviewer);
+  assert.equal(mapping.auditUi.action, 'mapping-recovered');
+  assert.equal(mapping.auditUi.outcome, 'succeeded');
+  assert.equal(mapping.auditUi.total, 1);
+  assert.equal(mapping.auditUi.displayed, 1);
+  assert.equal(mapping.auditUi.recordCount, mapping.recovery.recordCount);
+});
+
+test('mapping UI chain does not claim raw verification, password observation or overall acceptance', () => {
+  const mapping = json(resolve(evidence, 'mapping-receipt.json'));
+  for (const field of ['passwordCollected', 'passwordWindowsIndependentlyObserved',
+    'vaultCryptoIndependentlyVerified', 'rawRecoveryFileIndependentlyVerified',
+    'rawAuditIndependentlyVerified', 'gateUpgrades']) assert.equal(mapping[field], false, field);
+  assert.equal(mapping.warning.allFiveUncheckedInReceivedFrame, true);
+  assert.equal(mapping.warning.separateConfirmationFrameReceived, false);
+  assert.equal(mapping.recovery.result, 'UI_COMPLETED_RAW_PENDING');
+  assert.deepEqual(mapping.collectionScope, {
+    workspaceOnly: true, authorizationLedgerExpected: false, repeatExternalPublicationCopy: false,
+  });
+});

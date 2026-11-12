@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "WB08-TARGET-CONTINUE-20261112",
+  "date": "2026-11-12",
+  "caseName": "WB08-CM17-RETEST-20261111",
+  "workspaceId": "36f12f6c-caab-43a4-afe8-70a4ab965483",
+  "workspaceIdentityEvidence": "prior-accepted-return-and-first-eight-in-missing-state-frame",
+  "stateTransition": ["missing", "created", "integrity-three-claims-passed", "warning-four-records-four-values", "recovered", "audit-readback"],
+  "integrityUiClaims": { "tokens": true, "envelope": true, "binding": true },
+  "warning": {
+    "recordCount": 4,
+    "valueCount": 4,
+    "allFiveUncheckedInReceivedFrame": true,
+    "destination": "04_审计与恢复",
+    "separateConfirmationFrameReceived": false
+  },
+  "recovery": {
+    "result": "UI_COMPLETED_RAW_PENDING",
+    "recordCount": 4,
+    "valueCount": 4,
+    "target": "04_审计与恢复/recovered-mapping.json"
+  },
+  "auditUi": {
+    "total": 1,
+    "displayed": 1,
+    "occurredAt": "2026-11-12T01:59:39.905586Z",
+    "actor": "WB08-test-001",
+    "action": "mapping-recovered",
+    "outcome": "succeeded",
+    "recordCount": 4
+  },
+  "images": [
+    { "path": "mapping-missing.png", "bytes": 654567, "sha256": "8ae17b77824f4082e612a350e02e2f5676fcd2b7b65b3e1627cf960dc539d051" },
+    { "path": "mapping-created.png", "bytes": 646123, "sha256": "aac96f41119fcf85328f5a032be385c3c60c19dcdafc005cff436ff18f1fdc99" },
+    { "path": "mapping-integrity.png", "bytes": 632845, "sha256": "455dc62d19e1257de51b0d0f962af37ae3fbc89a7227522c2f92c1eb6a775bb8" },
+    { "path": "mapping-warning.png", "bytes": 638874, "sha256": "6ef0d07e79f5a335ce3195245b6dc0259c9ef67edfa6974584d13e5652135b56" },
+    { "path": "mapping-recovered.png", "bytes": 919193, "sha256": "9278296b3be8edb2752f6344bbf1008edfae8c153dee929dc76053c4e5600ba8" },
+    { "path": "mapping-audit.png", "bytes": 623203, "sha256": "be6ae1225c9f0d6eba26d933828042c86d16b39d1033f6d686d5b8309cd2b62d" }
+  ],
+  "passwordCollected": false,
+  "passwordWindowsIndependentlyObserved": false,
+  "vaultCryptoIndependentlyVerified": false,
+  "rawRecoveryFileIndependentlyVerified": false,
+  "rawAuditIndependentlyVerified": false,
+  "collectionScope": { "workspaceOnly": true, "authorizationLedgerExpected": false, "repeatExternalPublicationCopy": false },
+  "gateUpgrades": false
+}

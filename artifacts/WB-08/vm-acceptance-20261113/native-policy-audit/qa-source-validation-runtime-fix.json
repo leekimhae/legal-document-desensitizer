@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-NATIVE-QA-RUNTIME-COMPATIBILITY-FIX-20261113",
+  "recordedAt": "2026-11-13T13:25:55.340Z",
+  "status": "67_LOCAL_CHECKS_PASS_PENDING_ROOT_COMMIT_AND_NEW_EXPLICIT_RUN",
+  "scope": "r4-component",
+  "completeCandidate": false,
+  "candidateManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "candidatePinAuditSha256": "03fe7c65b2eb055b2725e0bb0e03831513dd4b9f9f26f0489e675009a05302a8",
+  "files": {
+    "main.mjs": "c38dc08ba17977c627fdb3923537169e84fca8334a7420c6170bd4c4c89b2049",
+    "policy.mjs": "0fc3c905547c626effeceee3e5432f926116988dfc020d3b23b8912278d8e55b",
+    "lifecycle.mjs": "1f2c76d8f3ab3d8a66981e55299c1b2eedf5d9c82fdd2da9dde1feee8a451b46",
+    "token-proof.ps1": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba",
+    "run-limited.ps1": "03caabb5aad5f9d4ab4c4d46f63e2fb21daf73af20626079495368ec047faa6a"
+  },
+  "prior": {
+    "sourceCommit": "d8e570192a866761e1da3643f9557602670cb727",
+    "files": {
+      "main.mjs": "ddff62100a3865058eb91cd37bffa65941a549ccd45c748a26015dc04fa68ef0",
+      "policy.mjs": "0fc3c905547c626effeceee3e5432f926116988dfc020d3b23b8912278d8e55b",
+      "lifecycle.mjs": "1f2c76d8f3ab3d8a66981e55299c1b2eedf5d9c82fdd2da9dde1feee8a451b46",
+      "token-proof.ps1": "61fd852d61b468eec9f542e404e9ddcacb8af0a85ac2fb2e57284a4cdc408fcc",
+      "run-limited.ps1": "477275a0ac49dbcfedf0b446c97c6d2dea0bdead54ac407080da9e553b6e4aaa"
+    },
+    "failureEvidenceCommit": "a514bc93c7ec97f12dbba66b529dd21c28013960",
+    "unpublishedEvidenceCommit": "574c0ecdc70939d573647cd45252073b08f2a4b3",
+    "runId": "5e7918e9-7da9-4b65-bd87-2ef4bfa64aef",
+    "qaManifestSha256": "7067d7215a5e38a75fbefd7d6fbea7cfac7b01e6e4dc2010bccebcf0fb082de4",
+    "references": [
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-01-failure\\native-observation-1.json",
+        "bytes": 1559,
+        "sha256": "a39afc03445c8cbc83cbe0f67157d3071ec1ac63a6317721748db913c98ccd5e"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-01-failure\\native-unpublished-records-01.json",
+        "bytes": 2165,
+        "sha256": "57fcb8a552db43f2b3e6ee87949ca186200e883a89a1136f561ac60f3b60b4b4"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-01-failure\\native-preflight-r4-5e7918e9-7da9-4b65-bd87-2ef4bfa64aef.worker.json.tmp-8314b747a4d04b9cab1d98138d335e78",
+        "bytes": 900,
+        "sha256": "dff54115e852e10dbf639a284dae9c30b3d81ae5ef7ef34ce2559e3dbce8d161"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-01-failure\\native-preflight-r4-5e7918e9-7da9-4b65-bd87-2ef4bfa64aef.stdout.bin",
+        "bytes": 2525,
+        "sha256": "61a8d3e2157b1138335d43864b0f0201c9166dae3009b59dee5c264e8817b5dd"
+      }
+    ],
+    "oldRecordsUnmodified": true,
+    "oldTaskAndClaimsUnmodified": true
+  },
+  "findings": [
+    {
+      "id": "PS5_ATOMIC_NULL_BINDING",
+      "guestDirectExceptionRetained": false,
+      "localActualPs5Reproduction": true,
+      "errorType": "System.Management.Automation.MethodInvocationException",
+      "innerType": "System.ArgumentException",
+      "hresult": -2147024809,
+      "message": "The path is not of a legal form.",
+      "oldResult": "CreateNew succeeded; replacing existing JSON failed and retained STARTING plus tmp.",
+      "fix": "Pass [NullString]::Value as real .NET null; retain wx temp and fsync behavior.",
+      "guestSymptomsCompatibleButNotDirectAtomicExceptionProof": true
+    },
+    {
+      "id": "TOKEN_PROBE_STDERR",
+      "guestObserved": {
+        "powershellExitCode": 0,
+        "stderrNonempty": true,
+        "stderrContent": "NOT_RETAINED_CANNOT_INFER_PROGRESS"
+      },
+      "localActualPs5Reproduction": {
+        "exitCode": 0,
+        "stdoutBytes": 407,
+        "stderrBytes": 393,
+        "stderrStreamKind": "CLIXML progress",
+        "text": "正在准备首次使用模块。",
+        "rawEvidenceRoot": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-runtime-fix-5f12cb4d-cd66-4090-9928-672428f83a16"
+      },
+      "fix": "Producer sets process-local ProgressPreference=SilentlyContinue. Capture original Buffer streams, exit/signal/killed and SHA to three exclusive fsynced records before strict parse; ANY stderr remains rejected.",
+      "newCapturePrefix": "GuestRoot/results/native-preflight-r4-<runId>.token-probe.{stdout.bin,stderr.bin,json}",
+      "bufferBoundBytes": 1048576
+    },
+    {
+      "id": "SERIALIZED_CALLBACK_LOCAL_FUNCTION_SCOPE",
+      "guestObserved": {
+        "unpublishedWorkerState": "WORKER_FAILED",
+        "pid": 5004,
+        "exitCode": 1,
+        "naturalExit": true,
+        "captureComplete": true,
+        "error": "CHILD_OR_CAPTURE_FAILED",
+        "errorType": "System.Management.Automation.CommandNotFoundException"
+      },
+      "exactLocalReproduction": "Production GetR4WorkerSource -> gzip/base64 -> fresh WindowsPS5 EncodedCommand reproduces CommandNotFound with old GetNewClosure; global dot-source alone concealed it.",
+      "finalMinimalFix": "Remove unnecessary OnStarted parameter/call and callback writer entirely. Worker remains STARTING until natural completion and then publishes captured PID, exit and stream facts.",
+      "jointValidation": "Fresh nested gzip worker with real atomic writer passes STARTING -> NATURAL_EXIT; fake child natural exit7; stdout 00ff410d0a and stderr fe0042 preserved.",
+      "historicalTransientFixture": {
+        "path": ".task-work/r4-ps5-compat-20261113/r4-ps5-callback-3x6ic9",
+        "observed": "An intermediate callback-preserving joint variant had MethodInvocationException without retained inner details; later trace runs did not reproduce it.",
+        "rootCause": "NOT_ESTABLISHED",
+        "filesPreserved": true,
+        "notTheFinalImplementation": true
+      }
+    }
+  ],
+  "verification": {
+    "tests": 67,
+    "pass": 67,
+    "fail": 0,
+    "skip": 0,
+    "exitCode": 0,
+    "durationMs": 15619.8579,
+    "processCompleted": true,
+    "stillRunning": false,
+    "counts": {
+      "admission": 8,
+      "lifecycle": 26,
+      "scheduler": 25,
+      "interop": 1,
+      "tokenRuntime": 4,
+      "ps5Compatibility": 3
+    },
+    "testFiles": [
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-admission.test.mjs",
+        "sha256": "6a27127558b5e8fb9978f4247cfc68fa72e2653cb15a2cdbf0631108523e39ed"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight.test.mjs",
+        "sha256": "4b74b7c3d14fc29cb9416caff37a29f8ab17ced4338bb9f896e6d407feab28e8"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-scheduler.test.mjs",
+        "sha256": "0d4cf1b52aa312422360b4b6ccddc9e19b9daf0c409e4bf02bfbc2a36c25c136"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-interop.test.mjs",
+        "sha256": "03b3effcdd9f4ad7c93ad46c0e5f7a780f8094734199fd1a6ec5a5ce45b574c9"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-token-runtime.test.mjs",
+        "sha256": "07dd121139cb5879020d86f907f8d05889997e5f19547bc1e00cf9c9652034d6"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-ps5-compat.test.mjs",
+        "sha256": "15a524a343a7bce22cb5cdf8fdb8852061473cff3884713e05f860de81293878"
+      }
+    ],
+    "command": "WB08_PS5_COMPAT_EVIDENCE_ROOT=<workspace>/.task-work/r4-ps5-compat-20261113 node --test <six listed test files>",
+    "lintExitCode": 0,
+    "javascriptSyntaxExitCode": 0,
+    "powershellAndGeneratedWorkerSyntax": "PASS",
+    "localReadonlyTokenQuery": true,
+    "syntheticChildrenOnlyForProcessCapture": true
+  },
+  "oldReadonlyTerminal": {
+    "observationTime": "2026-11-13T12:35:24.5101688+00:00",
+    "taskState": "Ready",
+    "lastTaskResult": 2,
+    "publishedWorker": "STARTING is a stale publication, not live process evidence",
+    "unpublishedWorker": "WORKER_FAILED, actual Electron PID5004 naturally exited1, complete streams",
+    "nativeStartedByThisAttempt": false,
+    "scratchCreated": false,
+    "refreshedGuestObservationByThisFix": false
+  },
+  "newRunPreconditions": [
+    "Root final review and local commit of these five exact runtime SHA values plus tests; regenerate QA manifest with new commit and original-byte SHA.",
+    "Use a completely new runId and fixed tools/native-preflight-r4/<runId>/ directory; preserve the old task, inputs, claim, captures and failure snapshots.",
+    "R4 component root/manifest/Host/policy and 03fe audit remain unchanged; verify current ordinary deployment and no unrelated Native host/serial lock before launch; never clear an existing lock automatically.",
+    "Use reviewed Interactive/Limited scheduling and actual PID token validation; 900s remains observation-only PENDING, no Stop/Kill/retry.",
+    "One new NoModel run is a new explicit Root-authorized action, not a tool retry; no business/OCR/G/full budget is consumed or authorized by these fixes."
+  ],
+  "unchanged": {
+    "sourceSchemaFiveFiles": true,
+    "a4AndR3Disabled": true,
+    "candidateAndFrozenAudit": true,
+    "nativeDeadlines": true,
+    "task900PendingRetention": true,
+    "businessBudget": true,
+    "unknownStderrRejected": true
+  },
+  "executions": {
+    "guestCalls": false,
+    "trueScheduledTasksCreated": false,
+    "candidateNativeHostsStarted": false,
+    "ocr": false,
+    "model": false,
+    "candidateRebuilt": false,
+    "oldTaskOrClaimsMutated": false,
+    "actualGuestRetry": false
+  },
+  "gates": {
+    "nativeLifecycleActuallyPassed": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

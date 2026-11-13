@@ -33,13 +33,51 @@ async function plainPath(path, directory) {
   }
 }
 function psPath() { return join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'); }
-async function queryToken() {
+export async function captureTokenProbe({ source, targetPid, nonce, evidencePrefix }) {
+  assert.ok(Number.isSafeInteger(targetPid) && targetPid > 0, 'TOKEN_PID'); assert.match(nonce, UUID, 'TOKEN_NONCE');
+  assert.ok(win32.isAbsolute(evidencePrefix), 'TOKEN_EVIDENCE_ABSOLUTE_PATH');
+  const evidence = { recordPath: evidencePrefix + '.json', stdout: { path: evidencePrefix + '.stdout.bin' }, stderr: { path: evidencePrefix + '.stderr.bin' } };
+  const handles = [];
+  try {
+    // Reserve all evidence names before querying. An existing run is never
+    // silently reused, and failures retain their original bytes.
+    for (const path of [evidence.stdout.path, evidence.stderr.path, evidence.recordPath]) handles.push(await open(path, 'wx'));
+    const command = '& {' + source + '} -TargetPid ' + targetPid + " -Nonce '" + nonce + "'";
+    let stdout = Buffer.alloc(0), stderr = Buffer.alloc(0), exitCode = null, signal = null, errorCode = null, killed = false;
+    try {
+      const result = await execute(psPath(), ['-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(command, 'utf16le').toString('base64')],
+        { windowsHide: true, timeout: 30_000, maxBuffer: 1_048_576, encoding: 'buffer' });
+      stdout = result.stdout; stderr = result.stderr; exitCode = 0;
+    } catch (error) {
+      stdout = error.stdout ?? stdout; stderr = error.stderr ?? stderr;
+      exitCode = typeof error.code === 'number' ? error.code : null;
+      errorCode = typeof error.code === 'string' ? error.code : null;
+      signal = error.signal ?? null; killed = !!error.killed;
+    }
+    for (const [index, name, bytes] of [[0, 'stdout', stdout], [1, 'stderr', stderr]]) {
+      assert.ok(Buffer.isBuffer(bytes), 'TOKEN_RAW_BUFFER_REQUIRED');
+      await handles[index].writeFile(bytes); await handles[index].sync();
+      Object.assign(evidence[name], { bytes: bytes.length, sha256: sha256(bytes) });
+    }
+    const metadata = { schemaVersion: 1, targetPid, nonce, capturedAt: new Date().toISOString(), exitCode, signal, errorCode, killed,
+      maxBufferBytes: 1_048_576, stdout: evidence.stdout, stderr: evidence.stderr };
+    await handles[2].writeFile(JSON.stringify(metadata, null, 2) + '\n', 'utf8'); await handles[2].sync();
+    return { stdout, stderr, exitCode, signal, errorCode, killed, evidence: { ...evidence, exitCode, signal, errorCode, killed } };
+  } finally { await Promise.all(handles.map(handle => handle.close())); }
+}
+export function parseTokenProbeCapture(capture) {
+  assert.equal(capture.exitCode, 0, 'TOKEN_PROBE_EXIT');
+  assert.ok(!capture.signal && !capture.errorCode && !capture.killed, 'TOKEN_PROBE_PROCESS_ERROR');
+  assert.equal(capture.stderr.length, 0, 'TOKEN_PROBE_STDERR');
+  return parseJson(new TextDecoder('utf-8', { fatal: true }).decode(capture.stdout));
+}
+async function queryToken(runId, onCapture) {
   const nonce = randomUUID(), source = await readFile(join(here, 'token-proof.ps1'), 'utf8');
-  const command = '& {' + source + '} -TargetPid ' + process.pid + " -Nonce '" + nonce + "'";
-  const result = await execute(psPath(), ['-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(command, 'utf16le').toString('base64')],
-    { windowsHide: true, timeout: 30_000, maxBuffer: 1_048_576, encoding: 'utf8' });
-  assert.equal(result.stderr.trim(), '', 'TOKEN_PROBE_STDERR');
-  return validateTokenProof(parseJson(result.stdout.trim()), process.pid, nonce);
+  const results = win32.join(SCOPE.guestRoot, 'results'); await plainPath(results, true);
+  const capture = await captureTokenProbe({ source, targetPid: process.pid, nonce,
+    evidencePrefix: win32.join(results, 'native-preflight-r4-' + runId + '.token-probe') });
+  onCapture(capture.evidence);
+  return validateTokenProof(parseTokenProbeCapture(capture), process.pid, nonce);
 }
 async function nativeHostCount() {
   // Process names/counts only; no command lines or user environment are read.
@@ -81,7 +119,7 @@ export async function runPreflight(argv = process.argv.slice(2)) {
     await verified(process.execPath, electronPin[0].sha256, electronPin[0].bytes);
     state.candidate = { installRoot: SCOPE.softwareRoot, softwareManifestSha256: SCOPE.softwareManifestSha256, pins,
       launcher: { path: 'runtime/electron/electron.exe', sha256: electronPin[0].sha256, bytes: electronPin[0].bytes } };
-    state.token = await queryToken();
+    state.token = await queryToken(manifest.runId, evidence => { state.tokenProbe = evidence; });
     paths = scratchPaths(manifest.runId);
     await plainPath(SCOPE.guestRoot, true);
     await mkdir(win32.join(SCOPE.guestRoot, 'scratch'), { recursive: true });

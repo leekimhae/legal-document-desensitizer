@@ -78,6 +78,10 @@ host.prepare(installRoot固定, recoveryRoot独立, jobId新UUID)
 
 独立 run 根保留 `native-frames.jsonl` 和原子更新的 `native-preflight.json`。summary schemaVersion=1，含 task/runId/sourceCommit/QA manifest SHA、candidate pins、实际 PID token、固定 deadlines、jobId、控制及事件、退出码/signal、forcedTermination、cleanup、recoveryEntries 和始终关闭的业务门禁。每条 JSONL 有 UTC、相对毫秒、stage/kind；控制原 JSON 和完整 wireBase64、Host stdout 分块原字节及 stderr 原字节均保留，通道不承载密码。`nativeFacts` 区分 Host 报告与由候选实现推导的事实。若在证据目录建立前准入失败，安全 summary 仍打印到 stdout，Root 调度器应保留其输出和进程终态。
 
+token查询在Native scratch建立之前另保留 `results\native-preflight-r4-<runId>.token-probe.{stdout.bin,stderr.bin,json}`。三个名字先以独占方式预留，每流按原bytes落盘并fsync，记录nonce/目标PID、exitCode/signal/killed、字节数及SHA；随后才解析和校验。每流捕获上限沿用1MiB，超限/超时/非零退出均失败。producer只设进程内 `ProgressPreference=SilentlyContinue` 阻止PS5模块进度污染；任何非空stderr仍拒绝，不识别或吞掉未知CLIXML。
+
+首次实际QA准入失败的公开worker/observer记录可能停留STARTING/SCHEDULING：PS5 `$null` 备份参数会被绑定成非法空路径，现以 `[NullString]::Value` 做真正.NET null；原onStarted的GetNewClosure也会在嵌套gzip worker中丢失局部writer函数。现在移除整项非必要进度回调，worker保留STARTING，待真实进程及两流自然结束才发布captured PID/exit/终态，避免通过动态回调写文件。运行中应读任务状态、Main自身scratch或token-probe记录，不能仅从STARTING断言进程活性。新增真实PS5临时文件及完整gzip/EncodedCommand假worker回归，不能只凭global dot-source测试判断运行期通过。旧runId、任务、claim及原始失败快照保留；只有Root审核/提交后明确批准的新runId才可执行，工具没有重试入口。
+
 模拟测试入口：
 
 ```text
@@ -87,5 +91,7 @@ node --test tests/product/wb08-vm-native-preflight-admission.test.mjs tests/prod
 它们只启动 Node fake Host，通过真正异步管道、分片帧和完整生产结构验证控制序列及失败路径。不要把这个命令替换为 `run-mineru-service`、旧 journey main、native-tree、旧 G/full 或真实 OCR 验收入口。
 
 调度器测试另为 `tests/product/wb08-vm-native-preflight-scheduler.test.mjs`，仅纯函数、替身ScheduledTask命令和fake PowerShell/Node进程，不注册真实任务。自然终态后注销前还核对注册时规范化的Principal与关键Settings；遇到任务定义漂移一律保留。
+
+运行期兼容回归为 `wb08-vm-native-preflight-ps5-compat.test.mjs`、`wb08-vm-native-preflight-token-runtime.test.mjs`。前者仅临时JSON和serialized fake进程，后者只读查询本机测试PID token并保留原始流；均不访问VM、注册任务或运行真实Native/OCR。
 
 `runNativeLifecycle` 的有效调用在运行期错误时 resolve 失败 outcome；非法 jobId/deadlines 属于调用方编程前置错误，会 throw。正式 main 在创建 Host 前固定这些参数，用户 manifest 无法覆写。

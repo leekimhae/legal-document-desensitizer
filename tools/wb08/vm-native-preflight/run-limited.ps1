@@ -80,7 +80,7 @@ function Write-R4AtomicJson([string]$Path,$Value,[switch]$NewFile) {
   $s=[IO.FileStream]::new($temporary,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
   try{$s.Write($bytes,0,$bytes.Length);$s.Flush($true)}finally{$s.Dispose()}
   if($NewFile -or -not [IO.File]::Exists($Path)){[IO.File]::Move($temporary,$Path)}
-  else{[IO.File]::Replace($temporary,$Path,$null)}
+  else{[IO.File]::Replace($temporary,$Path,[NullString]::Value)}
 }
 function ConvertTo-WindowsArgument([string]$Value) {
   $b=[Text.StringBuilder]::new();[void]$b.Append('"');$slashes=0
@@ -91,7 +91,7 @@ function ConvertTo-WindowsArgument([string]$Value) {
   }
   if($slashes){[void]$b.Append([char]92,($slashes*2))};[void]$b.Append('"');$b.ToString()
 }
-function Invoke-R4CapturedProcess([string]$FilePath,[string[]]$Arguments,[string]$WorkingDirectory,[string]$StdoutPath,[string]$StderrPath,[scriptblock]$OnStarted={}) {
+function Invoke-R4CapturedProcess([string]$FilePath,[string[]]$Arguments,[string]$WorkingDirectory,[string]$StdoutPath,[string]$StderrPath) {
   $p=$null;$o=$null;$e=$null;$ot=$null;$et=$null;$started=$false
   $r=[ordered]@{pid=$null;exitCode=$null;naturalExit=$false;captureComplete=$false;streamsSettled=$false;stdoutBytes=0;stderrBytes=0}
   try{
@@ -106,7 +106,6 @@ function Invoke-R4CapturedProcess([string]$FilePath,[string[]]$Arguments,[string
     if(-not $p.Start()){throw 'PROCESS_START_FAILED'}
     $started=$true;$r.pid=$p.Id
     $ot=$p.StandardOutput.BaseStream.CopyToAsync($o);$et=$p.StandardError.BaseStream.CopyToAsync($e)
-    & $OnStarted $p.Id
   }catch{$r.error='PROCESS_CAPTURE_FAILED';$r.errorType=$_.Exception.GetType().FullName}
   finally{
     # No timeout, kill, retry, or task stop. Wait for the real child and streams.
@@ -137,8 +136,9 @@ function Invoke-R4Worker($Plan) {
     $state.userInteractive=[Environment]::UserInteractive
     if($state.identity -cne $Plan.identity -or $env:USERPROFILE -cne $Plan.userProfile -or $state.sessionId -ne 1 -or $state.isInRoleAdministrator -or -not $state.userInteractive){throw 'ORDINARY_DESKTOP_GUARD'}
     Write-R4AtomicJson -Path $Plan.workerPath -Value $state -NewFile;$created=$true
-    $onStarted={param($childPid)$state.pid=$childPid;$state.state='RUNNING';Write-R4AtomicJson -Path $Plan.workerPath -Value $state}.GetNewClosure()
-    $captured=Invoke-R4CapturedProcess -FilePath $Plan.electron -Arguments $Plan.arguments -WorkingDirectory $Plan.sourceRoot -StdoutPath $Plan.stdoutPath -StderrPath $Plan.stderrPath -OnStarted $onStarted
+    # PID and terminal facts are published after the real process and streams
+    # finish. Running progress never calls a writer through a dynamic callback.
+    $captured=Invoke-R4CapturedProcess -FilePath $Plan.electron -Arguments $Plan.arguments -WorkingDirectory $Plan.sourceRoot -StdoutPath $Plan.stdoutPath -StderrPath $Plan.stderrPath
     foreach($key in $captured.PSObject.Properties.Name){$state[$key]=$captured.$key}
     if(-not $captured.naturalExit -or -not $captured.captureComplete -or $captured.PSObject.Properties.Name -contains 'error'){throw 'CHILD_OR_CAPTURE_FAILED'}
     $state.state='NATURAL_EXIT';$exit=[int]$captured.exitCode

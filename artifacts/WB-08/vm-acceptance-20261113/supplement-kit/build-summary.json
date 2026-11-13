@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-ACCEPTANCE-20261113",
+  "filesDirectory": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\supplement-kit\\files",
+  "zip": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\supplement-kit\\WB08-VM补充工具-20261113.zip",
+  "archiveRoot": "WB08-VM补充工具-20261113",
+  "bytes": 26986,
+  "sha256": "312312385295730730bab8e2805156a3729ef4c29322a6ad2a08599c209fc739",
+  "members": 14,
+  "candidateZipSha256": "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+  "candidateZipVerifiedByBuilder": false,
+  "sevenPrograms": 7,
+  "originalInputs": {
+    "network": {
+      "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/set-target-app-network.ps1",
+      "sha256": "3001dad741a5b13427ad7eff5c7f6b111e024a47f2b3857fed9dd8d1b18a800f"
+    },
+    "plan": {
+      "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/seven-programs.json",
+      "sha256": "f03f0adeedb76100b611a79e1f2a968953ed960a74dd4f538c669c246339ebb1"
+    },
+    "collector": {
+      "path": "artifacts/WB-08/final-closeout-20261112/result-collector/files/collect-final-results.ps1",
+      "sha256": "d0dab57e1ff210ffb3b638611782ba860f7348564e4ae3a4de5c018ba04872e0"
+    }
+  },
+  "productExecuted": false,
+  "guestExecuted": false,
+  "firewallModified": false,
+  "gates": {
+    "functionalAcceptance": false,
+    "offlineAcceptance": false,
+    "independentEnvironmentAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09HandoffReady": false
+  }
+}

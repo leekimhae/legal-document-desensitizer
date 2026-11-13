@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "network": {
+      "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/set-target-app-network.ps1",
+      "sha256": "3001dad741a5b13427ad7eff5c7f6b111e024a47f2b3857fed9dd8d1b18a800f"
+    },
+    "plan": {
+      "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/seven-programs.json",
+      "sha256": "f03f0adeedb76100b611a79e1f2a968953ed960a74dd4f538c669c246339ebb1"
+    },
+    "collector": {
+      "path": "artifacts/WB-08/final-closeout-20261112/result-collector/files/collect-final-results.ps1",
+      "sha256": "d0dab57e1ff210ffb3b638611782ba860f7348564e4ae3a4de5c018ba04872e0"
+    }
+  },
+  "networkChanges": [
+    {
+      "name": "Get-WB08NetworkSetupPlan",
+      "before": "function Get-WB08NetworkSetupPlan {\n    $path = Join-Path (Get-WB08NetworkSetupToolRoot) 'seven-programs.json'\n    Assert-WB08PlainPathChain $path\n    $bytes = [IO.File]::ReadAllBytes($path)\n    $anchor = 'f03f0adeedb76100b611a79e1f2a968953ed960a74dd4f538c669c246339ebb1'\n    if ((Get-WB08Digest $bytes) -cne $anchor) { throw 'TRUSTED_SEVEN_PROGRAM_PLAN_DIGEST_MISMATCH' }\n    try { $plan = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json }\n    catch { throw 'TRUSTED_PLAN_JSON_INVALID' }\n    if ($plan.schemaVersion -ne 1 -or $plan.task -cne 'WB08-FINAL-20261112-A1' -or\n        $plan.targetMachine -cne 'DESKTOP-86A9ATK' -or $plan.groupPrefix -cne 'WB08-FINAL-20261112-A1' -or\n        $plan.trustedR2ManifestSha256 -cne '1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b' -or\n        @($plan.programs).Count -ne 7) { throw 'TRUSTED_PLAN_SCOPE_INVALID' }\n    return [pscustomobject]@{ plan = $plan; sha256 = $anchor }\n}",
+      "after": "function Get-WB08NetworkSetupPlan {\n    $path = Join-Path (Get-WB08NetworkSetupToolRoot) 'seven-programs.json'\n    Assert-WB08PlainPathChain $path\n    $bytes = [IO.File]::ReadAllBytes($path)\n    $anchor = 'df8ecd8ab375ed0c10eda7d84cabef5f0b6a5835f94f468b1065a1c48894db73'\n    if ((Get-WB08Digest $bytes) -cne $anchor) { throw 'TRUSTED_SEVEN_PROGRAM_PLAN_DIGEST_MISMATCH' }\n    try { $plan = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json }\n    catch { throw 'TRUSTED_PLAN_JSON_INVALID' }\n    if ($plan.schemaVersion -ne 1 -or $plan.task -cne 'WB08-VM-ACCEPTANCE-20261113' -or\n        $plan.targetMachine -cne 'DESKTOP-NTBK127' -or $plan.groupPrefix -cne 'WB08-VM-20261113-A1' -or\n        $plan.trustedR2ManifestSha256 -cne '1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b' -or\n        @($plan.programs).Count -ne 7) { throw 'TRUSTED_PLAN_SCOPE_INVALID' }\n    return [pscustomobject]@{ plan = $plan; sha256 = $anchor }\n}"
+    },
+    {
+      "name": "Get-WB08NetworkSetupLegacyEvidence",
+      "before": "function Get-WB08NetworkSetupLegacyEvidence {\n    return [pscustomobject]@{\n        root = 'C:\\Users\\T\\Desktop\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版'\n        files = @()\n    }\n}",
+      "after": "function Get-WB08NetworkSetupLegacyEvidence {\n    return [pscustomobject]@{\n        root = 'C:\\WB08独立验收-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版'\n        files = @()\n    }\n}"
+    }
+  ],
+  "collectorChanges": [
+    {
+      "name": "Get-WB08FinalContext-and-observation",
+      "before": "function Get-WB08FinalContext {\r\n    if ($env:USERNAME -cne 'T' -or $env:USERPROFILE -ine 'C:\\Users\\T') { throw 'ORDINARY_T_PROFILE_REQUIRED' }\r\n    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()\r\n    $principal = New-Object Security.Principal.WindowsPrincipal($identity)\r\n    if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'DO_NOT_RUN_ELEVATED' }\r\n    return @{\r\n        Bundle = 'C:\\Users\\T\\Desktop\\WB08终测-20261112'\r\n        Workspaces = 'C:\\Users\\T\\AppData\\Local\\CaseRedactor\\workspaces'\r\n        Positive = 'C:\\Users\\T\\Desktop\\WB08终测输出-20261112\\正例'\r\n        Negative = 'C:\\Users\\T\\Desktop\\WB08终测输出-20261112\\负例'\r\n    }\r\n}",
+      "after": "function Get-WB08VMCollectorIdentity {\r\n    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()\r\n    $principal = New-Object Security.Principal.WindowsPrincipal($identity)\r\n    return [pscustomobject]@{ machine = [Environment]::MachineName; user = $env:USERNAME; profile = $env:USERPROFILE\r\n        isAdministrator = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }\r\n}\r\nfunction Get-WB08FinalContext {\r\n    $identity = Get-WB08VMCollectorIdentity\r\n    if ($identity.machine -cne 'DESKTOP-NTBK127') { throw 'VM_TARGET_MACHINE_REQUIRED' }\r\n    if ($identity.user -cne '小李') { throw 'VM_USER_REQUIRED' }\r\n    if ($identity.profile -ine 'C:\\Users\\小李') { throw 'VM_PROFILE_REQUIRED' }\r\n    if ($identity.isAdministrator) { throw 'DO_NOT_RUN_ELEVATED' }\r\n    return @{\r\n        Bundle = 'C:\\WB08独立验收-20261113\\WB08-VM补充工具-20261113'\r\n        CandidateBundle = 'C:\\WB08独立验收-20261113\\WB08终测-20261112'\r\n        Workspaces = 'C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces'\r\n        Positive = 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-20261113\\正例'\r\n        Negative = 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-20261113\\负例'\r\n    }\r\n}"
+    },
+    {
+      "name": "fixed-scope-1",
+      "before": "task = 'WB08-FINAL-20261112'",
+      "after": "task = 'WB08-VM-ACCEPTANCE-20261113'"
+    },
+    {
+      "name": "fixed-scope-2",
+      "before": "WB08-FINAL-20261112-原T",
+      "after": "WB08-VM-20261113-正例"
+    },
+    {
+      "name": "fixed-scope-3",
+      "before": "WB08-FINAL-20261112-原T",
+      "after": "WB08-VM-20261113-正例"
+    },
+    {
+      "name": "fixed-scope-4",
+      "before": "WB08-FINAL-20261112-损坏负例",
+      "after": "WB08-VM-20261113-负例"
+    },
+    {
+      "name": "fixed-scope-5",
+      "before": "WB08-FINAL-20261112-损坏负例",
+      "after": "WB08-VM-20261113-负例"
+    },
+    {
+      "name": "fixed-scope-6",
+      "before": "WB08-FINAL-20261112-损坏负例",
+      "after": "WB08-VM-20261113-负例"
+    },
+    {
+      "name": "fixed-scope-7",
+      "before": "@('Bundle','Workspaces','Positive','Negative')",
+      "after": "@('Bundle','CandidateBundle','Workspaces','Positive','Negative')"
+    },
+    {
+      "name": "fixed-scope-8",
+      "before": "        Assert-WB08Disjoint $Context.Bundle $Context.Workspaces",
+      "after": "        Assert-WB08Disjoint $Context.Bundle $Context.CandidateBundle\r\n        Assert-WB08Disjoint $Context.CandidateBundle $Context.Workspaces\r\n        Assert-WB08Disjoint $Context.CandidateBundle $Context.Positive\r\n        Assert-WB08Disjoint $Context.CandidateBundle $Context.Negative\r\n        Assert-WB08Disjoint $Context.Bundle $Context.Workspaces"
+    },
+    {
+      "name": "fixed-scope-9",
+      "before": "(Join-Path $Context.Bundle '工具\\授权负例\\reports')",
+      "after": "(Join-Path $Context.CandidateBundle '工具\\授权负例\\reports')"
+    }
+  ]
+}

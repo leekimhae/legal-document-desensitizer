@@ -1,0 +1,40 @@
+{
+    "nonce":  "ea0724fe6c2145e39269445a5624a0e0",
+    "status":  "PASS_NON_ELEVATED_MEDIUM_TOKEN",
+    "startedAtUtc":  "2026-11-13T08:45:09.6586239+00:00",
+    "taskName":  "WB08-VM-TokenProbe-ea0724fe6c2145e39269445a5624a0e0",
+    "taskPath":  "\\",
+    "expectedIdentity":  "DESKTOP-NTBK127\\小李",
+    "principal":  {
+                      "runLevel":  "Limited",
+                      "userId":  "DESKTOP-NTBK127\\小李",
+                      "logonType":  "Interactive"
+                  },
+    "proofPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\ordinary-token-proof.json",
+    "priorProofCopy":  null,
+    "taskInfo":  {
+                     "state":  "Ready",
+                     "lastRunTime":  "2026-11-13T16:45:12.0000000+08:00",
+                     "lastTaskResult":  0,
+                     "numberOfMissedRuns":  0
+                 },
+    "validation":  {
+                       "nonceMatches":  true,
+                       "probeSucceeded":  true,
+                       "sameIdentity":  true,
+                       "nonElevated":  true,
+                       "administratorRoleDisabled":  true,
+                       "mediumIntegrity":  true,
+                       "interactive":  true,
+                       "desktopSession":  true
+                   },
+    "commandLineCharacters":  10047,
+    "cleanup":  {
+                    "registered":  true,
+                    "stopAttempted":  false,
+                    "removed":  true,
+                    "error":  null
+                },
+    "waitElapsedSeconds":  3.97,
+    "finishedAtUtc":  "2026-11-13T08:45:16.7009542+00:00"
+}

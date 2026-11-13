@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-ACCEPTANCE-20261113",
+  "candidateZipSha256": "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+  "scope": {
+    "task": "WB08-VM-ACCEPTANCE-20261113",
+    "candidateZipSha256": "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+    "machine": "DESKTOP-NTBK127",
+    "user": "小李",
+    "profile": "C:\\Users\\小李",
+    "softwareRoot": "C:\\WB08独立验收-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+    "candidateBundle": "C:\\WB08独立验收-20261113\\WB08终测-20261112",
+    "supplementRoot": "C:\\WB08独立验收-20261113\\WB08-VM补充工具-20261113",
+    "groupPrefix": "WB08-VM-20261113-A1",
+    "positiveCase": "WB08-VM-20261113-正例",
+    "negativeCase": "WB08-VM-20261113-负例",
+    "positiveRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-20261113\\正例",
+    "negativeRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-20261113\\负例"
+  },
+  "inputs": {
+    "network": {
+      "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/set-target-app-network.ps1",
+      "sha256": "3001dad741a5b13427ad7eff5c7f6b111e024a47f2b3857fed9dd8d1b18a800f"
+    },
+    "plan": {
+      "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/seven-programs.json",
+      "sha256": "f03f0adeedb76100b611a79e1f2a968953ed960a74dd4f538c669c246339ebb1"
+    },
+    "collector": {
+      "path": "artifacts/WB-08/final-closeout-20261112/result-collector/files/collect-final-results.ps1",
+      "sha256": "d0dab57e1ff210ffb3b638611782ba860f7348564e4ae3a4de5c018ba04872e0"
+    }
+  },
+  "selfDigestExcluded": "manifest.json",
+  "members": [
+    {
+      "path": "工具/应用禁网/set-target-app-network.ps1",
+      "bytes": 35330,
+      "sha256": "df2be2b13eae20484f8f0b515da28e96e55abc6a7131d810ad9988eb48356447"
+    },
+    {
+      "path": "工具/应用禁网/seven-programs.json",
+      "bytes": 1592,
+      "sha256": "df8ecd8ab375ed0c10eda7d84cabef5f0b6a5835f94f468b1065a1c48894db73"
+    },
+    {
+      "path": "工具/应用禁网/01-设置本包禁网.cmd",
+      "bytes": 281,
+      "sha256": "de4442eac4173f63b7d1f840be27ff0e088af4e1cb58f8add252872da717b793"
+    },
+    {
+      "path": "工具/应用禁网/99-恢复本包规则.cmd",
+      "bytes": 283,
+      "sha256": "879abde101885dcbf701b5aa51f1828d60e05cdc523468d8261d6fa979fd8ce2"
+    },
+    {
+      "path": "工具/应用禁网/使用说明.txt",
+      "bytes": 253,
+      "sha256": "6503e66eeed0f5aade0050755af25443d8d9ce8172b1a2f81f81327462f47fdf"
+    },
+    {
+      "path": "工具/收集结果/collect-final-results.ps1",
+      "bytes": 25545,
+      "sha256": "8666a9728a351b460a1dfdeed9bbafbb068b6005c40574b2a3d917bd164fcbbe"
+    },
+    {
+      "path": "工具/收集结果/01-收集本轮结果.cmd",
+      "bytes": 266,
+      "sha256": "9f7d46535acb08835c17685149c9f13b56dd84b765f1c506687d023a290f7b88"
+    },
+    {
+      "path": "工具/收集结果/使用说明.txt",
+      "bytes": 432,
+      "sha256": "5b23eeb4eb9d7fe84cdcb714fef56151832985d6fb1de0c06701591517e773ca"
+    },
+    {
+      "path": "scope.json",
+      "bytes": 798,
+      "sha256": "3ee61562a91f4477f352de3ba5241d98a1343a2133085a3db2a6eb9782438a1d"
+    },
+    {
+      "path": "00-先读我.txt",
+      "bytes": 1133,
+      "sha256": "b9a2c7ba0aea9e6b78d185c12d70b7810730c0136eb8dceef0f7eb1c984028d9"
+    },
+    {
+      "path": "工具/应用禁网/kit-manifest.json",
+      "bytes": 1045,
+      "sha256": "0032d4104e3dd252913f12215df6ca77ed8c135a48bce57ba2b84b46e3a005b1"
+    },
+    {
+      "path": "工具/收集结果/kit-manifest.json",
+      "bytes": 647,
+      "sha256": "464383494b006ac4c79bc15e3f233c2cf3bf0aa9b1e70d22ec437058e07c4281"
+    },
+    {
+      "path": "derivation.json",
+      "bytes": 7103,
+      "sha256": "582b82922148a24975c142aac6a3ebfbc65747c2989800292710405accba9cff"
+    }
+  ]
+}

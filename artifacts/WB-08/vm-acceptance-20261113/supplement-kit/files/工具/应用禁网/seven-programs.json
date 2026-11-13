@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-ACCEPTANCE-20261113",
+  "targetMachine": "DESKTOP-NTBK127",
+  "softwareRoot": "C:\\WB08独立验收-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+  "groupPrefix": "WB08-VM-20261113-A1",
+  "trustedR2ManifestSha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b",
+  "programs": [
+    {
+      "relativePath": "runtime/electron/electron.exe",
+      "bytes": 245289472,
+      "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+    },
+    {
+      "relativePath": ".runtime/python/python.exe",
+      "bytes": 104952,
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+    },
+    {
+      "relativePath": ".runtime/mineru-3.4.5-cpu/python/python.exe",
+      "bytes": 104952,
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+    },
+    {
+      "relativePath": "out/native/MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+    },
+    {
+      "relativePath": "out/native/SidecarHost.exe",
+      "bytes": 82944,
+      "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0"
+    },
+    {
+      "relativePath": "out/native/PathBroker.exe",
+      "bytes": 41984,
+      "sha256": "74ce9f01ebec940191c753f8f4eb0c9004671239bdedac049b393f97fb01fd29"
+    },
+    {
+      "relativePath": "out/native/SecretPrompt.exe",
+      "bytes": 10752,
+      "sha256": "a89c4b95a2b3bbcace21eccc60cc5ba0634b23762b844b9fee1606f704991482"
+    }
+  ]
+}

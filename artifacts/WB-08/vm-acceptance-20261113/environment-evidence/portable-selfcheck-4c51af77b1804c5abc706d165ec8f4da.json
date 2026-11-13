@@ -1,0 +1,134 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_PORTABLE_SELFCHECK_CHILD",
+    "nonce":  "4c51af77b1804c5abc706d165ec8f4da",
+    "status":  "PASS_PACKAGE_SELFCHECK_NON_ELEVATED",
+    "softwareRoot":  "C:\\WB08独立验收-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+    "startedAtUtc":  "2026-11-13T09:17:45.4607568+00:00",
+    "identityToken":  {
+                          "identity":  "DESKTOP-NTBK127\\小李",
+                          "userProfile":  "C:\\Users\\小李",
+                          "pid":  9732,
+                          "sessionId":  1,
+                          "isInRoleAdministrator":  false,
+                          "tokenElevation":  false,
+                          "tokenElevationType":  3,
+                          "tokenIntegrityRid":  8192,
+                          "userInteractive":  true
+                      },
+    "mainProcess":  {
+                        "pid":  1516,
+                        "exitCode":  0,
+                        "timedOut":  false,
+                        "naturalExit":  true,
+                        "captureComplete":  true,
+                        "stdoutPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\portable-selfcheck-4c51af77b1804c5abc706d165ec8f4da.stdout.log",
+                        "stderrPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\portable-selfcheck-4c51af77b1804c5abc706d165ec8f4da.stderr.log",
+                        "stdoutBytes":  1340,
+                        "stderrBytes":  0
+                    },
+    "packageCheck":  {
+                         "passed":  true,
+                         "markerCount":  1,
+                         "parsed":  true,
+                         "checks":  {
+                                        "exitZero":  true,
+                                        "okMarker":  true,
+                                        "noProblems":  true,
+                                        "noMissing":  true,
+                                        "noMismatch":  true,
+                                        "verifiedPositive":  true,
+                                        "electron":  true,
+                                        "python":  true,
+                                        "engine":  true,
+                                        "launchInside":  true
+                                    },
+                         "report":  {
+                                        "conclusion":  "PORTABLE-SELF-CHECK-OK",
+                                        "problems":  [
+
+                                                     ],
+                                        "profile":  "full",
+                                        "appVersion":  "0.1.0",
+                                        "rootIsLauncherParent":  true,
+                                        "counts":  {
+                                                       "declaredEntries":  30448,
+                                                       "declaredBytes":  3848758518,
+                                                       "countedEntries":  30448,
+                                                       "countedBytes":  3848758518,
+                                                       "verifiedEntries":  30447,
+                                                       "missingEntries":  0,
+                                                       "mismatchedEntries":  0,
+                                                       "manifestBytes":  7230805
+                                                   },
+                                        "runtime":  {
+                                                        "electron":  {
+                                                                         "path":  "runtime/electron/electron.exe",
+                                                                         "insideRoot":  true,
+                                                                         "status":  0,
+                                                                         "version":  "v44.1.1"
+                                                                     },
+                                                        "python":  {
+                                                                       "path":  ".runtime/python/python.exe",
+                                                                       "insideRoot":  true,
+                                                                       "status":  0,
+                                                                       "version":  "Python 3.12.10"
+                                                                   }
+                                                    },
+                                        "engine":  {
+                                                       "coreInsideRoot":  true,
+                                                       "status":  0,
+                                                       "report":  {
+                                                                      "policyVersion":  "sensitive-policy-v2",
+                                                                      "ruleSetVersion":  "sensitive-rules-v4",
+                                                                      "catalogSize":  12,
+                                                                      "implementedSize":  12,
+                                                                      "findingCount":  1,
+                                                                      "verifiedCount":  1,
+                                                                      "categoriesFound":  [
+                                                                                              "email"
+                                                                                          ],
+                                                                      "enabledCount":  1,
+                                                                      "disabledCount":  11,
+                                                                      "elapsedMs":  0.104
+                                                                  },
+                                                       "stderrBytes":  0,
+                                                       "stderrTail":  "",
+                                                       "stdoutTail":  "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v4\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+                                                   },
+                                        "launch":  {
+                                                       "program":  "runtime/electron/electron.exe",
+                                                       "programInsideRoot":  true,
+                                                       "argumentsInsideRoot":  true,
+                                                       "applicationManifestPresent":  true
+                                                   }
+                                    }
+                     },
+    "mineruPython":  {
+                         "path":  "C:\\WB08独立验收-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\.runtime\\mineru-3.4.5-cpu\\python\\python.exe",
+                         "insideRoot":  true,
+                         "process":  {
+                                         "pid":  4484,
+                                         "exitCode":  0,
+                                         "timedOut":  false,
+                                         "naturalExit":  true,
+                                         "captureComplete":  true,
+                                         "stdoutPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\portable-selfcheck-4c51af77b1804c5abc706d165ec8f4da.mineru.stdout.log",
+                                         "stderrPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\portable-selfcheck-4c51af77b1804c5abc706d165ec8f4da.mineru.stderr.log",
+                                         "stdoutBytes":  16,
+                                         "stderrBytes":  0
+                                     },
+                         "version":  "Python 3.12.10",
+                         "versionRecognized":  true
+                     },
+    "runtimeStatuses":  {
+                            "electron":  0,
+                            "python":  0,
+                            "mineruPython":  0,
+                            "engine":  0
+                        },
+    "selfcheckOnly":  true,
+    "ocrInvoked":  false,
+    "candidateManifestSha256":  "893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4",
+    "finishedAtUtc":  "2026-11-13T09:18:13.2547079+00:00"
+}

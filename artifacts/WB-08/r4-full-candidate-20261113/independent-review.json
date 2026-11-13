@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-FULL-CANDIDATE-20261113",
+  "reviewed": true,
+  "blockingFindings": 0,
+  "assemblerSha256": "082dcf1df3873e4a4dcef3b786652a38ba8b46a560a089726c63ae2d719ae095",
+  "metadataModuleSha256": "2482847b5867528b73b0389cfe19dfcc826bd7d4f48de4d88e30bb401b5930dd",
+  "entryManifestSha256": "8fb1ade28d04f5518156d5db5b781bbd8aeff97c7acf99dfe6016b993640f002",
+  "outerRecordsSha256": "5a3626ef44b7bb3d5b7843e01b53695cf654689b340c25b4a935dcd35267791f",
+  "softwareRecordsSha256": "9dbce9254a472a07be4736a95be7e9dad4cc7a5f863ede89e42182dfeafb4daf",
+  "preparationSha256": "70d4400162a6dba9a84326de8d09f9c1708a92971129b6ef021d4008f1fc08c9",
+  "status": "INDEPENDENT_SOURCE_AND_PREPARATION_REVIEW_ONLY_ACTUAL_BUILD_GATES_STILL_REQUIRED",
+  "reviewedAt": "2026-11-13T14:38:08.649Z",
+  "reviewer": "desktop_transport with independent batch_contracts metadata cross-check",
+  "sourceImplementationCommit": "a9ee9126d2c755175dc6cacfd662e5b48d3a2399",
+  "inputs": {
+    "assemblerSha256": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\build-r4-final-candidate.mjs",
+      "bytes": 27999,
+      "sha256": "082dcf1df3873e4a4dcef3b786652a38ba8b46a560a089726c63ae2d719ae095"
+    },
+    "metadataModuleSha256": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-candidate-metadata.mjs",
+      "bytes": 21386,
+      "sha256": "2482847b5867528b73b0389cfe19dfcc826bd7d4f48de4d88e30bb401b5930dd"
+    },
+    "entryManifestSha256": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\entry-manifest.json",
+      "bytes": 12290178,
+      "sha256": "8fb1ade28d04f5518156d5db5b781bbd8aeff97c7acf99dfe6016b993640f002"
+    },
+    "outerRecordsSha256": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\outer-records.json",
+      "bytes": 4993,
+      "sha256": "5a3626ef44b7bb3d5b7843e01b53695cf654689b340c25b4a935dcd35267791f"
+    },
+    "softwareRecordsSha256": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\software-records.json",
+      "bytes": 7551778,
+      "sha256": "9dbce9254a472a07be4736a95be7e9dad4cc7a5f863ede89e42182dfeafb4daf"
+    },
+    "preparationSha256": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\preparation.json",
+      "bytes": 5286,
+      "sha256": "70d4400162a6dba9a84326de8d09f9c1708a92971129b6ef021d4008f1fc08c9"
+    }
+  },
+  "scope": {
+    "softwareFiles": 30448,
+    "fullMembers": 30475,
+    "changedSoftwareFiles": 4,
+    "changedOuterFiles": 13,
+    "changedTotal": 17,
+    "softwareBytes": 3848758592,
+    "fullUncompressedBytes": 3848928291,
+    "fixedGuestRoot": "C:\\WB08独立验收-R4-20261113",
+    "completeCandidatePrepared": true,
+    "actualZipBuiltByReviewer": false
+  },
+  "findings": [],
+  "checks": {
+    "fixedScopesAndNoCallerRootOverride": true,
+    "originalOuter27MembersIndividuallyPinned": true,
+    "componentManifestFixedSha256": "7ff815b18515ec9895c8ab44335e318b3db8a5d1c8499386629ed8eabcc262d6",
+    "fourSoftwareOverlayPathsOnly": true,
+    "other30444SoftwareRecordsUnchanged": true,
+    "sidecarHostUnchanged": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0",
+    "nameRuleUnchanged": "697a1685bc815afac8c34d68be05316f3d97c1c2f7dd2772fddf3f2fe81f06ad",
+    "sevenMaterialsAndExpectedResultsUnchanged": true,
+    "allOuterHelperDigestReferencesClosed": true,
+    "reviewedHelperDerivationsReversible": true,
+    "networkSevenProgramsOnlyOneHostDigestChanged": true,
+    "preparedEntryMapMechanicallyClosed": true,
+    "independentlyCrossCheckedByBatchContracts": true,
+    "mechanicalMetadataClosureExecutedByReviewer": true,
+    "mechanicalClosureStatistics": {
+      "originalOuterFiles": 27,
+      "identityHelperRows": 9,
+      "kitMemberRows": 8,
+      "reversibleHelperDerivations": 3,
+      "softwareChanged": 4,
+      "softwareUnchanged": 30444
+    },
+    "sourceWriteStreamingBytesShaAndCrc": true,
+    "sourceChunkBytes": 65536,
+    "giantSourceBuffered": false,
+    "outputExclusiveCreateAndFailureRetained": true,
+    "publicationRenameOrUnlinkAbsent": true,
+    "independentReadback": {
+      "reader": ".NET ZipArchive",
+      "everyMemberLengthAndSha256": true,
+      "wholeArchiveSha256SameHandle": true,
+      "zipReadHandleDeniesWriteAndDeleteUntilReadbackReceiptFlushed": true,
+      "readbackRequiredBeforeBuildSuccess": true
+    },
+    "externalSupplementBindsFinishedZipWithoutSelfReference": true,
+    "gateRequiresActualDeploymentAndPackageSelfcheck": true,
+    "gateRequiresOrdinaryTokenAndOwnerEvidence": true,
+    "gateRequiresActualNativePassNaturalExit0AndCleanup": true,
+    "gateRequiresSeparateRootApprovalBindingSourcesAndActualReceipts": true,
+    "sourceManifestSchemaExpanded": false,
+    "modelBudgetExpanded": false,
+    "functionalOrFormalOrDistributionOrProductionAcceptanceClaimed": false
+  },
+  "reviewedTests": [
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-r4-final-candidate.test.mjs",
+      "bytes": 11007,
+      "sha256": "49805448d2149d5b172f659bb0dd4c2610fb17dfdb1b3dfb4f3ce114ca62314b"
+    },
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-r4-candidate-metadata.test.mjs",
+      "bytes": 13370,
+      "sha256": "6ecaaf3d2cbf787f2b6d6683a7e11b58416350256cdfc0007be0cb740ac5b79b"
+    }
+  ],
+  "supportingPortableHelpers": [
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\portable\\stream-zip.mjs",
+      "bytes": 9822,
+      "sha256": "72cbef70b2a29f3421d88ae28c216d292e3ce3f6365f15e0dfa136cba9fe717d"
+    },
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\portable\\zip-read.mjs",
+      "bytes": 7224,
+      "sha256": "4c6aed36508f50f206e8498fed71808b5042af706754a2a727f2c904d50f8eea"
+    },
+    {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\portable\\zip-write.mjs",
+      "bytes": 12302,
+      "sha256": "a581917121a5badc774c04e23f025672ff985dc6016cae72d6b60c15e308f259"
+    }
+  ],
+  "priorSourceMappingEvidence": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\source-map-verification.json",
+    "bytes": 2870,
+    "sha256": "a305dbc1a8b391ff02672b154fdca37d1ea8721b6276075d833b76a83a8268eb"
+  },
+  "verificationBoundary": {
+    "currentSourcesMatchPreviouslyPassedTestPins": true,
+    "priorChecksReportedPassedByAuthorAndRoot": 29,
+    "testsRerunByThisReview": false,
+    "fullSource3Point8GBRehashedByReviewer": false,
+    "originalLargeZipWholeShaRehashedByReviewer": false,
+    "actualNativeReceiptReviewedByReviewer": false,
+    "actualNativePassEstablishedByReviewer": false,
+    "actualDeploymentReceiptReviewedByReviewer": false,
+    "guestExecuted": false,
+    "nativeExecuted": false,
+    "modelLoaded": false,
+    "ocrExecuted": false,
+    "note": "This review supplies only the six source/preparation pins. Root must independently bind actual deployment and fresh Native receipts plus its separate approved-build JSON. Review does not establish actual Native success or authorize business/OCR/G/full acceptance."
+  }
+}

@@ -265,3 +265,35 @@ test('manual time-bounded observation supplements unknown API without rewriting 
   assert.equal(closeout.nativeRecovered, false);
   assert.equal(closeout.budgetChanged, false);
 });
+
+test('third run proves the complete real native lifecycle and natural cleanup only', () => {
+  const base = 'native-attempt-03-pass/';
+  const index = json(base + 'evidence-manifest.json');
+  for (const row of index.entries) {
+    const raw = bytes(base + row.path);
+    assert.equal(raw.length, row.bytes);
+    assert.equal(hash(raw), row.sha256);
+  }
+  const state = json(base + 'native-preflight.json');
+  assert.equal(state.status, 'PASS_NATIVE_ISOLATION_PREFLIGHT_ONLY');
+  assert.equal(state.cleanup, true);
+  assert.equal(state.outcome.passed, true);
+  assert.equal(state.outcome.forcedTermination, false);
+  assert.equal(state.outcome.naturalHostExit, true);
+  assert.equal(state.outcome.hostExitCode, 0);
+  assert.deepEqual(state.outcome.controls.map(row => row.type), ['host.prepare', 'host.run', 'host.terminate', 'host.cleanup']);
+  assert.deepEqual(state.outcome.events.map(row => row.event), ['prepared', 'started', 'exited', 'cleaned']);
+  assert.deepEqual(state.recoveryEntries, []);
+  assert.equal(state.outcome.diagnostics.length, 9);
+  assert.equal(state.token.tokenElevation, false);
+  const wrapper = json(base + 'native-preflight-r4-' + index.runId + '.wrapper.json');
+  assert.equal(wrapper.passed, true);
+  assert.equal(wrapper.cleanup, true);
+  assert.equal(wrapper.taskInfo.lastTaskResult, 0);
+  for (const value of Object.values(state.gates)) assert.equal(value, false);
+  const power = json(base + 'vm-sleep-policy-restored.json');
+  assert.equal(power.afterAcSeconds, 900);
+  assert.equal(power.afterDcSeconds, 600);
+  assert.equal(power.restoreRequired, false);
+  assert.equal(power.hostPowerSettingsChanged, false);
+});

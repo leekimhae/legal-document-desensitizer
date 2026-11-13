@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_SOURCE_MAPPING_VERIFIED_NO_FULL_ZIP_BUILT",
+  "task": "WB08-R4-FULL-CANDIDATE-20261113",
+  "recordedAt": "2026-11-13T13:05:10.257Z",
+  "softwareFiles": 30448,
+  "softwareBytes": 3848758592,
+  "allSoftwareSourcesStreamShaCrcVerified": true,
+  "fullMembers": 30475,
+  "fullUncompressedBytes": 3848928291,
+  "changedMembers": 17,
+  "changedSoftware": [
+    "out/native/MineruHost.exe",
+    "references/mineru/ocr-policy.json",
+    "使用说明.txt",
+    "便携清单.json"
+  ],
+  "changedOuter": [
+    "01-完整测试清单.md",
+    "02-本轮结果表.md",
+    "工具/应用禁网/kit-manifest.json",
+    "工具/应用禁网/set-target-app-network.ps1",
+    "工具/应用禁网/seven-programs.json",
+    "工具/应用禁网/使用说明.txt",
+    "工具/授权负例/probe-main.cjs",
+    "工具/授权负例/说明.md",
+    "工具/收集结果/collect-final-results.ps1",
+    "工具/收集结果/kit-manifest.json",
+    "工具/收集结果/使用说明.txt",
+    "版本与素材清单.json",
+    "00-先读我.txt"
+  ],
+  "unchangedSoftwareFiles": 30444,
+  "protectedRows": [
+    {
+      "path": "out/native/SidecarHost.exe",
+      "role": "native",
+      "bytes": 82944,
+      "crc": 3526477288,
+      "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/rules/name.py",
+      "role": "engine",
+      "bytes": 5776,
+      "crc": 3399645644,
+      "sha256": "697a1685bc815afac8c34d68be05316f3d97c1c2f7dd2772fddf3f2fe81f06ad"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "tools/wb08/build-r4-final-candidate.mjs",
+      "sha256": "082dcf1df3873e4a4dcef3b786652a38ba8b46a560a089726c63ae2d719ae095"
+    },
+    {
+      "path": "tools/wb08/r4-candidate-metadata.mjs",
+      "sha256": "2482847b5867528b73b0389cfe19dfcc826bd7d4f48de4d88e30bb401b5930dd"
+    },
+    {
+      "path": "tests/product/wb08-r4-final-candidate.test.mjs",
+      "sha256": "49805448d2149d5b172f659bb0dd4c2610fb17dfdb1b3dfb4f3ce114ca62314b"
+    },
+    {
+      "path": "tests/product/wb08-r4-candidate-metadata.test.mjs",
+      "sha256": "6ecaaf3d2cbf787f2b6d6683a7e11b58416350256cdfc0007be0cb740ac5b79b"
+    }
+  ],
+  "entryManifestSha256": "8fb1ade28d04f5518156d5db5b781bbd8aeff97c7acf99dfe6016b993640f002",
+  "softwareRecordsSha256": "9dbce9254a472a07be4736a95be7e9dad4cc7a5f863ede89e42182dfeafb4daf",
+  "outerRecordsSha256": "5a3626ef44b7bb3d5b7843e01b53695cf654689b340c25b4a935dcd35267791f",
+  "actualNoModelGateSatisfied": false,
+  "fullZipBuilt": false,
+  "sourceManifestSchemaChanged": false,
+  "modelBudgetChanged": false,
+  "guestExecuted": false,
+  "nativeExecuted": false,
+  "ocr": false,
+  "G": false,
+  "full": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

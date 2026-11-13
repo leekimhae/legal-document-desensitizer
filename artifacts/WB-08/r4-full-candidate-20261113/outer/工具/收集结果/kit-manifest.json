@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-ACCEPTANCE-R4-20261113",
+  "pathHelperSource": "tools/wb08/audit-installed-r2.ps1#WB08-PATH-IDENTITY",
+  "pathHelperSha256": "7f9277cb5f152385a051b4011bcff033c7a8f3c91e1cbff9c61d98325d618786",
+  "members": [
+    {
+      "path": "01-收集本轮结果.cmd",
+      "bytes": 299,
+      "sha256": "2c03ddd802ae5cc046b6f79119b0b8e311b1ac622375ae3f568b7000c1b81b06"
+    },
+    {
+      "path": "collect-final-results.ps1",
+      "bytes": 25578,
+      "sha256": "0c041dd46bbda718745ba50533e1751984fa6172f0556b0f6f1d6d7b0ef32fba"
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 2208,
+      "sha256": "13b9542b4e19a47f49c1e425b514f20bd38ff0923a7f374c7926c8913e530263"
+    }
+  ],
+  "reviewedVmCoreSha256": "8666a9728a351b460a1dfdeed9bbafbb068b6005c40574b2a3d917bd164fcbbe",
+  "fixedBundle": "C:\\WB08独立验收-R4-20261113\\WB08-VM补充工具-R4-20261113",
+  "fixedCandidateBundle": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112",
+  "selfDigestExcluded": "kit-manifest.json"
+}

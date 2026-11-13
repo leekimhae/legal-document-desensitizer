@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-FULL-CANDIDATE-20261113",
+  "status": "UNSATISFIED_REQUIREMENTS_NOT_APPROVAL",
+  "fixedDirectory": "artifacts/WB-08/r4-full-candidate-20261113",
+  "filesRequiredBeforeAnyBuild": [
+    "root-approved-build.json",
+    "actual-deployment.json",
+    "actual-native-nomodel.json",
+    "independent-review.json"
+  ],
+  "allCurrentlyAbsent": true,
+  "rootApprovalFields": [
+    "schemaVersion",
+    "task",
+    "approvedForFullCarrierBuild",
+    "sourceManifestSchemaChanged",
+    "modelBudgetChanged",
+    "assemblerSha256",
+    "metadataModuleSha256",
+    "entryManifestSha256",
+    "outerRecordsSha256",
+    "softwareRecordsSha256",
+    "preparationSha256",
+    "deploymentReceiptSha256",
+    "nativeReceiptSha256",
+    "independentReviewSha256"
+  ],
+  "independentReviewFields": [
+    "schemaVersion",
+    "task",
+    "reviewed",
+    "blockingFindings",
+    "assemblerSha256",
+    "metadataModuleSha256",
+    "entryManifestSha256",
+    "outerRecordsSha256",
+    "softwareRecordsSha256",
+    "preparationSha256"
+  ],
+  "actualDeploymentStatus": "DEPLOYED_NOMODEL_PACKAGECHECK_PASS",
+  "actualNativeStatus": "PASS_NATIVE_ISOLATION_PREFLIGHT_ONLY",
+  "nativeAlsoRequires": "r4-component/noModelOnly/candidate8f/Host4869/policy88ad/ordinary token/natural Host exit0/cleanupConfirmed/cleanup=true",
+  "noSyntheticPassSealCreated": true,
+  "cli": {
+    "default": "blocked",
+    "prepare": "node tools/wb08/build-r4-final-candidate.mjs --prepare",
+    "futureOnlyAfterActualReceiptsAndRootApproval": "node tools/wb08/build-r4-final-candidate.mjs --build-reviewed"
+  },
+  "output": "releases/portable/WB08-完整复测-R4原生一致性修复-20261113.zip",
+  "newVmSupplementOutsideCandidateZip": true,
+  "modelBudgetChanged": false,
+  "sourceManifestSchemaChanged": false
+}

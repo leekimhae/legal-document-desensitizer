@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-FULL-CANDIDATE-20261113",
+  "status": "SOURCE_PREPARED_TESTED_REVIEW_PENDING_NOT_CARRIER_BUILD_APPROVAL",
+  "recordedAt": "2026-11-13T13:18:18.882Z",
+  "sourceFiles": [
+    {
+      "path": "tools/wb08/build-r4-final-candidate.mjs",
+      "sha256": "082dcf1df3873e4a4dcef3b786652a38ba8b46a560a089726c63ae2d719ae095"
+    },
+    {
+      "path": "tools/wb08/r4-candidate-metadata.mjs",
+      "sha256": "2482847b5867528b73b0389cfe19dfcc826bd7d4f48de4d88e30bb401b5930dd"
+    },
+    {
+      "path": "tests/product/wb08-r4-final-candidate.test.mjs",
+      "sha256": "49805448d2149d5b172f659bb0dd4c2610fb17dfdb1b3dfb4f3ce114ca62314b"
+    },
+    {
+      "path": "tests/product/wb08-r4-candidate-metadata.test.mjs",
+      "sha256": "6ecaaf3d2cbf787f2b6d6683a7e11b58416350256cdfc0007be0cb740ac5b79b"
+    }
+  ],
+  "verification": {
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "newAssembler": 7,
+    "newMetadata": 4,
+    "streamZip": 9,
+    "existingFinalBundle": 9,
+    "command": "node --test tests/product/wb08-r4-final-candidate.test.mjs tests/product/wb08-r4-candidate-metadata.test.mjs tests/product/stream-zip.test.mjs tests/product/wb08-final-retest-bundle.test.mjs",
+    "log": {
+      "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\verification\\final-29-tests.log",
+      "bytes": 2970,
+      "sha256": "261406a33be1e0c925a4957abe6ae426b15d0fc731132dfdbd0ce0a459fb4dc7"
+    },
+    "lint": {
+      "exitCode": 0,
+      "warnings": 0,
+      "log": {
+        "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\verification\\lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "preparation": {
+    "command": "node tools/wb08/build-r4-final-candidate.mjs --prepare",
+    "exitCode": 0,
+    "log": {
+      "path": "artifacts/WB-08/native-pin-candidate-20261113/r4-entry-map-prepare.log",
+      "bytes": 6060,
+      "sha256": "57d6d7f30da6d4e3833a4e43fe50eb824356549c01dcf264206b91f89d9b7970"
+    },
+    "sourceMap": {
+      "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\source-map-verification.json",
+      "bytes": 2870,
+      "sha256": "a305dbc1a8b391ff02672b154fdca37d1ea8721b6276075d833b76a83a8268eb"
+    },
+    "software": {
+      "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\software-records.json",
+      "bytes": 7551778,
+      "sha256": "9dbce9254a472a07be4736a95be7e9dad4cc7a5f863ede89e42182dfeafb4daf"
+    },
+    "outer": {
+      "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\outer-records.json",
+      "bytes": 4993,
+      "sha256": "5a3626ef44b7bb3d5b7843e01b53695cf654689b340c25b4a935dcd35267791f"
+    },
+    "entryManifest": {
+      "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\entry-manifest.json",
+      "bytes": 12290178,
+      "sha256": "8fb1ade28d04f5518156d5db5b781bbd8aeff97c7acf99dfe6016b993640f002"
+    },
+    "receipt": {
+      "path": "artifacts\\WB-08\\r4-full-candidate-20261113\\preparation.json",
+      "bytes": 5286,
+      "sha256": "70d4400162a6dba9a84326de8d09f9c1708a92971129b6ef021d4008f1fc08c9"
+    }
+  },
+  "readOnlySubagentReview": {
+    "scope": "source only; not an actual NoModel or build authorization",
+    "snapshotMatchesCurrentSources": true,
+    "blockingFindings": 0,
+    "actualPreparationReviewedBySubagent": false,
+    "desktopFinalReviewPending": true
+  },
+  "priorFailures": {
+    "testDrivenInitialMissingModule": "5/5 RED before tool implementation; no production ZIP touched",
+    "fixturePs5Array": "independent reader initially wrapped top-level ConvertFromJson array, fixed and tiny real multientry readback PASS",
+    "restrictedOldProjection": "EPERM creating original projection Junction; unchanged test passed in host environment",
+    "oldCollectorBaseline": "unchanged collector Junction fixture two failures under restricted environment; never represented as all88 passing"
+  },
+  "limits": {
+    "actualNoModelGateSatisfied": false,
+    "fullZipBuilt": false,
+    "gatePassFilesCreated": false,
+    "guestExecuted": false,
+    "nativeExecuted": false,
+    "ocr": false,
+    "G": false,
+    "full": false,
+    "modelBudgetChanged": false,
+    "sourceManifestSchemaChanged": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

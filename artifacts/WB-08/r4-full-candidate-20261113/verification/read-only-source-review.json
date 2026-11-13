@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_SOURCE_REVIEW_NOT_BUILD_AUTHORIZATION",
+  "recordedAt": "2026-11-13T13:22:56.960Z",
+  "reviewerAgent": "/root/live_status/r4_outer_audit",
+  "reviewerDidNotEditOrExecute": true,
+  "sourceSnapshots": [
+    {
+      "path": "tools/wb08/build-r4-final-candidate.mjs",
+      "sha256": "082dcf1df3873e4a4dcef3b786652a38ba8b46a560a089726c63ae2d719ae095"
+    },
+    {
+      "path": "tools/wb08/r4-candidate-metadata.mjs",
+      "sha256": "2482847b5867528b73b0389cfe19dfcc826bd7d4f48de4d88e30bb401b5930dd"
+    },
+    {
+      "path": "tests/product/wb08-r4-final-candidate.test.mjs",
+      "sha256": "49805448d2149d5b172f659bb0dd4c2610fb17dfdb1b3dfb4f3ce114ca62314b"
+    },
+    {
+      "path": "tests/product/wb08-r4-candidate-metadata.test.mjs",
+      "sha256": "6ecaaf3d2cbf787f2b6d6683a7e11b58416350256cdfc0007be0cb740ac5b79b"
+    }
+  ],
+  "findings": {
+    "P1": 0,
+    "P2": 0
+  },
+  "scope": [
+    "fixed four software overlays, unchanged30444 source map, streaming SHA/CRC and source identity",
+    "actual R4 full expanded path limit and Windows alias checks",
+    "closed27 original outer pins,13 changes, original8 material/truth bytes retained",
+    "reviewed VM core exact reverse restoration and fixed VM identity/two roots/groups",
+    "actual deployment and Native NoModel gates, ordinary token/natural exit/cleanup, Root and review SHA bindings",
+    "no-argument CLI blocked and old five-file guard retained",
+    "independent PS5 ZipArchive same read-locked handle per-entry/whole-archive SHA before success receipt",
+    "external14 supplement issued-object guards, no candidate self-reference"
+  ],
+  "limits": {
+    "actualPreparationNotIndependentlyExecutedByReviewer": true,
+    "actualNativeNoModelNotReviewed": true,
+    "actualCarrierNotBuiltOrReviewed": true,
+    "desktopFinalReviewPending": true,
+    "rootExecutionApproval": false,
+    "modelBudgetChanged": false,
+    "sourceManifestSchemaChanged": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

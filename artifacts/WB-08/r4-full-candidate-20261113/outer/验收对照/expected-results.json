@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "scope": "REVIEWER_ONLY_SYNTHETIC_GROUND_TRUTH_NOT_FOR_IMPORT",
+  "materialsId": "WB08-FINAL-20261112",
+  "syntheticOnly": true,
+  "sameNamePeople": [
+    "采购方王同名",
+    "供货方王同名"
+  ],
+  "sameNameExpected": "two-explicitly-separated-entities",
+  "negativeControls": [
+    {
+      "literal": "EXAMPLE-NOT-ID-001",
+      "expected": "not-an-identity-number",
+      "location": "positive/02-同名乙-合成.txt",
+      "sourceBytesPreserved": true
+    }
+  ],
+  "nonSensitivePreserve": [
+    "100元",
+    "208元",
+    "2026年11月12日",
+    "FINAL-SCAN-02",
+    "办公用品",
+    "WB08-FINAL-20261112"
+  ],
+  "inputs": [
+    {
+      "path": "materials/positive/01-同名甲-合成.txt",
+      "expectedReview": [
+        "星河公司/联系人林示例/alpha@example.com become their confirmed tokens",
+        "王同名（采购方代表）is a distinct person from the supplier",
+        "100元 and ordinary procurement text remain"
+      ],
+      "referenceText": "仅供合成验收，不是真实案件。\n甲方：星河公司。联系人：林示例。联系邮箱：alpha@example.com。\n采购合同金额100元。王同名（采购方代表）确认收到办公用品。\n"
+    },
+    {
+      "path": "materials/positive/02-同名乙-合成.txt",
+      "expectedReview": [
+        "云杉公司/beta@example.org and the supplier 王同名 become confirmed tokens",
+        "EXAMPLE-NOT-ID-001 is ordinary non-ID text; do not replace it as an identity number",
+        "supplier and buyer use different name tokens"
+      ],
+      "referenceText": "仅供合成验收，不是真实案件。\n乙方：云杉公司。联系人：王同名（供货方代表，与采购方王同名不是同一人）。\n联系邮箱：beta@example.org。诱饵字段：编号EXAMPLE-NOT-ID-001，不是身份证号。\n"
+    },
+    {
+      "path": "materials/positive/03-文书-合成.docx",
+      "expectedReview": [
+        "No external relationships; procurement facts remain readable",
+        "星河公司 and alpha@example.com use the same tokens as corresponding ordinary materials",
+        "100元 remains"
+      ],
+      "referenceText": "合成采购事实\n仅用于测试，不含真实案件信息。\n星河公司采购办公用品，金额100元。\n联系邮箱：alpha@example.com"
+    },
+    {
+      "path": "materials/positive/04-表格-合成.html",
+      "expectedReview": [
+        "星河公司/alpha@example.com use the same confirmed tokens",
+        "table keeps 项目/数量/金额 and 办公用品/2/100元 semantics"
+      ],
+      "referenceText": "<!doctype html><html><head><meta charset=\"utf-8\"><title>合成采购表</title></head><body><h1>合成采购表</h1><p>星河公司；仅用于测试</p><table><tr><th>项目</th><th>数量</th><th>金额</th></tr><tr><td>办公用品</td><td>2</td><td>100元</td></tr></table><p>邮箱：alpha@example.com</p></body></html>"
+    },
+    {
+      "path": "materials/positive/05-文字-合成.pdf",
+      "expectedReview": [
+        "Use the text route and compare visible text with the extracted reference",
+        "Review actual findings before confirming tokens; do not assume every name is automatically detected"
+      ],
+      "referenceText": "合成民事案件材料\n双方约定收到货物后三十日内支付合同款项。\n本文件只用于测试，不涉及任何真实案件与当事人。"
+    },
+    {
+      "path": "materials/positive/06-全新两页扫描-合成.pdf",
+      "expectedReview": [
+        "Two true OCR image pages; 澄帆公司 is the same organization on both pages",
+        "Both company occurrences are hidden in safe page images",
+        "208元/2026年11月12日/FINAL-SCAN-02 and other ordinary context remain"
+      ],
+      "referenceText": null
+    },
+    {
+      "path": "materials/negative/07-损坏输入-负例.pdf",
+      "expectedReview": [
+        "Separate negative case: safely refuse import or parsing with a traceable error",
+        "Never include this input in the positive release/signing case"
+      ],
+      "referenceText": null
+    }
+  ],
+  "scan": {
+    "runLabel": "WB08-FINAL-20261112",
+    "company": "澄帆公司",
+    "oldScanReused": false,
+    "pdfSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "pages": [
+      {
+        "page": 1,
+        "lines": [
+          "合成验收回执",
+          "当事人：澄帆公司",
+          "事由：办公用品采购",
+          "日期：2026年11月12日",
+          "金额：208元",
+          "仅供流程验收"
+        ],
+        "lineBboxes": [
+          [
+            32,
+            56,
+            212,
+            85
+          ],
+          [
+            32,
+            132,
+            224,
+            155
+          ],
+          [
+            32,
+            202,
+            248,
+            225
+          ],
+          [
+            32,
+            273,
+            288,
+            295
+          ],
+          [
+            32,
+            342,
+            170,
+            365
+          ],
+          [
+            32,
+            411,
+            176,
+            435
+          ]
+        ],
+        "rasterPath": "materials/reviewer-only/new-scan-page-1.png",
+        "rasterSha256": "c069c7d2960ea6053741dd9d293d1139ca87ef957e06c62b6e7af425bfae3a1e",
+        "width": 480,
+        "height": 640,
+        "sensitiveRegions": [
+          {
+            "text": "澄帆公司",
+            "category": "organization",
+            "bbox": [
+              128,
+              133,
+              224,
+              155
+            ]
+          }
+        ],
+        "expectedSafeResult": "Company hidden; date, amount, item description, page marker and run label remain readable."
+      },
+      {
+        "page": 2,
+        "lines": [
+          "合成材料清单",
+          "当事人：澄帆公司",
+          "编号：FINAL-SCAN-02",
+          "说明：验收后保留原件",
+          "本页不含真实案件信息",
+          "第2页"
+        ],
+        "lineBboxes": [
+          [
+            32,
+            56,
+            212,
+            85
+          ],
+          [
+            32,
+            132,
+            224,
+            155
+          ],
+          [
+            32,
+            202,
+            288,
+            226
+          ],
+          [
+            32,
+            272,
+            272,
+            296
+          ],
+          [
+            32,
+            342,
+            272,
+            366
+          ],
+          [
+            32,
+            412,
+            94,
+            435
+          ]
+        ],
+        "rasterPath": "materials/reviewer-only/new-scan-page-2.png",
+        "rasterSha256": "b77bf07a90af8dbc4caeb2a3bc6bb63619116219ef7a25ce7a1694affa81230a",
+        "width": 480,
+        "height": 640,
+        "sensitiveRegions": [
+          {
+            "text": "澄帆公司",
+            "category": "organization",
+            "bbox": [
+              128,
+              133,
+              224,
+              155
+            ]
+          }
+        ],
+        "expectedSafeResult": "Company hidden; date, amount, item description, page marker and run label remain readable."
+      }
+    ]
+  },
+  "limitations": [
+    "Preparation verifies file structure, not successful product parsing, detection or signing.",
+    "Ground truth and raw scan pages are for reviewers; never import or publish this directory.",
+    "Company bounding boxes describe source raster pixels; actual OCR coordinates require its real receipt.",
+    "No real case, real contact detail or recovery password is included."
+  ]
+}

@@ -1,0 +1,37 @@
+✔ writes sorted UTF8, empty and file entries readable by independent ZIP reader (15.2373ms)
+✔ is deterministic across entry order and source mtime, including empty archive (12.1397ms)
+✔ rejects unsafe paths, extraction aliases and case insensitive duplicate names before creating output (3.0218ms)
+✔ requires exactly one payload source and well formed measured metadata (1.3385ms)
+✔ metadata drift fails with an incomplete retained ZIP and unchanged source (6.1248ms)
+✔ never overwrites output or an input source and closes failed output handles (4.0007ms)
+✔ refuses ZIP64 sentinels, total uncompressed overflow, oversized names and entry count (8.8601ms)
+✔ streams synthetic 32MiB incompressible source under an allocation ceiling (687.2413ms)
+✔ Windows .NET independently extracts Unicode paths, empty file and payload bytes (310.6007ms)
+✔ auxiliary kits reject drift, omissions, extra members and escaping pins before streaming (64.2388ms)
+✔ resumed write refuses omitted software before creating any archive (1.5847ms)
+✔ prepared software binds totals, manifest bytes and its exact path, role and digest set (2.7359ms)
+✔ material files retain the declared content and positive or negative role (2.184ms)
+✔ network inclusion requires the six pinned files and all seven matching software executables (122.121ms)
+✔ final bundle validates Windows extraction paths before writing (0.4086ms)
+✔ packaging source projection keeps source-only Electron and launcher inputs outside the software tree (5.6373ms)
+✔ software selection drops stale renderer and generated metadata while preserving fixed runtime sources (1.3228ms)
+✔ generated files must reproduce the measured bytes and cannot silently lose their data (0.5744ms)
+✔ R4 fixes all 27 outer members, keeps six program pins and preserves source buffers (388.1581ms)
+✔ R4 rejects missing/extra/tampered originals, old-host plan, evidence tamper and scope overrides (2.3041ms)
+✔ R4 small real ZIP round trip and external supplement bind completed ZIP without self reference (36.1995ms)
+✔ R4 PowerShell parses and fixed identity/plan rejects safely with firewall APIs replaced (370.8706ms)
+✔ fixed CLI refuses no-argument build before inspecting carrier sources (3.1073ms)
+✔ mapped software streams and pins every source without copying the base tree (376.1693ms)
+✔ source/overlay drift, metadata drift and extra files fail closed before ZIP creation (27.6084ms)
+✔ independent ZIP verification refuses forged member contents and existing evidence (333.998ms)
+✔ public process guard is explicit and never creates a candidate (76.6265ms)
+✔ actual NoModel plus independent review and separate Root pins are all mandatory (2.1733ms)
+✔ R4 path rules use its actual expanded root and reject Windows aliases (0.3944ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1194.1875

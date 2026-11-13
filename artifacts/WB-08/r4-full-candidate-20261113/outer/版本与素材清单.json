@@ -1,0 +1,218 @@
+{
+  "status": "R4_CANDIDATE_METADATA_PREPARED_NOT_ACCEPTED",
+  "sourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+  "sourceRoot": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件",
+  "baselineManifestSha256": "1bfd4497edeaf5e56acc6f7586f0191152dfab221ef7cb064f2fa4f6da90380b",
+  "softwareRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+  "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "softwareFiles": 30448,
+  "softwareBytes": 3848758592,
+  "rendererFiles": [
+    {
+      "path": "out/renderer/assets/index-C0qj4BLz.js",
+      "bytes": 1234854,
+      "sha256": "347b823b670bdf722d00153db641b7ad1e7abd1c9430e1a37a5e4210bc3f6c1d"
+    },
+    {
+      "path": "out/renderer/assets/index-CsHxniu2.css",
+      "bytes": 57248,
+      "sha256": "2edd918fd1d3440d3ae7dde7cff1f006b54e35f838a1ab889a90b0f85f8ef502"
+    },
+    {
+      "path": "out/renderer/index.html",
+      "bytes": 518,
+      "sha256": "b822220061de5d48e74e7f838ab31e244643c42fb34a9fddf8a0d48d6ff1ad9f"
+    }
+  ],
+  "actualTargetAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "materialsId": "WB08-FINAL-20261112",
+  "materials": [
+    {
+      "path": "materials/positive/01-同名甲-合成.txt",
+      "role": "positive",
+      "format": "txt",
+      "bytes": 212,
+      "sha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+      "source": {
+        "commit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+        "path": "artifacts/WB-08/clean-machine-handoff-20261102/kit/样本/01-同名甲-合成.txt",
+        "sha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+      },
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "materials/positive/02-同名乙-合成.txt",
+      "role": "positive",
+      "format": "txt",
+      "bytes": 250,
+      "sha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+      "source": {
+        "commit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+        "path": "artifacts/WB-08/clean-machine-handoff-20261102/kit/样本/02-同名乙-合成.txt",
+        "sha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650"
+      },
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "materials/positive/03-文书-合成.docx",
+      "role": "positive",
+      "format": "docx",
+      "bytes": 940,
+      "sha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d",
+      "source": {
+        "commit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+        "path": "artifacts/WB-08/clean-machine-handoff-20261102/kit/样本/03-文书-合成.docx",
+        "sha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d"
+      },
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "materials/positive/04-表格-合成.html",
+      "role": "positive",
+      "format": "html",
+      "bytes": 324,
+      "sha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5",
+      "source": {
+        "commit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+        "path": "artifacts/WB-08/clean-machine-handoff-20261102/kit/样本/04-表格-合成.html",
+        "sha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5"
+      },
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "materials/positive/05-文字-合成.pdf",
+      "role": "positive",
+      "format": "pdf_text",
+      "bytes": 2274,
+      "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "source": {
+        "commit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+        "path": "artifacts/WB-08/clean-machine-handoff-20261102/kit/样本/05-文字-合成.pdf",
+        "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b"
+      },
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "materials/positive/06-全新两页扫描-合成.pdf",
+      "role": "positive",
+      "format": "pdf_scan",
+      "bytes": 42675,
+      "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+      "source": {
+        "kind": "newly-authored-raster-pages",
+        "runLabel": "WB08-FINAL-20261112"
+      },
+      "pages": 2,
+      "imagePages": 2,
+      "textPages": 0,
+      "embeddedImageSize": [
+        480,
+        640
+      ],
+      "pagePoints": [
+        172.8,
+        230.4
+      ],
+      "oldScanReused": false
+    },
+    {
+      "path": "materials/negative/07-损坏输入-负例.pdf",
+      "role": "negative",
+      "format": "pdf_broken",
+      "bytes": 35,
+      "sha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30",
+      "source": {
+        "commit": "c1c30fb265df849b3b14f45c4efdc04a5f82cd2b",
+        "path": "artifacts/WB-08/clean-machine-handoff-20261102/kit/样本/07-损坏输入-负例.pdf",
+        "sha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30"
+      },
+      "copiedWithoutModification": true
+    }
+  ],
+  "fullApplicationOfflineVerified": false,
+  "formalGAndFullPassed": false,
+  "networkSetupIncluded": true,
+  "helperFiles": [
+    {
+      "path": "工具/授权负例/01-启动授权诊断.cmd",
+      "bytes": 568,
+      "sha256": "f49f947e0f5cb0353bd69d40e40bab312a2712730e0745dace6f1b5830335577"
+    },
+    {
+      "path": "工具/授权负例/package.json",
+      "bytes": 158,
+      "sha256": "c379de25d7b9d9016cadd1031cca2c0f1c35eb32d2913fb7897b223af57dd88b"
+    },
+    {
+      "path": "工具/授权负例/probe-client.js",
+      "bytes": 12738,
+      "sha256": "2cc57358fcaa3fc71ae5364258e6a73540f12e2105415014a89a6f19bb68096d"
+    },
+    {
+      "path": "工具/授权负例/probe-main.cjs",
+      "bytes": 4528,
+      "sha256": "202c924bdac5568d3e20dc008230904c9fb8c8826e5e7f7b2a24fa42d7eef845"
+    },
+    {
+      "path": "工具/授权负例/说明.md",
+      "bytes": 3588,
+      "sha256": "a5c7564eaa66a5813bc0773e00c84f30d29631b282da853c80b8ad8c964c7ecc"
+    },
+    {
+      "path": "工具/收集结果/01-收集本轮结果.cmd",
+      "bytes": 299,
+      "sha256": "2c03ddd802ae5cc046b6f79119b0b8e311b1ac622375ae3f568b7000c1b81b06"
+    },
+    {
+      "path": "工具/收集结果/collect-final-results.ps1",
+      "bytes": 25578,
+      "sha256": "0c041dd46bbda718745ba50533e1751984fa6172f0556b0f6f1d6d7b0ef32fba"
+    },
+    {
+      "path": "工具/收集结果/kit-manifest.json",
+      "bytes": 1035,
+      "sha256": "26f05ed33c15ab73e88a56a0959c346d92719d5d2fc662343dbe7ad56ed0ca83"
+    },
+    {
+      "path": "工具/收集结果/使用说明.txt",
+      "bytes": 2208,
+      "sha256": "13b9542b4e19a47f49c1e425b514f20bd38ff0923a7f374c7926c8913e530263"
+    }
+  ],
+  "task": "WB08-VM-ACCEPTANCE-R4-20261113",
+  "nativeHostSourceCommit": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+  "policySourceCommit": "6198d27791c2227a76ec73244a928d80972f00d3",
+  "mixedSourceCandidate": true,
+  "componentManifestSha256": "7ff815b18515ec9895c8ab44335e318b3db8a5d1c8499386629ed8eabcc262d6",
+  "baseA4ZipSha256": "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+  "nativeHostSha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789",
+  "scope": {
+    "task": "WB08-VM-ACCEPTANCE-R4-20261113",
+    "machine": "DESKTOP-NTBK127",
+    "user": "小李",
+    "profile": "C:\\Users\\小李",
+    "candidateBundle": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112",
+    "softwareRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+    "supplementRoot": "C:\\WB08独立验收-R4-20261113\\WB08-VM补充工具-R4-20261113",
+    "groupPrefix": "WB08-VM-R4-20261113-A1",
+    "positiveCase": "WB08-VM-R4-20261113-正例",
+    "negativeCase": "WB08-VM-R4-20261113-负例",
+    "positiveRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\正例",
+    "negativeRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\负例"
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "offlineAcceptance": false,
+    "independentEnvironmentAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09HandoffReady": false
+  },
+  "externalVmSupplementRequired": true,
+  "networkPlanSha256": "016c57248095ea800ddfa2e51bee8622678d18bbd4f4fbd72347b2c8e1b83147",
+  "networkKitManifestSha256": "046cd56bf4b7d0b894bc777b63d9798f21ec82591e408c3093e97e5605a1bf01"
+}

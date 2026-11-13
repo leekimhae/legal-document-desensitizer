@@ -190,4 +190,15 @@ test('the first native QA admission failure remains original evidence and cannot
   assert.equal(output.serialLockPreserved, false);
   assert.equal(output.outcome, undefined);
   for (const value of Object.values(output.gates)) assert.equal(value, false);
+  const followup = json(base + 'native-unpublished-records-01.json');
+  assert.equal(followup.nativeProcesses.length, 0);
+  assert.equal(followup.records.length, 1);
+  const unpublished = followup.records[0];
+  const original = bytes(base + win32.basename(unpublished.path));
+  assert.deepEqual(original, Buffer.from(unpublished.rawBase64, 'base64'));
+  assert.equal(unpublished.state, 'WORKER_FAILED');
+  assert.equal(unpublished.errorType, 'System.Management.Automation.CommandNotFoundException');
+  assert.equal(unpublished.pid, 5004);
+  assert.equal(unpublished.exitCode, 1);
+  assert.equal(unpublished.naturalExit, true);
 });

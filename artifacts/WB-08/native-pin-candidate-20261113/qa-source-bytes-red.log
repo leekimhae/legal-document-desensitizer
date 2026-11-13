@@ -1,0 +1,33 @@
+✖ Git preserves the reviewed exact bytes of all five QA runtime files (48.6631ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.3668
+
+✖ failing tests:
+
+test at tests\product\wb08-native-component-records.test.mjs:19:1
+✖ Git preserves the reviewed exact bytes of all five QA runtime files (48.6631ms)
+  AssertionError [ERR_ASSERTION]: tools/wb08/vm-native-preflight/main.mjs
+  + actual - expected
+  
+  + 'unspecified'
+  - 'unset'
+        ^
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-native-component-records.test.mjs:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'unspecified',
+    expected: 'unset',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

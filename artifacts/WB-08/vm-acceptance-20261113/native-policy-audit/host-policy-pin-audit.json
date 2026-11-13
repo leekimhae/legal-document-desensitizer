@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-HOST-POLICY-PIN-AUDIT-20261113",
+  "observedAt": "2026-11-13T11:25:34.563Z",
+  "status": "BLOCKED_FIVE_METADATA_CANDIDATE_HOST_POLICY_PIN_CONFLICT",
+  "mode": "READ_ONLY_SOURCE_AND_SMALL_ARTIFACT_AUDIT",
+  "nativeExecuted": false,
+  "compiled": false,
+  "ocrExecuted": false,
+  "businessExecuted": false,
+  "guestRequested": false,
+  "fullCarrierZipRead": false,
+  "originalTFailureRootCause": "NOT_ESTABLISHED",
+  "originalTOcrAttemptCount": "NOT_INFERRED",
+  "evidence": {
+    "a4MaterializedRoot": "E:\\CodexData\\Projects\\2026案件脱敏软件\\releases\\终测软件\\法律文书脱敏助手-便携版",
+    "a4PortableManifest": {
+      "bytes": 7230805,
+      "sha256": "893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4"
+    },
+    "a4Host": {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e",
+      "matchesPortableEntry": true,
+      "containsPolicyPathLiteral": true,
+      "containsOldPolicyDigestLiteral": true,
+      "containsNewPolicyDigestLiteral": false
+    },
+    "oldPolicy": {
+      "path": "references/mineru/ocr-policy.json",
+      "bytes": 341,
+      "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb"
+    },
+    "repair": {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/artifacts/WB-08/final-ocr-policy-fix-20261113/WB08扫描修复-20261113.zip",
+      "bytes": 1455264,
+      "sha256": "dc014e21996eadc7284fa53e52634a140a0ee94600434b128b724b1c822972cc",
+      "entries": 9,
+      "manifest": {
+        "bytes": 2200,
+        "sha256": "537e817fb66487a2b48509667e39b7d99f78d0e3f809ebc3de73e78d50c76513",
+        "payloadCount": 5,
+        "hostPayloadPresent": false
+      }
+    },
+    "proposedPortableManifest": {
+      "bytes": 7230805,
+      "sha256": "2dd31d0e2b206e110f3850288fae002cedb15f56923d1f8fce70b2a7f66976b6",
+      "host": {
+        "path": "out/native/MineruHost.exe",
+        "role": "native",
+        "bytes": 71680,
+        "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+      },
+      "policy": {
+        "path": "references/mineru/ocr-policy.json",
+        "role": "basis",
+        "bytes": 415,
+        "sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+      }
+    },
+    "actualNewPolicy": {
+      "bytes": 415,
+      "sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+    }
+  },
+  "source": {
+    "binarySourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+    "policySourceCommit": "6198d27791c2227a76ec73244a928d80972f00d3",
+    "blobs": [
+      {
+        "path": "tools/windows/build-mineru-host.mjs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "bytes": 2705,
+        "sha256": "17a879b56b72018e73002226b2cbb554b39e75020f1e6a89269cfa60904006ed",
+        "currentNormalizedEqualsPinned": false
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "bytes": 101633,
+        "sha256": "8262801b46dede6269952581f5e8b8100be85120e61bd6a0cf613b566b8b29d8",
+        "currentNormalizedEqualsPinned": false
+      },
+      {
+        "path": "tools/windows/pin-pe-volatile.mjs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "bytes": 6463,
+        "sha256": "ff0fea192e883476e37840156139ce188982e27ce858735a90aed88bf13ec3b2",
+        "currentNormalizedEqualsPinned": false
+      }
+    ],
+    "anchors": [
+      {
+        "path": "tools/windows/build-mineru-host.mjs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "line": 21,
+        "fact": "OCR policy is a compiled trusted input"
+      },
+      {
+        "path": "tools/windows/build-mineru-host.mjs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "line": 24,
+        "fact": "SHA256 of each trusted input is emitted into SidecarIntegrity.Hashes"
+      },
+      {
+        "path": "tools/windows/build-mineru-host.mjs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "line": 30,
+        "fact": "Compile SidecarHost.cs and generated MineruIntegrity.cs into MineruHost.exe"
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "line": 191,
+        "fact": "VerifyRuntime checks every compiled hash before runtime tree verification"
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "line": 179,
+        "fact": "Digest mismatch fails HOST_INTEGRITY"
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "commit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+        "line": 0,
+        "fact": "Prepare calls runtime verification before emitting prepared"
+      }
+    ],
+    "trustedInputs": [
+      {
+        "path": "references/mineru/runtime-lock.json",
+        "bytes": 5223939,
+        "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "references/mineru/advisory-policy.json",
+        "bytes": 2079,
+        "sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "references/mineru/vulnerability-review.json",
+        "bytes": 34172,
+        "sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_worker.py",
+        "bytes": 13441,
+        "sha256": "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_adapter.py",
+        "bytes": 14256,
+        "sha256": "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_ocr.py",
+        "bytes": 28694,
+        "sha256": "7808c52463ef3c4c0f86f9cba823521c1a3aab231f9f39a88b0c25c3a8e0f621",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sidecar_worker.py",
+        "bytes": 137316,
+        "sha256": "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": false,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/stdio_runtime.py",
+        "bytes": 2556,
+        "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/ocr_quality.py",
+        "bytes": 12523,
+        "sha256": "8254ca3e437c115e910f5fadf4a20fcf15b925ed4eccc758ac8f5dc0d03a1d87",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_scored.py",
+        "bytes": 12572,
+        "sha256": "f0854ca6d2fe43df2ba38f0439c9dc129adb49803e4e3ac40ec90d9dd745609e",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "references/mineru/ocr-policy.json",
+        "bytes": 341,
+        "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": false
+      },
+      {
+        "path": "tools/mineru/integrity.py",
+        "bytes": 14090,
+        "sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      },
+      {
+        "path": "tools/mineru/model_policy.py",
+        "bytes": 2007,
+        "sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+        "matchesPortableEntry": true,
+        "hostContainsPathLiteral": true,
+        "hostContainsDigestLiteral": true,
+        "mustPreserveForMinimalRebuild": true
+      }
+    ]
+  },
+  "trigger": {
+    "entry": "host.prepare -> Prepare -> VerifyRuntime -> VerifyFile(policy)",
+    "expected": "If earlier path/profile checks succeed, old Host and proposed new policy fail HOST_INTEGRITY; this pair cannot reach prepared.",
+    "notAClaimOfRuntimeObservation": true
+  },
+  "minimalRepair": {
+    "rebuildRequired": true,
+    "minimumReplacementPayloadCount": 6,
+    "compileEntry": "tools/windows/build-mineru-host.mjs:buildMineruHost",
+    "pinnedInputs": "Use the recorded 5c source blobs and original A4 non-policy trusted bytes; replace only the approved new policy bytes before generating integrity code. Do not silently use drifted current Native/build sources.",
+    "compiler": {
+      "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+      "exists": true,
+      "reference": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/System.Web.Extensions.dll",
+      "referenceExists": true,
+      "executed": false
+    },
+    "propagate": [
+      "new MineruHost bytes/SHA",
+      "portable manifest Host + policy entries and actual totals",
+      "carrier version/material manifest software SHA + bytes",
+      "expanded repair-manifest scope and before/after pins",
+      "repair ZIP and repair-manifest SHA",
+      "recomposer fixed PATHS/AUDITED/change count + final receipt",
+      "new final carrier and executable QA scope pins"
+    ],
+    "runtimeLockChangeRequiredForUnchangedPythonRuntime": false,
+    "forbidden": [
+      "weakening/removing VerifyFile",
+      "patching policy only in guest",
+      "calling old five-metadata proposal a runnable R3",
+      "attributing the original T ISOLATION_REQUIRED without its diagnostics"
+    ]
+  },
+  "a4Baseline": {
+    "eligibleForNoModelPreflightSourceOnly": true,
+    "installRoot": "C:/WB08独立验收-20261113/WB08终测-20261112/软件/法律文书脱敏助手-便携版",
+    "portableManifestSha256": "893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4",
+    "hostSha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e",
+    "policySha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+    "actualPreflightPassed": false,
+    "newScanBusinessAdmitted": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

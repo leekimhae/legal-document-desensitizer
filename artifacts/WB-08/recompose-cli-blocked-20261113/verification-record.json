@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-RECOMPOSE-CLI-BLOCKED-20261113",
+  "recordedAt": "2026-11-13T11:26:45.056Z",
+  "status": "BLOCKED_NATIVE_POLICY_PIN",
+  "files": [
+    {
+      "path": "tools/wb08/recompose-final-scan-candidate.mjs",
+      "sha256": "10015a3aa29cc2b3bf1cd4ea80137af8fcf3962d1c58060866369f3cc07e7524"
+    },
+    {
+      "path": "tests/product/wb08-recompose-final-scan-candidate.test.mjs",
+      "sha256": "d8b53ff38605da78eb1eaaefb3b719398595a3f9e8c36ed3d08e2c76517d0613"
+    }
+  ],
+  "finalVerification": {
+    "command": "node --test tests/product/wb08-recompose-final-scan-candidate.test.mjs tests/product/stream-zip.test.mjs tests/product/wb08-final-retest-bundle.test.mjs",
+    "exitCode": 0,
+    "tests": 66,
+    "passed": 66,
+    "failed": 0,
+    "newTests": 48,
+    "neighborTests": [
+      {
+        "path": "tests/product/stream-zip.test.mjs",
+        "tests": 9
+      },
+      {
+        "path": "tests/product/wb08-final-retest-bundle.test.mjs",
+        "tests": 9
+      }
+    ],
+    "log": {
+      "path": "final-66-tests.log",
+      "sha256": "dde6539a61ceb21a931bb9983f5e465f12dfc4553468fc294af8407a456834da"
+    }
+  },
+  "lint": {
+    "command": "node node_modules/oxlint/bin/oxlint tools/wb08/recompose-final-scan-candidate.mjs tests/product/wb08-recompose-final-scan-candidate.test.mjs",
+    "exitCode": 0,
+    "warnings": 0,
+    "log": {
+      "path": "lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "productionPaths": [
+    {
+      "path": "releases/portable/WB08-完整复测-扫描准入修复-20261113.zip",
+      "created": false
+    },
+    {
+      "path": "releases/portable/WB08-完整复测-扫描准入修复-20261113.zip.partial",
+      "created": false
+    }
+  ],
+  "limits": {
+    "compiled": false,
+    "productionRecomposition": false,
+    "guest": false,
+    "ocr": false,
+    "G": false,
+    "full": false,
+    "committedBySubagent": false,
+    "pushed": false
+  }
+}

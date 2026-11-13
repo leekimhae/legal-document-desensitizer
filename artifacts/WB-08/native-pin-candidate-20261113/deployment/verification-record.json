@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "HOST_ONLY_VALIDATION_PASS_NOT_GUEST_EXECUTION",
+  "recordedAt": "2026-11-13T12:07:06.273Z",
+  "child": {
+    "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\deploy-component-r4.ps1",
+    "bytes": 25882,
+    "sha256": "daa91b87e36e6929d159638f97006dad5e5914b484d72e3f71317671819bca2c"
+  },
+  "tests": {
+    "command": "node --test artifacts/WB-08/native-pin-candidate-20261113/deployment/deployment-child.test.mjs",
+    "exitCode": 0,
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "log": {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\final-tests.log",
+      "bytes": 1242,
+      "sha256": "f8dde438c048ff08d3200004ba79c8830751d00af240621a9597e16652c2b99c"
+    }
+  },
+  "lint": {
+    "command": "node node_modules/oxlint/bin/oxlint artifacts/WB-08/native-pin-candidate-20261113/deployment/deployment-child.test.mjs",
+    "exitCode": 0,
+    "log": {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "syntax": "Windows PowerShell 5.1 Parser.ParseFile; never executes main body",
+  "fileContext": "UTF8 BOM, ScriptBlock.File preserved, production Scope assignments read in PS5 and Chinese paths compared with independent Node Unicode expectations",
+  "tokenContract": "Get-TokenFacts original producer plus actual main Add-Member SID pipeline precedes guard; earlier single-function P1 allegation was retracted, not a production defect",
+  "reviewedWrapper": {
+    "source": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-session-20261113\\outbox\\portable-selfcheck-wrapper.ps1",
+    "sha256": "6f5a1057cd694502dcb0602b25f41c4a16d44d7b7339a1ab29a2e7c4894b0d61"
+  },
+  "limits": {
+    "guestExecuted": false,
+    "fullCandidate": false,
+    "nativeLifecycle": false,
+    "ocr": false,
+    "G": false,
+    "full": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

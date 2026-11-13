@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-DEPLOYMENT-FINAL-FREEZE-REVIEW-20261113",
+  "observedAt": "2026-11-13T12:09:35.230Z",
+  "status": "SIX_DELIVERY_PINS_AND_12_TINY_CASES_REVIEW_PASS_NOT_GUEST_EXECUTED",
+  "manifest": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\deployment-manifest.json",
+    "bytes": 5849,
+    "sha256": "071da526fae2e0db0be6d46279b592a8ad58744ea36a2d4d898f62b33317da0b"
+  },
+  "files": [
+    {
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\deploy-component-r4.ps1",
+      "relative": "deploy-component-r4.ps1",
+      "bytes": 25882,
+      "sha256": "daa91b87e36e6929d159638f97006dad5e5914b484d72e3f71317671819bca2c"
+    },
+    {
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\component-manifest.json",
+      "relative": "component-manifest.json",
+      "bytes": 4242,
+      "sha256": "7ff815b18515ec9895c8ab44335e318b3db8a5d1c8499386629ed8eabcc262d6"
+    },
+    {
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\out\\native\\MineruHost.exe",
+      "relative": "overlay\\out\\native\\MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789"
+    },
+    {
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\references\\mineru\\ocr-policy.json",
+      "relative": "overlay\\references\\mineru\\ocr-policy.json",
+      "bytes": 415,
+      "sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+    },
+    {
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\使用说明.txt",
+      "relative": "overlay\\使用说明.txt",
+      "bytes": 2405,
+      "sha256": "4e57c338e3719dab59930f1e9de990104f18791369d5af49f26a4bca96f8b274"
+    },
+    {
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\便携清单.json",
+      "relative": "overlay\\便携清单.json",
+      "bytes": 7230805,
+      "sha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997"
+    }
+  ],
+  "childSourceUnchangedFrom11CaseReview": true,
+  "test": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\deployment-child.test.mjs",
+    "sha256": "babbacb34ac68ac5e48e90c3694cc2476304a71e3b1353c04c8689a23e43de8f",
+    "independentBaseRun": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    "newFileContextCase": {
+      "command": "node --test --test-name-pattern \"PS5 file context\" deployment-child.test.mjs",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "totalDistinctIndependentlyPassed": 12
+  },
+  "sidFinding": "WITHDRAWN_MAIN_ADDS_SID_BEFORE_GUARD",
+  "callerBoundary": "Root owns task registration and target execution-policy verification. If direct -File is blocked, use the verified Parser.ParseFile/GetScriptBlock file-context invocation, not a context-free ScriptBlock.Create. Do not change execution policy or add retries.",
+  "executions": {
+    "guest": false,
+    "deployment": false,
+    "taskRegistration": false,
+    "native": false,
+    "ocr": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

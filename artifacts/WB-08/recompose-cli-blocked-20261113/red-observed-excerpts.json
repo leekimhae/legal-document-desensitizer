@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "recordType": "OBSERVED_TOOL_OUTPUT_EXCERPTS_NOT_RAW_RERUN_LOG",
+  "recordedAt": "2026-11-13T11:26:45.060Z",
+  "note": "Earlier RED outputs were returned by the tools. This record transcribes their observed assertions; it is not a fabricated raw process log or a rerun against production inputs.",
+  "runs": [
+    {
+      "scope": "5 publication-race fixtures before inode/readback fix",
+      "tests": 5,
+      "passed": 0,
+      "failed": 5,
+      "observedError": "AssertionError: Missing expected exception.",
+      "testNames": [
+        "an exchanged partial is never published or deleted as an owned file",
+        "a same inode partial edit fails the final archive digest check",
+        "publication swaps after the pre-link check fail without deleting foreign files",
+        "receipt race never publishes an unverified receipt as success or deletes foreign paths",
+        "archive edit during receipt race invalidates the owned receipt and preserves all files"
+      ]
+    },
+    {
+      "scope": "real no-argument subprocess in copied empty fixture repository before CLI guard",
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "expected": "BLOCKED_NATIVE_POLICY_PIN",
+      "observed": "ENOENT: no such file or directory, lstat '<isolated temporary fixture>/releases/portable/WB08-完整复测-20261112.zip'",
+      "productionZipRead": false
+    },
+    {
+      "scope": "imported builder with nonexistent fixture paths before A4 guard",
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "expected": "BLOCKED_NATIVE_POLICY_PIN",
+      "observed": "ENOENT: no such file or directory, lstat 'E:/CodexData/Projects/2026案件脱敏软件/DO_NOT_RESOLVE_BASE'",
+      "productionZipRead": false
+    }
+  ]
+}

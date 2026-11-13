@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-FIXED-R4-COMPONENT-DEPLOYMENT-20261113",
+  "status": "HOST_PREPARED_NOT_GUEST_EXECUTED_PENDING_INDEPENDENT_REVIEW",
+  "recordedAt": "2026-11-13T12:07:06.269Z",
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance",
+  "toolRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113",
+  "newRoot": "C:\\WB08独立验收-R4-20261113",
+  "identity": "DESKTOP-NTBK127\\小李",
+  "sid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+  "profile": "C:\\Users\\小李",
+  "files": [
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\deploy-component-r4.ps1",
+      "bytes": 25882,
+      "sha256": "daa91b87e36e6929d159638f97006dad5e5914b484d72e3f71317671819bca2c",
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\deploy-component-r4.ps1"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\component-manifest.json",
+      "bytes": 4242,
+      "sha256": "7ff815b18515ec9895c8ab44335e318b3db8a5d1c8499386629ed8eabcc262d6",
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\component-manifest.json"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\software-overlay\\out\\native\\MineruHost.exe",
+      "bytes": 71680,
+      "sha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789",
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\out\\native\\MineruHost.exe"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\software-overlay\\references\\mineru\\ocr-policy.json",
+      "bytes": 415,
+      "sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\references\\mineru\\ocr-policy.json"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\software-overlay\\使用说明.txt",
+      "bytes": 2405,
+      "sha256": "4e57c338e3719dab59930f1e9de990104f18791369d5af49f26a4bca96f8b274",
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\使用说明.txt"
+    },
+    {
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\software-overlay\\便携清单.json",
+      "bytes": 7230805,
+      "sha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+      "target": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\overlay\\便携清单.json"
+    }
+  ],
+  "preconditions": [
+    "root separately precreates only the fresh R4 directory, empty, current SID owner and explicit inherited Modify",
+    "do not alter the old A4 software root or its ACL/content",
+    "child file staged byte-for-byte with UTF8 BOM; all six pinned files match before one task launch",
+    "results directory already exists and fixed report/stdout/stderr do not exist",
+    "source A4 ZIP remains the manually copied file under manual-inbox"
+  ],
+  "sourceZip": {
+    "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\manual-inbox\\WB08-完整复测-20261112.zip",
+    "bytes": 2352511633,
+    "sha256": "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+    "entries": 30475,
+    "outer": "WB08终测-20261112",
+    "expandedBytes": 3848920094
+  },
+  "reportPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.json",
+  "stdoutPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.stdout.log",
+  "stderrPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.stderr.log",
+  "taskSettingsForRoot": {
+    "logonType": "InteractiveToken",
+    "runLevel": "Limited",
+    "session": 1,
+    "arguments": [
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113\\deploy-component-r4.ps1"
+    ],
+    "workingDirectory": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\component-r4-20261113",
+    "executionTimeLimit": "PT0S",
+    "restartCount": 0,
+    "multipleInstances": "IgnoreNew",
+    "allowHardTerminate": false,
+    "stopIfGoingOnBatteries": false,
+    "disallowStartIfOnBatteries": false
+  },
+  "behavior": {
+    "zipHashAndArchiveUseSameReadLockedStream": true,
+    "sourceLocksHeldUntilCompletion": true,
+    "newFilesCreateNew": true,
+    "replaceOnlyFourAfterAllBeforePinsPass": true,
+    "replacementUsesOriginalOpenHandlesAndSetLength": true,
+    "ownerReadbackFiles": 4,
+    "ownerReadbackDirectories": 11,
+    "pendingReportReadable": true,
+    "naturalSelfcheckWaitOnly": true,
+    "timeoutOrKill": false,
+    "deleteOrCleanup": false,
+    "retry": false
+  },
+  "selfcheck": {
+    "entry": "original tools/portable-start.mjs --self-check via packaged Electron with ELECTRON_RUN_AS_NODE=1",
+    "marker": "T09.3-SELF-CHECK ",
+    "conclusion": "PORTABLE-SELF-CHECK-OK",
+    "verifiedEntries": 30447,
+    "softwareFiles": 30448,
+    "softwareBytes": 3848758592,
+    "expectedFinalStatus": "DEPLOYED_NOMODEL_PACKAGECHECK_PASS"
+  },
+  "limits": {
+    "guestExecuted": false,
+    "fullCandidate": false,
+    "nativeLifecycle": false,
+    "ocr": false,
+    "G": false,
+    "full": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

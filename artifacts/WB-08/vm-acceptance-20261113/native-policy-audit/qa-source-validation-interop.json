@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-NATIVE-QA-INTEROP-VALIDATION-20261113",
+  "recordedAt": "2026-11-13T12:05:42.118Z",
+  "status": "60_MOCKS_AND_SAME_BYTES_INTEROP_PASS_NOT_ACTUAL",
+  "previousValidation": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\qa-source-validation.json",
+    "sha256": "3de5f7a3221debb6ce7d8283498823892bb7c752904c933305a0fb067275877b"
+  },
+  "candidatePinAuditSha256": "03fe7c65b2eb055b2725e0bb0e03831513dd4b9f9f26f0489e675009a05302a8",
+  "files": {
+    "main.mjs": "ddff62100a3865058eb91cd37bffa65941a549ccd45c748a26015dc04fa68ef0",
+    "policy.mjs": "0fc3c905547c626effeceee3e5432f926116988dfc020d3b23b8912278d8e55b",
+    "lifecycle.mjs": "1f2c76d8f3ab3d8a66981e55299c1b2eedf5d9c82fdd2da9dde1feee8a451b46",
+    "token-proof.ps1": "61fd852d61b468eec9f542e404e9ddcacb8af0a85ac2fb2e57284a4cdc408fcc",
+    "run-limited.ps1": "477275a0ac49dbcfedf0b446c97c6d2dea0bdead54ac407080da9e553b6e4aaa"
+  },
+  "runtimeSourcesUnchanged": true,
+  "interop": {
+    "testPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-interop.test.mjs",
+    "testSha256": "03b3effcdd9f4ad7c93ad46c0e5f7a780f8094734199fd1a6ec5a5ce45b574c9",
+    "sameManifestByteSequence": true,
+    "actualPowerShellPlanPass": true,
+    "actualJavaScriptManifestPass": true,
+    "includesWrapperSourcePin": true,
+    "historicalFourFileSchemaRefuses": true,
+    "historicalRegressionInMemoryOnly": true,
+    "noProductionSourceEditedForRed": true
+  },
+  "verification": {
+    "tests": 60,
+    "pass": 60,
+    "fail": 0,
+    "admission": 8,
+    "lifecycle": 26,
+    "scheduler": 25,
+    "interop": 1,
+    "interopSyntaxExitCode": 0,
+    "interopLintExitCode": 0
+  },
+  "executions": {
+    "guest": false,
+    "trueScheduledTasks": false,
+    "electron": false,
+    "native": false,
+    "ocr": false,
+    "fullOrG": false
+  }
+}

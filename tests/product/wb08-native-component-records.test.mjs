@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { win32 } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const root = new URL('../../artifacts/WB-08/native-pin-candidate-20261113/', import.meta.url);
+const bytes = name => readFileSync(new URL(name, root));
+const json = name => JSON.parse(bytes(name).toString('utf8').replace(/^\uFEFF/u, ''));
+const hash = value => createHash('sha256').update(value).digest('hex');
+const component = json('component-manifest.json');
+const manifestBytes = bytes('software-overlay/便携清单.json');
+const manifest = JSON.parse(manifestBytes);
+const hostSha = '4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789';
+const manifestSha = '8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997';
+
+test('Git preserves the reviewed exact bytes of all five QA runtime files', () => {
+  const names = ['main.mjs', 'policy.mjs', 'lifecycle.mjs', 'token-proof.ps1', 'run-limited.ps1'];
+  const paths = names.map(name => 'tools/wb08/vm-native-preflight/' + name);
+  const result = execFileSync('git', ['check-attr', '-z', 'text', '--', ...paths], {
+    cwd: fileURLToPath(new URL('../..', import.meta.url)), encoding: 'utf8',
+  }).split('\0');
+  const validation = JSON.parse(readFileSync(new URL('../../artifacts/WB-08/vm-acceptance-20261113/native-policy-audit/qa-source-validation.json', import.meta.url), 'utf8'));
+  for (let index = 0; index < names.length; index++) {
+    assert.equal(result[index * 3 + 2], 'unset', paths[index]);
+    assert.equal(hash(readFileSync(new URL('../../' + paths[index], import.meta.url))), validation.files[names[index]]);
+  }
+});
+
+test('component records bind actual build, audit and overlay bytes without advancing acceptance', () => {
+  const report = json('native-component-report.json');
+  assert.equal(report.buildInvocations, 1);
+  assert.equal(report.limits.noModelOnly, true);
+  for (const [key, value] of Object.entries(report.limits)) {
+    if (!['noModelOnly', 'productionCliBlocked'].includes(key)) assert.equal(value, false, key);
+  }
+  assert.equal(report.limits.productionCliBlocked, true);
+  assert.equal(report.records.length, 5);
+  for (const entry of report.records) {
+    const raw = bytes(win32.basename(entry.path));
+    assert.equal(raw.length, entry.bytes);
+    assert.equal(hash(raw), entry.sha256);
+  }
+  const build = json('build-receipt.json');
+  assert.equal(build.invocations, 1);
+  assert.equal(build.invocationExitCode, 0);
+  assert.equal(build.sourceInputsUnchanged, true);
+  assert.equal(build.protectedInputsUnchanged, true);
+  assert.equal(build.sourceHead, '1eb769746b6c912c5fffdbf18dc20f22035c0c38');
+  assert.equal(hash(bytes('build/MineruHost.exe')), hostSha);
+  assert.equal(hash(bytes('build/MineruIntegrity.cs')), build.integrity.sha256);
+});
+
+test('only four fixed payloads form the NoModel overlay and each matches its original-byte pin', () => {
+  assert.deepEqual(component.entries.map(row => row.path).sort(), [
+    'out/native/MineruHost.exe', 'references/mineru/ocr-policy.json', '使用说明.txt', '便携清单.json',
+  ].sort());
+  for (const entry of component.entries) {
+    assert.equal(entry.payload, 'software-overlay/' + entry.path);
+    const raw = bytes(entry.payload);
+    assert.equal(raw.length, entry.after.bytes);
+    assert.equal(hash(raw), entry.after.sha256);
+    assert.notEqual(entry.before.sha256, entry.after.sha256);
+  }
+  assert.equal(component.instructions.requireFreshRoot, true);
+  assert.equal(component.instructions.overwriteFrozenRoot, false);
+  assert.equal(component.instructions.completeCandidate, false);
+  assert.equal(component.instructions.originalTInstaller, false);
+  for (const key of ['nativeExecuted', 'ocr', 'G', 'full', 'functionalAcceptance', 'offlineAcceptance',
+    'independentEnvironmentAcceptance', 'formalAcceptance', 'distributionAllowed', 'productionReady']) {
+    assert.equal(component[key], false, key);
+  }
+});
+
+test('new software manifest closes actual payload totals and preserves the other parser and name rule', () => {
+  assert.equal(hash(manifestBytes), manifestSha);
+  assert.equal(manifest.entries.length, 30447);
+  assert.equal(manifest.declaredEntries, 30448);
+  assert.equal(manifest.selfDigestExcluded, '便携清单.json');
+  assert.equal(manifest.entries.reduce((sum, row) => sum + row.bytes, manifestBytes.length), 3848758592);
+  assert.equal(manifest.declaredBytes, 3848758592);
+  for (const pin of component.verification.protectedBefore) {
+    const row = manifest.entries.find(entry => entry.path === pin.path);
+    assert.equal(row?.bytes, pin.bytes);
+    assert.equal(row?.sha256, pin.sha256);
+  }
+  const verification = json('overlay-verification.json');
+  assert.equal(verification.basisChangedRows, 1);
+  assert.equal(verification.basisUnchangedRows, 30446);
+  assert.equal(verification.componentManifestSha256, hash(bytes('component-manifest.json')));
+});
+
+test('compiled MinerU dictionary matches all thirteen exact candidate entries without executing Native', () => {
+  const audit = json('new-host-dictionary-audit.json');
+  assert.equal(audit.assemblySha256, hostSha);
+  assert.equal(audit.count, 13);
+  assert.equal(audit.missing, 0);
+  assert.equal(audit.extra, 0);
+  assert.equal(audit.nativeExecuted, false);
+  assert.equal(audit.cctorExecuted, false);
+  assert.equal(audit.ocr, false);
+  for (const entry of audit.entries) {
+    assert.equal(entry.matches, true);
+    assert.equal(entry.sha256, entry.plannedSha256);
+    assert.equal(manifest.entries.find(row => row.path === entry.path)?.sha256, entry.sha256);
+  }
+});
+
+test('synthetic OCR policy admits exactly the four reviewed samples and remains production-disabled', () => {
+  const policy = json('software-overlay/references/mineru/ocr-policy.json');
+  assert.equal(policy.scope, 'synthetic-ocr-only');
+  assert.equal(policy.productionReady, false);
+  assert.deepEqual(policy.allowedSourceSha256, [
+    'a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3',
+    'cfd79f35299dab470e990ffb69e958ac75f3ce225a9650e82d214f43a26ea52c',
+    '120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828',
+    'b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba',
+  ]);
+});

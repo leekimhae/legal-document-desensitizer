@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-DEPLOYMENT-CHILD-INDEPENDENT-REVIEW-20261113",
+  "observedAt": "2026-11-13T12:05:42.311Z",
+  "status": "SOURCE_REVIEW_AND_11_TINY_TESTS_PASS_NOT_DEPLOYED",
+  "source": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\deploy-component-r4.ps1",
+    "bytes": 25882,
+    "sha256": "daa91b87e36e6929d159638f97006dad5e5914b484d72e3f71317671819bca2c",
+    "utf8BomPresent": true,
+    "windowsPowerShell5ParseErrors": 0
+  },
+  "tests": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\deployment\\deployment-child.test.mjs",
+    "sha256": "215edff884747121c582cf560c5990890807258a492f8caf57c68f880932c422",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "tinyZipOnly": true,
+    "realEntryNotInvoked": true
+  },
+  "checks": {
+    "zipHashedAndExtractedOnSameReadLockedStream": true,
+    "fourSourcesLockedBeforeZipAndHeldUntilFinish": true,
+    "allFourOriginalTargetsPinnedBeforeFirstWrite": true,
+    "writesOnlyFixedNewR4SoftwareRoot": true,
+    "targetsOpenReadWriteFileShareNone": true,
+    "extractionCreateNewNoOverwrite": true,
+    "ordinaryTokenAndFixedSidGuardBeforeExtraction": true,
+    "rootEmptyOwnerAndModifyGuard": true,
+    "ownerReadbackFourTargetsAndElevenDirectories": true,
+    "packageCheckOnlyNoNativeLifecycle": true,
+    "rawParallelStreamsAndNaturalExit": true,
+    "noKillRetryOrDeadline": true,
+    "allFailureEvidenceRetained": true
+  },
+  "sidFinding": {
+    "status": "WITHDRAWN_NOT_A_BUG",
+    "reason": "Get-TokenFacts omits SID but real main adds current-user SID before Assert-Identity; full producer-to-guard test now covers that chain."
+  },
+  "limitations": [
+    "Package selfcheck is package integrity/synthetic engine evidence, not OCR or Native lifecycle acceptance.",
+    "Owner readback is selected fixed paths; normal-user CreateNew extraction supplies the full deployment ownership context.",
+    "No target-machine operation occurred during this review."
+  ],
+  "executions": {
+    "guest": false,
+    "deployment": false,
+    "native": false,
+    "ocr": false,
+    "ownerOrAclChange": false
+  },
+  "gates": {
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

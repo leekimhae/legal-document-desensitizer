@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-NATIVE-NOMODEL-COMPONENT-20261113",
+  "status": "NOMODEL_COMPONENT_OVERLAY_ONLY_NOT_COMPLETE_CANDIDATE",
+  "recordedAt": "2026-11-13T11:38:31.805Z",
+  "sourceR2Head": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+  "baseBinarySource": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+  "policySource": "6198d27791c2227a76ec73244a928d80972f00d3",
+  "baseA4ZipSha256": "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+  "basisRepairZipSha256": "dc014e21996eadc7284fa53e52634a140a0ee94600434b128b724b1c822972cc",
+  "basisSoftwareManifest": {
+    "bytes": 7230805,
+    "sha256": "2dd31d0e2b206e110f3850288fae002cedb15f56923d1f8fce70b2a7f66976b6"
+  },
+  "newSoftwareManifest": {
+    "bytes": 7230805,
+    "sha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997"
+  },
+  "softwareFiles": 30448,
+  "softwareBytes": 3848758592,
+  "entries": [
+    {
+      "path": "out/native/MineruHost.exe",
+      "before": {
+        "bytes": 71680,
+        "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+      },
+      "after": {
+        "bytes": 71680,
+        "sha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789"
+      },
+      "payload": "software-overlay/out/native/MineruHost.exe"
+    },
+    {
+      "path": "references/mineru/ocr-policy.json",
+      "before": {
+        "bytes": 341,
+        "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb"
+      },
+      "after": {
+        "bytes": 415,
+        "sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+      },
+      "payload": "software-overlay/references/mineru/ocr-policy.json"
+    },
+    {
+      "path": "使用说明.txt",
+      "before": {
+        "bytes": 2405,
+        "sha256": "415466a03069657a1627cf5bdb9c4e0d64c24835443b13aeac8f25e06fe79265"
+      },
+      "after": {
+        "bytes": 2405,
+        "sha256": "4e57c338e3719dab59930f1e9de990104f18791369d5af49f26a4bca96f8b274"
+      },
+      "payload": "software-overlay/使用说明.txt"
+    },
+    {
+      "path": "便携清单.json",
+      "before": {
+        "bytes": 7230805,
+        "sha256": "893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4"
+      },
+      "after": {
+        "bytes": 7230805,
+        "sha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997"
+      },
+      "payload": "software-overlay/便携清单.json"
+    }
+  ],
+  "verification": {
+    "basisChangedRows": 1,
+    "basisChangedPath": "out/native/MineruHost.exe",
+    "basisUnchangedRows": 30446,
+    "selfManifestExcluded": true,
+    "arrayRows": 30447,
+    "declaredEntriesUnchanged": true,
+    "declaredBytesUnchanged": true,
+    "manifestByteLengthUnchanged": true,
+    "a4ChangedPayloadFiles": 4,
+    "a4ChangedManifestRows": [
+      "out/native/MineruHost.exe",
+      "references/mineru/ocr-policy.json",
+      "使用说明.txt"
+    ],
+    "a4OtherManifestRowsUnchanged": true,
+    "protectedBefore": [
+      {
+        "path": "out/native/SidecarHost.exe",
+        "bytes": 82944,
+        "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0"
+      },
+      {
+        "path": "python-core/desensitizer_core/sensitive/rules/name.py",
+        "bytes": 5776,
+        "sha256": "697a1685bc815afac8c34d68be05316f3d97c1c2f7dd2772fddf3f2fe81f06ad"
+      }
+    ],
+    "nativeDictionaryAudit": {
+      "path": "new-host-dictionary-audit.json",
+      "sha256": "207c0aaff09759f77fed8692b684c5336015a4cdeac5d59fef21fe113b4a184e",
+      "count": 13,
+      "missing": 0,
+      "extra": 0
+    }
+  },
+  "instructions": {
+    "requireFreshRoot": true,
+    "overwriteFrozenRoot": false,
+    "componentPurpose": "NoModel native integrity checks only; apply only these four pinned payloads after fresh A4 extraction",
+    "outerProbeNetworkNotClosed": true,
+    "completeCandidate": false,
+    "originalTInstaller": false,
+    "productionRecomposeCliRemainsBlocked": true
+  },
+  "nativeExecuted": false,
+  "ocr": false,
+  "G": false,
+  "full": false,
+  "functionalAcceptance": false,
+  "offlineAcceptance": false,
+  "independentEnvironmentAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

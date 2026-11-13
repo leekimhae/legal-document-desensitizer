@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-NATIVE-POLICY-CLOSURE-PLAN-20261113",
+  "observedAt": "2026-11-13T11:27:47.300Z",
+  "status": "READ_ONLY_PLAN_NOT_COMPILED",
+  "source": {
+    "root": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件",
+    "head": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+    "trackedStatusClean": true,
+    "baseBinarySource": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+    "policySource": "6198d27791c2227a76ec73244a928d80972f00d3",
+    "nativeSourcesUnchangedFromBase": true,
+    "nativeSourceFiles": [
+      {
+        "path": "tools/windows/build-mineru-host.mjs",
+        "sha256": "0d7291fd96711619a6d2a237b569aaacdb9ade601b7c3103b2fe5a2fe039eedc"
+      },
+      {
+        "path": "desktop/native/SidecarHost.cs",
+        "sha256": "602372772c83fc4bd3de97d2556ff50d04816f3a3a99b1675eadff68fcc57541"
+      },
+      {
+        "path": "tools/windows/pin-pe-volatile.mjs",
+        "sha256": "93757de30bba60a2891622f00f2febb9227355aac2edf3fba833dbadcdeb6cc0"
+      }
+    ]
+  },
+  "a4Manifest": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\releases\\终测软件\\法律文书脱敏助手-便携版\\便携清单.json",
+    "sha256": "893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4"
+  },
+  "trustedPins": {
+    "count": 13,
+    "unchanged": 12,
+    "changed": 1,
+    "rows": [
+      {
+        "path": "references/mineru/runtime-lock.json",
+        "bytes": 5223939,
+        "a4Sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+        "r2Sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+        "equal": true
+      },
+      {
+        "path": "references/mineru/advisory-policy.json",
+        "bytes": 2079,
+        "a4Sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+        "r2Sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+        "equal": true
+      },
+      {
+        "path": "references/mineru/vulnerability-review.json",
+        "bytes": 34172,
+        "a4Sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+        "r2Sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_worker.py",
+        "bytes": 13441,
+        "a4Sha256": "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd",
+        "r2Sha256": "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_adapter.py",
+        "bytes": 14256,
+        "a4Sha256": "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f",
+        "r2Sha256": "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_ocr.py",
+        "bytes": 28694,
+        "a4Sha256": "7808c52463ef3c4c0f86f9cba823521c1a3aab231f9f39a88b0c25c3a8e0f621",
+        "r2Sha256": "7808c52463ef3c4c0f86f9cba823521c1a3aab231f9f39a88b0c25c3a8e0f621",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/sidecar_worker.py",
+        "bytes": 137316,
+        "a4Sha256": "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+        "r2Sha256": "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/stdio_runtime.py",
+        "bytes": 2556,
+        "a4Sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+        "r2Sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/ocr_quality.py",
+        "bytes": 12523,
+        "a4Sha256": "8254ca3e437c115e910f5fadf4a20fcf15b925ed4eccc758ac8f5dc0d03a1d87",
+        "r2Sha256": "8254ca3e437c115e910f5fadf4a20fcf15b925ed4eccc758ac8f5dc0d03a1d87",
+        "equal": true
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_scored.py",
+        "bytes": 12572,
+        "a4Sha256": "f0854ca6d2fe43df2ba38f0439c9dc129adb49803e4e3ac40ec90d9dd745609e",
+        "r2Sha256": "f0854ca6d2fe43df2ba38f0439c9dc129adb49803e4e3ac40ec90d9dd745609e",
+        "equal": true
+      },
+      {
+        "path": "references/mineru/ocr-policy.json",
+        "bytes": 415,
+        "a4Sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+        "r2Sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+        "equal": false
+      },
+      {
+        "path": "tools/mineru/integrity.py",
+        "bytes": 14090,
+        "a4Sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56",
+        "r2Sha256": "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56",
+        "equal": true
+      },
+      {
+        "path": "tools/mineru/model_policy.py",
+        "bytes": 2007,
+        "a4Sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+        "r2Sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+        "equal": true
+      }
+    ]
+  },
+  "blockedRepair": {
+    "zipSha256": "dc014e21996eadc7284fa53e52634a140a0ee94600434b128b724b1c822972cc",
+    "softwareManifestSha256": "2dd31d0e2b206e110f3850288fae002cedb15f56923d1f8fce70b2a7f66976b6",
+    "unchangedHost": {
+      "path": "out/native/MineruHost.exe",
+      "role": "native",
+      "bytes": 71680,
+      "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+    },
+    "policySha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+    "productionCliBlocker": "BLOCKED_NATIVE_POLICY_PIN"
+  },
+  "proposedBuild": {
+    "executeNow": false,
+    "module": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\tools\\windows\\build-mineru-host.mjs",
+    "export": "buildMineruHost",
+    "call": "buildMineruHost({ outDir: <new absolute Main artifacts directory> })",
+    "rootSelection": "trusted inputs and SidecarHost.cs remain resolved from R2 module directory; outDir controls only new generated outputs",
+    "writes": [
+      "<new outDir>/MineruIntegrity.cs",
+      "<new outDir>/MineruHost.exe"
+    ],
+    "guards": [
+      "require new nonexistent outDir before invoking existing mkdir-recursive builder",
+      "bind R2 HEAD, native source SHA, compiler path/version/SHA and all 13 trusted input SHAs before and after build",
+      "compile only; no OCR/model loading/installer/guest call",
+      "record generated Integrity.cs and Host bytes/SHA; do not treat binary string presence as a runtime admission test"
+    ]
+  },
+  "existingSevenProgramPlan": {
+    "path": "artifacts/WB-08/final-closeout-20261112/network-kit/files/seven-programs.json",
+    "sha256": "f03f0adeedb76100b611a79e1f2a968953ed960a74dd4f538c669c246339ebb1",
+    "programs": [
+      {
+        "relativePath": "runtime/electron/electron.exe",
+        "bytes": 245289472,
+        "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+      },
+      {
+        "relativePath": ".runtime/python/python.exe",
+        "bytes": 104952,
+        "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+      },
+      {
+        "relativePath": ".runtime/mineru-3.4.5-cpu/python/python.exe",
+        "bytes": 104952,
+        "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+      },
+      {
+        "relativePath": "out/native/MineruHost.exe",
+        "bytes": 71680,
+        "sha256": "f8c0963720ebe8d03e2b8e7107fe28ce351cd5a51acd196174e41e694b10ad8e"
+      },
+      {
+        "relativePath": "out/native/SidecarHost.exe",
+        "bytes": 82944,
+        "sha256": "478ff2c7ef94ad85345ba2df08385c6ea8ffc3ecec84e1e2ade31fa3fa6f1fa0"
+      },
+      {
+        "relativePath": "out/native/PathBroker.exe",
+        "bytes": 41984,
+        "sha256": "74ce9f01ebec940191c753f8f4eb0c9004671239bdedac049b393f97fb01fd29"
+      },
+      {
+        "relativePath": "out/native/SecretPrompt.exe",
+        "bytes": 10752,
+        "sha256": "a89c4b95a2b3bbcace21eccc60cc5ba0634b23762b844b9fee1606f704991482"
+      }
+    ],
+    "affectedProgram": "out/native/MineruHost.exe",
+    "otherSix": "must remain identical to pinned A4; no current rebuild or remeasurement performed"
+  },
+  "requiredBindings": [
+    {
+      "layer": "software",
+      "paths": [
+        "软件/法律文书脱敏助手-便携版/out/native/MineruHost.exe",
+        "软件/法律文书脱敏助手-便携版/references/mineru/ocr-policy.json",
+        "软件/法律文书脱敏助手-便携版/便携清单.json",
+        "软件/法律文书脱敏助手-便携版/使用说明.txt"
+      ],
+      "changes": "add new Host SHA/bytes alongside policy; recompute manifest entries/declared total/self excluded SHA and README fixed point"
+    },
+    {
+      "layer": "network",
+      "paths": [
+        "工具/应用禁网/seven-programs.json",
+        "工具/应用禁网/set-target-app-network.ps1",
+        "工具/应用禁网/kit-manifest.json"
+      ],
+      "changes": "replace only MineruHost program pin among 7, bind new plan digest in PowerShell and regenerate member hashes; preserve original T artifacts and create separately reviewed new scope"
+    },
+    {
+      "layer": "authorization",
+      "paths": [
+        "工具/授权负例/probe-main.cjs"
+      ],
+      "changes": "bind new software manifest digest and retain all existing rejection cases"
+    },
+    {
+      "layer": "outer identity",
+      "paths": [
+        "版本与素材清单.json"
+      ],
+      "changes": "software manifest/total, updated helper hashes, separate base binary source versus newly derived Host source/build evidence; acceptance flags remain false"
+    },
+    {
+      "layer": "delta/carrier",
+      "paths": [
+        "new repair-manifest.json",
+        "new repair ZIP",
+        "new full carrier receipt"
+      ],
+      "changes": "new reviewed payload scope includes Host and all actually affected metadata/tools; new before/after bytes and SHAs, delta ZIP SHA, exact change count; do not reuse old five-file pins or hardcoded exactly-five gate"
+    },
+    {
+      "layer": "VM supplement",
+      "paths": [
+        "tools/wb08/build-vm-acceptance-kit.mjs",
+        "new supplement plan/network/kit manifests/root manifest"
+      ],
+      "changes": "old fixed seven-pins-unchanged constraint cannot admit changed Host; require a new reviewed derivation/scope with only one program pin delta and new candidate/bundle/Chinese-root binding, preserve original T core and existing VM supplement"
+    },
+    {
+      "layer": "collector",
+      "paths": [
+        "new VM collector context and package manifests"
+      ],
+      "changes": "collector has no Host exe hash in inspected core; change only fixed identity/path/scope when fresh guest root requires it, preserve all token/identity/fail-closed limits"
+    }
+  ],
+  "orderedPlan": [
+    "freeze and audit R2/A4/13 trusted inputs and source hashes",
+    "only after authorization compile existing R2 build function into a new Main artifact directory",
+    "prove generated integrity dictionary has exact 13 entries and only OCR policy differs; test real integrity admission without loading OCR, then record Host SHA",
+    "build a new complete delta including Host plus metadata/network/probe/identity bindings and their synthetic failure tests",
+    "review and independently validate new delta and streaming full carrier; current production CLI stays blocked until new scope/pins are explicitly reviewed",
+    "in guest verify existing local A4 SHA, extract to a fresh Chinese root, overlay only newly pinned delta, verify complete software/member digests and refreshed VM tool scope; then separately authorized one OCR"
+  ],
+  "testsBeforeAnyGuestOcr": [
+    "13-entry exact-set and only-policy-delta tests; missing/extra/old-policy rejection",
+    "Host integrity behavior acceptance/rejection test that does not infer safety from embedded string presence and does not load model/OCR",
+    "software manifest self-exclusion/bytes/README fixed point, 7-exe only-one-delta plan binding, authorization manifest pin, outer identity false gates",
+    "new fixed-scope delta and carrier synthetic ZIP tests with all current path/source/payload/publication-race cases",
+    "network PowerShell mock and both shells synthetic tests retain new-group-only seven rules, existing group/global rules and original T preservation; collector identity/token/path negative tests where changed"
+  ],
+  "limits": {
+    "compiled": false,
+    "productionZipCreated": false,
+    "guestOperations": false,
+    "ocr": false,
+    "actualAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}

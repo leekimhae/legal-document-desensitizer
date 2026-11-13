@@ -1,0 +1,111 @@
+{
+    "schemaVersion":  1,
+    "task":  "WB08-NEW-MINERU-INDEPENDENT-PIN-REVIEW-20261113",
+    "observedAt":  "2026-11-13T19:38:45.9069674+08:00",
+    "method":  "Independent ReflectionOnlyLoadFrom and full IL operand decode; no cctor or Main invocation",
+    "assembly":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\build\\MineruHost.exe",
+    "assemblySha256":  "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789",
+    "assemblyReflectionOnly":  true,
+    "typeInitializerIlBytes":  221,
+    "pairCount":  13,
+    "pairs":  [
+                  {
+                      "path":  "references/mineru/runtime-lock.json",
+                      "expectedSha256":  "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+                      "actualSha256":  "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+                      "matches":  true,
+                      "actualBytes":  5223939
+                  },
+                  {
+                      "path":  "references/mineru/advisory-policy.json",
+                      "expectedSha256":  "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+                      "actualSha256":  "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+                      "matches":  true,
+                      "actualBytes":  2079
+                  },
+                  {
+                      "path":  "references/mineru/vulnerability-review.json",
+                      "expectedSha256":  "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+                      "actualSha256":  "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+                      "matches":  true,
+                      "actualBytes":  34172
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/mineru_worker.py",
+                      "expectedSha256":  "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd",
+                      "actualSha256":  "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd",
+                      "matches":  true,
+                      "actualBytes":  13441
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/mineru_adapter.py",
+                      "expectedSha256":  "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f",
+                      "actualSha256":  "6c1ae7472eb2866ff78ad1245557047af8ad50f92dd6cfe3122fd74e1092069f",
+                      "matches":  true,
+                      "actualBytes":  14256
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/mineru_ocr.py",
+                      "expectedSha256":  "7808c52463ef3c4c0f86f9cba823521c1a3aab231f9f39a88b0c25c3a8e0f621",
+                      "actualSha256":  "7808c52463ef3c4c0f86f9cba823521c1a3aab231f9f39a88b0c25c3a8e0f621",
+                      "matches":  true,
+                      "actualBytes":  28694
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/sidecar_worker.py",
+                      "expectedSha256":  "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+                      "actualSha256":  "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+                      "matches":  true,
+                      "actualBytes":  137316
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/stdio_runtime.py",
+                      "expectedSha256":  "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+                      "actualSha256":  "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+                      "matches":  true,
+                      "actualBytes":  2556
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/ocr_quality.py",
+                      "expectedSha256":  "8254ca3e437c115e910f5fadf4a20fcf15b925ed4eccc758ac8f5dc0d03a1d87",
+                      "actualSha256":  "8254ca3e437c115e910f5fadf4a20fcf15b925ed4eccc758ac8f5dc0d03a1d87",
+                      "matches":  true,
+                      "actualBytes":  12523
+                  },
+                  {
+                      "path":  "python-core/desensitizer_core/mineru_scored.py",
+                      "expectedSha256":  "f0854ca6d2fe43df2ba38f0439c9dc129adb49803e4e3ac40ec90d9dd745609e",
+                      "actualSha256":  "f0854ca6d2fe43df2ba38f0439c9dc129adb49803e4e3ac40ec90d9dd745609e",
+                      "matches":  true,
+                      "actualBytes":  12572
+                  },
+                  {
+                      "path":  "references/mineru/ocr-policy.json",
+                      "expectedSha256":  "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+                      "actualSha256":  "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+                      "matches":  true,
+                      "actualBytes":  415
+                  },
+                  {
+                      "path":  "tools/mineru/integrity.py",
+                      "expectedSha256":  "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56",
+                      "actualSha256":  "4ca4dbfe5f441acbc8a08267c6390a08c561f4d2c2db534c7029c19b0aeb0f56",
+                      "matches":  true,
+                      "actualBytes":  14090
+                  },
+                  {
+                      "path":  "tools/mineru/model_policy.py",
+                      "expectedSha256":  "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+                      "actualSha256":  "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+                      "matches":  true,
+                      "actualBytes":  2007
+                  }
+              ],
+    "allConsistent":  true,
+    "nativeExecuted":  false,
+    "compiledByThisReviewer":  false,
+    "ocrExecuted":  false,
+    "guestRequested":  false,
+    "actualAcceptance":  false,
+    "productionReady":  false
+}

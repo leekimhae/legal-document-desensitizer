@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { validateQaManifest } from '../../tools/wb08/vm-native-preflight/policy.mjs';
 
 const root = new URL('../../artifacts/WB-08/native-pin-candidate-20261113/', import.meta.url);
 const bytes = name => readFileSync(new URL(name, root));
@@ -118,4 +119,54 @@ test('synthetic OCR policy admits exactly the four reviewed samples and remains 
     '120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828',
     'b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba',
   ]);
+});
+
+test('actual R4 deployment is ordinary-user owned with a natural complete package self-check', () => {
+  const prefix = 'deployment-evidence/component-deployment-r4-20261113';
+  const record = json(prefix + '.json');
+  assert.equal(record.status, 'DEPLOYED_NOMODEL_PACKAGECHECK_PASS');
+  assert.equal(record.identity.tokenElevation, false);
+  assert.equal(record.identity.isInRoleAdministrator, false);
+  assert.equal(record.identity.tokenIntegrityRid, 8192);
+  assert.equal(record.identity.sessionId, 1);
+  assert.equal(record.extractedFiles, 30475);
+  assert.equal(record.overlayFiles, 4);
+  assert.deepEqual(record.softwareTotals, { files: 30448, bytes: 3848758592 });
+  assert.equal(record.mainProcess.naturalExit, true);
+  assert.equal(record.mainProcess.captureComplete, true);
+  assert.equal(record.mainProcess.exitCode, 0);
+  assert.equal(bytes(prefix + '.stderr.log').length, 0);
+  assert.equal(bytes(prefix + '.stdout.log').length, 1340);
+  assert.equal(record.packageCheck.passed, true);
+  assert.equal(record.packageCheck.report.counts.verifiedEntries, 30447);
+  assert.equal(record.packageCheck.report.counts.missingEntries, 0);
+  assert.equal(record.packageCheck.report.counts.mismatchedEntries, 0);
+  for (const owner of record.ownerReadback) assert.equal(owner.ownerSid, record.identity.sid);
+  assert.equal(record.nativeLifecycleInvoked, false);
+  assert.equal(record.ocrInvoked, false);
+  const index = json('deployment-evidence/evidence-manifest.json');
+  for (const entry of index.entries) {
+    const raw = bytes('deployment-evidence/' + entry.path);
+    assert.equal(raw.length, entry.bytes);
+    assert.equal(hash(raw), entry.sha256);
+  }
+});
+
+test('deployment task is naturally cleaned and the next exact no-model manifest only binds committed files', () => {
+  const closed = json('deployment-evidence/component-deployment-r4-task-closeout.json');
+  assert.equal(closed.cleanup, true);
+  assert.equal(closed.lastTaskResult, 0);
+  assert.equal(closed.stateBefore, 'Ready');
+  assert.equal(closed.nativeLaunched, false);
+  const plan = json('execution-inputs/native-run-plan.json');
+  const base = 'execution-inputs/native-preflight-r4/' + plan.runId + '/';
+  const raw = bytes(base + 'qa-manifest.json');
+  const qa = validateQaManifest(JSON.parse(raw));
+  assert.equal(hash(raw), closed.qaManifestSha256);
+  assert.equal(hash(raw), plan.qaManifestSha256);
+  assert.equal(qa.sourceCommit, 'd8e570192a866761e1da3643f9557602670cb727');
+  for (const [name, digest] of Object.entries(qa.files)) assert.equal(hash(bytes(base + name)), digest);
+  assert.equal(plan.requiresSuccessfulDeploymentBeforeLaunch, true);
+  assert.equal(plan.business, false);
+  assert.equal(plan.ocr, false);
 });

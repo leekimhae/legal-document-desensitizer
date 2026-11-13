@@ -1,0 +1,203 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_FIXED_R4_NOMODEL_COMPONENT_DEPLOYMENT",
+    "status":  "DEPLOYED_NOMODEL_PACKAGECHECK_PASS",
+    "stage":  "finished",
+    "startedAtUtc":  "2026-11-13T12:17:43.7654826+00:00",
+    "updatedAtUtc":  "2026-11-13T12:24:40.2508641+00:00",
+    "identity":  {
+                     "identity":  "DESKTOP-NTBK127\\小李",
+                     "userProfile":  "C:\\Users\\小李",
+                     "pid":  2464,
+                     "sessionId":  1,
+                     "isInRoleAdministrator":  false,
+                     "tokenElevation":  false,
+                     "tokenElevationType":  3,
+                     "tokenIntegrityRid":  8192,
+                     "userInteractive":  true,
+                     "sid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                 },
+    "newRoot":  "C:\\WB08独立验收-R4-20261113",
+    "softwareRoot":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+    "componentManifestSha256":  "7ff815b18515ec9895c8ab44335e318b3db8a5d1c8499386629ed8eabcc262d6",
+    "sourceZipSha256":  "a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a",
+    "extractedFiles":  30475,
+    "overlayFiles":  4,
+    "softwareTotals":  {
+                           "files":  30448,
+                           "bytes":  3848758592
+                       },
+    "mainProcess":  {
+                        "pid":  7048,
+                        "exitCode":  0,
+                        "naturalExit":  true,
+                        "captureComplete":  true,
+                        "stdoutPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.stdout.log",
+                        "stderrPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.stderr.log",
+                        "stdoutBytes":  1340,
+                        "stderrBytes":  0
+                    },
+    "packageCheck":  {
+                         "passed":  true,
+                         "markerCount":  1,
+                         "parsed":  true,
+                         "checks":  {
+                                        "exitZero":  true,
+                                        "okMarker":  true,
+                                        "noProblems":  true,
+                                        "noMissing":  true,
+                                        "noMismatch":  true,
+                                        "verifiedPositive":  true,
+                                        "electron":  true,
+                                        "python":  true,
+                                        "engine":  true,
+                                        "launchInside":  true
+                                    },
+                         "report":  {
+                                        "conclusion":  "PORTABLE-SELF-CHECK-OK",
+                                        "problems":  [
+
+                                                     ],
+                                        "profile":  "full",
+                                        "appVersion":  "0.1.0",
+                                        "rootIsLauncherParent":  true,
+                                        "counts":  {
+                                                       "declaredEntries":  30448,
+                                                       "declaredBytes":  3848758592,
+                                                       "countedEntries":  30448,
+                                                       "countedBytes":  3848758592,
+                                                       "verifiedEntries":  30447,
+                                                       "missingEntries":  0,
+                                                       "mismatchedEntries":  0,
+                                                       "manifestBytes":  7230805
+                                                   },
+                                        "runtime":  {
+                                                        "electron":  {
+                                                                         "path":  "runtime/electron/electron.exe",
+                                                                         "insideRoot":  true,
+                                                                         "status":  0,
+                                                                         "version":  "v44.1.1"
+                                                                     },
+                                                        "python":  {
+                                                                       "path":  ".runtime/python/python.exe",
+                                                                       "insideRoot":  true,
+                                                                       "status":  0,
+                                                                       "version":  "Python 3.12.10"
+                                                                   }
+                                                    },
+                                        "engine":  {
+                                                       "coreInsideRoot":  true,
+                                                       "status":  0,
+                                                       "report":  {
+                                                                      "policyVersion":  "sensitive-policy-v2",
+                                                                      "ruleSetVersion":  "sensitive-rules-v4",
+                                                                      "catalogSize":  12,
+                                                                      "implementedSize":  12,
+                                                                      "findingCount":  1,
+                                                                      "verifiedCount":  1,
+                                                                      "categoriesFound":  [
+                                                                                              "email"
+                                                                                          ],
+                                                                      "enabledCount":  1,
+                                                                      "disabledCount":  11,
+                                                                      "elapsedMs":  0.121
+                                                                  },
+                                                       "stderrBytes":  0,
+                                                       "stderrTail":  "",
+                                                       "stdoutTail":  "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v4\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+                                                   },
+                                        "launch":  {
+                                                       "program":  "runtime/electron/electron.exe",
+                                                       "programInsideRoot":  true,
+                                                       "argumentsInsideRoot":  true,
+                                                       "applicationManifestPresent":  true
+                                                   }
+                                    }
+                     },
+    "error":  null,
+    "selfcheckOnly":  true,
+    "nativeLifecycleInvoked":  false,
+    "ocrInvoked":  false,
+    "completeCandidate":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "ownerReadback":  [
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\out\\native",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\runtime\\electron",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\.runtime\\python",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\.runtime\\markitdown-0.1.7",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\.runtime\\mineru-3.4.5-cpu\\python",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\python-core",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\python-core\\desensitizer_core",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\tools",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\tools\\mineru",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\references\\mineru",
+                              "kind":  "directory",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\out\\native\\MineruHost.exe",
+                              "kind":  "file",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\references\\mineru\\ocr-policy.json",
+                              "kind":  "file",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\使用说明.txt",
+                              "kind":  "file",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          },
+                          {
+                              "path":  "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\便携清单.json",
+                              "kind":  "file",
+                              "ownerSid":  "S-1-5-21-2495684262-3924623351-999977332-1001"
+                          }
+                      ]
+}

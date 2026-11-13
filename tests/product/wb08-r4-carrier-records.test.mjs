@@ -101,3 +101,23 @@ test('concrete next run freezes seven inputs and exact driver bytes while approv
   assert.equal(manifest.prerequisites.network.sha256, sha(bytes(base + 'network-status.json')));
   assert.equal(manifest.prerequisites.network.declaredStatus, 'NETWORK_UNVERIFIED');
 });
+
+test('actual guest outer update closes all 27 members and preserves the original metadata', () => {
+  const report = json('business-preparation/guest-outer-updated.json');
+  const planBytes = bytes('business-preparation/outer-update-plan.json');
+  assert.equal(sha(planBytes), 'af1d23abca226066e26c037d5022ca53377d5dce4c31bd185206e346d1aae86e');
+  const plan = JSON.parse(planBytes);
+  assert.equal(plan.entries.length, 13);
+  assert.equal(report.status, 'R4_ALL_27_OUTER_MEMBERS_READBACK_PASS');
+  assert.equal(report.updated, 13);
+  assert.equal(report.originalsPreserved, true);
+  for (const key of ['softwareModified', 'businessStarted', 'ocr', 'budgetConsumed']) assert.equal(report[key], false);
+  const expected = json('outer-records.json').map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 }));
+  assert.deepEqual(report.entries, expected);
+  for (const row of plan.entries) {
+    const raw = Buffer.from(row.dataBase64, 'base64');
+    assert.equal(raw.length, row.bytes);
+    assert.equal(sha(raw), row.sha256);
+    assert.equal(row.sha256, expected.find(item => item.path === row.path).sha256);
+  }
+});

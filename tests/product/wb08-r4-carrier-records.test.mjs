@@ -159,3 +159,23 @@ test('current guest sleep and physical host ledger are read-only and contain no 
   assert.equal(host.budgetConsumed, false);
   assert.equal(host.submitCalled, false);
 });
+
+test('actual guest entrypoint check closes the exact eleven files before new approval', () => {
+  const base = 'business-preparation/d8434752-3f46-4f49-828e-ca6ae05f81bb/';
+  const raw = bytes(base + 'entrypoint-r2/guest-entrypoint-ready.json');
+  const guest = JSON.parse(raw), packet = json(base + 'entrypoint-r2/entrypoint-packet.json');
+  assert.equal(guest.status, 'FIXED_ENTRYPOINT_DEPLOYED_PLAN_CHECK_PASS_NO_BUSINESS');
+  assert.deepEqual(guest.entries, packet.entries);
+  for (const key of ['runId', 'runManifestSha256', 'launchManifestSha256', 'wrapperSha256']) assert.equal(guest[key], packet[key]);
+  assert.equal(guest.taskCommandCharacters, 22355);
+  assert.equal(guest.sourceCount, 8);
+  for (const key of ['taskAbsent', 'hostReceiptAbsent', 'guestBudgetAbsent']) assert.equal(guest[key], true);
+  for (const key of ['schedulerInvoked', 'businessStarted', 'ocr', 'budgetConsumed']) assert.equal(guest[key], false);
+  const review = json(base + 'admission-review.json');
+  assert.equal(review.guestPlanReceiptSha256, sha(raw));
+  assert.equal(review.manifestSha256, guest.runManifestSha256);
+  assert.equal(review.launchManifestSha256, guest.launchManifestSha256);
+  assert.equal(review.reviewed, true);
+  assert.equal(review.blockingFindings, 0);
+  for (const key of ['newUserApprovalReceived', 'hostBudgetConsumed', 'guestBudgetConsumed', 'functionalAcceptance']) assert.equal(review[key], false);
+});

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-FULL-BATCH-R4-20261113",
+  "runId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+  "manifestSha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e",
+  "launchManifestSha256": "b34ccd818d39f32b46e4f40629b415db90db92f8edacdcccfc2bc78566f4cb70",
+  "wrapperSha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba",
+  "reviewed": true,
+  "blockingFindings": 0,
+  "reviewedAt": "2026-11-13T15:37:34.723Z",
+  "guestPlanReceiptSha256": "dbdc45a080ec4f27c3d91a7036969feaeb11aa988af97aba50529a52397088f0",
+  "sourceCommit": "a56e5bf4",
+  "scope": "Exactly one import/automatic-parse batch: six synthetic positive inputs and separate corrupt-PDF negative; one scan; stop and preserve on failure; arranged chooser not native UI proof",
+  "independentReviews": [
+    "verification/business-host-integration-independent-review.json",
+    "verification/business-gui-wrapper-independent-review.json"
+  ],
+  "networkStatus": "NETWORK_UNVERIFIED",
+  "nativeChooserVerified": false,
+  "newUserApprovalReceived": false,
+  "hostBudgetConsumed": false,
+  "guestBudgetConsumed": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

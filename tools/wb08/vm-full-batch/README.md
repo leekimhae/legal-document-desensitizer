@@ -1,0 +1,63 @@
+# WB08 VM import/parse phase driver
+
+This is a separate QA entry for the fixed 2026-11-13 VM. It does not modify the portable software or the old journey runners. It is not G, full regression, a native chooser test, or complete functional acceptance.
+
+## Runtime files to package
+
+Preserve these relative paths from the repository:
+
+- `tools/wb08/vm-full-batch/main.mjs`
+- `tools/wb08/vm-full-batch/policy.mjs`
+- `tools/wb08/vm-full-batch/flow.mjs`
+- `tools/wb08/vm-full-batch/token-proof.ps1`
+- `tools/wb08/vm-full-batch/package.json`
+- `tools/portable/journey/ui-controls.mjs`
+- `tools/portable/journey/ui-ipc-observer.mjs`
+- `tools/portable/journey/capture-page.mjs`
+
+The last three files must retain the hashes in `HELPERS` and match source commit `5c1108ac230d6e3c8e6edec9a8ff2bd92559b485`. No npm packages, development Node/Python, old journey main, or engine journey script are needed in the VM. Use only the fixed candidate's Electron binary, with `ELECTRON_RUN_AS_NODE`, `ELECTRON_RENDERER_URL`, and `T011_SMOKE` removed before launch. The driver also clears these inherited variables before importing production Main.
+
+The QA package's `main` is `./main.mjs`; `wb08CandidateIdentity` separately pins the real candidate's name/version/productName and `main: ./out/main/index.js`. The candidate package itself is never edited.
+
+## Binding required before execution
+
+The entry accepts only `--wb08-run-manifest <file> --wb08-run-sha256 <sha256>`. The caller independently reviews and fixes that manifest and its hash before any actual run.
+
+Required manifest properties are defined and validated in `validateRunManifest()`:
+
+- `schemaVersion: 1`, the exact `task`, UUID-v4 `runId`, source commit and candidate/manifest/new-scan hashes from `SCOPE`.
+- `attemptBudget: 1`, `phase: import-parse-only`.
+- `hostBudgetReceiptPath` and `hostBudgetReceiptSha256`: guest path and exact byte SHA of the original host-consumed budget receipt copy. Minimum receipt JSON: `{schemaVersion:1,runId,candidateZipSha256,scanSha256,consumedBeforeLaunch:true}`. If `task` is present it must equal `SCOPE.task`. Run/candidate/scan must match this manifest and fixed scope.
+- `inputs`: exactly the seven `MATERIALS` rows, each with `group`, `relativePath`, `bytes`, and `sha256`. Reviewer-only truth is not an input.
+- `driverFiles`: SHA256 for precisely `main.mjs`, `policy.mjs`, `flow.mjs`, `token-proof.ps1`, and `package.json`.
+- `deadlines`: explicit observation bounds `startupMs`, `actionMs`, `positiveBatchMs`, `negativeBatchMs`, `shutdownMs`. These do not alter production timeouts. Production's real auto batch request must still contain `timeoutMs: 840000`.
+- `prerequisites.selfcheck`: JSON evidence `path` and SHA256. It must report `PASS_PACKAGE_SELFCHECK_NON_ELEVATED`, `cleanup: true`, and this exact software root.
+- `prerequisites.network`: JSON evidence `path`, SHA256 and an explicit `declaredStatus`: `NETWORK_UNVERIFIED`, `RULES_ONLY`, or `REVIEWED_APP_DENIAL_EVIDENCE`. The declaration is recorded as caller supplied; it does not promote offline acceptance.
+
+The actual Electron process is checked using read-only token APIs before production Main loads. It must belong to the fixed user, have no elevation or active administrator role, medium integrity, and interactive session 1. Membership in the Administrators group by itself is not rejected.
+
+## Execution and evidence boundaries
+
+The fresh VM workspace root must be absent or empty before production Main loads. Production startup recovery itself creates runtime directories; after boot only plain, non-reparse `.sidecar-runtime`, `.mineru-runtime`, `.mineru-diagnostics` directories and this run's owned UUIDs are permitted. Unknown entries, `.v2-creation-*` and foreign UUIDs are refused. Existing output contents, run directories or either once marker are refused. Protected V2 manifests are not decrypted.
+
+The host must complete read-only candidate/sample admission **before** consuming its budget. It then creates an exclusive consumption ledger outside the VM, commits that host evidence locally, transfers the receipt's original bytes and fixes the receipt SHA before launch. VM snapshot rollback does not restore this host budget. The host launcher must never replay a consumed run or automatically issue a new budget. The guest verifies the receipt copy's hash and bindings; it cannot prove the live host ledger state or replace that external launch gate. Rolling back a VM can roll back guest markers and copies, so the guest marker alone is insufficient. A consumed host budget remains consumed even if a later preflight fails.
+
+`host-budget.mjs` is the physical-host consumption boundary. `plannedReceiptBytes()` only computes proposed bytes. `consumeAndSubmit()` requires approval bound to the exact run UUID and manifest SHA, writes a `wx`/fsync ledger keyed by scan rather than run UUID, and preserves it on every later failure. Its seal port must locally commit both ledger and original receipt bytes, returning the commit and their exact SHA values; the submission port is called once only after those bindings are checked again. That port must return `{accepted:true}` only when the remote launch was accepted; a resolved rejection also fails closed. The host integration, reviewed admission and genuine user authorization remain the caller's responsibility. Fixture tests use independent temporary directories and never the real host budget directory.
+
+The driver independently checks the candidate's original `references/mineru/ocr-policy.json` against the fixed portable manifest and requires that its synthetic-only allowlist admits the new scan. The pure `validateCandidateOcrPolicy()` can also serve the host's pre-consumption check. **The current fixed ZIP `a4fe930a...62578a` does not admit `b5d6b2c4...5296ba`: it must return `SCAN_NOT_ADMITTED_BY_CANDIDATE` before production Main loads or any case is imported.** Do not consume a budget, edit the guest policy, substitute an old scan or broaden the policy to force execution. A legitimately corrected candidate and new source/hash bindings require separate preparation and review.
+
+Both cases use delivered DOM controls for creation and import. Each native chooser answer is a single exact rule, recorded as `arranged: true, nativeUiVerified: false`. Unexpected chooser calls are recorded and rejected. Native chooser operation remains unverified.
+
+The driver reserves the global positive once marker with exclusive creation and file synchronization after actual six-material import, before clicking the delivered `parse-pending` button. The marker binds candidate/run/new-scan/host-receipt hashes and actual workspace/material IDs. It is the second layer and is never reset or deleted. The negative has a separate exclusive reservation. There is no automatic retry or same-label replacement case.
+
+Only the delivered auto batch button starts parsing. The driver does not call `route-material`, force an engine, modify production deadlines, or substitute a controller. It observes production monitor responses; it reads final routes through the unchanged public bridge only after the batch is terminal. Both groups require `batch.state === completed` with no batch error; failed/cancelled batches stop even if every item is terminal. All positive members and real routes/jobs must succeed. The fixed corrupt PDF's error whitelist contains only production `INVALID_PDF`. All other errors, including `MARKITDOWN_RUNTIME_INTEGRITY`, `PROTOCOL_ERROR`, `MEMORY_LIMIT`, `RESOURCE_LIMIT`, `FORBIDDEN` and unknown codes, are explicitly not expected. A final `INVALID_PDF` cannot hide another failed attempt's infrastructure error. Evidence is retained for review and never promotes overall acceptance.
+
+Each run writes `events.jsonl`, page captures and `result.json` under `SCOPE.evidenceRoot/<runId>`. The transcript preserves actual source hashes, route IDs, attempt job IDs, durations, batch members and monotonic observation times; it does not invent missing job or content fields. A positive failure stops later steps without retry and leaves the negative unexecuted.
+
+Shutdown uses `window.close()` and production `app.quit()`. The driver records window/quit/process-exit events and never calls `app.exit()` or `process.exit()`. A shutdown deadline records failure without forcing an exit. The external caller must still verify the process terminal and any required native cleanup; window closure is not ACL/lease cleanup or power-loss evidence.
+
+The successful phase result is `IMPORT_PARSE_OBSERVED_REVIEW_REQUIRED`. Every overall functional/offline/formal/distribution/production gate remains false. Content review, recovery's native password prompt, signatures, actual network denial, system DPI and remaining acceptance matrices are separate work.
+
+## Preparation checks performed without the VM
+
+`tests/product/wb08-vm-full-batch.test.mjs` tests pure policy and a synthetic flow port. It never imports the Electron main, invokes token APIs, starts the candidate, runs OCR or executes G/full. The root task owns final review, run binding, broader required checks and the phase commit.

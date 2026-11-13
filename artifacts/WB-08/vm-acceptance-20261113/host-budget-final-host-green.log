@@ -1,0 +1,16 @@
+✔ unapproved or changed manifest never consumes a host budget or submits (10.1191ms)
+✔ approved launch durably consumes before seal and submits only the sealed receipt (4.6434ms)
+✔ a consumed scan cannot launch again even with a different run ID (5.1453ms)
+✔ seal or submission failure preserves the consumed marker instead of retrying (8.0711ms)
+✔ a resolved transport rejection is not a successful submission and cannot replenish the budget (10.4657ms)
+✔ an unbound seal or receipt tampering never submits and keeps the reservation (6.8176ms)
+✔ a redirected ledger parent cannot move the budget into a rollbackable location (2.7962ms)
+✔ the guest machine cannot impersonate the outside-VM budget authority (1.2179ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.3081

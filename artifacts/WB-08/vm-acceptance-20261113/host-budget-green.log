@@ -1,0 +1,32 @@
+✔ unapproved or changed manifest never consumes a host budget or submits (11.1994ms)
+✔ approved launch durably consumes before seal and submits only the sealed receipt (6.8397ms)
+✔ a consumed scan cannot launch again even with a different run ID (8.4663ms)
+✔ seal or submission failure preserves the consumed marker instead of retrying (14.9001ms)
+✔ a resolved transport rejection is not a successful submission and cannot replenish the budget (16.4111ms)
+✔ an unbound seal or receipt tampering never submits and keeps the reservation (11.0108ms)
+✖ a redirected ledger parent cannot move the budget into a rollbackable location (2.3557ms)
+✔ the guest machine cannot impersonate the outside-VM budget authority (1.5483ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.6287
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-host-budget.test.mjs:118:1
+✖ a redirected ledger parent cannot move the budget into a rollbackable location (2.3557ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{ba29d161-45ff-4006-9873-a5510595f5cd}\Temp\wb08-host-budget-VcR38Y\real' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{ba29d161-45ff-4006-9873-a5510595f5cd}\Temp\wb08-host-budget-VcR38Y\alias'
+      at symlinkSync (node:fs:1937:11)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-budget.test.mjs:121:38)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ba29d161-45ff-4006-9873-a5510595f5cd}\\Temp\\wb08-host-budget-VcR38Y\\real',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ba29d161-45ff-4006-9873-a5510595f5cd}\\Temp\\wb08-host-budget-VcR38Y\\alias'
+  }

@@ -60,7 +60,9 @@ host.prepare(installRoot固定, recoveryRoot独立, jobId新UUID)
   → Host 自然 close，exitCode=0、无 signal
 ```
 
-帧格式、完整字段与控制参数对照 `desktop/electron/sidecar/host-transport.ts` 与 `desktop/native/SidecarHost.cs`：UInt32BE 四字节长度 + UTF-8 JSON，Host 事件完整 identity、字段和顺序均严格检查。不存在 ready/capability/request 捷径。worker 在首次 `read_message` 后才进入初始化；客户端永远不向它发送请求。独立 Node 解码器使用 JSON.parse，没有复用生产 TypeScript strictJson 的重复键拒绝；此入口仅信任已核 SHA、以字典序列化事件的固定 Host，不作为任意外部 JSON 流的通用安全解析器。
+帧格式、完整字段与控制参数固定对照 R2 `1eb769746b6c912c5fffdbf18dc20f22035c0c38` 的 `host-transport.ts`、`mineru-diagnostics.ts`、`ipc-contract.ts`、`strict-json.ts`、`supervisor.ts` 和 `SidecarHost.cs`，不从当前 Main 漂移源码推断该 Host 的协议。UInt32BE 四字节长度 + UTF-8 JSON，Host 事件完整 identity、字段和顺序均严格检查；独立 Node 解码器移植该版 strictJson 的重复键（含转义同名键）和32层深度拒绝。不存在 ready/capability/request 捷径。worker 在首次 `read_message` 后才进入初始化；客户端永远不向它发送请求。
+
+合法 `diagnostic` 帧允许夹在生命周期事件间，严格要求七个外层字段和八个 payload 字段，所有 nullable 字段也必须出现。枚举、数值范围、code白名单均与上述固定R2一致；`native`、`worker`各自从1连续递增，最大128。帧单独保存到 outcome.diagnostics 和 kind=diagnostic 的证据，不进入 outcome.events，不发送控制、不推进阶段、不延长时限、不据 outcome=failed/passed 决定生命周期成败；elapsedMs也不另加全局单调或当前阶段一致要求。真实prepared/started/exited/cleaned仍全部必要。异步fake peer覆盖实际Run02首帧、正常九条Native诊断、两来源交错及恶意字段/序号/重复键变体。
 
 `prepared` 证明 profile/候选完整性/运行时代码 ACL 准备成功，未证明 Job。`started` 根据已钉定 Host 的 Check 调用顺序，证明 Job 创建及限制、零 capability AppContainer CreateProcess、AssignProcessToJob 均已被系统接受。这是生产代码控制流推导的事实，不是另一次 worker token 或网络拒绝观测。未测试模型初始化、socket 拒绝、材料 grant 或 OCR；不据此确定旧 `ISOLATION_REQUIRED` 的来源。
 
@@ -73,6 +75,8 @@ host.prepare(installRoot固定, recoveryRoot独立, jobId新UUID)
 每次创建全新 `C:\Users\Public\Documents\WB08-Acceptance\scratch\native-preflight-<runId>\recovery`，不引用 app dataRoot/workspaces。任何既有 run 根或 active lock 都拒绝使用。发生错误事件、越序/坏帧、超时、非零/提前退出或清理不完整即失败，不重试；只可终止本客户端创建的那个 Host，不按进程名杀其他进程。故障时保留 scratch、journal、所有证据及 active lock，交给人工审核后决定恢复，不自动重跑/清除。
 
 成功需整链、Host 自然 exit0、recovery 目录为空，并成功移除本次 active lock。成功也保留证据。仅收到 cleaned、杀进程退出、截断输出或 fake 测试通过都不能记真实前置通过。
+
+Run02 `dc9d2c16-db0e-4c09-b979-a5e37c08d2c9` 因旧QA拒绝合法首条diagnostic而终止Host，是真实Host已启动、尚无prepared/worker证据的QA失败；不是生产隔离失败结论。原始0字节journal和active lock保留。固定R2 `host.recover` 会严格解析journal，无法恢复0字节记录；不能补写虚构intent、删除journal或清锁后称Native清理通过。应先只读核精确同名profile/派生SID及Host覆盖目标的对应ACE，并记录未知项；任何恢复、现场保全/隔离或新运行需Root另审，工具无自动恢复/重试路径，完整候选build仍被实际失败阻断。
 
 ## 证据
 

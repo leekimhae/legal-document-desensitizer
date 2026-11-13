@@ -23,7 +23,7 @@ test('Git preserves the reviewed exact bytes of all five QA runtime files', () =
   const result = execFileSync('git', ['check-attr', '-z', 'text', '--', ...paths], {
     cwd: fileURLToPath(new URL('../..', import.meta.url)), encoding: 'utf8',
   }).split('\0');
-  const validation = JSON.parse(readFileSync(new URL('../../artifacts/WB-08/vm-acceptance-20261113/native-policy-audit/qa-source-validation-runtime-fix.json', import.meta.url), 'utf8'));
+  const validation = JSON.parse(readFileSync(new URL('../../artifacts/WB-08/vm-acceptance-20261113/native-policy-audit/qa-source-validation-diagnostic-fix.json', import.meta.url), 'utf8'));
   for (let index = 0; index < names.length; index++) {
     assert.equal(result[index * 3 + 2], 'unset', paths[index]);
     assert.equal(hash(readFileSync(new URL('../../' + paths[index], import.meta.url))), validation.files[names[index]]);

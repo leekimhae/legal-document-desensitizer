@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-NATIVE-DIAGNOSTIC-INDEPENDENT-REVIEW-20261113",
+  "observedAtUtc": "2026-11-13T13:49:24.380Z",
+  "status": "PASS_SCOPED_DIAGNOSTIC_CONTRACT_AND_23_FAKE_TESTS_ONLY",
+  "scope": "Standalone QA diagnostic-frame compatibility with the fixed R2 production contract; no runtime or business acceptance.",
+  "sourceIdentity": {
+    "fixedR2Root": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件",
+    "declaredHead": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+    "headIndependentlyVerified": false,
+    "headVerificationLimitation": "git -C <fixedR2Root> rev-parse HEAD returned Permission denied. The six named source files were readable and independently hashed; no claim of independently verified HEAD or clean working tree."
+  },
+  "qaFiles": [
+    {
+      "path": "tools/wb08/vm-native-preflight/lifecycle.mjs",
+      "bytes": 12886,
+      "sha256": "63315a712a352f63193bbfd76c48766635268974553957c98846de1fdc80af4f"
+    },
+    {
+      "path": "tests/product/wb08-vm-native-preflight-diagnostics.test.mjs",
+      "bytes": 6435,
+      "sha256": "9fec99f34917d44f7fe2ec70fa8213197d17137743236372a545359e0184f619"
+    },
+    {
+      "path": "tests/product/fixtures/wb08-native-host-fixture.mjs",
+      "bytes": 6907,
+      "sha256": "427f7934001eae2e6940c38226ac32eb684b84320e6d2550a750bd9f698e4157"
+    }
+  ],
+  "fixedR2SourceFiles": [
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/desktop/electron/sidecar/host-transport.ts",
+      "bytes": 6627,
+      "sha256": "aa3a30a3ae8410a5d50bd3edd2c73da0bbc93b94d0a6b24c2f989389ff1c1345",
+      "relativePath": "desktop/electron/sidecar/host-transport.ts"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/desktop/electron/sidecar/mineru-diagnostics.ts",
+      "bytes": 7674,
+      "sha256": "845d9c520c2bce7ee95a973e6354ac7786abe3d44e579c3a4096a4b4fb7287d9",
+      "relativePath": "desktop/electron/sidecar/mineru-diagnostics.ts"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/desktop/shared/ipc-contract.ts",
+      "bytes": 4661,
+      "sha256": "969e35f4fa0ecd1784677869c8e629badac6c7cb8dd634a4f04eb08b5244e9d3",
+      "relativePath": "desktop/shared/ipc-contract.ts"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/desktop/electron/sidecar/supervisor.ts",
+      "bytes": 12369,
+      "sha256": "53af45468eb5fff11dd17882c1225860f01e7c6d599b1060a23e863ef82932b0",
+      "relativePath": "desktop/electron/sidecar/supervisor.ts"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/desktop/electron/ipc/strict-json.ts",
+      "bytes": 907,
+      "sha256": "f60b28178c0a9671a0000145ddc2db14c91c8b462b1d7a7c837bc3758cb5adac",
+      "relativePath": "desktop/electron/ipc/strict-json.ts"
+    },
+    {
+      "path": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件/desktop/native/SidecarHost.cs",
+      "bytes": 102708,
+      "sha256": "602372772c83fc4bd3de97d2556ff50d04816f3a3a99b1675eadff68fcc57541",
+      "relativePath": "desktop/native/SidecarHost.cs"
+    }
+  ],
+  "contractChecks": {
+    "outerExactKeys": [
+      "protocolVersion",
+      "type",
+      "event",
+      "jobId",
+      "diagnosticSequence",
+      "source",
+      "diagnostic"
+    ],
+    "payloadExactKeys": [
+      "phase",
+      "outcome",
+      "elapsedMs",
+      "code",
+      "osError",
+      "errno",
+      "winerror",
+      "count"
+    ],
+    "enumComparisons": [
+      {
+        "name": "PHASES",
+        "productionCount": 25,
+        "qaCount": 25,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "name": "OUTCOMES",
+        "productionCount": 4,
+        "qaCount": 4,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "name": "CODES",
+        "productionCount": 39,
+        "qaCount": 39,
+        "missing": [],
+        "extra": []
+      }
+    ],
+    "bounds": {
+      "diagnosticSequence": [
+        1,
+        128
+      ],
+      "elapsedMs": [
+        0,
+        900000
+      ],
+      "nullableOsNumbers": [
+        -2147483648,
+        2147483647
+      ],
+      "nullableCount": [
+        0,
+        1000000
+      ]
+    },
+    "sequence": "Native and worker counters are independent, start at 1, and require exactly previous+1; no reset on lifecycle transitions.",
+    "lifecycle": "Diagnostic frames are recorded separately and continue before lifecycle-event handling; they do not advance stage, send controls, rearm deadlines, satisfy cleanup, or decide PASS, including outcome=failed.",
+    "strictJson": {
+      "matchesFixedR2Logic": true,
+      "mechanicalComparisonPassed": true,
+      "normalizations": [
+        "Remove TypeScript type annotations and insignificant whitespace.",
+        "Treat a comma const declaration of key/keys as the equivalent two sequential const declarations."
+      ],
+      "duplicateKeysRejected": true,
+      "escapedDuplicateKeysRejected": true,
+      "maxDepth": 32
+    },
+    "fixtureNativeDiagnosticsMatchProducer": true,
+    "fixtureNativeDiagnosticPhases": [
+      "native-intent:started",
+      "native-intent:passed",
+      "native-runtime:started",
+      "native-runtime:passed",
+      "native-runtime-acl:started",
+      "native-runtime-acl:passed",
+      "started:passed",
+      "native-cleanup:started",
+      "native-cleanup:passed"
+    ],
+    "successStillRequires": "prepared -> started -> exited(exitCode=125, treeReaped=true) -> cleaned(ACL/profile true) -> natural Host close0; four exact controls."
+  },
+  "verification": {
+    "command": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe --test tests/product/wb08-vm-native-preflight-diagnostics.test.mjs",
+    "exitCode": 0,
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "testPeers": "Only self-created Node fixture children over asynchronous stdin/stdout pipes.",
+    "evidence": "Independently executed in this review; no broader 90-test run was repeated."
+  },
+  "blockingFindings": [],
+  "executions": {
+    "guest": false,
+    "vm": false,
+    "nativeHost": false,
+    "modelLoaded": false,
+    "ocr": false,
+    "business": false,
+    "gui": false
+  },
+  "gates": {
+    "runtimeAccepted": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  }
+}
+

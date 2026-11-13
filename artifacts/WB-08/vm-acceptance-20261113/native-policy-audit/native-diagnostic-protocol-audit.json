@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-NATIVE-DIAGNOSTIC-PROTOCOL-AUDIT-20261113",
+  "recordedAt": "2026-11-13T13:47:40.666Z",
+  "status": "QA_ROOT_CAUSE_CONFIRMED_NATIVE_RECOVERY_PENDING",
+  "productionSource": {
+    "root": "E:/CodexData/Home/worktrees/wb08-final-candidate-20261112/2026案件脱敏软件",
+    "commit": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+    "files": [
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\desktop\\electron\\sidecar\\host-transport.ts",
+        "bytes": 6627,
+        "sha256": "aa3a30a3ae8410a5d50bd3edd2c73da0bbc93b94d0a6b24c2f989389ff1c1345"
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\desktop\\electron\\sidecar\\mineru-diagnostics.ts",
+        "bytes": 7674,
+        "sha256": "845d9c520c2bce7ee95a973e6354ac7786abe3d44e579c3a4096a4b4fb7287d9"
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\desktop\\shared\\ipc-contract.ts",
+        "bytes": 4661,
+        "sha256": "969e35f4fa0ecd1784677869c8e629badac6c7cb8dd634a4f04eb08b5244e9d3"
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\desktop\\electron\\ipc\\strict-json.ts",
+        "bytes": 907,
+        "sha256": "f60b28178c0a9671a0000145ddc2db14c91c8b462b1d7a7c837bc3758cb5adac"
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\desktop\\electron\\sidecar\\supervisor.ts",
+        "bytes": 12369,
+        "sha256": "53af45468eb5fff11dd17882c1225860f01e7c6d599b1060a23e863ef82932b0"
+      },
+      {
+        "path": "E:\\CodexData\\Home\\worktrees\\wb08-final-candidate-20261112\\2026案件脱敏软件\\desktop\\native\\SidecarHost.cs",
+        "bytes": 102708,
+        "sha256": "602372772c83fc4bd3de97d2556ff50d04816f3a3a99b1675eadff68fcc57541"
+      }
+    ],
+    "headIndependentlyVerifiedByReviewer": false,
+    "headVerificationLimitation": "git -C <fixedR2Root> rev-parse HEAD returned Permission denied. The six named source files were readable and independently hashed; no claim of independently verified HEAD or clean working tree."
+  },
+  "actualFailure": {
+    "runId": "dc9d2c16-db0e-4c09-b979-a5e37c08d2c9",
+    "jobId": "addcde85-b1a8-40f0-8822-2ed8f3401a16",
+    "sourceCommit": "250193d8c2cd0251294db760a10751da557c1a1e",
+    "qaManifestSha256": "63a1cdfcdcd598cd499d1b68e182603e0a4798b28053954a13cd5afe9e252568",
+    "failureManifest": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-02-failure\\failure-manifest.json",
+      "bytes": 2766,
+      "sha256": "e703b5ffae8f8ae5b2a041b7a7cc461cbcac15af5aa49bf757f35b93f8804aa2"
+    },
+    "rawEntriesVerified": 11,
+    "cause": "Old QA omitted production diagnostic event; it rejected the first valid native-intent/started diagnostic as PROTOCOL_ERROR and terminated its Host.",
+    "hostStarted": true,
+    "preparedObserved": false,
+    "workerStartedObserved": false,
+    "forcedTermination": true,
+    "nativeCleanupConfirmed": false,
+    "journal": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-02-failure\\recovery-journal.sidecar.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "activeLock": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\native-pin-candidate-20261113\\native-attempt-02-failure\\native-preflight.active.json",
+      "bytes": 99,
+      "sha256": "5e4f5530a6212294cd50c7448d0cbcb67a61db79ff63d76c06a2d154054b8847"
+    },
+    "profileOrAclResidueKnown": false,
+    "interpretation": "A QA protocol failure, not a proved production isolation failure. Task cleanup is distinct from Native cleanup."
+  },
+  "protocol": {
+    "hostDiagnosticKeys": [
+      "protocolVersion",
+      "type",
+      "event",
+      "jobId",
+      "diagnosticSequence",
+      "source",
+      "diagnostic"
+    ],
+    "payloadKeys": [
+      "phase",
+      "outcome",
+      "elapsedMs",
+      "code",
+      "osError",
+      "errno",
+      "winerror",
+      "count"
+    ],
+    "phases": 25,
+    "sources": [
+      "native",
+      "worker"
+    ],
+    "independentSequences": {
+      "first": 1,
+      "maximum": 128,
+      "contiguous": true
+    },
+    "diagnosticsAdvanceStage": false,
+    "diagnosticsResetDeadline": false,
+    "diagnosticsDeterminePass": false,
+    "nullableKeysMustExist": true,
+    "unknownFieldsRejected": true,
+    "duplicateJsonKeysRejected": true,
+    "maximumJsonDepth": 32,
+    "refs": {
+      "schema": "host-transport.ts:11-20; mineru-diagnostics.ts:1-43; ipc-contract.ts:12-33",
+      "supervision": "supervisor.ts:85-88",
+      "initialFrame": "SidecarHost.cs:217-227"
+    }
+  },
+  "recovery": {
+    "state": "BLOCKED_PENDING_READ_ONLY_RESIDUE_EVIDENCE_AND_ROOT_REVIEW",
+    "noAutomaticRecovery": true,
+    "noAutomaticRetry": true,
+    "journalOrLockChangedByThisWork": false,
+    "writeAheadOrder": [
+      "native-intent/started",
+      "journal CreateNew",
+      "write complete version2 intent and Flush(true)",
+      "native-intent/passed",
+      "CreateAppContainerProfile",
+      "runtime integrity",
+      "runtime ACL grant",
+      "prepared"
+    ],
+    "refs": {
+      "ordering": "SidecarHost.cs:217-227",
+      "installKey": "SidecarHost.cs:213-214",
+      "cleanup": "SidecarHost.cs:1004-1008",
+      "recoveryTargets": "SidecarHost.cs:1018-1027",
+      "recoverySchema": "SidecarHost.cs:1029-1039",
+      "strictJson": "SidecarHost.cs:162"
+    },
+    "zeroByteJournal": "Production Recover first StrictJson-parses each record. A zero-byte record cannot be recovered by that interface and cannot produce a justified recovered success.",
+    "supportedRecoveryForValidRecordOnly": {
+      "host": "Same pinned R4 MineruHost.exe",
+      "ordinarySameUser": true,
+      "control": {
+        "protocolVersion": 1,
+        "type": "host.recover",
+        "installRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+        "recoveryRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9\\recovery"
+      },
+      "notAuthorizedToRun": true,
+      "effect": "Derive this engine/job SID, remove its fixed target ACEs, delete its profile, then delete its valid journal; no worker requests, model or OCR."
+    },
+    "requiredReadOnlyEvidence": [
+      "Both Native Host processes absent and old Main PID terminal",
+      "Original recovery directory entries plus raw zero-byte journal and active lock SHA retained",
+      "Exact CaseRedactor.Mineru.Job.<jobId> AppContainer profile presence/absence for the same user, with derived SID",
+      "Corresponding SID ACE presence/absence on every fixed production recovery target (code roots plus runtime trees), and traversal failures",
+      "No unknown/foreign journal or profile silently skipped"
+    ],
+    "stopConditions": [
+      "Any profile/ACE residue or unreadable target remains unknown/blocked",
+      "Do not fabricate/fill a valid journal, delete the empty journal, sweep profiles or clear the active lock to claim cleanup",
+      "No supported zero-byte recovery exists in this fixed Host; any new supported cleanup or forensic quarantine requires separate Root review",
+      "Even later confirmed clean surroundings do not change this run into Native PASS; full candidate build remains blocked until independent fresh actual lifecycle success"
+    ]
+  },
+  "boundaries": {
+    "guestRequestsByThisWork": 0,
+    "realNativeExecutionsByThisWork": 0,
+    "modelLoads": 0,
+    "ocrRequests": 0,
+    "sourceProductionModified": false,
+    "candidateModified": false,
+    "business": false,
+    "completeCandidate": false,
+    "fullCarrierBuildAllowed": false
+  },
+  "independentReview": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\native-diagnostic-independent-review.json",
+    "bytes": 6610,
+    "sha256": "6f50311384ee39d4cb97314585fdbdb0e9ec5a3dc1ed6997655a01b51634e126"
+  }
+}

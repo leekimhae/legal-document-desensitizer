@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-NATIVE-QA-DIAGNOSTIC-FIX-20261113",
+  "recordedAt": "2026-11-13T13:47:40.668Z",
+  "status": "90_LOCAL_CHECKS_AND_INDEPENDENT_REVIEW_PASS_PENDING_ROOT_COMMIT_AND_RECOVERY",
+  "scope": "r4-component",
+  "completeCandidate": false,
+  "files": {
+    "main.mjs": "c38dc08ba17977c627fdb3923537169e84fca8334a7420c6170bd4c4c89b2049",
+    "policy.mjs": "0fc3c905547c626effeceee3e5432f926116988dfc020d3b23b8912278d8e55b",
+    "lifecycle.mjs": "63315a712a352f63193bbfd76c48766635268974553957c98846de1fdc80af4f",
+    "token-proof.ps1": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba",
+    "run-limited.ps1": "03caabb5aad5f9d4ab4c4d46f63e2fb21daf73af20626079495368ec047faa6a"
+  },
+  "candidateManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "candidatePinAuditSha256": "03fe7c65b2eb055b2725e0bb0e03831513dd4b9f9f26f0489e675009a05302a8",
+  "priorValidation": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\qa-source-validation-runtime-fix.json",
+    "bytes": 10255,
+    "sha256": "3c12d735939d3ade3404fd2f1f2fbf95d7fd7568f4af07c135a7dfe3fb98ee2a"
+  },
+  "protocolAudit": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\native-diagnostic-protocol-audit.json",
+    "bytes": 8369,
+    "sha256": "904867036dfa2d53db2ed2b604f45833fc92430c095d602195bf9bc5606238ec"
+  },
+  "tests": {
+    "firstNewProtocol": {
+      "tests": 23,
+      "failed": 4,
+      "passed": 19,
+      "exitCode": 1,
+      "note": "RED: actual diagnostic, independent sequences, unchanged deadline and strict JSON are missing in old QA."
+    },
+    "firstNewGreen": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "firstCombined": {
+      "tests": 90,
+      "passed": 88,
+      "failed": 2,
+      "exitCode": 1,
+      "note": "Two unchanged PS5 compatibility tests used restricted default Temp because their existing process-only evidence-root option was omitted; original failures retained."
+    },
+    "ps5Recheck": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "finalCombined": {
+      "tests": 90,
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 16237.9904,
+      "exitCode": 0,
+      "processOnlyFixtureEvidenceRoot": ".task-work/r4-ps5-compat-20261113"
+    },
+    "logs": {
+      "red": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\diagnostic-native-diagnostic-red.log",
+        "bytes": 10817,
+        "sha256": "c44e1c7b656dc6dbfe519103870803a4a8f7e6229a658383060adc0c1e4b33df"
+      },
+      "firstGreen": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\diagnostic-native-diagnostic-green.log",
+        "bytes": 1988,
+        "sha256": "4b65071a2ef48b4a2fa6e9cb13dbed8f380e5a262c8dab5d15bd90466b061540"
+      },
+      "firstSuite": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\diagnostic-native-diagnostic-suite.log",
+        "bytes": 11946,
+        "sha256": "0ecad539117236b61f96a90e20226488956d930c5197ffe35c28a1a85a72942e"
+      },
+      "ps5Recheck": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\diagnostic-native-diagnostic-ps5-recheck.log",
+        "bytes": 516,
+        "sha256": "730eb624af2c59823226bcf50bdaaaa901117b3f2200fddd62f040d38340ded4"
+      },
+      "finalSuite": {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\diagnostic-native-diagnostic-suite-final.log",
+        "bytes": 8411,
+        "sha256": "c238e4a6902ad5bd49fe48ef89ea6209593e4db8ee90dfc62c6fe3925ff099cb"
+      }
+    },
+    "testFiles": [
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-admission.test.mjs",
+        "bytes": 6657,
+        "sha256": "6a27127558b5e8fb9978f4247cfc68fa72e2653cb15a2cdbf0631108523e39ed"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight.test.mjs",
+        "bytes": 7295,
+        "sha256": "4b74b7c3d14fc29cb9416caff37a29f8ab17ced4338bb9f896e6d407feab28e8"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-scheduler.test.mjs",
+        "bytes": 19733,
+        "sha256": "0d4cf1b52aa312422360b4b6ccddc9e19b9daf0c409e4bf02bfbc2a36c25c136"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-interop.test.mjs",
+        "bytes": 3756,
+        "sha256": "03b3effcdd9f4ad7c93ad46c0e5f7a780f8094734199fd1a6ec5a5ce45b574c9"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-token-runtime.test.mjs",
+        "bytes": 3764,
+        "sha256": "07dd121139cb5879020d86f907f8d05889997e5f19547bc1e00cf9c9652034d6"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-ps5-compat.test.mjs",
+        "bytes": 9345,
+        "sha256": "15a524a343a7bce22cb5cdf8fdb8852061473cff3884713e05f860de81293878"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-vm-native-preflight-diagnostics.test.mjs",
+        "bytes": 6435,
+        "sha256": "9fec99f34917d44f7fe2ec70fa8213197d17137743236372a545359e0184f619"
+      }
+    ],
+    "fixture": {
+      "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\fixtures\\wb08-native-host-fixture.mjs",
+      "bytes": 6907,
+      "sha256": "427f7934001eae2e6940c38226ac32eb684b84320e6d2550a750bd9f698e4157"
+    },
+    "staticAnalysisExitCode": 0,
+    "syntaxExitCode": 0
+  },
+  "unchangedBoundaries": [
+    "five runtime files and exact manifest schema",
+    "fixed candidate pins and roots",
+    "ordinary token and token raw-evidence requirements",
+    "prepare/run/terminate/cleanup/exit deadlines",
+    "only prepare/run/terminate/cleanup controls",
+    "failure preservation/no automatic recovery or retry",
+    "actual Native and full-carrier gate remain false"
+  ],
+  "independentReviewPending": false,
+  "guestExecuted": false,
+  "nativeExecuted": false,
+  "ocr": false,
+  "model": false,
+  "oldFailedRunUnmodified": true,
+  "fullCarrierBuildAllowed": false,
+  "independentReview": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\vm-acceptance-20261113\\native-policy-audit\\native-diagnostic-independent-review.json",
+    "bytes": 6610,
+    "sha256": "6f50311384ee39d4cb97314585fdbdb0e9ec5a3dc1ed6997655a01b51634e126"
+  }
+}

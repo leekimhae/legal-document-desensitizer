@@ -2,6 +2,55 @@ import { TextDecoder } from 'node:util';
 import { exactKeys, UUID } from './policy.mjs';
 
 const MAX_FRAME = 1_048_576;
+// Fixed R2 1eb769746b6c912c5fffdbf18dc20f22035c0c38 production contract:
+// host-transport.ts, mineru-diagnostics.ts, ipc-contract.ts and strict-json.ts.
+// Keep this standalone five-file QA tool independent of drifting Main sources.
+const DIAGNOSTIC_PHASES = new Set(['main-start', 'main-grant', 'main-bind-output', 'prepare-sent',
+  'native-intent', 'native-runtime', 'native-runtime-acl', 'prepared', 'grant-applied', 'run-sent',
+  'started', 'worker-job-check', 'worker-runtime', 'worker-network-denial', 'worker-model-load',
+  'worker-progress', 'native-failure', 'exited', 'revoke', 'native-cleanup', 'cleaned', 'host-close', 'fault', 'abort', 'final']);
+const DIAGNOSTIC_OUTCOMES = new Set(['started', 'passed', 'failed', 'observed']);
+const DIAGNOSTIC_CODES = new Set(['INVALID_REQUEST', 'UNSUPPORTED_VERSION', 'UNKNOWN_METHOD', 'FORBIDDEN',
+  'INVALID_RESPONSE', 'INTERNAL_ERROR', 'CANCELLED', 'TIMEOUT', 'DUPLICATE_REQUEST', 'RESOURCE_LIMIT',
+  'TRANSPORT_ERROR', 'PROTOCOL_ERROR', 'RUNTIME_INTEGRITY', 'MODEL_LOAD_FAILED', 'ISOLATION_REQUIRED',
+  'MEMORY_LIMIT', 'PDF_ENCRYPTED', 'INVALID_PDF', 'DOCUMENT_LIMIT_EXCEEDED', 'MARKITDOWN_RUNTIME_INTEGRITY',
+  'UNKNOWN_CODE', 'HOST_NATIVE', 'HOST_INTEGRITY', 'HOST_PROTOCOL', 'HOST_PATH', 'HOST_PATH_OPEN',
+  'HOST_PATH_LINK', 'HOST_PATH_ID', 'HOST_COLLISION', 'HOST_BUSY', 'HOST_STATE', 'HOST_PROFILE',
+  'HOST_PROFILE_PATH', 'HOST_RUNTIME', 'HOST_CLEANUP', 'HOST_IO', 'HOST_PIPE', 'HOST_REAP', 'HOST_WORKER_EXIT']);
+function strictJson(text) {
+  const stack = [];
+  for (let index = 0; index < text.length; index++) {
+    const ch = text[index];
+    if (ch === '{' || ch === '[') {
+      stack.push(ch === '{' ? new Set() : null);
+      if (stack.length > 32) throw Error('PROTOCOL_ERROR');
+    } else if (ch === '}' || ch === ']') stack.pop();
+    else if (ch === '"') {
+      const start = index++;
+      while (index < text.length && text[index] !== '"') { if (text[index] === '\\') index++; index++; }
+      let next = index + 1;
+      while (/\s/u.test(text[next] ?? 'x')) next++;
+      if (text[next] === ':') {
+        const key = JSON.parse(text.slice(start, index + 1)), keys = stack.at(-1);
+        if (!keys || keys.has(key)) throw Error('PROTOCOL_ERROR');
+        keys.add(key);
+      }
+    }
+  }
+  return JSON.parse(text);
+}
+function diagnosticShape(value) {
+  exactKeys(value, ['protocolVersion', 'type', 'event', 'jobId', 'diagnosticSequence', 'source', 'diagnostic']);
+  if (!['native', 'worker'].includes(value.source) || !Number.isInteger(value.diagnosticSequence) ||
+    value.diagnosticSequence < 1 || value.diagnosticSequence > 128) throw Error('PROTOCOL_ERROR');
+  const data = value.diagnostic;
+  exactKeys(data, ['phase', 'outcome', 'elapsedMs', 'code', 'osError', 'errno', 'winerror', 'count']);
+  const integer = (number, min, max) => Number.isInteger(number) && number >= min && number <= max;
+  if (!DIAGNOSTIC_PHASES.has(data.phase) || !DIAGNOSTIC_OUTCOMES.has(data.outcome) ||
+    !integer(data.elapsedMs, 0, 900000) || (data.code !== null && !DIAGNOSTIC_CODES.has(data.code)) ||
+    ['osError', 'errno', 'winerror'].some(key => data[key] !== null && !integer(data[key], -2147483648, 2147483647)) ||
+    (data.count !== null && !integer(data.count, 0, 1000000))) throw Error('PROTOCOL_ERROR');
+}
 const CONTROL_KEYS = { 'host.prepare': ['protocolVersion', 'type', 'jobId', 'installRoot', 'recoveryRoot'],
   'host.run': ['protocolVersion', 'type', 'jobId'], 'host.terminate': ['protocolVersion', 'type', 'jobId'], 'host.cleanup': ['protocolVersion', 'type', 'jobId'] };
 export function encodeControl(value) {
@@ -23,7 +72,7 @@ export class HostFrameDecoder {
       if (bytes < 1 || bytes > MAX_FRAME) throw Error('PROTOCOL_ERROR');
       if (this.pending.length < bytes + 4) break;
       const raw = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(this.pending.subarray(4, bytes + 4));
-      values.push(JSON.parse(raw)); this.pending = this.pending.subarray(bytes + 4);
+      values.push(strictJson(raw)); this.pending = this.pending.subarray(bytes + 4);
     }
     if (this.pending.length > MAX_FRAME + 4) throw Error('PROTOCOL_ERROR');
     return values;
@@ -37,6 +86,10 @@ function eventShape(value, jobId) {
     if (!/^[A-Z_]{1,64}$/u.test(value.code)) throw Error('PROTOCOL_ERROR');
     return;
   }
+  if (value.event === 'diagnostic') {
+    if (value.jobId !== jobId) throw Error('PROTOCOL_ERROR');
+    diagnosticShape(value); return;
+  }
   const fields = { prepared: ['sid'], started: ['pid'], exited: ['exitCode', 'stderrBytes', 'treeReaped'], cleaned: ['runtimeAclRemoved', 'profileDeleted'] };
   if (!fields[value.event] || value.jobId !== jobId) throw Error('PROTOCOL_ERROR');
   exactKeys(value, ['protocolVersion', 'type', 'event', 'jobId', ...fields[value.event]]);
@@ -47,12 +100,13 @@ function eventShape(value, jobId) {
 }
 export async function runNativeLifecycle({ child, jobId, installRoot, recoveryRoot, deadlines, onRecord = () => {} }) {
   const outcome = { passed: false, code: null, hostPid: child.pid ?? null, hostExitCode: null, hostSignal: null,
-    forcedTermination: false, controls: [], events: [], lifecycle: [], cleanupConfirmed: false, naturalHostExit: false };
+    forcedTermination: false, controls: [], events: [], diagnostics: [], lifecycle: [], cleanupConfirmed: false, naturalHostExit: false };
   if (!UUID.test(jobId)) throw Error('JOB_ID');
   for (const key of ['prepareMs', 'runMs', 'terminateMs', 'cleanupMs', 'exitMs']) {
     if (!Number.isSafeInteger(deadlines?.[key]) || deadlines[key] < 1) throw Error('DEADLINES_REQUIRED');
   }
   const started = performance.now(), decoder = new HostFrameDecoder();
+  const diagnosticSequences = { native: 0, worker: 0 };
   let stage = 'prepare', timer, killTimer, settled = false, failure = null, closed = false, outputBytes = 0;
   return await new Promise(resolve => {
     const record = (kind, data = {}) => {
@@ -107,7 +161,17 @@ export async function runNativeLifecycle({ child, jobId, installRoot, recoveryRo
       if (settled || !rawOutput('stdout-chunk', chunk) || failure) return;
       try {
         for (const event of decoder.push(chunk)) {
-          eventShape(event, jobId); outcome.events.push(event); record('event', { value: event });
+          eventShape(event, jobId);
+          if (event.event === 'diagnostic') {
+            if (event.diagnosticSequence !== diagnosticSequences[event.source] + 1) throw Error('PROTOCOL_ERROR');
+            diagnosticSequences[event.source] = event.diagnosticSequence;
+            outcome.diagnostics.push(event); record('diagnostic', { value: event });
+            if (failure) return;
+            // Production supervisor observes diagnostics without changing state,
+            // sending controls or rearming a phase deadline (including 'failed').
+            continue;
+          }
+          outcome.events.push(event); record('event', { value: event });
           if (failure) return;
           if (event.event === 'failed') { fail('HOST_FAILED_' + event.code); return; }
           const expected = { prepare: 'prepared', run: 'started', terminate: 'exited', cleanup: 'cleaned' }[stage];

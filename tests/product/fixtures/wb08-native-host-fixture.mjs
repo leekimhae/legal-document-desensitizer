@@ -35,6 +35,10 @@ function writeChunks(bytes) {
   return wire;
 }
 const send = value => writeChunks(frame(value));
+const diagnostic = (sequence, phase = 'native-intent') => host('diagnostic', {
+  diagnosticSequence: sequence, source: 'native',
+  diagnostic: { phase, outcome: 'started', elapsedMs: 69, code: null, osError: null, errno: null, winerror: null, count: null },
+});
 async function stop(code) {
   await wire;
   clearInterval(keepAlive);
@@ -51,6 +55,25 @@ async function accept(value) {
   const index = received++;
   await delay(20);
   if (index === 0) {
+    if (mode === 'diagnostic-only') {
+      for (let sequence = 1; sequence <= 128; sequence++) {
+        await send(diagnostic(sequence)); await delay(35);
+      }
+      return;
+    }
+    if (input.diagnosticText) {
+      const body = Buffer.from(input.diagnosticText), header = Buffer.alloc(4);
+      header.writeUInt32BE(body.length); await writeChunks(Buffer.concat([header, body]));
+    }
+    for (const value of input.diagnosticFrames ?? []) await send(value);
+    if (mode === 'production-diagnostics') {
+      for (const [offset, [phase, outcome]] of [
+        ['native-intent', 'started'], ['native-intent', 'passed'], ['native-runtime', 'started'],
+        ['native-runtime', 'passed'], ['native-runtime-acl', 'started'], ['native-runtime-acl', 'passed'],
+      ].entries()) {
+        const value = diagnostic(offset + 1, phase); value.diagnostic.outcome = outcome; await send(value);
+      }
+    }
     if (mode === 'prepare-timeout') return;
     if (mode === 'early-close') { await stop(0); return; }
     if (mode === 'prepare-refused') {
@@ -74,6 +97,9 @@ async function accept(value) {
     await send(host('prepared', { sid }));
     if (mode === 'duplicate-prepared') await send(host('prepared', { sid }));
   } else if (index === 1) {
+    if (mode === 'production-diagnostics') {
+      const value = diagnostic(7, 'started'); value.diagnostic.outcome = 'passed'; await send(value);
+    }
     if (mode === 'run-timeout') return;
     if (mode === 'run-refused') {
       await send({ protocolVersion: 1, type: 'host', event: 'failed', code: 'HOST_CREATE_PROCESS' });
@@ -84,6 +110,11 @@ async function accept(value) {
     if (mode === 'terminate-timeout') return;
     await send(host('exited', { exitCode: mode === 'worker-exit2' ? 2 : input.workerExitCode ?? 125, stderrBytes: 0, treeReaped: mode !== 'tree-not-reaped' }));
   } else {
+    if (mode === 'production-diagnostics') {
+      for (const [sequence, outcome] of [[8, 'started'], [9, 'passed']]) {
+        const value = diagnostic(sequence, 'native-cleanup'); value.diagnostic.outcome = outcome; await send(value);
+      }
+    }
     if (mode === 'cleanup-timeout') return;
     if (mode === 'cleanup-refused') {
       await send({ protocolVersion: 1, type: 'host', event: 'failed', code: 'HOST_CLEANUP' });

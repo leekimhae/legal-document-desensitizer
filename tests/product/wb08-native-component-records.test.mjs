@@ -234,3 +234,34 @@ test('second run retains the actual diagnostic rejection and uncertain native re
   assert.equal(record.fullCarrierBuildAllowed, false);
   assert.equal(record.ocr, false);
 });
+
+test('manual time-bounded observation supplements unknown API without rewriting the failed run', () => {
+  const base = 'native-attempt-02-failure/';
+  const raw = bytes(base + 'recovery-readonly-actual.json');
+  assert.equal(hash(raw), '4f35c3fb11ae10f020124247a9a1936a1523c662b73e00782a76148d5a41fea3');
+  const audit = JSON.parse(raw);
+  assert.equal(audit.conclusion, 'BLOCKED_RESIDUE_OR_UNKNOWN');
+  assert.equal(audit.acl.planned, 28607);
+  assert.equal(audit.acl.queried, 28607);
+  assert.equal(audit.acl.matches, 0);
+  assert.equal(audit.acl.complete, true);
+  assert.equal(audit.processCandidates.length, 0);
+  assert.equal(audit.profileAfter.folderAbsentConfirmed, false);
+  const directoryRaw = bytes(base + 'native-run02-profile-directory-check.json');
+  assert.equal(hash(directoryRaw), 'b5605a99761963053cee7e72038ee8827cfbe32eb40ec3ccc5ee13eeee588aba');
+  const directory = JSON.parse(directoryRaw);
+  assert.equal(directory.packagesRootReadable, true);
+  assert.equal(directory.ancestorsReparse, false);
+  assert.equal(directory.exactNameMatches.length, 0);
+  assert.equal(directory.paths.length, 3);
+  for (const row of directory.paths) assert.equal(row.state, 'NOT_FOUND');
+  const closeout = json(base + 'native-run02-manual-closeout.json');
+  assert.equal(closeout.lockArchived, true);
+  assert.equal(closeout.lockBytes, 99);
+  assert.equal(closeout.oldScratchPreserved, true);
+  assert.equal(closeout.oldZeroByteJournalPreserved, true);
+  assert.equal(closeout.originalAuditBlockedUnchanged, true);
+  assert.equal(closeout.oldRunPassed, false);
+  assert.equal(closeout.nativeRecovered, false);
+  assert.equal(closeout.budgetChanged, false);
+});

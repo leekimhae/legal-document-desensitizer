@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_READ_ONLY_GUEST_AUDIT_NOT_EXECUTED",
+  "createdAt": "2026-11-13T14:02:22.252Z",
+  "sourceSha256": "a59850c8a6b8acae5f38e4753ff7d2f2ad24edc6bd110e1af79b7afe94e35bf4",
+  "scope": {
+    "runId": "dc9d2c16-db0e-4c09-b979-a5e37c08d2c9",
+    "jobId": "addcde85-b1a8-40f0-8822-2ed8f3401a16",
+    "onlyGuestWrite": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\native-run02-recovery-readonly-audit.json"
+  },
+  "verification": {
+    "tddRedObserved": "source absent, 7 tests failed with ENOENT/PS5 ParseFile FileReadError before implementation",
+    "greenTests": 12,
+    "failedTests": 0,
+    "lintExitCode": 0,
+    "psVersion": "Windows PowerShell 5.1 explicit executable",
+    "bom": true,
+    "fixtureOnly": true,
+    "guestExecuted": false,
+    "productNativeExecuted": false,
+    "ocrExecuted": false,
+    "cleanupPerformed": false,
+    "testExitCode": 0,
+    "processConsumerRed": {
+      "observed": true,
+      "log": "recovery-process-consumer-red.log",
+      "failure": "PropertyNotFoundStrict Count on null process emission"
+    }
+  },
+  "boundaries": [
+    "0B original journal not accepted by production recover; never repaired or removed",
+    "exact SID/account/profile binding; audit records elevation without imposing an ordinary-token acceptance gate",
+    "all RecoveryTargets/GrantCodeRoots and install ancestors must be queried; any failure remains blocked",
+    "GetAppContainerFolderPath failure HRESULT is UNKNOWN; no derived SID success implies profile creation",
+    "no model, product host, recovery, task, ACL/profile mutation or lock change"
+  ],
+  "files": [
+    {
+      "path": "recovery-readonly-audit.ps1",
+      "bytes": 19832,
+      "sha256": "a59850c8a6b8acae5f38e4753ff7d2f2ad24edc6bd110e1af79b7afe94e35bf4"
+    },
+    {
+      "path": "recovery-readonly-audit.test.mjs",
+      "bytes": 9726,
+      "sha256": "ec4eac8a9af2a0ad4f20018c191e651d737ece88b418b78e5ef57620bf802bdd"
+    },
+    {
+      "path": "recovery-audit-tests.log",
+      "bytes": 1278,
+      "sha256": "aa8f07a2ac33956848a6d3ee32e5cec74bcdbe1325406894f99cacb7c65ff7fa"
+    },
+    {
+      "path": "recovery-audit-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

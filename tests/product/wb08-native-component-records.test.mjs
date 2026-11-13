@@ -170,3 +170,24 @@ test('deployment task is naturally cleaned and the next exact no-model manifest 
   assert.equal(plan.business, false);
   assert.equal(plan.ocr, false);
 });
+
+test('the first native QA admission failure remains original evidence and cannot count as Native or OCR success', () => {
+  const base = 'native-attempt-01-failure/';
+  const record = json(base + 'failure-manifest.json');
+  assert.equal(record.status, 'FAILED_BEFORE_NATIVE');
+  assert.equal(record.nativeLaunched, false);
+  assert.equal(record.ocr, false);
+  assert.equal(record.business, false);
+  for (const entry of record.entries) {
+    const raw = bytes(base + entry.path);
+    assert.equal(raw.length, entry.bytes);
+    assert.equal(hash(raw), entry.sha256);
+  }
+  const output = JSON.parse(bytes(base + 'native-preflight-r4-' + record.runId + '.stdout.bin').toString('utf8'));
+  assert.equal(output.code, 'TOKEN_PROBE_STDERR');
+  assert.equal(output.pid, 5004);
+  assert.equal(output.status, 'FAIL_NATIVE_ISOLATION_PREFLIGHT');
+  assert.equal(output.serialLockPreserved, false);
+  assert.equal(output.outcome, undefined);
+  for (const value of Object.values(output.gates)) assert.equal(value, false);
+});

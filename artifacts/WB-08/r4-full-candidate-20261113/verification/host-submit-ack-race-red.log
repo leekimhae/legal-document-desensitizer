@@ -1,0 +1,67 @@
+✔ one stage and exactly one launch precede a matching atomic task-dispatch ack (9.1301ms)
+✔ failed stage/launch never retries or returns accepted (0.5196ms)
+✔ wrong/missing ack binding, failed task and fake business greens never establish acceptance (1.0814ms)
+✔ missing ack is UNKNOWN after one launch and read polling never resubmits (19.5718ms)
+✔ client exit0 cannot hide broker rejection, vmrun failure, unknown stderr or wrong response identity (1.0032ms)
+✔ actual frozen d843 manifest keeps its reviewed results receipt path without invoking a transport (1.0718ms)
+✖ actual d843 SCHEDULING snapshot is observed until dispatch acceptance without restaging or relaunching (0.4413ms)
+✖ continuous legitimate SCHEDULING cannot reset the observation deadline or retry a launch (0.3502ms)
+✔ SCHEDULING preserves strict identities, booleans and known shape; errors and unknown fields fail immediately (1.089ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.5769
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-host-submit.test.mjs:59:1
+✖ actual d843 SCHEDULING snapshot is observed until dispatch acceptance without restaging or relaunching (0.4413ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at validateDispatchAck (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/vm-full-batch/host-submit.mjs:31:10)
+      at submitSequence (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/vm-full-batch/host-submit.mjs:38:109)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-submit.test.mjs:64:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-vm-host-submit.test.mjs:69:1
+✖ continuous legitimate SCHEDULING cannot reset the observation deadline or retry a launch (0.3502ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /DISPATCH_ACK_UNKNOWN_BUDGET_REMAINS_CONSUMED/u. Input:
+  
+  'AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n' +
+    '\n' +
+    'false !== true\n'
+  
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-submit.test.mjs:71:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    
+    false !== true
+    
+        at validateDispatchAck (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/vm-full-batch/host-submit.mjs:31:10)
+        at submitSequence (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/vm-full-batch/host-submit.mjs:38:109)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-submit.test.mjs:71:3)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /DISPATCH_ACK_UNKNOWN_BUDGET_REMAINS_CONSUMED/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }

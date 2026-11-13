@@ -52,3 +52,33 @@ test('actual frozen d843 manifest keeps its reviewed results receipt path withou
   assert.equal(paths.guestReceipt,'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-d8434752-3f46-4f49-828e-ca6ae05f81bb.json');
   assert.throws(()=>fixedGuestPaths({...manifest,hostBudgetReceiptPath:paths.guestRun+'\\host-budget-receipt.json'}));
 });
+const schedulingRaw=readFileSync(new URL('./fixtures/wb08-dispatch-scheduling-d843.json',import.meta.url));
+const scheduling=()=>JSON.parse(schedulingRaw);
+const actualExpected=()=>{const value=scheduling();return{runId:value.runId,manifestSha256:value.runManifestSha256,
+  launchSha256:value.launchManifestSha256,receiptSha256:value.hostBudgetReceiptSha256};};
+test('actual d843 SCHEDULING snapshot is observed until dispatch acceptance without restaging or relaunching',async()=>{
+  const {submitSequence,validateDispatchAck}=await import(url);
+  assert.equal(createHash('sha256').update(schedulingRaw).digest('hex'),'bba50fd1de2aa9470b0a1eed6bd3ef02178abd64205f998cdc59c07295a43161');
+  assert.throws(()=>validateDispatchAck(scheduling(),actualExpected()),'The original nonaccepted snapshot is still never final acceptance');
+  const sequence=[scheduling(),scheduling(),{...scheduling(),status:'TASK_DISPATCH_ACCEPTED',dispatchAccepted:true}];
+  const calls=[],result=await submitSequence({...actualExpected(),stageReceipt:async()=>calls.push('stage'),
+    launchOnce:async()=>calls.push('launch'),readAck:async()=>{calls.push('read');return sequence.shift();},pollMs:1,ackMs:100});
+  assert.equal(result.accepted,true);assert.equal(result.acceptance,'TASK_DISPATCH_ONLY');
+  assert.deepEqual(calls,['stage','launch','read','read','read']);
+});
+test('continuous legitimate SCHEDULING cannot reset the observation deadline or retry a launch',async()=>{
+  const {submitSequence}=await import(url);let launches=0,reads=0;const started=performance.now();
+  await assert.rejects(submitSequence({...actualExpected(),stageReceipt:async()=>{},launchOnce:async()=>{launches++;},
+    readAck:async()=>{reads++;return scheduling();},pollMs:1,ackMs:20}),/DISPATCH_ACK_UNKNOWN_BUDGET_REMAINS_CONSUMED/u);
+  assert.equal(launches,1);assert.ok(reads>1);assert.ok(performance.now()-started<500);
+});
+test('SCHEDULING preserves strict identities, booleans and known shape; errors and unknown fields fail immediately',async()=>{
+  const {submitSequence}=await import(url);
+  const badFrames=Object.entries({schemaVersion:2,task:'other',scope:'other',runId:'other',runManifestSha256:'0'.repeat(64),
+    launchManifestSha256:'0'.repeat(64),hostBudgetReceiptSha256:'0'.repeat(64),taskName:'other',dispatchAccepted:'false',
+    cleanup:true,processSucceeded:true,businessPassed:true,ocrPassed:true,status:'FAILED',error:'SCHEDULER_FAILED',unknown:true})
+    .map(([key,value])=>({...scheduling(),[key]:value}));
+  for(const frame of badFrames){let launches=0,reads=0;await assert.rejects(submitSequence({...actualExpected(),stageReceipt:async()=>{},
+    launchOnce:async()=>{launches++;},readAck:async()=>{reads++;return frame;},pollMs:1,ackMs:100}));
+    assert.equal(launches,1);assert.equal(reads,1);}
+});

@@ -1,0 +1,163 @@
+{
+  "task": "WB08-VM-FULL-BATCH-R4-20261113",
+  "status": "IMPORT_PARSE_FAILED_REVIEW_REQUIRED",
+  "gates": {
+    "phase": "import-parse-only",
+    "nativeChooserVerified": false,
+    "finalMaterialReviewCompleted": false,
+    "functionalAcceptance": false,
+    "offlineAcceptance": false,
+    "independentEnvironmentAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "gExecuted": false,
+    "fullExecuted": false
+  },
+  "lifecycle": [
+    {
+      "event": "window-closed",
+      "utc": "2026-11-13T15:41:18.229Z",
+      "monotonicMs": 10129.0137
+    },
+    {
+      "event": "before-quit",
+      "utc": "2026-11-13T15:41:18.231Z",
+      "monotonicMs": 10131.0631
+    },
+    {
+      "event": "before-quit",
+      "utc": "2026-11-13T15:41:21.562Z",
+      "monotonicMs": 13461.4079
+    },
+    {
+      "event": "will-quit",
+      "utc": "2026-11-13T15:41:21.563Z",
+      "monotonicMs": 13462.8374
+    }
+  ],
+  "cases": [],
+  "arrangedChoosers": [],
+  "controls": [],
+  "runId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+  "pid": 3836,
+  "runManifestSha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e",
+  "ocrPolicyAdmission": {
+    "admitted": true,
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "scope": "synthetic-ocr-only",
+    "allowlistCount": 4,
+    "policySha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+  },
+  "hostBudgetReceipt": {
+    "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-d8434752-3f46-4f49-828e-ca6ae05f81bb.json",
+    "sha256": "10cbd93178a39c56cced5c1d6442facfe7e5978875ddc24e9c79a525b2736cf4",
+    "runId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+    "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "consumedBeforeLaunch": true,
+    "guestCopyHashVerified": true,
+    "onlineHostLedgerStateVerified": false
+  },
+  "r4PrerequisiteAdmission": {
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "nativeNoModelOnly": true,
+    "functionalAcceptance": false
+  },
+  "tokenProbe": {
+    "recordPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\d8434752-3f46-4f49-828e-ca6ae05f81bb\\token-probe.json",
+    "stdout": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\d8434752-3f46-4f49-828e-ca6ae05f81bb\\token-probe.stdout.bin",
+      "bytes": 419,
+      "sha256": "84ac27f434d61d580ec5abee27fbbe40fe1ea7c3af3b6a207f99943d88bd5302"
+    },
+    "stderr": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\d8434752-3f46-4f49-828e-ca6ae05f81bb\\token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exitCode": 0,
+    "signal": null,
+    "errorCode": null,
+    "killed": false
+  },
+  "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+  "sourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+  "nativeSourceCommit": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+  "token": {
+    "nonce": "49bf96d3-7e33-4269-9c8e-8f42285f4887",
+    "targetPid": 3836,
+    "probePid": 5620,
+    "identity": "DESKTOP-NTBK127\\小李",
+    "targetUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "probeUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "userProfile": "C:\\Users\\小李",
+    "tokenElevation": false,
+    "tokenElevationType": 3,
+    "sessionId": 1,
+    "tokenIntegrityRid": 8192,
+    "isInRoleAdministrator": false,
+    "userInteractive": true
+  },
+  "started": {
+    "utc": "2026-11-13T15:41:11.171Z",
+    "monotonicMs": 3071.1754
+  },
+  "candidateManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "prerequisites": {
+    "selfcheck": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.json",
+      "sha256": "46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7"
+    },
+    "native": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-preflight.json",
+      "sha256": "5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db"
+    },
+    "nativeWorker": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-worker.json",
+      "sha256": "3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a"
+    },
+    "nativeWrapper": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-wrapper.json",
+      "sha256": "6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5"
+    },
+    "network": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\network-status.json",
+      "sha256": "03857d91d46fafb03ce09e65d29fbdda58656ec568c92e3ac4711664e9fce6e1",
+      "declaredStatus": "NETWORK_UNVERIFIED",
+      "group": "WB08-VM-R4-20261113-A1",
+      "declaredByRunManifest": true,
+      "offlineAcceptance": false
+    }
+  },
+  "packageIdentity": {
+    "name": "legal-document-desensitizer",
+    "version": "0.1.0",
+    "productName": "法律文书脱敏助手",
+    "main": "./out/main/index.js"
+  },
+  "freshnessPolicy": "Strict empty pre-production; after startup only documented plain runtime directories and own UUIDs; V2 manifests are not decrypted.",
+  "arrangedIdentity": true,
+  "failure": {
+    "code": "PRODUCTION_PRELOAD_PATH",
+    "utc": "2026-11-13T15:41:14.583Z",
+    "monotonicMs": 6482.278
+  },
+  "shutdown": {
+    "requested": {
+      "utc": "2026-11-13T15:41:18.187Z",
+      "monotonicMs": 10086.3101
+    },
+    "reason": "phase-failed",
+    "mode": "window.close-and-production-app.quit",
+    "forcedExit": false
+  },
+  "processExit": {
+    "code": 0,
+    "utc": "2026-11-13T15:41:21.564Z",
+    "monotonicMs": 13464.1579,
+    "phaseSettled": true,
+    "closingRequested": true,
+    "observed": true
+  }
+}

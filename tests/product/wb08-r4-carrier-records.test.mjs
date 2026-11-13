@@ -84,7 +84,7 @@ test('actual guest transfer and supplement installation retain exact reviewed by
   }
 });
 
-test('concrete next run freezes seven inputs and exact driver bytes while approval and consumption remain absent', () => {
+test('original preparation froze seven inputs and exact archived driver bytes before approval', () => {
   const base = 'business-preparation/d8434752-3f46-4f49-828e-ca6ae05f81bb/';
   const plan = json(base + 'preparation.json');
   const raw = bytes(base + 'run-manifest.json');
@@ -95,8 +95,9 @@ test('concrete next run freezes seven inputs and exact driver bytes while approv
   assert.equal(manifest.candidateZipSha256, receipt.sha256);
   assert.equal(manifest.inputs.length, 7);
   assert.equal(manifest.hostBudgetReceiptSha256, sha(plannedReceiptBytes(manifest)));
+  const approvedPacket = json(base + 'entrypoint-r2/entrypoint-packet.json');
   for (const [name, digest] of Object.entries(manifest.driverFiles)) {
-    const source = readFileSync(new URL('../../tools/wb08/vm-full-batch/' + name, import.meta.url));
+    const source = readEntry(approvedPacket.zip.path, 'tools/wb08/vm-full-batch/' + name).data;
     assert.equal(sha(source), digest);
   }
   assert.equal(manifest.prerequisites.network.sha256, sha(bytes(base + 'network-status.json')));

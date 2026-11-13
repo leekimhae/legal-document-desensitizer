@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "IMPORT_PARSE_FAILED_BEFORE_CASES_OR_OCR",
+  "runId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+  "runManifestSha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e",
+  "recordedAt": "2026-11-13T15:49:02.894Z",
+  "failureCode": "PRODUCTION_PRELOAD_PATH",
+  "casesCreated": 0,
+  "materialsImported": 0,
+  "ocrInvoked": false,
+  "hostBudgetConsumed": true,
+  "hostLedgerPath": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-session-20261113\\host-budget\\scan-b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba.once.json",
+  "hostLedgerSha256": "cceac7023d30a680da1f1d296a9f4baeeb1b4564ea651076a9681bcaceb291f5",
+  "sealedCommit": "e0d0bbd51779b79a6c5c72f06ab5626c8db52080",
+  "oldMarkerPreserved": true,
+  "retryPerformed": false,
+  "actualTaskNaturalExit": true,
+  "taskCleanup": true,
+  "remainingNativeProcesses": 0,
+  "hostSubmissionInitialStateRejected": true,
+  "laterSameTaskCompleted": true,
+  "entries": [
+    {
+      "path": "closeout-readonly.json",
+      "bytes": 1763,
+      "sha256": "27dbe05cae6fc22fa767fa60e18aa59d935721486a04cecb2bea251218784bb1"
+    },
+    {
+      "path": "driver-failure.png",
+      "bytes": 212088,
+      "sha256": "481263e264ecad8bc4b3242609949f10469059ce31d209ef4513fa72b9eb2a8f"
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 4286,
+      "sha256": "b8c50d2be60b9c337923714711948335f0a074615a681af773cd19103ea10a53"
+    },
+    {
+      "path": "result.json",
+      "bytes": 6194,
+      "sha256": "d6edcfa2aee91cc32f19a068d42d880d73aab6007b34faaf190de0a4b2b49e5a"
+    },
+    {
+      "path": "stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stdout.bin",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "token-probe.json",
+      "bytes": 797,
+      "sha256": "b5fa9498a4718f4e9ae5a7815db0177f85788697484a8eaed6bb477b85b61a88"
+    },
+    {
+      "path": "token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "token-probe.stdout.bin",
+      "bytes": 419,
+      "sha256": "84ac27f434d61d580ec5abee27fbbe40fe1ea7c3af3b6a207f99943d88bd5302"
+    },
+    {
+      "path": "worker.json",
+      "bytes": 892,
+      "sha256": "378c749ecc72fb9095d5c0f227510cb5073d65a29000c9b16a9169dc9e9366e5"
+    },
+    {
+      "path": "wrapper-complete.json",
+      "bytes": 2733,
+      "sha256": "0b03343ccc1d55b1ad276ced9ab6723dbdf108c731333ef1d4e4e0db943897e8"
+    },
+    {
+      "path": "original-scheduling-ack.json",
+      "bytes": 618,
+      "sha256": "bba50fd1de2aa9470b0a1eed6bd3ef02178abd64205f998cdc59c07295a43161"
+    },
+    {
+      "path": "host-submission-failure.json",
+      "bytes": 393,
+      "sha256": "8fced4cf46c9b34f2367f39631706fdb7baf4cce596198c14cd514ad640af668"
+    },
+    {
+      "path": "host-submission-marker.json",
+      "bytes": 364,
+      "sha256": "8a6ba7a425d911104996583ec0e8ca13c2a0ceac480c8d4c6649ce5ab83b12c6"
+    }
+  ],
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

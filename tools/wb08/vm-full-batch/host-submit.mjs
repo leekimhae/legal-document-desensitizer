@@ -24,18 +24,29 @@ export function parseBrokerResponse({exitCode,stdout,stderr}){
   const reply=parseJsonDocument(stdout);assert.match(reply.requestId??'',/^[a-f0-9]{32}$/u);assert.equal(typeof reply.ok,'boolean');return reply;
 }
 export function assertBrokerSuccess(reply){assert.equal(reply.ok,true,'BROKER_REQUEST_REJECTED');assert.equal(reply.data?.exitCode,0,'VMWARE_COMMAND_REJECTED');}
-export function validateDispatchAck(ack,{runId,manifestSha256,launchSha256,receiptSha256}){
+function validateDispatchBinding(ack,{runId,manifestSha256,launchSha256,receiptSha256}){
   assert.equal(ack?.schemaVersion,1);assert.equal(ack.task,'WB08-VM-BUSINESS-GUI-SCHEDULER-R4-20261113');assert.equal(ack.scope,'r4-business-gui');
   for(const [key,value]of Object.entries({runId,runManifestSha256:manifestSha256,launchManifestSha256:launchSha256,hostBudgetReceiptSha256:receiptSha256,
     taskName:'WB08-VM-BusinessGui-R4-'+runId}))assert.equal(ack[key],value,'ACK_BINDING_'+key);
+  assert.equal(ack.businessPassed,false);assert.equal(ack.ocrPassed,false);
+}
+export function validateDispatchAck(ack,expected){
+  validateDispatchBinding(ack,expected);
   assert.equal(ack.dispatchAccepted,true);assert.ok(['TASK_DISPATCH_ACCEPTED','COMPLETE','PENDING'].includes(ack.status),'ACK_STATUS');
-  assert.equal(ack.businessPassed,false);assert.equal(ack.ocrPassed,false);return true;
+  return true;
+}
+function pendingDispatchAck(ack,expected){
+  if(ack?.status!=='SCHEDULING')return false;
+  validateDispatchBinding(ack,expected);
+  assert.deepEqual(Object.keys(ack).sort(),['schemaVersion','task','scope','status','runId','runManifestSha256',
+    'launchManifestSha256','hostBudgetReceiptSha256','taskName','cleanup','processSucceeded','dispatchAccepted','businessPassed','ocrPassed'].sort(),'SCHEDULING_SHAPE');
+  assert.equal(ack.dispatchAccepted,false);assert.equal(ack.cleanup,false);assert.equal(ack.processSucceeded,false);return true;
 }
 /** Deterministic protocol fixture seam, never a launcher implementation override. */
 export async function submitSequence({runId,manifestSha256,launchSha256,receiptSha256,stageReceipt,launchOnce,readAck,ackMs=60000,pollMs=1000}){
   assert.ok(Number.isSafeInteger(ackMs)&&ackMs>0&&ackMs<=60000);
   await stageReceipt();await launchOnce();const started=performance.now();
-  while(performance.now()-started<ackMs){const ack=await readAck(ackMs-(performance.now()-started));if(ack){validateDispatchAck(ack,{runId,manifestSha256,launchSha256,receiptSha256});
+  while(performance.now()-started<ackMs){const ack=await readAck(ackMs-(performance.now()-started));if(ack&&!pendingDispatchAck(ack,{runId,manifestSha256,launchSha256,receiptSha256})){validateDispatchAck(ack,{runId,manifestSha256,launchSha256,receiptSha256});
     return{accepted:true,acceptance:'TASK_DISPATCH_ONLY',runId,taskName:ack.taskName,ack};}await delay(Math.min(pollMs,Math.max(0,ackMs-(performance.now()-started))));}
   throw Error('DISPATCH_ACK_UNKNOWN_BUDGET_REMAINS_CONSUMED');
 }

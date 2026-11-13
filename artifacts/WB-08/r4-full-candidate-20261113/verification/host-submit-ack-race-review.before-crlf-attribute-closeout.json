@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-HOST-SUBMIT-SCHEDULING-ACK-RACE-20261113",
+  "status": "MINIMAL_SOURCE_FIX_PURE_TESTS_AND_INDEPENDENT_REVIEW_PASS_NO_RELAUNCH",
+  "recordedAt": "2026-11-13T15:51:22.841Z",
+  "rootCause": "The original port applied final dispatch acceptance to the valid initial SCHEDULING snapshot and threw false!==true before the same already-started task later completed.",
+  "originalConsumedRunId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+  "originalHostSealCommitPrefix": "e0d0bbd5",
+  "originalSnapshot": {
+    "path": "C:/VMs/WB08-Acceptance-20261113/guest-connection-session-20261113/inbox/business-dispatch-d8434752-3f46-4f49-828e-ca6ae05f81bb-f28d8e69-f4e6-4f6e-9927-0afe6cdfaaa3.json",
+    "bytes": 618,
+    "sha256": "bba50fd1de2aa9470b0a1eed6bd3ef02178abd64205f998cdc59c07295a43161"
+  },
+  "sourceAndFixturePins": [
+    {
+      "path": "tools/wb08/vm-full-batch/host-submit.mjs",
+      "bytes": 10124,
+      "sha256": "84755db3b90b53f0f17d5e05318cffbfbce828c3c3997f455e062887d4d02f9e"
+    },
+    {
+      "path": "tests/product/wb08-vm-host-submit.test.mjs",
+      "bytes": 7521,
+      "sha256": "786a086b35ae7669bfe9aba96abf297e8a8f91eec0028e81b86ee2d2f319a038"
+    },
+    {
+      "path": "tests/product/fixtures/wb08-dispatch-scheduling-d843.json",
+      "bytes": 618,
+      "sha256": "bba50fd1de2aa9470b0a1eed6bd3ef02178abd64205f998cdc59c07295a43161"
+    },
+    {
+      "path": "tests/product/fixtures/.gitattributes",
+      "bytes": 42,
+      "sha256": "9a60cfb92ff7ad3fa93eb3ec45dedbcdefcaf41af8509f84157445af9087950c"
+    }
+  ],
+  "change": {
+    "pending": "Only the exact known fourteen-key SCHEDULING shape with all run/task/schema/scope/three-SHA bindings and five false booleans is an observation.",
+    "finalAcceptanceChanged": false,
+    "deadlineReset": false,
+    "defaultObservationLimitMs": 60000,
+    "stageCalls": 1,
+    "launchCalls": 1,
+    "pendingActions": "Only readAck and the existing remaining-deadline delay.",
+    "unknownOrForeignOrErrorAcknowledgements": "Rejected immediately."
+  },
+  "verification": {
+    "red": {
+      "tests": 9,
+      "failed": 2,
+      "exitCode": 1,
+      "actualFalseVersusTrueReproduced": true
+    },
+    "green": {
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "lintExitCode": 0,
+    "gitDiffCheckExitCode": 0,
+    "fixtureGitTextAttribute": "unset",
+    "independentReview": {
+      "reviewer": "batch_contracts",
+      "blockingFindings": [],
+      "independentlyRerunPureTests": 9,
+      "finalAcceptancePredicateCombinationsCompared": 189,
+      "missingPendingKeysRejected": 14,
+      "originalSnapshotComparedByteForByte": true
+    }
+  },
+  "logs": [
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-ack-race-red.log",
+      "bytes": 3989,
+      "sha256": "72d878eb710adb5950ec9fdb3598105b6721423b69f9279e6f09bca4dff90fbf"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-ack-race-green.log",
+      "bytes": 1060,
+      "sha256": "388a59c9d40944c5cc36e8701ec922cb7004d5e8fd0f6ecc65f887d5e8778f15"
+    }
+  ],
+  "boundaries": {
+    "brokerInvoked": false,
+    "guestInvoked": false,
+    "taskInvoked": false,
+    "budgetConsumedByThisWork": false,
+    "oldBudgetOrTaskOrDeploymentModified": false,
+    "frozenRunManifestModified": false,
+    "sharedDocsModified": false,
+    "retryAuthorized": false,
+    "businessPreloadFailureFixed": false,
+    "originalRunPromotedToPass": false
+  },
+  "ownedPaths": [
+    "tools/wb08/vm-full-batch/host-submit.mjs",
+    "tests/product/wb08-vm-host-submit.test.mjs",
+    "tests/product/fixtures/wb08-dispatch-scheduling-d843.json",
+    "tests/product/fixtures/.gitattributes",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-ack-race-red.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-ack-race-green.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-ack-race-review.json"
+  ]
+}

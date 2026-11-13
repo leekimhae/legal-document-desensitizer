@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-NATIVE-PREFLIGHT-R4-COMPONENT-20261113",
+  "scope": "NATIVE_ISOLATION_PREFLIGHT_ONLY",
+  "status": "FAIL_NATIVE_ISOLATION_PREFLIGHT",
+  "candidateScope": "r4-component",
+  "completeCandidate": false,
+  "noModelOnly": true,
+  "candidatePinAudit": {
+    "schemaVersion": 1,
+    "candidateScope": "r4-component",
+    "allConsistent": true,
+    "completeCandidate": false,
+    "noModelOnly": true,
+    "reportPath": "artifacts/WB-08/vm-acceptance-20261113/native-policy-audit/new-host-and-component-independent-review.json",
+    "reportSha256": "03fe7c65b2eb055b2725e0bb0e03831513dd4b9f9f26f0489e675009a05302a8",
+    "hostSha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789",
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "policySha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+    "sharedWorkerExpectedSha256": "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+    "sharedWorkerActualSha256": "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876"
+  },
+  "pid": 9508,
+  "startedAt": "2026-11-13T13:32:06.842Z",
+  "gates": {
+    "businessPassed": false,
+    "ocrPassed": false,
+    "offlineAccepted": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "runId": "dc9d2c16-db0e-4c09-b979-a5e37c08d2c9",
+  "qaManifestSha256": "63a1cdfcdcd598cd499d1b68e182603e0a4798b28053954a13cd5afe9e252568",
+  "sourceCommit": "250193d8c2cd0251294db760a10751da557c1a1e",
+  "reviewAttested": true,
+  "candidate": {
+    "installRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "pins": [
+      {
+        "path": "out/native/MineruHost.exe",
+        "bytes": 71680,
+        "sha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789"
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_worker.py",
+        "bytes": 13441,
+        "sha256": "06e2b5cec013fffdabe66b6e7afabdf9aa163f55398b25addbaa6e59a49f17bd"
+      },
+      {
+        "path": "references/mineru/runtime-lock.json",
+        "bytes": 5223939,
+        "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa"
+      },
+      {
+        "path": "references/mineru/ocr-policy.json",
+        "bytes": 415,
+        "sha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+      }
+    ],
+    "launcher": {
+      "path": "runtime/electron/electron.exe",
+      "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f",
+      "bytes": 245289472
+    }
+  },
+  "tokenProbe": {
+    "recordPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\native-preflight-r4-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9.token-probe.json",
+    "stdout": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\native-preflight-r4-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9.token-probe.stdout.bin",
+      "bytes": 420,
+      "sha256": "750560e1ac7af7b5989d989699e7623b86d56f0541b376e6f68d764c01740e1b"
+    },
+    "stderr": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\native-preflight-r4-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9.token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exitCode": 0,
+    "signal": null,
+    "errorCode": null,
+    "killed": false
+  },
+  "token": {
+    "nonce": "f9088349-c80e-4f7d-a920-f2f68016fc61",
+    "targetPid": 9508,
+    "probePid": 10288,
+    "identity": "DESKTOP-NTBK127\\小李",
+    "targetUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "probeUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "userProfile": "C:\\Users\\小李",
+    "tokenElevation": false,
+    "tokenElevationType": 3,
+    "sessionId": 1,
+    "tokenIntegrityRid": 8192,
+    "isInRoleAdministrator": false,
+    "userInteractive": true
+  },
+  "paths": {
+    "root": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9",
+    "recoveryRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9\\recovery",
+    "evidenceRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9",
+    "lockPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight.active.json"
+  },
+  "deadlines": {
+    "prepareMs": 600000,
+    "runMs": 30000,
+    "terminateMs": 15000,
+    "cleanupMs": 180000,
+    "exitMs": 10000
+  },
+  "preexistingNativeHostCount": 0,
+  "jobId": "addcde85-b1a8-40f0-8822-2ed8f3401a16",
+  "outcome": {
+    "passed": false,
+    "code": "PROTOCOL_ERROR",
+    "hostPid": 4036,
+    "hostExitCode": null,
+    "hostSignal": "SIGTERM",
+    "forcedTermination": true,
+    "controls": [
+      {
+        "protocolVersion": 1,
+        "type": "host.prepare",
+        "jobId": "addcde85-b1a8-40f0-8822-2ed8f3401a16",
+        "installRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+        "recoveryRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9\\recovery"
+      }
+    ],
+    "events": [],
+    "lifecycle": [
+      {
+        "utc": "2026-11-13T13:32:11.827Z",
+        "elapsedMs": 0,
+        "kind": "host-created",
+        "stage": "prepare",
+        "pid": 4036
+      },
+      {
+        "utc": "2026-11-13T13:32:11.827Z",
+        "elapsedMs": 1,
+        "kind": "control",
+        "stage": "prepare",
+        "value": {
+          "protocolVersion": 1,
+          "type": "host.prepare",
+          "jobId": "addcde85-b1a8-40f0-8822-2ed8f3401a16",
+          "installRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+          "recoveryRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\native-preflight-dc9d2c16-db0e-4c09-b979-a5e37c08d2c9\\recovery"
+        },
+        "wireBase64": "AAABVXsicHJvdG9jb2xWZXJzaW9uIjoxLCJ0eXBlIjoiaG9zdC5wcmVwYXJlIiwiam9iSWQiOiJhZGRjZGU4NS1iMWE4LTQwZjAtODgyMi0yZWQ4ZjM0MDFhMTYiLCJpbnN0YWxsUm9vdCI6IkM6XFxXQjA454us56uL6aqM5pS2LVI0LTIwMjYxMTEzXFxXQjA457uI5rWLLTIwMjYxMTEyXFzova/ku7ZcXOazleW+i+aWh+S5puiEseaVj+WKqeaJiy3kvr/mkLrniYgiLCJyZWNvdmVyeVJvb3QiOiJDOlxcVXNlcnNcXFB1YmxpY1xcRG9jdW1lbnRzXFxXQjA4LUFjY2VwdGFuY2VcXHNjcmF0Y2hcXG5hdGl2ZS1wcmVmbGlnaHQtZGM5ZDJjMTYtZGIwZS00YzA5LWI5NzktYTVlMzdjMDhkMmM5XFxyZWNvdmVyeSJ9"
+      },
+      {
+        "utc": "2026-11-13T13:32:11.961Z",
+        "elapsedMs": 135,
+        "kind": "stdout-chunk",
+        "stage": "prepare",
+        "bytes": 291,
+        "wireBase64": "AAABH3sicHJvdG9jb2xWZXJzaW9uIjoxLCJ0eXBlIjoiaG9zdCIsImV2ZW50IjoiZGlhZ25vc3RpYyIsImpvYklkIjoiYWRkY2RlODUtYjFhOC00MGYwLTg4MjItMmVkOGYzNDAxYTE2IiwiZGlhZ25vc3RpY1NlcXVlbmNlIjoxLCJzb3VyY2UiOiJuYXRpdmUiLCJkaWFnbm9zdGljIjp7InBoYXNlIjoibmF0aXZlLWludGVudCIsIm91dGNvbWUiOiJzdGFydGVkIiwiZWxhcHNlZE1zIjo2OSwiY29kZSI6bnVsbCwib3NFcnJvciI6bnVsbCwiZXJybm8iOm51bGwsIndpbmVycm9yIjpudWxsLCJjb3VudCI6bnVsbH19"
+      },
+      {
+        "utc": "2026-11-13T13:32:11.972Z",
+        "elapsedMs": 145,
+        "kind": "host-close",
+        "stage": "prepare",
+        "exitCode": null,
+        "signal": "SIGTERM"
+      }
+    ],
+    "cleanupConfirmed": false,
+    "naturalHostExit": false,
+    "nativeFacts": {
+      "profileSid": null,
+      "workerPid": null,
+      "jobCreationAndLimitsAcceptedByPinnedHost": null,
+      "zeroCapabilityAppContainerCreateProcessAcceptedByPinnedHost": null,
+      "assignProcessToJobAcceptedByPinnedHost": null,
+      "treeReapedReported": null,
+      "runtimeAclRemovedReported": null,
+      "profileDeletedReported": null,
+      "independentWorkerTokenQuery": false,
+      "networkDenialTested": false,
+      "modelLoadRequested": false,
+      "ocrRequested": false
+    }
+  },
+  "recoveryEntries": [
+    "addcde85-b1a8-40f0-8822-2ed8f3401a16.sidecar.json"
+  ],
+  "code": "PROTOCOL_ERROR",
+  "cleanup": false,
+  "failurePreserved": true,
+  "serialLockPreserved": true,
+  "finishedAt": "2026-11-13T13:32:11.973Z"
+}

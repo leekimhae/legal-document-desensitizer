@@ -202,3 +202,35 @@ test('the first native QA admission failure remains original evidence and cannot
   assert.equal(unpublished.exitCode, 1);
   assert.equal(unpublished.naturalExit, true);
 });
+
+test('second run retains the actual diagnostic rejection and uncertain native recovery without a false pass', () => {
+  const base = 'native-attempt-02-failure/';
+  const record = json(base + 'failure-manifest.json');
+  for (const entry of record.entries) {
+    const raw = bytes(base + entry.path);
+    assert.equal(raw.length, entry.bytes);
+    assert.equal(hash(raw), entry.sha256);
+  }
+  const state = json(base + 'native-preflight.json');
+  assert.equal(state.code, 'PROTOCOL_ERROR');
+  assert.equal(state.outcome.controls.length, 1);
+  assert.equal(state.outcome.events.length, 0);
+  assert.equal(state.outcome.forcedTermination, true);
+  assert.equal(state.outcome.cleanupConfirmed, false);
+  assert.equal(state.cleanup, false);
+  assert.equal(state.token.tokenElevation, false);
+  assert.equal(state.tokenProbe.exitCode, 0);
+  assert.equal(state.tokenProbe.stderr.bytes, 0);
+  const chunk = state.outcome.lifecycle.find(row => row.kind === 'stdout-chunk');
+  const wire = Buffer.from(chunk.wireBase64, 'base64');
+  assert.equal(wire.readUInt32BE(0), wire.length - 4);
+  const actual = JSON.parse(wire.subarray(4));
+  assert.equal(actual.event, 'diagnostic');
+  assert.equal(actual.source, 'native');
+  assert.equal(actual.diagnostic.phase, 'native-intent');
+  assert.equal(bytes(base + 'recovery-journal.sidecar.json').length, 0);
+  assert.equal(record.profileAndAclCleanupUnknown, true);
+  assert.equal(record.activeLockPreserved, true);
+  assert.equal(record.fullCarrierBuildAllowed, false);
+  assert.equal(record.ocr, false);
+});

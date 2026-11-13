@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +13,28 @@ const selfcheckPrefix = `portable-selfcheck-${selfcheck.nonce}`;
 const zipSha = 'a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a';
 const gates = ['functionalAcceptance', 'offlineAcceptance', 'independentEnvironmentAcceptance',
   'formalAcceptance', 'distributionAllowed', 'productionReady'];
+
+test('Git preserves the exact bytes of hash-bound VM receipts and generated tools', () => {
+  const paths = ['environment-evidence/manual-package-verification.json',
+    `environment-evidence/${selfcheckPrefix}.stdout.log`,
+    'supplement-kit/files/工具/应用禁网/set-target-app-network.ps1']
+    .map(path => `artifacts/WB-08/vm-acceptance-20261113/${path}`);
+  const attributes = execFileSync('git', ['check-attr', '-z', 'text', '--', ...paths], {
+    cwd: fileURLToPath(new URL('../..', import.meta.url)), encoding: 'utf8',
+  }).split('\0');
+  for (let index = 0; index < paths.length; index++) {
+    assert.equal(attributes[index * 3], paths[index]);
+    assert.equal(attributes[index * 3 + 1], 'text');
+    assert.equal(attributes[index * 3 + 2], 'unset', 'Byte-bound evidence must disable line-ending conversion');
+  }
+  const whitespace = execFileSync('git', ['check-attr', '-z', 'whitespace', '--', ...paths], {
+    cwd: fileURLToPath(new URL('../..', import.meta.url)), encoding: 'utf8',
+  }).split('\0');
+  for (let index = 0; index < paths.length; index++) {
+    assert.equal(whitespace[index * 3 + 2], paths[index].endsWith('.log')
+      ? 'unset' : 'blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol');
+  }
+});
 
 test('VM preparation evidence is byte-bound and contains environment receipts only', () => {
   assert.equal(manifest.scope, 'WB08-VM-ACCEPTANCE-20261113_ENVIRONMENT_ONLY');

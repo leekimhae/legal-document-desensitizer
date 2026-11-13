@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "PREVIOUSLY_EXECUTED_LINT_EXIT0_NO_RERUN",
+  "recordedAt": "2026-11-13T15:31:17.304Z",
+  "commands": [
+    {
+      "command": "node node_modules/oxlint/bin/oxlint tools/wb08/vm-full-batch/host-adapter.mjs tools/wb08/vm-full-batch/host-submit.mjs tests/product/wb08-vm-host-adapter.test.mjs tests/product/wb08-vm-host-submit.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node node_modules/oxlint/bin/oxlint tests/product/wb08-vm-business-gui-scheduler.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "powershellSyntaxVerifiedByRealPs5Tests": true,
+  "gitDiffCheckExitCode": 0,
+  "sources": [
+    {
+      "path": "tools/wb08/vm-full-batch/host-adapter.mjs",
+      "bytes": 9707,
+      "sha256": "b9f12acba523992fcf7a6725a7f55c1f0a1922479dd1d7fb38b5f8ef6beb309c"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/host-submit.mjs",
+      "bytes": 9410,
+      "sha256": "aa28861f7be723cf6afa966de9ec3cdfdcc8ca36e88bb9f97255e9b50689b592"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+      "bytes": 26768,
+      "sha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/HOST-INTEGRATION.md",
+      "bytes": 4559,
+      "sha256": "95d4866a44d5092cc0dc5b5df5406c2bd2fdeb98591454a924c279aa9b9e7391"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/.gitattributes",
+      "bytes": 167,
+      "sha256": "77e9e7bd55bf12d26f7108c0221321f33aeee2478545adbdd5a317bb15b22857"
+    },
+    {
+      "path": "tests/product/wb08-vm-host-adapter.test.mjs",
+      "bytes": 6612,
+      "sha256": "671bcd031622640945514053895f29473636bdead36d3ff942b262be22e995be"
+    },
+    {
+      "path": "tests/product/wb08-vm-host-submit.test.mjs",
+      "bytes": 4731,
+      "sha256": "f76dd54535ceb78edc562777bbd51ba1c272712027d05e748c3a500bb34143ea"
+    },
+    {
+      "path": "tests/product/wb08-vm-business-gui-scheduler.test.mjs",
+      "bytes": 24838,
+      "sha256": "660354abc5815fe7bdd94c6c246085f6c89fbe9e01aeb6c5a6448ca743bdaec0"
+    }
+  ]
+}

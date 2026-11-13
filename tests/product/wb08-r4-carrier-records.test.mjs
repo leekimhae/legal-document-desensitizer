@@ -4,6 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { validateRunManifest } from '../../tools/wb08/vm-full-batch/policy.mjs';
 import { plannedReceiptBytes } from '../../tools/wb08/vm-full-batch/host-budget.mjs';
+import { readCentralDirectory, readEntry } from '../../tools/portable/zip-read.mjs';
 
 const root = new URL('../../artifacts/WB-08/r4-full-candidate-20261113/', import.meta.url);
 const bytes = name => readFileSync(new URL(name, root));
@@ -120,4 +121,41 @@ test('actual guest outer update closes all 27 members and preserves the original
     assert.equal(sha(raw), row.sha256);
     assert.equal(row.sha256, expected.find(item => item.path === row.path).sha256);
   }
+});
+
+test('final entrypoint packet binds the actual short command and every reviewed launch file', () => {
+  const base = 'business-preparation/d8434752-3f46-4f49-828e-ca6ae05f81bb/entrypoint-r2/';
+  const record = json(base + 'entrypoint-packet.json');
+  assert.equal(record.wrapperSha256, '08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba');
+  assert.equal(record.launchManifestSha256, sha(bytes(base + 'launch-manifest.json')));
+  assert.equal(record.zip.sha256, sha(readFileSync(record.zip.path)));
+  assert.equal(readCentralDirectory(record.zip.path).length, 11);
+  for (const row of record.entries) {
+    const entry = readEntry(record.zip.path, row.path);
+    assert.equal(entry.crcAgrees, true);
+    assert.equal(entry.sizeAgrees, true);
+    assert.equal(entry.bytes, row.bytes);
+    assert.equal(entry.sha256, row.sha256);
+  }
+  assert.equal(record.actualPlanProof.taskCommandCharacters, 22355);
+  assert.ok(record.actualPlanProof.taskCommandCharacters < 25000);
+  assert.equal(record.actualPlanProof.sourceCount, 8);
+  assert.equal(record.actualPlanProof.schedulerInvoked, false);
+  assert.equal(record.hostPortPreparedNotInvoked, true);
+  assert.equal(record.supersedesUnexecutedR1, true);
+  for (const key of ['approved', 'budgetConsumed', 'guestLaunched']) assert.equal(record[key], false);
+});
+
+test('current guest sleep and physical host ledger are read-only and contain no consumed budget', () => {
+  const sleep = json('business-preparation/guest-sleep-current-readonly.json');
+  assert.equal(sleep.machine, 'DESKTOP-NTBK127');
+  assert.equal(sleep.changed, false);
+  const settings = sleep.raw.filter(line => /0x[0-9a-f]{8}\s*$/iu.test(line)).slice(-2);
+  assert.deepEqual(settings.map(line => parseInt(line.match(/0x[0-9a-f]{8}/iu)[0], 16)), [0, 600]);
+  const host = json('business-preparation/host-environment.json');
+  assert.equal(host.status, 'PHYSICAL_HOST_VERIFIED_EMPTY_LEDGER_NO_CONSUMPTION');
+  assert.equal(host.facts.machine, 'LEE');
+  assert.deepEqual(host.entries, []);
+  assert.equal(host.budgetConsumed, false);
+  assert.equal(host.submitCalled, false);
 });

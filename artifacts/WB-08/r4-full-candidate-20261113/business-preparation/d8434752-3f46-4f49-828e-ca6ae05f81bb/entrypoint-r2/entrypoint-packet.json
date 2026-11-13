@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "status": "ENTRYPOINT_PACKET_PREPARED_NOT_EXECUTED",
+  "runId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+  "runManifestSha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e",
+  "launchManifestSha256": "b34ccd818d39f32b46e4f40629b415db90db92f8edacdcccfc2bc78566f4cb70",
+  "wrapperSha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba",
+  "zip": {
+    "path": "artifacts/WB-08/r4-full-candidate-20261113/business-preparation/d8434752-3f46-4f49-828e-ca6ae05f81bb/entrypoint-r2/business-entrypoint.zip",
+    "bytes": 33432,
+    "sha256": "59c15a753db3abbbcf96f2ecc7b2f8e8d3d92db84138c9deea60ed3c475a9ca9"
+  },
+  "entries": [
+    {
+      "path": "launch-manifest.json",
+      "bytes": 1232,
+      "sha256": "b34ccd818d39f32b46e4f40629b415db90db92f8edacdcccfc2bc78566f4cb70"
+    },
+    {
+      "path": "run-manifest.json",
+      "bytes": 4035,
+      "sha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e"
+    },
+    {
+      "path": "tools/portable/journey/capture-page.mjs",
+      "bytes": 498,
+      "sha256": "da321d2e48e162b9457a9e6c37bc15899bea06061b11f4c5ef90d1e1e0f5bc9b"
+    },
+    {
+      "path": "tools/portable/journey/ui-controls.mjs",
+      "bytes": 2186,
+      "sha256": "2b583a67d7d70d3878d5973adfe308b874470253eb4b88a7734ea4cb4b81b680"
+    },
+    {
+      "path": "tools/portable/journey/ui-ipc-observer.mjs",
+      "bytes": 1561,
+      "sha256": "7a46b4bf32987d44430cdf36f0a2ab4cbd6c0c3c469fbd2c23cb2e85b2f5a727"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/flow.mjs",
+      "bytes": 1959,
+      "sha256": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "bytes": 22770,
+      "sha256": "b008b8874327dfd67295ac3e58734f66a01bd3d57b9dbe24a1246cce9fd23a02"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/package.json",
+      "bytes": 356,
+      "sha256": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "bytes": 28905,
+      "sha256": "28676ba3200e96df79cce44d9f6290b85c4efaf685c3921aca7b2cb4f804ee40"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+      "bytes": 26768,
+      "sha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/token-proof.ps1",
+      "bytes": 3559,
+      "sha256": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba"
+    }
+  ],
+  "actualPlanProof": {
+    "taskName": "WB08-VM-BusinessGui-R4-d8434752-3f46-4f49-828e-ca6ae05f81bb",
+    "schedulerInvoked": false,
+    "taskCommandCharacters": 22355,
+    "sourceCount": 8,
+    "receiptPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-d8434752-3f46-4f49-828e-ca6ae05f81bb.json"
+  },
+  "hostPortPreparedNotInvoked": true,
+  "supersedesUnexecutedR1": true,
+  "approved": false,
+  "budgetConsumed": false,
+  "guestLaunched": false
+}

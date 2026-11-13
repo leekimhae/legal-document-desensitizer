@@ -1,0 +1,59 @@
+✔ PS5 parses the GUI wrapper and loading only functions starts nothing (283.1695ms)
+✔ fixed GUI plan binds distinct manifests, candidate, nested driver and all eight sources (354.9153ms)
+✔ plan rejects R3 task (312.1889ms)
+✔ plan rejects candidate drift (306.2818ms)
+✔ plan rejects software drift (304.2946ms)
+✔ plan rejects two attempts (312.5677ms)
+✔ plan rejects wider phase (313.7444ms)
+✔ launch sources reject missing helper, wrapper pin, driver mismatch and unrelated roots (2305.7404ms)
+✔ all eight deployed files and the separate wrapper are hashed as real files (975.2543ms)
+✔ receipt bytes, run identity and consumed=true are validated before any claim or registration (1599.7742ms)
+✔ gzip worker round-trips its actual serialized plan and parses below the 25K command bound (389.6978ms)
+✔ PS5 atomic replacement preserves UTF8 JSON and creates no NullString binding error (291.4108ms)
+✖ exact serialized PS5 task bootstrap reaches a fake child natural terminal with raw streams (803.9743ms)
+✔ natural fake process captures raw streams over pipe capacity without a deadline or forced exit (380.3993ms)
+✔ GUI launch clears Node mode and injected renderer flags while exact Windows arguments survive (385.0504ms)
+✔ 900s yields pending and preserves task, claim, source locks and false business gates (364.1513ms)
+✔ natural process exit 0 permits only owned task cleanup and never asserts business success (387.1733ms)
+✔ natural process exit 7 permits only owned task cleanup and never asserts business success (377.887ms)
+✔ changed task principal is retained and rejected (387.8935ms)
+✔ changed task timeout is retained and rejected (392.9306ms)
+✔ already existing task cannot be started or overwritten (357.0987ms)
+✔ registration serializes one exact Interactive Limited action with an unlimited nonterminating task (414.3765ms)
+✔ dispatch ACK is atomically emitted after one register and carries all three SHA bindings (378.8771ms)
+✔ approved manifest original bytes bind to the existing results receipt without calling any launch port (373.0848ms)
+ℹ APPROVED_PLAN_TASK_COMMAND_CHARACTERS=22291
+ℹ tests 24
+ℹ suites 0
+ℹ pass 23
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12840.2843
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-business-gui-scheduler.test.mjs:127:1
+✖ exact serialized PS5 task bootstrap reaches a fake child natural terminal with raw streams (803.9743ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '#< CLIXML\r\n' +
+  +   '<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>'
+  - ''
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-business-gui-scheduler.test.mjs:137:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '#< CLIXML\r\n<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

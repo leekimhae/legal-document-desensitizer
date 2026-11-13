@@ -156,8 +156,8 @@
     },
     {
       "path": "tools/wb08/vm-full-batch/.gitattributes",
-      "bytes": 93,
-      "sha256": "b4de04fc976ad38c5a36a20d9a78a4d681caefeda817cb6c13b3a1fa1238fd5b"
+      "bytes": 232,
+      "sha256": "92b1d363baab0bda4a740773a5bf869732a0d09f49150d6ff9948665c5af552a"
     },
     {
       "path": "tools/wb08/vm-full-batch/flow.mjs",
@@ -215,5 +215,17 @@
   "budgetConsumed": false,
   "runManifestCreated": false,
   "userApprovalGranted": false,
-  "independentReviewPending": true
+  "independentReviewPending": false,
+  "rootReviewAttestation": {
+    "reviewer": "/root",
+    "source": "Root collaboration message confirming actual-token runtime and exact -text followups closed",
+    "passed": 8,
+    "blockingFindings": 0,
+    "stage": "prepared source only; no Guest business or budget authorization"
+  },
+  "rootAttributeCloseout": {
+    "recordedAt": "2026-11-13T15:33:32.539Z",
+    "authorSnapshotSha256": "2ca87a856aff71358cbd965b6a1caa29348ddaed28f097d9eaf685b3e70a72a9",
+    "change": "Only whitespace check exemption for preserved final blank line of exact reviewed PowerShell bytes; eight runtime source hashes unchanged"
+  }
 }

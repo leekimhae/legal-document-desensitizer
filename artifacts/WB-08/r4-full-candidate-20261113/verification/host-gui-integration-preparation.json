@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R4-HOST-BUDGET-AND-GUI-LAUNCH-PREPARATION-20261113",
+  "status": "SOURCE_AND_LOCAL_FIXTURES_PASS_NO_ACTUAL_BUDGET_OR_GUI_LAUNCH",
+  "recordedAt": "2026-11-13T15:31:17.412Z",
+  "scope": "Fixed LEE physical host; fixed Interactive/Limited R4 GUI wrapper; only preparation.",
+  "sources": [
+    {
+      "path": "tools/wb08/vm-full-batch/host-adapter.mjs",
+      "bytes": 9707,
+      "sha256": "b9f12acba523992fcf7a6725a7f55c1f0a1922479dd1d7fb38b5f8ef6beb309c"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/host-submit.mjs",
+      "bytes": 9410,
+      "sha256": "aa28861f7be723cf6afa966de9ec3cdfdcc8ca36e88bb9f97255e9b50689b592"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+      "bytes": 26768,
+      "sha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/HOST-INTEGRATION.md",
+      "bytes": 4559,
+      "sha256": "95d4866a44d5092cc0dc5b5df5406c2bd2fdeb98591454a924c279aa9b9e7391"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/.gitattributes",
+      "bytes": 232,
+      "sha256": "92b1d363baab0bda4a740773a5bf869732a0d09f49150d6ff9948665c5af552a"
+    },
+    {
+      "path": "tests/product/wb08-vm-host-adapter.test.mjs",
+      "bytes": 6612,
+      "sha256": "671bcd031622640945514053895f29473636bdead36d3ff942b262be22e995be"
+    },
+    {
+      "path": "tests/product/wb08-vm-host-submit.test.mjs",
+      "bytes": 4731,
+      "sha256": "f76dd54535ceb78edc562777bbd51ba1c272712027d05e748c3a500bb34143ea"
+    },
+    {
+      "path": "tests/product/wb08-vm-business-gui-scheduler.test.mjs",
+      "bytes": 24838,
+      "sha256": "660354abc5815fe7bdd94c6c246085f6c89fbe9e01aeb6c5a6448ca743bdaec0"
+    }
+  ],
+  "logs": [
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/host-integration-tests-green.log",
+      "bytes": 1389,
+      "sha256": "c2b19a10679e8315f890066d26398e4292f070c8ffb9d9968f98e499d2353a56"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-gui-scheduler-tests-green.log",
+      "bytes": 2304,
+      "sha256": "6cad6c9a8a569e52301065da38cddac20158b5eff81b614ac411085412b4d424"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-gui-scheduler-initial-red.log",
+      "bytes": 7477,
+      "sha256": "a15fd7290588add4d025ed3c080b89707337348d7a2479754c270e664910a520"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-gui-scheduler-encoded-command-red.log",
+      "bytes": 4165,
+      "sha256": "75c110206bcd889664619c8448a00f57438bc8e55046900e55f8184b1970739f"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-token-progress-producer-red.log",
+      "bytes": 2913,
+      "sha256": "4deb3f2f4f8c4a3c0564e6ad2f3324dfed771f27b97bb64fe29411994291f3e0"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-manifest-smoke-red.log",
+      "bytes": 807,
+      "sha256": "1f82ca55b931e97363be07bdda9e9dce71ed091a886d3c071dc8349430c291c4"
+    }
+  ],
+  "lintEvidence": {
+    "path": "artifacts/WB-08/r4-full-candidate-20261113/verification/host-gui-lint-evidence.json",
+    "bytes": 2071,
+    "sha256": "3420c6491893eaaf85dd25a81c4db53fca62888fd83cb92d204f8032fbe39ae4"
+  },
+  "verification": {
+    "hostTests": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "guiTests": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "actualPs5EncodedCommandFakeChild": {
+      "naturalExitCode": 7,
+      "rawBothStreamsVerified": true,
+      "atomicTerminalRecordVerified": true
+    },
+    "taskCommandCharacters": 22355,
+    "taskCommandMaximum": 25000,
+    "realTemporaryGitBlobsReadBack": 6,
+    "otherStagedFilesPreserved": true,
+    "hostIdentityAndHardwareReadOnlyQueryVerified": true,
+    "producerProgressSuppressedUnknownStderrNotFiltered": true,
+    "actualFrozenRunManifestReceiptPathSmokeVerified": true,
+    "hostRuntimeAndWrapperGitTextAttributes": "unset"
+  },
+  "knownRedEvidence": {
+    "guiInitial": "Includes genuine task-command limit and a restricted temporary-filesystem fixture failure; no Guest/Native execution.",
+    "guiEncodedCommand": "Actual fresh PS5 serialized worker first-use module CLIXML progress on stderr; fake child already natural exit7 and raw streams correct. Fixed only worker and outer ProgressPreference.",
+    "tokenProducer": "Actual fresh PS5 proof exited0 with393B first-use module progress; producer-only suppression fixed it.",
+    "hostManifestSmoke": "Development RED because pure fixed-path helper did not yet exist; old receipt-path mismatch was source-review confirmed, not a Guest failure."
+  },
+  "frozenRun": {
+    "runId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+    "manifestSha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e",
+    "plannedReceiptSha256": "10cbd93178a39c56cced5c1d6442facfe7e5978875ddc24e9c79a525b2736cf4",
+    "receiptGuestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-d8434752-3f46-4f49-828e-ca6ae05f81bb.json"
+  },
+  "unperformed": {
+    "realBudgetConsumption": true,
+    "realSubmit": true,
+    "realGuestTask": true,
+    "realGuiLaunch": true,
+    "ocr": true,
+    "powerSettingChanges": true,
+    "powerHelperAdded": true
+  },
+  "approvalBoundary": "A genuine NEW explicit user approval and exact reviewed manifest are still required. No approval was created by these tools. Task dispatch ACK is not business/OCR success.",
+  "ownedPaths": [
+    "tools/wb08/vm-full-batch/host-adapter.mjs",
+    "tools/wb08/vm-full-batch/host-submit.mjs",
+    "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+    "tools/wb08/vm-full-batch/HOST-INTEGRATION.md",
+    "tools/wb08/vm-full-batch/.gitattributes",
+    "tests/product/wb08-vm-host-adapter.test.mjs",
+    "tests/product/wb08-vm-host-submit.test.mjs",
+    "tests/product/wb08-vm-business-gui-scheduler.test.mjs",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-integration-tests-green.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/business-gui-scheduler-tests-green.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/business-gui-scheduler-initial-red.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/business-gui-scheduler-encoded-command-red.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/business-token-progress-producer-red.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-submit-manifest-smoke-red.log",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-gui-lint-evidence.json",
+    "artifacts/WB-08/r4-full-candidate-20261113/verification/host-gui-integration-preparation.json"
+  ],
+  "rootAttributeCloseout": {
+    "recordedAt": "2026-11-13T15:33:32.538Z",
+    "authorSnapshotSha256": "1b7e2fec4300e7e117c7d95cfed9557527ee5a944ac5116697478df58a0fdb7e",
+    "change": "Only whitespace check exemption for preserved final blank line of exact reviewed PowerShell bytes; eight runtime source hashes unchanged"
+  }
+}

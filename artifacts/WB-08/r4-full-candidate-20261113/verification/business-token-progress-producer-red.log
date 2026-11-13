@@ -1,0 +1,49 @@
+✖ business producer runs in fresh PS5 without progress stderr and retains exact token-query streams (2380.8663ms)
+✖ business producer progress suppression preserves unknown stderr as a hard failure with raw evidence (831.4331ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4237.1022
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-full-batch-token-runtime.test.mjs:17:1
+✖ business producer runs in fresh PS5 without progress stderr and retains exact token-query streams (2380.8663ms)
+  AssertionError [ERR_ASSERTION]: PS5 first-use progress must be suppressed by the producer, never filtered after capture
+  
+  393 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-full-batch-token-runtime.test.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 393,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-vm-full-batch-token-runtime.test.mjs:32:1
+✖ business producer progress suppression preserves unknown stderr as a hard failure with raw evidence (831.4331ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '#< CLIXML\r\n' +
+  +   'UNKNOWN-BUSINESS-TOKEN-STDERR<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>'
+  - 'UNKNOWN-BUSINESS-TOKEN-STDERR'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-full-batch-token-runtime.test.mjs:36:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '#< CLIXML\r\nUNKNOWN-BUSINESS-TOKEN-STDERR<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>',
+    expected: 'UNKNOWN-BUSINESS-TOKEN-STDERR',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_SOURCE_REVIEW_PASS_NOT_EXECUTION",
+  "reviewer": "/root/live_status",
+  "reviewedAt": "2026-11-13T15:28:22.415Z",
+  "source": {
+    "path": "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+    "bytes": 26768,
+    "sha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba"
+  },
+  "test": {
+    "path": "tests/product/wb08-vm-business-gui-scheduler.test.mjs",
+    "bytes": 24838,
+    "sha256": "660354abc5815fe7bdd94c6c246085f6c89fbe9e01aeb6c5a6448ca743bdaec0"
+  },
+  "blockingFindings": [],
+  "authorVerification": {
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "greenLog": {
+      "path": ".task-work/wb08-business-gui-scheduler-green-24.log",
+      "bytes": 2304,
+      "sha256": "6cad6c9a8a569e52301065da38cddac20158b5eff81b614ac411085412b4d424"
+    },
+    "actualD843TaskCommandChars": 22355,
+    "commandLimit": 25000,
+    "reviewerReranFinalSuite": false
+  },
+  "independentVerification": {
+    "priorSourceSha256": "798a62c0579f6e526503404322576ab9991b5bb0e417d35a216030fd17f85b20",
+    "actualD843TaskCommandChars": 22291,
+    "record": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-wrapper-command-size-independent.json",
+    "finalDeltaVerified": "only worker and outer producer ProgressPreference=SilentlyContinue; original error bytes not filtered"
+  },
+  "checked": [
+    "fixed R4 source/candidate/manifest/scan/run identity and exactly 5 driver plus 3 helper source pins",
+    "separate launch-manifest wrapper self SHA and actual d843/11e95 frozen manifest binding",
+    "receipt fixed to GuestRoot/results/host-budget-<runId>.json, original consumed receipt bytes/hash checked before claim and again in worker",
+    "single new claim, exact one Interactive/Limited session action, GUI environment removes Node/Electron development flags",
+    "gzip worker preserves JSON as data via singlequote escaping; real exact bootstrap and PS5 writer/capture tested",
+    "unlimited task duration and disabled hard termination; 900s reports PENDING without stop/kill/retry",
+    "raw dual-stream async capture and natural process termination; cleanup only original task after exact registered-definition recheck",
+    "dispatch ACK carries run/task/run-manifest/launch-manifest/host-receipt identity; never marks business/OCR passed",
+    "exact -text source byte rule and no new power/sleep API"
+  ],
+  "notClaimed": [
+    "no real ScheduledTask/Guest/Electron/OCR execution by reviewer",
+    "no new user approval or host/guest budget consumption",
+    "no functional/offline/formal/distribution/production acceptance"
+  ]
+}

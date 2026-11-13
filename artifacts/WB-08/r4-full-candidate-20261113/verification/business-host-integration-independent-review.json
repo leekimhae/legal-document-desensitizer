@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_SOURCE_REVIEW_PASS_NOT_EXECUTION",
+  "reviewedAt": "2026-11-13T15:21:18.951Z",
+  "reviewer": "/root/live_status",
+  "sources": [
+    {
+      "path": "tools/wb08/vm-full-batch/host-adapter.mjs",
+      "bytes": 9707,
+      "sha256": "b9f12acba523992fcf7a6725a7f55c1f0a1922479dd1d7fb38b5f8ef6beb309c",
+      "textAttribute": "tools/wb08/vm-full-batch/host-adapter.mjs: text: unset"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/host-submit.mjs",
+      "bytes": 9410,
+      "sha256": "aa28861f7be723cf6afa966de9ec3cdfdcc8ca36e88bb9f97255e9b50689b592",
+      "textAttribute": "tools/wb08/vm-full-batch/host-submit.mjs: text: unset"
+    }
+  ],
+  "blockingFindings": [],
+  "authorVerification": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "log": ".task-work/host-integration-final.log",
+    "lintExitCode": 0,
+    "reviewerReranTests": false
+  },
+  "checked": [
+    "fixed LEE SID/BIOS host facts with zero stderr and original physical ledger root",
+    "new user-source bytes and exact run/manifest approval plus independent review required before consume",
+    "only six owned source bytes local Git commit and git blob SHA readback, preserving other staged files",
+    "fixed eight-source/wrapper/client byte binding; no request during submit factory preparation",
+    "durable new submission marker after seal, original receipt copy, one NoWait dispatch only",
+    "ACK run/task/run-manifest/launch-manifest/receipt SHA and dispatchAccepted binding; task dispatch only",
+    "actual frozen d843/11e95 manifest uses results/host-budget-d843...json, old guestRun receipt path refused",
+    "transport stdout/stderr retained, nonempty stderr and unknown transport rejected, no relaunch/retry",
+    "exact -text attributes for new host sources"
+  ],
+  "notClaimed": [
+    "GUI wrapper final review is separate and still pending",
+    "no real broker or Guest invocation",
+    "no host budget consumed or new user approval fabricated",
+    "no OCR or functional/offline/formal/distribution/production acceptance"
+  ]
+}

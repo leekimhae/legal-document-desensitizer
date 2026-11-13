@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, statSync } from 'node:fs';
+import test from 'node:test';
+
+const root = new URL('../../artifacts/WB-08/r4-full-candidate-20261113/', import.meta.url);
+const bytes = name => readFileSync(new URL(name, root));
+const json = name => JSON.parse(bytes(name).toString('utf8').replace(/^\uFEFF/u, ''));
+const sha = value => createHash('sha256').update(value).digest('hex');
+const receipt = json('full-carrier-receipt.json');
+
+test('actual independent full readback closes every prepared member without advancing acceptance', () => {
+  assert.equal(receipt.status, 'R4_FULL_CARRIER_READBACK_PASS_NOT_ACCEPTANCE');
+  assert.equal(receipt.sha256, '06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379');
+  assert.equal(receipt.bytes, 2352514846);
+  assert.equal(statSync(receipt.path).size, receipt.bytes);
+  assert.equal(receipt.members, 30475);
+  assert.equal(receipt.uncompressedBytes, 3848928291);
+  assert.equal(sha(bytes('full-readback/entries.json')), receipt.entryManifestSha256);
+  const actual = json('full-readback/entries.json');
+  const expected = json('entry-manifest.json').map(({ name, bytes, sha256 }) => ({ name, bytes, sha256 }));
+  assert.deepEqual(actual, expected);
+  assert.equal(actual.reduce((total, row) => total + row.bytes, 0), receipt.uncompressedBytes);
+  const readback = json('full-readback/readback.json');
+  for (const key of Object.keys(readback)) assert.deepEqual(receipt[key], readback[key]);
+  for (const key of ['functionalAcceptance', 'formalAcceptance', 'distributionAllowed', 'productionReady',
+    'actualBusinessAcceptance', 'sourceManifestSchemaChanged', 'modelBudgetChanged']) assert.equal(receipt[key], false);
+});
+
+test('full carrier is bound to actual ordinary deployment, real native pass and independent review', () => {
+  assert.equal(sha(bytes('actual-native-nomodel.json')), receipt.noModelReceiptSha256);
+  assert.equal(sha(bytes('independent-review.json')), receipt.independentReviewSha256);
+  assert.equal(json('actual-native-nomodel.json').outcome.hostExitCode, 0);
+  assert.equal(json('actual-native-nomodel.json').outcome.naturalHostExit, true);
+  assert.equal(json('actual-native-nomodel.json').cleanup, true);
+  assert.equal(json('independent-review.json').blockingFindings, 0);
+  assert.equal(json('source-map-verification.json').changedMembers, 17);
+});
+
+test('external VM supplement binds the final full ZIP rather than a circular or old candidate digest', () => {
+  const supplement = readFileSync(receipt.vmSupplement.path);
+  assert.equal(supplement.length, receipt.vmSupplement.bytes);
+  assert.equal(sha(supplement), receipt.vmSupplement.sha256);
+  const scope = json('vm-supplement/files/scope.json');
+  assert.equal(scope.task, 'WB08-VM-ACCEPTANCE-R4-20261113');
+  assert.equal(scope.candidateBundle, 'C:\\WB08独立验收-R4-20261113\\WB08终测-20261112');
+  const manifest = json('vm-supplement/files/manifest.json');
+  assert.equal(manifest.candidateZipSha256, receipt.sha256);
+  assert.equal(manifest.softwareManifestSha256, '8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997');
+  for (const row of manifest.members) {
+    const raw = bytes('vm-supplement/files/' + row.path);
+    assert.equal(raw.length, row.bytes);
+    assert.equal(sha(raw), row.sha256);
+  }
+});

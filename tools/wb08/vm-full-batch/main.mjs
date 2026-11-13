@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, UUID, sha256, samePath, cleanLaunchEnvironment,
-  assertPackageIdentity, validateRunManifest, validateHostBudgetReceipt, validateCandidateOcrPolicy, validateWorkspaceEntries, validateTokenProof, validateR4Prerequisites, captureTokenProbe, parseTokenProbeCapture, PREREQUISITES, batchTerminal, dialogAnswer, safeObservation, scopeGates, parseJsonDocument, controlReadinessScript } from './policy.mjs';
+  assertPackageIdentity, validateRunManifest, validateHostBudgetReceipt, validateCandidateOcrPolicy, validateWorkspaceEntries, validateTokenProof, validateR4Prerequisites, captureTokenProbe, parseTokenProbeCapture, validateProductionPreloadObservation, validateProductionBridgeShape, PREREQUISITES, batchTerminal, dialogAnswer, safeObservation, scopeGates, parseJsonDocument, controlReadinessScript } from './policy.mjs';
 import { runImportParsePhase } from './flow.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -112,6 +112,9 @@ async function prepare() {
   const productEntries = portable.entries.filter(row => /^(?:out\/main\/|out\/preload\/|out\/renderer\/)/u.test(row.path));
   assert.ok(productEntries.some(row => row.path === 'out/main/index.js') && productEntries.some(row => row.path === 'out/preload/index.js') &&
     productEntries.some(row => row.path === 'out/renderer/index.html'), 'PRODUCTION_ENTRY_CLOSURE');
+  for (const [path, expected] of Object.entries({ 'out/main/index.js': SCOPE.productionMainSha256, 'out/preload/index.js': SCOPE.productionPreloadSha256 })) {
+    assert.equal(productEntries.find(row => row.path === path)?.sha256, expected, 'FIXED_PRODUCTION_ASSET_PIN_' + path);
+  }
   for (const item of productEntries) await verifiedFile(join(SCOPE.softwareRoot, item.path), item.sha256);
   for (const inputFile of MATERIALS) {
     const path = join(SCOPE.bundleRoot, inputFile.relativePath);
@@ -301,9 +304,20 @@ async function boot() {
   productionBootLoaded = true;
   for (const restore of restores) restore();
   assert.ok(samePath(fileURLToPath(window.webContents.getURL().split('#')[0]), join(SCOPE.softwareRoot, 'out', 'renderer', 'index.html')), 'PRODUCTION_RENDERER_PATH');
-  assert.ok(samePath(window.webContents.getLastWebPreferences().preload, join(SCOPE.softwareRoot, 'out', 'preload', 'index.js')), 'PRODUCTION_PRELOAD_PATH');
+  const preloadObservation = { electronVersion: process.versions.electron,
+    getterAvailable: typeof window.webContents._getPreloadScript === 'function', getterError: null, preloadScript: null,
+    legacyPreferences: window.webContents.getLastWebPreferences() };
+  try { if (preloadObservation.getterAvailable) preloadObservation.preloadScript = window.webContents._getPreloadScript(); }
+  catch (error) { preloadObservation.getterError = errorCode(error); }
+  state.renderer = { url: window.webContents.getURL(), preloadObservation };
+  record('production-preload-observed', preloadObservation); persist();
+  const preload = validateProductionPreloadObservation(preloadObservation, join(SCOPE.softwareRoot, 'out', 'preload', 'index.js'));
+  await verifiedFile(preload.filePath, SCOPE.productionPreloadSha256);
+  state.renderer.preload = preload.filePath; state.renderer.preloadProofMethod = preload.method;
+  state.renderer.bridgeShape = await evaluate(`Object.fromEntries(['caseRedactor','caseWorkspace','caseActions','caseRelease'].map(name => [name, {type: typeof window[name], keys: Object.keys(window[name] ?? {}).sort(), methods: Object.fromEntries(Object.keys(window[name] ?? {}).sort().map(key => [key, typeof window[name][key]]))}]))`);
+  record('production-preload-bridge-observed', state.renderer.bridgeShape); persist();
+  validateProductionBridgeShape(state.renderer.bridgeShape);
   assert.equal(app.getName(), IDENTITY.name); assert.equal(app.getVersion(), IDENTITY.version);
-  state.renderer = { url: window.webContents.getURL(), preload: window.webContents.getLastWebPreferences().preload };
   state.status = 'IMPORT_PARSE_RUNNING'; persist();
   const outcome = await runImportParsePhase(manifest, port());
   state = { ...state, ...outcome }; phaseSettled = true; persist();

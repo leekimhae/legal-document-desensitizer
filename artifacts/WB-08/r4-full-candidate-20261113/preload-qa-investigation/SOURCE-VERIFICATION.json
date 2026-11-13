@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_QA_PRELOAD_GUARD_FIX_TESTED_NOT_EXECUTED_IN_VM",
+  "createdAt": "2026-11-13T16:03:53.426Z",
+  "scope": "QA only; fixed Electron44.1.1 runtime observation; no product changes",
+  "rootCause": "getLastWebPreferences returns a saved subset that omits preload in Electron44.1.1. Comparing its undefined preload against the fixed candidate path falsely rejects a correctly configured frame preload.",
+  "sources": [
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "bytes": 24244,
+      "sha256": "f5aa4eabd56e42ba4ef36926ea5afee3b9ee99e92ffbbb339cf7cece8be50987"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "bytes": 31510,
+      "sha256": "aa4249527eb38a4de9e3cd480e02f4eab60cf1958fa2e48e99afd101398047a7"
+    },
+    {
+      "path": "tests/product/wb08-vm-full-batch-r4.test.mjs",
+      "bytes": 10168,
+      "sha256": "c0cbea8bb27aba595769147f8aa7114ce898cfdabbcb151f748cd62b0e0eb72f"
+    },
+    {
+      "path": "tests/product/wb08-vm-preload-observation.test.mjs",
+      "bytes": 4635,
+      "sha256": "9774cb082e6d7431a38c61147d91ea05a2f7c62676a2e1df8490f28a51b008dd"
+    }
+  ],
+  "officialSources": [
+    {
+      "url": "https://github.com/electron/electron/blob/v44.1.1/shell/browser/web_contents_preferences.cc#L274-L281",
+      "fact": "absolute constructor preload is saved separately in preload_path_"
+    },
+    {
+      "url": "https://github.com/electron/electron/blob/v44.1.1/shell/browser/web_contents_preferences.cc#L356-L376",
+      "fact": "last preferences omit preload/preloadURL"
+    },
+    {
+      "url": "https://github.com/electron/electron/blob/v44.1.1/shell/browser/api/electron_api_web_contents.cc#L3914-L3929",
+      "fact": "_getPreloadScript reads the saved frame script; legacy getter returns the subset"
+    },
+    {
+      "url": "https://github.com/electron/electron/blob/v44.1.1/shell/browser/api/electron_api_web_contents.cc#L4637-L4638",
+      "fact": "two separate internal readback methods are exposed"
+    }
+  ],
+  "candidateInputPins": {
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "productMainSource": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+    "rows": [
+      {
+        "path": "out/main/index.js",
+        "role": "app",
+        "bytes": 1347068,
+        "sha256": "ba6936a2a2f98ae362368b1ef4ab89b449e740b0574bc7c0728490350c621731"
+      },
+      {
+        "path": "out/preload/index.js",
+        "role": "app",
+        "bytes": 549740,
+        "sha256": "55c822e7da9a0f357ba3e120b0cadaae7118036f3ab16f582c33ff86cf6b9161"
+      },
+      {
+        "path": "runtime/electron/electron.exe",
+        "role": "runtime",
+        "bytes": 245289472,
+        "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+      }
+    ]
+  },
+  "localObservation": {
+    "originalFixturePid": 33188,
+    "originalFixtureOutcome": "OWN_ESM_TOP_LEVEL_AWAIT_HANG_TERMINATED_WITH_ROOT_AUTHORIZATION_NOT_PRODUCT_FAILURE",
+    "originalFixtureNaturalExit": false,
+    "correctedFixturePid": 14432,
+    "correctedFixtureNaturalExit": true,
+    "correctedFixtureExitCode": 0,
+    "correctedFixtureStderrBytes": 0,
+    "legacyPreloadType": "undefined",
+    "legacyPreloadURLType": "undefined",
+    "actualGetterShape": [
+      "filePath",
+      "id",
+      "type"
+    ],
+    "actualGetterId": "",
+    "actualGetterType": "frame",
+    "fourDeliveredBridgeShapesObserved": true,
+    "productMainLoaded": false,
+    "productRendererLoaded": false,
+    "productIpcInvoked": false,
+    "modelLoaded": false,
+    "ocrInvoked": false
+  },
+  "validation": {
+    "red": {
+      "passed": 1,
+      "failed": 4,
+      "log": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-red.log"
+    },
+    "targetedGreen": {
+      "passed": 5,
+      "failed": 0,
+      "log": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-green.log"
+    },
+    "affectedSuite": {
+      "passed": 43,
+      "failed": 0,
+      "log": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-neighbors-green.log"
+    },
+    "lintExitCode": 0,
+    "lintLog": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-lint.log"
+  },
+  "preserved": {
+    "executedQaSourceCommit": "a56e5bf48ec7f399dc9f355caadaf17a40dad3a6",
+    "originalRunId": "d8434752-3f46-4f49-828e-ca6ae05f81bb",
+    "originalManifestSha256": "11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e",
+    "originalBudgetSealCommit": "e0d0bbd5",
+    "originalBudgetRemainsConsumed": true,
+    "oldRunLaunchManifestOrPacketChanged": false,
+    "oldPreparationChanged": false,
+    "deployedGuestFilesChanged": false,
+    "productSourceChanged": false,
+    "newBudgetAuthorityCreated": false,
+    "secondRealRunRequestedOrPerformed": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false
+  },
+  "evidence": [
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/candidate-input-pins.json",
+      "bytes": 730,
+      "sha256": "e6bd5f151cc8ecd1247f564118d649f6efb7b4259142b737af792fc1343e8a4a"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/fixture-cleanup-interpretation.json",
+      "bytes": 621,
+      "sha256": "ce945561f5aaa713f3ebec3677318126f7f23b9a8897e2555b52e24e6a85dafc"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/local-preferences-then-receipt.json",
+      "bytes": 4098,
+      "sha256": "2d4f616462ba937e471e33250b497a4b4b447b2a199cd3a864450ae578e5aa04"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/local-process-receipt.json",
+      "bytes": 216,
+      "sha256": "b84d53e478da8507cd6bf154df1dfe5f6640a173d34b4cae7e38dd4d35d010c6"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/local-process-then-receipt.json",
+      "bytes": 237,
+      "sha256": "8e0a79fa5e1ebc413c7f24c8db9633e6fcc34a1a10d64d56d660619f14b83937"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/own-fixture-forced-cleanup.json",
+      "bytes": 1298,
+      "sha256": "0e998cef6d7cb1f42891ec6fbcfcd3e1ce40c1aa6634cc91bff09c87a4e66d65"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-green.log",
+      "bytes": 641,
+      "sha256": "a65f5a789c6770388bb10d506f03f0a2b00f72b9aa0167c017942617f4d3e166"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-neighbors-green.log",
+      "bytes": 4539,
+      "sha256": "a16c57689a70b94e0f6e24e6906a7b714ab33a17b5d79663428805aae568d20a"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/preload-guard-red.log",
+      "bytes": 4618,
+      "sha256": "9b2e169b28936ad206900906fe5e5690c9d5d7baf3bccb38565b03c218e0b7dc"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/probe-config-then.json",
+      "bytes": 636,
+      "sha256": "e7a89634c2dac95fe2210dd4d2590b9e86aa28ee6780312a2144ad7b099fbc66"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/probe-config.json",
+      "bytes": 621,
+      "sha256": "b79bd1e4418ff5ec5201e772d4df91be08884392f5b102191886b4fb34961e74"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/probe-preload-preferences-then.mjs",
+      "bytes": 2767,
+      "sha256": "35d931729d7db19fce41cd850bcf579545826c7a1ade5d6a9a8ca6c23caf365b"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/probe-preload-preferences.mjs",
+      "bytes": 2182,
+      "sha256": "2686ec3cec0033679e5aecb462c836d3b39f2a73575971ab02f7c7ad495d6533"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/stderr-then.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/stdout-then.bin",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/stdout.bin",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    }
+  ],
+  "excludeFromCommit": [
+    "user-data/",
+    "session-data/",
+    "user-data-then/",
+    "session-data-then/"
+  ],
+  "independentReviewPending": false,
+  "independentReview": {
+    "path": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/independent-review.json",
+    "bytes": 1283,
+    "sha256": "66a296fa6c4de56db4511e38b193b87af7153be3802241b0e19242fae2d6bd04"
+  },
+  "localFixtureFinalCloseout": "artifacts/WB-08/r4-full-candidate-20261113/preload-qa-investigation/local-fixture-final-closeout.json"
+}

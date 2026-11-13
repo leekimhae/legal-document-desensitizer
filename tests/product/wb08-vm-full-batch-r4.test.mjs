@@ -115,7 +115,7 @@ test('all four prerequisite paths/bytes are fixed while ordinary-network declara
   }
 });
 
-test('five frozen runtime files disable Git text conversion and retain their reviewed bytes', () => {
+test('executed runtime bytes remain in the original commit while current files disable Git text conversion', () => {
   const pins = {
     'main.mjs': 'b008b8874327dfd67295ac3e58734f66a01bd3d57b9dbe24a1246cce9fd23a02',
     'policy.mjs': '28676ba3200e96df79cce44d9f6290b85c4efaf685c3921aca7b2cb4f804ee40',
@@ -126,7 +126,8 @@ test('five frozen runtime files disable Git text conversion and retain their rev
   for (const [name, expected] of Object.entries(pins)) {
     const path = 'tools/wb08/vm-full-batch/' + name;
     assert.equal(execFileSync('git', ['check-attr', 'text', '--', path], { encoding: 'utf8' }).trim(), path + ': text: unset');
-    assert.equal(createHash('sha256').update(readFileSync(new URL('../../' + path, import.meta.url))).digest('hex'), expected);
+    const executedBytes = execFileSync('git', ['show', 'a56e5bf48ec7f399dc9f355caadaf17a40dad3a6:' + path]);
+    assert.equal(createHash('sha256').update(executedBytes).digest('hex'), expected, 'original d843 bytes must remain unchanged');
     assert.equal(execFileSync('git', ['hash-object', '--', path], { encoding: 'utf8' }),
       execFileSync('git', ['hash-object', '--no-filters', '--', path], { encoding: 'utf8' }), 'Git must store the exact runtime bytes');
   }

@@ -13,6 +13,9 @@ export const SCOPE = Object.freeze({
   softwareManifestSha256: '8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997',
   mineruHostSha256: '4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789',
   ocrPolicySha256: '88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6',
+  electronVersion: '44.1.1',
+  productionMainSha256: 'ba6936a2a2f98ae362368b1ef4ab89b449e740b0574bc7c0728490350c621731',
+  productionPreloadSha256: '55c822e7da9a0f357ba3e120b0cadaae7118036f3ab16f582c33ff86cf6b9161',
   candidatePackageSha256: '0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75',
   scanSha256: 'b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba',
   bundleRoot: 'C:\\WB08独立验收-R4-20261113\\WB08终测-20261112',
@@ -246,6 +249,37 @@ export function parseTokenProbeCapture(capture) {
   assert.ok(!capture.signal && !capture.errorCode && !capture.killed, 'TOKEN_PROBE_PROCESS_ERROR');
   assert.equal(capture.stderr.length, 0, 'TOKEN_PROBE_STDERR');
   return parseJsonDocument(new TextDecoder('utf-8', { fatal: true }).decode(capture.stdout));
+}
+// This internal readback is deliberately bound to the reviewed 44.1.1 runtime.
+// Its last-preferences dictionary omits preload; the separate saved frame
+// script still contains the actual BrowserWindow constructor path.
+export function validateProductionPreloadObservation(observation, expectedPath) {
+  assert.equal(observation?.electronVersion, SCOPE.electronVersion, 'PRODUCTION_PRELOAD_ELECTRON_VERSION');
+  assert.equal(observation.getterAvailable, true, 'PRODUCTION_PRELOAD_READBACK_API');
+  assert.equal(observation.getterError, null, 'PRODUCTION_PRELOAD_READBACK_FAILED');
+  assert.ok(win32.isAbsolute(expectedPath ?? ''), 'PRODUCTION_PRELOAD_EXPECTED_ABSOLUTE_PATH');
+  const script = observation.preloadScript;
+  assert.ok(script && typeof script === 'object' && !Array.isArray(script), 'PRODUCTION_PRELOAD_SCRIPT_REQUIRED');
+  assert.deepEqual(Object.keys(script).sort(), ['filePath', 'id', 'type'], 'PRODUCTION_PRELOAD_SCRIPT_SHAPE');
+  assert.equal(script.id, '', 'PRODUCTION_PRELOAD_WINDOW_SCRIPT');
+  assert.equal(script.type, 'frame', 'PRODUCTION_PRELOAD_FRAME_SCRIPT');
+  assert.ok(samePath(script.filePath, expectedPath), 'PRODUCTION_PRELOAD_PATH');
+  const preferences = observation.legacyPreferences;
+  for (const [key, expected] of Object.entries({ contextIsolation: true, sandbox: true, nodeIntegration: false })) {
+    assert.equal(preferences?.[key], expected, 'PRODUCTION_PRELOAD_SECURITY_' + key);
+  }
+  if (preferences.preload !== undefined) assert.ok(samePath(preferences.preload, expectedPath), 'PRODUCTION_PRELOAD_CONTRADICTORY_LEGACY_PATH');
+  return { filePath: script.filePath, method: 'Electron44.1.1._getPreloadScript' };
+}
+export function validateProductionBridgeShape(value) {
+  const expected = { caseRedactor: ['cancel', 'getStatus'], caseWorkspace: ['request'], caseActions: ['request'], caseRelease: ['request'] };
+  assert.deepEqual(Object.keys(value ?? {}).sort(), Object.keys(expected).sort(), 'PRODUCTION_PRELOAD_BRIDGES');
+  for (const [name, methods] of Object.entries(expected)) {
+    const bridge = value[name]; assert.equal(bridge?.type, 'object', 'PRODUCTION_PRELOAD_BRIDGE_' + name);
+    assert.deepEqual(bridge.keys, methods, 'PRODUCTION_PRELOAD_BRIDGE_KEYS_' + name);
+    assert.deepEqual(bridge.methods, Object.fromEntries(methods.map(key => [key, 'function'])), 'PRODUCTION_PRELOAD_BRIDGE_METHODS_' + name);
+  }
+  return value;
 }
 export function validateTokenProof(proof, pid, nonce) {
   assert.equal(proof?.nonce, nonce, 'TOKEN_NONCE');

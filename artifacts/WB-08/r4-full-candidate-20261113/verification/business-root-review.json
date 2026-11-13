@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "R4_BUSINESS_DRIVER_ROOT_REVIEW_PASS_NOT_EXECUTED",
+  "reviewedAt": "2026-11-13T15:07:41.511Z",
+  "reviewed": true,
+  "blockingFindings": 0,
+  "reviewedFiles": [
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "bytes": 22770,
+      "sha256": "b008b8874327dfd67295ac3e58734f66a01bd3d57b9dbe24a1246cce9fd23a02"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "bytes": 28905,
+      "sha256": "28676ba3200e96df79cce44d9f6290b85c4efaf685c3921aca7b2cb4f804ee40"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/flow.mjs",
+      "bytes": 1959,
+      "sha256": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/token-proof.ps1",
+      "bytes": 3559,
+      "sha256": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/package.json",
+      "bytes": 356,
+      "sha256": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93"
+    }
+  ],
+  "resolvedFindings": [
+    "PS5 runtime test now imports actual business capture implementation",
+    "Five runtime files explicitly preserve Git bytes"
+  ],
+  "independentValidation": {
+    "log": "business-root-review-green.log",
+    "sha256": "94d7ad63cfd57188df28bbf275a15474c9aedaf319312cb31e97bc9289e91427",
+    "passed": 8
+  },
+  "nativeUiChooserVerified": false,
+  "modelBudgetConsumed": false,
+  "guestBusinessStarted": false,
+  "functionalAcceptance": false
+}

@@ -1,5 +1,6 @@
 param([Parameter(Mandatory=$true)][int]$TargetPid,[Parameter(Mandatory=$true)][string]$Nonce)
 $ErrorActionPreference='Stop'
+$ProgressPreference='SilentlyContinue'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 # Read the actual Electron process token. These APIs never send UI input.
 $source=@"

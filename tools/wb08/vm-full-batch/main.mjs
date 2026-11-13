@@ -7,15 +7,12 @@ import { appendFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
 import { join, dirname, win32 } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
 import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, UUID, sha256, samePath, cleanLaunchEnvironment,
-  assertPackageIdentity, validateRunManifest, validateHostBudgetReceipt, validateCandidateOcrPolicy, validateWorkspaceEntries, validateTokenProof, batchTerminal, dialogAnswer, safeObservation, scopeGates, parseJsonDocument, controlReadinessScript } from './policy.mjs';
+  assertPackageIdentity, validateRunManifest, validateHostBudgetReceipt, validateCandidateOcrPolicy, validateWorkspaceEntries, validateTokenProof, validateR4Prerequisites, captureTokenProbe, parseTokenProbeCapture, PREREQUISITES, batchTerminal, dialogAnswer, safeObservation, scopeGates, parseJsonDocument, controlReadinessScript } from './policy.mjs';
 import { runImportParsePhase } from './flow.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const execute = promisify(execFile);
 const clockStart = process.hrtime.bigint();
 const clock = () => ({ utc: new Date().toISOString(), monotonicMs: Number(process.hrtime.bigint() - clockStart) / 1e6 });
 let manifest, runDir, eventsPath, summaryPath, window, loaded = false, currentOrigin = null, plan = null;
@@ -74,12 +71,9 @@ async function freshness(group) {
 async function tokenProof() {
   const nonce = randomUUID();
   const source = await readFile(join(here, 'token-proof.ps1'), 'utf8');
-  const command = '& {' + source + '} -TargetPid ' + process.pid + " -Nonce '" + nonce + "'";
-  const powershell = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
-  const result = await execute(powershell, ['-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(command, 'utf16le').toString('base64')],
-    { windowsHide: true, timeout: 30_000, maxBuffer: 1_048_576, encoding: 'utf8' });
-  assert.equal(result.stderr.trim(), '', 'TOKEN_PROBE_STDERR');
-  return validateTokenProof(parseJsonDocument(result.stdout.trim()), process.pid, nonce);
+  const capture = await captureTokenProbe({ source, targetPid: process.pid, nonce, evidencePrefix: join(runDir, 'token-probe') });
+  state.tokenProbe = capture.evidence; record('token-probe-captured', capture.evidence); persist();
+  return validateTokenProof(parseTokenProbeCapture(capture), process.pid, nonce);
 }
 async function prepare() {
   assert.equal(process.platform, 'win32', 'WINDOWS_ONLY');
@@ -103,6 +97,10 @@ async function prepare() {
   const portable = parseJsonDocument(await verifiedFile(join(SCOPE.softwareRoot, '便携清单.json'), SCOPE.softwareManifestSha256));
   const ocrPolicyEntry = portable.entries.find(row => row.path === 'references/mineru/ocr-policy.json');
   assert.ok(ocrPolicyEntry, 'CANDIDATE_OCR_POLICY_PIN_REQUIRED');
+  assert.equal(ocrPolicyEntry.sha256, SCOPE.ocrPolicySha256, 'R4_OCR_POLICY_PIN');
+  const mineruHostEntry = portable.entries.find(row => row.path === 'out/native/MineruHost.exe');
+  assert.equal(mineruHostEntry?.sha256, SCOPE.mineruHostSha256, 'R4_NATIVE_HOST_MANIFEST_PIN');
+  await verifiedFile(join(SCOPE.softwareRoot, 'out/native/MineruHost.exe'), SCOPE.mineruHostSha256);
   state.ocrPolicyAdmission = validateCandidateOcrPolicy(parseJsonDocument(await verifiedFile(join(SCOPE.softwareRoot, ocrPolicyEntry.path), ocrPolicyEntry.sha256)));
   state.ocrPolicyAdmission.policySha256 = ocrPolicyEntry.sha256;
   record('candidate-ocr-source-admission-verified', state.ocrPolicyAdmission); persist();
@@ -120,10 +118,10 @@ async function prepare() {
     assert.equal((await stat(path)).size, inputFile.bytes, 'INPUT_SIZE_DRIFT');
     await verifiedFile(path, inputFile.sha256);
   }
-  const selfcheck = parseJsonDocument(await verifiedFile(manifest.prerequisites.selfcheck.path, manifest.prerequisites.selfcheck.sha256));
-  assert.equal(selfcheck.status, 'PASS_PACKAGE_SELFCHECK_NON_ELEVATED', 'CURRENT_SELFCHECK_REQUIRED');
-  assert.equal(selfcheck.cleanup, true, 'SELFCHECK_TASK_CLEANUP_REQUIRED');
-  assert.ok(samePath(selfcheck.softwareRoot, SCOPE.softwareRoot), 'SELFCHECK_SOFTWARE_ROOT');
+  const prerequisites = {};
+  for (const [name, pin] of Object.entries(PREREQUISITES)) prerequisites[name] = parseJsonDocument(await verifiedFile(pin.path, pin.sha256));
+  state.r4PrerequisiteAdmission = validateR4Prerequisites(prerequisites.selfcheck, prerequisites.native, prerequisites.nativeWorker, prerequisites.nativeWrapper);
+  record('r4-actual-prerequisites-verified', state.r4PrerequisiteAdmission); persist();
   const networkBytes = await verifiedFile(manifest.prerequisites.network.path, manifest.prerequisites.network.sha256);
   parseJsonDocument(networkBytes);
   assert.equal(existsSync(SCOPE.oncePath), false, 'ONCE_MARKER_ALREADY_EXISTS');
@@ -131,8 +129,8 @@ async function prepare() {
   await freshness('positive'); await freshness('negative');
   const token = await tokenProof();
   state = { ...state, runId: manifest.runId, pid: process.pid, runManifestSha256: input.digest, candidateZipSha256: SCOPE.candidateZipSha256,
-    sourceCommit: SCOPE.sourceCommit, token, started: clock(), candidateManifestSha256: SCOPE.softwareManifestSha256,
-    prerequisites: { selfcheck: manifest.prerequisites.selfcheck, network: { ...manifest.prerequisites.network, declaredByRunManifest: true, offlineAcceptance: false } },
+    sourceCommit: SCOPE.sourceCommit, nativeSourceCommit: SCOPE.nativeSourceCommit, token, started: clock(), candidateManifestSha256: SCOPE.softwareManifestSha256,
+    prerequisites: { ...PREREQUISITES, network: { ...manifest.prerequisites.network, group: SCOPE.networkGroup, declaredByRunManifest: true, offlineAcceptance: false } },
     packageIdentity: IDENTITY, freshnessPolicy: 'Strict empty pre-production; after startup only documented plain runtime directories and own UUIDs; V2 manifests are not decrypted.',
     arrangedIdentity: true, status: 'PREPARED_FOR_IMPORT_PARSE' };
   record('preparation-complete'); persist();

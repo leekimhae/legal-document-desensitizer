@@ -1,24 +1,32 @@
 import assert from 'node:assert/strict';
 import { win32 } from 'node:path';
 import { createHash } from 'node:crypto';
+import { open } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
 export const SCOPE = Object.freeze({
-  task: 'WB08-VM-FULL-BATCH-20261113',
+  task: 'WB08-VM-FULL-BATCH-R4-20261113',
   sourceCommit: '5c1108ac230d6e3c8e6edec9a8ff2bd92559b485',
-  candidateZipSha256: 'a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a',
-  softwareManifestSha256: '893ad2cb831c5ff881b55f8cde501c24c610b06e08b741ef86aaf6406d7dd8f4',
+  nativeSourceCommit: '1eb769746b6c912c5fffdbf18dc20f22035c0c38',
+  candidateZipSha256: '06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379',
+  softwareManifestSha256: '8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997',
+  mineruHostSha256: '4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789',
+  ocrPolicySha256: '88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6',
   candidatePackageSha256: '0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75',
   scanSha256: 'b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba',
-  bundleRoot: 'C:\\WB08独立验收-20261113\\WB08终测-20261112',
-  softwareRoot: 'C:\\WB08独立验收-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版',
-  evidenceRoot: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113',
+  bundleRoot: 'C:\\WB08独立验收-R4-20261113\\WB08终测-20261112',
+  softwareRoot: 'C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版',
+  evidenceRoot: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113',
+  // Candidate changes never reset the original per-scan guest reservation.
   oncePath: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json',
+  networkGroup: 'WB08-VM-R4-20261113-A1',
   identity: 'DESKTOP-NTBK127\\小李',
   userProfile: 'C:\\Users\\小李',
   sessionId: 1,
   groups: Object.freeze({
-    positive: Object.freeze({ label: 'WB08-VM-20261113-正例', publishParent: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-20261113\\正例' }),
-    negative: Object.freeze({ label: 'WB08-VM-20261113-负例', publishParent: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-20261113\\负例' }),
+    positive: Object.freeze({ label: 'WB08-VM-R4-20261113-正例', publishParent: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\正例' }),
+    negative: Object.freeze({ label: 'WB08-VM-R4-20261113-负例', publishParent: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\负例' }),
   }),
 });
 export const IDENTITY = Object.freeze({ name: 'legal-document-desensitizer', version: '0.1.0', productName: '法律文书脱敏助手', main: './out/main/index.js' });
@@ -28,6 +36,13 @@ export const HELPERS = Object.freeze({
   '../../portable/journey/capture-page.mjs': 'da321d2e48e162b9457a9e6c37bc15899bea06061b11f4c5ef90d1e1e0f5bc9b',
 });
 export const OWN_FILES = Object.freeze(['main.mjs', 'policy.mjs', 'flow.mjs', 'token-proof.ps1', 'package.json']);
+const GUEST_RESULTS = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results';
+export const PREREQUISITES = Object.freeze({
+  selfcheck: Object.freeze({ path: GUEST_RESULTS + '\\component-deployment-r4-20261113.json', sha256: '46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7' }),
+  native: Object.freeze({ path: GUEST_RESULTS + '\\prerequisites-r4\\native-preflight.json', sha256: '5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db' }),
+  nativeWorker: Object.freeze({ path: GUEST_RESULTS + '\\prerequisites-r4\\native-worker.json', sha256: '3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a' }),
+  nativeWrapper: Object.freeze({ path: GUEST_RESULTS + '\\prerequisites-r4\\native-wrapper.json', sha256: '6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5' }),
+});
 // 5c1108ac desktop/shared/ipc-contract.ts: INVALID_PDF is the fixed corrupt-PDF input error.
 export const NEGATIVE_INPUT_ERROR_CODES = Object.freeze(['INVALID_PDF']);
 export const PRODUCTION_RUNTIME_DIRECTORIES = Object.freeze(['.sidecar-runtime', '.mineru-runtime', '.mineru-diagnostics']);
@@ -86,12 +101,81 @@ export function validateRunManifest(value) {
   }
   assert.deepEqual(Object.keys(value.driverFiles ?? {}).sort(), [...OWN_FILES].sort(), 'EXACT_DRIVER_FILE_PINS');
   for (const digest of Object.values(value.driverFiles)) assert.match(digest, SHA, 'DRIVER_FILE_SHA');
-  for (const name of ['selfcheck', 'network']) {
+  for (const [name, expected] of Object.entries(PREREQUISITES)) {
+    assert.ok(samePath(value.prerequisites?.[name]?.path, expected.path), 'FIXED_PREREQUISITE_PATH_' + name);
+    assert.equal(value.prerequisites[name].sha256, expected.sha256, 'FIXED_PREREQUISITE_SHA_' + name);
+  }
+  for (const name of ['network']) {
     assert.ok(win32.isAbsolute(value.prerequisites?.[name]?.path ?? ''), 'PREREQUISITE_PATH_' + name);
     assert.match(value.prerequisites[name].sha256 ?? '', SHA, 'PREREQUISITE_SHA_' + name);
   }
   assert.ok(['NETWORK_UNVERIFIED', 'RULES_ONLY', 'REVIEWED_APP_DENIAL_EVIDENCE'].includes(value.prerequisites.network.declaredStatus), 'EXPLICIT_NETWORK_STATUS');
   return value;
+}
+
+function assertOrdinaryIdentity(proof, sidKey) {
+  const sid = 'S-1-5-21-2495684262-3924623351-999977332-1001';
+  assert.equal(proof?.identity, SCOPE.identity, 'R4_PREREQUISITE_IDENTITY');
+  assert.ok(samePath(proof.userProfile, SCOPE.userProfile), 'R4_PREREQUISITE_PROFILE');
+  assert.equal(proof[sidKey], sid, 'R4_PREREQUISITE_SID');
+  assert.equal(proof.tokenElevation, false, 'R4_PREREQUISITE_NOT_ELEVATED');
+  assert.equal(proof.isInRoleAdministrator, false, 'R4_PREREQUISITE_ADMIN_DISABLED');
+  assert.equal(proof.tokenIntegrityRid, 8192, 'R4_PREREQUISITE_MEDIUM');
+  assert.equal(proof.sessionId, 1, 'R4_PREREQUISITE_SESSION');
+  assert.equal(proof.userInteractive, true, 'R4_PREREQUISITE_INTERACTIVE');
+}
+export function validateR4Prerequisites(selfcheck, native, worker, wrapper) {
+  assert.equal(selfcheck?.status, 'DEPLOYED_NOMODEL_PACKAGECHECK_PASS', 'R4_ACTUAL_PACKAGECHECK_REQUIRED');
+  assert.ok(samePath(selfcheck.softwareRoot, SCOPE.softwareRoot), 'R4_SELFCHECK_ROOT');
+  assert.equal(selfcheck.componentManifestSha256, '7ff815b18515ec9895c8ab44335e318b3db8a5d1c8499386629ed8eabcc262d6', 'R4_COMPONENT_PIN');
+  assertOrdinaryIdentity(selfcheck.identity, 'sid');
+  assert.equal(selfcheck.selfcheckOnly, true, 'R4_SELFCHECK_ONLY');
+  assert.equal(selfcheck.nativeLifecycleInvoked, false, 'R4_DEPLOYMENT_NOT_NATIVE');
+  assert.equal(selfcheck.ocrInvoked, false, 'R4_DEPLOYMENT_NOT_OCR');
+  assert.equal(selfcheck.error, null, 'R4_DEPLOYMENT_ERROR');
+  for (const key of ['naturalExit', 'captureComplete']) assert.equal(selfcheck.mainProcess?.[key], true, 'R4_SELFCHECK_' + key);
+  assert.equal(selfcheck.mainProcess.exitCode, 0, 'R4_SELFCHECK_EXIT');
+  assert.equal(selfcheck.mainProcess.stderrBytes, 0, 'R4_SELFCHECK_STDERR');
+  assert.equal(selfcheck.packageCheck?.passed, true, 'R4_PACKAGECHECK_PASSED');
+  assert.equal(selfcheck.packageCheck.parsed, true, 'R4_PACKAGECHECK_PARSED');
+  assert.equal(selfcheck.packageCheck.markerCount, 1, 'R4_ONE_PACKAGECHECK_MARKER');
+  assert.equal(selfcheck.packageCheck.report?.conclusion, 'PORTABLE-SELF-CHECK-OK', 'R4_PACKAGECHECK_CONCLUSION');
+  assert.deepEqual(selfcheck.packageCheck.report.problems, [], 'R4_PACKAGECHECK_PROBLEMS');
+  for (const [key, expected] of Object.entries({ declaredEntries: 30448, countedEntries: 30448, verifiedEntries: 30447,
+    declaredBytes: 3848758592, countedBytes: 3848758592, missingEntries: 0, mismatchedEntries: 0 })) {
+    assert.equal(selfcheck.packageCheck.report.counts?.[key], expected, 'R4_PACKAGECHECK_' + key);
+  }
+  assert.equal(native?.status, 'PASS_NATIVE_ISOLATION_PREFLIGHT_ONLY', 'R4_NATIVE_ACTUAL_PASS');
+  assert.equal(native.candidateScope, 'r4-component', 'R4_NATIVE_COMPONENT_SCOPE');
+  assert.equal(native.completeCandidate, false, 'R4_NATIVE_NOT_FULL_ACCEPTANCE');
+  assert.equal(native.noModelOnly, true, 'R4_NATIVE_NO_MODEL');
+  assert.equal(native.cleanup, true, 'R4_NATIVE_CLEANUP'); assert.deepEqual(native.recoveryEntries, [], 'R4_NATIVE_RECOVERY_EMPTY');
+  assertOrdinaryIdentity(native.token, 'targetUserSid');
+  assert.equal(native.token.probeUserSid, native.token.targetUserSid, 'R4_NATIVE_PROBE_SAME_USER');
+  assert.ok(samePath(native.candidate?.installRoot, SCOPE.softwareRoot), 'R4_NATIVE_ROOT');
+  assert.equal(native.candidate.softwareManifestSha256, SCOPE.softwareManifestSha256, 'R4_NATIVE_MANIFEST');
+  for (const [key, expected] of Object.entries({ allConsistent: true, hostSha256: SCOPE.mineruHostSha256,
+    policySha256: SCOPE.ocrPolicySha256, softwareManifestSha256: SCOPE.softwareManifestSha256,
+    reportSha256: '03fe7c65b2eb055b2725e0bb0e03831513dd4b9f9f26f0489e675009a05302a8' })) {
+    assert.equal(native.candidatePinAudit?.[key], expected, 'R4_NATIVE_PIN_' + key);
+  }
+  for (const key of ['passed', 'cleanupConfirmed', 'naturalHostExit']) assert.equal(native.outcome?.[key], true, 'R4_NATIVE_' + key);
+  assert.equal(native.outcome.hostExitCode, 0, 'R4_HOST_NATURAL_EXIT_ZERO');
+  assert.equal(native.outcome.forcedTermination, false, 'R4_NATIVE_NOT_FORCED');
+  for (const key of ['runtimeAclRemovedReported', 'profileDeletedReported', 'treeReapedReported']) assert.equal(native.outcome.nativeFacts?.[key], true, 'R4_NATIVE_' + key);
+  for (const key of ['modelLoadRequested', 'ocrRequested']) assert.equal(native.outcome.nativeFacts?.[key], false, 'R4_NATIVE_FORBIDS_' + key);
+  for (const value of [native, worker, wrapper]) {
+    assert.equal(value?.runId, '3771ecd5-4234-4416-a734-d84be772b776', 'R4_RUN03_ID');
+    assert.equal(value.qaManifestSha256, '5695c2af97c6b2f7933389d9319d5bda0fef2ceabfecb1de56a36cfd729efc7a', 'R4_RUN03_QA_MANIFEST');
+  }
+  assert.equal(worker.state, 'NATURAL_EXIT', 'R4_NATIVE_WORKER_TERMINAL');
+  for (const key of ['naturalExit', 'captureComplete', 'streamsSettled']) assert.equal(worker[key], true, 'R4_NATIVE_WORKER_' + key);
+  assert.equal(worker.exitCode, 0, 'R4_NATIVE_WORKER_EXIT'); assert.equal(worker.stderrBytes, 0, 'R4_NATIVE_WORKER_STDERR');
+  assert.equal(worker.pid, native.pid, 'R4_NATIVE_WORKER_PID');
+  assert.equal(wrapper.status, 'COMPLETE', 'R4_NATIVE_WRAPPER_COMPLETE');
+  assert.equal(wrapper.passed, true, 'R4_NATIVE_WRAPPER_PASSED'); assert.equal(wrapper.cleanup, true, 'R4_NATIVE_TASK_CLEANUP');
+  assert.equal(wrapper.retryPerformed, false, 'R4_NATIVE_NO_RETRY'); assert.deepEqual(wrapper.worker, worker, 'R4_NATIVE_WRAPPER_WORKER');
+  return { softwareManifestSha256: SCOPE.softwareManifestSha256, nativeNoModelOnly: true, functionalAcceptance: false };
 }
 export function validateHostBudgetReceipt(receipt, manifest) {
   assert.equal(receipt?.schemaVersion, 1, 'HOST_BUDGET_RECEIPT_VERSION');
@@ -124,6 +208,44 @@ export function validateWorkspaceEntries(entries, ownedIds, afterProductionBoot)
     else assert.ok(afterProductionBoot && PRODUCTION_RUNTIME_DIRECTORIES.includes(entry.name), 'UNKNOWN_WORKSPACE_ENTRY_OR_CREATION_RESIDUE');
   }
   return entries;
+}
+const execute = promisify(execFile);
+export async function captureTokenProbe({ source, targetPid, nonce, evidencePrefix }) {
+  assert.ok(Number.isSafeInteger(targetPid) && targetPid > 0, 'TOKEN_PID'); assert.match(nonce, UUID, 'TOKEN_NONCE');
+  assert.ok(win32.isAbsolute(evidencePrefix), 'TOKEN_EVIDENCE_ABSOLUTE_PATH');
+  const evidence = { recordPath: evidencePrefix + '.json', stdout: { path: evidencePrefix + '.stdout.bin' }, stderr: { path: evidencePrefix + '.stderr.bin' } };
+  const handles = [];
+  try {
+    for (const path of [evidence.stdout.path, evidence.stderr.path, evidence.recordPath]) handles.push(await open(path, 'wx'));
+    const command = '& {' + source + '} -TargetPid ' + targetPid + " -Nonce '" + nonce + "'";
+    let stdout = Buffer.alloc(0), stderr = Buffer.alloc(0), exitCode = null, signal = null, errorCode = null, killed = false;
+    try {
+      const powershell = win32.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+      const result = await execute(powershell, ['-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(command, 'utf16le').toString('base64')],
+        { windowsHide: true, timeout: 30_000, maxBuffer: 1_048_576, encoding: 'buffer' });
+      stdout = result.stdout; stderr = result.stderr; exitCode = 0;
+    } catch (error) {
+      stdout = error.stdout ?? stdout; stderr = error.stderr ?? stderr;
+      exitCode = typeof error.code === 'number' ? error.code : null;
+      errorCode = typeof error.code === 'string' ? error.code : null;
+      signal = error.signal ?? null; killed = !!error.killed;
+    }
+    for (const [index, name, bytes] of [[0, 'stdout', stdout], [1, 'stderr', stderr]]) {
+      assert.ok(Buffer.isBuffer(bytes), 'TOKEN_RAW_BUFFER_REQUIRED');
+      await handles[index].writeFile(bytes); await handles[index].sync();
+      Object.assign(evidence[name], { bytes: bytes.length, sha256: sha256(bytes) });
+    }
+    const metadata = { schemaVersion: 1, targetPid, nonce, capturedAt: new Date().toISOString(), exitCode, signal, errorCode, killed,
+      maxBufferBytes: 1_048_576, stdout: evidence.stdout, stderr: evidence.stderr };
+    await handles[2].writeFile(JSON.stringify(metadata, null, 2) + '\n', 'utf8'); await handles[2].sync();
+    return { stdout, stderr, exitCode, signal, errorCode, killed, evidence: { ...evidence, exitCode, signal, errorCode, killed } };
+  } finally { await Promise.all(handles.map(handle => handle.close())); }
+}
+export function parseTokenProbeCapture(capture) {
+  assert.equal(capture.exitCode, 0, 'TOKEN_PROBE_EXIT');
+  assert.ok(!capture.signal && !capture.errorCode && !capture.killed, 'TOKEN_PROBE_PROCESS_ERROR');
+  assert.equal(capture.stderr.length, 0, 'TOKEN_PROBE_STDERR');
+  return parseJsonDocument(new TextDecoder('utf-8', { fatal: true }).decode(capture.stdout));
 }
 export function validateTokenProof(proof, pid, nonce) {
   assert.equal(proof?.nonce, nonce, 'TOKEN_NONCE');

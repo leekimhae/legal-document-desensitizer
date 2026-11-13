@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
+import { validateRunManifest } from '../../tools/wb08/vm-full-batch/policy.mjs';
+import { plannedReceiptBytes } from '../../tools/wb08/vm-full-batch/host-budget.mjs';
 
 const root = new URL('../../artifacts/WB-08/r4-full-candidate-20261113/', import.meta.url);
 const bytes = name => readFileSync(new URL(name, root));
@@ -52,4 +54,50 @@ test('external VM supplement binds the final full ZIP rather than a circular or 
     assert.equal(raw.length, row.bytes);
     assert.equal(sha(raw), row.sha256);
   }
+});
+
+test('actual guest transfer and supplement installation retain exact reviewed bytes without business execution', () => {
+  const staged = json('business-preparation/guest-prerequisite-readback.json');
+  const installed = json('business-preparation/guest-supplement-installed.json');
+  assert.equal(staged.status, 'R4_PREREQUISITE_TRANSFER_READBACK_PASS_NOT_BUSINESS');
+  assert.equal(staged.entries.length, 5);
+  const originals = ['actual-deployment.json', 'actual-native-nomodel.json',
+    '../native-pin-candidate-20261113/native-attempt-03-pass/native-preflight-r4-3771ecd5-4234-4416-a734-d84be772b776.worker.json',
+    '../native-pin-candidate-20261113/native-attempt-03-pass/native-preflight-r4-3771ecd5-4234-4416-a734-d84be772b776.wrapper.json'];
+  for (const [index, name] of originals.entries()) {
+    assert.equal(staged.entries[index].sha256, sha(bytes(name)));
+    assert.equal(staged.entries[index].bytes, bytes(name).length);
+  }
+  assert.equal(staged.entries[4].sha256, receipt.vmSupplement.sha256);
+  assert.equal(installed.status, 'R4_VM_SUPPLEMENT_INSTALLED_READBACK_PASS');
+  assert.equal(installed.entries.length, 14);
+  assert.equal(installed.firewallRulesExecuted, false);
+  assert.equal(installed.sourceZipSha256, receipt.vmSupplement.sha256);
+  for (const row of installed.entries) {
+    const raw = bytes('vm-supplement/files/' + row.path);
+    assert.equal(row.bytes, raw.length);
+    assert.equal(row.sha256, sha(raw));
+  }
+  for (const evidence of [staged, installed]) {
+    for (const key of ['businessStarted', 'ocr', 'budgetConsumed']) assert.equal(evidence[key], false);
+  }
+});
+
+test('concrete next run freezes seven inputs and exact driver bytes while approval and consumption remain absent', () => {
+  const base = 'business-preparation/d8434752-3f46-4f49-828e-ca6ae05f81bb/';
+  const plan = json(base + 'preparation.json');
+  const raw = bytes(base + 'run-manifest.json');
+  assert.equal(sha(raw), '11e95de14c98f8be71f503b77943db7154faf3fde69ff2a660bfd8a6750c532e');
+  assert.equal(plan.manifestSha256, sha(raw));
+  for (const key of ['approvalPresent', 'budgetConsumed', 'guestExecution']) assert.equal(plan[key], false);
+  const manifest = validateRunManifest(JSON.parse(raw));
+  assert.equal(manifest.candidateZipSha256, receipt.sha256);
+  assert.equal(manifest.inputs.length, 7);
+  assert.equal(manifest.hostBudgetReceiptSha256, sha(plannedReceiptBytes(manifest)));
+  for (const [name, digest] of Object.entries(manifest.driverFiles)) {
+    const source = readFileSync(new URL('../../tools/wb08/vm-full-batch/' + name, import.meta.url));
+    assert.equal(sha(source), digest);
+  }
+  assert.equal(manifest.prerequisites.network.sha256, sha(bytes(base + 'network-status.json')));
+  assert.equal(manifest.prerequisites.network.declaredStatus, 'NETWORK_UNVERIFIED');
 });

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, validateRunManifest, validateTokenProof,
+import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, PREREQUISITES, validateRunManifest, validateTokenProof,
   validateImported, validateBatchStart, assessTerminal, markerRecord, dialogAnswer, safeObservation, cleanLaunchEnvironment, scopeGates, parseJsonDocument } from '../../tools/wb08/vm-full-batch/policy.mjs';
 import { runImportParsePhase } from '../../tools/wb08/vm-full-batch/flow.mjs';
 
@@ -10,7 +10,7 @@ const policyUrl = new URL('../../tools/wb08/vm-full-batch/policy.mjs', import.me
 
 test('VM full batch policy exists before any real launch', async () => {
   const policy = await import(policyUrl);
-  assert.equal(policy.SCOPE.candidateZipSha256, 'a4fe930a5a6374fb5a2f4f547302660b579814cd6aeb521a7d5bc0c41962578a');
+  assert.equal(policy.SCOPE.candidateZipSha256, '06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379');
 });
 
 const id = n => '00000000-0000-4000-8000-' + String(n).padStart(12, '0');
@@ -21,7 +21,7 @@ function manifest() {
     hostBudgetReceiptPath: 'C:\\proof\\host-budget.json', hostBudgetReceiptSha256: 'c'.repeat(64),
     deadlines: { startupMs: 1000, actionMs: 1000, positiveBatchMs: 10000, negativeBatchMs: 10000, shutdownMs: 1000 },
     driverFiles: Object.fromEntries(OWN_FILES.map(name => [name, 'a'.repeat(64)])),
-    prerequisites: { selfcheck: { path: 'C:\\proof\\selfcheck.json', sha256: 'a'.repeat(64) },
+    prerequisites: { ...structuredClone(PREREQUISITES),
       network: { path: 'C:\\proof\\network.json', sha256: 'b'.repeat(64), declaredStatus: 'NETWORK_UNVERIFIED' } } };
 }
 function imported(group) {

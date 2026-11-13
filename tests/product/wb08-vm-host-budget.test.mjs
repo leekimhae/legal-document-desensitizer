@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
-import { SCOPE, OWN_FILES, MATERIALS } from '../../tools/wb08/vm-full-batch/policy.mjs';
+import { SCOPE, OWN_FILES, MATERIALS, PREREQUISITES } from '../../tools/wb08/vm-full-batch/policy.mjs';
 
 const moduleUrl = new URL('../../tools/wb08/vm-full-batch/host-budget.mjs', import.meta.url);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -31,7 +31,7 @@ function fixture(t, runId = uuid(81)) {
     hostBudgetReceiptPath: 'C:\\proof\\host-budget.json', hostBudgetReceiptSha256: digest(receiptBytes),
     deadlines: { startupMs: 1000, actionMs: 1000, positiveBatchMs: 10000, negativeBatchMs: 10000, shutdownMs: 1000 },
     driverFiles: Object.fromEntries(OWN_FILES.map(name => [name, 'a'.repeat(64)])),
-    prerequisites: { selfcheck: { path: 'C:\\proof\\selfcheck.json', sha256: 'a'.repeat(64) },
+    prerequisites: { ...structuredClone(PREREQUISITES),
       network: { path: 'C:\\proof\\network.json', sha256: 'b'.repeat(64), declaredStatus: 'NETWORK_UNVERIFIED' } } };
   const manifestBytes = Buffer.from(JSON.stringify(manifest, null, 2) + '\n');
   const ledgerRoot = join(root, 'ledger'), receiptDirectory = join(root, 'outbox');

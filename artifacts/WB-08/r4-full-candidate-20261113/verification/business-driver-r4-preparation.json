@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "status": "R4_BUSINESS_DRIVER_PREPARED_NOT_EXECUTED_OR_AUTHORIZED",
+  "createdAt": "2026-11-13T15:02:16.647Z",
+  "scope": {
+    "task": "WB08-VM-FULL-BATCH-R4-20261113",
+    "sourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+    "nativeSourceCommit": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+    "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "mineruHostSha256": "4869a86fed6234e89ae17f010722ab517a6551ea54f713e687309567691e1789",
+    "ocrPolicySha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+    "candidatePackageSha256": "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75",
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "bundleRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112",
+    "softwareRoot": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版",
+    "evidenceRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113",
+    "oncePath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json",
+    "networkGroup": "WB08-VM-R4-20261113-A1",
+    "identity": "DESKTOP-NTBK127\\小李",
+    "userProfile": "C:\\Users\\小李",
+    "sessionId": 1,
+    "groups": {
+      "positive": {
+        "label": "WB08-VM-R4-20261113-正例",
+        "publishParent": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\正例"
+      },
+      "negative": {
+        "label": "WB08-VM-R4-20261113-负例",
+        "publishParent": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\负例"
+      }
+    }
+  },
+  "prerequisites": {
+    "selfcheck": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.json",
+      "sha256": "46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7"
+    },
+    "native": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-preflight.json",
+      "sha256": "5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db"
+    },
+    "nativeWorker": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-worker.json",
+      "sha256": "3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a"
+    },
+    "nativeWrapper": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-wrapper.json",
+      "sha256": "6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5"
+    }
+  },
+  "driverFiles": [
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "bytes": 22770,
+      "sha256": "b008b8874327dfd67295ac3e58734f66a01bd3d57b9dbe24a1246cce9fd23a02",
+      "textAttribute": "tools/wb08/vm-full-batch/main.mjs: text: unset",
+      "gitRawBlob": "6f0eeb3d5243b5bead0e4840ac48d3861058e736",
+      "gitFilteredBlob": "6f0eeb3d5243b5bead0e4840ac48d3861058e736"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "bytes": 28905,
+      "sha256": "28676ba3200e96df79cce44d9f6290b85c4efaf685c3921aca7b2cb4f804ee40",
+      "textAttribute": "tools/wb08/vm-full-batch/policy.mjs: text: unset",
+      "gitRawBlob": "504e5f7fd008430c681111287491f96f45802ded",
+      "gitFilteredBlob": "504e5f7fd008430c681111287491f96f45802ded"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/flow.mjs",
+      "bytes": 1959,
+      "sha256": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974",
+      "textAttribute": "tools/wb08/vm-full-batch/flow.mjs: text: unset",
+      "gitRawBlob": "8cf4a361dcc3344f4d529b2349e9e17023270db5",
+      "gitFilteredBlob": "8cf4a361dcc3344f4d529b2349e9e17023270db5"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/token-proof.ps1",
+      "bytes": 3559,
+      "sha256": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba",
+      "textAttribute": "tools/wb08/vm-full-batch/token-proof.ps1: text: unset",
+      "gitRawBlob": "147dea22b22b1999dd74949bbb2e9f079ec99968",
+      "gitFilteredBlob": "147dea22b22b1999dd74949bbb2e9f079ec99968"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/package.json",
+      "bytes": 356,
+      "sha256": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93",
+      "textAttribute": "tools/wb08/vm-full-batch/package.json: text: unset",
+      "gitRawBlob": "3dfe31581a80ac08db04fd3c1747fe3cc62cd7cf",
+      "gitFilteredBlob": "3dfe31581a80ac08db04fd3c1747fe3cc62cd7cf"
+    }
+  ],
+  "journeyHelpers": [
+    {
+      "path": "tools/portable/journey/ui-controls.mjs",
+      "bytes": 2186,
+      "sha256": "2b583a67d7d70d3878d5973adfe308b874470253eb4b88a7734ea4cb4b81b680"
+    },
+    {
+      "path": "tools/portable/journey/ui-ipc-observer.mjs",
+      "bytes": 1561,
+      "sha256": "7a46b4bf32987d44430cdf36f0a2ab4cbd6c0c3c469fbd2c23cb2e85b2f5a727"
+    },
+    {
+      "path": "tools/portable/journey/capture-page.mjs",
+      "bytes": 498,
+      "sha256": "da321d2e48e162b9457a9e6c37bc15899bea06061b11f4c5ef90d1e1e0f5bc9b"
+    }
+  ],
+  "ownedFiles": [
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "bytes": 22770,
+      "sha256": "b008b8874327dfd67295ac3e58734f66a01bd3d57b9dbe24a1246cce9fd23a02"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "bytes": 28905,
+      "sha256": "28676ba3200e96df79cce44d9f6290b85c4efaf685c3921aca7b2cb4f804ee40"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/token-proof.ps1",
+      "bytes": 3559,
+      "sha256": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/README.md",
+      "bytes": 10680,
+      "sha256": "46b26eb261ab07070c67bc6eea3ac6129291e4445898247b7f6eb348c0c8bd78"
+    },
+    {
+      "path": "tests/product/wb08-vm-full-batch.test.mjs",
+      "bytes": 21154,
+      "sha256": "573a9b5895e972e6e535ab2f151b91be84fbb01ef52128fb7f115452f2bc8b89"
+    },
+    {
+      "path": "tests/product/wb08-vm-host-budget.test.mjs",
+      "bytes": 7616,
+      "sha256": "3875aeaa96ccf9c74abf1354d2248d0d8bb82be4d9ee03f93a3411fa58edc018"
+    },
+    {
+      "path": "tests/product/wb08-vm-full-batch-r4.test.mjs",
+      "bytes": 10041,
+      "sha256": "3072675729cfaac6adda2fbb4fd1a207d2acecb8cbdea48173c0ffe0e0d132c0"
+    },
+    {
+      "path": "tests/product/wb08-vm-full-batch-capture.test.mjs",
+      "bytes": 2799,
+      "sha256": "9d55813bd0d3894ba1c8070975943536ee758dde3c216e2d2c0ab44e2989ba60"
+    },
+    {
+      "path": "tests/product/wb08-vm-full-batch-token-runtime.test.mjs",
+      "bytes": 2456,
+      "sha256": "4afd3895a5ab3c82bf76f1cfedda1a2c0ac84b939ac3cf280e32cda92975bb76"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/.gitattributes",
+      "bytes": 93,
+      "sha256": "b4de04fc976ad38c5a36a20d9a78a4d681caefeda817cb6c13b3a1fa1238fd5b"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/flow.mjs",
+      "bytes": 1959,
+      "sha256": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/package.json",
+      "bytes": 356,
+      "sha256": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93"
+    }
+  ],
+  "validation": {
+    "uniqueRelatedTestsCovered": 46,
+    "initialRestrictedPass": 43,
+    "initialRestrictedEnvironmentFailure": "symlink fixture creation EPERM before budget guard",
+    "targetedApprovedHostRecheck": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "log": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-budget-host-targeted.log"
+    },
+    "actualBusinessCaptureProducerRecheck": {
+      "tests": 2,
+      "passed": 2,
+      "log": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-token-actual-implementation-green.log"
+    },
+    "r4FixedPrerequisitesRecheck": {
+      "tests": 5,
+      "passed": 5,
+      "log": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-r4-fixed-prerequisites-green.log"
+    },
+    "lintExitCode": 0,
+    "runtimeGitAttributes": {
+      "redLog": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-runtime-attributes-red.log",
+      "greenLog": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-runtime-attributes-green.log",
+      "lintLog": "artifacts/WB-08/r4-full-candidate-20261113/verification/business-runtime-attributes-lint.log",
+      "text": "unset",
+      "fiveRuntimeSha256Unchanged": true
+    }
+  },
+  "preserved": {
+    "mainRendererSource": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+    "guestOriginalOnceMarker": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json",
+    "hostLedgerRootAndScanKeyUnchanged": true,
+    "sourceManifestSchemaChanged": false,
+    "productionTimeoutMs": 840000,
+    "attemptBudget": 1,
+    "nativeChooserVerified": false,
+    "offlineAcceptance": false
+  },
+  "guestExecuted": false,
+  "productNativeExecuted": false,
+  "ocrExecuted": false,
+  "budgetConsumed": false,
+  "runManifestCreated": false,
+  "userApprovalGranted": false,
+  "independentReviewPending": true
+}

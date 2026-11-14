@@ -1,0 +1,97 @@
+{
+    "executionPolicy":  [
+                            {
+                                "Scope":  4,
+                                "ExecutionPolicy":  5
+                            },
+                            {
+                                "Scope":  3,
+                                "ExecutionPolicy":  5
+                            },
+                            {
+                                "Scope":  0,
+                                "ExecutionPolicy":  5
+                            },
+                            {
+                                "Scope":  1,
+                                "ExecutionPolicy":  5
+                            },
+                            {
+                                "Scope":  2,
+                                "ExecutionPolicy":  5
+                            }
+                        ],
+    "targetExists":  false,
+    "stageEntries":  [
+                         {
+                             "Name":  "business-entrypoint.zip",
+                             "Length":  34550
+                         },
+                         {
+                             "Name":  "deploy-plan-only.ps1",
+                             "Length":  7005
+                         },
+                         {
+                             "Name":  "entrypoint-packet.json",
+                             "Length":  2684
+                         }
+                     ],
+    "entries":  [
+                    {
+                        "path":  "launch-manifest.json",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "run-manifest.json",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/portable/journey/capture-page.mjs",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/portable/journey/ui-controls.mjs",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/portable/journey/ui-ipc-observer.mjs",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/flow.mjs",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/main.mjs",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/package.json",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/policy.mjs",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+                        "sha256":  null,
+                        "exists":  false
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/token-proof.ps1",
+                        "sha256":  null,
+                        "exists":  false
+                    }
+                ],
+    "error":  null
+}

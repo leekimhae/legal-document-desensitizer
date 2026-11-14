@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "scope": "Deployment preparation and evidence only; no product/QA behavior changes",
+  "redObserved": {
+    "passed": 0,
+    "failed": 3,
+    "tests": 3,
+    "reason": "New preparation artifacts absent before generation/deployment"
+  },
+  "finalTests": {
+    "passed": 10,
+    "failed": 0,
+    "tests": 10,
+    "exitCode": 0,
+    "log": "verification-tests-final.log"
+  },
+  "lint": {
+    "log": "verification-lint-direct.log",
+    "scope": "tests/product/wb08-vm-retest-preparation.test.mjs",
+    "method": "Existing locked package CLI with existing NAPI binding path; no install",
+    "version": "1.76.0",
+    "exitCode": 0,
+    "initialPnpmInvocationFailed": true
+  },
+  "diffCheckExitCode": 0,
+  "ps5LocalPlanParseErrors": 0,
+  "realGuestDeploymentVerified": true,
+  "businessExecuted": false,
+  "ocrExecuted": false,
+  "executionReady": false,
+  "notes": [
+    "First final-suite run 9/10: README startup byte budget; summary shortened, CRLF-safe budget retained.",
+    "Initial pnpm lint invocation could not resolve oxlint after directory migration. Original failure log preserved; direct fixed local CLI passed.",
+    "Read-only final review follows in independent-review.json"
+  ]
+}

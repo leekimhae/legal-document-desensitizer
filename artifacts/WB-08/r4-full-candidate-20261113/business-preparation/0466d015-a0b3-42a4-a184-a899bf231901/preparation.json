@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "DEPLOYED_PREPARATION_ONLY_EXECUTION_BLOCKED",
+  "runId": "0466d015-a0b3-42a4-a184-a899bf231901",
+  "runManifestSha256": "4b0c463e06b1f87b81700e02e138528c97eaebff820a027b65915903c89ad2cf",
+  "launchManifestSha256": "882e522d7480ddbf41fd931b138253d8ed36b0327f45f5a6f84371a8034886e0",
+  "guestReceiptSha256": "08f4e6ddca7f85e8e611759eb09d7ecba6ee7ed421279fcaf108379c47476118",
+  "oldLedger": {
+    "preserved": true,
+    "sha256": "cceac7023d30a680da1f1d296a9f4baeeb1b4564ea651076a9681bcaceb291f5",
+    "path": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-session-20261113\\host-budget\\scan-b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba.once.json"
+  },
+  "executionBlockers": [
+    "BUDGET_ALREADY_CONSUMED",
+    "PREEXISTING_WORKSPACE_OR_CREATION_RESIDUE"
+  ],
+  "executionReady": false,
+  "approvalPresent": false,
+  "newBudgetConsumed": false,
+  "businessStarted": false,
+  "ocrInvoked": false,
+  "functionalAcceptance": false,
+  "notes": [
+    "Host budget is scan-keyed; a new UUID or approval alone cannot reopen it. Needs separately reviewed explicit reauthorization mechanism preserving old ledger.",
+    "Guest current readback: two plain empty runtime directories; no cleanup performed.",
+    "First direct-script deployment returned exit1 before target creation; effective policy later observed Restricted. Original stderr unavailable, so cause not retrospectively proved. Fixed SHA AST invocation then succeeded without changing policy.",
+    "Local wrapper disappearance remains unexplained; restored exact HEAD bytes 08c5, no product source changes."
+  ]
+}

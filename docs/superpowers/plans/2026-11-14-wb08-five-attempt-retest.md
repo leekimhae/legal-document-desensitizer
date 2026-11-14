@@ -29,7 +29,7 @@
 
 - [x] A：host-budget/host-adapter与相关测试，先RED后GREEN；预算连续编号与本地封存闭合。
 - [x] B：policy/main的manifest、receipt、Guest marker与空runtime规则；先RED后GREEN。
-- [ ] C：合并相关验证、独审、文档/本地提交；生成新run与入口包，普通权限实际测试第2次。
+- [x] C：合并相关验证、独审、文档/本地提交；生成新run与入口包，普通权限实际测试第2次。
 - [ ] D：观察自然终态并收回结果；通过则收口本阶段，失败则在余下额度内诊断后推进，保留未验门禁。
 
 ## Progress ledger
@@ -38,3 +38,6 @@
 - Ruling：采用五次总额包含旧失败，用户授权继续已覆盖本轮动作；不给旧记录翻绿，不另加逐次确认。
 
 - A/B完成：51 Guest + 26 Host + 39 integration + 4 navigation = 120相关测试通过；独审阻断0。新99e2包与清单已准备，尚未消费第2次。
+
+- 第2次已消费/封存80572c64，原任务自然退出/清理完成，identity QA误报导致业务0。失败原字节保全，旧两账独审与Git一致。
+- 第3次前修复严格productName/version和有界错误，移除QA运行中切页；页面返回未覆盖。57项Guest回归通过，新run d889111f等待部署执行，剩余3/5。

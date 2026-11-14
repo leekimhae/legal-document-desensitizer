@@ -77,6 +77,32 @@ export function cleanLaunchEnvironment(input) {
 export function assertPackageIdentity(value) {
   for (const [key, expected] of Object.entries(IDENTITY)) assert.equal(value?.[key], expected, 'CANDIDATE_IDENTITY_' + key);
 }
+export function validateProductionAppIdentity(value) {
+  // Electron gives package.json productName precedence over its npm package name.
+  assert.equal(value?.name, IDENTITY.productName, 'PRODUCTION_APP_NAME');
+  assert.equal(value?.version, IDENTITY.version, 'PRODUCTION_APP_VERSION');
+  return value;
+}
+export function boundedErrorDetails(error) {
+  const text = (value, limit) => String(value ?? '').slice(0, limit);
+  const valueSummary = value => {
+    if (value === null || typeof value === 'boolean') return value;
+    if (typeof value === 'string') return value.slice(0, 512);
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'object') return Array.isArray(value) ? { type: 'array', length: value.length } : { type: 'object', keys: Object.keys(value).length };
+    if (typeof value === 'bigint' || typeof value === 'number') return { type: typeof value, value: text(value, 512) };
+    return { type: typeof value };
+  };
+  const details = { name: text(error?.name, 128), code: text(error?.code, 128),
+    message: text(String(error?.message ?? error ?? '').split('\n')[0], 1000) };
+  // AssertionError stacks include the full actual/expected diff before frames.
+  // Keep frames only; never serialize material objects or their nested values.
+  details.stack = String(error?.stack ?? '').split('\n').filter(line => /^\s+at\s/u.test(line)).slice(0, 32).join('\n').slice(0, 8192);
+  if (error && Object.hasOwn(error, 'actual')) details.actual = valueSummary(error.actual);
+  if (error && Object.hasOwn(error, 'expected')) details.expected = valueSummary(error.expected);
+  if (error?.operator !== undefined) details.operator = text(error.operator, 128);
+  return details;
+}
 function attemptFields(value) {
   const hasLimit = Object.hasOwn(value, 'attemptLimit'), hasNumber = Object.hasOwn(value, 'attemptNumber');
   if (!hasLimit && !hasNumber) return {};

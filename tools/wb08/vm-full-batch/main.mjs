@@ -8,7 +8,7 @@ import { join, dirname, win32 } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, UUID, sha256, samePath, cleanLaunchEnvironment, scanReservationPaths, PRODUCTION_RUNTIME_DIRECTORIES,
+import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, UUID, sha256, samePath, cleanLaunchEnvironment, scanReservationPaths, PRODUCTION_RUNTIME_DIRECTORIES, validateProductionAppIdentity, boundedErrorDetails,
   assertPackageIdentity, validateRunManifest, validateHostBudgetReceipt, validateCandidateOcrPolicy, validateWorkspaceEntries, validateTokenProof, validateR4Prerequisites, captureTokenProbe, parseTokenProbeCapture, validateProductionPreloadObservation, validateProductionBridgeShape, PREREQUISITES, batchTerminal, dialogAnswer, safeObservation, scopeGates, parseJsonDocument, controlReadinessScript } from './policy.mjs';
 import { runImportParsePhase } from './flow.mjs';
 
@@ -252,11 +252,11 @@ function port() {
     },
     async observe(group, initial) {
       currentOrigin = { group, step: 'observe-production-monitor', kind: 'production-monitor' };
-      if (!batchTerminal(initial)) {
-        await screenshot(group, 'running');
-        await navigate(group, 'review'); await navigate(group, 'recognize');
-        record('natural-running-page-return-observed', { group, batchId: initial.batchId });
-      } else record('page-return-not-covered-batch-already-terminal', { group });
+      const pageReturn = { group, batchId: initial.batchId, pageReturnCovered: false,
+        reason: batchTerminal(initial) ? 'BATCH_ALREADY_TERMINAL' : 'NOT_EXERCISED_TO_AVOID_CANCELLING_ACTIVE_BATCH' };
+      state.pageReturnObservations = [...(state.pageReturnObservations ?? []), pageReturn];
+      record('page-return-not-exercised', pageReturn); persist();
+      if (!batchTerminal(initial)) await screenshot(group, 'running');
       const terminal = await waitFor(() => {
         const row = observations.findLast(item => item.response.parsingBatch?.batchId === initial.batchId && batchTerminal(item.response.parsingBatch));
         return row?.response.parsingBatch ?? (batchTerminal(initial) ? initial : null);
@@ -325,7 +325,9 @@ async function boot() {
   state.renderer.bridgeShape = await evaluate(`Object.fromEntries(['caseRedactor','caseWorkspace','caseActions','caseRelease'].map(name => [name, {type: typeof window[name], keys: Object.keys(window[name] ?? {}).sort(), methods: Object.fromEntries(Object.keys(window[name] ?? {}).sort().map(key => [key, typeof window[name][key]]))}]))`);
   record('production-preload-bridge-observed', state.renderer.bridgeShape); persist();
   validateProductionBridgeShape(state.renderer.bridgeShape);
-  assert.equal(app.getName(), IDENTITY.name); assert.equal(app.getVersion(), IDENTITY.version);
+  state.appIdentity = { name: app.getName(), version: app.getVersion() };
+  record('production-app-identity-observed', state.appIdentity); persist();
+  validateProductionAppIdentity(state.appIdentity);
   state.status = 'IMPORT_PARSE_RUNNING'; persist();
   const outcome = await runImportParsePhase(manifest, port());
   state = { ...state, ...outcome }; phaseSettled = true; persist();
@@ -339,7 +341,7 @@ process.once('exit', code => {
 });
 async function fail(error) {
   haltRequested = true;
-  state.status = 'IMPORT_PARSE_FAILED_REVIEW_REQUIRED'; state.failure = { code: errorCode(error), ...clock() };
+  state.status = 'IMPORT_PARSE_FAILED_REVIEW_REQUIRED'; state.failure = { code: errorCode(error), details: boundedErrorDetails(error), ...clock() };
   if (error.outcomes) state.outcomes = error.outcomes;
   phaseSettled = true; record('phase-failed', state.failure);
   try { persist(); } catch { console.error('WB08_VM_BATCH_EVIDENCE_WRITE_FAILED'); }
@@ -353,7 +355,7 @@ try {
   app.whenReady().then(boot).catch(fail);
 } catch (error) {
   console.error('WB08_VM_BATCH_PREPARATION_FAILED: ' + errorCode(error));
-  state.failure = { code: errorCode(error), ...clock() };
+  state.failure = { code: errorCode(error), details: boundedErrorDetails(error), ...clock() };
   state.status = 'PREPARATION_FAILED_NO_BUSINESS';
   try { persist(); } catch { /* stdout and parent process result remain independent evidence. */ }
   app.whenReady().then(() => closeNormally('preparation-failed'));

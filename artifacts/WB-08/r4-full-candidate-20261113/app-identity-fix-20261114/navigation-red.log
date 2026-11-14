@@ -1,0 +1,20 @@
+✖ active batch observation stays on the current page and explicitly leaves page-return coverage false (1.1911ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.8391
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-app-identity.test.mjs:56:1
+✖ active batch observation stays on the current page and explicitly leaves page-return coverage false (1.1911ms)
+  Error: QA_NAVIGATION_MUST_NOT_CANCEL_ACTIVE_BATCH
+      at navigate (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-app-identity.test.mjs:64:35)
+      at observe (eval at <anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-app-identity.test.mjs:69:19), <anonymous>:7:15)
+      at async TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-app-identity.test.mjs:70:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

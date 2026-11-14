@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "IMPORT_PARSE_FAILED_BEFORE_CASES_OR_OCR",
+  "runId": "99e2d073-9370-4245-af5c-8feee74edd42",
+  "attemptLimit": 5,
+  "attemptNumber": 2,
+  "recordedAt": "2026-11-14T02:06:54.758Z",
+  "runManifestSha256": "34a90986077d7e346dd2e4fe36b0c9b841f79732a3a7ed685b47d92e96c54ca6",
+  "failureCode": "Expected values to be strictly equal:",
+  "diagnosis": "QA compared Electron app.getName() with package.name although productName exists; confirmed by same-runtime metadata-only probe",
+  "casesCreated": 0,
+  "materialsImported": 0,
+  "ocrInvoked": false,
+  "hostBudgetConsumed": true,
+  "hostLedgerSha256": "d8136b11c23251c255a3354412b9b1ef5720443107fc04d0e8c16b3ef5f7a070",
+  "legacyLedgerSha256": "cceac7023d30a680da1f1d296a9f4baeeb1b4564ea651076a9681bcaceb291f5",
+  "sealedCommit": "80572c64eae6c6c2825a8ca9ab41b5581522c269",
+  "oldMarkerPreserved": true,
+  "retryPerformed": false,
+  "actualTaskNaturalExit": true,
+  "taskCleanup": true,
+  "remainingNativeProcesses": 0,
+  "entries": [
+    {
+      "path": "result.json",
+      "bytes": 8700,
+      "sha256": "8d6db80a0bde1510cca176521ae7c9938adbde4ebd26cec1d934994f372f8a53"
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 5502,
+      "sha256": "c4ee2e5a1be9c9693570945919cafc79ad654115abbbf9850e9e40dbfeaa0ec1"
+    },
+    {
+      "path": "worker.json",
+      "bytes": 891,
+      "sha256": "fee7349b66b506218d85631d7796518d4b4cb45dd22475cc1a5ae97323764e73"
+    },
+    {
+      "path": "stdout.bin",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wrapper-complete.json",
+      "bytes": 2733,
+      "sha256": "c7a24dfba546d51e4dbddaa54e81947c90824c836b63380c779c537a315cdd6e"
+    },
+    {
+      "path": "closeout-readonly.json",
+      "bytes": 909,
+      "sha256": "a28a7d452da08e8db25b33bb79c43fc4146d20856d5338485099c5f710ccdcd2"
+    },
+    {
+      "path": "driver-failure.png",
+      "bytes": 212088,
+      "sha256": "481263e264ecad8bc4b3242609949f10469059ce31d209ef4513fa72b9eb2a8f"
+    },
+    {
+      "path": "token-probe.json",
+      "bytes": 797,
+      "sha256": "741a9bc9519e4683d5e3cf914ac39a70830d90afe8fb22ec1b6da3fdfaff265f"
+    },
+    {
+      "path": "token-probe.stdout.bin",
+      "bytes": 419,
+      "sha256": "623e69283d08355d1910ecb1de77bbcc79321ac70282972cf097f87198669ce1"
+    },
+    {
+      "path": "token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "host-submission-result.json",
+      "bytes": 1737,
+      "sha256": "3c654f853bb623a8b813a9a33b312ec6a89d50eb2f71c5765c63c69e360d7fce"
+    }
+  ],
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

@@ -5,8 +5,9 @@
 /node_modules/
 /out/
 /.runtime/
-/releases/markitdown/
-/releases/mineru/
+/releases/
+/.task-work/
+/artifacts/
 /.t04.1-offline-*/
 /.t04.2-service-*/
 /.t04.3-ocr-*/
@@ -38,45 +39,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Portable demo deliveries and isolated browser validation
-/releases/offline-demo/
+# Isolated browser validation
 /.offline-demo-smoke-*/
-
-# T09.3 portable ZIP: the archive itself is a local build product, not a source file
-/releases/portable/
-
-# T04.4 renderer acceptance rebuilds and isolated Electron profile
-/artifacts/T04.4/task3-ui/*
-!/artifacts/T04.4/task3-ui/recognition.png
-/artifacts/T04.4/task3-ui-retest.log
 
 # T04.4 real routing acceptance temporary roots
 /.t04.4-route-*/
 
-# T04.4 routing window acceptance rebuilds
-/artifacts/T04.4/routing-ui/*
-!/artifacts/T04.4/routing-ui/routing.png
-
 # T04.5 quality acceptance temporary roots
 /.t04.5-quality-*/
-
-# T06.1 findings-list window acceptance rebuilds
-/artifacts/T06.1/findings-ui/*
-!/artifacts/T06.1/findings-ui/findings.png
-!/artifacts/T06.1/findings-ui/findings-pinned.png
-!/artifacts/T06.1/findings-ui/task3/
-/artifacts/T06.1/findings-ui/task3/*
-!/artifacts/T06.1/findings-ui/task3/findings.png
-
-# T06.2 preview window acceptance rebuilds
-/artifacts/T06.2/preview-ui/*
-!/artifacts/T06.2/preview-ui/preview-selected.png
-!/artifacts/T06.2/preview-ui/preview-focused.png
-!/artifacts/T06.2/preview-ui/preview-blocked.png
-/artifacts/T06.2/preview-ui/task3/
-
-# T06.5 panel test rebuild (the compiled panel is produced from source by the test)
-/artifacts/T06.5/panel/
-
-# T06.6 panel test rebuild (likewise: the test compiles the panel it then reads)
-/artifacts/T06.6/panel/

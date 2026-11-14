@@ -4,6 +4,12 @@
 2. 每次改动完成后，都必须编写或更新相关测试，交付给用户前，确保所有测试和验证全部通过。
 3. 未经用户同意，禁止把代码同步到 GitHub。
 
+## WB08 客机复测
+
+1. 准入条件只取自 [formal-prerequisites.md](artifacts/WB-08/final-closeout-20261112/formal-prerequisites.md) 和 [business-remaining.md](artifacts/WB-08/final-closeout-20261112/business-remaining.md)。单次运行账本用于记账，空运行时目录可继续复测。
+2. 修客机问题前，先在客机按发生故障时的真实启动命令复现，记录实际入口、参数、账号和应用名称。本机探针不能替代客机复现。WB08 的单文件入口实测名为 `Electron`，修复后的包目录入口实测名为 `法律文书脱敏助手`。
+3. 同一版本已通过的项目不重复验证。只改断言时，只重跑失败的那一项。
+
 ## 项目读取与执行
 
 - 开始任务先查看 Git 状态，再读 [项目导航](docs/项目导航.md)。已经注入上下文且未变的本文件不重复读取。已明确目标时不必再全文读 README。

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,6 +48,16 @@ test('initial project guidance remains bounded as historical records accumulate'
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);
     assert.ok(Buffer.byteLength(read(entry)) <= bytes, `${entry} exceeds its startup reading budget (${bytes} bytes)`);
   }
+});
+
+test('Git ignores new root-level deliveries and keeps the WB08 prerequisite documents tracked', () => {
+  const gitLines = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/u);
+  const newFiles = ['releases', '.task-work', '.runtime', 'artifacts'].map(dir => `${dir}/wb08/new-evidence.zip`);
+  assert.deepEqual(gitLines('check-ignore', '--no-index', '--', ...newFiles, 'docs/wb08/new-source.md'), newFiles);
+
+  const documents = ['business-remaining.md', 'formal-prerequisites.md'].map(name => `artifacts/WB-08/final-closeout-20261112/${name}`);
+  assert.deepEqual(gitLines('ls-files', '--', ...documents), documents);
+  for (const path of documents) assert.ok(read('agents.md').includes(`](${path})`));
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

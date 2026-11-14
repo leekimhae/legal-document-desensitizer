@@ -1,0 +1,354 @@
+{
+  "task": "WB08-VM-FULL-BATCH-R4-20261113",
+  "status": "IMPORT_PARSE_RUNNING",
+  "gates": {
+    "phase": "import-parse-only",
+    "nativeChooserVerified": false,
+    "finalMaterialReviewCompleted": false,
+    "functionalAcceptance": false,
+    "offlineAcceptance": false,
+    "independentEnvironmentAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "gExecuted": false,
+    "fullExecuted": false
+  },
+  "lifecycle": [],
+  "cases": [
+    {
+      "group": "positive",
+      "workspace": {
+        "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+        "caseLabel": "WB08-VM-R4-20261113-正例",
+        "revision": 1,
+        "publication": "unpublished",
+        "storageFormat": "activation-v2"
+      },
+      "publishParent": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\正例"
+    }
+  ],
+  "arrangedChoosers": [
+    {
+      "utc": "2026-11-14T02:24:22.709Z",
+      "monotonicMs": 4274.3737,
+      "group": "positive",
+      "arranged": true,
+      "nativeUiVerified": false,
+      "title": "选择发布父目录（将新建 02_Agent脱敏材料）",
+      "properties": [
+        "openDirectory",
+        "dontAddToRecent"
+      ],
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113\\正例"
+        ]
+      }
+    },
+    {
+      "utc": "2026-11-14T02:24:28.749Z",
+      "monotonicMs": 10314.8202,
+      "group": "positive",
+      "arranged": true,
+      "nativeUiVerified": false,
+      "title": "选择要安全导入的案件材料",
+      "properties": [
+        "openFile",
+        "multiSelections",
+        "dontAddToRecent"
+      ],
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive\\01-同名甲-合成.txt",
+          "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive\\02-同名乙-合成.txt",
+          "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive\\03-文书-合成.docx",
+          "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive\\04-表格-合成.html",
+          "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive\\05-文字-合成.pdf",
+          "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive\\06-全新两页扫描-合成.pdf"
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "utc": "2026-11-14T02:24:21.061Z",
+      "monotonicMs": 2626.1621,
+      "group": "positive",
+      "id": "navigate-import",
+      "kind": "navigate",
+      "selector": "aside.workflow-rail a[href=\"#import\"]",
+      "result": {
+        "before": {
+          "found": true,
+          "enabled": true,
+          "tag": "A",
+          "hash": "",
+          "label": "01添加材料添加待处理的案件文件"
+        },
+        "after": {
+          "found": true,
+          "enabled": true,
+          "tag": "A",
+          "hash": "#import",
+          "label": "01添加材料添加待处理的案件文件"
+        }
+      }
+    },
+    {
+      "utc": "2026-11-14T02:24:22.705Z",
+      "monotonicMs": 4270.2387,
+      "group": "positive",
+      "id": "case-label",
+      "kind": "input",
+      "selector": "#case-label",
+      "result": {
+        "before": {
+          "found": true,
+          "enabled": true,
+          "tag": "INPUT",
+          "hash": "#import",
+          "label": "案件代号"
+        },
+        "after": {
+          "found": true,
+          "enabled": true,
+          "tag": "INPUT",
+          "hash": "#import",
+          "label": "案件代号"
+        }
+      }
+    },
+    {
+      "utc": "2026-11-14T02:24:22.710Z",
+      "monotonicMs": 4275.6319,
+      "group": "positive",
+      "id": "create-workspace",
+      "kind": "click",
+      "selector": "[data-action=\"create-workspace\"]",
+      "result": {
+        "before": {
+          "found": true,
+          "enabled": true,
+          "tag": "BUTTON",
+          "hash": "#import",
+          "label": "创建工作区"
+        },
+        "after": {
+          "found": true,
+          "enabled": true,
+          "tag": "BUTTON",
+          "hash": "#import",
+          "label": "创建工作区"
+        }
+      }
+    },
+    {
+      "utc": "2026-11-14T02:24:27.676Z",
+      "monotonicMs": 9241.3738,
+      "group": "positive",
+      "id": "select-files",
+      "kind": "click",
+      "selector": "[data-action=\"select-files\"]",
+      "result": {
+        "before": {
+          "found": true,
+          "enabled": true,
+          "tag": "BUTTON",
+          "hash": "#import",
+          "label": "选择文件"
+        },
+        "after": {
+          "found": true,
+          "enabled": true,
+          "tag": "BUTTON",
+          "hash": "#import",
+          "label": "选择文件"
+        }
+      }
+    }
+  ],
+  "runId": "af522b62-023a-4a6f-8928-a5a343306d6d",
+  "pid": 5632,
+  "runManifestSha256": "ec781e1c3e8900705b123848cba8f6884eeb73b3c63e9dc21306e3d8bed37d2c",
+  "ocrPolicyAdmission": {
+    "admitted": true,
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "scope": "synthetic-ocr-only",
+    "allowlistCount": 4,
+    "policySha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+  },
+  "hostBudgetReceipt": {
+    "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-af522b62-023a-4a6f-8928-a5a343306d6d.json",
+    "sha256": "5655f3e1a2bf26f6006977e51babf93f11bd78821647f59b1a428533b366ede0",
+    "runId": "af522b62-023a-4a6f-8928-a5a343306d6d",
+    "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "consumedBeforeLaunch": true,
+    "guestCopyHashVerified": true,
+    "onlineHostLedgerStateVerified": false
+  },
+  "r4PrerequisiteAdmission": {
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "nativeNoModelOnly": true,
+    "functionalAcceptance": false
+  },
+  "tokenProbe": {
+    "recordPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\af522b62-023a-4a6f-8928-a5a343306d6d\\token-probe.json",
+    "stdout": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\af522b62-023a-4a6f-8928-a5a343306d6d\\token-probe.stdout.bin",
+      "bytes": 419,
+      "sha256": "9da9c0c21aaa8b61c59497378731b7dd6b345de56b80e709315b8760908627a6"
+    },
+    "stderr": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\af522b62-023a-4a6f-8928-a5a343306d6d\\token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exitCode": 0,
+    "signal": null,
+    "errorCode": null,
+    "killed": false
+  },
+  "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+  "sourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+  "nativeSourceCommit": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+  "token": {
+    "nonce": "83adb270-2c93-4051-976c-6927b592f7ae",
+    "targetPid": 5632,
+    "probePid": 6324,
+    "identity": "DESKTOP-NTBK127\\小李",
+    "targetUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "probeUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "userProfile": "C:\\Users\\小李",
+    "tokenElevation": false,
+    "tokenElevationType": 3,
+    "sessionId": 1,
+    "tokenIntegrityRid": 8192,
+    "isInRoleAdministrator": false,
+    "userInteractive": true
+  },
+  "started": {
+    "utc": "2026-11-14T02:24:20.217Z",
+    "monotonicMs": 1782.3085
+  },
+  "candidateManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "prerequisites": {
+    "selfcheck": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.json",
+      "sha256": "46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7"
+    },
+    "native": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-preflight.json",
+      "sha256": "5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db"
+    },
+    "nativeWorker": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-worker.json",
+      "sha256": "3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a"
+    },
+    "nativeWrapper": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-wrapper.json",
+      "sha256": "6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5"
+    },
+    "network": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\network-status.json",
+      "sha256": "03857d91d46fafb03ce09e65d29fbdda58656ec568c92e3ac4711664e9fce6e1",
+      "declaredStatus": "NETWORK_UNVERIFIED",
+      "group": "WB08-VM-R4-20261113-A1",
+      "declaredByRunManifest": true,
+      "offlineAcceptance": false
+    }
+  },
+  "packageIdentity": {
+    "name": "legal-document-desensitizer",
+    "version": "0.1.0",
+    "productName": "法律文书脱敏助手",
+    "main": "./out/main/index.js"
+  },
+  "reservationPaths": {
+    "positive": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json.attempt-04",
+    "negative": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json.attempt-04.negative"
+  },
+  "attemptLimit": 5,
+  "attemptNumber": 4,
+  "freshnessPolicy": "Before production only documented plain empty runtime directories; after startup only documented plain runtime directories and own UUIDs; V2 manifests are not decrypted.",
+  "arrangedIdentity": true,
+  "renderer": {
+    "url": "file:///C:/WB08%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6-R4-20261113/WB08%E7%BB%88%E6%B5%8B-20261112/%E8%BD%AF%E4%BB%B6/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+    "preloadObservation": {
+      "electronVersion": "44.1.1",
+      "getterAvailable": true,
+      "getterError": null,
+      "preloadScript": {
+        "filePath": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\out\\preload\\index.js",
+        "id": "",
+        "type": "frame"
+      },
+      "legacyPreferences": {
+        "allowRunningInsecureContent": false,
+        "contextIsolation": true,
+        "disableDialogs": false,
+        "disablePopups": false,
+        "enableBlinkFeatures": "",
+        "experimentalFeatures": false,
+        "javascript": true,
+        "nodeIntegration": false,
+        "nodeIntegrationInSubFrames": false,
+        "nodeIntegrationInWorker": false,
+        "safeDialogs": false,
+        "safeDialogsMessage": "",
+        "sandbox": true,
+        "webSecurity": true,
+        "webviewTag": false
+      }
+    },
+    "preload": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\out\\preload\\index.js",
+    "preloadProofMethod": "Electron44.1.1._getPreloadScript",
+    "bridgeShape": {
+      "caseRedactor": {
+        "type": "object",
+        "keys": [
+          "cancel",
+          "getStatus"
+        ],
+        "methods": {
+          "cancel": "function",
+          "getStatus": "function"
+        }
+      },
+      "caseWorkspace": {
+        "type": "object",
+        "keys": [
+          "request"
+        ],
+        "methods": {
+          "request": "function"
+        }
+      },
+      "caseActions": {
+        "type": "object",
+        "keys": [
+          "request"
+        ],
+        "methods": {
+          "request": "function"
+        }
+      },
+      "caseRelease": {
+        "type": "object",
+        "keys": [
+          "request"
+        ],
+        "methods": {
+          "request": "function"
+        }
+      }
+    }
+  },
+  "appIdentity": {
+    "name": "法律文书脱敏助手",
+    "version": "0.1.0"
+  }
+}

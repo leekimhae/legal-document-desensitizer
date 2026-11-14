@@ -1,0 +1,152 @@
+{
+    "schemaVersion":  1,
+    "status":  "ENTRYPOINT_DEPLOYED_PLAN_VERIFIED_PENDING_HOST_CONSUMPTION",
+    "machine":  "DESKTOP-NTBK127",
+    "runId":  "af522b62-023a-4a6f-8928-a5a343306d6d",
+    "utc":  "2026-11-14T02:23:43.1339149Z",
+    "runManifestSha256":  "ec781e1c3e8900705b123848cba8f6884eeb73b3c63e9dc21306e3d8bed37d2c",
+    "launchManifestSha256":  "99659b87f74877d958f5d9a498db32015ce6b8f1057c8859269c5cbda67ab816",
+    "wrapperSha256":  "0fbd7d34ab3d1223a722e56ff91595738b3185e5e546e8ebb7de3000751bfdb9",
+    "entries":  [
+                    {
+                        "path":  "launch-manifest.json",
+                        "bytes":  1232,
+                        "sha256":  "99659b87f74877d958f5d9a498db32015ce6b8f1057c8859269c5cbda67ab816"
+                    },
+                    {
+                        "path":  "run-manifest.json",
+                        "bytes":  4078,
+                        "sha256":  "ec781e1c3e8900705b123848cba8f6884eeb73b3c63e9dc21306e3d8bed37d2c"
+                    },
+                    {
+                        "path":  "tools/portable/journey/capture-page.mjs",
+                        "bytes":  498,
+                        "sha256":  "da321d2e48e162b9457a9e6c37bc15899bea06061b11f4c5ef90d1e1e0f5bc9b"
+                    },
+                    {
+                        "path":  "tools/portable/journey/ui-controls.mjs",
+                        "bytes":  2186,
+                        "sha256":  "2b583a67d7d70d3878d5973adfe308b874470253eb4b88a7734ea4cb4b81b680"
+                    },
+                    {
+                        "path":  "tools/portable/journey/ui-ipc-observer.mjs",
+                        "bytes":  1561,
+                        "sha256":  "7a46b4bf32987d44430cdf36f0a2ab4cbd6c0c3c469fbd2c23cb2e85b2f5a727"
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/flow.mjs",
+                        "bytes":  1959,
+                        "sha256":  "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974"
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/main.mjs",
+                        "bytes":  25176,
+                        "sha256":  "741e2f7839521f1fc4675bc2c7a3321906b3f66336a3877af4fd7fb61a9a5b80"
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/package.json",
+                        "bytes":  356,
+                        "sha256":  "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93"
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/policy.mjs",
+                        "bytes":  34280,
+                        "sha256":  "42738d01f1be804237925d3388196d54580834ba7aecdb092eec1baba17e9c09"
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+                        "bytes":  26824,
+                        "sha256":  "0fbd7d34ab3d1223a722e56ff91595738b3185e5e546e8ebb7de3000751bfdb9"
+                    },
+                    {
+                        "path":  "tools/wb08/vm-full-batch/token-proof.ps1",
+                        "bytes":  3559,
+                        "sha256":  "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba"
+                    }
+                ],
+    "prerequisites":  [
+                          {
+                              "name":  "selfcheck",
+                              "sha256":  "46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7"
+                          },
+                          {
+                              "name":  "native",
+                              "sha256":  "5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db"
+                          },
+                          {
+                              "name":  "nativeWorker",
+                              "sha256":  "3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a"
+                          },
+                          {
+                              "name":  "nativeWrapper",
+                              "sha256":  "6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5"
+                          },
+                          {
+                              "name":  "network",
+                              "sha256":  "03857d91d46fafb03ce09e65d29fbdda58656ec568c92e3ac4711664e9fce6e1"
+                          }
+                      ],
+    "inputs":  [
+                   {
+                       "relativePath":  "materials/positive/01-同名甲-合成.txt",
+                       "bytes":  212,
+                       "sha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+                   },
+                   {
+                       "relativePath":  "materials/positive/02-同名乙-合成.txt",
+                       "bytes":  250,
+                       "sha256":  "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650"
+                   },
+                   {
+                       "relativePath":  "materials/positive/03-文书-合成.docx",
+                       "bytes":  940,
+                       "sha256":  "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d"
+                   },
+                   {
+                       "relativePath":  "materials/positive/04-表格-合成.html",
+                       "bytes":  324,
+                       "sha256":  "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5"
+                   },
+                   {
+                       "relativePath":  "materials/positive/05-文字-合成.pdf",
+                       "bytes":  2274,
+                       "sha256":  "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b"
+                   },
+                   {
+                       "relativePath":  "materials/positive/06-全新两页扫描-合成.pdf",
+                       "bytes":  42675,
+                       "sha256":  "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba"
+                   },
+                   {
+                       "relativePath":  "materials/negative/07-损坏输入-负例.pdf",
+                       "bytes":  35,
+                       "sha256":  "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30"
+                   }
+               ],
+    "sourceCount":  8,
+    "taskCommandCharacters":  22483,
+    "argumentCharacters":  22423,
+    "workspaceEntries":  [
+                             {
+                                 "name":  ".mineru-runtime",
+                                 "directory":  true,
+                                 "reparse":  false,
+                                 "immediateChildren":  0
+                             },
+                             {
+                                 "name":  ".sidecar-runtime",
+                                 "directory":  true,
+                                 "reparse":  false,
+                                 "immediateChildren":  0
+                             }
+                         ],
+    "taskAbsent":  true,
+    "claimAbsent":  true,
+    "hostReceiptAbsent":  true,
+    "guestBudgetAbsent":  true,
+    "schedulerInvoked":  false,
+    "businessStarted":  false,
+    "ocr":  false,
+    "budgetConsumed":  false,
+    "executionReady":  false
+}

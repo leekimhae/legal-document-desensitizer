@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "probe": "R4_ORDINARY_TORCH_IMPORT_ONLY",
+  "stage": "import-torch",
+  "torchImported": false,
+  "fullRuntimeVerified": false,
+  "osNetworkIsolationVerified": false,
+  "modelRequested": false,
+  "ocrRequested": false,
+  "caseRequested": false,
+  "torchStreamsSuppressed": true,
+  "token": {
+    "elevated": false,
+    "appContainer": false
+  },
+  "boundDlls": 9,
+  "loaderSha256": "51f02753e29e0fcedd4250bc54c66435a7f9903b0603778b585d4b2ffa79f6be",
+  "error": {
+    "kind": "OSError",
+    "errno": 22,
+    "winerror": 1114,
+    "allowlistedLoaderDll": "c10.dll"
+  },
+  "exitCode": 2,
+  "elapsedMs": 1203
+}

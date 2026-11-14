@@ -1,0 +1,346 @@
+{
+  "observation": "artifacts\\WB-08\\r4-full-candidate-20261113\\business-preparation\\af522b62-023a-4a6f-8928-a5a343306d6d\\observations\\a2ed666e-dc09-401c-89a3-eb6f9a17ebb2",
+  "runId": "af522b62-023a-4a6f-8928-a5a343306d6d",
+  "files": {
+    "wrapper.json": {
+      "ok": true,
+      "exitCode": 0,
+      "status": "COMPLETE",
+      "cleanup": true,
+      "processSucceeded": true,
+      "worker": {
+        "schemaVersion": 1,
+        "task": "WB08-VM-BUSINESS-GUI-SCHEDULER-R4-20261113",
+        "scope": "r4-business-gui",
+        "runId": "af522b62-023a-4a6f-8928-a5a343306d6d",
+        "runManifestSha256": "ec781e1c3e8900705b123848cba8f6884eeb73b3c63e9dc21306e3d8bed37d2c",
+        "launchManifestSha256": "99659b87f74877d958f5d9a498db32015ce6b8f1057c8859269c5cbda67ab816",
+        "hostBudgetReceiptSha256": "5655f3e1a2bf26f6006977e51babf93f11bd78821647f59b1a428533b366ede0",
+        "taskName": "WB08-VM-BusinessGui-R4-af522b62-023a-4a6f-8928-a5a343306d6d",
+        "state": "NATURAL_EXIT",
+        "pid": 5632,
+        "exitCode": 0,
+        "naturalExit": true,
+        "captureComplete": true,
+        "streamsSettled": true,
+        "workerPid": 10796,
+        "startedAt": "2026-11-14T10:24:17.7713166+08:00",
+        "businessPassed": false,
+        "ocrPassed": false,
+        "identity": "DESKTOP-NTBK127\\小李",
+        "sessionId": 1,
+        "isInRoleAdministrator": false,
+        "userInteractive": true,
+        "stdoutBytes": 2,
+        "stderrBytes": 0,
+        "finishedAt": "2026-11-14T10:36:04.2609107+08:00"
+      }
+    },
+    "result.json": {
+      "ok": true,
+      "exitCode": 0,
+      "status": "IMPORT_PARSE_FAILED_REVIEW_REQUIRED",
+      "failure": {
+        "code": "PHASE_STOPPED_AFTER_POSITIVE_OUTCOME",
+        "details": {
+          "name": "Error",
+          "code": "",
+          "message": "PHASE_STOPPED_AFTER_POSITIVE_OUTCOME",
+          "stack": "    at runImportParsePhase (file:///C:/Users/Public/Documents/WB08-Acceptance/tools/business-r4/af522b62-023a-4a6f-8928-a5a343306d6d/tools/wb08/vm-full-batch/flow.mjs:29:21)\n    at async boot (file:///C:/Users/Public/Documents/WB08-Acceptance/tools/business-r4/af522b62-023a-4a6f-8928-a5a343306d6d/tools/wb08/vm-full-batch/main.mjs:332:19)"
+        },
+        "utc": "2026-11-14T02:36:03.966Z",
+        "monotonicMs": 705530.0878
+      },
+      "cases": 1,
+      "outcomes": [
+        {
+          "group": "positive",
+          "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+          "batchId": "69171600-643d-41e7-8c7e-42592a886cfa",
+          "batchState": "failed",
+          "batchErrorCode": "INVALID_RESPONSE",
+          "completedSafely": false,
+          "expectedShapeObserved": false,
+          "reviewRequired": true,
+          "notExpectedErrorCodes": [
+            "INVALID_RESPONSE"
+          ],
+          "verdict": "POSITIVE_PARSE_FAILED",
+          "rows": [
+            {
+              "material": {
+                "materialId": "c7fbe101-a369-474f-b7aa-f1a6bb57168b",
+                "name": "01-同名甲-合成.txt",
+                "bytes": 212,
+                "sha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                "extension": ".txt"
+              },
+              "state": "succeeded",
+              "errorCode": null,
+              "failureCodes": [],
+              "route": {
+                "schemaVersion": 1,
+                "policyVersion": "pdf-route-v1",
+                "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+                "materialId": "c7fbe101-a369-474f-b7aa-f1a6bb57168b",
+                "routeJobId": "d9d56ff0-2ad6-48aa-913f-571ae7100abc",
+                "completedAt": "2026-11-14T02:26:06.271Z",
+                "durationMs": 68712,
+                "mode": "auto",
+                "attempts": [
+                  {
+                    "engine": "markitdown",
+                    "engineVersion": "0.1.7",
+                    "durationMs": 66699,
+                    "status": "succeeded",
+                    "jobId": "2a37dbb6-91d6-4a8a-860e-21ace64d9ff8"
+                  }
+                ],
+                "status": "succeeded",
+                "finalEngine": "markitdown",
+                "productionReady": false,
+                "sample": null,
+                "quality": null
+              }
+            },
+            {
+              "material": {
+                "materialId": "5879d50d-4694-453a-9ec3-edb87cfc751b",
+                "name": "02-同名乙-合成.txt",
+                "bytes": 250,
+                "sha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+                "extension": ".txt"
+              },
+              "state": "succeeded",
+              "errorCode": null,
+              "failureCodes": [],
+              "route": {
+                "schemaVersion": 1,
+                "policyVersion": "pdf-route-v1",
+                "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+                "materialId": "5879d50d-4694-453a-9ec3-edb87cfc751b",
+                "routeJobId": "e7c693b5-4a5e-4865-bb7b-9d121ff184d0",
+                "completedAt": "2026-11-14T02:26:07.628Z",
+                "durationMs": 70069,
+                "mode": "auto",
+                "attempts": [
+                  {
+                    "engine": "markitdown",
+                    "engineVersion": "0.1.7",
+                    "durationMs": 66690,
+                    "status": "succeeded",
+                    "jobId": "5d11fdd6-ac9b-4bbf-a9f6-8cc74ef64db7"
+                  }
+                ],
+                "status": "succeeded",
+                "finalEngine": "markitdown",
+                "productionReady": false,
+                "sample": null,
+                "quality": null
+              }
+            },
+            {
+              "material": {
+                "materialId": "88854ba4-4f62-471e-a169-72aad3d142a6",
+                "name": "03-文书-合成.docx",
+                "bytes": 940,
+                "sha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d",
+                "extension": ".docx"
+              },
+              "state": "succeeded",
+              "errorCode": null,
+              "failureCodes": [],
+              "route": {
+                "schemaVersion": 1,
+                "policyVersion": "pdf-route-v1",
+                "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+                "materialId": "88854ba4-4f62-471e-a169-72aad3d142a6",
+                "routeJobId": "bdac162b-ee8d-4a80-9554-c8e94f61a23a",
+                "completedAt": "2026-11-14T02:26:24.328Z",
+                "durationMs": 14393,
+                "mode": "auto",
+                "attempts": [
+                  {
+                    "engine": "markitdown",
+                    "engineVersion": "0.1.7",
+                    "durationMs": 12608,
+                    "status": "succeeded",
+                    "jobId": "bde126ec-9c9b-4a50-9625-c09b4290ff19"
+                  }
+                ],
+                "status": "succeeded",
+                "finalEngine": "markitdown",
+                "productionReady": false,
+                "sample": null,
+                "quality": null
+              }
+            },
+            {
+              "material": {
+                "materialId": "6055cfa6-e591-4c1e-8512-73870011ac4b",
+                "name": "04-表格-合成.html",
+                "bytes": 324,
+                "sha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5",
+                "extension": ".html"
+              },
+              "state": "succeeded",
+              "errorCode": null,
+              "failureCodes": [],
+              "route": {
+                "schemaVersion": 1,
+                "policyVersion": "pdf-route-v1",
+                "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+                "materialId": "6055cfa6-e591-4c1e-8512-73870011ac4b",
+                "routeJobId": "425392f8-295e-473b-aedc-7ac95f6224ea",
+                "completedAt": "2026-11-14T02:26:26.055Z",
+                "durationMs": 15934,
+                "mode": "auto",
+                "attempts": [
+                  {
+                    "engine": "markitdown",
+                    "engineVersion": "0.1.7",
+                    "durationMs": 12915,
+                    "status": "succeeded",
+                    "jobId": "00fd58ab-789f-4e34-8609-be1b11ed154f"
+                  }
+                ],
+                "status": "succeeded",
+                "finalEngine": "markitdown",
+                "productionReady": false,
+                "sample": null,
+                "quality": null
+              }
+            },
+            {
+              "material": {
+                "materialId": "19a5a008-1dd1-42e5-9c99-3c5f93472e0e",
+                "name": "05-文字-合成.pdf",
+                "bytes": 2274,
+                "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+                "extension": ".pdf"
+              },
+              "state": "succeeded",
+              "errorCode": null,
+              "failureCodes": [],
+              "route": {
+                "schemaVersion": 1,
+                "policyVersion": "pdf-route-v1",
+                "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+                "materialId": "19a5a008-1dd1-42e5-9c99-3c5f93472e0e",
+                "routeJobId": "d3c1e26f-c399-4202-84f4-cac9e693434d",
+                "completedAt": "2026-11-14T02:26:55.279Z",
+                "durationMs": 27081,
+                "mode": "auto",
+                "attempts": [
+                  {
+                    "engine": "markitdown",
+                    "engineVersion": "0.1.7",
+                    "durationMs": 13448,
+                    "status": "succeeded",
+                    "jobId": "696aef9f-9b93-46ff-979d-69a1c66ac929"
+                  }
+                ],
+                "status": "succeeded",
+                "finalEngine": "markitdown",
+                "productionReady": false,
+                "sample": {
+                  "policyVersion": "pdf-route-v1",
+                  "pageCount": 1,
+                  "samplePages": [
+                    1
+                  ],
+                  "reasons": [],
+                  "preferredEngine": "markitdown"
+                },
+                "quality": null
+              }
+            },
+            {
+              "material": {
+                "materialId": "b164266d-7cc4-4316-a1d0-cdb8a2e811d7",
+                "name": "06-全新两页扫描-合成.pdf",
+                "bytes": 42675,
+                "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+                "extension": ".pdf"
+              },
+              "state": "failed",
+              "errorCode": "INVALID_RESPONSE",
+              "failureCodes": [
+                "INVALID_RESPONSE",
+                "MODEL_LOAD_FAILED"
+              ],
+              "route": {
+                "schemaVersion": 1,
+                "policyVersion": "pdf-route-v1",
+                "workspaceId": "b88bb774-e55a-4fe7-b4d5-457f5709b55a",
+                "materialId": "b164266d-7cc4-4316-a1d0-cdb8a2e811d7",
+                "routeJobId": "c9702ed5-c485-4cb9-9c29-071d2d94f1d1",
+                "completedAt": "2026-11-14T02:35:56.695Z",
+                "durationMs": 568330,
+                "mode": "auto",
+                "attempts": [
+                  {
+                    "engine": "mineru",
+                    "engineVersion": "3.4.5",
+                    "durationMs": 542659,
+                    "status": "failed",
+                    "jobId": "5916997d-a824-4536-ab1b-869e8aa21aad",
+                    "errorCode": "MODEL_LOAD_FAILED"
+                  },
+                  {
+                    "engine": "markitdown",
+                    "engineVersion": "0.1.7",
+                    "durationMs": 10910,
+                    "status": "quality-rejected",
+                    "jobId": "f319cc6f-bf15-47f4-911d-8c5344b413f7",
+                    "errorCode": "INVALID_RESPONSE",
+                    "reasons": [
+                      "IMAGE_DOMINANT",
+                      "NO_TEXT_LAYER"
+                    ]
+                  }
+                ],
+                "status": "failed",
+                "finalEngine": null,
+                "errorCode": "INVALID_RESPONSE",
+                "failureStage": "engine",
+                "productionReady": false,
+                "sample": {
+                  "policyVersion": "pdf-route-v1",
+                  "pageCount": 2,
+                  "samplePages": [
+                    1,
+                    2
+                  ],
+                  "reasons": [
+                    "IMAGE_DOMINANT",
+                    "NO_TEXT_LAYER"
+                  ],
+                  "preferredEngine": "mineru"
+                },
+                "quality": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "worker.json": {
+      "ok": true,
+      "exitCode": 0,
+      "state": "NATURAL_EXIT"
+    },
+    "stdout.bin": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "stderr.bin": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "events.jsonl": {
+      "ok": true,
+      "exitCode": 0
+    }
+  }
+}

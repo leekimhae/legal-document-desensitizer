@@ -952,10 +952,23 @@ a:focus-visible {
 .soft-cards-shell .workspace-tools { margin-bottom: 16px; }
 .soft-cards-shell .workspace-tools .workspace-panel { margin-bottom: 0; border-top: 1px solid var(--soft-line); border-radius: 0 0 18px 18px; box-shadow: none; }
 .soft-cards-shell .import-card h2 { color: var(--soft-ink); font-family: inherit; font-size: 17px; }
-.soft-cards-shell .workspace button { border-color: var(--soft-line); border-radius: 999px; color: var(--soft-deep); }
+.soft-cards-shell .workspace button { border-color: var(--soft-line); border-radius: 999px; }
 .soft-cards-shell .workspace button:hover:not(:disabled) { border-color: var(--brand-blue); }
 .soft-cards-shell .workspace .primary-button { border-color: transparent; color: #fff; background: linear-gradient(135deg, #00507d, #33779c); background-color: #00507d; box-shadow: 0 4px 14px rgb(0 51 82 / 20%); }
 .soft-cards-shell .workspace .primary-button:disabled { box-shadow: none; }
+/* Keep interactive/selected text paired with its dark background, including
+   panel-specific button labels. Disabled controls retain their own styling. */
+.soft-cards-shell .workspace button:enabled:is(:active, :focus, [aria-current="page"], [aria-pressed="true"], [data-selected="true"]) {
+  color: #fff;
+  background: var(--soft-deep);
+  border-color: var(--soft-deep);
+}
+.soft-cards-shell .workspace button:enabled:is(:active, :focus, [aria-current="page"], [aria-pressed="true"], [data-selected="true"]) :where(span, small, strong, code) {
+  color: inherit;
+}
+.soft-cards-shell .workspace button:enabled:is(:active, :focus, [aria-current="page"], [aria-pressed="true"], [data-selected="true"]) .preview-risk {
+  background: transparent;
+}
 .soft-cards-shell .workspace .preview-index button { border-radius: 10px; }
 .soft-cards-shell .workspace :where(input:not([type="checkbox"]):not([type="radio"]), select) { min-width: 0; max-width: 100%; border-color: var(--soft-line); border-radius: 999px; }
 .soft-cards-shell .workspace textarea { max-width: 100%; border-color: var(--soft-line); border-radius: 12px; }

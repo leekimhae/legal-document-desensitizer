@@ -9,7 +9,8 @@ are therefore substituted for the shape evidence the other categories have:
 
 * **the label is definitional, not weak evidence.**  A run of two to four
   characters beginning with a surname is only a name when the text introduces it
-  as one (`被告人张三`, `原告：李四`, `委托诉讼代理人王五`).  Without a label a
+  as one (`被告人张三`, `原告：李四`, `采购方王同名`), or immediately
+  follows it with an exact bracketed `采购方代表` / `供货方代表` role. Without a label a
   surname-initial run is prose - `行为`, `单位`, `南方`, `千万` all begin with a
   surname character - and reporting those would bury the real findings.  So the
   module consults the label itself and drops the candidate before the scanner
@@ -81,12 +82,36 @@ def _span(text, start):
         return None
     taken = 0
     while taken < NAME_GIVEN_MAX and cursor + taken < len(text):
+        # The comparison phrase follows the name. Do not consume its first
+        # character as a third name character; names such as 任不群 stay valid.
+        if text.startswith(('不是同一人', '不是同一个人'), cursor + taken):
+            break
         char = text[cursor + taken]
         if not _is_name_char(char) or char in NAME_NON_NAME_CHARS:
             break
         taken += 1
     end = cursor + taken
     return (index, end) if end - index >= NAME_MIN_CHARS else None
+
+
+def _postfix_spans(text):
+    """Keep the deployed exact role suffix without mining partial Han runs."""
+    for opening, closing in (('（', '）'), ('(', ')')):
+        for role in ('采购方代表', '供货方代表'):
+            label = opening + role + closing
+            cursor = 0
+            while True:
+                end = text.find(label, cursor)
+                if end < 0:
+                    break
+                cursor = end + len(label)
+                start = end
+                while start > 0 and _is_name_char(text[start - 1]):
+                    start -= 1
+                if start > 0 and text[start - 1] not in context.SEPARATORS:
+                    continue
+                if start < end and _span(text, start) == (start, end):
+                    yield start, end
 
 
 def find(text):
@@ -102,4 +127,7 @@ def find(text):
             if span is not None:
                 hits.append((span[0], span[1], 'name-role',
                              evidence(lexicon='valid', structure='valid')))
+    for start, end in _postfix_spans(text):
+        hits.append((start, end, 'name-role',
+                     evidence(lexicon='valid', structure='valid')))
     return claim(hits)

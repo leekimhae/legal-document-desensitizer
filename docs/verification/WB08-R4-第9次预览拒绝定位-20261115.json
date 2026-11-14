@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "scope": "WB08 attempt9 read-only preview rejection diagnosis",
+  "run": "full09-20261114-01",
+  "createdUtc": "2026-11-14T16:46:00.729Z",
+  "status": "EXACT_GUARD_IDENTIFIED_FROM_VERIFIED_RECONSTRUCTION",
+  "originalGuestError": "SENSITIVE_PREVIEW_INPUT_INVALID",
+  "originalGuestInnerBranchRecorded": false,
+  "method": "Saved original bytes + deterministic reconstruction + exact frozen pure validator + observational trace; not a new VM/business run",
+  "inputReconstructionSha256": "3ad0c6cbf5f7a5c18f6b05844fe23f8ef508c36d99e5f7cc020a7ae89a59c936",
+  "sourceSha256": "5c236fcf65b76a96c233750bc1ec36680b37d8662a73c54306152fd272c84983",
+  "deployedMainSha256": "13706172f2e3db60c0304d787a32a44a0cbacfc6352818a66275a30f162cad33",
+  "request": {
+    "originalIpcFrameCaptured": false,
+    "requestId": "NOT_CAPTURED",
+    "originalManualStateResponseCaptured": false,
+    "completeMainArgumentsReconstructed": true,
+    "secretAuthenticationRecomputed": false
+  },
+  "checks": {
+    "receiptReadable": "PASS",
+    "sourceBindingsAllSix": "PASS",
+    "unicodeScalarAndLengths": "PASS",
+    "decisionViewSchema": "PASS",
+    "manualDraftSchema": "PASS",
+    "ordinaryRowBindings": "PASS",
+    "manualRuleHits": "PASS",
+    "manualProjection": "PASS",
+    "combinedOrdinaryAndManualRanges": "REJECTED_OVERLAP"
+  },
+  "firstReject": {
+    "source": ".task-work/r9-build/r9-20261114-01/source/desktop/shared/final-text-preview.ts",
+    "line": 31,
+    "callLine": 89,
+    "bundleLine": 6485,
+    "function": "render",
+    "documentId": "ca79a1cb-28a8-4974-aa56-fe40562d14cc",
+    "ordinary": {
+      "seq": 5,
+      "start": 27,
+      "end": 30,
+      "token": "【姓名1】"
+    },
+    "manual": {
+      "ruleId": "rule-000001",
+      "start": 27,
+      "end": 30,
+      "token": "【姓名99】"
+    },
+    "cursor": 30,
+    "predicate": "span.start < cursor",
+    "actual": "27 < 30",
+    "predicates": {
+      "overlap": true,
+      "emptyOrReversed": false,
+      "outOfBounds": false,
+      "sourceSliceMismatch": false
+    }
+  },
+  "sourceVsManual": {
+    "sourceCharacters": 86,
+    "sourceSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+    "manualDraftCharacters": 89,
+    "manualDraftSha256": "ba62af07517eb8b005c7b6ad3bbbe03090c32f0c7c298dfd3b811a846adf04ed",
+    "caseDocumentsUses": "original parsed text",
+    "manualDraftUses": "manual-only projected text",
+    "manualDraftDoesNotOverwriteCaseDocuments": true,
+    "otherFiveDraftsUnchanged": true
+  },
+  "testSequence": {
+    "temporaryFinalPreviewInsertedBeforeOriginalManualRevoke": true,
+    "originalR4ManualRevokeExecuted": false,
+    "productRule": "Ordinary and manual ranges use original Unicode coordinates; overlap is refused",
+    "changedNow": false
+  },
+  "persistedInputIndexes": [
+    {
+      "jobId": "e13c1e7f-2843-46ea-86ec-ef8599788b34",
+      "role": "Known witness region-render job",
+      "jobRoot": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\e13c1e7f-2843-46ea-86ec-ef8599788b34",
+      "jobExists": true,
+      "jobChildren": [
+        {
+          "name": "region-output",
+          "directory": true,
+          "bytes": null,
+          "reparsePoint": false,
+          "createdUtc": "2026-11-14T15:29:49.8983855Z",
+          "lastWriteUtc": "2026-11-14T15:29:50.4223989Z"
+        }
+      ],
+      "regionInputExists": false,
+      "regionInputChildren": [],
+      "regionOutputChildren": [
+        {
+          "name": "page-0001-0001.png",
+          "directory": false,
+          "bytes": 23920,
+          "reparsePoint": false,
+          "createdUtc": "2026-11-14T15:29:50.1583000Z",
+          "lastWriteUtc": "2026-11-14T15:29:50.1608309Z"
+        },
+        {
+          "name": "page-0001-0002.png",
+          "directory": false,
+          "bytes": 23967,
+          "reparsePoint": false,
+          "createdUtc": "2026-11-14T15:29:50.4163990Z",
+          "lastWriteUtc": "2026-11-14T15:29:50.4163990Z"
+        },
+        {
+          "name": "receipt.json",
+          "directory": false,
+          "bytes": 1140,
+          "reparsePoint": false,
+          "createdUtc": "2026-11-14T15:29:50.4188961Z",
+          "lastWriteUtc": "2026-11-14T15:29:50.4188961Z"
+        }
+      ],
+      "inputIndex": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\e13c1e7f-2843-46ea-86ec-ef8599788b34\\region-input\\index.json",
+        "status": "MISSING"
+      },
+      "outputReceipt": {
+        "source": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\e13c1e7f-2843-46ea-86ec-ef8599788b34\\region-output\\receipt.json",
+          "bytes": 1140,
+          "sha256": "1127548b6947a4047da852ac155be79e02388467df5f297d56ec1371443b3286",
+          "stable": true,
+          "originalWholeFileExported": false
+        },
+        "metadata": {
+          "planDigest": "c862bee64d9427ab5508a182384d07ee2141d969d3f682df0e46bd325a6862ce",
+          "contextDigest": "3c826246b0fd1192b6e7fecf0e2f6b6dff5a70d7d6d8c8c0509abc3502706b0e",
+          "pages": [
+            {
+              "boxCount": 1,
+              "boxPixelCount": 5572,
+              "bytes": 23920,
+              "changedPixelCount": 5257,
+              "documentId": "50ec4953-3c8a-4b9b-bff6-860aa1c949d7",
+              "filledPixelCount": 5572,
+              "inputPixelSha256": "30120feb60c05537a12148bfcfbdce6ae7676a9bc5827647eb6a4686d0f20a87",
+              "name": "page-0001-0001.png",
+              "outputPixelSha256": "d5fbb31e5feeabe9efab51536326fc15afa7b3f22e08c88792f2435a55c13fa1",
+              "outsideChangedPixelCount": 0,
+              "page": 1,
+              "reencoded": true,
+              "sha256": "3b8284171f25df37e595aa949f2015ecdbb04889658b901c00f11cee0d01cbf5"
+            },
+            {
+              "boxCount": 1,
+              "boxPixelCount": 5572,
+              "bytes": 23967,
+              "changedPixelCount": 5257,
+              "documentId": "50ec4953-3c8a-4b9b-bff6-860aa1c949d7",
+              "filledPixelCount": 5572,
+              "inputPixelSha256": "15933add8da040df26fcf681627370948204897e24f521476def0a1df2306b39",
+              "name": "page-0001-0002.png",
+              "outputPixelSha256": "e7ce3c90e5f3444cd6c161ee69a49000743a7572503ed3be30d729d6a839f042",
+              "outsideChangedPixelCount": 0,
+              "page": 2,
+              "reencoded": true,
+              "sha256": "a25932e73bbd0519d043c55b0b4d60df7b3bc0aba67fb5fa6ee6def4fa47db67"
+            }
+          ]
+        },
+        "redactedPaths": []
+      }
+    },
+    {
+      "jobId": "b9e1bde8-d332-420e-93e1-85417cc8f608",
+      "role": "Preview-window directory candidate; action not independently observed",
+      "jobRoot": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\b9e1bde8-d332-420e-93e1-85417cc8f608",
+      "jobExists": true,
+      "jobChildren": [],
+      "regionInputExists": false,
+      "regionInputChildren": [],
+      "regionOutputChildren": [],
+      "inputIndex": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\b9e1bde8-d332-420e-93e1-85417cc8f608\\region-input\\index.json",
+        "status": "MISSING"
+      },
+      "outputReceipt": null
+    }
+  ],
+  "tests": {
+    "frozenInputReconstructionAndEvidence": 10,
+    "traceAndDistinguishingNegatives": 5,
+    "persistedReaderScope": 7
+  },
+  "boundaries": {
+    "productSourceModified": false,
+    "testStepsModified": false,
+    "productStarted": false,
+    "ipcReissued": false,
+    "ocrRun": false,
+    "fullR4Run": false,
+    "attempt10Started": false,
+    "historicalAttempt9OutcomeChanged": false,
+    "pushedToGitHub": false
+  },
+  "evidenceDirectory": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/",
+  "files": [
+    {
+      "from": ".task-work/r9-preview-investigation/reconstructed-final-input.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/reconstructed-main-arguments.json",
+      "bytes": 51960,
+      "sha256": "3ad0c6cbf5f7a5c18f6b05844fe23f8ef508c36d99e5f7cc020a7ae89a59c936"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/reconstruction-provenance.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/reconstruction-provenance.json",
+      "bytes": 14049,
+      "sha256": "8a7ad1b947542bdf6901a0b0fc91ef65926e098799a1ea71c343b184729e4fc3"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/manual-input-audit-verified.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/manual-input-audit.json",
+      "bytes": 12640,
+      "sha256": "d464acf5646bbf28b5afad99c265c3f55fb40cd2748e5bd2d9633b848c8cea68"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/manual-input-validation.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/manual-input-validation.json",
+      "bytes": 1586,
+      "sha256": "87de9839733b20b2319623cda8c14ede3b9056b1c422f4c67cd196eec383e837"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/branch-audit.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/branch-audit.json",
+      "bytes": 8422,
+      "sha256": "32703114b3f91f8e851818280d73071d20a4e7cafda713a4c994c0dc7257a541"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/branch-audit.md",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/branch-audit.md",
+      "bytes": 4857,
+      "sha256": "0eccd371dd210ba1e9c10f419e125402344fd14b66fe7119896ec9cf4a456406"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/builder.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/builder.mjs",
+      "bytes": 13755,
+      "sha256": "296eebed644921722d89ba626ff3d2aa6fb7d867cd3cb3caf982f11a33173270"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/builder.test.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/builder.test.mjs",
+      "bytes": 2669,
+      "sha256": "b7951d5d65b0b4ee78bcbb4772d1269bcd3ddbc654ca28d3fa03f438eaace789"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/audit-manual-input.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/audit-manual-input.mjs",
+      "bytes": 12621,
+      "sha256": "b4b3b68e5084a0f37f2d30ec45de9a80042f393cdf3d1ec8f64fe06211868294"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/audit-manual-input.test.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/audit-manual-input.test.mjs",
+      "bytes": 1484,
+      "sha256": "32ca29b9026b03f10690ab6cd523b560b1cc9f7024e12a1ce0a0b6891e0f8ae1"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/trace-frozen-preview.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/trace-frozen-preview.mjs",
+      "bytes": 6911,
+      "sha256": "fd088b74ecc5963858e0f3a04a71ae61f6e41b3f6b4577897e1e29615dfc49f7"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/trace-frozen-preview.test.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/trace-frozen-preview.test.mjs",
+      "bytes": 3278,
+      "sha256": "6ff4b9570e134f39b264ff7408c27bc4d99c706b48aa4b1a001107eeb4cf629d"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/read-persisted-inputs.ps1",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/read-persisted-inputs.ps1",
+      "bytes": 14592,
+      "sha256": "3c1030ba8d666894d1373f597a1fb4c672b1e2baa76b3d27c9b178d20ef6d80a"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/read-persisted-inputs-run.ps1",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/read-persisted-inputs-run.ps1",
+      "bytes": 169,
+      "sha256": "aedd45ca980af5b94b55441947cd7c25563fdc5f52c356e2ce55d52a2a82ff00"
+    },
+    {
+      "from": ".task-work/r9-preview-investigation/read-persisted-inputs.test.mjs",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/read-persisted-inputs.test.mjs",
+      "bytes": 8364,
+      "sha256": "9322b151afe2bf79e5edb28a89a10c32852aca74cd7f7b8d3c56c8ee6d23e406"
+    },
+    {
+      "from": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-investigation-pure-trace/pure-validation-trace.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/pure-validation-trace.json",
+      "bytes": 5660,
+      "sha256": "8b8dbfa6229d230159b562c7b5c41f3c7d33d77d02809d128c4a171bb93a10c8"
+    },
+    {
+      "from": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/persisted-inputs-investigation.json",
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/preview-rejection-investigation-20261115/persisted-inputs-investigation.json",
+      "bytes": 14465,
+      "sha256": "ddef4149a7113f84e0590eff8bbac5e9b828c3be2d665b11137c73b663cb22b1"
+    }
+  ]
+}

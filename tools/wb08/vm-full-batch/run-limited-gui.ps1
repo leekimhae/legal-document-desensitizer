@@ -64,7 +64,8 @@ function New-BusinessPlan([byte[]]$RunBytes,[string]$RunManifestPath,[string]$Ru
     identity=$fixed.identity;userProfile=$fixed.userProfile;electron=$fixed.electron;powershell=$fixed.powershell
     taskName=('WB08-VM-BusinessGui-R4-'+$run.runId);taskPath='\'
     description=('WB08 fixed R4 GUI '+$run.runId+' '+$RunManifestSha256+' '+$LaunchManifestSha256)
-    arguments=@((Join-Path $sourceRoot 'main.mjs'),'--wb08-run-manifest',[IO.Path]::GetFullPath($RunManifestPath),'--wb08-run-sha256',$RunManifestSha256)
+    # The pinned package establishes Electron productName/version before main.
+    arguments=@($sourceRoot,'--wb08-run-manifest',[IO.Path]::GetFullPath($RunManifestPath),'--wb08-run-sha256',$RunManifestSha256)
     stdoutPath=($prefix+'.stdout.bin');stderrPath=($prefix+'.stderr.bin');workerPath=($prefix+'.worker.json');wrapperPath=($prefix+'.wrapper.json')
     claimPath=(Join-Path (Join-Path $fixed.guestRoot 'scratch') ('business-gui-r4-'+$run.runId+'.claim.json'))
   }

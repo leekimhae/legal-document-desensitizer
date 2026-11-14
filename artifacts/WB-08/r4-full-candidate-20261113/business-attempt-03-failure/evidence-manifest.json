@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "IMPORT_PARSE_FAILED_BEFORE_CASES_OR_OCR",
+  "runId": "d889111f-6f89-489c-979c-cc64c73478cc",
+  "attemptLimit": 5,
+  "attemptNumber": 3,
+  "recordedAt": "2026-11-14T02:17:30.217Z",
+  "runManifestSha256": "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63",
+  "failureCode": "PRODUCTION_APP_NAME",
+  "diagnosis": "Wrapper passed main.mjs file rather than package directory, so Electron skipped package metadata and retained Electron/44.1.1; previous directory-only probe did not match actual launch",
+  "casesCreated": 0,
+  "materialsImported": 0,
+  "ocrInvoked": false,
+  "hostBudgetConsumed": true,
+  "hostLedgerSha256": "a7af31a3520cece145ab5aa649ebeae4020e9704d0eeddf964e169c2cff4f71e",
+  "legacyLedgerSha256": "cceac7023d30a680da1f1d296a9f4baeeb1b4564ea651076a9681bcaceb291f5",
+  "sealedCommit": "5108665814a637e00097d95e22c764e52bf2bfb1",
+  "oldMarkerPreserved": true,
+  "retryPerformed": false,
+  "actualTaskNaturalExit": true,
+  "taskCleanup": true,
+  "remainingNativeProcesses": 0,
+  "entries": [
+    {
+      "path": "result.json",
+      "bytes": 9352,
+      "sha256": "0b7d8f75803dc7ab663c0040c931f6715311eeadbd8d1cc6916d7d8bcea44ed6"
+    },
+    {
+      "path": "events.jsonl",
+      "bytes": 6151,
+      "sha256": "b0fb42b5471eeca1a3dff37dda4f65a47bd0e8f648c662aa03edd07ae8d0f9a5"
+    },
+    {
+      "path": "worker.json",
+      "bytes": 891,
+      "sha256": "7a112f82aa5194d531d6de3913fe8b8486f9702dff09865c4304332f21d34111"
+    },
+    {
+      "path": "stdout.bin",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wrapper-complete.json",
+      "bytes": 2732,
+      "sha256": "205ca431519239ee6ee43205da48c1eedeb0022f995eedcfaff4b18a641c59a1"
+    },
+    {
+      "path": "closeout-readonly.json",
+      "bytes": 909,
+      "sha256": "fb3d2f8392f9a3715ada88bec18eae8503a8965fff75d2c4bd33ea8964a2dc11"
+    },
+    {
+      "path": "driver-failure.png",
+      "bytes": 212088,
+      "sha256": "481263e264ecad8bc4b3242609949f10469059ce31d209ef4513fa72b9eb2a8f"
+    },
+    {
+      "path": "token-probe.json",
+      "bytes": 797,
+      "sha256": "771cbe0ba5b12d06a6d8174e8e59295791c6b494cbf6a4a53b472b73026890b6"
+    },
+    {
+      "path": "token-probe.stdout.bin",
+      "bytes": 419,
+      "sha256": "363fa704ea3b875701cd71717833e5c7ee82fe3247c77d769e09184c58bb39ea"
+    },
+    {
+      "path": "token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "host-submission-result.json",
+      "bytes": 1737,
+      "sha256": "2e15229a1930bef3c4c4d061b449ba09f7822d2839f7f3cd0572dab8c0a694c0"
+    }
+  ],
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

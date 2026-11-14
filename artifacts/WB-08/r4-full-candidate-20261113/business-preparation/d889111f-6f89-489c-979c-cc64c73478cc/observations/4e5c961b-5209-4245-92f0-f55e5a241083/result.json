@@ -1,0 +1,254 @@
+{
+  "task": "WB08-VM-FULL-BATCH-R4-20261113",
+  "status": "IMPORT_PARSE_FAILED_REVIEW_REQUIRED",
+  "gates": {
+    "phase": "import-parse-only",
+    "nativeChooserVerified": false,
+    "finalMaterialReviewCompleted": false,
+    "functionalAcceptance": false,
+    "offlineAcceptance": false,
+    "independentEnvironmentAcceptance": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "gExecuted": false,
+    "fullExecuted": false
+  },
+  "lifecycle": [
+    {
+      "event": "window-closed",
+      "utc": "2026-11-14T02:14:46.869Z",
+      "monotonicMs": 2237.1069
+    },
+    {
+      "event": "before-quit",
+      "utc": "2026-11-14T02:14:46.871Z",
+      "monotonicMs": 2238.7151
+    },
+    {
+      "event": "before-quit",
+      "utc": "2026-11-14T02:14:48.171Z",
+      "monotonicMs": 3538.4797
+    },
+    {
+      "event": "will-quit",
+      "utc": "2026-11-14T02:14:48.172Z",
+      "monotonicMs": 3539.4589
+    }
+  ],
+  "cases": [],
+  "arrangedChoosers": [],
+  "controls": [],
+  "runId": "d889111f-6f89-489c-979c-cc64c73478cc",
+  "pid": 8272,
+  "runManifestSha256": "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63",
+  "ocrPolicyAdmission": {
+    "admitted": true,
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "scope": "synthetic-ocr-only",
+    "allowlistCount": 4,
+    "policySha256": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6"
+  },
+  "hostBudgetReceipt": {
+    "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-d889111f-6f89-489c-979c-cc64c73478cc.json",
+    "sha256": "0366d44ac3253960d4e387561d1f62527ed8c914daa5e03a24ce9067c82dd990",
+    "runId": "d889111f-6f89-489c-979c-cc64c73478cc",
+    "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+    "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+    "consumedBeforeLaunch": true,
+    "guestCopyHashVerified": true,
+    "onlineHostLedgerStateVerified": false
+  },
+  "r4PrerequisiteAdmission": {
+    "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+    "nativeNoModelOnly": true,
+    "functionalAcceptance": false
+  },
+  "tokenProbe": {
+    "recordPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\d889111f-6f89-489c-979c-cc64c73478cc\\token-probe.json",
+    "stdout": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\d889111f-6f89-489c-979c-cc64c73478cc\\token-probe.stdout.bin",
+      "bytes": 419,
+      "sha256": "363fa704ea3b875701cd71717833e5c7ee82fe3247c77d769e09184c58bb39ea"
+    },
+    "stderr": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-r4-20261113\\d889111f-6f89-489c-979c-cc64c73478cc\\token-probe.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exitCode": 0,
+    "signal": null,
+    "errorCode": null,
+    "killed": false
+  },
+  "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+  "sourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+  "nativeSourceCommit": "1eb769746b6c912c5fffdbf18dc20f22035c0c38",
+  "token": {
+    "nonce": "2011aa7e-a58d-48f2-bd0a-a8c955d06f14",
+    "targetPid": 8272,
+    "probePid": 5572,
+    "identity": "DESKTOP-NTBK127\\小李",
+    "targetUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "probeUserSid": "S-1-5-21-2495684262-3924623351-999977332-1001",
+    "userProfile": "C:\\Users\\小李",
+    "tokenElevation": false,
+    "tokenElevationType": 3,
+    "sessionId": 1,
+    "tokenIntegrityRid": 8192,
+    "isInRoleAdministrator": false,
+    "userInteractive": true
+  },
+  "started": {
+    "utc": "2026-11-14T02:14:46.216Z",
+    "monotonicMs": 1583.3791
+  },
+  "candidateManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "prerequisites": {
+    "selfcheck": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.json",
+      "sha256": "46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7"
+    },
+    "native": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-preflight.json",
+      "sha256": "5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db"
+    },
+    "nativeWorker": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-worker.json",
+      "sha256": "3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a"
+    },
+    "nativeWrapper": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-wrapper.json",
+      "sha256": "6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5"
+    },
+    "network": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\network-status.json",
+      "sha256": "03857d91d46fafb03ce09e65d29fbdda58656ec568c92e3ac4711664e9fce6e1",
+      "declaredStatus": "NETWORK_UNVERIFIED",
+      "group": "WB08-VM-R4-20261113-A1",
+      "declaredByRunManifest": true,
+      "offlineAcceptance": false
+    }
+  },
+  "packageIdentity": {
+    "name": "legal-document-desensitizer",
+    "version": "0.1.0",
+    "productName": "法律文书脱敏助手",
+    "main": "./out/main/index.js"
+  },
+  "reservationPaths": {
+    "positive": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json.attempt-03",
+    "negative": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\vm-full-batch-20261113.once.json.attempt-03.negative"
+  },
+  "attemptLimit": 5,
+  "attemptNumber": 3,
+  "freshnessPolicy": "Before production only documented plain empty runtime directories; after startup only documented plain runtime directories and own UUIDs; V2 manifests are not decrypted.",
+  "arrangedIdentity": true,
+  "renderer": {
+    "url": "file:///C:/WB08%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6-R4-20261113/WB08%E7%BB%88%E6%B5%8B-20261112/%E8%BD%AF%E4%BB%B6/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+    "preloadObservation": {
+      "electronVersion": "44.1.1",
+      "getterAvailable": true,
+      "getterError": null,
+      "preloadScript": {
+        "filePath": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\out\\preload\\index.js",
+        "id": "",
+        "type": "frame"
+      },
+      "legacyPreferences": {
+        "allowRunningInsecureContent": false,
+        "contextIsolation": true,
+        "disableDialogs": false,
+        "disablePopups": false,
+        "enableBlinkFeatures": "",
+        "experimentalFeatures": false,
+        "javascript": true,
+        "nodeIntegration": false,
+        "nodeIntegrationInSubFrames": false,
+        "nodeIntegrationInWorker": false,
+        "safeDialogs": false,
+        "safeDialogsMessage": "",
+        "sandbox": true,
+        "webSecurity": true,
+        "webviewTag": false
+      }
+    },
+    "preload": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\out\\preload\\index.js",
+    "preloadProofMethod": "Electron44.1.1._getPreloadScript",
+    "bridgeShape": {
+      "caseRedactor": {
+        "type": "object",
+        "keys": [
+          "cancel",
+          "getStatus"
+        ],
+        "methods": {
+          "cancel": "function",
+          "getStatus": "function"
+        }
+      },
+      "caseWorkspace": {
+        "type": "object",
+        "keys": [
+          "request"
+        ],
+        "methods": {
+          "request": "function"
+        }
+      },
+      "caseActions": {
+        "type": "object",
+        "keys": [
+          "request"
+        ],
+        "methods": {
+          "request": "function"
+        }
+      },
+      "caseRelease": {
+        "type": "object",
+        "keys": [
+          "request"
+        ],
+        "methods": {
+          "request": "function"
+        }
+      }
+    }
+  },
+  "appIdentity": {
+    "name": "Electron",
+    "version": "44.1.1"
+  },
+  "failure": {
+    "code": "PRODUCTION_APP_NAME",
+    "details": {
+      "name": "AssertionError",
+      "code": "ERR_ASSERTION",
+      "message": "PRODUCTION_APP_NAME",
+      "stack": "    at validateProductionAppIdentity (file:///C:/Users/Public/Documents/WB08-Acceptance/tools/business-r4/d889111f-6f89-489c-979c-cc64c73478cc/tools/wb08/vm-full-batch/policy.mjs:82:10)\n    at boot (file:///C:/Users/Public/Documents/WB08-Acceptance/tools/business-r4/d889111f-6f89-489c-979c-cc64c73478cc/tools/wb08/vm-full-batch/main.mjs:330:3)",
+      "actual": "Electron",
+      "expected": "法律文书脱敏助手",
+      "operator": "strictEqual"
+    },
+    "utc": "2026-11-14T02:14:46.753Z",
+    "monotonicMs": 2120.7483
+  },
+  "shutdown": {
+    "requested": {
+      "utc": "2026-11-14T02:14:46.828Z",
+      "monotonicMs": 2196.0373
+    },
+    "reason": "phase-failed",
+    "mode": "window.close-and-production-app.quit",
+    "forcedExit": false
+  },
+  "processExit": {
+    "code": 0,
+    "utc": "2026-11-14T02:14:48.173Z",
+    "monotonicMs": 3540.4705,
+    "phaseSettled": true,
+    "closingRequested": true,
+    "observed": true
+  }
+}

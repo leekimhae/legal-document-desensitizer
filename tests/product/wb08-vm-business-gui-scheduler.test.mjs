@@ -43,7 +43,8 @@ test('fixed GUI plan binds distinct manifests, candidate, nested driver and all 
   assert.equal(p.taskName, 'WB08-VM-BusinessGui-R4-' + id);
   assert.equal(p.identity, 'DESKTOP-NTBK127\\小李');
   assert.equal(p.sourceRoot, driverRoot);
-  assert.deepEqual(p.arguments, [driverRoot + '\\main.mjs', '--wb08-run-manifest', root + '\\run-manifest.json', '--wb08-run-sha256', p.runManifestSha256]);
+  assert.deepEqual(p.arguments, [driverRoot, '--wb08-run-manifest', root + '\\run-manifest.json', '--wb08-run-sha256', p.runManifestSha256],
+    'Electron must load the pinned QA package directory to establish productName/version before main.mjs');
   assert.equal(p.electron, 'C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe');
   assert.equal(Object.keys(p.files).length, 8);
   assert.equal(p.claimPath.includes(id), true);
@@ -62,7 +63,7 @@ for (const [name, modify] of [
 
 test('launch sources reject missing helper, wrapper pin, driver mismatch and unrelated roots', () => {
   const run = makeRun();
-  for (const mutate of [x => { delete x.files['tools/portable/journey/capture-page.mjs']; }, x => { x.wrapperSha256 = ''; }, x => { x.files['tools/wb08/vm-full-batch/main.mjs'] = '0'.repeat(64); }, x => { x.files['tools/portable/journey/capture-page.mjs'] = '0'.repeat(64); }, x => { x.files['../escape'] = '0'.repeat(64); }, x => { x.runManifestSha256 = '0'.repeat(64); }]) {
+  for (const mutate of [x => { delete x.files['tools/portable/journey/capture-page.mjs']; }, x => { x.wrapperSha256 = ''; }, x => { x.files['tools/wb08/vm-full-batch/main.mjs'] = '0'.repeat(64); }, x => { x.files['tools/wb08/vm-full-batch/package.json'] = '0'.repeat(64); }, x => { x.files['tools/portable/journey/capture-page.mjs'] = '0'.repeat(64); }, x => { x.files['../escape'] = '0'.repeat(64); }, x => { x.runManifestSha256 = '0'.repeat(64); }]) {
     const launch = makeLaunch(run); mutate(launch);
     assert.equal(ps(`try{${planCode(run, launch)}throw 'UNEXPECTED_SUCCESS'}catch{@{rejected=($_.Exception.Message -ne 'UNEXPECTED_SUCCESS')}|ConvertTo-Json -Compress}`).rejected, true);
   }
@@ -115,6 +116,8 @@ test('gzip worker round-trips its actual serialized plan and parses below the 25
   const embedded = actual.source.match(/\$plan=ConvertFrom-Json '((?:[^']|'')*)';Invoke-BusinessWorker/u);
   const plan = JSON.parse(embedded[1].replaceAll("''", "'"));
   assert.equal(plan.runId, id); assert.equal(plan.hostBudgetReceiptSha256, '4'.repeat(64));
+  assert.deepEqual(plan.arguments, [driverRoot, '--wb08-run-manifest', root + '\\run-manifest.json', '--wb08-run-sha256', plan.runManifestSha256]);
+  assert.equal(plan.files['tools/wb08/vm-full-batch/package.json'], '2'.repeat(64));
   assert.doesNotMatch(actual.source, /GetNewClosure|\.Kill\(|Stop-ScheduledTask|Stop-Process/u);
 });
 

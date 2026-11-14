@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "plan": {
+    "schemaVersion": 1,
+    "task": "WB08-VM-BUSINESS-GUI-SCHEDULER-R4-20261113",
+    "scope": "r4-business-gui",
+    "runId": "d889111f-6f89-489c-979c-cc64c73478cc",
+    "runRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc",
+    "sourceRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\tools\\wb08\\vm-full-batch",
+    "runManifestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\run-manifest.json",
+    "runManifestSha256": "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63",
+    "launchManifestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\launch-manifest.json",
+    "launchManifestSha256": "5830eab2a79696a5d4e4d50515bc01fe62cd39bc067716246025baa62a445d00",
+    "hostBudgetReceiptPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-d889111f-6f89-489c-979c-cc64c73478cc.json",
+    "hostBudgetReceiptSha256": "0366d44ac3253960d4e387561d1f62527ed8c914daa5e03a24ce9067c82dd990",
+    "files": {
+      "tools/wb08/vm-full-batch/main.mjs": "741e2f7839521f1fc4675bc2c7a3321906b3f66336a3877af4fd7fb61a9a5b80",
+      "tools/wb08/vm-full-batch/policy.mjs": "42738d01f1be804237925d3388196d54580834ba7aecdb092eec1baba17e9c09",
+      "tools/wb08/vm-full-batch/flow.mjs": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974",
+      "tools/wb08/vm-full-batch/token-proof.ps1": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba",
+      "tools/wb08/vm-full-batch/package.json": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93",
+      "tools/portable/journey/ui-controls.mjs": "2b583a67d7d70d3878d5973adfe308b874470253eb4b88a7734ea4cb4b81b680",
+      "tools/portable/journey/ui-ipc-observer.mjs": "7a46b4bf32987d44430cdf36f0a2ab4cbd6c0c3c469fbd2c23cb2e85b2f5a727",
+      "tools/portable/journey/capture-page.mjs": "da321d2e48e162b9457a9e6c37bc15899bea06061b11f4c5ef90d1e1e0f5bc9b"
+    },
+    "wrapperSha256": "08c5e1f16edadc9bdcc73b636a6a73bd1d3b36ae30f0fa06a0ab6cde3737f4ba",
+    "identity": "DESKTOP-NTBK127\\小李",
+    "userProfile": "C:\\Users\\小李",
+    "electron": "C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+    "powershell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "taskName": "WB08-VM-BusinessGui-R4-d889111f-6f89-489c-979c-cc64c73478cc",
+    "taskPath": "\\",
+    "description": "WB08 fixed R4 GUI d889111f-6f89-489c-979c-cc64c73478cc ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63 5830eab2a79696a5d4e4d50515bc01fe62cd39bc067716246025baa62a445d00",
+    "arguments": [
+      "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\tools\\wb08\\vm-full-batch",
+      "--wb08-run-manifest",
+      "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\run-manifest.json",
+      "--wb08-run-sha256",
+      "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63"
+    ],
+    "stdoutPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\business-gui-r4-d889111f-6f89-489c-979c-cc64c73478cc.stdout.bin",
+    "stderrPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\business-gui-r4-d889111f-6f89-489c-979c-cc64c73478cc.stderr.bin",
+    "workerPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\business-gui-r4-d889111f-6f89-489c-979c-cc64c73478cc.worker.json",
+    "wrapperPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\business-gui-r4-d889111f-6f89-489c-979c-cc64c73478cc.wrapper.json",
+    "claimPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\scratch\\business-gui-r4-d889111f-6f89-489c-979c-cc64c73478cc.claim.json"
+  },
+  "file": {
+    "root": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-file-aQCkI1",
+    "receiptPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-file-aQCkI1\\identity-receipt.json",
+    "actual": {
+      "schemaVersion": 1,
+      "electronVersion": "44.1.1",
+      "argv": [
+        "E:\\CodexData\\Projects\\2026案件脱敏软件\\releases\\终测软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+        "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-file-aQCkI1\\main.mjs",
+        "--wb08-run-manifest",
+        "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\run-manifest.json",
+        "--wb08-run-sha256",
+        "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63"
+      ],
+      "defaultsBeforeIsolation": {
+        "appPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-file-aQCkI1",
+        "appData": "C:\\Users\\29628\\AppData\\Roaming",
+        "userData": "C:\\Users\\29628\\AppData\\Roaming\\Electron",
+        "sessionData": "C:\\Users\\29628\\AppData\\Roaming\\Electron"
+      },
+      "productMainLoaded": false,
+      "productRendererLoaded": false,
+      "productIpcInvoked": false,
+      "ocrInvoked": false,
+      "lifecycle": [
+        "before-quit",
+        "will-quit",
+        "process-exit"
+      ],
+      "observed": {
+        "name": "Electron",
+        "version": "44.1.1",
+        "appPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-file-aQCkI1"
+      },
+      "exitCode": 0
+    }
+  },
+  "directory": {
+    "root": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-package-RXJN0H",
+    "receiptPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-package-RXJN0H\\identity-receipt.json",
+    "actual": {
+      "schemaVersion": 1,
+      "electronVersion": "44.1.1",
+      "argv": [
+        "E:\\CodexData\\Projects\\2026案件脱敏软件\\releases\\终测软件\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+        "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-package-RXJN0H",
+        "--wb08-run-manifest",
+        "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\d889111f-6f89-489c-979c-cc64c73478cc\\run-manifest.json",
+        "--wb08-run-sha256",
+        "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63"
+      ],
+      "defaultsBeforeIsolation": {
+        "appPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-package-RXJN0H",
+        "appData": "C:\\Users\\29628\\AppData\\Roaming",
+        "userData": "C:\\Users\\29628\\AppData\\Roaming\\法律文书脱敏助手",
+        "sessionData": "C:\\Users\\29628\\AppData\\Roaming\\法律文书脱敏助手"
+      },
+      "productMainLoaded": false,
+      "productRendererLoaded": false,
+      "productIpcInvoked": false,
+      "ocrInvoked": false,
+      "lifecycle": [
+        "before-quit",
+        "will-quit",
+        "process-exit"
+      ],
+      "observed": {
+        "name": "法律文书脱敏助手",
+        "version": "0.1.0",
+        "appPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-app-identity-package-RXJN0H"
+      },
+      "exitCode": 0
+    }
+  },
+  "actualProductLoaded": false,
+  "vmInvoked": false,
+  "ocrInvoked": false
+}

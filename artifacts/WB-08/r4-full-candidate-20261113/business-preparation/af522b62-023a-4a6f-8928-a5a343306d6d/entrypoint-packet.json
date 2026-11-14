@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_FOR_AUTHORIZED_ATTEMPT_4",
+  "runId": "af522b62-023a-4a6f-8928-a5a343306d6d",
+  "attemptLimit": 5,
+  "attemptNumber": 4,
+  "runManifestSha256": "ec781e1c3e8900705b123848cba8f6884eeb73b3c63e9dc21306e3d8bed37d2c",
+  "launchManifestSha256": "99659b87f74877d958f5d9a498db32015ce6b8f1057c8859269c5cbda67ab816",
+  "wrapperSha256": "0fbd7d34ab3d1223a722e56ff91595738b3185e5e546e8ebb7de3000751bfdb9",
+  "zip": {
+    "path": "artifacts/WB-08/r4-full-candidate-20261113/business-preparation/af522b62-023a-4a6f-8928-a5a343306d6d/business-entrypoint.zip",
+    "bytes": 35700,
+    "sha256": "b58b369b8769ed36431799fe10812cdade981a0febf2a94967c30cb53f825722"
+  },
+  "entries": [
+    {
+      "path": "launch-manifest.json",
+      "bytes": 1232,
+      "sha256": "99659b87f74877d958f5d9a498db32015ce6b8f1057c8859269c5cbda67ab816"
+    },
+    {
+      "path": "run-manifest.json",
+      "bytes": 4078,
+      "sha256": "ec781e1c3e8900705b123848cba8f6884eeb73b3c63e9dc21306e3d8bed37d2c"
+    },
+    {
+      "path": "tools/portable/journey/capture-page.mjs",
+      "bytes": 498,
+      "sha256": "da321d2e48e162b9457a9e6c37bc15899bea06061b11f4c5ef90d1e1e0f5bc9b"
+    },
+    {
+      "path": "tools/portable/journey/ui-controls.mjs",
+      "bytes": 2186,
+      "sha256": "2b583a67d7d70d3878d5973adfe308b874470253eb4b88a7734ea4cb4b81b680"
+    },
+    {
+      "path": "tools/portable/journey/ui-ipc-observer.mjs",
+      "bytes": 1561,
+      "sha256": "7a46b4bf32987d44430cdf36f0a2ab4cbd6c0c3c469fbd2c23cb2e85b2f5a727"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/flow.mjs",
+      "bytes": 1959,
+      "sha256": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "bytes": 25176,
+      "sha256": "741e2f7839521f1fc4675bc2c7a3321906b3f66336a3877af4fd7fb61a9a5b80"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/package.json",
+      "bytes": 356,
+      "sha256": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "bytes": 34280,
+      "sha256": "42738d01f1be804237925d3388196d54580834ba7aecdb092eec1baba17e9c09"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/run-limited-gui.ps1",
+      "bytes": 26824,
+      "sha256": "0fbd7d34ab3d1223a722e56ff91595738b3185e5e546e8ebb7de3000751bfdb9"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/token-proof.ps1",
+      "bytes": 3559,
+      "sha256": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba"
+    }
+  ],
+  "budgetConsumed": false,
+  "businessStarted": false
+}

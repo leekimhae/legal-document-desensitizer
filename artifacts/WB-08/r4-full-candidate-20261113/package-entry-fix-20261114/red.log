@@ -1,0 +1,65 @@
+✖ fixed GUI plan binds distinct manifests, candidate, nested driver and all eight sources (896.4882ms)
+✖ gzip worker round-trips its actual serialized plan and parses below the 25K command bound (544.7643ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1806.6063
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-business-gui-scheduler.test.mjs:41:1
+✖ fixed GUI plan binds distinct manifests, candidate, nested driver and all eight sources (896.4882ms)
+  AssertionError [ERR_ASSERTION]: Electron must load the pinned QA package directory to establish productName/version before main.mjs
+  + actual - expected
+  
+    [
+  +   'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch\\main.mjs',
+  -   'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch',
+      '--wb08-run-manifest',
+      'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\run-manifest.json',
+      '--wb08-run-sha256',
+      'a80aa87cceed76b0b8d65234421a89971cc468f0a1ad6846a6991db212aafb8b'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-business-gui-scheduler.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch\\main.mjs', '--wb08-run-manifest', 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\run-manifest.json', '--wb08-run-sha256', 'a80aa87cceed76b0b8d65234421a89971cc468f0a1ad6846a6991db212aafb8b' ],
+    expected: [ 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch', '--wb08-run-manifest', 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\run-manifest.json', '--wb08-run-sha256', 'a80aa87cceed76b0b8d65234421a89971cc468f0a1ad6846a6991db212aafb8b' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-vm-business-gui-scheduler.test.mjs:110:1
+✖ gzip worker round-trips its actual serialized plan and parses below the 25K command bound (544.7643ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch\\main.mjs',
+  -   'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch',
+      '--wb08-run-manifest',
+      'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\run-manifest.json',
+      '--wb08-run-sha256',
+      'a80aa87cceed76b0b8d65234421a89971cc468f0a1ad6846a6991db212aafb8b'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-business-gui-scheduler.test.mjs:119:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch\\main.mjs', '--wb08-run-manifest', 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\run-manifest.json', '--wb08-run-sha256', 'a80aa87cceed76b0b8d65234421a89971cc468f0a1ad6846a6991db212aafb8b' ],
+    expected: [ 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\tools\\wb08\\vm-full-batch', '--wb08-run-manifest', 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\business-r4\\8f91a7ee-a4c2-4b50-a48b-5c780ce2babc\\run-manifest.json', '--wb08-run-sha256', 'a80aa87cceed76b0b8d65234421a89971cc468f0a1ad6846a6991db212aafb8b' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,60 @@
+{
+  "observation": "artifacts\\WB-08\\r4-full-candidate-20261113\\business-preparation\\d889111f-6f89-489c-979c-cc64c73478cc\\observations\\50532d4f-cc1b-41eb-88bc-9416e86b7057",
+  "runId": "d889111f-6f89-489c-979c-cc64c73478cc",
+  "files": {
+    "wrapper.json": {
+      "ok": true,
+      "exitCode": 0,
+      "status": "COMPLETE",
+      "cleanup": true,
+      "processSucceeded": true,
+      "worker": {
+        "schemaVersion": 1,
+        "task": "WB08-VM-BUSINESS-GUI-SCHEDULER-R4-20261113",
+        "scope": "r4-business-gui",
+        "runId": "d889111f-6f89-489c-979c-cc64c73478cc",
+        "runManifestSha256": "ccd936088155dedb90ca6fd75f437394740ae9e5d3fc3b94aa8868edde706f63",
+        "launchManifestSha256": "5830eab2a79696a5d4e4d50515bc01fe62cd39bc067716246025baa62a445d00",
+        "hostBudgetReceiptSha256": "0366d44ac3253960d4e387561d1f62527ed8c914daa5e03a24ce9067c82dd990",
+        "taskName": "WB08-VM-BusinessGui-R4-d889111f-6f89-489c-979c-cc64c73478cc",
+        "state": "NATURAL_EXIT",
+        "pid": 8272,
+        "exitCode": 0,
+        "naturalExit": true,
+        "captureComplete": true,
+        "streamsSettled": true,
+        "workerPid": 7024,
+        "startedAt": "2026-11-14T10:14:43.9855096+08:00",
+        "businessPassed": false,
+        "ocrPassed": false,
+        "identity": "DESKTOP-NTBK127\\小李",
+        "sessionId": 1,
+        "isInRoleAdministrator": false,
+        "userInteractive": true,
+        "stdoutBytes": 2,
+        "stderrBytes": 0,
+        "finishedAt": "2026-11-14T10:14:48.2866028+08:00"
+      }
+    },
+    "result.json": {
+      "ok": true,
+      "exitCode": 0,
+      "status": "IMPORT_PARSE_FAILED_REVIEW_REQUIRED",
+      "failure": {
+        "code": "PRODUCTION_APP_NAME",
+        "details": {
+          "name": "AssertionError",
+          "code": "ERR_ASSERTION",
+          "message": "PRODUCTION_APP_NAME",
+          "stack": "    at validateProductionAppIdentity (file:///C:/Users/Public/Documents/WB08-Acceptance/tools/business-r4/d889111f-6f89-489c-979c-cc64c73478cc/tools/wb08/vm-full-batch/policy.mjs:82:10)\n    at boot (file:///C:/Users/Public/Documents/WB08-Acceptance/tools/business-r4/d889111f-6f89-489c-979c-cc64c73478cc/tools/wb08/vm-full-batch/main.mjs:330:3)",
+          "actual": "Electron",
+          "expected": "法律文书脱敏助手",
+          "operator": "strictEqual"
+        },
+        "utc": "2026-11-14T02:14:46.753Z",
+        "monotonicMs": 2120.7483
+      },
+      "cases": 0
+    }
+  }
+}

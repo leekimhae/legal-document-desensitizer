@@ -7,7 +7,10 @@ import type { IpcMainInvokeEvent, WebContents } from 'electron';
 // attacker involved. Only the path is compared case-insensitively, and only on Windows, whose
 // filesystem is case-insensitive; scheme, host and query must still match exactly, so a
 // different origin can never become trusted.
-function sameDocument(actual: URL, expected: URL): boolean {
+export function isTrustedDocumentUrl(url: string, trustedUrl: string): boolean {
+  if (!URL.canParse(url) || !URL.canParse(trustedUrl)) return false;
+  const actual = new URL(url);
+  const expected = new URL(trustedUrl);
   if (actual.protocol !== expected.protocol || actual.host !== expected.host || actual.search !== expected.search) return false;
   return process.platform === 'win32'
     ? actual.pathname.toLowerCase() === expected.pathname.toLowerCase()
@@ -17,11 +20,7 @@ function sameDocument(actual: URL, expected: URL): boolean {
 export function isTrustedSender(event: IpcMainInvokeEvent, contents: WebContents, trustedUrl: string): boolean {
   try {
     if (contents.isDestroyed() || event.sender !== contents || !event.senderFrame || event.senderFrame !== contents.mainFrame) return false;
-    const actual = new URL(event.senderFrame.url);
-    const expected = new URL(trustedUrl);
-    actual.hash = '';
-    expected.hash = '';
-    return sameDocument(actual, expected);
+    return isTrustedDocumentUrl(event.senderFrame.url, trustedUrl);
   } catch {
     return false;
   }

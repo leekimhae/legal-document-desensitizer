@@ -28,7 +28,8 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
   // holder from the guard's own variable, rather than being inferred from whichever panel is
   // mounted.  Observation only: nothing below branches on it.
   let holder: { action: string; requestId: string; since: number } | null = null;
-  return { cancelActive() { running?.abort();batch?.cancelActive(); }, async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
+  // Individual requests belong to the document. The window owns the parsing batch.
+  return { cancelActive() { running?.abort(); }, async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
     const id = correlationId(raw);
     const parsed = workspaceRequestSchema.safeParse(raw);
     if (!parsed.success) return workspaceFailure(id, 'INVALID_REQUEST');

@@ -2,7 +2,7 @@ import { app, dialog, type BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
 import { workspaceChannel, workspaceFailure } from '../../shared/workspace-contract.ts';
-import { isTrustedSender } from '../ipc/sender.ts';
+import { isTrustedDocumentUrl, isTrustedSender } from '../ipc/sender.ts';
 import { WorkspaceStore } from './workspace-store.ts';
 import { createWorkspaceController, withStartupRecovery, type WorkspaceController } from './workspace-controller.ts';
 import { DocumentRoutingService } from '../sidecar/document-routing-service.ts';
@@ -53,8 +53,13 @@ export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, s
   const contents = window.webContents;
   let generation = 0;
   const invalidate = () => { generation++; controller.cancelActive(); };
-  contents.on('did-start-navigation', invalidate);
-  contents.on('did-navigate-in-page', invalidate);
+  // Step links change the fragment of the trusted document. Its pending requests stay valid.
+  contents.on('did-start-navigation', event => {
+    if (!event.isMainFrame || !event.isSameDocument || !isTrustedDocumentUrl(event.url, trustedUrl)) invalidate();
+  });
+  contents.on('did-navigate-in-page', (_event, url, isMainFrame) => {
+    if (!isMainFrame || !isTrustedDocumentUrl(url, trustedUrl)) invalidate();
+  });
   contents.on('render-process-gone', invalidate);
   contents.once('destroyed', invalidate);
   contents.ipc.handle(workspaceChannel, async (event, raw: unknown) => {

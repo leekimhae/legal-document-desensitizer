@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "run": "full09-20261114-01",
+  "attemptNumber": 9,
+  "authorizedThrough": 9,
+  "recordedUtc": "2026-11-14T16:06:40.796Z",
+  "overallStatus": "FAIL",
+  "source": {
+    "baseline": ".task-work/r7-single-scan/build/source",
+    "overlayCommit": "42d4b7d0",
+    "preparationCommit": "bcd060a2",
+    "productionFiles": [
+      "python-core/desensitizer_core/sensitive/context.py",
+      "python-core/desensitizer_core/sensitive/rules/name.py",
+      "desktop/renderer/src/styles.css"
+    ],
+    "sourcePinsVerified": 70,
+    "packageSha256": "974821c9c29012ba435255ed302f653abdb507925dffe7452102a2e7359bfd5e",
+    "packageBytes": 2050724,
+    "portableManifestSha256": "93fe50d480b0d62ba7fc3592b21d32032e513182b6c4bf41c45365e4a7493ffa"
+  },
+  "identity": {
+    "computer": "DESKTOP-NTBK127",
+    "account": "小李",
+    "elevated": false,
+    "install": "C:\\Users\\小李\\WB08-R4第9次-20261114\\法律文书脱敏助手-便携版",
+    "entry": "start-portable.cmd",
+    "process": "electron.exe",
+    "initialTitle": "法律文书脱敏助手",
+    "loadedTitle": "卷宗工作台",
+    "workspaceId": "e67ca33d-0d24-47f8-9031-5f0ef91128a6",
+    "publishRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第9次\\正例\\02_Agent脱敏材料"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "添加材料",
+      "status": "PASS",
+      "note": "六件输入、回执和副本字节及摘要一致"
+    },
+    {
+      "step": 2,
+      "name": "自动解析",
+      "status": "PASS",
+      "note": "六件各一次，02→03→02持续运行，扫描两页内容/方向通过"
+    },
+    {
+      "step": 3,
+      "name": "识别和分组",
+      "status": "PASS",
+      "note": "14处真实建议；采购主体及引用同组、供货主体独立"
+    },
+    {
+      "step": 4,
+      "name": "逐项/批量/人工",
+      "status": "UNKNOWN",
+      "note": "五次姓名、三批18条普通决定及单处人工应用已核；原人工撤销未执行"
+    },
+    {
+      "step": 5,
+      "name": "最终材料",
+      "status": "FAIL",
+      "note": "人工规则在效时，为陈旧保护准备的临时安全文本预览被拒；未生成最终六件文字"
+    },
+    {
+      "step": 6,
+      "name": "发布和签署",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 7,
+      "name": "授权及负例",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 8,
+      "name": "映射和恢复",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 9,
+      "name": "同案重启",
+      "status": "UNKNOWN",
+      "note": "仅按用户要求收尾关闭，不等于同案重启验证"
+    },
+    {
+      "step": 10,
+      "name": "损坏PDF及交回",
+      "status": "UNKNOWN",
+      "note": "首错停止，未建负案或运行收集器"
+    }
+  ],
+  "firstFailure": {
+    "action": "review.final-preview",
+    "actionIdentitySource": "frozen source call graph; renderer request not persisted",
+    "uiActionLabel": "step04-witness-text",
+    "startedUtc": "2026-11-14T15:37:44.3332495Z",
+    "observedUtc": "2026-11-14T15:38:40.2172260Z",
+    "code": "SENSITIVE_PREVIEW_INPUT_INVALID",
+    "message": "预览输入无效（回执不可读、原文与回执不符，或文本使用了本层不支持的字符），未生成预览。（SENSITIVE_PREVIEW_INPUT_INVALID）",
+    "exactBranch": "UNKNOWN",
+    "reasonsCaptured": false,
+    "manualRule": "rule-000001",
+    "manualState": "active; revoke not executed",
+    "previewConfirmed": false,
+    "published": false
+  },
+  "materials": [
+    {
+      "name": "01-同名甲-合成.txt",
+      "materialId": "ca79a1cb-28a8-4974-aa56-fe40562d14cc",
+      "routeJobId": "1d670594-1ff3-46eb-86c8-180b4136714b",
+      "routePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\1d670594-1ff3-46eb-86c8-180b4136714b\\route.json",
+      "routeSha256": "9a452c7dd535e8f02daf9d33a392c5919bddfdbca6779dcab3a79b8e352b7184",
+      "engine": "markitdown",
+      "durationMs": 49408,
+      "attempts": [
+        {
+          "engine": "markitdown",
+          "engineVersion": "0.1.7",
+          "durationMs": 47943,
+          "status": "succeeded",
+          "jobId": "7bf59387-6254-499f-8372-7fa2beab169f"
+        }
+      ],
+      "resultPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\7bf59387-6254-499f-8372-7fa2beab169f\\document.md",
+      "resultSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+      "resultBytes": 212
+    },
+    {
+      "name": "02-同名乙-合成.txt",
+      "materialId": "d8e324cb-31a9-4c5b-b0c8-b563c2b3bf29",
+      "routeJobId": "f00f7589-edb2-47eb-bb3f-58c3aaa074ca",
+      "routePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\f00f7589-edb2-47eb-bb3f-58c3aaa074ca\\route.json",
+      "routeSha256": "62a67a1d37dafe170201dc1d1d757fa3a0bd008e3374782035666da77bb022e9",
+      "engine": "markitdown",
+      "durationMs": 48341,
+      "attempts": [
+        {
+          "engine": "markitdown",
+          "engineVersion": "0.1.7",
+          "durationMs": 45305,
+          "status": "succeeded",
+          "jobId": "9b87fc67-3e92-40c5-8b16-f2c58b55f80b"
+        }
+      ],
+      "resultPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\9b87fc67-3e92-40c5-8b16-f2c58b55f80b\\document.md",
+      "resultSha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+      "resultBytes": 250
+    },
+    {
+      "name": "03-文书-合成.docx",
+      "materialId": "fc955baf-b397-4195-8efb-7b8c0ac49a41",
+      "routeJobId": "6eeea823-c05f-4a16-abca-5cab06e942ce",
+      "routePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\6eeea823-c05f-4a16-abca-5cab06e942ce\\route.json",
+      "routeSha256": "7bddd11e391b2471bc26e343035a7b30619860fac493f569f8a6aa8241af843e",
+      "engine": "markitdown",
+      "durationMs": 12427,
+      "attempts": [
+        {
+          "engine": "markitdown",
+          "engineVersion": "0.1.7",
+          "durationMs": 10987,
+          "status": "succeeded",
+          "jobId": "92391442-44fb-4ab0-b3d1-db2a101294fb"
+        }
+      ],
+      "resultPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\92391442-44fb-4ab0-b3d1-db2a101294fb\\document.md",
+      "resultSha256": "bf8c94655db39918d4a34e22c77f376f16f64e8b38b4c19d1a803e1024ef050b",
+      "resultBytes": 149
+    },
+    {
+      "name": "04-表格-合成.html",
+      "materialId": "0e3eb88e-3fef-466f-bef5-ce4b634d4f3f",
+      "routeJobId": "013fee70-be84-40cf-8337-2b9d07370c3b",
+      "routePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\013fee70-be84-40cf-8337-2b9d07370c3b\\route.json",
+      "routeSha256": "69b1f8a90ab98af68a20d74bd3166388e7152cce81ba9700fc290f767def68f3",
+      "engine": "markitdown",
+      "durationMs": 13614,
+      "attempts": [
+        {
+          "engine": "markitdown",
+          "engineVersion": "0.1.7",
+          "durationMs": 11002,
+          "status": "succeeded",
+          "jobId": "0094b1a2-532d-4da9-a9de-2a89bf6a5477"
+        }
+      ],
+      "resultPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\0094b1a2-532d-4da9-a9de-2a89bf6a5477\\document.md",
+      "resultSha256": "821ed2fd53a53a1668eea8c24d4c4470ba2e01d3ec679f7c0890bc3fc2d37c17",
+      "resultBytes": 157
+    },
+    {
+      "name": "05-文字-合成.pdf",
+      "materialId": "b99f1f50-e7ee-4c3e-a07d-c933a6a0ce91",
+      "routeJobId": "e0d772d6-a387-4a0c-aacd-69dc8dc53608",
+      "routePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\e0d772d6-a387-4a0c-aacd-69dc8dc53608\\route.json",
+      "routeSha256": "d55ee50a9e956dd1f1978512cf22b91d72a30a1ebdd538a623975a019b04956d",
+      "engine": "markitdown",
+      "durationMs": 23928,
+      "attempts": [
+        {
+          "engine": "markitdown",
+          "engineVersion": "0.1.7",
+          "durationMs": 10511,
+          "status": "succeeded",
+          "jobId": "8090d0b1-0572-4fa1-90ca-2ca4b2c4371e"
+        }
+      ],
+      "resultPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\8090d0b1-0572-4fa1-90ca-2ca4b2c4371e\\document.md",
+      "resultSha256": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e",
+      "resultBytes": 160
+    },
+    {
+      "name": "06-全新两页扫描-合成.pdf",
+      "materialId": "50ec4953-3c8a-4b9b-bff6-860aa1c949d7",
+      "routeJobId": "ab90d64e-c9c7-43c1-916c-02e8e21567f7",
+      "routePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\ab90d64e-c9c7-43c1-916c-02e8e21567f7\\route.json",
+      "routeSha256": "0b9ff2bb3fe405fbbaf99ef14d3080237eac2a336af657ebfb25956d161a19aa",
+      "engine": "mineru",
+      "durationMs": 719707,
+      "attempts": [
+        {
+          "engine": "mineru",
+          "engineVersion": "3.4.5",
+          "durationMs": 705174,
+          "status": "succeeded",
+          "jobId": "fbc2c579-94f6-46f2-9ab7-fb3a9d006528"
+        }
+      ],
+      "resultPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\e67ca33d-0d24-47f8-9031-5f0ef91128a6\\02_解析中间产物\\fbc2c579-94f6-46f2-9ab7-fb3a9d006528\\ocr.json",
+      "resultSha256": "9f9c411a36ec352c6c27a66e772382eb899cca2cf9752b687d10457c5713f695",
+      "resultBytes": 4754
+    }
+  ],
+  "mineru": {
+    "jobId": "fbc2c579-94f6-46f2-9ab7-fb3a9d006528",
+    "pid": 3516,
+    "exitCode": 0,
+    "terminalState": "result",
+    "protocolStderrBytes": 0,
+    "ordinaryStderrBytes": 1382,
+    "ordinaryStderrSha256": "3af0add504fe8794e2249a082f5902af81b62a9bc922fda8aa4af9525ea0652d",
+    "dumps": 0
+  },
+  "buttons": {
+    "productionCssSourceSha256": "477a01782a211c141db81e0b983c50dca6e947b871b67d08f651e5c1ed2ae174",
+    "hostSupplementalStatesPassed": 31,
+    "guestFocusedWorkspaceButtonBlueBackgroundWhiteText": "VISUALLY_VERIFIED",
+    "guestOtherButtonStates": "not independently completed after the business failure"
+  },
+  "cleanup": {
+    "mainWindowsBefore": 4,
+    "electronProcessesBefore": 16,
+    "closeMethod": "CloseMainWindow",
+    "allScopedExited": true,
+    "remainingWorkbenches": 0,
+    "scopedProcessCount": 0,
+    "oldDirectoryIdsPreserved": 22,
+    "oldDirectorySddlPreserved": 22,
+    "pythonDumpKeyRestoredToAbsent": true,
+    "createdFirewallRulesRemoved": 7,
+    "firewallRulesRemainingInThisGroup": 0,
+    "globalProfilesChanged": false,
+    "postcheckStatus": "UNKNOWN",
+    "postcheckSha256": "666da7364e5301fae6c26a50911b33d7d2b0eef2fecc7c4ce0bbdfea5c9fca83",
+    "postcheckRunnerNote": "Raw postcheck completed; same-name bridge receipt was refused by CreateNew (runner exit 1). Raw digest verified; postcheck not rerun.",
+    "postcheckUnknown": [
+      "negative-case.json absent; the required second case was not checked",
+      "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+      "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+      "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+      "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+    ]
+  },
+  "boundaries": {
+    "tenthRunStarted": false,
+    "diskArchivingPerformed": false,
+    "pushedToGitHub": false,
+    "functionalAcceptance": false,
+    "formalAcceptance": false,
+    "distributionReady": false,
+    "productionReady": false
+  },
+  "evidenceRoot": "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/"
+}

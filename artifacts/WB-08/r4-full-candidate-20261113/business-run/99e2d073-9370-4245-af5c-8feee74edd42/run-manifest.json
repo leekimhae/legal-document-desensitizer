@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-FULL-BATCH-R4-20261113",
+  "runId": "99e2d073-9370-4245-af5c-8feee74edd42",
+  "sourceCommit": "5c1108ac230d6e3c8e6edec9a8ff2bd92559b485",
+  "candidateZipSha256": "06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379",
+  "softwareManifestSha256": "8f2c89c6503b1bbc540ee4b7c3f10d2ee502bcf148aad215f50cb0308aa4d997",
+  "scanSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+  "attemptBudget": 1,
+  "phase": "import-parse-only",
+  "hostBudgetReceiptPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\host-budget-99e2d073-9370-4245-af5c-8feee74edd42.json",
+  "hostBudgetReceiptSha256": "ec3bede5c88f4682a3c2f45c22474868edea56c97991b8ce79ff9b232efd5646",
+  "deadlines": {
+    "startupMs": 180000,
+    "actionMs": 90000,
+    "positiveBatchMs": 3600000,
+    "negativeBatchMs": 300000,
+    "shutdownMs": 120000
+  },
+  "inputs": [
+    {
+      "relativePath": "materials/positive/01-同名甲-合成.txt",
+      "group": "positive",
+      "bytes": 212,
+      "sha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+    },
+    {
+      "relativePath": "materials/positive/02-同名乙-合成.txt",
+      "group": "positive",
+      "bytes": 250,
+      "sha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650"
+    },
+    {
+      "relativePath": "materials/positive/03-文书-合成.docx",
+      "group": "positive",
+      "bytes": 940,
+      "sha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d"
+    },
+    {
+      "relativePath": "materials/positive/04-表格-合成.html",
+      "group": "positive",
+      "bytes": 324,
+      "sha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5"
+    },
+    {
+      "relativePath": "materials/positive/05-文字-合成.pdf",
+      "group": "positive",
+      "bytes": 2274,
+      "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b"
+    },
+    {
+      "relativePath": "materials/positive/06-全新两页扫描-合成.pdf",
+      "group": "positive",
+      "bytes": 42675,
+      "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba"
+    },
+    {
+      "relativePath": "materials/negative/07-损坏输入-负例.pdf",
+      "group": "negative",
+      "bytes": 35,
+      "sha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30"
+    }
+  ],
+  "driverFiles": {
+    "main.mjs": "b5add2683665e55f99c23b40c41e9ca3c9d5cd3294216c6c1ca36ced8d6ba2ba",
+    "policy.mjs": "05190cb2cc483fdc213f332a898d299c649bc886e89ff08a32394d564a465d1c",
+    "flow.mjs": "cad40518d6481ac58487535acb7756ba2ee249b4b05546635963c8adcf8d4974",
+    "token-proof.ps1": "50b6fb3bcfb5c4ec0eb130927d68c402ddb91722a315e3f8dac35a12cae3d7ba",
+    "package.json": "4856ccc8dd3f40bbe6534715d44faf7fe67ba5b832adbb390b372afad1523e93"
+  },
+  "prerequisites": {
+    "selfcheck": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\component-deployment-r4-20261113.json",
+      "sha256": "46c9ce52582793416513b0bd557587c0a1f7a15d40df87733d96d4ec66765ab7"
+    },
+    "native": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-preflight.json",
+      "sha256": "5aea8753d1616474e375a983c439c4aeb74ee55e3ae808497b08bbdb820905db"
+    },
+    "nativeWorker": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-worker.json",
+      "sha256": "3bba78532669eaeac4d29d6536f7389d51a6ba4e5a19080a5741bf9765e0f90a"
+    },
+    "nativeWrapper": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\native-wrapper.json",
+      "sha256": "6c5ce0a624a36e8350db0dec2b6317e2a0345a1ecefe285ef0fda5eb53bec0f5"
+    },
+    "network": {
+      "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\prerequisites-r4\\network-status.json",
+      "sha256": "03857d91d46fafb03ce09e65d29fbdda58656ec568c92e3ac4711664e9fce6e1",
+      "declaredStatus": "NETWORK_UNVERIFIED"
+    }
+  },
+  "attemptLimit": 5,
+  "attemptNumber": 2
+}

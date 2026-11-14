@@ -8,14 +8,14 @@ import { join, dirname, win32 } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, UUID, sha256, samePath, cleanLaunchEnvironment,
+import { SCOPE, IDENTITY, HELPERS, OWN_FILES, MATERIALS, UUID, sha256, samePath, cleanLaunchEnvironment, scanReservationPaths, PRODUCTION_RUNTIME_DIRECTORIES,
   assertPackageIdentity, validateRunManifest, validateHostBudgetReceipt, validateCandidateOcrPolicy, validateWorkspaceEntries, validateTokenProof, validateR4Prerequisites, captureTokenProbe, parseTokenProbeCapture, validateProductionPreloadObservation, validateProductionBridgeShape, PREREQUISITES, batchTerminal, dialogAnswer, safeObservation, scopeGates, parseJsonDocument, controlReadinessScript } from './policy.mjs';
 import { runImportParsePhase } from './flow.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const clockStart = process.hrtime.bigint();
 const clock = () => ({ utc: new Date().toISOString(), monotonicMs: Number(process.hrtime.bigint() - clockStart) / 1e6 });
-let manifest, runDir, eventsPath, summaryPath, window, loaded = false, currentOrigin = null, plan = null;
+let manifest, reservationPaths, runDir, eventsPath, summaryPath, window, loaded = false, currentOrigin = null, plan = null;
 let controlScript, capturePagePng, observerFailed = false, phaseSettled = false, closing = false, haltRequested = false;
 let productionBootLoaded = false;
 let state = { task: SCOPE.task, status: 'NOT_STARTED', gates: scopeGates(), lifecycle: [], cases: [], arrangedChoosers: [], controls: [] };
@@ -63,7 +63,11 @@ async function freshness(group) {
   const snapshot = [];
   for (const name of entries) {
     const path = join(root, name), info = await lstat(path);
-    snapshot.push({ name, directory: info.isDirectory(), reparse: info.isSymbolicLink() || !samePath(await realpath(path), path) });
+    const entry = { name, directory: info.isDirectory(), reparse: info.isSymbolicLink() || !samePath(await realpath(path), path) };
+    if (!productionBootLoaded && entry.directory && !entry.reparse && PRODUCTION_RUNTIME_DIRECTORIES.includes(name)) {
+      entry.immediateChildren = (await readdir(path)).length;
+    }
+    snapshot.push(entry);
   }
   validateWorkspaceEntries(snapshot, [...ownedWorkspaces], productionBootLoaded);
   assert.ok(await emptyOrMissing(SCOPE.groups[group].publishParent), 'PREEXISTING_CASE_PUBLISH_PARENT');
@@ -82,6 +86,7 @@ async function prepare() {
   const input = argumentsOf(process.argv);
   const raw = await verifiedFile(input.path, input.digest);
   manifest = validateRunManifest(parseJsonDocument(raw));
+  reservationPaths = scanReservationPaths(manifest);
   await mkdir(SCOPE.evidenceRoot, { recursive: true });
   runDir = join(SCOPE.evidenceRoot, manifest.runId);
   await mkdir(runDir);
@@ -127,14 +132,16 @@ async function prepare() {
   record('r4-actual-prerequisites-verified', state.r4PrerequisiteAdmission); persist();
   const networkBytes = await verifiedFile(manifest.prerequisites.network.path, manifest.prerequisites.network.sha256);
   parseJsonDocument(networkBytes);
-  assert.equal(existsSync(SCOPE.oncePath), false, 'ONCE_MARKER_ALREADY_EXISTS');
-  assert.equal(existsSync(SCOPE.oncePath + '.negative'), false, 'NEGATIVE_MARKER_ALREADY_EXISTS');
+  assert.equal(existsSync(reservationPaths.positive), false, 'ONCE_MARKER_ALREADY_EXISTS');
+  assert.equal(existsSync(reservationPaths.negative), false, 'NEGATIVE_MARKER_ALREADY_EXISTS');
   await freshness('positive'); await freshness('negative');
   const token = await tokenProof();
   state = { ...state, runId: manifest.runId, pid: process.pid, runManifestSha256: input.digest, candidateZipSha256: SCOPE.candidateZipSha256,
     sourceCommit: SCOPE.sourceCommit, nativeSourceCommit: SCOPE.nativeSourceCommit, token, started: clock(), candidateManifestSha256: SCOPE.softwareManifestSha256,
     prerequisites: { ...PREREQUISITES, network: { ...manifest.prerequisites.network, group: SCOPE.networkGroup, declaredByRunManifest: true, offlineAcceptance: false } },
-    packageIdentity: IDENTITY, freshnessPolicy: 'Strict empty pre-production; after startup only documented plain runtime directories and own UUIDs; V2 manifests are not decrypted.',
+    packageIdentity: IDENTITY, reservationPaths,
+    ...(manifest.attemptLimit === 5 ? { attemptLimit: manifest.attemptLimit, attemptNumber: manifest.attemptNumber } : {}),
+    freshnessPolicy: 'Before production only documented plain empty runtime directories; after startup only documented plain runtime directories and own UUIDs; V2 manifests are not decrypted.',
     arrangedIdentity: true, status: 'PREPARED_FOR_IMPORT_PARSE' };
   record('preparation-complete'); persist();
   ({ controlScript } = await import('../../portable/journey/ui-controls.mjs'));
@@ -203,11 +210,12 @@ async function readRoutes(group, workspaceId) {
   return result.routes ?? [];
 }
 async function reserve(group, value) {
-  const path = group === 'positive' ? SCOPE.oncePath : SCOPE.oncePath + '.negative';
+  const path = reservationPaths[group];
+  const evidence = { ...value, ...(manifest.attemptLimit === 5 ? { attemptLimit: manifest.attemptLimit, attemptNumber: manifest.attemptNumber } : {}) };
   const file = await open(path, 'wx');
-  try { await file.writeFile(JSON.stringify({ ...value, ...clock() }, null, 2) + '\n', 'utf8'); await file.sync(); }
+  try { await file.writeFile(JSON.stringify({ ...evidence, ...clock() }, null, 2) + '\n', 'utf8'); await file.sync(); }
   finally { await file.close(); }
-  record('attempt-reserved-before-parse-click', { group, path, ...value });
+  record('attempt-reserved-before-parse-click', { group, path, ...evidence });
 }
 function port() {
   return {
@@ -236,7 +244,7 @@ function port() {
     },
     reserve,
     async start(group, workspaceId) {
-      assert.ok(existsSync(group === 'positive' ? SCOPE.oncePath : SCOPE.oncePath + '.negative'), 'MARKER_REQUIRED_BEFORE_CLICK');
+      assert.ok(existsSync(reservationPaths[group]), 'MARKER_REQUIRED_BEFORE_CLICK');
       await navigate(group, 'recognize');
       await waitFor(() => evaluate('!!document.querySelector("[data-action=\\"parse-pending\\"]")&&!document.querySelector("[data-action=\\"parse-pending\\"]").disabled'), manifest.deadlines.actionMs, 'parse-ready');
       const row = await domRequest(group, 'route-batch', () => control('parse-pending-once', 'click', '[data-action="parse-pending"]'));

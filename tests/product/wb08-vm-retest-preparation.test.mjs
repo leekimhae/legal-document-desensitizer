@@ -2,13 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { readCentralDirectory, readEntry } from '../../tools/portable/zip-read.mjs';
-import { validateRunManifest, validateWorkspaceEntries } from '../../tools/wb08/vm-full-batch/policy.mjs';
+import { validateRunManifest } from '../../tools/wb08/vm-full-batch/policy.mjs';
 
 const base = 'artifacts/WB-08/r4-full-candidate-20261113/business-preparation/0466d015-a0b3-42a4-a184-a899bf231901/';
 const bytes = name => readFileSync(base + name);
 const json = name => JSON.parse(bytes(name));
 const sha = data => createHash('sha256').update(data).digest('hex');
+// This is an immutable historical deployment. Later QA fixes must not rewrite it.
+const deployedCommit = 'c50f9a8a';
+const deployedBytes = path => execFileSync('git', ['show', deployedCommit + ':' + path]);
 
 test('new preparation binds repaired sources and the exact eleven-member packet', () => {
   const packet = json('entrypoint-packet.json'), manifest = validateRunManifest(json('run-manifest.json'));
@@ -24,7 +28,7 @@ test('new preparation binds repaired sources and the exact eleven-member packet'
     const entry = readEntry(base + 'business-entrypoint.zip', row.path);
     assert.equal(entry.sha256, row.sha256); assert.equal(entry.bytes, row.bytes);
     assert.equal(entry.crcAgrees, true); assert.equal(entry.sizeAgrees, true);
-    if (row.path.startsWith('tools/')) assert.equal(sha(readFileSync(row.path)), row.sha256);
+    if (row.path.startsWith('tools/')) assert.equal(sha(deployedBytes(row.path)), row.sha256);
   }
   assert.equal(manifest.driverFiles['main.mjs'], 'f5aa4eabd56e42ba4ef36926ea5afee3b9ee99e92ffbbb339cf7cece8be50987');
   assert.equal(manifest.driverFiles['policy.mjs'], 'aa4249527eb38a4de9e3cd480e02f4eab60cf1958fa2e48e99afd101398047a7');
@@ -32,7 +36,7 @@ test('new preparation binds repaired sources and the exact eleven-member packet'
   assert.equal(manifest.attemptBudget, 1);
 });
 
-test('real guest readback proves deployment and plan only, with no execution claims', () => {
+test('real guest readback proves deployment and plan only, with no execution claims', async () => {
   const guest = json('guest-entrypoint-ready.json'), packet = json('entrypoint-packet.json');
   assert.equal(guest.status, 'ENTRYPOINT_DEPLOYED_PLAN_VERIFIED_EXECUTION_BLOCKED');
   assert.equal(guest.machine, 'DESKTOP-NTBK127');
@@ -50,7 +54,8 @@ test('real guest readback proves deployment and plan only, with no execution cla
   assert.equal(execution.scriptSha256, sha(bytes('deploy-plan-only.ps1')));
   for (const key of ['schedulerInvoked', 'businessStarted', 'ocr', 'budgetConsumed', 'executionReady']) assert.equal(guest[key], false);
   for (const key of ['taskAbsent', 'hostReceiptAbsent', 'guestBudgetAbsent', 'claimAbsent']) assert.equal(guest[key], true);
-  assert.throws(() => validateWorkspaceEntries(guest.workspaceEntries, [], false), /PREEXISTING_WORKSPACE_OR_CREATION_RESIDUE/u);
+  const historicalPolicy = await import('data:text/javascript;base64,' + deployedBytes('tools/wb08/vm-full-batch/policy.mjs').toString('base64'));
+  assert.throws(() => historicalPolicy.validateWorkspaceEntries(guest.workspaceEntries, [], false), /PREEXISTING_WORKSPACE_OR_CREATION_RESIDUE/u);
 });
 
 test('preparation preserves consumed authority and exposes both execution blockers', () => {

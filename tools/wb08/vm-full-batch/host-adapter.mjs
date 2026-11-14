@@ -43,7 +43,7 @@ export function ensurePlainDescendants(root, local, io = { lstatSync, mkdirSync 
   }
   return current;
 }
-export function validateApprovalBinding({ runId, manifestSha256, approval, review, userBytes }) {
+export function validateApprovalBinding({ runId, manifestSha256, manifest, approval, review, userBytes }) {
   assert.match(runId ?? '', UUID); assert.match(manifestSha256 ?? '', /^[a-f0-9]{64}$/u);
   for (const record of [approval, review]) {
     assert.equal(record?.schemaVersion, 1, 'APPROVAL_OR_REVIEW_SCHEMA');
@@ -51,7 +51,22 @@ export function validateApprovalBinding({ runId, manifestSha256, approval, revie
     assert.equal(record.manifestSha256, manifestSha256, 'EXACT_REVIEWED_MANIFEST_REQUIRED');
   }
   assert.equal(review.reviewed, true, 'MANIFEST_REVIEW_REQUIRED'); assert.equal(review.blockingFindings, 0, 'REVIEW_HAS_BLOCKERS');
-  assert.equal(approval.decision, 'APPROVE_SINGLE_IMPORT_PARSE', 'NEW_SINGLE_RUN_APPROVAL_REQUIRED');
+  if (manifest?.attemptLimit === 5) {
+    assert.equal(manifest.runId, runId, 'EXACT_APPROVAL_MANIFEST_RUN');
+    assert.ok(Number.isSafeInteger(manifest.attemptNumber) && manifest.attemptNumber >= 2 && manifest.attemptNumber <= 5, 'APPROVAL_ATTEMPT_NUMBER');
+    assert.equal(approval.decision, 'APPROVE_UP_TO_FIVE_IMPORT_PARSE', 'NEW_FIVE_ATTEMPT_APPROVAL_REQUIRED');
+    assert.equal(approval.attemptLimit, 5, 'APPROVAL_FIVE_ATTEMPT_LIMIT');
+    assert.match(approval.legacyLedgerSha256 ?? '', /^[a-f0-9]{64}$/u, 'APPROVAL_LEGACY_LEDGER_SHA');
+    assert.match(approval.previousLedgerSha256 ?? '', /^[a-f0-9]{64}$/u, 'APPROVAL_PREVIOUS_LEDGER_SHA');
+    if (manifest.attemptNumber === 2) assert.equal(approval.previousLedgerSha256, approval.legacyLedgerSha256, 'APPROVAL_SECOND_ATTEMPT_ANCHOR');
+  } else {
+    assert.equal(manifest?.attemptLimit, undefined, 'APPROVAL_MANIFEST_MODE');
+    assert.equal(manifest?.attemptNumber, undefined, 'APPROVAL_MANIFEST_MODE');
+    assert.equal(approval.decision, 'APPROVE_SINGLE_IMPORT_PARSE', 'NEW_SINGLE_RUN_APPROVAL_REQUIRED');
+    assert.equal(approval.attemptLimit, undefined, 'LEGACY_APPROVAL_CANNOT_EXTEND_BUDGET');
+    assert.equal(approval.legacyLedgerSha256, undefined, 'LEGACY_APPROVAL_CANNOT_EXTEND_BUDGET');
+    assert.equal(approval.previousLedgerSha256, undefined, 'LEGACY_APPROVAL_CANNOT_EXTEND_BUDGET');
+  }
   assert.equal(approval.origin, 'NEW_EXPLICIT_USER_APPROVAL', 'USER_ORIGIN_REQUIRED');
   assert.ok(typeof approval.sourceReference === 'string' && approval.sourceReference.trim().length > 0, 'USER_SOURCE_REFERENCE_REQUIRED');
   assert.ok(Buffer.isBuffer(userBytes) && userBytes.length > 0 && userBytes.length <= 1024 * 1024, 'USER_APPROVAL_ORIGINAL_BYTES_REQUIRED');
@@ -112,15 +127,20 @@ export function prepareFixedHostIntegration({ manifestBytes, manifestSha256, app
   assert.equal(sha256(copies.approvalBytes), approvalSha256, 'APPROVAL_SOURCE_SHA');
   assert.equal(sha256(copies.reviewBytes), reviewSha256, 'REVIEW_SOURCE_SHA');
   const manifest = validateRunManifest(parseJsonDocument(copies.manifestBytes));
-  validateApprovalBinding({ runId: manifest.runId, manifestSha256,
-    approval: parseJsonDocument(copies.approvalBytes), review: parseJsonDocument(copies.reviewBytes), userBytes: copies.userBytes });
+  const approval = parseJsonDocument(copies.approvalBytes);
+  validateApprovalBinding({ runId: manifest.runId, manifestSha256, manifest,
+    approval, review: parseJsonDocument(copies.reviewBytes), userBytes: copies.userBytes });
   const facts = readPhysicalHostFacts(); assertHostBudgetPath(HOST.ledgerRoot); plainAncestors(HOST.ledgerRoot);
   return { manifestBytes: copies.manifestBytes, expectedManifestSha256: manifestSha256,
-    approval: { runId: manifest.runId, manifestSha256 }, ledgerRoot: HOST.ledgerRoot, receiptDirectory: HOST.ledgerRoot,
+    approval: { runId: manifest.runId, manifestSha256,
+      ...(manifest.attemptLimit === 5 ? { attemptLimit: 5, legacyLedgerSha256: approval.legacyLedgerSha256,
+        previousLedgerSha256: approval.previousLedgerSha256 } : {}) },
+    ledgerRoot: HOST.ledgerRoot, receiptDirectory: HOST.ledgerRoot,
     hostMachine: facts.machine,
     seal: state => {
       assert.equal(state.runId, manifest.runId); assert.equal(state.manifestSha256, manifestSha256);
-      assert.equal(state.ledgerPath, join(HOST.ledgerRoot, `scan-${SCOPE.scanSha256}.once.json`));
+      const suffix = manifest.attemptLimit === 5 ? `.attempt-${String(manifest.attemptNumber).padStart(2, '0')}` : '';
+      assert.equal(state.ledgerPath, join(HOST.ledgerRoot, `scan-${SCOPE.scanSha256}${suffix}.once.json`));
       assert.equal(state.receiptPath, join(HOST.ledgerRoot, `host-budget-${manifest.runId}.json`));
       plainAncestors(HOST.ledgerRoot);
       const ledger = readFileSync(state.ledgerPath), receipt = readFileSync(state.receiptPath);

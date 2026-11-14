@@ -1,0 +1,16 @@
+✔ five-attempt manifest retains one launch per run and only accepts paired integer attempts 2 through 5 (3.2064ms)
+✔ five-attempt receipt must match both authorization fields and cannot upgrade a legacy manifest (0.7998ms)
+✔ fixed scan marker paths preserve legacy and cannot be reset with a different run UUID (0.2997ms)
+✔ positive marker evidence binds its numbered attempt while legacy evidence keeps its original shape (0.1924ms)
+✔ preboot accepts only explicitly empty plain known runtime directories and refuses owned case UUIDs too (0.3937ms)
+✔ main enumerates real immediate children before accepting a known empty runtime directory (23.5579ms)
+✔ main preboot refuses unknown directories, files, junctions and old case directories (30.2415ms)
+✔ main marker admission, exclusive reservation and click guard all use the same numbered paths (1.0952ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.7192

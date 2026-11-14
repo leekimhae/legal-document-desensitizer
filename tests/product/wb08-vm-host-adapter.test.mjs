@@ -39,6 +39,29 @@ test('host archive paths reject traversal, UNC, aliases and arbitrary ledger roo
     assert.throws(() => assertHostBudgetPath(bad));
   }
 });
+
+test('five-attempt approval preserves original user provenance and cannot upgrade a legacy manifest', async () => {
+  const { validateApprovalBinding } = await import(url);
+  const runId = '00000000-0000-4000-8000-000000000082', manifestSha256 = 'a'.repeat(64);
+  const manifest = { runId, attemptLimit: 5, attemptNumber: 2 };
+  const userBytes = Buffer.from('Fixture only: continue within five total attempts.');
+  const review = { schemaVersion: 1, runId, manifestSha256, reviewed: true, blockingFindings: 0 };
+  const approval = { schemaVersion: 1, runId, manifestSha256, decision: 'APPROVE_UP_TO_FIVE_IMPORT_PARSE',
+    origin: 'NEW_EXPLICIT_USER_APPROVAL', sourceReference: 'fixture message', sourceEvidenceSha256: sha(userBytes),
+    attemptLimit: 5, legacyLedgerSha256: 'b'.repeat(64), previousLedgerSha256: 'b'.repeat(64) };
+  const input = { runId, manifestSha256, manifest, approval, review, userBytes };
+  assert.equal(validateApprovalBinding(input), true);
+  for (const patch of [{ attemptLimit: 1 }, { legacyLedgerSha256: undefined }, { previousLedgerSha256: undefined },
+    { previousLedgerSha256: 'c'.repeat(64) }, { origin: 'TOOL' },
+    { sourceEvidenceSha256: 'f'.repeat(64) }, { decision: 'APPROVE_SINGLE_IMPORT_PARSE' }, { runId: 'wrong' }]) {
+    assert.throws(() => validateApprovalBinding({ ...input, approval: { ...approval, ...patch } }));
+  }
+  for (const bad of [undefined, { runId }, { ...manifest, attemptNumber: 6 }, { ...manifest, runId: 'wrong' }]) {
+    assert.throws(() => validateApprovalBinding({ ...input, manifest: bad }));
+  }
+  assert.throws(() => validateApprovalBinding({ ...input, manifest: { runId },
+    approval: { ...approval, decision: 'APPROVE_SINGLE_IMPORT_PARSE' } }));
+});
 test('seal commits only owned original bytes and independently hashes every git blob', async () => {
   const { sealOwnedEvidence } = await import(url);
   const parent = resolve('.task-work'); mkdirSync(parent, { recursive: true });

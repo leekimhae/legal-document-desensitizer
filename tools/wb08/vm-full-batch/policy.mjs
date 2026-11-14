@@ -77,6 +77,19 @@ export function cleanLaunchEnvironment(input) {
 export function assertPackageIdentity(value) {
   for (const [key, expected] of Object.entries(IDENTITY)) assert.equal(value?.[key], expected, 'CANDIDATE_IDENTITY_' + key);
 }
+function attemptFields(value) {
+  const hasLimit = Object.hasOwn(value, 'attemptLimit'), hasNumber = Object.hasOwn(value, 'attemptNumber');
+  if (!hasLimit && !hasNumber) return {};
+  assert.ok(hasLimit && hasNumber, 'PAIRED_ATTEMPT_AUTHORIZATION');
+  assert.equal(value.attemptLimit, 5, 'FIVE_ATTEMPT_LIMIT');
+  assert.ok(Number.isSafeInteger(value.attemptNumber) && value.attemptNumber >= 2 && value.attemptNumber <= 5, 'ATTEMPT_NUMBER_2_TO_5');
+  return { attemptLimit: value.attemptLimit, attemptNumber: value.attemptNumber };
+}
+export function scanReservationPaths(manifest) {
+  const fields = attemptFields(manifest);
+  const positive = SCOPE.oncePath + (fields.attemptLimit === 5 ? '.attempt-' + String(fields.attemptNumber).padStart(2, '0') : '');
+  return { positive, negative: positive + '.negative' };
+}
 export function validateRunManifest(value) {
   assert.equal(value?.schemaVersion, 1, 'RUN_MANIFEST_VERSION');
   assert.equal(value.task, SCOPE.task, 'RUN_TASK');
@@ -86,6 +99,7 @@ export function validateRunManifest(value) {
   assert.equal(value.softwareManifestSha256, SCOPE.softwareManifestSha256, 'SOFTWARE_MANIFEST_SHA');
   assert.equal(value.scanSha256, SCOPE.scanSha256, 'SCAN_SHA');
   assert.equal(value.attemptBudget, 1, 'ONE_ATTEMPT_ONLY');
+  attemptFields(value);
   assert.equal(value.phase, 'import-parse-only', 'PHASE_SCOPE');
   assert.ok(win32.isAbsolute(value.hostBudgetReceiptPath ?? ''), 'HOST_BUDGET_RECEIPT_PATH');
   assert.match(value.hostBudgetReceiptSha256 ?? '', SHA, 'HOST_BUDGET_RECEIPT_SHA');
@@ -188,6 +202,7 @@ export function validateHostBudgetReceipt(receipt, manifest) {
   assert.equal(receipt.scanSha256, SCOPE.scanSha256, 'HOST_BUDGET_RECEIPT_SCAN');
   assert.equal(receipt.scanSha256, manifest.scanSha256, 'HOST_BUDGET_RECEIPT_MANIFEST_SCAN');
   assert.equal(receipt.consumedBeforeLaunch, true, 'HOST_BUDGET_NOT_CONSUMED_BEFORE_LAUNCH');
+  assert.deepEqual(attemptFields(receipt), attemptFields(manifest), 'HOST_BUDGET_RECEIPT_ATTEMPT_AUTHORIZATION');
   if (receipt.task !== undefined) assert.equal(receipt.task, SCOPE.task, 'HOST_BUDGET_RECEIPT_TASK');
   return receipt;
 }
@@ -203,12 +218,13 @@ export function validateCandidateOcrPolicy(policy) {
 }
 export function validateWorkspaceEntries(entries, ownedIds, afterProductionBoot) {
   assert.ok(Array.isArray(entries), 'WORKSPACE_ENTRY_SNAPSHOT');
-  if (!afterProductionBoot) assert.equal(entries.length, 0, 'PREEXISTING_WORKSPACE_OR_CREATION_RESIDUE');
   for (const entry of entries) {
     assert.equal(entry.directory, true, 'WORKSPACE_ENTRY_NOT_PLAIN_DIRECTORY');
     assert.equal(entry.reparse, false, 'WORKSPACE_ENTRY_REPARSE');
-    if (UUID.test(entry.name)) assert.ok(ownedIds.includes(entry.name), 'FOREIGN_WORKSPACE_APPEARED');
-    else assert.ok(afterProductionBoot && PRODUCTION_RUNTIME_DIRECTORIES.includes(entry.name), 'UNKNOWN_WORKSPACE_ENTRY_OR_CREATION_RESIDUE');
+    if (!afterProductionBoot) {
+      assert.ok(PRODUCTION_RUNTIME_DIRECTORIES.includes(entry.name) && entry.immediateChildren === 0, 'PREEXISTING_WORKSPACE_OR_CREATION_RESIDUE');
+    } else if (UUID.test(entry.name)) assert.ok(ownedIds.includes(entry.name), 'FOREIGN_WORKSPACE_APPEARED');
+    else assert.ok(PRODUCTION_RUNTIME_DIRECTORIES.includes(entry.name), 'UNKNOWN_WORKSPACE_ENTRY_OR_CREATION_RESIDUE');
   }
   return entries;
 }
@@ -372,7 +388,7 @@ export function markerRecord(manifest, workspaceId, imported) {
   assert.ok(scan && UUID.test(scan.materialId), 'MARKER_ACTUAL_SCAN_MEMBER');
   return { schemaVersion: 1, task: SCOPE.task, runId: manifest.runId, candidateZipSha256: SCOPE.candidateZipSha256,
     scanSha256: SCOPE.scanSha256, hostBudgetReceiptSha256: manifest.hostBudgetReceiptSha256,
-    workspaceId, materialId: scan.materialId, imported, state: 'RESERVED_BEFORE_DOM_PARSE_CLICK', automaticRetryAllowed: false };
+    ...attemptFields(manifest), workspaceId, materialId: scan.materialId, imported, state: 'RESERVED_BEFORE_DOM_PARSE_CLICK', automaticRetryAllowed: false };
 }
 export function dialogAnswer(plan, options) {
   assert.ok(plan && plan.used !== true, 'UNARRANGED_OR_REPEATED_CHOOSER');

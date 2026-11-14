@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_FIVE_ATTEMPT_FIX_VERIFIED",
+  "userScope": "Continue; total limit five including legacy attempt one",
+  "sources": [
+    {
+      "path": "tools/wb08/vm-full-batch/host-budget.mjs",
+      "sha256": "70e25ce77124f3bce0969c2fd3888149c044a7b5d6759798fdb10b168f58c8d2"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/host-adapter.mjs",
+      "sha256": "ce994c978f683b4511f22b85ef78d34fcf7ad388d63e18300296dce1524a9c13"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/main.mjs",
+      "sha256": "b5add2683665e55f99c23b40c41e9ca3c9d5cd3294216c6c1ca36ced8d6ba2ba"
+    },
+    {
+      "path": "tools/wb08/vm-full-batch/policy.mjs",
+      "sha256": "05190cb2cc483fdc213f332a898d299c649bc886e89ff08a32394d564a465d1c"
+    }
+  ],
+  "guestTests": 51,
+  "hostFixtureTests": 26,
+  "integrationTests": 39,
+  "navigationTests": 4,
+  "distinctRelatedTests": 120,
+  "allPassed": true,
+  "newGuestTestsAfterLintRename": 8,
+  "lintExitCode": 0,
+  "lintDenyWarnings": true,
+  "diffCheckExitCode": 0,
+  "independentReview": {
+    "sourceClosure": 8,
+    "reviewer": "/root/five_attempt_review",
+    "blockingFindings": 0,
+    "oldLedgerByteEqualToGit": true,
+    "zipMembers": 11
+  },
+  "realAttempt2Consumed": false,
+  "businessAcceptance": false,
+  "serializedByRootNotCrossOrdinalLock": true
+}

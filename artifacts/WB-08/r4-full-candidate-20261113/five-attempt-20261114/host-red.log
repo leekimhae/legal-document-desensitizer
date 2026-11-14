@@ -1,0 +1,92 @@
+✖ five-attempt approval preserves original user provenance and cannot upgrade a legacy manifest (5.7873ms)
+✖ five-attempt receipts bind limit and ordinal while legacy bytes remain identical (11.0702ms)
+✖ five total attempts include the immutable legacy debit and new UUIDs cannot replenish them (7.6762ms)
+✔ five-attempt mode requires explicit extension and an exact immutable legacy anchor (28.6857ms)
+✖ concurrent fixture contenders reserve the same ordinal only once (7.3136ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.6533
+
+✖ failing tests:
+
+test at tests\product\wb08-vm-host-adapter.test.mjs:43:1
+✖ five-attempt approval preserves original user provenance and cannot upgrade a legacy manifest (5.7873ms)
+  AssertionError [ERR_ASSERTION]: NEW_SINGLE_RUN_APPROVAL_REQUIRED
+  + actual - expected
+  
+  + 'APPROVE_UP_TO_FIVE_IMPORT_PARSE'
+  - 'APPROVE_SINGLE_IMPORT_PARSE'
+             ^
+  
+      at validateApprovalBinding (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/vm-full-batch/host-adapter.mjs:54:10)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-adapter.test.mjs:53:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'APPROVE_UP_TO_FIVE_IMPORT_PARSE',
+    expected: 'APPROVE_SINGLE_IMPORT_PARSE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-vm-host-budget.test.mjs:62:1
+✖ five-attempt receipts bind limit and ordinal while legacy bytes remain identical (11.0702ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '43e839cec658ce245033cd7ce46c2e03b31ae4e560e3f8687a78d703b382372c'
+  - '159fa16a4a9ca6375dba4c50f21e3b550b1df9f0f598325110a82b3dd28a97ea'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-budget.test.mjs:65:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '43e839cec658ce245033cd7ce46c2e03b31ae4e560e3f8687a78d703b382372c',
+    expected: '159fa16a4a9ca6375dba4c50f21e3b550b1df9f0f598325110a82b3dd28a97ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-vm-host-budget.test.mjs:70:1
+✖ five total attempts include the immutable legacy debit and new UUIDs cannot replenish them (7.6762ms)
+  AssertionError [ERR_ASSERTION]: PLANNED_RECEIPT_SHA_MISMATCH
+  + actual - expected
+  
+  + '43e839cec658ce245033cd7ce46c2e03b31ae4e560e3f8687a78d703b382372c'
+  - '159fa16a4a9ca6375dba4c50f21e3b550b1df9f0f598325110a82b3dd28a97ea'
+  
+      at consumeAndSubmit (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/vm-full-batch/host-budget.mjs:60:10)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-budget.test.mjs:75:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '43e839cec658ce245033cd7ce46c2e03b31ae4e560e3f8687a78d703b382372c',
+    expected: '159fa16a4a9ca6375dba4c50f21e3b550b1df9f0f598325110a82b3dd28a97ea',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-vm-host-budget.test.mjs:100:1
+✖ concurrent fixture contenders reserve the same ordinal only once (7.3136ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-vm-host-budget.test.mjs:105:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

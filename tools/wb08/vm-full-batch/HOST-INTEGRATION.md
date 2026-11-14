@@ -1,6 +1,10 @@
-# 固定LEE宿主预算与一次GUI提交
+# 固定LEE宿主预算与有界GUI提交
 
-本阶段只交付准备代码。没有真实用户新批准，不得调用消费边界；工具不创建批准原文，不把历史授权或准备检查转换成新批准。
+2026-11-14用户已明确要求继续推进、次数控制在5次。本轮按总计5次执行：旧d843为第1次，最多再执行4次。Root将该原始指令绑定到每次具体run/manifest；范围内不再逐次询问。工具不生成用户原文、不把准备检查视为授权。
+
+新模式使用manifest `attemptLimit=5`、`attemptNumber=2..5`，每run仍只提交一次。批准decision为`APPROVE_UP_TO_FIVE_IMPORT_PARSE`并绑定`attemptLimit=5`和原始ledger SHA；宿主保留`scan-<sha>.once.json`作为第1次，独占追加编号02–05的ledger并验证前序。原`APPROVE_SINGLE_IMPORT_PARSE`与legacy模式保持。未知/缺前序/漂移/重复/第6次均拒绝，不换目录或清空旧账。下文单次提交与封存步骤仍逐run适用。
+
+五次批准另绑定`previousLedgerSha256`，由Root先核上一ledger与已封存Git原件一致后填写；第2次此值等于legacy SHA。内部连续哈希链与该外部锚共同保护前序。跨编号串行由Root执行编排保证：前一任务真实终态、清理和诊断收回后才准备下一编号，本工具不自动循环、不提供跨编号任务锁。
 
 `host-adapter.mjs` 固定本机 `LEE\29628`、SID尾1001及注册表BIOS `ASUS / PRIME Z790-P D4`，不依赖不可用的CIM。真实ledger固定 `C:\VMs\WB08-Acceptance-20261113\guest-connection-session-20261113\host-budget`；Root在消费前创建该普通目录并核祖先无重解析，VM快照不得回滚它。不接受UNC、可选宿主目录或目标VM身份。
 

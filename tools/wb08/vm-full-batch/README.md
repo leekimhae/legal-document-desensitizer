@@ -2,6 +2,12 @@
 
 This is a separate QA entry for the fixed R4 candidate and 2026-11-13 VM. It does not modify the portable software or the old journey runners. It is not G, full regression, a native chooser test, or complete functional acceptance.
 
+## 2026-11-14 authorized bounded continuation
+
+The user authorized continuing with a total ceiling of five attempts, including the already-consumed d843 attempt as number 1. New manifests bind `attemptLimit: 5` and `attemptNumber: 2..5`; `attemptBudget: 1` still means one submission for that particular run. The host appends numbered scan ledgers without modifying the original ledger, and the guest uses matching numbered reservation paths. New UUIDs do not reset this count. The existing legacy mode remains single-use.
+
+Root binds each concrete run to the same original five-attempt user instruction, reviews its exact manifest and commits consumed evidence before submission. No additional user confirmation is required within that authorized ceiling. A failed attempt remains consumed; diagnose and observe the previous task before progressing to the next number. Product timeouts and all overall acceptance gates remain unchanged.
+
 The R4 full carrier has actual read-back SHA256 `06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379`. Its software manifest is `8f2c89...d997`, MineruHost is `4869a8...1789`, OCR policy is `88ad3e...950c6`; native build source is `1eb769...c38`. Business Main/renderer and the three journey helpers remain bound to `5c1108ac...9485`. All scope constants are fixed in `policy.mjs`; there is no identity/root/hash override argument.
 
 ## Runtime files to package
@@ -40,7 +46,7 @@ The actual Electron process is checked using read-only token APIs before product
 
 ## Execution and evidence boundaries
 
-The fresh VM workspace root must be absent or empty before production Main loads. Production startup recovery itself creates runtime directories; after boot only plain, non-reparse `.sidecar-runtime`, `.mineru-runtime`, `.mineru-diagnostics` directories and this run's owned UUIDs are permitted. Unknown entries, `.v2-creation-*` and foreign UUIDs are refused. Existing output contents, run directories or either once marker are refused. Protected V2 manifests are not decrypted.
+Before production Main loads, the VM workspace root must be absent/empty or contain only the known plain, non-reparse runtime directories with an explicitly observed zero immediate-child count. After boot the known runtime directories and this run's owned UUIDs are permitted. Unknown entries, `.v2-creation-*`, foreign UUIDs, nonempty preboot runtime directories and missing child-count observations are refused. Existing output contents, run directories or this attempt's reservation markers are refused. Protected V2 manifests are not decrypted.
 
 The host must complete read-only candidate/sample admission **before** consuming its budget. It then creates an exclusive consumption ledger outside the VM, commits that host evidence locally, transfers the receipt's original bytes and fixes the receipt SHA before launch. VM snapshot rollback does not restore this host budget. The host launcher must never replay a consumed run or automatically issue a new budget. The guest verifies the receipt copy's hash and bindings; it cannot prove the live host ledger state or replace that external launch gate. Rolling back a VM can roll back guest markers and copies, so the guest marker alone is insufficient. A consumed host budget remains consumed even if a later preflight fails.
 
@@ -52,7 +58,7 @@ Both cases use delivered DOM controls for creation and import. Each native choos
 
 The driver reserves the global positive once marker with exclusive creation and file synchronization after actual six-material import, before clicking the delivered `parse-pending` button. The marker binds candidate/run/new-scan/host-receipt hashes and actual workspace/material IDs. It is the second layer and is never reset or deleted. The negative has a separate exclusive reservation. There is no automatic retry or same-label replacement case.
 
-R4 uses separate case labels, publish roots and evidence directory. It deliberately retains the original guest once-marker paths and the host's existing scan-keyed ledger; rebinding a candidate never grants a new budget. The network group is `WB08-VM-R4-20261113-A1`, while the caller may continue to declare `NETWORK_UNVERIFIED` for an authorized ordinary network test. Neither this declaration nor arranged chooser responses certify offline operation or native picker UI.
+R4 uses separate case labels, publish roots and evidence directory. The original guest once paths and host scan ledger remain preserved; the authorized five-attempt mode appends numbered markers and ledgers. Rebinding a candidate or UUID alone never grants a new budget. The network group is `WB08-VM-R4-20261113-A1`, while the caller may continue to declare `NETWORK_UNVERIFIED` for an authorized ordinary network test. Neither this declaration nor arranged chooser responses certify offline operation or native picker UI.
 
 Only the delivered auto batch button starts parsing. The driver does not call `route-material`, force an engine, modify production deadlines, or substitute a controller. It observes production monitor responses; it reads final routes through the unchanged public bridge only after the batch is terminal. Both groups require `batch.state === completed` with no batch error; failed/cancelled batches stop even if every item is terminal. All positive members and real routes/jobs must succeed. The fixed corrupt PDF's error whitelist contains only production `INVALID_PDF`. All other errors, including `MARKITDOWN_RUNTIME_INTEGRITY`, `PROTOCOL_ERROR`, `MEMORY_LIMIT`, `RESOURCE_LIMIT`, `FORBIDDEN` and unknown codes, are explicitly not expected. A final `INVALID_PDF` cannot hide another failed attempt's infrastructure error. Evidence is retained for review and never promotes overall acceptance.
 

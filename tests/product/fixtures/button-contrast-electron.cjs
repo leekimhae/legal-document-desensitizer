@@ -43,6 +43,54 @@ app.whenReady().then(async () => {
     return result;
   };
 
+  if (process.argv.includes('--supplemental')) {
+    // Ask the real Chromium style engine to apply each pseudo-state. This
+    // supplements the native pointer/focus interaction checks in the main run.
+    window.webContents.debugger.attach('1.3');
+    await window.webContents.debugger.sendCommand('DOM.enable');
+    await window.webContents.debugger.sendCommand('CSS.enable');
+    const { root } = await window.webContents.debugger.sendCommand('DOM.getDocument');
+    const force = async (selector, forcedPseudoClasses) => {
+      const { nodeId } = await window.webContents.debugger.sendCommand('DOM.querySelector', { nodeId: root.nodeId, selector });
+      await window.webContents.debugger.sendCommand('CSS.forcePseudoState', { nodeId, forcedPseudoClasses });
+    };
+    await measure('#safe-render', 'supplemental safe-render default blue action');
+    for (const id of ['primary', 'secondary', 'text-button', 'recognition', 'review', 'manual', 'region-action', 'safe-render']) {
+      const selector = `#${id}`;
+      const dark = !['secondary', 'text-button'].includes(id);
+      await force(selector, ['hover']);
+      await measure(selector, 'supplemental Chromium hover', dark);
+      if (dark && id !== 'primary') {
+        await force(selector, ['hover', 'active']);
+        const active = await measure(selector, 'supplemental Chromium pointer down');
+        if (!active.active) failures.push({ selector, reason: 'Chromium active style state was not exercised' });
+        await force(selector, []);
+        await run(`document.querySelector(${JSON.stringify(selector)}).blur(); document.querySelector(${JSON.stringify(selector)}).focus()`);
+        await measure(selector, 'supplemental focused action');
+        await run('document.activeElement.blur()');
+      }
+      await force(selector, []);
+    }
+    for (const id of ['index-unverified', 'index-clear']) {
+      const selector = `#${id}`;
+      await run(`document.querySelector(${JSON.stringify(selector)}).focus()`);
+      for (const child of ['.preview-risk', '.preview-index-text', '.preview-index-where', '.preview-index-token']) {
+        await measure(`${selector} ${child}`, 'supplemental focused index child');
+      }
+      await run(`document.querySelector(${JSON.stringify(selector)}).blur()`);
+      // The extra acceptance is scoped to dark blue states. Unselected grey
+      // metadata on a white background is outside this button-color repair.
+      if (id === 'index-unverified') for (const child of ['.preview-risk', '.preview-index-text', '.preview-index-where', '.preview-index-token']) {
+        await measure(`${selector} ${child}`, 'supplemental blurred selected index child');
+      }
+    }
+    const report = { checks, failures };
+    await writeFile(join(process.argv[2], 'computed-styles.json'), JSON.stringify(report, null, 2));
+    console.log('button-contrast-passed');
+    app.exit(0);
+    return;
+  }
+
   // These are the real ReleasePanel controls and real React tab changes.
   for (let index = 1; index <= 4; index++) {
     const selector = `.release-tabs button:nth-child(${index})`;

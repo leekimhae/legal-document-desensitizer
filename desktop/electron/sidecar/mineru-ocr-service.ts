@@ -16,7 +16,10 @@ import { SidecarError,normalizeChildError,superviseConversation } from './superv
 import {isParsingSession} from '../workspace/parsing-session.ts';
 import {WorkspaceError} from '../workspace/layout.ts';
 import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
+import {createMineruDiagnosticTrace,diagnosticPayload,mineruDiagnosticPayloadSchema} from './mineru-diagnostics.ts';
 import {cleanDocumentFailures} from './document-failures.ts';
+
+function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
 
 const inputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,timeoutMs:z.number().int().min(1).max(840000).default(840000)});
 const policySchema=z.strictObject({schemaVersion:z.literal(1),scope:z.literal('synthetic-ocr-only'),productionReady:z.literal(false),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).min(1).max(100)});
@@ -90,6 +93,11 @@ export class MineruOcrService {
  }
  private async run(input:z.infer<typeof inputSchema>,options:Options&{signal:AbortSignal}):Promise<Result&{jobId:string;materialId:string}>{
   const broker=new NativePathBroker(),grants=new PathGrantService(this.store),jobId=randomUUID(),binding={owner:this.owner,workspaceId:input.workspaceId,jobId};let grantId:string|undefined,boundJob=false;
+  const trace=createMineruDiagnosticTrace({internalRoot:this.store.internalRoot,workspaceId:input.workspaceId,jobId});
+  let finalCode:string|null=null,diagnosticPhase:Parameters<typeof diagnosticPayload>[0]='main-start';
+  const note=(phase:Parameters<typeof diagnosticPayload>[0],outcome:Parameters<typeof diagnosticPayload>[1],code?:string)=>{try{trace.note('main',diagnosticPayload(phase,outcome,{code:safeDiagnosticCode(code??null)}));}catch{/* Diagnostics never alter business results. */}};
+  note('main-start','started');
+  try{
   try{
    if(!isParsingSession(this.store))await this.runtime.recover();
    const material=(await importedInputs(this.store,input.workspaceId,new Set([input.materialId]))).find(m=>m.materialId===input.materialId);
@@ -98,35 +106,56 @@ export class MineruOcrService {
    const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/mineru/ocr-policy.json'),'utf8')));
    if(!policy.allowedSourceSha256.includes(material.sha256))throw new SidecarError('FORBIDDEN');
    if(options.signal.aborted)throw new SidecarError('CANCELLED');
-   const grant=await grants.grantModule(binding,[input.materialId],660000);grantId=grant.id;
-   const directory=join(this.store.internalRoot,input.workspaceId,'02_解析中间产物',jobId),out=await broker.inspect(directory);boundJob=true;
+   diagnosticPhase='main-grant';note('main-grant','started');
+   const grant=await grants.grantModule(binding,[input.materialId],660000);grantId=grant.id;note('main-grant','passed');diagnosticPhase='main-bind-output';note('main-bind-output','started');
+   const directory=join(this.store.internalRoot,input.workspaceId,'02_解析中间产物',jobId),out=await broker.inspect(directory);boundJob=true;note('main-bind-output','passed');
    const source=await broker.inspect(material.path);
    if(options.expectedSource&&source.identity!==options.expectedSource.identity)throw new SidecarError('INVALID_RESPONSE');
    const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',method:'mineru.ocr',requestId:randomUUID(),jobId,caseId:input.workspaceId,timeoutMs:input.timeoutMs,
     params:{inputPath:material.path,outputPath:join(directory,'ocr.json'),inputIdentity:source.identity,outputDirectoryIdentity:out.identity,format:'pdf',sourceSha256:material.sha256}});
    const host=new NativeHostTransport(this.install,'mineru');
    const conversation=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,onStarted:options.onStarted,prepareTimeoutMs:600000,cleanupTimeoutMs:180000,
+    onDiagnostic:(source,payload)=>{diagnosticPhase=payload.phase;trace.note(source,payload);},
     onPrepared:async sid=>{grants.renewModule(grant.id,binding,Math.min(900000,input.timeoutMs+60000));await grants.applyAcl(grant.id,binding,sid);},
     onExited:async terminal=>{
      try{if(terminal?.type==='result'){
       const result=ocrResultSchema.parse(terminal.result);if(result.sourceSha256!==material.sha256)throw new SidecarError('INVALID_RESPONSE');
       await validateOcrArtifacts(broker,directory,out.identity,result);
-     }}finally{await grants.revoke(grant.id,binding);}
+     }}finally{
+      note('revoke','started');
+      try{await grants.revoke(grant.id,binding);note('revoke','passed');}
+      catch(error){
+       note('revoke','failed',(error as {code?:string})?.code??'UNKNOWN_CODE');
+       // Preserve the original finally-revoke error precedence.
+       // oxlint-disable-next-line no-unsafe-finally
+       throw error;
+      }
+     }
     }});
+   diagnosticPhase='prepare-sent';note('prepare-sent','started');
    try{host.send({protocolVersion:1,type:'host.prepare',jobId,installRoot:this.install,recoveryRoot:this.recoveryRoot});}catch{host.terminate();}
    // This Main-owned receipt is written only after child exit, validation and ACL/profile cleanup.
    const result=await completeOcrConversation(conversation,options.signal,broker,directory,out.identity,{workspaceId:input.workspaceId,materialId:input.materialId,jobId});
    return {...result,jobId,materialId:input.materialId};
   }catch(error){
+   finalCode=(error as {code?:string})?.code??'UNKNOWN_CODE';note(diagnosticPhase,'failed',finalCode);
    if(error instanceof SidecarError&&error.code==='ISOLATION_REQUIRED')this.isolationFailed=true;
    if(!(error instanceof SidecarError)||!(['CANCELLED','TIMEOUT','FORBIDDEN','INVALID_REQUEST'].includes(error.code)||isParsingSession(this.store)&&cleanDocumentFailures.has(error.code)))this.blocked=true;
-   throw normalizeChildError(error,boundJob?jobId:undefined,'INVALID_RESPONSE');
+   const failure=normalizeChildError(error,boundJob?jobId:undefined,'INVALID_RESPONSE');finalCode=failure.code;throw failure;
   }finally{
-   try{if(grantId)await grants.revoke(grantId,binding);await grants.close();}
+   try{note('revoke','started');if(grantId)await grants.revoke(grantId,binding);await grants.close();note('revoke','passed');}
    // oxlint-disable-next-line no-unsafe-finally
-   catch{this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
-   finally{await broker.close();}
+   catch{finalCode='ISOLATION_REQUIRED';note('revoke','failed',finalCode);this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
+   finally{
+    try{await broker.close();}catch(error){
+     finalCode=(error as {code?:string})?.code??'UNKNOWN_CODE';note('revoke','failed',finalCode);
+     // Preserve the original broker-close error precedence.
+     // oxlint-disable-next-line no-unsafe-finally
+     throw error;
+    }
+   }
   }
+  }finally{trace.finish(finalCode?'failed':'passed',finalCode??undefined);}
  }
  async close(){this.closed=true;this.active?.abort();if(this.pending)await this.pending.catch(()=>undefined);await this.runtime.close();for(const grant of this.dirtyGrants)await grant.close();this.dirtyGrants.clear();if(this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');}
 }

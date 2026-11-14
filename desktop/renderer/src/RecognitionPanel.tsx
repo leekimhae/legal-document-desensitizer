@@ -4,6 +4,7 @@ import { parsingMonitor, type ParsingMonitorState } from './parsing-batch-monito
 import { noteWorkspaceRequestStarted, noteWorkspaceRequestFinished } from './workspace-inflight.ts';
 import type { ImportedDocument } from '../../shared/import-contract.ts';
 import { compareRouteSummaries, type RouteSummary } from '../../shared/routing-contract.ts';
+import { attemptErrorMessage, batchErrorMessage, routeErrorMessage } from './route-failure-message.ts';
 
 const modeLabels = { auto: '自动重试', 'force-markitdown': '强制 MarkItDown', 'force-mineru': '强制 MinerU' } as const;
 const statusLabels = { succeeded: '解析完成', failed: '解析失败', cancelled: '已取消' };
@@ -35,9 +36,9 @@ function RouteDetails({ route }: { route: RouteSummary }): React.JSX.Element {
     <p>{statusLabels[route.status]} · {modeLabels[route.mode]} · 最终引擎：{route.finalEngine ? engineLabels[route.finalEngine] : '未完成'}</p>
     <p>完成时间：{route.completedAt} · 总耗时：{route.durationMs} 毫秒</p>
     <p>抽样页：{route.sample ? route.sample.samplePages.join('、') : '未抽样'}；原因：{route.sample ? route.sample.reasons.join('、') || '抽样文字质量通过' : '指定引擎或尚未完成抽样'}</p>
-    <ol aria-label="尝试顺序">{route.attempts.map(attempt => <li key={attempt.engine}>{engineLabels[attempt.engine]} {attempt.engineVersion} · {attempt.durationMs} 毫秒 · {attempt.status === 'succeeded' ? '完成' : attempt.status === 'quality-rejected' ? '文字质量未通过' : '失败'}{attempt.errorCode ? ` · ${workspaceMessages[attempt.errorCode]}（${attempt.errorCode}）` : ''}{attempt.reasons ? ` · ${attempt.reasons.join('、')}` : ''}</li>)}</ol>
+    <ol aria-label="尝试顺序">{route.attempts.map((attempt, index) => <li key={attempt.engine}>{engineLabels[attempt.engine]} {attempt.engineVersion} · {attempt.durationMs} 毫秒 · {attempt.status === 'succeeded' ? '完成' : attempt.status === 'quality-rejected' ? '文字质量未通过' : '失败'}{attempt.errorCode ? ` · ${attemptErrorMessage(attempt, index > 0)}` : ''}</li>)}</ol>
     <QualityDetails route={route} />
-    {route.errorCode ? <p className="workspace-error">{workspaceMessages[route.errorCode]}（{route.errorCode}）</p> : null}
+    {route.errorCode ? <p className="workspace-error">{routeErrorMessage(route)}</p> : null}
   </div>;
 }
 
@@ -144,7 +145,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
    {batchState.error&&batchState.busy?<button type="button" data-action="refresh-batch" onClick={()=>void monitor?.refresh()}>重新核对进度</button>:null}
   </div>
   {batch?<p role="status" data-batch-status>{batch.state==='cancelling'?'正在停止并回收运行中的任务，请稍候。':batchState.busy?'正在批量解析；切换页面后任务仍会继续。':batch.state==='failed'?'本批异常停止，请查看下方提示。':batch.state==='cancelled'?'本批已停止，已完成结果保留。':'本批解析已结束，请查看每份结果。'} 已处理 {completedCount}/{batch.items.length} 份</p>:null}
-  {batch?.errorCode?<p role="alert" className="workspace-error">{workspaceMessages[batch.errorCode]}（{batch.errorCode}）</p>:null}
+  {batch?.errorCode?<p role="alert" className="workspace-error">{batchErrorMessage(batch)}</p>:null}
   {batchState.error?<p role="alert" className="workspace-error">{batchState.error}{batchState.busy?' 当前状态待核对，其他案件操作暂时锁定。':''}</p>:null}
   {busy?<p role="status">正在本机读取或处理，请稍候。</p>:null}
   {error?<p role="alert" className="workspace-error">{error}</p>:null}
@@ -164,7 +165,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
     <div data-route-status role="status" tabIndex={-1} ref={element=>{if(element)statusElements.current.set(material.materialId,element);else statusElements.current.delete(material.materialId);}}>
      {materialError?.id===material.materialId?<p className="workspace-error">{materialError.message}</p>:null}
      {item?.errorCode&&!item.route?<p className="workspace-error">{workspaceMessages[item.errorCode]}（{item.errorCode}）</p>:null}
-     {current?<><p>{statusLabels[current.status]}{current.errorCode?`：${workspaceMessages[current.errorCode]}（${current.errorCode}）`:''}</p>
+     {current?<><p>{statusLabels[current.status]}{current.errorCode?`：${routeErrorMessage(current)}`:''}</p>
       {current.quality?.lowConfidencePages.length?<p>需要重点核对：第 {current.quality.lowConfidencePages.join('、')} 页。</p>:null}
       <details data-latest-details><summary>查看解析详情与质量报告</summary><RouteDetails route={current}/></details></>:<p>尚未执行解析</p>}
     </div>

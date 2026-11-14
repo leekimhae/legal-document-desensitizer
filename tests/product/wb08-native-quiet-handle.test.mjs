@@ -48,20 +48,25 @@ function launch(engine, fault = '') {
 }
 
 for (const engine of ['markitdown', 'mineru']) {
-  test(`${engine} launch inherits one host-owned NUL sink beside the three protocol pipes`, () => {
+  test(`${engine} launch inherits separate host-owned logs beside the three protocol pipes`, () => {
     const r = launch(engine);
     assert.equal(r.failure, null);
-    assert.equal(r.sinkName, '\\\\.\\NUL');
-    assert.equal(r.sinkAccess, 0x40000000);
-    assert.equal(r.sinkShare, 3);
-    assert.equal(r.sinkInherit, true);
-    assert.equal(r.sinkDisposition, 3);
-    assert.deepEqual(r.handles, [10, 13, 15, 4294967336]);
+    assert.equal(r.logDirectory, 'C:\\recovery.logs');
+    assert.deepEqual(r.sinks.map(s => s.name), ['C:\\recovery.logs\\job.stdout.log', 'C:\\recovery.logs\\job.stderr.log']);
+    for (const log of r.sinks) {
+      assert.equal(log.access, 0x40000000);
+      assert.equal(log.share, 1);
+      assert.equal(log.inherit, true);
+      assert.equal(log.disposition, 1);
+      assert.equal(log.flags, 0x80000000);
+    }
+    assert.deepEqual(r.handles, [10, 13, 15, 4294967336, 4294967337]);
     assert.equal(r.stdin, 10);
     assert.equal(r.stdout, 13);
     assert.equal(r.stderr, 15);
-    assert.equal(r.environment.CASE_REDACTOR_QUIET_HANDLE, '4294967336');
-    assert.deepEqual(Object.keys(r.environment).sort(), ['APPDATA', 'CASE_REDACTOR_QUIET_HANDLE', 'LOCALAPPDATA', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'WINDIR'].sort());
+    assert.equal(r.environment.CASE_REDACTOR_STDOUT_HANDLE, '4294967336');
+    assert.equal(r.environment.CASE_REDACTOR_STDERR_HANDLE, '4294967337');
+    assert.deepEqual(Object.keys(r.environment).sort(), ['APPDATA', 'CASE_REDACTOR_STDOUT_HANDLE', 'CASE_REDACTOR_STDERR_HANDLE', 'LOCALAPPDATA', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'WINDIR'].sort());
     assert.equal(r.environment.TEMP, 'C:\\profile\\Temp');
     assert.equal(r.environment.USERPROFILE, 'C:\\profile');
     assert.equal(r.capCount, 0);
@@ -73,22 +78,22 @@ for (const engine of ['markitdown', 'mineru']) {
     assert.match(r.command, / -I -B -u /u);
     assert.deepEqual(r.order, ['create', 'assign', 'resume']);
     assert.equal(r.started, true);
-    assert.equal(r.sinkDisposals, 1);
-    assert.equal(r.sinkCloses, 1);
+    assert.equal(r.sinkDisposals, 2);
+    assert.equal(r.sinkCloses, 2);
     assert.equal(r.closed.filter((value) => value === 4294967336).length, 1);
   });
 
-  for (const fault of ['open', 'handles', 'create', 'assign', 'resume']) {
+  for (const fault of ['open', 'open-stderr', 'handles', 'create', 'assign', 'resume']) {
     test(`${engine} ${fault} failure closes the parent sink once before leaving Run`, () => {
       const r = launch(engine, fault);
       assert.equal(r.failure, 'HOST_NATIVE');
       assert.equal(r.started, false);
-      assert.equal(r.sinkDisposals, 1);
-      assert.equal(r.sinkCloses, fault === 'open' ? 0 : 1);
+      assert.equal(r.sinkDisposals, fault === 'open' ? 1 : 2);
+      assert.equal(r.sinkCloses, fault === 'open' ? 0 : fault === 'open-stderr' ? 1 : 2);
       assert.equal(r.closed.filter((value) => value === 4294967336).length, fault === 'open' ? 0 : 1);
       assert.equal(r.terminated, fault === 'assign' ? 1 : 0);
       assert.equal(r.reaps, fault === 'resume' ? 1 : 0);
-      if (fault === 'open' || fault === 'handles') assert.deepEqual(r.order, []);
+      if (fault === 'open' || fault === 'open-stderr' || fault === 'handles') assert.deepEqual(r.order, []);
     });
   }
 
@@ -97,8 +102,8 @@ for (const engine of ['markitdown', 'mineru']) {
     assert.equal(r.failure, null);
     assert.deepEqual(r.order, ['create', 'assign', 'resume', 'reap']);
     assert.equal(r.reaps, 1);
-    assert.equal(r.sinkDisposals, 1);
-    assert.equal(r.sinkCloses, 1);
+    assert.equal(r.sinkDisposals, 2);
+    assert.equal(r.sinkCloses, 2);
   });
 }
 

@@ -5,10 +5,12 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { MAX_FRAME_BYTES, SECRET_LABEL, sidecarMessageSchema } from '../../shared/sidecar-contract.ts';
+import { mineruDiagnosticPayloadSchema } from './mineru-diagnostics.ts';
 import { strictJson } from '../ipc/strict-json.ts';
 
 const identity={protocolVersion:z.literal(1),type:z.literal('host'),jobId:uuidSchema};
 export const hostEventSchema=z.discriminatedUnion('event',[
+  z.strictObject({...identity,event:z.literal('diagnostic'),diagnosticSequence:z.number().int().min(1).max(128),source:z.enum(['native','worker']),diagnostic:mineruDiagnosticPayloadSchema}),
   z.strictObject({...identity,event:z.literal('prepared'),sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/)}),
   z.strictObject({...identity,event:z.literal('started'),pid:z.number().int().positive()}),
   z.strictObject({...identity,event:z.literal('exited'),exitCode:z.number().int(),stderrBytes:z.number().int().nonnegative(),treeReaped:z.literal(true)}),

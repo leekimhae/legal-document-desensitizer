@@ -12,7 +12,7 @@ using System.Web.Script.Serialization;
 public static class LaunchHarness {
     /* STRUCT_SOURCE */
     static bool Prepared=true, Started, IsMineru;
-    static string Install="C:\\installed", ProfileDirectory="C:\\profile", JobId="job";
+    static string Install="C:\\installed", ProfileDirectory="C:\\profile", Recovery="C:\\recovery", JobId="job";
     static IntPtr Job, Process;
     static object WorkerInput, WorkerOutput, WorkerError;
     static Thread Reader, ErrorReader, Writer, Monitor;
@@ -24,6 +24,10 @@ public static class LaunchHarness {
     static Dictionary<string,object> receipt=new Dictionary<string,object>();
     static List<string> order=new List<string>();
     static List<long> closed=new List<long>();
+    static List<Dictionary<string,object>> sinks=new List<Dictionary<string,object>>();
+    static class Directory {
+        public static void CreateDirectory(string path) { receipt["logDirectory"]=path; }
+    }
 
     sealed class SafeFileHandle : IDisposable {
         IntPtr handle;
@@ -38,9 +42,9 @@ public static class LaunchHarness {
         }
     }
     static SafeFileHandle CreateFileW(string name,uint access,uint share,ref SA security,uint disposition,uint flags,IntPtr template) {
-        receipt["sinkName"]=name; receipt["sinkAccess"]=access; receipt["sinkShare"]=share;
-        receipt["sinkInherit"]=security.Inherit; receipt["sinkDisposition"]=disposition;
-        return new SafeFileHandle(new IntPtr(fault=="open"?-1:sink));
+        sinks.Add(new Dictionary<string,object>{{"name",name},{"access",access},{"share",share},{"inherit",security.Inherit},{"disposition",disposition},{"flags",flags}});
+        bool failed=fault=="open"||(fault=="open-stderr"&&sinks.Count==2);
+        return new SafeFileHandle(new IntPtr(failed?-1:sink+sinks.Count-1));
     }
     static void Fail(string code) { throw new InvalidOperationException(code); }
     static void Check(bool ok) { if(!ok)Fail("HOST_NATIVE"); }
@@ -111,6 +115,7 @@ public static class LaunchHarness {
         catch(Exception error) { receipt["failure"]=error.Message; }
         receipt["started"]=Started; receipt["sinkDisposals"]=sinkDisposals; receipt["sinkCloses"]=sinkCloses;
         receipt["closed"]=closed; receipt["order"]=order; receipt["reaps"]=reaps; receipt["terminated"]=terminated;
+        receipt["sinks"]=sinks;
         Console.Write(new JavaScriptSerializer().Serialize(receipt)); return 0;
     }
 }

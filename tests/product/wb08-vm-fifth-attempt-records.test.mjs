@@ -38,3 +38,9 @@ test('the report preserves the original GUI error and the recorded publication-p
   assert.ok(report.includes('c6bcda2f:000200000000a0ef'));
   assert.ok(report.includes('c6bcda2f:000b00000000a48e'));
 });
+
+test('WB08 instructions freeze directories before R4 and preserve all publication and case paths', () => {
+  const guide = readFileSync(new URL('../../agents.md', import.meta.url), 'utf8');
+  const section = guide.split('## WB08 客机复测')[1]?.split('\n## ')[0];
+  assert.match(section, /R4 开始前冻结所有目录。禁止移动、改名或归档任何发布目录或案件目录/);
+});

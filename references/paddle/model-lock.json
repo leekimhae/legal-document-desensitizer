@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "modelRevision": "56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7",
+  "models": [
+    {
+      "kind": "det",
+      "name": "PP-OCRv6_small_det",
+      "directory": "models/PP-OCRv6_small_det",
+      "files": [
+        {
+          "path": "models/PP-OCRv6_small_det/inference.json",
+          "bytes": 229307,
+          "sha256": "89240f689a4a77aad75ef55a8df0a15c8e1d4980a327d17e58f24bbadde5aeab"
+        },
+        {
+          "path": "models/PP-OCRv6_small_det/inference.pdiparams",
+          "bytes": 9817888,
+          "sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da"
+        },
+        {
+          "path": "models/PP-OCRv6_small_det/inference.yml",
+          "bytes": 885,
+          "sha256": "193f435274bf9f0b5f71a929bbfbcf148282df7e633b34e7c373e8f44741b516"
+        }
+      ]
+    },
+    {
+      "kind": "rec",
+      "name": "PP-OCRv6_small_rec",
+      "directory": "models/PP-OCRv6_small_rec",
+      "files": [
+        {
+          "path": "models/PP-OCRv6_small_rec/inference.json",
+          "bytes": 208004,
+          "sha256": "f0bf53c853937a917affdd74467472167727f8ab0f0f7bded01c4a16c27e46e6"
+        },
+        {
+          "path": "models/PP-OCRv6_small_rec/inference.pdiparams",
+          "bytes": 21074618,
+          "sha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907"
+        },
+        {
+          "path": "models/PP-OCRv6_small_rec/inference.yml",
+          "bytes": 150579,
+          "sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"
+        }
+      ]
+    },
+    {
+      "kind": "cls",
+      "name": "PP-LCNet_x1_0_textline_ori",
+      "directory": "models/PP-LCNet_x1_0_textline_ori",
+      "files": [
+        {
+          "path": "models/PP-LCNet_x1_0_textline_ori/img_textline180_demo_res.jpg",
+          "bytes": 6897,
+          "sha256": "69aa9e920a574c44b625e3929155e7193c488447612be04dd95feed74d4e231b"
+        },
+        {
+          "path": "models/PP-LCNet_x1_0_textline_ori/img_textline180_demo_res.json",
+          "bytes": 236,
+          "sha256": "b5da01345cee9639e44572607d0afa5292afc3d93fd7b0a2b27f60cfb8d32650"
+        },
+        {
+          "path": "models/PP-LCNet_x1_0_textline_ori/inference.json",
+          "bytes": 104399,
+          "sha256": "b81929eeaff8e52db0fafb49c9fbfc5bc0572f81641fe0179cc52096323fb4d4"
+        },
+        {
+          "path": "models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+          "bytes": 6743918,
+          "sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743"
+        },
+        {
+          "path": "models/PP-LCNet_x1_0_textline_ori/inference.yml",
+          "bytes": 735,
+          "sha256": "8d5120d0e1a30a9df7ed46aa9119da3796ed066777089d1c1d705f132d5e90f9"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "det",
+      "name": "PP-OCRv6_small_det",
+      "parameterSha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da"
+    },
+    {
+      "kind": "rec",
+      "name": "PP-OCRv6_small_rec",
+      "parameterSha256": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907"
+    },
+    {
+      "kind": "cls",
+      "name": "PP-LCNet_x1_0_textline_ori",
+      "parameterSha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743"
+    }
+  ]
+}

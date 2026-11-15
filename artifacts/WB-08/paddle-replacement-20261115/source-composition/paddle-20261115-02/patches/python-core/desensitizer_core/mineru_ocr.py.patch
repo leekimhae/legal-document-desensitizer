@@ -1,0 +1,59 @@
+diff --git a/python-core/desensitizer_core/mineru_ocr.py b/python-core/desensitizer_core/mineru_ocr.py
+--- a/python-core/desensitizer_core/mineru_ocr.py
++++ b/python-core/desensitizer_core/mineru_ocr.py
+@@ -320,13 +320,14 @@ def encode_manifest(document):
+     return data
+ 
+ 
+-def _load_policy(source_sha256):
++def _load_policy(source_sha256, policy_path=None):
++    policy_path = POLICY if policy_path is None else policy_path
+     try:
+-        info = POLICY.lstat()
++        info = policy_path.lstat()
+         if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                 or getattr(info, 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)):
+             _fail()
+-        descriptor = os.open(POLICY, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0))
++        descriptor = os.open(policy_path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0))
+         with os.fdopen(descriptor, 'rb') as stream:
+             data = stream.read(65537)
+         if len(data) > 65536:
+@@ -347,7 +348,7 @@ def _load_policy(source_sha256):
+         _fail()
+ 
+ 
+-def _prepare(params):
++def _prepare(params, *, policy_path=None):
+     try:
+         if (type(params) is not dict or set(params) != {'inputPath', 'outputPath', 'format', 'sourceSha256',
+                 'inputIdentity', 'outputDirectoryIdentity'} or params['format'] != 'pdf'
+@@ -374,7 +375,7 @@ def _prepare(params):
+                     != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+                     or hashlib.sha256(data).hexdigest() != params['sourceSha256']):
+                 _fail()
+-        _load_policy(params['sourceSha256'])
++        _load_policy(params['sourceSha256'], policy_path)
+         return data, output, work
+     except OcrError:
+         raise
+@@ -503,7 +504,9 @@ def _enable_cpu_sdpa(client):
+         raise OcrError('MODEL_LOAD_FAILED')
+ 
+ 
+-def _render_pages(data, output_root, identity, budget):
++def _render_pages(data, output_root, identity, budget, *, dpi=200):
++    if type(dpi) is not int or dpi not in (200, 300):
++        _fail()
+     pages_dir = output_root / 'pages'
+     _make_directory(pages_dir)
+     document = None
+@@ -524,7 +527,7 @@ def _render_pages(data, output_root, identity, budget):
+                         or len(crop_box) != 4 or not all(_number(v) for v in crop_box)
+                         or crop_box[0] >= crop_box[2] or crop_box[1] >= crop_box[3]):
+                     _fail()
+-                scale = min(200 / 72, MAX_SIDE / pdf_width, MAX_SIDE / pdf_height)
++                scale = min(dpi / 72, MAX_SIDE / pdf_width, MAX_SIDE / pdf_height)
+                 expected_width, expected_height = math.ceil(pdf_width * scale), math.ceil(pdf_height * scale)
+                 if not 1 <= expected_width <= MAX_SIDE or not 1 <= expected_height <= MAX_SIDE:
+                     _fail()

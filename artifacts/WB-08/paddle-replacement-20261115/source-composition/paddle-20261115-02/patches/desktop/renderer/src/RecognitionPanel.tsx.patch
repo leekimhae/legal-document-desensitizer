@@ -1,0 +1,30 @@
+diff --git a/desktop/renderer/src/RecognitionPanel.tsx b/desktop/renderer/src/RecognitionPanel.tsx
+--- a/desktop/renderer/src/RecognitionPanel.tsx
++++ b/desktop/renderer/src/RecognitionPanel.tsx
+@@ -4,11 +4,11 @@ import { parsingMonitor, type ParsingMonitorState } from './parsing-batch-monito
+ import { noteWorkspaceRequestStarted, noteWorkspaceRequestFinished } from './workspace-inflight.ts';
+ import type { ImportedDocument } from '../../shared/import-contract.ts';
+ import { compareRouteSummaries, type RouteSummary } from '../../shared/routing-contract.ts';
++import { routeEngineLabel } from '../../shared/route-engine-label.ts';
+ import { attemptErrorMessage, batchErrorMessage, routeErrorMessage } from './route-failure-message.ts';
+ 
+-const modeLabels = { auto: '自动重试', 'force-markitdown': '强制 MarkItDown', 'force-mineru': '强制 MinerU' } as const;
++const modeLabels = { auto: '自动重试', 'force-markitdown': '强制 MarkItDown', 'force-mineru': '强制 PaddleOCR' } as const;
+ const statusLabels = { succeeded: '解析完成', failed: '解析失败', cancelled: '已取消' };
+-const engineLabels = { markitdown: 'MarkItDown', mineru: 'MinerU' };
+ const verdictLabels = { recovered: 'OCR 取回文本层缺失的正文', 'ocr-thin': 'OCR 文本量明显少于文本层，需核对是否漏字',
+  'ocr-empty': 'OCR 未取回文字而文本层有文字，必须复核', 'both-empty': '两侧都没有文字', consistent: '两侧文本量一致' } as const;
+ const confidenceReasonLabels = { LOGPROBS_UNAVAILABLE: '模型未返回对数概率', MODEL_GENERATE_UNAVAILABLE: '固定模型没有可用的生成接口',
+@@ -33,10 +33,10 @@ function QualityDetails({ route }: { route: RouteSummary }): React.JSX.Element |
+ }
+ function RouteDetails({ route }: { route: RouteSummary }): React.JSX.Element {
+   return <div className="route-details">
+-    <p>{statusLabels[route.status]} · {modeLabels[route.mode]} · 最终引擎：{route.finalEngine ? engineLabels[route.finalEngine] : '未完成'}</p>
++    <p>{statusLabels[route.status]} · {modeLabels[route.mode]} · 最终引擎：{route.finalEngine ? routeEngineLabel(route.finalEngine,route.attempts.at(-1)?.engineVersion) : '未完成'}</p>
+     <p>完成时间：{route.completedAt} · 总耗时：{route.durationMs} 毫秒</p>
+     <p>抽样页：{route.sample ? route.sample.samplePages.join('、') : '未抽样'}；原因：{route.sample ? route.sample.reasons.join('、') || '抽样文字质量通过' : '指定引擎或尚未完成抽样'}</p>
+-    <ol aria-label="尝试顺序">{route.attempts.map((attempt, index) => <li key={attempt.engine}>{engineLabels[attempt.engine]} {attempt.engineVersion} · {attempt.durationMs} 毫秒 · {attempt.status === 'succeeded' ? '完成' : attempt.status === 'quality-rejected' ? '文字质量未通过' : '失败'}{attempt.errorCode ? ` · ${attemptErrorMessage(attempt, index > 0)}` : ''}</li>)}</ol>
++    <ol aria-label="尝试顺序">{route.attempts.map((attempt, index) => <li key={attempt.engine}>{routeEngineLabel(attempt.engine,attempt.engineVersion)} {attempt.engineVersion} · {attempt.durationMs} 毫秒 · {attempt.status === 'succeeded' ? '完成' : attempt.status === 'quality-rejected' ? '文字质量未通过' : '失败'}{attempt.errorCode ? ` · ${attemptErrorMessage(attempt, index > 0)}` : ''}</li>)}</ol>
+     <QualityDetails route={route} />
+     {route.errorCode ? <p className="workspace-error">{routeErrorMessage(route)}</p> : null}
+   </div>;

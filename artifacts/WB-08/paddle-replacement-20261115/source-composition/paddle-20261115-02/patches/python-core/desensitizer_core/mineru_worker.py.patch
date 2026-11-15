@@ -1,0 +1,66 @@
+diff --git a/python-core/desensitizer_core/mineru_worker.py b/python-core/desensitizer_core/mineru_worker.py
+--- a/python-core/desensitizer_core/mineru_worker.py
++++ b/python-core/desensitizer_core/mineru_worker.py
+@@ -21,19 +21,20 @@ _IDENTITY = {'protocolVersion', 'requestId', 'caseId', 'jobId'}
+ _ERRORS = {'PROTOCOL_ERROR': '通信协议校验失败。', 'INTERNAL_ERROR': '操作未能完成。',
+     'CANCELLED': '操作已取消。', 'TIMEOUT': '操作已超时。', 'RUNTIME_INTEGRITY': '运行环境完整性校验失败。',
+     'MODEL_LOAD_FAILED': '模型加载失败。', 'ISOLATION_REQUIRED': '缺少必要的进程隔离。', 'MEMORY_LIMIT': '运行内存不足。'}
+-_READY = {'engine': 'mineru', 'state': 'ready', 'device': 'cpu',
+-    'modelRevision': 'bff20d4ae2bf202df9f45284b4d43681555a97ed', 'productionReady': False}
++_READY = {'engine': 'mineru', 'state': 'ready', 'device': 'cpu', 'productionReady': False}
+ 
+ 
+ def initialize(progress, diagnostic=None):
+     # Import only once stdout/stderr have been redirected by main().
+-    from desensitizer_core.mineru_adapter import initialize as load
+-    return load(progress, diagnostic=diagnostic)
++    from desensitizer_core.paddle_adapter import initialize as load
++    if 'diagnostic' in inspect.signature(load).parameters:
++        return load(progress, diagnostic=diagnostic)
++    return load(progress)
+ 
+ 
+ def ocr(params, progress):
+-    # The model is initialized first and retained in mineru_adapter for this job.
+-    from desensitizer_core.mineru_ocr import ocr as convert
++    # Historical wire name; the sole production backend is local PaddleOCR.
++    from desensitizer_core.paddle_ocr import ocr as convert
+     return convert(params, progress)
+ 
+ 
+@@ -242,7 +243,11 @@ def run_worker(input_stream, output_stream):
+             value = initialize(progress)
+         with lock:
+             check()
+-            if type(value) is not dict or value != _READY or value.get('productionReady') is not False:
++            if (type(value) is not dict or set(value) != set(_READY) | {'modelRevision'}
++                    or any(type(value[key]) is not type(expected) or value[key] != expected
++                        for key, expected in _READY.items())
++                    or type(value['modelRevision']) is not str
++                    or not re.fullmatch(r'[a-f0-9]{64}', value['modelRevision'])):
+                 raise WorkerError('INTERNAL_ERROR')
+         if request['method'] == 'mineru.ocr':
+             value = ocr(request['params'], progress)
+@@ -268,7 +273,7 @@ def run_worker(input_stream, output_stream):
+             result = value
+         else:
+             final_stage = 'ready'
+-            result = dict(_READY)
++            result = dict(value)
+         with lock:
+             check()
+             if stage_index != len(stages):
+@@ -279,10 +284,10 @@ def run_worker(input_stream, output_stream):
+             emit('result', result=result)
+         return 0
+     except BaseException as error:
+-        adapter = sys.modules.get('desensitizer_core.mineru_adapter')
+-        ocr_module = sys.modules.get('desensitizer_core.mineru_ocr')
++        adapter = sys.modules.get('desensitizer_core.paddle_adapter')
++        ocr_module = sys.modules.get('desensitizer_core.paddle_ocr')
+         error_types = tuple(error_type for error_type in
+-            (getattr(adapter, 'MineruError', None), getattr(ocr_module, 'OcrError', None)) if isinstance(error_type, type))
++            (getattr(adapter, 'PaddleError', None), getattr(ocr_module, 'OcrError', None)) if isinstance(error_type, type))
+         if isinstance(error, WorkerError):
+             code = error.code
+         elif error_types and isinstance(error, error_types):

@@ -140,7 +140,7 @@ def initialize(progress):
         raise RuntimeError("PRIVATE_STDIO_SENTINEL")
     progress("checking", 10)
     progress("loading-model", 40)
-    return dict(w._READY)
+    return dict(w._READY, modelRevision="a" * 64)
 w.initialize = initialize
 '''
         elif worker == "mineru_worker":
@@ -148,7 +148,7 @@ w.initialize = initialize
 def initialize(progress):
     progress("checking", 10)
     progress("loading-model", 40)
-    return dict(w._READY)
+    return dict(w._READY, modelRevision="a" * 64)
 w.initialize = initialize
 '''
         script += '''
@@ -180,7 +180,7 @@ os._exit(code)
                 self.assertEqual(actual[-1]["type"], "result")
                 self.assertEqual(actual[-1]["result"], {"core": "ready"} if worker == "sidecar_worker"
                     else {"engine": "mineru", "state": "ready", "device": "cpu",
-                          "modelRevision": "bff20d4ae2bf202df9f45284b4d43681555a97ed", "productionReady": False})
+                          "modelRevision": "a" * 64, "productionReady": False})
 
     def test_absent_handle_keeps_the_existing_nul_mode(self):
         for worker, method in (("sidecar_worker", "core.status"), ("mineru_worker", "mineru.initialize")):

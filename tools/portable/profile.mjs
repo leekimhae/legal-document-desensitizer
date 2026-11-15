@@ -23,6 +23,7 @@
 // from whatever is on the disk and is never built by this board.
 
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 export const TASK = 'T09.3';
 export const SCHEMA_VERSION = 1;
@@ -269,7 +270,7 @@ export const EXPECTED_BITING_EXCLUSIONS = [
 export const FORBIDDEN_ENTRY_PATTERNS = [
   {
     id: 'legacy-ocr-payload',
-    pattern: /(^|\/)\.runtime\/(mineru[^/]*(\/|$)|paddleocr-cpu\/packages\/(torch(vision|audio|gen)?|functorch|mineru(_vl_utils)?)([./-]|$))/i,
+    pattern: /(^|\/)\.runtime\/(mineru[^/]*(\/|$)|paddleocr-cpu\/(?:packages|python\/Lib\/site-packages)\/(torch(vision|audio|gen)?|functorch|mineru(_vl_utils)?)([./-]|$))/i,
   },
   { id: 'python-cache', pattern: /(^|\/)__pycache__(\/|$)|\.py[co]$/ },
   { id: 'test-corpus', pattern: /(^|\/)(tests?|fixtures?|__fixtures__)(\/|$)/i },
@@ -280,6 +281,63 @@ export const FORBIDDEN_ENTRY_PATTERNS = [
   { id: 'workspace-residue', pattern: /(^|\/)(node_modules|\.pnpm-store|\.runtime\/tmp|\.t0[0-9]\.|artifacts)(\/|$)/ },
   { id: 'os-junk', pattern: /(^|\/)(Thumbs\.db|desktop\.ini|\.DS_Store)$/ },
 ];
+
+const PADDLE_RUNTIME_PREFIX = '.runtime/paddleocr-cpu/';
+const PADDLE_WHEEL_PREFIX = `${PADDLE_RUNTIME_PREFIX}python/Lib/site-packages/`;
+const VERIFIED_PADDLE_ALLOWANCES = new WeakMap();
+
+/**
+ * Wheel resources can look like project tests or secrets. An exception is valid
+ * only for a complete full-profile runtime measured against the reviewed lock's
+ * exact bytes. Callers supply archive-measured entry digests, not just names.
+ */
+export function createPaddleRuntimeAllowance({profileId, lockBytes, expectedLockSha256, entries}) {
+  if (profileId !== 'full') return new Set();
+  const fail = () => { throw Error('PORTABLE_PADDLE_RUNTIME_INVENTORY'); };
+  if (!Buffer.isBuffer(lockBytes) || lockBytes.length > 16 * 1024**2
+      || !/^[a-f0-9]{64}$/.test(expectedLockSha256)
+      || createHash('sha256').update(lockBytes).digest('hex') !== expectedLockSha256) fail();
+  let lock;
+  try { lock = JSON.parse(lockBytes.toString('utf8')); } catch { fail(); }
+  if (lock?.schemaVersion !== 1 || !Array.isArray(lock.files) || !lock.files.length
+      || lock.files.length > 200000 || !Array.isArray(entries)) fail();
+  const index = (records, prefix = '') => {
+    const result = new Map(), folded = new Set();
+    for (const record of records) {
+      if (!record || typeof record.path !== 'string' || !record.path
+          || record.path.split('/').some(part => !part || part === '.' || part === '..'
+            || [...part].some(character => character.charCodeAt(0) < 32)
+            || /[\\:<>"|?*]/.test(part) || /[ .]$/.test(part))
+          || !Number.isSafeInteger(record.bytes) || record.bytes < 0
+          || !/^[a-f0-9]{64}$/.test(record.sha256)) fail();
+      const path = prefix + record.path;
+      if (folded.has(path.toLowerCase())) fail();
+      folded.add(path.toLowerCase()); result.set(path, record);
+    }
+    return result;
+  };
+  const expected = index(lock.files, PADDLE_RUNTIME_PREFIX);
+  const actual = index(entries.filter(record => record?.path?.startsWith(PADDLE_RUNTIME_PREFIX)));
+  if (actual.size !== expected.size) fail();
+  for (const [path, record] of expected) {
+    const measured = actual.get(path);
+    if (!measured || measured.bytes !== record.bytes || measured.sha256 !== record.sha256) fail();
+  }
+  const files = new Set([...expected.keys()].filter(path => path.startsWith(PADDLE_WHEEL_PREFIX)));
+  const allowance = Object.freeze({size: files.size});
+  VERIFIED_PADDLE_ALLOWANCES.set(allowance, files);
+  return allowance;
+}
+
+/** Only reviewed wheel test/certificate resources receive the narrow waiver. */
+export function forbiddenEntryHits(name, pinnedRuntimeFiles = new Set()) {
+  const rootPrefix = `${ARCHIVE_ROOT}/`;
+  const path = name.startsWith(rootPrefix) ? name.slice(rootPrefix.length) : name;
+  const verified = VERIFIED_PADDLE_ALLOWANCES.get(pinnedRuntimeFiles);
+  const pinnedWheel = path.startsWith(PADDLE_WHEEL_PREFIX) && verified?.has(path);
+  return FORBIDDEN_ENTRY_PATTERNS.filter(rule => rule.pattern.test(path)
+    && !(pinnedWheel && (rule.id === 'test-corpus' || rule.id === 'secret-ish'))).map(rule => rule.id);
+}
 
 /**
  * Hardware requirements.  `kind` separates two different sentences:

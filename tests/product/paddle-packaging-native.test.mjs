@@ -69,7 +69,9 @@ test('portable composition refuses legacy runtimes or Torch accidentally supplie
   put(root, 'references/runtime/python-3.12.10-embed-amd64.files.json', JSON.stringify({ version: '3.12.10', artifact: 'python.zip' }));
   put(root, 'out/main/index.js', 'import "zod";');
   put(root, P.LAUNCHER_SOURCE, '// synthetic fixture launcher');
-  for (const path of ['.runtime/mineru-3.4.5-cpu/python/python.exe', '.runtime/paddleocr-cpu/packages/torch/__init__.py']) {
+  for (const path of ['.runtime/mineru-3.4.5-cpu/python/python.exe', '.runtime/paddleocr-cpu/packages/torch/__init__.py',
+    '.runtime/paddleocr-cpu/python/Lib/site-packages/torch/__init__.py',
+    '.runtime/paddleocr-cpu/python/Lib/site-packages/mineru_vl_utils/__init__.py']) {
     put(root, path);
     assert.throws(() => composeArchive('full', { rootDir: root,
       selection: { selected: [{ path, source: join(root, path), role: 'runtime' },

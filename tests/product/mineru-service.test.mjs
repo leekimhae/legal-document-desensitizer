@@ -5,7 +5,7 @@ import { mkdtemp, writeFile, unlink, rm } from 'node:fs/promises';
 import { resolve, join, relative } from 'node:path';
 
 const loaded=await import('../../desktop/electron/sidecar/mineru-service.ts').catch(e=>{if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;});
-const ready={engine:'mineru',state:'ready',device:'cpu',modelRevision:'bff20d4ae2bf202df9f45284b4d43681555a97ed',productionReady:false};
+const ready={engine:'mineru',state:'ready',device:'cpu',modelRevision:'56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7',productionReady:false};
 const tick=()=>new Promise(r=>setImmediate(r));
 class Host extends EventEmitter {
   sent=[];input;job;reaped=false;

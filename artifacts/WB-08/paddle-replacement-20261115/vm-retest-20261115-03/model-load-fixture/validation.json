@@ -1,0 +1,39 @@
+{
+  "fixtureOnly": true,
+  "productChanges": false,
+  "vmOperated": false,
+  "hostExecuted": false,
+  "modelsConstructed": false,
+  "ocrExecuted": false,
+  "tests": [
+    {"command": "embedded Python 3.10.11 -B fixture_test.py", "passed": 6, "failed": 0},
+    {"command": "node --test controller_test.mjs", "passed": 3, "failed": 0}
+  ],
+  "redPhase": "Both test files first failed because the corresponding implementation module did not exist.",
+  "nativeCompile": {
+    "source": "Frozen candidate paddle-20261115-04 SidecarHost.cs, byte-for-byte copied into this fixture",
+    "sourceSHA256": "afecf028e6080f63f2789416b84e85ede393b8dd6ad808bcc946c4e7389ee19e",
+    "exitCode": 0,
+    "warnings": "Two existing CS0675 warnings at SidecarHost.cs line 150; no source change made.",
+    "localCompileCheckExecutableSHA256": "c9c704923f2b01fae76bc72f9e6860a85748c3a5e1f4b3632bf458e2449e960e",
+    "executableWasRun": false
+  },
+  "guestSteps": [
+    "Use only the separately extracted fixed installation C:\\PaddleManual-20261115\\Diagnostic-01\\CaseRedactor-Paddle.",
+    "Transfer fixture sources to C:\\Users\\Public\\Documents\\PaddleDiagnosticSetup-20261115-cb497133abba.",
+    "Run controller.mjs prepare using Node or the carried Electron executable with ELECTRON_RUN_AS_NODE=1. This authenticates the original nine trusted inputs, preserves the production worker, installs a diagnostic-only bootstrap and compiles DiagnosticHost.exe. It does not launch the host or models.",
+    "Review evidence/prepared.json, then run controller.mjs run once. The controller sends only mineru.initialize with empty params, records the natural worker exit and requests original native cleanup.",
+    "Read evidence/result.json and evidence/recovery.logs/<jobId>.stderr.log; optionally mirror evidence to the agreed guest results directory. The fixture cannot establish business acceptance."
+  ],
+  "safetyReview": [
+    "There is no root/path override argument; only the fixed independent Diagnostic-01 installation can be modified.",
+    "No production source, model, runtime, guard or policy is changed. Only this new fixture copy's fixed worker path is replaced, and its exact original bytes are preserved as diagnostic_production_worker.py.",
+    "DiagnosticHost uses the unchanged frozen production SidecarHost source: real AppContainer, Job, zero capabilities, fixed runtime verification, pinning, ACL grant, output handles and cleanup remain in force.",
+    "The original nine native trusted inputs remain in the hash table, with the diagnostic bootstrap hash replacing its worker entry and the preserved original worker added as a tenth trusted input.",
+    "The diagnostic bootstrap reuses the original strict worker protocol, main thread initialization, watchdog and private output redirection. It rejects OCR requests and replaces the OCR callback with an unconditional rejection.",
+    "The bootstrap performs the original runtime verification before any Paddle import, installs the original offline guards once, imports Paddle/PaddleOCR separately, then invokes the unmodified _load_client with cached imports.",
+    "Own diagnostic records contain phase, bounded exception class, numeric errno/winerror and at most twelve code frames. They omit exception messages, source text, locals and arbitrary external paths. Dependency warnings remain private native log content.",
+    "A successful initialize frame is labeled diagnostic-only by the controller and does not advance the single-item, six-item or R4 acceptance gates.",
+    "The setup and run are intentionally single use. Existing evidence prevents accidental retries; preserve a failure and use a separately reviewed new diagnostic fixture if another attempt is needed."
+  ]
+}

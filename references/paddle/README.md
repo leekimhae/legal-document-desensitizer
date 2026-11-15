@@ -21,7 +21,7 @@ python tools/paddle/acquire.py --assemble
 
 `runtime-lock.json` 记录运行时每个文件的相对路径、大小和 SHA-256；仅排除 `.pyc`、`.pyo` 与 `__pycache__`。每个模型的文件记录与顶层运行时记录使用相同的完整相对路径。`modelRevision` 为按模型顺序的模型记录使用 `sort_keys=True`、紧凑 JSON 编码后的 SHA-256。`model-lock.json` 同步该记录和官方参数哈希。
 
-`ocr-policy.json` 从当前 `references/mineru/ocr-policy.json` 原样复制；原策略文件未修改，允许的合成来源及 `productionReady: false` 保持原值。
+`ocr-policy.json` 保留原三份合成来源，另加入本次用户明确批准的两页PDF摘要`b5d6b2c4…5296ba`，与第10次冻结候选白名单一致；原MinerU策略文件未修改，`synthetic-ocr-only`及`productionReady: false`保持。
 
 ## 离线调用
 

@@ -103,7 +103,7 @@ export class MineruOcrService {
    const material=(await importedInputs(this.store,input.workspaceId,new Set([input.materialId]))).find(m=>m.materialId===input.materialId);
    if(!material||!material.path.toLowerCase().endsWith('.pdf'))throw new SidecarError('FORBIDDEN');
    assertParsingSource(material,options.expectedSource);
-   const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/mineru/ocr-policy.json'),'utf8')));
+   const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/paddle/ocr-policy.json'),'utf8')));
    if(!policy.allowedSourceSha256.includes(material.sha256))throw new SidecarError('FORBIDDEN');
    if(options.signal.aborted)throw new SidecarError('CANCELLED');
    diagnosticPhase='main-grant';note('main-grant','started');

@@ -1,0 +1,113 @@
+{
+  "task": "WB08-PADDLE-REPLACE-20261115",
+  "phase": "single",
+  "packageSha256": "42e1e6eced0c485c605e5bf68d11f099627da9ab5fb97478296bf848a5df7495",
+  "status": "FAIL",
+  "scope": "production import/parse only; not R4",
+  "install": "C:\\PaddleCandidate-02\\CaseRedactor-Paddle",
+  "networkProof": {
+    "machine": "DESKTOP-NTBK127",
+    "utc": "2026-11-15T06:00:33.4259717Z",
+    "connectedAdapters": 0,
+    "httpReachable": false,
+    "httpError": "未能解析此远程名称: 'www.python.org'",
+    "adapters": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2,
+        "InterfaceDescription": "Intel(R) 82574L Gigabit Network Connection"
+      }
+    ],
+    "phase": "single",
+    "vmwareCable": "user disconnected; guest media state confirms"
+  },
+  "items": [],
+  "workspace": {
+    "workspaceId": "03fbbc79-62f9-416f-8738-cf87a6697b9a",
+    "caseLabel": "Paddle-single-20261115",
+    "revision": 1,
+    "publication": "unpublished",
+    "storageFormat": "activation-v2"
+  },
+  "imported": {
+    "documents": [
+      {
+        "materialId": "994c0e23-cd7f-4948-8685-4a5e62c16309",
+        "name": "06-全新两页扫描-合成.pdf",
+        "bytes": 42675,
+        "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+        "extension": ".pdf",
+        "importedAt": "2026-11-15T06:00:38.799Z"
+      }
+    ],
+    "lastBatch": {
+      "batchId": "e24f87c0-f386-4b68-bbdd-25f0182ff5df",
+      "importedAt": "2026-11-15T06:00:38.799Z",
+      "accepted": 1,
+      "rejected": []
+    }
+  },
+  "batchId": "c8097b29-6798-4c6d-a339-f2b88433bf8e",
+  "batchDurationMs": 69654.2394,
+  "batch": {
+    "batchId": "c8097b29-6798-4c6d-a339-f2b88433bf8e",
+    "workspaceId": "03fbbc79-62f9-416f-8738-cf87a6697b9a",
+    "state": "failed",
+    "items": [
+      {
+        "materialId": "994c0e23-cd7f-4948-8685-4a5e62c16309",
+        "state": "failed",
+        "stage": "checking",
+        "percent": 10,
+        "route": {
+          "schemaVersion": 1,
+          "policyVersion": "pdf-route-v1",
+          "workspaceId": "03fbbc79-62f9-416f-8738-cf87a6697b9a",
+          "materialId": "994c0e23-cd7f-4948-8685-4a5e62c16309",
+          "routeJobId": "22fd167f-a742-4f5e-8446-c165ce5ccba6",
+          "completedAt": "2026-11-15T06:01:47.532Z",
+          "durationMs": 53486,
+          "mode": "auto",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "paddleocr-3.7.0",
+              "durationMs": 40096,
+              "status": "failed",
+              "jobId": "9dea4908-022a-42cc-b839-d43a612bf03f",
+              "errorCode": "ISOLATION_REQUIRED"
+            }
+          ],
+          "status": "failed",
+          "finalEngine": null,
+          "errorCode": "ISOLATION_REQUIRED",
+          "failureStage": "engine",
+          "productionReady": false,
+          "sample": {
+            "policyVersion": "pdf-route-v1",
+            "pageCount": 2,
+            "samplePages": [
+              1,
+              2
+            ],
+            "reasons": [
+              "IMAGE_DOMINANT",
+              "NO_TEXT_LAYER"
+            ],
+            "preferredEngine": "mineru"
+          },
+          "quality": null
+        },
+        "errorCode": "ISOLATION_REQUIRED"
+      }
+    ],
+    "errorCode": "ISOLATION_REQUIRED"
+  },
+  "error": {
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failed'\n- 'completed'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failed'\n- 'completed'\n\n    at file:///C:/PaddleCandidate-02/CaseRedactor-Paddle/out/main/paddle-smoke.js:133:10"
+  },
+  "cleanupError": "缺少必要的进程隔离。",
+  "completed": "2026-11-15T06:01:49.528Z"
+}

@@ -1,0 +1,80 @@
+﻿{
+    "status":  "FAIL",
+    "error":  {
+                  "message":  "Expected values to be strictly equal:\n+ actual - expected\n\n+ \u0027failed\u0027\n- \u0027completed\u0027\n",
+                  "stack":  "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \u0027failed\u0027\n- \u0027completed\u0027\n\n    at file:///C:/PaddleCandidate-02/CaseRedactor-Paddle/out/main/paddle-smoke.js:133:10"
+              },
+    "routes":  [
+                   {
+                       "schemaVersion":  1,
+                       "policyVersion":  "pdf-route-v1",
+                       "workspaceId":  "03fbbc79-62f9-416f-8738-cf87a6697b9a",
+                       "materialId":  "994c0e23-cd7f-4948-8685-4a5e62c16309",
+                       "routeJobId":  "22fd167f-a742-4f5e-8446-c165ce5ccba6",
+                       "completedAt":  "2026-11-15T06:01:47.532Z",
+                       "durationMs":  53486,
+                       "mode":  "auto",
+                       "attempts":  [
+                                        {
+                                            "engine":  "mineru",
+                                            "engineVersion":  "paddleocr-3.7.0",
+                                            "durationMs":  40096,
+                                            "status":  "failed",
+                                            "jobId":  "9dea4908-022a-42cc-b839-d43a612bf03f",
+                                            "errorCode":  "ISOLATION_REQUIRED"
+                                        }
+                                    ],
+                       "status":  "failed",
+                       "finalEngine":  null,
+                       "errorCode":  "ISOLATION_REQUIRED",
+                       "failureStage":  "engine",
+                       "productionReady":  false,
+                       "sourceSha256":  "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+                       "sample":  {
+                                      "policyVersion":  "pdf-route-v1",
+                                      "pageCount":  2,
+                                      "totalChars":  0,
+                                      "samplePages":  [
+                                                          1,
+                                                          2
+                                                      ],
+                                      "pages":  [
+                                                    {
+                                                        "page":  1,
+                                                        "chars":  0,
+                                                        "badChars":  0,
+                                                        "imageCoveragePermille":  1000,
+                                                        "reasons":  [
+                                                                        "IMAGE_DOMINANT",
+                                                                        "NO_TEXT_LAYER"
+                                                                    ]
+                                                    },
+                                                    {
+                                                        "page":  2,
+                                                        "chars":  0,
+                                                        "badChars":  0,
+                                                        "imageCoveragePermille":  1000,
+                                                        "reasons":  [
+                                                                        "IMAGE_DOMINANT",
+                                                                        "NO_TEXT_LAYER"
+                                                                    ]
+                                                    }
+                                                ],
+                                      "reasons":  [
+                                                      "IMAGE_DOMINANT",
+                                                      "NO_TEXT_LAYER"
+                                                  ],
+                                      "preferredEngine":  "mineru",
+                                      "sourceSha256":  "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba"
+                                  }
+                   }
+               ],
+    "tasks":  [
+                  {
+                      "state":  "Running",
+                      "info":  {
+                                   "LastTaskResult":  267009
+                               }
+                  }
+              ]
+}

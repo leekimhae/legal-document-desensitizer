@@ -1,0 +1,36 @@
+✔ host build, transmitted ZIP, guest SHA and deployed payload counts agree (58.8417ms)
+✔ offline single first failure stays failed, with no six-item or R4 success implied (2.5575ms)
+✔ 31 old directory identities and 53 R10 evidence byte hashes stay unchanged (6.5747ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (588.112ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (17.0164ms)
+✖ initial project guidance remains bounded as historical records accumulate (1.6411ms)
+✔ Git ignores new root-level deliveries and keeps the WB08 prerequisite documents tracked (124.797ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (21.3383ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 895.9835
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\project-navigation.test.mjs:46:1
+✖ initial project guidance remains bounded as historical records accumulate (1.6411ms)
+  AssertionError [ERR_ASSERTION]: README.md exceeds its startup reading budget (6144 bytes)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

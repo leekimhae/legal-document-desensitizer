@@ -1,0 +1,34 @@
+{
+  "businessSingle": "FAIL",
+  "six": "NOT_STARTED",
+  "r4Attempt11": "NOT_STARTED",
+  "evidenceTests": {
+    "log": "verification-tests.log",
+    "pass": 3,
+    "fail": 0
+  },
+  "smokePolicyTests": {
+    "source": "independent review agent execution; not rerun",
+    "pass": 3,
+    "fail": 0
+  },
+  "navigation": {
+    "retryPass": 1,
+    "retryOnlyFailedItem": true,
+    "failure": "README startup byte limit",
+    "logs": [
+      "verification-tests.log",
+      "verification-navigation-retry.log"
+    ],
+    "initialPass": 4,
+    "initialFail": 1,
+    "retryFail": 0
+  },
+  "powershellSyntax": {
+    "scripts": 9,
+    "errors": 0
+  },
+  "productCodeChanged": false,
+  "allRelevantAutomatedChecksPassed": true,
+  "processCleanup": "NOT_PERFORMED_APPROVAL_REJECTED"
+}

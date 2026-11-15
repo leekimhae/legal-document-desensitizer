@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-11-15",
+  "scope": "只审计既有原始会话日志和本轮传输结果；未由本审计操作虚拟机或重试网络。",
+  "conclusion": {
+    "classification": "CODEX_TASK_COMPLETION_ERROR",
+    "confirmed": "13:30:59及后两次重试的Bad Request均来自Codex task_complete.error；最后的VMware界面工具已成功返回，未发现该错误由stage-file或客机连接命令结构化返回。",
+    "unknown": "日志未提供HTTP接口地址、状态码或后台请求ID，不能确定具体API端点或根因。上轮stage-file只有运行中结果，没有最终退出或客机校验结果；上轮传输最终状态未知。",
+    "originalTransferFinalStatus": "UNKNOWN"
+  },
+  "priorTaskErrors": [
+    {
+      "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T11-57-43-01a1dd5a-951a-7d82-8a55-8bbe4f67390b.jsonl",
+      "line": 1685,
+      "timeUtc": "2026-11-15T05:30:59.829Z",
+      "timeBeijing": "2026-11-15T13:30:59.8290000+08:00",
+      "eventType": "task_complete",
+      "rawError": {
+        "message": "{\"detail\":\"Bad Request\"}",
+        "codex_error_info": "other"
+      },
+      "rootTurnId": "01a1dd76-8236-7e42-b065-3dcda371bcf1",
+      "durationMs": 3765764,
+      "toolCallsDuringRetry": null
+    },
+    {
+      "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T11-57-43-01a1dd5a-951a-7d82-8a55-8bbe4f67390b.jsonl",
+      "line": 1692,
+      "timeUtc": "2026-11-15T05:39:39.006Z",
+      "timeBeijing": "2026-11-15T13:39:39.0060000+08:00",
+      "eventType": "task_complete",
+      "rawError": {
+        "message": "{\"detail\":\"Bad Request\"}",
+        "codex_error_info": "other"
+      },
+      "rootTurnId": "01a1ddb7-da6f-7851-8d4e-4fb71e7a4d03",
+      "durationMs": 2777,
+      "toolCallsDuringRetry": 0
+    },
+    {
+      "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T11-57-43-01a1dd5a-951a-7d82-8a55-8bbe4f67390b.jsonl",
+      "line": 1698,
+      "timeUtc": "2026-11-15T05:41:03.571Z",
+      "timeBeijing": "2026-11-15T13:41:03.5710000+08:00",
+      "eventType": "task_complete",
+      "rawError": {
+        "message": "{\"detail\":\"Bad Request\"}",
+        "codex_error_info": "other"
+      },
+      "rootTurnId": "01a1ddb9-230d-7a63-a8df-6ebbff1014d2",
+      "durationMs": 2863,
+      "toolCallsDuringRetry": 0
+    }
+  ],
+  "priorTransfer": {
+    "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T11-57-43-01a1dd5a-951a-7d82-8a55-8bbe4f67390b.jsonl",
+    "action": "stage-file",
+    "request": {
+      "line": 1637,
+      "timeUtc": "2026-11-15T05:27:31.583Z",
+      "timeBeijing": "2026-11-15T13:27:31.5830000+08:00"
+    },
+    "rawToolCall": "text(await tools.exec_command({cmd:\"$session='C:\\\\VMs\\\\WB08-Acceptance-20261113\\\\guest-connection-session-20261113'\\n$out=Join-Path $session 'outbox\\\\PaddleOCR-offline-20261115-02.zip'\\nif(Test-Path -LiteralPath $out){throw 'TRANSFER_SOURCE_EXISTS'}\\nCopy-Item -LiteralPath '.task-work/paddle-build/paddle-20261115-02/PaddleOCR-offline-20261115.zip' -Destination $out\\nif((Get-FileHash -LiteralPath $out -Algorithm SHA256).Hash.ToLowerInvariant() -cne '42e1e6eced0c485c605e5bf68d11f099627da9ab5fb97478296bf848a5df7495'){throw 'TRANSFER_COPY_SHA'}\\n$p=@{hostPath=$out;guestPath='C:\\\\Users\\\\Public\\\\Documents\\\\WB08-Acceptance\\\\PaddleOCR-offline-20261115-02.zip'}|ConvertTo-Json -Compress\\n& (Join-Path $session 'Invoke-GuestConnection.ps1') -Action stage-file -PayloadJson $p -TimeoutSeconds 650\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"将已逐项核验的新Paddle离线便携包通过现有VMware文件通道传入指定客机的新文件；不覆盖旧包、不修改网络或案件。\",\"yield_time_ms\":10000,\"max_output_tokens\":1200}));\ntext(await tools.clock__curr_time({}));\n",
+    "hostPath": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-session-20261113\\outbox\\PaddleOCR-offline-20261115-02.zip",
+    "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\PaddleOCR-offline-20261115-02.zip",
+    "expectedPackageSha256": "42e1e6eced0c485c605e5bf68d11f099627da9ab5fb97478296bf848a5df7495",
+    "timeoutSeconds": 650,
+    "startResult": {
+      "source": {
+        "line": 1639,
+        "timeUtc": "2026-11-15T05:27:48.881Z",
+        "timeBeijing": "2026-11-15T13:27:48.8810000+08:00"
+      },
+      "rawText": [
+        "Script completed\nWall time 17.3 seconds\nOutput:\n",
+        "{\"chunk_id\":\"853557\",\"wall_time_seconds\":10.0064483,\"session_id\":35736,\"original_token_count\":0,\"output\":\"\"}",
+        "{\"current_time\":\"2026-11-15 05:27:48 UTC\"}"
+      ]
+    },
+    "lastPoll": {
+      "source": {
+        "line": 1658,
+        "timeUtc": "2026-11-15T05:29:48.127Z",
+        "timeBeijing": "2026-11-15T13:29:48.1270000+08:00"
+      },
+      "rawText": [
+        "Script completed\nWall time 5.3 seconds\nOutput:\n",
+        "{}",
+        "{\"chunk_id\":\"ed57e8\",\"wall_time_seconds\":5.0134496,\"session_id\":35736,\"original_token_count\":0,\"output\":\"\"}"
+      ]
+    },
+    "sessionId": 35736,
+    "finalStatus": "UNKNOWN"
+  },
+  "lastSuccessfulToolBeforeError": {
+    "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T11-57-43-01a1dd5a-951a-7d82-8a55-8bbe4f67390b.jsonl",
+    "request": {
+      "line": 1680,
+      "timeUtc": "2026-11-15T05:30:56.490Z",
+      "timeBeijing": "2026-11-15T13:30:56.4900000+08:00"
+    },
+    "tool": "mcp__node_repl__js",
+    "rawToolCall": "const r=await tools.mcp__node_repl__js({code:\"await sky.click({window:vmState.window,screenshotId:vmState.screenshots[0].id,x:207,y:39}); globalThis.vmState=await sky.get_window_state({window:vmWindow,include_screenshot:true,include_text:true}); globalThis.vmWindow=vmState.window; nodeRepl.write(String(vmState.accessibility?.tree||''));\",title:\"打开 VMware 设备菜单\"});for(const c of r.content??[]){if(c.type===\"image\")image(c);else if(c.type===\"text\")text(c.text);}\n",
+    "result": {
+      "line": 1683,
+      "timeUtc": "2026-11-15T05:30:57.057Z",
+      "timeBeijing": "2026-11-15T13:30:57.0570000+08:00"
+    },
+    "rawCompletionText": "Script completed\nWall time 0.3 seconds\nOutput:\n",
+    "rawWindowHeader": "Window: \"案件脱敏软件-独立验收-20261113 - VMware Workstation\", App: vmware.exe.",
+    "limit": "仅证明该次宿主VMware窗口操作成功返回，不推断客机传输或网络状态。"
+  },
+  "earlierApprovalFailure": {
+    "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T11-57-43-01a1dd5a-951a-7d82-8a55-8bbe4f67390b.jsonl",
+    "request": {
+      "line": 131,
+      "timeUtc": "2026-11-15T04:04:55.661Z",
+      "timeBeijing": "2026-11-15T12:04:55.6610000+08:00"
+    },
+    "action": "fetch-file",
+    "requestCallId": "call_69a3f52780224ae2841aa0c8e9f53bdb",
+    "rawToolCall": "text(await tools.exec_command({cmd:\"$payload=@{guestPath='C:\\\\Users\\\\Public\\\\Documents\\\\WB08-Acceptance\\\\results\\\\paddle-probe-20261115.json';hostPath='C:\\\\VMs\\\\WB08-Acceptance-20261113\\\\guest-connection-session-20261113\\\\inbox\\\\paddle-probe-20261115.json'}|ConvertTo-Json -Compress\\n& 'C:\\\\VMs\\\\WB08-Acceptance-20261113\\\\guest-connection-session-20261113\\\\Invoke-GuestConnection.ps1' -Action fetch-file -PayloadJson $payload -TimeoutSeconds 15\\nGet-Content -LiteralPath 'C:\\\\VMs\\\\WB08-Acceptance-20261113\\\\guest-connection-session-20261113\\\\inbox\\\\paddle-probe-20261115.json'\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"回收虚拟机只读环境检查结果，确定独立测试安装路径与下载方式。\",\"max_output_tokens\":2200,\"yield_time_ms\":10000}));\n",
+    "failure": {
+      "line": 133,
+      "timeUtc": "2026-11-15T04:04:57.429Z",
+      "timeBeijing": "2026-11-15T12:04:57.4290000+08:00"
+    },
+    "rawToolError": "Script error:\nexec_command failed: CreateProcess { message: \"Rejected(\\\"Automatic approval review failed: {\\\\\\\"detail\\\\\\\":\\\\\\\"Bad Request\\\\\\\"}\\\\nThe action was not executed because automatic approval review could not be completed. This is a review failure, not a determination that the action is unsafe. Do not bypass the approval check; resolve the error or ask the user for guidance.\\\")\" }",
+    "actionExecuted": false,
+    "interpretation": "独立环境检查JSON回收时自动审批服务失败，不是13:30的554MB包传输回合错误，也不是安全性判定。",
+    "retry": {
+      "request": {
+        "line": 139,
+        "timeUtc": "2026-11-15T04:05:10.358Z",
+        "timeBeijing": "2026-11-15T12:05:10.3580000+08:00"
+      },
+      "rawToolCall": "text(await tools.exec_command({cmd:\"& 'C:\\\\VMs\\\\WB08-Acceptance-20261113\\\\guest-connection-session-20261113\\\\Invoke-GuestConnection.ps1' -Action fetch-file -PayloadJson '{\\\"guestPath\\\":\\\"C:\\\\\\\\Users\\\\\\\\Public\\\\\\\\Documents\\\\\\\\WB08-Acceptance\\\\\\\\results\\\\\\\\paddle-probe-20261115.json\\\",\\\"hostPath\\\":\\\"C:\\\\\\\\VMs\\\\\\\\WB08-Acceptance-20261113\\\\\\\\guest-connection-session-20261113\\\\\\\\inbox\\\\\\\\paddle-probe-20261115.json\\\"}' -TimeoutSeconds 15\",\"sandbox_permissions\":\"require_escalated\",\"justification\":\"重试前次因审批服务 Bad Request 未执行的同一个只读结果回收动作；仅复制本次虚拟机环境检查 JSON 到连接 inbox。\",\"max_output_tokens\":1200,\"yield_time_ms\":10000}));\n",
+      "result": {
+        "line": 142,
+        "timeUtc": "2026-11-15T04:05:16.542Z",
+        "timeBeijing": "2026-11-15T12:05:16.5420000+08:00"
+      },
+      "clientExitCode": 0,
+      "rawOutput": "{\"requestId\":\"87e51b44080a4e6c947c7a17a69c6298\",\"ok\":true,\"data\":{\"exitCode\":0,\"output\":\"\"},\"error\":\"\",\"time\":\"2026-11-15T12:05:16.4532502+08:00\"}\r\n",
+      "rawReply": {
+        "requestId": "87e51b44080a4e6c947c7a17a69c6298",
+        "ok": true,
+        "data": {
+          "exitCode": 0,
+          "output": ""
+        },
+        "error": "",
+        "time": "2026-11-15T12:05:16.4532502+08:00"
+      },
+      "replyTimeBeijing": "2026-11-15T12:05:16.4532502+08:00",
+      "replyTimeUtc": "2026-11-15T04:05:16.0000000+00:00",
+      "status": "SUCCESS"
+    }
+  },
+  "currentRetry": {
+    "ping": {
+      "sourceLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T13-41-25-01a1ddb9-850c-7b83-92b6-e73b007233c5.jsonl",
+      "source": {
+        "line": 95,
+        "timeUtc": "2026-11-15T05:45:42.405Z",
+        "timeBeijing": "2026-11-15T13:45:42.4050000+08:00"
+      },
+      "clientExitCode": 0,
+      "rawOutput": "{\"requestId\":\"8b6a5d853d844145b3054cccb76ac559\",\"ok\":true,\"data\":{\"credentialSaved\":false,\"state\":\"READY\"},\"error\":\"\",\"time\":\"2026-11-15T13:45:28.0939624+08:00\"}\r\n",
+      "rawReply": {
+        "requestId": "8b6a5d853d844145b3054cccb76ac559",
+        "ok": true,
+        "data": {
+          "credentialSaved": false,
+          "state": "READY"
+        },
+        "error": "",
+        "time": "2026-11-15T13:45:28.0939624+08:00"
+      },
+      "replyTimeBeijing": "2026-11-15T13:45:28.0939624+08:00",
+      "replyTimeUtc": "2026-11-15T05:45:28.0000000+00:00",
+      "status": "SUCCESS"
+    },
+    "stageFile": {
+      "sourceFile": "artifacts/WB-08/paddle-replacement-20261115/vm-transfer-20261115/stage-retry.stdout.json",
+      "sourceFileLine": 1,
+      "corroboratingLog": "E:\\CodexData\\Home\\sessions\\2026\\11\\15\\rollout-2026-11-15T13-41-25-01a1ddb9-850c-7b83-92b6-e73b007233c5.jsonl",
+      "corroboratingLogLine": 238,
+      "rawOutput": "{\"requestId\":\"66e05abc3a13468f9f3c3e3fdc6175a8\",\"ok\":true,\"data\":{\"exitCode\":0,\"output\":\"\"},\"error\":\"\",\"time\":\"2026-11-15T13:51:10.1837696+08:00\"}\r\n",
+      "rawReply": {
+        "requestId": "66e05abc3a13468f9f3c3e3fdc6175a8",
+        "ok": true,
+        "data": {
+          "exitCode": 0,
+          "output": ""
+        },
+        "error": "",
+        "time": "2026-11-15T13:51:10.1837696+08:00"
+      },
+      "replyTimeBeijing": "2026-11-15T13:51:10.1837696+08:00",
+      "replyTimeUtc": "2026-11-15T05:51:10.0000000+00:00",
+      "clientExitCode": 0,
+      "status": "SUCCESS",
+      "limit": "此处仅记录stage-file成功回执；客机包SHA256、解包、自检及业务解析结果由本轮其他证据记录，不从本回执推断。"
+    }
+  },
+  "boundaries": [
+    "两次后续旧会话重试在task_started后未出现工具调用，不能当作传输重试。",
+    "本轮成功不补写上轮未知终态。",
+    "本审计不证明第11次R4准入或完成。"
+  ]
+}

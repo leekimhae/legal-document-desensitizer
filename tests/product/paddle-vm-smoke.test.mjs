@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {checkOcrText,checkOrdinaryText,selectedSamples,assertPhaseAdmission} from '../../tools/paddle/vm-smoke-policy.mjs';
+import {checkOcrText,checkOrdinaryText,selectedSamples,assertPhaseAdmission,paddleTestRoot} from '../../tools/paddle/vm-smoke-policy.mjs';
 
 test('six-material admission requires same-package successful single PDF first',()=>{
  assert.throws(()=>assertPhaseAdmission('six',null,'a'.repeat(64)),/SINGLE_REQUIRED/);
@@ -9,6 +9,8 @@ test('six-material admission requires same-package successful single PDF first',
  assert.throws(()=>selectedSamples('r4'),/PHASE/);
  assert.equal(selectedSamples('single').length,1);
  assert.equal(selectedSamples('six').length,6);
+ assert.equal(paddleTestRoot('a'.repeat(64)),'C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-aaaaaaaaaaaa');
+ assert.throws(()=>paddleTestRoot('../bad'),/PACKAGE_SHA/);
 });
 test('ordinary materials retain their reference facts instead of passing on engine status alone',()=>{
  const expected='合成采购事实\n仅用于测试，不含真实案件信息。\n星河公司采购办公用品，金额100元。\n联系邮箱：alpha@example.com';

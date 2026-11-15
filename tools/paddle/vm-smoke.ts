@@ -10,15 +10,15 @@ import {ParsingBatchService} from '../../desktop/electron/sidecar/parsing-batch-
 import {routeRecordSchema} from '../../desktop/shared/routing-contract.ts';
 import {ocrDocumentSchema} from '../../desktop/shared/ocr-contract.ts';
 // @ts-ignore -- reviewed local pure policy, also tested directly by Node.
-import {selectedSamples,assertPhaseAdmission,checkOcrText,checkOrdinaryText} from './vm-smoke-policy.mjs';
+import {selectedSamples,assertPhaseAdmission,checkOcrText,checkOrdinaryText,paddleTestRoot} from './vm-smoke-policy.mjs';
 
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 const install=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const testRoot='C:\\Users\\Public\\Documents\\PaddleProductTest-20261115';
 const samples='C:\\WB08独立验收-R4-20261113\\WB08终测-20261112\\materials\\positive';
 const args=process.argv.slice(2);
 assert.equal(args.length,2,'phase and package SHA required');
 const [phase,packageSha256]=args;
+const testRoot=paddleTestRoot(packageSha256);
 assert.equal(process.env.COMPUTERNAME,'DESKTOP-NTBK127');
 assert.ok(/^[\x20-\x7e]+$/.test(install),'ASCII installation root required');
 const prior=phase==='six'?JSON.parse(await readFile(join(testRoot,'single','report.json'),'utf8')):null;

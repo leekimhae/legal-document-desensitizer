@@ -7,6 +7,10 @@ export const SAMPLES=Object.freeze([
  ['06-全新两页扫描-合成.pdf','b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba'],
 ]);
 export function selectedSamples(phase){if(phase==='single')return SAMPLES.slice(-1);if(phase==='six')return SAMPLES;throw Error('PHASE');}
+export function paddleTestRoot(packageSha256){
+ if(!/^[a-f0-9]{64}$/.test(packageSha256))throw Error('PACKAGE_SHA');
+ return `C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-${packageSha256.slice(0,12)}`;
+}
 export function assertPhaseAdmission(phase,prior,packageSha256){
  selectedSamples(phase);
  if(!/^[a-f0-9]{64}$/.test(packageSha256))throw Error('PACKAGE_SHA');

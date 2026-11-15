@@ -284,16 +284,18 @@ export const FORBIDDEN_ENTRY_PATTERNS = [
 
 const PADDLE_RUNTIME_PREFIX = '.runtime/paddleocr-cpu/';
 const PADDLE_WHEEL_PREFIX = `${PADDLE_RUNTIME_PREFIX}python/Lib/site-packages/`;
-const VERIFIED_PADDLE_ALLOWANCES = new WeakMap();
+const MARKITDOWN_RUNTIME_PREFIX = '.runtime/markitdown-0.1.7/';
+const VERIFIED_RUNTIME_ALLOWANCES = new WeakMap();
 
 /**
  * Wheel resources can look like project tests or secrets. An exception is valid
  * only for a complete full-profile runtime measured against the reviewed lock's
  * exact bytes. Callers supply archive-measured entry digests, not just names.
  */
-export function createPaddleRuntimeAllowance({profileId, lockBytes, expectedLockSha256, entries}) {
+function createLockedRuntimeAllowance(runtimePrefix, resourcePrefix, engine,
+  {profileId, lockBytes, expectedLockSha256, entries}) {
   if (profileId !== 'full') return new Set();
-  const fail = () => { throw Error('PORTABLE_PADDLE_RUNTIME_INVENTORY'); };
+  const fail = () => { throw Error(`PORTABLE_${engine}_RUNTIME_INVENTORY`); };
   if (!Buffer.isBuffer(lockBytes) || lockBytes.length > 16 * 1024**2
       || !/^[a-f0-9]{64}$/.test(expectedLockSha256)
       || createHash('sha256').update(lockBytes).digest('hex') !== expectedLockSha256) fail();
@@ -316,25 +318,32 @@ export function createPaddleRuntimeAllowance({profileId, lockBytes, expectedLock
     }
     return result;
   };
-  const expected = index(lock.files, PADDLE_RUNTIME_PREFIX);
-  const actual = index(entries.filter(record => record?.path?.startsWith(PADDLE_RUNTIME_PREFIX)));
+  const expected = index(lock.files, runtimePrefix);
+  const actual = index(entries.filter(record => record?.path?.startsWith(runtimePrefix)));
   if (actual.size !== expected.size) fail();
   for (const [path, record] of expected) {
     const measured = actual.get(path);
     if (!measured || measured.bytes !== record.bytes || measured.sha256 !== record.sha256) fail();
   }
-  const files = new Set([...expected.keys()].filter(path => path.startsWith(PADDLE_WHEEL_PREFIX)));
+  const files = new Set([...expected.keys()].filter(path => path.startsWith(resourcePrefix)));
   const allowance = Object.freeze({size: files.size});
-  VERIFIED_PADDLE_ALLOWANCES.set(allowance, files);
+  VERIFIED_RUNTIME_ALLOWANCES.set(allowance, files);
   return allowance;
 }
 
+export function createPaddleRuntimeAllowance(input) {
+  return createLockedRuntimeAllowance(PADDLE_RUNTIME_PREFIX, PADDLE_WHEEL_PREFIX, 'PADDLE', input);
+}
+
+export function createMarkitdownRuntimeAllowance(input) {
+  return createLockedRuntimeAllowance(MARKITDOWN_RUNTIME_PREFIX, MARKITDOWN_RUNTIME_PREFIX, 'MARKITDOWN', input);
+}
+
 /** Only reviewed wheel test/certificate resources receive the narrow waiver. */
-export function forbiddenEntryHits(name, pinnedRuntimeFiles = new Set()) {
+export function forbiddenEntryHits(name, ...pinnedRuntimeAllowances) {
   const rootPrefix = `${ARCHIVE_ROOT}/`;
   const path = name.startsWith(rootPrefix) ? name.slice(rootPrefix.length) : name;
-  const verified = VERIFIED_PADDLE_ALLOWANCES.get(pinnedRuntimeFiles);
-  const pinnedWheel = path.startsWith(PADDLE_WHEEL_PREFIX) && verified?.has(path);
+  const pinnedWheel = pinnedRuntimeAllowances.some(allowance => VERIFIED_RUNTIME_ALLOWANCES.get(allowance)?.has(path));
   return FORBIDDEN_ENTRY_PATTERNS.filter(rule => rule.pattern.test(path)
     && !(pinnedWheel && (rule.id === 'test-corpus' || rule.id === 'secret-ish'))).map(rule => rule.id);
 }

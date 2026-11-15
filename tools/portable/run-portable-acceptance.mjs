@@ -830,31 +830,38 @@ async function run() {
   const allowedPrefixes = P.ALLOWED_ENTRY_PREFIXES.map((prefix) => P.archiveNameFor(prefix));
   const allowedEntries = listingNames.filter((name) => allowedPrefixes.some((prefix) => name.startsWith(prefix)));
   const allowance = new Set(allowedEntries);
-  let pinnedPaddleResources = new Set(), paddleInventoryError = null;
+  const pinnedRuntimeResources = [];
   if (manifest.profile === 'full') {
+   for (const runtime of [
+    {id:'paddle', label:'Paddle', prefix:'.runtime/paddleocr-cpu/', lockPath:'references/paddle/runtime-lock.json', create:P.createPaddleRuntimeAllowance},
+    {id:'markitdown', label:'MarkItDown', prefix:'.runtime/markitdown-0.1.7/', lockPath:'references/markitdown/runtime-lock.json', create:P.createMarkitdownRuntimeAllowance},
+   ]) {
+    let resources, inventoryError = null;
     try {
-      const lockPath = 'references/paddle/runtime-lock.json';
+      const lockPath = runtime.lockPath;
       const lock = readEntry(built.archive, P.archiveNameFor(lockPath));
-      if (!lock.sizeAgrees || !lock.crcAgrees) throw Error('PORTABLE_PADDLE_RUNTIME_LOCK');
-      const runtimePrefix = P.archiveNameFor('.runtime/paddleocr-cpu/');
+      if (!lock.sizeAgrees || !lock.crcAgrees) throw Error(`PORTABLE_${runtime.id.toUpperCase()}_RUNTIME_LOCK`);
+      const runtimePrefix = P.archiveNameFor(runtime.prefix);
       const runtimeEntries = listingNames.filter(name => name.startsWith(runtimePrefix)).map(name => {
         if (measuredPayloadEntries.has(name)) return measuredPayloadEntries.get(name);
         const read = readEntry(built.archive, name);
         return {path: name.slice(P.ARCHIVE_ROOT.length + 1),
           bytes: read.sizeAgrees && read.crcAgrees ? read.data.length : -1, sha256: read.sha256};
       });
-      pinnedPaddleResources = P.createPaddleRuntimeAllowance({profileId: manifest.profile,
+      resources = runtime.create({profileId: manifest.profile,
         lockBytes: lock.data, expectedLockSha256: sha256File(join(ROOT, lockPath)), entries: runtimeEntries});
-    } catch (error) { paddleInventoryError = failureCode(error); }
-    check('paddle-runtime-matches-the-reviewed-lock', paddleInventoryError === null,
-      paddleInventoryError === null
-        ? `完整 Paddle 运行时逐文件匹配审核锁；${pinnedPaddleResources.size} 个 wheel 资源按精确摘要限定`
-        : `Paddle 运行时清单无法匹配审核锁：${paddleInventoryError}`);
+    } catch (error) { inventoryError = failureCode(error); }
+    check(`${runtime.id}-runtime-matches-the-reviewed-lock`, inventoryError === null,
+      inventoryError === null
+        ? `完整 ${runtime.label} 运行时逐文件匹配审核锁；${resources.size} 个 wheel 资源按精确摘要限定`
+        : `${runtime.label} 运行时清单无法匹配审核锁：${inventoryError}`);
+    if (inventoryError === null) pinnedRuntimeResources.push(resources);
+   }
   }
   const forbiddenHits = [];
   for (const name of listingNames) {
     if (allowance.has(name)) continue;
-    for (const id of P.forbiddenEntryHits(name, pinnedPaddleResources)) forbiddenHits.push(`${name}（${id}）`);
+    for (const id of P.forbiddenEntryHits(name, ...pinnedRuntimeResources)) forbiddenHits.push(`${name}（${id}）`);
   }
   check('no-archive-entry-matches-a-forbidden-pattern',
     forbiddenHits.length === 0 && allowedEntries.length > 0,
@@ -862,7 +869,7 @@ async function run() {
       ? `${listingNames.length - allowedEntries.length} 个条目逐条过了 ${P.FORBIDDEN_ENTRY_PATTERNS.length} 类禁忌形状`
         + `（解释器缓存、测试语料、密钥、工作区残留、系统残留），一个都没命中；`
         + `另有 ${allowedEntries.length} 个条目属于声明允许的依赖目录 ${P.ALLOWED_ENTRY_PREFIXES.join('、')}，按名字放行`
-        + (pinnedPaddleResources.size ? '；仅通过完整审核锁匹配的 Paddle wheel 测试/证书资源获限定豁免' : '')
+        + (pinnedRuntimeResources.length ? '；仅通过完整审核锁匹配的 Paddle/MarkItDown wheel 测试/证书资源获限定豁免' : '')
       : `压缩包里有禁忌条目：${forbiddenHits.slice(0, 6).join('、') || `没有命中，但允许清单放行了 ${allowedEntries.length} 个条目，`
         + '于是这条规则的放行是空的、不构成测量'}`);
 

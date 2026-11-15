@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import * as P from '../../tools/portable/profile.mjs';
 import {selectRoots} from '../../tools/portable/walk.mjs';
+import {readEntry} from '../../tools/portable/zip-read.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const runtime='.runtime/paddleocr-cpu/';
@@ -36,6 +37,43 @@ test('the real complete reviewed Paddle inventory admits pinned wheel resources'
  }
  const hits=entries.flatMap(record=>P.forbiddenEntryHits(record.path,allowance));
  assert.deepEqual(hits,[],'locked inventory must pass without deleting native-pinned files');
+});
+
+test('the complete reviewed MarkItDown lock inventory receives the same limited resource allowance',()=>{
+ assert.equal(typeof P.createMarkitdownRuntimeAllowance,'function','reviewed ordinary runtime allowance is missing');
+ const prefix='.runtime/markitdown-0.1.7/',lockBytes=readFileSync('references/markitdown/runtime-lock.json');
+ const lock=JSON.parse(lockBytes),entries=lock.files.map(record=>({...record,path:prefix+record.path}));
+ const allowance=P.createMarkitdownRuntimeAllowance({profileId:'full',lockBytes,expectedLockSha256:sha(lockBytes),entries});
+ for(const path of ['certifi/cacert.pem','certifi/tests/__init__.py','mpmath/tests/extratest_gamma.py']){
+  const full=prefix+path,record=entries.find(record=>record.path===full);
+  assert.ok(record,`real reviewed MarkItDown lock is missing resource: ${path}`);
+  assert.deepEqual(P.forbiddenEntryHits(P.archiveNameFor(full),allowance),[]);
+ }
+ assert.deepEqual(entries.flatMap(record=>P.forbiddenEntryHits(record.path,allowance)),[]);
+ const drifted=entries.map(record=>({...record}));drifted[0].sha256='0'.repeat(64);
+ assert.throws(()=>P.createMarkitdownRuntimeAllowance({profileId:'full',lockBytes,expectedLockSha256:sha(lockBytes),entries:drifted}),/PORTABLE_MARKITDOWN_RUNTIME/);
+ const core=P.createMarkitdownRuntimeAllowance({profileId:'core'});
+ assert.deepEqual(P.forbiddenEntryHits(prefix+'certifi/cacert.pem',core),['secret-ish']);
+ const paddle=P.createPaddleRuntimeAllowance(fixture());
+ assert.deepEqual(P.forbiddenEntryHits(prefix+'certifi/cacert.pem',paddle),['secret-ish']);
+ assert.deepEqual(P.forbiddenEntryHits(wheel+'vendor/tests/root.pem',paddle,allowance),[]);
+ assert.deepEqual(P.forbiddenEntryHits(prefix+'certifi/cacert.pem',paddle,allowance),[]);
+ assert.ok(P.forbiddenEntryHits('cases/private.key',paddle,allowance).includes('secret-ish'));
+});
+
+test('preserved baseline MarkItDown resource bytes match the current reviewed lock',t=>{
+ const baseline='releases/portable/WB08-完整复测-R4原生一致性修复-20261113.zip';
+ if(!existsSync(baseline)){t.skip('preserved baseline archive is not available in this checkout');return;}
+ const carrier='WB08终测-20261112/软件/法律文书脱敏助手-便携版/';
+ const lockBytes=readFileSync('references/markitdown/runtime-lock.json'),lock=JSON.parse(lockBytes);
+ const archivedLock=readEntry(baseline,carrier+'references/markitdown/runtime-lock.json');
+ assert.equal(archivedLock.crcAgrees,true);assert.equal(archivedLock.sha256,sha(lockBytes));
+ for(const path of ['certifi/cacert.pem','certifi/tests/__init__.py','mpmath/tests/extratest_gamma.py']){
+  const read=readEntry(baseline,carrier+'.runtime/markitdown-0.1.7/'+path);
+  const record=lock.files.find(record=>record.path===path);
+  assert.equal(read.sizeAgrees,true);assert.equal(read.crcAgrees,true);
+  assert.equal(read.data.length,record.bytes);assert.equal(read.sha256,record.sha256);
+ }
 });
 
 test('runtime exceptions require the reviewed lock digest and the exact complete bytes inventory',()=>{

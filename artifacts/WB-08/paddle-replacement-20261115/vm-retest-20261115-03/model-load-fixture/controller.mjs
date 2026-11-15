@@ -22,6 +22,7 @@ export function createDecoder(accept){let bytes=Buffer.alloc(0);return chunk=>{
  }
 };}
 export function initializationRequest(jobId){return {type:'request',method:'mineru.initialize',params:{},timeoutMs:180000,requestId:randomUUID(),jobId,caseId:randomUUID()};}
+export function naturalWorkerExit(exited,events){return exited.treeReaped===true&&[0,2].includes(exited.exitCode)&&!events.some(e=>e.event==='failed');}
 
 function fixedRoot(){
  assert.equal(process.platform,'win32');assert.ok(existsSync(INSTALL),'EXTRACT_SEPARATE_COPY_FIRST');
@@ -31,15 +32,17 @@ function fixedRoot(){
 function verifyFixture(m){for(const [name,digest]of Object.entries(m.fixtureInputs))assert.equal(sha(readFileSync(join(HERE,name))),digest,'FIXTURE_INPUT_SHA:'+name);}
 function verifyOriginal(m){for(const [name,digest]of Object.entries(m.originalTrustedInputs))assert.equal(sha(readFileSync(join(INSTALL,name))),digest,'ORIGINAL_INPUT_SHA:'+name);}
 function nativeSession(){
- const child=spawn(EXE,[],{windowsHide:true,stdio:'pipe'}),events=[];let hostError='',closed=false,code=null;
- child.stdin.on('error',()=>{});child.stderr.on('data',bytes=>{assert.ok(hostError.length+bytes.length<1048576);hostError+=bytes.toString('utf8');});
+ const child=spawn(EXE,[],{windowsHide:true,stdio:'pipe'}),events=[];let hostError='',closed=false,code=null,sessionFailure=null;
+ let rejectFatal;const fatal=new Promise((_,reject)=>{rejectFatal=reject;});fatal.catch(()=>{});
+ const fail=error=>{sessionFailure=error;rejectFatal(error);child.kill();};
+ child.stdin.on('error',()=>{});child.stderr.on('data',bytes=>{try{assert.ok(hostError.length+bytes.length<1048576,'HOST_STDERR_LIMIT');hostError+=bytes.toString('utf8');}catch(error){fail(error);}});
  const push=createDecoder(value=>{events.push(value);assert.ok(events.length<=1024,'EVENT_LIMIT');});
- child.stdout.on('data',bytes=>{try{push(bytes);}catch(error){hostError+='\n'+error.message;child.kill();}});
- const done=new Promise((resolveDone,reject)=>{child.on('error',reject);child.on('close',value=>{closed=true;code=value;resolveDone(value);});});
+ child.stdout.on('data',bytes=>{try{push(bytes);}catch(error){hostError+='\n'+error.message;fail(error);}});
+ const done=new Promise((resolveDone,reject)=>{child.on('error',error=>{reject(error);fail(error);});child.on('close',value=>{closed=true;code=value;resolveDone(value);});});
  done.catch(()=>{});
  const send=value=>{const bytes=Buffer.from(JSON.stringify({protocolVersion:1,...value})),header=Buffer.alloc(4);header.writeUInt32BE(bytes.length);child.stdin.write(Buffer.concat([header,bytes]));};
- const wait=(name,timeoutMs=30000)=>waitForHostEvent({events,name,timeoutMs,pollMs:50,terminate:()=>child.kill()});
- const finish=async()=>{const result=await Promise.race([done,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('HOST_EXIT_TIMEOUT')),30000);timer.unref();})]);return result;};
+ const wait=(name,timeoutMs=30000)=>waitForHostEvent({events,name,timeoutMs,pollMs:50,terminate:()=>child.kill(),failure:()=>sessionFailure});
+ const finish=async()=>{const result=await Promise.race([fatal,done,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('HOST_EXIT_TIMEOUT')),30000);timer.unref();})]);return result;};
  return {child,events,done,send,wait,finish,get closed(){return closed;},get code(){return code;},get hostError(){return hostError;}};
 }
 
@@ -84,7 +87,7 @@ export async function run(){
  try{
   h.send({type:'host.prepare',installRoot:INSTALL,recoveryRoot:RECOVERY,jobId});report.prepared=await h.wait('prepared',180000);
   h.send({type:'host.run',jobId});report.workerStarted=await h.wait('started');h.send(request);
-  report.workerExited=await h.wait('exited',210000);report.naturalWorkerExit=!h.events.some(e=>e.event==='failed');
+  report.workerExited=await h.wait('exited',210000);report.naturalWorkerExit=naturalWorkerExit(report.workerExited,h.events);
   h.send({type:'host.cleanup',jobId});report.cleanup=await h.wait('cleaned',180000);report.hostExitCode=await h.finish();
   assert.equal(report.hostExitCode,0);assert.equal(report.cleanup.runtimeAclRemoved,true);assert.equal(report.cleanup.profileDeleted,true);
   report.terminal=h.events.find(e=>e.type==='result'||e.type==='error')??null;

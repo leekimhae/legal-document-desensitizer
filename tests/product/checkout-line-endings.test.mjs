@@ -9,8 +9,11 @@ import test from 'node:test';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const notice = 'THIRD_PARTY_NOTICES.DRAFT.md';
 const baseline = 'references/licenses/T00.2-license-baseline.json';
+const prerequisites = ['business-remaining.md', 'formal-prerequisites.md']
+  .map(name => `artifacts/WB-08/final-closeout-20261112/${name}`);
 const inputs = [notice, baseline, 'references/security/T00.3-dependency-security-baseline.json',
-  'docs/research/T00.3-依赖与安全审计.md', 'demo/package.json', 'demo/pnpm-lock.yaml'];
+  'docs/research/T00.3-依赖与安全审计.md', 'demo/package.json', 'demo/pnpm-lock.yaml',
+  '.gitignore', ...prerequisites];
 const programs = ['tools/verify-license-baseline.mjs', 'tools/verify-security-baseline.mjs',
   'tests/product/project-navigation.test.mjs'];
 const lf = text => text.replaceAll('\r\n', '\n');
@@ -32,7 +35,7 @@ async function checkout(t, convert) {
   for (const path of [...inputs, ...programs])
     await put(directory, path, convert(await readFile(join(root, path), 'utf8')));
   // Exactly the LF reading budget, but over budget on a Windows CRLF checkout.
-  const guide = '[readme](README.md)\n';
+  const guide = '[readme](README.md)\n' + prerequisites.map(path => `[prerequisite](${path})\n`).join('');
   await put(directory, 'agents.md', convert(guide + 'x\n'.repeat(100) +
     'x'.repeat(4096 - Buffer.byteLength(guide) - 200)));
   await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\nWB-03 状态：部分完成\n'));
@@ -60,6 +63,12 @@ async function checkout(t, convert) {
     await put(directory, path, convert('[roadmap](../../产品设计与分阶段任务书.md)\n'));
   await put(directory, 'docs/verification/WB-03-收口核验.md',
     convert('**结论：部分完成，整项收口未通过。**\n'));
+  // The navigation contract also checks ignore rules and tracked prerequisites.
+  // Give this synthetic checkout its own index; never use the owning repository's.
+  for (const args of [['init', '--quiet'], ['add', '--force', '--', ...prerequisites]]) {
+    const result = spawnSync('git', args, { cwd: directory, encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, `fixture git ${args[0]}: ${result.stderr}`);
+  }
   return directory;
 }
 

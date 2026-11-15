@@ -1,5 +1,5 @@
 {
-  "scope": "This task evidence only; currently running host-product-suite log/terminal JSON and self-referential manifest/check excluded",
+  "scope": "All retained task evidence paths and bytes, including archive-preserved uncommitted duplicate reflection snapshots; excludes this manifest and final self-referential Git check",
   "files": [
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-03/.gitattributes",
@@ -333,8 +333,8 @@
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-03/progress-current.json",
-      "bytes": 956,
-      "sha256": "f03c93fc7cb9e9a88f60cd0b83a1a85981079b1f0b95340d967485668517c41c"
+      "bytes": 1220,
+      "sha256": "a35efc75dfd9b9d086cf4fc703849dfc644c2b865de96c919e3a1d20c66f2848"
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-03/python-regression-progress.log",
@@ -1962,6 +1962,31 @@
       "sha256": "37707e01a18341136ec0ae6f67d537851a9f1a8b16658faf20ffe3afb40165ab"
     },
     {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/checkout-fixture-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/checkout-line-endings-retest.log",
+      "bytes": 67527,
+      "sha256": "a7187cbcef26970145139df835e2393451c97697a28bffdf63c6577941b7edcc"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/checkout-navigation-fixture-green.log",
+      "bytes": 495,
+      "sha256": "6dcedea9eeaaf4ed1cde169c0c03d2b301e96cce262bffe1f61b989a862e60e2"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/checkout-navigation-fixture-red.log",
+      "bytes": 54967,
+      "sha256": "7e03f78146a757558d86201a26d1512067346be1ce8f02593b33bec8316f5ec6"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/checkout-navigation-fixture-validation.json",
+      "bytes": 139,
+      "sha256": "edd68e00d2847dbddd6e5eda4d1121ba2273ce13919ec4b4accafc8c2160dd1b"
+    },
+    {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/delivery-package.json",
       "bytes": 279,
       "sha256": "3d0e86f7f4610cdd497d856d495343af780cae59b08db4759c5d6176b46c8399"
@@ -2000,6 +2025,21 @@
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/deploy.ps1.stage.response.json",
       "bytes": 148,
       "sha256": "b26a00853b4574dd4b02558ec0d6a9a53b87fc188f9f06bc53ac98bbd45f758b"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/duplicate-snapshot-archive-verification.json",
+      "bytes": 291,
+      "sha256": "7cb728533ec5b9cd8f42fe9089bbd4aaec1893635e749aa6e7a461a381284a25"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/evidence-git-blob-check.json",
+      "bytes": 322557,
+      "sha256": "e335610b50c164408a06b5ece3337ede82728e3173554a50375b714f3477a1e3"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/evidence-storage-policy.json",
+      "bytes": 635,
+      "sha256": "ed70311e0089e63d026a19a5a028282b2b1ecc6fb304d68b899534685318dd36"
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/exit-observation-dispatch.ps1",
@@ -2093,8 +2133,13 @@
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/final-doc-checks.json",
-      "bytes": 62,
-      "sha256": "c1917fe76977c8af89d3861c7ad7005ccc4d60f42c6a45ff4d80eb1ee1e7b78f"
+      "bytes": 390,
+      "sha256": "3c1e6c38251a7ebd93cac3b65da12844191abaad24f007222a86d187cdfc968b"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/final-independent-review.json",
+      "bytes": 381,
+      "sha256": "6cb9fd4514ae7550b5ee49215653bbccb2b224f621786f53fd0bf242e8293fde"
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/final-postcheck-final-postcheck-stage.response.json",
@@ -2120,6 +2165,26 @@
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/guest-deploy.ps1",
       "bytes": 4148,
       "sha256": "2fc552979cd0e056a1230a228ff6b1851918c85095ba75df6726b1266e755b51"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/handoff-state-handoff-state-stage.response.json",
+      "bytes": 148,
+      "sha256": "48ef98dc6b2b4533459be8494b3be08c9d3f91a5ae99164610440d3c86fb3d91"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/handoff-state-run.response.json",
+      "bytes": 148,
+      "sha256": "a59fda98ca0880b6f72007d64b537df3c0c2849da9f322f14208f439524d04ec"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/handoff-state.json",
+      "bytes": 616,
+      "sha256": "16af1f156a366987cf5d33eab4799d848f62b1e7f3e844062b8d31bff409ce04"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/handoff-state.ps1",
+      "bytes": 1340,
+      "sha256": "4c95b07fde32d558e9a31996ea0b9b4d558d983c84f8dc42d71190c973dd923f"
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-collect.ps1",
@@ -2150,6 +2215,36 @@
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-operations.ps1",
       "bytes": 7870,
       "sha256": "d8ff1e83a66ef793bf6e8fc89e987ade0000868c2c152c7c3e36a51fafdb08e7"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite-incomplete.json",
+      "bytes": 4026,
+      "sha256": "1c53705d473c2c82a6b7c59164264b5d5054b0a2310c594dbd0f574112d7eec8"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite-preserved.log",
+      "bytes": 81717,
+      "sha256": "755b6e716b1e84b101c741751877237a45cc60a7d7479800ecd7af4b6d95949a"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite-process-diagnosis.json",
+      "bytes": 3505,
+      "sha256": "e8f7edba34cf10d40ef4cb46ab761c0056d64094e1e9a2d22770c9061eaad140"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite-stop-record.json",
+      "bytes": 840,
+      "sha256": "b2cf2eeda92db63e2032019bb564bc23c128de31b2f5d6889751a69567e18aac"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite.json",
+      "bytes": 195,
+      "sha256": "10ffc3640208e2e4eea7798a596feeda5ce79808209e47ed7609963113dfaf62"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite.log",
+      "bytes": 81717,
+      "sha256": "755b6e716b1e84b101c741751877237a45cc60a7d7479800ecd7af4b6d95949a"
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-r10-evidence-postcheck.json",
@@ -2232,6 +2327,11 @@
       "sha256": "9293665677615d4accef7e6f26887c782858434234d357b8aec55ca2adb3cf94"
     },
     {
+      "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/powershell-syntax-validation.json",
+      "bytes": 1814,
+      "sha256": "181678cc3ba3a830118213c6966b047d4a336749d479727efb233d07cba17371"
+    },
+    {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/preflight.json",
       "bytes": 20456,
       "sha256": "39183b24c95590ddcf374709cc6d869d5d4bac3e7bf75afa2f18ee4545400dbe"
@@ -2253,8 +2353,8 @@
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/progress-current.json",
-      "bytes": 956,
-      "sha256": "f03c93fc7cb9e9a88f60cd0b83a1a85981079b1f0b95340d967485668517c41c"
+      "bytes": 1220,
+      "sha256": "a9877ced4deac3e48ad3337268e48279be4041a5a3b5e7a6dfd27870ecaed000"
     },
     {
       "path": "artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/single-admission.json",

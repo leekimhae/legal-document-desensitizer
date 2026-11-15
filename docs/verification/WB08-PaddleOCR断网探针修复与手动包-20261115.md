@@ -67,4 +67,8 @@
 
 Python累计覆盖 **1561 passed、4明确skip、0失败/错误**；skip为3个mklink权限不足、1个无第二可写卷，未把skip计为场景通过。已修复既有跨卷权限探针和过时stdio模型revision fixture；MarkItDown旧依赖包只有16→32MiB源码绑定陈旧，使用全新名字/manifest重建，CreateNew/冲突/失败保全6回归及原失败1项通过，旧ZIP/manifest字节、ID、mtime均保持。见[准确覆盖](../../artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-03/python-suite-final-coverage.json)。
 
-本轮lint（71warning/0error）、两项typecheck、schema:check均exit0；Demo81项通过。产品全套测试补验仍运行，终态另补。定向原生22项与诊断worker6/controller5项已通过，不重复相加。源代码、测试和本轮记录只本地提交，未经用户同意不推送GitHub；distributionAllowed及整体正式验收门禁不提升。
+本轮lint（71warning/0error）、两项typecheck、schema:check均exit0；Demo81项通过。新增原始证据一致性4项通过；导航4项通过、README字节预算失败压缩后仅失败项1/1通过（6101B）；模拟检出遗漏独立Git/index及准入文档fixture的4失败已先红后绿4/4，断言未放宽。定向原生22项与诊断worker6/controller5项已通过，不重复相加。
+
+额外全产品补跑**未完成且存在失败**：751条已输出结果中有54条失败记录（含后来修好的4个导航fixture），尚未形成全套终态。日志出现历史验收源绑定断言、GBK输出错误和主机原生ISOLATION_REQUIRED，不能笼统认定全部既有或全部由本修复导致。停在parsing-batch-native后无新输出，日志/精确进程身份保全后，仅取消本轮自启的主机测试42496/38676；其3个PathBroker随父退出，后检均不在，没有目录或隔离证据清理。[未完成记录](../../artifacts/WB-08/paddle-replacement-20261115/vm-retest-20261115-05/host-product-suite-incomplete.json)与原始日志保留；不记全项目PASS，不擅改旧验收原件。
+
+代码与记录已本地提交（生产修复ec21e32d/ca396864，测试维护b0b81d4f/53673af8/72381331，完整业务证据19305d7c；最终检查另一本地提交），未经用户同意不推送GitHub；distributionAllowed及整体正式验收门禁不提升。

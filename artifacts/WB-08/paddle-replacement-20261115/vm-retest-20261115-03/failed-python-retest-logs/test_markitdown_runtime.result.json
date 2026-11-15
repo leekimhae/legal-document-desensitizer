@@ -1,0 +1,26 @@
+{
+  "state": "FAIL",
+  "pid": 39768,
+  "module": "test_markitdown_runtime",
+  "selected": 6,
+  "testsRun": 6,
+  "current": null,
+  "successes": 4,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 0.09558534622192383,
+  "failures": [],
+  "errors": [
+    {
+      "id": "test_markitdown_runtime.RuntimeTests.test_real_offline_rebuild_and_idempotency",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_runtime.py\", line 99, in test_real_offline_rebuild_and_idempotency\n    prepare.prepare(REPO / \".runtime/markitdown-wheelhouse\", target, lock)\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\markitdown\\prepare.py\", line 32, in prepare\n    assert_ancestors(wheelhouse)\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_runtime.py\", line 93, in assert_ancestors\n    assert_plain(ancestor, directory=True)\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_runtime.py\", line 40, in assert_plain\n    info = path.lstat()\n           ^^^^^^^^^^^^\n  File \"pathlib.py\", line 847, in lstat\n  File \"pathlib.py\", line 840, in stat\nFileNotFoundError: [WinError 2] 系统找不到指定的文件。: 'E:\\\\CodexData\\\\Projects\\\\2026案件脱敏软件\\\\.runtime\\\\markitdown-wheelhouse'\n"
+    },
+    {
+      "id": "test_markitdown_runtime.RuntimeTests.test_real_offline_tree_matches_committed_inventory",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_runtime.py\", line 116, in test_real_offline_tree_matches_committed_inventory\n    verify_runtime(REPO / \".runtime/markitdown-0.1.7\", lock[\"files\"])\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_runtime.py\", line 130, in verify_runtime\n    raise RuntimeIntegrityError() from None\ndesensitizer_core.markitdown_runtime.RuntimeIntegrityError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,322 @@
+{
+  "fixtureOnly": true,
+  "businessAcceptance": false,
+  "ocrExecuted": false,
+  "materialInput": false,
+  "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+  "install": "C:\\PaddleManual-20261115\\Diagnostic-02\\CaseRedactor-Paddle",
+  "request": {
+    "type": "request",
+    "method": "mineru.initialize",
+    "params": {},
+    "timeoutMs": 180000,
+    "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+    "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+    "caseId": "d9dddb8e-2933-454c-a063-861b860518c2"
+  },
+  "started": "2026-11-15T08:26:56.218Z",
+  "prepared": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "prepared",
+    "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+    "sid": "S-1-15-2-4048313253-589223252-132784175-3322569168-217908869-3856632300-3498469968"
+  },
+  "workerStarted": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "started",
+    "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+    "pid": 8316
+  },
+  "workerExited": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "exited",
+    "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+    "exitCode": 0,
+    "stderrBytes": 0,
+    "treeReaped": true
+  },
+  "naturalWorkerExit": true,
+  "cleanup": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "cleaned",
+    "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+    "runtimeAclRemoved": true,
+    "profileDeleted": true
+  },
+  "hostExitCode": 0,
+  "terminal": {
+    "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+    "caseId": "d9dddb8e-2933-454c-a063-861b860518c2",
+    "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+    "protocolVersion": 1,
+    "type": "result",
+    "sequence": 5,
+    "result": {
+      "engine": "mineru",
+      "state": "ready",
+      "device": "cpu",
+      "modelRevision": "56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7",
+      "productionReady": false
+    }
+  },
+  "diagnosticOutcome": "MODEL_INITIALIZATION_SUCCEEDED_DIAGNOSTIC_ONLY",
+  "events": [
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 1,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-intent",
+        "outcome": "started",
+        "elapsedMs": 91,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 2,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-intent",
+        "outcome": "passed",
+        "elapsedMs": 110,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 3,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime",
+        "outcome": "started",
+        "elapsedMs": 130,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 4,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime",
+        "outcome": "passed",
+        "elapsedMs": 7333,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 5,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime-acl",
+        "outcome": "started",
+        "elapsedMs": 7333,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 6,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime-acl",
+        "outcome": "passed",
+        "elapsedMs": 13220,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "prepared",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "sid": "S-1-15-2-4048313253-589223252-132784175-3322569168-217908869-3856632300-3498469968"
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 7,
+      "source": "native",
+      "diagnostic": {
+        "phase": "started",
+        "outcome": "passed",
+        "elapsedMs": 13301,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "started",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "pid": 8316
+    },
+    {
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "caseId": "d9dddb8e-2933-454c-a063-861b860518c2",
+      "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+      "protocolVersion": 1,
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "caseId": "d9dddb8e-2933-454c-a063-861b860518c2",
+      "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+      "protocolVersion": 1,
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "caseId": "d9dddb8e-2933-454c-a063-861b860518c2",
+      "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+      "protocolVersion": 1,
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "caseId": "d9dddb8e-2933-454c-a063-861b860518c2",
+      "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+      "protocolVersion": 1,
+      "type": "progress",
+      "sequence": 4,
+      "stage": "ready",
+      "percent": 100
+    },
+    {
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "caseId": "d9dddb8e-2933-454c-a063-861b860518c2",
+      "requestId": "62b44239-3fd1-4f5b-9a7f-12d97cfad3c1",
+      "protocolVersion": 1,
+      "type": "result",
+      "sequence": 5,
+      "result": {
+        "engine": "mineru",
+        "state": "ready",
+        "device": "cpu",
+        "modelRevision": "56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7",
+        "productionReady": false
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "exited",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 8,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-cleanup",
+        "outcome": "started",
+        "elapsedMs": 49338,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "diagnosticSequence": 9,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-cleanup",
+        "outcome": "passed",
+        "elapsedMs": 54352,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "14dd51bd-4859-468b-83a4-c98f092c9bda",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    }
+  ],
+  "hostStderr": "",
+  "completed": "2026-11-15T08:27:50.660Z",
+  "recoveryEntries": [],
+  "privateStderr": "C:\\PaddleManual-20261115\\Diagnostic-02\\evidence\\recovery.logs\\14dd51bd-4859-468b-83a4-c98f092c9bda.stderr.log",
+  "privateStdout": "C:\\PaddleManual-20261115\\Diagnostic-02\\evidence\\recovery.logs\\14dd51bd-4859-468b-83a4-c98f092c9bda.stdout.log"
+}

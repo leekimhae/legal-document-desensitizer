@@ -1,0 +1,39 @@
+{
+  "fixtureOnly": true,
+  "install": "C:\\PaddleManual-20261115\\Diagnostic-02\\CaseRedactor-Paddle",
+  "utc": "2026-11-15T08:26:54.948Z",
+  "originalPackageSha256": "cb497133abbaaaf4b657c590fc43d8e0bcc7000e6e5f7fa5b53bdd2db165be23",
+  "hostSourceSha256": "f5ea19cb80e838f94ab07df0142d86fe5e2f925b18c432a3674a15065c5669a2",
+  "workerSha256": "3fcf573fb8a79c3048c78c7b5ab54ed207260fdcf486aec23d684ec873277f85",
+  "originalWorkerSha256": "5ad0fc15b5125193328ee296ef3fb2fb90c4bb40c443136d2037bc591233280c",
+  "trusted": {
+    "python-core/desensitizer_core/mineru_ocr.py": "ba441a25ffe7b09cf4682a7338e928222ecb1468ca139bd915761905c46e0e48",
+    "python-core/desensitizer_core/stdio_runtime.py": "7c67639c17f9818b3cb124f4b366af7d543a9911e9aaf2c80bfb8b0c8b4fed86",
+    "references/paddle/ocr-policy.json": "88ad3e0ff803fc115108a4aec9072d1485b1b3c898cf835dc6670e30096950c6",
+    "python-core/desensitizer_core/ocr_quality.py": "8254ca3e437c115e910f5fadf4a20fcf15b925ed4eccc758ac8f5dc0d03a1d87",
+    "python-core/desensitizer_core/sidecar_worker.py": "1312bd4d789af88b2a36d61bd842255e4544885692847fca6eb67eb1ad26b876",
+    "python-core/desensitizer_core/paddle_ocr.py": "746b9bcc527f1471b697e9860108a4fef8b305e0ef8be674915feb9d33c47aed",
+    "references/paddle/runtime-lock.json": "bdfe03f6bc06fa8a5a3863648aa9f1390db251bd14b9ea6e0c994fa03b5cfae3",
+    "python-core/desensitizer_core/paddle_adapter.py": "f854a67293435043b7d907d274ba21e1aa4b834e27c19847e2b6b87ddadd6beb",
+    "python-core/desensitizer_core/mineru_worker.py": "3fcf573fb8a79c3048c78c7b5ab54ed207260fdcf486aec23d684ec873277f85",
+    "python-core/desensitizer_core/diagnostic_production_worker.py": "5ad0fc15b5125193328ee296ef3fb2fb90c4bb40c443136d2037bc591233280c"
+  },
+  "integritySourceSha256": "81ed64f2515155e8f6c6ac5628dde311fd407f0a12f25a4151ff07f7a4215e70",
+  "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+  "compilerArgs": [
+    "/nologo",
+    "/optimize+",
+    "/codepage:65001",
+    "/target:exe",
+    "/platform:x64",
+    "/reference:System.Web.Extensions.dll",
+    "/out:C:\\PaddleManual-20261115\\Diagnostic-02\\CaseRedactor-Paddle\\DiagnosticHost.exe",
+    "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tools\\paddle-model-diag-02\\SidecarHost.cs",
+    "C:\\PaddleManual-20261115\\Diagnostic-02\\evidence\\DiagnosticIntegrity.cs"
+  ],
+  "diagnosticHostSha256": "e1a4b451d7606358720044ff08e1c756f4c0c71b94e46e50cee7755c6dba25a0",
+  "productionHostUnchanged": true,
+  "runtimeUnchanged": true,
+  "modelsExecuted": false,
+  "ocrExecuted": false
+}

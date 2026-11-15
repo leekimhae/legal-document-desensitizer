@@ -1,0 +1,46 @@
+{
+  "state": "FAIL_ONE_PREEXISTING_OFFLINE_BUNDLE_SOURCE_BINDING",
+  "wheelhouseRestorationReport": "markitdown-wheelhouse-restoration.json",
+  "wheelhouseRestorationReportSha256": "18282f4933aecc61420a64dda8e4c84a4283fb5536bf3247cb25b84ba0f26d63",
+  "networkUsed": false,
+  "restoredWheels": 35,
+  "restoredWheelBytes": 71240144,
+  "existingArchiveSha256": "8ddb47f0413ab436f3e7013626ddf3af1da4dae9073ba95f1971c8724a5e210c",
+  "finalThreeTestAggregate": "wheelhouse-three-test-retest-aggregate.json",
+  "finalThreeTests": {
+    "testsRun": 3,
+    "passed": 2,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "remainingFailure": "test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member",
+  "sourceBindingReport": "markitdown-offline-bundle-current-binding.json",
+  "sourceBindingDifference": {
+    "path": "python-core/desensitizer_core/markitdown_adapter.py",
+    "expectedBytes": 17169,
+    "actualBytes": 17169,
+    "expectedSha256": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+    "actualSha256": "1c0485b250fd7737a66d30c107b66b6778fd670e9b970bb1500bb7fc01a5038e"
+  },
+  "sourceDifferenceMeaning": {
+    "archived": "MAX_INPUT_BYTES = 16 * 1024 * 1024",
+    "currentHead": "MAX_INPUT_BYTES = 32 * 1024 * 1024",
+    "currentSourceIsClean": true,
+    "lastOwningCommit": "6f493677"
+  },
+  "original1537ScopeAfterRetries": {
+    "passed": 1533,
+    "skipped": 3,
+    "failed": 1,
+    "errors": 0,
+    "remainingPrerequisiteMissing": 0
+  },
+  "limits": [
+    "No source, lock, old ZIP, manifest, models, Paddle runtime or VM changes",
+    "No network, download, pip install, or wheel reconstruction; exact wheel bytes recovered from existing SHA-pinned local ZIP",
+    "Do not revert the existing 32MiB behavior or weaken the bundle test to make it pass",
+    "Dependency-only offline ZIP and its manifest remain unchanged; maintaining them requires separate scope"
+  ],
+  "finalizedAt": "2026-11-15T16:39:45.806499+08:00"
+}

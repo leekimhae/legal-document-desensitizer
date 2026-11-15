@@ -1,0 +1,263 @@
+.........F....
+======================================================================
+ERROR: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10050, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 159, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    a._require_network_denial()
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\paddle_adapter.py", line 265, in _require_network_denial
+    raise PaddleError('ISOLATION_REQUIRED')
+desensitizer_core.paddle_adapter.PaddleError: ISOLATION_REQUIRED
+
+======================================================================
+ERROR: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10050, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 159, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    a._require_network_denial()
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\paddle_adapter.py", line 265, in _require_network_denial
+    raise PaddleError('ISOLATION_REQUIRED')
+desensitizer_core.paddle_adapter.PaddleError: ISOLATION_REQUIRED
+
+======================================================================
+ERROR: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10051, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 159, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    a._require_network_denial()
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\paddle_adapter.py", line 265, in _require_network_denial
+    raise PaddleError('ISOLATION_REQUIRED')
+desensitizer_core.paddle_adapter.PaddleError: ISOLATION_REQUIRED
+
+======================================================================
+ERROR: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10051, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 159, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    a._require_network_denial()
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\paddle_adapter.py", line 265, in _require_network_denial
+    raise PaddleError('ISOLATION_REQUIRED')
+desensitizer_core.paddle_adapter.PaddleError: ISOLATION_REQUIRED
+
+======================================================================
+ERROR: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10065, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 159, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    a._require_network_denial()
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\paddle_adapter.py", line 265, in _require_network_denial
+    raise PaddleError('ISOLATION_REQUIRED')
+desensitizer_core.paddle_adapter.PaddleError: ISOLATION_REQUIRED
+
+======================================================================
+ERROR: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10065, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 159, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    a._require_network_denial()
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\paddle_adapter.py", line 265, in _require_network_denial
+    raise PaddleError('ISOLATION_REQUIRED')
+desensitizer_core.paddle_adapter.PaddleError: ISOLATION_REQUIRED
+
+======================================================================
+FAIL: test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities (__main__.PaddleAdapterTests) (condition='capability')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 268, in test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities
+    self.assertEqual(a.is_confined_job(), condition == 'empty')
+AssertionError: True != False
+
+======================================================================
+FAIL: test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities (__main__.PaddleAdapterTests) (condition='query-failed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 268, in test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities
+    self.assertEqual(a.is_confined_job(), condition == 'empty')
+AssertionError: True != False
+
+======================================================================
+FAIL: test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities (__main__.PaddleAdapterTests) (condition='read-failed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 268, in test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities
+    self.assertEqual(a.is_confined_job(), condition == 'empty')
+AssertionError: True != False
+
+======================================================================
+FAIL: test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities (__main__.PaddleAdapterTests) (condition='short')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 268, in test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities
+    self.assertEqual(a.is_confined_job(), condition == 'empty')
+AssertionError: True != False
+
+======================================================================
+FAIL: test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities (__main__.PaddleAdapterTests) (condition='oversized')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 268, in test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities
+    self.assertEqual(a.is_confined_job(), condition == 'empty')
+AssertionError: True != False
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10013, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10013, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10060, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10060, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10061, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10061, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10064, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=10064, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=12345, field='errno')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job (__main__.PaddleAdapterTests) (code=12345, field='winerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 164, in test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_does_not_replace_os_confinement_with_an_unreachable_route (__main__.PaddleAdapterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 199, in test_network_probe_does_not_replace_os_confinement_with_an_unreachable_route
+    connect.assert_not_called()
+  File "unittest\mock.py", line 890, in assert_not_called
+AssertionError: Expected 'socket' to not have been called. Called 1 times.
+Calls: [call(),
+ call().__enter__(),
+ call().__enter__().settimeout(3),
+ call().__enter__().connect(('1.1.1.1', 443)),
+ call().__exit__(None, None, None)].
+
+======================================================================
+FAIL: test_network_probe_rejects_success_timeout_and_conflicting_winerror (__main__.PaddleAdapterTests) (error='NoneType')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 188, in test_network_probe_rejects_success_timeout_and_conflicting_winerror
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_rejects_success_timeout_and_conflicting_winerror (__main__.PaddleAdapterTests) (error='TimeoutError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 188, in test_network_probe_rejects_success_timeout_and_conflicting_winerror
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_rejects_success_timeout_and_conflicting_winerror (__main__.PaddleAdapterTests) (error='OSError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 185, in test_network_probe_rejects_success_timeout_and_conflicting_winerror
+    with self.assertRaises(a.PaddleError) as caught:
+AssertionError: PaddleError not raised
+
+======================================================================
+FAIL: test_network_probe_setup_or_close_denial_cannot_masquerade_as_connect_denial (__main__.PaddleAdapterTests) (stage='socket-configure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 233, in test_network_probe_setup_or_close_denial_cannot_masquerade_as_connect_denial
+    with self.assertRaises(a.PaddleError):
+AssertionError: PaddleError not raised
+
+======================================================================
+FAIL: test_network_probe_setup_or_close_denial_cannot_masquerade_as_connect_denial (__main__.PaddleAdapterTests) (stage='socket-close')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 233, in test_network_probe_setup_or_close_denial_cannot_masquerade_as_connect_denial
+    with self.assertRaises(a.PaddleError):
+AssertionError: PaddleError not raised
+
+======================================================================
+FAIL: test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed (__main__.PaddleAdapterTests) (code=10013)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 216, in test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed (__main__.PaddleAdapterTests) (code=10051)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 216, in test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+======================================================================
+FAIL: test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed (__main__.PaddleAdapterTests) (code=12345)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_paddle_adapter.py", line 216, in test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed
+    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+AssertionError: '' is not true : network probe must retain numeric diagnostic
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.339s
+
+FAILED (failures=24, errors=6)

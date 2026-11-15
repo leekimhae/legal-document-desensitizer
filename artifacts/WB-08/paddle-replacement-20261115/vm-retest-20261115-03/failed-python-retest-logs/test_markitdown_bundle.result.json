@@ -1,0 +1,22 @@
+{
+  "state": "FAIL",
+  "pid": 37572,
+  "module": "test_markitdown_bundle",
+  "selected": 1,
+  "testsRun": 1,
+  "current": null,
+  "successes": 0,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 0.6179976463317871,
+  "failures": [],
+  "errors": [
+    {
+      "id": "test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_bundle.py\", line 23, in test_offline_bundle_matches_every_declared_member\n    self.assertEqual(hashlib.sha256((REPO / entry[\"path\"]).read_bytes()).hexdigest(), entry[\"sha256\"])\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pathlib.py\", line 1019, in read_bytes\n  File \"pathlib.py\", line 1013, in open\nFileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\CodexData\\\\Projects\\\\2026案件脱敏软件\\\\.runtime\\\\markitdown-wheelhouse\\\\beautifulsoup4-4.15.0-py3-none-any.whl'\n"
+    }
+  ],
+  "skipped": []
+}

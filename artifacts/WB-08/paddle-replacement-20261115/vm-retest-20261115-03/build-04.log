@@ -1,0 +1,47 @@
+vite v7.2.6 building ssr environment for production...
+transforming...
+✓ 156 modules transformed.
+rendering chunks...
+out/main/paddle-smoke.js                            11.52 kB
+out/main/index.js                                  602.33 kB
+out/main/chunks/parsing-batch-service-RqMT1se8.js  760.50 kB
+✓ built in 949ms
+vite v7.2.6 building ssr environment for production...
+transforming...
+../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 130 modules transformed.
+rendering chunks...
+out/preload/index.js  550.51 kB
+✓ built in 475ms
+vite v7.2.6 building client environment for production...
+transforming...
+../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../../../node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 176 modules transformed.
+rendering chunks...
+../../out/renderer/index.html                     0.52 kB
+../../out/renderer/assets/index-ConeWl3p.css     57.98 kB
+../../out/renderer/assets/index-B2jPzQ4R.js   1,237.25 kB
+✓ built in 1.26s
+{"id":"paddle-20261115-04","output":"E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-04\\PaddleOCR-offline-20261115.zip","bytes":553916119,"sha256":"cb497133abbaaaf4b657c590fc43d8e0bcc7000e6e5f7fa5b53bdd2db165be23","modelRevision":"56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7"}

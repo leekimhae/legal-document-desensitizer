@@ -1,0 +1,50 @@
+﻿{
+    "utc":  "2026-11-15T06:23:54.0805409Z",
+    "authorization":  "User explicitly approved only Electron PID3984 and child PathBroker PID7792",
+    "evidenceVerified":  [
+                             {
+                                 "sha":  "9b9b81ef38cce4abe88fe6958ae9cc4182e2d1e0a77f859259319ca5924ff3e8",
+                                 "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\paddle-vm-evidence-final-20261115.zip"
+                             },
+                             {
+                                 "sha":  "4eff1eb15ae16b617c2b97b73299e7c1f7c684b5b1cad0fde5afc00849bc58e3",
+                                 "path":  "C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-42e1e6eced0c\\single\\report.json"
+                             },
+                             {
+                                 "sha":  "b17f8cc3ce4157e12e996371dbdfab70ddb7c56aa81b505f89b7999c7a3f9800",
+                                 "path":  "C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-42e1e6eced0c\\single\\workspaces\\.mineru-diagnostics\\03fbbc79-62f9-416f-8738-cf87a6697b9a\\9dea4908-022a-42cc-b839-d43a612bf03f.jsonl"
+                             }
+                         ],
+    "before":  [
+                   {
+                       "ProcessId":  3984,
+                       "ParentProcessId":  9720,
+                       "ExecutablePath":  "C:\\PaddleCandidate-02\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                       "CommandLine":  "\"C:\\PaddleCandidate-02\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe\" C:\\PaddleCandidate-02\\CaseRedactor-Paddle\\out\\main\\paddle-smoke.js single 42e1e6eced0c485c605e5bf68d11f099627da9ab5fb97478296bf848a5df7495 ",
+                       "CreationDate":  "\/Date(1794722433475)\/"
+                   },
+                   {
+                       "ProcessId":  7792,
+                       "ParentProcessId":  3984,
+                       "ExecutablePath":  "C:\\PaddleCandidate-02\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                       "CommandLine":  "C:\\PaddleCandidate-02\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                       "CreationDate":  "\/Date(1794722452243)\/"
+                   }
+               ],
+    "stopped":  [
+                    3984
+                ],
+    "after":  [
+
+              ],
+    "bothExited":  true,
+    "network":  [
+                    {
+                        "Name":  "Ethernet0",
+                        "Status":  "Disconnected",
+                        "MediaConnectionState":  2
+                    }
+                ],
+    "directoriesCleaned":  false,
+    "caseEvidenceDeleted":  false
+}

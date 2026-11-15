@@ -1,0 +1,95 @@
+{
+  "state": "FAIL",
+  "pid": 35680,
+  "module": "test_pdf_quality",
+  "selected": 19,
+  "testsRun": 19,
+  "current": null,
+  "successes": 0,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 23.70404839515686,
+  "failures": [
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_broken",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 101, in check\n    self.assertEqual(caught.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'INVALID_PDF'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ INVALID_PDF\n\n"
+    }
+  ],
+  "errors": [
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_cid_glyphs",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_empty_document",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_final_markdown_loss_and_failure_are_routed",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 73, in test_final_markdown_loss_and_failure_are_routed\n    convert_document(data, 'pdf')  # Activate verified dependencies before isolating this one call.\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_image_dominant",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_low_quality_does_not_execute_primary_converter",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 89, in test_low_quality_does_not_execute_primary_converter\n    convert_document(data, 'pdf')\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_mixed_pages",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_pdf_route_sample_is_metadata_only_and_aggregates_reasons",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 56, in test_pdf_route_sample_is_metadata_only_and_aggregates_reasons\n    result = sample_pdf(data)\n             ^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 178, in sample_pdf\n    raise AdapterError('MARKITDOWN_RUNTIME_INTEGRITY') from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_pdf_route_sample_reads_only_selected_pages",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 29, in test_pdf_route_sample_reads_only_selected_pages\n    convert_document((ROOT / 'text-english.pdf').read_bytes(), 'pdf')\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_private_glyphs",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_repeated_glyphs",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_replacement_glyphs",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_scan_long_header",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_scan_only",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_sparse_layer",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_text_blank_page",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_text_chinese",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_text_english",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_pdf_quality.PdfQualityTests.test_text_short",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_pdf_quality.py\", line 103, in check\n    result = convert_document(data, 'pdf')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,19 @@
+node:fs:1937
+  binding.symlink(
+          ^
+
+Error: EPERM: operation not permitted, symlink 'E:\CodexData\Projects\2026案件脱敏软件\node_modules' -> 'E:\CodexData\Projects\2026案件脱敏软件\.task-work\paddle-build\paddle-20261115-03\source\node_modules'
+    at symlinkSync (node:fs:1937:11)
+    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/paddle/build-candidate.mjs:30:53
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\node_modules',
+  dest: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-03\\source\\node_modules'
+}
+
+Node.js v24.22.1

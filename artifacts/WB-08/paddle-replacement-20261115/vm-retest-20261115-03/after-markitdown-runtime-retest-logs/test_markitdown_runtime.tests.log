@@ -1,0 +1,24 @@
+test_real_offline_rebuild_and_idempotency (test_markitdown_runtime.RuntimeTests.test_real_offline_rebuild_and_idempotency) ... ERROR
+test_real_offline_tree_matches_committed_inventory (test_markitdown_runtime.RuntimeTests.test_real_offline_tree_matches_committed_inventory) ... ok
+
+======================================================================
+ERROR: test_real_offline_rebuild_and_idempotency (test_markitdown_runtime.RuntimeTests.test_real_offline_rebuild_and_idempotency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_runtime.py", line 99, in test_real_offline_rebuild_and_idempotency
+    prepare.prepare(REPO / ".runtime/markitdown-wheelhouse", target, lock)
+  File "E:\CodexData\Projects\2026案件脱敏软件\tools\markitdown\prepare.py", line 32, in prepare
+    assert_ancestors(wheelhouse)
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\desensitizer_core\markitdown_runtime.py", line 93, in assert_ancestors
+    assert_plain(ancestor, directory=True)
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\desensitizer_core\markitdown_runtime.py", line 40, in assert_plain
+    info = path.lstat()
+           ^^^^^^^^^^^^
+  File "pathlib.py", line 847, in lstat
+  File "pathlib.py", line 840, in stat
+FileNotFoundError: [WinError 2] 系统找不到指定的文件。: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\markitdown-wheelhouse'
+
+----------------------------------------------------------------------
+Ran 2 tests in 16.961s
+
+FAILED (errors=1)

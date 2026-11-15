@@ -1,0 +1,74 @@
+{
+  "state": "INCOMPLETE_THREE_WHEELHOUSE_PREREQUISITES",
+  "restorationReport": "markitdown-runtime-restoration.json",
+  "restorationReportSha256": "85e0c5aba80691de8f46900614aceee509c5582494e5ddc22f6960db270008eb",
+  "runtimeFiles": 4211,
+  "runtimeBytes": 189289963,
+  "lockSha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a",
+  "sourceAndDestinationFilesSha256": "e5bebe7c913c3e17b31b3ef1e4ae58aa7d8185dc66f116f0de1da783567a8cd4",
+  "originalFailureRecords": 295,
+  "originalFailedBaseIds": 286,
+  "previouslyFixedStdioPassed": 2,
+  "otherOriginalFailedBaseIdsRetested": 284,
+  "otherOriginalFailedBaseIdsNowPassed": 281,
+  "restorationPhase": {
+    "selectedBeforeRestoration": 62,
+    "passedAfterRestoration": 59,
+    "remainingPrerequisites": 3,
+    "firstRunAggregate": "after-markitdown-runtime-retest-aggregate.json",
+    "pathCorrectionRunAggregate": "markitdown-cleanpath-retest-aggregate.json",
+    "pathCorrectionReason": "Remove discovery-only python-core/tests from sys.path after loading selected test modules; unchanged production activation allowlist"
+  },
+  "remainingPrerequisiteTests": [
+    {
+      "id": "test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member",
+      "category": "MISSING_MARKITDOWN_WHEELHOUSE",
+      "lastException": "FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\CodexData\\\\Projects\\\\2026案件脱敏软件\\\\.runtime\\\\markitdown-wheelhouse\\\\beautifulsoup4-4.15.0-py3-none-any.whl'",
+      "evidence": "after-markitdown-runtime-retest-logs/test_markitdown_bundle.result.json"
+    },
+    {
+      "id": "test_markitdown_lock.LockBuilderTests.test_inspection_is_read_only_until_official_hash_review",
+      "category": "MISSING_MARKITDOWN_WHEELHOUSE",
+      "lastException": "FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\CodexData\\\\Projects\\\\2026案件脱敏软件\\\\.runtime\\\\markitdown-wheelhouse\\\\mammoth-1.11.0-py2.py3-none-any.whl'",
+      "evidence": "after-markitdown-runtime-retest-logs/test_markitdown_lock.result.json"
+    },
+    {
+      "id": "test_markitdown_runtime.RuntimeTests.test_real_offline_rebuild_and_idempotency",
+      "category": "MISSING_MARKITDOWN_WHEELHOUSE",
+      "lastException": "FileNotFoundError: [WinError 2] 系统找不到指定的文件。: 'E:\\\\CodexData\\\\Projects\\\\2026案件脱敏软件\\\\.runtime\\\\markitdown-wheelhouse'",
+      "evidence": "after-markitdown-runtime-retest-logs/test_markitdown_runtime.result.json"
+    }
+  ],
+  "remainingObservedFunctionalFailureRecords": 0,
+  "originalRemainderCoverage": {
+    "testsRun": 1537,
+    "initialSuccesses": 1248,
+    "initialSkipped": 3,
+    "failedBaseIdsEventuallyPassed": 283,
+    "successesAfterRetries": 1531,
+    "skipped": 3,
+    "unpassedPrerequisiteTests": 3,
+    "skippedIds": [
+      [
+        "test_atomic_release.AtomicReleaseTest.test_a_candidate_is_refused_when_a_file_is_a_link_somewhere_else",
+        "mklink refused: Access is denied.\r\n"
+      ],
+      [
+        "test_atomic_release.AtomicReleaseTest.test_a_root_whose_landing_is_elsewhere_is_refused",
+        "mklink refused: Access is denied.\r\n"
+      ],
+      [
+        "test_atomic_release.AtomicReleaseTest.test_a_version_directory_that_lands_elsewhere_is_refused",
+        "mklink refused: Access is denied.\r\n"
+      ]
+    ]
+  },
+  "limits": [
+    "No wheelhouse was created, no wheels reconstructed, no packages/models downloaded or installed",
+    "Only the absent .runtime/markitdown-0.1.7 destination was created, from the approved build-04 source after all SHA/size/link checks",
+    "No product source, lock, original source runtime, Paddle/model runtime or VM changes",
+    "Previously passed tests were not repeated; harness correction reran only its 53 still-failing affected tests",
+    "Complete Python suite is not PASS because three wheelhouse-dependent tests remain without prerequisites"
+  ],
+  "finalizedAt": "2026-11-15T16:31:01.323746+08:00"
+}

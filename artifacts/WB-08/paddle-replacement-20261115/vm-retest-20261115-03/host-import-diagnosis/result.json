@@ -1,0 +1,672 @@
+{
+  "scope": "host-only-import-diagnostic-not-guest-reproduction",
+  "modelsInstantiated": false,
+  "ocrExecuted": false,
+  "networkProbeExecuted": false,
+  "guardPolicy": "same-blocked-event-sets-as-frozen-adapter-no-probe",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe",
+  "versions": {
+    "paddlepaddle": "3.3.1",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2"
+  },
+  "stages": [
+    {
+      "module": "paddle",
+      "outcome": "imported",
+      "version": "3.3.1",
+      "elapsedSeconds": 9.828
+    },
+    {
+      "module": "paddleocr",
+      "outcome": "imported",
+      "version": "3.7.0",
+      "elapsedSeconds": 9.282
+    }
+  ],
+  "blockedEvents": [
+    {
+      "event": "subprocess.Popen",
+      "stack": [
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\base\\backward.py",
+          "line": 28,
+          "function": "<module>",
+          "source": "from . import core, framework, log_helper, unique_name"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1078,
+          "function": "_handle_fromlist",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\base\\core.py",
+          "line": 257,
+          "function": "<module>",
+          "source": "if platform.system().lower() == 'linux':"
+        },
+        {
+          "file": "platform.py",
+          "line": 910,
+          "function": "system",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 845,
+          "function": "uname",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 368,
+          "function": "win32_ver",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 282,
+          "function": "_syscmd_ver",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 421,
+          "function": "check_output",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 503,
+          "function": "run",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 971,
+          "function": "__init__",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 1452,
+          "function": "_execute_child",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "stack": [
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\base\\backward.py",
+          "line": 28,
+          "function": "<module>",
+          "source": "from . import core, framework, log_helper, unique_name"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1078,
+          "function": "_handle_fromlist",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\base\\core.py",
+          "line": 257,
+          "function": "<module>",
+          "source": "if platform.system().lower() == 'linux':"
+        },
+        {
+          "file": "platform.py",
+          "line": 910,
+          "function": "system",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 845,
+          "function": "uname",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 368,
+          "function": "win32_ver",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 282,
+          "function": "_syscmd_ver",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 421,
+          "function": "check_output",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 503,
+          "function": "run",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 971,
+          "function": "__init__",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 1452,
+          "function": "_execute_child",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "stack": [
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\base\\backward.py",
+          "line": 28,
+          "function": "<module>",
+          "source": "from . import core, framework, log_helper, unique_name"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1078,
+          "function": "_handle_fromlist",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\base\\core.py",
+          "line": 257,
+          "function": "<module>",
+          "source": "if platform.system().lower() == 'linux':"
+        },
+        {
+          "file": "platform.py",
+          "line": 910,
+          "function": "system",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 845,
+          "function": "uname",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 368,
+          "function": "win32_ver",
+          "source": ""
+        },
+        {
+          "file": "platform.py",
+          "line": 282,
+          "function": "_syscmd_ver",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 421,
+          "function": "check_output",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 503,
+          "function": "run",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 971,
+          "function": "__init__",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 1452,
+          "function": "_execute_child",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "stack": [
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\__init__.py",
+          "line": 15,
+          "function": "<module>",
+          "source": "from .cpp_extension import ("
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\cpp_extension.py",
+          "line": 93,
+          "function": "<module>",
+          "source": "CUDA_HOME = find_cuda_home()"
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\extension_utils.py",
+          "line": 729,
+          "function": "find_cuda_home",
+          "source": "nvcc_path = subprocess.check_output("
+        },
+        {
+          "file": "subprocess.py",
+          "line": 421,
+          "function": "check_output",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 503,
+          "function": "run",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 971,
+          "function": "__init__",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 1452,
+          "function": "_execute_child",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "stack": [
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\__init__.py",
+          "line": 15,
+          "function": "<module>",
+          "source": "from .cpp_extension import ("
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\cpp_extension.py",
+          "line": 98,
+          "function": "<module>",
+          "source": "CCACHE_HOME = find_ccache_home()"
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\extension_utils.py",
+          "line": 704,
+          "function": "find_ccache_home",
+          "source": "subprocess.check_output([which_cmd, 'ccache']).decode().strip()"
+        },
+        {
+          "file": "subprocess.py",
+          "line": 421,
+          "function": "check_output",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 503,
+          "function": "run",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 971,
+          "function": "__init__",
+          "source": ""
+        },
+        {
+          "file": "subprocess.py",
+          "line": 1452,
+          "function": "_execute_child",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "socket.bind",
+      "stack": [
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\urllib3\\_base_connection.py",
+          "line": 5,
+          "function": "<module>",
+          "source": "from .util.connection import _TYPE_SOCKET_OPTIONS"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 992,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\urllib3\\util\\__init__.py",
+          "line": 4,
+          "function": "<module>",
+          "source": "from .connection import is_connection_dropped"
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1027,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1006,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 688,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 883,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 241,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\urllib3\\util\\connection.py",
+          "line": 137,
+          "function": "<module>",
+          "source": "HAS_IPV6 = _has_ipv6(\"::1\")"
+        },
+        {
+          "file": "<HOME>\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\urllib3\\util\\connection.py",
+          "line": 127,
+          "function": "_has_ipv6",
+          "source": "sock.bind((host, 0))"
+        }
+      ]
+    }
+  ]
+}

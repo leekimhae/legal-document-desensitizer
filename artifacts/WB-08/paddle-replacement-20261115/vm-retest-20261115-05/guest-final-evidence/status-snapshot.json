@@ -1,0 +1,84 @@
+﻿{
+    "tasks":  [
+                  {
+                      "task":  "WB08-Paddle-deploy-05c716c9ce78",
+                      "lastResult":  0,
+                      "state":  "Ready"
+                  },
+                  {
+                      "task":  "WB08-Paddle-exit-observation-05c716c9ce78",
+                      "lastResult":  0,
+                      "state":  "Ready"
+                  },
+                  {
+                      "task":  "WB08-Paddle-exit-order-05c716c9ce78",
+                      "lastResult":  0,
+                      "state":  "Ready"
+                  },
+                  {
+                      "task":  "WB08-Paddle-exit-redirect-05c716c9ce78",
+                      "lastResult":  0,
+                      "state":  "Ready"
+                  },
+                  {
+                      "task":  "WB08-Paddle-single-05c716c9ce78",
+                      "lastResult":  1,
+                      "state":  "Ready"
+                  },
+                  {
+                      "task":  "WB08-Paddle-six-05c716c9ce78",
+                      "lastResult":  0,
+                      "state":  "Ready"
+                  }
+              ],
+    "files":  [
+                  {
+                      "file":  "deployment-status.json",
+                      "data":  {
+                                   "status":  "READY",
+                                   "time":  "2026-11-15T16:45:47.8705456+08:00",
+                                   "machine":  "DESKTOP-NTBK127",
+                                   "user":  "DESKTOP-NTBK127\\小李",
+                                   "packageSha256":  "05c716c9ce78286203c763a1576e9051943a933e33be238f71181ec74750c147",
+                                   "install":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle",
+                                   "testRoot":  "C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-05c716c9ce78",
+                                   "details":  {
+                                                   "selfCheckExitCode":  0,
+                                                   "owner":  "DESKTOP-NTBK127\\小李",
+                                                   "entriesVerified":  20740
+                                               }
+                               }
+                  },
+                  {
+                      "file":  "single-process.json",
+                      "data":  {
+                                   "phase":  "single",
+                                   "utc":  "2026-11-15T08:48:25.0252674Z",
+                                   "pid":  6888,
+                                   "exitCode":  null,
+                                   "durationMs":  96616.70120000001
+                               }
+                  },
+                  {
+                      "file":  "single-dispatch-error.json",
+                      "data":  {
+                                   "phase":  "single",
+                                   "error":  "PROCESS_EXIT_",
+                                   "detail":  "PROCESS_EXIT_\r\n所在位置 行:38 字符: 29\r\n+ ... f($process.ExitCode -ne 0){throw (\u0027PROCESS_EXIT_\u0027+$process.ExitCode)}\r\n+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (PROCESS_EXIT_:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : PROCESS_EXIT_\r\n \r\n",
+                                   "stack":  "在 \u003cScriptBlock\u003e、\u003c无文件\u003e 中: 第 38 行\r\n在 \u003cScriptBlock\u003e、\u003c无文件\u003e 中: 第 1 行"
+                               }
+                  },
+                  {
+                      "file":  "six-process.json",
+                      "data":  {
+                                   "phase":  "six",
+                                   "utc":  "2026-11-15T08:57:55.3109068Z",
+                                   "pid":  4716,
+                                   "exitCode":  0,
+                                   "retainedHandle":  true,
+                                   "durationMs":  131082.1835
+                               }
+                  }
+              ],
+    "utc":  "2026-11-15T08:58:00.9349455Z"
+}

@@ -1,0 +1,15 @@
+test_checked_handle_refuses_hardlink_before_truncation (test_checked_io.CheckedWriterTests.test_checked_handle_refuses_hardlink_before_truncation) ... ok
+test_directory_cannot_be_renamed_while_checked_writer_fence_is_active (test_checked_io.CheckedWriterTests.test_directory_cannot_be_renamed_while_checked_writer_fence_is_active) ... ok
+test_directory_junction_is_rejected_before_any_payload (test_checked_io.CheckedWriterTests.test_directory_junction_is_rejected_before_any_payload) ... ok
+test_normal_create_append_and_identity_bound_promotion (test_checked_io.CheckedWriterTests.test_normal_create_append_and_identity_bound_promotion) ... ok
+test_owned_cleanup_preserves_replaced_file (test_checked_io.CheckedWriterTests.test_owned_cleanup_preserves_replaced_file) ... ok
+test_promotion_refuses_destination_hardlink_without_external_write (test_checked_io.CheckedWriterTests.test_promotion_refuses_destination_hardlink_without_external_write) ... ok
+test_real_version_directory_replacement_is_refused_before_external_promotion (test_checked_io.CheckedWriterTests.test_real_version_directory_replacement_is_refused_before_external_promotion) ... ok
+test_retained_audit_append_uses_the_real_checked_writer (test_checked_io.CheckedWriterTests.test_retained_audit_append_uses_the_real_checked_writer) ... ok
+test_retained_recovery_and_publication_use_the_real_checked_writer (test_checked_io.CheckedWriterTests.test_retained_recovery_and_publication_use_the_real_checked_writer) ... ok
+test_source_replacement_before_promotion_is_refused (test_checked_io.CheckedWriterTests.test_source_replacement_before_promotion_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.202s
+
+OK

@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+$taskName='WB08-Paddle-six-05c716c9ce78'
+if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){throw 'TASK_ALREADY_EXISTS'}
+$account=[Security.Principal.WindowsIdentity]::GetCurrent().Name
+$action=New-ScheduledTaskAction -Execute 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' -Argument '-NoProfile -NonInteractive -EncodedCommand JABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXABwAGEAZABkAGwAZQAwADUALQBzAGkAeAAtAHIAdQBuAG4AZQByAC4AcABzADEAJwA7AGkAZgAoACgARwBlAHQALQBGAGkAbABlAEgAYQBzAGgAIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACQAcAApAC4ASABhAHMAaAAuAFQAbwBMAG8AdwBlAHIASQBuAHYAYQByAGkAYQBuAHQAKAApACAALQBjAG4AZQAgACcAOQAyADkAMwA2ADYANQA2ADcANwA2ADEANQBkADQAYQBjAGMAZQBmADcAZQA2AGYAMgA2ADgAOAA3AGMANwA4ADIAOAA1ADgANAAzADQAMgAzADQAZAAzADUANwBiADgAYQBlAGMANQA1AGMAYQAyAGEAZABiADMAYwBmADkANAAnACkAewB0AGgAcgBvAHcAIAAnAFMAQwBSAEkAUABUAF8AUwBIAEEAJwB9ADsAJgAgACgAWwBzAGMAcgBpAHAAdABiAGwAbwBjAGsAXQA6ADoAQwByAGUAYQB0AGUAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABUAGUAeAB0ACgAJABwACwAWwBUAGUAeAB0AC4ARQBuAGMAbwBkAGkAbgBnAF0AOgA6AFUAVABGADgAKQApACkAIAAtAFAAaABhAHMAZQAgACcAcwBpAHgAJwA='
+$principal=New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive -RunLevel Limited
+$task=New-ScheduledTask -Action $action -Principal $principal -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 20) -MultipleInstances IgnoreNew)
+Register-ScheduledTask -TaskName $taskName -InputObject $task|Out-Null
+Export-ScheduledTask -TaskName $taskName|Set-Content -LiteralPath 'C:\Users\Public\Documents\WB08-Acceptance\results\paddle-retest-20261115-05\six-task.xml' -Encoding UTF8
+Start-ScheduledTask -TaskName $taskName
+[ordered]@{task=$taskName;account=$account;runLevel='Limited';started=$true}|ConvertTo-Json -Compress

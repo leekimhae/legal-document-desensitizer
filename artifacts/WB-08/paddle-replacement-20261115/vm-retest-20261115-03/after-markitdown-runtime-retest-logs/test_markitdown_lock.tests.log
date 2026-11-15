@@ -1,0 +1,19 @@
+test_inspection_is_read_only_until_official_hash_review (test_markitdown_lock.LockBuilderTests.test_inspection_is_read_only_until_official_hash_review) ... ERROR
+
+======================================================================
+ERROR: test_inspection_is_read_only_until_official_hash_review (test_markitdown_lock.LockBuilderTests.test_inspection_is_read_only_until_official_hash_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_lock.py", line 34, in test_inspection_is_read_only_until_official_hash_review
+    builder.inspect_wheel(REPO / ".runtime/markitdown-wheelhouse/mammoth-1.11.0-py2.py3-none-any.whl")
+  File "E:\CodexData\Projects\2026案件脱敏软件\tools\markitdown\lock.py", line 36, in inspect_wheel
+    data = path.read_bytes()
+           ^^^^^^^^^^^^^^^^^
+  File "pathlib.py", line 1019, in read_bytes
+  File "pathlib.py", line 1013, in open
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\markitdown-wheelhouse\\mammoth-1.11.0-py2.py3-none-any.whl'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

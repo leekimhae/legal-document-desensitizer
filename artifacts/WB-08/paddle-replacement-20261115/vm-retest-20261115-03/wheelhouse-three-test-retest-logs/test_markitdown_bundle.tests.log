@@ -1,0 +1,17 @@
+test_offline_bundle_matches_every_declared_member (test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member) ... FAIL
+
+======================================================================
+FAIL: test_offline_bundle_matches_every_declared_member (test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_bundle.py", line 23, in test_offline_bundle_matches_every_declared_member
+    self.assertEqual(hashlib.sha256((REPO / entry["path"]).read_bytes()).hexdigest(), entry["sha256"])
+AssertionError: '1c0485b250fd7737a66d30c107b66b6778fd670e9b970bb1500bb7fc01a5038e' != 'ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0'
+- 1c0485b250fd7737a66d30c107b66b6778fd670e9b970bb1500bb7fc01a5038e
++ ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.275s
+
+FAILED (failures=1)

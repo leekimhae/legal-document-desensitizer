@@ -1,0 +1,30 @@
+{
+  "state": "FAIL",
+  "pid": 15088,
+  "module": "test_markitdown_adapter",
+  "selected": 3,
+  "testsRun": 3,
+  "current": null,
+  "successes": 0,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 22.353883266448975,
+  "failures": [],
+  "errors": [
+    {
+      "id": "test_markitdown_adapter.AdapterTests.test_01_offline_import_and_four_real_converters",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_adapter.py\", line 72, in test_01_offline_import_and_four_real_converters\n    result = convert_document(\"本地文本证据\".encode(), \"txt\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_markitdown_adapter.AdapterTests.test_exact_import_limit_passes_the_real_text_converter",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_adapter.py\", line 108, in test_exact_import_limit_passes_the_real_text_converter\n    result = convert_document(data, \"txt\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_markitdown_adapter.AdapterTests.test_only_selected_upstream_converters_are_loaded",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_adapter.py\", line 141, in test_only_selected_upstream_converters_are_loaded\n    convert_document(b\"hello\", \"txt\")\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    }
+  ],
+  "skipped": []
+}

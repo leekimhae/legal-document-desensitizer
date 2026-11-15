@@ -1,0 +1,6 @@
+$ErrorActionPreference='Stop'
+$mirror='C:\Users\Public\Documents\WB08-Acceptance\results\paddle-retest-20261115-03'
+$prior=Get-Content -LiteralPath 'C:\Users\Public\Documents\WB08-Acceptance\results\paddle-replacement-20261115\old-directories-after.json' -Raw -Encoding UTF8|ConvertFrom-Json
+$paths=@($prior.directories.path)+@('C:\PaddleCandidate-02','C:\Users\Public\Documents\PaddleProductTest-20261115-42e1e6eced0c','C:\Users\Public\Documents\WB08-Acceptance\results\paddle-replacement-20261115')
+$rows=@(foreach($path in $paths|Select-Object -Unique){[ordered]@{path=$path;id=((& fsutil file queryfileid $path 2>&1)|Out-String).Trim();sddl=(Get-Acl -LiteralPath $path).Sddl}})
+[ordered]@{utc=[DateTime]::UtcNow.ToString('o');directories=$rows;newInstallRootExists=(Test-Path -LiteralPath 'C:\PaddleCandidate-03');network=@(Get-NetAdapter|Select-Object Name,Status,MediaConnectionState)}|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $mirror 'old-directories-before-03.json') -Encoding UTF8

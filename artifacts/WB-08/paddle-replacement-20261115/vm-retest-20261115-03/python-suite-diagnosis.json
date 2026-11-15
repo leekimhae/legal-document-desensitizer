@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-15T14:58:00.8935882+08:00",
+  "task": "WB08-PADDLE-REPLACE-20261115",
+  "scope": "Host Python unittest runner diagnosis only; no VM access and no product/runtime/test edits",
+  "status": "RUNNING_IN_EXISTING_TEST_TEMPFILE_PERMISSION_RETRY_LOOP",
+  "suite": {
+    "sessionId": 47579,
+    "discoveredRemaining": 1538,
+    "previouslyVerifiedExcludedAdapterTests": 19,
+    "startedAt": "2026-11-15T14:26:19+08:00",
+    "completion": "NOT_OBSERVED",
+    "completedTestCount": "UNKNOWN",
+    "logPath": ".task-work/paddle-network-probe-python-suite.log",
+    "logLengthBytes": 94
+  },
+  "guardedProcess": {
+    "capturedAt": "2026-11-15T14:51:26.9027475+08:00",
+    "ProcessId": 33444,
+    "ParentProcessId": 31352,
+    "CreationDate": "2026-11-15T14:26:19.075768+08:00",
+    "ExecutablePath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe",
+    "CommandLine": "\"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe\" -I -B -c \"import sys, unittest; sys.path.insert(0, \\\"python-core\\\"); suite=unittest.defaultTestLoader.discover(\\\"python-core/tests\\\"); flatten=lambda node: [case for child in node for case in (flatten(child) if isinstance(child, unittest.TestSuite) else [child])]; tests=[case for case in flatten(suite) if not case.id().startswith(\\\"test_paddle_adapter.\\\")]; print(\\\"Previously verified test_paddle_adapter: 19 passed; running remaining discovered tests:\\\",len(tests), flush=True); result=unittest.TextTestRunner(verbosity=1).run(unittest.TestSuite(tests)); sys.exit(not result.wasSuccessful())\""
+  },
+  "moduleObservation": {
+    "capturedAt": "2026-11-15T14:52:05.0898579+08:00",
+    "cpuSeconds": 1524.171875,
+    "startTime": "2026-11-15T14:26:19.0757683+08:00",
+    "threadCount": 2,
+    "pythonVersion": "3.10.11",
+    "pythonDll": {
+      "ModuleName": "python310.dll",
+      "FileName": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python310.dll",
+      "BaseAddress": {
+        "value": 140708086415360
+      },
+      "ModuleMemorySize": 4526080
+    }
+  },
+  "pySpy": {
+    "source": {
+      "package": "py-spy",
+      "version": "0.4.3",
+      "metadataUrl": "https://pypi.org/pypi/py-spy/json",
+      "filename": "py_spy-0.4.3-py2.py3-none-win_amd64.whl",
+      "downloadUrl": "https://files.pythonhosted.org/packages/6a/95/6ef39a234f17b05cc28efb4a584e93d36fdf633f306b8e10bbbe1409fc51/py_spy-0.4.3-py2.py3-none-win_amd64.whl",
+      "expectedSha256": "b14e00fddd4bfb12628e5c04b7d22c6754ae4c31bdfad0728adbe091ed26445f",
+      "actualSha256": "b14e00fddd4bfb12628e5c04b7d22c6754ae4c31bdfad0728adbe091ed26445f",
+      "size": 1919678,
+      "fetchedAt": "2026-11-15T14:50:50.8323024+08:00"
+    },
+    "install": "wheel unpacked under .task-work/paddle-suite-diagnosis only; no system install",
+    "command": "py-spy.exe dump --pid 33444 --full-filenames --nonblocking",
+    "exitCode": 1,
+    "output": "[2026-11-15T06:51:26.988213300Z WARN  py_spy::python_process_info] Failed to find 'e:\\codexdata\\projects\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe' in virtual memory maps, falling back to first map region\r\nError: 仅完成部分的 ReadProcessMemory 或 WriteProcessMemory 请求。 (os error 299)\r\n\r\nCaused by:\r\n    仅完成部分的 ReadProcessMemory 或 WriteProcessMemory 请求。 (os error 299)\r\n",
+    "upstreamSource": "https://github.com/benfred/py-spy/blob/v0.4.3/src/python_process_info.rs#L73",
+    "limitation": "Target executable canonical E: path differs from C: module-map alias. Tool warns exact executable map lookup failed, falls back to first map, and fails with ERROR_PARTIAL_COPY (299). Cause of error 299 not independently proven."
+  },
+  "successfulFrameRead": {
+    "method": "bounded ReadProcessMemory, nonblocking, no injection",
+    "sources": [
+      "https://raw.githubusercontent.com/python/cpython/v3.10.11/Include/internal/pycore_runtime.h",
+      "https://raw.githubusercontent.com/python/cpython/v3.10.11/Include/internal/pycore_interp.h",
+      "https://raw.githubusercontent.com/python/cpython/v3.10.11/Include/cpython/pystate.h",
+      "https://raw.githubusercontent.com/python/cpython/v3.10.11/Include/cpython/frameobject.h",
+      "https://raw.githubusercontent.com/python/cpython/v3.10.11/Include/cpython/code.h",
+      "https://raw.githubusercontent.com/python/cpython/v3.10.11/Include/cpython/unicodeobject.h"
+    ],
+    "offsetsWindowsX64": {
+      "runtime.interpreters.head": 32,
+      "interpreter.next": 0,
+      "interpreter.tstate_head": 8,
+      "thread.next": 8,
+      "thread.interp": 16,
+      "thread.frame": 24,
+      "frame.ob_type": 8,
+      "frame.f_back": 24,
+      "frame.f_code": 32,
+      "frame.f_lineno": 100,
+      "code.ob_type": 8,
+      "code.co_filename": 104,
+      "code.co_name": 112,
+      "unicode.ob_type": 8,
+      "unicode.length": 16,
+      "unicode.state": 32,
+      "unicode.ascii_data": 48,
+      "unicode.compact_data": 72,
+      "unicode.noncompact_data_pointer": 72
+    },
+    "selfCheck": {
+      "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+      "pointerBytes": 8,
+      "codeAndFrameOffsets": "validated on diagnostic own interpreter"
+    },
+    "readBoundary": "structural links and type tags; co_filename/co_name Unicode payloads; f_lineno only; no locals/globals/operand values",
+    "dll": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python310.dll",
+    "base": "0x7ff927820000",
+    "exportRvas": {
+      "PyCode_Type": 4057968,
+      "PyFrame_Type": 4094992,
+      "PyUnicode_Type": 4115552,
+      "_PyRuntime": 4485120
+    },
+    "samples": [
+      {
+        "capturedAt": "2026-11-15T14:55:53.754875+08:00",
+        "identity": {
+          "pid": 33444,
+          "exe": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe",
+          "createdUtc": "2026-11-15T14:26:19.075768+08:00",
+          "cpuSeconds": 1749.890625
+        },
+        "threads": [
+          {
+            "threadState": "0x1a9763a15a0",
+            "frames": [
+              {
+                "filename": "tempfile.py",
+                "function": "mkdtemp",
+                "f_lineno": 0
+              },
+              {
+                "filename": "E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_atomic_release.py",
+                "function": "test_staging_on_another_volume_is_refused_before_anything_is_written",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "_callTestMethod",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "__call__",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\suite.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\suite.py",
+                "function": "__call__",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\runner.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "<string>",
+                "function": "<module>",
+                "f_lineno": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "capturedAt": "2026-11-15T14:55:56.768539+08:00",
+        "identity": {
+          "pid": 33444,
+          "exe": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe",
+          "createdUtc": "2026-11-15T14:26:19.075768+08:00",
+          "cpuSeconds": 1752.890625
+        },
+        "threads": [
+          {
+            "threadState": "0x1a9763a15a0",
+            "frames": [
+              {
+                "filename": "tempfile.py",
+                "function": "mkdtemp",
+                "f_lineno": 0
+              },
+              {
+                "filename": "E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_atomic_release.py",
+                "function": "test_staging_on_another_volume_is_refused_before_anything_is_written",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "_callTestMethod",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "__call__",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\suite.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\suite.py",
+                "function": "__call__",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\runner.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "<string>",
+                "function": "<module>",
+                "f_lineno": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "capturedAt": "2026-11-15T14:55:59.781331+08:00",
+        "identity": {
+          "pid": 33444,
+          "exe": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\paddleocr-cpu\\python\\python.exe",
+          "createdUtc": "2026-11-15T14:26:19.075768+08:00",
+          "cpuSeconds": 1755.84375
+        },
+        "threads": [
+          {
+            "threadState": "0x1a9763a15a0",
+            "frames": [
+              {
+                "filename": "genericpath.py",
+                "function": "isdir",
+                "f_lineno": 0
+              },
+              {
+                "filename": "tempfile.py",
+                "function": "mkdtemp",
+                "f_lineno": 0
+              },
+              {
+                "filename": "E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_atomic_release.py",
+                "function": "test_staging_on_another_volume_is_refused_before_anything_is_written",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "_callTestMethod",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\case.py",
+                "function": "__call__",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\suite.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\suite.py",
+                "function": "__call__",
+                "f_lineno": 0
+              },
+              {
+                "filename": "unittest\\runner.py",
+                "function": "run",
+                "f_lineno": 0
+              },
+              {
+                "filename": "<string>",
+                "function": "<module>",
+                "f_lineno": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "bytesRead": 3909,
+    "readCalls": 441
+  },
+  "observedTest": {
+    "module": "test_atomic_release",
+    "class": "AtomicReleaseTest",
+    "method": "test_staging_on_another_volume_is_refused_before_anything_is_written",
+    "sourcePath": "python-core/tests/test_atomic_release.py",
+    "sourceDefinitionLine": 160,
+    "sourceCallLine": 167,
+    "helperLine": 90,
+    "sourceCall": "tempfile.mkdtemp(prefix=..., dir=another_volume())",
+    "sampledTopFunctions": [
+      "tempfile.mkdtemp",
+      "genericpath.isdir"
+    ],
+    "samplesAgreeOnSameTest": true,
+    "currentLineNumbers": "f_lineno is 0 in sampled CPython frames; source line 167 comes from source inspection, not a live f_lineno value"
+  },
+  "explanation": {
+    "observed": "All 3 nonblocking samples across 6 seconds stayed within the same existing atomic-release test and tempfile.mkdtemp; CPU increased from 1749.890625 to 1755.84375 seconds.",
+    "mechanism": "The helper tests second-volume drive roots using isdir, os.access(W_OK), and st_dev, then tempfile.mkdtemp attempts creation at that root. CPython 3.10.11 mkdtemp retries PermissionError when the parent remains a directory and os.access still reports writable. TMP_MAX is 2147483647 on this runtime.",
+    "proofBoundary": "genericpath.isdir is called by mkdtemp in its PermissionError handler, matching the sampled frame chain. The failing mkdir path, exact Windows error, selected drive, exception instance, and retry counter were not read because target locals were excluded.",
+    "inference": "The host test environment can report drive-root W_OK while actual mkdir is denied; this explains the tight CPU loop. It is separate from the Paddle adapter network-denial probe.",
+    "tempfileSource": "https://github.com/python/cpython/blob/v3.10.11/Lib/tempfile.py#L335-L352",
+    "affectedDelivery": "The remaining 1538 suite has no terminal result, so it cannot be reported as passed."
+  },
+  "safety": {
+    "targetCodeExecuted": false,
+    "targetLocalsRead": false,
+    "targetGlobalsRead": false,
+    "targetOperandStackRead": false,
+    "targetPaused": false,
+    "targetTerminated": false,
+    "productChanged": false,
+    "runtimeChanged": false,
+    "suiteRerun": false,
+    "vmAccessed": false,
+    "systemToolInstalled": false,
+    "processAccessMask": "PROCESS_QUERY_LIMITED_INFORMATION (0x1000) | PROCESS_VM_READ (0x0010)",
+    "totalTargetMemoryBytesRead": 3909
+  },
+  "diagnosticArtifacts": [
+    {
+      "path": ".task-work/paddle-suite-diagnosis/read_frames.py",
+      "sha256": "aa2f4bc5e170e45d1bf8d3565b752e9174c244fc5f8df7606dc340092bc197d7"
+    },
+    {
+      "path": ".task-work/paddle-suite-diagnosis/frame-samples.json",
+      "sha256": "e012f2826d0db0fe7c643997fe228dea9d94fb87d537687b2c496a5cf2007ff4"
+    },
+    {
+      "path": ".task-work/paddle-suite-diagnosis/process-modules.json",
+      "sha256": "f43d676da1c5bf0062b14d0189c82493227906366f232963c4f315a50a0d0e58"
+    }
+  ],
+  "nextAction": "Parent owns any decision about this identified runner or separate test-environment repair. Diagnosis made no process-control or source changes."
+}

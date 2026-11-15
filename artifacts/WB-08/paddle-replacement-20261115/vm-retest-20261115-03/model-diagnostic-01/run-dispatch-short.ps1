@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+$taskName='WB08-Paddle-ModelInit-01'
+if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){throw 'TASK_ALREADY_EXISTS'}
+$account=[Security.Principal.WindowsIdentity]::GetCurrent().Name
+$arguments='-NoProfile -NonInteractive -EncodedCommand JABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXABwAGEAZABkAGwAZQAtAG0AbwBkAGUAbAAtAHIAdQBuAC0AbABpAG0AaQB0AGUAZAAtADAAMQAuAHAAcwAxACcAOwBpAGYAKAAoAEcAZQB0AC0ARgBpAGwAZQBIAGEAcwBoACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAHAAKQAuAEgAYQBzAGgALgBUAG8ATABvAHcAZQByAEkAbgB2AGEAcgBpAGEAbgB0ACgAKQAgAC0AYwBuAGUAIAAnAGIAMwBkADYAMABjAGUAZABiADcAMgBmAGIAZQAwADIAYwBkAGIAOAA1ADgANQBhAGEAZAA1ADMAYQBjADUAZQBlADgAZgAxAGMANABhADQAOAAzADIAZgA2ADgAMwBkADcAMwBkAGMAMgA2ADQANQA5ADYAYwBmAGYAZAAzAGIAJwApAHsAdABoAHIAbwB3ACAAJwBTAEMAUgBJAFAAVABfAFMASABBACcAfQA7ACYAIAAoAFsAcwBjAHIAaQBwAHQAYgBsAG8AYwBrAF0AOgA6AEMAcgBlAGEAdABlACgAWwBJAE8ALgBGAGkAbABlAF0AOgA6AFIAZQBhAGQAQQBsAGwAVABlAHgAdAAoACQAcAAsAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4ACkAKQApAA=='
+$action=New-ScheduledTaskAction -Execute 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' -Argument $arguments
+$principal=New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive -RunLevel Limited
+$task=New-ScheduledTask -Action $action -Principal $principal -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 20) -MultipleInstances IgnoreNew)
+Register-ScheduledTask -TaskName $taskName -InputObject $task|Out-Null
+Export-ScheduledTask -TaskName $taskName|Set-Content -LiteralPath 'C:\Users\Public\Documents\WB08-Acceptance\results\paddle-model-diagnostic-20261115-01\run-task.xml' -Encoding UTF8
+Start-ScheduledTask -TaskName $taskName

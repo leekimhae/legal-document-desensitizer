@@ -1,0 +1,13 @@
+test_absent_target_beneath_a_junction_is_refused (test_release_allowlist.TestTargetJunctions.test_absent_target_beneath_a_junction_is_refused) ... ok
+test_dangling_target_junction_is_refused (test_release_allowlist.TestTargetJunctions.test_dangling_target_junction_is_refused) ... ok
+test_empty_target_junction_is_refused (test_release_allowlist.TestTargetJunctions.test_empty_target_junction_is_refused) ... ok
+test_occupied_target_junction_is_invalid_not_merely_nonempty (test_release_allowlist.TestTargetJunctions.test_occupied_target_junction_is_invalid_not_merely_nonempty) ... ok
+test_a_junction_that_lands_elsewhere_stops_the_build (test_release_allowlist.TestTheFilesystemQuestions.test_a_junction_that_lands_elsewhere_stops_the_build) ... ok
+test_bytes_with_another_name_stop_the_build (test_release_allowlist.TestTheFilesystemQuestions.test_bytes_with_another_name_stop_the_build) ... ok
+test_where_a_path_lands_is_asked_before_what_it_is_called (test_release_allowlist.TestTheTwoLevels.test_where_a_path_lands_is_asked_before_what_it_is_called)
+A private-looking path that is really a junction stops, not excludes. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.355s
+
+OK

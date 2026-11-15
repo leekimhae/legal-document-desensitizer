@@ -1,0 +1,105 @@
+{
+  "state": "PASS_WITH_RECORDED_SKIPS",
+  "latestMaintenanceCommit": "72381331e59f83d4755ecb18770df23016043dd2",
+  "originalRemainderScope": {
+    "tests": 1537,
+    "initialPassed": 1248,
+    "originalFailedBaseIds": 286,
+    "previousFailuresNowPassed": 286,
+    "passed": 1534,
+    "skipped": 3,
+    "failures": 0,
+    "errors": 0
+  },
+  "previouslyExcludedVerifiedScopes": {
+    "paddleAdapter": {
+      "passed": 19
+    },
+    "volumeHelpersAndCrossVolume": {
+      "passed": 2,
+      "skipped": 1
+    }
+  },
+  "newBundleSafetyRegression": {
+    "passed": 6,
+    "tests": [
+      "test_markitdown_bundle.BundleOutputTests.test_new_bundle_and_manifest_bind_actual_bytes_and_preserve_existing_artifacts",
+      "test_markitdown_bundle.BundleOutputTests.test_existing_output_or_manifest_is_refused_without_creating_its_partner",
+      "test_markitdown_bundle.BundleOutputTests.test_output_outside_repository_is_refused_before_writes",
+      "test_markitdown_bundle.BundleOutputTests.test_legacy_default_call_refuses_to_replace_existing_artifacts",
+      "test_markitdown_bundle.BundleOutputTests.test_archive_write_failure_leaves_no_new_partial_outputs",
+      "test_markitdown_bundle.BundleOutputTests.test_manifest_created_concurrently_is_preserved_and_new_zip_is_cleaned"
+    ],
+    "redObserved": "6 tests / 7 error records: missing build_bundle API and argv signature",
+    "greenObserved": "6 tests passed / 0.153s / Python3.12.10 elevated"
+  },
+  "combinedCoverage": {
+    "discoveredTestsIncludingNewRegressions": 1565,
+    "passed": 1561,
+    "skipped": 4,
+    "failures": 0,
+    "errors": 0
+  },
+  "skips": [
+    [
+      "test_atomic_release.AtomicReleaseTest.test_a_candidate_is_refused_when_a_file_is_a_link_somewhere_else",
+      "mklink refused: Access is denied.\r\n"
+    ],
+    [
+      "test_atomic_release.AtomicReleaseTest.test_a_root_whose_landing_is_elsewhere_is_refused",
+      "mklink refused: Access is denied.\r\n"
+    ],
+    [
+      "test_atomic_release.AtomicReleaseTest.test_a_version_directory_that_lands_elsewhere_is_refused",
+      "mklink refused: Access is denied.\r\n"
+    ],
+    [
+      "test_atomic_release.AtomicReleaseTest.test_staging_on_another_volume_is_refused_before_anything_is_written",
+      "no second writable volume"
+    ]
+  ],
+  "finalFailureRerun": {
+    "id": "test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member",
+    "state": "PASS",
+    "testsRun": 1,
+    "elapsedSeconds": 0.3605155944824219,
+    "result": "markitdown-new-bundle-test-logs/test_markitdown_bundle.result.json"
+  },
+  "newDependencyBundle": {
+    "path": "releases/markitdown/markitdown-0.1.7-cp312-win_amd64-offline-20261115.zip",
+    "bytes": 71208537,
+    "sha256": "4eb8250c7c5fa33bfdf2c0e73198c92d02c5c542c7494dde414d26bd7865f53e",
+    "manifest": "references/markitdown/offline-bundle-20261115.json",
+    "entries": 130
+  },
+  "oldArtifactsPreservedReport": "markitdown-new-bundle-preservation.json",
+  "review": {
+    "status": "NO_BLOCKING_FINDINGS",
+    "agent": "/root/fix_test_volume_probe/bundle_review",
+    "scope": "tool, test, independent new manifest; read-only"
+  },
+  "checks": {
+    "gitDiffCheck": "PASS",
+    "stagedDiffCheck": "PASS",
+    "ownedFilesCleanAfterCommit": true
+  },
+  "evidence": [
+    "failed-python-retest-selection.json",
+    "failed-python-retest-aggregate.json",
+    "failed-python-retest-serial-logs/test_mineru_worker.result.json",
+    "markitdown-runtime-restoration.json",
+    "after-markitdown-runtime-retest-aggregate.json",
+    "markitdown-cleanpath-retest-aggregate.json",
+    "markitdown-wheelhouse-restoration.json",
+    "wheelhouse-three-test-retest-aggregate.json",
+    "markitdown-new-bundle-test-logs/test_markitdown_bundle.result.json"
+  ],
+  "limits": [
+    "Combined coverage uses retained successful same-product-version scopes and targeted failure reruns; it is not a repeated monolithic run",
+    "Four original environment-dependent skips are retained explicitly; no claim that those scenarios passed",
+    "Maintenance did not change product 32MiB behavior, model sources, Paddle runtime or VM",
+    "Old ZIP and manifest retained identical SHA/bytes/file IDs/mtime; no old publish/case moves, renames, archives or overwrites",
+    "No network downloads or pip installs; no Git push"
+  ],
+  "finalizedAt": "2026-11-15T16:54:25.762642+08:00"
+}

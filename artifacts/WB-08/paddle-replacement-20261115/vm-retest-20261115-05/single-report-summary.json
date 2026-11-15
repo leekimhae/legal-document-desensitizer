@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "phase": "single",
+  "completed": "2026-11-15T08:48:24.908Z",
+  "packageSha256": "05c716c9ce78286203c763a1576e9051943a933e33be238f71181ec74750c147",
+  "workspace": {
+    "workspaceId": "1f75caa5-4499-435b-b2eb-7eff2dc984ed",
+    "caseLabel": "Paddle-single-20261115",
+    "revision": 1,
+    "publication": "unpublished",
+    "storageFormat": "activation-v2"
+  },
+  "batch": {
+    "batchId": "da2ed2b3-b578-4338-8ecc-7a7e911c3328",
+    "workspaceId": "1f75caa5-4499-435b-b2eb-7eff2dc984ed",
+    "state": "completed",
+    "items": [
+      {
+        "materialId": "297f27d4-e693-4e9b-bc74-914fcc28f3bb",
+        "state": "succeeded",
+        "stage": "complete",
+        "percent": 100,
+        "route": {
+          "schemaVersion": 1,
+          "policyVersion": "pdf-route-v1",
+          "workspaceId": "1f75caa5-4499-435b-b2eb-7eff2dc984ed",
+          "materialId": "297f27d4-e693-4e9b-bc74-914fcc28f3bb",
+          "routeJobId": "0941fd44-39aa-4b74-af0a-b7a733c73a5e",
+          "completedAt": "2026-11-15T08:48:20.451Z",
+          "durationMs": 74889,
+          "mode": "auto",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "paddleocr-3.7.0",
+              "durationMs": 63753,
+              "status": "succeeded",
+              "jobId": "3a540bd1-acb9-4a39-be0d-50b13de95ee8"
+            }
+          ],
+          "status": "succeeded",
+          "finalEngine": "mineru",
+          "productionReady": false,
+          "sample": {
+            "policyVersion": "pdf-route-v1",
+            "pageCount": 2,
+            "samplePages": [
+              1,
+              2
+            ],
+            "reasons": [
+              "IMAGE_DOMINANT",
+              "NO_TEXT_LAYER"
+            ],
+            "preferredEngine": "mineru"
+          },
+          "quality": {
+            "policyVersion": "ocr-quality-v1",
+            "pageCount": 2,
+            "totalChars": 141,
+            "totalBadChars": 0,
+            "blankRatePermille": 0,
+            "garbledRatePermille": 0,
+            "blankPages": [],
+            "lowConfidencePages": [],
+            "confidence": {
+              "available": false,
+              "tokenCount": 0,
+              "meanLogprobMilli": null,
+              "minLogprobMilli": null,
+              "perplexityMilli": null,
+              "scoredBlocks": 0,
+              "totalBlocks": 14,
+              "reason": "LOGPROBS_UNAVAILABLE"
+            },
+            "pages": [
+              {
+                "page": 1,
+                "chars": 69,
+                "badChars": 0,
+                "blank": false,
+                "lowConfidence": false,
+                "confidence": {
+                  "available": false,
+                  "tokenCount": 0,
+                  "meanLogprobMilli": null,
+                  "minLogprobMilli": null,
+                  "perplexityMilli": null,
+                  "scoredBlocks": 0,
+                  "totalBlocks": 7,
+                  "reason": "LOGPROBS_UNAVAILABLE"
+                }
+              },
+              {
+                "page": 2,
+                "chars": 72,
+                "badChars": 0,
+                "blank": false,
+                "lowConfidence": false,
+                "confidence": {
+                  "available": false,
+                  "tokenCount": 0,
+                  "meanLogprobMilli": null,
+                  "minLogprobMilli": null,
+                  "perplexityMilli": null,
+                  "scoredBlocks": 0,
+                  "totalBlocks": 7,
+                  "reason": "LOGPROBS_UNAVAILABLE"
+                }
+              }
+            ],
+            "sampleComparison": [
+              {
+                "page": 1,
+                "sample": {
+                  "chars": 0,
+                  "badChars": 0,
+                  "imageCoveragePermille": 1000,
+                  "reasons": [
+                    "IMAGE_DOMINANT",
+                    "NO_TEXT_LAYER"
+                  ]
+                },
+                "ocr": {
+                  "chars": 69,
+                  "badChars": 0,
+                  "meanLogprobMilli": null
+                },
+                "verdict": "recovered"
+              },
+              {
+                "page": 2,
+                "sample": {
+                  "chars": 0,
+                  "badChars": 0,
+                  "imageCoveragePermille": 1000,
+                  "reasons": [
+                    "IMAGE_DOMINANT",
+                    "NO_TEXT_LAYER"
+                  ]
+                },
+                "ocr": {
+                  "chars": 72,
+                  "badChars": 0,
+                  "meanLogprobMilli": null
+                },
+                "verdict": "recovered"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "assertions": null,
+  "cleanupError": null,
+  "error": null
+}

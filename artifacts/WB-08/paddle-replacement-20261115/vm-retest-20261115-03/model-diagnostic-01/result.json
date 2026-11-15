@@ -1,0 +1,306 @@
+{
+  "fixtureOnly": true,
+  "businessAcceptance": false,
+  "ocrExecuted": false,
+  "materialInput": false,
+  "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+  "install": "C:\\PaddleManual-20261115\\Diagnostic-01\\CaseRedactor-Paddle",
+  "request": {
+    "type": "request",
+    "method": "mineru.initialize",
+    "params": {},
+    "timeoutMs": 180000,
+    "requestId": "9686787e-6562-4346-8b7b-5ac4dda1c7ec",
+    "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+    "caseId": "9c9b8128-5d03-4912-b8e9-219defae5884"
+  },
+  "started": "2026-11-15T07:58:48.610Z",
+  "prepared": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "prepared",
+    "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+    "sid": "S-1-15-2-1028293533-3144333626-1299848065-946678252-817136894-3954803637-3758650520"
+  },
+  "workerStarted": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "started",
+    "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+    "pid": 4984
+  },
+  "workerExited": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "exited",
+    "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+    "exitCode": 2,
+    "stderrBytes": 0,
+    "treeReaped": true
+  },
+  "naturalWorkerExit": true,
+  "cleanup": {
+    "protocolVersion": 1,
+    "type": "host",
+    "event": "cleaned",
+    "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+    "runtimeAclRemoved": true,
+    "profileDeleted": true
+  },
+  "hostExitCode": 0,
+  "terminal": {
+    "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+    "caseId": "9c9b8128-5d03-4912-b8e9-219defae5884",
+    "protocolVersion": 1,
+    "requestId": "9686787e-6562-4346-8b7b-5ac4dda1c7ec",
+    "type": "error",
+    "sequence": 4,
+    "error": {
+      "code": "MODEL_LOAD_FAILED",
+      "message": "模型加载失败。"
+    }
+  },
+  "diagnosticOutcome": "MODEL_LOAD_FAILED",
+  "events": [
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 1,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-intent",
+        "outcome": "started",
+        "elapsedMs": 68,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 2,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-intent",
+        "outcome": "passed",
+        "elapsedMs": 83,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 3,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime",
+        "outcome": "started",
+        "elapsedMs": 103,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 4,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime",
+        "outcome": "passed",
+        "elapsedMs": 73767,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 5,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime-acl",
+        "outcome": "started",
+        "elapsedMs": 73767,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 6,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-runtime-acl",
+        "outcome": "passed",
+        "elapsedMs": 77987,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "prepared",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "sid": "S-1-15-2-1028293533-3144333626-1299848065-946678252-817136894-3954803637-3758650520"
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 7,
+      "source": "native",
+      "diagnostic": {
+        "phase": "started",
+        "outcome": "passed",
+        "elapsedMs": 78108,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "started",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "pid": 4984
+    },
+    {
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "caseId": "9c9b8128-5d03-4912-b8e9-219defae5884",
+      "protocolVersion": 1,
+      "requestId": "9686787e-6562-4346-8b7b-5ac4dda1c7ec",
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "caseId": "9c9b8128-5d03-4912-b8e9-219defae5884",
+      "protocolVersion": 1,
+      "requestId": "9686787e-6562-4346-8b7b-5ac4dda1c7ec",
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "caseId": "9c9b8128-5d03-4912-b8e9-219defae5884",
+      "protocolVersion": 1,
+      "requestId": "9686787e-6562-4346-8b7b-5ac4dda1c7ec",
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "caseId": "9c9b8128-5d03-4912-b8e9-219defae5884",
+      "protocolVersion": 1,
+      "requestId": "9686787e-6562-4346-8b7b-5ac4dda1c7ec",
+      "type": "error",
+      "sequence": 4,
+      "error": {
+        "code": "MODEL_LOAD_FAILED",
+        "message": "模型加载失败。"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "exited",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "exitCode": 2,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 8,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-cleanup",
+        "outcome": "started",
+        "elapsedMs": 95386,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "diagnostic",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "diagnosticSequence": 9,
+      "source": "native",
+      "diagnostic": {
+        "phase": "native-cleanup",
+        "outcome": "passed",
+        "elapsedMs": 99972,
+        "code": null,
+        "osError": null,
+        "errno": null,
+        "winerror": null,
+        "count": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "5211ea5f-7ee3-4198-9c49-782ae6ed8de5",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    }
+  ],
+  "hostStderr": "",
+  "completed": "2026-11-15T08:00:28.664Z",
+  "recoveryEntries": [],
+  "privateStderr": "C:\\PaddleManual-20261115\\Diagnostic-01\\evidence\\recovery.logs\\5211ea5f-7ee3-4198-9c49-782ae6ed8de5.stderr.log",
+  "privateStdout": "C:\\PaddleManual-20261115\\Diagnostic-01\\evidence\\recovery.logs\\5211ea5f-7ee3-4198-9c49-782ae6ed8de5.stdout.log"
+}

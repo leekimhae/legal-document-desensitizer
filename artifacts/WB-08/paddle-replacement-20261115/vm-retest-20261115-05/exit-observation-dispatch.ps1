@@ -1,0 +1,10 @@
+$ErrorActionPreference='Stop'
+$name='WB08-Paddle-exit-observation-05c716c9ce78'
+if(Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue){throw 'TASK_ALREADY_EXISTS'}
+$account=[Security.Principal.WindowsIdentity]::GetCurrent().Name
+$action=New-ScheduledTaskAction -Execute 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' -Argument '-NoProfile -NonInteractive -EncodedCommand JABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXABwAGEAZABkAGwAZQAwADUALQBlAHgAaQB0AC0AbwBiAHMAZQByAHYAYQB0AGkAbwBuAC4AcABzADEAJwA7AGkAZgAoACgARwBlAHQALQBGAGkAbABlAEgAYQBzAGgAIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACQAcAApAC4ASABhAHMAaAAuAFQAbwBMAG8AdwBlAHIASQBuAHYAYQByAGkAYQBuAHQAKAApACAALQBjAG4AZQAgACcAYwBiADMAMgBjAGEAMQBiADEAOABiAGMAOQA2ADMANgBjADgAZAA5AGYAMQBkADAANwA1AGUAYgA4AGIAZgA5ADAAMABhADYAMwA5AGIANAA4AGIAMABlADEAYwA5ADUANQA1ADkAZgBlADcANABjADUAZQBkAGQAZgBiADMAMQAnACkAewB0AGgAcgBvAHcAIAAnAFMAQwBSAEkAUABUAF8AUwBIAEEAJwB9ADsAJgAgACgAWwBzAGMAcgBpAHAAdABiAGwAbwBjAGsAXQA6ADoAQwByAGUAYQB0AGUAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABUAGUAeAB0ACgAJABwACwAWwBUAGUAeAB0AC4ARQBuAGMAbwBkAGkAbgBnAF0AOgA6AFUAVABGADgAKQApACkA'
+$principal=New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive -RunLevel Limited
+$task=New-ScheduledTask -Action $action -Principal $principal -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 20) -MultipleInstances IgnoreNew)
+Register-ScheduledTask -TaskName $name -InputObject $task|Out-Null
+Export-ScheduledTask -TaskName $name|Set-Content -LiteralPath 'C:\Users\Public\Documents\WB08-Acceptance\results\paddle-retest-20261115-05\exit-observation-task.xml' -Encoding UTF8
+Start-ScheduledTask -TaskName $name

@@ -1,0 +1,22 @@
+{
+  "state": "FAIL",
+  "pid": 32928,
+  "module": "test_markitdown_bundle",
+  "selected": 1,
+  "testsRun": 1,
+  "current": null,
+  "successes": 0,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 0.2900967597961426,
+  "failures": [
+    {
+      "id": "test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_markitdown_bundle.py\", line 23, in test_offline_bundle_matches_every_declared_member\n    self.assertEqual(hashlib.sha256((REPO / entry[\"path\"]).read_bytes()).hexdigest(), entry[\"sha256\"])\nAssertionError: '1c0485b250fd7737a66d30c107b66b6778fd670e9b970bb1500bb7fc01a5038e' != 'ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0'\n- 1c0485b250fd7737a66d30c107b66b6778fd670e9b970bb1500bb7fc01a5038e\n+ ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0\n\n"
+    }
+  ],
+  "errors": [],
+  "skipped": []
+}

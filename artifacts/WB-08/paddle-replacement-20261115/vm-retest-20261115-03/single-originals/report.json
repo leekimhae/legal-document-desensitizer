@@ -1,0 +1,124 @@
+{
+  "task": "WB08-PADDLE-REPLACE-20261115",
+  "phase": "single",
+  "packageSha256": "cb497133abbaaaf4b657c590fc43d8e0bcc7000e6e5f7fa5b53bdd2db165be23",
+  "status": "FAIL",
+  "scope": "production import/parse only; not R4",
+  "install": "C:\\PaddleCandidate-03\\CaseRedactor-Paddle",
+  "networkProof": {
+    "machine": "DESKTOP-NTBK127",
+    "utc": "2026-11-15T06:49:01.8633586Z",
+    "connectedAdapters": 0,
+    "httpReachable": false,
+    "httpError": "未能解析此远程名称: 'www.python.org'",
+    "adapters": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2,
+        "InterfaceDescription": "Intel(R) 82574L Gigabit Network Connection"
+      }
+    ],
+    "phase": "single",
+    "vmwareCable": "user disconnected; guest media state confirms"
+  },
+  "items": [],
+  "workspace": {
+    "workspaceId": "c007c787-b08c-4584-acdd-7d213e2e0363",
+    "caseLabel": "Paddle-single-20261115",
+    "revision": 1,
+    "publication": "unpublished",
+    "storageFormat": "activation-v2"
+  },
+  "imported": {
+    "documents": [
+      {
+        "materialId": "f586a9bb-bcdc-4f5c-9bcb-0c8feaec5656",
+        "name": "06-全新两页扫描-合成.pdf",
+        "bytes": 42675,
+        "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+        "extension": ".pdf",
+        "importedAt": "2026-11-15T06:49:06.923Z"
+      }
+    ],
+    "lastBatch": {
+      "batchId": "072f2aaf-05b2-4d14-9626-70c1dc681c4c",
+      "importedAt": "2026-11-15T06:49:06.923Z",
+      "accepted": 1,
+      "rejected": []
+    }
+  },
+  "batchId": "1f292535-f437-4686-8d22-3c24e80defb0",
+  "batchDurationMs": 86755.2152,
+  "batch": {
+    "batchId": "1f292535-f437-4686-8d22-3c24e80defb0",
+    "workspaceId": "c007c787-b08c-4584-acdd-7d213e2e0363",
+    "state": "failed",
+    "items": [
+      {
+        "materialId": "f586a9bb-bcdc-4f5c-9bcb-0c8feaec5656",
+        "state": "failed",
+        "stage": "converting",
+        "percent": 20,
+        "route": {
+          "schemaVersion": 1,
+          "policyVersion": "pdf-route-v1",
+          "workspaceId": "c007c787-b08c-4584-acdd-7d213e2e0363",
+          "materialId": "f586a9bb-bcdc-4f5c-9bcb-0c8feaec5656",
+          "routeJobId": "7af36d55-9773-47ee-9cb1-a686b4c11def",
+          "completedAt": "2026-11-15T06:50:32.605Z",
+          "durationMs": 70153,
+          "mode": "auto",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "paddleocr-3.7.0",
+              "durationMs": 43665,
+              "status": "failed",
+              "jobId": "62772f42-2d78-41c7-89f2-029a4511ef19",
+              "errorCode": "MODEL_LOAD_FAILED"
+            },
+            {
+              "engine": "markitdown",
+              "engineVersion": "0.1.7",
+              "durationMs": 13628,
+              "status": "quality-rejected",
+              "jobId": "e4f79033-5d53-45d5-9b64-d8a23c1ea76e",
+              "errorCode": "INVALID_RESPONSE",
+              "reasons": [
+                "IMAGE_DOMINANT",
+                "NO_TEXT_LAYER"
+              ]
+            }
+          ],
+          "status": "failed",
+          "finalEngine": null,
+          "errorCode": "INVALID_RESPONSE",
+          "failureStage": "engine",
+          "productionReady": false,
+          "sample": {
+            "policyVersion": "pdf-route-v1",
+            "pageCount": 2,
+            "samplePages": [
+              1,
+              2
+            ],
+            "reasons": [
+              "IMAGE_DOMINANT",
+              "NO_TEXT_LAYER"
+            ],
+            "preferredEngine": "mineru"
+          },
+          "quality": null
+        },
+        "errorCode": "INVALID_RESPONSE"
+      }
+    ],
+    "errorCode": "INVALID_RESPONSE"
+  },
+  "error": {
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failed'\n- 'completed'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failed'\n- 'completed'\n\n    at file:///C:/PaddleCandidate-03/CaseRedactor-Paddle/out/main/paddle-smoke.js:133:10"
+  },
+  "completed": "2026-11-15T06:50:34.795Z"
+}

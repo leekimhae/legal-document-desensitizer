@@ -1,0 +1,35 @@
+﻿{
+    "phase":  "six",
+    "utc":  "2026-11-15T08:58:55.9752209Z",
+    "processes":  [
+
+                  ],
+    "tails":  [
+                  {
+                      "lastLines":  [
+
+                                    ],
+                      "path":  "C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-05c716c9ce78\\six.stdout.log"
+                  },
+                  {
+                      "lastLines":  [
+
+                                    ],
+                      "path":  "C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-05c716c9ce78\\six.stderr.log"
+                  },
+                  {
+                      "lastLines":  [
+                                        "{\"event\":\"paddle-network-probe\",\"attempt\":\"tcp-connect\",\"outcome\":\"offline-unreachable\",\"errno\":10065,\"winerror\":10065}",
+                                        "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\.runtime\\paddleocr-cpu\\python\\Lib\\site-packages\\paddle\\utils\\cpp_extension\\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md",
+                                        "  warnings.warn(warning_message)",
+                                        "WARNING: OMP_NUM_THREADS set to 4, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.",
+                                        "PLEASE USE OMP_NUM_THREADS WISELY.",
+                                        "\u001b[32mCreating model: (\u0027PP-LCNet_x1_0_textline_ori\u0027, \u0027C:\\\\PaddleCandidate-05\\\\CaseRedactor-Paddle\\\\.runtime\\\\paddleocr-cpu\\\\models\\\\PP-LCNet_x1_0_textline_ori\u0027, \u0027paddle_static\u0027)\u001b[0m",
+                                        "\u001b[32mCreating model: (\u0027PP-OCRv6_small_det\u0027, \u0027C:\\\\PaddleCandidate-05\\\\CaseRedactor-Paddle\\\\.runtime\\\\paddleocr-cpu\\\\models\\\\PP-OCRv6_small_det\u0027, \u0027paddle_static\u0027)\u001b[0m",
+                                        "\u001b[32mCreating model: (\u0027PP-OCRv6_small_rec\u0027, \u0027C:\\\\PaddleCandidate-05\\\\CaseRedactor-Paddle\\\\.runtime\\\\paddleocr-cpu\\\\models\\\\PP-OCRv6_small_rec\u0027, \u0027paddle_static\u0027)\u001b[0m"
+                                    ],
+                      "path":  "C:\\Users\\Public\\Documents\\PaddleProductTest-20261115-05c716c9ce78\\six\\workspaces\\.mineru-runtime.logs\\bc2b3956-1cd9-46be-8f12-ed4d9c3c31e1.stderr.log"
+                  }
+              ],
+    "reportPresent":  true
+}

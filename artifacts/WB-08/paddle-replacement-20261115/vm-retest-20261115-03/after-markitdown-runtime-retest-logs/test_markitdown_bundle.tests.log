@@ -1,0 +1,17 @@
+test_offline_bundle_matches_every_declared_member (test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member) ... ERROR
+
+======================================================================
+ERROR: test_offline_bundle_matches_every_declared_member (test_markitdown_bundle.BundleTests.test_offline_bundle_matches_every_declared_member)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_bundle.py", line 23, in test_offline_bundle_matches_every_declared_member
+    self.assertEqual(hashlib.sha256((REPO / entry["path"]).read_bytes()).hexdigest(), entry["sha256"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pathlib.py", line 1019, in read_bytes
+  File "pathlib.py", line 1013, in open
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\markitdown-wheelhouse\\beautifulsoup4-4.15.0-py3-none-any.whl'
+
+----------------------------------------------------------------------
+Ran 1 test in 3.056s
+
+FAILED (errors=1)

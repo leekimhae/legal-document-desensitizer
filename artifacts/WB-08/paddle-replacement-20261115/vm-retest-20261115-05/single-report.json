@@ -1,0 +1,738 @@
+{
+  "task": "WB08-PADDLE-REPLACE-20261115",
+  "phase": "single",
+  "packageSha256": "05c716c9ce78286203c763a1576e9051943a933e33be238f71181ec74750c147",
+  "status": "PASS",
+  "scope": "production import/parse only; not R4",
+  "install": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle",
+  "networkProof": {
+    "machine": "DESKTOP-NTBK127",
+    "utc": "2026-11-15T08:46:48.3883808Z",
+    "connectedAdapters": 0,
+    "httpReachable": false,
+    "httpError": "未能解析此远程名称: 'www.python.org'",
+    "adapters": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2,
+        "InterfaceDescription": "Intel(R) 82574L Gigabit Network Connection"
+      }
+    ],
+    "phase": "single",
+    "vmwareCable": "user disconnected; guest media state confirms"
+  },
+  "items": [
+    {
+      "name": "06-全新两页扫描-合成.pdf",
+      "materialId": "297f27d4-e693-4e9b-bc74-914fcc28f3bb",
+      "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+      "routeJobId": "0941fd44-39aa-4b74-af0a-b7a733c73a5e",
+      "jobId": "3a540bd1-acb9-4a39-be0d-50b13de95ee8",
+      "routeMs": 74889,
+      "attempts": [
+        {
+          "engine": "mineru",
+          "engineVersion": "paddleocr-3.7.0",
+          "durationMs": 63753,
+          "status": "succeeded",
+          "jobId": "3a540bd1-acb9-4a39-be0d-50b13de95ee8"
+        }
+      ],
+      "quality": {
+        "policyVersion": "ocr-quality-v1",
+        "pageCount": 2,
+        "totalChars": 141,
+        "totalBadChars": 0,
+        "blankRatePermille": 0,
+        "garbledRatePermille": 0,
+        "blankPages": [],
+        "lowConfidencePages": [],
+        "confidence": {
+          "available": false,
+          "tokenCount": 0,
+          "meanLogprobMilli": null,
+          "minLogprobMilli": null,
+          "perplexityMilli": null,
+          "scoredBlocks": 0,
+          "totalBlocks": 14,
+          "reason": "LOGPROBS_UNAVAILABLE"
+        },
+        "pages": [
+          {
+            "page": 1,
+            "chars": 69,
+            "badChars": 0,
+            "blank": false,
+            "lowConfidence": false,
+            "confidence": {
+              "available": false,
+              "tokenCount": 0,
+              "meanLogprobMilli": null,
+              "minLogprobMilli": null,
+              "perplexityMilli": null,
+              "scoredBlocks": 0,
+              "totalBlocks": 7,
+              "reason": "LOGPROBS_UNAVAILABLE"
+            }
+          },
+          {
+            "page": 2,
+            "chars": 72,
+            "badChars": 0,
+            "blank": false,
+            "lowConfidence": false,
+            "confidence": {
+              "available": false,
+              "tokenCount": 0,
+              "meanLogprobMilli": null,
+              "minLogprobMilli": null,
+              "perplexityMilli": null,
+              "scoredBlocks": 0,
+              "totalBlocks": 7,
+              "reason": "LOGPROBS_UNAVAILABLE"
+            }
+          }
+        ],
+        "sampleComparison": [
+          {
+            "page": 1,
+            "sample": {
+              "chars": 0,
+              "badChars": 0,
+              "imageCoveragePermille": 1000,
+              "reasons": [
+                "IMAGE_DOMINANT",
+                "NO_TEXT_LAYER"
+              ]
+            },
+            "ocr": {
+              "chars": 69,
+              "badChars": 0,
+              "meanLogprobMilli": null
+            },
+            "verdict": "recovered"
+          },
+          {
+            "page": 2,
+            "sample": {
+              "chars": 0,
+              "badChars": 0,
+              "imageCoveragePermille": 1000,
+              "reasons": [
+                "IMAGE_DOMINANT",
+                "NO_TEXT_LAYER"
+              ]
+            },
+            "ocr": {
+              "chars": 72,
+              "badChars": 0,
+              "meanLogprobMilli": null
+            },
+            "verdict": "recovered"
+          }
+        ]
+      },
+      "text": "## Page 1\n\n<a id=\"p0001-b0001\"></a>\n\n合成验收回执\n\n<a id=\"p0001-b0002\"></a>\n\n当事人：澄帆公司\n\n<a id=\"p0001-b0003\"></a>\n\n事由：办公用品采购\n\n<a id=\"p0001-b0004\"></a>\n\n日期：2026年11月12日\n\n<a id=\"p0001-b0005\"></a>\n\n金额：208元\n\n<a id=\"p0001-b0006\"></a>\n\n仅供流程验收\n\n<a id=\"p0001-b0007\"></a>\n\nWB08-FINAL-20261112\n\n## Page 2\n\n<a id=\"p0002-b0001\"></a>\n\n合成材料清单\n\n<a id=\"p0002-b0002\"></a>\n\n当事人：澄帆公司\n\n<a id=\"p0002-b0003\"></a>\n\n编号：FINAL-SCAN-02\n\n<a id=\"p0002-b0004\"></a>\n\n说明：验收后保留原件\n\n<a id=\"p0002-b0005\"></a>\n\n本页不含真实案件信息\n\n<a id=\"p0002-b0006\"></a>\n\n第2页\n\n<a id=\"p0002-b0007\"></a>\n\nWB08-FINAL-20261112\n",
+      "textCheck": {
+        "pass": true,
+        "exact": true,
+        "characters": 141,
+        "fields": {
+          "companyOccurrences": 2,
+          "companyEachPage": true,
+          "date": true,
+          "amount": true,
+          "identifier": true,
+          "footerOccurrences": 2
+        },
+        "expected": [
+          "合成验收回执当事人:澄帆公司事由:办公用品采购日期:2026年11月12日金额:208元仅供流程验收WB08-FINAL-20261112",
+          "合成材料清单当事人:澄帆公司编号:FINAL-SCAN-02说明:验收后保留原件本页不含真实案件信息第2页WB08-FINAL-20261112"
+        ],
+        "actual": [
+          "合成验收回执当事人:澄帆公司事由:办公用品采购日期:2026年11月12日金额:208元仅供流程验收WB08-FINAL-20261112",
+          "合成材料清单当事人:澄帆公司编号:FINAL-SCAN-02说明:验收后保留原件本页不含真实案件信息第2页WB08-FINAL-20261112"
+        ]
+      },
+      "pages": [
+        {
+          "page": 1,
+          "width": 721,
+          "height": 960,
+          "pdfWidth": 172.80000305,
+          "pdfHeight": 230.3999939,
+          "rotation": 0,
+          "cropBox": [
+            0,
+            0,
+            172.80000305,
+            230.3999939
+          ],
+          "pixelToPdf": [
+            0.23966715,
+            0,
+            0,
+            -0.24000549,
+            0,
+            230.39997864
+          ],
+          "image": {
+            "path": "pages/page-0001.png",
+            "sha256": "31f0ce13729cc882ae35e88f1dfcdef525919d81f612f812ca67c349475b3fa9",
+            "bytes": 76247
+          }
+        },
+        {
+          "page": 2,
+          "width": 721,
+          "height": 960,
+          "pdfWidth": 172.80000305,
+          "pdfHeight": 230.3999939,
+          "rotation": 0,
+          "cropBox": [
+            0,
+            0,
+            172.80000305,
+            230.3999939
+          ],
+          "pixelToPdf": [
+            0.23966715,
+            0,
+            0,
+            -0.24000549,
+            0,
+            230.39997864
+          ],
+          "image": {
+            "path": "pages/page-0002.png",
+            "sha256": "57c329a55a6314d56c5a5ed940b64c5916961f2bb2090fec1d81e87307103824",
+            "bytes": 79645
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "id": "p0001-b0001",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            50,
+            81,
+            317,
+            126
+          ],
+          "pdfQuad": [
+            11.9833575,
+            210.95953395,
+            75.97448655,
+            210.95953395,
+            75.97448655,
+            200.1592869,
+            11.9833575,
+            200.1592869
+          ],
+          "text": "合成验收回执",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0001-b0002",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            48,
+            196,
+            336,
+            233
+          ],
+          "pdfQuad": [
+            11.5040232,
+            183.3589026,
+            80.5281624,
+            183.3589026,
+            80.5281624,
+            174.47869947,
+            11.5040232,
+            174.47869947
+          ],
+          "text": "当事人：澄帆公司",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0001-b0003",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            47,
+            301,
+            371,
+            339
+          ],
+          "pdfQuad": [
+            11.26435605,
+            158.15832615,
+            88.91651265,
+            158.15832615,
+            88.91651265,
+            149.03811753,
+            11.26435605,
+            149.03811753
+          ],
+          "text": "事由：办公用品采购",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0001-b0004",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            49,
+            404,
+            429,
+            444
+          ],
+          "pdfQuad": [
+            11.74369035,
+            133.43776068,
+            102.81720735,
+            133.43776068,
+            102.81720735,
+            123.83754108,
+            11.74369035,
+            123.83754108
+          ],
+          "text": "日期：2026年11月12日",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0001-b0005",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            48,
+            511,
+            258,
+            549
+          ],
+          "pdfQuad": [
+            11.5040232,
+            107.75717325,
+            61.8341247,
+            107.75717325,
+            61.8341247,
+            98.63696463,
+            11.5040232,
+            98.63696463
+          ],
+          "text": "金额：208元",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0001-b0006",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            48,
+            616,
+            264,
+            654
+          ],
+          "pdfQuad": [
+            11.5040232,
+            82.5565968,
+            63.2721276,
+            82.5565968,
+            63.2721276,
+            73.43638818,
+            11.5040232,
+            73.43638818
+          ],
+          "text": "仅供流程验收",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0001-b0007",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 1,
+          "bbox": [
+            46,
+            876,
+            314,
+            909
+          ],
+          "pdfQuad": [
+            11.0246889,
+            20.1551694,
+            75.2554851,
+            20.1551694,
+            75.2554851,
+            12.23498823,
+            11.0246889,
+            12.23498823
+          ],
+          "text": "WB08-FINAL-20261112",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0001",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            49,
+            80,
+            318,
+            127
+          ],
+          "pdfQuad": [
+            11.74369035,
+            211.19953944,
+            76.2141537,
+            211.19953944,
+            76.2141537,
+            199.91928141,
+            11.74369035,
+            199.91928141
+          ],
+          "text": "合成材料清单",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0002",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            48,
+            196,
+            336,
+            233
+          ],
+          "pdfQuad": [
+            11.5040232,
+            183.3589026,
+            80.5281624,
+            183.3589026,
+            80.5281624,
+            174.47869947,
+            11.5040232,
+            174.47869947
+          ],
+          "text": "当事人：澄帆公司",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0003",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            47,
+            301,
+            432,
+            338
+          ],
+          "pdfQuad": [
+            11.26435605,
+            158.15832615,
+            103.5362088,
+            158.15832615,
+            103.5362088,
+            149.27812302,
+            11.26435605,
+            149.27812302
+          ],
+          "text": "编号：FINAL-SCAN-02",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0004",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            47,
+            404,
+            409,
+            444
+          ],
+          "pdfQuad": [
+            11.26435605,
+            133.43776068,
+            98.02386435,
+            133.43776068,
+            98.02386435,
+            123.83754108,
+            11.26435605,
+            123.83754108
+          ],
+          "text": "说明：验收后保留原件",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0005",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            49,
+            512,
+            409,
+            549
+          ],
+          "pdfQuad": [
+            11.74369035,
+            107.51716776,
+            98.02386435,
+            107.51716776,
+            98.02386435,
+            98.63696463,
+            11.74369035,
+            98.63696463
+          ],
+          "text": "本页不含真实案件信息",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0006",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            41,
+            610,
+            145,
+            660
+          ],
+          "pdfQuad": [
+            9.82635315,
+            83.99662974,
+            34.75173675,
+            83.99662974,
+            34.75173675,
+            71.99635524,
+            9.82635315,
+            71.99635524
+          ],
+          "text": "第2页",
+          "html": null,
+          "crop": null
+        },
+        {
+          "id": "p0002-b0007",
+          "kind": "paragraph",
+          "sourceType": "text",
+          "page": 2,
+          "bbox": [
+            46,
+            876,
+            314,
+            909
+          ],
+          "pdfQuad": [
+            11.0246889,
+            20.1551694,
+            75.2554851,
+            20.1551694,
+            75.2554851,
+            12.23498823,
+            11.0246889,
+            12.23498823
+          ],
+          "text": "WB08-FINAL-20261112",
+          "html": null,
+          "crop": null
+        }
+      ]
+    }
+  ],
+  "workspace": {
+    "workspaceId": "1f75caa5-4499-435b-b2eb-7eff2dc984ed",
+    "caseLabel": "Paddle-single-20261115",
+    "revision": 1,
+    "publication": "unpublished",
+    "storageFormat": "activation-v2"
+  },
+  "imported": {
+    "documents": [
+      {
+        "materialId": "297f27d4-e693-4e9b-bc74-914fcc28f3bb",
+        "name": "06-全新两页扫描-合成.pdf",
+        "bytes": 42675,
+        "sha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+        "extension": ".pdf",
+        "importedAt": "2026-11-15T08:46:52.075Z"
+      }
+    ],
+    "lastBatch": {
+      "batchId": "e2cdd6dc-a45e-49d3-b4f8-1172ec3490bc",
+      "importedAt": "2026-11-15T08:46:52.075Z",
+      "accepted": 1,
+      "rejected": []
+    }
+  },
+  "batchId": "da2ed2b3-b578-4338-8ecc-7a7e911c3328",
+  "batchDurationMs": 88978.7506,
+  "batch": {
+    "batchId": "da2ed2b3-b578-4338-8ecc-7a7e911c3328",
+    "workspaceId": "1f75caa5-4499-435b-b2eb-7eff2dc984ed",
+    "state": "completed",
+    "items": [
+      {
+        "materialId": "297f27d4-e693-4e9b-bc74-914fcc28f3bb",
+        "state": "succeeded",
+        "stage": "complete",
+        "percent": 100,
+        "route": {
+          "schemaVersion": 1,
+          "policyVersion": "pdf-route-v1",
+          "workspaceId": "1f75caa5-4499-435b-b2eb-7eff2dc984ed",
+          "materialId": "297f27d4-e693-4e9b-bc74-914fcc28f3bb",
+          "routeJobId": "0941fd44-39aa-4b74-af0a-b7a733c73a5e",
+          "completedAt": "2026-11-15T08:48:20.451Z",
+          "durationMs": 74889,
+          "mode": "auto",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "paddleocr-3.7.0",
+              "durationMs": 63753,
+              "status": "succeeded",
+              "jobId": "3a540bd1-acb9-4a39-be0d-50b13de95ee8"
+            }
+          ],
+          "status": "succeeded",
+          "finalEngine": "mineru",
+          "productionReady": false,
+          "sample": {
+            "policyVersion": "pdf-route-v1",
+            "pageCount": 2,
+            "samplePages": [
+              1,
+              2
+            ],
+            "reasons": [
+              "IMAGE_DOMINANT",
+              "NO_TEXT_LAYER"
+            ],
+            "preferredEngine": "mineru"
+          },
+          "quality": {
+            "policyVersion": "ocr-quality-v1",
+            "pageCount": 2,
+            "totalChars": 141,
+            "totalBadChars": 0,
+            "blankRatePermille": 0,
+            "garbledRatePermille": 0,
+            "blankPages": [],
+            "lowConfidencePages": [],
+            "confidence": {
+              "available": false,
+              "tokenCount": 0,
+              "meanLogprobMilli": null,
+              "minLogprobMilli": null,
+              "perplexityMilli": null,
+              "scoredBlocks": 0,
+              "totalBlocks": 14,
+              "reason": "LOGPROBS_UNAVAILABLE"
+            },
+            "pages": [
+              {
+                "page": 1,
+                "chars": 69,
+                "badChars": 0,
+                "blank": false,
+                "lowConfidence": false,
+                "confidence": {
+                  "available": false,
+                  "tokenCount": 0,
+                  "meanLogprobMilli": null,
+                  "minLogprobMilli": null,
+                  "perplexityMilli": null,
+                  "scoredBlocks": 0,
+                  "totalBlocks": 7,
+                  "reason": "LOGPROBS_UNAVAILABLE"
+                }
+              },
+              {
+                "page": 2,
+                "chars": 72,
+                "badChars": 0,
+                "blank": false,
+                "lowConfidence": false,
+                "confidence": {
+                  "available": false,
+                  "tokenCount": 0,
+                  "meanLogprobMilli": null,
+                  "minLogprobMilli": null,
+                  "perplexityMilli": null,
+                  "scoredBlocks": 0,
+                  "totalBlocks": 7,
+                  "reason": "LOGPROBS_UNAVAILABLE"
+                }
+              }
+            ],
+            "sampleComparison": [
+              {
+                "page": 1,
+                "sample": {
+                  "chars": 0,
+                  "badChars": 0,
+                  "imageCoveragePermille": 1000,
+                  "reasons": [
+                    "IMAGE_DOMINANT",
+                    "NO_TEXT_LAYER"
+                  ]
+                },
+                "ocr": {
+                  "chars": 69,
+                  "badChars": 0,
+                  "meanLogprobMilli": null
+                },
+                "verdict": "recovered"
+              },
+              {
+                "page": 2,
+                "sample": {
+                  "chars": 0,
+                  "badChars": 0,
+                  "imageCoveragePermille": 1000,
+                  "reasons": [
+                    "IMAGE_DOMINANT",
+                    "NO_TEXT_LAYER"
+                  ]
+                },
+                "ocr": {
+                  "chars": 72,
+                  "badChars": 0,
+                  "meanLogprobMilli": null
+                },
+                "verdict": "recovered"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "completed": "2026-11-15T08:48:24.908Z"
+}

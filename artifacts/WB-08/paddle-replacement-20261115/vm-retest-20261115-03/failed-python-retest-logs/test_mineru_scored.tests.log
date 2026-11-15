@@ -1,0 +1,25 @@
+test_a_native_implementation_is_left_untouched (test_mineru_scored.ScoredPatchTests.test_a_native_implementation_is_left_untouched) ... ok
+test_batch_preserves_input_order_and_marks_unscored_items (test_mineru_scored.ScoredPatchTests.test_batch_preserves_input_order_and_marks_unscored_items) ... ok
+test_batch_rejects_misaligned_arguments_before_any_decode (test_mineru_scored.ScoredPatchTests.test_batch_rejects_misaligned_arguments_before_any_decode) ... ok
+test_capture_reads_log_softmax_of_the_sampled_token_and_releases_logits (test_mineru_scored.ScoredPatchTests.test_capture_reads_log_softmax_of_the_sampled_token_and_releases_logits) ... ok
+test_capture_refuses_anything_it_cannot_attribute_to_one_prompt (test_mineru_scored.ScoredPatchTests.test_capture_refuses_anything_it_cannot_attribute_to_one_prompt) ... ok
+test_capture_rejects_a_token_outside_the_vocabulary (test_mineru_scored.ScoredPatchTests.test_capture_rejects_a_token_outside_the_vocabulary) ... ok
+test_capture_releases_each_logits_tensor_before_processing_the_next_token (test_mineru_scored.ScoredPatchTests.test_capture_releases_each_logits_tensor_before_processing_the_next_token) ... ok
+test_enable_is_idempotent_and_keeps_the_single_installed_patch (test_mineru_scored.ScoredPatchTests.test_enable_is_idempotent_and_keeps_the_single_installed_patch) ... ok
+test_enable_reports_the_reason_before_it_touches_a_real_model (test_mineru_scored.ScoredPatchTests.test_enable_reports_the_reason_before_it_touches_a_real_model) ... ok
+test_generate_wrapper_returns_only_sequences_and_keeps_the_call_arguments (test_mineru_scored.ScoredPatchTests.test_generate_wrapper_returns_only_sequences_and_keeps_the_call_arguments) ... ok
+test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores (test_mineru_scored.ScoredPatchTests.test_layout_scoring_context_preserves_pinned_pipeline_and_content_scores) ... ok
+test_one_captured_decode_reaches_the_batch_as_its_single_record (test_mineru_scored.ScoredPatchTests.test_one_captured_decode_reaches_the_batch_as_its_single_record)
+The shape `_one` reads back must be the list its `len(records) == 1` expects. ... ok
+test_recognition_text_is_never_rebuilt_from_the_scores (test_mineru_scored.ScoredPatchTests.test_recognition_text_is_never_rebuilt_from_the_scores)
+The patch owns no decoding: it hands the library back `sequences` itself. ... ok
+test_the_pinned_backend_is_actually_patched_and_reports_usable_scores (test_mineru_scored.ScoredPatchTests.test_the_pinned_backend_is_actually_patched_and_reports_usable_scores) ... ok
+test_the_pinned_backend_overrides_both_scored_methods_only_to_raise (test_mineru_scored.ScoredPatchTests.test_the_pinned_backend_overrides_both_scored_methods_only_to_raise)
+An overriding `UnsupportedError` stub is not native support. ... ok
+test_the_wrapper_still_returns_sequences_when_capture_fails (test_mineru_scored.ScoredPatchTests.test_the_wrapper_still_returns_sequences_when_capture_fails)
+An unscorable decode keeps its text: the caller only needs `sequences`. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 61.578s
+
+OK

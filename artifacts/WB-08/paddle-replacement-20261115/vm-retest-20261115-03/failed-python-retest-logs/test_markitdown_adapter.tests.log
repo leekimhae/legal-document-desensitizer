@@ -1,0 +1,40 @@
+test_01_offline_import_and_four_real_converters (test_markitdown_adapter.AdapterTests.test_01_offline_import_and_four_real_converters) ... ERROR
+test_exact_import_limit_passes_the_real_text_converter (test_markitdown_adapter.AdapterTests.test_exact_import_limit_passes_the_real_text_converter) ... ERROR
+test_only_selected_upstream_converters_are_loaded (test_markitdown_adapter.AdapterTests.test_only_selected_upstream_converters_are_loaded) ... ERROR
+
+======================================================================
+ERROR: test_01_offline_import_and_four_real_converters (test_markitdown_adapter.AdapterTests.test_01_offline_import_and_four_real_converters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_adapter.py", line 72, in test_01_offline_import_and_four_real_converters
+    result = convert_document("本地文本证据".encode(), "txt")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\desensitizer_core\markitdown_adapter.py", line 366, in convert_document
+    raise AdapterError("MARKITDOWN_RUNTIME_INTEGRITY") from None
+desensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY
+
+======================================================================
+ERROR: test_exact_import_limit_passes_the_real_text_converter (test_markitdown_adapter.AdapterTests.test_exact_import_limit_passes_the_real_text_converter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_adapter.py", line 108, in test_exact_import_limit_passes_the_real_text_converter
+    result = convert_document(data, "txt")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\desensitizer_core\markitdown_adapter.py", line 366, in convert_document
+    raise AdapterError("MARKITDOWN_RUNTIME_INTEGRITY") from None
+desensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY
+
+======================================================================
+ERROR: test_only_selected_upstream_converters_are_loaded (test_markitdown_adapter.AdapterTests.test_only_selected_upstream_converters_are_loaded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\tests\test_markitdown_adapter.py", line 141, in test_only_selected_upstream_converters_are_loaded
+    convert_document(b"hello", "txt")
+  File "E:\CodexData\Projects\2026案件脱敏软件\python-core\desensitizer_core\markitdown_adapter.py", line 366, in convert_document
+    raise AdapterError("MARKITDOWN_RUNTIME_INTEGRITY") from None
+desensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
+
+FAILED (errors=3)

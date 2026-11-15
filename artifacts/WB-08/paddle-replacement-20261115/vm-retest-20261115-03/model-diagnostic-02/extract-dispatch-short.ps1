@@ -1,0 +1,12 @@
+[IO.Directory]::CreateDirectory('C:\Users\Public\Documents\WB08-Acceptance\results\paddle-model-diagnostic-20261115-02')|Out-Null
+$ErrorActionPreference='Stop'
+$taskName='WB08-Paddle-DiagExtract-cb497-02'
+if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){throw 'TASK_ALREADY_EXISTS'}
+$account=[Security.Principal.WindowsIdentity]::GetCurrent().Name
+$arguments='-NoProfile -NonInteractive -EncodedCommand JABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXABwAGEAZABkAGwAZQAtAGQAaQBhAGcALQBlAHgAdAByAGEAYwB0AC0AbABpAG0AaQB0AGUAZAAtADAAMgAuAHAAcwAxACcAOwBpAGYAKAAoAEcAZQB0AC0ARgBpAGwAZQBIAGEAcwBoACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAHAAKQAuAEgAYQBzAGgALgBUAG8ATABvAHcAZQByAEkAbgB2AGEAcgBpAGEAbgB0ACgAKQAgAC0AYwBuAGUAIAAnAGYAYgBmADAAYwBjADUAOQAyADIAZQA2AGYAOQBiAGQAOAAxADYAZQA4AGMAMQBlAGMAYQA0ADAANQBhADQANgAyAGEAMgBmAGIAMgBmAGUAYwAwADAAYQBiAGQANgA3AGYAMwAyADAAOAAxAGYAYgA1ADEANABmADYAYgAxADEAJwApAHsAdABoAHIAbwB3ACAAJwBTAEMAUgBJAFAAVABfAFMASABBACcAfQA7ACYAIAAoAFsAcwBjAHIAaQBwAHQAYgBsAG8AYwBrAF0AOgA6AEMAcgBlAGEAdABlACgAWwBJAE8ALgBGAGkAbABlAF0AOgA6AFIAZQBhAGQAQQBsAGwAVABlAHgAdAAoACQAcAAsAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4ACkAKQApAA=='
+$action=New-ScheduledTaskAction -Execute 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' -Argument $arguments
+$principal=New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive -RunLevel Limited
+$task=New-ScheduledTask -Action $action -Principal $principal -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 20) -MultipleInstances IgnoreNew)
+Register-ScheduledTask -TaskName $taskName -InputObject $task|Out-Null
+Export-ScheduledTask -TaskName $taskName|Set-Content -LiteralPath 'C:\Users\Public\Documents\WB08-Acceptance\results\paddle-model-diagnostic-20261115-02\extract-task.xml' -Encoding UTF8
+Start-ScheduledTask -TaskName $taskName

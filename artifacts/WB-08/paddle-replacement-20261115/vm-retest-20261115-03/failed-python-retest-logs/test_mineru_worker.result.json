@@ -1,0 +1,22 @@
+{
+  "state": "FAIL",
+  "pid": 12764,
+  "module": "test_mineru_worker",
+  "selected": 1,
+  "testsRun": 1,
+  "current": null,
+  "successes": 0,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 15.100268602371216,
+  "failures": [],
+  "errors": [
+    {
+      "id": "test_mineru_worker.WorkerTests.test_torch_import_with_open_control_pipe_does_not_deadlock",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_mineru_worker.py\", line 238, in test_torch_import_with_open_control_pipe_does_not_deadlock\n    output = self.complete(p)\n             ^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_mineru_worker.py\", line 93, in complete\n    process.wait(timeout=15)\n  File \"subprocess.py\", line 1264, in wait\n  File \"subprocess.py\", line 1593, in _wait\nsubprocess.TimeoutExpired: Command '['E:\\\\CodexData\\\\Projects\\\\2026案件脱敏软件\\\\.runtime\\\\python\\\\python.exe', '-I', '-B', '-c', \"import sys,os,time;sys.dont_write_bytecode=True;sys.path.insert(0,'E:\\\\\\\\CodexData\\\\\\\\Projects\\\\\\\\2026案件脱敏软件\\\\\\\\python-core');from desensitizer_core import mineru_worker as w\\ndef initialize(progress):\\n sys.path.insert(0,'E:\\\\\\\\CodexData\\\\\\\\Projects\\\\\\\\2026案件脱敏软件\\\\\\\\.runtime\\\\\\\\mineru-3.4.5-cpu\\\\\\\\packages')\\n progress('checking',10);progress('loading-model',40)\\n time.sleep(.1)\\n import torch\\n assert torch.__version__ == '2.10.0+cpu'\\n return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')\\nw.initialize=initialize\\nos._exit(w.main())\"]' timed out after 15 seconds\n"
+    }
+  ],
+  "skipped": []
+}

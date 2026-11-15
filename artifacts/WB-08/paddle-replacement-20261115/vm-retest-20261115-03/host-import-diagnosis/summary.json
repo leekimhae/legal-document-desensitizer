@@ -1,0 +1,52 @@
+{
+  "scope": "host-only static and import diagnosis; not guest reproduction or acceptance",
+  "productSourceModified": false,
+  "runtimeModified": false,
+  "vmOperated": false,
+  "modelsInstantiated": false,
+  "ocrExecuted": false,
+  "networkProbeExecuted": false,
+  "staticApiConclusion": "No obvious keyword or engine mismatch identified in the installed versions.",
+  "staticChecks": [
+    {
+      "source": ".task-work/paddle-build/paddle-20261115-04/source/python-core/desensitizer_core/paddle_adapter.py",
+      "lines": "334-348",
+      "finding": "Loads Paddle 3.3.1, PaddleOCR 3.7.0, PaddleX 3.7.2; constructs PaddleOCR with local detection/recognition/orientation model names and directories, disabled document orientation/unwarping, enabled textline orientation, CPU, paddle_static, disabled MKLDNN and 4 CPU threads."
+    },
+    {
+      "source": ".runtime/paddleocr-cpu/python/Lib/site-packages/paddleocr/_pipelines/ocr.py",
+      "lines": "67-98,134-174",
+      "finding": "All adapter model and orientation parameters are explicit constructor parameters; other keyword arguments are forwarded to the base pipeline."
+    },
+    {
+      "source": ".runtime/paddleocr-cpu/python/Lib/site-packages/paddleocr/_common_args.py",
+      "lines": "30-77,82-97",
+      "finding": "device, engine, enable_mkldnn and cpu_threads are accepted; paddle_static is supported. CPU plus disabled MKLDNN maps to run_mode=paddle."
+    },
+    {
+      "source": ".runtime/paddleocr-cpu/python/Lib/site-packages/paddlex/inference/models/__init__.py",
+      "lines": "356-447",
+      "finding": "create_predictor accepts model_dir, device, engine and engine_config, and documents paddle_static support. No constructor was invoked by this diagnosis."
+    }
+  ],
+  "importResult": {
+    "exitCode": 0,
+    "python": "3.10.11",
+    "paddle": "3.3.1",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "paddleElapsedSeconds": 9.828,
+    "paddleocrElapsedSeconds": 9.282,
+    "guardPolicy": "Same socket/subprocess blocked event sets as frozen adapter, no network denial probe; same offline environment flags, caches redirected to this evidence directory.",
+    "blockedEvents": {"subprocess.Popen": 5, "socket.bind": 1},
+    "blockedOutgoingEvents": 0,
+    "finding": "Both imports succeeded. Blocked subprocess and bind probes were handled internally; these audit events alone do not establish the guest MODEL_LOAD_FAILED cause. Full blocked-event stacks are in result.json."
+  },
+  "criticalRuntimeHashComparison": "Nine checked Python/runtime files match the frozen candidate exactly; see runtime-source-hashes.json. This is not a new complete runtime integrity check.",
+  "unknowns": [
+    "No final exception type or traceback is available from the failed guest model-load attempt.",
+    "Host import success does not establish guest import success under AppContainer/job/ACL/native DLL conditions.",
+    "Model construction, model loading and inference were not executed by this diagnosis."
+  ],
+  "smallestNextStep": "Add bounded structured load-stage diagnostics without changing offline or process restrictions; then reproduce only the failed guest item with its real launch command. Record safe stage/exception class/source-relative frame names and line numbers; do not expose exception messages, locals or case/user paths."
+}

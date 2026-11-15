@@ -1,0 +1,13 @@
+test_cli_install_and_verify_only (test_mineru_install.InstallerTests.test_cli_install_and_verify_only) ... ok
+test_empty_source_directories_allowed (test_mineru_install.InstallerTests.test_empty_source_directories_allowed) ... ok
+test_existing_corrupt_target_is_never_overwritten (test_mineru_install.InstallerTests.test_existing_corrupt_target_is_never_overwritten) ... ok
+test_existing_valid_target_is_idempotent_without_source (test_mineru_install.InstallerTests.test_existing_valid_target_is_idempotent_without_source) ... ok
+test_installed_missing_extra_and_hardlink_rejected (test_mineru_install.InstallerTests.test_installed_missing_extra_and_hardlink_rejected) ... ok
+test_source_hardlink (test_mineru_install.InstallerTests.test_source_hardlink) ... ok
+test_source_junction_or_symlink (test_mineru_install.InstallerTests.test_source_junction_or_symlink) ... ok
+test_success_and_read_only_source (test_mineru_install.InstallerTests.test_success_and_read_only_source) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.482s
+
+OK

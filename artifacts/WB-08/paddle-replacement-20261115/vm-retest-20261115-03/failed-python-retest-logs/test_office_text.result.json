@@ -1,0 +1,143 @@
+{
+  "state": "FAIL",
+  "pid": 27520,
+  "module": "test_office_text",
+  "selected": 31,
+  "testsRun": 31,
+  "current": null,
+  "successes": 0,
+  "pythonVersion": "3.12.10",
+  "executable": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.runtime\\python\\python.exe",
+  "tempDirectory": "C:\\Users\\29628\\AppData\\Local\\Temp",
+  "cwd": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "elapsedSeconds": 0.4216899871826172,
+  "failures": [
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_empty",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'EMPTY_DOCUMENT'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ EMPTY_DOCUMENT\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_external_link",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'EXTERNAL_RESOURCE_DENIED'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ EXTERNAL_RESOURCE_DENIED\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_malformed_xml",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'DOCUMENT_CONVERSION_FAILED'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ DOCUMENT_CONVERSION_FAILED\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_merged_table",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_DOCX_STRUCTURE'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_DOCX_STRUCTURE\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_revision",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_DOCX_STRUCTURE'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_DOCX_STRUCTURE\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_truncated",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'DOCUMENT_CONVERSION_FAILED'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ DOCUMENT_CONVERSION_FAILED\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_bom_conflict",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_conflict",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_deep",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'DOCUMENT_LIMIT_EXCEEDED'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ DOCUMENT_LIMIT_EXCEEDED\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_empty_visible",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'EMPTY_DOCUMENT'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ EMPTY_DOCUMENT\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_invalid_byte",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_unknown_codec",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_control",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'INVALID_DOCUMENT'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ INVALID_DOCUMENT\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_empty",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'EMPTY_DOCUMENT'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ EMPTY_DOCUMENT\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_gb18030_unmarked",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_truncated_utf8",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_utf16_no_bom",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_utf32",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 28, in check\n    self.assertEqual(raised.exception.code, case['error'])\nAssertionError: 'MARKITDOWN_RUNTIME_INTEGRITY' != 'UNSUPPORTED_TEXT_ENCODING'\n- MARKITDOWN_RUNTIME_INTEGRITY\n+ UNSUPPORTED_TEXT_ENCODING\n\n"
+    }
+  ],
+  "errors": [
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_structure",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_docx_unicode_break",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_comment_meta",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_gb18030_structure",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_legacy_meta",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_malformed_tolerated",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_utf16_bom",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_html_utf8_fragment",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_line_endings",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_utf16_be",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_utf16_le",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_utf8",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    },
+    {
+      "id": "test_office_text.OfficeTextTests.test_txt_utf8_bom",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\tests\\test_office_text.py\", line 31, in check\n    result = convert_document(data, case['format'])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\CodexData\\Projects\\2026案件脱敏软件\\python-core\\desensitizer_core\\markitdown_adapter.py\", line 366, in convert_document\n    raise AdapterError(\"MARKITDOWN_RUNTIME_INTEGRITY\") from None\ndesensitizer_core.markitdown_adapter.AdapterError: MARKITDOWN_RUNTIME_INTEGRITY\n"
+    }
+  ],
+  "skipped": []
+}

@@ -21,6 +21,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
@@ -92,12 +94,64 @@ def another_volume():
     for letter in 'DEFGH':
         candidate = letter + ':\\'
         try:
-            if os.path.isdir(candidate) and os.access(candidate, os.W_OK):
-                if os.stat(candidate).st_dev != os.stat('C:\\').st_dev:
-                    return candidate
+            if not os.path.isdir(candidate):
+                continue
+            if os.stat(candidate).st_dev == os.stat('C:\\').st_dev:
+                continue
+            # Windows os.access(W_OK) can report success for a drive root whose
+            # ACL denies mkdir.  Passing it to tempfile.mkdtemp can then cause
+            # PermissionError to be retried as a name collision for 2**31-1 names.
+            # Probe once directly, without tempfile's retry loop.
+            probe = os.path.abspath(os.path.join(
+                candidate, 'CaseRedactor-t074-write-probe-' + uuid.uuid4().hex))
+            if os.path.dirname(probe) != os.path.abspath(candidate):
+                raise AssertionError('write probe must be directly under the volume root')
+            os.mkdir(probe)
         except OSError:
             continue
+        # Only remove the empty directory this call created.  A cleanup failure
+        # is visible instead of silently leaving a probe on the selected drive.
+        os.rmdir(probe)
+        return candidate
     raise unittest.SkipTest('no second writable volume')
+
+
+class AnotherVolumeTest(unittest.TestCase):
+    def test_an_accessible_but_unwritable_root_is_rejected_without_tempfile_retry(self):
+        roots = {'C:\\': 1, 'D:\\': 2, 'E:\\': 3}
+
+        def make_probe(path):
+            if os.path.dirname(path) == os.path.abspath('D:\\'):
+                raise PermissionError('root write denied despite os.access')
+
+        with patch('os.path.isdir', side_effect=lambda path: path in roots), \
+                patch('os.access', return_value=True), \
+                patch('os.stat', side_effect=lambda path: SimpleNamespace(st_dev=roots[path])), \
+                patch('os.mkdir', side_effect=make_probe) as mkdir, \
+                patch('os.rmdir') as rmdir, \
+                patch('tempfile.mkdtemp', side_effect=AssertionError('must not retry')):
+            self.assertEqual(another_volume(), 'E:\\')
+
+        self.assertEqual(mkdir.call_count, 2)
+        for call, root in zip(mkdir.call_args_list, ('D:\\', 'E:\\')):
+            self.assertEqual(os.path.dirname(call.args[0]), os.path.abspath(root))
+            self.assertTrue(os.path.basename(call.args[0]).startswith(
+                'CaseRedactor-t074-write-probe-'))
+        rmdir.assert_called_once_with(mkdir.call_args_list[1].args[0])
+
+    def test_no_actually_writable_second_volume_skips_without_tempfile_retry(self):
+        with patch('os.path.isdir', return_value=True), \
+                patch('os.access', return_value=True), \
+                patch('os.stat', side_effect=lambda path: SimpleNamespace(
+                    st_dev=1 if path == 'C:\\' else 2)), \
+                patch('os.mkdir', side_effect=PermissionError('root write denied')) as mkdir, \
+                patch('os.rmdir') as rmdir, \
+                patch('tempfile.mkdtemp', side_effect=AssertionError('must not retry')):
+            with self.assertRaisesRegex(unittest.SkipTest, 'no second writable volume'):
+                another_volume()
+
+        self.assertEqual(mkdir.call_count, 5)
+        rmdir.assert_not_called()
 
 
 class AtomicReleaseTest(unittest.TestCase):

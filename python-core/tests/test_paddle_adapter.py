@@ -1,6 +1,7 @@
 """CPU/offline Paddle initialization and locked-runtime boundaries, without OCR."""
 import hashlib
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -136,21 +137,139 @@ class PaddleAdapterTests(unittest.TestCase):
                 audit('subprocess.Popen', ())
             self.assertEqual(attempts, ['socket.connect'])
 
-    def test_only_actual_wsa_access_denied_proves_network_isolation(self):
+    def test_network_probe_accepts_only_denial_or_explicit_unreachability_in_confined_job(self):
         a = self.module()
-        for error, denied in [(OSError(10013, 'denied'), True),
-                              (ConnectionRefusedError(10061, 'refused'), False),
-                              (TimeoutError('timed out'), False)]:
+        for code, outcome in [(10013, 'access-denied'), (10050, 'offline-unreachable'),
+                              (10051, 'offline-unreachable'), (10065, 'offline-unreachable'),
+                              (10060, 'unrecognized-error'), (10061, 'unrecognized-error'),
+                              (10064, 'unrecognized-error'), (12345, 'unrecognized-error')]:
+            for field in ('errno', 'winerror'):
+                error = OSError(code if field == 'errno' else 101, 'PRIVATE error path')
+                if field == 'winerror':
+                    error.winerror = code
+                connection = unittest.mock.MagicMock()
+                connection.__enter__.return_value = connection
+                connection.connect.side_effect = error
+                diagnostic = io.StringIO()
+                with self.subTest(code=code, field=field), \
+                        patch.object(a, 'is_confined_job', return_value=True), \
+                        patch.object(a.socket, 'socket', return_value=connection), \
+                        patch.object(sys, 'stderr', diagnostic):
+                    if outcome in {'access-denied', 'offline-unreachable'}:
+                        a._require_network_denial()
+                    else:
+                        with self.assertRaises(a.PaddleError) as caught:
+                            a._require_network_denial()
+                        self.assertEqual(caught.exception.code, 'ISOLATION_REQUIRED')
+                    self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+                    self.assertEqual(json.loads(diagnostic.getvalue()), {
+                        'event': 'paddle-network-probe', 'attempt': 'tcp-connect', 'outcome': outcome,
+                        'errno': error.errno, 'winerror': getattr(error, 'winerror', None)})
+                    self.assertNotIn('PRIVATE', diagnostic.getvalue())
+                    connection.connect.assert_called_once_with(('1.1.1.1', 443))
+
+    def test_network_probe_rejects_success_timeout_and_conflicting_winerror(self):
+        a = self.module()
+        conflicting = OSError(10013, 'PRIVATE')
+        conflicting.winerror = 10061
+        for error, outcome in [(None, 'connected'), (TimeoutError('PRIVATE'), 'unrecognized-error'),
+                               (conflicting, 'unrecognized-error')]:
             connection = unittest.mock.MagicMock()
             connection.__enter__.return_value = connection
             connection.connect.side_effect = error
-            with self.subTest(error=type(error).__name__), patch.object(a.socket, 'socket', return_value=connection):
-                if denied:
+            diagnostic = io.StringIO()
+            with self.subTest(error=type(error).__name__), \
+                    patch.object(a, 'is_confined_job', return_value=True), \
+                    patch.object(a.socket, 'socket', return_value=connection), \
+                    patch.object(sys, 'stderr', diagnostic):
+                with self.assertRaises(a.PaddleError) as caught:
+                    a._require_network_denial()
+                self.assertEqual(caught.exception.code, 'ISOLATION_REQUIRED')
+                self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+                self.assertEqual(json.loads(diagnostic.getvalue())['outcome'], outcome)
+
+    def test_network_probe_does_not_replace_os_confinement_with_an_unreachable_route(self):
+        a = self.module()
+        diagnostic = io.StringIO()
+        with patch.object(a, 'is_confined_job', return_value=False), \
+                patch.object(a.socket, 'socket') as connect, patch.object(sys, 'stderr', diagnostic):
+            with self.assertRaises(a.PaddleError) as caught:
+                a._require_network_denial()
+        self.assertEqual(caught.exception.code, 'ISOLATION_REQUIRED')
+        connect.assert_not_called()
+        self.assertEqual(json.loads(diagnostic.getvalue()), {
+            'event': 'paddle-network-probe', 'attempt': 'precondition',
+            'outcome': 'isolation-unverified', 'errno': None, 'winerror': None})
+
+    def test_network_probe_socket_creation_denial_is_diagnosed_but_other_setup_errors_fail_closed(self):
+        a = self.module()
+        for code, accepted in [(10013, True), (10051, False), (12345, False)]:
+            diagnostic = io.StringIO()
+            with self.subTest(code=code), patch.object(a, 'is_confined_job', return_value=True), \
+                    patch.object(a.socket, 'socket', side_effect=OSError(code, 'PRIVATE')), \
+                    patch.object(sys, 'stderr', diagnostic):
+                if accepted:
                     a._require_network_denial()
                 else:
-                    with self.assertRaises(a.PaddleError) as caught:
+                    with self.assertRaises(a.PaddleError):
                         a._require_network_denial()
-                    self.assertEqual(caught.exception.code, 'ISOLATION_REQUIRED')
+                self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+                self.assertEqual(json.loads(diagnostic.getvalue()), {
+                    'event': 'paddle-network-probe', 'attempt': 'socket-create',
+                    'outcome': 'access-denied' if accepted else 'unrecognized-error',
+                    'errno': code, 'winerror': None})
+
+    def test_network_probe_setup_or_close_denial_cannot_masquerade_as_connect_denial(self):
+        a = self.module()
+        for stage in ('socket-configure', 'socket-close'):
+            connection = unittest.mock.MagicMock()
+            connection.__enter__.return_value = connection
+            target = connection.settimeout if stage == 'socket-configure' else connection.__exit__
+            target.side_effect = OSError(10013, 'PRIVATE')
+            diagnostic = io.StringIO()
+            with self.subTest(stage=stage), patch.object(a, 'is_confined_job', return_value=True), \
+                    patch.object(a.socket, 'socket', return_value=connection), \
+                    patch.object(sys, 'stderr', diagnostic):
+                with self.assertRaises(a.PaddleError):
+                    a._require_network_denial()
+                self.assertTrue(diagnostic.getvalue(), 'network probe must retain numeric diagnostic')
+                self.assertEqual(json.loads(diagnostic.getvalue()), {
+                    'event': 'paddle-network-probe', 'attempt': stage,
+                    'outcome': 'unrecognized-error', 'errno': 10013, 'winerror': None})
+
+    def test_confinement_requires_actual_appcontainer_job_and_empty_token_capabilities(self):
+        import ctypes
+        from ctypes import wintypes
+        a = self.module()
+        for condition in ('empty', 'capability', 'not-container', 'not-in-job',
+                          'query-failed', 'read-failed', 'short', 'oversized'):
+            kernel, security = unittest.mock.MagicMock(), unittest.mock.MagicMock()
+            def in_job(_process, _job, result):
+                result._obj.value = condition != 'not-in-job'
+                return True
+            def token_information(_token, kind, buffer, length, needed):
+                if kind == 29:
+                    buffer._obj.value = condition != 'not-container'
+                    needed._obj.value = ctypes.sizeof(wintypes.DWORD)
+                    return True
+                self.assertEqual(kind, 30)
+                if buffer is None:
+                    needed._obj.value = 0 if condition == 'query-failed' else 8
+                    return False
+                if condition == 'read-failed':
+                    return False
+                wintypes.DWORD.from_buffer(buffer).value = int(condition == 'capability')
+                needed._obj.value = 1 if condition == 'short' else length + 1 if condition == 'oversized' else length
+                return True
+            kernel.IsProcessInJob.side_effect = in_job
+            security.GetTokenInformation.side_effect = token_information
+            with self.subTest(condition=condition), patch.object(sys, 'platform', 'win32'), \
+                    patch.object(ctypes, 'WinDLL', side_effect=[kernel, security], create=True):
+                self.assertEqual(a.is_confined_job(), condition == 'empty')
+            if condition == 'not-in-job':
+                kernel.CloseHandle.assert_not_called()
+            else:
+                kernel.CloseHandle.assert_called_once()
 
     def test_model_paths_reject_non_ascii_root_and_missing_files_before_loading(self):
         a = self.module()

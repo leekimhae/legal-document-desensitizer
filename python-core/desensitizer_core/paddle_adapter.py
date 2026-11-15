@@ -31,7 +31,7 @@ class PaddleError(Exception):
 
 
 def is_confined_job():
-    """Require the actual AppContainer token and Windows Job membership."""
+    """Require an AppContainer token with no capabilities in a Windows Job."""
     if sys.platform != 'win32':
         return False
     import ctypes
@@ -52,8 +52,20 @@ def is_confined_job():
         return False
     try:
         contained, size = wintypes.DWORD(), wintypes.DWORD()
-        return bool(security.GetTokenInformation(token, 29, ctypes.byref(contained),
-            ctypes.sizeof(contained), ctypes.byref(size)) and contained.value == 1)
+        if not (security.GetTokenInformation(token, 29, ctypes.byref(contained),
+                ctypes.sizeof(contained), ctypes.byref(size)) and contained.value == 1):
+            return False
+        # TokenCapabilities is TOKEN_GROUPS. Even a real AppContainer can carry
+        # internetClient; an unreachable route alone would not prove isolation.
+        size.value = 0
+        security.GetTokenInformation(token, 30, None, 0, ctypes.byref(size))
+        if not ctypes.sizeof(wintypes.DWORD) <= size.value <= 65536:
+            return False
+        capabilities = ctypes.create_string_buffer(size.value)
+        return bool(security.GetTokenInformation(token, 30, capabilities,
+            ctypes.sizeof(capabilities), ctypes.byref(size))
+            and ctypes.sizeof(wintypes.DWORD) <= size.value <= ctypes.sizeof(capabilities)
+            and wintypes.DWORD.from_buffer(capabilities).value == 0)
     finally:
         kernel.CloseHandle(token)
 
@@ -250,18 +262,49 @@ def _verify_runtime():
     return lock
 
 
+def _network_probe_diagnostic(attempt, outcome, error=None):
+    def number(name):
+        value = getattr(error, name, None)
+        return value if type(value) is int and -2147483648 <= value <= 2147483647 else None
+    # stderr is the Host's pre-opened private log, never the framed wire. Do not
+    # emit exception text: dependency messages may contain paths or document data.
+    print(json.dumps({'event': 'paddle-network-probe', 'attempt': attempt,
+        'outcome': outcome, 'errno': number('errno'), 'winerror': number('winerror')},
+        separators=(',', ':')), file=sys.stderr, flush=True)
+
+
 def _require_network_denial():
-    denied = False
+    if not is_confined_job():
+        _network_probe_diagnostic('precondition', 'isolation-unverified')
+        raise PaddleError('ISOLATION_REQUIRED')
+    attempt, failure = 'socket-create', None
     try:
         with socket.socket() as connection:
+            attempt = 'socket-configure'
             connection.settimeout(3)
+            attempt = 'tcp-connect'
             try:
                 connection.connect(('1.1.1.1', 443))
             except OSError as error:
-                denied = getattr(error, 'winerror', None) == 10013 or error.errno == 10013
+                failure = error
+            # A close failure must not be mistaken for a denied connection.
+            attempt = 'socket-close'
     except OSError as error:
-        denied = getattr(error, 'winerror', None) == 10013 or error.errno == 10013
-    if not denied:
+        failure = error
+    else:
+        attempt = 'tcp-connect'
+    code = getattr(failure, 'winerror', None)
+    if code is None:
+        code = getattr(failure, 'errno', None)
+    outcome = 'connected' if failure is None else 'unrecognized-error'
+    if attempt in {'socket-create', 'tcp-connect'} and type(code) is int and code == 10013:
+        outcome = 'access-denied'
+    elif attempt == 'tcp-connect' and type(code) is int and code in {10050, 10051, 10065}:
+        # Explicit network-down/no-route errors are useful only after the real
+        # zero-capability AppContainer + Job check; never accept timeouts/refusals.
+        outcome = 'offline-unreachable'
+    _network_probe_diagnostic(attempt, outcome, failure)
+    if outcome not in {'access-denied', 'offline-unreachable'}:
         raise PaddleError('ISOLATION_REQUIRED')
 
 

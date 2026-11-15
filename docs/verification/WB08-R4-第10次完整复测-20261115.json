@@ -1,0 +1,995 @@
+{
+  "schemaVersion": 1,
+  "run": "full10-20261115-01",
+  "attemptNumber": 10,
+  "authorizedThrough": 10,
+  "generatedUtc": "2026-11-15T03:50:42.305Z",
+  "draft": false,
+  "overallStatus": "FAIL",
+  "source": {
+    "commit": "575db5396d516d6291b27f9b5c7edbb66ed1f81b",
+    "baseline": ".task-work/r9-build/r9-20261114-01/source",
+    "productionFiles": [
+      "desktop/shared/preview-contract.ts",
+      "desktop/shared/final-text-preview.ts",
+      "desktop/electron/case/case-controller.ts"
+    ],
+    "guardSemantics": "保持原区间重叠拒绝语义，只增加 span、cursor、两代称诊断文案。"
+  },
+  "identity": {
+    "workspaceId": "b76796b9-c9ef-447f-88b2-f8c5762f7f05",
+    "caseRoot": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05",
+    "publishRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第10次\\正例\\02_Agent脱敏材料",
+    "productEntry": "C:\\Users\\小李\\WB08-R4第10次-20261115\\法律文书脱敏助手-便携版\\start-portable.cmd",
+    "productExe": "C:\\Users\\小李\\WB08-R4第10次-20261115\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+    "productTitle": "卷宗工作台"
+  },
+  "deployment": {
+    "state": "APPLIED_AND_STATICALLY_VERIFIED",
+    "install": "C:\\Users\\小李\\WB08-R4第10次-20261115\\法律文书脱敏助手-便携版",
+    "packageSha256": "7b3ef7e62b659d476753aa9fe4a7c3bf00e3aff8a1e42413eec4aaa061f6b487",
+    "manifestSha256": "ff304bc18dfedc2855ea878cb15cc6c3451f66b718976ece725d05ce0fd2087c",
+    "sourcePinsChecked": 70,
+    "changedFiles": [
+      {
+        "path": "out/main/index.js",
+        "bytes": 1350749,
+        "sha256": "29130690c909fc3a5df335613fbcade435095435d00a24182c77aec54245dfa5"
+      },
+      {
+        "path": "out/renderer/assets/index-NEJiGw25.js",
+        "bytes": 1236954,
+        "sha256": "c466cfbd6d641d5ccf1a2dabe56d3205d2f49bef04382206a50ff6ffa57b9d1e"
+      },
+      {
+        "path": "out/renderer/index.html",
+        "bytes": 518,
+        "sha256": "e43f647a2fe75ab7a8e7ec7ea32c34533ab41e25141fdc266babce3e58337166"
+      }
+    ],
+    "unchangedReadbacks": [
+      {
+        "path": "out/preload/index.js",
+        "bytes": 549740,
+        "sha256": "55c822e7da9a0f357ba3e120b0cadaae7118036f3ab16f582c33ff86cf6b9161",
+        "unchangedReadback": true
+      },
+      {
+        "path": "out/native/MineruHost.exe",
+        "bytes": 72192,
+        "sha256": "33cd86b4c3ab71c74d2486374ef6118bc9a7fa6ca456b45ba0ded3022bd7815b",
+        "unchangedReadback": true
+      },
+      {
+        "path": "out/native/SidecarHost.exe",
+        "bytes": 83456,
+        "sha256": "d2a9f14ab97f4ff56c24023d13f5f92d619bf085cf9c9c479a1c8f6382a670df",
+        "unchangedReadback": true
+      }
+    ],
+    "preloadSha256": "55c822e7da9a0f357ba3e120b0cadaae7118036f3ab16f582c33ff86cf6b9161",
+    "previousInstallTouched": false,
+    "readbackUtc": "2026-11-15T03:09:30.2616760Z",
+    "evidence": "bridge-deploy-repair.json"
+  },
+  "navigation": {
+    "status": "PASS",
+    "evidence": "bridge-observe-first-failure.json",
+    "leftAt": "2026-11-15T03:18:37.2827720Z",
+    "reviewObservedAt": "2026-11-15T03:18:37.3668403Z",
+    "returnedAt": "2026-11-15T03:18:37.4587431Z",
+    "recognizeObservedAt": "2026-11-15T03:18:37.5278328Z",
+    "statusObservedAt": "2026-11-15T03:18:37.5444971Z",
+    "statusAfterReturn": "正在批量解析；切换页面后任务仍会继续。",
+    "intendedActivations": 1,
+    "error": null
+  },
+  "steps": [
+    {
+      "number": 1,
+      "title": "01添加材料",
+      "status": "PASS",
+      "detail": "普通账号从本轮新安装入口进入，新正例案六件逐件摘要／大小与导入回执一致。",
+      "evidence": [
+        "step01-materials.json"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "02自动解析",
+      "status": "FAIL",
+      "detail": "操作已超时。（TIMEOUT）",
+      "evidence": [
+        "bridge-observe-first-failure.json",
+        "step02-settled-originals.json"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "03识别和分组",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 4,
+      "title": "03逐项／批量／人工",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 5,
+      "title": "03最终材料",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 6,
+      "title": "04发布和签署",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 7,
+      "title": "04授权与CM22/23",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 8,
+      "title": "04映射和恢复",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 9,
+      "title": "正常退出和重启",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    },
+    {
+      "number": 10,
+      "title": "负例与交回",
+      "status": "UNKNOWN",
+      "detail": "第2步首错后未执行。",
+      "evidence": []
+    }
+  ],
+  "materials": [
+    {
+      "name": "01-同名甲-合成.txt",
+      "materialId": "234bdf8b-b485-4bee-adce-d51418a1df7f",
+      "status": "PASS",
+      "sourceSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+      "sourceBytes": 212,
+      "importStatus": "PASS",
+      "parseStatus": "succeeded",
+      "engine": "markitdown",
+      "durationMs": 46108,
+      "completedAt": "2026-11-15T03:20:19.833Z",
+      "route": {
+        "routeJobId": "c09c47fe-0c5e-469a-998f-9bd59300eec1",
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\c09c47fe-0c5e-469a-998f-9bd59300eec1\\route.json",
+        "sha256": "37e94b91dbb4d5a3a47a01325b98fc7f87627adc03f98fa2b3023c0fdef4b4a0",
+        "jobJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\c09c47fe-0c5e-469a-998f-9bd59300eec1\\job.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "resultJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\c09c47fe-0c5e-469a-998f-9bd59300eec1\\result.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "status": "succeeded",
+        "errorCode": null,
+        "failureStage": null
+      },
+      "jobs": [
+        {
+          "jobId": "bb9c5195-5d30-446f-968b-6251263cfb27",
+          "engine": "markitdown",
+          "status": "succeeded",
+          "durationMs": 44757,
+          "errorCode": null,
+          "jobJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\bb9c5195-5d30-446f-968b-6251263cfb27\\job.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          },
+          "resultJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\bb9c5195-5d30-446f-968b-6251263cfb27\\result.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          }
+        }
+      ],
+      "artifact": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\bb9c5195-5d30-446f-968b-6251263cfb27\\document.md",
+        "sha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+        "bytes": 212,
+        "verified": true,
+        "filename": "document.md"
+      },
+      "evidence": [
+        "step02-settled-originals.json"
+      ],
+      "content": {
+        "status": "PASS",
+        "sourceAndArtifactBound": true,
+        "originalBytesAndShaVerified": true,
+        "chineseAndContextFragmentsVerified": 3,
+        "fullTxtEqual": true,
+        "tableSemantics": null,
+        "textPdfRouteVerified": null
+      }
+    },
+    {
+      "name": "02-同名乙-合成.txt",
+      "materialId": "48104781-4c09-4478-b82a-155aa44ad569",
+      "status": "PASS",
+      "sourceSha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+      "sourceBytes": 250,
+      "importStatus": "PASS",
+      "parseStatus": "succeeded",
+      "engine": "markitdown",
+      "durationMs": 45275,
+      "completedAt": "2026-11-15T03:20:19.001Z",
+      "route": {
+        "routeJobId": "7e2397e7-2347-4800-98d6-7550edb83275",
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\7e2397e7-2347-4800-98d6-7550edb83275\\route.json",
+        "sha256": "726f7ada56dd6b0444c11aefc0c69a34c2dc1da7839031039a1717e2ab72af89",
+        "jobJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\7e2397e7-2347-4800-98d6-7550edb83275\\job.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "resultJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\7e2397e7-2347-4800-98d6-7550edb83275\\result.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "status": "succeeded",
+        "errorCode": null,
+        "failureStage": null
+      },
+      "jobs": [
+        {
+          "jobId": "ea157366-152d-44a7-bac5-d55ca8493aa3",
+          "engine": "markitdown",
+          "status": "succeeded",
+          "durationMs": 42640,
+          "errorCode": null,
+          "jobJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\ea157366-152d-44a7-bac5-d55ca8493aa3\\job.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          },
+          "resultJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\ea157366-152d-44a7-bac5-d55ca8493aa3\\result.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          }
+        }
+      ],
+      "artifact": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\ea157366-152d-44a7-bac5-d55ca8493aa3\\document.md",
+        "sha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+        "bytes": 250,
+        "verified": true,
+        "filename": "document.md"
+      },
+      "evidence": [
+        "step02-settled-originals.json"
+      ],
+      "content": {
+        "status": "PASS",
+        "sourceAndArtifactBound": true,
+        "originalBytesAndShaVerified": true,
+        "chineseAndContextFragmentsVerified": 3,
+        "fullTxtEqual": true,
+        "tableSemantics": null,
+        "textPdfRouteVerified": null
+      }
+    },
+    {
+      "name": "03-文书-合成.docx",
+      "materialId": "cd445ad0-03bf-4c17-99b5-2768e02da8af",
+      "status": "PASS",
+      "sourceSha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d",
+      "sourceBytes": 940,
+      "importStatus": "PASS",
+      "parseStatus": "succeeded",
+      "engine": "markitdown",
+      "durationMs": 13364,
+      "completedAt": "2026-11-15T03:20:35.133Z",
+      "route": {
+        "routeJobId": "60799b0f-6817-461c-801e-6ef11d82257e",
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\60799b0f-6817-461c-801e-6ef11d82257e\\route.json",
+        "sha256": "7263fa137985b1a0b517a1f7ee354df8ce7625fe3b699e948c9fb0a7beecd276",
+        "jobJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\60799b0f-6817-461c-801e-6ef11d82257e\\job.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "resultJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\60799b0f-6817-461c-801e-6ef11d82257e\\result.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "status": "succeeded",
+        "errorCode": null,
+        "failureStage": null
+      },
+      "jobs": [
+        {
+          "jobId": "b781225d-379d-4bc2-9e68-8c660ab0e614",
+          "engine": "markitdown",
+          "status": "succeeded",
+          "durationMs": 11902,
+          "errorCode": null,
+          "jobJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\b781225d-379d-4bc2-9e68-8c660ab0e614\\job.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          },
+          "resultJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\b781225d-379d-4bc2-9e68-8c660ab0e614\\result.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          }
+        }
+      ],
+      "artifact": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\b781225d-379d-4bc2-9e68-8c660ab0e614\\document.md",
+        "sha256": "bf8c94655db39918d4a34e22c77f376f16f64e8b38b4c19d1a803e1024ef050b",
+        "bytes": 149,
+        "verified": true,
+        "filename": "document.md"
+      },
+      "evidence": [
+        "step02-settled-originals.json"
+      ],
+      "content": {
+        "status": "PASS",
+        "sourceAndArtifactBound": true,
+        "originalBytesAndShaVerified": true,
+        "chineseAndContextFragmentsVerified": 4,
+        "fullTxtEqual": null,
+        "tableSemantics": null,
+        "textPdfRouteVerified": null
+      }
+    },
+    {
+      "name": "04-表格-合成.html",
+      "materialId": "94c40bd0-1f42-4202-8e6c-155798580827",
+      "status": "PASS",
+      "sourceSha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5",
+      "sourceBytes": 324,
+      "importStatus": "PASS",
+      "parseStatus": "succeeded",
+      "engine": "markitdown",
+      "durationMs": 14794,
+      "completedAt": "2026-11-15T03:20:36.715Z",
+      "route": {
+        "routeJobId": "9afa1b41-f46f-4873-b734-95c9e7266279",
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\9afa1b41-f46f-4873-b734-95c9e7266279\\route.json",
+        "sha256": "248db81e205b5b089d542bf75d652baa2b66018f9375b63aa19be5cd411fa0ce",
+        "jobJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\9afa1b41-f46f-4873-b734-95c9e7266279\\job.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "resultJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\9afa1b41-f46f-4873-b734-95c9e7266279\\result.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "status": "succeeded",
+        "errorCode": null,
+        "failureStage": null
+      },
+      "jobs": [
+        {
+          "jobId": "7971413a-5fdd-4eea-9f21-744b78ab010c",
+          "engine": "markitdown",
+          "status": "succeeded",
+          "durationMs": 12316,
+          "errorCode": null,
+          "jobJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\7971413a-5fdd-4eea-9f21-744b78ab010c\\job.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          },
+          "resultJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\7971413a-5fdd-4eea-9f21-744b78ab010c\\result.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          }
+        }
+      ],
+      "artifact": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\7971413a-5fdd-4eea-9f21-744b78ab010c\\document.md",
+        "sha256": "821ed2fd53a53a1668eea8c24d4c4470ba2e01d3ec679f7c0890bc3fc2d37c17",
+        "bytes": 157,
+        "verified": true,
+        "filename": "document.md"
+      },
+      "evidence": [
+        "step02-settled-originals.json"
+      ],
+      "content": {
+        "status": "PASS",
+        "sourceAndArtifactBound": true,
+        "originalBytesAndShaVerified": true,
+        "chineseAndContextFragmentsVerified": 9,
+        "fullTxtEqual": null,
+        "tableSemantics": "PASS",
+        "textPdfRouteVerified": null
+      }
+    },
+    {
+      "name": "05-文字-合成.pdf",
+      "materialId": "2eddfdca-49e9-4187-9ca1-660f7063540b",
+      "status": "PASS",
+      "sourceSha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "sourceBytes": 2274,
+      "importStatus": "PASS",
+      "parseStatus": "succeeded",
+      "engine": "markitdown",
+      "durationMs": 26864,
+      "completedAt": "2026-11-15T03:21:05.655Z",
+      "route": {
+        "routeJobId": "1dc5c12f-885d-4194-a932-bf9169ef7e08",
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\1dc5c12f-885d-4194-a932-bf9169ef7e08\\route.json",
+        "sha256": "1f0da74411a9e1906e8f0bc3d566c56e8ee4ee778af73902f111faedd8bc7d42",
+        "jobJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\1dc5c12f-885d-4194-a932-bf9169ef7e08\\job.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "resultJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\1dc5c12f-885d-4194-a932-bf9169ef7e08\\result.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "status": "succeeded",
+        "errorCode": null,
+        "failureStage": null
+      },
+      "jobs": [
+        {
+          "jobId": "ddd531b8-e2e2-4366-8129-471fa9c20e81",
+          "engine": "markitdown",
+          "status": "succeeded",
+          "durationMs": 13514,
+          "errorCode": null,
+          "jobJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\ddd531b8-e2e2-4366-8129-471fa9c20e81\\job.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          },
+          "resultJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\ddd531b8-e2e2-4366-8129-471fa9c20e81\\result.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          }
+        }
+      ],
+      "artifact": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\ddd531b8-e2e2-4366-8129-471fa9c20e81\\document.md",
+        "sha256": "8ce22bf3c211a4d178fbc3186c3618d232a8b4cc4f24bf5ccd9c19a2b7ced18e",
+        "bytes": 160,
+        "verified": true,
+        "filename": "document.md"
+      },
+      "evidence": [
+        "step02-settled-originals.json"
+      ],
+      "content": {
+        "status": "PASS",
+        "sourceAndArtifactBound": true,
+        "originalBytesAndShaVerified": true,
+        "chineseAndContextFragmentsVerified": 3,
+        "fullTxtEqual": null,
+        "tableSemantics": null,
+        "textPdfRouteVerified": true
+      }
+    },
+    {
+      "name": "06-全新两页扫描-合成.pdf",
+      "materialId": "273aeaeb-e5d3-4abc-95ee-8cebf1f4a4bd",
+      "status": "FAIL",
+      "sourceSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+      "sourceBytes": 42675,
+      "importStatus": "PASS",
+      "parseStatus": "failed",
+      "engine": null,
+      "durationMs": 849581,
+      "completedAt": "2026-11-15T03:34:48.503Z",
+      "route": {
+        "routeJobId": "6378d148-2f4c-4314-a7f5-9055c37014ae",
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\6378d148-2f4c-4314-a7f5-9055c37014ae\\route.json",
+        "sha256": "7e0b0dca5cee9bde85bc388e752a527d6eca03b56b841332ceaab6426ba30792",
+        "jobJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\6378d148-2f4c-4314-a7f5-9055c37014ae\\job.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "resultJson": {
+          "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\6378d148-2f4c-4314-a7f5-9055c37014ae\\result.json",
+          "sha256": null,
+          "bytes": null,
+          "state": "ABSENT_CONFIRMED",
+          "evidence": "step02-settled-originals.json"
+        },
+        "status": "failed",
+        "errorCode": "TIMEOUT",
+        "failureStage": "engine"
+      },
+      "jobs": [
+        {
+          "jobId": "213f4428-ebc7-40e8-8aaf-bba0a4908a18",
+          "engine": "mineru",
+          "status": "failed",
+          "durationMs": 835163,
+          "errorCode": "TIMEOUT",
+          "jobJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\213f4428-ebc7-40e8-8aaf-bba0a4908a18\\job.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          },
+          "resultJson": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\02_解析中间产物\\213f4428-ebc7-40e8-8aaf-bba0a4908a18\\result.json",
+            "sha256": null,
+            "bytes": null,
+            "state": "ABSENT_CONFIRMED",
+            "evidence": "step02-settled-originals.json"
+          }
+        }
+      ],
+      "artifact": null,
+      "evidence": [
+        "step02-settled-originals.json",
+        "bridge-observe-first-failure.json"
+      ],
+      "content": {
+        "status": "NOT_PRODUCED",
+        "reason": "TIMEOUT",
+        "pages": 0,
+        "successArtifact": null
+      }
+    }
+  ],
+  "metadataAvailability": {
+    "capturedOriginals": 11,
+    "optionalAbsent": 24
+  },
+  "firstBusinessFailure": {
+    "step": 2,
+    "code": "TIMEOUT",
+    "message": "操作已超时。（TIMEOUT）",
+    "utc": "2026-11-15T03:34:48.503Z",
+    "firstObservedUtc": "2026-11-15T03:36:35.5252983Z",
+    "routeJobId": "6378d148-2f4c-4314-a7f5-9055c37014ae",
+    "nativeJobId": "213f4428-ebc7-40e8-8aaf-bba0a4908a18",
+    "routeDurationMs": 849581,
+    "attemptDurationMs": 835163,
+    "evidence": [
+      "bridge-observe-first-failure.json",
+      "step02-settled-originals.json"
+    ]
+  },
+  "assistantErrors": [
+    {
+      "classification": "ASSISTANT_TOOL_ERROR",
+      "stage": "bridge-create-positive.json",
+      "message": "CASE_LABEL_EDIT_UNAVAILABLE",
+      "evidence": [
+        "bridge-create-positive.json"
+      ],
+      "businessActionRetried": false
+    },
+    {
+      "classification": "ASSISTANT_TOOL_ERROR",
+      "stage": "bridge-import-positive.json",
+      "message": "使用“1”个参数调用“ReadAllText”时发生异常:“未能找到文件“C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full10-20261115-01\\positive-case.json”。”",
+      "evidence": [
+        "bridge-import-positive.json"
+      ],
+      "businessActionRetried": false
+    },
+    {
+      "classification": "ASSISTANT_TOOL_ERROR",
+      "stage": "bridge-inspect-start-view.json",
+      "message": "使用“1”个参数调用“ReadAllText”时发生异常:“未能找到文件“C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full10-20261115-01\\positive-case.json”。”",
+      "evidence": [
+        "bridge-inspect-start-view.json"
+      ],
+      "businessActionRetried": false
+    },
+    {
+      "classification": "ASSISTANT_TOOL_ERROR",
+      "stage": "旧目录冻结汇总断言",
+      "code": "LEGACY_FIXED_22_COUNT",
+      "message": "原收集器硬编码预期22行，实际冻结清单为27个唯一有效路径；27个原始逐行结果均PASS。离线addendum按真实基线重算PASS，原postcheck-final整体UNKNOWN及其他结果保持。",
+      "evidence": [
+        "postcheck-final.json",
+        "frozen-directories-addendum.json"
+      ],
+      "businessActionRetried": false
+    }
+  ],
+  "nativeDiagnostics": {
+    "workerPid": 4440,
+    "exitCode": 2,
+    "terminalState": "error",
+    "protocolStderrBytes": 0,
+    "rawStdoutBytes": 0,
+    "rawStderrBytes": 1382,
+    "dumps": 0,
+    "abortCode": "CANCELLED",
+    "abortElapsedMs": 825591,
+    "exitElapsedMs": 826497,
+    "exitDiagnosticCode": "TRANSPORT_ERROR",
+    "interpretation": "路由最终 TIMEOUT；先记录 main abort CANCELLED，后记录 exit 2 / TRANSPORT_ERROR。不能据此认定访问冲突或崩溃",
+    "timeoutSource": {
+      "configuredBatchAndRouteBudgetMs": 840000,
+      "mineruReceivesRemainingBudget": true,
+      "exactRuntimeIPCInputCaptured": false
+    },
+    "sourceEvidence": [
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/renderer/src/parsing-batch-monitor.ts",
+        "line": 60,
+        "sha256": "f4158241c04d7e7daaf045598a76dc5e4ce754c19b79ce965b904320b9dfec28",
+        "meaning": "batch start explicitly sends timeoutMs:840000"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/parsing-batch-service.ts",
+        "line": 73,
+        "sha256": "1fd305f0ded1ea54f24c7044312c28fdb3990de6d7c0087d60e433359bca2ca0",
+        "meaning": "forwards input.timeoutMs to worker.route"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/shared/routing-contract.ts",
+        "line": 9,
+        "sha256": "272d0e0146eb028dbb3b73ff93b4faf9310f2b86c4f519114e8bbdb4049713ce",
+        "meaning": "route input maximum/default840000"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/document-routing-service.ts",
+        "line": 42,
+        "sha256": "866985b2542dd411d97825e383e4d2822b4a3709c0ce7e080e429efc64c5850e",
+        "meaning": "deadline includes sampling and engine; timer marks expired then controller.abort"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/document-routing-service.ts",
+        "line": 62,
+        "sha256": "866985b2542dd411d97825e383e4d2822b4a3709c0ce7e080e429efc64c5850e",
+        "meaning": "passes only remaining budget to engine.convert"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/mineru-ocr-service.ts",
+        "line": 89,
+        "sha256": "cd1836e4fb5a69729ffc63e6900b04ab2f9a86c4f5fe490392ed8e079c720e18",
+        "meaning": "forwards route signal abort to OCR controller"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/supervisor.ts",
+        "line": 144,
+        "sha256": "dd05a99537584df11fb97e89fef319de9c9a62e6f1a14321cc56948df214cee1",
+        "meaning": "external signal logs abort CANCELLED"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/supervisor.ts",
+        "line": 111,
+        "sha256": "dd05a99537584df11fb97e89fef319de9c9a62e6f1a14321cc56948df214cee1",
+        "meaning": "exitCode nonzero records TRANSPORT_ERROR with actual terminal"
+      },
+      {
+        "file": ".task-work/r10-build/r10-20261115-01/source/desktop/electron/sidecar/document-routing-service.ts",
+        "line": 83,
+        "sha256": "866985b2542dd411d97825e383e4d2822b4a3709c0ce7e080e429efc64c5850e",
+        "meaning": "expired+aborted maps child error to route TIMEOUT"
+      }
+    ],
+    "files": [
+      {
+        "kind": "diagnostic-jsonl",
+        "path": "artifacts/WB-08/r4-full-candidate-20261113/full10-20261115-01/native-originals/213f4428-ebc7-40e8-8aaf-bba0a4908a18.jsonl",
+        "guestPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-diagnostics\\b76796b9-c9ef-447f-88b2-f8c5762f7f05\\213f4428-ebc7-40e8-8aaf-bba0a4908a18.jsonl",
+        "bytes": 20771,
+        "sha256": "aaf7c32aa71f5f0ec9beedf141d0947d5ee5d4b59dbebf2b37222cc0975b68cf",
+        "sourceCapture": "artifacts\\WB-08\\r4-full-candidate-20261113\\full10-20261115-01\\bridge-capture-scan-running.json",
+        "stableAtCapture": true,
+        "readbackSha256": "aaf7c32aa71f5f0ec9beedf141d0947d5ee5d4b59dbebf2b37222cc0975b68cf"
+      },
+      {
+        "kind": "ordinary-library-stdout",
+        "path": "artifacts/WB-08/r4-full-candidate-20261113/full10-20261115-01/native-originals/213f4428-ebc7-40e8-8aaf-bba0a4908a18.stdout.log",
+        "guestPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\213f4428-ebc7-40e8-8aaf-bba0a4908a18.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceCapture": "artifacts\\WB-08\\r4-full-candidate-20261113\\full10-20261115-01\\bridge-capture-scan-running.json",
+        "stableAtCapture": true,
+        "readbackSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "ordinary-library-stderr",
+        "path": "artifacts/WB-08/r4-full-candidate-20261113/full10-20261115-01/native-originals/213f4428-ebc7-40e8-8aaf-bba0a4908a18.stderr.log",
+        "guestPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\213f4428-ebc7-40e8-8aaf-bba0a4908a18.stderr.log",
+        "bytes": 1382,
+        "sha256": "f9f5508b5c5aa72aece7aec7be05861f45294d8b08f3000783f0a054bde70457",
+        "sourceCapture": "artifacts\\WB-08\\r4-full-candidate-20261113\\full10-20261115-01\\bridge-capture-scan-running.json",
+        "stableAtCapture": true,
+        "readbackSha256": "f9f5508b5c5aa72aece7aec7be05861f45294d8b08f3000783f0a054bde70457"
+      }
+    ],
+    "evidence": [
+      "native-originals/native-summary.json",
+      "native-originals/213f4428-ebc7-40e8-8aaf-bba0a4908a18.jsonl",
+      "native-originals/213f4428-ebc7-40e8-8aaf-bba0a4908a18.stdout.log",
+      "native-originals/213f4428-ebc7-40e8-8aaf-bba0a4908a18.stderr.log"
+    ]
+  },
+  "cleanup": {
+    "workbench": "CLOSED",
+    "remainingProcesses": [],
+    "forceUsed": false,
+    "r4Step09Executed": false,
+    "networkRestoreExitCode": 0,
+    "actualConnectivityTested": false,
+    "dumpSettingsRestoredToAbsent": true,
+    "dumpDirectoryKept": true,
+    "dumpsKept": [],
+    "frozenDirectoryIdsInitial": true,
+    "directorySddlFinal": "PASS",
+    "frozenDirectoryCount": 27,
+    "frozenDirectoryScope": "仅R4开始前实际冻结的27个唯一有效路径：目录file ID与SDDL均一致；不推断子文件内容或完整ACL恢复",
+    "frozenDirectoryInputs": [
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full10-20261115-01\\frozen-directories-before.json",
+        "bytes": 13387,
+        "sha256": "2b277a77a9623aef8fc307a6f42561890704d54ef6cdc489c2f6b95993d02cba"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full10-20261115-01\\postcheck-final.json",
+        "bytes": 68155,
+        "sha256": "92b4295c6b1032d9464a58b83f555af5f4c93de1537b4de36b2dc79c4ec0e18d"
+      },
+      {
+        "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full10-20261115-01\\frozen-directories-addendum.json",
+        "bytes": 15540,
+        "sha256": "7c4ddf7a7173950628763013d7b8dc162039a60200af064b0bee99aa813a7bde"
+      }
+    ],
+    "frozenDirectoryLimits": [
+      "Only the already captured initial directory file IDs and SDDL are compared; no directory is read live.",
+      "Original postcheck-final.json remains unchanged, including its overall UNKNOWN and all other findings.",
+      "This addendum does not establish descendant file contents, continuous exit timing, complete job coverage, ACL restoration, formal acceptance, or completion of R4."
+    ],
+    "postcheckOverall": "UNKNOWN",
+    "currentProcessCount": 0,
+    "processScope": "ExecutablePath below exact new install only",
+    "historicalExitContinuity": "UNKNOWN",
+    "caseLeaseCount": 0,
+    "nativeJournalCount": 0,
+    "boundedAcl": {
+      "status": "PASS",
+      "scope": "explicit new install/runtime/current case/job/publication roots only",
+      "pathsChecked": 25,
+      "knownSids": 28,
+      "matches": [],
+      "errors": [],
+      "completeAclRestoration": "UNKNOWN",
+      "beforeAclBaselineAvailable": false
+    },
+    "knownJobCoverage": "UNKNOWN",
+    "negativeBindingStatus": "UNKNOWN",
+    "formalAcceptance": "NOT_REEVALUATED",
+    "postcheckLimits": [
+      "No product start/stop, kill, profile/lease/journal deletion, ACL mutation, directory move/rename/archive or historical-case enumeration.",
+      "Current process absence is a point-in-time fact, not continuous parent/child exit timing.",
+      "Known job candidates do not establish that every transient signing/recovery job was recorded. Missing complete job/PID/ACL baselines remain UNKNOWN.",
+      "Old-directory comparison reads only the initial frozen baseline paths; unchanged ID/SDDL does not prove historical descendant bytes unchanged."
+    ]
+  },
+  "manualOrder": [
+    "人工应用",
+    "核正文",
+    "撤销本轮人工规则",
+    "再核正文",
+    "进入第5步最终预览"
+  ],
+  "safety": {
+    "noAttempt11": true,
+    "allPriorDirectoriesMustRemainUntouched": true,
+    "rawMappingExcluded": true,
+    "secretsExcluded": true
+  },
+  "additionalEvidence": [
+    "native-originals/native-summary.json",
+    "bridge-close-failed-workbench.json",
+    "bridge-restore-network.json",
+    "bridge-restore-dump-settings.json",
+    "bridge-preserve-stopped-state.json",
+    "postcheck-final.json",
+    "frozen-directories-before.json",
+    "frozen-directories-addendum.json"
+  ],
+  "limits": [
+    "第2步扫描件超时后停止；第3–10步均未执行，第4步修正编排和第5步最终预览尚未获得本轮业务验证。",
+    "五份普通件正文已与本轮原件及验收对照核验；两页扫描无成功OCR产物，页数、方向、文字与图片不能判通过。",
+    "11个原件为6份route.json和5份document.md；24个独立job.json/result.json路径实测不存在。真实子job状态／耗时保存在route.attempts，不伪造独立文件或摘要。",
+    "native JSONL 的 elapsedMs 是相对耗时，不编造绝对事件时间；配置840000ms路由预算来自本轮冻结源码，精确运行时IPC剩余预算未捕获。",
+    "原始stderr的1382B仅见两条DEBUG布局输出，未取得访问冲突调用栈／崩溃转储；不能推断内存耗尽、模型崩溃或宿主机慢。",
+    "第9次人工规则及此前发布／案件目录没有授权修改；本轮后续依赖步骤均停止，收尾正常关闭不计第9步通过。",
+    "stop-evidence中的“no retry or tenth run is authorized”是第9次模板遗留文案；本次第10次已经用户明确授权，未授权的是第11次。",
+    "磁盘归档未执行；不得从本轮失败或清理结果推导功能／正式／分发／生产验收通过。",
+    "后检仅在新安装目录范围观察当前进程0、当前案lease0、journal0；有界ACL25路径检查PASS。连续退出时序、全量job/profile覆盖与完整ACL恢复仍UNKNOWN，postcheck-final整体UNKNOWN不提升。",
+    "27个初始冻结路径的file ID/SDDL离线逐项一致；原汇总的22行断言已由独立addendum纠正，未改原始后检，也未重评正式验收。"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "bridge-deploy-repair.json",
+      "sha256": "823c0381de0ed5272001c32fdfb5bc910352f35a67b12a7a94205e41819e9308",
+      "bytes": 3473
+    },
+    {
+      "path": "bridge-observe-first-failure.json",
+      "sha256": "0b1e8019b14e9f259a0beffcfad091252d0b9b54fbb8c19c2c015706ab39b731",
+      "bytes": 28147
+    },
+    {
+      "path": "bridge-observe-parsing-02.json",
+      "sha256": "de57b29f68f62c09dd9f6e059d48e39d340c22fea84548adb0f8d3485c8fdc23",
+      "bytes": 14854
+    },
+    {
+      "path": "bridge-observe-parsing-03.json",
+      "sha256": "97187765281f31d6dc531c9a6a4cb50045cec54f32e350702e05311f62dcfb19",
+      "bytes": 25281
+    },
+    {
+      "path": "bridge-observe-parsing-04.json",
+      "sha256": "0bfa2e7adaf109b98ce4b1cef8cdb0d9136dc45e655c8933575466dc022fcdb0",
+      "bytes": 25281
+    },
+    {
+      "path": "bridge-observe-parsing-05.json",
+      "sha256": "5a8a471bcb16af66ad8827ec1475f666e7d0b3849773dae814a3f10d33df520c",
+      "bytes": 25281
+    },
+    {
+      "path": "bridge-observe-parsing-06.json",
+      "sha256": "9ba8f80289ca36fa1c373573e6b94a8f6ec70a8f4403448594f0b11146d96906",
+      "bytes": 25281
+    },
+    {
+      "path": "bridge-observe-parsing-07.json",
+      "sha256": "59186f9f8ef765e950101b5c0257d31dddc17690ede127a766defcb5f3d8e8c6",
+      "bytes": 25281
+    },
+    {
+      "path": "bridge-observe-parsing-08.json",
+      "sha256": "9371793cdfbeda68cb5b837185a662eddc4356688e024da6f6c476b31e324b66",
+      "bytes": 25281
+    },
+    {
+      "path": "bridge-observe-parsing.json",
+      "sha256": "8d1d7c1ae7b2ef1e08504c11ed28de408de050987890ff0cd5459726c96d24f3",
+      "bytes": 7876
+    },
+    {
+      "path": "bridge-parse-six-once.json",
+      "sha256": "9dc9053da30d171f6dc73b0a7613f7c0293e978ca984025ef80bde287566d962",
+      "bytes": 2289
+    },
+    {
+      "path": "run-attempt.json",
+      "sha256": "832701c081ae35b3e09a38be364d660fb08e5063f37bda96d121fdbd42e66fd5",
+      "bytes": 1009
+    },
+    {
+      "path": "step01-materials.json",
+      "sha256": "fe4630dc5aec108423993d089a253584fab9612a23b525c1c39e766409eff0b5",
+      "bytes": 9367
+    },
+    {
+      "path": "step02-settled-originals.json",
+      "sha256": "592cae5fdd7378024c4865e85dec2ce4e00f5f9e81092e2cda8c85feef5bdd1d",
+      "bytes": 68986
+    },
+    {
+      "path": "native-originals\\native-summary.json",
+      "sha256": "e3c7188bf25a97cff03bfc97d0b018ad2fc5171edec01e96180388c431ba4ee9",
+      "bytes": 12698
+    },
+    {
+      "path": "bridge-close-failed-workbench.json",
+      "sha256": "f5d8e2cd2341a7518f6ef5d64536a139c9d33e1096680c6fd5bd67517bf0f13f",
+      "bytes": 1077
+    },
+    {
+      "path": "bridge-restore-network.json",
+      "sha256": "0dad727efce1dfa7f57b028cf007607a36c5819c5b0cd1f7c719b691a2825b02",
+      "bytes": 440
+    },
+    {
+      "path": "bridge-restore-dump-settings.json",
+      "sha256": "a8510e1a2773e50c91ba473b8299c2200bd53c7d34957841527ef8ca61f9d80d",
+      "bytes": 544
+    },
+    {
+      "path": "bridge-preserve-stopped-state.json",
+      "sha256": "e8f9de73e7572be75a0e324f07a8f796a0d4acefd50cb3419959f817273e62b6",
+      "bytes": 124885
+    },
+    {
+      "path": "postcheck-final.json",
+      "sha256": "92b4295c6b1032d9464a58b83f555af5f4c93de1537b4de36b2dc79c4ec0e18d",
+      "bytes": 68155
+    },
+    {
+      "path": "frozen-directories-before.json",
+      "sha256": "2b277a77a9623aef8fc307a6f42561890704d54ef6cdc489c2f6b95993d02cba",
+      "bytes": 13387
+    },
+    {
+      "path": "frozen-directories-addendum.json",
+      "sha256": "7c4ddf7a7173950628763013d7b8dc162039a60200af064b0bee99aa813a7bde",
+      "bytes": 15540
+    }
+  ]
+}

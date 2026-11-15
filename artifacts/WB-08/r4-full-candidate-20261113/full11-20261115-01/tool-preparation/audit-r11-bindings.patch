@@ -1,0 +1,176 @@
+diff --git "a/.task-work\\r10-control\\audit-step2.mjs" "b/.task-work\\r11-control\\audit-step2.mjs"
+index ab35df2a..e9bc60b4 100644
+--- "a/.task-work\\r10-control\\audit-step2.mjs"
++++ "b/.task-work\\r11-control\\audit-step2.mjs"
+@@ -17,11 +17,11 @@ function rawBytes(source){
+  assert.equal(source.readComplete,true,'incomplete snapshot');assert.equal(source.observedLengthBefore,bytes.length);assert.equal(source.observedLengthAfter,bytes.length);return bytes;
+ }
+ export function auditCapture(capture,{fixture,manifest,inputBytes}){
+- assert.equal(capture.run,'full10-20261115-01');assert.equal(capture.scope,'settled-step2-case-bound-originals');assert.equal(capture.complete,true);
++ assert.equal(capture.run,'full11-20261115-01');assert.equal(capture.scope,'settled-step2-case-bound-originals');assert.equal(capture.complete,true);
+  assert.deepEqual(capture.errors,[]);assert.deepEqual(capture.missing,[]);assert.deepEqual(capture.unboundRoutes,[]);assert.match(capture.workspaceId,uuid);
+  const binding=parse(rawBytes(capture.binding));assert.equal(binding.status,'PASS');assert.equal(binding.workspace.workspaceId,capture.workspaceId);assert.equal(key(binding.workspace.caseRoot),key(capture.caseRoot));
+  assert.equal(key(capture.parseRoot),key(win32.join(capture.caseRoot,'02_解析中间产物')));assert.equal(key(binding.workspace.publishRoot),key(capture.publishRoot));
+- if(capture.runConfig){const cfg=parse(rawBytes(capture.runConfig));assert.equal(cfg.run,capture.run);assert.equal(cfg.round,10);assert.match(capture.publishRoot,/-第10次\\正例\\02_Agent脱敏材料$/u);}
++ if(capture.runConfig){const cfg=parse(rawBytes(capture.runConfig));assert.equal(cfg.run,capture.run);assert.equal(cfg.round,11);assert.match(capture.publishRoot,/-第11次\\正例\\02_Agent脱敏材料$/u);}
+  const expected=manifest.materials.filter(x=>x.role==='positive');assert.equal(expected.length,6);assert.equal(capture.materials.length,6);assert.equal(binding.materials.length,6);
+  const expectedByName=new Map(expected.map(x=>[win32.basename(x.path),x])),boundById=new Map(binding.materials.map(x=>[x.materialId,x]));assert.equal(boundById.size,6);
+  const sourceMap=new Map(),decoded=[];
+
+diff --git "a/.task-work\\r10-control\\audit-step5.mjs" "b/.task-work\\r11-control\\audit-step5.mjs"
+index c304a232..650f3663 100644
+--- "a/.task-work\\r10-control\\audit-step5.mjs"
++++ "b/.task-work\\r11-control\\audit-step5.mjs"
+@@ -1,4 +1,4 @@
+-// Host-only read-only audit of round-10 captured originals and actual final UI text.
++// Host-only read-only audit of round-11 captured originals and actual final UI text.
+ // No VM, application IPC, re-parsing, OCR or product imports are used.
+ import assert from 'node:assert/strict';
+ import {createHash} from 'node:crypto';
+@@ -62,7 +62,7 @@ function finalTexts(preview,binding){
+ 
+ export function auditStep5({binding,capture,preview,expectedWorkspaceId}){
+   check(uuid.test(expectedWorkspaceId),'EXPECTED_WORKSPACE_REQUIRED');same(binding.status,'PASS','BINDING_NOT_PASS');same(binding.workspace?.workspaceId,expectedWorkspaceId,'BINDING_WORKSPACE');
+-  check(Array.isArray(binding.materials)&&binding.materials.length===6,'MATERIAL_COUNT');check(win32.normalize(binding.workspace.publishRoot).endsWith('-第10次\\正例\\02_Agent脱敏材料'),'ROUND10_PUBLISH_ROOT');
++  check(Array.isArray(binding.materials)&&binding.materials.length===6,'MATERIAL_COUNT');check(win32.normalize(binding.workspace.publishRoot).endsWith('-第11次\\正例\\02_Agent脱敏材料'),'ROUND11_PUBLISH_ROOT');
+   same(win32.basename(binding.workspace.caseRoot),expectedWorkspaceId,'CASE_ROOT_WORKSPACE');
+   const byId=new Map(),byName=new Map();for(const material of binding.materials){check(uuid.test(material.materialId)&&!byId.has(material.materialId),'MATERIAL_UUID');same(material.status,'PASS','MATERIAL_NOT_PASS');check(digest.test(material.sourceSha256),'MATERIAL_SOURCE_SHA');check(!byName.has(material.name),'MATERIAL_NAME_DUPLICATE');byId.set(material.materialId,material);byName.set(material.name,material);}
+   same(capture.workspaceId,expectedWorkspaceId,'CAPTURE_WORKSPACE');same(key(capture.caseRoot),key(binding.workspace.caseRoot),'CAPTURE_CASE_ROOT');same(key(capture.publishRoot),key(binding.workspace.publishRoot),'CAPTURE_PUBLISH_ROOT');same(capture.complete,true,'CAPTURE_INCOMPLETE');assert.deepEqual(capture.errors,[],'CAPTURE_ERRORS');
+@@ -101,7 +101,7 @@ export function auditStep5({binding,capture,preview,expectedWorkspaceId}){
+   const referenceMatch=supplierText.match(/与采购方(【[^【】\r\n]+】)/u);same(referenceMatch?.[1],buyer.token,'BUYER_REFERENCE_ALIAS');
+   check(supplierText.includes('与采购方'+buyer.token+'不是同一人'),'COMPARISON_PHRASE_SWALLOWED_OR_CHANGED');
+   const tokenCounts=[];for(const documentId of byId.keys()){const expected=new Map();for(const row of settled.filter(r=>r.documentId===documentId))expected.set(row.token,(expected.get(row.token)??0)+1);for(const [token,want] of expected){const actual=count(texts.get(documentId),token);same(actual,want,'FINAL_TOKEN_COUNT');tokenCounts.push({documentId,token,expected:want,actual});}}
+-  return {schemaVersion:1,scope:'round10-six-final-ui-texts-and-case-bound-captured-originals',auditedUtc:new Date().toISOString(),status:'PASS',workspaceId:expectedWorkspaceId,caseRoot:binding.workspace.caseRoot,publishRoot:binding.workspace.publishRoot,materialCount:6,materials:binding.materials.map(m=>({name:m.name,materialId:m.materialId,sourceSha256:m.sourceSha256,finalTextSha256:sha(texts.get(m.materialId)),finalTextCharacters:texts.get(m.materialId).length})),resolveSha256,decisionRecordCount:records.length,confirmedNameOrOrgRows:settled.length,confirmedValueCount:values.size,originalValueResidueCount:0,aliasChecks:{buyerToken:buyer.token,supplierToken:supplier.token,buyerReferenceToken:reference.token,buyerReferenceMatches:true,supplierDistinct:true,notSamePersonPhrasePreserved:true},tokenCounts,preview:{utc:view.utc,confirmed:view.confirmed??null,ready:view.ready??null},boundary:'Read-only captured-input audit; no OCR, product action, preview confirmation, release or overall acceptance. Salted valueDigest is not independently recomputed without the case salt.'};
++  return {schemaVersion:1,scope:'round11-six-final-ui-texts-and-case-bound-captured-originals',auditedUtc:new Date().toISOString(),status:'PASS',workspaceId:expectedWorkspaceId,caseRoot:binding.workspace.caseRoot,publishRoot:binding.workspace.publishRoot,materialCount:6,materials:binding.materials.map(m=>({name:m.name,materialId:m.materialId,sourceSha256:m.sourceSha256,finalTextSha256:sha(texts.get(m.materialId)),finalTextCharacters:texts.get(m.materialId).length})),resolveSha256,decisionRecordCount:records.length,confirmedNameOrOrgRows:settled.length,confirmedValueCount:values.size,originalValueResidueCount:0,aliasChecks:{buyerToken:buyer.token,supplierToken:supplier.token,buyerReferenceToken:reference.token,buyerReferenceMatches:true,supplierDistinct:true,notSamePersonPhrasePreserved:true},tokenCounts,preview:{utc:view.utc,confirmed:view.confirmed??null,ready:view.ready??null},boundary:'Read-only captured-input audit; no OCR, product action, preview confirmation, release or overall acceptance. Salted valueDigest is not independently recomputed without the case salt.'};
+ }
+ 
+ export function runCli(args){
+
+diff --git "a/.task-work\\r10-control\\audit-manual-state.mjs" "b/.task-work\\r11-control\\audit-manual-state.mjs"
+index 8f4adcad..443aa175 100644
+--- "a/.task-work\\r10-control\\audit-manual-state.mjs"
++++ "b/.task-work\\r11-control\\audit-manual-state.mjs"
+@@ -42,7 +42,7 @@ function unchangedOrdinary(before,after,expectedCount){
+ }
+ 
+ export function auditManual({binding,ordinaryCapture,baselineUi,appliedCapture,revokedCapture,expectedOrdinaryCount}){
+-  same(binding.status,'PASS','BINDING_STATUS');same(binding.materials.length,6,'BINDING_MATERIAL_COUNT');check(win32.normalize(binding.workspace.publishRoot).endsWith('-第10次\\正例\\02_Agent脱敏材料'),'ROUND10_OUTPUT');
++  same(binding.status,'PASS','BINDING_STATUS');same(binding.materials.length,6,'BINDING_MATERIAL_COUNT');check(win32.normalize(binding.workspace.publishRoot).endsWith('-第11次\\正例\\02_Agent脱敏材料'),'ROUND11_OUTPUT');
+   const ordinarySources=captureSources(ordinaryCapture,binding);expectedOrdinaryCount??=[...ordinarySources.values()].filter(s=>ordinaryRecord.test(win32.basename(s.path))).length;const appliedSources=captureSources(appliedCapture,binding),protectedFiles=unchangedOrdinary(ordinarySources,appliedSources,expectedOrdinaryCount);
+   same(manualRecords(ordinarySources).length,0,'BASELINE_HAS_MANUAL_RECORDS');const records=manualRecords(appliedSources);same(records.length,1,'APPLIED_MANUAL_RECORD_COUNT');const rule=records[0].record;
+   const target=binding.materials.find(m=>m.name.startsWith('01-'));check(target,'TARGET_MATERIAL');same(rule.kind,'add','MANUAL_KIND');same(rule.ruleId,'rule-000001','MANUAL_RULE_ID');same(rule.documentId,target.materialId,'MANUAL_TARGET_DOCUMENT');same(rule.start,27,'MANUAL_START');same(rule.end,30,'MANUAL_END');same(rule.categoryId,'name','MANUAL_CATEGORY');same(rule.scope,'this-occurrence','MANUAL_SCOPE');same(rule.token,'【姓名99】','MANUAL_TOKEN');same(rule.hitCount,1,'MANUAL_HIT_COUNT');same(rule.revokes,null,'MANUAL_ADD_REVOKES');
+@@ -51,7 +51,7 @@ export function auditManual({binding,ordinaryCapture,baselineUi,appliedCapture,r
+   const original=baseline.drafts.get(target.materialId),observed=applied.drafts.get(target.materialId),chars=cp(original.text);const targetFindings=active.documents.find(d=>d.documentId===target.materialId).findings.filter(f=>f.categoryId==='name'&&f.start===rule.start&&f.end===rule.end);same(targetFindings.length,1,'MANUAL_SOURCE_FINDING');same(sha(chars.slice(rule.start,rule.end).join('')),sha(targetFindings[0].text),'MANUAL_SELECTION_SOURCE_SHA');
+   const wanted=chars.slice(0,rule.start).join('')+rule.token+chars.slice(rule.end).join('');same(observed.sha256,sha(wanted),'MANUAL_DRAFT_NOT_EXACT_SINGLE_REPLACEMENT');same(observed.hits,1,'MANUAL_DRAFT_HITS');same(observed.redacted,3,'MANUAL_DRAFT_REDACTED');same(observed.token,6,'MANUAL_DRAFT_TOKEN_LENGTH');same(observed.plain,original.length-3,'MANUAL_DRAFT_UNCHANGED_CHARACTERS');
+   const comparisons=binding.materials.map(material=>{const before=baseline.drafts.get(material.materialId),after=applied.drafts.get(material.materialId);if(material.materialId!==target.materialId){same(after.sha256,before.sha256,'OTHER_DRAFT_CHANGED');same(after.hits,0,'OTHER_DRAFT_HITS');check(Buffer.from(after.text).equals(Buffer.from(before.text)),'OTHER_DRAFT_BYTES_CHANGED');}return {name:material.name,materialId:material.materialId,baselineTextSha256:before.sha256,appliedTextSha256:after.sha256,baselineCharacters:before.length,appliedCharacters:after.length,unchanged:before.sha256===after.sha256,appliedHits:after.hits};});
+-  const result={schemaVersion:1,scope:'round10-manual-layer-only',auditedUtc:new Date().toISOString(),status:'PASS',phase:'applied',workspaceId:binding.workspace.workspaceId,caseRoot:binding.workspace.caseRoot,publishRoot:binding.workspace.publishRoot,ordinaryDecisionRecordCount:expectedOrdinaryCount,ordinaryProtectedFileCount:protectedFiles.length,ordinaryFiles:protectedFiles,ordinaryBytesAndHashesUnchanged:true,activeResolveSha256:active.sha256,manual:{ruleId:rule.ruleId,kind:rule.kind,categoryId:rule.categoryId,scope:rule.scope,documentId:rule.documentId,start:rule.start,end:rule.end,token:rule.token,hitCount:rule.hitCount,inForce:true,recordSha256:records[0].source.sha256},drafts:comparisons,exactReplacement:{materialId:target.materialId,start:27,end:30,replacedCharacters:3,token:'【姓名99】',tokenCharacters:6,lengthDelta:3,unchangedPrefixCharacters:27,unchangedSuffixCharacters:original.length-30,onlyTargetChanged:true,otherFiveBytesUnchanged:true},baselineUiUtc:baseline.utc,appliedUiUtc:applied.utc,revocation:{status:'NOT_AUDITED'},boundary:'UI draft Text pieces reassembled to exact UTF-8 strings and bound to active source text hashes. These are the manual layer, not the ordinary-decision combined final text. No raw selected value or full draft is emitted. No product/VM action.'};
++  const result={schemaVersion:1,scope:'round11-manual-layer-only',auditedUtc:new Date().toISOString(),status:'PASS',phase:'applied',workspaceId:binding.workspace.workspaceId,caseRoot:binding.workspace.caseRoot,publishRoot:binding.workspace.publishRoot,ordinaryDecisionRecordCount:expectedOrdinaryCount,ordinaryProtectedFileCount:protectedFiles.length,ordinaryFiles:protectedFiles,ordinaryBytesAndHashesUnchanged:true,activeResolveSha256:active.sha256,manual:{ruleId:rule.ruleId,kind:rule.kind,categoryId:rule.categoryId,scope:rule.scope,documentId:rule.documentId,start:rule.start,end:rule.end,token:rule.token,hitCount:rule.hitCount,inForce:true,recordSha256:records[0].source.sha256},drafts:comparisons,exactReplacement:{materialId:target.materialId,start:27,end:30,replacedCharacters:3,token:'【姓名99】',tokenCharacters:6,lengthDelta:3,unchangedPrefixCharacters:27,unchangedSuffixCharacters:original.length-30,onlyTargetChanged:true,otherFiveBytesUnchanged:true},baselineUiUtc:baseline.utc,appliedUiUtc:applied.utc,revocation:{status:'NOT_AUDITED'},boundary:'UI draft Text pieces reassembled to exact UTF-8 strings and bound to active source text hashes. These are the manual layer, not the ordinary-decision combined final text. No raw selected value or full draft is emitted. No product/VM action.'};
+   if(revokedCapture){const revokedSources=captureSources(revokedCapture,binding);unchangedOrdinary(ordinarySources,revokedSources,expectedOrdinaryCount);const trail=manualRecords(revokedSources);same(trail.length,2,'REVOKED_MANUAL_RECORD_COUNT');same(trail[0].source.sha256,records[0].source.sha256,'MANUAL_ADD_CHANGED_AFTER_REVOKE');const revoke=trail[1].record;same(revoke.kind,'revoke','MANUAL_REVOKE_KIND');same(revoke.ruleId,rule.ruleId,'MANUAL_REVOKE_RULE');same(revoke.revokes,rule.seq,'MANUAL_REVOKE_TARGET');const restored=uiDrafts(revokedCapture,binding);for(const [documentId,before] of baseline.drafts){const after=restored.drafts.get(documentId);same(after.sha256,before.sha256,'REVOKED_DRAFT_NOT_RESTORED');check(Buffer.from(after.text).equals(Buffer.from(before.text)),'REVOKED_DRAFT_BYTES_CHANGED');same(after.hits,0,'REVOKED_DRAFT_HITS');}result.phase='revoked';result.manual.inForce=false;result.revocation={status:'PASS',revokedUiUtc:restored.utc,revocationRecordSha256:trail[1].source.sha256,allSixDraftBytesRestored:true,ordinaryBytesAndHashesUnchanged:true};}
+   return result;
+ }
+
+diff --git "a/.task-work\\r10-control\\audit-step2.test.mjs" "b/.task-work\\r11-control\\audit-step2.test.mjs"
+index 3a830b1c..6d855a16 100644
+--- "a/.task-work\\r10-control\\audit-step2.test.mjs"
++++ "b/.task-work\\r11-control\\audit-step2.test.mjs"
+@@ -13,14 +13,14 @@ const historical=load(join(repo,'artifacts/WB-08/r4-full-candidate-20261113/full
+ const oldId=historical.workspaceId,newId='99999999-9999-4999-8999-999999999999';
+ const raw=(path,bytes,extra={})=>({path,bytes:bytes.length,sha256:sha(bytes),base64:bytes.toString('base64'),stable:true,observedLengthBefore:bytes.length,observedLengthAfter:bytes.length,readComplete:true,...extra});
+ function fixture(caseRoot='C:\\synthetic\\CaseRedactor\\workspaces\\'+newId,guest='C:\\synthetic\\run'){
+- const parseRoot=win32.join(caseRoot,'02_解析中间产物'),publishRoot='C:\\synthetic\\WB08虚拟机输出-R4-20261113-第10次\\正例\\02_Agent脱敏材料';
++ const parseRoot=win32.join(caseRoot,'02_解析中间产物'),publishRoot='C:\\synthetic\\WB08虚拟机输出-R4-20261113-第11次\\正例\\02_Agent脱敏材料';
+  const jobToMaterial=new Map();for(const m of historical.materials)for(const r of m.routeHistory){jobToMaterial.set(r.routeJobId,m.materialId);for(const a of r.attempts)jobToMaterial.set(a.jobId,m.materialId);}
+  const sources=historical.originals.filter(s=>s.path.includes('\\02_解析中间产物\\')).map(s=>{const rel=s.path.split('\\02_解析中间产物\\')[1],jobId=rel.split('\\')[0];let bytes=Buffer.from(s.base64,'base64');if(s.path.endsWith('.json'))bytes=Buffer.from(bytes.toString('utf8').replaceAll(oldId,newId));return raw(win32.join(parseRoot,rel),bytes,{materialId:jobToMaterial.get(jobId),jobId,kind:win32.basename(s.path),relativePath:rel.replaceAll('\\','/')});});
+  const materials=historical.materials.map(m=>{const expected=options.manifest.materials.find(x=>win32.basename(x.path)===m.name);const src=sources.find(s=>s.materialId===m.materialId&&s.path.endsWith('\\route.json')),r=JSON.parse(Buffer.from(src.base64,'base64'));
+   return {name:m.name,materialId:m.materialId,sourceSha256:expected.sha256,sourceBytes:expected.bytes,routes:[{routePath:src.path,routeJobId:r.routeJobId,completedAt:r.completedAt,durationMs:r.durationMs,attempts:r.attempts,artifact:r.artifact}]};});
+  const binding={status:'PASS',workspace:{workspaceId:newId,caseRoot,publishRoot},materials:materials.map(m=>({name:m.name,materialId:m.materialId,sourceSha256:m.sourceSha256,sourceBytes:m.sourceBytes,status:'PASS'}))};
+- const config={run:'full10-20261115-01',round:10,guestRunDir:guest};
+- return {schemaVersion:1,run:'full10-20261115-01',scope:'settled-step2-case-bound-originals',workspaceId:newId,caseRoot,parseRoot,publishRoot,complete:true,binding:raw(win32.join(guest,'step01-materials.json'),Buffer.from(JSON.stringify(binding))),runConfig:raw(win32.join(guest,'run-config.json'),Buffer.from(JSON.stringify(config))),materials,sources,errors:[],missing:[],unboundRoutes:[],optionalAbsent:[]};
++ const config={run:'full11-20261115-01',round:11,guestRunDir:guest};
++ return {schemaVersion:1,run:'full11-20261115-01',scope:'settled-step2-case-bound-originals',workspaceId:newId,caseRoot,parseRoot,publishRoot,complete:true,binding:raw(win32.join(guest,'step01-materials.json'),Buffer.from(JSON.stringify(binding))),runConfig:raw(win32.join(guest,'run-config.json'),Buffer.from(JSON.stringify(config))),materials,sources,errors:[],missing:[],unboundRoutes:[],optionalAbsent:[]};
+ }
+ function rewrite(source,bytes){Object.assign(source,raw(source.path,bytes));}
+ function changeArtifact(capture,predicate,transform){
+@@ -35,6 +35,13 @@ test('raw SHA and cross-case capture failures cannot be promoted to success',()=
+  const a=fixture();a.sources[0].sha256='0'.repeat(64);assert.throws(()=>auditCapture(a,options),/raw SHA/);
+  const b=fixture();b.sources[0].path=b.sources[0].path.replace(newId,'88888888-8888-4888-8888-888888888888');assert.throws(()=>auditCapture(b,options),/outside this case/);
+ });
++
++test('round-11 audit accepts its new binding and rejects old round-10 run, round and output',()=>{
++ const current=auditCapture(fixture(),options);assert.equal(current.report.status,'CONTENT_AND_BINDING_PASS_DIRECTION_PENDING');
++ const oldRun=fixture();oldRun.run='full10-20261115-01';assert.throws(()=>auditCapture(oldRun,options),/full11-20261115-01/);
++ const oldRound=fixture(),cfg=JSON.parse(Buffer.from(oldRound.runConfig.base64,'base64'));cfg.round=10;rewrite(oldRound.runConfig,Buffer.from(JSON.stringify(cfg)));assert.throws(()=>auditCapture(oldRound,options));
++ const oldOutput=fixture(),binding=JSON.parse(Buffer.from(oldOutput.binding.base64,'base64'));oldOutput.publishRoot=oldOutput.publishRoot.replace('第11次','第10次');binding.workspace.publishRoot=oldOutput.publishRoot;rewrite(oldOutput.binding,Buffer.from(JSON.stringify(binding)));assert.throws(()=>auditCapture(oldOutput,options),/第11次/);
++});
+ test('Chinese, table meaning and OCR coordinates are checked beyond six success flags',()=>{
+  const a=fixture();changeArtifact(a,m=>m.name.startsWith('03-'),text=>text.replace('办公用品','changed'));assert.throws(()=>auditCapture(a,options),/ordinary Chinese\/context differs/);
+  const b=fixture();changeArtifact(b,m=>m.name.startsWith('04-'),text=>text.replace(/办公用品\s*\|\s*2\s*\|\s*100元/u,'办公用品 | 100元 | 2'));assert.throws(()=>auditCapture(b,options),/table row semantics differs/);
+
+diff --git "a/.task-work\\r10-control\\audit-step5.test.mjs" "b/.task-work\\r11-control\\audit-step5.test.mjs"
+index 6e731684..54e0c346 100644
+--- "a/.task-work\\r10-control\\audit-step5.test.mjs"
++++ "b/.task-work\\r11-control\\audit-step5.test.mjs"
+@@ -13,7 +13,7 @@ const raw=(path,value)=>{const bytes=Buffer.from(JSON.stringify(value));return {
+ function fixture(){
+   const ids=Array.from({length:6},(_,i)=>`${String(i+1).padStart(8,'0')}-1111-4111-8111-${String(i+1).padStart(12,'0')}`);
+   const caseRoot=`C:\\Users\\synthetic\\AppData\\Local\\CaseRedactor\\workspaces\\${workspaceId}`;
+-  const publishRoot='C:\\Users\\synthetic\\Desktop\\WB08虚拟机输出-R4-20261113-第10次\\正例\\02_Agent脱敏材料';
++  const publishRoot='C:\\Users\\synthetic\\Desktop\\WB08虚拟机输出-R4-20261113-第11次\\正例\\02_Agent脱敏材料';
+   const materials=ids.map((materialId,i)=>({materialId,name:`0${i+1}-synthetic.txt`,status:'PASS',sourceSha256:String(i+1).repeat(64)}));
+   const f=(i,start,text,entityId,suggestedToken,contextBefore='',contextAfter='')=>({documentId:ids[i],mentionId:`${ids[i]}:${start}`,start,end:start+text.length,categoryId:entityId.startsWith('name')?'name':'organization',text,entityId,suggestedToken,contextBefore,contextAfter});
+   const findings=[f(0,0,'合成人甲','name-buyer','【姓名17】','','（采购方代表）'),f(1,0,'合成人甲','name-supplier','【姓名91】','','（供货方代表）'),f(1,20,'合成人甲','name-buyer','【姓名17】','与采购方','不是同一人'),f(2,0,'合成企业甲','organization-a','【企业44】'),f(3,0,'合成企业甲','organization-a','【企业44】'),f(4,0,'合成企业乙','organization-b','【企业12】'),f(5,0,'合成企业乙','organization-b','【企业12】')];
+@@ -39,6 +39,12 @@ function fixture(){
+ test('six bound final texts use this case decisions and preserve the complete different-person phrase',()=>{
+   const report=auditStep5(fixture());assert.equal(report.status,'PASS');assert.equal(report.materialCount,6);assert.equal(report.originalValueResidueCount,0);assert.equal(report.aliasChecks.buyerToken,'【姓名17】');assert.equal(report.aliasChecks.supplierToken,'【姓名91】');
+ });
++
++test('round-11 final audit refuses a consistently rebound old round-10 output',()=>{
++ const current=fixture();assert.equal(auditStep5(current).status,'PASS');
++ const old=fixture();old.binding.workspace.publishRoot=old.binding.workspace.publishRoot.replace('第11次','第10次');old.capture.publishRoot=old.binding.workspace.publishRoot;
++ assert.throws(()=>auditStep5(old),/ROUND11_PUBLISH_ROOT/);
++});
+ test('residue in the sixth document fails even when both party texts are correct',()=>{
+   for(const value of ['合成人甲','合成企业甲']){const input=fixture();input.preview.output[0].view.rows[12].name+=value;assert.throws(()=>auditStep5(input),/ORIGINAL_VALUE_RESIDUE/);}
+ });
+@@ -48,7 +54,7 @@ test('a buyer-reference alias mismatch or swallowed 不 fails independently of r
+ });
+ test('cross-round workspace, output, material and missing final text are refused',()=>{
+   const a=fixture();a.capture.workspaceId='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';assert.throws(()=>auditStep5(a),/WORKSPACE/);
+-  const b=fixture();b.capture.publishRoot=b.capture.publishRoot.replace('第10次','第8次');assert.throws(()=>auditStep5(b),/PUBLISH_ROOT/);
++  const b=fixture();b.capture.publishRoot=b.capture.publishRoot.replace('第11次','第8次');assert.throws(()=>auditStep5(b),/PUBLISH_ROOT/);
+   const c=fixture();c.binding.materials[5].materialId=c.binding.materials[4].materialId;assert.throws(()=>auditStep5(c),/MATERIAL/);
+   const d=fixture();d.preview.output[0].view.rows.splice(11,2);assert.throws(()=>auditStep5(d),/FINAL_TEXT/);
+ });
+
+diff --git "a/.task-work\\r10-control\\audit-manual-state.test.mjs" "b/.task-work\\r11-control\\audit-manual-state.test.mjs"
+index 3c8a79e8..191e0049 100644
+--- "a/.task-work\\r10-control\\audit-manual-state.test.mjs"
++++ "b/.task-work\\r11-control\\audit-manual-state.test.mjs"
+@@ -5,11 +5,11 @@ import {readFileSync} from 'node:fs';
+ import {win32} from 'node:path';
+ import {auditManual} from './audit-manual-state.mjs';
+ import {verifySuccessorChain} from './audit-step5.mjs';
+-// Historical captured originals are test fixtures only, never round-10 evidence.
++// Historical captured originals are test fixtures only, never round-11 evidence.
+ const root='artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/';
+ const load=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/u,''));
+ const sha=b=>createHash('sha256').update(b).digest('hex');
+-const fixture=()=>{const input={binding:load(root+'step01-materials.json'),ordinaryCapture:load(root+'raw-review-ordinary-final.json'),baselineUi:load(root+'step04-manual-load-final.json'),appliedCapture:load(root+'raw-review-manual-applied.json')};input.binding.workspace.publishRoot=input.binding.workspace.publishRoot.replace('第9次','第10次');for(const capture of [input.ordinaryCapture,input.appliedCapture])capture.publishRoot=input.binding.workspace.publishRoot;return input;};
++const fixture=()=>{const input={binding:load(root+'step01-materials.json'),ordinaryCapture:load(root+'raw-review-ordinary-final.json'),baselineUi:load(root+'step04-manual-load-final.json'),appliedCapture:load(root+'raw-review-manual-applied.json')};input.binding.workspace.publishRoot=input.binding.workspace.publishRoot.replace('第9次','第11次');for(const capture of [input.ordinaryCapture,input.appliedCapture])capture.publishRoot=input.binding.workspace.publishRoot;return input;};
+ 
+ test('historical round-9 golden metadata uses predecessor-named successors and a non-null genesis',()=>{
+   const golden=load('.task-work/r10-control/fixtures/r9-resolve-chain-metadata.json');assert.equal(sha(readFileSync(golden.source)),golden.sourceSha256);
+@@ -22,6 +22,13 @@ test('historical round-9 golden metadata uses predecessor-named successors and a
+ test('actual ordinary-final and manual-applied originals prove the exact one-place manual edit',()=>{
+   const result=auditManual(fixture());assert.equal(result.status,'PASS');assert.equal(result.ordinaryDecisionRecordCount,18);assert.equal(result.ordinaryBytesAndHashesUnchanged,true);assert.equal(result.drafts.filter(d=>d.unchanged).length,5);assert.equal(result.manual.inForce,true);assert.equal(result.exactReplacement.token,'【姓名99】');assert.equal(result.exactReplacement.lengthDelta,3);assert.equal(result.revocation.status,'NOT_AUDITED');
+ });
++
++test('round-11 manual audit refuses old round-10 output without weakening its historical raw fixtures',()=>{
++ const current=fixture();assert.equal(auditManual(current).status,'PASS');
++ const old=fixture();old.binding.workspace.publishRoot=old.binding.workspace.publishRoot.replace('第11次','第10次');
++ old.ordinaryCapture.publishRoot=old.binding.workspace.publishRoot;old.appliedCapture.publishRoot=old.binding.workspace.publishRoot;
++ assert.throws(()=>auditManual(old),/ROUND11_OUTPUT/);
++});
+ test('a changed ordinary raw file is rejected even with recomputed capture SHA',()=>{
+   const input=fixture(),source=input.appliedCapture.sources.find(s=>/\\decision-v2-\d{6}-/u.test(s.path)),bytes=Buffer.concat([Buffer.from(source.base64,'base64'),Buffer.from('\n')]);Object.assign(source,{base64:bytes.toString('base64'),bytes:bytes.length,sha256:sha(bytes)});assert.throws(()=>auditManual(input),/ORDINARY_SHA_CHANGED/);
+ });

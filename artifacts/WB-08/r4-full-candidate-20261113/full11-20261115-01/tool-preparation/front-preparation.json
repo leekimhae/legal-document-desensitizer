@@ -1,0 +1,881 @@
+{
+  "run": "full11-20261115-01",
+  "phase": "front UI start and read-only ready; later controlled probe binding still preparing",
+  "roots": [
+    "r4-full11",
+    "r4-full11-review",
+    "r4-full11-preview",
+    "r4-full11-handoff",
+    "r11-control"
+  ],
+  "files": [
+    {
+      "path": ".task-work/r4-full11/bridge-transport.mjs",
+      "bytes": 835,
+      "sha256": "c009adac6348bec4a460d95aa55ef2afa5007c290b9c719c6fdc4e75593486a8"
+    },
+    {
+      "path": ".task-work/r4-full11/bridge.mjs",
+      "bytes": 7989,
+      "sha256": "a884eb95787ef9021b243163640d108d6f71c11056eae88a375e093648313006"
+    },
+    {
+      "path": ".task-work/r4-full11/build-helper-libs.py",
+      "bytes": 2390,
+      "sha256": "cbf289889841359edc748b33b5dd6bbf4c01450bb2f0872c4bc7623169da229d"
+    },
+    {
+      "path": ".task-work/r4-full11/capture-native.ps1",
+      "bytes": 6455,
+      "sha256": "73990103704a7556949c372587d46cc4abcb1e34e6f31a3ea035fe501589c9e9"
+    },
+    {
+      "path": ".task-work/r4-full11/controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e"
+    },
+    {
+      "path": ".task-work/r4-full11/create-case.ps1",
+      "bytes": 2054,
+      "sha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829"
+    },
+    {
+      "path": ".task-work/r4-full11/directory-identity.ps1",
+      "bytes": 2269,
+      "sha256": "2169328f02c871c139b982650bf0ef3fde5c54934360360c9ef0f3383b4e4115"
+    },
+    {
+      "path": ".task-work/r4-full11/import-six.ps1",
+      "bytes": 4365,
+      "sha256": "76549a0d2d826fe70615f02d9204bf8bc9a73b6ac1d5619314fcaccc6f31f904"
+    },
+    {
+      "path": ".task-work/r4-full11/native-path.ps1",
+      "bytes": 1707,
+      "sha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8"
+    },
+    {
+      "path": ".task-work/r4-full11/observe.ps1",
+      "bytes": 2244,
+      "sha256": "8d18f71cd4292e928dee957a3d86c57678d78848e207ec07c0fd01260d84a8b8"
+    },
+    {
+      "path": ".task-work/r4-full11/picker.ps1",
+      "bytes": 4414,
+      "sha256": "5b6dcb7175e92555f4448146d81ccbb34184d6710f86f2b834ccb3bb7ab28a01"
+    },
+    {
+      "path": ".task-work/r4-full11/preflight-read.ps1",
+      "bytes": 1282,
+      "sha256": "ca828e1458ad1d5cb683af5a3764626918459db0df9c0be562be6d7d25ff93a8"
+    },
+    {
+      "path": ".task-work/r4-full11/run-config.json",
+      "bytes": 1007,
+      "sha256": "7d8b55827a9b4529176b2462a0bef6f565cec29dc890ef22e134a21935f9eca2"
+    },
+    {
+      "path": ".task-work/r4-full11/run-context.ps1",
+      "bytes": 772,
+      "sha256": "aa7e8c6d4c9c20046e8c106e848801da4fad9ff6200fa80a0f4b964f180e31dc"
+    },
+    {
+      "path": ".task-work/r4-full11/stage-helper-libs.ps1",
+      "bytes": 2569,
+      "sha256": "982511ad2e19314ee0d82c609efb1d509a5288c320e850e06d9672ca5eb65cbd"
+    },
+    {
+      "path": ".task-work/r4-full11/start.ps1",
+      "bytes": 3606,
+      "sha256": "83895834d256d31cd8e15e77d5d88430338f9dcbbf1b1b4450081d3120390bc7"
+    },
+    {
+      "path": ".task-work/r4-full11/step02-activate.ps1",
+      "bytes": 3318,
+      "sha256": "02441740387dce027bc0446c3d105ab40593047ec40d3e78f70e86a655bb5dc5"
+    },
+    {
+      "path": ".task-work/r4-full11/step02-observe.ps1",
+      "bytes": 2898,
+      "sha256": "40663bece411326e8b1c471206c2080d1ca5b97c6518a0eeb6743de90a37111c"
+    },
+    {
+      "path": ".task-work/r4-full11/step1-lib.ps1",
+      "bytes": 5707,
+      "sha256": "4ad90a2a98a1e4ad323395fc7ed7540bc0e7ebb4055c6f5995fab923c3ff1844"
+    },
+    {
+      "path": ".task-work/r4-full11/stop-evidence.ps1",
+      "bytes": 1906,
+      "sha256": "cd8f0ed6711fb8b3b39dba9e63220b8aea633b43ec637ba983d6c3510085b56c"
+    },
+    {
+      "path": ".task-work/r4-full11/tool-bindings.ps1",
+      "bytes": 398,
+      "sha256": "09d7bc9bcb74a4b7485c33ef6afc0a0cc7d03493b1c3c9a6d26e81a759a9ea7b"
+    },
+    {
+      "path": ".task-work/r4-full11/verify-six.ps1",
+      "bytes": 3358,
+      "sha256": "c18da34cc640aa84ef795a2577be302ba6eaa79f3445f0de839ac79736084b51"
+    },
+    {
+      "path": ".task-work/r4-full11-review/audit-step03.mjs",
+      "bytes": 6054,
+      "sha256": "e2f3379aeefcc702154fb5741989f4eea135180fa7ba1c5772ca5fc74e6ba2a3"
+    },
+    {
+      "path": ".task-work/r4-full11-review/capture-review.ps1",
+      "bytes": 6495,
+      "sha256": "55a82485ad27f2fe9163950ec4a7aa3884245d426dbe800ddc201712401ae688"
+    },
+    {
+      "path": ".task-work/r4-full11-review/decode-decisions.mjs",
+      "bytes": 6166,
+      "sha256": "2ece5031811e1c0a0f148c355dd18eeae0b8e8e61aefadba624af3a1794e008b"
+    },
+    {
+      "path": ".task-work/r4-full11-review/generate-groups-once.ps1",
+      "bytes": 417,
+      "sha256": "feb46a305ad542f449e8b2686cdfee7d78f48ed0a2efccc02489290ea6fd0f42"
+    },
+    {
+      "path": ".task-work/r4-full11-review/inspect-selection.ps1",
+      "bytes": 726,
+      "sha256": "e4b887d6c31dd221bd634dd9ba98b0f660db6a38115aba09231af8923f4a4c2e"
+    },
+    {
+      "path": ".task-work/r4-full11-review/inspect-summary.ps1",
+      "bytes": 384,
+      "sha256": "981a109d9da532b4c5fd96564f6e75b6c95b75227653bb50c1cc7d95ce75ddf9"
+    },
+    {
+      "path": ".task-work/r4-full11-review/load-policy.ps1",
+      "bytes": 720,
+      "sha256": "2bede65ff575a66e06289b7a89fc9e790dd7dc650834dc11ec6aa705471d6993"
+    },
+    {
+      "path": ".task-work/r4-full11-review/load-review.ps1",
+      "bytes": 421,
+      "sha256": "54eec93e601188afa5c2dc7517adeebed7f9faa8bcc256cc2b7c5a35d6aceaf7"
+    },
+    {
+      "path": ".task-work/r4-full11-review/notify-selection-key.ps1",
+      "bytes": 1247,
+      "sha256": "1da4d2549ef90b148cde0a7b726e07ff394e4b066955c565e24d55fc0d88c2e9"
+    },
+    {
+      "path": ".task-work/r4-full11-review/open-manual-load.ps1",
+      "bytes": 460,
+      "sha256": "128a31cd46d9fb77b2930e77643683a1862f1a0b37f2bf37db22740be59dc93f"
+    },
+    {
+      "path": ".task-work/r4-full11-review/prepare-name-split.ps1",
+      "bytes": 1830,
+      "sha256": "2d13c7aacbf89ec5ac2a0ef7dafb9fb6376e3568618dc344434bd6f77b5dc662"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-after-split.ps1",
+      "bytes": 523,
+      "sha256": "a31a0b6fa9125843ec7bf4d0fb099096d8c6028bd80222a002cff708fef5fd05"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-batch-options.ps1",
+      "bytes": 366,
+      "sha256": "7c499d7dddcd4efbb92c3b88d5fafbd51193d02cc3416c0b9680867808acf0b6"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-decision-options.ps1",
+      "bytes": 317,
+      "sha256": "d6c94093ab26175b38bc0344378b6beff16cda418f3d5d44f44b525d7164f9e3"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-idle.ps1",
+      "bytes": 1007,
+      "sha256": "a68c99d467cf722eb7b30379c89a18bc919247cbd9b415c815fed0b90d0ca6e7"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-manual-options.ps1",
+      "bytes": 391,
+      "sha256": "cc473dfdeb615309dbb527aafed5df89f4cec4ec2f8dee6dfc4c470c304e4857"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-name-groups.ps1",
+      "bytes": 330,
+      "sha256": "210a70bb5dff9c79d74473e9523e72fcc45be4bf700726f72d1fef49fd2901bf"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-recognition.ps1",
+      "bytes": 442,
+      "sha256": "4099a76a4d3c73edbb2db99dad1b6d8b2e07189495a1a250753c419fd27828e3"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-view.ps1",
+      "bytes": 101,
+      "sha256": "259e641665fc7dcd406053e6106d7591a736c7bed8817283bfbc9219173a4322"
+    },
+    {
+      "path": ".task-work/r4-full11-review/read-visible-groups.ps1",
+      "bytes": 700,
+      "sha256": "bf80722275d7a34529d2b2ce1e680f8b47c068fdbe06e24201174548ceee3d7e"
+    },
+    {
+      "path": ".task-work/r4-full11-review/review-ui.ps1",
+      "bytes": 18960,
+      "sha256": "c661674378aaf808a7833fa36ad2f44d29a3019f0a35c00015a9ce9f83065087"
+    },
+    {
+      "path": ".task-work/r4-full11-review/round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "02e55b21b42346fec29b2b4ba3096d29a2fb883eb314c10fa06925ff26b51e4e"
+    },
+    {
+      "path": ".task-work/r4-full11-review/run-recognition-once.ps1",
+      "bytes": 388,
+      "sha256": "c744cb7d7268af8bd51def0096b5458f7b0650c3f2f3db9212d793674df29555"
+    },
+    {
+      "path": ".task-work/r4-full11-review/select-single-direct.ps1",
+      "bytes": 1020,
+      "sha256": "a6dd09a6414180c90137296505041b3a84e604befbefb4b7a4fffc359787637c"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-buyer-confirm.ps1",
+      "bytes": 439,
+      "sha256": "be64b92a2606fea5b21f4c1794f1b0651a037def471e1154df5f8577a55468a7"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-email-apply.ps1",
+      "bytes": 459,
+      "sha256": "7cb38119a452f2e19a703e10b1925ce403748a96761e12dfcc677d49fe15a0f2"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-email-plan.ps1",
+      "bytes": 428,
+      "sha256": "5987b4d9e319e93062d7d46fe40686e3b3d15bf77c4d1d763e22b9c8c9e636cb"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-enterprise-apply.ps1",
+      "bytes": 470,
+      "sha256": "a588e07235d7f463acb2070f6494167c3fc5471987d05e34d659b060e7e0c760"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-enterprise-plan.ps1",
+      "bytes": 433,
+      "sha256": "f474c3ce69ec2d3b5f5c95691bb1670757644b3d71dbc58d252f226d7423701e"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-manual-apply.ps1",
+      "bytes": 569,
+      "sha256": "518f4240a2b461132871afda4d7337868a950a265bed920a51c50eec75ba610a"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-manual-plan.ps1",
+      "bytes": 414,
+      "sha256": "934d5f88f9bd96d20f5b5f4e4fb810388b19a5880a1ba3d32550f6433a40b6d2"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-manual-revoke.ps1",
+      "bytes": 1196,
+      "sha256": "9ec12c6d96fd452da00d94d34209b00c7ba8c934bee22a5ad1f3bd8fdbf67127"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-batch-apply.ps1",
+      "bytes": 463,
+      "sha256": "0f2b9786fa22fc3181afe3e152a45005ccb1a6b20c07fa04f359e8df322d13e5"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-batch-plan.ps1",
+      "bytes": 427,
+      "sha256": "adbb8a45cb503b061dd6d6b72b102a561341d91b91b624d4d80573249a2d387b"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-confirm.ps1",
+      "bytes": 438,
+      "sha256": "06fae9cd8106df66639389cf324f2f478b03e500e228a79f566d8911a0e63325"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-edit.ps1",
+      "bytes": 483,
+      "sha256": "563d85be13ade6ae217a07020798d8d304230345f6357275f0843478c275e41b"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-final.ps1",
+      "bytes": 436,
+      "sha256": "c37ec3e051c8e7e39ab7869ba1ce3ec9bccfa3b0845bff9148dd7bcad7051f08"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-keep.ps1",
+      "bytes": 435,
+      "sha256": "a27f204bddc15e75e23fcbdf2c93f55c1c4f6a283afb03c374bd9eda5d6cdaea"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step04-name-revoke.ps1",
+      "bytes": 449,
+      "sha256": "ad3a7c3d22374c06b582b75d5a3c98d9dfe67263dbe90bb9e92ead72fb489b5c"
+    },
+    {
+      "path": ".task-work/r4-full11-review/step4-ui.ps1",
+      "bytes": 5939,
+      "sha256": "5daca976411101ccddfb512499d2edc469036bc86a479a51412310304699e882"
+    },
+    {
+      "path": ".task-work/r4-full11-review/submit-name-split-once.ps1",
+      "bytes": 814,
+      "sha256": "9172fba5e4647f7a912a98958dea7270cc3a19b98865ab73dc9681f0a2755800"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/preview-ui.ps1",
+      "bytes": 7894,
+      "sha256": "6c5b214cbaf6ff4b90c1415a9504d5e60f0dc05a39f93f1db219931d48727949"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/read-preview-idle.ps1",
+      "bytes": 411,
+      "sha256": "8ed7cf1342a2246e72fab93459d32fc98600bf3370e6967213b97eb6fa9fd864"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-confirm.ps1",
+      "bytes": 122,
+      "sha256": "57f29b7f5788e270bf4eed617d561f761cfd2f07ecc9e624042e7bdd7db98d5d"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-expand-coordinates.ps1",
+      "bytes": 116,
+      "sha256": "26870b5c50538fbfb9f4f72cee74c2f625de39b737c331d6dfeb252b7a4cbae1"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-page1-into-view.ps1",
+      "bytes": 119,
+      "sha256": "de32116fbefc826df994ef0635fdf745b51743ee0e17847ee166b8e3fecea724"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-page2-into-view.ps1",
+      "bytes": 119,
+      "sha256": "9f55026d8ebf8970ac64ebafe5db3e593bf76519caf37d86f3115bbb3fd47946"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-plan.ps1",
+      "bytes": 119,
+      "sha256": "53730d41271f99ea57de4298ce2ba9c917c23f5b61e909e4f9405bc97c45ea25"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-read.ps1",
+      "bytes": 109,
+      "sha256": "b9056e0a78adc0b5722def5d3e4c0f3808f157c1c54323268f33ee53c071c96e"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-readiness.ps1",
+      "bytes": 124,
+      "sha256": "98400f2a9cd3970ff14b842c7654a3debbfce5b9ed3a7f0593cf58042d0cbd4d"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-render.ps1",
+      "bytes": 121,
+      "sha256": "5bbcd18041c145e0862e06fd279226d622e2dbee52c1fb4347ca7b5a02afc90f"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-show-page1.ps1",
+      "bytes": 113,
+      "sha256": "f0fe0df8873855392d5945f69e0e2c1e1ab35a5aae5618441dd078650f64f548"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-show-page2.ps1",
+      "bytes": 113,
+      "sha256": "33d1105e725cf9d2d2f922bbdaa42ec9bc49aef34d81b2cc5b382e8dd0d95f71"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-suggestion.ps1",
+      "bytes": 125,
+      "sha256": "009d41356727293049deb90ee94dd196ea4f70598d2440adc0f4440f9811606b"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-text.ps1",
+      "bytes": 119,
+      "sha256": "ee39f68007092c1552078487f086e65f5123d1dba784b2718c686ebb5dfc3806"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step05-unconfirmed-check.ps1",
+      "bytes": 151,
+      "sha256": "1fa9045d56f8cf39590e1675ebeb1cf23c581ff97e01a5c5daa9320ebb0ccf56"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-confirm-publication.ps1",
+      "bytes": 115,
+      "sha256": "6fdd1a7ba667920563b9682b42de6e0ed1914b0a98be673cee5df593eaf16fc1"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-enter.ps1",
+      "bytes": 120,
+      "sha256": "b8f697aa0f420395bb64914d609963fea7e42e5c8bc23fc015feab7fc422e9eb"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-grant-tab.ps1",
+      "bytes": 126,
+      "sha256": "f7e44869ec6cafc0a55ae493d22fa1a8664833393ce6dc1dd8068305cb00b8d1"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-plan.ps1",
+      "bytes": 119,
+      "sha256": "be6b4522ea904d645bea0fa411c55b4b60d2db5f2608be390d51ee5c56638da5"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-post-publish-status.ps1",
+      "bytes": 150,
+      "sha256": "a539719183acd97bf70e925fc861e3184b5207a5d7bff3821d5c536a644d236e"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-publish-tab.ps1",
+      "bytes": 120,
+      "sha256": "50245c178363c7ca80b3712a8595d4d2a18406cba44dabb9102b7932bff32d48"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-publish.ps1",
+      "bytes": 122,
+      "sha256": "0c1afd58d23753746cfb1e2ef29798991a20c2b9d31ac873736e4740d036cb32"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-read-modal.ps1",
+      "bytes": 119,
+      "sha256": "b631b975737c419a5c8c8658f4c121c063063064b677166009b10950e7b6eb67"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-read.ps1",
+      "bytes": 109,
+      "sha256": "f4a560ce19df25638fb56646b5c1e863fea9309730b28220a16ba95577bc64fe"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-recovery-tab.ps1",
+      "bytes": 120,
+      "sha256": "4a78140dfcd95c2bcfbef41673a96009a6771af2dbb0f98289bc6d31af6de2b9"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-reviewer.ps1",
+      "bytes": 113,
+      "sha256": "4d7f7e0eb6f6855e41f9089574a9747e08d61d58a0b3b0e2295da603619ff3bb"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-sign-details.ps1",
+      "bytes": 140,
+      "sha256": "fc87f419e315a8e5bba94dee1b695c773df16fe491190ec5de873ffddc801691"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-sign-status.ps1",
+      "bytes": 126,
+      "sha256": "8782fdb78f1e1f27cff521952826ad117b4f747701fd26c9227647c75fc35a53"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-sign-tab.ps1",
+      "bytes": 120,
+      "sha256": "4283cc33eb70e9fe564e97edebaa7a954208b1daf0b587419586bce845e28d57"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-sign.ps1",
+      "bytes": 119,
+      "sha256": "1a8617e4289419495bc6b63498583916211cdea3645d594b170ad9d508609d7f"
+    },
+    {
+      "path": ".task-work/r4-full11-preview/step06-status.ps1",
+      "bytes": 121,
+      "sha256": "781318808bc6ad489cf01d2a84e0d8703a373e720cf169f72a37b18bad470ddf"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/capture-recovery-metadata.ps1",
+      "bytes": 1284,
+      "sha256": "f9407836d1fecca2972c16415e419f199a70003b2b341af923ce1517d93b3969"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/later-read.ps1",
+      "bytes": 105,
+      "sha256": "0bd421b9e70ef432b24363bb90be739a254db82472bb4f249600e03656271736"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/later-ui.ps1",
+      "bytes": 12065,
+      "sha256": "9551590e0cd43fde8abd7da2d97f140d93f60a87b9843d03ee1ac52e26f8a72e"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/negative-lib.ps1",
+      "bytes": 948,
+      "sha256": "4dc4adfaa302504abd10420ccc7326ee9eeb26592ebe98447e12cb4a509f9f0f"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/read-network-evidence.ps1",
+      "bytes": 2830,
+      "sha256": "a6c86b64befc0424b207d0963e5bfe7afe323b88b07ff9e115f81311c3d29f91"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/read-probe-reports.ps1",
+      "bytes": 1231,
+      "sha256": "5a71fd312193d16867722e2c97cb9bf6a0236dbcf0b4ba65eeca56e148a67986"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/stage-tools.ps1",
+      "bytes": 2278,
+      "sha256": "3b61ac5e139363f5584abd3e75c6892b9a23c847188afb447d074a96a688a7ff"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-access-tab.ps1",
+      "bytes": 122,
+      "sha256": "f806333b66bdc374e2fe634e02454d4ebe660fbfac43d2078d06e34079380206"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-close-diagnostic.ps1",
+      "bytes": 139,
+      "sha256": "0fde5aed4b248a91f372041430318199c3b02a2aba2db110ec2c4a8bbd3ad1c3"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-grant.ps1",
+      "bytes": 152,
+      "sha256": "51eee0bf22ef9dc272f3f2f2a5e1978aafd41782994e62cfda55aab1c72a02f5"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-list.ps1",
+      "bytes": 148,
+      "sha256": "d78ecc0bfd5cdd293ff103585ec201109882181b120288dffdc9062d6de8df27"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-open-positive.ps1",
+      "bytes": 132,
+      "sha256": "4c0f19205647c825578c1d66778e19892787622999b482700cef0707e7ed9788"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-probe-a1.ps1",
+      "bytes": 149,
+      "sha256": "de351eb369caa2101f7cd6e3bef6be08eb7d75d26d0bc704c92896a62e9185c2"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-probe-a2.ps1",
+      "bytes": 153,
+      "sha256": "b6eafca1066e0d732639071ff87bc3b2a609dadfb6f8d7aae23c2347717bf168"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-probe-a3-check.ps1",
+      "bytes": 161,
+      "sha256": "c9b0caff1759fe02cf630e99771372d10b14127577bfd3c8fe637660fb972bd3"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-probe-a3-prepare.ps1",
+      "bytes": 163,
+      "sha256": "7ddd63787cf3be89be03bafb2c2f0a1d170e8603ad75359dac256ab869dbd23b"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-publish-tab.ps1",
+      "bytes": 116,
+      "sha256": "abf78fd7fe8ec5f43fc7ba4005c650f5e7d496a8e4f224f634362e0b2ad94760"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-read-options.ps1",
+      "bytes": 114,
+      "sha256": "93cca1b2c1941e65e6200992ff21f66507fc2de04ff4d0e3e5e6e5f86a71d8b3"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-read.ps1",
+      "bytes": 145,
+      "sha256": "ac23748d800bfdd7811600b887a7308218dcc77408566ca541072568b42bf000"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-select-safe.ps1",
+      "bytes": 116,
+      "sha256": "cb0a332d5460c6a4c4e884a3c145dc6787e0402fb990c4a989d493726952fe05"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-start-diagnostic.ps1",
+      "bytes": 145,
+      "sha256": "afc44d236369b17e705d38bd90386f115378af52413ee914bbe8eb1fce8291f9"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-v2-confirm-publication.ps1",
+      "bytes": 115,
+      "sha256": "0dd95594a681db09246d49e8f2219b99cb2ee876ca10e3ed3994c44183740890"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-v2-plan.ps1",
+      "bytes": 148,
+      "sha256": "b98ac3b0d368d24d032d2029f9fa0c6bf78d402f9a6d7cd784e5161fcb97edba"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step07-v2-publish.ps1",
+      "bytes": 151,
+      "sha256": "a0f838d4a5801b839dd4e92c3a66cc711a0e9c6bef03a926b9e1101386c6c716"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-actor.ps1",
+      "bytes": 106,
+      "sha256": "d0b905cbd8221e01a61dbf426762898ed2315b7dc615fbc727e7a6309aeee05a"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-audit.ps1",
+      "bytes": 146,
+      "sha256": "0541a7edb31f820713e674ce875b8d265d3b8f3d7948f41e0c760d4dda3ecb54"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-check-five.ps1",
+      "bytes": 118,
+      "sha256": "211055210624023e6d94ed99a791e8bc2762522b8a8c5da3769eb652df8d3131"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-close.ps1",
+      "bytes": 135,
+      "sha256": "60dae96220f8a02c4ba8b0461845b3e0cfc22883ac09025d674f1829a12dd9c2"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-confirm-warnings.ps1",
+      "bytes": 157,
+      "sha256": "a81bb36d13b40a286e4f5aa7fc0fc4264b179c98885022fa73771e3926f31bc7"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-create.ps1",
+      "bytes": 147,
+      "sha256": "9dde025c340300f50d9a593b248064a8e63f7ba43569380d9795780213e3d7f0"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-recover.ps1",
+      "bytes": 157,
+      "sha256": "caed8bf8f890ec4647802c98cd3536b820e066f88d0275c79cbea42651af2ba2"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-recovery-tab.ps1",
+      "bytes": 116,
+      "sha256": "90fa1305f399fd864bfe2d4119477e760198dc4183232abd369a1b6565d7a11d"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-status.ps1",
+      "bytes": 147,
+      "sha256": "2e99a2e232e22b7b9bd4613d1eb4dd6ff77fd5b844022482d15a5b1309809aee"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-verify.ps1",
+      "bytes": 156,
+      "sha256": "d77e279b7d4a8713d394f05e0ae45e5669983a6e8dec9523c9c2ab3ff64fdc32"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step08-warnings.ps1",
+      "bytes": 149,
+      "sha256": "e688bf374c7e59c606fd7fe7698a405c2b00a3521d2fb7603b5a4db10e91d09d"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-audit.ps1",
+      "bytes": 146,
+      "sha256": "fe7020deda45d9256264d028787e0da1750cdd5ca7e91fbce72aa2f4391b59b2"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-close.ps1",
+      "bytes": 135,
+      "sha256": "63a8936a956a567202d9fb3fd53b8973f31bc19a2361a9e8964ccc2ddcaa5e1e"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-current.ps1",
+      "bytes": 148,
+      "sha256": "77a034f9405140a6f5071c6ac95cdacd0fbe64feb32d688726916d2b6a490fd1"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-mapping-status.ps1",
+      "bytes": 155,
+      "sha256": "5be58cfa35901ce9b29f3d8529a51893ec926cd02c2f11324d7c545253ffcedf"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-mapping-verify.ps1",
+      "bytes": 164,
+      "sha256": "52196993670a607408c6004a700f6313e4a371a41bf945e7f5745b20862ee639"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-open-positive.ps1",
+      "bytes": 132,
+      "sha256": "c8826f9e04f630ab80fd3b124290318bdc3e2b2241f50743952b8f3227a62bd8"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-recovery-tab.ps1",
+      "bytes": 116,
+      "sha256": "90fa1305f399fd864bfe2d4119477e760198dc4183232abd369a1b6565d7a11d"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-sign-tab.ps1",
+      "bytes": 116,
+      "sha256": "0d012250fe784da8c87348cdbb8bf572debbafb38943ae5ec198a689fabedb63"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step09-start.ps1",
+      "bytes": 132,
+      "sha256": "d0d9ddde23f05f9c8b76c7e035339cbb9b94607622d3469e02e639fa7769c882"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-close.ps1",
+      "bytes": 144,
+      "sha256": "cc806fcd7dd84c6d150a59f70bfe1956530b1c97ba0362a17058c209c271e400"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-collect.ps1",
+      "bytes": 1005,
+      "sha256": "a2f366ae79b97b1cd9147d8a07c0fd0f38f556cb4a638c6630595dadb6bf0a11"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-create-negative.ps1",
+      "bytes": 2093,
+      "sha256": "a72f368438a82447366776b0809b3a90f99557cbf10ce80da9e1746be049cea6"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-import-negative.ps1",
+      "bytes": 1347,
+      "sha256": "bac0a1baacd75b8f9d43b4dd2c8e7bf0e9bd9fd263810eecc8eee67c6d0bcc2a"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-observe-negative.ps1",
+      "bytes": 1202,
+      "sha256": "ba4cf22ca646ea77a2814c813ccec87d31f595214904578eb425148b212e3436"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-parse-negative-once.ps1",
+      "bytes": 830,
+      "sha256": "a5dcbadb8cf6ccc1231863005e2f2a0bd8f7f0170a469dcae1b37bd40eab6be8"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-start.ps1",
+      "bytes": 132,
+      "sha256": "9c4857736798264fa4c57d0828c7d1a39a89a7ba381e1acde1d3cd82cf211f3d"
+    },
+    {
+      "path": ".task-work/r4-full11-handoff/step10-verify-negative-import.ps1",
+      "bytes": 1623,
+      "sha256": "36351f1dc9fc49e1ff6a655cdffdaa6d308260cd36465e37237fdb7100513988"
+    },
+    {
+      "path": ".task-work/r11-control/audit-manual-state.mjs",
+      "bytes": 13245,
+      "sha256": "87c136d780d96069b19ffc7e4ee0cd7fa59f89797e2d9840a77dd50e0c6c7a31"
+    },
+    {
+      "path": ".task-work/r11-control/audit-step2.mjs",
+      "bytes": 15204,
+      "sha256": "5c2e0bfdf947f3d33f6a84247a52fb1a4313dfbaf9ce032905609a8d93dfd6b4"
+    },
+    {
+      "path": ".task-work/r11-control/audit-step5.mjs",
+      "bytes": 15614,
+      "sha256": "cce540c6e19fb9d0c5f1e18cbb8e8c2e59aac0be80d87f5724ee7796a63f8623"
+    },
+    {
+      "path": ".task-work/r11-control/build-report.mjs",
+      "bytes": 17648,
+      "sha256": "09c998ffb5ba5a3916e3a87cbd958c8172b3a77cfedb76dad51eb0e36747b57f"
+    },
+    {
+      "path": ".task-work/r11-control/button-focus.ps1",
+      "bytes": 300,
+      "sha256": "f9c0f4f7a14e79b9eb99375963dc4e8d786b5180530038afbbca429644fb7f4e"
+    },
+    {
+      "path": ".task-work/r11-control/capture-render-final.ps1",
+      "bytes": 152,
+      "sha256": "1f54863a0fb3788bad50af67dfa2741bc3638ce9fad7a35d79a4ca9943d1d258"
+    },
+    {
+      "path": ".task-work/r11-control/capture-render.ps1",
+      "bytes": 18842,
+      "sha256": "13e4044744d0fcab8587e754832df071c17ab839f2d4311bf82880fb11c28f6b"
+    },
+    {
+      "path": ".task-work/r11-control/capture-workbench.ps1",
+      "bytes": 1198,
+      "sha256": "54a7a3a55a86a8abbc00a42ef257d3c3290b3263310cd95a4df3a392c82a3e83"
+    },
+    {
+      "path": ".task-work/r11-control/close-after-failure.ps1",
+      "bytes": 1062,
+      "sha256": "b81a6922e8d592de6f3b0adc6a57ab146c91b6ec3b8d0251bbb43248a9ee0ade"
+    },
+    {
+      "path": ".task-work/r11-control/decode-render.mjs",
+      "bytes": 2564,
+      "sha256": "3daf02cbd2eebbc81f49769035d0b47f1aab82f978ca2bf45b4bde53d0085c36"
+    },
+    {
+      "path": ".task-work/r11-control/export-settled.ps1",
+      "bytes": 176,
+      "sha256": "8b68ce867cd1c82a7c1e62936c780ce05fa24673ebd200c6bbde83df7d522720"
+    },
+    {
+      "path": ".task-work/r11-control/export-step2.ps1",
+      "bytes": 10489,
+      "sha256": "806ba7ece9ddcaae63624f5b362db83ef020dca1211538e034fc7fae8aee999c"
+    },
+    {
+      "path": ".task-work/r11-control/finalize-report.mjs",
+      "bytes": 14910,
+      "sha256": "9a2de175bc4d8b668707c683357b1fb42e09f68889b2954c130b686b674e893f"
+    },
+    {
+      "path": ".task-work/r11-control/postcheck.ps1",
+      "bytes": 21770,
+      "sha256": "c47ca01ac63e592e1725c67c3160447670a32ae3b5baa2061fe05ad9c1731da2"
+    },
+    {
+      "path": ".task-work/r11-control/read-active-worker.ps1",
+      "bytes": 707,
+      "sha256": "ac9a8a13c4a1c861142a2791998b1e8ebc91cb358eba90d2a9fff59044d42499"
+    },
+    {
+      "path": ".task-work/r11-control/read-initial.ps1",
+      "bytes": 219,
+      "sha256": "d9dcfeae53f047f3534b8b2c02aaacff67b705e2a8cac2934f882caf603c76ab"
+    },
+    {
+      "path": ".task-work/r11-control/read-preview-ready.ps1",
+      "bytes": 407,
+      "sha256": "6c724b3c17922eeea00148fadfbdb19995ffd7f472668784560db7ad93e0d326"
+    },
+    {
+      "path": ".task-work/r11-control/resume-create.ps1",
+      "bytes": 650,
+      "sha256": "d1619b281a9463b892ed0ed269c84f725b99c10cef8af3cdae6cd5197b43d731"
+    },
+    {
+      "path": ".task-work/r11-control/run-postcheck.ps1",
+      "bytes": 342,
+      "sha256": "de355bf80c8bedcd9f3aca5e89c777824d506c9b6252197cb3995b18e40a5eb8"
+    },
+    {
+      "path": ".task-work/r11-control/screenshot.ps1",
+      "bytes": 719,
+      "sha256": "e5ef52236cb429b26d4efd4ba5d12d018ce017faff5dd45733d37e2e0140ae94"
+    },
+    {
+      "path": ".task-work/r11-control/summarize-native-capture.mjs",
+      "bytes": 3311,
+      "sha256": "716f2e4b3e82de84915dbd1638f1b5a596a7cb28507bd0128c4ad3e5592f45f1"
+    },
+    {
+      "path": ".task-work/r11-control/wait-safe-page1.ps1",
+      "bytes": 197,
+      "sha256": "1a8fcfcfffd4c6eeffeabf50247960290dd62dabae1591f747e1bcaaeed39af0"
+    },
+    {
+      "path": ".task-work/r11-control/wait-safe-page2.ps1",
+      "bytes": 197,
+      "sha256": "f3dbc09ba224c4f4c07761a5c35f9cf6003d94fc02f25c112bf34422f4758c96"
+    }
+  ],
+  "guestCallsPerformed": false,
+  "windowsCalled": false,
+  "oldSourcesModified": false,
+  "sourceScope": "top-level runtime scripts only; old reports/ZIP/test fixtures not copied",
+  "excluded": [
+    "network Apply/Restore/Inspect",
+    "WER setup/restore",
+    "old deployment scripts"
+  ],
+  "pureTransportTests": 3,
+  "psParsed": 156,
+  "psErrorFiles": 0,
+  "uiEntry": "start-portable.cmd",
+  "manualOrder": [
+    "step4 apply",
+    "read body",
+    "revoke current rule",
+    "read body",
+    "step5 final preview"
+  ],
+  "step7Order": "A1,A2,A3 all complete before step8",
+  "a2": "one grant, normal300000ms, positive read, true TTL+2000 wait, no revoke/replace/navigation",
+  "secrets": "native secret prompt user local input only"
+}

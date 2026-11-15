@@ -1,0 +1,78 @@
+{
+  "scope": "R11 audit binding and unchanged safety assertions; synthetic/historical local fixtures only",
+  "createdUtc": "2026-11-15T10:06:57.7806622Z",
+  "status": "PASS",
+  "command": "node --test --test-name-pattern='^(?!PowerShell exporter)' .task-work/r11-control/audit-step2.test.mjs .task-work/r11-control/audit-step5.test.mjs .task-work/r11-control/audit-manual-state.test.mjs",
+  "exitCode": 0,
+  "testsRun": 17,
+  "passed": 17,
+  "failed": 0,
+  "skipped": 0,
+  "pureNodeCases": 16,
+  "localSyntheticPowerShellExporterCases": 1,
+  "selectionLimit": "The supplied name-pattern did not exclude the local PowerShell exporter in this environment; it ran and passed against only new temporary synthetic directories. This correction was reported immediately; no tests were repeated.",
+  "legacy10BindingRefused": [
+    "step2 top-level run",
+    "step2 encoded config round",
+    "step2 consistently bound old output tail",
+    "step5 consistently bound old output tail",
+    "manual-state consistently bound old output tail"
+  ],
+  "unchangedChecks": [
+    "raw SHA and cross-case source binding",
+    "all six Chinese contents and table row semantics",
+    "OCR PDF/pixel coordinates and page orientation",
+    "sixth document original-value residue",
+    "buyer-reference alias and complete different-person phrase",
+    "undecided rows and missing final text",
+    "ordinary raw bytes and hash protection",
+    "manual edit exact target [27,30), token, suffix and other five drafts",
+    "CLI no-overwrite and output-is-input protection"
+  ],
+  "historicalFixturesPreserved": [
+    "artifacts/WB-08/r4-full-candidate-20261113/full08-20261114-01/raw-step02-final.json",
+    "artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/",
+    ".task-work/r10-control/fixtures/r9-resolve-chain-metadata.json"
+  ],
+  "sourceCwdOrRawValueRelaxation": false,
+  "auditorsModifiedByThisTask": false,
+  "auditorComparison": [
+    {
+      "file": "audit-step2.mjs",
+      "onlyRoundNameAndBindingChanges": true,
+      "oldSha256": "7a409bf78b23096cfcd408839ec15f501fc3f451ace28fff284f56dc82367bc4",
+      "newSha256": "6912107964d75e48dac84b05cb43b1c28350e1883c25303f9ceada6e63ccbea6"
+    },
+    {
+      "file": "audit-step5.mjs",
+      "onlyRoundNameAndBindingChanges": true,
+      "oldSha256": "e51a1b951b4d50b22c97569375cc366bc02ad09c2275956987f70e6df4f61a58",
+      "newSha256": "f5386336389d2f7d55aebce0d94c40ddc1fbbfbd0e5c39820e9ec98167ecfe32"
+    },
+    {
+      "file": "audit-manual-state.mjs",
+      "onlyRoundNameAndBindingChanges": true,
+      "oldSha256": "982b9118ae4677c3d032708904d4366f089a495d9ea52746238469e43e951a12",
+      "newSha256": "3baa7eb0ffe021244d75461e0f7e0bfabedef2c71d4bba022c4541b5832451cc"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": ".task-work/r11-control/audit-step2.test.mjs",
+      "sha256": "944e1469091c95e4a40f3b94658e38ea3447c4640cbdb67e301584f8f3e03976"
+    },
+    {
+      "path": ".task-work/r11-control/audit-step5.test.mjs",
+      "sha256": "9fbe0e29329c6bd4d6c5305626737fc448835fe67aec0845107b4e57fab76c1a"
+    },
+    {
+      "path": ".task-work/r11-control/audit-manual-state.test.mjs",
+      "sha256": "458ff0e866122b318718d6da9bde7b11c1325c3831924bf928920b7fa34ed418"
+    }
+  ],
+  "vmCalls": 0,
+  "modelLoads": 0,
+  "ocrExecutions": 0,
+  "windowCalls": 0,
+  "commitPerformed": false
+}

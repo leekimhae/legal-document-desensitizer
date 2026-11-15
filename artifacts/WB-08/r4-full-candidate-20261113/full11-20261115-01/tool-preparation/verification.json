@@ -1,0 +1,45 @@
+{
+  "run": "full11-20261115-01",
+  "productChanges": false,
+  "oldSourcesModified": false,
+  "vmCallsByThisAgent": 0,
+  "windowCallsByThisAgent": 0,
+  "modelOrOcrCallsByThisAgent": 0,
+  "transportTests": {
+    "failed": 0,
+    "passed": 3,
+    "skipped": 0
+  },
+  "bindingTests": {
+    "failed": 0,
+    "passed": 3,
+    "skipped": 0
+  },
+  "normalTtlProbeTests": {
+    "failed": 0,
+    "realWait": false,
+    "passed": 8,
+    "skipped": 0
+  },
+  "auditorTests": {
+    "failed": 0,
+    "passed": 17,
+    "skipped": 0,
+    "localSyntheticPowerShellExporter": 1
+  },
+  "psInitialParsed": 156,
+  "psInitialErrorFiles": 0,
+  "psChangedOrNewParsed": [
+    "step07-probe-a2.ps1",
+    "collect-final-results.ps1",
+    "postcheck.ps1"
+  ],
+  "psChangedOrNewErrors": 0,
+  "bodyCoordinateAndOriginalValueChecks": "unchanged, whitelist comparison PASS",
+  "fullBusinessAcceptance": "not asserted by preparation",
+  "manualSecrets": "user local native prompt only; never via helper/IPC/log",
+  "frontReviewer": "PASS",
+  "laterReviewer": "PASS",
+  "actualR4StoppedByRoot": "Step1 PASS, Step2 PASS, Step3 load-policy SENSITIVE_REVIEW_INPUT_INVALID; no Step4-10, no attempt12",
+  "preparationContinuation": "STOPPED; only evidence/normal-close/read-only-postcheck pointers and local commit"
+}

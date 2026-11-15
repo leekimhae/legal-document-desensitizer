@@ -43,7 +43,7 @@ test('completed routes record fixed UTC completion, monotonic total and engine v
   const f=await fixture(config),result=await f.router.route(f.input);
   assert.equal(result.completedAt,'2026-09-10T12:00:00.000Z');
   assert.equal(result.durationMs,result.attempts.length*10+10);
-  for(const attempt of result.attempts){assert.equal(attempt.durationMs,10);assert.equal(attempt.engineVersion,attempt.engine==='mineru'?'3.4.5':'0.1.7');}
+  for(const attempt of result.attempts){assert.equal(attempt.durationMs,10);assert.equal(attempt.engineVersion,attempt.engine==='mineru'?'paddleocr-3.7.0':'0.1.7');}
  }
 });
 test('text and scanned PDFs choose the sampled engine and expose metadata only',async()=>{

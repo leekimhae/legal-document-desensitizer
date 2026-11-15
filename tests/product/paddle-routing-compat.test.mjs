@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { randomUUID } from 'node:crypto';
+import { routeEngineVersions, routeSummarySchema } from '../../desktop/shared/routing-contract.ts';
+import { routeEngineLabel } from '../../desktop/shared/route-engine-label.ts';
+
+test('new OCR routes state the actual Paddle backend version while legacy routes stay readable',()=>{
+ assert.equal(routeEngineVersions.mineru,'paddleocr-3.7.0');
+ const route={schemaVersion:1,policyVersion:'pdf-route-v1',workspaceId:randomUUID(),materialId:randomUUID(),routeJobId:randomUUID(),completedAt:new Date().toISOString(),durationMs:1,mode:'force-mineru',status:'failed',finalEngine:null,errorCode:'TIMEOUT',failureStage:'engine',productionReady:false,sample:null,quality:null};
+ for(const version of ['3.4.5','paddleocr-3.7.0'])assert.ok(routeSummarySchema.safeParse({...route,attempts:[{engine:'mineru',engineVersion:version,durationMs:1,status:'failed',jobId:randomUUID(),errorCode:'TIMEOUT'}]}).success);
+ assert.equal(routeSummarySchema.safeParse({...route,attempts:[{engine:'mineru',engineVersion:'0.1.7',durationMs:1,status:'failed',jobId:randomUUID(),errorCode:'TIMEOUT'}]}).success,false);
+});
+test('engine labels distinguish old MinerU history from current PaddleOCR',()=>{
+ assert.equal(routeEngineLabel('mineru','3.4.5'),'MinerU');
+ assert.equal(routeEngineLabel('mineru','paddleocr-3.7.0'),'PaddleOCR');
+ assert.equal(routeEngineLabel('mineru'),'PaddleOCR');
+ assert.equal(routeEngineLabel('markitdown','0.1.7'),'MarkItDown');
+});

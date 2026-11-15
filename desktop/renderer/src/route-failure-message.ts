@@ -1,5 +1,6 @@
 import type { ParsingBatchSnapshot } from '../../shared/parsing-batch-contract.ts';
 import type { RouteSummary } from '../../shared/routing-contract.ts';
+import { routeEngineLabel } from '../../shared/route-engine-label.ts';
 import { workspaceMessages, type WorkspaceErrorCode } from '../../shared/workspace-contract.ts';
 
 type Attempt = RouteSummary['attempts'][number];
@@ -26,7 +27,7 @@ export function routeErrorMessage(route: RouteSummary): string {
   }
   const message = withReasons(last?.reasons ?? route.sample?.reasons ?? [], route.attempts.length > 1);
   const original = route.attempts.find(attempt => attempt.engine === 'mineru' && attempt.status === 'failed' && attempt.errorCode);
-  return original?.errorCode ? `${message}；首次 MinerU 错误：${errorMessage(original.errorCode)}` : message;
+  return original?.errorCode ? `${message}；首次 ${routeEngineLabel(original.engine,original.engineVersion)} 错误：${errorMessage(original.errorCode)}` : message;
 }
 
 export function batchErrorMessage(batch: ParsingBatchSnapshot): string {

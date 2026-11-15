@@ -1,0 +1,33 @@
+{
+  "archive": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\R12-stopped-tools-and-tests.zip",
+  "bytes": 190259,
+  "sha256": "0aca953044ba6486a83950f5a659319885b2f65b558b078dce15870d6e1de8e3",
+  "filesSaved": 183,
+  "allStable": true,
+  "acceptedHostChecks": {
+    "binding": 3,
+    "step02Order": 1,
+    "step03RuntimeAssertions": 5,
+    "panelGuardMock": 16,
+    "totalPassed": 25,
+    "failedFinal": 0,
+    "skipped": 0
+  },
+  "draftChecksOnly": {
+    "passed": 7,
+    "status": "DRAFT_NOT_ACCEPTED_NO_ACTUAL_CAPTURE_VALIDATION"
+  },
+  "syntax": {
+    "initialPsFiles": 157,
+    "initialErrors": 0,
+    "changedStep02AndStep03Scripts": "parsed zero errors; no model, GUI or VM used"
+  },
+  "business": "Root reports Step1/Step2 PASS; Step3 dependency failure stopped; policy/scan not submitted; no03/no13",
+  "notClaimed": [
+    "complete R4",
+    "actual Step3 readiness",
+    "current scan validity",
+    "draft auditor usable"
+  ],
+  "git": "No stage or commit; root owns final commit"
+}

@@ -1,0 +1,20 @@
+{
+  "run": "full12-20261115-01",
+  "round": 12,
+  "step": 3,
+  "classification": "TOOL_WORKFLOW_ERROR",
+  "source": "bridge-step03-read-on02.json",
+  "actualError": "使用“1”个参数调用“ReadAllText”时发生异常:“未能找到文件“C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full12-20261115-01\\round-bindings.ps1”。”",
+  "position": "所在位置 行:318 字符: 1\r\n+ . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'r ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "started": "2026-11-15T11:58:26.4588490Z",
+  "finished": "2026-11-15T11:58:26.6066076Z",
+  "rootCause": "The host staging dependency list omitted round-bindings.ps1, which review-ui.ps1 loads before any read-view action. The call failed before category load, scan submission or navigation.",
+  "policyReadExecuted": false,
+  "sensitiveScanSubmitted": false,
+  "entered03": false,
+  "resolveExecuted": false,
+  "laterStepsExecuted": false,
+  "round13Started": false,
+  "action": "STOP_NO_REPLAY_NO_DEPENDENCY_BACKFILL",
+  "responsibility": "assistant orchestration omission; product behavior not evaluated at step3"
+}

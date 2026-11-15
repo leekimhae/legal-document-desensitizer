@@ -1,0 +1,42 @@
+{
+  "workspaceId": "112e6a88-979b-4051-b096-39d885ed4a1f",
+  "sources": [
+    {
+      "jobId": "8df74152-1897-45a2-bd3a-ae86b8095a9d",
+      "exits": [
+        {
+          "pid": 3136,
+          "exitCode": 0,
+          "terminalState": "result",
+          "outcome": "passed"
+        }
+      ],
+      "cleanup": [
+        {
+          "phase": "native-cleanup",
+          "outcome": "started"
+        },
+        {
+          "phase": "native-cleanup",
+          "outcome": "passed"
+        },
+        {
+          "phase": "cleaned",
+          "outcome": "passed"
+        },
+        {
+          "phase": "host-close",
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "streamsVerified": 12,
+  "optionalRouteStreamCandidatesAbsent": 12,
+  "errors": [],
+  "dumps": [],
+  "limits": [
+    "Streams are read only for job IDs bound by this case route/attempt or workspace-scoped MinerU trace. Absent candidate paths are recorded; route sampling may not create streams under the route ID.",
+    "Running snapshots can be unstable; collect again after settlement without rerunning business."
+  ]
+}

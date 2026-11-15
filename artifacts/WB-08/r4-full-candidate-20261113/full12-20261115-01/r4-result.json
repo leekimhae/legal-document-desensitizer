@@ -1,0 +1,191 @@
+{
+  "run": "full12-20261115-01",
+  "round": 12,
+  "status": "FAIL",
+  "firstFailureStep": 3,
+  "firstFailureClass": "TOOL_WORKFLOW_ERROR",
+  "workspaceId": "112e6a88-979b-4051-b096-39d885ed4a1f",
+  "publishRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第12次\\正例\\02_Agent脱敏材料",
+  "install": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+  "application": "法律文书脱敏助手",
+  "mainWindow": "卷宗工作台",
+  "steps": [
+    {
+      "step": 1,
+      "item": "新案六件导入与来源",
+      "status": "PASS",
+      "executed": true,
+      "detail": "Six imported sources/stored copies and receipt bindings pass"
+    },
+    {
+      "step": 2,
+      "item": "单次解析与扫描原件",
+      "status": "PASS",
+      "executed": true,
+      "detail": "Six unique routes pass; two scan page directions/coordinates/content and native exit0/cleanup pass"
+    },
+    {
+      "step": 3,
+      "item": "敏感识别、分组、复核快照",
+      "status": "FAIL",
+      "executed": true,
+      "detail": "TOOL_WORKFLOW_ERROR: review-ui.ps1 dependency round-bindings.ps1 was not staged; read-view failed before category read/scan/navigation. Product recognition was not evaluated."
+    },
+    {
+      "step": 4,
+      "item": "批量与人工应用/撤销",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    },
+    {
+      "step": 5,
+      "item": "安全图与最终预览原值残留",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    },
+    {
+      "step": 6,
+      "item": "发布与签署",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    },
+    {
+      "step": 7,
+      "item": "授权读取/撤销/TTL/换版",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    },
+    {
+      "step": 8,
+      "item": "映射导出与恢复",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    },
+    {
+      "step": 9,
+      "item": "正常重启原案核验",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    },
+    {
+      "step": 10,
+      "item": "独立负例拒绝",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after step3 first error"
+    }
+  ],
+  "step02": {
+    "status": "PASS",
+    "materials": 6,
+    "rawOriginals": 16,
+    "scanJobId": "8df74152-1897-45a2-bd3a-ae86b8095a9d",
+    "worker": [
+      {
+        "pid": 3136,
+        "exitCode": 0,
+        "terminalState": "result",
+        "outcome": "passed"
+      }
+    ],
+    "cleanup": [
+      {
+        "phase": "native-cleanup",
+        "outcome": "started"
+      },
+      {
+        "phase": "native-cleanup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "cleaned",
+        "outcome": "passed"
+      },
+      {
+        "phase": "host-close",
+        "outcome": "passed"
+      }
+    ],
+    "navigation03": {
+      "status": "NOT_EXECUTED",
+      "reason": "USER_ORDER_SCAN_BEFORE_03"
+    }
+  },
+  "business": {
+    "policyReadExecuted": false,
+    "sensitiveScanSubmitted": false,
+    "entered03": false,
+    "resolveExecuted": false,
+    "laterStepsExecuted": false,
+    "round13Started": false,
+    "productCodeModified": false
+  },
+  "normalClose": {
+    "utc": "2026-11-15T12:01:38.8711120Z",
+    "before": {
+      "pid": 10128,
+      "title": "卷宗工作台",
+      "path": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+      "utc": "2026-11-15T12:01:37.1359832Z"
+    },
+    "normalCloseRequested": true,
+    "forceUsed": false,
+    "remaining": [],
+    "status": "CLOSED",
+    "r4Step09Executed": false
+  },
+  "protection": {
+    "pass": true,
+    "oldDirectoryIdentityAndSddlCount": 49,
+    "pinnedOldGuestFiles": 4,
+    "oldHostFiles": 376,
+    "oldHostFilesMatch": true,
+    "network": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2
+      }
+    ],
+    "newCaseSnapshotFiles": 31,
+    "sourceFilesNotRemoved": true
+  },
+  "postcheck": {
+    "status": "UNKNOWN",
+    "unknown": [
+      "negative-case.json absent; the required second case was not checked",
+      "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+      "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+      "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+      "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+    ]
+  },
+  "archive": {
+    "status": "PASS",
+    "archiveBytes": 990401,
+    "archiveSha256": "4883341b112c1da4862fd16f2c20755cbaf3feed6f250d04c198d8714d22ce55",
+    "members": 173,
+    "crc": "PASS",
+    "allMemberSha256": "PASS",
+    "newCaseSnapshotFiles": 31,
+    "snapshotSha256": "PASS",
+    "missingRoundBindingsConfirmed": true,
+    "sensitiveRecognitionNotSubmitted": true,
+    "failedArchivePreservedBytes": 0,
+    "businessRetried": false,
+    "round13Started": false
+  },
+  "limits": [
+    "Step3 failed in test-tool setup; no product scan/resolve/snapshot result was obtained.",
+    "Steps5 final original-value residue and6 publication/signature were not tested.",
+    "Directory identity/SDDL and specifically pinned bytes do not constitute an exhaustive historic descendant audit.",
+    "Static bounded ACL/job postcheck remains UNKNOWN; no formal acceptance gate is raised.",
+    "Normal error-stop close is not step9 restart verification."
+  ]
+}

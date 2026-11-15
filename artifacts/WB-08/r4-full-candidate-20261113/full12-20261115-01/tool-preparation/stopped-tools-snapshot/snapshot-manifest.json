@@ -1,0 +1,1670 @@
+{
+  "run": "full12-20261115-01",
+  "state": "STOPPED_FIRST_FAILURE_NO_FURTHER_BUSINESS",
+  "failure": "Guest round-bindings.ps1 was not staged; reviewer helper load failed before policy/scan; no attempt13",
+  "roots": [
+    "r4-full12",
+    "r4-full12-review",
+    "r4-full12-preview",
+    "r4-full12-handoff",
+    "r12-control"
+  ],
+  "files": [
+    {
+      "source": ".task-work\\r4-full12\\action-create-positive.ps1",
+      "saved": "r4-full12/action-create-positive.ps1",
+      "bytes": 2054,
+      "sha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\bridge-transport.mjs",
+      "saved": "r4-full12/bridge-transport.mjs",
+      "bytes": 835,
+      "sha256": "c009adac6348bec4a460d95aa55ef2afa5007c290b9c719c6fdc4e75593486a8",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\bridge.mjs",
+      "saved": "r4-full12/bridge.mjs",
+      "bytes": 7989,
+      "sha256": "d54161a823c171df970960fc5e7616ede4f8c39473cb6e59c448bed461cd08e0",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\capture-native.ps1",
+      "saved": "r4-full12/capture-native.ps1",
+      "bytes": 6455,
+      "sha256": "080477355813e377dd2ab557d6872ab7e103d0575a6b00f5a875328081b980dc",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\controls.ps1",
+      "saved": "r4-full12/controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\create-case.ps1",
+      "saved": "r4-full12/create-case.ps1",
+      "bytes": 2054,
+      "sha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\directory-identity.ps1",
+      "saved": "r4-full12/directory-identity.ps1",
+      "bytes": 2269,
+      "sha256": "fe3076f7c3518e21feebb3a677ada83a4edd7596bec851c6d1de2dbb0dfe0f5c",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\import-six.ps1",
+      "saved": "r4-full12/import-six.ps1",
+      "bytes": 4365,
+      "sha256": "76549a0d2d826fe70615f02d9204bf8bc9a73b6ac1d5619314fcaccc6f31f904",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\native-path.ps1",
+      "saved": "r4-full12/native-path.ps1",
+      "bytes": 1707,
+      "sha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\observe.ps1",
+      "saved": "r4-full12/observe.ps1",
+      "bytes": 2244,
+      "sha256": "8d18f71cd4292e928dee957a3d86c57678d78848e207ec07c0fd01260d84a8b8",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\picker.ps1",
+      "saved": "r4-full12/picker.ps1",
+      "bytes": 4414,
+      "sha256": "5b6dcb7175e92555f4448146d81ccbb34184d6710f86f2b834ccb3bb7ab28a01",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\preflight-read.ps1",
+      "saved": "r4-full12/preflight-read.ps1",
+      "bytes": 1282,
+      "sha256": "3a37ddd652ce662dba737f05121759fe40c938e7b74dd04dd6ec6f9116b83482",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\run-config.json",
+      "saved": "r4-full12/run-config.json",
+      "bytes": 1007,
+      "sha256": "ac21533ecb6c159ac2c2d44a8eb4e03c94008299b38da94a8d5375779344b08c",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\run-context.ps1",
+      "saved": "r4-full12/run-context.ps1",
+      "bytes": 772,
+      "sha256": "49f2890cbeb39bd7d6d6a970314600e9f084ebdfba002abde8694f94a8017b8e",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\stage-helper-libs.ps1",
+      "saved": "r4-full12/stage-helper-libs.ps1",
+      "bytes": 2569,
+      "sha256": "64e0053663dfe7d7aa7533a8b6dda6df1ffee60891663566fa7942ab8bb05fcb",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\start.ps1",
+      "saved": "r4-full12/start.ps1",
+      "bytes": 3606,
+      "sha256": "d26b262e0a8b1142326b2625ff939639f49475764aaf0400735fd14be820379c",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\step02-activate.ps1",
+      "saved": "r4-full12/step02-activate.ps1",
+      "bytes": 2283,
+      "sha256": "2d65b4626c301f8d6629f3b1be21d774c38212e37f4d0c02e2ec3e3bd462ad10",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\step02-observe.ps1",
+      "saved": "r4-full12/step02-observe.ps1",
+      "bytes": 2898,
+      "sha256": "40663bece411326e8b1c471206c2080d1ca5b97c6518a0eeb6743de90a37111c",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\step1-lib.ps1",
+      "saved": "r4-full12/step1-lib.ps1",
+      "bytes": 5707,
+      "sha256": "e54429397dae8f11ad003a9de44f442bc763ea2e7c45586e42baa69916843842",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\stop-evidence.ps1",
+      "saved": "r4-full12/stop-evidence.ps1",
+      "bytes": 1906,
+      "sha256": "0f84c17012ecba94851e0e4067a899daf39d6136e444a70378c52ca62c492788",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\tool-bindings.ps1",
+      "saved": "r4-full12/tool-bindings.ps1",
+      "bytes": 398,
+      "sha256": "09d7bc9bcb74a4b7485c33ef6afc0a0cc7d03493b1c3c9a6d26e81a759a9ea7b",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12\\verify-six.ps1",
+      "saved": "r4-full12/verify-six.ps1",
+      "bytes": 3358,
+      "sha256": "c18da34cc640aa84ef795a2577be302ba6eaa79f3445f0de839ac79736084b51",
+      "stable": true,
+      "group": "r4-full12",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\audit-current-step03.mjs",
+      "saved": "r4-full12-review/audit-current-step03.mjs",
+      "bytes": 17078,
+      "sha256": "6c466d28ccb0fe940e58a535dec7826ed729d459b3cd3ead4f4549b829e89587",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "DRAFT_NOT_ACCEPTED"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\audit-step03.mjs",
+      "saved": "r4-full12-review/audit-step03.mjs",
+      "bytes": 6054,
+      "sha256": "29976596d81d85973a5b2a44df228d4d3dcdcab566abbcde894f655ded04b437",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\capture-review.ps1",
+      "saved": "r4-full12-review/capture-review.ps1",
+      "bytes": 7352,
+      "sha256": "6890224e65b06e67f408349447221ed6e2c22ff1aa6855a387a051bfca10b5f4",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\decode-decisions.mjs",
+      "saved": "r4-full12-review/decode-decisions.mjs",
+      "bytes": 6166,
+      "sha256": "2ece5031811e1c0a0f148c355dd18eeae0b8e8e61aefadba624af3a1794e008b",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\generate-groups-once.ps1",
+      "saved": "r4-full12-review/generate-groups-once.ps1",
+      "bytes": 417,
+      "sha256": "40f23068a6860fbfa7e5e2e1353dd79edf43f995bc05cedec62ca5125cfbe498",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\inspect-selection.ps1",
+      "saved": "r4-full12-review/inspect-selection.ps1",
+      "bytes": 726,
+      "sha256": "ed2bc4aa4b394c95c792fefa62ade427f622df8ddc6151c40c3b02019aa865b2",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\inspect-summary.ps1",
+      "saved": "r4-full12-review/inspect-summary.ps1",
+      "bytes": 384,
+      "sha256": "4fe0cf3215348f97b72f680e136968d9a016b4acd5113f0c09b95eb71be0197f",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\load-policy.ps1",
+      "saved": "r4-full12-review/load-policy.ps1",
+      "bytes": 1231,
+      "sha256": "edc5b1e216af8799b37044f9b991342c4d9beee5074664f6250953efed76b8dd",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\load-review.ps1",
+      "saved": "r4-full12-review/load-review.ps1",
+      "bytes": 1338,
+      "sha256": "3c35e21eacbacd8e6dd0aaa87fc4485468cc8482e55a503265d0134cf6dc35c1",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\notify-selection-key.ps1",
+      "saved": "r4-full12-review/notify-selection-key.ps1",
+      "bytes": 1247,
+      "sha256": "aca2ba33939743b5848b065b31d04768c4527cab10c225d48c95ff0d8611f4c1",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\open-manual-load.ps1",
+      "saved": "r4-full12-review/open-manual-load.ps1",
+      "bytes": 460,
+      "sha256": "71a38a2694564f3780a07068db54f4f08d2d16e8296155745cdfa69f4ef2a606",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\prepare-name-split.ps1",
+      "saved": "r4-full12-review/prepare-name-split.ps1",
+      "bytes": 1830,
+      "sha256": "c583c459d79253a828bd521f6550592f1667deed1da9277725bfd0eddf97634a",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-after-split.ps1",
+      "saved": "r4-full12-review/read-after-split.ps1",
+      "bytes": 523,
+      "sha256": "723b7f275a824a948e6a6c9b3981f2b13e02cbcb53c1778d9658fb75964999af",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-batch-options.ps1",
+      "saved": "r4-full12-review/read-batch-options.ps1",
+      "bytes": 366,
+      "sha256": "d195afd3e95566bbd67c44e1b08652bab1d1a4177428f453ec8bf7bce74e34f7",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-decision-options.ps1",
+      "saved": "r4-full12-review/read-decision-options.ps1",
+      "bytes": 317,
+      "sha256": "9ed702bbe9a122178b0cd8b6777ad97fb5e10dbbb5dab5819b0e0040893c597f",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-idle.ps1",
+      "saved": "r4-full12-review/read-idle.ps1",
+      "bytes": 1007,
+      "sha256": "01e90f112b43400a8fd7b950524abf20480631d0ca32359e9386bd81cc39aa07",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-manual-options.ps1",
+      "saved": "r4-full12-review/read-manual-options.ps1",
+      "bytes": 391,
+      "sha256": "c611c9dcfa1f13e3bf97598a70daeb6e71e968f4e830dbc423eca66bd4b74c27",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-name-groups.ps1",
+      "saved": "r4-full12-review/read-name-groups.ps1",
+      "bytes": 330,
+      "sha256": "cdf7b930de3cf287fd27aa998e71ac3d9264e3b22648b046665106c267c9b1dd",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-recognition.ps1",
+      "saved": "r4-full12-review/read-recognition.ps1",
+      "bytes": 442,
+      "sha256": "c838ee6279d1d54fe72d60900feb19d06c7c8470d99deda3b5e808244b933793",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-view.ps1",
+      "saved": "r4-full12-review/read-view.ps1",
+      "bytes": 101,
+      "sha256": "482be0d1f1e0fb9422049e86abc81042772c4c2bdd38e6d28d220039fdca00ac",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\read-visible-groups.ps1",
+      "saved": "r4-full12-review/read-visible-groups.ps1",
+      "bytes": 700,
+      "sha256": "595a97de5c4e578d8f825228a2e5c651b85fde9356b48b4d02a90d3afc065aac",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\review-ui.ps1",
+      "saved": "r4-full12-review/review-ui.ps1",
+      "bytes": 18960,
+      "sha256": "36ed62844ca68bd9b0ccd2f7ca64b4dfc4fa6dcfdc8328f41bd784d9483c1ff6",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\round-bindings.ps1",
+      "saved": "r4-full12-review/round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "c25e7b2eb21f25109c06f5bf39dcb7b14cf5494ba9499254d0dbdee0c01946a9",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\run-recognition-once.ps1",
+      "saved": "r4-full12-review/run-recognition-once.ps1",
+      "bytes": 1048,
+      "sha256": "67d62a0ea9c92bdf0470965f8a64063e97d2e328087592fc9de2656aec34fb82",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\select-single-direct.ps1",
+      "saved": "r4-full12-review/select-single-direct.ps1",
+      "bytes": 1020,
+      "sha256": "abcc57427944d9e59973aa44f1227862bc25b1c166703cf785ea3585f97c45f9",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step03-assertions.ps1",
+      "saved": "r4-full12-review/step03-assertions.ps1",
+      "bytes": 2853,
+      "sha256": "17b8aac03d86f30663bc953625e634bb99d3648c567a2d517e948d179682fd60",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step03-guard.mjs",
+      "saved": "r4-full12-review/step03-guard.mjs",
+      "bytes": 7688,
+      "sha256": "19ff8f1c38f4c5c8d11b3535bf9cbbda009164a883842624995db7a6854ed086",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step03-readiness.ps1",
+      "saved": "r4-full12-review/step03-readiness.ps1",
+      "bytes": 2275,
+      "sha256": "d1352323bace1ce0b83005d988a99315d3c46d4af7f7d4fc43b4b65686689dd3",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-buyer-confirm.ps1",
+      "saved": "r4-full12-review/step04-buyer-confirm.ps1",
+      "bytes": 439,
+      "sha256": "5d3f12292905b986e1b6081b49f1f134cf868931fced98de18c733cf2ba6cfa4",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-email-apply.ps1",
+      "saved": "r4-full12-review/step04-email-apply.ps1",
+      "bytes": 459,
+      "sha256": "921a70cb583c5b56e89bd28b583633ed09593dfaea19bc48edb0796cd7e4c4fc",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-email-plan.ps1",
+      "saved": "r4-full12-review/step04-email-plan.ps1",
+      "bytes": 428,
+      "sha256": "8e362969d4f8a334f38310b5207f88d4c296f0b12fc1f0fb44d51eee3caad28c",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-enterprise-apply.ps1",
+      "saved": "r4-full12-review/step04-enterprise-apply.ps1",
+      "bytes": 470,
+      "sha256": "90ebe43426a56ebabad26590fc3300e1388b79677d3474440fd2e119ee81b324",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-enterprise-plan.ps1",
+      "saved": "r4-full12-review/step04-enterprise-plan.ps1",
+      "bytes": 433,
+      "sha256": "d32ab2b8c049479d5d7fb554a0b2a7b1d8662087e1188734580b1fc04cf08596",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-manual-apply.ps1",
+      "saved": "r4-full12-review/step04-manual-apply.ps1",
+      "bytes": 569,
+      "sha256": "0e28b1285812b96d7d32347a2d27e1aec2af42bdbc824bb5a63a8c0c9c89c5fd",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-manual-plan.ps1",
+      "saved": "r4-full12-review/step04-manual-plan.ps1",
+      "bytes": 414,
+      "sha256": "07855b2545b36b4c8d2bd8b2c1176c4c2e4ea1cb39060048e27f4e450f965b7a",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-manual-revoke.ps1",
+      "saved": "r4-full12-review/step04-manual-revoke.ps1",
+      "bytes": 1196,
+      "sha256": "31d42a0619320df8520aa5b90b171c8a10e33dba6a63c3bc9c2911de41276271",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-batch-apply.ps1",
+      "saved": "r4-full12-review/step04-name-batch-apply.ps1",
+      "bytes": 463,
+      "sha256": "2a30533a2504279dc8f1d3c2715c4268d783ccdd768549711ad29321742f23bb",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-batch-plan.ps1",
+      "saved": "r4-full12-review/step04-name-batch-plan.ps1",
+      "bytes": 427,
+      "sha256": "60df217a20120f926341388ef3a566c567585dfae2ccf71478c02b629e14c1d7",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-confirm.ps1",
+      "saved": "r4-full12-review/step04-name-confirm.ps1",
+      "bytes": 438,
+      "sha256": "82e9e5d12e9abfc276b558822f748f77d76b9606b36ca06b2279f0f03d7e1a94",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-edit.ps1",
+      "saved": "r4-full12-review/step04-name-edit.ps1",
+      "bytes": 483,
+      "sha256": "3bd5d4c0967fdd3de7205a3caa535110a569d355ed242d78e005290b87bfeb63",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-final.ps1",
+      "saved": "r4-full12-review/step04-name-final.ps1",
+      "bytes": 436,
+      "sha256": "c942ec3f8d4d47afe36818cf288812eca6e03bdabc8e9e0ab8528c0feea2ca12",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-keep.ps1",
+      "saved": "r4-full12-review/step04-name-keep.ps1",
+      "bytes": 435,
+      "sha256": "7689faeea2881fa50896c7720eec9310022686e4ef610620bc111deb56f8645c",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step04-name-revoke.ps1",
+      "saved": "r4-full12-review/step04-name-revoke.ps1",
+      "bytes": 449,
+      "sha256": "c96ed999d8284a81f0ce504296695cd5dc7e369f9971d2b0b630361c07ad15f0",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\step4-ui.ps1",
+      "saved": "r4-full12-review/step4-ui.ps1",
+      "bytes": 5939,
+      "sha256": "03fac1d0efc4b915d763a4983a40e2aa6a270f60a0121fb940fcd89af6d3fa86",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\submit-name-split-once.ps1",
+      "saved": "r4-full12-review/submit-name-split-once.ps1",
+      "bytes": 814,
+      "sha256": "5e227caeb8fda98f99400f7e14a1eb505941affdd8bccbab4078d30a738002a5",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\test-audit-current-step03.mjs",
+      "saved": "r4-full12-review/test-audit-current-step03.mjs",
+      "bytes": 10684,
+      "sha256": "5d41f5874ffe643fde82339d6b95877386471ded5a4215f08412ca82f69445a6",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "DRAFT_NOT_ACCEPTED"
+    },
+    {
+      "source": ".task-work\\r4-full12-review\\test-step03-guard.mjs",
+      "saved": "r4-full12-review/test-step03-guard.mjs",
+      "bytes": 7845,
+      "sha256": "c3765ee4b4937d50047507a477c80de0b9ecdd1f88413fdf456a3452671e69a6",
+      "stable": true,
+      "group": "r4-full12-review",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\preview-ui.ps1",
+      "saved": "r4-full12-preview/preview-ui.ps1",
+      "bytes": 7894,
+      "sha256": "0311ae23275d62f3c6fcf38345c966490ad59fdce5aba8756e53acd97d9e6a0e",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\read-preview-idle.ps1",
+      "saved": "r4-full12-preview/read-preview-idle.ps1",
+      "bytes": 411,
+      "sha256": "cd6312c1614a1739b9f3a02c43cdaba745c09b2178ff454bd779d37e82dccaa2",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-confirm.ps1",
+      "saved": "r4-full12-preview/step05-confirm.ps1",
+      "bytes": 122,
+      "sha256": "f3b3a7136d637c188147c200c4149507b6cc243fc6840bfabc4750c87f215357",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-expand-coordinates.ps1",
+      "saved": "r4-full12-preview/step05-expand-coordinates.ps1",
+      "bytes": 116,
+      "sha256": "55deec6cb8510195f741933d6f2feaabea584437e79990b7216049132c807ada",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-page1-into-view.ps1",
+      "saved": "r4-full12-preview/step05-page1-into-view.ps1",
+      "bytes": 119,
+      "sha256": "7d07d32cc5d4c236c908102610d3c5d1c68700397fb3d7dfafe59c5af5ef1f71",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-page2-into-view.ps1",
+      "saved": "r4-full12-preview/step05-page2-into-view.ps1",
+      "bytes": 119,
+      "sha256": "471c3e15d2bb716bb57a0d87d7e01f7e18ecfcee447fc92104db77eb7ee4540d",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-plan.ps1",
+      "saved": "r4-full12-preview/step05-plan.ps1",
+      "bytes": 119,
+      "sha256": "df495e9e85bff3645af8e0c753afa51ca6319469c009c1bff420205f1728917b",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-read.ps1",
+      "saved": "r4-full12-preview/step05-read.ps1",
+      "bytes": 109,
+      "sha256": "59865d06ee140b8c17167f4222bca3e5f786c2347f48c3235f62e16fc225120f",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-readiness.ps1",
+      "saved": "r4-full12-preview/step05-readiness.ps1",
+      "bytes": 124,
+      "sha256": "3838a183f3cd1dce2cf20f8f45db39337d12bf2f3ab3c043aa9e06f9029b71be",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-render.ps1",
+      "saved": "r4-full12-preview/step05-render.ps1",
+      "bytes": 121,
+      "sha256": "b0af4905b34812b67e77a192e655013c59dbdd9261ade46570640edd25fc0ab1",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-show-page1.ps1",
+      "saved": "r4-full12-preview/step05-show-page1.ps1",
+      "bytes": 113,
+      "sha256": "d4017dbb5d73a686abb10297180db808cd97d1222837574316a63962293136bc",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-show-page2.ps1",
+      "saved": "r4-full12-preview/step05-show-page2.ps1",
+      "bytes": 113,
+      "sha256": "08880d0729309310c836139a2cdc45b7d5fee8c2abb6cfe886a4202c3ddd23ea",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-suggestion.ps1",
+      "saved": "r4-full12-preview/step05-suggestion.ps1",
+      "bytes": 125,
+      "sha256": "920304aec958a194a8082a892a23c6ec8bfe4af9f7bdafd8ff71d753bed8d8d2",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-text.ps1",
+      "saved": "r4-full12-preview/step05-text.ps1",
+      "bytes": 119,
+      "sha256": "1e8822f823c456cbb1ce7e78569eaec87f2dadaed06c98dfa2100792a080f9e3",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step05-unconfirmed-check.ps1",
+      "saved": "r4-full12-preview/step05-unconfirmed-check.ps1",
+      "bytes": 151,
+      "sha256": "cb09de62a36ad9f5aabc48284333e974a66986f4adb69af0a9d5d1a9455d0361",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-confirm-publication.ps1",
+      "saved": "r4-full12-preview/step06-confirm-publication.ps1",
+      "bytes": 115,
+      "sha256": "5922390d9992c83e8413cdacb73c4dbc081f2bcd587d7cd542dbd964891e1829",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-enter.ps1",
+      "saved": "r4-full12-preview/step06-enter.ps1",
+      "bytes": 120,
+      "sha256": "f1fc34e73a49de096589d062a435ea6f69800cd8a9bf70e4f3ec6ca8d7c4a669",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-grant-tab.ps1",
+      "saved": "r4-full12-preview/step06-grant-tab.ps1",
+      "bytes": 126,
+      "sha256": "49fa2f54f8cac673b15574c0449cf1b9ef76b063f38e6ff29d7168d2558678e1",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-plan.ps1",
+      "saved": "r4-full12-preview/step06-plan.ps1",
+      "bytes": 119,
+      "sha256": "3a7714bddfd26f4c1aab0c31c340715b3be64cdc85b77cb046bddda272108554",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-post-publish-status.ps1",
+      "saved": "r4-full12-preview/step06-post-publish-status.ps1",
+      "bytes": 150,
+      "sha256": "d2149ba310c3291e686203216686b19c64075b8f0df555166f1b92dd92fe2380",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-publish-tab.ps1",
+      "saved": "r4-full12-preview/step06-publish-tab.ps1",
+      "bytes": 120,
+      "sha256": "59e7167be6f7d6ef6ddc996056e8c67921e2cddbd207e0cbd3fb78dcec8b134e",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-publish.ps1",
+      "saved": "r4-full12-preview/step06-publish.ps1",
+      "bytes": 122,
+      "sha256": "373ab46bdc9ff137e953a9f18cd02c26e1695ae5b11723e1ff1a07bcecb8c400",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-read-modal.ps1",
+      "saved": "r4-full12-preview/step06-read-modal.ps1",
+      "bytes": 119,
+      "sha256": "cc0f90bcf02a445e784bd790f2efe4ff59ffb68e78e24a345ff19a61de485971",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-read.ps1",
+      "saved": "r4-full12-preview/step06-read.ps1",
+      "bytes": 109,
+      "sha256": "21037fbf7383a8a4537529d3f063c9efd661c29df6f0c7b461984a68a383154d",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-recovery-tab.ps1",
+      "saved": "r4-full12-preview/step06-recovery-tab.ps1",
+      "bytes": 120,
+      "sha256": "1338e4da9ad595d123d6e07c867ad5e34fb595a2721dbd58178cb7767e62bda3",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-reviewer.ps1",
+      "saved": "r4-full12-preview/step06-reviewer.ps1",
+      "bytes": 113,
+      "sha256": "5d62eaf83e00a118da303236b05d35748458c828d8b22c8c0955701af0923d33",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-sign-details.ps1",
+      "saved": "r4-full12-preview/step06-sign-details.ps1",
+      "bytes": 140,
+      "sha256": "6eccac0724fa5f9a21856f7e3de16a480b120a1533a42028e9e7cf59bb08ecaf",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-sign-status.ps1",
+      "saved": "r4-full12-preview/step06-sign-status.ps1",
+      "bytes": 126,
+      "sha256": "434b106699fb2b3ab463b2d277172267f41f1012a63204a392fe0ff22367019f",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-sign-tab.ps1",
+      "saved": "r4-full12-preview/step06-sign-tab.ps1",
+      "bytes": 120,
+      "sha256": "287a86cf7abdb441cf4b2e49de058f029e19bf78586c29043032d2f523d6b530",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-sign.ps1",
+      "saved": "r4-full12-preview/step06-sign.ps1",
+      "bytes": 119,
+      "sha256": "0a19fc821feb9459c9b9339a8978b1b0e1905e4b231f8c751d2ebf0dbcaa3911",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-preview\\step06-status.ps1",
+      "saved": "r4-full12-preview/step06-status.ps1",
+      "bytes": 121,
+      "sha256": "e465f840757aba1cce3b1ce6a4a97e3a52255cd5d211a64a47880553a944c0e2",
+      "stable": true,
+      "group": "r4-full12-preview",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\capture-recovery-metadata.ps1",
+      "saved": "r4-full12-handoff/capture-recovery-metadata.ps1",
+      "bytes": 1284,
+      "sha256": "b2e60c01e0ea03a0a4e0f81e22a8c31844bc9d8b7e82c7fd4e0cbb263886da37",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\later-read.ps1",
+      "saved": "r4-full12-handoff/later-read.ps1",
+      "bytes": 105,
+      "sha256": "e16890a7c11c24134cb991953275ae8d35b027ae848bd30b8df856f51129f57a",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\later-ui.ps1",
+      "saved": "r4-full12-handoff/later-ui.ps1",
+      "bytes": 12065,
+      "sha256": "7e407126c70afe37d47a6a7904c1e7e67fa21482027b77bc527b51eb4a7ca240",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\negative-lib.ps1",
+      "saved": "r4-full12-handoff/negative-lib.ps1",
+      "bytes": 948,
+      "sha256": "584d4f7f00edfcae77b8c24cbf3730dff058dfd1a5dbcf47bb67516c354acb40",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\read-network-evidence.ps1",
+      "saved": "r4-full12-handoff/read-network-evidence.ps1",
+      "bytes": 2830,
+      "sha256": "e6098b356ad0c119173883a364790004ebfdb7dec52842d69db537b0179dcab1",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\read-probe-reports.ps1",
+      "saved": "r4-full12-handoff/read-probe-reports.ps1",
+      "bytes": 1231,
+      "sha256": "b8d0be9c8dc04c6fb6797004f027378c0d92224be20680e5187d250f0a4ad189",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\stage-tools.ps1",
+      "saved": "r4-full12-handoff/stage-tools.ps1",
+      "bytes": 2278,
+      "sha256": "25b6d4fdd24c52561f517660dfcd9673bafac93d483b18928e57a6b296153752",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-access-tab.ps1",
+      "saved": "r4-full12-handoff/step07-access-tab.ps1",
+      "bytes": 122,
+      "sha256": "0d96e3a569e73dd69eb947af5d060723f7f179f7b3f0f1f8ceea13d5146b399c",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-close-diagnostic.ps1",
+      "saved": "r4-full12-handoff/step07-close-diagnostic.ps1",
+      "bytes": 139,
+      "sha256": "d5e8f38ba683f6df674f364c36297f0837b9ba230a4c20ff98c422b4952cbcf8",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-grant.ps1",
+      "saved": "r4-full12-handoff/step07-grant.ps1",
+      "bytes": 152,
+      "sha256": "ee8a40751383f52e05772d0d5e7c6c99fea5874cecc1cdc3cc9401c8a6944248",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-list.ps1",
+      "saved": "r4-full12-handoff/step07-list.ps1",
+      "bytes": 148,
+      "sha256": "bbb71bcfd012b7a0fe3608187c002c64f2ab862fec19087251b938265a754f8a",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-open-positive.ps1",
+      "saved": "r4-full12-handoff/step07-open-positive.ps1",
+      "bytes": 132,
+      "sha256": "7e02401dfbd3f0b5a446ad002aae69c665fee690a769d60327c905f6c212debc",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-probe-a1.ps1",
+      "saved": "r4-full12-handoff/step07-probe-a1.ps1",
+      "bytes": 149,
+      "sha256": "9626dbf34c5525dbf69a3aac3c15097ce89e11f2078ee28708b25f08861ee173",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-probe-a2.ps1",
+      "saved": "r4-full12-handoff/step07-probe-a2.ps1",
+      "bytes": 158,
+      "sha256": "604894ecd62405e69fc7623d819f454ac6419a5ad0591ffb9d1625b44376d8da",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-probe-a3-check.ps1",
+      "saved": "r4-full12-handoff/step07-probe-a3-check.ps1",
+      "bytes": 161,
+      "sha256": "51841b66f68a77dee159bac1d1ca8e30bfad7728db61782a2ba5855ca1cd9947",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-probe-a3-prepare.ps1",
+      "saved": "r4-full12-handoff/step07-probe-a3-prepare.ps1",
+      "bytes": 163,
+      "sha256": "0b14d82b3d74ddfc93e6a1cce1c355267fd34925df8548d5fd6c5cd0b057f72b",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-publish-tab.ps1",
+      "saved": "r4-full12-handoff/step07-publish-tab.ps1",
+      "bytes": 116,
+      "sha256": "093ecba3a4e2a306823da7a2d320b85a64e39974ebc73c2443d3e0b5ce841af4",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-read-options.ps1",
+      "saved": "r4-full12-handoff/step07-read-options.ps1",
+      "bytes": 114,
+      "sha256": "57e6372d18f5d3eaf956debc9ef0c89789a3f44f6ea0e4b3c07723060724ab2e",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-read.ps1",
+      "saved": "r4-full12-handoff/step07-read.ps1",
+      "bytes": 145,
+      "sha256": "2b29b9e22a74c16caa7d55b1e4b0f787ff0df0680882f2c436eafc1788da1920",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-select-safe.ps1",
+      "saved": "r4-full12-handoff/step07-select-safe.ps1",
+      "bytes": 116,
+      "sha256": "d10eea4d954e15083fb6807b6f24cfbc6ad9dadf7e009c9e57848af96a3bdb78",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-start-diagnostic.ps1",
+      "saved": "r4-full12-handoff/step07-start-diagnostic.ps1",
+      "bytes": 145,
+      "sha256": "7eff76062b8a2cc71bb3251e09f440adb03bab730d701c696c05ab71de674241",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-v2-confirm-publication.ps1",
+      "saved": "r4-full12-handoff/step07-v2-confirm-publication.ps1",
+      "bytes": 115,
+      "sha256": "f32b549e86a3e958cb2733f15c9b43052ad474dbd57fae788dbce186ff6e611b",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-v2-plan.ps1",
+      "saved": "r4-full12-handoff/step07-v2-plan.ps1",
+      "bytes": 148,
+      "sha256": "62ac43524b03f5988400f51ff4d6f795ea8dd5b52a27cc925c34c3f4c841e06e",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step07-v2-publish.ps1",
+      "saved": "r4-full12-handoff/step07-v2-publish.ps1",
+      "bytes": 151,
+      "sha256": "b6f36932bf60269ef5c9f4438401a1f152c8b216c0c28fd8cd49d684dad09adb",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-actor.ps1",
+      "saved": "r4-full12-handoff/step08-actor.ps1",
+      "bytes": 106,
+      "sha256": "f1d4dd5e3a2698b390afe686dff0185ec7ccc12cc799364b5bf199792aa395a1",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-audit.ps1",
+      "saved": "r4-full12-handoff/step08-audit.ps1",
+      "bytes": 146,
+      "sha256": "3b67f6178962b5c9c24b162761287ced4724d01e3b44676ff40ba76c64772fe5",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-check-five.ps1",
+      "saved": "r4-full12-handoff/step08-check-five.ps1",
+      "bytes": 118,
+      "sha256": "0a0a7d63ad1d62191837dbd8788619f5cbbaa5268f6b2b4078ed3c7189e1ea86",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-close.ps1",
+      "saved": "r4-full12-handoff/step08-close.ps1",
+      "bytes": 135,
+      "sha256": "44524b88fae71b73dd6e5ff2eed07ef0a53774b9a66c6bd5375fbb4c23e284a3",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-confirm-warnings.ps1",
+      "saved": "r4-full12-handoff/step08-confirm-warnings.ps1",
+      "bytes": 157,
+      "sha256": "a96ee2be8f18921fb3d726b0c1d406f1eb96e4c1f6ec1d3e5d5f2108065fce61",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-create.ps1",
+      "saved": "r4-full12-handoff/step08-create.ps1",
+      "bytes": 147,
+      "sha256": "e5d302f9be8c59d860a93dcad9a09bbe8bb2c2c43aa1edd0a89aa0074b812152",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-recover.ps1",
+      "saved": "r4-full12-handoff/step08-recover.ps1",
+      "bytes": 157,
+      "sha256": "0c09e52f313acfa17a7f306e6d917b130eed06f48b9685e75e4c6f8e80c2b4e0",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-recovery-tab.ps1",
+      "saved": "r4-full12-handoff/step08-recovery-tab.ps1",
+      "bytes": 116,
+      "sha256": "e1a8fdbd0d60d552d6f393cbcc77fbec6792dde2c8705bfd691428d527b23bf3",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-status.ps1",
+      "saved": "r4-full12-handoff/step08-status.ps1",
+      "bytes": 147,
+      "sha256": "dc0b11e14e6e38cca96dcaae2fc34c642507d63dbd45e6a39f311aa835d8666c",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-verify.ps1",
+      "saved": "r4-full12-handoff/step08-verify.ps1",
+      "bytes": 156,
+      "sha256": "0fea4a93325db96051cdbc39c34d480f3fe581f288c93ab4d5cea875b4b5f918",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step08-warnings.ps1",
+      "saved": "r4-full12-handoff/step08-warnings.ps1",
+      "bytes": 149,
+      "sha256": "fd6e7be0ccddd6e47bd68063d56258a8fccbca3c7b0bce7dcd7e5476e633bcd0",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-audit.ps1",
+      "saved": "r4-full12-handoff/step09-audit.ps1",
+      "bytes": 146,
+      "sha256": "4ca7053f77afc6e02e1d416440798ac6de9d6efabb07d397bb95126cdc44ccd7",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-close.ps1",
+      "saved": "r4-full12-handoff/step09-close.ps1",
+      "bytes": 135,
+      "sha256": "6ea0139f1672aab127bb224e5a7fbc68d3a953f7bdfe7c14245d310d421eeb26",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-current.ps1",
+      "saved": "r4-full12-handoff/step09-current.ps1",
+      "bytes": 148,
+      "sha256": "6aafb081b0cbc896491e3463d17a4e43eeeebda2853f32b70e9b82295b9e387e",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-mapping-status.ps1",
+      "saved": "r4-full12-handoff/step09-mapping-status.ps1",
+      "bytes": 155,
+      "sha256": "bca74475ceb3525414a6a670d895d75abb917746fc0dca1f108ca8e17a26ef4f",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-mapping-verify.ps1",
+      "saved": "r4-full12-handoff/step09-mapping-verify.ps1",
+      "bytes": 164,
+      "sha256": "875297adee53f81c31ac8120b3fda2abf695ecf867473f7b639d862562276fdb",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-open-positive.ps1",
+      "saved": "r4-full12-handoff/step09-open-positive.ps1",
+      "bytes": 132,
+      "sha256": "112f04a0664f85a1a9adc228ab6ac43e67ffd97f318cca0bb0840db6f764db9e",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-recovery-tab.ps1",
+      "saved": "r4-full12-handoff/step09-recovery-tab.ps1",
+      "bytes": 116,
+      "sha256": "e1a8fdbd0d60d552d6f393cbcc77fbec6792dde2c8705bfd691428d527b23bf3",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-sign-tab.ps1",
+      "saved": "r4-full12-handoff/step09-sign-tab.ps1",
+      "bytes": 116,
+      "sha256": "718e4267505609ca24ae5dd53909ba48dc1823c0210e58cd86cdfe5e5209d2cf",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step09-start.ps1",
+      "saved": "r4-full12-handoff/step09-start.ps1",
+      "bytes": 132,
+      "sha256": "3d3cd43079970d019ab0b37c069227863a037f5674bb48b1d93eca56a0958f08",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-close.ps1",
+      "saved": "r4-full12-handoff/step10-close.ps1",
+      "bytes": 144,
+      "sha256": "b2f31a91256154990325a8c1d554dc6ea749df4f3efa20b7b58a27aefe9f0dbb",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-collect.ps1",
+      "saved": "r4-full12-handoff/step10-collect.ps1",
+      "bytes": 1005,
+      "sha256": "a873a4b16cfaff84a416fb395b7160ec3d971ae74989d695cbce68c2184f9ee7",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-create-negative.ps1",
+      "saved": "r4-full12-handoff/step10-create-negative.ps1",
+      "bytes": 2093,
+      "sha256": "a72f368438a82447366776b0809b3a90f99557cbf10ce80da9e1746be049cea6",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-import-negative.ps1",
+      "saved": "r4-full12-handoff/step10-import-negative.ps1",
+      "bytes": 1347,
+      "sha256": "31ccfaf0326ca2f659fb8722c184ae6c7aaf04af2de6633b22dcb7c672c1559e",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-observe-negative.ps1",
+      "saved": "r4-full12-handoff/step10-observe-negative.ps1",
+      "bytes": 1202,
+      "sha256": "ba4cf22ca646ea77a2814c813ccec87d31f595214904578eb425148b212e3436",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-parse-negative-once.ps1",
+      "saved": "r4-full12-handoff/step10-parse-negative-once.ps1",
+      "bytes": 830,
+      "sha256": "dd5959f7d0506e8336721c706f0e0486b7df0cab32bed80d3040c844d0af6493",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-start.ps1",
+      "saved": "r4-full12-handoff/step10-start.ps1",
+      "bytes": 132,
+      "sha256": "67934826dbed30851b50cf07a86b202ec724c8b2824105e43ae93970e46d128b",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r4-full12-handoff\\step10-verify-negative-import.ps1",
+      "saved": "r4-full12-handoff/step10-verify-negative-import.ps1",
+      "bytes": 1623,
+      "sha256": "2cdeaecfafa05f7b6d7f4990938eb1bb92b21920ed390742e0d92b44f9702b5f",
+      "stable": true,
+      "group": "r4-full12-handoff",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\audit-manual-state.mjs",
+      "saved": "r12-control/audit-manual-state.mjs",
+      "bytes": 13245,
+      "sha256": "2b123d9f9863e143fd01ef18a41098afa00ec09f53aa7d54054249aae7a6f3c7",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\audit-step2.mjs",
+      "saved": "r12-control/audit-step2.mjs",
+      "bytes": 15204,
+      "sha256": "8efb1e8c27df8ec83892bd8b0245d6bf2000c59d0577df684901083f39759e64",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\audit-step5.mjs",
+      "saved": "r12-control/audit-step5.mjs",
+      "bytes": 15614,
+      "sha256": "6c16d01de436b40765860eea2746a263ac9538742f720b7be4c8f31c49e9eaba",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\button-focus.ps1",
+      "saved": "r12-control/button-focus.ps1",
+      "bytes": 300,
+      "sha256": "f9c0f4f7a14e79b9eb99375963dc4e8d786b5180530038afbbca429644fb7f4e",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\capture-render-final.ps1",
+      "saved": "r12-control/capture-render-final.ps1",
+      "bytes": 152,
+      "sha256": "1f54863a0fb3788bad50af67dfa2741bc3638ce9fad7a35d79a4ca9943d1d258",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\capture-render.ps1",
+      "saved": "r12-control/capture-render.ps1",
+      "bytes": 18842,
+      "sha256": "05acf722925931eb8f9d4cc5d0f3f43a3faabf12d73ded39217c960e2b752e58",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\capture-workbench.ps1",
+      "saved": "r12-control/capture-workbench.ps1",
+      "bytes": 1198,
+      "sha256": "54a7a3a55a86a8abbc00a42ef257d3c3290b3263310cd95a4df3a392c82a3e83",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\close-after-failure.ps1",
+      "saved": "r12-control/close-after-failure.ps1",
+      "bytes": 1062,
+      "sha256": "b81a6922e8d592de6f3b0adc6a57ab146c91b6ec3b8d0251bbb43248a9ee0ade",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\decode-render.mjs",
+      "saved": "r12-control/decode-render.mjs",
+      "bytes": 2564,
+      "sha256": "3daf02cbd2eebbc81f49769035d0b47f1aab82f978ca2bf45b4bde53d0085c36",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\export-settled.ps1",
+      "saved": "r12-control/export-settled.ps1",
+      "bytes": 176,
+      "sha256": "8b68ce867cd1c82a7c1e62936c780ce05fa24673ebd200c6bbde83df7d522720",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\export-step2.ps1",
+      "saved": "r12-control/export-step2.ps1",
+      "bytes": 10489,
+      "sha256": "2bc40543757c370699fcebc2715a357af57cf43738322a73fdb943beb4a604b1",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\postcheck.ps1",
+      "saved": "r12-control/postcheck.ps1",
+      "bytes": 21767,
+      "sha256": "4c392616368a28fbfec61477cefedb11a76f98b6fa025fb78b58b7d6e5fa1e78",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\read-active-worker.ps1",
+      "saved": "r12-control/read-active-worker.ps1",
+      "bytes": 707,
+      "sha256": "ac9a8a13c4a1c861142a2791998b1e8ebc91cb358eba90d2a9fff59044d42499",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\read-initial.ps1",
+      "saved": "r12-control/read-initial.ps1",
+      "bytes": 219,
+      "sha256": "d9dcfeae53f047f3534b8b2c02aaacff67b705e2a8cac2934f882caf603c76ab",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\read-preview-ready.ps1",
+      "saved": "r12-control/read-preview-ready.ps1",
+      "bytes": 407,
+      "sha256": "9539acc20942bea28637cfe0818758616b1e824e00b6b6eab039fc2cfb58b2bb",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\resume-create.ps1",
+      "saved": "r12-control/resume-create.ps1",
+      "bytes": 650,
+      "sha256": "d1619b281a9463b892ed0ed269c84f725b99c10cef8af3cdae6cd5197b43d731",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\run-postcheck.ps1",
+      "saved": "r12-control/run-postcheck.ps1",
+      "bytes": 342,
+      "sha256": "de355bf80c8bedcd9f3aca5e89c777824d506c9b6252197cb3995b18e40a5eb8",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\screenshot.ps1",
+      "saved": "r12-control/screenshot.ps1",
+      "bytes": 719,
+      "sha256": "e5ef52236cb429b26d4efd4ba5d12d018ce017faff5dd45733d37e2e0140ae94",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\summarize-native-capture.mjs",
+      "saved": "r12-control/summarize-native-capture.mjs",
+      "bytes": 3311,
+      "sha256": "716f2e4b3e82de84915dbd1638f1b5a596a7cb28507bd0128c4ad3e5592f45f1",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\wait-safe-page1.ps1",
+      "saved": "r12-control/wait-safe-page1.ps1",
+      "bytes": 197,
+      "sha256": "4efcec7887d1d6826f85a8ae7812921539fbe6c73899926593e6bca6fb5d7714",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": ".task-work\\r12-control\\wait-safe-page2.ps1",
+      "saved": "r12-control/wait-safe-page2.ps1",
+      "bytes": 197,
+      "sha256": "6504c5ada5564b3b87293c5fecc1f325f36da3c4f69ad9eb925ba85ca0b8ba02",
+      "stable": true,
+      "group": "r12-control",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\bindings.test.mjs",
+      "saved": "host-tests/bindings.test.mjs",
+      "bytes": 1116,
+      "sha256": "63c2c49e174ceca99fbf42f7e081acd9efac4361f871a7dbbb2d484951482650",
+      "stable": true,
+      "group": "host-tests",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\step02-order.test.mjs",
+      "saved": "host-tests/step02-order.test.mjs",
+      "bytes": 677,
+      "sha256": "b211fa43755e214d1c950a916cde920ed91bb1b18db24f84d2708b7796ec5871",
+      "stable": true,
+      "group": "host-tests",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\step03-assertions.test.mjs",
+      "saved": "host-tests/step03-assertions.test.mjs",
+      "bytes": 3422,
+      "sha256": "2cda0f6015e1a6cf7f0493c97f73a3ebbb248ba9b35baec145531a72a3f68d13",
+      "stable": true,
+      "group": "host-tests",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\bindings.mjs",
+      "saved": "host-tests/bindings.mjs",
+      "bytes": 1350,
+      "sha256": "c64ed36f14fa96c5a32749ed501f56013574ddf4617f86d8c8accc2abd20e902",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\run-config.json",
+      "saved": "host-tests/run-config.json",
+      "bytes": 1007,
+      "sha256": "ac21533ecb6c159ac2c2d44a8eb4e03c94008299b38da94a8d5375779344b08c",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\step02-activate.ps1",
+      "saved": "host-tests/step02-activate.ps1",
+      "bytes": 2283,
+      "sha256": "2d65b4626c301f8d6629f3b1be21d774c38212e37f4d0c02e2ec3e3bd462ad10",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\bridge.mjs",
+      "saved": "host-tests/bridge.mjs",
+      "bytes": 7989,
+      "sha256": "d54161a823c171df970960fc5e7616ede4f8c39473cb6e59c448bed461cd08e0",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\bridge-transport.mjs",
+      "saved": "host-tests/bridge-transport.mjs",
+      "bytes": 835,
+      "sha256": "c009adac6348bec4a460d95aa55ef2afa5007c290b9c719c6fdc4e75593486a8",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\run-context.ps1",
+      "saved": "host-tests/run-context.ps1",
+      "bytes": 772,
+      "sha256": "49f2890cbeb39bd7d6d6a970314600e9f084ebdfba002abde8694f94a8017b8e",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    },
+    {
+      "source": "artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\start.ps1",
+      "saved": "host-tests/start.ps1",
+      "bytes": 3606,
+      "sha256": "d26b262e0a8b1142326b2625ff939639f49475764aaf0400735fd14be820379c",
+      "stable": true,
+      "group": "host-test-dependency",
+      "classification": "PRESERVED_TOOL_OR_TEST_NOT_BUSINESS_PASS"
+    }
+  ],
+  "filesSaved": 183,
+  "allStable": true,
+  "draftsNotAccepted": [
+    "audit-current-step03.mjs",
+    "test-audit-current-step03.mjs"
+  ],
+  "vmCallsBySnapshot": 0,
+  "sourceWrites": 0,
+  "oldR11Touched": false
+}

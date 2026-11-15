@@ -1,0 +1,26 @@
+{
+  "status": "PASS_FOR_EVIDENCE_CHECKS_ONLY",
+  "businessStatus": "FAIL",
+  "tests": {
+    "newEvidence": 5,
+    "preflight": 2,
+    "navigation": 5,
+    "hostToolChecks": 25
+  },
+  "lint": {
+    "tool": "oxlint",
+    "scope": "tests/product/wb08-r4-attempt12-evidence.test.mjs",
+    "exitCode": 0
+  },
+  "archive": {
+    "members": 173,
+    "crc": "PASS",
+    "sha256": "PASS",
+    "newCaseFiles": 31
+  },
+  "limits": [
+    "These are evidence/tool checks; R4 step3 failed before policy/scan and steps4-10 were not executed.",
+    "Initial eslint invocation unavailable; project oxlint was subsequently used.",
+    "Postcheck remains UNKNOWN for complete ACL/job continuity."
+  ]
+}

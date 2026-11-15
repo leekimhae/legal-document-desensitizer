@@ -1,0 +1,151 @@
+diff --git a/desktop/shared/preview-contract.ts b/desktop/shared/preview-contract.ts
+index a65a4d84..c708b97a 100644
+--- a/desktop/shared/preview-contract.ts
++++ b/desktop/shared/preview-contract.ts
+@@ -322,12 +322,39 @@ export type SensitivePreviewDocument = SensitivePreview['documents'][number];
+ export type SensitivePreviewOccurrence = SensitivePreviewDocument['source']['occurrences'][number];
+ export type SensitivePreviewPane = SensitivePreview['panes'][number];
+ 
++// Diagnostics carry coordinates and known token labels only. Kept/undecided
++// replacements are source text, and must never be copied into this message.
++const previewDiagnosticTokenSchema = z.union([
++  z.string().regex(/^【(?:身份证|信用代码|银行卡|车牌|电话|邮箱|姓名|企业|法院|案号|地址|账户)\d{1,6}】$/),
++  z.literal('（原文已隐藏）'), z.literal('（代称已隐藏）'),
++]);
++const previewOverlapSchema = z.strictObject({
++  span: z.strictObject({ start: z.number().int().min(0).max(SENSITIVE_PREVIEW_MAX_TEXT),
++    end: z.number().int().min(0).max(SENSITIVE_PREVIEW_MAX_TEXT) }),
++  cursor: z.number().int().min(0).max(SENSITIVE_PREVIEW_MAX_TEXT),
++  previousToken: previewDiagnosticTokenSchema, currentToken: previewDiagnosticTokenSchema,
++}).refine(value => value.span.start < value.span.end && value.span.start < value.cursor);
++export type SensitivePreviewOverlap = z.infer<typeof previewOverlapSchema>;
++export function sensitivePreviewDiagnosticToken(token: string | null): string {
++  if (token === null) return '（原文已隐藏）';
++  return previewDiagnosticTokenSchema.safeParse(token).success ? token : '（代称已隐藏）';
++}
++export function sensitivePreviewOverlapMessage(input: unknown): string | undefined {
++  const parsed = previewOverlapSchema.safeParse(input);
++  if (!parsed.success) return undefined;
++  const { span, cursor, previousToken, currentToken } = parsed.data;
++  return `预览输入无效：区间重叠，span=[${span.start},${span.end})，cursor=${cursor}，前一代称=${previousToken}，当前代称=${currentToken}，未生成预览。`;
++}
+ export class SensitivePreviewError extends Error {
+   readonly code: SensitivePreviewCode;
+-  constructor(code: SensitivePreviewCode = 'SENSITIVE_PREVIEW_INPUT_INVALID') {
+-    super(sensitivePreviewMessages[code]);
++  readonly overlap?: SensitivePreviewOverlap;
++  constructor(code: SensitivePreviewCode = 'SENSITIVE_PREVIEW_INPUT_INVALID', overlap?: unknown) {
++    const parsed = code === 'SENSITIVE_PREVIEW_INPUT_INVALID' ? previewOverlapSchema.safeParse(overlap) : null;
++    const diagnostic = parsed?.success ? parsed.data : undefined;
++    super(sensitivePreviewOverlapMessage(diagnostic) ?? sensitivePreviewMessages[code]);
+     this.name = 'SensitivePreviewError';
+     this.code = code;
++    this.overlap = diagnostic;
+   }
+ }
+ 
+diff --git a/desktop/shared/final-text-preview.ts b/desktop/shared/final-text-preview.ts
+index b7497f5c..e847c5dc 100644
+--- a/desktop/shared/final-text-preview.ts
++++ b/desktop/shared/final-text-preview.ts
+@@ -1,7 +1,8 @@
+ import { z } from 'zod';
+ import { sensitiveDecisionViewSchema } from './decision-contract.ts';
+ import { sensitiveManualDraftSchema } from './manual-contract.ts';
+-import { SensitivePreviewError, SENSITIVE_PREVIEW_MAX_DOCUMENTS, SENSITIVE_PREVIEW_MAX_TEXT } from './preview-contract.ts';
++import { SensitivePreviewError, SENSITIVE_PREVIEW_MAX_DOCUMENTS, SENSITIVE_PREVIEW_MAX_TEXT,
++  sensitivePreviewDiagnosticToken } from './preview-contract.ts';
+ import { buildSensitiveReviewList } from './review-contract.ts';
+ import { sourcesMatch } from './source-binding.ts';
+ import { unicodeCodePoints, unicodeScalarTextSchema } from './unicode-text.ts';
+@@ -22,16 +23,22 @@ export const finalTextPreviewSchema = z.strictObject({
+ });
+ export type FinalTextPreview = z.infer<typeof finalTextPreviewSchema>;
+ 
+-type Span = { start: number; end: number; text: string; replacement: string };
++type Span = { start: number; end: number; text: string; replacement: string; diagnosticToken: string };
+ 
+ function render(source: string[], spans: Span[]): string {
+   let cursor = 0;
++  let previousToken = '（原文已隐藏）';
+   const pieces: string[] = [];
+   for (const span of spans.sort((a, b) => a.start - b.start)) {
+     if (span.start < cursor || span.end <= span.start || span.end > source.length ||
+-        source.slice(span.start, span.end).join('') !== span.text) throw new SensitivePreviewError();
++        source.slice(span.start, span.end).join('') !== span.text) {
++      throw new SensitivePreviewError('SENSITIVE_PREVIEW_INPUT_INVALID', span.start < cursor
++        ? { span: { start: span.start, end: span.end }, cursor,
++          previousToken, currentToken: span.diagnosticToken } : undefined);
++    }
+     pieces.push(source.slice(cursor, span.start).join(''), span.replacement);
+     cursor = span.end;
++    previousToken = span.diagnosticToken;
+   }
+   pieces.push(source.slice(cursor).join(''));
+   return pieces.join('');
+@@ -63,7 +70,8 @@ export function buildFinalTextPreview(receipt: unknown, decision: unknown, manua
+       if (!entry || !group || (state.resolved && !row.entityId) || entry.documentId !== row.documentId ||
+           entry.entityId !== row.entityId || entry.categoryId !== row.categoryId ||
+           (entry.state === 'confirm' && entry.token !== row.suggestedToken)) throw new SensitivePreviewError();
+-      group.decisions.push({ start: row.start, end: row.end, text: row.text, replacement: entry.token ?? row.text });
++      group.decisions.push({ start: row.start, end: row.end, text: row.text, replacement: entry.token ?? row.text,
++        diagnosticToken: sensitivePreviewDiagnosticToken(entry.token) });
+       entries.delete(row.rowId);
+     }
+     if (entries.size) throw new SensitivePreviewError();
+@@ -74,7 +82,8 @@ export function buildFinalTextPreview(receipt: unknown, decision: unknown, manua
+       const rule = rules.get(hit.ruleId);
+       const group = ranges.get(hit.documentId);
+       if (!rule?.inForce || !group) throw new SensitivePreviewError();
+-      group.manual.push({ start: hit.start, end: hit.end, text: hit.text, replacement: rule.token });
++      group.manual.push({ start: hit.start, end: hit.end, text: hit.text, replacement: rule.token,
++        diagnosticToken: sensitivePreviewDiagnosticToken(rule.token) });
+       hitCounts.set(hit.ruleId, (hitCounts.get(hit.ruleId) ?? 0) + 1);
+     }
+     if (manual.rules.some(rule => rule.inForce && rule.hitCount !== hitCounts.get(rule.ruleId)))
+diff --git a/desktop/electron/case/case-controller.ts b/desktop/electron/case/case-controller.ts
+index 42a61087..2dff6802 100644
+--- a/desktop/electron/case/case-controller.ts
++++ b/desktop/electron/case/case-controller.ts
+@@ -20,7 +20,8 @@ import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batc
+ import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
+ import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
+ import { reviewContextDigest } from '../../shared/review-context.ts';
+-import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
++import { SensitivePreviewError, buildSensitivePreview, sensitivePreviewOverlapMessage,
++  type SensitivePreviewOverlap } from '../../shared/preview-contract.ts';
+ import { buildFinalTextPreview } from '../../shared/final-text-preview.ts';
+ import { unicodeCodePointLength } from '../../shared/unicode-text.ts';
+ import { SENSITIVE_MANUAL_VERSION, sensitiveManualDraftSchema, sensitiveManualJournalSchema,
+@@ -100,7 +101,7 @@ function finalPreviewForRegion(payload: RegionStagePayload) {
+   try {
+     return buildFinalTextPreview(payload.receipt, payload.decision, payload.manualDraft, payload.caseDocuments);
+   } catch (error) {
+-    if (error instanceof SensitivePreviewError) throw new CaseRefusal(error.code);
++    if (error instanceof SensitivePreviewError) throw new CaseRefusal(error.code, undefined, error.overlap);
+     throw error;
+   }
+ }
+@@ -1904,7 +1905,9 @@ export function createCaseController(deps: CaseControllerDeps) {
+           finishTask(task, error instanceof CaseRefusal && error.code === 'IDEMPOTENCY_INDETERMINATE' ? 'unknown' : 'failed',
+             error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR',
+             error instanceof CaseRefusal ? error.operationId : undefined);
+-        if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code, undefined, error.operationId);
++        if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code,
++          error.code === 'SENSITIVE_PREVIEW_INPUT_INVALID' ? sensitivePreviewOverlapMessage(error.previewOverlap) : undefined,
++          error.operationId);
+         // Same closed-set discipline as the engine branch above, and for the same reason: a
+         // code this channel's clients do not accept would travel as a *different* code (the
+         // bridge substitutes INVALID_RESPONSE for an answer it cannot parse), which is how a
+@@ -2013,8 +2016,10 @@ let failureRecorder = recordFailure;
+ export class CaseRefusal extends Error {
+   readonly code: CaseErrorCode;
+   readonly operationId?: string;
+-  constructor(code: CaseErrorCode, operationId?: string) {
++  readonly previewOverlap?: SensitivePreviewOverlap;
++  constructor(code: CaseErrorCode, operationId?: string, previewOverlap?: SensitivePreviewOverlap) {
+     super(code); this.code = code; this.operationId = operationId;
++    this.previewOverlap = previewOverlap;
+   }
+ }
+ 

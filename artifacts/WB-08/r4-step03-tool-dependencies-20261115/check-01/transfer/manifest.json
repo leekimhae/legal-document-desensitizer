@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_STEP03_TOOL_DEPENDENCIES",
+  "entrypoints": [
+    "read-view.ps1",
+    "step03-readiness.ps1",
+    "load-policy.ps1",
+    "run-recognition-once.ps1",
+    "read-recognition.ps1",
+    "load-review.ps1",
+    "generate-groups-once.ps1",
+    "capture-review.ps1",
+    "read-idle.ps1",
+    "prepare-name-split.ps1",
+    "submit-name-split-once.ps1",
+    "read-after-split.ps1",
+    "read-name-groups.ps1",
+    "read-visible-groups.ps1",
+    "inspect-summary.ps1"
+  ],
+  "files": [
+    {
+      "name": "read-view.ps1",
+      "bytes": 101,
+      "sha256": "482be0d1f1e0fb9422049e86abc81042772c4c2bdd38e6d28d220039fdca00ac",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\read-view.ps1"
+    },
+    {
+      "name": "review-ui.ps1",
+      "bytes": 18960,
+      "sha256": "36ed62844ca68bd9b0ccd2f7ca64b4dfc4fa6dcfdc8328f41bd784d9483c1ff6",
+      "dependencies": [
+        "controls.ps1",
+        "round-bindings.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\review-ui.ps1"
+    },
+    {
+      "name": "controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "dependencies": [],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12\\controls.ps1"
+    },
+    {
+      "name": "round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "c25e7b2eb21f25109c06f5bf39dcb7b14cf5494ba9499254d0dbdee0c01946a9",
+      "dependencies": [],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\round-bindings.ps1"
+    },
+    {
+      "name": "step03-readiness.ps1",
+      "bytes": 2275,
+      "sha256": "d1352323bace1ce0b83005d988a99315d3c46d4af7f7d4fc43b4b65686689dd3",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\step03-readiness.ps1"
+    },
+    {
+      "name": "load-policy.ps1",
+      "bytes": 1231,
+      "sha256": "edc5b1e216af8799b37044f9b991342c4d9beee5074664f6250953efed76b8dd",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\load-policy.ps1"
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "bytes": 2853,
+      "sha256": "17b8aac03d86f30663bc953625e634bb99d3648c567a2d517e948d179682fd60",
+      "dependencies": [],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\step03-assertions.ps1"
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "bytes": 1048,
+      "sha256": "67d62a0ea9c92bdf0470965f8a64063e97d2e328087592fc9de2656aec34fb82",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\run-recognition-once.ps1"
+    },
+    {
+      "name": "read-recognition.ps1",
+      "bytes": 442,
+      "sha256": "c838ee6279d1d54fe72d60900feb19d06c7c8470d99deda3b5e808244b933793",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\read-recognition.ps1"
+    },
+    {
+      "name": "load-review.ps1",
+      "bytes": 4619,
+      "sha256": "985f3bc80c4fdc074d7ee05c97ee629f6021fa25dbae693912d3f0ffedb8d813",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\load-review.ps1"
+    },
+    {
+      "name": "generate-groups-once.ps1",
+      "bytes": 4472,
+      "sha256": "bd6ef9962ef759ca2954b2baf72a94d052edbfa81a639dad4c03dedbce23f03f",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\generate-groups-once.ps1"
+    },
+    {
+      "name": "capture-review.ps1",
+      "bytes": 7352,
+      "sha256": "6890224e65b06e67f408349447221ed6e2c22ff1aa6855a387a051bfca10b5f4",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\capture-review.ps1"
+    },
+    {
+      "name": "read-idle.ps1",
+      "bytes": 1007,
+      "sha256": "01e90f112b43400a8fd7b950524abf20480631d0ca32359e9386bd81cc39aa07",
+      "dependencies": [
+        "review-ui.ps1",
+        "capture-review.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\read-idle.ps1"
+    },
+    {
+      "name": "prepare-name-split.ps1",
+      "bytes": 1830,
+      "sha256": "c583c459d79253a828bd521f6550592f1667deed1da9277725bfd0eddf97634a",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\prepare-name-split.ps1"
+    },
+    {
+      "name": "submit-name-split-once.ps1",
+      "bytes": 814,
+      "sha256": "5e227caeb8fda98f99400f7e14a1eb505941affdd8bccbab4078d30a738002a5",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\submit-name-split-once.ps1"
+    },
+    {
+      "name": "read-after-split.ps1",
+      "bytes": 523,
+      "sha256": "723b7f275a824a948e6a6c9b3981f2b13e02cbcb53c1778d9658fb75964999af",
+      "dependencies": [
+        "review-ui.ps1",
+        "capture-review.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\read-after-split.ps1"
+    },
+    {
+      "name": "read-name-groups.ps1",
+      "bytes": 330,
+      "sha256": "cdf7b930de3cf287fd27aa998e71ac3d9264e3b22648b046665106c267c9b1dd",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\read-name-groups.ps1"
+    },
+    {
+      "name": "read-visible-groups.ps1",
+      "bytes": 700,
+      "sha256": "595a97de5c4e578d8f825228a2e5c651b85fde9356b48b4d02a90d3afc065aac",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\read-visible-groups.ps1"
+    },
+    {
+      "name": "inspect-summary.ps1",
+      "bytes": 384,
+      "sha256": "4fe0cf3215348f97b72f680e136968d9a016b4acd5113f0c09b95eb71be0197f",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\inspect-summary.ps1"
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": [],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\verify-dependencies.ps1"
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2339,
+      "sha256": "8f41185e6ce3f82f258f90b1ccbe1838dad9867346908bb0e6c327454897b35e",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ],
+      "source": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\invoke-checked-step03.ps1"
+    }
+  ],
+  "runtimeData": [
+    {
+      "name": "step01-materials.json",
+      "phase": "after-step1",
+      "source": "current round import proof; never fabricate before case creation"
+    },
+    {
+      "name": "step03-current-scan-valid.json",
+      "phase": "before-entering03",
+      "source": "independent current scan/source audit; draft auditor is not accepted"
+    },
+    {
+      "name": "step03-group-preparation.json",
+      "phase": "before-initial-grouping",
+      "source": "current scan-bound preparation created once by load-review"
+    },
+    {
+      "name": "name-split-prepared.json",
+      "phase": "before-name-rebind",
+      "source": "current resolve-bound UI preparation"
+    }
+  ],
+  "businessStarted": false,
+  "round13Started": false
+}

@@ -1,0 +1,37 @@
+{
+  "status": "TOOLS_ONLY_CHECKS_PASS",
+  "businessStatus": "NOT_RUN",
+  "remoteStatus": "DEPENDENCIES_PASS",
+  "transferFiles": 21,
+  "gatedEntries": 15,
+  "hostDependencyFiles": 134,
+  "hostDependenciesMatch": true,
+  "oldR12Files": 307,
+  "oldR12FilesUnchanged": true,
+  "testRuns": [
+    {
+      "cases": 58,
+      "passed": 58,
+      "source": "check-01/verification-tests.log"
+    },
+    {
+      "cases": 8,
+      "passed": 8,
+      "overlapWithFirst": 3,
+      "source": "tool result: latest transfer-manifest and checked-bootstrap tests"
+    }
+  ],
+  "uniqueTestCases": 63,
+  "independentReview": {
+    "critical": 0,
+    "important": 0
+  },
+  "productCodeModified": false,
+  "productStarted": false,
+  "businessStarted": false,
+  "round13Started": false,
+  "remaining": [
+    "Current source scope remains R12; approved future round requires fresh run binding and regenerated/remote-checked transfer set.",
+    "Host auditor remains DRAFT_NOT_ACCEPTED; no scan/resolve/snapshot business claim."
+  ]
+}

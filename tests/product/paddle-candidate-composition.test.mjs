@@ -54,6 +54,22 @@ function fixture({ conflict = false } = {}) {
     evidenceRoot: join(repo, 'evidence/composition'), baseRef, expectedBaseline, expectedBaselineCount: 3,
     overlayPaths: [FILE, 'python-core/paddle_new.py'], supportPaths: ['tools/build-helper.mjs'] };
 }
+function reviewedFixture() {
+  const args = fixture({ conflict: true });
+  assert.throws(() => composer.composeCandidate(args), /COMPOSITION_CONFLICT/);
+  const report = JSON.parse(readFileSync(join(args.evidenceRoot, 'report.json'), 'utf8'));
+  const conflict = report.conflicts[0];
+  const resolvedPath = 'reviewed/feature.ts';
+  put(args.repoRoot, resolvedPath, BASE.replace('base setting', 'Paddle and R10 reviewed setting'));
+  const approved = { path: FILE, oursSha256: conflict.oursSha256, baseSha256: conflict.baseSha256,
+    r10Sha256: conflict.r10Sha256,
+    conflictSha256: sha(readFileSync(join(args.evidenceRoot, 'conflicts', FILE + '.merge'))),
+    resolvedSha256: sha(readFileSync(join(args.repoRoot, resolvedPath))), resolvedPath };
+  args.sourceRoot = join(args.repoRoot, '.task-work/paddle02/source');
+  args.evidenceRoot = join(args.repoRoot, 'evidence/composition02');
+  args.reviewedResolutions = [approved];
+  return args;
+}
 after(() => {
   for (const root of owned) {
     assert.equal(dirname(resolve(root)), resolve(tmpdir()));
@@ -133,4 +149,24 @@ test('candidate rejects an uncommitted approved source change rather than freezi
   assert.throws(() => composer.composeCandidate(args), /UNCOMMITTED_SOURCE/);
   assert.equal(existsSync(args.sourceRoot), false);
   assert.equal(existsSync(args.evidenceRoot), false);
+});
+
+test('candidate applies only an explicitly reviewed resolution bound to all conflict input and output hashes', () => {
+  const args = reviewedFixture();
+  const report = composer.composeCandidate(args);
+  assert.equal(report.status, 'SOURCE_COMPOSED_BUILD_PENDING');
+  assert.deepEqual(report.conflicts, []);
+  assert.equal(report.reviewedResolutions.length, 1);
+  assert.equal(report.actions.find(row => row.path === FILE).method, 'reviewed-three-way');
+  assert.equal(sha(readFileSync(join(args.sourceRoot, FILE))), args.reviewedResolutions[0].resolvedSha256);
+  assert.equal(readFileSync(join(args.sourceRoot, AGENT), 'utf8'), 'frozen R10 corrected source\r\n');
+});
+
+test('candidate rejects reviewed resolutions when any of the five bound hashes differs', () => {
+  for (const field of ['oursSha256', 'baseSha256', 'r10Sha256', 'conflictSha256', 'resolvedSha256']) {
+    const args = reviewedFixture();
+    args.reviewedResolutions[0][field] = '0'.repeat(64);
+    assert.throws(() => composer.composeCandidate(args), /RESOLUTION_IDENTITY/);
+    assert.equal(existsSync(args.sourceRoot), false);
+  }
 });

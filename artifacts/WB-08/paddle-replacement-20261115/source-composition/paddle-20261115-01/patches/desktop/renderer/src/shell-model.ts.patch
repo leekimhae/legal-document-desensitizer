@@ -1,0 +1,12 @@
+diff --git a/desktop/renderer/src/shell-model.ts b/desktop/renderer/src/shell-model.ts
+--- a/desktop/renderer/src/shell-model.ts
++++ b/desktop/renderer/src/shell-model.ts
+@@ -7,7 +7,7 @@ export const stages = [
+     empty: '将材料放入安全工作区', hint: '尚未读取任何案件文件。', action: '选择文件',
+     prerequisite: '请先创建或打开工作区', available: false },
+   { id: 'recognize', label: '自动解析', note: '点击开始，本机处理', heading: '查看解析与识别建议',
+-    title: '解析与识别', description: '点击开始后自动选择解析方式，再核对敏感信息建议。测试版的 MinerU 仅供合成材料验收。',
++    title: '解析与识别', description: '点击开始后自动选择解析方式，再核对敏感信息建议。测试版的 PaddleOCR 仅供合成材料验收。',
+     detail: '仅处理已安全导入的内部副本。识别建议不等于最终脱敏决定。',
+     empty: '等待导入材料', hint: '没有可供解析的材料，尚未执行识别。', action: '开始解析',
+     prerequisite: '须先导入并解析材料', available: false },

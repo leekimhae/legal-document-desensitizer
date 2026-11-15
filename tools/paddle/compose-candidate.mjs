@@ -108,7 +108,7 @@ function patchFor(evidenceRoot, path, before, after) {
 
 export function composeCandidate({ repoRoot, baselineRoot, sourceRoot, evidenceRoot, baseRef = BASE_REF,
   overlayPaths = PADDLE_OVERLAYS, supportPaths = BUILD_SUPPORT, expectedBaseline, expectedBaselineCount = 315,
-  baselinePinTables = [], baselineEvidence = {} }) {
+  baselinePinTables = [], baselineEvidence = {}, reviewedResolutions = [] }) {
   repoRoot = realpathSync(repoRoot); baselineRoot = realpathSync(baselineRoot);
   sourceRoot = outputPath(sourceRoot); evidenceRoot = outputPath(evidenceRoot);
   ensure(inside(sourceRoot, repoRoot) && inside(evidenceRoot, repoRoot), 'OUTPUT_OUTSIDE_REPOSITORY');
@@ -119,6 +119,20 @@ export function composeCandidate({ repoRoot, baselineRoot, sourceRoot, evidenceR
   ensure(!existsSync(sourceRoot) && !existsSync(evidenceRoot), 'OUTPUT_EXISTS');
   const paths = [...new Set([...overlayPaths, ...supportPaths])];
   for (const path of paths) { safePath(path); ensure(path !== PROTECTED_SOURCE, 'PROTECTED_SOURCE ' + path); }
+  const resolutions = new Map(), usedResolutions = [];
+  const resolutionKeys = ['path', 'oursSha256', 'baseSha256', 'r10Sha256', 'conflictSha256', 'resolvedSha256', 'resolvedPath'].sort();
+  ensure(Array.isArray(reviewedResolutions), 'RESOLUTION_SCHEMA');
+  for (const record of reviewedResolutions) {
+    ensure(record && Object.keys(record).sort().join('|') === resolutionKeys.join('|'), 'RESOLUTION_SCHEMA');
+    safePath(record.path); safePath(record.resolvedPath);
+    ensure(overlayPaths.includes(record.path) && record.path !== record.resolvedPath && !resolutions.has(record.path), 'RESOLUTION_SCOPE');
+    for (const key of resolutionKeys.filter(key => key.endsWith('Sha256')))
+      ensure(/^[0-9a-f]{64}$/.test(record[key]), 'RESOLUTION_SCHEMA ' + key);
+    const bytes = checkedRead(repoRoot, record.resolvedPath);
+    ensure(sha(bytes) === record.resolvedSha256 && !bytes.includes(0)
+      && !/^(<<<<<<< |>>>>>>> )/m.test(normal(bytes)), 'RESOLUTION_IDENTITY ' + record.path);
+    resolutions.set(record.path, { record, bytes });
+  }
   const baseline = sourceInventory(baselineRoot);
   ensure(baseline.length === expectedBaselineCount, 'BASELINE_IDENTITY_FILE_COUNT');
   matches(baseline, expectedBaseline);
@@ -160,7 +174,16 @@ export function composeCandidate({ repoRoot, baselineRoot, sourceRoot, evidenceR
       result = merge.stdout;
       if (merge.status !== 0) {
         writeNew(evidenceRoot, 'conflicts/' + path + '.merge', result);
-        conflicts.push({ path, mergeExitCode, oursSha256: sha(ours), baseSha256: sha(old), r10Sha256: sha(theirs) });
+        const conflict = { path, mergeExitCode, oursSha256: sha(ours), baseSha256: sha(old), r10Sha256: sha(theirs) };
+        const reviewed = resolutions.get(path);
+        if (reviewed) {
+          ensure(reviewed.record.oursSha256 === conflict.oursSha256 && reviewed.record.baseSha256 === conflict.baseSha256
+            && reviewed.record.r10Sha256 === conflict.r10Sha256 && reviewed.record.conflictSha256 === sha(result), 'RESOLUTION_IDENTITY ' + path);
+          result = reviewed.bytes;
+          method = 'reviewed-three-way';
+          usedResolutions.push(reviewed.record);
+          writeNew(evidenceRoot, 'reviewed-resolutions/' + path, result);
+        } else conflicts.push(conflict);
       } else if (normal(result) === normal(theirs)) result = theirs;
       else if (normal(result) === normal(ours)) result = ours;
       const patch = patchFor(evidenceRoot, path, theirs, result);
@@ -170,15 +193,18 @@ export function composeCandidate({ repoRoot, baselineRoot, sourceRoot, evidenceR
     actions.push({ path, method, mergeExitCode, oursSha256: sha(ours), baseSha256: old ? sha(old) : null,
       r10Sha256: theirs ? sha(theirs) : null, resultSha256: sha(result), bytes: result.length });
   }
+  ensure(usedResolutions.length === resolutions.size, 'RESOLUTION_NOT_USED');
   const report = { schemaVersion: 1, task: 'WB08-PADDLE-REPLACE-20261115', createdUtc: new Date().toISOString(),
     status: conflicts.length ? 'SOURCE_MERGE_CONFLICTS' : 'SOURCE_COMPOSED_BUILD_PENDING',
     sourceRoot, baselineRoot, baseCommit: base, rootHead: head, baselineEvidence, baselinePinsChecked,
-    baseline, actions, conflicts, protectedSource: PROTECTED_SOURCE,
+    baseline, actions, conflicts, reviewedResolutions: usedResolutions, protectedSource: PROTECTED_SOURCE,
     preservedBaselineFiles: baseline.filter(row => sha(composed.get(row.path)) === row.sha256).length,
     inputs: [...composed].map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: sha(bytes) })).sort(order),
     baselineUnchanged: false, built: false, runtimeCopied: false, nodeDependenciesCopied: false, vmAccessed: false, r4Started: false };
   matches(sourceInventory(baselineRoot), baseline);
   for (const [path, bytes] of current) ensure(sha(checkedRead(repoRoot, path)) === sha(bytes), 'SOURCE_MOVED_DURING_COMPOSITION ' + path);
+  for (const { record, bytes } of resolutions.values())
+    ensure(sha(checkedRead(repoRoot, record.resolvedPath)) === sha(bytes), 'RESOLUTION_MOVED_DURING_COMPOSITION');
   ensure(git(repoRoot, ['rev-parse', 'HEAD']).toString('utf8').trim() === head, 'HEAD_MOVED_DURING_COMPOSITION');
   report.baselineUnchanged = true;
   if (!conflicts.length) {
@@ -192,23 +218,37 @@ export function composeCandidate({ repoRoot, baselineRoot, sourceRoot, evidenceR
   return report;
 }
 
-export function composeApprovedCandidate(id) {
+export function composeApprovedCandidate(id, { resolutionsPath } = {}) {
   ensure(/^[A-Za-z0-9][A-Za-z0-9_-]{4,100}$/.test(id ?? ''), 'UNIQUE_ID_REQUIRED');
   const previous = join(ROOT, '.task-work/r10-build/r10-20261115-01');
   const freezeBytes = readFileSync(join(previous, 'freeze.json')), buildBytes = readFileSync(join(previous, 'build-verified.json'));
   const freeze = JSON.parse(freezeBytes), build = JSON.parse(buildBytes);
   ensure(sha(freezeBytes) === build.freezeSha256 && build.sourceDelta.length === 0, 'R10_FREEZE_EVIDENCE_CHANGED');
+  let reviewedResolutions = [], resolutionEvidence = {};
+  if (resolutionsPath) {
+    const bytes = checkedRead(ROOT, resolutionsPath), manifest = JSON.parse(bytes);
+    ensure(manifest.schemaVersion === 1 && manifest.reviewedBy === 'root' && Array.isArray(manifest.resolutions)
+      && manifest.resolutions.length > 0 && /^[0-9a-f]{64}$/.test(manifest.sourceConflictReportSha256), 'RESOLUTION_MANIFEST');
+    const reportBytes = checkedRead(ROOT, manifest.sourceConflictReportPath), prior = JSON.parse(reportBytes);
+    ensure(sha(reportBytes) === manifest.sourceConflictReportSha256 && prior.status === 'SOURCE_MERGE_CONFLICTS'
+      && prior.baselineEvidence.freezeSha256 === sha(freezeBytes)
+      && prior.conflicts.map(row => row.path).sort().join('|') === manifest.resolutions.map(row => row.path).sort().join('|'), 'RESOLUTION_REPORT_IDENTITY');
+    reviewedResolutions = manifest.resolutions;
+    resolutionEvidence = { reviewedResolutionManifest: { path: resolutionsPath, sha256: sha(bytes),
+      sourceConflictReportPath: manifest.sourceConflictReportPath, sourceConflictReportSha256: sha(reportBytes) } };
+  }
   return composeCandidate({ repoRoot: ROOT, baselineRoot: join(previous, 'source'),
     sourceRoot: join(ROOT, '.task-work/paddle-build', id, 'source'),
     evidenceRoot: join(ROOT, 'artifacts/WB-08/paddle-replacement-20261115/source-composition', id),
-    expectedBaseline: freeze.inputs, baselinePinTables: ['out/native/MineruIntegrity.cs', 'out/native/SidecarIntegrity.cs'],
+    expectedBaseline: freeze.inputs, reviewedResolutions, baselinePinTables: ['out/native/MineruIntegrity.cs', 'out/native/SidecarIntegrity.cs'],
     baselineEvidence: { freezeSha256: sha(freezeBytes), buildSha256: sha(buildBytes), expectedFiles: 315,
-      nativePins: freeze.pinEvidence.reduce((sum, row) => sum + row.pins.length, 0) } });
+      nativePins: freeze.pinEvidence.reduce((sum, row) => sum + row.pins.length, 0), ...resolutionEvidence } });
 }
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    ensure(process.argv.length === 4 && process.argv[2] === '--id', 'USAGE --id UNIQUE_ID');
-    const report = composeApprovedCandidate(process.argv[3]);
+    ensure((process.argv.length === 4 || process.argv.length === 6) && process.argv[2] === '--id'
+      && (process.argv.length !== 6 || process.argv[4] === '--resolutions'), 'USAGE --id UNIQUE_ID [--resolutions REVIEWED_MANIFEST]');
+    const report = composeApprovedCandidate(process.argv[3], { resolutionsPath: process.argv[5] });
     console.log(JSON.stringify({ status: report.status, sourceRoot: report.sourceRoot, files: report.inputs.length,
       preserved: report.preservedBaselineFiles, actions: report.actions.length }));
   } catch (error) { console.error(error.message); process.exitCode = 1; }

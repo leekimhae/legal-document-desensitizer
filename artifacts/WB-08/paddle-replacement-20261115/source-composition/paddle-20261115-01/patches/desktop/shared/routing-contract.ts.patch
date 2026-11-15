@@ -1,0 +1,19 @@
+diff --git a/desktop/shared/routing-contract.ts b/desktop/shared/routing-contract.ts
+--- a/desktop/shared/routing-contract.ts
++++ b/desktop/shared/routing-contract.ts
+@@ -5,12 +5,12 @@ import { pdfReasonSchema, pdfSampleResultSchema } from './pdf-routing-contract.t
+ 
+ export const routeModeSchema=z.enum(['auto','force-markitdown','force-mineru']);
+ export const routeEngineSchema=z.enum(['markitdown','mineru']);
+-export const routeEngineVersions=Object.freeze({markitdown:'0.1.7',mineru:'3.4.5'} as const);
++export const routeEngineVersions=Object.freeze({markitdown:'0.1.7',mineru:'paddleocr-3.7.0'} as const);
+ export const routeInputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,mode:routeModeSchema,
+  timeoutMs:z.number().int().min(1).max(840000).default(840000)});
+-const attemptSchema=z.strictObject({engine:routeEngineSchema,engineVersion:z.enum(['0.1.7','3.4.5']),durationMs:z.number().int().nonnegative(),status:z.enum(['succeeded','failed','quality-rejected']),jobId:uuidSchema.nullable(),
++const attemptSchema=z.strictObject({engine:routeEngineSchema,engineVersion:z.enum(['0.1.7','3.4.5','paddleocr-3.7.0']),durationMs:z.number().int().nonnegative(),status:z.enum(['succeeded','failed','quality-rejected']),jobId:uuidSchema.nullable(),
+  errorCode:errorCodeSchema.optional(),reasons:z.array(pdfReasonSchema).min(1).max(7).optional()}).superRefine((a,ctx)=>{
+- if(a.engineVersion!==routeEngineVersions[a.engine]||(a.jobId===null&&a.status!=='failed')||(a.status==='succeeded'&&(a.errorCode||a.reasons))||
++ if(!(a.engineVersion===routeEngineVersions[a.engine]||a.engine==='mineru'&&a.engineVersion==='3.4.5')||(a.jobId===null&&a.status!=='failed')||(a.status==='succeeded'&&(a.errorCode||a.reasons))||
+   (a.status==='failed'&&(!a.errorCode||a.reasons))||(a.status==='quality-rejected'&&(a.engine!=='markitdown'||a.errorCode!=='INVALID_RESPONSE')))
+   ctx.addIssue({code:'custom',message:'Invalid attempt'});
+ });

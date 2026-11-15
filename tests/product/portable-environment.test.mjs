@@ -59,7 +59,8 @@ test('normal build exclusions agree without transient residue, and optional resi
   const root = await mkdtemp(join(tmpdir(), 'wb04a-portable-selection-'));
   t.after(() => rm(root, {recursive:true,force:true}));
   for (const path of ['files/engine/__pycache__/cache.pyc', 'files/out/main/test-acceptance.js',
-    'files/dependencies/types.d.ts', 'files/engine/source.py']) {
+    'files/dependencies/types.d.ts', 'files/engine/mineru_adapter.py', 'files/engine/mineru_scored.py',
+    'files/engine/source.py']) {
     const full = join(root,path); await mkdir(join(full,'..'),{recursive:true}); await writeFile(full,'owned synthetic fixture');
   }
   const roots = [{from:'files',to:'files',role:'test'}];

@@ -23,20 +23,34 @@
 // and the failure list is compared as a set in both directions.
 
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-import * as P from '../../tools/portable/profile.mjs';
 import { dependencyClosureIn, relativeClosureIn, specifiersAcross } from '../../tools/portable/deps.mjs';
 import { peImage, readCentralDirectory, readEntry } from '../../tools/portable/zip-read.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+// This suite re-reads the frozen T09.3 archive and its original measurements.
+// Current Paddle packaging invariants are exercised by paddle-packaging-native.
+// Never rewrite the historical ZIP/evidence when the current profile changes.
+const HISTORICAL_SOURCE = '10489eb9f169cf7edc9aed3b36bbff9fda87ff02';
+const historicalSources = new Map();
+function historicalSource(path) {
+  if (!historicalSources.has(path)) {
+    const result = spawnSync('git', ['show', `${HISTORICAL_SOURCE}:${path}`], { cwd: root, encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, `${path}: missing frozen T09.3 source: ${result.stderr}`);
+    historicalSources.set(path, result.stdout.replaceAll('\r\n', '\n'));
+  }
+  return historicalSources.get(path);
+}
+const P = await import('data:text/javascript;base64,' + Buffer.from(historicalSource('tools/portable/profile.mjs')).toString('base64'));
 const artifactPath = join(root, 'artifacts/T09.3/portable-acceptance.json');
 const read = (path) => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
-const digest = (path) => createHash('sha256').update(read(path), 'utf8').digest('hex');
+const digest = (path) => createHash('sha256').update(historicalSource(path), 'utf8').digest('hex');
 const artifact = existsSync(artifactPath) ? JSON.parse(readFileSync(artifactPath, 'utf8')) : null;
 
 const NEGATIVE = /(未|没有|不是|不能|无|不符|不等|不一致|缺失|低于|拒)/;
@@ -152,10 +166,8 @@ test('the launcher shipped in the archive imports exactly the modules the board 
   for (const name of modules) {
     assert.ok(!P.FORBIDDEN_LAUNCHER_MODULES.includes(name), `${name}: is a forbidden import`);
   }
-  // The shipped copy is the one on disk: a launcher edited after the archive was
-  // written would leave this true and the archive stale, so the two are compared.
-  assert.equal(shipped.replaceAll('\r\n', '\n'), read(P.LAUNCHER_SOURCE).replaceAll('\r\n', '\n'),
-    'the launcher inside the archive is not the launcher in the repository');
+  assert.equal(shipped.replaceAll('\r\n', '\n'), historicalSource(P.LAUNCHER_SOURCE),
+    'the archived launcher does not match its frozen source revision');
 });
 
 test('the manifest inside the archive accounts for every entry and every byte', () => {
@@ -402,7 +414,7 @@ test('every check says what it measured in one line, and a failed check does not
     'the self-description sweep is not the last check, so it cannot see the checks after it');
 });
 
-test('every bound source is the file on disk, including this contract test', () => {
+test('every historically bound source matches the frozen revision, including its original contract test', () => {
   const bound = Object.keys(artifact.sourceSha256);
   for (const required of [
     'tools/portable/profile.mjs',
@@ -420,7 +432,7 @@ test('every bound source is the file on disk, including this contract test', () 
   for (const [path, recorded] of Object.entries(artifact.sourceSha256)) {
     assert.ok(recorded !== null, `${path}: bound but missing when the artifact was written`);
     assert.ok(existsSync(resolve(root, path)), `${path}: bound but missing from the checkout`);
-    assert.equal(digest(path), recorded, `${path}: the bound digest is not the file on disk`);
+    assert.equal(digest(path), recorded, `${path}: the bound digest does not match the frozen source`);
   }
   assert.deepEqual(artifact.launcher.missingBindingSources, [], 'a bound source was absent during the run');
 });
@@ -455,10 +467,9 @@ test('the mutation report shows the board would have gone red, on a tree it put 
     assert.ok(Object.keys(mutation.observedDetail).length > 0,
       `${mutation.id}: no failing check explains itself, so the red is unattributable`);
   }
-  // The mutations edit the files that took the readings, so the report has to
-  // show they are back on disk.  A report is never allowed to be the last writer.
+  // Mutation restoration was measured against this same frozen source tree.
   for (const [file, recorded] of Object.entries(report.sourceSha256)) {
     assert.ok(existsSync(resolve(root, file)), `${file}: bound by the report but missing`);
-    assert.equal(digest(file), recorded, `${file}: the report's digest is not the file on disk`);
+    assert.equal(digest(file), recorded, `${file}: the report's digest does not match the frozen source`);
   }
 });

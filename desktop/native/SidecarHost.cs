@@ -19,7 +19,7 @@ sealed class HostFailure : Exception { internal HostFailure(string code) : base(
 public static class SidecarHost {
     const int Maximum = 1048576;
     static readonly bool IsMineru = SidecarIntegrity.Engine == "mineru";
-    static readonly string[] RuntimeRoots = IsMineru ? new[]{".runtime/mineru-3.4.5-cpu"} : new[]{".runtime/python",".runtime/markitdown-0.1.7"};
+    static readonly string[] RuntimeRoots = IsMineru ? new[]{".runtime/paddleocr-cpu"} : new[]{".runtime/python",".runtime/markitdown-0.1.7"};
     // The worker is one file, but it imports its own package: `desensitizer_core`
     // has no `__init__.py`, so the interpreter has to *enumerate* the package
     // directory to find `sensitive/`, and `sensitive/__init__.py` then pulls in
@@ -156,7 +156,7 @@ public static class SidecarHost {
     }
     static void VerifyRuntime() {
         foreach(var pair in SidecarIntegrity.Hashes)VerifyFile(Path.Combine(Install,pair.Key.Replace('/','\\')),pair.Value,-1);
-        if(IsMineru){var locked=RuntimeLock(Path.Combine(Install,"references/mineru/runtime-lock.json"));VerifyTree(Path.Combine(Install,RuntimeRoots[0]),locked["files"]);return;}
+        if(IsMineru){var locked=RuntimeLock(Path.Combine(Install,"references/paddle/runtime-lock.json"));VerifyTree(Path.Combine(Install,RuntimeRoots[0]),locked["files"]);return;}
         string baseLock=Path.Combine(Install,"references/runtime/python-3.12.10-embed-amd64.files.json");string depLock=Path.Combine(Install,"references/markitdown/runtime-lock.json");
         var a=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(baseLock,Utf8));var b=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(depLock,Utf8));
         VerifyTree(Path.Combine(Install,".runtime/python"),a["entries"]);VerifyTree(Path.Combine(Install,".runtime/markitdown-0.1.7"),b["files"]);
@@ -166,7 +166,7 @@ public static class SidecarHost {
             security.AddAccessRule(new FileSystemAccessRule(Sid,FileSystemRights.ReadAndExecute|FileSystemRights.Synchronize,AccessControlType.Allow));}
         if(directory)Directory.SetAccessControl(path,(DirectorySecurity)security);else File.SetAccessControl(path,(FileSecurity)security);
     }
-    static void SetRoots(Dictionary<string,object> d) {Install=Canonical(Text(d,"installRoot"));Recovery=Canonical(Text(d,"recoveryRoot"));PinDirectories(Install);PinDirectories(Recovery);}
+    static void SetRoots(Dictionary<string,object> d) {Install=Canonical(Text(d,"installRoot"));Recovery=Canonical(Text(d,"recoveryRoot"));if(IsMineru&&!Regex.IsMatch(Install,@"^[\x20-\x7e]+$"))Fail("HOST_PATH");PinDirectories(Install);PinDirectories(Recovery);}
     static string InstallKey(){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(Install.ToUpperInvariant()))).Replace("-","");}
     static void RuntimeAcl(bool remove){using(var mutex=new Mutex(false,"Global\\CaseRedactor.SidecarAcl")){bool held=false;try{try{held=mutex.WaitOne(60000);}catch(AbandonedMutexException){held=true;}if(!held)Fail("HOST_BUSY");foreach(string target in Targets)Acl(target,remove);}finally{if(held)mutex.ReleaseMutex();}}}
     static void Prepare(Dictionary<string,object> d) {
@@ -206,7 +206,7 @@ public static class SidecarHost {
             handles=Marshal.AllocHGlobal(IntPtr.Size*5);Marshal.WriteIntPtr(handles,0,ir);Marshal.WriteIntPtr(handles,IntPtr.Size,ow);Marshal.WriteIntPtr(handles,2*IntPtr.Size,ew);Marshal.WriteIntPtr(handles,3*IntPtr.Size,stdoutLog.DangerousGetHandle());Marshal.WriteIntPtr(handles,4*IntPtr.Size,stderrLog.DangerousGetHandle());Check(UpdateProcThreadAttribute(list,0,new IntPtr(0x20002),handles,new IntPtr(IntPtr.Size*5),IntPtr.Zero,IntPtr.Zero));
             string windows=Environment.GetFolderPath(Environment.SpecialFolder.Windows),temp=Path.Combine(ProfileDirectory,"Temp");
             var vars=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase){{"SystemRoot",windows},{"WINDIR",windows},{"TEMP",temp},{"TMP",temp},{"USERPROFILE",ProfileDirectory},{"LOCALAPPDATA",ProfileDirectory},{"APPDATA",ProfileDirectory},{"CASE_REDACTOR_STDOUT_HANDLE",stdoutLog.DangerousGetHandle().ToInt64().ToString(System.Globalization.CultureInfo.InvariantCulture)},{"CASE_REDACTOR_STDERR_HANDLE",stderrLog.DangerousGetHandle().ToInt64().ToString(System.Globalization.CultureInfo.InvariantCulture)}};var block=new StringBuilder();foreach(var item in vars)block.Append(item.Key).Append('=').Append(item.Value).Append('\0');block.Append('\0');env=Marshal.StringToHGlobalUni(block.ToString());
-            string python=Path.Combine(Install,IsMineru?".runtime/mineru-3.4.5-cpu/python/python.exe":".runtime/python/python.exe"),worker=Path.Combine(Install,IsMineru?"python-core/desensitizer_core/mineru_worker.py":"python-core/desensitizer_core/sidecar_worker.py");var startup=new SIX();startup.info.cb=Marshal.SizeOf(startup);startup.info.flags=0x100;startup.info.input=ir;startup.info.output=ow;startup.info.error=ew;startup.attributes=list;
+            string python=Path.Combine(Install,IsMineru?".runtime/paddleocr-cpu/python/python.exe":".runtime/python/python.exe"),worker=Path.Combine(Install,IsMineru?"python-core/desensitizer_core/mineru_worker.py":"python-core/desensitizer_core/sidecar_worker.py");var startup=new SIX();startup.info.cb=Marshal.SizeOf(startup);startup.info.flags=0x100;startup.info.input=ir;startup.info.output=ow;startup.info.error=ew;startup.attributes=list;
             Check(CreateProcessW(python,new StringBuilder(Quote(python)+" -I -B -u "+Quote(worker)),IntPtr.Zero,IntPtr.Zero,true,0x80000|0x400|0x08000000|0x4,env,cwd,ref startup,out pi));
             Check(AssignProcessToJobObject(Job,pi.process));assigned=true;Process=pi.process;pi.process=IntPtr.Zero;
             WorkerInput=Pipe(ref iw,FileAccess.Write);WorkerOutput=Pipe(ref orr,FileAccess.Read);WorkerError=Pipe(ref er,FileAccess.Read);Close(ref ir);Close(ref ow);Close(ref ew);
@@ -790,7 +790,7 @@ public static class SidecarHost {
             if(IsCaseMethod(Method)){ValidateCaseResult(r);}
             else if(IsPublishMethod(Method)){ValidatePublishResult(r);}
             else if(IsAgentMethod(Method)){ValidateAgentResult(r);}
-            else if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!="bff20d4ae2bf202df9f45284b4d43681555a97ed"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");}
+            else if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!=SidecarIntegrity.ModelRevision||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");}
             else if(r.ContainsKey("core")){Keys(r,"core");if(Method=="document.convert"||Method=="document.pdf-sample"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}else if(Method=="document.pdf-sample")ValidateSampleResult(r);else{Keys(r,"output","sha256","sourceSha256","bytes");if(Method=="core.status"||(Text(r,"output")!="document.md"&&Text(r,"output")!="mineru-request.json")||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");Integer(r,"bytes",0,33554432);}}
         else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"MARKITDOWN_RUNTIME_INTEGRITY","MarkItDown 运行环境完整性校验失败。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="document.pdf-sample"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","MARKITDOWN_RUNTIME_INTEGRITY"},code)>=0)Fail("HOST_PROTOCOL");
             // The case methods answer with the *engine's* codes, not this layer's

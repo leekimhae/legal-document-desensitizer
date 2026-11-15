@@ -57,7 +57,7 @@ elif mode=='bad-type':
 time.sleep(120)
 `);
 const trusted=[lock,worker].map(p=>`{"${p}","${hash(readFileSync(join(root,p)))}"}`);
-writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="mineru";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${trusted.join(',')}};}}`);
+writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="mineru";internal const string ModelRevision="${'a'.repeat(64)}";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${trusted.join(',')}};}}`);
 writeFileSync(join(root,'Folder.cs'),`using System;using System.Runtime.InteropServices;class Folder{[DllImport("userenv.dll",CharSet=CharSet.Unicode)]static extern int GetAppContainerFolderPath(string sid,out IntPtr path);static int Main(string[]args){IntPtr p;int h=GetAppContainerFolderPath(args[0],out p);if(h<0)return 1;try{Console.Write(Marshal.PtrToStringUni(p));}finally{Marshal.FreeCoTaskMem(p);}return 0;}}`);
 const compiler=join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
 for(const [name,files] of [['MineruHost',[join(repo,'desktop/native/SidecarHost.cs'),join(root,'Integrity.cs')]],['Folder',[join(root,'Folder.cs')]]]){

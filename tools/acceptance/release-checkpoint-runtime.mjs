@@ -47,6 +47,8 @@ async function createPrivateRuntime(repo, destination, name, transform, pauseSec
       filter: (path) => tree !== 'python-core/desensitizer_core' || !path.split(/[\\/]/u).includes('__pycache__') });
   }
   const integrity = await readFile(join(repo, 'out/native/SidecarIntegrity.cs'), 'utf8');
+  const modelRevision = integrity.match(/ModelRevision\s*=\s*"([a-f0-9]{64})"/u)?.[1];
+  assert.ok(modelRevision, 'PADDLE_MODEL_REVISION');
   const trusted = [...integrity.matchAll(/\{"([^"]+)","([a-f0-9]{64})"\}/gu)].map((match) => match[1]);
   assert.ok(trusted.length >= 20 && trusted.includes('python-core/desensitizer_core/sidecar_worker.py'));
   for (const file of trusted.filter((file) => file.startsWith('references/'))) {
@@ -63,7 +65,7 @@ async function createPrivateRuntime(repo, destination, name, transform, pauseSec
   await cp(join(repo, 'out/native/PathBroker.exe'), join(native, 'PathBroker.exe'));
   const generated = join(native, 'SidecarIntegrity.cs');
   await writeFile(generated, 'namespace CaseRedactor { static class SidecarIntegrity { '
-    + 'internal const string Engine = "markitdown"; internal static readonly '
+    + `internal const string Engine = "markitdown"; internal const string ModelRevision = "${modelRevision}"; internal static readonly `
     + 'System.Collections.Generic.Dictionary<string,string> Hashes = '
     + `new System.Collections.Generic.Dictionary<string,string> {${declarations.join(',')}}; } }\n`);
   const compiler = join(process.env.SystemRoot, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');

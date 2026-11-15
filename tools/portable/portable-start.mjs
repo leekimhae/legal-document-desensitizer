@@ -310,6 +310,10 @@ function selfCheck() {
 
 function main() {
   const args = process.argv.slice(2);
+  if (existsSync(join(ROOT, '.runtime', 'paddleocr-cpu')) && !/^[\x20-\x7e]+$/.test(ROOT)) {
+    process.stdout.write('OCR 安装路径必须只含 ASCII 字符，请重新解压至 C:\\CaseRedactor-Paddle 等英文目录。\n');
+    return 2;
+  }
   if (args.includes('--self-check')) {
     const report = selfCheck();
     process.stdout.write(MARKER + JSON.stringify(report) + '\n');

@@ -46,7 +46,7 @@ export const ARCHIVE_STEM = 'legal-redactor-portable';
  * folder rather than scattering a few hundred files into whatever directory the
  * lawyer happened to select.
  */
-export const ARCHIVE_ROOT = '法律文书脱敏助手-便携版';
+export const ARCHIVE_ROOT = 'CaseRedactor-Paddle';
 
 export const PRODUCT_NAME = '法律文书脱敏助手';
 
@@ -169,28 +169,12 @@ const APP_ROOTS = [
 
 /**
  * What the `full` profile adds: the MarkItDown dependency tree (the import
- * channel's parser dependencies) and the MinerU CPU runtime with its models.
+ * channel's parser dependencies) and the offline PaddleOCR CPU runtime/models.
  */
 const FULL_ONLY_ROOTS = [
   { role: 'runtime', from: '.runtime/markitdown-0.1.7', to: '.runtime/markitdown-0.1.7' },
-  { role: 'runtime', from: '.runtime/mineru-3.4.5-cpu', to: '.runtime/mineru-3.4.5-cpu' },
-  { role: 'basis', from: 'references/mineru', to: 'references/mineru' },
-  // The OCR channel's two integrity inputs.  They are `basis` and not
-  // documentation for the same reason the two locks above are: `MineruHost.exe`
-  // carries their SHA-256 in the table `build-mineru-host.mjs` compiles into it
-  // and refuses to prepare a job when a path it names is missing, while the
-  // packaged `mineru_adapter.py` loads both through `importlib` by absolute path.
-  // Neither the host table nor the adapter can see the tree they used to sit in,
-  // so the archive has to carry them at the same relative spelling.
-  //
-  // They belong to `full` and not to `APP_ROOTS`: the MarkItDown host's table
-  // does not name them, and a light archive ships no OCR runtime for them to
-  // verify.  The rest of `tools/mineru/` stays out because it is acquisition and
-  // maintenance tooling - `acquire.py` reaches the network and `install.ps1`
-  // writes into the runtime - and shipping either would be a bigger promise than
-  // this archive makes.
-  { role: 'basis', from: 'tools/mineru/integrity.py', to: 'tools/mineru/integrity.py' },
-  { role: 'basis', from: 'tools/mineru/model_policy.py', to: 'tools/mineru/model_policy.py' },
+  { role: 'runtime', from: '.runtime/paddleocr-cpu', to: '.runtime/paddleocr-cpu' },
+  { role: 'basis', from: 'references/paddle', to: 'references/paddle' },
 ];
 
 export const PROFILES = [
@@ -204,13 +188,13 @@ export const PROFILES = [
     // archive carries the longer channels.
     without: [
       { path: '.runtime/markitdown-0.1.7', why: 'MarkItDown 依赖树（导入通道的解析依赖）' },
-      { path: '.runtime/mineru-3.4.5-cpu', why: 'MinerU CPU 运行时与模型（OCR 通道）' },
+      { path: '.runtime/paddleocr-cpu', why: 'PaddleOCR CPU 运行时与离线模型（OCR 通道）' },
     ],
   },
   {
     id: 'full',
     label: '完整档',
-    summary: '精简档加解析器依赖树与 MinerU 运行时及模型，用于完整用户旅程',
+    summary: '精简档加解析器依赖树与 PaddleOCR CPU 运行时及离线模型，用于完整用户旅程',
     built: false,
     roots: [...APP_ROOTS, ...FULL_ONLY_ROOTS],
     without: [],
@@ -225,6 +209,11 @@ export const PROFILES = [
  * was working in it.
  */
 export const EXCLUSIONS = [
+  {
+    id: 'legacy-ocr-backend',
+    pattern: /(^|\/)(mineru_adapter|mineru_scored)\.py$/,
+    why: '历史后端源码保留在仓库用于追溯；离线产品仅加载 PaddleOCR',
+  },
   {
     id: 'python-cache',
     pattern: /(^|\/)__pycache__(\/|$)|\.py[co]$/,
@@ -266,6 +255,7 @@ export const EXCLUSIONS = [
  * `debug.log` after a diagnostic run, while a clean dependency install has none.
  */
 export const EXPECTED_BITING_EXCLUSIONS = [
+  'legacy-ocr-backend',
   'python-cache',
   'acceptance-entrypoints',
   'dependency-types',
@@ -277,6 +267,10 @@ export const EXPECTED_BITING_EXCLUSIONS = [
  * checked against the archive itself rather than against the tree it came from.
  */
 export const FORBIDDEN_ENTRY_PATTERNS = [
+  {
+    id: 'legacy-ocr-payload',
+    pattern: /(^|\/)\.runtime\/(mineru[^/]*(\/|$)|paddleocr-cpu\/packages\/(torch(vision|audio|gen)?|functorch|mineru(_vl_utils)?)([./-]|$))/i,
+  },
   { id: 'python-cache', pattern: /(^|\/)__pycache__(\/|$)|\.py[co]$/ },
   { id: 'test-corpus', pattern: /(^|\/)(tests?|fixtures?|__fixtures__)(\/|$)/i },
   { id: 'secret-ish', pattern: /(^|\/)(\.env|\.npmrc|\.netrc|id_rsa|.*\.pem|.*\.pfx|.*\.key)$/i },

@@ -37,7 +37,7 @@ else:
 time.sleep(120)
 `);
 files.push(worker);const hashes=files.map(p=>`{"${p}","${createHash('sha256').update(readFileSync(join(root,p))).digest('hex')}"}`);
-writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="markitdown";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${hashes.join(',')}};}}`);
+writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="markitdown";internal const string ModelRevision="${'a'.repeat(64)}";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${hashes.join(',')}};}}`);
 const compiler=join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
 const build=spawnSync(compiler,['/nologo','/optimize+','/codepage:65001','/platform:x64','/reference:System.Web.Extensions.dll',`/out:${join(root,'SidecarHost.exe')}`,join(repo,'desktop/native/SidecarHost.cs'),join(root,'Integrity.cs')],{encoding:'utf8',windowsHide:true});assert.equal(build.status,0,build.stdout);
 const generatedSha256={probe:hash(readFileSync(join(root,worker))),integrity:hash(readFileSync(join(root,'Integrity.cs'))),binary:hash(readFileSync(join(root,'SidecarHost.exe')))};

@@ -150,6 +150,9 @@ export function instructionsText(profile, facts, roles) {
     '这一个目录里。',
     '',
     '二、怎么启动',
+    '完整档使用随包提供的 PaddleOCR CPU 运行时和固定本地模型，运行时不会联网下载模型。',
+    '请解压到完整路径只含 ASCII 字符的目录，例如 C:\\CaseRedactor-Paddle；',
+    '上级目录和用户名也必须符合要求，中文路径会在加载 OCR 模型前拒绝。',
     `双击 ${P.LAUNCHER_NAME}。`,
     `若想先确认包是完整的，双击 ${P.SELFCHECK_NAME}（等价于带 --self-check 启动）。`,
     '它会逐个核对包内文件的字节数与摘要，打印包内运行时版本，并用包内解释器跑一次',
@@ -174,6 +177,7 @@ export function instructionsText(profile, facts, roles) {
     '六、目录里都是什么',
     '  runtime/electron    包内 Electron 运行时（应用窗口由它承载）',
     '  .runtime/python     包内 Python 解释器（脱敏引擎由它执行）',
+    ...(profile.id === 'full' ? ['  .runtime/paddleocr-cpu  PaddleOCR CPU 解释器、依赖及离线模型'] : []),
     '  python-core/        脱敏引擎源码',
     '  out/                应用构建产物',
     '  references/         完整性清单与第三方许可',
@@ -299,6 +303,12 @@ export function composeArchive(profileId, { rootDir = ROOT, transform, compress 
   // never passes it: a real build always walks.
   const { selected, bites } = selection
     ?? selectRoots(profile.roots, { exclusions: P.EXCLUSIONS, rootDir });
+  // A stray backend dependency is a refused build. Dropping a locked runtime
+  // file silently would leave an archive that fails native integrity checks.
+  for (const { path } of selected) {
+    if (P.FORBIDDEN_ENTRY_PATTERNS.some(rule => rule.id === 'legacy-ocr-payload' && rule.pattern.test(path)))
+      throw Error(`PORTABLE_LEGACY_OCR_PAYLOAD: ${path}`);
+  }
 
   const declaredWithoutTotals = P.NON_ROOT_ENTRIES
     .filter((entry) => entry.composed && !entry.fromTotals).map((entry) => entry.path).sort();

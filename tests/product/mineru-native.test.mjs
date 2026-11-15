@@ -14,8 +14,8 @@ let install, recovery, runtimeFile, lockFile;
 before(() => {
   temp = mkdtempSync(join(tmpdir(), 'mineru-native-test-'));
   install = join(temp, 'install'); recovery = join(temp, 'recovery');
-  runtimeFile = join(install, '.runtime/mineru-3.4.5-cpu/python/python.exe');
-  lockFile = join(install, 'references/mineru/runtime-lock.json');
+  runtimeFile = join(install, '.runtime/paddleocr-cpu/python/python.exe');
+  lockFile = join(install, 'references/paddle/runtime-lock.json');
   mkdirSync(resolve(runtimeFile, '..'), { recursive: true });
   mkdirSync(resolve(lockFile, '..'), { recursive: true }); mkdirSync(recovery);
   const content = Buffer.from('synthetic native lifecycle fixture - never executed');
@@ -25,7 +25,7 @@ before(() => {
 using System; using System.Reflection; using System.Collections.Generic; using System.Web.Script.Serialization;
 class Harness {
  static int Main(string[] args) {
-  var host=Assembly.LoadFrom(args[0]).GetType("CaseRedactor.SidecarHost");
+  var host=Assembly.Load(System.IO.File.ReadAllBytes(args[0])).GetType("CaseRedactor.SidecarHost");
   var flags=BindingFlags.NonPublic|BindingFlags.Static;
   foreach(var key in new[]{"JobId","RequestId","CaseId"}) host.GetField(key,flags).SetValue(null,"11111111-1111-4111-8111-111111111111");
   var value=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(args[2]);
@@ -37,8 +37,8 @@ class Harness {
 }`);
   const compiler = join(process.env.SystemRoot ?? 'C:\\Windows', 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   for (const engine of ['mineru', 'markitdown']) {
-    const entries = engine === 'mineru' ? `{"references/mineru/runtime-lock.json","${createHash('sha256').update(readFileSync(lockFile)).digest('hex')}"}` : '';
-    writeFileSync(join(temp, 'Integrity.cs'), `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine="${engine}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string> {${entries}}; } }`);
+    const entries = engine === 'mineru' ? `{"references/paddle/runtime-lock.json","${createHash('sha256').update(readFileSync(lockFile)).digest('hex')}"}` : '';
+    writeFileSync(join(temp, 'Integrity.cs'), `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine="${engine}"; internal const string ModelRevision="${'a'.repeat(64)}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string> {${entries}}; } }`);
     const result = spawnSync(compiler, ['/nologo', '/codepage:65001', '/platform:x64', '/target:exe', '/reference:System.Web.Extensions.dll', `/out:${join(temp, `${engine}.exe`)}`, resolve('desktop/native/SidecarHost.cs'), join(temp, 'Integrity.cs')], { encoding: 'utf8', windowsHide: true });
     assert.equal(result.status, 0, result.stdout + result.stderr);
   }
@@ -53,7 +53,7 @@ function invoke(engine, method, input) {
 }
 const id = '11111111-1111-4111-8111-111111111111';
 const identity = { protocolVersion: 1, jobId: id, requestId: id, caseId: id };
-const ready = { engine: 'mineru', state: 'ready', device: 'cpu', modelRevision: 'bff20d4ae2bf202df9f45284b4d43681555a97ed', productionReady: false };
+const ready = { engine: 'mineru', state: 'ready', device: 'cpu', modelRevision: 'a'.repeat(64), productionReady: false };
 const result = value => ({ ...identity, type: 'result', sequence: 1, result: value });
 test('compiled MinerU host accepts only its fixed initialized result', () => {
   assert.equal(invoke('mineru', 'WorkerFrame', result(ready)), 'OK');

@@ -10,9 +10,9 @@ const exe = resolve('out/native/SidecarHost.exe');
 let validator;
 before(()=>{
   validator=mkdtempSync(join(tmpdir(),'sidecar-validator-'));
-  writeFileSync(join(validator,'Integrity.cs'),'namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine="markitdown"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>(); } }');
+  writeFileSync(join(validator,'Integrity.cs'),'namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine="markitdown"; internal const string ModelRevision="'+'a'.repeat(64)+'"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>(); } }');
   writeFileSync(join(validator,'Harness.cs'),`using System; using System.Reflection; using System.Collections.Generic; using System.Web.Script.Serialization;
-class Harness { static int Main(string[] a) { var t=Assembly.LoadFrom(a[0]).GetType("CaseRedactor.SidecarHost"); var f=BindingFlags.NonPublic|BindingFlags.Static;
+class Harness { static int Main(string[] a) { var t=Assembly.Load(System.IO.File.ReadAllBytes(a[0])).GetType("CaseRedactor.SidecarHost"); var f=BindingFlags.NonPublic|BindingFlags.Static;
 foreach(var k in new[]{"JobId","RequestId","CaseId"})t.GetField(k,f).SetValue(null,"11111111-1111-4111-8111-111111111111");
 if(a.Length>3)t.GetField("Method",f).SetValue(null,a[3]);
 if(a.Length>4){t.GetField("PublishRollbackTarget",f).SetValue(null,a[4]);t.GetField("PublishTarget",f).SetValue(null,a[4]);}

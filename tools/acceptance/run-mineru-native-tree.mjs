@@ -2,19 +2,38 @@
 // fixture. No production override argument or model access is introduced.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, existsSync, realpathSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
-import { join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { waitForHostEvent } from './native-host-event-wait.mjs';
-const repo=resolve('.'),root=join(repo,'.runtime/t042-native-fixture'),recovery=join(root,'recovery');
+export function nativeFixtureOptions(argv=process.argv.slice(2),repo=realpathSync(resolve('.'))) {
+ const args={};for(let i=0;i<argv.length;i+=2){assert.ok(['--out','--temp-base'].includes(argv[i])&&argv[i+1]&&!args[argv[i]],'OUTPUT_REQUIRED: --out NEW_PADDLE_EVIDENCE [--temp-base ASCII_DIRECTORY]');args[argv[i]]=argv[i+1];}
+ assert.ok(args['--out'],'OUTPUT_REQUIRED');
+ const outputRoot=resolve(repo,args['--out']),allowed=join(repo,'artifacts/WB-08/paddle-replacement-20261115/native-fixture'),part=relative(allowed,outputRoot);
+ assert.ok(part&&!isAbsolute(part)&&part!=='..'&&!part.startsWith('..\\')&&!part.startsWith('../'),'NEW_PADDLE_EVIDENCE_REQUIRED');
+ assert.equal(existsSync(outputRoot),false,'OUTPUT_EXISTS');
+ const temporaryBase=resolve(args['--temp-base']??join(process.env.PUBLIC??'C:\\Users\\Public','Documents'));
+ assert.ok(/^[\x20-\x7e]+$/.test(temporaryBase),'ASCII_TEMPORARY_ROOT_REQUIRED');
+ return {repo,outputRoot,temporaryBase};
+}
+export async function runNativeTreeFixture({repo,outputRoot,temporaryBase}) {
+mkdirSync(temporaryBase,{recursive:true});const owned=mkdtempSync(join(temporaryBase,'paddle-native-tree-'));
+const root=join(owned,'install'),recovery=join(owned,'recovery');
 mkdirSync(recovery,{recursive:true});
-const python=join(root,'.runtime/mineru-3.4.5-cpu/python');mkdirSync(resolve(python,'..'),{recursive:true});
-if(!existsSync(python))cpSync(join(repo,'.runtime/mineru-3.4.5-cpu/python'),python,{recursive:true});
+mkdirSync(dirname(outputRoot),{recursive:true});mkdirSync(outputRoot);
+const python=join(root,'.runtime/paddleocr-cpu/python');mkdirSync(python,{recursive:true});
+// The synthetic probe needs only the carried standard-library interpreter.
+// Production Paddle packages/models are neither copied nor imported here.
+for(const entry of readdirSync(join(repo,'.runtime/python'),{withFileTypes:true})){
+ assert.equal(entry.isSymbolicLink(),false);assert.ok(entry.isFile(),'STANDARD_LIBRARY_FIXTURE_MUST_BE_FLAT');
+ copyFileSync(join(repo,'.runtime/python',entry.name),join(python,entry.name));
+}
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const entries=readdirSync(python).map(name=>{const b=readFileSync(join(python,name));return {path:`python/${name}`,bytes:b.length,sha256:hash(b)};});
-const lock='references/mineru/runtime-lock.json',worker='python-core/desensitizer_core/mineru_worker.py';
+const lock='references/paddle/runtime-lock.json',worker='python-core/desensitizer_core/mineru_worker.py';
 mkdirSync(resolve(root,lock,'..'),{recursive:true});mkdirSync(resolve(root,worker,'..'),{recursive:true});
-writeFileSync(join(root,lock),JSON.stringify({files:entries}));
+writeFileSync(join(root,lock),JSON.stringify({modelRevision:'0'.repeat(64),files:entries}));
 writeFileSync(join(root,worker),String.raw`import os,sys,json,subprocess,time,struct,ctypes,socket
 from pathlib import Path
 def exact(n):
@@ -57,16 +76,16 @@ elif mode=='bad-type':
 time.sleep(120)
 `);
 const trusted=[lock,worker].map(p=>`{"${p}","${hash(readFileSync(join(root,p)))}"}`);
-writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="mineru";internal const string ModelRevision="${'a'.repeat(64)}";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${trusted.join(',')}};}}`);
+writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="mineru";internal const string ModelRevision="${'0'.repeat(64)}";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${trusted.join(',')}};}}`);
 writeFileSync(join(root,'Folder.cs'),`using System;using System.Runtime.InteropServices;class Folder{[DllImport("userenv.dll",CharSet=CharSet.Unicode)]static extern int GetAppContainerFolderPath(string sid,out IntPtr path);static int Main(string[]args){IntPtr p;int h=GetAppContainerFolderPath(args[0],out p);if(h<0)return 1;try{Console.Write(Marshal.PtrToStringUni(p));}finally{Marshal.FreeCoTaskMem(p);}return 0;}}`);
 const compiler=join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
 for(const [name,files] of [['MineruHost',[join(repo,'desktop/native/SidecarHost.cs'),join(root,'Integrity.cs')]],['Folder',[join(root,'Folder.cs')]]]){
   const built=spawnSync(compiler,['/nologo','/optimize+','/codepage:65001','/platform:x64','/reference:System.Web.Extensions.dll',`/out:${join(root,name+'.exe')}`,...files],{windowsHide:true,encoding:'utf8'});
   assert.equal(built.status,0,built.stdout+built.stderr);
 }
-writeFileSync(join(repo,'.runtime/t042-native-ungranted-secret.txt'),'UNGRANTED_SYNTHETIC_CONTENT');
-const rows=[],sourceSha256=Object.fromEntries(['desktop/native/SidecarHost.cs','tools/acceptance/run-mineru-native-tree.mjs','tools/acceptance/native-host-event-wait.mjs'].map(p=>[p,hash(readFileSync(p,'utf8').replace(/\r\n/g,'\n'))]));
-function save(){mkdirSync(join(repo,'artifacts/T04.2'),{recursive:true});writeFileSync(join(repo,'artifacts/T04.2/native-tree.json'),JSON.stringify({task:'T04.2',status:rows.length===5?'passed':'running',syntheticOnly:true,sourceSha256,rows},null,2)+'\n');}
+writeFileSync(join(owned,'t042-native-ungranted-secret.txt'),'UNGRANTED_SYNTHETIC_CONTENT',{flag:'wx'});
+const rows=[],sourceSha256=Object.fromEntries(['desktop/native/SidecarHost.cs','tools/acceptance/run-mineru-native-tree.mjs','tools/acceptance/native-host-event-wait.mjs'].map(p=>[p,hash(readFileSync(join(repo,p),'utf8').replace(/\r\n/g,'\n'))]));
+function save(){writeFileSync(join(outputRoot,'native-tree.json'),JSON.stringify({task:'WB08-PADDLE-NATIVE-FIXTURE',status:rows.length===5?'passed':'running',syntheticOnly:true,fixtureRoot:root,sourceSha256,rows},null,2)+'\n');}
 function host(){
  const child=spawn(join(root,'MineruHost.exe'),[],{windowsHide:true,stdio:'pipe'});let bytes=Buffer.alloc(0),errors='';const events=[];
  child.stdin.on('error',()=>{});child.stderr.on('data',x=>errors+=x);
@@ -77,6 +96,7 @@ function host(){
  return {child,events,done,send,wait};
 }
 async function recover(){const h=host();h.send({type:'host.recover',installRoot:root,recoveryRoot:recovery});await h.wait('recovered');assert.equal(await h.done,0);return h.events.find(e=>e.event==='recovered').jobs;}
+save();
 await recover();
 for(const [index,mode] of ['terminate','parent-eof','host-kill','bad-header','bad-type'].entries()){
  const h=host(),jobId=randomUUID();let prepared;
@@ -102,3 +122,5 @@ for(const [index,mode] of ['terminate','parent-eof','host-kill','bad-header','ba
  }finally{if(h.child.exitCode===null)h.child.kill();await h.done;if(prepared)await recover();}
 }
 save();
+}
+if(process.argv[1]&&realpathSync(process.argv[1])===fileURLToPath(import.meta.url))await runNativeTreeFixture(nativeFixtureOptions());

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\PaddleTest\run_paddle.py", line 55, in <module>
+    ocr = PaddleOCR(use_angle_cls=True, lang="ch", use_gpu=False,
+  File "C:\PaddleTest\venv\lib\site-packages\paddleocr\paddleocr.py", line 671, in __init__
+    super().__init__(params)
+  File "C:\PaddleTest\venv\lib\site-packages\paddleocr\tools\infer\predict_system.py", line 53, in __init__
+    self.text_detector = predict_det.TextDetector(args)
+  File "C:\PaddleTest\venv\lib\site-packages\paddleocr\tools\infer\predict_det.py", line 139, in __init__
+    ) = utility.create_predictor(args, "det", logger)
+  File "C:\PaddleTest\venv\lib\site-packages\paddleocr\tools\infer\utility.py", line 304, in create_predictor
+    predictor = inference.create_predictor(config)
+RuntimeError: (NotFound) Cannot open file C:\Users\–°¿Ó\.paddleocr\whl\det\ch\ch_PP-OCRv4_det_infer/inference.pdmodel, please confirm whether the file is normal.
+  [Hint: Expected static_cast<bool>(fin.is_open()) == true, but received static_cast<bool>(fin.is_open()):0 != true:1.] (at ..\paddle\fluid\inference\api\analysis_predictor.cc:2577)
+

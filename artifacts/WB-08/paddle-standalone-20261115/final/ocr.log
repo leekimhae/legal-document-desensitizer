@@ -1,0 +1,26 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+[2026/11/15 12:14:19] ppocr DEBUG: Namespace(help='==SUPPRESS==', use_gpu=False, use_xpu=False, use_npu=False, use_mlu=False, ir_optim=True, use_tensorrt=False, min_subgraph_size=15, precision='fp32', gpu_mem=500, gpu_id=0, image_dir=None, page_num=0, det_algorithm='DB', det_model_dir='C:\\PaddleTest\\models\\det', det_limit_side_len=960, det_limit_type='max', det_box_type='quad', det_db_thresh=0.3, det_db_box_thresh=0.6, det_db_unclip_ratio=1.5, max_batch_size=10, use_dilation=False, det_db_score_mode='fast', det_east_score_thresh=0.8, det_east_cover_thresh=0.1, det_east_nms_thresh=0.2, det_sast_score_thresh=0.5, det_sast_nms_thresh=0.2, det_pse_thresh=0, det_pse_box_thresh=0.85, det_pse_min_area=16, det_pse_scale=1, scales=[8, 16, 32], alpha=1.0, beta=1.0, fourier_degree=5, rec_algorithm='SVTR_LCNet', rec_model_dir='C:\\PaddleTest\\models\\rec', rec_image_inverse=True, rec_image_shape='3, 48, 320', rec_batch_num=6, max_text_length=25, rec_char_dict_path='C:\\PaddleTest\\venv\\lib\\site-packages\\paddleocr\\ppocr\\utils\\ppocr_keys_v1.txt', use_space_char=True, vis_font_path='./doc/fonts/simfang.ttf', drop_score=0.5, e2e_algorithm='PGNet', e2e_model_dir=None, e2e_limit_side_len=768, e2e_limit_type='max', e2e_pgnet_score_thresh=0.5, e2e_char_dict_path='./ppocr/utils/ic15_dict.txt', e2e_pgnet_valid_set='totaltext', e2e_pgnet_mode='fast', use_angle_cls=True, cls_model_dir='C:\\PaddleTest\\models\\cls', cls_image_shape='3, 48, 192', label_list=['0', '180'], cls_batch_num=6, cls_thresh=0.9, enable_mkldnn=False, cpu_threads=10, use_pdserving=False, warmup=False, sr_model_dir=None, sr_image_shape='3, 32, 128', sr_batch_num=1, draw_img_save_dir='./inference_results', save_crop_res=False, crop_res_save_dir='./output', use_mp=False, total_process_num=1, process_id=0, benchmark=False, save_log_path='./log_output/', show_log=True, use_onnx=False, return_word_box=False, output='./output', table_max_len=488, table_algorithm='TableAttn', table_model_dir=None, merge_no_span_structure=True, table_char_dict_path=None, layout_model_dir=None, layout_dict_path=None, layout_score_threshold=0.5, layout_nms_threshold=0.5, kie_algorithm='LayoutXLM', ser_model_dir=None, re_model_dir=None, use_visual_backbone=True, ser_dict_path='../train_data/XFUND/class_list_xfun.txt', ocr_order_method=None, mode='structure', image_orientation=False, layout=True, table=True, ocr=True, recovery=False, use_pdf2docx_api=False, invert=False, binarize=False, alphacolor=(255, 255, 255), lang='ch', det=True, rec=True, type='ocr', savefile=False, ocr_version='PP-OCRv4', structure_version='PP-StructureV2')
+IMPORTS 2.633062s RENDER 0.044095s INIT 0.812027s
+[2026/11/15 12:14:20] ppocr DEBUG: dt_boxes num : 7, elapsed : 0.2965059280395508
+[2026/11/15 12:14:20] ppocr DEBUG: cls num  : 7, elapsed : 0.06256580352783203
+[2026/11/15 12:14:20] ppocr DEBUG: rec_res num  : 7, elapsed : 0.3335905075073242
+PAGE 1 0.698755s
+合成验收回执
+当事人：澄帆公司
+事由：办公用品采购
+日期：2026年11月12日
+金额：208元
+仅供流程验收
+WB08-FINAL-20261112
+[2026/11/15 12:14:21] ppocr DEBUG: dt_boxes num : 7, elapsed : 0.11864781379699707
+[2026/11/15 12:14:21] ppocr DEBUG: cls num  : 7, elapsed : 0.015213727951049805
+[2026/11/15 12:14:21] ppocr DEBUG: rec_res num  : 7, elapsed : 0.2978672981262207
+PAGE 2 0.446143s
+合成材料清单
+当事人：澄帆公司
+编号：FINAL-SCAN-02
+说明：验收后保留原件
+本页不含真实案件信息
+第2页
+WB08-FINAL-20261112
+{"imports_and_copy_seconds": 2.633062400000199, "render_seconds": 0.044094699999732256, "model_init_seconds": 0.8120270999997956, "ocr_sum_seconds": 1.1448978999997053, "ocr_loop_seconds": 1.1491812000003847, "cold_pipeline_seconds": 4.671086400000604, "excludes": "installation and model downloads; includes imports, copy, render, init and OCR"}

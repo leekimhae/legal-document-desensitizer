@@ -1,0 +1,78 @@
+{
+  "status": "EVIDENCE_VALID",
+  "pages": [
+    {
+      "page": 1,
+      "ocr_seconds": 0.6987552999999025,
+      "expected": [
+        "合成验收回执",
+        "当事人：澄帆公司",
+        "事由：办公用品采购",
+        "日期：2026年11月12日",
+        "金额：208元",
+        "仅供流程验收",
+        "WB08-FINAL-20261112"
+      ],
+      "actual": [
+        "合成验收回执",
+        "当事人：澄帆公司",
+        "事由：办公用品采购",
+        "日期：2026年11月12日",
+        "金额：208元",
+        "仅供流程验收",
+        "WB08-FINAL-20261112"
+      ],
+      "reference_characters": 69,
+      "edits": 0,
+      "exact_after_nfkc_whitespace": true
+    },
+    {
+      "page": 2,
+      "ocr_seconds": 0.44614259999980277,
+      "expected": [
+        "合成材料清单",
+        "当事人：澄帆公司",
+        "编号：FINAL-SCAN-02",
+        "说明：验收后保留原件",
+        "本页不含真实案件信息",
+        "第2页",
+        "WB08-FINAL-20261112"
+      ],
+      "actual": [
+        "合成材料清单",
+        "当事人：澄帆公司",
+        "编号：FINAL-SCAN-02",
+        "说明：验收后保留原件",
+        "本页不含真实案件信息",
+        "第2页",
+        "WB08-FINAL-20261112"
+      ],
+      "reference_characters": 72,
+      "edits": 0,
+      "exact_after_nfkc_whitespace": true
+    }
+  ],
+  "checks": {
+    "company_occurrences": 2,
+    "company_each_page": true,
+    "date": true,
+    "amount": true,
+    "identifier": true,
+    "footer_occurrences": 2
+  },
+  "reference_characters": 141,
+  "character_edits": 0,
+  "character_accuracy_nfkc_whitespace": 1,
+  "all_requested_fields": true,
+  "timing": {
+    "imports_and_copy_seconds": 2.633062400000199,
+    "render_seconds": 0.044094699999732256,
+    "model_init_seconds": 0.8120270999997956,
+    "ocr_sum_seconds": 1.1448978999997053,
+    "ocr_loop_seconds": 1.1491812000003847,
+    "cold_pipeline_seconds": 4.671086400000604,
+    "excludes": "installation and model downloads; includes imports, copy, render, init and OCR"
+  },
+  "process_wall_seconds": 6.0490867999999995,
+  "limitation": "Two synthetic pages only; NFKC and whitespace normalization; visual review recorded separately."
+}

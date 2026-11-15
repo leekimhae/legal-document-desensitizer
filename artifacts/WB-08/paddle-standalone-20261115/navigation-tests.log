@@ -1,0 +1,33 @@
+✔ project entry links resolve inside this checkout without requiring local runtime assets (2083.3938ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (43.5159ms)
+✖ initial project guidance remains bounded as historical records accumulate (1.535ms)
+✔ Git ignores new root-level deliveries and keeps the WB08 prerequisite documents tracked (141.1088ms)
+✔ WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze (47.6941ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2439.915
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\project-navigation.test.mjs:46:1
+✖ initial project guidance remains bounded as historical records accumulate (1.535ms)
+  AssertionError [ERR_ASSERTION]: docs/项目导航.md exceeds its startup reading budget (8192 bytes)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

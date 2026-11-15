@@ -3554,7 +3554,7 @@
                 },
                 "modelRevision": {
                   "type": "string",
-                  "const": "bff20d4ae2bf202df9f45284b4d43681555a97ed"
+                  "pattern": "^[a-f0-9]{64}$"
                 },
                 "productionReady": {
                   "type": "boolean",

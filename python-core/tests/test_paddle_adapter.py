@@ -167,6 +167,41 @@ class PaddleAdapterTests(unittest.TestCase):
                 with self.assertRaises(a.PaddleError):
                     a._model_directories(lock)
 
+    def test_runtime_accepts_embedded_pth_paths_and_rejects_added_import_roots(self):
+        a = self.module()
+        pth = (REPO / '.runtime/paddleocr-cpu/python/python310._pth').read_text('utf-8')
+        entries = [line.strip() for line in pth.splitlines()
+                   if line.strip() and not line.lstrip().startswith(('#', 'import '))]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runtime = root / '.runtime/paddleocr-cpu'
+            lock = fixture(runtime)
+            locked = root / 'references/paddle/runtime-lock.json'
+            locked.parent.mkdir(parents=True)
+            locked.write_text(json.dumps(lock), encoding='utf-8')
+            paths = [str(root / 'python-core'), *(str(runtime / 'python' / line) for line in entries)]
+            modules = {name: value for name, value in sys.modules.items() if name.split('.')[0]
+                       not in {'paddle', 'paddleocr', 'paddlex', 'numpy', 'cv2',
+                               'torch', 'transformers', 'mineru', 'mineru_vl_utils'}}
+            for injected in (False, True):
+                with self.subTest(injected=injected), patch.object(a, 'REPO', root), \
+                        patch.object(a, 'RUNTIME', runtime), patch.object(a, 'LOCK', locked), \
+                        patch.object(a, 'is_confined_job', return_value=True), \
+                        patch.object(a, '_install_offline_guards', return_value=[]), \
+                        patch.object(a, '_load_client', return_value=object()), \
+                        patch.object(sys, 'version_info', (3, 10, 11)), \
+                        patch.object(sys, 'flags', types.SimpleNamespace(isolated=True)), \
+                        patch.object(sys, 'executable', str(runtime / 'python/python.exe')), \
+                        patch.object(sys, 'path', paths + ([str(root / 'unreviewed-packages')] if injected else [])), \
+                        patch.object(sys, 'modules', modules):
+                    if injected:
+                        with self.assertRaises(a.PaddleError) as error:
+                            a.initialize(lambda *_: None)
+                        self.assertEqual(error.exception.code, 'RUNTIME_INTEGRITY')
+                    else:
+                        ready = a.initialize(lambda *_: None)
+                        self.assertEqual(ready['modelRevision'], REVISION)
+
     def test_loader_configures_only_bundled_models_and_cpu_without_geometry_changes(self):
         a = self.module()
         with tempfile.TemporaryDirectory() as directory:

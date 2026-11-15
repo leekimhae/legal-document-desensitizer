@@ -234,7 +234,7 @@ def _verify_runtime():
             or not str(RUNTIME).isascii()):
         _fail()
     allowed = {os.path.normcase(str(path)) for path in (REPO / 'python-core', RUNTIME / 'python',
-        RUNTIME / 'python/python310.zip', RUNTIME / 'python/Lib/site-packages')}
+        RUNTIME / 'python/python310.zip', RUNTIME / 'python/Lib', RUNTIME / 'python/Lib/site-packages')}
     if (any(os.path.normcase(str(Path(path).absolute())) not in allowed for path in sys.path)
             or any(name.split('.')[0] in {'paddle', 'paddleocr', 'paddlex', 'numpy', 'cv2',
                 'torch', 'transformers', 'mineru', 'mineru_vl_utils'} for name in sys.modules)):

@@ -184,6 +184,13 @@ public static class SidecarHost {
     static void Close(ref IntPtr h) {if(h!=IntPtr.Zero){CloseHandle(h);h=IntPtr.Zero;} }
     static FileStream Pipe(ref IntPtr h,FileAccess access) {var result=new FileStream(new SafeFileHandle(h,true),access,4096,false);h=IntPtr.Zero;return result; }
     static string Quote(string value) { return "\""+value.Replace("\"","\\\"")+"\""; }
+    static string BuildWorkerEnvironment(string windows,string temp,string profileDirectory,long stdoutHandle,long stderrHandle) {
+        var vars=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase){{"SystemRoot",windows},{"WINDIR",windows},{"TEMP",temp},{"TMP",temp},{"USERPROFILE",profileDirectory},{"LOCALAPPDATA",profileDirectory},{"APPDATA",profileDirectory},{"CASE_REDACTOR_STDOUT_HANDLE",stdoutHandle.ToString(System.Globalization.CultureInfo.InvariantCulture)},{"CASE_REDACTOR_STDERR_HANDLE",stderrHandle.ToString(System.Globalization.CultureInfo.InvariantCulture)}};
+        // Paddle imports read PATH directly. Keep its search rooted in Windows;
+        // never inherit caller, current-directory, user or development entries.
+        if(IsMineru)vars.Add("PATH",Path.Combine(windows,"System32"));
+        var block=new StringBuilder();foreach(var item in vars)block.Append(item.Key).Append('=').Append(item.Value).Append('\0');block.Append('\0');return block.ToString();
+    }
     static void Run(Dictionary<string,object> d) {
         if(!Prepared||Started)Fail("HOST_STATE");
         if(IsMineru)Keys(d,"protocolVersion","type","jobId");else Keys(d,"protocolVersion","type","jobId","workingDirectory");
@@ -205,7 +212,7 @@ public static class SidecarHost {
             Check(UpdateProcThreadAttribute(list,0,new IntPtr(0x20009),caps,new IntPtr(Marshal.SizeOf(capability)),IntPtr.Zero,IntPtr.Zero));
             handles=Marshal.AllocHGlobal(IntPtr.Size*5);Marshal.WriteIntPtr(handles,0,ir);Marshal.WriteIntPtr(handles,IntPtr.Size,ow);Marshal.WriteIntPtr(handles,2*IntPtr.Size,ew);Marshal.WriteIntPtr(handles,3*IntPtr.Size,stdoutLog.DangerousGetHandle());Marshal.WriteIntPtr(handles,4*IntPtr.Size,stderrLog.DangerousGetHandle());Check(UpdateProcThreadAttribute(list,0,new IntPtr(0x20002),handles,new IntPtr(IntPtr.Size*5),IntPtr.Zero,IntPtr.Zero));
             string windows=Environment.GetFolderPath(Environment.SpecialFolder.Windows),temp=Path.Combine(ProfileDirectory,"Temp");
-            var vars=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase){{"SystemRoot",windows},{"WINDIR",windows},{"TEMP",temp},{"TMP",temp},{"USERPROFILE",ProfileDirectory},{"LOCALAPPDATA",ProfileDirectory},{"APPDATA",ProfileDirectory},{"CASE_REDACTOR_STDOUT_HANDLE",stdoutLog.DangerousGetHandle().ToInt64().ToString(System.Globalization.CultureInfo.InvariantCulture)},{"CASE_REDACTOR_STDERR_HANDLE",stderrLog.DangerousGetHandle().ToInt64().ToString(System.Globalization.CultureInfo.InvariantCulture)}};var block=new StringBuilder();foreach(var item in vars)block.Append(item.Key).Append('=').Append(item.Value).Append('\0');block.Append('\0');env=Marshal.StringToHGlobalUni(block.ToString());
+            env=Marshal.StringToHGlobalUni(BuildWorkerEnvironment(windows,temp,ProfileDirectory,stdoutLog.DangerousGetHandle().ToInt64(),stderrLog.DangerousGetHandle().ToInt64()));
             string python=Path.Combine(Install,IsMineru?".runtime/paddleocr-cpu/python/python.exe":".runtime/python/python.exe"),worker=Path.Combine(Install,IsMineru?"python-core/desensitizer_core/mineru_worker.py":"python-core/desensitizer_core/sidecar_worker.py");var startup=new SIX();startup.info.cb=Marshal.SizeOf(startup);startup.info.flags=0x100;startup.info.input=ir;startup.info.output=ow;startup.info.error=ew;startup.attributes=list;
             Check(CreateProcessW(python,new StringBuilder(Quote(python)+" -I -B -u "+Quote(worker)),IntPtr.Zero,IntPtr.Zero,true,0x80000|0x400|0x08000000|0x4,env,cwd,ref startup,out pi));
             Check(AssignProcessToJobObject(Job,pi.process));assigned=true;Process=pi.process;pi.process=IntPtr.Zero;

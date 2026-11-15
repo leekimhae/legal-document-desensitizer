@@ -1,0 +1,147 @@
+{
+  "task": "WB08-R13-STEP03-HOST-AUDIT",
+  "run": "full13-20261115-01",
+  "status": "IMPLEMENTED_AND_VERIFIED_PENDING_INDEPENDENT_REVIEW",
+  "tools": [
+    {
+      "name": "audit-current-step03.mjs",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\audit-current-step03.mjs",
+      "archived": "source/audit-current-step03.mjs",
+      "bytes": 20269,
+      "sha256": "f4bf12aa4ee7399cc989f116f1030f91cb8e13cbf6666bd6caed0adc308c001b"
+    },
+    {
+      "name": "step03-guard.mjs",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\step03-guard.mjs",
+      "archived": "source/step03-guard.mjs",
+      "bytes": 7688,
+      "sha256": "19ff8f1c38f4c5c8d11b3535bf9cbbda009164a883842624995db7a6854ed086"
+    },
+    {
+      "name": "step03-readiness.ps1",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\step03-readiness.ps1",
+      "archived": "source/step03-readiness.ps1",
+      "bytes": 2276,
+      "sha256": "88ac78b1b4e80412baec972659625bd24214c9074511bf734e1e8ef8d426b0c4"
+    },
+    {
+      "name": "test-audit-current-step03.mjs",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\test-audit-current-step03.mjs",
+      "archived": "source/test-audit-current-step03.mjs",
+      "bytes": 14136,
+      "sha256": "b2a37f6875b8c14f8a0e41d28284c9ae62d191390f24f248dac8261ac74c5ebc"
+    },
+    {
+      "name": "test-step03-guard.mjs",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\test-step03-guard.mjs",
+      "archived": "source/test-step03-guard.mjs",
+      "bytes": 7845,
+      "sha256": "c3765ee4b4937d50047507a477c80de0b9ecdd1f88413fdf456a3452671e69a6"
+    },
+    {
+      "name": "test-real-ocr-step03.mjs",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\test-real-ocr-step03.mjs",
+      "archived": "source/test-real-ocr-step03.mjs",
+      "bytes": 1528,
+      "sha256": "cf66b592c43f891c8773b326fc15088c984faf083d98a8e0d145b150cc6503e6"
+    },
+    {
+      "name": "prepare-r12-snapshot-sample.ps1",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\prepare-r12-snapshot-sample.ps1",
+      "archived": "source/prepare-r12-snapshot-sample.ps1",
+      "bytes": 4093,
+      "sha256": "2b9f69c4b2902d4a810db9860da5d4886406efcaa77e8c581610892e5e7c65f3"
+    },
+    {
+      "name": "verify-real-step03-samples.mjs",
+      "canonicalSource": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\verify-real-step03-samples.mjs",
+      "archived": "source/verify-real-step03-samples.mjs",
+      "bytes": 3847,
+      "sha256": "bafc26f0d46a21b1e71ed3f1b7fcd94a7a263e791595b4cc4413c44a8af6b0aa"
+    }
+  ],
+  "schemas": [
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\activation-contract.ts",
+      "bytes": 6582,
+      "sha256": "2a4b5fb073b847c54fa381c660c57cdd33bd45495242234d36080f72e771b8bf"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\electron\\case\\commit-container.ts",
+      "bytes": 5596,
+      "sha256": "3b13760c35f0ab0970000225bcc44d22260b1cd7d4331e6d14fc1dd6be29b393"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\electron\\case\\generation-ledger.ts",
+      "bytes": 4540,
+      "sha256": "999cfa09fc23a894407acfa0332f2a2aae40b17433643df95d5f36ff26fe7855"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\electron\\ipc\\strict-json.ts",
+      "bytes": 907,
+      "sha256": "f60b28178c0a9671a0000145ddc2db14c91c8b462b1d7a7c837bc3758cb5adac"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\sensitive-contract.ts",
+      "bytes": 143867,
+      "sha256": "693c499dfb086edec79c20cf8c91693cfab9d1da812e048fbe37d887702f3ad9"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\case-contract.ts",
+      "bytes": 34684,
+      "sha256": "cfe7eb27df861db092038f2d4fa7132dfd2ff90f75d8233f4d3f1f4eba1a4a8a"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\routing-contract.ts",
+      "bytes": 7095,
+      "sha256": "528ed1c3b024afd8ce7e845ce5180e3b31cc7e107b46c1c480f9a3dd86dcd8b6"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\ocr-contract.ts",
+      "bytes": 9989,
+      "sha256": "7062b892e0d98df96396b32ed56845b77937629904725cf083692fd33f1d3683"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\ipc-contract.ts",
+      "bytes": 4661,
+      "sha256": "969e35f4fa0ecd1784677869c8e629badac6c7cb8dd634a4f04eb08b5244e9d3"
+    },
+    {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\paddle-build\\paddle-20261115-05\\source\\desktop\\shared\\source-binding.ts",
+      "bytes": 3225,
+      "sha256": "ed494d92e37674a8640e9c24212cec5f0a04126298f537bd090b593d7f593cf3"
+    }
+  ],
+  "canonicalProofConsumer": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r4-full13-review\\step03-assertions.ps1",
+    "sha256": "0d183e497854357c45c8aec0e583188987c700d2f0efbe9315dd029d795596bd",
+    "function": "Assert-R13CurrentScanProof",
+    "integrationTest": "PASS"
+  },
+  "usage": "node .task-work/r4-full13-review/audit-current-step03.mjs <actual-capture-review.json> <actual-step02-settled-originals.json> <actual-step01-materials.json> [new-facts-output.json] [new-step03-current-scan-valid.json]",
+  "outputs": {
+    "overall": "FACTS_ONLY; step3Pass:false",
+    "scanProof": "Only strict R13 with current scan, effective policy digest and six independent parsed-source bindings produces CURRENT_SCAN_VALID.",
+    "guardFacts": "Derived current scan/resolve state and actual evidence path/SHA refs; UI panel capture must still be supplied separately."
+  },
+  "modes": {
+    "default": "strict-r13: real directory enumerationComplete, no reparse, full sources/activation chain/container/settled ledger required",
+    "historical": "Explicit API compatibility audit only; no R13 admission proof in either historical mode."
+  },
+  "verification": {
+    "finalTests": 28,
+    "passed": 28,
+    "failed": 0,
+    "nodeSyntaxFiles": 6,
+    "powerShellSyntaxFiles": 2,
+    "realHistoricalSamples": 2,
+    "originalSampleInputsUnchanged": true
+  },
+  "limits": [
+    "Archived sources are evidence copies; canonical execution paths are .task-work/r4-full13-review and pinned paddle-build source.",
+    "No VM/product/native broker/controller/IPC/business action was called. Only pure parsers/assertions and immutable host evidence were used.",
+    "No original IPC frame or live atomic snapshot is claimed. UI_READY is possible only after a valid resolve and successful current ReviewPanel UI, never a complete R4 PASS.",
+    "Historical R12 adapter is labelled derived from the original closed 31-file snapshot and verified ZIP; R09 legacy coverage does not claim unseen successors absent."
+  ],
+  "gitCommitCreated": false
+}

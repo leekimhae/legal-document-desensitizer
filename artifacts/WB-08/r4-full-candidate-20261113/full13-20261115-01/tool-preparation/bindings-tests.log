@@ -1,0 +1,35 @@
+✔ run13 identity is exact, C5 pins remain unchanged (2.3409ms)
+✖ only connection service keeps12; no old run/output/functions in operational sources (6.4225ms)
+✔ 21 closure is byte exact and all15 entries gate before source helper load (4.6839ms)
+✔ new bootstrap is short and pins manifest/wrapper for all15 entries (6.7154ms)
+✔ helper archive manifest never contains raw gated entries and shares exact pinned helpers (4.5613ms)
+✔ parse remains02, scan submit stays once and entry3 must validate current scan before03 (0.6914ms)
+✔ position helpers cannot invoke controls or navigate, and preserve scope/status (0.4618ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.3521
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\r4-full-candidate-20261113\full13-20261115-01\tool-preparation\r13-bindings.test.mjs:10:1
+✖ only connection service keeps12; no old run/output/functions in operational sources (6.4225ms)
+  AssertionError [ERR_ASSERTION]: r4-full13-review/prepare-r12-snapshot-sample.ps1
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/tool-preparation/r13-bindings.test.mjs:13:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "param([Parameter(Mandatory=$true)][string]$OutputPath)\n# Host-only historical fixture adapter. Reads the sealed R12 ZIP and original\n# manifest; writes one explicitly derived sample, never modifies original data.\n$ErrorActionPreference='Stop'\nAdd-Type -AssemblyName System.IO.Compression.FileSystem\n$root=Join-Path (Get-Location) 'artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01'\n$zipPath=Join-Path $root 'r4-attempt12-evidence-20261115-02.zip'\n$manifestPath=Join-Path $root 'protection-and-snapshot.json'\n$archiveManifest=Get-Content -LiteralPath (Join-Path $root 'guest-evidence-manifest.json') -Raw|ConvertFrom-Json\n$zipSha=(Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()\nif($zipSha -cne $archiveManifest.sha256){throw 'R12_SAMPLE_ARCHIVE_SHA_DIFFERS'}\n$manifestBytes=[IO.File]::ReadAllBytes($manifestPath)\n$manifest=[Text.Encoding]::UTF8.GetString($manifestBytes).TrimStart([char]0xfeff)|ConvertFrom-Json\n$step01=Get-Content -LiteralPath (Join-Path $root 'step01-materials.json') -Raw|ConvertFrom-Json\nif(!$manifest.pass -or $manifest.run -cne 'full12-20261115-01' -or $manifest.newCaseSnapshot.source -cne $step01.workspace.caseRoot){throw 'R12_SAMPLE_MANIFEST_BINDING'}\n$zip=[IO.Compression.ZipFile]::OpenRead($zipPath)\nfunction Read-SampleZipBytes([string]$Name){\n $matches=@($zip.Entries|Where-Object {$_.FullName -ceq $Name})\n if($matches.Count -ne 1){throw ('R12_SAMPLE_ZIP_ENTRY_COUNT '+$Name)}\n $stream=$matches[0].Open();$memory=[IO.MemoryStream]::new()\n try{$stream.CopyTo($memory);return ,$memory.ToArray()}finally{$stream.Dispose();$memory.Dispose()}\n}\nfunction SampleSha([byte[]]$Bytes){$a=[Security.Cryptography.SHA256]::Create();try{[BitConverter]::ToString($a.ComputeHash($Bytes)).Replace('-','').ToLowerInvariant()}finally{$a.Dispose()}}\ntry{\n if((SampleSha (Read-SampleZipBytes 'protection-and-snapshot.json')) -cne (SampleSha $manifestBytes)){throw 'R12_SAMPLE_MANIFEST_RAW_DIFFERS'}\n $caseEntries=@($zip.Entries|Where-Object {$_.FullName.StartsWith('new-case-after-normal-close/',[StringComparison]::Ordinal) -and !$_.FullName.EndsWith('/')})\n $files=@($manifest.newCaseSnapshot.files)\n if($caseEntries.Count -ne $files.Count -or @($files.relativePath|Select-Object -Unique).Count -ne $files.Count){throw 'R12_SAMPLE_FILE_CLOSURE_DIFFERS'}\n $sources=@(foreach($file in $files){\n   if($file.sourceStable -ne $true){throw 'R12_SAMPLE_SOURCE_NOT_STABLE'}\n   $relative=$file.relativePath.Replace('\\','/')\n   if($relative -match '(^|/)\\.\\.(/|$)' -or $relative.StartsWith('/')){throw 'R12_SAMPLE_BAD_RELATIVE_PATH'}\n   $bytes=Read-SampleZipBytes ('new-case-after-normal-close/'+$relative)\n   if($bytes.Length -ne $file.bytes -or (SampleSha $bytes) -cne $file.sha256){throw ('R12_SAMPLE_ORIGINAL_BYTES_DIFFERS '+$relative)}\n   [ordered]@{path=Join-Path $step01.workspace.caseRoot $relative;bytes=$bytes.Length;sha256=$file.sha256;base64=[Convert]::ToBase64String($bytes);stable=$true;readComplete=$true}\n })\n $sample=[ordered]@{run='full12-20261115-01';workspaceId=$step01.workspace.workspaceId;caseRoot=$step01.workspace.caseRoot;publishRoot=$step01.workspace.publishRoot;\n   complete=$true;errors=@();sources=$sources;compatibilityOnly=$true;derivedFromSavedSnapshot=$true;\n   provenance=[ordered]@{archive=$zipPath;archiveSha256=$zipSha;manifest=$manifestPath;manifestSha256=SampleSha $manifestBytes;fileCount=$sources.Count};\n   limits=@('Derived historical file-list adapter, not a live capture-review invocation or original IPC.','Original snapshot manifest and every selected ZIP byte were verified before creating this adapter.')}\n $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($sample|ConvertTo-Json -Depth 14))\n $stream=[IO.File]::Open([IO.Path]::GetFullPath($OutputPath),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)\n try{$stream.Write($bytes,0,$bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}\n [ordered]@{status='DERIVED_COMPATIBILITY_SAMPLE_ONLY';output=[IO.Path]::GetFullPath($OutputPath);files=$sources.Count;sha256=SampleSha $bytes}|ConvertTo-Json\n}finally{$zip.Dispose()}\n",
+    expected: /full12-|r4-full12|r12-control|\bR12|第12次|\b(?:Get|Find|Set|Invoke|Send|Confirm)-R4[A-Z]/u,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

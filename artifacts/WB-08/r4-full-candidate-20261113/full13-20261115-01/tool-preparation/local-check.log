@@ -1,0 +1,8 @@
+Exception calling "Move" with "2" argument(s): "Access to the path is denied."
+At C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\r4-full-candidate-20261113\full13-20261115-01\tool-preparation\che
+ck-local-tools.ps1:23 char:1
++ [IO.File]::Move((Join-Path $temp 'round-bindings.ps1'),(Join-Path $te ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccessException
+ 

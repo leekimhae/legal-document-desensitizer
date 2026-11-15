@@ -1,0 +1,16 @@
+{
+  "reviewerAgent": "/root/fix_test_volume_probe",
+  "basis": "Independent read-only review messages in the current task; reviewer also read final 29/29 log without rerunning.",
+  "reviewedAuditSha256": "e69761bea0d5979b0d39695f8b76f5c6994506b43da7e952e2a85bb32554f8b1",
+  "status": "NO_REMAINING_CRITICAL_OR_IMPORTANT",
+  "resolvedImportant": {
+    "issue": "A schema-valid enabled subset could retain the default policyDigest after internally valid container/activation/ledger rehashing.",
+    "red": "Real R09 captured bytes were mutated only in memory; schema and rehashed chain remained valid; expected exception was initially missing.",
+    "fix": "For a non-stale scan compare the complete enabled sets after catalog-order normalization; current resolve uses the same normalization. Python resolve_policy normalizes order while TS policy schema permits another order.",
+    "green": "The real-memory counterexample is rejected with SCAN_EFFECTIVE_POLICY_ENABLED_MISMATCH. Final related tests 29/29 and both real historical samples pass."
+  },
+  "limits": [
+    "Read-only review and mocks do not claim actual R13 UI/native/VM operation.",
+    "Pure guard never reports Step3 PASS; readiness capture must still handle actual missing groups/buttons/alerts truthfully."
+  ]
+}

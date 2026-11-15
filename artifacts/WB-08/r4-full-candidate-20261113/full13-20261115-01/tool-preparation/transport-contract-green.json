@@ -1,0 +1,33 @@
+{
+  "vmCalls": 0,
+  "status": "PASS",
+  "oldPathRejected": true,
+  "paths": [
+    {
+      "guest": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\r13-tools-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.zip",
+      "host": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-r4-12-20261115\\outbox\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-R13-step03-tools-01.zip",
+      "action": "stage-file"
+    },
+    {
+      "guest": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\r13-tools-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ps1",
+      "host": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-r4-12-20261115\\outbox\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-extract-and-verify-step03.ps1",
+      "action": "stage-file"
+    },
+    {
+      "guest": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\r13-tools-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "host": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-r4-12-20261115\\outbox\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-existing-preparation-inventory.json",
+      "action": "stage-file"
+    },
+    {
+      "guest": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full13-20261115-01\\remote-21-dependency-check.json",
+      "host": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-r4-12-20261115\\inbox\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-remote-21-dependency-check.json",
+      "action": "fetch-file"
+    }
+  ],
+  "businessCalls": 0,
+  "brokerCalls": 0,
+  "encodedLength": 2216,
+  "productStarted": false,
+  "commonSha256": "2f963e977621cbe3c0c34fe787aa1c1b35224d4def2692d4473c2c5276005b5f",
+  "sourceSha256": "1313f355f1dc6849e4398c864606ca58735b8dd08af3dda000c5daab9e028ead"
+}

@@ -1,0 +1,6 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import {checkedBootstrap} from '../../../../../tools/wb08/r4-step03/checked-bootstrap.mjs';
+const a=path.dirname(fileURLToPath(import.meta.url)),transfer=path.join(a,'step03-transfer'),to=path.join(a,'checked-entries');fs.mkdirSync(to);
+const manifest=JSON.parse(fs.readFileSync(path.join(transfer,'manifest.json'),'utf8')),rows=[];
+for(const entryFile of manifest.entrypoints){const result=checkedBootstrap({transferRoot:transfer,toolRoot:String.raw`C:\Users\Public\Documents\WB08-Acceptance\results\full13-20261115-01`,install:String.raw`C:\PaddleCandidate-05\CaseRedactor-Paddle`,entryFile});
+ const bytes=Buffer.from(result.script+'\r\n','utf8');fs.writeFileSync(path.join(to,entryFile),bytes,{flag:'wx'});rows.push({entryFile,sha256:createHash('sha256').update(bytes).digest('hex'),encodedLength:result.encoded.length,manifestSha256:result.manifestSha256,wrapperSha256:result.wrapperSha256});}
+fs.writeFileSync(path.join(to,'checked-entries.json'),JSON.stringify({run:'full13-20261115-01',rows,businessStarted:false},null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({entries:rows.length,maxEncodedLength:Math.max(...rows.map(r=>r.encodedLength)),businessStarted:false}));

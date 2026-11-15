@@ -1,0 +1,35 @@
+✔ run13 identity is exact, C5 pins remain unchanged (2.7015ms)
+✖ only connection service keeps12; no old run/output/functions in operational sources (10.225ms)
+✔ 21 closure is byte exact and all15 entries gate before source helper load (4.7645ms)
+✔ new bootstrap is short and pins manifest/wrapper for all15 entries (8.2121ms)
+✔ helper archive manifest never contains raw gated entries and shares exact pinned helpers (5.0087ms)
+✔ parse remains02, scan submit stays once and entry3 must validate current scan before03 (0.7687ms)
+✔ position helpers cannot invoke controls or navigate, and preserve scope/status (0.5099ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.7829
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\r4-full-candidate-20261113\full13-20261115-01\tool-preparation\r13-bindings.test.mjs:10:1
+✖ only connection service keeps12; no old run/output/functions in operational sources (10.225ms)
+  AssertionError [ERR_ASSERTION]: r4-full13-review/verify-real-step03-samples.mjs
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/tool-preparation/r13-bindings.test.mjs:13:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "import fs from 'node:fs';\nimport path from 'node:path';\nimport assert from 'node:assert/strict';\nimport {createHash} from 'node:crypto';\nimport {auditCurrentStep03} from './audit-current-step03.mjs';\nconst hash=b=>createHash('sha256').update(b).digest('hex');\nconst [adapter,output]=process.argv.slice(2);\nif(!adapter||!output)throw Error('USAGE: node verify-real-step03-samples.mjs derived-r12-snapshot-capture.json new-report.json');\nconst base=path.resolve('artifacts/WB-08/r4-full-candidate-20261113');\nconst inputs=new Map(),read=p=>{const b=fs.readFileSync(p);inputs.set(path.resolve(p),hash(b));return b;};\nconst r12=path.join(base,'full12-20261115-01'),r09=path.join(base,'full09-20261114-01');\nconst tests=[];\nconst result12=auditCurrentStep03({captureBytes:read(adapter),settledBytes:read(path.join(r12,'step02-settled-originals.json')),proofBytes:read(path.join(r12,'step01-materials.json')),\n snapshotManifestBytes:read(path.join(r12,'protection-and-snapshot.json')),compatibility:{run:'full12-20261115-01',kind:'closed-snapshot'},\n paths:{capture:path.resolve(adapter),settled:path.join(r12,'step02-settled-originals.json'),proof:path.join(r12,'step01-materials.json')}});\nassert.equal(result12.resources.scan.kind,'none');assert.equal(result12.resources.resolve.kind,'none');assert.equal(result12.sourceBindings.length,6);assert.equal(result12.currentScanProof,null);assert.equal(result12.admissionAllowed,false);assert.equal(result12.step3Pass,false);\ntests.push({name:'real R12 closed 31-file snapshot + original six latest routes derives None without proof',status:'PASS',run:result12.run,workspaceId:result12.workspaceId,resources:Object.fromEntries(Object.entries(result12.resources).map(([k,v])=>[k,v.kind])),sourceBindings:result12.sourceBindings,proofProduced:false});\nconst result09=auditCurrentStep03({captureBytes:read(path.join(r09,'raw-review-after-split.json')),settledBytes:read(path.join(r09,'step02-settled-originals.json')),proofBytes:read(path.join(r09,'step01-materials.json')),\n compatibility:{run:'full09-20261114-01',kind:'legacy-capture'},paths:{capture:path.join(r09,'raw-review-after-split.json'),settled:path.join(r09,'step02-settled-originals.json'),proof:path.join(r09,'step01-materials.json')}});\nassert.equal(result09.resources.scan.kind,'current');assert.equal(result09.resources.resolve.kind,'current');assert.equal(result09.guardFacts.scanView.stale,false);assert.equal(result09.sourceBindings.length,6);assert.equal(result09.currentScanProof,null);assert.equal(result09.admissionAllowed,false);assert.equal(result09.step3Pass,false);\ntests.push({name:'real R09 successful scan and two resolve generations bind ledger, schema, policy and six independently decoded sources',status:'PASS',run:result09.run,workspaceId:result09.workspaceId,scanSequence:result09.resources.scan.sequence,resolveSequence:result09.resources.resolve.sequence,mentions:result09.guardFacts.resolveReceipt.stats.mentionCount,ledgerRows:result09.ledgerRows,sourceBindings:result09.sourceBindings,proofProduced:false});\nfor(const [p,digest]of inputs)assert.equal(hash(fs.readFileSync(p)),digest,'original evidence bytes changed');\nconst report={status:'VERIFIED_COMPATIBILITY_TESTS',tests,originalInputs:[...inputs].map(([p,sha256])=>({path:p,sha256,unchanged:true})),businessActions:0,vmActions:0,step3Pass:false,\n limits:['Historical verification only; neither sample can emit a R13 admission proof.','R12 adapter is explicitly derived from the closed snapshot, not original capture-review/IPC.','R09 old capture has no live directory inventory; only saved chains are audited and unrecorded successors are not declared absent.']};\nfs.writeFileSync(output,JSON.stringify(report,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify({status:report.status,tests:tests.length,originalInputs:inputs.size,output,proofsProduced:0}));\n",
+    expected: /full12-|r4-full12|r12-control|\bR12|第12次|\b(?:Get|Find|Set|Invoke|Send|Confirm)-R4[A-Z]/u,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

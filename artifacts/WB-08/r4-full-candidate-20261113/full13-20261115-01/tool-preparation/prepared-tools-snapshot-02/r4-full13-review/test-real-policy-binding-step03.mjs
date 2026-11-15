@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {auditCurrentStep03} from './audit-current-step03.mjs';
+import {parseActivation,recordBytes} from '../paddle-build/paddle-20261115-05/source/desktop/shared/activation-contract.ts';
+import {verifyContainer,buildContainer,containerBytes,canonicalJson} from '../paddle-build/paddle-20261115-05/source/desktop/electron/case/commit-container.ts';
+import {parseGenerationLedger,buildGenerationRow,serializeGenerationRow} from '../paddle-build/paddle-20261115-05/source/desktop/electron/case/generation-ledger.ts';
+import {caseScanReceiptSchema} from '../paddle-build/paddle-20261115-05/source/desktop/shared/sensitive-contract.ts';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const root='artifacts/WB-08/r4-full-candidate-20261113/full09-20261114-01/';
+const read=name=>fs.readFileSync(root+name);
+const replace=(source,bytes)=>Object.assign(source,{bytes:bytes.length,sha256:hash(bytes),base64:bytes.toString('base64')});
+test('real captured schema-valid scan subset cannot impersonate the effective default policy after internally valid rehashing',()=>{
+ const original=read('raw-review-after-split.json'),capture=JSON.parse(original.toString('utf8').replace(/^\uFEFF/,''));
+ const object=capture.sources.find(s=>s.path.includes('\\scan\\objects\\'));
+ const before=verifyContainer(Buffer.from(object.base64,'base64'));assert.equal(before.ok,true);
+ const receipt=structuredClone(before.container.payload),used=new Set(receipt.documents.flatMap(d=>d.findings.map(f=>f.categoryId)));
+ const omitted=receipt.enabled.find(category=>!used.has(category));assert.ok(omitted,'real sample must have one unused enabled category');
+ receipt.enabled=receipt.enabled.filter(category=>category!==omitted);receipt.disabled=[...receipt.disabled,omitted];
+ assert.equal(caseScanReceiptSchema.safeParse(receipt).success,true,'negative sample must remain schema-valid');
+ const resultPayload={...receipt,policyDigest:before.container.resultPayload.policyDigest};
+ const {schemaVersion:_,containerSha256:__,...input}=before.container;
+ const container=buildContainer({...input,payload:receipt,resultPayload,stableDigest:hash(canonicalJson(resultPayload))});
+ const bytes=containerBytes(container);replace(object,bytes);
+ const successor=capture.sources.find(s=>s.path.includes('\\scan\\successors\\'));
+ const record=parseActivation(Buffer.from(successor.base64,'base64'));record.object.bytes=bytes.length;record.object.sha256=hash(bytes);
+ const activation=Buffer.from(recordBytes(record));replace(successor,activation);
+ const ledgerSource=capture.sources.find(s=>s.path.endsWith('\\.idempotency.v2.jsonl'));
+ const rows=parseGenerationLedger(Buffer.from(ledgerSource.base64,'base64')).map(row=>{
+   if(row.operationId!==container.operationId)return row;
+   const updated={...row,intendedWriteBytes:bytes.length,intendedWriteDigest:hash(bytes),binding:{...row.binding,objectBytes:bytes.length,objectSha256:hash(bytes)}};
+   if(row.state==='committed')Object.assign(updated,{artifactBytes:bytes.length,artifactDigest:hash(bytes),activationDigest:hash(activation),resultPayload,stableDigest:container.stableDigest});
+   return buildGenerationRow(updated);
+ });
+ const ledger=Buffer.from(rows.map(serializeGenerationRow).join(''));assert.equal(parseGenerationLedger(ledger).length,rows.length);replace(ledgerSource,ledger);
+ assert.throws(()=>auditCurrentStep03({captureBytes:Buffer.from(JSON.stringify(capture)),settledBytes:read('step02-settled-originals.json'),proofBytes:read('step01-materials.json'),
+   compatibility:{run:'full09-20261114-01',kind:'legacy-capture'}}),/SCAN_EFFECTIVE_POLICY_ENABLED_MISMATCH/);
+ assert.equal(hash(read('raw-review-after-split.json')),hash(original),'original evidence must remain unchanged');
+});

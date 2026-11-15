@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-R13-STEP03-HOST-AUDIT",
+  "run": "full13-20261115-01",
+  "scope": "New R13 host-tool preparation evidence only; manifest excludes itself.",
+  "files": [
+    {
+      "path": "derived-r12-snapshot-capture.json",
+      "bytes": 313067,
+      "sha256": "635d608140924861e7c3a5dee09876be001168c273fd5460bb2daceec5ee71a4"
+    },
+    {
+      "path": "final-review-material.json",
+      "bytes": 9152,
+      "sha256": "160c19ed129524eff2a7c71262d07170e901d08fec3f0faf4b29de51250f1ec4"
+    },
+    {
+      "path": "final-tests-after-review.log",
+      "bytes": 2819,
+      "sha256": "2821c137c6381d99a786f0c06547a6946d3dc2fb72f9a635b61fc804476807ee"
+    },
+    {
+      "path": "final-tests.log",
+      "bytes": 2680,
+      "sha256": "ee5d81adadbe3847f2f92c4b2e8988f70333eab0a73489bea8275cbf875bd539"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 1281,
+      "sha256": "8fea706652374b5d7519fb9764091aece597336ddaa9480b70cd0794b6771ff2"
+    },
+    {
+      "path": "real-samples-after-review.json",
+      "bytes": 5800,
+      "sha256": "fb5953c8a91f6c09aee5e34fc18bbeb5f016cb80e017ed7046d88eaa071505d6"
+    },
+    {
+      "path": "real-samples-report-final.json",
+      "bytes": 5800,
+      "sha256": "fb5953c8a91f6c09aee5e34fc18bbeb5f016cb80e017ed7046d88eaa071505d6"
+    },
+    {
+      "path": "real-samples-report.json",
+      "bytes": 5800,
+      "sha256": "fb5953c8a91f6c09aee5e34fc18bbeb5f016cb80e017ed7046d88eaa071505d6"
+    },
+    {
+      "path": "review-material.json",
+      "bytes": 7791,
+      "sha256": "655a35df5b446738eb950ada6975229ab8f9d89de50e178afc41f2cf4f641c01"
+    },
+    {
+      "path": "source/audit-current-step03.mjs",
+      "bytes": 20269,
+      "sha256": "f4bf12aa4ee7399cc989f116f1030f91cb8e13cbf6666bd6caed0adc308c001b"
+    },
+    {
+      "path": "source/prepare-r12-snapshot-sample.ps1",
+      "bytes": 4093,
+      "sha256": "2b9f69c4b2902d4a810db9860da5d4886406efcaa77e8c581610892e5e7c65f3"
+    },
+    {
+      "path": "source/step03-guard.mjs",
+      "bytes": 7688,
+      "sha256": "19ff8f1c38f4c5c8d11b3535bf9cbbda009164a883842624995db7a6854ed086"
+    },
+    {
+      "path": "source/step03-readiness.ps1",
+      "bytes": 2276,
+      "sha256": "88ac78b1b4e80412baec972659625bd24214c9074511bf734e1e8ef8d426b0c4"
+    },
+    {
+      "path": "source/test-audit-current-step03.mjs",
+      "bytes": 14136,
+      "sha256": "b2a37f6875b8c14f8a0e41d28284c9ae62d191390f24f248dac8261ac74c5ebc"
+    },
+    {
+      "path": "source/test-real-ocr-step03.mjs",
+      "bytes": 1528,
+      "sha256": "cf66b592c43f891c8773b326fc15088c984faf083d98a8e0d145b150cc6503e6"
+    },
+    {
+      "path": "source/test-step03-guard.mjs",
+      "bytes": 7845,
+      "sha256": "c3765ee4b4937d50047507a477c80de0b9ecdd1f88413fdf456a3452671e69a6"
+    },
+    {
+      "path": "source/verify-real-step03-samples.mjs",
+      "bytes": 3847,
+      "sha256": "bafc26f0d46a21b1e71ed3f1b7fcd94a7a263e791595b4cc4413c44a8af6b0aa"
+    },
+    {
+      "path": "source-after-review/audit-current-step03.mjs",
+      "bytes": 20748,
+      "sha256": "e69761bea0d5979b0d39695f8b76f5c6994506b43da7e952e2a85bb32554f8b1"
+    },
+    {
+      "path": "source-after-review/prepare-r12-snapshot-sample.ps1",
+      "bytes": 4093,
+      "sha256": "2b9f69c4b2902d4a810db9860da5d4886406efcaa77e8c581610892e5e7c65f3"
+    },
+    {
+      "path": "source-after-review/step03-guard.mjs",
+      "bytes": 7688,
+      "sha256": "19ff8f1c38f4c5c8d11b3535bf9cbbda009164a883842624995db7a6854ed086"
+    },
+    {
+      "path": "source-after-review/step03-readiness.ps1",
+      "bytes": 2276,
+      "sha256": "88ac78b1b4e80412baec972659625bd24214c9074511bf734e1e8ef8d426b0c4"
+    },
+    {
+      "path": "source-after-review/test-audit-current-step03.mjs",
+      "bytes": 14136,
+      "sha256": "b2a37f6875b8c14f8a0e41d28284c9ae62d191390f24f248dac8261ac74c5ebc"
+    },
+    {
+      "path": "source-after-review/test-real-ocr-step03.mjs",
+      "bytes": 1528,
+      "sha256": "cf66b592c43f891c8773b326fc15088c984faf083d98a8e0d145b150cc6503e6"
+    },
+    {
+      "path": "source-after-review/test-real-policy-binding-step03.mjs",
+      "bytes": 3880,
+      "sha256": "ba9b9f04a01b30edc332aba7ec915f0f82a3b9fc09ece8ab7c17bf97625a4683"
+    },
+    {
+      "path": "source-after-review/test-step03-guard.mjs",
+      "bytes": 7845,
+      "sha256": "c3765ee4b4937d50047507a477c80de0b9ecdd1f88413fdf456a3452671e69a6"
+    },
+    {
+      "path": "source-after-review/verify-real-step03-samples.mjs",
+      "bytes": 3847,
+      "sha256": "bafc26f0d46a21b1e71ed3f1b7fcd94a7a263e791595b4cc4413c44a8af6b0aa"
+    }
+  ]
+}

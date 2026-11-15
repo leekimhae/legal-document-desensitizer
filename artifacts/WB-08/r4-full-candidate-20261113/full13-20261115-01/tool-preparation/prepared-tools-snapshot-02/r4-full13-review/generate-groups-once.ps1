@@ -1,0 +1,49 @@
+# R13-bound single grouping submission, never a resolve/snapshot PASS assertion.
+$phase='dependencies'
+try {
+    . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'review-ui.ps1'))))
+    . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'step03-assertions.ps1'))))
+    . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'round-bindings.ps1'))))
+    $phase='generate-preflight'
+    $scope=Assert-R13ActiveCase
+    $proofPath=Join-Path $RunDir 'step03-current-scan-valid.json'
+    if(![IO.File]::Exists($proofPath)){throw 'CURRENT_SCAN_PROOF_REQUIRED'}
+    $proof=[IO.File]::ReadAllText($proofPath)|ConvertFrom-Json
+    $active=Read-R13ActiveResource scan
+    Assert-R13CurrentScanProof $proof $scope $active.sha256
+    $preparedPath=Join-Path $RunDir 'step03-group-preparation.json'
+    if(![IO.File]::Exists($preparedPath)){throw 'UI_GROUP_PREPARATION_EVIDENCE_REQUIRED'}
+    $prepared=[IO.File]::ReadAllText($preparedPath)|ConvertFrom-Json
+    if($prepared.phase -cne 'group-preparation' -or $prepared.source -cne 'load-review.ps1' -or $prepared.status -cne 'GROUP_PREPARATION_VIEW_ONLY' -or $prepared.workspaceId -cne $scope.workspaceId -or $prepared.scanContainerSha256 -cne $active.sha256 -or $prepared.step3Pass -isnot [bool] -or $prepared.step3Pass -or $prepared.snapshotValidated -isnot [bool] -or $prepared.snapshotValidated){throw 'UI_GROUP_PREPARATION_BINDING_DIFFERS'}
+    $readIntentPath=Join-Path $RunDir 'step03-review-data-read.intent.json'
+    if(![IO.File]::Exists($readIntentPath)){throw 'REVIEW_DATA_READ_INTENT_REQUIRED'}
+    $readIntent=[IO.File]::ReadAllText($readIntentPath)|ConvertFrom-Json
+    foreach($record in @($prepared.readIntent,$readIntent)){
+        if(!$record -or $record.actionId -cne 'step03-review-data-read' -or $record.control -cne '读取本案复核数据' -or $record.workspaceId -cne $scope.workspaceId){throw 'REVIEW_DATA_READ_INTENT_BINDING_DIFFERS'}
+    }
+
+    # A present successor requires the existing reader to verify its container.
+    # Absence is only a preparation state; it is never evidence of valid resolve.
+    $resolveRoot=Join-Path (Join-Path (Join-Path $env:LOCALAPPDATA 'CaseRedactor\workspaces') $scope.workspaceId) '04_审计与恢复\state-v2\resolve\successors'
+    if(Test-Path -LiteralPath $resolveRoot){
+        $records=@(Get-ChildItem -LiteralPath $resolveRoot -File -Filter 'next-*.json' -ErrorAction Stop)
+        if($records.Count -gt 0){
+            $resolve=Read-R13ActiveResource resolve
+            [ordered]@{status='EXISTING_RESOLVE_REQUIRES_AUDIT';phase='resolve-observation';source='generate-groups-once.ps1';workspaceId=$scope.workspaceId;resolveSha256=$resolve.sha256;submitted=$false;step3Pass=$false;snapshotValidated=$false;requiresResolveAudit=$true}
+            return
+        }
+    }
+    if([IO.File]::Exists((Join-Path $RunDir 'step03-initial-groups.intent.json'))){throw 'GROUPS_ALREADY_SUBMITTED_OBSERVE_ONLY'}
+    $view=Get-R13View
+    $evidence=Save-R13GuardEvidence 'step03-before-groups' @{workspaceId=$scope.workspaceId;preparedEvidence=$preparedPath;activeScanSha256=$active.sha256;view=$view;allOriginalDiagnostics=$view.errors}
+    Assert-R13ViewScope $view $scope
+    if(@($view.rows|Where-Object {$_.name -ceq '跨文件分组与冲突'}).Count){throw 'GROUP_UI_WITHOUT_ACTIVE_RESOLVE_REQUIRES_AUDIT'}
+    $buttons=@($view.rows|Where-Object {$_.type -ceq 'Button' -and $_.name -ceq '生成初始跨文件分组'})
+    if($buttons.Count -ne 1 -or $buttons[0].enabled -isnot [bool] -or !$buttons[0].enabled -or $buttons[0].offscreen -isnot [bool] -or $buttons[0].offscreen){throw 'UNIQUE_AVAILABLE_GROUP_BUTTON_REQUIRED'}
+    if(@($view.rows|Where-Object {$_.type -ceq 'Text' -and $_.name -ceq '识别已有结果，尚无可读取的分组回执。' -and $_.offscreen -is [bool] -and !$_.offscreen}).Count -eq 0){throw 'EXACT_GROUP_PREPARATION_STATE_REQUIRED'}
+    $phase='generate-invoke'
+    $intent=Invoke-R13Button '^生成初始跨文件分组$' 'step03-initial-groups' '逐项核对替换建议'
+    [ordered]@{status='SUBMITTED_REQUIRES_RESOLVE_AUDIT';phase='group-submitted';source='generate-groups-once.ps1';workspaceId=$scope.workspaceId;intent=$intent;evidence=$evidence;rawDiagnostics=$view.errors;submitted=$true;step3Pass=$false;snapshotValidated=$false;requiresResolveAudit=$true}
+} catch {
+    throw ('R4_TOOL_FLOW_ERROR phase='+$phase+' source=generate-groups-once.ps1 cause='+$_.Exception.Message)
+}

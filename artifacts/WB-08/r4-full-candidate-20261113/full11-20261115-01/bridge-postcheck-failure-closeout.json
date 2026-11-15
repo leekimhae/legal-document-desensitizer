@@ -1,0 +1,36 @@
+{
+    "started":  "2026-11-15T10:18:19.3653059Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r11-control\\run-postcheck.ps1",
+    "expectedRemoteSha256":  "de355bf80c8bedcd9f3aca5e89c777824d506c9b6252197cb3995b18e40a5eb8",
+    "remoteSha256":  "de355bf80c8bedcd9f3aca5e89c777824d506c9b6252197cb3995b18e40a5eb8",
+    "output":  [
+                   {
+                       "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full11-20261115-01\\postcheck-final.raw.json",
+                       "sha256":  "614f8ab6482a7d5ee906ce7758bc7b5f0911fec3218bf5a4cc853610014f62ba",
+                       "status":  "UNKNOWN",
+                       "processStatus":  "PASS",
+                       "caseLeaseCount":  0,
+                       "nativeJournalCount":  0,
+                       "profileCandidates":  28,
+                       "aclStatus":  "PASS",
+                       "aclPaths":  25,
+                       "oldFrozenDirectoriesStatus":  "PASS",
+                       "failures":  [
+
+                                    ],
+                       "unknown":  [
+                                       "negative-case.json absent; the required second case was not checked",
+                                       "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+                                       "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+                                       "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+                                       "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+                                   ],
+                       "mutationsPerformed":  false
+                   }
+               ],
+    "finished":  "2026-11-15T10:18:20.2199991Z"
+}

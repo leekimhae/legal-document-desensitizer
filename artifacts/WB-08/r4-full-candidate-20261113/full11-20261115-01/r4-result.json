@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-VM-ACCEPTANCE-20261113",
+  "run": "full11-20261115-01",
+  "round": 11,
+  "status": "FAIL",
+  "candidate": {
+    "build": "paddle-20261115-05",
+    "packageSha256": "05c716c9ce78286203c763a1576e9051943a933e33be238f71181ec74750c147",
+    "install": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle",
+    "entry": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+    "mainPid": 9688,
+    "title": "卷宗工作台",
+    "account": "DESKTOP-NTBK127\\小李",
+    "ordinaryWrapperElevated": false,
+    "interactiveSession": 1,
+    "scope": "Normal product UI and production IPC; not Electron Node smoke"
+  },
+  "workspaceId": "b3497cf1-b27c-4fb5-baae-095d78991652",
+  "caseRoot": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652",
+  "publishRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第11次\\正例\\02_Agent脱敏材料",
+  "steps": [
+    {
+      "step": 1,
+      "item": "01添加材料",
+      "status": "PASS",
+      "executed": true,
+      "detail": "New positive workspace; six imported source/stored sizes and SHA match",
+      "evidence": [
+        "step01-materials.json"
+      ]
+    },
+    {
+      "step": 2,
+      "item": "02自动解析",
+      "status": "PASS",
+      "executed": true,
+      "detail": "Six routes/content pass; two scan page directions/assets/geometry pass; one Paddle job, exit0/cleanup pass",
+      "evidence": [
+        "step02-settled-originals.json",
+        "step02-audit/step02-audit.json",
+        "native-originals/native-summary.json"
+      ]
+    },
+    {
+      "step": 3,
+      "item": "03识别和分组",
+      "status": "FAIL",
+      "executed": true,
+      "detail": "Normal policy/state read reports SENSITIVE_REVIEW_INPUT_INVALID; recognition was not submitted",
+      "evidence": [
+        "bridge-load-policy.json",
+        "workbench-101312.png"
+      ]
+    },
+    {
+      "step": 4,
+      "item": "03逐项/批量/人工",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    },
+    {
+      "step": 5,
+      "item": "03最终预览原值残留",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    },
+    {
+      "step": 6,
+      "item": "04发布和签署",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    },
+    {
+      "step": 7,
+      "item": "04授权与CM22/23",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    },
+    {
+      "step": 8,
+      "item": "04映射和恢复",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    },
+    {
+      "step": 9,
+      "item": "正常退出和重启",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    },
+    {
+      "step": 10,
+      "item": "负例与交回",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first error at step3",
+      "evidence": []
+    }
+  ],
+  "firstFailure": {
+    "step": 3,
+    "action": "read categories and current recognition state",
+    "errorCode": "SENSITIVE_REVIEW_INPUT_INVALID",
+    "originalMessage": "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）",
+    "observedByReceiptAt": "2026-11-15T10:09:47.7178572Z",
+    "recognitionSubmitted": false,
+    "rootCause": "UNKNOWN"
+  },
+  "scan": {
+    "routeJobId": "186d159d-5cf1-49ea-840b-a0c854d1363d",
+    "routeMs": 66457,
+    "attempts": [
+      {
+        "engine": "mineru",
+        "engineVersion": "paddleocr-3.7.0",
+        "durationMs": 52368,
+        "status": "succeeded",
+        "jobId": "88466766-1db1-42c8-aacd-5d67eed58133"
+      }
+    ],
+    "pages": 2,
+    "blocks": 14,
+    "orientation": "PASS",
+    "workerExit": [
+      {
+        "pid": 10808,
+        "exitCode": 0,
+        "terminalState": "result",
+        "outcome": "passed"
+      }
+    ],
+    "cleanup": [
+      {
+        "phase": "native-cleanup",
+        "outcome": "started"
+      },
+      {
+        "phase": "native-cleanup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "cleaned",
+        "outcome": "passed"
+      },
+      {
+        "phase": "host-close",
+        "outcome": "passed"
+      }
+    ],
+    "source": "case-bound raw originals"
+  },
+  "close": {
+    "status": "CLOSED",
+    "normalCloseRequested": true,
+    "forceUsed": false,
+    "remaining": [],
+    "r4Step09Executed": false
+  },
+  "postcheck": {
+    "status": "UNKNOWN",
+    "unknown": [
+      "negative-case.json absent; the required second case was not checked",
+      "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+      "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+      "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+      "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+    ],
+    "currentProcesses": [],
+    "knownJobCoverage": "UNKNOWN",
+    "negativeBindingStatus": "UNKNOWN",
+    "formalAcceptance": "NOT_REEVALUATED"
+  },
+  "preservation": {
+    "pass": true,
+    "guestDirectoryIdsAndSddl": 43,
+    "oldPinnedGuestFiles": 4,
+    "hostR10EvidenceFiles": 53,
+    "newCaseSnapshotFiles": 31,
+    "network": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2
+      }
+    ],
+    "scope": "43 listed old directory IDs/SDDL and four pinned old files; exact new case copied without move/rename/delete; no full historical descendant audit"
+  },
+  "r4Attempt12Started": false,
+  "productCodeModifiedDuringR4": false,
+  "generatedUtc": "2026-11-15T10:29:14.475Z"
+}

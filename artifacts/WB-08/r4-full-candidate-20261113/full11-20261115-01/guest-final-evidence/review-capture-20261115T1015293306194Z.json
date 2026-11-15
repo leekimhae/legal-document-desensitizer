@@ -1,0 +1,759 @@
+{
+    "capturedUtc":  "2026-11-15T10:15:29.3281527Z",
+    "workspaceId":  "b3497cf1-b27c-4fb5-baae-095d78991652",
+    "publishRoot":  "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第11次\\正例\\02_Agent脱敏材料",
+    "caseRoot":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652",
+    "complete":  true,
+    "sources":  [
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\storage-format.v2.json",
+                        "bytes":  256,
+                        "sha256":  "90eca6bcadbdef891ec4cdfd3795e8f231ebed5521641cb082680788de28080d",
+                        "base64":  "eyJlcG9jaElkIjoiZjFiMDE4MDEtY2UzNi00ZjU0LTkxNmYtOWVmZTBkZWMyYzI4IiwicHJvdG9jb2wiOiJ3YjA1LWFjdGl2YXRpb24tdjIiLCJyZXNvdXJjZUtleXMiOlsicG9saWN5Iiwic2NhbiIsInJlc29sdmUiLCJtYXBwaW5nIiwicmVnaW9uIiwicHJldmlldy1jb25maXJtYXRpb24iXSwicm9vdFJvbGUiOiJjYXNlIiwic2NoZW1hVmVyc2lvbiI6Miwid29ya3NwYWNlSWQiOiJiMzQ5N2NmMS1iMjdjLTRmYjUtYmFhZS0wOTVkNzg5OTE2NTIifQ==",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\00_任务配置\\current.json",
+                        "bytes":  187,
+                        "sha256":  "e00c627577327bd2f407b28aa9890e563aace7652b3e952bb23dc5b66a899ed1",
+                        "base64":  "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAid29ya3NwYWNlSWQiOiAiYjM0OTdjZjEtYjI3Yy00ZmI1LWJhYWUtMDk1ZDc4OTkxNjUyIiwKICAicmV2aXNpb24iOiAxLAogICJtYW5pZmVzdFNoYTI1NiI6ICIzZWM5ZTI4ODA4ZTZmNGU0NzFjZWYwMTI0YTU0MDE3ZWRkMGNiMTc0ZTg4MDI2OWYyM2IxNTI5MWY0YjViZjYzIgp9Cg==",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\state-v2\\.idempotency.v2.jsonl",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                        "base64":  "",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\state-v2\\.idempotency.append.v2.jsonl",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                        "base64":  "",
+                        "stable":  true
+                    }
+                ],
+    "errors":  [
+
+               ],
+    "missing":  [
+                    "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\policy\\policy.commit.json",
+                    "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\scan\\receipt.commit.json",
+                    "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\resolve\\receipt.commit.json"
+                ],
+    "ledgerMetadata":  [
+                           {
+                               "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\state-v2\\.idempotency.v2.jsonl",
+                               "rows":  [
+
+                                        ]
+                           },
+                           {
+                               "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\b3497cf1-b27c-4fb5-baae-095d78991652\\04_审计与恢复\\state-v2\\.idempotency.append.v2.jsonl",
+                               "rows":  [
+
+                                        ]
+                           }
+                       ],
+    "ui":  {
+               "utc":  "2026-11-15T10:15:29.2799638Z",
+               "workspaceId":  "b3497cf1-b27c-4fb5-baae-095d78991652",
+               "hasScanReceipt":  false,
+               "documents":  null,
+               "findings":  null,
+               "errors":  [
+                              "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+                          ],
+               "rows":  [
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Pane",
+                                "id":  "",
+                                "className":  "RootView",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Document",
+                                "id":  "RootWebArea",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "",
+                                "type":  "Group",
+                                "id":  "root",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "跳到主要内容",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "skip-link",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "brand-lockup",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案件材料脱敏工作区",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "离线工作模式",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "仅为系统连接信号，未探测互联网；不影响本机功能。",
+                                "type":  "StatusBar",
+                                "id":  "",
+                                "className":  "network-signal",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "系统网络已断开",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  " · 无需联网",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案件处理流程",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "workflow-rail",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "四步导航",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "添加材料添加待处理的案件文件",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "添加材料 添加待处理的案件文件",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "自动解析点击开始，本机处理",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "自动解析 点击开始，本机处理",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "复核结果确认替换或保留原文",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "复核结果 确认替换或保留原文",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "导出材料检查后发布安全材料",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "导出材料 检查后发布安全材料",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前任务看板",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "task-board",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "任务看板",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前案件",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前案件",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "WB08-VM-R4-20261113-正例",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "正在浏览",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "复核结果",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前操作",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "等待操作",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "按上方步骤处理案件。材料数量、处理结果与错误详情可在右侧对应板块查看。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "发布前请复核",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "确认脱敏结果后，再进入导出与受控发布。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "",
+                                "type":  "Group",
+                                "id":  "workspace-main",
+                                "className":  "workspace",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案件材料 / ",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "03",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "每一处替换，由你确认",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "核对识别建议与上下文，逐项确认替换结果。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "核心运行时：可在状态检查中查看",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "▸ 案件与工作区 WB08-VM-R4-20261113-正例 工作区编号：b3497cf1-b27c-4fb5-baae-095d78991652",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "▸",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "案件与工作区",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "WB08-VM-R4-20261113-正例",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "工作区编号：b3497cf1-b27c-4fb5-baae-095d78991652",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "b3497cf1",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "这一步读不出结果",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "import-card",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "律师复核",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "这一步读不出结果",
+                                "type":  "Text",
+                                "id":  "review-title",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前仅供查看：复核有效性校验尚未完成，暂不能据此发布。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "逐项核对替换建议",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "import-card",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "律师决定",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "逐项核对替换建议",
+                                "type":  "Text",
+                                "id":  "case-review-actions-title",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "选择一处建议，确认替换或保留原文。完成后继续核对下方最终预览。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "读取本案复核数据",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "补充遗漏内容（人工选词与规则）",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "补充遗漏内容（人工选词与规则）",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "核对最终结果与预览",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "import-card",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "复核最后一步",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "核对最终结果与预览",
+                                "type":  "Text",
+                                "id":  "region-plan-title",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "生成最终计划，核对文本和安全图片，再明确确认当前预览。发布前还会重新检查。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "重算最终遮挡计划",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "生成安全图片",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  false,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "核对当前文本预览",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "确认当前文本预览",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  false,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "复核就绪检查",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "图片坐标建议与区块明细（按需查看）",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "图片坐标建议与区块明细（按需查看）",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "应用状态与诊断 待检查",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "应用状态与诊断 ",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "待检查",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "步骤切换",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "stage-navigation",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "浏览步骤不会执行材料处理",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "← 上一步",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "text-link",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "查看下一步 →",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "text-link",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "材料仅在本机处理",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "处理原则",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "assurance-strip",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "01",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "本机处理",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "材料不上传互联网",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "02",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "律师复核",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "替换结果逐项确认",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "03",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "受控发布",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "仅输出已确认材料",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            }
+                        ]
+           }
+}

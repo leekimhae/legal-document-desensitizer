@@ -8,11 +8,13 @@ import { fileURLToPath } from 'node:url';
 import { MineruService } from '../../desktop/electron/sidecar/mineru-service.ts';
 import { NativeHostTransport } from '../../desktop/electron/sidecar/host-transport.ts';
 
-export function paddleServiceOptions(argv=process.argv.slice(2),repo=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),'../..'))) {
+const SCRIPT_ROOT=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),'../..'));
+export function paddleServiceOptions(argv=process.argv.slice(2),repo=SCRIPT_ROOT) {
   const args={};for(let i=0;i<argv.length;i+=2){assert.ok(['--install','--out'].includes(argv[i])&&argv[i+1]&&!args[argv[i]],'EXPLICIT_INSTALL_AND_OUTPUT_REQUIRED');args[argv[i]]=argv[i+1];}
   assert.ok(args['--install']&&args['--out'],'EXPLICIT_INSTALL_AND_OUTPUT_REQUIRED');
   const root=resolve(repo,args['--install']),artifacts=resolve(repo,args['--out']);
   assert.ok(/^[\x20-\x7e]+$/.test(root),'ASCII_INSTALLATION_REQUIRED');
+  assert.equal(realpathSync(root),realpathSync(repo),'RUN_SERVICE_FROM_ITS_OWN_ASCII_SOURCE_TREE');
   const part=relative(join(repo,'artifacts/WB-08/paddle-replacement-20261115/initialization'),artifacts);
   assert.ok(part&&!isAbsolute(part)&&part!=='..'&&!part.startsWith('..\\')&&!part.startsWith('../'),'NEW_PADDLE_EVIDENCE_REQUIRED');
   assert.equal(existsSync(artifacts),false,'OUTPUT_EXISTS');
@@ -20,6 +22,9 @@ export function paddleServiceOptions(argv=process.argv.slice(2),repo=realpathSyn
 }
 export async function runPaddleServiceAcceptance({root,artifacts}) {
 root=realpathSync(root);assert.ok(/^[\x20-\x7e]+$/.test(root),'ASCII_INSTALLATION_REQUIRED');
+// Static TS imports and NativePathBroker resolve from this same source/build tree.
+// The packaged guest path is tested separately by tools/paddle/vm-smoke.ts.
+assert.equal(root,SCRIPT_ROOT,'RUN_SERVICE_FROM_ITS_OWN_ASCII_SOURCE_TREE');
 assert.equal(existsSync(artifacts),false,'OUTPUT_EXISTS');await mkdir(dirname(artifacts),{recursive:true});await mkdir(artifacts);
 const lock=JSON.parse(await readFile(join(root,'references/paddle/runtime-lock.json'),'utf8'));
 assert.match(lock.modelRevision,/^[0-9a-f]{64}$/);

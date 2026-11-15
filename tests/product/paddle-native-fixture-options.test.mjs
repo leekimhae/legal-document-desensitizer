@@ -52,6 +52,7 @@ test('initialization acceptance requires an explicit ASCII Paddle installation a
   assert.throws(() => service.paddleServiceOptions([], f.repo), /EXPLICIT_INSTALL_AND_OUTPUT/);
   assert.throws(() => service.paddleServiceOptions(['--install', join(f.repo, '中文'), '--out', out], f.repo), /ASCII/);
   assert.throws(() => service.paddleServiceOptions(['--install', f.repo, '--out', join(f.repo, 'artifacts/T04.2')], f.repo), /NEW_PADDLE_EVIDENCE/);
+  assert.throws(() => service.paddleServiceOptions(['--install', f.temporaryBase, '--out', out], f.repo), /SOURCE_TREE/);
   const options = service.paddleServiceOptions(['--install', f.repo, '--out', out], f.repo);
   assert.equal(options.root, f.repo);
   assert.equal(options.artifacts, out);

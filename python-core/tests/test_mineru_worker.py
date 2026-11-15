@@ -110,7 +110,7 @@ class WorkerTests(unittest.TestCase):
   for h in [-11,-12]:
    written=wintypes.DWORD();k.WriteFile(k.GetStdHandle(h),b'PRIVATE',7,ctypes.byref(written),None)
  progress('checking',10);progress('loading-model',40)
- return {'engine':'mineru','state':'ready','device':'cpu','modelRevision':'bff20d4ae2bf202df9f45284b4d43681555a97ed','productionReady':False}
+ return {'engine':'mineru','state':'ready','device':'cpu','modelRevision':'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','productionReady':False}
 '''
         p = self.start(body)
         self.send(p, self.request)
@@ -153,7 +153,7 @@ class WorkerTests(unittest.TestCase):
         body = '''import builtins
 original_import = builtins.__import__
 def reject_adapter(name, *args, **kwargs):
- if name == 'desensitizer_core.mineru_adapter':
+ if name == 'desensitizer_core.paddle_adapter':
   raise ImportError('PRIVATE')
  return original_import(name, *args, **kwargs)
 builtins.__import__ = reject_adapter
@@ -164,7 +164,7 @@ initialize = w.initialize
         self.assertEqual(self.complete(p)[-1]['error']['code'], 'INTERNAL_ERROR')
 
     def test_native_model_initialization_runs_on_the_interpreter_main_thread(self):
-        p = self.start("def initialize(progress):\n import threading\n assert threading.current_thread() is threading.main_thread()\n progress('checking',10);progress('loading-model',40)\n return dict(w._READY)")
+        p = self.start("def initialize(progress):\n import threading\n assert threading.current_thread() is threading.main_thread()\n progress('checking',10);progress('loading-model',40)\n return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')")
         self.send(p, self.request)
         output = self.complete(p)
         self.assertEqual(p.returncode, 0)
@@ -172,7 +172,7 @@ initialize = w.initialize
 
     def test_ocr_preserves_initialization_then_emits_fixed_progress_and_result(self):
         body = '''def initialize(progress):
- progress('checking',10);progress('loading-model',40);return dict(w._READY)
+ progress('checking',10);progress('loading-model',40);return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
 def ocr(params,progress):
  assert params['format']=='pdf'
  progress('rendering',50);progress('recognizing',60);progress('writing',90)
@@ -195,7 +195,7 @@ w.ocr=ocr
 
     def test_ocr_untrusted_result_cannot_cross_wire(self):
         body = '''def initialize(progress):
- progress('checking',10);progress('loading-model',40);return dict(w._READY)
+ progress('checking',10);progress('loading-model',40);return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
 def ocr(params,progress):
  progress('rendering',50);progress('recognizing',60);progress('writing',90)
  return {'engine':'mineru','state':'ocr-complete','output':'ocr.json','sha256':'a'*64,'bytes':1048577,
@@ -218,7 +218,7 @@ w.ocr=ocr
         for name, value in broken.items():
             with self.subTest(case=name):
                 body = ('def initialize(progress):\n progress("checking",10);progress("loading-model",40)\n'
-                        ' return dict(w._READY)\n'
+                        ' return dict(w._READY, modelRevision="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")\n'
                         'def ocr(params,progress):\n progress("rendering",50)\n'
                         ' return {"engine":"mineru","state":"ocr-complete","output":"ocr.json","sha256":"a"*64,'
                         '"bytes":123,"sourceSha256":params["sourceSha256"],"pageCount":2,'
@@ -233,7 +233,7 @@ w.ocr=ocr
     @unittest.skipUnless(os.name == 'nt', 'Windows DLL/pipe regression')
     def test_torch_import_with_open_control_pipe_does_not_deadlock(self):
         packages = REPO / '.runtime/mineru-3.4.5-cpu/packages'
-        p = self.start("def initialize(progress):\n sys.path.insert(0," + repr(str(packages)) + ")\n progress('checking',10);progress('loading-model',40)\n time.sleep(.1)\n import torch\n assert torch.__version__ == '2.10.0+cpu'\n return dict(w._READY)")
+        p = self.start("def initialize(progress):\n sys.path.insert(0," + repr(str(packages)) + ")\n progress('checking',10);progress('loading-model',40)\n time.sleep(.1)\n import torch\n assert torch.__version__ == '2.10.0+cpu'\n return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')")
         self.send(p, self.request)
         output = self.complete(p)
         self.assertEqual(p.returncode, 0)

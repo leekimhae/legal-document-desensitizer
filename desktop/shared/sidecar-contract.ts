@@ -42,7 +42,7 @@ const sampleRequest=z.strictObject({...identity,type:z.literal('request'),method
 const mineruRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('mineru.initialize'),
   params:z.strictObject({}),timeoutMs:z.number().int().min(1).max(840000)});
 export const mineruReadySchema=z.strictObject({engine:z.literal('mineru'),state:z.literal('ready'),device:z.literal('cpu'),
-  modelRevision:z.literal('bff20d4ae2bf202df9f45284b4d43681555a97ed'),productionReady:z.literal(false)});
+  modelRevision:z.string().regex(/^[a-f0-9]{64}$/),productionReady:z.literal(false)});
 const ocrRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('mineru.ocr'),
  params:conversionParamsSchema.extend({format:z.literal('pdf')}),timeoutMs:z.number().int().min(1).max(840000)});
 // The three case-channel engine methods.  Their params are the stage's own

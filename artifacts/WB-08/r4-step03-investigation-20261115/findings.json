@@ -1,0 +1,81 @@
+{
+  "task": "WB08-R4-STEP03-INVESTIGATION-20261115",
+  "scope": "Investigation and repair plan only",
+  "finding": "R11 orchestration entered review before sensitive scan and resolution; named missing-resolution refusal occurs before receipt schema validation",
+  "originalR4Unchanged": true,
+  "originalIpcFrames": "UNKNOWN / not preserved",
+  "reconstructedRequest": {
+    "protocolVersion": 1,
+    "requestId": "UNKNOWN random UUID, not retained",
+    "workspaceId": "b3497cf1-b27c-4fb5-baae-095d78991652",
+    "action": "review.snapshot"
+  },
+  "actualReceiptForValidation": "NONE; no resolution payload reaches schema.parse",
+  "expectedVersions": {
+    "resolutionVersion": "sensitive-resolution-v1",
+    "normalizationVersion": "resolution-normalization-v1",
+    "ruleSetVersion": "sensitive-rules-v4",
+    "policyVersion": "sensitive-policy-v2"
+  },
+  "actualVersions": "N/A; no committed resolve receipt",
+  "requiredTopLevelKeys": [
+    "resolutionVersion",
+    "normalizationVersion",
+    "ruleSetVersion",
+    "policyVersion",
+    "enabled",
+    "documents",
+    "groups",
+    "entities",
+    "conflicts",
+    "decisions",
+    "resolved",
+    "stats"
+  ],
+  "requiredDocumentKeys": [
+    "documentId",
+    "textSha256",
+    "textLength",
+    "findings"
+  ],
+  "replayChecks": 7,
+  "resolutionReceiptParseCalls": 0,
+  "reviewListBuildCalls": 0,
+  "caseSnapshotFiles": 31,
+  "commitLifecycle": [
+    {
+      "resource": "policy",
+      "producer": "policy.set",
+      "legacy": "00_任务配置/policy.commit.json",
+      "initialState": "policy.get returns default policy/revision1/digest without writing",
+      "actual": "not generated"
+    },
+    {
+      "resource": "scan",
+      "producer": "scan.run",
+      "legacy": "04_审计与恢复/scan/receipt.commit.json",
+      "initialState": "scan.receipt may return null/stale; OCR parsing is a separate action",
+      "actual": "not executed / not generated"
+    },
+    {
+      "resource": "resolve",
+      "producer": "resolve.run or resolve.decide",
+      "legacy": "04_审计与恢复/resolve/receipt.commit.json",
+      "initialState": "needs a current sensitive-scan receipt",
+      "actual": "not executed / not generated"
+    }
+  ],
+  "actualStorage": "wb05-activation-v2: state-v2/<resource>/objects/<generationId>/container.json + successors/next-<predecessorDigest>.json",
+  "collectorIssue": "Extra legacy policy probe incorrectly used 04_审计与恢复/policy/policy.commit.json; it also correctly scanned V2 resources and found none",
+  "repairPlanOnly": [
+    "Remove my premature enter-review dispatch; sensitive recognition controls belong on stage02/recognize",
+    "Require the intended control/action to be observed; a missing button must not be tagged as successful policy-read",
+    "Collect real non-secret IPC action/error evidence and inspect committed V2 state instead of legacy-file existence",
+    "Distinguish normal not-yet-recognized/grouped UI state from damaged/mismatched receipts; preserve fail-closed publication and validation",
+    "Do not fabricate receipts, change version constants, auto-run scan/resolve or ignore this broad error code"
+  ],
+  "productCodeChanged": false,
+  "businessRetried": false,
+  "vmOrProductStarted": false,
+  "r4Attempt12Started": false
+}

@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "compiled deployed bytes match archive binding",
+      "status": "PASS"
+    },
+    {
+      "name": "all 31 saved case bytes are immutable and match original preservation manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "valid V2 case has no sensitive generation, no successor and empty ledgers",
+      "status": "PASS"
+    },
+    {
+      "name": "UI evidence is ReviewPanel, with zero policy-read buttons",
+      "status": "PASS"
+    },
+    {
+      "name": "deployed snapshot read reproduces original visible refusal before receipt parsing",
+      "status": "PASS"
+    },
+    {
+      "name": "normal empty sensitive scan is a valid success shape, not this error",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed success snapshot produces INVALID_RESPONSE instead of the observed refusal",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Host-only immutable evidence and extracted deployed pure read branches. No controller.handle, native broker, IPC, engine, VM, product start or business retry.",
+  "originalIpcFrames": "NOT_CAPTURED; replay requestId and response are synthetic, never claimed as original bytes",
+  "marker": {
+    "schemaVersion": 2,
+    "protocol": "wb05-activation-v2",
+    "workspaceId": "b3497cf1-b27c-4fb5-baae-095d78991652",
+    "epochId": "f1b01801-ce36-4f54-916f-9efe0dec2c28",
+    "rootRole": "case",
+    "resourceKeys": [
+      "policy",
+      "scan",
+      "resolve",
+      "mapping",
+      "region",
+      "preview-confirmation"
+    ]
+  },
+  "caseFilesVerified": 31,
+  "trace": [
+    {
+      "action": "resolve.run",
+      "derivedFrom": "valid V2 marker, absent resolve successor/object, empty ledgers",
+      "returned": {
+        "kind": "none"
+      }
+    }
+  ],
+  "requestFrames": [
+    {
+      "channel": "case-redactor:case:v1",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "00000000-0000-4000-8000-000000000011",
+        "action": "review.snapshot",
+        "workspaceId": "b3497cf1-b27c-4fb5-baae-095d78991652"
+      },
+      "syntheticReplayRequestId": true
+    }
+  ],
+  "responseFrames": [
+    {
+      "protocolVersion": 1,
+      "requestId": "00000000-0000-4000-8000-000000000011",
+      "ok": false,
+      "error": {
+        "code": "SENSITIVE_REVIEW_INPUT_INVALID",
+        "message": "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。"
+      }
+    }
+  ],
+  "observedUiRead": {
+    "kind": "refused",
+    "message": "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+  },
+  "resolutionReceiptParseCalls": 0,
+  "buildListCalls": 0,
+  "writePortsInstalled": 0,
+  "extracts": [
+    {
+      "name": "CaseRefusal",
+      "sha256": "d663ff89cca3e45a6baca7c86e23c567d7ae06ab6a9096bf2552687da9d71a2f",
+      "code": "class CaseRefusal extends Error {\n  constructor(code, operationId, previewOverlap) {\n    super(code);\n    this.code = code;\n    this.operationId = operationId;\n    this.previewOverlap = previewOverlap;\n  }\n}"
+    },
+    {
+      "name": "reviewListInLock",
+      "sha256": "3a7d7c0a671c36842f0d67bfd3af659bc0486d4070495cf74a34c90406c66e45",
+      "code": "async function reviewListInLock(broker, caseRoot) {\n    const resolved = await readCommitted(broker, caseRoot, \"resolve.run\");\n    if (resolved.kind === \"refused\") throw new CaseRefusal(resolved.code);\n    if (resolved.kind === \"none\") throw new CaseRefusal(\"SENSITIVE_REVIEW_INPUT_INVALID\");\n    try {\n      return buildSensitiveReviewList(sensitiveResolutionReceiptSchema.parse(resolved.container.payload));\n    } catch (error) {\n      if (error instanceof SensitiveReviewError) throw new CaseRefusal(error.code);\n      throw error;\n    }\n  }"
+    },
+    {
+      "name": "reviewStateInLock",
+      "sha256": "638defd6f182dac790be1dab2786f07710851016fd5142cd1d02a2741a9a65d3",
+      "code": "async function reviewStateInLock(broker, caseRoot, workspaceId) {\n    const listing = await reviewListInLock(broker, caseRoot);\n    const listingView = applySensitiveReviewFilter(listing, void 0);\n    const saltRead = await readReviewSalt(caseRoot);\n    const trail = await loadTrail(workspaceId, \"SENSITIVE_DECISION_JOURNAL_TAMPERED\");\n    await verifyReviewAuditInLock(broker, caseRoot);\n    let salt;\n    let journal;\n    if (saltRead.kind === \"damaged\") {\n      throw new CaseRefusal(\"SENSITIVE_DECISION_JOURNAL_TAMPERED\");\n    }\n    if (saltRead.kind === \"ok\") {\n      salt = reviewSaltValue(saltRead.record);\n      journal = trail ?? newDecisionJournal(listing.resolutionVersion, salt);\n    } else if (trail === null) {\n      salt = NO_DECISION_SALT;\n      journal = newDecisionJournal(listing.resolutionVersion, salt);\n    } else {\n      throw new CaseRefusal(\"SENSITIVE_DECISION_JOURNAL_TAMPERED\");\n    }\n    try {\n      return { decision: replayDecisions(journal, listing, salt), listing: listingView };\n    } catch (error) {\n      if (error instanceof SensitiveDecisionError) throw new CaseRefusal(error.code);\n      throw error;\n    }\n  }"
+    },
+    {
+      "name": "handleReviewSnapshot",
+      "sha256": "f97f762271656df4ad53fd61b2d83b2c35eeb36fa17f2900de3bb14da51046dd",
+      "code": "async function handleReviewSnapshot(input) {\n    const caseRoot = await caseRootOf(input.workspaceId);\n    return await withCaseLock$1(caseRoot, async (broker) => {\n      await deps.faultInjection?.holdSnapshotInLock?.({\n        requestId: input.requestId,\n        workspaceId: input.workspaceId\n      });\n      return await reviewStateInLock(broker, caseRoot, input.workspaceId);\n    });\n  }"
+    },
+    {
+      "name": "readReview",
+      "sha256": "7d64a388a7d39af9ef1466f3c73f7857c4de77833183021f4010c6f388bb8da7",
+      "code": "async function readReview(input) {\n  const interval = input.retryMs ?? REVIEW_BUSY_RETRY_MS;\n  let extra = 0;\n  for (; ; ) {\n    if (!input.isCurrent()) return { kind: \"abandoned\" };\n    const answer = await input.request({\n      protocolVersion: 1,\n      requestId: crypto.randomUUID(),\n      workspaceId: input.workspaceId,\n      action: \"review.snapshot\"\n    });\n    if (!input.isCurrent()) return { kind: \"abandoned\" };\n    if (answer.ok) {\n      const snapshot = caseReviewSnapshotSchema.safeParse(answer.result);\n      if (!snapshot.success) return { kind: \"refused\", message: \"本次读取的应答不符合约定（INVALID_RESPONSE）\" };\n      return { kind: \"read\", view: snapshot.data.decision, listing: snapshot.data.listing };\n    }\n    const refusal = { kind: \"refused\", message: `${answer.error.message}（${answer.error.code}）` };\n    if (!refusal.message.includes(\"BUSY\") || extra >= REVIEW_BUSY_RETRIES) return refusal;\n    extra += 1;\n    if (!input.isCurrent()) return { kind: \"abandoned\" };\n    await new Promise((done) => setTimeout(done, interval));\n  }\n}"
+    }
+  ],
+  "productCodeChanged": false,
+  "r4Attempt12Started": false
+}

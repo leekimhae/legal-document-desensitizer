@@ -1,0 +1,25 @@
+{
+  "fixtureOnly": true,
+  "status": "READY_DIAGNOSTIC_ONLY",
+  "sourceReady": true,
+  "fixedInstall": "C:\\PaddleManual-20261115\\Diagnostic-02\\CaseRedactor-Paddle",
+  "validationReusedFrom": "model-load-fixture, commits 1dbacffe and b2fd8535",
+  "logicChanged": false,
+  "allowedDifferences": [
+    "fixed Diagnostic-02 root",
+    "candidate05 frozen SidecarHost source containing ca396864 PATH fix",
+    "manifest/source SHA"
+  ],
+  "previousPassed": {
+    "controllerTests": 5,
+    "workerTests": 6
+  },
+  "testsRepeated": false,
+  "hostExecuted": false,
+  "modelsExecuted": false,
+  "vmOperated": false,
+  "next": "Prepare then run once with the fixed Diagnostic-02 root; collect private stderr and original native cleanup. No OCR or materials.",
+  "frozenSourceSha256": "f5ea19cb80e838f94ab07df0142d86fe5e2f925b18c432a3674a15065c5669a2",
+  "originalNinePinsVerifiedAgainstCompose05": true,
+  "hostChange": "Unchanged frozen production candidate05 host, containing ca396864 OCR-only System32 PATH fix while retaining R10 diagnostics."
+}

@@ -1,0 +1,36 @@
+{
+    "started":  "2026-11-15T14:02:34.2858563Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full13-20261115-01\\run-postcheck-after-first-error.ps1",
+    "expectedRemoteSha256":  "e0ebe8922a1a890ab77551326012493da1a79eb8801ca2357b142400cdac4a60",
+    "remoteSha256":  "e0ebe8922a1a890ab77551326012493da1a79eb8801ca2357b142400cdac4a60",
+    "output":  [
+                   {
+                       "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full13-20261115-01\\postcheck-final.raw.json",
+                       "sha256":  "16a6fcdd1d0aa547e808e129d4857b4634bc0e4d3a7da2fde1e125e9da5e2ee1",
+                       "status":  "UNKNOWN",
+                       "processStatus":  "PASS",
+                       "caseLeaseCount":  0,
+                       "nativeJournalCount":  0,
+                       "profileCandidates":  28,
+                       "aclStatus":  "PASS",
+                       "aclPaths":  25,
+                       "oldFrozenDirectoriesStatus":  "PASS",
+                       "failures":  [
+
+                                    ],
+                       "unknown":  [
+                                       "negative-case.json absent; the required second case was not checked",
+                                       "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+                                       "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+                                       "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+                                       "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+                                   ],
+                       "mutationsPerformed":  false
+                   }
+               ],
+    "finished":  "2026-11-15T14:02:35.4638599Z"
+}

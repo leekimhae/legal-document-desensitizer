@@ -1,0 +1,67 @@
+{
+  "workspaceId": "5e715ae0-5218-4628-b84b-b1f604951c9f",
+  "capturedUtc": "2026-11-15T13:50:15.7201496Z",
+  "sources": [
+    {
+      "jobId": "91031671-bf8d-4440-aa65-8dac4039d4fa",
+      "trace": {
+        "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-diagnostics\\5e715ae0-5218-4628-b84b-b1f604951c9f\\91031671-bf8d-4440-aa65-8dac4039d4fa.jsonl",
+        "bytes": 16414,
+        "sha256": "d7796057cebe5b9565ce89c34ce1ba553642ceb563e41b825bb828826f253c3a",
+        "stable": true
+      },
+      "lastPhase": "final",
+      "snapshotState": "EXIT_RECORDED",
+      "started": [
+        {
+          "pid": 7740,
+          "elapsedMs": 25437,
+          "terminalState": "none"
+        }
+      ],
+      "exited": [
+        {
+          "pid": 7740,
+          "exitCode": 0,
+          "protocolStderrBytes": 0,
+          "terminalState": "result",
+          "elapsedMs": 68072
+        }
+      ],
+      "libraryStreams": [
+        {
+          "kind": "stdout",
+          "binding": "engine-attempt",
+          "raw": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\91031671-bf8d-4440-aa65-8dac4039d4fa.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stable": true
+          }
+        },
+        {
+          "kind": "stderr",
+          "binding": "engine-attempt",
+          "raw": {
+            "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\91031671-bf8d-4440-aa65-8dac4039d4fa.stderr.log",
+            "bytes": 1273,
+            "sha256": "088e36d74747dc06f79eb1f445666a9d4a22a16b74caeb8974f8891ae87392e6",
+            "stable": true
+          }
+        }
+      ],
+      "rawLibraryStderrFileBytes": [
+        1273
+      ],
+      "missingStreams": [],
+      "lifecycleComplete": true
+    }
+  ],
+  "captureErrors": [],
+  "dumpMetadata": [],
+  "limits": [
+    "Terminal missing from an in-flight snapshot is not a business failure.",
+    "protocolStderrBytes counts WorkerError pipe bytes; rawLibraryStderrFileBytes counts ordinary stderr.log bytes.",
+    "No raw text, raw streams, secrets, VM commands or reruns are emitted by this summarizer."
+  ]
+}

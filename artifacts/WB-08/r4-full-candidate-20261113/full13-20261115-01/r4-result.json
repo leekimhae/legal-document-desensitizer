@@ -1,0 +1,196 @@
+{
+  "run": "full13-20261115-01",
+  "round": 13,
+  "status": "FAIL",
+  "firstFailureStep": 3,
+  "firstFailureClass": "TOOL_EXECUTION_POLICY",
+  "workspaceId": "5e715ae0-5218-4628-b84b-b1f604951c9f",
+  "publishRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第13次\\正例\\02_Agent脱敏材料",
+  "mainPid": 4148,
+  "install": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+  "steps": [
+    {
+      "step": 1,
+      "item": "新案六件导入与来源",
+      "status": "PASS",
+      "executed": true,
+      "detail": "Six source/stored SHA bindings and actual import receipt pass"
+    },
+    {
+      "step": 2,
+      "item": "单次解析及扫描原件",
+      "status": "PASS",
+      "executed": true,
+      "detail": "Six successful unique routes; two scan pages/content/coordinates/orientation and native exit0/cleanup pass"
+    },
+    {
+      "step": 3,
+      "item": "敏感识别、分组、复核快照",
+      "status": "FAIL",
+      "executed": true,
+      "detail": "TOOL_EXECUTION_POLICY: the checked wrapper directly invokes verify-dependencies.ps1; the ordinary guest launcher refuses script files before the selected read-view entry loads. No category read, scan submission or03 navigation."
+    },
+    {
+      "step": 4,
+      "item": "批量与人工应用/撤销",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    },
+    {
+      "step": 5,
+      "item": "安全图及最终预览原值残留",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    },
+    {
+      "step": 6,
+      "item": "发布签署",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    },
+    {
+      "step": 7,
+      "item": "授权读取/撤销/TTL/换版",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    },
+    {
+      "step": 8,
+      "item": "映射导出恢复",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    },
+    {
+      "step": 9,
+      "item": "正常重启原案核验",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    },
+    {
+      "step": 10,
+      "item": "独立损坏件负例",
+      "status": "UNKNOWN",
+      "executed": false,
+      "detail": "Not executed after the first business-run tool error at step3"
+    }
+  ],
+  "step02": {
+    "status": "PASS",
+    "materials": 6,
+    "originals": 16,
+    "scanJobId": "91031671-bf8d-4440-aa65-8dac4039d4fa",
+    "worker": [
+      {
+        "pid": 7740,
+        "exitCode": 0,
+        "terminalState": "result",
+        "outcome": "passed"
+      }
+    ],
+    "cleanup": [
+      {
+        "phase": "native-cleanup",
+        "outcome": "started"
+      },
+      {
+        "phase": "native-cleanup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "cleaned",
+        "outcome": "passed"
+      },
+      {
+        "phase": "host-close",
+        "outcome": "passed"
+      }
+    ],
+    "navigation03": {
+      "status": "NOT_EXECUTED",
+      "reason": "USER_ORDER_SCAN_BEFORE_03"
+    }
+  },
+  "business": {
+    "policyReadExecuted": false,
+    "sensitiveScanSubmitted": false,
+    "entered03": false,
+    "resolveExecuted": false,
+    "laterStepsExecuted": false,
+    "round14Started": false,
+    "productCodeModified": false
+  },
+  "normalClose": {
+    "utc": "2026-11-15T14:00:32.4731463Z",
+    "before": {
+      "pid": 4148,
+      "title": "卷宗工作台",
+      "path": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+      "utc": "2026-11-15T14:00:30.9120442Z"
+    },
+    "normalCloseRequested": true,
+    "forceUsed": false,
+    "remaining": [],
+    "status": "CLOSED",
+    "r4Step09Executed": false
+  },
+  "protection": {
+    "pass": true,
+    "oldDirectoryIdentityAndSddlCount": 57,
+    "pinnedOldGuestFiles": 4,
+    "oldHostFiles": 790,
+    "oldHostFilesMatch": true,
+    "network": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2
+      }
+    ],
+    "newCaseSnapshotFiles": 31,
+    "sourceFilesNotRemoved": true
+  },
+  "postcheck": {
+    "status": "UNKNOWN",
+    "unknown": [
+      "negative-case.json absent; the required second case was not checked",
+      "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+      "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+      "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+      "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+    ]
+  },
+  "archive": {
+    "status": "PASS",
+    "archiveBytes": 1153133,
+    "archiveSha256": "49e8c157f13e32b8c0a9283e4c81c393f2a4d3daaa6a2246906948e91de89334",
+    "members": 218,
+    "crc": "PASS",
+    "allMemberSha256": "PASS",
+    "newCaseSnapshotFiles": 31,
+    "snapshotSha256": "PASS",
+    "allDependencyFilesPresent": true,
+    "sensitiveRecognitionNotSubmitted": true,
+    "businessRetried": false,
+    "round14Started": false
+  },
+  "limits": [
+    "Actual guest execution policy was not represented by the prior Bypass-scoped local tests. Integrity/parse success does not prove executable entry success.",
+    "Step3 product recognition/grouping/snapshot was not evaluated; final original-value residue and release/signature were not tested.",
+    "Known old directory identities/SDDL and pinned bytes are bounded protection coverage, not exhaustive all-descendant integrity.",
+    "Static ACL/job postcheck remains UNKNOWN; normal error-stop close is not step9, and formal acceptance is not raised."
+  ],
+  "preparationErrors": {
+    "businessStartedDuringErrors": false,
+    "preserved": [
+      "tool-preparation/remote-stage-01",
+      "tool-preparation/remote-stage-02"
+    ],
+    "correctedBeforeNormalProductLaunch": true
+  }
+}

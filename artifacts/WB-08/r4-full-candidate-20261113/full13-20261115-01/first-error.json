@@ -1,0 +1,20 @@
+{
+  "run": "full13-20261115-01",
+  "round": 13,
+  "step": 3,
+  "classification": "TOOL_EXECUTION_POLICY",
+  "source": "bridge-step03-read-on02.json",
+  "actualError": "无法加载文件 C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full13-20261115-01\\verify-dependencies.ps1，因为在此系统上禁止运行脚本。有关详细信息，请参阅 https:/go.microsoft.com/fwlink/?LinkID=135170 中的 about_Execution_Policies。",
+  "position": "所在位置 行:1 字符: 548\r\n+ ... 6_DIFFERS'};& ([scriptblock]::Create([Text.Encoding]::UTF8.GetString( ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "started": "2026-11-15T13:51:47.7402404Z",
+  "finished": "2026-11-15T13:51:47.9705889Z",
+  "rootCause": "The checked wrapper invokes verify-dependencies.ps1 as a file (& $checker). The actual ordinary guest PowerShell launcher does not bypass the guest execution policy. The checker was blocked before the selected read-view entry loaded. The earlier read-only integrity/parse check used ScriptBlock loading and therefore passed.",
+  "policyReadExecuted": false,
+  "sensitiveScanSubmitted": false,
+  "entered03": false,
+  "resolveExecuted": false,
+  "laterStepsExecuted": false,
+  "round14Started": false,
+  "action": "STOP_NO_BUSINESS_REPLAY",
+  "responsibility": "assistant test-tool execution-context defect; product sensitive recognition not evaluated"
+}

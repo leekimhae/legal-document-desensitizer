@@ -1,0 +1,42 @@
+{
+    "source":  "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full13-20261115-01\\postcheck-after-first-error.ps1",
+    "actualRequire":  "function Require($Condition,[string]$Message){if(!$Condition){throw $Message}}",
+    "vmCalls":  0,
+    "failures":  0,
+    "uiCalls":  0,
+    "phase":  "New",
+    "tests":  3,
+    "businessCalls":  0,
+    "rows":  [
+                 {
+                     "run":  "full13-20261115-01",
+                     "name":  "round13 accepted",
+                     "pass":  true,
+                     "refusal":  null,
+                     "round":  13,
+                     "expectedAccepted":  true,
+                     "actualAccepted":  true
+                 },
+                 {
+                     "run":  "full13-20261115-01",
+                     "name":  "round12 rejected",
+                     "pass":  true,
+                     "refusal":  "R13_CONFIG_REQUIRED",
+                     "round":  12,
+                     "expectedAccepted":  false,
+                     "actualAccepted":  false
+                 },
+                 {
+                     "run":  "full12-20261115-01",
+                     "name":  "wrong run rejected",
+                     "pass":  true,
+                     "refusal":  "R13_CONFIG_REQUIRED",
+                     "round":  13,
+                     "expectedAccepted":  false,
+                     "actualAccepted":  false
+                 }
+             ],
+    "actualGuard":  "Require ($config.run -ceq \u0027full13-20261115-01\u0027 -and $config.round -eq 13) \u0027R13_CONFIG_REQUIRED\u0027",
+    "sourceSha256":  "e7750887168fa26b7599ad6217a4d4d7e04f9016186d5bc42a777bad72e1d778",
+    "nativeCalls":  0
+}

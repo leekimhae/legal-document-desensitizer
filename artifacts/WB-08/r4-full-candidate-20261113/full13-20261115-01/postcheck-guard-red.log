@@ -1,0 +1,50 @@
+{
+    "source":  "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.task-work\\r13-control\\postcheck.ps1",
+    "actualRequire":  "function Require($Condition,[string]$Message){if(!$Condition){throw $Message}}",
+    "vmCalls":  0,
+    "failures":  2,
+    "uiCalls":  0,
+    "phase":  "Original",
+    "tests":  3,
+    "businessCalls":  0,
+    "rows":  [
+                 {
+                     "run":  "full13-20261115-01",
+                     "name":  "round13 accepted",
+                     "pass":  false,
+                     "refusal":  "R13_CONFIG_REQUIRED",
+                     "round":  13,
+                     "expectedAccepted":  true,
+                     "actualAccepted":  false
+                 },
+                 {
+                     "run":  "full13-20261115-01",
+                     "name":  "round12 rejected",
+                     "pass":  false,
+                     "refusal":  null,
+                     "round":  12,
+                     "expectedAccepted":  false,
+                     "actualAccepted":  true
+                 },
+                 {
+                     "run":  "full12-20261115-01",
+                     "name":  "wrong run rejected",
+                     "pass":  true,
+                     "refusal":  "R13_CONFIG_REQUIRED",
+                     "round":  13,
+                     "expectedAccepted":  false,
+                     "actualAccepted":  false
+                 }
+             ],
+    "actualGuard":  "Require ($config.run -ceq \u0027full13-20261115-01\u0027 -and $config.round -eq 12) \u0027R13_CONFIG_REQUIRED\u0027",
+    "sourceSha256":  "b3738fe43640fd70f452f9e67e142940b0f1c95468977903fcd135daddb89f4f",
+    "nativeCalls":  0
+}
+REAL_ROUND_GUARD_ASSERTIONS_FAILED 2
+At C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\r4-full-candidate-20261113\full13-20261115-01\postcheck-round-guar
+d.test.ps1:26 char:15
++ ... f($failures){throw ('REAL_ROUND_GUARD_ASSERTIONS_FAILED '+$failures)}
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (REAL_ROUND_GUARD_ASSERTIONS_FAILED 2:String) [], RuntimeException
+    + FullyQualifiedErrorId : REAL_ROUND_GUARD_ASSERTIONS_FAILED 2
+ 

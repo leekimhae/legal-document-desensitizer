@@ -1,0 +1,26 @@
+{
+  "status": "EVIDENCE_AND_TOOL_CHECKS_PASS",
+  "businessStatus": "FAIL",
+  "newEvidenceTests": 6,
+  "navigationTests": 5,
+  "evidencePreflightTest": 1,
+  "lint": {
+    "tool": "oxlint",
+    "maxWarnings": 0,
+    "exitCode": 0
+  },
+  "archive": {
+    "members": 218,
+    "crc": "PASS",
+    "memberSha256": "PASS",
+    "newCaseFiles": 31
+  },
+  "postcheck": "UNKNOWN",
+  "oldDirectoriesIdSddlMatched": 57,
+  "protectedOldHostFilesMatched": 790,
+  "noRound14": true,
+  "limits": [
+    "Checks validate recorded evidence; they do not promote failed R4 or unexecuted steps.",
+    "Actual guest policy failure preserved; failed checker invocation not modified or retried."
+  ]
+}

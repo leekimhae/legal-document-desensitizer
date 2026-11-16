@@ -39,14 +39,17 @@
     "initialFailureSource": "initial verifier stdout, later copied byte-for-byte to archive-verification.json",
     "sameArchiveUsedForRecheck": true,
     "businessReruns": 0,
-    "productRestarts": 0
+    "productRestarts": 0,
+    "temporaryOwnTaskUnregistered": true,
+    "taskDefinitionXmlPreserved": true
   },
   "evidenceRegression": {
-    "distinct": 5,
+    "distinct": 6,
     "initialPass": 4,
     "initialFailure": "Missing copy of original FAIL stdout at declared archive-verification.json path",
     "correction": "Preserved original saved stdout bytes and provenance; no verifier/ZIP/business rerun",
-    "failedItemRerunPass": 1
+    "failedItemRerunPass": 1,
+    "addedCleanupTestPass": 1
   },
   "navigationTests": 5,
   "newEvidenceTestLint": {

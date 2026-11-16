@@ -52,3 +52,10 @@ test('final archive verification keeps the earlier schema-assertion failure and 
  assert.equal(verified.recoveredPlaintextInArchive,false);assert.equal(verified.businessResult,'FAIL');assert.equal(result.formalGatesPromoted,false);
  assert.equal(sha(bytes('closeout-verification/verify-r16-evidence.py')),result.finalVerifierSha256);
 });
+test('completed read-only collector task is removed only after its exact plan arguments are verified',()=>{
+ const cleanup=read('closeout-return-01/scheduled-task-closeout.json'),plan=read('closeout-preparation/transport-plan.json');
+ assert.equal(cleanup.task,'WB08-R16-closeout-20261116-01');assert.equal(cleanup.task,plan.ordinaryTask.name);
+ assert.equal(cleanup.status,'OWN_COMPLETED_TASK_UNREGISTERED');assert.equal(cleanup.stateBefore,'Ready');assert.equal(cleanup.lastTaskResult,0);
+ assert.equal(cleanup.actualArgumentsSha256,sha(Buffer.from(plan.ordinaryTask.arguments,'utf8')));assert.equal(cleanup.actualArgumentsSha256,cleanup.expectedArgumentsSha256);
+ assert.equal(cleanup.productStarted,false);assert.equal(cleanup.caseFilesChanged,false);assert.ok(cleanup.definitionXml.length>0);
+});

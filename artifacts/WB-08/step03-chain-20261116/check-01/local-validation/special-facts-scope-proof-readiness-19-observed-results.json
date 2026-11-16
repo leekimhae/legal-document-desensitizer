@@ -1,0 +1,44 @@
+{
+  "kind": "OBSERVED_TOOL_RESULTS_SUMMARY_NOT_ORIGINAL_STDOUT",
+  "run": "step03-chain-20261116-01",
+  "writtenUtc": "2026-11-16T13:44:14.130Z",
+  "testRerunPerformedForArchiving": false,
+  "guestOrBusinessActions": 0,
+  "note": "These JSON summaries transcribe already observed tool-call results from this task. No standalone original stdout file was written for those runs. They are not reconstructed raw logs.",
+  "testFiles": [
+    "tests/product/wb08-step03-special-audit.test.mjs",
+    "tests/product/wb08-step03-special-scope.test.mjs",
+    "tests/product/wb08-step03-special-proof-transfer.test.mjs",
+    "tests/product/wb08-step03-basic-readiness.test.mjs"
+  ],
+  "command": "node --test tests/product/wb08-step03-special-audit.test.mjs tests/product/wb08-step03-special-scope.test.mjs tests/product/wb08-step03-special-proof-transfer.test.mjs tests/product/wb08-step03-basic-readiness.test.mjs",
+  "final": {
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "durationMs": 2212.1491
+  },
+  "groups": [
+    {
+      "name": "strict single-material facts audit",
+      "tests": 11
+    },
+    {
+      "name": "host seal and PS5.1 Scope",
+      "tests": 2
+    },
+    {
+      "name": "special proof transfer and real owning closure checks",
+      "tests": 5
+    },
+    {
+      "name": "bounded read-only readiness, thirteen refusal conditions",
+      "tests": 1
+    }
+  ],
+  "cliCorrectionsVerified": [
+    "C desktop junction CLI guard no longer silently skips execution",
+    "Node stdin dash entry can import host-only modules without realpath ENOENT"
+  ],
+  "noBusinessOrGuestRunByTests": true
+}

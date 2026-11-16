@@ -1,0 +1,30 @@
+✔ closeout binds real normal close, exact current case/product and all admission protection sets (11.9737ms)
+✔ binding rejects missing real close (0.9465ms)
+✔ binding rejects forced close (0.7164ms)
+✔ binding rejects wrong close PID (0.6159ms)
+✔ binding rejects shortened start UTC (0.7084ms)
+✔ binding rejects missing protected size (1.2541ms)
+✔ binding rejects missing old case member (0.6426ms)
+✔ binding rejects duplicate old directory (0.661ms)
+✔ binding rejects failed admission directory identity (0.5716ms)
+✔ binding rejects old case scope (0.7732ms)
+✔ binding rejects OCR parse (0.7166ms)
+✔ binding rejects online admission (0.4314ms)
+✔ binding rejects missing output initializer (0.3747ms)
+✔ binding rejects initializer wrong workspace (0.3549ms)
+✔ binding rejects initializer changed raw bytes (0.3654ms)
+✔ binding rejects initializer extra key (0.4438ms)
+✔ preparation refuses missing real close before creating an output directory (7.0028ms)
+✔ preparation freezes two transport files and short SHA-gated commands without overwriting (1243.624ms)
+✔ collector definitions parse in host PS5.1 and copy uses CreateNew without editing source (991.5183ms)
+✔ host PS5.1 native directory identity and protection reader reject changed original bytes (1909.9731ms)
+✔ host PS5.1 accepts only the exact initialization marker and rejects extra files or wrong publication binding (5203.7978ms)
+✔ independent ZIP verifier rejects corruption, changed evidence and false protection claims (193.3424ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9667.8826

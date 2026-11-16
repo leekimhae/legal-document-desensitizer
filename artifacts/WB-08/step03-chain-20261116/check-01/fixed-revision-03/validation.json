@@ -1,0 +1,48 @@
+{
+  "status": "HOST_ONLY_PREFLIGHT_AND_DRY_PLAN_PASS",
+  "tableSha256": "cefb77055bb61bf477eaf292505e20e6e9c2de2c4c915fa97ce0245ab4921d4c",
+  "files": 202,
+  "calls": 4,
+  "stagedCalls": 2,
+  "plans": [
+    {
+      "id": "chain-prepare-groups-recovery",
+      "mode": "ui",
+      "label": "chain-prepare-groups-recovery",
+      "file": "recovery/prepare-groups-only.ps1",
+      "extras": [
+        {
+          "file": "attachments/special-group-preparation-recovery.ps1",
+          "name": "special-group-preparation-recovery.ps1"
+        },
+        {
+          "file": "attachments/step03-group-recovery-binding.json",
+          "name": "step03-group-recovery-binding.json"
+        }
+      ]
+    },
+    {
+      "id": "chain-generate-groups-recovery",
+      "mode": "ui",
+      "label": "chain-generate-groups-recovery",
+      "file": "recovery/generate-groups-once.ps1",
+      "extras": [
+        {
+          "file": "attachments/special-group-preparation-recovery.ps1",
+          "name": "special-group-preparation-recovery.ps1"
+        },
+        {
+          "file": "attachments/step03-group-recovery-binding.json",
+          "name": "step03-group-recovery-binding.json"
+        }
+      ]
+    }
+  ],
+  "originalFixed02": {
+    "status": "PREFLIGHT_PASS",
+    "tableSha256": "03a617665c8fdabbdc8e243107987910c4fed944c7b92c2a382f574014fa39b9",
+    "files": 191,
+    "calls": 228
+  },
+  "vmActions": 0
+}

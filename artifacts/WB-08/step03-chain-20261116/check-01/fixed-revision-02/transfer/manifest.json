@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_STEP03_TOOL_DEPENDENCIES",
+  "verificationScope": "SPECIAL_ONE_TXT_CURRENT_SCAN_RESOLVE_SNAPSHOT_FIXED",
+  "fullR4Toolset": false,
+  "entrypoints": [
+    "load-policy.ps1",
+    "run-recognition-once.ps1",
+    "read-recognition.ps1",
+    "load-review.ps1",
+    "generate-groups-once.ps1",
+    "capture-review.ps1",
+    "read-view.ps1",
+    "read-idle.ps1",
+    "inspect-summary.ps1",
+    "step03-readiness.ps1",
+    "refresh-review-only.ps1",
+    "export-settled.ps1",
+    "probe-review-read.ps1",
+    "position-review-top.ps1",
+    "position-review-bottom.ps1"
+  ],
+  "files": [
+    {
+      "name": "load-policy.ps1",
+      "bytes": 2598,
+      "sha256": "da1ab1e14a03426f649109767f8b22a4e5f7f7947cf61a4c8f32f4f915421476",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ]
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "bytes": 1279,
+      "sha256": "77764b8a2d008a70f309174b7ea4a6c0873de476f51638910d72c35d1d2ed4fa",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ]
+    },
+    {
+      "name": "read-recognition.ps1",
+      "bytes": 442,
+      "sha256": "5aaa52b885bfe3b3820fe3b52c138a0b18e822fde2662cf808ec5a4871ee4370",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "load-review.ps1",
+      "bytes": 5121,
+      "sha256": "de7d5c13bb8fcba2a491688f8de7af564842e1889207d705f82394d06957185b",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ]
+    },
+    {
+      "name": "generate-groups-once.ps1",
+      "bytes": 4184,
+      "sha256": "2d1677d8f75ba33387ccd29443796793ab9aceb1bb60dd5cb22d55d7f26ef31f",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ]
+    },
+    {
+      "name": "capture-review.ps1",
+      "bytes": 7884,
+      "sha256": "5f82ace7aae334d1b17c1f3ee906a0a6e638d8ef2098b0eb2b00aab011b56eb5",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "read-view.ps1",
+      "bytes": 101,
+      "sha256": "5e622f3c789f592098975455fb3ddbdfb9baf569748d98a55a9a1e4d6df8764c",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "read-idle.ps1",
+      "bytes": 1007,
+      "sha256": "1a4edd5aaeca71dadbc6fc7e910b32070361ff59b252c41ec9f169b73e41f282",
+      "dependencies": [
+        "review-ui.ps1",
+        "capture-review.ps1"
+      ]
+    },
+    {
+      "name": "inspect-summary.ps1",
+      "bytes": 386,
+      "sha256": "ca838ca08738650829fad1a1c62a136dd3365a188cb9617eee7299f0ef5f5278",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "step03-readiness.ps1",
+      "bytes": 2276,
+      "sha256": "2bdc89011aa85a4cca78c00332d3cf16a0d249865a3c2be97be308064a1608db",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "refresh-review-only.ps1",
+      "bytes": 1446,
+      "sha256": "92f4e4c727fa37d8888773d5cc4f370facf68d9fec2f48a3e16029574ffc67d3",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ]
+    },
+    {
+      "name": "controls.ps1",
+      "bytes": 19743,
+      "sha256": "94d17089a328f11bb2de7180ce4bc7e61fde63e94b9d6112efadb5a5129adad6",
+      "dependencies": []
+    },
+    {
+      "name": "review-ui.ps1",
+      "bytes": 36179,
+      "sha256": "e84387a09ed4bd555df929e2fd6ff09a3ea66fcfaecd5b1f1483852d127c4e66",
+      "dependencies": [
+        "controls.ps1",
+        "round-bindings.ps1"
+      ]
+    },
+    {
+      "name": "round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "0160a8de5614ac36ce91941905a3a0a97517e99fee5d9cf56115b820d1061435",
+      "dependencies": []
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "bytes": 3243,
+      "sha256": "8d7cde3bc7c4d35bf47ab0a59d66d0dd1cf80f6b9a45ae2109cf8d40a27f93cb",
+      "dependencies": []
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": []
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ]
+    },
+    {
+      "name": "special-config.json",
+      "bytes": 2154,
+      "sha256": "87cc20575b1d74bb47c5b1f3fdb9c0a0f3ff18eb66b2d426e51b3ff70bc1912e",
+      "dependencies": []
+    },
+    {
+      "name": "runtime-facts-seal.json",
+      "bytes": 1315,
+      "sha256": "ff39c1c4d3c56ffbe913940f7620f27e21757af20474422849d76c192121c946",
+      "dependencies": []
+    },
+    {
+      "name": "product-bound.json",
+      "bytes": 440,
+      "sha256": "679b80b3410f6063a4461bb824d8f37dbcba9eb9a10edf29a64b5f45f8e77a47",
+      "dependencies": []
+    },
+    {
+      "name": "product-launch-intent.json",
+      "bytes": 400,
+      "sha256": "6a2160bad7af3f5fe78d6c96ec57b8ad0acaad14b6e28480dd2109209f233152",
+      "dependencies": []
+    },
+    {
+      "name": "step01-materials.json",
+      "bytes": 3470,
+      "sha256": "bbe97b9028171de119a6bcd2a6f53a10259c15bb7f48108a0c010f7d403153fc",
+      "dependencies": []
+    },
+    {
+      "name": "parse-proof.json",
+      "bytes": 1137,
+      "sha256": "3e134711e8b877a98ef3352c2df49223ba1e4be04c2adc869f981ff042c98f54",
+      "dependencies": []
+    },
+    {
+      "name": "export-settled.ps1",
+      "bytes": 10571,
+      "sha256": "ca450f470ef440a1e037fd01b83bb859832ffc9301827d598a4e1c8c63a71a45",
+      "dependencies": []
+    },
+    {
+      "name": "probe-review-common.ps1",
+      "bytes": 2845,
+      "sha256": "e119a115014e2b16dc426cab33dddf2096d2bcce90fb858512d4898f24fb9c92",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "probe-review-read.ps1",
+      "bytes": 158,
+      "sha256": "edaabd9d18c772adf8edbe00fc2b8bef42788b48098933713797c019efec9e82",
+      "dependencies": [
+        "probe-review-common.ps1"
+      ]
+    },
+    {
+      "name": "position-review-top.ps1",
+      "bytes": 154,
+      "sha256": "101c5179d0e87a1b55f102d08634d6f94aa879010c716e5550889617a9ce1bd4",
+      "dependencies": [
+        "probe-review-common.ps1"
+      ]
+    },
+    {
+      "name": "position-review-bottom.ps1",
+      "bytes": 157,
+      "sha256": "1e985739afe91bfd88d603b29a4381c15fb5b277f6db1c649a63d0957a06ad2d",
+      "dependencies": [
+        "probe-review-common.ps1"
+      ]
+    }
+  ],
+  "runtimeData": [
+    {
+      "name": "step03-current-scan-valid.json",
+      "phase": "after actual independent single scan audit; never fabricate"
+    }
+  ],
+  "businessStarted": false
+}

@@ -1,0 +1,116 @@
+{
+  "run": "step03-chain-20261116-01",
+  "taskId": "WB08-STEP03-FULLCHAIN-20261116",
+  "status": "BUSINESS_PASS_CLOSEOUT_PENDING",
+  "workspaceId": "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+  "materialId": "52126f6a-ed1f-4054-9589-a7a314514790",
+  "mainPid": 6100,
+  "productStartedUtc": "2026-11-16T11:51:26.6100727Z",
+  "inputCount": 1,
+  "ocr": false,
+  "fullR4Started": false,
+  "round17Started": false,
+  "steps": [
+    {
+      "name": "02读取类别",
+      "status": "PASS",
+      "categories": 12
+    },
+    {
+      "name": "02唯一识别及current scan",
+      "status": "PASS",
+      "documents": 1,
+      "findings": 4,
+      "operationId": "f8c6f480-8d77-4ba1-ae52-4faea1a4e06b",
+      "containerSha256": "b43501731f7e971c4b6072b2d5eb9628c8d4bb478174691e60f9e60ed92ea7b3"
+    },
+    {
+      "name": "03读取复核数据",
+      "status": "PASS",
+      "actionId": "step03-review-data-read"
+    },
+    {
+      "name": "分组准备",
+      "status": "PASS_AFTER_RECOVERY",
+      "original": "BLOCKED_DISABLED_NO_GROUP_SUBMISSION",
+      "readReplayed": false,
+      "navigationReplayed": false
+    },
+    {
+      "name": "唯一初始分组/current resolve",
+      "status": "PASS",
+      "stats": {
+        "documentCount": 1,
+        "mentionCount": 4,
+        "entityCount": 4,
+        "conflictCount": 0,
+        "unresolvedMentionCount": 0,
+        "unifiedEntityCount": 0,
+        "decisionCount": 0,
+        "byCategory": {
+          "email": 1,
+          "name": 2,
+          "organization": 1
+        },
+        "mentionsByCategory": {
+          "email": 1,
+          "name": 2,
+          "organization": 1
+        },
+        "basisCounts": {
+          "identity": 2,
+          "surface": 2
+        }
+      },
+      "operationId": "9b946bed-c3ac-48b4-8680-c2fa68d6fb5c",
+      "containerSha256": "9c4cfb5cef7345b48cd755a09cc23785013e193d00c80eb6eb27633c3eb40ae6"
+    },
+    {
+      "name": "复核快照读取/呈现",
+      "status": "PASS",
+      "completion": {
+        "valid": true,
+        "workspaceId": "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+        "documents": 1,
+        "mentions": 4,
+        "entityCount": 4,
+        "conflictCount": 0,
+        "resolveContainerSha256": "9c4cfb5cef7345b48cd755a09cc23785013e193d00c80eb6eb27633c3eb40ae6",
+        "resolveOperationId": "9b946bed-c3ac-48b4-8680-c2fa68d6fb5c",
+        "snapshotEvidence": "SCOPED_UIA_TEXT_RUN",
+        "rawSnapshot": "NOT_CAPTURED",
+        "snapshotReadable": true,
+        "rendered": true,
+        "records": 0,
+        "undecided": 4,
+        "titleIndex": 47,
+        "firstTextIndex": 48,
+        "lastTextIndex": 54,
+        "textRows": 7,
+        "paragraph": "共 4 处发现、已作决定 0 条、仍未决 4 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。",
+        "releaseValidity": "NOT_VERIFIED",
+        "releaseAllowed": false
+      }
+    },
+    {
+      "name": "原始IPC快照",
+      "status": "UNKNOWN",
+      "reason": "NOT_CAPTURED"
+    },
+    {
+      "name": "正常关闭",
+      "status": "PASS",
+      "forceUsed": false,
+      "remaining": 0
+    },
+    {
+      "name": "收尾归档/最终保护核对",
+      "status": "UNKNOWN",
+      "reason": "COLLECTOR01_INITIALIZER_ASSERTION_FAILURE_REPAIR_IN_PROGRESS"
+    }
+  ],
+  "releaseAllowed": false,
+  "releaseValidity": "NOT_VERIFIED",
+  "businessReplayCount": 0,
+  "archivePending": true
+}

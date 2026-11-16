@@ -1,0 +1,1487 @@
+{
+    "capturedUtc":  "2026-11-16T12:30:49.4029163Z",
+    "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+    "publishRoot":  "C:\\Users\\小李\\Desktop\\WB08-Step03Chain-20261116-01\\positive\\02_Agent脱敏材料",
+    "caseRoot":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+    "complete":  true,
+    "sources":  [
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\storage-format.v2.json",
+                        "bytes":  256,
+                        "sha256":  "dfbbf6a85353aa05d6892415426193deebcc4cc8c595e80286d327544f94633f",
+                        "base64":  "eyJlcG9jaElkIjoiMmJjMzFhM2EtYThmYi00YmY0LWE4ZGMtZGJkNGJlNGZiZjMyIiwicHJvdG9jb2wiOiJ3YjA1LWFjdGl2YXRpb24tdjIiLCJyZXNvdXJjZUtleXMiOlsicG9saWN5Iiwic2NhbiIsInJlc29sdmUiLCJtYXBwaW5nIiwicmVnaW9uIiwicHJldmlldy1jb25maXJtYXRpb24iXSwicm9vdFJvbGUiOiJjYXNlIiwic2NoZW1hVmVyc2lvbiI6Miwid29ya3NwYWNlSWQiOiJhZDFmMDNiNi03N2IwLTRlMGUtYjlkYi02Y2I0ZmJhOTUxNzYifQ==",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\00_任务配置\\current.json",
+                        "bytes":  187,
+                        "sha256":  "7d7892c33799fa802fafca834df3db9e5aa7fa4fc576e8edc249bc9cc875016c",
+                        "base64":  "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAid29ya3NwYWNlSWQiOiAiYWQxZjAzYjYtNzdiMC00ZTBlLWI5ZGItNmNiNGZiYTk1MTc2IiwKICAicmV2aXNpb24iOiAxLAogICJtYW5pZmVzdFNoYTI1NiI6ICIzN2NhNzkxOTRiZWM3ZGEzMTliOWZlYzY4MDUyYjQ2YjNhZGQyYzRkYzMyY2U1NTk5ZjM5YmY0MWZjN2U1YWJjIgp9Cg==",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\scan\\successors\\next-8631e96e98cda80b97d010c5aa61060e9def1680bd9da817a5ad5dead8cfb834.json",
+                        "bytes":  693,
+                        "sha256":  "cda46a3eeb43b6ca6549ecd240e825f9bbdc64c03ea9f4200c89c6790401643f",
+                        "base64":  "eyJlcG9jaElkIjoiMmJjMzFhM2EtYThmYi00YmY0LWE4ZGMtZGJkNGJlNGZiZjMyIiwib2JqZWN0Ijp7ImJ5dGVzIjo2MTAwLCJjb250YWluZXJBY3Rpb24iOiJzY2FuLnJ1biIsImdlbmVyYXRpb25JZCI6ImExMGNhYmQ5LTUwN2ItNDc0YS04ODgzLWNiYjg1OTA3ZmNkNSIsImtpbmQiOiJjb250YWluZXIiLCJzaGEyNTYiOiJiNDM1MDE3MzFmN2U5NzFjNGI2MDcyYjJkNWViOTYyOGM4ZDRiYjQ3ODE3NDY5MWU2MGY5ZTYwZWQ5MmVhN2IzIn0sIm9wZXJhdGlvbklkIjoiZjhjNmY0ODAtOGQ3Ny00YmExLWFlNTItNGZhZWExYTRlMDZiIiwicHJlZGVjZXNzb3JEaWdlc3QiOiI4NjMxZTk2ZTk4Y2RhODBiOTdkMDEwYzVhYTYxMDYwZTlkZWYxNjgwYmQ5ZGE4MTdhNWFkNWRlYWQ4Y2ZiODM0IiwicHJvdG9jb2wiOiJ3YjA1LWFjdGl2YXRpb24tdjIiLCJyZXF1ZXN0RGlnZXN0IjoiNzI4MjQ4ZGIwZWFhN2M2MjE2MGMxNDhjNWJjMzEwOWZhNDA4N2EyMzZmMDA0YmNjMzgzYTc2ODZmYzU5MGIyNyIsInJlc291cmNlS2V5Ijoic2NhbiIsInNjaGVtYVZlcnNpb24iOjIsInNlcXVlbmNlIjoxLCJ0b2tlbkRpZ2VzdCI6IjllYWJhOGZmNWEwMmY2Zjk0NjJhOTY2MmQ5NjJlNjJiNjQ1N2NhM2IzMzE3NWU1YWNlNDY3MjUyMGM1ZWZkZjMiLCJ3b3Jrc3BhY2VJZCI6ImFkMWYwM2I2LTc3YjAtNGUwZS1iOWRiLTZjYjRmYmE5NTE3NiJ9",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\scan\\objects\\a10cabd9-507b-474a-8883-cbb85907fcd5\\container.json",
+                        "bytes":  6100,
+                        "sha256":  "b43501731f7e971c4b6072b2d5eb9628c8d4bb478174691e60f9e60ed92ea7b3",
+                        "base64":  "eyJhY3Rpb24iOiJzY2FuLnJ1biIsImNvbnRhaW5lclNoYTI1NiI6IjE3ZmEyN2Q2NzBjMGIwNzRhYzZiZWI0M2JmMjk0M2YwNmI3NGU5Zjg3NDEzYzBmZjE2NGYyOGZjZWFjZDk3ZDkiLCJpbnB1dERpZ2VzdCI6IjEzNTY2NjY3NzZmZmI2MDEzNTlmMTAzZjRjMWI1MTk0MTNmZjEyYTEzNjgzZWY1OTZiN2QzMmUzNmE3N2EzM2YiLCJvcGVyYXRpb25JZCI6ImY4YzZmNDgwLThkNzctNGJhMS1hZTUyLTRmYWVhMWE0ZTA2YiIsInBheWxvYWQiOnsiZGlzYWJsZWQiOltdLCJkb2N1bWVudHMiOlt7ImRvY3VtZW50SWQiOiI1MjEyNmY2YS1lZDFmLTQwNTQtOTU4OS1hN2EzMTQ1MTQ3OTAiLCJmaW5kaW5ncyI6W3siY2F0ZWdvcnlJZCI6Im9yZ2FuaXphdGlvbiIsImNvbmZpZGVuY2VQZXJtaWxsZSI6ODIwLCJjb250ZXh0QWZ0ZXIiOiLjgILogZTns7vkurrvvJrmnpfnpLrkvovjgILogZTns7vpgq7nrrHvvJphbHBoYUBleGFtIiwiY29udGV4dEJlZm9yZSI6IuS7heS+m+WQiOaIkOmqjOaUtu+8jOS4jeaYr+ecn+WunuahiOS7tuOAgiDnlLLmlrnvvJoiLCJlbmQiOjIyLCJldmlkZW5jZSI6eyJjaGVja3N1bSI6Im5vdC1hcHBsaWNhYmxlIiwiY29udGV4dCI6ImNvbmZpcm1lZCIsImRhdGUiOiJub3QtYXBwbGljYWJsZSIsImZvbGQiOiJub25lIiwibGV4aWNvbiI6InZhbGlkIiwicGxhbiI6Im5vdC1hcHBsaWNhYmxlIiwic3RydWN0dXJlIjoidmFsaWQifSwibGVuZ3RoIjo0LCJydWxlSWQiOiJvcmdhbml6YXRpb246b3JnLWxlZ2FsLWZvcm0iLCJzdGFydCI6MTgsInN1Z2dlc3RlZFRva2VuIjoi44CQ5LyB5LiaMeOAkSIsInRleHQiOiLmmJ/msrPlhazlj7giLCJ2YXJpYW50Ijoib3JnLWxlZ2FsLWZvcm0iLCJ2ZXJpZmllZCI6dHJ1ZX0seyJjYXRlZ29yeUlkIjoibmFtZSIsImNvbmZpZGVuY2VQZXJtaWxsZSI6ODgwLCJjb250ZXh0QWZ0ZXIiOiLjgILogZTns7vpgq7nrrHvvJphbHBoYUBleGFtcGxlLmNvbeOAgiIsImNvbnRleHRCZWZvcmUiOiLmiJDpqozmlLbvvIzkuI3mmK/nnJ/lrp7moYjku7bjgIIg55Sy5pa577ya5pif5rKz5YWs5Y+444CC6IGU57O75Lq677yaIiwiZW5kIjozMCwiZXZpZGVuY2UiOnsiY2hlY2tzdW0iOiJub3QtYXBwbGljYWJsZSIsImNvbnRleHQiOiJjb25maXJtZWQiLCJkYXRlIjoibm90LWFwcGxpY2FibGUiLCJmb2xkIjoibm9uZSIsImxleGljb24iOiJ2YWxpZCIsInBsYW4iOiJub3QtYXBwbGljYWJsZSIsInN0cnVjdHVyZSI6InZhbGlkIn0sImxlbmd0aCI6MywicnVsZUlkIjoibmFtZTpuYW1lLXJvbGUiLCJzdGFydCI6MjcsInN1Z2dlc3RlZFRva2VuIjoi44CQ5aeT5ZCNMeOAkSIsInRleHQiOiLmnpfnpLrkvosiLCJ2YXJpYW50IjoibmFtZS1yb2xlIiwidmVyaWZpZWQiOnRydWV9LHsiY2F0ZWdvcnlJZCI6ImVtYWlsIiwiY29uZmlkZW5jZVBlcm1pbGxlIjo4MjAsImNvbnRleHRBZnRlciI6IuOAgiDph4fotK3lkIjlkIzph5Hpop0xMDDlhYPjgILnjovlkIzlkI3vvIjph4fotK3mlrnku6PooajvvInnoa4iLCJjb250ZXh0QmVmb3JlIjoi5Lu244CCIOeUsuaWue+8muaYn+ays+WFrOWPuOOAguiBlOezu+S6uu+8muael+ekuuS+i+OAguiBlOezu+mCrueuse+8miIsImVuZCI6NTMsImV2aWRlbmNlIjp7ImNoZWNrc3VtIjoibm90LWFwcGxpY2FibGUiLCJjb250ZXh0IjoiY29uZmlybWVkIiwiZGF0ZSI6Im5vdC1hcHBsaWNhYmxlIiwiZm9sZCI6Im5vbmUiLCJsZXhpY29uIjoibm90LWFwcGxpY2FibGUiLCJwbGFuIjoibm90LWFwcGxpY2FibGUiLCJzdHJ1Y3R1cmUiOiJ2YWxpZCJ9LCJsZW5ndGgiOjE3LCJydWxlSWQiOiJlbWFpbDplbWFpbCIsInN0YXJ0IjozNiwic3VnZ2VzdGVkVG9rZW4iOiLjgJDpgq7nrrEx44CRIiwidGV4dCI6ImFscGhhQGV4YW1wbGUuY29tIiwidmFyaWFudCI6ImVtYWlsIiwidmVyaWZpZWQiOnRydWV9LHsiY2F0ZWdvcnlJZCI6Im5hbWUiLCJjb25maWRlbmNlUGVybWlsbGUiOjg4MCwiY29udGV4dEFmdGVyIjoi77yI6YeH6LSt5pa55Luj6KGo77yJ56Gu6K6k5pS25Yiw5Yqe5YWs55So5ZOB44CCICIsImNvbnRleHRCZWZvcmUiOiJleGFtcGxlLmNvbeOAgiDph4fotK3lkIjlkIzph5Hpop0xMDDlhYPjgIIiLCJlbmQiOjY5LCJldmlkZW5jZSI6eyJjaGVja3N1bSI6Im5vdC1hcHBsaWNhYmxlIiwiY29udGV4dCI6Im5vbmUiLCJkYXRlIjoibm90LWFwcGxpY2FibGUiLCJmb2xkIjoibm9uZSIsImxleGljb24iOiJ2YWxpZCIsInBsYW4iOiJub3QtYXBwbGljYWJsZSIsInN0cnVjdHVyZSI6InZhbGlkIn0sImxlbmd0aCI6MywicnVsZUlkIjoibmFtZTpuYW1lLXJvbGUiLCJzdGFydCI6NjYsInN1Z2dlc3RlZFRva2VuIjoi44CQ5aeT5ZCNMuOAkSIsInRleHQiOiLnjovlkIzlkI0iLCJ2YXJpYW50IjoibmFtZS1yb2xlIiwidmVyaWZpZWQiOnRydWV9XSwic3RhdHMiOnsiYnlDYXRlZ29yeSI6eyJlbWFpbCI6MSwibmFtZSI6Miwib3JnYW5pemF0aW9uIjoxfSwiZmluZGluZ0NvdW50Ijo0LCJuZXN0ZWRDYW5kaWRhdGVzIjpbXSwibmVzdGVkQ291bnQiOjAsIm5lc3RlZFRydW5jYXRlZCI6ZmFsc2UsIm92ZXJsYXBDb3VudCI6MCwic3VwZXJzZWRlZEJ5Q2F0ZWdvcnkiOnt9LCJzdXBlcnNlZGVkQ291bnQiOjAsInVudmVyaWZpZWRDb3VudCI6MCwidmVyaWZpZWRDb3VudCI6NCwidmV0b2VkQnlDYXRlZ29yeSI6e30sInZldG9lZENvdW50IjowfSwidGV4dExlbmd0aCI6ODYsInRleHRTaGEyNTYiOiIyYWRkOWNlNjVmNDRiNjZiZTIyNDVkOGE5Njg1ZDIyMzc5YjdiMGY0NWY4N2IxZDQxYWYxMzhlMjQ1MzdhMWEyIn1dLCJlbmFibGVkIjpbImlkX2NhcmQiLCJjcmVkaXRfY29kZSIsImJhbmtfY2FyZCIsInBsYXRlIiwicGhvbmUiLCJlbWFpbCIsIm5hbWUiLCJvcmdhbml6YXRpb24iLCJjb3VydCIsImNhc2VfbnVtYmVyIiwiYWRkcmVzcyIsImFjY291bnQiXSwiZm9sZGluZ1ZlcnNpb24iOiJzZW5zaXRpdmUtZm9sZGluZy12MSIsInBvbGljeVZlcnNpb24iOiJzZW5zaXRpdmUtcG9saWN5LXYyIiwicnVsZVNldFZlcnNpb24iOiJzZW5zaXRpdmUtcnVsZXMtdjQifSwicHJlU3RhdGVEaWdlc3QiOm51bGwsInJlcXVlc3REaWdlc3QiOiI3MjgyNDhkYjBlYWE3YzYyMTYwYzE0OGM1YmMzMTA5ZmE0MDg3YTIzNmYwMDRiY2MzODNhNzY4NmZjNTkwYjI3IiwicmVzdWx0UGF5bG9hZCI6eyJkaXNhYmxlZCI6W10sImRvY3VtZW50cyI6W3siZG9jdW1lbnRJZCI6IjUyMTI2ZjZhLWVkMWYtNDA1NC05NTg5LWE3YTMxNDUxNDc5MCIsImZpbmRpbmdzIjpbeyJjYXRlZ29yeUlkIjoib3JnYW5pemF0aW9uIiwiY29uZmlkZW5jZVBlcm1pbGxlIjo4MjAsImNvbnRleHRBZnRlciI6IuOAguiBlOezu+S6uu+8muael+ekuuS+i+OAguiBlOezu+mCrueuse+8mmFscGhhQGV4YW0iLCJjb250ZXh0QmVmb3JlIjoi5LuF5L6b5ZCI5oiQ6aqM5pS277yM5LiN5piv55yf5a6e5qGI5Lu244CCIOeUsuaWue+8miIsImVuZCI6MjIsImV2aWRlbmNlIjp7ImNoZWNrc3VtIjoibm90LWFwcGxpY2FibGUiLCJjb250ZXh0IjoiY29uZmlybWVkIiwiZGF0ZSI6Im5vdC1hcHBsaWNhYmxlIiwiZm9sZCI6Im5vbmUiLCJsZXhpY29uIjoidmFsaWQiLCJwbGFuIjoibm90LWFwcGxpY2FibGUiLCJzdHJ1Y3R1cmUiOiJ2YWxpZCJ9LCJsZW5ndGgiOjQsInJ1bGVJZCI6Im9yZ2FuaXphdGlvbjpvcmctbGVnYWwtZm9ybSIsInN0YXJ0IjoxOCwic3VnZ2VzdGVkVG9rZW4iOiLjgJDkvIHkuJox44CRIiwidGV4dCI6IuaYn+ays+WFrOWPuCIsInZhcmlhbnQiOiJvcmctbGVnYWwtZm9ybSIsInZlcmlmaWVkIjp0cnVlfSx7ImNhdGVnb3J5SWQiOiJuYW1lIiwiY29uZmlkZW5jZVBlcm1pbGxlIjo4ODAsImNvbnRleHRBZnRlciI6IuOAguiBlOezu+mCrueuse+8mmFscGhhQGV4YW1wbGUuY29t44CCIiwiY29udGV4dEJlZm9yZSI6IuaIkOmqjOaUtu+8jOS4jeaYr+ecn+WunuahiOS7tuOAgiDnlLLmlrnvvJrmmJ/msrPlhazlj7jjgILogZTns7vkurrvvJoiLCJlbmQiOjMwLCJldmlkZW5jZSI6eyJjaGVja3N1bSI6Im5vdC1hcHBsaWNhYmxlIiwiY29udGV4dCI6ImNvbmZpcm1lZCIsImRhdGUiOiJub3QtYXBwbGljYWJsZSIsImZvbGQiOiJub25lIiwibGV4aWNvbiI6InZhbGlkIiwicGxhbiI6Im5vdC1hcHBsaWNhYmxlIiwic3RydWN0dXJlIjoidmFsaWQifSwibGVuZ3RoIjozLCJydWxlSWQiOiJuYW1lOm5hbWUtcm9sZSIsInN0YXJ0IjoyNywic3VnZ2VzdGVkVG9rZW4iOiLjgJDlp5PlkI0x44CRIiwidGV4dCI6Iuael+ekuuS+iyIsInZhcmlhbnQiOiJuYW1lLXJvbGUiLCJ2ZXJpZmllZCI6dHJ1ZX0seyJjYXRlZ29yeUlkIjoiZW1haWwiLCJjb25maWRlbmNlUGVybWlsbGUiOjgyMCwiY29udGV4dEFmdGVyIjoi44CCIOmHh+i0reWQiOWQjOmHkeminTEwMOWFg+OAgueOi+WQjOWQje+8iOmHh+i0reaWueS7o+ihqO+8ieehriIsImNvbnRleHRCZWZvcmUiOiLku7bjgIIg55Sy5pa577ya5pif5rKz5YWs5Y+444CC6IGU57O75Lq677ya5p6X56S65L6L44CC6IGU57O76YKu566x77yaIiwiZW5kIjo1MywiZXZpZGVuY2UiOnsiY2hlY2tzdW0iOiJub3QtYXBwbGljYWJsZSIsImNvbnRleHQiOiJjb25maXJtZWQiLCJkYXRlIjoibm90LWFwcGxpY2FibGUiLCJmb2xkIjoibm9uZSIsImxleGljb24iOiJub3QtYXBwbGljYWJsZSIsInBsYW4iOiJub3QtYXBwbGljYWJsZSIsInN0cnVjdHVyZSI6InZhbGlkIn0sImxlbmd0aCI6MTcsInJ1bGVJZCI6ImVtYWlsOmVtYWlsIiwic3RhcnQiOjM2LCJzdWdnZXN0ZWRUb2tlbiI6IuOAkOmCrueusTHjgJEiLCJ0ZXh0IjoiYWxwaGFAZXhhbXBsZS5jb20iLCJ2YXJpYW50IjoiZW1haWwiLCJ2ZXJpZmllZCI6dHJ1ZX0seyJjYXRlZ29yeUlkIjoibmFtZSIsImNvbmZpZGVuY2VQZXJtaWxsZSI6ODgwLCJjb250ZXh0QWZ0ZXIiOiLvvIjph4fotK3mlrnku6PooajvvInnoa7orqTmlLbliLDlip7lhaznlKjlk4HjgIIgIiwiY29udGV4dEJlZm9yZSI6ImV4YW1wbGUuY29t44CCIOmHh+i0reWQiOWQjOmHkeminTEwMOWFg+OAgiIsImVuZCI6NjksImV2aWRlbmNlIjp7ImNoZWNrc3VtIjoibm90LWFwcGxpY2FibGUiLCJjb250ZXh0Ijoibm9uZSIsImRhdGUiOiJub3QtYXBwbGljYWJsZSIsImZvbGQiOiJub25lIiwibGV4aWNvbiI6InZhbGlkIiwicGxhbiI6Im5vdC1hcHBsaWNhYmxlIiwic3RydWN0dXJlIjoidmFsaWQifSwibGVuZ3RoIjozLCJydWxlSWQiOiJuYW1lOm5hbWUtcm9sZSIsInN0YXJ0Ijo2Niwic3VnZ2VzdGVkVG9rZW4iOiLjgJDlp5PlkI0y44CRIiwidGV4dCI6IueOi+WQjOWQjSIsInZhcmlhbnQiOiJuYW1lLXJvbGUiLCJ2ZXJpZmllZCI6dHJ1ZX1dLCJzdGF0cyI6eyJieUNhdGVnb3J5Ijp7ImVtYWlsIjoxLCJuYW1lIjoyLCJvcmdhbml6YXRpb24iOjF9LCJmaW5kaW5nQ291bnQiOjQsIm5lc3RlZENhbmRpZGF0ZXMiOltdLCJuZXN0ZWRDb3VudCI6MCwibmVzdGVkVHJ1bmNhdGVkIjpmYWxzZSwib3ZlcmxhcENvdW50IjowLCJzdXBlcnNlZGVkQnlDYXRlZ29yeSI6e30sInN1cGVyc2VkZWRDb3VudCI6MCwidW52ZXJpZmllZENvdW50IjowLCJ2ZXJpZmllZENvdW50Ijo0LCJ2ZXRvZWRCeUNhdGVnb3J5Ijp7fSwidmV0b2VkQ291bnQiOjB9LCJ0ZXh0TGVuZ3RoIjo4NiwidGV4dFNoYTI1NiI6IjJhZGQ5Y2U2NWY0NGI2NmJlMjI0NWQ4YTk2ODVkMjIzNzliN2IwZjQ1Zjg3YjFkNDFhZjEzOGUyNDUzN2ExYTIifV0sImVuYWJsZWQiOlsiaWRfY2FyZCIsImNyZWRpdF9jb2RlIiwiYmFua19jYXJkIiwicGxhdGUiLCJwaG9uZSIsImVtYWlsIiwibmFtZSIsIm9yZ2FuaXphdGlvbiIsImNvdXJ0IiwiY2FzZV9udW1iZXIiLCJhZGRyZXNzIiwiYWNjb3VudCJdLCJmb2xkaW5nVmVyc2lvbiI6InNlbnNpdGl2ZS1mb2xkaW5nLXYxIiwicG9saWN5RGlnZXN0IjoiYjNjM2YxOWIyN2JiYzViYzE4OGIzMTMxNDQ0ZjU0M2U5ZmUzMWU1Y2I1ODE2NDI4ODFkNGEzYmYwMGYyOWUwYSIsInBvbGljeVZlcnNpb24iOiJzZW5zaXRpdmUtcG9saWN5LXYyIiwicnVsZVNldFZlcnNpb24iOiJzZW5zaXRpdmUtcnVsZXMtdjQifSwic2NoZW1hVmVyc2lvbiI6MSwic3RhYmxlRGlnZXN0IjoiNDYzY2E2MDhlMzU4YTAxNjEwYTI1ZDY5NWIyM2ZkY2FkMDViMzY5YzRkNzE4OWZmOWQ0MGVmMzRlZmNkY2MzOCJ9Cg==",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\.idempotency.v2.jsonl",
+                        "bytes":  6066,
+                        "sha256":  "ca19f6975a7468a9bb478b39bb30b0c47a15f203340b001c7c7dc8a6d86dcaf9",
+                        "base64":  "eyJhY2NlcHRlZFJlc3VsdCI6e30sImFjdGlvbiI6InNjYW4ucnVuIiwiYWN0aXZhdGlvbkRpZ2VzdCI6bnVsbCwiYXJ0aWZhY3RCeXRlcyI6bnVsbCwiYXJ0aWZhY3REaWdlc3QiOm51bGwsImJpbmRpbmciOnsiZXBvY2hJZCI6IjJiYzMxYTNhLWE4ZmItNGJmNC1hOGRjLWRiZDRiZTRmYmYzMiIsImdlbmVyYXRpb25JZCI6ImExMGNhYmQ5LTUwN2ItNDc0YS04ODgzLWNiYjg1OTA3ZmNkNSIsIm9iamVjdEJ5dGVzIjo2MTAwLCJvYmplY3RTaGEyNTYiOiJiNDM1MDE3MzFmN2U5NzFjNGI2MDcyYjJkNWViOTYyOGM4ZDRiYjQ3ODE3NDY5MWU2MGY5ZTYwZWQ5MmVhN2IzIiwib3BlcmF0aW9uSWQiOiJmOGM2ZjQ4MC04ZDc3LTRiYTEtYWU1Mi00ZmFlYTFhNGUwNmIiLCJwcmVkZWNlc3NvckRpZ2VzdCI6Ijg2MzFlOTZlOThjZGE4MGI5N2QwMTBjNWFhNjEwNjBlOWRlZjE2ODBiZDlkYTgxN2E1YWQ1ZGVhZDhjZmI4MzQiLCJyZXF1ZXN0RGlnZXN0IjoiNzI4MjQ4ZGIwZWFhN2M2MjE2MGMxNDhjNWJjMzEwOWZhNDA4N2EyMzZmMDA0YmNjMzgzYTc2ODZmYzU5MGIyNyIsInJlc291cmNlS2V5Ijoic2NhbiIsInRva2VuRGlnZXN0IjoiOWVhYmE4ZmY1YTAyZjZmOTQ2MmE5NjYyZDk2MmU2MmI2NDU3Y2EzYjMzMTc1ZTVhY2U0NjcyNTIwYzVlZmRmMyIsIndvcmtzcGFjZUlkIjoiYWQxZjAzYjYtNzdiMC00ZTBlLWI5ZGItNmNiNGZiYTk1MTc2In0sImNvbW1pdEtpbmQiOiJyZXBsYWNlIiwiaW5wdXREaWdlc3QiOiIxMzU2NjY2Nzc2ZmZiNjAxMzU5ZjEwM2Y0YzFiNTE5NDEzZmYxMmExMzY4M2VmNTk2YjdkMzJlMzZhNzdhMzNmIiwiaW50ZW5kZWRXcml0ZUJ5dGVzIjo2MTAwLCJpbnRlbmRlZFdyaXRlRGlnZXN0IjoiYjQzNTAxNzMxZjdlOTcxYzRiNjA3MmIyZDVlYjk2MjhjOGQ0YmI0NzgxNzQ2OTFlNjBmOWU2MGVkOTJlYTdiMyIsIm9wZXJhdGlvbklkIjoiZjhjNmY0ODAtOGQ3Ny00YmExLWFlNTItNGZhZWExYTRlMDZiIiwicHJlU3RhdGVCeXRlcyI6bnVsbCwicHJlU3RhdGVEaWdlc3QiOm51bGwsInByb3RvY29sIjoid2IwNS1hY3RpdmF0aW9uLXYyIiwicmVxdWVzdERpZ2VzdCI6IjcyODI0OGRiMGVhYTdjNjIxNjBjMTQ4YzViYzMxMDlmYTQwODdhMjM2ZjAwNGJjYzM4M2E3Njg2ZmM1OTBiMjciLCJyZXF1ZXN0SWQiOiI3YmQwOWVhOC05ZGIwLTRhYjMtODQ1OS0yNmE1NTU2YTA0Y2IiLCJyZXN1bHRQYXlsb2FkIjp7fSwicm93U2hhMjU2IjoiNjhjNTExZjY2MjFjYjhlMjQ1NmU2ODVhNzlkMjQ5ZTU3MGYwZTZkMzIxY2UwZTk1NDgyMmIwYWNlMWU3NzJiZSIsInNjaGVtYVZlcnNpb24iOjMsInNlcSI6MSwic2V0dGxlZEF0IjpudWxsLCJzdGFibGVEaWdlc3QiOm51bGwsInN0YXJ0ZWRBdCI6IjIwMjYtMTEtMTZUMTI6Mjg6NDkuNjc4WiIsInN0YXRlIjoicGVuZGluZyIsInRva2VuIjoiMWJjYmJhMGEtYTAyYi00YjJmLWE1ZjEtZWI5ZmMwY2Q4ZTNjIiwid29ya3NwYWNlSWQiOiJhZDFmMDNiNi03N2IwLTRlMGUtYjlkYi02Y2I0ZmJhOTUxNzYifQp7ImFjY2VwdGVkUmVzdWx0Ijp7fSwiYWN0aW9uIjoic2Nhbi5ydW4iLCJhY3RpdmF0aW9uRGlnZXN0IjoiY2RhNDZhM2VlYjQzYjZjYTY1NDllY2QyNDBlODI1ZjliYmRjNjRjMDNlYTlmNDIwMGM4OWM2NzkwNDAxNjQzZiIsImFydGlmYWN0Qnl0ZXMiOjYxMDAsImFydGlmYWN0RGlnZXN0IjoiYjQzNTAxNzMxZjdlOTcxYzRiNjA3MmIyZDVlYjk2MjhjOGQ0YmI0NzgxNzQ2OTFlNjBmOWU2MGVkOTJlYTdiMyIsImJpbmRpbmciOnsiZXBvY2hJZCI6IjJiYzMxYTNhLWE4ZmItNGJmNC1hOGRjLWRiZDRiZTRmYmYzMiIsImdlbmVyYXRpb25JZCI6ImExMGNhYmQ5LTUwN2ItNDc0YS04ODgzLWNiYjg1OTA3ZmNkNSIsIm9iamVjdEJ5dGVzIjo2MTAwLCJvYmplY3RTaGEyNTYiOiJiNDM1MDE3MzFmN2U5NzFjNGI2MDcyYjJkNWViOTYyOGM4ZDRiYjQ3ODE3NDY5MWU2MGY5ZTYwZWQ5MmVhN2IzIiwib3BlcmF0aW9uSWQiOiJmOGM2ZjQ4MC04ZDc3LTRiYTEtYWU1Mi00ZmFlYTFhNGUwNmIiLCJwcmVkZWNlc3NvckRpZ2VzdCI6Ijg2MzFlOTZlOThjZGE4MGI5N2QwMTBjNWFhNjEwNjBlOWRlZjE2ODBiZDlkYTgxN2E1YWQ1ZGVhZDhjZmI4MzQiLCJyZXF1ZXN0RGlnZXN0IjoiNzI4MjQ4ZGIwZWFhN2M2MjE2MGMxNDhjNWJjMzEwOWZhNDA4N2EyMzZmMDA0YmNjMzgzYTc2ODZmYzU5MGIyNyIsInJlc291cmNlS2V5Ijoic2NhbiIsInRva2VuRGlnZXN0IjoiOWVhYmE4ZmY1YTAyZjZmOTQ2MmE5NjYyZDk2MmU2MmI2NDU3Y2EzYjMzMTc1ZTVhY2U0NjcyNTIwYzVlZmRmMyIsIndvcmtzcGFjZUlkIjoiYWQxZjAzYjYtNzdiMC00ZTBlLWI5ZGItNmNiNGZiYTk1MTc2In0sImNvbW1pdEtpbmQiOiJyZXBsYWNlIiwiaW5wdXREaWdlc3QiOiIxMzU2NjY2Nzc2ZmZiNjAxMzU5ZjEwM2Y0YzFiNTE5NDEzZmYxMmExMzY4M2VmNTk2YjdkMzJlMzZhNzdhMzNmIiwiaW50ZW5kZWRXcml0ZUJ5dGVzIjo2MTAwLCJpbnRlbmRlZFdyaXRlRGlnZXN0IjoiYjQzNTAxNzMxZjdlOTcxYzRiNjA3MmIyZDVlYjk2MjhjOGQ0YmI0NzgxNzQ2OTFlNjBmOWU2MGVkOTJlYTdiMyIsIm9wZXJhdGlvbklkIjoiZjhjNmY0ODAtOGQ3Ny00YmExLWFlNTItNGZhZWExYTRlMDZiIiwicHJlU3RhdGVCeXRlcyI6bnVsbCwicHJlU3RhdGVEaWdlc3QiOm51bGwsInByb3RvY29sIjoid2IwNS1hY3RpdmF0aW9uLXYyIiwicmVxdWVzdERpZ2VzdCI6IjcyODI0OGRiMGVhYTdjNjIxNjBjMTQ4YzViYzMxMDlmYTQwODdhMjM2ZjAwNGJjYzM4M2E3Njg2ZmM1OTBiMjciLCJyZXF1ZXN0SWQiOiI3YmQwOWVhOC05ZGIwLTRhYjMtODQ1OS0yNmE1NTU2YTA0Y2IiLCJyZXN1bHRQYXlsb2FkIjp7ImRpc2FibGVkIjpbXSwiZG9jdW1lbnRzIjpbeyJkb2N1bWVudElkIjoiNTIxMjZmNmEtZWQxZi00MDU0LTk1ODktYTdhMzE0NTE0NzkwIiwiZmluZGluZ3MiOlt7ImNhdGVnb3J5SWQiOiJvcmdhbml6YXRpb24iLCJjb25maWRlbmNlUGVybWlsbGUiOjgyMCwiY29udGV4dEFmdGVyIjoi44CC6IGU57O75Lq677ya5p6X56S65L6L44CC6IGU57O76YKu566x77yaYWxwaGFAZXhhbSIsImNvbnRleHRCZWZvcmUiOiLku4XkvpvlkIjmiJDpqozmlLbvvIzkuI3mmK/nnJ/lrp7moYjku7bjgIIg55Sy5pa577yaIiwiZW5kIjoyMiwiZXZpZGVuY2UiOnsiY2hlY2tzdW0iOiJub3QtYXBwbGljYWJsZSIsImNvbnRleHQiOiJjb25maXJtZWQiLCJkYXRlIjoibm90LWFwcGxpY2FibGUiLCJmb2xkIjoibm9uZSIsImxleGljb24iOiJ2YWxpZCIsInBsYW4iOiJub3QtYXBwbGljYWJsZSIsInN0cnVjdHVyZSI6InZhbGlkIn0sImxlbmd0aCI6NCwicnVsZUlkIjoib3JnYW5pemF0aW9uOm9yZy1sZWdhbC1mb3JtIiwic3RhcnQiOjE4LCJzdWdnZXN0ZWRUb2tlbiI6IuOAkOS8geS4mjHjgJEiLCJ0ZXh0Ijoi5pif5rKz5YWs5Y+4IiwidmFyaWFudCI6Im9yZy1sZWdhbC1mb3JtIiwidmVyaWZpZWQiOnRydWV9LHsiY2F0ZWdvcnlJZCI6Im5hbWUiLCJjb25maWRlbmNlUGVybWlsbGUiOjg4MCwiY29udGV4dEFmdGVyIjoi44CC6IGU57O76YKu566x77yaYWxwaGFAZXhhbXBsZS5jb23jgIIiLCJjb250ZXh0QmVmb3JlIjoi5oiQ6aqM5pS277yM5LiN5piv55yf5a6e5qGI5Lu244CCIOeUsuaWue+8muaYn+ays+WFrOWPuOOAguiBlOezu+S6uu+8miIsImVuZCI6MzAsImV2aWRlbmNlIjp7ImNoZWNrc3VtIjoibm90LWFwcGxpY2FibGUiLCJjb250ZXh0IjoiY29uZmlybWVkIiwiZGF0ZSI6Im5vdC1hcHBsaWNhYmxlIiwiZm9sZCI6Im5vbmUiLCJsZXhpY29uIjoidmFsaWQiLCJwbGFuIjoibm90LWFwcGxpY2FibGUiLCJzdHJ1Y3R1cmUiOiJ2YWxpZCJ9LCJsZW5ndGgiOjMsInJ1bGVJZCI6Im5hbWU6bmFtZS1yb2xlIiwic3RhcnQiOjI3LCJzdWdnZXN0ZWRUb2tlbiI6IuOAkOWnk+WQjTHjgJEiLCJ0ZXh0Ijoi5p6X56S65L6LIiwidmFyaWFudCI6Im5hbWUtcm9sZSIsInZlcmlmaWVkIjp0cnVlfSx7ImNhdGVnb3J5SWQiOiJlbWFpbCIsImNvbmZpZGVuY2VQZXJtaWxsZSI6ODIwLCJjb250ZXh0QWZ0ZXIiOiLjgIIg6YeH6LSt5ZCI5ZCM6YeR6aKdMTAw5YWD44CC546L5ZCM5ZCN77yI6YeH6LSt5pa55Luj6KGo77yJ56GuIiwiY29udGV4dEJlZm9yZSI6IuS7tuOAgiDnlLLmlrnvvJrmmJ/msrPlhazlj7jjgILogZTns7vkurrvvJrmnpfnpLrkvovjgILogZTns7vpgq7nrrHvvJoiLCJlbmQiOjUzLCJldmlkZW5jZSI6eyJjaGVja3N1bSI6Im5vdC1hcHBsaWNhYmxlIiwiY29udGV4dCI6ImNvbmZpcm1lZCIsImRhdGUiOiJub3QtYXBwbGljYWJsZSIsImZvbGQiOiJub25lIiwibGV4aWNvbiI6Im5vdC1hcHBsaWNhYmxlIiwicGxhbiI6Im5vdC1hcHBsaWNhYmxlIiwic3RydWN0dXJlIjoidmFsaWQifSwibGVuZ3RoIjoxNywicnVsZUlkIjoiZW1haWw6ZW1haWwiLCJzdGFydCI6MzYsInN1Z2dlc3RlZFRva2VuIjoi44CQ6YKu566xMeOAkSIsInRleHQiOiJhbHBoYUBleGFtcGxlLmNvbSIsInZhcmlhbnQiOiJlbWFpbCIsInZlcmlmaWVkIjp0cnVlfSx7ImNhdGVnb3J5SWQiOiJuYW1lIiwiY29uZmlkZW5jZVBlcm1pbGxlIjo4ODAsImNvbnRleHRBZnRlciI6Iu+8iOmHh+i0reaWueS7o+ihqO+8ieehruiupOaUtuWIsOWKnuWFrOeUqOWTgeOAgiAiLCJjb250ZXh0QmVmb3JlIjoiZXhhbXBsZS5jb23jgIIg6YeH6LSt5ZCI5ZCM6YeR6aKdMTAw5YWD44CCIiwiZW5kIjo2OSwiZXZpZGVuY2UiOnsiY2hlY2tzdW0iOiJub3QtYXBwbGljYWJsZSIsImNvbnRleHQiOiJub25lIiwiZGF0ZSI6Im5vdC1hcHBsaWNhYmxlIiwiZm9sZCI6Im5vbmUiLCJsZXhpY29uIjoidmFsaWQiLCJwbGFuIjoibm90LWFwcGxpY2FibGUiLCJzdHJ1Y3R1cmUiOiJ2YWxpZCJ9LCJsZW5ndGgiOjMsInJ1bGVJZCI6Im5hbWU6bmFtZS1yb2xlIiwic3RhcnQiOjY2LCJzdWdnZXN0ZWRUb2tlbiI6IuOAkOWnk+WQjTLjgJEiLCJ0ZXh0Ijoi546L5ZCM5ZCNIiwidmFyaWFudCI6Im5hbWUtcm9sZSIsInZlcmlmaWVkIjp0cnVlfV0sInN0YXRzIjp7ImJ5Q2F0ZWdvcnkiOnsiZW1haWwiOjEsIm5hbWUiOjIsIm9yZ2FuaXphdGlvbiI6MX0sImZpbmRpbmdDb3VudCI6NCwibmVzdGVkQ2FuZGlkYXRlcyI6W10sIm5lc3RlZENvdW50IjowLCJuZXN0ZWRUcnVuY2F0ZWQiOmZhbHNlLCJvdmVybGFwQ291bnQiOjAsInN1cGVyc2VkZWRCeUNhdGVnb3J5Ijp7fSwic3VwZXJzZWRlZENvdW50IjowLCJ1bnZlcmlmaWVkQ291bnQiOjAsInZlcmlmaWVkQ291bnQiOjQsInZldG9lZEJ5Q2F0ZWdvcnkiOnt9LCJ2ZXRvZWRDb3VudCI6MH0sInRleHRMZW5ndGgiOjg2LCJ0ZXh0U2hhMjU2IjoiMmFkZDljZTY1ZjQ0YjY2YmUyMjQ1ZDhhOTY4NWQyMjM3OWI3YjBmNDVmODdiMWQ0MWFmMTM4ZTI0NTM3YTFhMiJ9XSwiZW5hYmxlZCI6WyJpZF9jYXJkIiwiY3JlZGl0X2NvZGUiLCJiYW5rX2NhcmQiLCJwbGF0ZSIsInBob25lIiwiZW1haWwiLCJuYW1lIiwib3JnYW5pemF0aW9uIiwiY291cnQiLCJjYXNlX251bWJlciIsImFkZHJlc3MiLCJhY2NvdW50Il0sImZvbGRpbmdWZXJzaW9uIjoic2Vuc2l0aXZlLWZvbGRpbmctdjEiLCJwb2xpY3lEaWdlc3QiOiJiM2MzZjE5YjI3YmJjNWJjMTg4YjMxMzE0NDRmNTQzZTlmZTMxZTVjYjU4MTY0Mjg4MWQ0YTNiZjAwZjI5ZTBhIiwicG9saWN5VmVyc2lvbiI6InNlbnNpdGl2ZS1wb2xpY3ktdjIiLCJydWxlU2V0VmVyc2lvbiI6InNlbnNpdGl2ZS1ydWxlcy12NCJ9LCJyb3dTaGEyNTYiOiJlODJlODVjYjllMTM1M2FmNDQ2Y2E4MTgxNDBhM2E5YTRiNmZlYmUyZjMxNWQ5ZmQzNjc5M2FlYjY2YWJkMTg5Iiwic2NoZW1hVmVyc2lvbiI6Mywic2VxIjoyLCJzZXR0bGVkQXQiOiIyMDI2LTExLTE2VDEyOjI4OjQ5Ljc2MVoiLCJzdGFibGVEaWdlc3QiOiI0NjNjYTYwOGUzNThhMDE2MTBhMjVkNjk1YjIzZmRjYWQwNWIzNjljNGQ3MTg5ZmY5ZDQwZWYzNGVmY2RjYzM4Iiwic3RhcnRlZEF0IjoiMjAyNi0xMS0xNlQxMjoyODo0OS42NzhaIiwic3RhdGUiOiJjb21taXR0ZWQiLCJ0b2tlbiI6IjFiY2JiYTBhLWEwMmItNGIyZi1hNWYxLWViOWZjMGNkOGUzYyIsIndvcmtzcGFjZUlkIjoiYWQxZjAzYjYtNzdiMC00ZTBlLWI5ZGItNmNiNGZiYTk1MTc2In0K",
+                        "stable":  true
+                    },
+                    {
+                        "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\.idempotency.append.v2.jsonl",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                        "base64":  "",
+                        "stable":  true
+                    }
+                ],
+    "directories":  [
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复",
+                            "present":  true,
+                            "entries":  [
+                                            {
+                                                "name":  "state-v2",
+                                                "isDirectory":  true,
+                                                "reparse":  false
+                                            }
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        },
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\policy\\successors",
+                            "present":  true,
+                            "entries":  [
+
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        },
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\policy\\objects",
+                            "present":  true,
+                            "entries":  [
+
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        },
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\scan\\successors",
+                            "present":  true,
+                            "entries":  [
+                                            {
+                                                "name":  "next-8631e96e98cda80b97d010c5aa61060e9def1680bd9da817a5ad5dead8cfb834.json",
+                                                "isDirectory":  false,
+                                                "reparse":  false
+                                            }
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        },
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\scan\\objects",
+                            "present":  true,
+                            "entries":  [
+                                            {
+                                                "name":  "a10cabd9-507b-474a-8883-cbb85907fcd5",
+                                                "isDirectory":  true,
+                                                "reparse":  false
+                                            }
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        },
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\resolve\\successors",
+                            "present":  true,
+                            "entries":  [
+
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        },
+                        {
+                            "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\resolve\\objects",
+                            "present":  true,
+                            "entries":  [
+
+                                        ],
+                            "enumerationComplete":  true,
+                            "error":  null
+                        }
+                    ],
+    "errors":  [
+
+               ],
+    "missing":  [
+                    "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\00_任务配置\\policy.commit.json",
+                    "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\scan\\receipt.commit.json",
+                    "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\resolve\\receipt.commit.json"
+                ],
+    "ledgerMetadata":  [
+                           {
+                               "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\.idempotency.v2.jsonl",
+                               "rows":  [
+                                            {
+                                                "seq":  1,
+                                                "action":  "scan.run",
+                                                "operationId":  "f8c6f480-8d77-4ba1-ae52-4faea1a4e06b",
+                                                "state":  "pending"
+                                            },
+                                            {
+                                                "seq":  2,
+                                                "action":  "scan.run",
+                                                "operationId":  "f8c6f480-8d77-4ba1-ae52-4faea1a4e06b",
+                                                "state":  "committed"
+                                            }
+                                        ]
+                           },
+                           {
+                               "path":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\04_审计与恢复\\state-v2\\.idempotency.append.v2.jsonl",
+                               "rows":  [
+
+                                        ]
+                           }
+                       ],
+    "ui":  {
+               "utc":  "2026-11-16T12:30:49.3669725Z",
+               "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+               "hasScanReceipt":  true,
+               "documents":  1,
+               "findings":  4,
+               "errors":  [
+
+                          ],
+               "rows":  [
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Pane",
+                                "id":  "",
+                                "className":  "RootView",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Document",
+                                "id":  "RootWebArea",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "",
+                                "type":  "Group",
+                                "id":  "root",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "跳到主要内容",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "skip-link",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "brand-lockup",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "卷宗工作台",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案件材料脱敏工作区",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "离线工作模式",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "仅为系统连接信号，未探测互联网；不影响本机功能。",
+                                "type":  "StatusBar",
+                                "id":  "",
+                                "className":  "network-signal",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "系统网络已断开",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  " · 无需联网",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案件处理流程",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "workflow-rail",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "四步导航",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "添加材料添加待处理的案件文件",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "添加材料 添加待处理的案件文件",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "自动解析点击开始，本机处理",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "自动解析 点击开始，本机处理",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "复核结果确认替换或保留原文",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "复核结果 确认替换或保留原文",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "导出材料检查后发布安全材料",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "导出材料 检查后发布安全材料",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前任务看板",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "task-board",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "任务看板",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前案件",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前案件",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "WB08-Step03Chain-20261116-01",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "正在浏览",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "自动解析",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前操作",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "等待操作",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "按上方步骤处理案件。材料数量、处理结果与错误详情可在右侧对应板块查看。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "发布前请复核",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "确认脱敏结果后，再进入导出与受控发布。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "",
+                                "type":  "Group",
+                                "id":  "workspace-main",
+                                "className":  "workspace",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案件材料 / ",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "02",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "查看解析与识别建议",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "点击开始后自动选择解析方式，再核对敏感信息建议。测试版的 PaddleOCR 仅供合成材料验收。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "核心运行时：可在状态检查中查看",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "▸ 案件与工作区 WB08-Step03Chain-20261116-01 工作区编号：ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "▸",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "案件与工作区",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "WB08-Step03Chain-20261116-01",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "工作区编号：ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "ad1f03b6",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "批量解析案件材料",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "import-card recognition-panel",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "步骤 02",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "批量解析案件材料",
+                                "type":  "Text",
+                                "id":  "recognition-title",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "点击一次处理全部待解析材料。普通文档最多同时处理 2 份，扫描识别最多 1 份；完成的材料会保留。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "测试版：扫描件 OCR 目前仅支持受控合成 PDF；实际案件扫描件尚未开放。解析完成后，再选择下方的敏感信息类别。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "解析全部待处理（0）",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "primary-button",
+                                "enabled":  false,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "本批解析已结束，请查看每份结果。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  " 已处理 ",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "1",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "/",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "1",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  " 份",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "待解析材料",
+                                "type":  "List",
+                                "id":  "",
+                                "className":  "recognition-list",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "01-同名甲-合成.txtTXT · 解析完成重新解析高级解析选项解析完成查看解析详情与质量报告解析历史（1 次）",
+                                "type":  "ListItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "01-同名甲-合成.txt",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "TXT",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  " · ",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "解析完成",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "重新解析",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "secondary-button",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "高级解析选项",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "高级解析选项",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "解析完成",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "查看解析详情与质量报告",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "查看解析详情与质量报告",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "解析历史（1 次）",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "解析历史（",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "1",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  " 次）",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "选择类别并查看识别建议",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "import-card",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "敏感信息识别",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "选择类别并查看识别建议",
+                                "type":  "Text",
+                                "id":  "case-recognition-title",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "类别由律师选择。扫描只处理当前案件的内部材料；结果仍需逐项复核。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "选择要识别的类别",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "选择要识别的类别",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "身份证号 居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "身份证号",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "统一社会信用代码 18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "统一社会信用代码",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "银行卡号 银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "银行卡号",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "车牌号 车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "车牌号",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "电话 电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "电话",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "电子邮箱 电子邮件地址，校验本地部分、域名与顶级域结构",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "电子邮箱",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "电子邮件地址，校验本地部分、域名与顶级域结构",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "姓名 自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "姓名",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "企业名称 企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "企业名称",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "法院名称 人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "法院名称",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案号 法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "案号",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "地址 住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "地址",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "银行账户 银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档",
+                                "type":  "CheckBox",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "银行账户",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "保存类别选择",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  false,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "运行本案识别",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "重新读取",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "当前识别：1 份材料，4 处建议。",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "识别建议",
+                                "type":  "Table",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "材料",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "类别",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "原文",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "建议代称",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "证据",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "52126f6a-ed1f-4054-9589-a7a314514790",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "organization",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "星河公司",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "【企业1】",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "已校验",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "52126f6a-ed1f-4054-9589-a7a314514790",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "name",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "林示例",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "【姓名1】",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "已校验",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "52126f6a-ed1f-4054-9589-a7a314514790",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "email",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "alpha@example.com",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "【邮箱1】",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "已校验",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "52126f6a-ed1f-4054-9589-a7a314514790",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "name",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "王同名",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "【姓名2】",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "已校验",
+                                "type":  "DataItem",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "应用状态与诊断 待检查",
+                                "type":  "Button",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "应用状态与诊断 ",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "待检查",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  true
+                            },
+                            {
+                                "name":  "步骤切换",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "stage-navigation",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "浏览步骤不会执行材料处理",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "← 上一步",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "text-link",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "查看下一步 →",
+                                "type":  "Hyperlink",
+                                "id":  "",
+                                "className":  "text-link",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "材料仅在本机处理",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "处理原则",
+                                "type":  "Group",
+                                "id":  "",
+                                "className":  "assurance-strip",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "01",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "本机处理",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "材料不上传互联网",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "02",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "律师复核",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "替换结果逐项确认",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "03",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "受控发布",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            },
+                            {
+                                "name":  "仅输出已确认材料",
+                                "type":  "Text",
+                                "id":  "",
+                                "className":  "",
+                                "enabled":  true,
+                                "offscreen":  false
+                            }
+                        ]
+           },
+    "run":  "step03-chain-20261116-01",
+    "live":  {
+                 "pid":  6100,
+                 "uiPid":  6100,
+                 "startedUtc":  "2026-11-16T11:51:26.6100727Z",
+                 "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                 "identity":  "DESKTOP-NTBK127\\小李",
+                 "session":  1,
+                 "elevated":  false
+             }
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "OBSERVED_TOOL_RESULTS_SUMMARY_NOT_ORIGINAL_STDOUT",
+  "run": "step03-chain-20261116-01",
+  "writtenUtc": "2026-11-16T13:44:14.130Z",
+  "testRerunPerformedForArchiving": false,
+  "guestOrBusinessActions": 0,
+  "note": "These JSON summaries transcribe already observed tool-call results from this task. No standalone original stdout file was written for those runs. They are not reconstructed raw logs.",
+  "testFiles": [
+    "tests/product/wb08-r4-group-preparation-recovery.test.mjs"
+  ],
+  "finalCommand": "node --test tests/product/wb08-r4-group-preparation-recovery.test.mjs",
+  "final": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "durationMs": 12638.0027
+  },
+  "coverage": [
+    "original load fixture: read Invoke followed by temporarily disabled grouping must wait",
+    "recovery binds actual INVOKED receipt and original raw intent",
+    "no new read/navigation/scan/group on preparation recovery",
+    "reject intent-only/unknown, wrong phase, workspace or receipt SHA",
+    "reject existing resolve, group intent and changed current scan proof",
+    "preserve existing preparation and return BLOCKED after bounded nonreadiness"
+  ],
+  "retainedEarlierObservations": [
+    {
+      "kind": "EXPECTED_RED_BEFORE_FIX",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "actual": "BLOCKED",
+      "expected": "GROUP_PREPARATION_VIEW_ONLY"
+    },
+    {
+      "kind": "TEST_FIXTURE_IDENTITY_ESCAPE_ERROR",
+      "tests": 10,
+      "pass": 8,
+      "fail": 2,
+      "correction": "fixed only the fixture identity string; failed two cases then passed; final full ten passed after required code changes"
+    }
+  ],
+  "productionSourceClosure": "../final-static-tool-check/source-manifest.json"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "OBSERVED_TOOL_RESULTS_SUMMARY_NOT_ORIGINAL_STDOUT",
+  "run": "step03-chain-20261116-01",
+  "writtenUtc": "2026-11-16T13:44:14.130Z",
+  "testRerunPerformedForArchiving": false,
+  "guestOrBusinessActions": 0,
+  "note": "These JSON summaries transcribe already observed tool-call results from this task. No standalone original stdout file was written for those runs. They are not reconstructed raw logs.",
+  "testFiles": [
+    "tests/product/wb08-step03-snapshot-render.test.mjs"
+  ],
+  "command": "node --test tests/product/wb08-step03-snapshot-render.test.mjs",
+  "final": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "durationMs": 349.7018
+  },
+  "expectedRed": {
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "reason": "new independent verifier did not exist yet"
+  },
+  "actualCapture": "../chain-final-capture.json",
+  "oldAssertionFailure": "../final-snapshot-audit-initial-failure.json",
+  "newFrozenClosure": "../snapshot-render-verification-01/closure-manifest.json",
+  "finalAudit": "../chain-final-audit-v2.json",
+  "checks": [
+    "actual fragmented UIA Text counts 4/0/4",
+    "bounded unique review-title Group/Text run; reject unrelated or interrupted text and changed count",
+    "same saved raw bytes retain strict lifecycle/PID/case/error gates; original complete assertion still reproduces its initial failure"
+  ],
+  "releaseValidity": "NOT_VERIFIED",
+  "releaseAllowed": false,
+  "rawSnapshot": "NOT_CAPTURED"
+}

@@ -1,0 +1,90 @@
+✖ closeout binds real normal close, exact current case/product and all admission protection sets (6.4289ms)
+✖ binding rejects missing output initializer (0.9566ms)
+✖ binding rejects initializer wrong workspace (0.6274ms)
+✖ binding rejects initializer changed raw bytes (0.9671ms)
+✖ binding rejects initializer extra key (0.5555ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.0066
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-step03-special-closeout.test.mjs:28:1
+✖ closeout binds real normal close, exact current case/product and all admission protection sets (6.4289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\step03-chain-20261116-01\\closeout-20261116-01'
+  - 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\step03-chain-20261116-01\\closeout-20261116-02'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-step03-special-closeout.test.mjs:34:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\step03-chain-20261116-01\\closeout-20261116-01',
+    expected: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\step03-chain-20261116-01\\closeout-20261116-02',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-step03-special-closeout.test.mjs:52:3
+✖ binding rejects missing output initializer (0.9566ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-step03-special-closeout.test.mjs:52:116)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /OUTPUT_INITIALIZER/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-step03-special-closeout.test.mjs:52:3
+✖ binding rejects initializer wrong workspace (0.6274ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-step03-special-closeout.test.mjs:52:116)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /OUTPUT_INITIALIZER/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-step03-special-closeout.test.mjs:52:3
+✖ binding rejects initializer changed raw bytes (0.9671ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-step03-special-closeout.test.mjs:52:116)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /OUTPUT_INITIALIZER/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-step03-special-closeout.test.mjs:52:3
+✖ binding rejects initializer extra key (0.5555ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-step03-special-closeout.test.mjs:52:116)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /OUTPUT_INITIALIZER/,
+    operator: 'throws',
+    diff: 'simple'
+  }

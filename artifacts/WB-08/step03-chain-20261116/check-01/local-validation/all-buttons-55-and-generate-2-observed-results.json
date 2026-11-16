@@ -1,0 +1,28 @@
+{
+  "kind": "OBSERVED_TOOL_RESULTS_SUMMARY_NOT_ORIGINAL_STDOUT",
+  "run": "step03-chain-20261116-01",
+  "writtenUtc": "2026-11-16T13:44:14.130Z",
+  "testRerunPerformedForArchiving": false,
+  "guestOrBusinessActions": 0,
+  "note": "These JSON summaries transcribe already observed tool-call results from this task. No standalone original stdout file was written for those runs. They are not reconstructed raw logs.",
+  "testFiles": [
+    "tests/product/wb08-r4-step03-all-buttons.test.mjs"
+  ],
+  "fullRun": {
+    "command": "node --test tests/product/wb08-r4-step03-all-buttons.test.mjs",
+    "tests": 55,
+    "pass": 55,
+    "fail": 0,
+    "durationMs": 54299.8364
+  },
+  "affectedGenerateRun": {
+    "command": "node --test --test-name-pattern=\"generate-groups-once\" tests/product/wb08-r4-step03-all-buttons.test.mjs",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "durationMs": 2418.7776,
+    "reason": "only affected generate status propagation after adding fresh recovery/proof callbacks"
+  },
+  "existingHistoricalRawLog": "all-buttons-visibility-order-124.original.log",
+  "historicalLogMeaning": "Earlier combined 55+33+36 regression; unchanged original log retained separately from the later observed 55 and affected 2 results."
+}

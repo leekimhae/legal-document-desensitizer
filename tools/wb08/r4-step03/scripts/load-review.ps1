@@ -27,33 +27,9 @@ try {
     if($intent.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){$intent;return}
 
     $phase='group-preparation'
-    $view=Get-R12ViewUntil {param($v)
-        @($v.rows|Where-Object {$_.type -ceq 'Button' -and $_.name -ceq '生成初始跨文件分组'}).Count -gt 0 -and
-        @($v.rows|Where-Object {$_.type -ceq 'Text' -and $_.name -ceq '识别已有结果，尚无可读取的分组回执。'}).Count -gt 0
-    }
-    $afterEvidence=Save-R12GuardEvidence 'step03-group-preparation-view' @{workspaceId=$scope.workspaceId;view=$view;allOriginalDiagnostics=$view.errors}
-    if(@($view.rows|Where-Object {$_.type -ceq 'Text' -and $_.name -ceq '识别已有结果，尚无可读取的分组回执。'}).Count -eq 0){throw 'EXACT_GROUP_PREPARATION_STATE_REQUIRED'}
-    $groupPosition=Resolve-R4VisibleButton '^生成初始跨文件分组$' -FindTarget {
-        param($Main,$NamePattern)
-        $areaRoot=Get-R12Area '逐项核对替换建议' $Main
-        @($areaRoot.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)|Where-Object {try{!$_.Current.IsPassword -and $_.Current.ControlType.ProgrammaticName -ceq 'ControlType.Button' -and $_.Current.Name -match $NamePattern}catch{$false}})
-    }
-    $groupPositionEvidence=Save-R12GuardEvidence 'step03-group-position' @{workspaceId=$scope.workspaceId;position=$groupPosition.diagnostic;groupSubmitted=$false}
-    if(!$groupPosition.canInvoke){[ordered]@{status='BLOCKED';phase='group-preparation';workspaceId=$scope.workspaceId;target='生成初始跨文件分组';reason=$groupPosition.diagnostic.reason;diagnosticPath=$groupPositionEvidence;diagnostic=$groupPosition.diagnostic;submitted=$false;step3Pass=$false;snapshotValidated=$false;readIntent=$intent};return}
-    $scope=Assert-R12ActiveCase
-    $current=Read-R12ActiveResource scan
-    Assert-R12CurrentScanProof $proof $scope $current.sha256
-    $rawDiagnostics=@(@($readView.errors)+@($view.errors)|Select-Object -Unique)
-    $prepared=[ordered]@{
-        phase='group-preparation';source='load-review.ps1';status='GROUP_PREPARATION_VIEW_ONLY';utc=[DateTime]::UtcNow.ToString('o')
-        workspaceId=$scope.workspaceId;scanContainerSha256=$current.sha256;scanProofPath=$proofPath;readIntent=$intent
-        navigation=$navigation;view=$view;rawDiagnostics=$rawDiagnostics;beforeEvidence=$beforeEvidence;readEvidence=$readEvidence;afterEvidence=$afterEvidence;groupPositionEvidence=$groupPositionEvidence
-        step3Pass=$false;snapshotValidated=$false;resolveValidated=$false;requiresResolveAudit=$true;requiresSnapshotDiagnosisReview=$true
-    }
-    $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($prepared|ConvertTo-Json -Depth 32))
-    $stream=[IO.File]::Open($preparedPath,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
-    try{$stream.Write($bytes,0,$bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}
-    [ordered]@{status=$prepared.status;phase=$prepared.phase;source=$prepared.source;workspaceId=$scope.workspaceId;preparedEvidence=$preparedPath;rawDiagnostics=$rawDiagnostics;view=$view;step3Pass=$false;snapshotValidated=$false;requiresResolveAudit=$true}
+    . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'group-preparation.ps1'))))
+    $context=[pscustomobject]@{navigation=$navigation;readView=$readView;beforeEvidence=$beforeEvidence;readEvidence=$readEvidence}
+    Complete-R12GroupPreparation -PreparationSource 'load-review.ps1' -ReadSubmission $intent -ReadContext $context
 } catch {
     throw ('R4_TOOL_FLOW_ERROR phase='+$phase+' source=load-review.ps1 cause='+$_.Exception.Message)
 }

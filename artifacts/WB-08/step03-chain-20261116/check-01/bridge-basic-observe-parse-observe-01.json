@@ -1,0 +1,99 @@
+{
+    "started":  "2026-11-16T12:10:41.1412486Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\step03-chain-20261116-01-basic02\\checked\\observe-parse.ps1",
+    "expectedRemoteSha256":  "c396a5293b17bce1c7f5d064420c05e921dce00c8ffda8a5008a4a2afbeaf3fd",
+    "remoteSha256":  "c396a5293b17bce1c7f5d064420c05e921dce00c8ffda8a5008a4a2afbeaf3fd",
+    "output":  [
+                   {
+                       "utc":  "2026-11-16T12:10:42.6936651Z",
+                       "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+                       "workspaceSeen":  true,
+                       "productPid":  6100,
+                       "page02":  true,
+                       "status":  [
+                                      "本批解析已结束，请查看每份结果。"
+                                  ],
+                       "errors":  [
+
+                                  ],
+                       "cancelControl":  [
+
+                                         ],
+                       "fileCountWithRoute":  1,
+                       "routeCount":  1,
+                       "materials":  [
+                                         {
+                                             "name":  "01-同名甲-合成.txt",
+                                             "materialId":  "52126f6a-ed1f-4054-9589-a7a314514790",
+                                             "ui":  [
+                                                        "01-同名甲-合成.txtTXT · 解析完成重新解析高级解析选项解析完成查看解析详情与质量报告解析历史（1 次）"
+                                                    ],
+                                             "routes":  [
+                                                            {
+                                                                "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\02_解析中间产物\\fa2c0472-a129-43d3-a98b-dc71e179427c\\route.json",
+                                                                "routeSha256":  "d208dd2c961c0b546ec90d83440887f1e0ac1d0ba2505519da76c061e0bb1d30",
+                                                                "routeJobId":  "fa2c0472-a129-43d3-a98b-dc71e179427c",
+                                                                "sourceMatches":  true,
+                                                                "status":  "succeeded",
+                                                                "errorCode":  null,
+                                                                "failureStage":  null,
+                                                                "finalEngine":  "markitdown",
+                                                                "completedAt":  "2026-11-16T12:09:41.081Z",
+                                                                "durationMs":  17941,
+                                                                "attempts":  [
+                                                                                 {
+                                                                                     "engine":  "markitdown",
+                                                                                     "engineVersion":  "0.1.7",
+                                                                                     "durationMs":  15773,
+                                                                                     "status":  "succeeded",
+                                                                                     "jobId":  "40b81833-d97d-416b-8a81-9591d1268920"
+                                                                                 }
+                                                                             ],
+                                                                "artifact":  {
+                                                                                 "jobId":  "40b81833-d97d-416b-8a81-9591d1268920",
+                                                                                 "output":  "document.md",
+                                                                                 "sha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                                                 "bytes":  212
+                                                                             },
+                                                                "resultPath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\ad1f03b6-77b0-4e0e-b9db-6cb4fba95176\\02_解析中间产物\\40b81833-d97d-416b-8a81-9591d1268920\\document.md",
+                                                                "resultSha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                                "resultBytes":  212,
+                                                                "resultVerified":  true
+                                                            }
+                                                        ]
+                                         }
+                                     ],
+                       "navigation":  {
+                                          "activation":  {
+                                                             "utc":  "2026-11-16T12:06:53.9878801Z",
+                                                             "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+                                                             "button":  "解析全部待处理（1）",
+                                                             "materialIds":  [
+                                                                                 "52126f6a-ed1f-4054-9589-a7a314514790"
+                                                                             ],
+                                                             "intendedActivations":  1
+                                                         },
+                                          "liveText":  "正在批量解析；切换页面后任务仍会继续。",
+                                          "liveUtc":  "2026-11-16T12:06:54.0785676Z",
+                                          "leftAt":  null,
+                                          "reviewHeading":  null,
+                                          "reviewObservedAt":  null,
+                                          "returnedAt":  null,
+                                          "recognizeHeading":  null,
+                                          "recognizeObservedAt":  null,
+                                          "statusAfterReturn":  null,
+                                          "statusObservedAt":  null,
+                                          "error":  null,
+                                          "status":  "NOT_EXECUTED",
+                                          "reason":  "SPECIAL_STAY02_NO_OCR_NO03",
+                                          "remainedOnPage":  "02"
+                                      },
+                       "specialStatus":  "TXT_PARSE_PASS_NO_OCR"
+                   }
+               ],
+    "finished":  "2026-11-16T12:10:42.8316599Z"
+}

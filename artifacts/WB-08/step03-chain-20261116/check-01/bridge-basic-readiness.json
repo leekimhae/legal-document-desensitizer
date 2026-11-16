@@ -1,0 +1,109 @@
+{
+    "started":  "2026-11-16T12:03:29.6523630Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\step03-chain-20261116-01-basic03\\readiness\\basic-readiness.ps1",
+    "expectedRemoteSha256":  "4b48f9ac0facdb309ca345b19c9ae5bd66a4e8f46de8970672199f345d99dce0",
+    "remoteSha256":  "4b48f9ac0facdb309ca345b19c9ae5bd66a4e8f46de8970672199f345d99dce0",
+    "output":  [
+                   {
+                       "status":  "READY_TO_FILL",
+                       "reasons":  [
+
+                                   ],
+                       "caseLabelChars":  0,
+                       "createButtonCondition":  "DISABLED_EXPECTED_EMPTY_LABEL",
+                       "elapsedMs":  923,
+                       "maxWaitSeconds":  30,
+                       "observations":  1,
+                       "history":  [
+                                       {
+                                           "utc":  "2026-11-16T12:03:30.3744353Z",
+                                           "elapsedMs":  914,
+                                           "status":  "READY_TO_FILL",
+                                           "reasons":  [
+
+                                                       ],
+                                           "caseLabelChars":  0,
+                                           "fieldEnabled":  true,
+                                           "buttonEnabled":  false,
+                                           "busy":  [
+
+                                                    ]
+                                       }
+                                   ],
+                       "lastSample":  {
+                                          "utc":  "2026-11-16T12:03:30.3744353Z",
+                                          "product":  {
+                                                          "mainPid":  6100,
+                                                          "startedUtc":  "2026-11-16T11:51:26.6100727Z",
+                                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                          "mainSha256":  "00b4022e23954b75b903193712ae1a464df021fa91e83ff232c70b0355113e41",
+                                                          "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                                                          "title":  "卷宗工作台",
+                                                          "identity":  "DESKTOP-NTBK127\\小李",
+                                                          "session":  1
+                                                      },
+                                          "mainPid":  6100,
+                                          "mainRect":  {
+                                                           "x":  0,
+                                                           "y":  220,
+                                                           "width":  1076,
+                                                           "height":  780
+                                                       },
+                                          "fields":  [
+                                                         {
+                                                             "name":  "案件代号",
+                                                             "type":  "ControlType.Edit",
+                                                             "id":  "case-label",
+                                                             "pid":  6100,
+                                                             "enabled":  true,
+                                                             "offscreen":  false,
+                                                             "readOnly":  false,
+                                                             "value":  "",
+                                                             "rect":  {
+                                                                          "x":  303,
+                                                                          "y":  702,
+                                                                          "width":  359,
+                                                                          "height":  37
+                                                                      }
+                                                         }
+                                                     ],
+                                          "buttons":  [
+                                                          {
+                                                              "name":  "创建工作区",
+                                                              "pid":  6100,
+                                                              "enabled":  false,
+                                                              "offscreen":  false,
+                                                              "rect":  {
+                                                                           "x":  674,
+                                                                           "y":  701,
+                                                                           "width":  95,
+                                                                           "height":  38
+                                                                       }
+                                                          }
+                                                      ],
+                                          "busy":  [
+
+                                                   ],
+                                          "errors":  [
+
+                                                     ],
+                                          "contextError":  null,
+                                          "treeCount":  98,
+                                          "createIntentExists":  false,
+                                          "positiveCaseExists":  false
+                                      },
+                       "clicked":  false,
+                       "navigated":  false,
+                       "focused":  false,
+                       "intentWritten":  false,
+                       "caseCreated":  false,
+                       "productStarted":  false,
+                       "fullR4Allowed":  false
+                   }
+               ],
+    "finished":  "2026-11-16T12:03:31.2736162Z"
+}

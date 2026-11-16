@@ -1,0 +1,54 @@
+{
+  "kind": "OBSERVED_TOOL_RESULTS_SUMMARY_NOT_ORIGINAL_STDOUT",
+  "run": "step03-chain-20261116-01",
+  "writtenUtc": "2026-11-16T13:44:14.130Z",
+  "testRerunPerformedForArchiving": false,
+  "guestOrBusinessActions": 0,
+  "note": "These JSON summaries transcribe already observed tool-call results from this task. No standalone original stdout file was written for those runs. They are not reconstructed raw logs.",
+  "testFiles": [
+    "tests/product/wb08-r4-step03-order.test.mjs"
+  ],
+  "initialRun": {
+    "command": "node --test tests/product/wb08-r4-step03-order.test.mjs",
+    "tests": 36,
+    "pass": 28,
+    "fail": 8,
+    "durationMs": 26905.761,
+    "failure": "outdated fixture did not include extracted group-preparation.ps1"
+  },
+  "fixtureCorrections": [
+    "copy the actual shared helper and pass a deterministic zero-second observation budget",
+    "model actual INVOKED/submitted and UTC, original intent, product PID and final snapshots",
+    "wrong wording is BLOCKED without preparation; ordering and no-submit boundary remain enforced",
+    "PS7 fixture preserves JSON timestamp strings with DateKind String to match the formal PS5.1 guest"
+  ],
+  "affectedReruns": [
+    {
+      "command": "node --test --test-name-pattern=\"valid preparation|offscreen read control|missing group control|disabled group control|wrong preparation wording\" tests/product/wb08-r4-step03-order.test.mjs",
+      "tests": 10,
+      "pass": 5,
+      "fail": 5,
+      "passingEngine": "powershell.exe PS5.1",
+      "failingEngine": "pwsh.exe",
+      "failure": "PS7 auto DateTime conversion differed from formal PS5.1 JSON string types"
+    },
+    {
+      "kind": "FIXTURE_ONLY_MODULE_NAME_ESCAPING_ERROR",
+      "tests": 5,
+      "pass": 0,
+      "fail": 5,
+      "failure": "Microsoft.PowerShell.UtilityConvertFrom-Json qualifier lost its separator; fixed only fixture escaping"
+    },
+    {
+      "command": "node --test --test-name-pattern=\"pwsh.exe: (valid preparation|offscreen read control|missing group control|disabled group control|wrong preparation wording)\" tests/product/wb08-r4-step03-order.test.mjs",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "durationMs": 3274.0715
+    }
+  ],
+  "finalAffectedStatus": "PASS",
+  "affectedCasesPassed": 10,
+  "otherPreviouslyPassedCasesNotRepeated": 26,
+  "productionSourceChangedForFixtureCorrections": false
+}

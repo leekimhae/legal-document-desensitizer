@@ -14,7 +14,11 @@ try {
     $preparedPath=Join-Path $RunDir 'step03-group-preparation.json'
     if(![IO.File]::Exists($preparedPath)){throw 'UI_GROUP_PREPARATION_EVIDENCE_REQUIRED'}
     $prepared=[IO.File]::ReadAllText($preparedPath)|ConvertFrom-Json
-    if($prepared.phase -cne 'group-preparation' -or $prepared.source -cne 'load-review.ps1' -or $prepared.status -cne 'GROUP_PREPARATION_VIEW_ONLY' -or $prepared.workspaceId -cne $scope.workspaceId -or $prepared.scanContainerSha256 -cne $active.sha256 -or $prepared.step3Pass -isnot [bool] -or $prepared.step3Pass -or $prepared.snapshotValidated -isnot [bool] -or $prepared.snapshotValidated){throw 'UI_GROUP_PREPARATION_BINDING_DIFFERS'}
+    if($prepared.phase -cne 'group-preparation' -or $prepared.source -cnotin @('load-review.ps1','prepare-groups-only.ps1') -or $prepared.status -cne 'GROUP_PREPARATION_VIEW_ONLY' -or $prepared.workspaceId -cne $scope.workspaceId -or $prepared.scanContainerSha256 -cne $active.sha256 -or $prepared.step3Pass -isnot [bool] -or $prepared.step3Pass -or $prepared.snapshotValidated -isnot [bool] -or $prepared.snapshotValidated){throw 'UI_GROUP_PREPARATION_BINDING_DIFFERS'}
+    if($prepared.source -ceq 'prepare-groups-only.ps1'){
+        . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'group-preparation.ps1'))))
+        Assert-R12GroupRecoveryPreparation $prepared $scope
+    }
     $readIntentPath=Join-Path $RunDir 'step03-review-data-read.intent.json'
     if(![IO.File]::Exists($readIntentPath)){throw 'REVIEW_DATA_READ_INTENT_REQUIRED'}
     $readIntent=[IO.File]::ReadAllText($readIntentPath)|ConvertFrom-Json
@@ -40,7 +44,11 @@ try {
     if(@($view.rows|Where-Object {$_.name -ceq '跨文件分组与冲突'}).Count){throw 'GROUP_UI_WITHOUT_ACTIVE_RESOLVE_REQUIRES_AUDIT'}
     if(@($view.rows|Where-Object {$_.type -ceq 'Text' -and $_.name -ceq '识别已有结果，尚无可读取的分组回执。'}).Count -eq 0){throw 'EXACT_GROUP_PREPARATION_STATE_REQUIRED'}
     $phase='generate-invoke'
-    $intent=Invoke-R12Button '^生成初始跨文件分组$' 'step03-initial-groups' '逐项核对替换建议'
+    $intent=Invoke-R12Button '^生成初始跨文件分组$' 'step03-initial-groups' '逐项核对替换建议' -BeforeInvoke {
+        param($current)
+        Assert-R12CurrentScanProof $proof $current (Read-R12ActiveResource scan).sha256
+        if($prepared.source -ceq 'prepare-groups-only.ps1'){Assert-R12GroupRecoveryPreparation $prepared $current}
+    }
     if($intent.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){$intent;return}
     [ordered]@{status='SUBMITTED_REQUIRES_RESOLVE_AUDIT';phase='group-submitted';source='generate-groups-once.ps1';workspaceId=$scope.workspaceId;intent=$intent;evidence=$evidence;rawDiagnostics=$view.errors;submitted=$true;step3Pass=$false;snapshotValidated=$false;requiresResolveAudit=$true}
 } catch {

@@ -12,7 +12,7 @@
     "generate-groups-once.ps1", "capture-review.ps1", "read-idle.ps1",
     "prepare-name-split.ps1", "submit-name-split-once.ps1", "read-after-split.ps1",
     "read-name-groups.ps1", "read-visible-groups.ps1", "inspect-summary.ps1",
-    "refresh-review-only.ps1"
+    "refresh-review-only.ps1", "prepare-groups-only.ps1"
   ],
   "extraFiles": [
     {"path":"tools/wb08/r4-step03/verify-dependencies.ps1","dependencies":[]},
@@ -22,6 +22,7 @@
     {"name":"step01-materials.json","phase":"after-step1","source":"current round import proof; never fabricate before case creation"},
     {"name":"step03-current-scan-valid.json","phase":"before-entering03","source":"independent current scan/source audit; draft auditor is not accepted"},
     {"name":"step03-group-preparation.json","phase":"before-initial-grouping","source":"current scan-bound preparation created once by load-review"},
+    {"name":"step03-group-recovery-binding.json","phase":"after-read-invoked-and-group-preparation-blocked","source":"frozen original bridge receipt and original read intent paths/SHA; never fabricate a successful read"},
     {"name":"name-split-prepared.json","phase":"before-name-rebind","source":"current resolve-bound UI preparation"}
   ]
 }

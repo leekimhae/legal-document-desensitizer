@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "coordinates": "physical screen pixels x,y,width,height immediately before intent",
+  "workspaceId": "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+  "mainPid": 6100,
+  "rows": [
+    {
+      "label": "02读类别",
+      "status": "PASS",
+      "actionId": "step03-policy-read",
+      "utc": "2026-11-16T12:27:20.3329305Z",
+      "pid": 6100,
+      "bounds": {
+        "status": "available",
+        "x": 303,
+        "y": 721,
+        "width": 173,
+        "height": 38
+      },
+      "enabled": true,
+      "offscreen": false,
+      "focused": true,
+      "foreground": true,
+      "guard": "step03-visibility-before-intent-20261116t1227197605579z.json",
+      "guardSha256": "ed5822998fe953cfc9e7e2fd44c93749b5e55f3fbd5048f62a68e210957c16e2",
+      "receipt": "bridge-chain-load-policy.json"
+    },
+    {
+      "label": "02运行识别",
+      "status": "PASS",
+      "actionId": "step03-recognition",
+      "utc": "2026-11-16T12:28:31.8137896Z",
+      "pid": 6100,
+      "bounds": {
+        "status": "available",
+        "x": 419,
+        "y": 656,
+        "width": 108,
+        "height": 37
+      },
+      "enabled": true,
+      "offscreen": false,
+      "focused": true,
+      "foreground": true,
+      "guard": "step03-visibility-before-intent-20261116t1228314854040z.json",
+      "guardSha256": "76f60205dae7e7003638a884d7166817b3258ad5451857507c17314bf4420485",
+      "receipt": "bridge-chain-run-recognition-once.json"
+    },
+    {
+      "label": "03读取复核数据",
+      "status": "PASS",
+      "actionId": "step03-review-data-read",
+      "utc": "2026-11-16T12:32:55.2925766Z",
+      "pid": 6100,
+      "bounds": {
+        "status": "available",
+        "x": 303,
+        "y": 636,
+        "width": 134,
+        "height": 38
+      },
+      "enabled": true,
+      "offscreen": false,
+      "focused": true,
+      "foreground": true,
+      "guard": "step03-visibility-before-intent-20261116t1232550088082z.json",
+      "guardSha256": "55ba0da76ae7883eb136ea99caef60bd8fbf0fe3b38e22fd2bf1797a8bb20286",
+      "receipt": "bridge-chain-load-review.json"
+    },
+    {
+      "label": "03初始分组",
+      "status": "PASS",
+      "actionId": "step03-initial-groups",
+      "utc": "2026-11-16T12:50:26.3374750Z",
+      "pid": 6100,
+      "bounds": {
+        "status": "available",
+        "x": 303,
+        "y": 751,
+        "width": 147,
+        "height": 38
+      },
+      "enabled": true,
+      "offscreen": false,
+      "focused": true,
+      "foreground": true,
+      "guard": "step03-visibility-before-intent-20261116t1250261030216z.json",
+      "guardSha256": "8005bc1ca8ffd21fb7c0cbe58892039573fdabfbef080337c66078fdb94324f4",
+      "receipt": "bridge-chain-generate-groups-recovery.json"
+    },
+    {
+      "label": "03刷新快照",
+      "status": "PASS",
+      "actionId": "step03-review-refresh-after-resolve",
+      "utc": "2026-11-16T12:54:21.9002394Z",
+      "pid": 6100,
+      "bounds": {
+        "status": "available",
+        "x": 303,
+        "y": 635,
+        "width": 134,
+        "height": 38
+      },
+      "enabled": true,
+      "offscreen": false,
+      "focused": true,
+      "foreground": true,
+      "guard": "step03-visibility-before-intent-20261116t1254215165680z.json",
+      "guardSha256": "fdb45dbcf2adbba7ce7bebbdb2dfd342e2c003c7c9190163551b5acabe29f604",
+      "receipt": "bridge-chain-refresh-review-only.json"
+    }
+  ]
+}

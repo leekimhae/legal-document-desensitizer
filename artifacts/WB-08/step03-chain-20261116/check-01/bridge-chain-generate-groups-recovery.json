@@ -1,0 +1,46 @@
+{
+    "started":  "2026-11-16T12:50:21.2406388Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\step03-chain-20261116-01-fixed03\\recovery\\generate-groups-once.ps1",
+    "expectedRemoteSha256":  "0a2a2838bea4c86ab3e3e06cba7ab0f0c7c6533401c3ae4445de2872127aad00",
+    "remoteSha256":  "0a2a2838bea4c86ab3e3e06cba7ab0f0c7c6533401c3ae4445de2872127aad00",
+    "output":  [
+                   {
+                       "status":  "SUBMITTED_REQUIRES_RESOLVE_AUDIT",
+                       "phase":  "group-submitted",
+                       "source":  "generate-groups-once.ps1",
+                       "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+                       "intent":  {
+                                      "status":  "INVOKED",
+                                      "canInvoke":  true,
+                                      "submitted":  true,
+                                      "policyValidationPassed":  false,
+                                      "actionId":  "step03-initial-groups",
+                                      "control":  "生成初始跨文件分组",
+                                      "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176",
+                                      "intent":  {
+                                                     "utc":  "2026-11-16T12:50:26.3374750Z",
+                                                     "actionId":  "step03-initial-groups",
+                                                     "control":  "生成初始跨文件分组",
+                                                     "workspaceId":  "ad1f03b6-77b0-4e0e-b9db-6cb4fba95176"
+                                                 },
+                                      "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\step03-chain-20261116-01\\step03-tools\\step03-visibility-before-intent-20261116T1250261030216Z.json",
+                                      "value":  {
+
+                                                }
+                                  },
+                       "evidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\step03-chain-20261116-01\\step03-tools\\step03-before-groups-20261116T1250231049549Z.json",
+                       "rawDiagnostics":  [
+                                              "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+                                          ],
+                       "submitted":  true,
+                       "step3Pass":  false,
+                       "snapshotValidated":  false,
+                       "requiresResolveAudit":  true
+                   }
+               ],
+    "finished":  "2026-11-16T12:50:26.3506381Z"
+}

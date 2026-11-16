@@ -21,7 +21,7 @@ const cases = [
   { name: 'offscreen read control is positioned before preparation', action: 'load', read: 'offscreen', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'GROUP_PREPARATION_VIEW_ONLY' },
   { name: 'missing group control cannot become preparation success after a wait', action: 'load', group: 'missing', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'BLOCKED' },
   { name: 'disabled group control blocks preparation', action: 'load', group: 'disabled', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'BLOCKED' },
-  { name: 'wrong preparation wording blocks preparation', action: 'load', group: 'wrong-state', expected: ['page:复核结果', 'button:读取本案复核数据'], error: /R4_TOOL_FLOW_ERROR.*phase=group-preparation/u },
+  { name: 'wrong preparation wording blocks preparation', action: 'load', group: 'wrong-state', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'BLOCKED' },
   { name: 'generation requires saved preparation evidence', action: 'generate', prepared: 'missing', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
   { name: 'generation rejects evidence from a different phase', action: 'generate', prepared: 'wrong-phase', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
   { name: 'generation rejects evidence from a different source', action: 'generate', prepared: 'wrong-source', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
@@ -48,12 +48,21 @@ function invoke(engine, scenario, t) {
   };
   if (scenario.proof !== 'missing') writeFileSync(path.join(folder, 'step03-current-scan-valid.json'), JSON.stringify(proof));
   copyFileSync(path.join(frozen, 'step03-assertions.ps1'), path.join(folder, 'step03-assertions.ps1'));
+  // Use the actual shared helper. Unit fixtures meet a deterministic zero-time
+  // observation budget; production keeps its bounded 30-second default.
+  writeFileSync(path.join(folder, 'group-preparation.ps1'), '\uFEFF' + readFileSync(path.join(scripts, 'group-preparation.ps1'), 'utf8') + `
+$script:FixtureActualComplete=\${function:Complete-R12GroupPreparation}
+function Complete-R12GroupPreparation([string]$PreparationSource,$ReadSubmission=$null,$ReadContext=$null,[int]$MaxWaitSeconds=30){
+ & $script:FixtureActualComplete -PreparationSource $PreparationSource -ReadSubmission $ReadSubmission -ReadContext $ReadContext -MaxWaitSeconds 0
+}
+`, 'utf8');
   writeFileSync(path.join(folder, 'scenario.json'), JSON.stringify(scenario));
   writeFileSync(path.join(folder, 'review-ui.ps1'), '\uFEFF' + `
 $script:Events=[Collections.Generic.List[string]]::new()
+Add-Type -AssemblyName UIAutomationClient;Add-Type -AssemblyName UIAutomationTypes
 $script:Stage=if($script:Scenario.action -ceq 'generate'){'loaded'}else{'02'}
 function Get-R12Scope {
- [pscustomobject]@{workspaceId='${workspaceId}';materials=@(0..5|ForEach-Object {[pscustomobject]@{materialId=('material_'+$_)}})}
+ [pscustomobject]@{workspaceId='${workspaceId}';product=[pscustomobject]@{mainPid=6100};materials=@(0..5|ForEach-Object {[pscustomobject]@{materialId=('material_'+$_)}})}
 }
 function Assert-R12ActiveCase {Get-R12Scope}
 function Get-R12View {
@@ -70,19 +79,20 @@ function Get-R12View {
 function Get-R12ViewUntil([scriptblock]$Predicate,[int]$Seconds=35) {Get-R12View}
 function Wait-R12Control([string]$Pattern,[string]$Type='Button',[int]$Seconds=20) {[ordered]@{name=$Pattern.Trim('^','$')}}
 function Invoke-R12Page([string]$Label){$script:Events.Add(('page:'+$Label));$script:Stage='03';[ordered]@{page=$Label}}
-function Invoke-R12Button([string]$Pattern,[string]$ActionId,[string]$Area=''){
+function Invoke-R12Button([string]$Pattern,[string]$ActionId,[string]$Area='',[scriptblock]$BeforeInvoke){
  $button=$Pattern.Trim('^','$');$targets=@((Get-R12View).rows|Where-Object {$_.type-ceq'Button'-and$_.name-ceq$button})
  if($targets.Count-ne1-or!$targets[0].enabled){return [ordered]@{status='BLOCKED';submitted=$false;step3Pass=$false;snapshotValidated=$false}}
+ if($BeforeInvoke){$null=& $BeforeInvoke (Get-R12Scope)}
  $script:Events.Add(('button:'+$button))
- $event=[ordered]@{actionId=$ActionId;control=$button;workspaceId='${workspaceId}'}
+ $event=[ordered]@{utc='2026-11-16T12:32:55Z';actionId=$ActionId;control=$button;workspaceId='${workspaceId}'}
  $stream=[IO.File]::Open((Join-Path $RunDir ($ActionId+'.intent.json')),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
  try{$bytes=[Text.Encoding]::UTF8.GetBytes(($event|ConvertTo-Json));$stream.Write($bytes,0,$bytes.Length)}finally{$stream.Dispose()}
  if($button -ceq '读取本案复核数据'){$script:Stage='loaded'}
- [ordered]@{status='INVOKED';actionId=$event.actionId;control=$event.control;workspaceId=$event.workspaceId;intent=$event}
+ [ordered]@{status='INVOKED';submitted=$true;canInvoke=$true;actionId=$event.actionId;control=$event.control;workspaceId=$event.workspaceId;intent=$event}
 }
-function Resolve-R4VisibleButton([string]$Pattern,[scriptblock]$FindTarget){
+function Resolve-R4VisibleButton([string]$Pattern,[scriptblock]$FindTarget,[int]$MaxAttempts=2){
  $ready=$script:Scenario.group-cnotin@('missing','disabled')
- [ordered]@{canInvoke=$ready;diagnostic=@{status=$(if($ready){'READY'}else{'BLOCKED'});reason='FIXTURE_GROUP_POSITION'}}
+ [ordered]@{canInvoke=$ready;diagnostic=@{status=$(if($ready){'READY'}else{'BLOCKED'});reason='FIXTURE_GROUP_POSITION';snapshot=@{main=@{processId=6100};target=@{processId=6100}}}}
 }
 `, 'utf8');
   writeFileSync(path.join(folder, 'round-bindings.ps1'), `
@@ -116,6 +126,11 @@ function Read-R12ActiveResource([string]$Resource){
   writeFileSync(harness, '\uFEFF' + `
 $ErrorActionPreference='Stop'
 $RunDir=${quote(folder)};$env:LOCALAPPDATA=$RunDir
+# The formal guest uses PS5.1, which preserves JSON timestamp strings. Newer
+# host pwsh defaults to DateTime conversion; model the guest wire types here.
+if((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')){
+ function ConvertFrom-Json {param([Parameter(ValueFromPipeline)][string]$InputObject) process {Microsoft.PowerShell.Utility\\ConvertFrom-Json -InputObject $InputObject -DateKind String}}
+}
 $script:Scenario=[IO.File]::ReadAllText((Join-Path $RunDir 'scenario.json'))|ConvertFrom-Json
 $record=[ordered]@{ok=$false;output=$null;error=$null;events=@();prepared=$null}
 try{$record.output=@(& ([scriptblock]::Create([IO.File]::ReadAllText(${quote(entry)}))));$record.ok=$true}catch{$record.error=$_.Exception.Message}

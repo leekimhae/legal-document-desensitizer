@@ -74,40 +74,69 @@ function Resolve-R4VisibleButton(
         })
     },
     [ValidateRange(0,3)][int]$MaxAttempts=2,
-    [ValidateRange(1,5000)][int]$BudgetMs=2500
+    [ValidateRange(1,5000)][int]$BudgetMs=2500,
+    [bool]$RequireScrollIntoView=$true
 ) {
-    $clock=[Diagnostics.Stopwatch]::StartNew();$attempts=[Collections.Generic.List[object]]::new();$reacquires=0;$element=$null;$snapshot=$null;$count=0;$reason='POSITION_NOT_READY'
+    $clock=[Diagnostics.Stopwatch]::StartNew();$attempts=[Collections.Generic.List[object]]::new();$reacquires=0;$element=$null;$snapshot=$null;$count=0;$reason='POSITION_NOT_READY';$scrollAttempted=$false;$scrollReturned=$false;$focusReturned=$false
     $acquire={
-        $root=& $GetRoot;$found=@(& $FindTarget $root $Pattern)
-        [pscustomobject]@{root=$root;found=$found}
+        try {
+            $root=& $GetRoot;$found=@(& $FindTarget $root $Pattern)
+            [pscustomobject]@{root=$root;found=$found;unavailable=$false}
+        }catch{
+            $problem=$_.Exception;$positioning=$false
+            while($null-ne$problem){
+                if($problem -is [Windows.Automation.ElementNotAvailableException] -or $problem.Message -match 'R[0-9]+_(?:AREA_COUNT=|MAIN_WINDOW_COUNT=|PRODUCT_WINDOW_PROCESS_NOT_FOUND|VISIBILITY_PRODUCT_WINDOW_CHANGED|VISIBILITY_EXPECTED_PAGE(?:02|03)|DIFFERENT_PRODUCT_WINDOW|MANUAL_RULE_(?:NOT_UNIQUE|ROW_NOT_FOUND))'){$positioning=$true;break}
+                $problem=$problem.InnerException
+            }
+            if(!$positioning){throw}
+            [pscustomobject]@{root=$null;found=@();unavailable=$true;reason=$_.Exception.Message}
+        }
     }
     for($attempt=0;$attempt -le $MaxAttempts;$attempt++){
-        $a=& $acquire;$reacquires++;$count=$a.found.Count;$element=if($count -eq 1){$a.found[0]}else{$null};$snapshot=Get-R4VisibilitySnapshot $element $a.root
+        $a=& $acquire;$reacquires++
+        if($a.unavailable){$reason=$a.reason;$snapshot=@{status='unavailable';available=$false;reason=$reason};$attempts.Add(@{method='reacquire';result='unavailable';reason=$reason});break}
+        $count=$a.found.Count;$element=if($count -eq 1){$a.found[0]}else{$null};$snapshot=Get-R4VisibilitySnapshot $element $a.root
         $candidates=@(if($count -gt 1){$a.found|Select-Object -First 5|ForEach-Object {Get-R4VisibilitySnapshot $_ $a.root}})
         $attempts.Add([ordered]@{method='reacquire';attempt=$attempt;result='observed';count=$count;elapsedMs=$clock.ElapsedMilliseconds;snapshot=$snapshot;candidates=$candidates})
         if($count -ne 1){$reason='TARGET_COUNT_'+$count;break}
         if($snapshot.target.enabled -isnot [bool] -or !$snapshot.target.enabled){$reason='TARGET_DISABLED_OR_UNAVAILABLE';break}
-        if($attempt -eq $MaxAttempts -or $clock.ElapsedMilliseconds -ge $BudgetMs){$reason=if($snapshot.available){'READY'}else{'POSITION_NOT_READY'};break}
-        if($snapshot.target.offscreen -or !$snapshot.intersectsMeasuredClip){
+        if($attempt -eq $MaxAttempts -or $clock.ElapsedMilliseconds -ge $BudgetMs){
+            $sequence=$focusReturned -and $(if($RequireScrollIntoView){$scrollReturned}else{$scrollAttempted})
+            $reason=if($snapshot.available -and ($MaxAttempts -eq 0 -or $sequence)){'READY'}elseif($clock.ElapsedMilliseconds -ge $BudgetMs){'POSITION_BUDGET_EXHAUSTED'}else{'POSITION_NOT_READY'}
+            break
+        }
+        # Every positioning attempt requests ScrollIntoView, including an
+        # already-visible target; final read-only checks use MaxAttempts=0.
+        if($attempt -lt $MaxAttempts){
             $item=[ordered]@{method='ScrollItemPattern.ScrollIntoView';supported=$false;result='unsupported';elapsedMs=$clock.ElapsedMilliseconds}
+            $scrollAttempted=$true
             try {$scroll=[object]$null;if($element.TryGetCurrentPattern([Windows.Automation.ScrollItemPattern]::Pattern,[ref]$scroll)){$item.supported=$true;$scroll.ScrollIntoView();$item.result='returned'}}catch{$item.result='exception';$item.error=$_.Exception.Message}
+            if($item.result -ceq 'returned'){$scrollReturned=$true}
             $attempts.Add($item)
-            $a=& $acquire;$reacquires++;$count=$a.found.Count;$element=if($count -eq 1){$a.found[0]}else{$null};$snapshot=Get-R4VisibilitySnapshot $element $a.root
+            $a=& $acquire;$reacquires++
+            if($a.unavailable){$reason=$a.reason;$snapshot=@{status='unavailable';available=$false;reason=$reason};$attempts.Add(@{method='reacquire-after-scroll';result='unavailable';reason=$reason});break}
+            $count=$a.found.Count;$element=if($count -eq 1){$a.found[0]}else{$null};$snapshot=Get-R4VisibilitySnapshot $element $a.root
             $attempts.Add([ordered]@{method='reacquire-after-scroll';count=$count;result='observed';elapsedMs=$clock.ElapsedMilliseconds;snapshot=$snapshot})
             if($count -ne 1){$reason='TARGET_COUNT_'+$count;break}
+            if(($RequireScrollIntoView -and $item.result -cne 'returned') -or $item.result -ceq 'exception'){$reason='SCROLL_INTO_VIEW_'+$item.result.ToUpperInvariant();break}
         }
         $focus=[ordered]@{method='SetFocus';supported=$true;result='not-attempted';elapsedMs=$clock.ElapsedMilliseconds}
         try {[void][R4Ui.Native]::SetForegroundWindow([intptr]$a.root.Current.NativeWindowHandle);$element.SetFocus();$focus.result='returned'}catch{$focus.result='exception';$focus.error=$_.Exception.Message}
         $attempts.Add($focus)
+        if($focus.result -cne 'returned'){$reason='FOCUS_NOT_RETURNED';break}
+        $focusReturned=$true
         if($clock.ElapsedMilliseconds -lt $BudgetMs){Start-Sleep -Milliseconds 80}
-        $a=& $acquire;$reacquires++;$count=$a.found.Count;$element=if($count -eq 1){$a.found[0]}else{$null};$snapshot=Get-R4VisibilitySnapshot $element $a.root
+        $a=& $acquire;$reacquires++
+        if($a.unavailable){$reason=$a.reason;$snapshot=@{status='unavailable';available=$false;reason=$reason};$attempts.Add(@{method='reacquire-after-focus';result='unavailable';reason=$reason});break}
+        $count=$a.found.Count;$element=if($count -eq 1){$a.found[0]}else{$null};$snapshot=Get-R4VisibilitySnapshot $element $a.root
         $attempts.Add([ordered]@{method='reacquire-after-focus';count=$count;result='observed';elapsedMs=$clock.ElapsedMilliseconds;snapshot=$snapshot})
         if($count -ne 1){$reason='TARGET_COUNT_'+$count;break}
         if($snapshot.available){$reason='READY';break}
         if($clock.ElapsedMilliseconds -ge $BudgetMs){break}
     }
-    $ready=$reason -ceq 'READY' -and $count -eq 1 -and $snapshot.available
-    $diagnostic=[ordered]@{status=$(if($ready){'READY'}else{'BLOCKED'});targetPattern=$Pattern;canInvoke=[bool]$ready;submitted=$false;policyValidationPassed=$false;reason=$reason;elapsedMs=$clock.ElapsedMilliseconds;reacquireCount=$reacquires;attempts=@($attempts);snapshot=$snapshot}
+    $sequence=$focusReturned -and $(if($RequireScrollIntoView){$scrollReturned}else{$scrollAttempted})
+    $ready=$reason -ceq 'READY' -and $count -eq 1 -and $snapshot.available -and ($MaxAttempts -eq 0 -or $sequence)
+    $diagnostic=[ordered]@{status=$(if($ready){'READY'}else{'BLOCKED'});targetPattern=$Pattern;canInvoke=[bool]$ready;submitted=$false;policyValidationPassed=$false;reason=$reason;elapsedMs=$clock.ElapsedMilliseconds;reacquireCount=$reacquires;scrollAttempted=$scrollAttempted;scrollReturned=$scrollReturned;focusReturned=$focusReturned;readOnlyCheck=($MaxAttempts -eq 0);attempts=@($attempts);snapshot=$snapshot}
     # No AutomationElement/Pattern escapes the call stack. Only measured data
     # may be persisted or returned through the host bridge.
     [pscustomobject]@{status=$diagnostic.status;canInvoke=[bool]$ready;diagnostic=$diagnostic}

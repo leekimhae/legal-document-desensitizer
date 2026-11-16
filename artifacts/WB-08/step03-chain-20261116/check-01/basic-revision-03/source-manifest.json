@@ -1,0 +1,319 @@
+{
+  "run": "step03-chain-20261116-01",
+  "phase": "FAILED_CREATE_ONLY_BASIC03",
+  "basic02TableSha256": "d01584a4d13f9f4ec70f2a883e40c7d18d37700b2ea904959e26345706866b09",
+  "basic02SourceManifestSha256": "cfc9cb706653e6a4eb2fb85e67ec88be9c737028d3a5fd32cd0ee7bc3c5328be",
+  "readinessSource": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\step03-special\\basic-readiness.ps1",
+    "bytes": 6962,
+    "sha256": "cf76124287d1f139f0d8c056c25e02822812c2b69370fa675c958e9f277b3771"
+  },
+  "originalFailure": {
+    "path": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\step03-chain-20261116\\check-01\\bridge-create-positive.json",
+    "bytes": 1243,
+    "sha256": "34af065b1459b29253d417dc1ce4a788b84517000a1e884782eaa365dd6b7d58"
+  },
+  "inventory": [
+    {
+      "file": "basic-source/basic-controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/basic-native-path.ps1",
+      "bytes": 1707,
+      "sha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/basic-picker.ps1",
+      "bytes": 2257,
+      "sha256": "c93497999e8cea68cd5f995b9dd13882e984bdd49df437dad2c42d458745a8ff",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/special-context.ps1",
+      "bytes": 2358,
+      "sha256": "5a9f82efcb69e497941a64276f92700ee9e62f7e752b801a90c9f9842414d0bc",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/step1-lib.ps1",
+      "bytes": 5779,
+      "sha256": "ede030c11500b4a7a759e2ff25880e2cca490993acf57765ef40ee7adf6f70c8",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/start.ps1",
+      "bytes": 2616,
+      "sha256": "f9bc362920edb5d59efe05fbe0864ac19bbbdaaa15aafc70918c306755e84208",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/create-case.ps1",
+      "bytes": 2054,
+      "sha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/focus-read-initial.ps1",
+      "bytes": 1070,
+      "sha256": "6354e006ef2cedb29319451e8ee25f6d2fd1ff86bfbf4382993ff0ad7503bfe0",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/import-one.ps1",
+      "bytes": 4371,
+      "sha256": "f86a553a215605265677d7b2e93fb9d3bf8a95e1c1a68aa1c9ab824b81558022",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/verify-one.ps1",
+      "bytes": 3358,
+      "sha256": "dbbd6263961351fad49ed60bafbd172625fb477dfb58b0648af1ae80d4164d2a",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/parse-once.ps1",
+      "bytes": 2284,
+      "sha256": "1feda30b826af70644f080be8cdcbd77e299ab5899cc437d51439c48e719c3b7",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/observe-parse.ps1",
+      "bytes": 4461,
+      "sha256": "8bb318a0589264db32e1c5232b64cb5466960ecd76189317dbbb787427e06d5c",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/observe-scan.ps1",
+      "bytes": 2985,
+      "sha256": "d0e32a9c1fa8f9ccdbf7eb33f3ff66463a6e308cd3b544fb601a4d4320bc3d7b",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/normal-close.ps1",
+      "bytes": 1040,
+      "sha256": "30d7b881f95620c4a16f496f51d3d513e409185bcb7cace6e7534d26f6821f18",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/special-config.json",
+      "bytes": 2036,
+      "sha256": "6c2af37eb0eea87734560721603416f5e490a96474f64198e8b79ffe00c7d14e",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/read-worker.ps1",
+      "bytes": 707,
+      "sha256": "ac9a8a13c4a1c861142a2791998b1e8ebc91cb358eba90d2a9fff59044d42499",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/protection-baseline.json",
+      "bytes": 56448,
+      "sha256": "bc6e7f64cf563a8b279fe7bbd5cc4603772d093af217197b47d0171dd8656794",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/directory-proof.ps1",
+      "bytes": 1404,
+      "sha256": "8d1e546c14fa30b77851ea45195b8710c61908eb3f90ca755f5a9154258ce825",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/admission.ps1",
+      "bytes": 5131,
+      "sha256": "2a0b2770b06afe588df6cf4d7ba2dd5a7b75cf8e98da58b6227e75f9ae31b4ac",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "basic-source/manifest.json",
+      "bytes": 5213,
+      "sha256": "b19d31811efba76a0cd9f82c60f3cb448a592e1c1ee48554833af2ddb0b7c8ab",
+      "classification": "FROZEN_SPECIAL_SOURCE",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/admission.ps1",
+      "bytes": 1097,
+      "sha256": "ccf6ee2a52d1b04738f64681cebf75799e0461d357b721d093f8140b0c8f0264",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/start.ps1",
+      "bytes": 1093,
+      "sha256": "79b1a4fa9bd8a2f71aaa5d2d39cb99ab3901270a32e834658dfb849f0103f8f0",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/create-case.ps1",
+      "bytes": 1099,
+      "sha256": "62b13242cca0ab5c2330ba87edecb503cf6680931778f8eb4013ac9d60be304e",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/focus-read-initial.ps1",
+      "bytes": 1106,
+      "sha256": "747c16de1c1926a2f06e29df8f25e5713928de8d379ddfc87432dc31bfdb38ce",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/import-one.ps1",
+      "bytes": 1098,
+      "sha256": "419b7ad13667e3c957594af03378098b6645975c0ec412c0e55d087356ee761e",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/verify-one.ps1",
+      "bytes": 1098,
+      "sha256": "6de09ea91cbd9dd21ead4cc5c46e617afcf04faff94770ec037cd11f6a5063c4",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/parse-once.ps1",
+      "bytes": 1098,
+      "sha256": "16741bf624bbf1cb54e4a3b5accf9d404a4e0e076b4b0ab6c8605fddc9d742f9",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/observe-parse.ps1",
+      "bytes": 1101,
+      "sha256": "c396a5293b17bce1c7f5d064420c05e921dce00c8ffda8a5008a4a2afbeaf3fd",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/observe-scan.ps1",
+      "bytes": 1100,
+      "sha256": "87fb10fb2cef980921959a744986307754623dae1aba0216e10888f61100c954",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/normal-close.ps1",
+      "bytes": 1100,
+      "sha256": "999ee41f24abb9ed4ecb5b472ace9f4b3461361537e3f5f479872c603f919179",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "checked/read-worker.ps1",
+      "bytes": 1099,
+      "sha256": "de5c200e7306a056fb0be1847384d0c6192f02ee7fddbf7c36fea857406032f1",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "attachments/basic-tools.zip",
+      "bytes": 123785,
+      "sha256": "bd41e49f4d5961920f170f07b7b2cf3aa20fc7cd46b8b934cdef5526f3b80ee0",
+      "classification": "PREPARATION_ATTACHMENT",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "stage-basic.ps1",
+      "bytes": 912,
+      "sha256": "67ada9ed8e1de692613e10845c154072bbacc014a9c2ec12e60a332df29603b3",
+      "classification": "BASIC02_ANCHOR_ONLY",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "planning.mjs",
+      "bytes": 8554,
+      "sha256": "eeea8420942b5fabe4417fc7314a02d90b188aaa4cf23bfb1673fdefb915f7dc",
+      "classification": "CANONICAL_HOST_TOOL",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "runtime.mjs",
+      "bytes": 9200,
+      "sha256": "a63d6296c39301a857da8b57f9739365430fbbb86ee9134ca45b2cd794a258c4",
+      "classification": "CANONICAL_HOST_TOOL",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "transport.mjs",
+      "bytes": 835,
+      "sha256": "d562c34276d5f8f21a77017a8a2fb59d6b896ad6317449140c9002f83df33722",
+      "classification": "CANONICAL_HOST_TOOL",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "special-binding.mjs",
+      "bytes": 2889,
+      "sha256": "29f3ea7c4bdf165621752ec5292d88ccb17cb77308a8e4addbd00843329c35aa",
+      "classification": "CANONICAL_HOST_TOOL",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "bridge.mjs",
+      "bytes": 1043,
+      "sha256": "2232e7b6663af345c8064f1b325f8cf9b548e9f9b1dfefdc5fd1bb1ae421928c",
+      "classification": "CANONICAL_HOST_TOOL",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "start.mjs",
+      "bytes": 1188,
+      "sha256": "4d11fa4781feaffb574c4222b1a11f906d9c0fe6a2ce7ec8ca7fa2f1f35f9dc0",
+      "classification": "CANONICAL_HOST_TOOL",
+      "reason": "Unchanged basic02 startup/dependency anchor; no dispatch permission in this recovery revision."
+    },
+    {
+      "file": "readiness/basic-readiness.ps1",
+      "bytes": 7981,
+      "sha256": "4b48f9ac0facdb309ca345b19c9ae5bd66a4e8f46de8970672199f345d99dce0",
+      "classification": "OPERATIONAL_ENTRYPOINT",
+      "reason": "Read-only bounded READY_TO_FILL/READY_TO_CREATE/BLOCKED; no focus/click/intent."
+    },
+    {
+      "file": "resume/create-positive.ps1",
+      "bytes": 9717,
+      "sha256": "54e5be20bda75814bb31171e830617b3b4af61aa7da335d2107c771217716ee1",
+      "classification": "OPERATIONAL_ENTRYPOINT",
+      "reason": "Original failed-create only: anchored old failure, no existing intent/case, fresh readiness, then original SHA-checked create leaf."
+    }
+  ]
+}

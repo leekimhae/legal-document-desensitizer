@@ -16,17 +16,17 @@ const cases = [
   { name: 'missing scan proof blocks all navigation', action: 'load', proof: 'missing', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=before03/u },
   { name: 'changed active scan blocks all navigation', action: 'load', activeDigest: 'b'.repeat(64), expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=before03/u },
   { name: 'wrong workspace scan proof blocks all navigation', action: 'load', proof: 'wrong-case', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=before03/u },
-  { name: 'disabled read control is a tool error', action: 'load', read: 'disabled', expected: ['page:复核结果'], error: /R4_TOOL_FLOW_ERROR.*phase=read-review-data/u },
-  { name: 'duplicate read control is a tool error', action: 'load', read: 'duplicate', expected: ['page:复核结果'], error: /R4_TOOL_FLOW_ERROR.*phase=read-review-data/u },
-  { name: 'offscreen read control is a tool error', action: 'load', read: 'offscreen', expected: ['page:复核结果'], error: /R4_TOOL_FLOW_ERROR.*phase=read-review-data/u },
-  { name: 'missing group control cannot become preparation success after a wait', action: 'load', group: 'missing', expected: ['page:复核结果', 'button:读取本案复核数据'], error: /R4_TOOL_FLOW_ERROR.*phase=group-preparation/u },
-  { name: 'disabled group control blocks preparation', action: 'load', group: 'disabled', expected: ['page:复核结果', 'button:读取本案复核数据'], error: /R4_TOOL_FLOW_ERROR.*phase=group-preparation/u },
+  { name: 'disabled read control is BLOCKED by the shared gate', action: 'load', read: 'disabled', expected: ['page:复核结果'], status: 'BLOCKED' },
+  { name: 'duplicate read control is BLOCKED by the shared gate', action: 'load', read: 'duplicate', expected: ['page:复核结果'], status: 'BLOCKED' },
+  { name: 'offscreen read control is positioned before preparation', action: 'load', read: 'offscreen', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'GROUP_PREPARATION_VIEW_ONLY' },
+  { name: 'missing group control cannot become preparation success after a wait', action: 'load', group: 'missing', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'BLOCKED' },
+  { name: 'disabled group control blocks preparation', action: 'load', group: 'disabled', expected: ['page:复核结果', 'button:读取本案复核数据'], status: 'BLOCKED' },
   { name: 'wrong preparation wording blocks preparation', action: 'load', group: 'wrong-state', expected: ['page:复核结果', 'button:读取本案复核数据'], error: /R4_TOOL_FLOW_ERROR.*phase=group-preparation/u },
   { name: 'generation requires saved preparation evidence', action: 'generate', prepared: 'missing', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
   { name: 'generation rejects evidence from a different phase', action: 'generate', prepared: 'wrong-phase', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
   { name: 'generation rejects evidence from a different source', action: 'generate', prepared: 'wrong-source', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
   { name: 'generation rejects a changed scan head', action: 'generate', activeDigest: 'b'.repeat(64), expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
-  { name: 'generation requires a currently enabled group control', action: 'generate', group: 'disabled', expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
+  { name: 'generation requires a currently enabled group control', action: 'generate', group: 'disabled', expected: [], status: 'BLOCKED' },
   { name: 'generation invokes once and never claims snapshot availability', action: 'generate', expected: ['button:生成初始跨文件分组'], status: 'SUBMITTED_REQUIRES_RESOLVE_AUDIT' },
   { name: 'existing resolve stops generation for independent audit', action: 'generate', resolve: true, expected: [], status: 'EXISTING_RESOLVE_REQUIRES_AUDIT' },
   { name: 'existing generation intent is observe-only', action: 'generate', intent: true, expected: [], error: /R4_TOOL_FLOW_ERROR.*phase=generate-preflight/u },
@@ -71,12 +71,18 @@ function Get-R12ViewUntil([scriptblock]$Predicate,[int]$Seconds=35) {Get-R12View
 function Wait-R12Control([string]$Pattern,[string]$Type='Button',[int]$Seconds=20) {[ordered]@{name=$Pattern.Trim('^','$')}}
 function Invoke-R12Page([string]$Label){$script:Events.Add(('page:'+$Label));$script:Stage='03';[ordered]@{page=$Label}}
 function Invoke-R12Button([string]$Pattern,[string]$ActionId,[string]$Area=''){
- $button=$Pattern.Trim('^','$');$script:Events.Add(('button:'+$button))
+ $button=$Pattern.Trim('^','$');$targets=@((Get-R12View).rows|Where-Object {$_.type-ceq'Button'-and$_.name-ceq$button})
+ if($targets.Count-ne1-or!$targets[0].enabled){return [ordered]@{status='BLOCKED';submitted=$false;step3Pass=$false;snapshotValidated=$false}}
+ $script:Events.Add(('button:'+$button))
  $event=[ordered]@{actionId=$ActionId;control=$button;workspaceId='${workspaceId}'}
  $stream=[IO.File]::Open((Join-Path $RunDir ($ActionId+'.intent.json')),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
  try{$bytes=[Text.Encoding]::UTF8.GetBytes(($event|ConvertTo-Json));$stream.Write($bytes,0,$bytes.Length)}finally{$stream.Dispose()}
  if($button -ceq '读取本案复核数据'){$script:Stage='loaded'}
- $event
+ [ordered]@{status='INVOKED';actionId=$event.actionId;control=$event.control;workspaceId=$event.workspaceId;intent=$event}
+}
+function Resolve-R4VisibleButton([string]$Pattern,[scriptblock]$FindTarget){
+ $ready=$script:Scenario.group-cnotin@('missing','disabled')
+ [ordered]@{canInvoke=$ready;diagnostic=@{status=$(if($ready){'READY'}else{'BLOCKED'});reason='FIXTURE_GROUP_POSITION'}}
 }
 `, 'utf8');
   writeFileSync(path.join(folder, 'round-bindings.ps1'), `
@@ -139,10 +145,12 @@ for (const engine of ['powershell.exe', 'pwsh.exe']) {
         assert.equal(output.status, scenario.status);
         assert.equal(output.step3Pass, false);
         assert.equal(output.snapshotValidated, false);
-        if (scenario.action === 'load') {
+        if (scenario.action === 'load' && scenario.status === 'GROUP_PREPARATION_VIEW_ONLY') {
           assert.equal(result.prepared.phase, 'group-preparation');
           assert.equal(result.prepared.source, 'load-review.ps1');
           assert.ok(result.prepared.rawDiagnostics.some(value => value.includes('原始自动snapshot诊断')));
+        } else if (scenario.action === 'load' && scenario.status === 'BLOCKED') {
+          assert.equal(result.prepared, null);
         }
       }
     });

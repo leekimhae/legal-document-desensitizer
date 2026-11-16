@@ -8,7 +8,7 @@
 
 ## 执行
 
-1. 修复依据为第16次真实`start-portable.cmd`入口的03首错及原始离屏帧；其load-review/generate源码与canonical仅R12/R16绑定命名不同。新单材料案仍使用冻结的未修复工具复现，记录账号、参数、应用名和PID，保存首次失败和未提交证据。
+1. 修复依据为第16次真实`start-portable.cmd`入口的03首错及原始离屏帧；其load-review/generate源码与canonical仅R12/R16绑定命名不同，已核原ZIP帧及源码等价。新单材料案直接使用最终修复工具执行第3步全链，不混用修前识别/读取；记录账号、参数、应用名和PID。修前源码、失败回执及本专项前置失败均保留。
 2. 先编写失败测试，再推广公共定位：ScrollIntoView、聚焦、重新取得作用域和控件，核可见、启用、同PID、前台与实际视口。所有本链按钮和导航/展开动作使用公共门禁；定位未就绪返回BLOCKED，不写intent、不点击。
 3. 修正调用方传播BLOCKED/SUBMISSION_UNKNOWN；Invoke后不确定不得自动重试。03的Area约束和新读数据ActionId保留唯一性，不覆盖初始读取/分组准备。
 4. SPECIAL各阶段源码/依赖/全调用表先冻结再执行该阶段；基础阶段不等待后续UI修订。真实case、解析、PID/start在运行后以一次runtime-facts-seal封印；修订沿用同案同PID时锚定原启动时点，不另启产品。每个动作复核封印；缺失或漂移拒绝。完整R4守卫不降格。

@@ -35,8 +35,8 @@ function Get-R12View {
         rows=$view.elements}
 }
 
-function Get-R12Area([string]$Name) {
-    $main=Get-R4Main
+function Get-R12Area([string]$Name,$Main=$null) {
+    $main=if($null -ne $Main){$Main}else{Get-R4Main}
     $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$Name)
     $matches=@($main.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
     $roots=@($matches|Where-Object {
@@ -68,72 +68,120 @@ function Save-R12Intent([string]$ActionId,[string]$Control) {
     $record
 }
 
-function Invoke-R12Button([string]$Pattern,[string]$ActionId='',[string]$Area='',[switch]$EnsureVisible,[scriptblock]$BeforeInvoke) {
-    if($EnsureVisible){
-        if($Area){throw 'R12_VISIBLE_BUTTON_REQUIRES_MAIN_SCOPE'}
-        $scope=Assert-R12ActiveCase;$expectedWorkspace=$scope.workspaceId
-        $checkContext={
-            $current=Assert-R12ActiveCase
-            if($current.workspaceId -cne $expectedWorkspace){throw 'R12_VISIBILITY_WORKSPACE_CHANGED'}
-            $main=Get-R4Main
-            if($current.product.mainPid -and $main.Current.ProcessId -ne $current.product.mainPid){throw 'R12_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
-            $view=Get-R12View;Assert-R12ViewScope $view $current
-            if(@($view.rows|Where-Object {$_.type -ceq 'Group' -and $_.name -ceq '选择类别并查看识别建议'}).Count -ne 1){throw 'R12_VISIBILITY_EXPECTED_PAGE02'}
-            $current
+function Invoke-R12Button(
+    [string]$Pattern,[string]$ActionId='',[string]$Area='',[switch]$EnsureVisible,[scriptblock]$BeforeInvoke,
+    [ValidateSet('Button','Hyperlink')][string]$ControlType='Button',
+    [scriptblock]$Perform={param($Control) $Control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()},
+    [scriptblock]$FindTargets,[scriptblock]$ShouldInvoke,[string]$IntentControl='',
+    [ValidateSet('','02','03')][string]$ExpectedPage=''
+) {
+    # EnsureVisible is retained for old callers. There is no unguarded path.
+    $expectedWorkspace=$null
+    $positioningError={param($Record)
+        $problem=$Record.Exception
+        while($null-ne$problem){
+            if($problem -is [Windows.Automation.ElementNotAvailableException] -or $problem.Message -match 'R[0-9]+_(?:AREA_COUNT=|MAIN_WINDOW_COUNT=|PRODUCT_WINDOW_PROCESS_NOT_FOUND|VISIBILITY_PRODUCT_WINDOW_CHANGED|VISIBILITY_EXPECTED_PAGE(?:02|03)|DIFFERENT_PRODUCT_WINDOW|MANUAL_RULE_(?:NOT_UNIQUE|ROW_NOT_FOUND))'){return $true}
+            $problem=$problem.InnerException
         }
-        $null=& $checkContext
-        $position=Resolve-R4VisibleButton $Pattern
-        $diagnosticPath=Save-R12GuardEvidence 'step03-visibility-position' @{workspaceId=$expectedWorkspace;target=$Pattern;position=$position.diagnostic;navigationPerformed=$false}
-        if(!$position.canInvoke){return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;target=$Pattern;reason=$position.diagnostic.reason;diagnosticPath=$diagnosticPath;diagnostic=$position.diagnostic}}
-        $current=& $checkContext
-        if($BeforeInvoke){$null=& $BeforeInvoke $current}
-        # The final raw acquisition includes disabled/offscreen duplicates.
-        # Its live handle stays local and is never put in READY/evidence data.
+        $false
+    }
+    $blocked={param([string]$Reason)
+        $diagnostic=@{status='BLOCKED';canInvoke=$false;submitted=$false;reason=$Reason;snapshot=@{status='unavailable';available=$false;reason=$Reason}}
+        $evidence=Save-R12GuardEvidence 'step03-visibility-context-blocked' @{workspaceId=$expectedWorkspace;target=$Pattern;diagnostic=$diagnostic}
+        [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;reason=$Reason;diagnostic=$diagnostic;diagnosticPath=$evidence;automaticRetryAllowed=$false}
+    }
+    try {$scope=Assert-R12ActiveCase}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    $expectedWorkspace=$scope.workspaceId;$expectedPid=$scope.product.mainPid
+    $bindingError=if(($expectedPid -isnot [int] -and $expectedPid -isnot [long]) -or $expectedPid -le 0){'POSITIVE_PRODUCT_PID_BINDING_REQUIRED'}elseif($ActionId -cnotmatch '^[a-z0-9-]+$'){'ACTION_ID_REQUIRED'}else{''}
+    if($bindingError){
+        $evidence=Save-R12GuardEvidence 'step03-visibility-context-blocked' @{workspaceId=$expectedWorkspace;target=$Pattern;reason=$bindingError}
+        return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;reason=$bindingError;diagnosticPath=$evidence;automaticRetryAllowed=$false}
+    }
+    if(!$ExpectedPage){if($Pattern -cin @('^读取类别与本案识别状态$','^运行本案识别$')){$ExpectedPage='02'}elseif($Area -ceq '逐项核对替换建议'){$ExpectedPage='03'}}
+    $find={param($Main,$NamePattern)
+        $root=if($Area){Get-R12Area $Area $Main}else{$Main}
+        if($FindTargets){@(& $FindTargets $root $NamePattern)}else{
+            @($root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)|Where-Object {
+                try {!$_.Current.IsPassword -and $_.Current.ControlType.ProgrammaticName -ceq ('ControlType.'+$ControlType) -and $_.Current.Name -match $NamePattern}catch{$false}
+            })
+        }
+    }
+    $checkContext={
+        $current=Assert-R12ActiveCase
+        if($current.workspaceId -cne $expectedWorkspace){throw 'R12_VISIBILITY_WORKSPACE_CHANGED'}
         $main=Get-R4Main
-        $targets=@($main.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)|Where-Object {
-            try {!$_.Current.IsPassword -and $_.Current.ControlType.ProgrammaticName -ceq 'ControlType.Button' -and $_.Current.Name -match $Pattern}catch{$false}
-        })
+        if($main.Current.ProcessId -ne $expectedPid){throw 'R12_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
+        $view=Get-R12View;Assert-R12ViewScope $view $current
+        if($ExpectedPage){
+            $group=if($ExpectedPage -ceq '02'){'选择类别并查看识别建议'}else{'逐项核对替换建议'}
+            if(@($view.rows|Where-Object {$_.type -ceq 'Group' -and $_.name -ceq $group}).Count -ne 1){throw ('R12_VISIBILITY_EXPECTED_PAGE'+$ExpectedPage)}
+        }
+        $current
+    }
+    try {$null=& $checkContext}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    $position=Resolve-R4VisibleButton $Pattern -FindTarget $find -RequireScrollIntoView ($ControlType -ceq 'Button')
+    $diagnosticPath=Save-R12GuardEvidence 'step03-visibility-position' @{workspaceId=$expectedWorkspace;target=$Pattern;area=$Area;position=$position.diagnostic;navigationPerformed=$false}
+    if(!$position.canInvoke){return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;target=$Pattern;reason=$position.diagnostic.reason;diagnosticPath=$diagnosticPath;diagnostic=$position.diagnostic}}
+    try {$current=& $checkContext}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    if($BeforeInvoke){$null=& $BeforeInvoke $current}
+    try {$current=& $checkContext}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    # Reacquire the main first, then the Area beneath that exact fresh main.
+    # Never filter disabled/offscreen candidates before the uniqueness check.
+    try {
+        $main=Get-R4Main;$targets=@(& $find $main $Pattern)
         $control=if($targets.Count -eq 1){$targets[0]}else{$null}
         $snapshot=Get-R4VisibilitySnapshot $control $main
-        $canInvoke=$targets.Count -eq 1 -and $snapshot.available
-        $final=[ordered]@{status=$(if($canInvoke){'READY'}else{'BLOCKED'});canInvoke=[bool]$canInvoke;targetPattern=$Pattern;reason=$(if($targets.Count -ne 1){'TARGET_COUNT_'+$targets.Count}elseif(!$snapshot.available){'FINAL_POSITION_NOT_AVAILABLE'}else{'READY'});reacquireCount=1;snapshot=$snapshot;submitted=$false;policyValidationPassed=$false}
-        $finalPath=Save-R12GuardEvidence 'step03-visibility-before-intent' @{workspaceId=$expectedWorkspace;target=$Pattern;position=$final;navigationPerformed=$false}
-        if($current.product.mainPid -and $snapshot.main.processId -ne $current.product.mainPid){throw 'R12_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
-        if(!$canInvoke){return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;target=$Pattern;reason=$final.reason;diagnosticPath=$finalPath;diagnostic=$final}}
-        $event=if($ActionId){Save-R12Intent $ActionId $control.Current.Name}else{[ordered]@{utc=[datetime]::UtcNow.ToString('o');control=$control.Current.Name;workspaceId=$expectedWorkspace}}
-        try {
-            $control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
-        }catch{
-            $unknown=Save-R12GuardEvidence 'step03-visibility-submission-unknown' @{workspaceId=$expectedWorkspace;target=$Pattern;intent=$event;position=$final;error=$_.Exception.Message;automaticRetryAllowed=$false}
-            return [pscustomobject]@{status='SUBMISSION_UNKNOWN';canInvoke=$false;submitted=$null;policyValidationPassed=$false;workspaceId=$expectedWorkspace;intent=$event;diagnosticPath=$unknown;automaticRetryAllowed=$false}
-        }
-        return [pscustomobject]@{status='INVOKED';canInvoke=$true;submitted=$true;policyValidationPassed=$false;actionId=$event.actionId;control=$event.control;workspaceId=$expectedWorkspace;intent=$event;diagnosticPath=$finalPath}
+    }catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    $pidMatches=$snapshot.main.processId -eq $expectedPid -and $main.Current.ProcessId -eq $expectedPid
+    $canInvoke=$targets.Count -eq 1 -and $snapshot.available -and $pidMatches
+    $final=[ordered]@{status=$(if($canInvoke){'READY'}else{'BLOCKED'});canInvoke=[bool]$canInvoke;targetPattern=$Pattern;area=$Area;reason=$(if(!$pidMatches){'PRODUCT_WINDOW_CHANGED'}elseif($targets.Count -ne 1){'TARGET_COUNT_'+$targets.Count}elseif(!$snapshot.available){'FINAL_POSITION_NOT_AVAILABLE'}else{'READY'});reacquireCount=1;snapshot=$snapshot;submitted=$false;policyValidationPassed=$false}
+    $finalPath=Save-R12GuardEvidence 'step03-visibility-before-intent' @{workspaceId=$expectedWorkspace;target=$Pattern;position=$final;navigationPerformed=$false}
+    if(!$canInvoke){return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;target=$Pattern;reason=$final.reason;diagnosticPath=$finalPath;diagnostic=$final}}
+    try {$needed=if($ShouldInvoke){& $ShouldInvoke $control}else{$true}}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    if(!$needed){return [pscustomobject]@{status='ALREADY_SET';canInvoke=$false;submitted=$false;workspaceId=$expectedWorkspace;diagnosticPath=$finalPath}}
+    try {
+        $nameProperty=$control.Current.PSObject.Properties['Name']
+        if($null-eq$nameProperty){return (& $blocked 'TARGET_NAME_UNAVAILABLE')}
+        $liveName=$nameProperty.GetType().GetProperty('Value').GetValue($nameProperty,$null)
+        if($liveName -isnot [string] -or [string]::IsNullOrWhiteSpace($liveName) -or $liveName -notmatch $Pattern){return (& $blocked 'TARGET_NAME_UNAVAILABLE_OR_CHANGED')}
+        $intentName=if($IntentControl){$IntentControl}else{$liveName}
+    }catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    try {$event=Save-R12Intent $ActionId $intentName}catch{
+        if((& $positioningError $_) -and ![IO.File]::Exists((Join-Path $RunDir ($ActionId+'.intent.json')))){return (& $blocked $_.Exception.Message)}
+        throw
     }
-    $null=Assert-R12ActiveCase
-    $root=if($Area){Get-R12Area $Area}else{Get-R4Main}
-    $control=Find-R4Element $root $Pattern Button
-    $event=if($ActionId){Save-R12Intent $ActionId $control.Current.Name}else{[ordered]@{utc=[datetime]::UtcNow.ToString('o');control=$control.Current.Name}}
-    # HTML summary exposes ExpandCollapsePattern, and must use Expand-R12Summary.
-    $invoke=$control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern)
-    $invoke.Invoke()
-    [pscustomobject]$event
+    try {
+        $value=& $Perform $control
+        if($null-ne$value -and $value -isnot [string] -and $value -isnot [bool] -and $value -isnot [int] -and $value -isnot [long] -and $value -isnot [double]){throw 'UI_ACTION_RESULT_NOT_SCALAR'}
+    }catch{
+        $unknown=Save-R12GuardEvidence 'step03-visibility-submission-unknown' @{workspaceId=$expectedWorkspace;target=$Pattern;intent=$event;position=$final;error=$_.Exception.Message;automaticRetryAllowed=$false}
+        return [pscustomobject]@{status='SUBMISSION_UNKNOWN';canInvoke=$false;submitted=$null;policyValidationPassed=$false;workspaceId=$expectedWorkspace;intent=$event;diagnosticPath=$unknown;automaticRetryAllowed=$false}
+    }
+    [pscustomobject]@{status='INVOKED';canInvoke=$true;submitted=$true;policyValidationPassed=$false;actionId=$event.actionId;control=$event.control;workspaceId=$expectedWorkspace;intent=$event;diagnosticPath=$finalPath;value=$value}
 }
 
-function Invoke-R12Page([ValidateSet('自动解析','复核结果','导出材料','添加材料')][string]$Label) {
-    $null=Assert-R12ActiveCase
-    $control=Find-R4Element (Get-R4Main) ('^'+[regex]::Escape($Label)) Hyperlink
-    $control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
-    [ordered]@{utc=[datetime]::UtcNow.ToString('o');page=$Label}
+function Invoke-R12Page([ValidateSet('自动解析','复核结果','导出材料','添加材料')][string]$Label,[string]$ActionId='') {
+    if(!$ActionId){$ids=@{'自动解析'='parse';'复核结果'='review';'导出材料'='export';'添加材料'='import'};$ActionId='step03-page-'+$ids[$Label]}
+    $result=Invoke-R12Button ('^'+[regex]::Escape($Label)) $ActionId -ControlType Hyperlink
+    if($result.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){return $result}
+    $result|Add-Member -NotePropertyName page -NotePropertyValue $Label
+    $result
 }
 
-function Expand-R12Summary([string]$Pattern,[bool]$Expanded=$true) {
-    $null=Assert-R12ActiveCase
-    $control=Find-R4Element (Get-R4Main) $Pattern Button
-    $expansionPattern=$control.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
-    $before=$expansionPattern.Current.ExpandCollapseState.ToString()
-    if($Expanded -and $before -ne 'Expanded'){$expansionPattern.Expand()}
-    elseif(!$Expanded -and $before -ne 'Collapsed'){$expansionPattern.Collapse()}
-    [ordered]@{utc=[datetime]::UtcNow.ToString('o');summary=$control.Current.Name;state=$expansionPattern.Current.ExpandCollapseState.ToString()}
+function Expand-R12Summary([string]$Pattern,[bool]$Expanded=$true,[string]$ActionId='') {
+    if(!$ActionId){$hash=[Security.Cryptography.SHA256]::Create();try{$key=([BitConverter]::ToString($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes($Pattern+'|'+$Expanded)))).Replace('-','').ToLowerInvariant()}finally{$hash.Dispose()};$ActionId='step03-summary-'+$key.Substring(0,16)}
+    $wanted=if($Expanded){'Expanded'}else{'Collapsed'}
+    $needed={param($Control) $Control.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Current.ExpandCollapseState.ToString() -cne $wanted}
+    $perform={param($Control)
+        $pattern=$Control.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+        if($Expanded){$pattern.Expand()}else{$pattern.Collapse()}
+        $pattern.Current.ExpandCollapseState.ToString()
+    }
+    $result=Invoke-R12Button $Pattern $ActionId -ExpectedPage '03' -Perform $perform -ShouldInvoke $needed
+    if($result.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){return $result}
+    $result|Add-Member -NotePropertyName summary -NotePropertyValue $Pattern
+    $result|Add-Member -NotePropertyName state -NotePropertyValue $(if($result.status -ceq 'ALREADY_SET'){$wanted}else{$result.value})
+    $result
 }
 
 function Set-R12Edit([string]$Pattern,[string]$Value,[string]$Area='') {
@@ -191,7 +239,8 @@ function Set-R12Choice([string]$Field,[string]$Option,[string]$Area='') {
     # confirm/keep changes the controlled details open state. Reopen that
     # specific view for readback only; never send SelectionItem.Select twice.
     if($Field -ceq '操作' -and $Area -ceq '逐项核对替换建议' -and $Option -cin @('确认建议','保留原文')){
-        $null=Expand-R12Summary '^指定代称或撤销已有决定$' $true
+        $expansion=Expand-R12Summary '^指定代称或撤销已有决定$' $true
+        if($expansion.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){return $expansion}
     }
     # Reacquire both root and ComboBox for readback. Never resend Select while
     # waiting for the new child control or its controlled value to settle.
@@ -332,27 +381,24 @@ function Select-R12SingleText([string]$Text) {
 }
 
 function Revoke-R12ManualRule([string]$RuleId,[string]$ActionId) {
-    $null=Assert-R12ActiveCase
-    $root=Get-R12Area '选择原文并先看影响范围'
-    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$RuleId)
-    $matches=@($root.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
-    if($matches.Count -eq 0){
-        # Chromium merges the rule-id span into its enclosing list item's name.
-        $listType=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::ListItem)
-        $matches=@($root.FindAll([Windows.Automation.TreeScope]::Descendants,$listType)|Where-Object {$_.Current.Name -match ('^'+[regex]::Escape($RuleId)+'(?:仅本处|当前位置|全部材料|\s)')})
+    $findRule={param($Root,$NamePattern)
+        $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$RuleId)
+        $matches=@($Root.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+        if($matches.Count -eq 0){
+            $listType=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::ListItem)
+            $matches=@($Root.FindAll([Windows.Automation.TreeScope]::Descendants,$listType)|Where-Object {$_.Current.Name -match ('^'+[regex]::Escape($RuleId)+'(?:仅本处|当前位置|全部材料|\s)')})
+        }
+        if($matches.Count -ne 1){throw 'R12_MANUAL_RULE_NOT_UNIQUE'}
+        $walker=[Windows.Automation.TreeWalker]::ControlViewWalker
+        $row=if($matches[0].Current.ControlType -eq [Windows.Automation.ControlType]::ListItem){$matches[0]}else{$walker.GetParent($matches[0])}
+        while($row -and $row.Current.ControlType -ne [Windows.Automation.ControlType]::ListItem){
+            if([Windows.Automation.Automation]::Compare($row,$Root)){throw 'R12_MANUAL_RULE_ROW_NOT_FOUND'}
+            $row=$walker.GetParent($row)
+        }
+        if(!$row){throw 'R12_MANUAL_RULE_ROW_NOT_FOUND'}
+        @($row.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)|Where-Object {try{!$_.Current.IsPassword -and $_.Current.ControlType.ProgrammaticName -ceq 'ControlType.Button' -and $_.Current.Name -match $NamePattern}catch{$false}})
     }
-    if($matches.Count -ne 1){throw 'R12_MANUAL_RULE_NOT_UNIQUE'}
-    $walker=[Windows.Automation.TreeWalker]::ControlViewWalker
-    $row=if($matches[0].Current.ControlType -eq [Windows.Automation.ControlType]::ListItem){$matches[0]}else{$walker.GetParent($matches[0])}
-    while($row -and $row.Current.ControlType -ne [Windows.Automation.ControlType]::ListItem){
-        if([Windows.Automation.Automation]::Compare($row,$root)){throw 'R12_MANUAL_RULE_ROW_NOT_FOUND'}
-        $row=$walker.GetParent($row)
-    }
-    if(!$row){throw 'R12_MANUAL_RULE_ROW_NOT_FOUND'}
-    $button=Find-R4Element $row '^撤销这一条$' Button
-    $intent=Save-R12Intent $ActionId ('撤销规则 '+$RuleId)
-    $button.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
-    $intent
+    Invoke-R12Button '^撤销这一条$' $ActionId '选择原文并先看影响范围' -ExpectedPage '03' -FindTargets $findRule -IntentControl ('撤销规则 '+$RuleId)
 }
 
 . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'round-bindings.ps1'))))

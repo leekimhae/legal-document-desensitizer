@@ -4,7 +4,7 @@ $scope=Get-R12Scope;$before=Get-R12View
 $beforePath=Save-R12GuardEvidence 'step03-policy-before' @{workspaceId=$scope.workspaceId;expectedPage='02';view=$before;actualChoices=@(Get-R12PolicyChoices)}
 Assert-R12ViewScope $before $scope
 Assert-R12NoViewErrors $before
-$intent=Invoke-R12Button '^读取类别与本案识别状态$' 'step03-policy-read' -EnsureVisible -BeforeInvoke {param($current) $v=Get-R12View;Assert-R12ViewScope $v $current;Assert-R12NoViewErrors $v}
+$intent=Invoke-R12Button '^读取类别与本案识别状态$' 'step03-policy-read' -EnsureVisible -ExpectedPage '02' -BeforeInvoke {param($current) $v=Get-R12View;Assert-R12ViewScope $v $current;Assert-R12NoViewErrors $v}
 if($intent.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){$intent;return}
 $view=Get-R12ViewUntil {param($v) @($v.rows|Where-Object {$_.type -ceq 'Button' -and $_.name -ceq '运行本案识别'}).Count -gt 0 -or $v.errors.Count -gt 0}
 Assert-R12NoViewErrors $view

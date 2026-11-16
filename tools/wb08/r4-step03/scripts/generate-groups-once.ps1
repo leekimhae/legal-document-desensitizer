@@ -38,11 +38,10 @@ try {
     $evidence=Save-R12GuardEvidence 'step03-before-groups' @{workspaceId=$scope.workspaceId;preparedEvidence=$preparedPath;activeScanSha256=$active.sha256;view=$view;allOriginalDiagnostics=$view.errors}
     Assert-R12ViewScope $view $scope
     if(@($view.rows|Where-Object {$_.name -ceq '跨文件分组与冲突'}).Count){throw 'GROUP_UI_WITHOUT_ACTIVE_RESOLVE_REQUIRES_AUDIT'}
-    $buttons=@($view.rows|Where-Object {$_.type -ceq 'Button' -and $_.name -ceq '生成初始跨文件分组'})
-    if($buttons.Count -ne 1 -or $buttons[0].enabled -isnot [bool] -or !$buttons[0].enabled -or $buttons[0].offscreen -isnot [bool] -or $buttons[0].offscreen){throw 'UNIQUE_AVAILABLE_GROUP_BUTTON_REQUIRED'}
-    if(@($view.rows|Where-Object {$_.type -ceq 'Text' -and $_.name -ceq '识别已有结果，尚无可读取的分组回执。' -and $_.offscreen -is [bool] -and !$_.offscreen}).Count -eq 0){throw 'EXACT_GROUP_PREPARATION_STATE_REQUIRED'}
+    if(@($view.rows|Where-Object {$_.type -ceq 'Text' -and $_.name -ceq '识别已有结果，尚无可读取的分组回执。'}).Count -eq 0){throw 'EXACT_GROUP_PREPARATION_STATE_REQUIRED'}
     $phase='generate-invoke'
     $intent=Invoke-R12Button '^生成初始跨文件分组$' 'step03-initial-groups' '逐项核对替换建议'
+    if($intent.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){$intent;return}
     [ordered]@{status='SUBMITTED_REQUIRES_RESOLVE_AUDIT';phase='group-submitted';source='generate-groups-once.ps1';workspaceId=$scope.workspaceId;intent=$intent;evidence=$evidence;rawDiagnostics=$view.errors;submitted=$true;step3Pass=$false;snapshotValidated=$false;requiresResolveAudit=$true}
 } catch {
     throw ('R4_TOOL_FLOW_ERROR phase='+$phase+' source=generate-groups-once.ps1 cause='+$_.Exception.Message)

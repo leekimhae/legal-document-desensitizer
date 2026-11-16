@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROUND17_HOST_OLD_EVIDENCE_COMPARISON",
+  "run": "full17-20261116-01",
+  "status": "PASS",
+  "startedUtc": "2026-11-16T14:51:08.469Z",
+  "finishedUtc": "2026-11-16T14:51:10.450Z",
+  "baseline": {
+    "sha256": "c0df10b8b49a89f4ee75e7e00c88ff942e151a2688952e73742bb0bc1d0f0f3a",
+    "bytes": 2065518,
+    "roots": [
+      "artifacts/WB-08/r4-full-candidate-20261113",
+      "artifacts/WB-08/step03-chain-20261116",
+      "artifacts/WB-08/step03-button-visibility-20261116"
+    ],
+    "directories": 422,
+    "files": 5545,
+    "links": 0
+  },
+  "checkedDirectories": 422,
+  "checkedFiles": 5545,
+  "checkedLinks": 0,
+  "excludedDirectories": [
+    "artifacts/WB-08/r4-full-candidate-20261113/full17-20261116-01"
+  ],
+  "differences": [],
+  "readonlyOldRoots": true,
+  "noVmActions": true,
+  "noMoveRenameArchive": true,
+  "limits": [
+    "This bounded comparison does not hold an atomic filesystem lock.",
+    "Only current full17-prefixed real directories directly under the full-R4 artifact root are excluded."
+  ],
+  "tool": {
+    "file": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-round17\\check-host-preservation.mjs",
+    "sha256": "c36c78c83b5940b54a218efcfe6e64676d5a104ac3acbfd87748c71e8d7fc08b"
+  }
+}

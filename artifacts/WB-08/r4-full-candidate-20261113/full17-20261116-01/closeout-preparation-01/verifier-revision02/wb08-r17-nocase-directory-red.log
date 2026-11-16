@@ -1,0 +1,32 @@
+✖ ZIP directory members cannot conceal nonempty payload bytes (222.4485ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.2559
+
+✖ failing tests:
+
+test at tests\product\wb08-r17-nocase-closeout.test.mjs:25:1
+✖ ZIP directory members cannot conceal nonempty payload bytes (222.4485ms)
+  AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+    File "E:\CodexData\Projects\2026������������\tests\product\fixtures\wb08-r17-nocase-zip-fixture.py", line 71, in <module>
+      raise AssertionError('nonempty directory member accepted')
+  AssertionError: nonempty directory member accepted
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:26:563)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

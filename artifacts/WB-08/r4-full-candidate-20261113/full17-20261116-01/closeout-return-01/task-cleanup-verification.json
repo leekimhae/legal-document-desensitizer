@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "task": "WB08-R17-NOCASE-CLOSEOUT-20261116-01",
+  "xmlSha256": "b0ed7974a1eef8b2a078f67547f6ad8e817e2fa647746758fd102b20c84392a6",
+  "principalSID": "S-1-5-21-2495684262-3924623351-999977332-1001",
+  "runLevelXmlElement": null,
+  "runLevelMatchedByActualCleanupGuard": "Limited",
+  "logonType": "InteractiveToken",
+  "programAndArgumentsMatched": true,
+  "remaining": false,
+  "forceUsed": false,
+  "assertionCorrections": [
+    "Parse actual UTF-8 serialized Export-ScheduledTask text despite retained UTF-16 declaration; original bytes/SHA unchanged.",
+    "RunLevel element is absent in actual XML; record this honestly and use the exact live Limited guard that passed before task export/removal."
+  ],
+  "guestTaskRerun": false
+}

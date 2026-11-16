@@ -1,0 +1,108 @@
+✖ NO_CASE binding uses actual stopped round17 originals and all protection sets (1.4875ms)
+✖ wrong process, force close, business stop or incomplete baseline cannot become NO_CASE (0.2854ms)
+✖ prepared PS5.1 collector has no UI, process launch, kill, policy or network mutation (0.28ms)
+✖ NO_CASE rejects business data/claims/receipts without rejecting static script definitions (0.2203ms)
+✖ new output must contain exactly the two empty parent directories (0.2338ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.3823
+
+✖ failing tests:
+
+test at tests\product\wb08-r17-nocase-closeout.test.mjs:15:1
+✖ NO_CASE binding uses actual stopped round17 originals and all protection sets (1.4875ms)
+  AssertionError [ERR_ASSERTION]: R17 NO_CASE preparation source required
+      at api (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:12:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:15:110)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-r17-nocase-closeout.test.mjs:16:1
+✖ wrong process, force close, business stop or incomplete baseline cannot become NO_CASE (0.2854ms)
+  AssertionError [ERR_ASSERTION]: R17 NO_CASE preparation source required
+      at api (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:12:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:16:119)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-r17-nocase-closeout.test.mjs:17:1
+✖ prepared PS5.1 collector has no UI, process launch, kill, policy or network mutation (0.28ms)
+  AssertionError [ERR_ASSERTION]: R17 NO_CASE preparation source required
+      at api (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:12:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:17:117)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-r17-nocase-closeout.test.mjs:18:1
+✖ NO_CASE rejects business data/claims/receipts without rejecting static script definitions (0.2203ms)
+  AssertionError [ERR_ASSERTION]: R17 NO_CASE preparation source required
+      at api (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:12:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:18:122)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-r17-nocase-closeout.test.mjs:19:1
+✖ new output must contain exactly the two empty parent directories (0.2338ms)
+  AssertionError [ERR_ASSERTION]: R17 NO_CASE preparation source required
+      at api (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:12:22)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-nocase-closeout.test.mjs:19:97)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

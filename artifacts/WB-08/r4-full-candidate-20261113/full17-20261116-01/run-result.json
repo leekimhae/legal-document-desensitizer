@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_R4_ROUND17_RESULT",
+  "run": "full17-20261116-01",
+  "round": 17,
+  "status": "FAIL",
+  "stepResults": [
+    {
+      "step": 1,
+      "name": "新案六件导入",
+      "status": "FAIL",
+      "note": "工具就绪BLOCKED，未建案/导入"
+    },
+    {
+      "step": 2,
+      "name": "六件解析",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 3,
+      "name": "02敏感识别→03分组→复核快照",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 4,
+      "name": "批量及人工应用/撤销",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 5,
+      "name": "安全材料与预览",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 6,
+      "name": "发布与签署",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 7,
+      "name": "授权撤销/到期/换版拒读",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 8,
+      "name": "映射导出与受控恢复",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    },
+    {
+      "step": 9,
+      "name": "正常退出重开同案",
+      "status": "UNKNOWN",
+      "note": "首错停止，收尾关闭不计本步"
+    },
+    {
+      "step": 10,
+      "name": "独立损坏件负例",
+      "status": "UNKNOWN",
+      "note": "首错停止，未执行"
+    }
+  ],
+  "firstStop": {
+    "phase": "STEP01_INITIAL_READINESS",
+    "status": "BLOCKED",
+    "error": "R17_READINESS_TREE_NODE_UNAVAILABLE_OR_FOREIGN",
+    "elapsedMs": 1378,
+    "receipt": "bridge-initial-casefield-readiness-observe-01.json",
+    "productBusinessFailureEstablished": false
+  },
+  "product": {
+    "mainPid": 3884,
+    "startedUtc": "2026-11-16T14:44:23.7573710Z",
+    "normalClosedUtc": "2026-11-16T14:47:14.0564611Z",
+    "forceUsed": false,
+    "restartPerformed": false
+  },
+  "business": {
+    "casesCreated": 0,
+    "importedMaterials": 0,
+    "parseSubmissions": 0,
+    "scanSubmissions": 0,
+    "groupSubmissions": 0,
+    "readinessObservations": 1,
+    "step03ToolsInvoked": false
+  },
+  "preservation": {
+    "host": {
+      "status": "PASS",
+      "directories": 422,
+      "files": 5545
+    },
+    "guest": {
+      "status": "PASS",
+      "directories": 197,
+      "uniqueFilePins": 651,
+      "exactExtraRoots": 3
+    },
+    "outputRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次",
+    "outputFiles": 0,
+    "outputParents": [
+      "正例",
+      "负例"
+    ]
+  },
+  "archive": {
+    "status": "PASS",
+    "kind": "R17_NOCASE_ZIP_INDEPENDENT_VERIFICATION",
+    "run": "full17-20261116-01",
+    "members": 116,
+    "files": 103,
+    "directories": 7,
+    "metadataFiles": 5,
+    "metadataDirectories": 1,
+    "bytes": 458039,
+    "sha256": "ee289cd6daf774530c0974e4552e92864e47da5de6b3bd0ed73c25f094bad9a9",
+    "crc": "PASS",
+    "exactMembers": "PASS",
+    "oldProtection": "PASS",
+    "caseCreated": false,
+    "businessReplayed": false,
+    "fullR4PassClaimed": false
+  },
+  "collectorTaskRemoved": true,
+  "preparationCommit": "3916e221",
+  "nextRoundAllowed": false,
+  "round18Started": false,
+  "businessReplayedAfterStop": false
+}

@@ -1,0 +1,153 @@
+{
+    "started":  "2026-11-16T14:45:00.3067609Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r17-preparation-02\\readiness\\observe-01.ps1",
+    "expectedRemoteSha256":  "cf4e41b110df5573787a1c0e01a09a7ebb512684d75445f6a5e694554c8ddf15",
+    "remoteSha256":  "cf4e41b110df5573787a1c0e01a09a7ebb512684d75445f6a5e694554c8ddf15",
+    "output":  [
+                   {
+                       "kind":  "R17_INITIAL_READINESS_OBSERVATION",
+                       "run":  "full17-20261116-01",
+                       "status":  "BLOCKED",
+                       "reason":  null,
+                       "reasons":  [
+                                       "CONTEXT_OR_MEASUREMENT_UNAVAILABLE",
+                                       "COMPLETE_TREE_REQUIRED",
+                                       "CASE_FIELD_NOT_UNIQUE"
+                                   ],
+                       "observationIndex":  1,
+                       "expectedLabel":  "initial-casefield-readiness-observe-01",
+                       "anchor":  {
+                                      "mainPid":  3884,
+                                      "startedUtc":  "2026-11-16T14:44:23.7573710Z",
+                                      "session":  1,
+                                      "receiptPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01\\bridge-start-product.json",
+                                      "receiptSha256":  "2bf74f23aa8bf9ce4300074ab829c3b440075fe749cf60afb746d83cc92fe1e8"
+                                  },
+                       "elapsedMs":  1378,
+                       "priorElapsedMs":  0,
+                       "totalElapsedMs":  1378,
+                       "maxWaitSeconds":  25,
+                       "maxObservations":  12,
+                       "maxTotalElapsedMs":  360000,
+                       "observations":  1,
+                       "history":  [
+                                       {
+                                           "utc":  "2026-11-16T14:45:01.2829597Z",
+                                           "elapsedMs":  1373,
+                                           "status":  "BLOCKED",
+                                           "reasons":  [
+                                                           "CONTEXT_OR_MEASUREMENT_UNAVAILABLE",
+                                                           "COMPLETE_TREE_REQUIRED",
+                                                           "CASE_FIELD_NOT_UNIQUE"
+                                                       ],
+                                           "busy":  [
+
+                                                    ]
+                                       }
+                                   ],
+                       "lastSample":  {
+                                          "utc":  "2026-11-16T14:45:01.2829597Z",
+                                          "anchor":  {
+                                                         "mainPid":  3884,
+                                                         "startedUtc":  "2026-11-16T14:44:23.7573710Z",
+                                                         "session":  1,
+                                                         "receiptPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01\\bridge-start-product.json",
+                                                         "receiptSha256":  "2bf74f23aa8bf9ce4300074ab829c3b440075fe749cf60afb746d83cc92fe1e8"
+                                                     },
+                                          "context":  {
+                                                          "identity":  "DESKTOP-NTBK127\\小李",
+                                                          "session":  1,
+                                                          "elevated":  false,
+                                                          "psVersion":  "5.1.26100.9818",
+                                                          "apartment":  "STA",
+                                                          "effectivePolicy":  "Restricted",
+                                                          "processPolicy":  null,
+                                                          "scopes":  [
+                                                                         {
+                                                                             "scope":  "MachinePolicy",
+                                                                             "policy":  "Undefined"
+                                                                         },
+                                                                         {
+                                                                             "scope":  "UserPolicy",
+                                                                             "policy":  "Undefined"
+                                                                         },
+                                                                         {
+                                                                             "scope":  "Process",
+                                                                             "policy":  "Undefined"
+                                                                         },
+                                                                         {
+                                                                             "scope":  "CurrentUser",
+                                                                             "policy":  "Undefined"
+                                                                         },
+                                                                         {
+                                                                             "scope":  "LocalMachine",
+                                                                             "policy":  "Undefined"
+                                                                         }
+                                                                     ],
+                                                          "commandLine":  "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAJABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAByAGUAcwB1AGwAdABzAFwAZgB1AGwAbAAxADcALQAyADAAMgA2ADEAMQAxADYALQAwADEAXAB0AHIAYQBuAHMAcABvAHIAdAAtADYAOAAyADUAZABiADUANQAtADcANgA5AGYALQA0ADQAYQA5AC0AYQBlADAAZQAtAGEAOQAyAGUAZQA5AGEAYgAxAGYAMQA2AC0AMQAuAHAAcwAxACcAOwBpAGYAKAAoAEcAZQB0AC0ARgBpAGwAZQBIAGEAcwBoACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAHAAIAAtAEEAbABnAG8AcgBpAHQAaABtACAAUwBIAEEAMgA1ADYAKQAuAEgAYQBzAGgALgBUAG8ATABvAHcAZQByAEkAbgB2AGEAcgBpAGEAbgB0ACgAKQAtAGMAbgBlACcAMwBkADIAZQBjADUANgAzAGUAMwA2ADIAZAAyADAAYQAxADUAOQBhADQAOABmADYAYQA4ADQAYQA1ADgAOQA3ADQANQA5AGYAYgA2ADEAMABlAGYANQBjADIAMABhAGUAZgBmADkANwBmADEAMgBmADQAMgA3ADMAMwA1ADUAYwAnACkAewB0AGgAcgBvAHcAIAAnAFMAVABBAEcARQBEAF8AUwBDAFIASQBQAFQAXwBTAEgAQQAyADUANgAnAH0AOwAmACAAKABbAHMAYwByAGkAcAB0AGIAbABvAGMAawBdADoAOgBDAHIAZQBhAHQAZQAoAFsASQBPAC4ARgBpAGwAZQBdADoAOgBSAGUAYQBkAEEAbABsAFQAZQB4AHQAKAAkAHAAKQApACkA"
+                                                      },
+                                          "product":  {
+                                                          "mainPid":  3884,
+                                                          "startedUtc":  "2026-11-16T14:44:23.7573710Z",
+                                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                          "mainSha256":  "00b4022e23954b75b903193712ae1a464df021fa91e83ff232c70b0355113e41",
+                                                          "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                                                          "title":  "卷宗工作台",
+                                                          "identity":  "DESKTOP-NTBK127\\小李",
+                                                          "session":  1
+                                                      },
+                                          "mainPid":  3884,
+                                          "mainRect":  {
+                                                           "x":  0,
+                                                           "y":  220,
+                                                           "width":  1076,
+                                                           "height":  780
+                                                       },
+                                          "fields":  [
+
+                                                     ],
+                                          "buttons":  [
+                                                          {
+                                                              "type":  "ControlType.Button",
+                                                              "pid":  3884,
+                                                              "enabled":  false,
+                                                              "offscreen":  false,
+                                                              "rect":  {
+                                                                           "x":  674,
+                                                                           "y":  701,
+                                                                           "width":  95,
+                                                                           "height":  38
+                                                                       }
+                                                          }
+                                                      ],
+                                          "busy":  [
+
+                                                   ],
+                                          "errors":  [
+
+                                                     ],
+                                          "contextError":  "R17_READINESS_TREE_NODE_UNAVAILABLE_OR_FOREIGN",
+                                          "treeCount":  null,
+                                          "treeComplete":  false,
+                                          "createIntentExists":  false,
+                                          "parentIntentExists":  false,
+                                          "positiveCaseExists":  false
+                                      },
+                       "caseLabelChars":  null,
+                       "createButtonCondition":  null,
+                       "clicked":  false,
+                       "navigated":  false,
+                       "focused":  false,
+                       "intentWritten":  false,
+                       "caseCreated":  false,
+                       "parentCreated":  false,
+                       "productStarted":  false,
+                       "submitted":  false
+                   }
+               ],
+    "finished":  "2026-11-16T14:45:02.0431215Z"
+}

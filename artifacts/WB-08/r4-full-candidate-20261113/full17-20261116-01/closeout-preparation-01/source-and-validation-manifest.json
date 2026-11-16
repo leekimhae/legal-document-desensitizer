@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "R17_NOCASE_PREPARATION_SOURCE_AND_VALIDATION",
+  "run": "full17-20261116-01",
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_EXECUTED",
+  "helperOwner": {
+    "source": "tools/wb08/step03-special/closeout.ps1",
+    "bytes": 21351,
+    "sha256": "f8a1cab928849be488e7c6682c5ae57a10c8408593c831294fb9e7c6b3d4434a",
+    "selection": "pure stable-file/tree/directory-ID/Get-CloseoutProtection definitions only; no old special business body"
+  },
+  "validation": {
+    "distinctTests": 8,
+    "relatedChecks": "Cumulative affected tests in preserved raw logs; no old green suite rerun",
+    "preparedPS51Files": 3,
+    "pythonAstFiles": 2,
+    "oxlint": {
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "syntheticZip": {
+      "pass": true,
+      "tamperRejections": 4,
+      "includesNestedRuntimeDirectory": true
+    },
+    "actualGuestExecuted": false
+  },
+  "files": [
+    {
+      "name": "source/prepare-nocase-closeout.mjs",
+      "source": "tools/wb08/r4-round17/prepare-nocase-closeout.mjs",
+      "bytes": 9065,
+      "sha256": "c527fc424065e8c4db329d8be8eb1a8432bb074ca93f5f4b6e6e1bf9cf479bf2"
+    },
+    {
+      "name": "source/nocase-closeout.ps1",
+      "source": "tools/wb08/r4-round17/nocase-closeout.ps1",
+      "bytes": 12467,
+      "sha256": "3ab1f93423a87409a91f84cf6e1ce90d171c018229c1c5d84fad1493529ba1af"
+    },
+    {
+      "name": "source/verify-nocase-closeout.py",
+      "source": "tools/wb08/r4-round17/verify-nocase-closeout.py",
+      "bytes": 11030,
+      "sha256": "9819b913f1b3721108aa1be7178fa551c4a7123171714b30c42fed6894ca4a9c"
+    },
+    {
+      "name": "source/wb08-r17-nocase-closeout.test.mjs",
+      "source": "tests/product/wb08-r17-nocase-closeout.test.mjs",
+      "bytes": 8777,
+      "sha256": "ae31d31039369b6685b33a869be1c02ae8fc7140b7e8f82f43b067dc20381b4f"
+    },
+    {
+      "name": "source/wb08-r17-nocase-zip-fixture.py",
+      "source": "tests/product/fixtures/wb08-r17-nocase-zip-fixture.py",
+      "bytes": 5648,
+      "sha256": "78a2aba51ac8a94fb926dc733165cccdc99e4b81e7100fdd166553678bd45937"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-casefold-green.log",
+      "source": ".task-work/wb08-r17-nocase-casefold-green.log",
+      "bytes": 324,
+      "sha256": "7ad36d7a1dd3462a38d48d96b0a7c947fce6786df042c1ad00875035924a255d"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-casefold-red.log",
+      "source": ".task-work/wb08-r17-nocase-casefold-red.log",
+      "bytes": 966,
+      "sha256": "1a5930c17d53b9f9a705a828e22d65955df825fcb9e18719325037bee8a38110"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-extra-final.log",
+      "source": ".task-work/wb08-r17-nocase-extra-final.log",
+      "bytes": 219,
+      "sha256": "e1a5485c5164113681c05a4f4eac69b9032a00172878307f1793b148d811094f"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-green-01.log",
+      "source": ".task-work/wb08-r17-nocase-green-01.log",
+      "bytes": 17266,
+      "sha256": "8fa9c0fe8ea3329320739a84be54b971e9bc4b98f64a685c2cd438b942666787"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-green-02.log",
+      "source": ".task-work/wb08-r17-nocase-green-02.log",
+      "bytes": 2203,
+      "sha256": "26e59030900800361c258cc85ac4576f59f17e98ec75c64d389e9b9b548a929c"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-lint.log",
+      "source": ".task-work/wb08-r17-nocase-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-output-final-02.log",
+      "source": ".task-work/wb08-r17-nocase-output-final-02.log",
+      "bytes": 206,
+      "sha256": "bde248b3ad90afd4eb6d9d286efc7c936a171e40fadbcbf2f707cb1977f3bdad"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-output-final.log",
+      "source": ".task-work/wb08-r17-nocase-output-final.log",
+      "bytes": 1787,
+      "sha256": "b25e1b9cc1a4fa587aa91b0b66935fa9771e14ca94376cccf0ba6b34d6191a2a"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-red.log",
+      "source": ".task-work/wb08-r17-nocase-red.log",
+      "bytes": 6101,
+      "sha256": "4aac51b491338e5f640639aadb151c7bf11738efb7112b3aefb95a6e19d4f5a1"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-zip-fixture-02.log",
+      "source": ".task-work/wb08-r17-nocase-zip-fixture-02.log",
+      "bytes": 249,
+      "sha256": "7bab8502c019ab995ca1b9a303d4c952d0d3d1c7a669f0ce1cf24c70904b5d8f"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-zip-fixture.log",
+      "source": ".task-work/wb08-r17-nocase-zip-fixture.log",
+      "bytes": 1037,
+      "sha256": "32729ff5e1751a50f58d0ae81b15bec09ae23c7de7aee3e877cae8f2eff5338b"
+    },
+    {
+      "name": "validation/wb08-r17-nocase-zip-nested-final.log",
+      "source": ".task-work/wb08-r17-nocase-zip-nested-final.log",
+      "bytes": 248,
+      "sha256": "cb72754ad4449946bb38d58d936c0f68a976db2213dadb3ccbeac253dc256a49"
+    }
+  ]
+}

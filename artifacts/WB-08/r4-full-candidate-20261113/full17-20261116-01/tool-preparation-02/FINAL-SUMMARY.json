@@ -1,0 +1,43 @@
+{
+  "status": "R17_FINAL02_REVIEWABLE_PREPARATION_PASS_NOT_BUSINESS",
+  "tableSha256": "193f1a05073cab8b48e93cce29eb405040250e07707e2777c30f34afce277ad5",
+  "sourceManifestSha256": "1852d65863fba0e11e0789c525fc4cd044d157916e3e606c79f9ff7541144c00",
+  "validation": [
+    "final-host-validation.json",
+    "ps51-parse-result.json",
+    "archive-validation.json",
+    "cli-start-dryrun.stdout.json",
+    "cli-create-dryrun.stdout.json"
+  ],
+  "tests": {
+    "builderRelated": {
+      "passed": 3,
+      "includes": "5 native create-readiness guard cases, wrong16/18 live binding refusal, complete bound-source PS5.1 parsing",
+      "note": "Observed tool results, not original stdout."
+    },
+    "auditorAndProof": {
+      "basePassed": 9,
+      "revision02TargetedPassed": 4,
+      "evidence": "../../auditor-local-validation"
+    },
+    "readiness": {
+      "basePassed": 29,
+      "strictTreeTargetedPassed": "Author and independent review PASS; unchanged prior29 not repeated."
+    }
+  },
+  "runbook": "RUNBOOK.md",
+  "sourceFiles": 200,
+  "inventory": 392,
+  "calls": 542,
+  "stagedCalls": 259,
+  "dependencies": 24,
+  "entries": 17,
+  "dispatchableEntries": 16,
+  "currentClosure": 132,
+  "snapshotClosure": 133,
+  "guestProtectionDirectories": 197,
+  "guestFrozenFilePins": 651,
+  "onceAbsent": true,
+  "vmActions": 0,
+  "productStarted": false
+}

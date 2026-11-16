@@ -1,0 +1,55 @@
+{
+  "kind": "R17_NOCASE_HOST_VERIFIER_REVISION02",
+  "run": "full17-20261116-01",
+  "reason": "Require zero file_size and empty decoded bytes for all ZIP directory entries, including host-originals/.",
+  "guestCollectorChanged": false,
+  "guestBindingChanged": false,
+  "originalVerifierPreserved": true,
+  "affectedTests": {
+    "red": 1,
+    "green": 1,
+    "oldEightNotRerun": true
+  },
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "files": [
+    {
+      "name": "verify-nocase-closeout.py",
+      "source": "tools/wb08/r4-round17/verify-nocase-closeout.py",
+      "bytes": 11163,
+      "sha256": "4f72cf51d036827b1c5418489b82b0014ac90f9555504f10c2e14db3ae3854bd"
+    },
+    {
+      "name": "wb08-r17-nocase-closeout.test.mjs",
+      "source": "tests/product/wb08-r17-nocase-closeout.test.mjs",
+      "bytes": 9806,
+      "sha256": "f233a86431fb520d941c1ca68889b43a2f0f50ed7bea35fef9f884d80a77d360"
+    },
+    {
+      "name": "wb08-r17-nocase-zip-fixture.py",
+      "source": "tests/product/fixtures/wb08-r17-nocase-zip-fixture.py",
+      "bytes": 6162,
+      "sha256": "f5621117e9456a78d13003af0a19092c60277622d0176022810c02e67d1970ea"
+    },
+    {
+      "name": "wb08-r17-nocase-directory-red.log",
+      "source": ".task-work/wb08-r17-nocase-directory-red.log",
+      "bytes": 1206,
+      "sha256": "8f58561570bac28326649723e28c14ecf95244294e191fdefb78151aebb61389"
+    },
+    {
+      "name": "wb08-r17-nocase-directory-green.log",
+      "source": ".task-work/wb08-r17-nocase-directory-green.log",
+      "bytes": 199,
+      "sha256": "5c38ce2ead40e8bff9f80e2fbdc55de8e38a82157f185438553ac292a5faca3e"
+    },
+    {
+      "name": "wb08-r17-nocase-directory-lint.log",
+      "source": ".task-work/wb08-r17-nocase-directory-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

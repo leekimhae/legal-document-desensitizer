@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_STEP03_TOOL_DEPENDENCIES",
+  "entrypoints": [
+    "read-view.ps1",
+    "step03-readiness.ps1",
+    "load-policy.ps1",
+    "run-recognition-once.ps1",
+    "read-recognition.ps1",
+    "load-review.ps1",
+    "generate-groups-once.ps1",
+    "capture-review.ps1",
+    "read-idle.ps1",
+    "prepare-name-split.ps1",
+    "submit-name-split-once.ps1",
+    "read-after-split.ps1",
+    "read-name-groups.ps1",
+    "read-visible-groups.ps1",
+    "inspect-summary.ps1"
+  ],
+  "files": [
+    {
+      "name": "read-view.ps1",
+      "bytes": 1327,
+      "sha256": "14ae56515e2632fb691b96f6eab97c7c60f841cf425cb1b3ddb8c6bceb0d2e29",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\read-view.ps1",
+      "sourceBytes": 101,
+      "sourceSha256": "94489002b8bb2665f7e7647a4076bd280f09fc9531ee25d29372353a5535e8ef",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "review-ui.ps1",
+      "bytes": 23102,
+      "sha256": "26e9e3ce9772ac148ad845bc67fcd4a20a6fdf3a092f6b8d0c635c350da23d48",
+      "dependencies": [
+        "controls.ps1",
+        "round-bindings.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\review-ui.ps1"
+    },
+    {
+      "name": "controls.ps1",
+      "bytes": 17240,
+      "sha256": "e96723f7d9929e937432814e110c5a839543dcd2f6e228ac2e1bb65eb54ab644",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15\\controls.ps1"
+    },
+    {
+      "name": "round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "409d53201478f8bf7bb0fb6c74476dee32b8a584506df127ee14782c6ec965be",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\round-bindings.ps1"
+    },
+    {
+      "name": "step03-readiness.ps1",
+      "bytes": 3509,
+      "sha256": "f735acc13e51f2b6aff82d79ee2dd181ab94e0f0fcc54b536a403344725eef9b",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\step03-readiness.ps1",
+      "sourceBytes": 2276,
+      "sourceSha256": "d8004752ebf9c5ad2a62cbf23578bc692c16556f732b4490ad1f866bbc86a14c",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "load-policy.ps1",
+      "bytes": 3807,
+      "sha256": "ebbbafff4480e1c2174c32ca0c46fe07f4d20cd815674be76c13c3a9b76350d8",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\load-policy.ps1",
+      "sourceBytes": 2579,
+      "sourceSha256": "35db9d8cd58080516e6a7479f0063ac0b684bf41e88f1a1c6b7b07aa9ea1ff22",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "bytes": 3237,
+      "sha256": "95c0359ea5ed710e9390bd96809e81ac8cd7ed2002e690ae9fe69284cd5a0bd5",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\step03-assertions.ps1"
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "bytes": 2497,
+      "sha256": "c877193a262ab4130f7a398d8ecf141af6c24a51a5022baf97c8444d5a9da61e",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\run-recognition-once.ps1",
+      "sourceBytes": 1260,
+      "sourceSha256": "38c58c6cdd3db3fd7c7e34b5da752b08b20646b65db7ccdf3dc1a892a5877578",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "read-recognition.ps1",
+      "bytes": 1675,
+      "sha256": "af2189102a7e31bd8e52bc1368ea25195327d153145a0ab314326a7a7e45cb94",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\read-recognition.ps1",
+      "sourceBytes": 442,
+      "sourceSha256": "ec5bcea7c072fb9532395eafa7002a5f8a4bb1b91c807b322ce37f83560a207b",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "load-review.ps1",
+      "bytes": 5847,
+      "sha256": "9429aaa2b1d9211d265e074e6acac225eedc37857c0b8a6bb46a7d50ede9a14f",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\load-review.ps1",
+      "sourceBytes": 4619,
+      "sourceSha256": "f2a805b6604927840f2f47b688d7723c8c23af4820aa040da28bdc448f360066",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "generate-groups-once.ps1",
+      "bytes": 5709,
+      "sha256": "eeeb9e6c2c6bdba598ed0a00d1d1ea5ed4030cb643487ff1f412856f1b45198a",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\generate-groups-once.ps1",
+      "sourceBytes": 4472,
+      "sourceSha256": "7e226068e4ffde509cb7032cc08c57f055a31b641b0fefd95155bf0dbd6e64a1",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "capture-review.ps1",
+      "bytes": 8583,
+      "sha256": "b8b47bee7249ca6935ce23d8e47ae32c6917e2d44da67f1403f1dbc0cc41ae0c",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\capture-review.ps1",
+      "sourceBytes": 7352,
+      "sourceSha256": "304ef59003dacf702790c8573791954c2dfd98d5e2c40e37d3f18709a633884e",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "read-idle.ps1",
+      "bytes": 2233,
+      "sha256": "6bbea380106e92f4a1394bcf20ddd1c146c51a01000fbe31be8d3e5d62f9a3f6",
+      "dependencies": [
+        "review-ui.ps1",
+        "capture-review.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\read-idle.ps1",
+      "sourceBytes": 1007,
+      "sourceSha256": "27824235fc5c1a8b3e0c76a87f49d1364e8b365e205caa388f19b441b9490a10",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "prepare-name-split.ps1",
+      "bytes": 3065,
+      "sha256": "a36a76ae22682267d51306bdcc70725581c17a9e2ba5793626f9c51c17709beb",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\prepare-name-split.ps1",
+      "sourceBytes": 1830,
+      "sourceSha256": "47b0b8879c1216b6ddd1cefa88c8a3a8c299c0d41f311599a430966e701a10f0",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "submit-name-split-once.ps1",
+      "bytes": 2053,
+      "sha256": "2a8185e007107b35c0eef21aa0bb0f09149a14a3beef17d4b5d1ee64dd20525c",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\submit-name-split-once.ps1",
+      "sourceBytes": 814,
+      "sourceSha256": "75bc0a231b2a2915a88360897ca51ad93b07d728f397e0ccc6a69cf76af507f1",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "read-after-split.ps1",
+      "bytes": 1756,
+      "sha256": "4816e729b350ba6a362e59d2e0257ac6a0b1c204e0cb03c0521e46f3e63230e2",
+      "dependencies": [
+        "review-ui.ps1",
+        "capture-review.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\read-after-split.ps1",
+      "sourceBytes": 523,
+      "sourceSha256": "ebb87d6e45f9e0bf115f466a7b608141ffcbd0856f4936dd1ba3b8f10b75a46e",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "read-name-groups.ps1",
+      "bytes": 1563,
+      "sha256": "ae5a5f28aab9bec731252b5753bded1f2bd1229b2fe704d75786bab3e93a341f",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\read-name-groups.ps1",
+      "sourceBytes": 330,
+      "sourceSha256": "85a06a937606a4f0bfc3993a82297d482e8e4858ae06ddd969a87ca33ffd5b2f",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "read-visible-groups.ps1",
+      "bytes": 1938,
+      "sha256": "36246aa7c034b9cf0dc8cae803b93de4bf4f69c2cfd2b4d9910ae128b256d913",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\read-visible-groups.ps1",
+      "sourceBytes": 702,
+      "sourceSha256": "8c1cf5bc9e21cf63677c8ee9907e6a46ef309bce55f32687f4a96cae62914812",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "inspect-summary.ps1",
+      "bytes": 1618,
+      "sha256": "733ce3a6f892cbf684c523cbeed9aa3b1ae2730fe213c67e3c5c46b76eb24de7",
+      "dependencies": [
+        "review-ui.ps1",
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r15-preparation\\r4-full15-review\\inspect-summary.ps1",
+      "sourceBytes": 386,
+      "sourceSha256": "5a558e71c03e7bb2b44a7d6eb773a749023e853e8c53c5be11b31d9f75daf861",
+      "entryGate": "BEFORE_ANY_HELPER_LOAD"
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\verify-dependencies.ps1"
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\invoke-checked-step03.ps1"
+    }
+  ],
+  "runtimeData": [
+    {
+      "name": "step01-materials.json",
+      "phase": "after-step1",
+      "source": "current round import proof; never fabricate before case creation"
+    },
+    {
+      "name": "step03-current-scan-valid.json",
+      "phase": "before-entering03",
+      "source": "Independent current scan/source audit; require accepted R15 auditor output and actual preserved evidence."
+    },
+    {
+      "name": "step03-group-preparation.json",
+      "phase": "before-initial-grouping",
+      "source": "current scan-bound preparation created once by load-review"
+    },
+    {
+      "name": "name-split-prepared.json",
+      "phase": "before-name-rebind",
+      "source": "current resolve-bound UI preparation"
+    }
+  ],
+  "businessStarted": false,
+  "round15Started": false
+}

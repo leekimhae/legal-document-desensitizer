@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "syntaxFiles": 17,
+  "actualImports": [
+    "r4-full15-review/audit-current-step03.mjs",
+    "r4-full15-review/step03-guard.mjs",
+    "r15-control/audit-step2.mjs",
+    "r15-control/audit-step5.mjs",
+    "r15-control/audit-manual-state.mjs",
+    "r4-full15/bridge-transport.mjs"
+  ],
+  "excludedCli": [
+    "r4-full15/bridge.mjs",
+    "r15-control/summarize-native-capture.mjs"
+  ],
+  "reason": "Controllers/CLI scripts are not import-only modules and must not be executed for preparation.",
+  "vmActions": 0,
+  "businessStarted": false
+}

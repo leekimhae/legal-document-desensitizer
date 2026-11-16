@@ -1,0 +1,105 @@
+{
+  "task": "WB08-VM-ACCEPTANCE-20261113",
+  "run": "full15-20261116-01",
+  "round": 15,
+  "scope": "User-authorized 10-step R4 business chain only",
+  "approval": {
+    "sourceFile": "user-approval-source.txt",
+    "sha256": "bd3e59896d449902e1b9c659f895e254db199c1b689be12222453cd90759d971"
+  },
+  "authorities": [
+    {
+      "path": "artifacts/WB-08/final-closeout-20261112/formal-prerequisites.md",
+      "sha256": "07205b66556363abcf6ce083e3c0b088446deab039306bd4480fba82c06a439f"
+    },
+    {
+      "path": "artifacts/WB-08/final-closeout-20261112/business-remaining.md",
+      "sha256": "b35f31db5789604bbd93fbcfb5e3299f1ee24301cbdcb92773f4e0b05c5a4db4"
+    }
+  ],
+  "toolSourceCommit": "da164df2",
+  "packageSha256": "05c716c9ce78286203c763a1576e9051943a933e33be238f71181ec74750c147",
+  "install": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle",
+  "output": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第15次",
+  "newRunStartBudget": 1,
+  "nextRoundAllowed": false,
+  "strictGBudget": 0,
+  "fullRegressionBudget": 0,
+  "guestExecutionPolicyChangeAllowed": false,
+  "guestBypassAllowed": false,
+  "oldDirectoryMoveRenameArchiveAllowed": false,
+  "orchestration": [
+    "02 load categories/default policy and current UUID",
+    "02 single sensitive scan submission",
+    "validate actual current scan receipt",
+    "03 grouping and valid resolve",
+    "03 review snapshot after resolve only"
+  ],
+  "firstErrorStopsAllFurtherBusiness": true,
+  "secretInput": "User local native prompt only; no passphrase in scripts/chat/logs",
+  "preparationOnly": true,
+  "productStarted": false,
+  "businessCalls": 0,
+  "steps": [
+    {
+      "step": 1,
+      "name": "新案六件导入与来源",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 2,
+      "name": "单次解析及扫描件",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 3,
+      "name": "敏感识别、分组、复核快照",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 4,
+      "name": "批量及人工应用/撤销",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 5,
+      "name": "最终材料、原值残留",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 6,
+      "name": "发布与签署",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 7,
+      "name": "授权撤销、自然到期、换版",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 8,
+      "name": "映射导出与恢复",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 9,
+      "name": "正常重启同案核验",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    },
+    {
+      "step": 10,
+      "name": "独立损坏件负例",
+      "status": "UNKNOWN",
+      "reason": "Not started; preparation is not business acceptance"
+    }
+  ]
+}

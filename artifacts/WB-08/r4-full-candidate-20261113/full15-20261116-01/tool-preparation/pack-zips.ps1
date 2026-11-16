@@ -1,0 +1,3 @@
+param([string]$Artifact,[string]$External)
+$ErrorActionPreference='Stop';Add-Type -AssemblyName System.IO.Compression;Add-Type -AssemblyName System.IO.Compression.FileSystem
+foreach($pair in @(@((Join-Path $Artifact 'step03-transfer'),(Join-Path $Artifact 'R15-step03-tools.zip')),@((Join-Path $Artifact 'helper-package\staging'),(Join-Path $Artifact 'helper-package\helper-libs.zip')),@($External,(Join-Path $Artifact 'external-tools.zip')))){if(Test-Path -LiteralPath $pair[1]){throw 'ZIP_EXISTS'};[IO.Compression.ZipFile]::CreateFromDirectory($pair[0],$pair[1],[IO.Compression.CompressionLevel]::Optimal,$false)}

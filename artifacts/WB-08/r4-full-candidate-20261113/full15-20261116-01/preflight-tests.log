@@ -1,0 +1,35 @@
+✔ explicit config binds current15 to previous14 and includes old13 plus tool-check roots (1339.9254ms)
+✔ prior and dynamic roots are preserved and deduplicated without a frozen-count constant (1005.2931ms)
+✔ refuses existing output (927.9258ms)
+✔ refuses existing receipt (948.3252ms)
+✔ refuses wrong output (932.4626ms)
+✔ refuses changed pin (927.4906ms)
+✔ refuses changed pin size (941.9427ms)
+✔ refuses missing pin (936.475ms)
+✔ refuses connected NIC (926.229ms)
+✔ refuses unknown NIC (940.1528ms)
+✔ refuses missing NIC (956.4834ms)
+✔ refuses running candidate (958.4213ms)
+✔ refuses running window (928.5197ms)
+✔ refuses previous12 (927.6535ms)
+✔ refuses wrong prior round (926.7211ms)
+✔ refuses changed prior bytes (930.9489ms)
+✔ refuses missing prior directories (934.7245ms)
+✔ refuses dropped old coverage (956.7112ms)
+✔ refuses duplicate directory (925.2572ms)
+✔ refuses failed directory ID (944.0382ms)
+✔ refuses missing SDDL (949.9987ms)
+✔ refuses changed prior ID (948.3977ms)
+✔ refuses changed prior ACL (927.2803ms)
+✔ new output, its descendants and relative paths cannot enter freeze set (941.3147ms)
+✔ a missing required directory is rejected before ID or ACL reads (929.5395ms)
+✔ CreateNew replay leaves the first evidence bytes intact (888.5446ms)
+✔ PS7 host dry plan uses today's broker and root-contained15 metadata destinations (452.6921ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25369.9434

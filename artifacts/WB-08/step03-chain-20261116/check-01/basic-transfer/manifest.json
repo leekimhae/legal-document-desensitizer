@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_STEP03_TOOL_DEPENDENCIES",
+  "verificationScope": "STEP03_CHAIN_BASIC_ONE_TXT_ONLY_UNFIXED",
+  "fullR4Toolset": false,
+  "full21ToolsetClaimed": false,
+  "entrypoints": [
+    "start.ps1",
+    "create-case.ps1",
+    "focus-read-initial.ps1",
+    "import-one.ps1",
+    "verify-one.ps1",
+    "parse-once.ps1",
+    "observe-parse.ps1",
+    "observe-scan.ps1",
+    "normal-close.ps1",
+    "read-worker.ps1"
+  ],
+  "files": [
+    {
+      "name": "basic-controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "dependencies": []
+    },
+    {
+      "name": "basic-native-path.ps1",
+      "bytes": 1707,
+      "sha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8",
+      "dependencies": []
+    },
+    {
+      "name": "basic-picker.ps1",
+      "bytes": 2257,
+      "sha256": "c93497999e8cea68cd5f995b9dd13882e984bdd49df437dad2c42d458745a8ff",
+      "dependencies": []
+    },
+    {
+      "name": "special-context.ps1",
+      "bytes": 2358,
+      "sha256": "5a9f82efcb69e497941a64276f92700ee9e62f7e752b801a90c9f9842414d0bc",
+      "dependencies": [
+        "basic-controls.ps1",
+        "basic-native-path.ps1"
+      ]
+    },
+    {
+      "name": "step1-lib.ps1",
+      "bytes": 5779,
+      "sha256": "ede030c11500b4a7a759e2ff25880e2cca490993acf57765ef40ee7adf6f70c8",
+      "dependencies": [
+        "special-context.ps1",
+        "basic-picker.ps1"
+      ]
+    },
+    {
+      "name": "start.ps1",
+      "bytes": 2616,
+      "sha256": "f9bc362920edb5d59efe05fbe0864ac19bbbdaaa15aafc70918c306755e84208",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "create-case.ps1",
+      "bytes": 2054,
+      "sha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "focus-read-initial.ps1",
+      "bytes": 1070,
+      "sha256": "6354e006ef2cedb29319451e8ee25f6d2fd1ff86bfbf4382993ff0ad7503bfe0",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "import-one.ps1",
+      "bytes": 4371,
+      "sha256": "f86a553a215605265677d7b2e93fb9d3bf8a95e1c1a68aa1c9ab824b81558022",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "verify-one.ps1",
+      "bytes": 3358,
+      "sha256": "dbbd6263961351fad49ed60bafbd172625fb477dfb58b0648af1ae80d4164d2a",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "parse-once.ps1",
+      "bytes": 2284,
+      "sha256": "1feda30b826af70644f080be8cdcbd77e299ab5899cc437d51439c48e719c3b7",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "observe-parse.ps1",
+      "bytes": 4461,
+      "sha256": "8bb318a0589264db32e1c5232b64cb5466960ecd76189317dbbb787427e06d5c",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "observe-scan.ps1",
+      "bytes": 2985,
+      "sha256": "d0e32a9c1fa8f9ccdbf7eb33f3ff66463a6e308cd3b544fb601a4d4320bc3d7b",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "normal-close.ps1",
+      "bytes": 1040,
+      "sha256": "30d7b881f95620c4a16f496f51d3d513e409185bcb7cace6e7534d26f6821f18",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "special-config.json",
+      "bytes": 2036,
+      "sha256": "6c2af37eb0eea87734560721603416f5e490a96474f64198e8b79ffe00c7d14e",
+      "dependencies": []
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": []
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ]
+    },
+    {
+      "name": "read-worker.ps1",
+      "bytes": 707,
+      "sha256": "ac9a8a13c4a1c861142a2791998b1e8ebc91cb358eba90d2a9fff59044d42499",
+      "dependencies": []
+    }
+  ],
+  "runtimeData": [
+    {
+      "name": "admission.json",
+      "source": "Actual ordinary-account read-only admission; never reuse old admission."
+    },
+    {
+      "name": "product-bound.json",
+      "source": "Actual new start."
+    },
+    {
+      "name": "step01-materials.json",
+      "source": "Actual new one-TXT import."
+    },
+    {
+      "name": "parse-proof.json",
+      "source": "Actual one-time TXT parse; no OCR."
+    }
+  ],
+  "businessStarted": false
+}

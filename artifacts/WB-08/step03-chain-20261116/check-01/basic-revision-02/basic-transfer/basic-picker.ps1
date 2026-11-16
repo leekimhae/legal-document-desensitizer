@@ -1,0 +1,43 @@
+Add-Type -AssemblyName System.Windows.Forms
+function Get-R4CaseField($window) {
+    $id=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::AutomationIdProperty,'case-label')
+    $window.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$id)
+}
+
+function Set-R4CaseLabel([string]$Label) {
+    if([string]::IsNullOrWhiteSpace($Label)){throw 'CASE_LABEL_REQUIRED'}
+    $main=Get-R4Main
+    $edit=Get-R4CaseField $main
+    if (!$edit -or $edit.Current.IsOffscreen) {
+        $null=Invoke-R4Control '案件与工作区' Button
+        Start-Sleep -Milliseconds 350
+        $edit=Get-R4CaseField (Get-R4Main)
+    }
+    if(!$edit -or !$edit.Current.IsEnabled){throw 'CASE_LABEL_EDIT_UNAVAILABLE'}
+    $mainHwnd=[intptr]$main.Current.NativeWindowHandle
+    [void][R4Ui.Native]::SetForegroundWindow($mainHwnd)
+    $edit.SetFocus()
+    if([R4Ui.Native]::GetForegroundWindow() -ne $mainHwnd -or
+       ![System.Windows.Automation.Automation]::Compare([System.Windows.Automation.AutomationElement]::FocusedElement,$edit)){throw 'CASE_LABEL_FOCUS_MISMATCH'}
+    $oldText=[System.Windows.Forms.Clipboard]::GetDataObject()
+    try {
+        [System.Windows.Forms.Clipboard]::SetText($Label)
+        [System.Windows.Forms.SendKeys]::SendWait('^a')
+        [System.Windows.Forms.SendKeys]::SendWait('^v')
+        $watch=[Diagnostics.Stopwatch]::StartNew()
+        do {
+            $row=Get-R4CaseField (Get-R4Main)
+            $read=$row.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+            $create=$null
+            try {$create=Find-R4Element (Get-R4Main) '^创建工作区$' Button} catch { }
+            if($read -ceq $Label -and $create){break}
+            Start-Sleep -Milliseconds 150
+        } while ($watch.Elapsed.TotalSeconds -lt 4)
+        if($read -cne $Label -or !$create){throw 'CASE_LABEL_OR_REACT_CREATE_ENABLE_NOT_OBSERVED'}
+    } finally {
+        if($null -ne $oldText){[System.Windows.Forms.Clipboard]::SetDataObject($oldText,$true)}
+        else{[System.Windows.Forms.Clipboard]::Clear()}
+    }
+    [ordered]@{utc=[DateTime]::UtcNow.ToString('o');caseLabel=$read;createEnabled=$create.Current.IsEnabled}
+}
+

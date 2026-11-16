@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "kind": "existing-real-guest-reproduction-basis",
+  "utc": "2026-11-16T11:33:16.961Z",
+  "run": "step03-chain-20261116-01",
+  "existingRun": "full16-20261116-01",
+  "existingCase": "a4f94565-49f9-4d87-8a9a-4e688e3c9a85",
+  "existingStartup": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+  "existingArguments": "/d /c start-portable.cmd",
+  "identity": "DESKTOP-NTBK127\\小李",
+  "application": "法律文书脱敏助手",
+  "mainPid": 5872,
+  "existingButton": {
+    "enabled": true,
+    "offscreen": true
+  },
+  "existingReproductionResult": "FAIL_BEFORE_REVIEW_DATA_INTENT",
+  "newSpecialGuestResult": "NOT_YET_EXECUTED",
+  "rows": [
+    {
+      "name": "load-review.ps1",
+      "source": "tools/wb08/r4-step03/scripts/load-review.ps1",
+      "sourceCommit": "fb170af3",
+      "sourceSha256": "985f3bc80c4fdc074d7ee05c97ee629f6021fa25dbae693912d3f0ffedb8d813",
+      "frozen": ".task-work/r16-preparation-hostfix02/r4-full16-review/load-review.ps1",
+      "frozenSha256": "2bc59765be155db13be2facc79fee01d6d158066aa3b830ea718182040e8cf8a",
+      "sameImplementationAfterBindingNameNormalization": true
+    },
+    {
+      "name": "generate-groups-once.ps1",
+      "source": "tools/wb08/r4-step03/scripts/generate-groups-once.ps1",
+      "sourceCommit": "fb170af3",
+      "sourceSha256": "bd6ef9962ef759ca2954b2baf72a94d052edbfa81a639dad4c03dedbce23f03f",
+      "frozen": ".task-work/r16-preparation-hostfix02/r4-full16-review/generate-groups-once.ps1",
+      "frozenSha256": "c10319aa3ff0bf4e39207a2b446beccdc9d8b0c2717944b53122dfa3839c6f46",
+      "sameImplementationAfterBindingNameNormalization": true
+    }
+  ],
+  "existingOriginalFrame": {
+    "archive": "artifacts/WB-08/r4-full-candidate-20261113/full16-20261116-01/closeout-return-01/r4-attempt16-stopped-evidence-20261116.zip",
+    "member": "runtime/step03-before-review-data-read-20261116T0948465823890Z.json",
+    "sha256": "67f3f79dd0374bbe809c126b798af9eb015e57206e70714fc67f99ebac958383",
+    "bytes": 35817,
+    "verification": "original member read and digest checked"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "TOOL_CONTROL_OFFSCREEN_CONFIRMED",
+  "run": "full14-20261116-01",
+  "workspaceId": "2eb5842e-6038-4ab4-9e29-1066d6477dcc",
+  "policyAfterEntry": "step03-policy-after-20261116T0342426671644Z.json",
+  "policyAfterSha256": "2d47eb4c7f486f02b333fc61c08648bed31ed991a217c03f81c75b6d5703b23b",
+  "choiceCount": 12,
+  "choiceStateCounts": {
+    "On": 12
+  },
+  "runControl": {
+    "name": "运行本案识别",
+    "type": "Button",
+    "id": "",
+    "className": "",
+    "enabled": true,
+    "offscreen": true
+  },
+  "productErrors": [],
+  "sensitiveIntentEntries": [],
+  "scanOrResolveContainerEntries": [],
+  "sensitiveLedgers": [
+    {
+      "path": "new-case-after-normal-close/04_审计与恢复/state-v2/.idempotency.append.v2.jsonl",
+      "bytes": 0
+    },
+    {
+      "path": "new-case-after-normal-close/04_审计与恢复/state-v2/.idempotency.v2.jsonl",
+      "bytes": 0
+    }
+  ],
+  "businessRetried": false,
+  "entered03": false,
+  "limits": [
+    "Saved original control state and absence of captured submissions; no sensitive business acceptance."
+  ]
+}

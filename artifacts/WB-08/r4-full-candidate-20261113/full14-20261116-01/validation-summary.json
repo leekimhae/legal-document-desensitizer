@@ -1,0 +1,43 @@
+{
+  "run": "full14-20261116-01",
+  "status": "PASS_EVIDENCE_AND_TOOL_CHECKS_ONLY",
+  "r4BusinessStatus": "FAIL",
+  "firstFailureStep": 3,
+  "evidenceRegression": {
+    "passed": 6,
+    "failed": 0,
+    "log": "evidence-regression.log"
+  },
+  "navigation": {
+    "passed": 5,
+    "failed": 0,
+    "log": "navigation-tests.log"
+  },
+  "lint": {
+    "exitCode": 0,
+    "log": "evidence-lint.log"
+  },
+  "preflight": {
+    "pureTests": 27,
+    "actualReceiptTests": 1
+  },
+  "toolPreparation": {
+    "bindingTests": 39,
+    "externalV3LeafTests": 1
+  },
+  "closeout": {
+    "guardTests": 27,
+    "syntheticArchiveTests": 22
+  },
+  "actualArchiveVerification": "archive-verification.json",
+  "oldHostEvidenceVerification": "protected-host-evidence-after.json",
+  "businessRetried": false,
+  "round15Started": false,
+  "notRun": [
+    "full product suite",
+    "additional OCR",
+    "sensitive scan/grouping retry",
+    "steps4-10"
+  ],
+  "preparationFailureOriginalsPreserved": true
+}

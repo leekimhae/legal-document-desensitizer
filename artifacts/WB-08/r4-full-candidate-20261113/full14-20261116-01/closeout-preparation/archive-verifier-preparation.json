@@ -1,0 +1,33 @@
+{
+  "status": "TOOL_ONLY_PREPARED_NOT_REAL_EVIDENCE_VERIFIED",
+  "utc": "2026-11-16T03:44:49.379474+00:00",
+  "derivationSource": "artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/verify-evidence.py",
+  "derivationSourceSha256": "c50e5f4474be54cdcd4f40291e006643ba03abd77ddca3b7e2be294ecf32686f",
+  "runtime": ".runtime/python/python.exe",
+  "runtimeVersion": "3.12.10",
+  "files": [
+    {
+      "path": "verify-evidence.py",
+      "bytes": 16149,
+      "sha256": "b7eabc5b3244661ecb9b23def36f9e721343113b11119f59806d697fa3e59d99",
+      "syntax": "PASS"
+    },
+    {
+      "path": "test-verify-evidence.py",
+      "bytes": 10636,
+      "sha256": "c38080602c324b844839fa27afa58d8eceba71e854165fccd18025e0ce46f36a",
+      "syntax": "PASS"
+    }
+  ],
+  "syntheticUniqueCases": 22,
+  "syntheticResult": "PASS",
+  "testLogs": [
+    "verifier-synthetic-tests-01.log",
+    "verifier-synthetic-tests-02.log"
+  ],
+  "testNote": "First run had a CLI child-output decoding warning; CLI UTF8 fixed and affected replay case plus new Unicode case passed cleanly. Earlier pure cases were not repeated.",
+  "vmCalls": 0,
+  "productCalls": 0,
+  "realRecoveredMappingRead": false,
+  "actualArchiveVerificationPerformed": false
+}

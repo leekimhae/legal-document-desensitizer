@@ -1,0 +1,85 @@
+{
+  "run": "full14-20261116-01",
+  "round": 14,
+  "createdAtUtc": "2026-11-16T03:50:12.189Z",
+  "preparationOnly": true,
+  "vmCallsPerformed": 0,
+  "productCallsPerformed": 0,
+  "sources": [
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/close-after-first-error.ps1",
+      "bytes": 1319,
+      "sha256": "5a32d36c127dfcb15e0c9a4463fae4f641e40c3c64fb9aefcc4bc5658e4326d4"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/freeze-after-stop.ps1",
+      "bytes": 4639,
+      "sha256": "11627f39b34c4564b80afad67de24837541195c1d0a6016b73f2e2990e8b7b92"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/package-evidence.ps1",
+      "bytes": 3205,
+      "sha256": "252568d3b9cfa71fb3ca4e5fb0f0b7e05c104e19a0bf7f0880ad4cbf3f4ca0ff"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full13-20261115-01/verify-evidence.py",
+      "bytes": 2063,
+      "sha256": "c50e5f4474be54cdcd4f40291e006643ba03abd77ddca3b7e2be294ecf32686f"
+    }
+  ],
+  "produced": [
+    {
+      "name": "closeout-common.ps1",
+      "bytes": 9029,
+      "sha256": "cfbbd774e79a27efd7d026a8048abf2ffca8ea6e8e13f2340c754786d8a036f6"
+    },
+    {
+      "name": "closeout-binding.json",
+      "bytes": 1897,
+      "sha256": "0030904ecf6fa6c0f7ad41bf24b1cda54f8a9f551f6f67a54d856dffde7111bb"
+    },
+    {
+      "name": "close-after-first-error.ps1",
+      "bytes": 2622,
+      "sha256": "83ae45ca1046d71fcb6c3c2e2a1348e6e0e0c37c9e3fbd7f5c2198237b093b70"
+    },
+    {
+      "name": "freeze-after-stop.ps1",
+      "bytes": 5328,
+      "sha256": "94335bfbc50d4205f00497338b81779ce5b9362592eba5ef86d7b3a0de08d533"
+    },
+    {
+      "name": "package-evidence.ps1",
+      "bytes": 4685,
+      "sha256": "c29c8ec9990a1d57adf07a20610841507a62e789b1c4b2be8b07c6edac5db6d9"
+    },
+    {
+      "name": "verify-evidence.py",
+      "bytes": 16149,
+      "sha256": "b7eabc5b3244661ecb9b23def36f9e721343113b11119f59806d697fa3e59d99"
+    },
+    {
+      "name": "test-closeout-guards.mjs",
+      "bytes": 10070,
+      "sha256": "d456452d63651dbe11e5ab45fcf862287f9d2676508140c8bff4798f55b83d12"
+    }
+  ],
+  "bindings": {
+    "step01Sha256": "c34551fcb8d16ebf4b54dca7831bd403644d4901cefe0efe05250fada3f0beea",
+    "preflightSha256": "b353ca6a624b4a120dec12a7429cb5b93ba8c1a4b2006d8bd9fe92fb49657887",
+    "frozenDirectoryCount": 64,
+    "oldPinnedFiles": 4
+  },
+  "checks": {
+    "powershellParse": "PASS 4 scripts",
+    "guards": "PASS 27/27 guard-tests-02.log",
+    "archiveVerifier": "PASS synthetic only; actual archive not yet checked",
+    "independentReview": "No remaining Critical or Important; sensitive metadata whitelist closure reviewed"
+  },
+  "limits": [
+    "Only current positive-case snapshot; external desktop publish-root content is not archived.",
+    "Actual normal close, protection, snapshot, packaging and CRC/member verification are not executed by this preparation task.",
+    "No R4 business result or step acceptance inferred. Root retains the sole VM channel.",
+    "Original guard-tests.log failure evidence retained; local test command-length and host hashing dependency issues were corrected before PASS."
+  ]
+}

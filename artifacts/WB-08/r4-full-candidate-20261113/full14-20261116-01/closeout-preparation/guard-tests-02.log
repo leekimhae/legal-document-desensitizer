@@ -1,0 +1,35 @@
+✔ current SHA-bound step01/preflight supplies current case and dynamic64 roots (1451.4612ms)
+✔ bound facts refuse old run (905.3689ms)
+✔ bound facts refuse wrong frozen count (873.6009ms)
+✔ bound facts refuse dropped old coverage (875.5992ms)
+✔ bound facts refuse wrong case root (921.9102ms)
+✔ bound facts refuse old publish root (949.3423ms)
+✔ bound facts refuse wrong executable (936.9758ms)
+✔ bound facts refuse invalid PID (915.2097ms)
+✔ bound facts refuse failed step01 (918.9469ms)
+✔ bound facts refuse missing old pin (873.6521ms)
+✔ normal close guard refuses another PID (906.0846ms)
+✔ normal close guard refuses another executable (929.4223ms)
+✔ normal close guard refuses session0 (994.4185ms)
+✔ normal close guard refuses reused PID start time (994.5796ms)
+✔ normal close guard refuses no main window (1040.4375ms)
+✔ a delayed natural close is accepted only after all candidate processes are absent (1054.4902ms)
+✔ snapshot guard refuses remaining child (967.7717ms)
+✔ snapshot guard refuses forced close (979.2181ms)
+✔ snapshot guard refuses missing normal request (989.5342ms)
+✔ snapshot guard refuses unrelated case (1015.329ms)
+✔ mapping basename is excluded case-insensitively at any depth (887.0923ms)
+✔ synthetic recovered values never appear in fields/counts metadata (1073.7169ms)
+✔ invalid synthetic mapping JSON never leaks parse fragments (926.3686ms)
+✔ mapping exclusion metadata rejects an injected raw-value property (898.8366ms)
+✔ mapping metadata refuses unknown counts rather than inventing them (867.0574ms)
+✔ CreateNew closeout evidence rejects replay and retains original bytes (874.2561ms)
+✔ prepared actions contain no force-close command and exclude mapping before copying (0.8085ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25117.9122

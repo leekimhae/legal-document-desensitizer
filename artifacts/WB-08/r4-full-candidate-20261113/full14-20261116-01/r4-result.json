@@ -1,0 +1,231 @@
+{
+  "run": "full14-20261116-01",
+  "round": 14,
+  "task": "WB08-VM-ACCEPTANCE-20261113",
+  "status": "FAIL",
+  "workspaceId": "2eb5842e-6038-4ab4-9e29-1066d6477dcc",
+  "publishRoot": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第14次\\正例\\02_Agent脱敏材料",
+  "productPid": 3428,
+  "candidate": {
+    "install": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle",
+    "packageBytes": 553916301,
+    "packageSha256": "05c716c9ce78286203c763a1576e9051943a933e33be238f71181ec74750c147",
+    "toolFixCommit": "0554942b"
+  },
+  "firstFailureStep": 3,
+  "firstFailureClass": "TOOL_FLOW_CONTROL_STATE",
+  "firstError": {
+    "run": "full14-20261116-01",
+    "step": 3,
+    "phase": "02-load-policy-before-sensitive-submit",
+    "classification": "TOOL_FLOW_CONTROL_STATE",
+    "receipt": "bridge-step03-load-policy.json",
+    "error": "R14_FLOW_ERROR_CONTROL_STATE 运行本案识别",
+    "position": "所在位置 行:9 字符: 131\r\n+ ... or $rows[0].offscreen){throw ('R14_FLOW_ERROR_CONTROL_STATE '+$Name)}\r\n+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "stack": "在 Assert-R14UniqueButton、<无文件> 中: 第 9 行\r\n在 Assert-R14PolicyState、<无文件> 中: 第 14 行\r\n在 <ScriptBlock>、<无文件> 中: 第 22 行\r\n在 <ScriptBlock>、<无文件> 中: 第 32 行\r\n在 <ScriptBlock>、<无文件> 中: 第 1 行\r\n在 <ScriptBlock>、<无文件> 中: 第 1 行\r\n在 <ScriptBlock>、<无文件> 中: 第 1 行",
+    "started": "2026-11-16T03:42:01.7015095Z",
+    "finished": "2026-11-16T03:42:42.6848844Z",
+    "actualInput": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full14-20261116-01\\tool-preparation\\checked-entries\\load-policy.ps1",
+    "expectedRemoteSha256": "e978a0d769d428772a54fcb7ea2b002a0275aaf9a002a8c5ee0198145adc5ed8",
+    "actualRemoteSha256": "e978a0d769d428772a54fcb7ea2b002a0275aaf9a002a8c5ee0198145adc5ed8",
+    "scanSubmissionPerformed": false,
+    "entered03": false,
+    "groupsGenerated": false,
+    "laterBusinessStopped": true,
+    "round15Started": false
+  },
+  "steps": [
+    {
+      "step": 1,
+      "item": "新案六件导入与来源",
+      "status": "PASS",
+      "executed": true,
+      "coverage": "当前UUID、六源/存储大小及SHA和唯一导入回执匹配"
+    },
+    {
+      "step": 2,
+      "item": "单次解析及扫描件",
+      "status": "PASS",
+      "executed": true,
+      "coverage": "六route各一次；16原件、两页14块方向/页图/坐标/正文及原生退出清理通过"
+    },
+    {
+      "step": 3,
+      "item": "敏感识别、分组、复核快照",
+      "status": "FAIL",
+      "executed": true,
+      "coverage": "类别读取后运行识别按钮enabled=true、offscreen=true，工具可见性门禁失败；未提交scan或进03"
+    },
+    {
+      "step": 4,
+      "item": "批量及人工应用/撤销",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "首错后未执行"
+    },
+    {
+      "step": 5,
+      "item": "最终材料与原值残留",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "未生成安全图或最终预览，未作最终原值审计"
+    },
+    {
+      "step": 6,
+      "item": "发布与签署",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "未发布、未签署"
+    },
+    {
+      "step": 7,
+      "item": "授权撤销、自然到期、换版",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "未调用授权探针"
+    },
+    {
+      "step": 8,
+      "item": "映射导出与恢复",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "未创建映射、未输入口令或恢复"
+    },
+    {
+      "step": 9,
+      "item": "正常重启同案核验",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "首错正常关闭不计本项；未重开"
+    },
+    {
+      "step": 10,
+      "item": "独立损坏件负例",
+      "status": "UNKNOWN",
+      "executed": false,
+      "coverage": "未建负例案或解析损坏件"
+    }
+  ],
+  "scan": {
+    "jobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+    "worker": {
+      "pid": 508,
+      "exitCode": 0,
+      "terminalState": "result",
+      "outcome": "passed",
+      "protocolStderrBytes": 0,
+      "elapsedMs": 212343
+    },
+    "route": {
+      "materialId": "a10427e7-3305-483e-bccf-e30aa5f45455",
+      "routeJobId": "083b48b6-9def-4e72-b51e-6dc7ae0c27c7",
+      "status": "succeeded",
+      "finalEngine": "mineru",
+      "durationMs": 233778,
+      "attempts": [
+        {
+          "jobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+          "engine": "mineru",
+          "engineVersion": "paddleocr-3.7.0",
+          "durationMs": 217253,
+          "status": "succeeded"
+        }
+      ]
+    },
+    "originals": 16,
+    "pages": 2,
+    "blocks": 14,
+    "orientation": "PASS"
+  },
+  "business": {
+    "policyReadExecuted": true,
+    "defaultChoiceCount": 12,
+    "policyValidationPassed": false,
+    "sensitiveScanSubmitted": false,
+    "entered03": false,
+    "resolveExecuted": false,
+    "reviewSnapshotValidated": false,
+    "laterStepsExecuted": false,
+    "businessRetried": false,
+    "round15Started": false,
+    "productCodeModified": false
+  },
+  "preservation": {
+    "oldDirectories": 64,
+    "oldDirectoryIdsAndSddlUnchanged": true,
+    "oldPinnedFiles": 4,
+    "oldPinnedFilesUnchanged": true,
+    "hostEvidenceFiles": 2333,
+    "hostEvidenceUnchanged": true,
+    "newCaseSnapshotFiles": 31,
+    "sourceFilesNotRemoved": true,
+    "network": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected",
+        "MediaConnectionState": 2
+      }
+    ],
+    "normalClose": {
+      "utc": "2026-11-16T03:50:05.1745565Z",
+      "run": "full14-20261116-01",
+      "round": 14,
+      "workspaceId": "2eb5842e-6038-4ab4-9e29-1066d6477dcc",
+      "before": {
+        "pid": 3428,
+        "path": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+        "startedUtc": "2026-11-16T03:21:17.3643116Z",
+        "session": 1,
+        "windowHandle": 262240,
+        "title": "卷宗工作台",
+        "utc": "2026-11-16T03:50:04.8950018Z"
+      },
+      "normalCloseRequested": true,
+      "forceUsed": false,
+      "remaining": [],
+      "status": "CLOSED",
+      "businessRetried": false,
+      "round15Started": false,
+      "scope": "Normal close of the SHA-bound current main process only; no force and no R4 step acceptance claim."
+    }
+  },
+  "archive": {
+    "file": "r4-attempt14-evidence-20261116.zip",
+    "status": "PASS",
+    "run": "full14-20261116-01",
+    "round": 14,
+    "archiveBytes": 1197193,
+    "archiveSha256": "a689b80e27f616cab8a2f0667a387162e71a0fdf34d72df489ec1cb2e1c4a08d",
+    "members": 249,
+    "crc": "PASS",
+    "allMemberSha256": "PASS",
+    "dynamicFrozenDirectories": 64,
+    "oldPinnedFiles": 4,
+    "snapshotFiles": 31,
+    "excludedRecoveredMappingFiles": 0,
+    "recoveredMappingPlaintextInArchive": false,
+    "naturalCloseVerified": true,
+    "sourceFilesNotRemoved": true,
+    "businessRetried": false
+  },
+  "postcheck": {
+    "status": "UNKNOWN",
+    "reference": "postcheck-final.json",
+    "observedFailures": [],
+    "unknown": [
+      "negative-case.json absent; the required second case was not checked",
+      "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+      "Default ACL probe is bounded roots only; per-file runtime/code ACLs were not exhaustively scanned",
+      "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+      "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+    ],
+    "completeAclAndTransientJobVerification": false
+  },
+  "formalGatesPromoted": false,
+  "round15Allowed": false,
+  "limits": [
+    "The first failure is a tool visibility assertion, not evidence of a sensitive scan/grouping/preview/publication product result.",
+    "Prepared tools, parsing and normal close do not pass steps 3-10 or formal/distribution/production gates.",
+    "Directory identity/SDDL and named old-file hashes are bounded preservation checks, not an exhaustive historical descendant audit."
+  ]
+}

@@ -1,0 +1,33 @@
+test_absolute_path (__main__.ArchiveVerifierTests.test_absolute_path) ... ok
+test_any_mapping_member_is_rejected_before_content_read (__main__.ArchiveVerifierTests.test_any_mapping_member_is_rejected_before_content_read) ... ok
+test_archive_hash (__main__.ArchiveVerifierTests.test_archive_hash) ... ok
+test_case_collision (__main__.ArchiveVerifierTests.test_case_collision) ... ok
+test_crc_damage_with_updated_archive_hash (__main__.ArchiveVerifierTests.test_crc_damage_with_updated_archive_hash) ... ok
+test_dropped_old_directory (__main__.ArchiveVerifierTests.test_dropped_old_directory) ... ok
+test_extra_run_mapping_exclusion_is_metadata_only (__main__.ArchiveVerifierTests.test_extra_run_mapping_exclusion_is_metadata_only) ... ok
+test_forced_close (__main__.ArchiveVerifierTests.test_forced_close) ... ok
+test_late_natural_close_after_initial_unknown_is_allowed (__main__.ArchiveVerifierTests.test_late_natural_close_after_initial_unknown_is_allowed) ... ok
+test_mapping_metadata_cannot_contain_value_text_in_field_names (__main__.ArchiveVerifierTests.test_mapping_metadata_cannot_contain_value_text_in_field_names) ... ok
+test_member_hash (__main__.ArchiveVerifierTests.test_member_hash) ... ok
+test_missing_mapping_exclusion (__main__.ArchiveVerifierTests.test_missing_mapping_exclusion) ... ok
+test_old_id_mismatch_despite_pass_flags (__main__.ArchiveVerifierTests.test_old_id_mismatch_despite_pass_flags) ... ok
+test_old_pin_drift_despite_pass_flags (__main__.ArchiveVerifierTests.test_old_pin_drift_despite_pass_flags) ... ok
+test_path_traversal (__main__.ArchiveVerifierTests.test_path_traversal) ... ok
+test_replay_does_not_overwrite_verification (__main__.ArchiveVerifierTests.test_replay_does_not_overwrite_verification) ... Exception in thread Thread-3 (_readerthread):
+Traceback (most recent call last):
+  File "threading.py", line 1075, in _bootstrap_inner
+  File "threading.py", line 1012, in run
+  File "subprocess.py", line 1599, in _readerthread
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb0 in position 89: invalid start byte
+ok
+test_symlink (__main__.ArchiveVerifierTests.test_symlink) ... ok
+test_unrelated_pid (__main__.ArchiveVerifierTests.test_unrelated_pid) ... ok
+test_valid_dynamic_binding_and_metadata_only_exclusion (__main__.ArchiveVerifierTests.test_valid_dynamic_binding_and_metadata_only_exclusion) ... ok
+test_wrong_case_source (__main__.ArchiveVerifierTests.test_wrong_case_source) ... ok
+test_wrong_publish_round (__main__.ArchiveVerifierTests.test_wrong_publish_round) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.335s
+
+OK

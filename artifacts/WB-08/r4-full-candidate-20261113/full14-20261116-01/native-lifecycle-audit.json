@@ -1,0 +1,510 @@
+{
+  "status": "PASS",
+  "scope": "NATIVE_LIFECYCLE_AND_CAPTURED_STREAM_BYTES_ONLY",
+  "run": "full14-20261116-01",
+  "workspaceId": "2eb5842e-6038-4ab4-9e29-1066d6477dcc",
+  "capturedUtc": "2026-11-16T03:34:22.0516872Z",
+  "input": {
+    "path": "bridge-capture-scan-native-inflight.json",
+    "bytes": 175591,
+    "sha256": "3bf1678859a9f698736c88f6a8d2f7e24201b6f6d16bd808e665f870c8cc294e",
+    "originalLabelPreserved": true
+  },
+  "step01": {
+    "path": "step01-materials.json",
+    "sha256": "c34551fcb8d16ebf4b54dca7831bd403644d4901cefe0efe05250fada3f0beea"
+  },
+  "scanJobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+  "scanRoute": {
+    "materialId": "a10427e7-3305-483e-bccf-e30aa5f45455",
+    "routeJobId": "083b48b6-9def-4e72-b51e-6dc7ae0c27c7",
+    "status": "succeeded",
+    "finalEngine": "mineru",
+    "durationMs": 233778,
+    "attempts": [
+      {
+        "jobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+        "engine": "mineru",
+        "engineVersion": "paddleocr-3.7.0",
+        "durationMs": 217253,
+        "status": "succeeded"
+      }
+    ]
+  },
+  "trace": {
+    "jobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+    "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-diagnostics\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.jsonl",
+    "local": "native-originals/f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.jsonl",
+    "bytes": 16457,
+    "sha256": "a62f2da28d6f5a03bd8e0b79c1bde855ce39ae92f0dae4f85c2f3241be7de2b6",
+    "stable": true,
+    "records": 35,
+    "sequencesContiguous": true,
+    "workspaceAndJobAllMatch": true
+  },
+  "worker": {
+    "pid": 508,
+    "exitCode": 0,
+    "terminalState": "result",
+    "outcome": "passed",
+    "protocolStderrBytes": 0,
+    "elapsedMs": 212343
+  },
+  "lifecycle": [
+    {
+      "seq": 25,
+      "phase": "exited",
+      "outcome": "passed",
+      "pid": 508,
+      "exitCode": 0,
+      "terminalState": "result",
+      "elapsedMs": 212343
+    },
+    {
+      "seq": 28,
+      "phase": "native-cleanup",
+      "outcome": "started",
+      "pid": null,
+      "exitCode": null,
+      "terminalState": null,
+      "elapsedMs": 212458
+    },
+    {
+      "seq": 29,
+      "phase": "native-cleanup",
+      "outcome": "passed",
+      "pid": null,
+      "exitCode": null,
+      "terminalState": null,
+      "elapsedMs": 217206
+    },
+    {
+      "seq": 30,
+      "phase": "cleaned",
+      "outcome": "passed",
+      "pid": null,
+      "exitCode": null,
+      "terminalState": null,
+      "elapsedMs": 217207
+    },
+    {
+      "seq": 31,
+      "phase": "host-close",
+      "outcome": "passed",
+      "pid": null,
+      "exitCode": null,
+      "terminalState": null,
+      "elapsedMs": 217225
+    },
+    {
+      "seq": 32,
+      "phase": "final",
+      "outcome": "passed",
+      "pid": null,
+      "exitCode": null,
+      "terminalState": null,
+      "elapsedMs": 217226
+    },
+    {
+      "seq": 35,
+      "phase": "final",
+      "outcome": "passed",
+      "pid": null,
+      "exitCode": null,
+      "terminalState": null,
+      "elapsedMs": 217248
+    }
+  ],
+  "lifecycleComplete": true,
+  "streamsVerified": 12,
+  "streams": [
+    {
+      "jobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+      "materialId": "a10427e7-3305-483e-bccf-e30aa5f45455",
+      "engine": "mineru",
+      "kind": "stdout",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stdout.log",
+      "local": "native-originals/f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b",
+      "materialId": "a10427e7-3305-483e-bccf-e30aa5f45455",
+      "engine": "mineru",
+      "kind": "stderr",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stderr.log",
+      "local": "native-originals/f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stderr.log",
+      "bytes": 1273,
+      "sha256": "088e36d74747dc06f79eb1f445666a9d4a22a16b74caeb8974f8891ae87392e6",
+      "stable": true
+    },
+    {
+      "jobId": "05c6eb06-875e-4a0e-9f6f-0ac493caf2b6",
+      "materialId": "6064a0eb-b118-4b3e-a349-df0398b02b35",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stdout.log",
+      "local": "native-originals/05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "05c6eb06-875e-4a0e-9f6f-0ac493caf2b6",
+      "materialId": "6064a0eb-b118-4b3e-a349-df0398b02b35",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stderr.log",
+      "local": "native-originals/05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "d9d96ad0-10f3-4b23-b8e0-a550238799f1",
+      "materialId": "6938907e-237f-44a2-b388-1650c2760b3c",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\d9d96ad0-10f3-4b23-b8e0-a550238799f1.stdout.log",
+      "local": "native-originals/d9d96ad0-10f3-4b23-b8e0-a550238799f1.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "d9d96ad0-10f3-4b23-b8e0-a550238799f1",
+      "materialId": "6938907e-237f-44a2-b388-1650c2760b3c",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\d9d96ad0-10f3-4b23-b8e0-a550238799f1.stderr.log",
+      "local": "native-originals/d9d96ad0-10f3-4b23-b8e0-a550238799f1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "94a31893-ec35-4652-8bcd-5ad0c097ca68",
+      "materialId": "53502f24-44d5-46c1-8a73-5d01d0ca224d",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\94a31893-ec35-4652-8bcd-5ad0c097ca68.stdout.log",
+      "local": "native-originals/94a31893-ec35-4652-8bcd-5ad0c097ca68.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "94a31893-ec35-4652-8bcd-5ad0c097ca68",
+      "materialId": "53502f24-44d5-46c1-8a73-5d01d0ca224d",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\94a31893-ec35-4652-8bcd-5ad0c097ca68.stderr.log",
+      "local": "native-originals/94a31893-ec35-4652-8bcd-5ad0c097ca68.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "2025a0d7-ee7a-4b4a-ae7c-ca3893f62026",
+      "materialId": "e8cff075-614a-4e0f-96c3-f8b68e216a53",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stdout.log",
+      "local": "native-originals/2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "2025a0d7-ee7a-4b4a-ae7c-ca3893f62026",
+      "materialId": "e8cff075-614a-4e0f-96c3-f8b68e216a53",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stderr.log",
+      "local": "native-originals/2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "cd147021-0d3a-4b3d-82d7-305f80bb8692",
+      "materialId": "4c00556b-e2e6-4132-a848-7cdbdf110bca",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\cd147021-0d3a-4b3d-82d7-305f80bb8692.stdout.log",
+      "local": "native-originals/cd147021-0d3a-4b3d-82d7-305f80bb8692.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "jobId": "cd147021-0d3a-4b3d-82d7-305f80bb8692",
+      "materialId": "4c00556b-e2e6-4132-a848-7cdbdf110bca",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "engine-attempt",
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\cd147021-0d3a-4b3d-82d7-305f80bb8692.stderr.log",
+      "local": "native-originals/cd147021-0d3a-4b3d-82d7-305f80bb8692.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    }
+  ],
+  "optionalRouteStreamCandidatesAbsent": 12,
+  "missingStreams": [
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\083b48b6-9def-4e72-b51e-6dc7ae0c27c7.stdout.log",
+      "materialId": "a10427e7-3305-483e-bccf-e30aa5f45455",
+      "jobId": "083b48b6-9def-4e72-b51e-6dc7ae0c27c7",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\083b48b6-9def-4e72-b51e-6dc7ae0c27c7.stderr.log",
+      "materialId": "a10427e7-3305-483e-bccf-e30aa5f45455",
+      "jobId": "083b48b6-9def-4e72-b51e-6dc7ae0c27c7",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\15a0e979-99be-49d5-a9c2-f1692c2a1fee.stdout.log",
+      "materialId": "6064a0eb-b118-4b3e-a349-df0398b02b35",
+      "jobId": "15a0e979-99be-49d5-a9c2-f1692c2a1fee",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\15a0e979-99be-49d5-a9c2-f1692c2a1fee.stderr.log",
+      "materialId": "6064a0eb-b118-4b3e-a349-df0398b02b35",
+      "jobId": "15a0e979-99be-49d5-a9c2-f1692c2a1fee",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\789eac99-1fa5-42d6-b4db-21d5cd832d42.stdout.log",
+      "materialId": "6938907e-237f-44a2-b388-1650c2760b3c",
+      "jobId": "789eac99-1fa5-42d6-b4db-21d5cd832d42",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\789eac99-1fa5-42d6-b4db-21d5cd832d42.stderr.log",
+      "materialId": "6938907e-237f-44a2-b388-1650c2760b3c",
+      "jobId": "789eac99-1fa5-42d6-b4db-21d5cd832d42",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\b065babd-4c03-42b6-a7dc-183a76bda727.stdout.log",
+      "materialId": "53502f24-44d5-46c1-8a73-5d01d0ca224d",
+      "jobId": "b065babd-4c03-42b6-a7dc-183a76bda727",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\b065babd-4c03-42b6-a7dc-183a76bda727.stderr.log",
+      "materialId": "53502f24-44d5-46c1-8a73-5d01d0ca224d",
+      "jobId": "b065babd-4c03-42b6-a7dc-183a76bda727",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\ba19c510-81c9-4ece-8451-d100d8047abc.stdout.log",
+      "materialId": "e8cff075-614a-4e0f-96c3-f8b68e216a53",
+      "jobId": "ba19c510-81c9-4ece-8451-d100d8047abc",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\ba19c510-81c9-4ece-8451-d100d8047abc.stderr.log",
+      "materialId": "e8cff075-614a-4e0f-96c3-f8b68e216a53",
+      "jobId": "ba19c510-81c9-4ece-8451-d100d8047abc",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\d62b7f78-2b35-4f77-a3f6-dce16f059048.stdout.log",
+      "materialId": "4c00556b-e2e6-4132-a848-7cdbdf110bca",
+      "jobId": "d62b7f78-2b35-4f77-a3f6-dce16f059048",
+      "engine": "sidecar",
+      "kind": "stdout",
+      "binding": "route-job"
+    },
+    {
+      "path": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\d62b7f78-2b35-4f77-a3f6-dce16f059048.stderr.log",
+      "materialId": "4c00556b-e2e6-4132-a848-7cdbdf110bca",
+      "jobId": "d62b7f78-2b35-4f77-a3f6-dce16f059048",
+      "engine": "sidecar",
+      "kind": "stderr",
+      "binding": "route-job"
+    }
+  ],
+  "captureErrors": [],
+  "dumpMetadata": [],
+  "allDecodedSources": [
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-diagnostics\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.jsonl",
+      "local": "native-originals/f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.jsonl",
+      "bytes": 16457,
+      "sha256": "a62f2da28d6f5a03bd8e0b79c1bde855ce39ae92f0dae4f85c2f3241be7de2b6",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\02_解析中间产物\\083b48b6-9def-4e72-b51e-6dc7ae0c27c7\\route.json",
+      "local": "native-originals/a10427e7-3305-483e-bccf-e30aa5f45455.route.json",
+      "bytes": 2525,
+      "sha256": "d26d9e4ca7e01376fade8eaedffc28a00e9196906795d153a8d2ec87530c3c42",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\02_解析中间产物\\15a0e979-99be-49d5-a9c2-f1692c2a1fee\\route.json",
+      "local": "native-originals/6064a0eb-b118-4b3e-a349-df0398b02b35.route.json",
+      "bytes": 1055,
+      "sha256": "af3b0fe3129bb7559eaaf29c93cc50aeb75dcd1b233a59ea56ca59a1c039ab11",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\02_解析中间产物\\789eac99-1fa5-42d6-b4db-21d5cd832d42\\route.json",
+      "local": "native-originals/6938907e-237f-44a2-b388-1650c2760b3c.route.json",
+      "bytes": 769,
+      "sha256": "446818ca2f0aac2f7a2ae66c6a70986b34af54b0845c55ddcb64ac3b9fbef7ab",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\02_解析中间产物\\b065babd-4c03-42b6-a7dc-183a76bda727\\route.json",
+      "local": "native-originals/53502f24-44d5-46c1-8a73-5d01d0ca224d.route.json",
+      "bytes": 769,
+      "sha256": "6d38cae1e5c6a910032676bce09c9ba4f2f14ce00c23c455e9094f7a7d5788f6",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\02_解析中间产物\\ba19c510-81c9-4ece-8451-d100d8047abc\\route.json",
+      "local": "native-originals/e8cff075-614a-4e0f-96c3-f8b68e216a53.route.json",
+      "bytes": 769,
+      "sha256": "03c465f21a37ea064cf669026a92eacf77440ce91373a3b5479ea8ae62548a9e",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2eb5842e-6038-4ab4-9e29-1066d6477dcc\\02_解析中间产物\\d62b7f78-2b35-4f77-a3f6-dce16f059048\\route.json",
+      "local": "native-originals/4c00556b-e2e6-4132-a848-7cdbdf110bca.route.json",
+      "bytes": 769,
+      "sha256": "641575dd7fdba2d1f0ac217566aedb3eb16b7808b0c07d1aff8e2bd09be53975",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stdout.log",
+      "local": "native-originals/f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.mineru-runtime.logs\\f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stderr.log",
+      "local": "native-originals/f26ec5ab-01a2-43f9-a2c0-f4273d4b8d0b.stderr.log",
+      "bytes": 1273,
+      "sha256": "088e36d74747dc06f79eb1f445666a9d4a22a16b74caeb8974f8891ae87392e6",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stdout.log",
+      "local": "native-originals/05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stderr.log",
+      "local": "native-originals/05c6eb06-875e-4a0e-9f6f-0ac493caf2b6.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\d9d96ad0-10f3-4b23-b8e0-a550238799f1.stdout.log",
+      "local": "native-originals/d9d96ad0-10f3-4b23-b8e0-a550238799f1.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\d9d96ad0-10f3-4b23-b8e0-a550238799f1.stderr.log",
+      "local": "native-originals/d9d96ad0-10f3-4b23-b8e0-a550238799f1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\94a31893-ec35-4652-8bcd-5ad0c097ca68.stdout.log",
+      "local": "native-originals/94a31893-ec35-4652-8bcd-5ad0c097ca68.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\94a31893-ec35-4652-8bcd-5ad0c097ca68.stderr.log",
+      "local": "native-originals/94a31893-ec35-4652-8bcd-5ad0c097ca68.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stdout.log",
+      "local": "native-originals/2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stderr.log",
+      "local": "native-originals/2025a0d7-ee7a-4b4a-ae7c-ca3893f62026.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\cd147021-0d3a-4b3d-82d7-305f80bb8692.stdout.log",
+      "local": "native-originals/cd147021-0d3a-4b3d-82d7-305f80bb8692.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    },
+    {
+      "sourcePath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime.logs\\cd147021-0d3a-4b3d-82d7-305f80bb8692.stderr.log",
+      "local": "native-originals/cd147021-0d3a-4b3d-82d7-305f80bb8692.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stable": true
+    }
+  ],
+  "limits": [
+    "Streams are read only for job IDs bound by this case route/attempt or workspace-scoped MinerU trace. Absent candidate paths are recorded; route sampling may not create streams under the route ID.",
+    "Running snapshots can be unstable; collect again after settlement without rerunning business.",
+    "The inflight filename is preserved; the actual saved bytes include natural exit and final cleanup.",
+    "PASS covers saved native lifecycle, route binding and stable original-stream bytes only, not complete step2 content/orientation, overall R4, or continuous process absence.",
+    "Raw library stderr bytes differ from protocol WorkerError pipe bytes; OCR stderr is preserved without treating nonempty library stderr as protocol failure.",
+    "Host-only immutable evidence audit; no VM/product commands, recapture, retry or process action."
+  ]
+}

@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "run": "full16-20261116-01",
+  "round": 16,
+  "revision": 3,
+  "reason": "Finite explicit observation aliases for eight vetted read-only entries; no business entry or source change.",
+  "beforeTableSha256": "0023f0ab62a2d996cc499b4fb288cae65e882df0ad2e473e5839dedcc47200bb",
+  "callTableSha256": "b558b833f403253656005c793c46e27d0eef7b4fabad1923422f32c4e86afbd8",
+  "sourceManifestSha256": "94dd8a380fa105df54379e2fa14c878349a7d143dc0f2389fe7731aa398ff92c",
+  "inventoryFilesUnchanged": 350,
+  "sourceFilesUnchanged": 195,
+  "archiveFilesUnchanged": 3,
+  "beforeCalls": 304,
+  "calls": 496,
+  "beforeStagedCalls": 150,
+  "stagedCalls": 246,
+  "aliasCalls": 96,
+  "receiptReadbackCalls": 96,
+  "maxObservationsPerVettedEntry": 12,
+  "maximumMeaning": "Twelve additional explicit observation aliases per vetted entry; original entry retained. No business replay is permitted.",
+  "safeFiles": [
+    "r4-full16/step02-observe.ps1",
+    "r16-control/read-active-worker.ps1",
+    "checked-entries/read-recognition.ps1",
+    "checked-entries/read-view.ps1",
+    "checked-entries/read-idle.ps1",
+    "checked-entries/capture-review.ps1",
+    "r4-full16-preview/read-preview-idle.ps1",
+    "r16-control/read-preview-ready.ps1"
+  ],
+  "aliases": [
+    {
+      "id": "r4-full16-step02-observe-observe-01",
+      "label": "r4-full16-step02-observe-observe-01",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-02",
+      "label": "r4-full16-step02-observe-observe-02",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-03",
+      "label": "r4-full16-step02-observe-observe-03",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-04",
+      "label": "r4-full16-step02-observe-observe-04",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-05",
+      "label": "r4-full16-step02-observe-observe-05",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-06",
+      "label": "r4-full16-step02-observe-observe-06",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-07",
+      "label": "r4-full16-step02-observe-observe-07",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-08",
+      "label": "r4-full16-step02-observe-observe-08",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-09",
+      "label": "r4-full16-step02-observe-observe-09",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-10",
+      "label": "r4-full16-step02-observe-observe-10",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-11",
+      "label": "r4-full16-step02-observe-observe-11",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r4-full16-step02-observe-observe-12",
+      "label": "r4-full16-step02-observe-observe-12",
+      "file": "r4-full16/step02-observe.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-01",
+      "label": "r16-control-read-active-worker-observe-01",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-02",
+      "label": "r16-control-read-active-worker-observe-02",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-03",
+      "label": "r16-control-read-active-worker-observe-03",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-04",
+      "label": "r16-control-read-active-worker-observe-04",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-05",
+      "label": "r16-control-read-active-worker-observe-05",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-06",
+      "label": "r16-control-read-active-worker-observe-06",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-07",
+      "label": "r16-control-read-active-worker-observe-07",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-08",
+      "label": "r16-control-read-active-worker-observe-08",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-09",
+      "label": "r16-control-read-active-worker-observe-09",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-10",
+      "label": "r16-control-read-active-worker-observe-10",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-11",
+      "label": "r16-control-read-active-worker-observe-11",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r16-control-read-active-worker-observe-12",
+      "label": "r16-control-read-active-worker-observe-12",
+      "file": "r16-control/read-active-worker.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-01",
+      "label": "r4-full16-review-read-recognition-observe-01",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-02",
+      "label": "r4-full16-review-read-recognition-observe-02",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-03",
+      "label": "r4-full16-review-read-recognition-observe-03",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-04",
+      "label": "r4-full16-review-read-recognition-observe-04",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-05",
+      "label": "r4-full16-review-read-recognition-observe-05",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-06",
+      "label": "r4-full16-review-read-recognition-observe-06",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-07",
+      "label": "r4-full16-review-read-recognition-observe-07",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-08",
+      "label": "r4-full16-review-read-recognition-observe-08",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-09",
+      "label": "r4-full16-review-read-recognition-observe-09",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-10",
+      "label": "r4-full16-review-read-recognition-observe-10",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-11",
+      "label": "r4-full16-review-read-recognition-observe-11",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r4-full16-review-read-recognition-observe-12",
+      "label": "r4-full16-review-read-recognition-observe-12",
+      "file": "checked-entries/read-recognition.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-01",
+      "label": "r4-full16-review-read-view-observe-01",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-02",
+      "label": "r4-full16-review-read-view-observe-02",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-03",
+      "label": "r4-full16-review-read-view-observe-03",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-04",
+      "label": "r4-full16-review-read-view-observe-04",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-05",
+      "label": "r4-full16-review-read-view-observe-05",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-06",
+      "label": "r4-full16-review-read-view-observe-06",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-07",
+      "label": "r4-full16-review-read-view-observe-07",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-08",
+      "label": "r4-full16-review-read-view-observe-08",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-09",
+      "label": "r4-full16-review-read-view-observe-09",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-10",
+      "label": "r4-full16-review-read-view-observe-10",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-11",
+      "label": "r4-full16-review-read-view-observe-11",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r4-full16-review-read-view-observe-12",
+      "label": "r4-full16-review-read-view-observe-12",
+      "file": "checked-entries/read-view.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-01",
+      "label": "r4-full16-review-read-idle-observe-01",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-02",
+      "label": "r4-full16-review-read-idle-observe-02",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-03",
+      "label": "r4-full16-review-read-idle-observe-03",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-04",
+      "label": "r4-full16-review-read-idle-observe-04",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-05",
+      "label": "r4-full16-review-read-idle-observe-05",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-06",
+      "label": "r4-full16-review-read-idle-observe-06",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-07",
+      "label": "r4-full16-review-read-idle-observe-07",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-08",
+      "label": "r4-full16-review-read-idle-observe-08",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-09",
+      "label": "r4-full16-review-read-idle-observe-09",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-10",
+      "label": "r4-full16-review-read-idle-observe-10",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-11",
+      "label": "r4-full16-review-read-idle-observe-11",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r4-full16-review-read-idle-observe-12",
+      "label": "r4-full16-review-read-idle-observe-12",
+      "file": "checked-entries/read-idle.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-01",
+      "label": "r4-full16-review-capture-review-observe-01",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-02",
+      "label": "r4-full16-review-capture-review-observe-02",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-03",
+      "label": "r4-full16-review-capture-review-observe-03",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-04",
+      "label": "r4-full16-review-capture-review-observe-04",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-05",
+      "label": "r4-full16-review-capture-review-observe-05",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-06",
+      "label": "r4-full16-review-capture-review-observe-06",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-07",
+      "label": "r4-full16-review-capture-review-observe-07",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-08",
+      "label": "r4-full16-review-capture-review-observe-08",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-09",
+      "label": "r4-full16-review-capture-review-observe-09",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-10",
+      "label": "r4-full16-review-capture-review-observe-10",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-11",
+      "label": "r4-full16-review-capture-review-observe-11",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r4-full16-review-capture-review-observe-12",
+      "label": "r4-full16-review-capture-review-observe-12",
+      "file": "checked-entries/capture-review.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-01",
+      "label": "r4-full16-preview-read-preview-idle-observe-01",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-02",
+      "label": "r4-full16-preview-read-preview-idle-observe-02",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-03",
+      "label": "r4-full16-preview-read-preview-idle-observe-03",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-04",
+      "label": "r4-full16-preview-read-preview-idle-observe-04",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-05",
+      "label": "r4-full16-preview-read-preview-idle-observe-05",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-06",
+      "label": "r4-full16-preview-read-preview-idle-observe-06",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-07",
+      "label": "r4-full16-preview-read-preview-idle-observe-07",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-08",
+      "label": "r4-full16-preview-read-preview-idle-observe-08",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-09",
+      "label": "r4-full16-preview-read-preview-idle-observe-09",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-10",
+      "label": "r4-full16-preview-read-preview-idle-observe-10",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-11",
+      "label": "r4-full16-preview-read-preview-idle-observe-11",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r4-full16-preview-read-preview-idle-observe-12",
+      "label": "r4-full16-preview-read-preview-idle-observe-12",
+      "file": "r4-full16-preview/read-preview-idle.ps1",
+      "ordinal": 12
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-01",
+      "label": "r16-control-read-preview-ready-observe-01",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 1
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-02",
+      "label": "r16-control-read-preview-ready-observe-02",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 2
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-03",
+      "label": "r16-control-read-preview-ready-observe-03",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 3
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-04",
+      "label": "r16-control-read-preview-ready-observe-04",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 4
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-05",
+      "label": "r16-control-read-preview-ready-observe-05",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 5
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-06",
+      "label": "r16-control-read-preview-ready-observe-06",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 6
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-07",
+      "label": "r16-control-read-preview-ready-observe-07",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 7
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-08",
+      "label": "r16-control-read-preview-ready-observe-08",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 8
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-09",
+      "label": "r16-control-read-preview-ready-observe-09",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 9
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-10",
+      "label": "r16-control-read-preview-ready-observe-10",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 10
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-11",
+      "label": "r16-control-read-preview-ready-observe-11",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 11
+    },
+    {
+      "id": "r16-control-read-preview-ready-observe-12",
+      "label": "r16-control-read-preview-ready-observe-12",
+      "file": "r16-control/read-preview-ready.ps1",
+      "ordinal": 12
+    }
+  ],
+  "businessReplays": 0,
+  "vmActions": 0,
+  "productStarted": false,
+  "archives": [
+    {
+      "kind": "step03",
+      "sha256": "4f67f9f9d4f5bd39fa6dc48e1af7348680c1bea6fef9c8d2deea386c5e08785d",
+      "bytes": 116605
+    },
+    {
+      "kind": "helpers",
+      "sha256": "e413dead1c82524386b33ce7f6989cd3a09f34a69d2389936d22bc79a47a1827",
+      "bytes": 161224
+    },
+    {
+      "kind": "external",
+      "sha256": "e1b317043a0b825b438bcfb68e05dc8189d26b64ff5c167eea5cf7aa73365331",
+      "bytes": 65117
+    }
+  ]
+}

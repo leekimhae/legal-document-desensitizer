@@ -1,0 +1,59 @@
+{
+  "status": "ROUND16_HOST_REVISION_02_PREPARED_NOT_BUSINESS",
+  "run": "full16-20261116-01",
+  "round": 16,
+  "previousRoot": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r16-preparation",
+  "outputRoot": "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r16-preparation-hostfix02",
+  "previousTableSha256": "283a22c1abe5b56e9ae42ab23a30d58d0d4ca38d8c0f1041f8dd4c67d5103fe0",
+  "callTableSha256": "0023f0ab62a2d996cc499b4fb288cae65e882df0ad2e473e5839dedcc47200bb",
+  "sourceManifestSha256": "94dd8a380fa105df54379e2fa14c878349a7d143dc0f2389fe7731aa398ff92c",
+  "unchangedSourceFiles": 195,
+  "unchangedPowerShellFiles": 182,
+  "unchangedArchives": 3,
+  "archives": [
+    {
+      "kind": "step03",
+      "file": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\tool-preparation\\R16-step03-tools.zip",
+      "bytes": 116605,
+      "sha256": "4f67f9f9d4f5bd39fa6dc48e1af7348680c1bea6fef9c8d2deea386c5e08785d"
+    },
+    {
+      "kind": "helpers",
+      "file": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\tool-preparation\\helper-package\\helper-libs.zip",
+      "bytes": 161224,
+      "sha256": "e413dead1c82524386b33ce7f6989cd3a09f34a69d2389936d22bc79a47a1827"
+    },
+    {
+      "kind": "external",
+      "file": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\tool-preparation\\external-tools.zip",
+      "bytes": 65117,
+      "sha256": "e1b317043a0b825b438bcfb68e05dc8189d26b64ff5c167eea5cf7aa73365331"
+    }
+  ],
+  "changedHostFiles": [
+    {
+      "file": "stage-current-proof.mjs",
+      "beforeSha256": "cda734d8894f60ffca4a00947b5e7e2113fd73ca9affefe5441260724d56c085",
+      "afterSha256": "124a9ae27dc1886eaf27a0321f28029ecf2704571023354814eeb8d9d5c1282b"
+    }
+  ],
+  "auditorDependencyFiles": 132,
+  "inventoryFiles": 350,
+  "prerequisiteEvidence": [
+    {
+      "file": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\preflight-binding.json",
+      "bytes": 52508,
+      "sha256": "63ec877cd64c1db4db3d3aa3ec675da228eea0dc9013c4a3e56d30ddffb6cdfd",
+      "rerun": false
+    },
+    {
+      "file": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\tool-preparation\\remote-stage-01\\remote-21-dependency-check.json",
+      "bytes": 1629,
+      "sha256": "83b2780598696e597bdfbc08dcfcd1c4b03f1059535b0dc74a199dc49e4c3b04",
+      "rerun": false
+    }
+  ],
+  "businessStarted": false,
+  "productStarted": false,
+  "vmActions": 0
+}

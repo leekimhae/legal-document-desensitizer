@@ -1,0 +1,35 @@
+. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'step1-lib.ps1'))))
+$Product=Get-StepProcess
+$case=Find-StepCase
+if(!$case) {
+    $dialog=Get-StepDialog $FolderTitle
+    if(!$dialog -and !(Test-Path -LiteralPath (Join-Path $RunDir 'create-intent.json'))){
+        if(Test-Path -LiteralPath $ExpectedRoot){throw "PUBLISH_ROOT_ALREADY_EXISTS $ExpectedRoot"}
+        [void][IO.Directory]::CreateDirectory($PublishParent)
+        $null=Wait-StepControl '案件与工作区' Button
+        $null=Set-R16CaseLabel $CaseLabel
+        $button=Wait-StepControl '^创建工作区$' Button
+        Save-StepEvidence 'create-intent.json' ([ordered]@{utc=[DateTime]::UtcNow.ToString('o');product=$Product;caseLabel=$CaseLabel;expectedPublishRoot=$ExpectedRoot})
+        Invoke-StepElement $button
+    }
+    if(!(Test-Path -LiteralPath (Join-Path $RunDir 'parent-intent.json'))){
+        $dialog=Wait-StepDialog $FolderTitle
+        $null=Set-R16NativePath $FolderTitle $PublishParent
+        $button=Find-R16Element $dialog '.*' '' '1'
+        if($button.Current.ControlType.ProgrammaticName -notin 'ControlType.Button','ControlType.SplitButton'){throw 'PUBLISH_CONFIRM_NOT_A_BUTTON'}
+        Save-StepEvidence 'parent-intent.json' ([ordered]@{utc=[DateTime]::UtcNow.ToString('o');selected=$PublishParent;button=$button.Current.Name})
+        Invoke-StepElement $button
+    }
+    $w=[Diagnostics.Stopwatch]::StartNew()
+    do {
+        $case=Find-StepCase
+        if($case){break}
+        $tree=Get-R16Tree
+        $errorRows=@($tree.elements|Where-Object {$_.name -match '[（(][A-Z][A-Z_]+[）)]|已阻止继续处理'}|ForEach-Object {$_.name})
+        if($errorRows.Count){throw ($errorRows -join ' | ')}
+        Start-Sleep -Milliseconds 240
+    }while($w.Elapsed.TotalSeconds -lt 28)
+}
+if(!$case){throw 'NEW_CASE_NOT_YET_OBSERVED'}
+if(!(Test-Path -LiteralPath (Join-Path $RunDir 'positive-case.json'))){Save-StepEvidence 'positive-case.json' $case}
+[ordered]@{stage='new-case';product=$Product;workspace=$case}

@@ -1,0 +1,23 @@
+✔ current scan transfer validates six sources and every saved raw evidence digest (8.8557ms)
+✔ old-round, compatibility, wrong-workspace and fabricated proof do not qualify for transfer (0.7301ms)
+✔ proof transfer binds the exact current-round guest root, artifact base and start once (0.6034ms)
+✔ prepare rejects an old guest root before looking for business evidence or importing the auditor (22.5656ms)
+✔ auditor static import closure pins external TS and the actual zod ESM files without importing them (62.4825ms)
+✔ an unlisted or changed transitive module and changed package exports fail before auditor import (74.6778ms)
+✔ dynamic import and an unsupported bare package cannot silently leave the pinned closure (15.9507ms)
+✔ host revision preserves all staged inputs and source pins while replacing only its proof helper and adding audit closure pins (355.0255ms)
+✔ host revision rejects a changed audit dependency before creating new output (43.6216ms)
+✔ revision03 adds exactly twelve explicit observation aliases per vetted file and exact receipt readbacks (7.0681ms)
+✔ revision03 preserves all source inventory, source manifest and archive hashes while remaining host-only (45.2902ms)
+{"status":"TRANSFER_SET_PREPARED","files":21,"entrypoints":15,"manifestSha256":"b04ab6273f30552c79b0f1bc999a686b4663643b7f1f03a327b95770529aec9e","destination":"C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{1663de9c-884c-4874-b027-36cac88642a2}\\Temp\\wb08-r16-tools-PzQ1yY\\tool-preparation\\step03-transfer","businessStarted":false}
+✔ round16 rebinding updates numeric guards and word forms without changing product hashes (0.7334ms)
+✔ stored ZIP emits UTF8 leaf names, valid standard headers and exact member bytes (6.1878ms)
+✔ fresh round16 preparation regenerates all source, dependency, wrapper and archive bindings without dispatch (672.2259ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 901.733

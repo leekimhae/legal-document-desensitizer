@@ -1,0 +1,2 @@
+. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'later-ui.ps1'))))
+Invoke-R16LaterAction '读取映射状态' 'step08-status'

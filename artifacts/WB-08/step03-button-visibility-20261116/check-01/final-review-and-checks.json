@@ -1,0 +1,70 @@
+{
+  "review": {
+    "critical": 0,
+    "important": 0,
+    "sourceVersion": "frozen-source-manifest-02.json",
+    "guestHarnessAccepted": true,
+    "finalRawEvidenceGapClosed": true,
+    "finalRawEvidence": {
+      "verdict": "ACCEPTED_WITH_SCOPE_LIMITS",
+      "critical": 0,
+      "important": 0,
+      "scanSequenceOne": true,
+      "sameOperationLedgerPendingCommitted": true,
+      "oldStatePreserved": true,
+      "fullR4Covered": false
+    }
+  },
+  "preparationErrors": [
+    {
+      "phase": "Local postgeneration checker called under PS7",
+      "raw": "WB08 dependencies failed; missing=[]; mismatches=[manifest/root: invalid or empty dependency manifest]; parseErrors=[]",
+      "reason": "PS7 ConvertFrom-Json integer type differs from the required PS5.1 int manifest gate",
+      "correction": "No checker changes; same manifest under actual PS5.1 passes11, loadedToolScripts0"
+    },
+    {
+      "phase": "Local supplemental checker URL path",
+      "raw": "ENOENT: no such file or directory, open E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.../local-two-entry-ps5.stdout.json",
+      "preservedSource": "guest-preparation/check-two-entry-ps5-url-path-failed.mjs",
+      "correction": "Use fileURLToPath"
+    },
+    {
+      "phase": "Unnecessary local policy query after checker",
+      "raw": "Get-ExecutionPolicy found in Microsoft.PowerShell.Security but module could not be loaded",
+      "preservedRaw": "guest-preparation/local-two-entry-ps5.stderr.log",
+      "preservedSource": "guest-preparation/check-two-entry-ps5-policy-query-failed.mjs",
+      "correction": "Removed unrelated local policy query; guest actual policy context was independently captured"
+    },
+    {
+      "phase": "Diagnostic fetch label",
+      "raw": "Error: LABEL",
+      "reason": "Source basename uses upper-case UTC T/Z while bridge label allows lower-case",
+      "correction": "Kept guest original name, used lower-case host aliases"
+    },
+    {
+      "phase": "Direct fetch of new case container",
+      "raw": {
+        "requestId": "c72ad705f7b74c50b8e86edc1c7836d6",
+        "ok": false,
+        "data": null,
+        "error": "REQUEST_FAILED",
+        "time": "2026-11-16T14:47:17.9158121+08:00"
+      },
+      "reason": "Requested case path outside the configured Public Documents transport root",
+      "correction": "After normal close, copy-only archive in permitted new special run root; total/member SHA/CRC verified"
+    },
+    {
+      "phase": "Final navigation budget",
+      "raw": "docs/项目导航.md exceeds its startup reading budget (8192 bytes)",
+      "correction": "Removed one historical index link; preserved the document; reran only failing budget test and passed",
+      "logs": [
+        "local-tests/navigation-final.log",
+        "local-tests/navigation-budget-green.log"
+      ]
+    }
+  ],
+  "guestBusinessReplayed": false,
+  "guestPolicyChanged": false,
+  "fullR4Started": false,
+  "round15Started": false
+}

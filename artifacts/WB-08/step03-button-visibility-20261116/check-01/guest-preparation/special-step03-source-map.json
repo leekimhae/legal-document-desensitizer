@@ -1,0 +1,141 @@
+{
+  "status": "SPECIAL_TWO_ENTRY_PREPARED_NOT_EXECUTED",
+  "run": "button-visibility-20261116-01",
+  "guestToolRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\button-visibility-20261116-01\\step03-tools",
+  "entries": [
+    "load-policy.ps1",
+    "run-recognition-once.ps1"
+  ],
+  "files": 11,
+  "sourceMap": [
+    {
+      "name": "load-policy.ps1",
+      "bytes": 2577,
+      "sha256": "9a1f8e1c820fcba1be3cacc5d7c7d34a294ed30ca0222376275769666c852393",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\load-policy.ps1",
+      "canonicalSha256": "9a1f8e1c820fcba1be3cacc5d7c7d34a294ed30ca0222376275769666c852393",
+      "canonicalBytes": 2577,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "review-ui.ps1",
+      "bytes": 27329,
+      "sha256": "4026cd6147344f9c37748d49a9825b64bf62e9d58ffc9fdae8bb164c4ed3500d",
+      "dependencies": [
+        "controls.ps1",
+        "round-bindings.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\review-ui.ps1",
+      "canonicalSha256": "62642ef4e207eaa3525c91ba9b12eb7eeaa999044d21ecf11a1f8ec98d06d169",
+      "canonicalBytes": 23059,
+      "scopeOnlyTransform": true
+    },
+    {
+      "name": "controls.ps1",
+      "bytes": 17204,
+      "sha256": "5e724841fce3d5a2c9cea48b058d9c9e1501fbd0980d721488fcf4f30ea9aa12",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\controls.ps1",
+      "canonicalSha256": "5e724841fce3d5a2c9cea48b058d9c9e1501fbd0980d721488fcf4f30ea9aa12",
+      "canonicalBytes": 17204,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "c25e7b2eb21f25109c06f5bf39dcb7b14cf5494ba9499254d0dbdee0c01946a9",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full12-20261115-01\\tool-preparation\\stopped-tools-snapshot\\r4-full12-review\\round-bindings.ps1",
+      "canonicalSha256": "c25e7b2eb21f25109c06f5bf39dcb7b14cf5494ba9499254d0dbdee0c01946a9",
+      "canonicalBytes": 3798,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "bytes": 3237,
+      "sha256": "93006c3be01dee5da844027c0674dfba9f72b7a3437dadbc1cec07f46cfbdfad",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\step03-assertions.ps1",
+      "canonicalSha256": "93006c3be01dee5da844027c0674dfba9f72b7a3437dadbc1cec07f46cfbdfad",
+      "canonicalBytes": 3237,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "bytes": 1260,
+      "sha256": "36838dcce6aa37c6c46069cb22d340a49fe2a0b421652caec3d567891e2f9d23",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\scripts\\run-recognition-once.ps1",
+      "canonicalSha256": "36838dcce6aa37c6c46069cb22d340a49fe2a0b421652caec3d567891e2f9d23",
+      "canonicalBytes": 1260,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": [],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\verify-dependencies.ps1",
+      "canonicalSha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "canonicalBytes": 5375,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ],
+      "source": "E:\\CodexData\\Projects\\2026案件脱敏软件\\tools\\wb08\\r4-step03\\invoke-checked-step03.ps1",
+      "canonicalSha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "canonicalBytes": 2495,
+      "scopeOnlyTransform": false
+    },
+    {
+      "name": "special-config.json",
+      "bytes": 2106,
+      "sha256": "db55d9df55447dd13196f3c8420c044bfca3b3784bf98d82a38e2b39da7c1bd0",
+      "dependencies": [],
+      "source": "Actual new special runtime proof/config; copied as reference into separate new step03-tools root"
+    },
+    {
+      "name": "step01-materials.json",
+      "bytes": 3480,
+      "sha256": "796390549b2dbc69a8b49fad5721d6d8768c95fab8cc019c7e9c02d5c47f4111",
+      "dependencies": [],
+      "source": "Actual new special runtime proof/config; copied as reference into separate new step03-tools root"
+    },
+    {
+      "name": "parse-proof.json",
+      "bytes": 1137,
+      "sha256": "dd82f081f2b202d394914f45aa40fe9a9dcdadae55a7173ab10a4b4b363631db",
+      "dependencies": [],
+      "source": "Actual new special runtime proof/config; copied as reference into separate new step03-tools root"
+    }
+  ],
+  "scopeTransform": {
+    "functionName": "Get-R12Scope",
+    "start": 217,
+    "end": 1103,
+    "originalFunctionSha256": "476331e39332eab5ecc17cd9644a85d668dac73b11009d88cea8b941938a9d3e",
+    "replacementFunctionSha256": "c15a05543e8859445d18212dc44741816c1db709da5a501890438cb24146c5ec",
+    "prefixSha256": "539112d7c3b182cb22210a7f339f68ed28344a74abeb9b21f2c9c955bef4cac5",
+    "suffixSha256": "2641664904ccc51e9955c538556758711813912abeaf0a26edb27eef5aad8cef",
+    "outsideFunctionUnchanged": true
+  },
+  "frozenSourceManifest": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\step03-button-visibility-20261116\\check-01\\local-tests\\frozen-source-manifest-02.json",
+  "frozenSourceManifestSha256": "b95bb7de31f3cc4237910469a651d6ebf9d49aa9198c1076cdb6f22245df636c",
+  "manifestSha256": "d4e5703b8bc844f54a6f0ac574af25e299e9ac9b5863761f1a55718f4d15349f",
+  "archiveSha256": "b3c1c5eab1ca39e4859a78a1d87198e47b8d164ade07089ba3fbf87c86bbbd1f",
+  "canonicalR4SixDocumentGuardsChanged": false,
+  "fullR4Toolset": false,
+  "productOrBusinessExecuted": false
+}

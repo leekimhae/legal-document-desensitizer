@@ -1,0 +1,90 @@
+{
+    "started":  "2026-11-16T06:47:59.0232542Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\step03-button-visibility-20261116\\check-01\\actual\\capture-final-tool-facts.ps1",
+    "expectedRemoteSha256":  "43860a21de6a3e762feb0b669c500e16158366b36e13ed7dff22883c071f506c",
+    "remoteSha256":  "43860a21de6a3e762feb0b669c500e16158366b36e13ed7dff22883c071f506c",
+    "output":  [
+                   {
+                       "status":  "REMOTE_TWO_ENTRY_POST_ACTION_FACTS",
+                       "postActionSnapshot":  true,
+                       "report":  {
+                                      "status":  "DEPENDENCIES_PASS",
+                                      "filesChecked":  11,
+                                      "missing":  [
+
+                                                  ],
+                                      "mismatches":  [
+
+                                                     ],
+                                      "parseErrors":  [
+
+                                                      ],
+                                      "loadedToolScripts":  0,
+                                      "businessStarted":  false
+                                  },
+                       "fileFacts":  [
+                                         {
+                                             "name":  "load-policy.ps1",
+                                             "bytes":  2577,
+                                             "sha256":  "9a1f8e1c820fcba1be3cacc5d7c7d34a294ed30ca0222376275769666c852393"
+                                         },
+                                         {
+                                             "name":  "review-ui.ps1",
+                                             "bytes":  27329,
+                                             "sha256":  "4026cd6147344f9c37748d49a9825b64bf62e9d58ffc9fdae8bb164c4ed3500d"
+                                         },
+                                         {
+                                             "name":  "controls.ps1",
+                                             "bytes":  17204,
+                                             "sha256":  "5e724841fce3d5a2c9cea48b058d9c9e1501fbd0980d721488fcf4f30ea9aa12"
+                                         },
+                                         {
+                                             "name":  "round-bindings.ps1",
+                                             "bytes":  3798,
+                                             "sha256":  "c25e7b2eb21f25109c06f5bf39dcb7b14cf5494ba9499254d0dbdee0c01946a9"
+                                         },
+                                         {
+                                             "name":  "step03-assertions.ps1",
+                                             "bytes":  3237,
+                                             "sha256":  "93006c3be01dee5da844027c0674dfba9f72b7a3437dadbc1cec07f46cfbdfad"
+                                         },
+                                         {
+                                             "name":  "run-recognition-once.ps1",
+                                             "bytes":  1260,
+                                             "sha256":  "36838dcce6aa37c6c46069cb22d340a49fe2a0b421652caec3d567891e2f9d23"
+                                         },
+                                         {
+                                             "name":  "verify-dependencies.ps1",
+                                             "bytes":  5375,
+                                             "sha256":  "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e"
+                                         },
+                                         {
+                                             "name":  "invoke-checked-step03.ps1",
+                                             "bytes":  2495,
+                                             "sha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a"
+                                         },
+                                         {
+                                             "name":  "special-config.json",
+                                             "bytes":  2106,
+                                             "sha256":  "db55d9df55447dd13196f3c8420c044bfca3b3784bf98d82a38e2b39da7c1bd0"
+                                         },
+                                         {
+                                             "name":  "step01-materials.json",
+                                             "bytes":  3480,
+                                             "sha256":  "796390549b2dbc69a8b49fad5721d6d8768c95fab8cc019c7e9c02d5c47f4111"
+                                         },
+                                         {
+                                             "name":  "parse-proof.json",
+                                             "bytes":  1137,
+                                             "sha256":  "dd82f081f2b202d394914f45aa40fe9a9dcdadae55a7173ab10a4b4b363631db"
+                                         }
+                                     ],
+                       "noBusinessCalled":  true
+                   }
+               ],
+    "finished":  "2026-11-16T06:47:59.4849589Z"
+}

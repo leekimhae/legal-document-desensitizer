@@ -1,0 +1,71 @@
+{
+    "started":  "2026-11-16T06:35:01.0675207Z",
+    "identity":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "success":  true,
+    "actualInput":  "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\step03-button-visibility-20261116\\check-01\\actual\\diagnose-startup-readonly.ps1",
+    "expectedRemoteSha256":  "39615f4b278a909be865577ccdbfe32259c872cc2e030d2e5b66acc6af65a52d",
+    "remoteSha256":  "39615f4b278a909be865577ccdbfe32259c872cc2e030d2e5b66acc6af65a52d",
+    "output":  [
+                   {
+                       "status":  "STARTUP_READ_ONLY",
+                       "utc":  "2026-11-16T06:35:01.2290036Z",
+                       "product":  [
+                                       {
+                                           "Id":  5180,
+                                           "CPU":  11.765625,
+                                           "WorkingSet64":  155623424,
+                                           "StartTime":  "\/Date(1794810757025)\/",
+                                           "Responding":  true
+                                       }
+                                   ],
+                       "processes":  [
+                                         {
+                                             "ProcessId":  5180,
+                                             "ParentProcessId":  6896,
+                                             "Name":  "electron.exe",
+                                             "CommandLine":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe C:\\PaddleCandidate-05\\CaseRedactor-Paddle"
+                                         },
+                                         {
+                                             "ProcessId":  8380,
+                                             "ParentProcessId":  5180,
+                                             "Name":  "electron.exe",
+                                             "CommandLine":  "\"C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\小李\\AppData\\Roaming\\法律文书脱敏助手\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1848,i,13486000741220608836,12451885110874123502,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1852,i,17542239045741735884,13552513588134631299,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1828 /prefetch:2"
+                                         },
+                                         {
+                                             "ProcessId":  5148,
+                                             "ParentProcessId":  5180,
+                                             "Name":  "electron.exe",
+                                             "CommandLine":  "\"C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"C:\\Users\\小李\\AppData\\Roaming\\法律文书脱敏助手\" --field-trial-handle=1848,i,13486000741220608836,12451885110874123502,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1852,i,17542239045741735884,13552513588134631299,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2036 /prefetch:11"
+                                         },
+                                         {
+                                             "ProcessId":  7388,
+                                             "ParentProcessId":  5180,
+                                             "Name":  "electron.exe",
+                                             "CommandLine":  "\"C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\小李\\AppData\\Roaming\\法律文书脱敏助手\" --app-path=\"C:\\PaddleCandidate-05\\CaseRedactor-Paddle\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=18360938726 --field-trial-handle=1848,i,13486000741220608836,12451885110874123502,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1852,i,17542239045741735884,13552513588134631299,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2504 /prefetch:1"
+                                         }
+                                     ],
+                       "stdout":  [
+
+                                  ],
+                       "stderr":  [
+
+                                  ],
+                       "network":  [
+                                       {
+                                           "Name":  "Ethernet0",
+                                           "Status":  "Disconnected"
+                                       }
+                                   ],
+                       "intentFiles":  [
+                                           {
+                                               "Name":  "product-launch.intent.json",
+                                               "Length":  405
+                                           }
+                                       ],
+                       "businessCalled":  false
+                   }
+               ],
+    "finished":  "2026-11-16T06:35:02.5057571Z"
+}

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const base=path.dirname(fileURLToPath(import.meta.url));
+const root=path.resolve(base,'step03-transfer');
+const quote=s=>"'"+s.replaceAll("'","''")+"'";
+const code=`$ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$tr=${quote(root)};$m=Get-Content (Join-Path $tr 'manifest.json') -Raw|ConvertFrom-Json;$report=& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $tr 'verify-dependencies.ps1'),[Text.Encoding]::UTF8))) -ToolRoot $tr -ManifestPath (Join-Path $tr 'manifest.json') -EntryFile 'load-policy.ps1';[ordered]@{psVersion=$PSVersionTable.PSVersion.ToString();schemaNumberType=$m.schemaVersion.GetType().FullName;effectivePolicy=(Get-ExecutionPolicy).ToString();processPolicy=$env:PSExecutionPolicyPreference;report=$report}|ConvertTo-Json -Depth 25`;
+const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>k.toLowerCase()!=='psexecutionpolicypreference'));
+const result=spawnSync('C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',['-NoProfile','-NonInteractive','-STA','-EncodedCommand',Buffer.from(code,'utf16le').toString('base64')],{env,encoding:'utf8',windowsHide:true});
+fs.writeFileSync(path.join(base,'local-two-entry-ps5.stdout.json'),result.stdout,{flag:'wx'});
+fs.writeFileSync(path.join(base,'local-two-entry-ps5.stderr.log'),result.stderr,{flag:'wx'});
+if(result.status!==0)throw Error(result.stderr);
+const observed=JSON.parse(result.stdout);
+if(observed.report.status!=='DEPENDENCIES_PASS'||observed.report.filesChecked!==11)throw Error('LOCAL_CHECK_FAILED');
+console.log(JSON.stringify(observed));

@@ -1,0 +1,46 @@
+{
+  "kind": "R15_BEFORE_CASE_CAPTURE_SOURCE_ONLY",
+  "run": "full15-20261116-01",
+  "round": 15,
+  "guestExecuted": false,
+  "scope": "Only RunDir copied; old cases read for filenames/size/SHA only; no case, step01 or product action created.",
+  "selectedCommonFunctions": [
+    "Get-R15Sha",
+    "Write-R15CloseoutJsonNew",
+    "Assert-R15PlainPath",
+    "Read-R15CheckedJson",
+    "Get-R15FrozenUnion",
+    "Get-R15PreservedCaseProof",
+    "Get-R15CandidateProcesses",
+    "Get-R15PlainFiles"
+  ],
+  "sources": [
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full15-20261116-01/closeout-preparation/templates/closeout-common.ps1",
+      "bytes": 11486,
+      "sha256": "c7a3f0f8a27ec2c30142bbb0c121e94f94f54455e2f2cad4660131812b60c5dd"
+    },
+    {
+      "path": "artifacts/WB-08/r4-full-candidate-20261113/full15-20261116-01/closeout-preparation/old-evidence-baseline-plan.json",
+      "bytes": 47885,
+      "sha256": "d2ee7b2812a29101a2fe4ae09b9a2af9b028b74a056f7bea669af8f020ffd107"
+    },
+    {
+      "path": ".task-work/r15-control/capture-before-case.body.ps1",
+      "bytes": 12459,
+      "sha256": "bb6773a53b2a22ff7f9526e5161c8161fe4d16bcbc204b4adf0b02eab814151a"
+    },
+    {
+      "path": ".task-work/r15-control/freeze-before-case-02.mjs",
+      "bytes": 2617,
+      "sha256": "5cda034d15feac579942a02389e3d6c8439b7b21627abf588043624939b2876e"
+    }
+  ],
+  "output": {
+    "path": "artifacts/WB-08/r4-full-candidate-20261113/full15-20261116-01/closeout-preparation/capture-before-case-02.ps1",
+    "bytes": 80487,
+    "sha256": "d7d6dd1d22db498cb0755bb2df70f92ffe836745e301b7af9d1df10e05bbbe29"
+  },
+  "preflightSha256": "b241069e2e8d81a7a7ea19e04d67ea9b597498242707c4de1867532c8741da8b",
+  "annexSha256": "eaca71eac088ff3e27bf38a1efd25712b9a2339872b7bb76a0e4453258cc9296"
+}

@@ -1,0 +1,11 @@
+file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/r15-preparation/r4-full15/bridge.mjs:18
+ for(const other of extras){const n=path.basename(other).toLowerCase();if(seen.has(n))throw Error('STAGED_NAME_COLLISION '+n);seen.add(n);}
+                                                                                            ^
+
+Error: STAGED_NAME_COLLISION action-create-positive.ps1
+    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/r15-preparation/r4-full15/bridge.mjs:18:93
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

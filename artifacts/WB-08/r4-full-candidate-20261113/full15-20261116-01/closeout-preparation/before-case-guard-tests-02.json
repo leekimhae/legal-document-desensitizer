@@ -1,0 +1,160 @@
+{
+  "kind": "LOCAL_PURE_GUARD_AND_SYNTAX_TEST_ONLY",
+  "guestExecuted": false,
+  "scriptSha256": "d7d6dd1d22db498cb0755bb2df70f92ffe836745e301b7af9d1df10e05bbbe29",
+  "passed": 25,
+  "failed": 0,
+  "parserErrors": 0,
+  "tests": [
+    {
+      "name": "actual-zero-case-shape-accepted",
+      "expectedReject": false,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "ordinary-original-flags-accepted",
+      "expectedReject": false,
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "wrong-pid-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "wrong-start-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "old-round-receipt-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "force-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "case-created-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "step01-found-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "live-product-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "network-up-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "output-file-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "new-workspace-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "missing-workspace-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "incomplete-freeze-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "changed-directory-id-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "changed-directory-acl-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "old-pin-changed-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "old-evidence-changed-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "old-case-changed-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ACTUAL_BEFORE_CASE_CLOSE_RECEIPT_REQUIRED"
+    },
+    {
+      "name": "elevated-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ORDINARY_PS5_POLICY_CONTEXT_REQUIRED"
+    },
+    {
+      "name": "ps7-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ORDINARY_PS5_POLICY_CONTEXT_REQUIRED"
+    },
+    {
+      "name": "mta-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ORDINARY_PS5_POLICY_CONTEXT_REQUIRED"
+    },
+    {
+      "name": "executionpolicy-flag-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ORIGINAL_FLAGS_NO_BYPASS_REQUIRED"
+    },
+    {
+      "name": "process-env-policy-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_ORDINARY_PS5_POLICY_CONTEXT_REQUIRED"
+    },
+    {
+      "name": "scope-policy-changed-rejected",
+      "expectedReject": true,
+      "pass": true,
+      "error": "R15_FIVE_UNDEFINED_SCOPES_REQUIRED"
+    }
+  ]
+}

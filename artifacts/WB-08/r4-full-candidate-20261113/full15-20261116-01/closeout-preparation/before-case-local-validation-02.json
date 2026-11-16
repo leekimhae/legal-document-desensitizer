@@ -1,0 +1,28 @@
+{
+  "kind": "R15_BEFORE_CASE_LOCAL_VALIDATION_SCOPE",
+  "guestExecuted": false,
+  "productExecuted": false,
+  "gitUsedForChanges": false,
+  "script": "capture-before-case-02.ps1",
+  "sha256": "d7d6dd1d22db498cb0755bb2df70f92ffe836745e301b7af9d1df10e05bbbe29",
+  "bytes": 80487,
+  "pureGuardTests": 25,
+  "pureGuardFailures": 0,
+  "parserErrors": 0,
+  "successfulHostTestPsVersion": "7.6.9",
+  "successfulHostTestScope": "Only two pure assertion functions extracted through AST. Capture main body not invoked.",
+  "windowsPowerShellAttempt": {
+    "flags": "-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand",
+    "result": "INCONCLUSIVE_HOST_LAUNCH",
+    "toolExitCode": -1,
+    "output": "",
+    "resultFileCreated": false,
+    "noPs5SuccessClaim": true
+  },
+  "independentReview": {
+    "critical": 0,
+    "important": 0,
+    "scope": "Final-02 bytes/hash and postcopy network/context/UUID/normalclose binding; metadata-only oldcase reading; RunDir-only copying."
+  },
+  "remaining": "Root sole ordinary guest execution and independent validation of actual fetched ZIP. No business retry."
+}

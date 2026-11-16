@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "run": "full17-20261116-01",
+  "kind": "ROUND17_HOST_COMPARISON_TOOL_READY_NOT_EXECUTED",
+  "actualOldRootsCompared": false,
+  "baselineSha256": "c0df10b8b49a89f4ee75e7e00c88ff942e151a2688952e73742bb0bc1d0f0f3a",
+  "expectedCounts": {
+    "roots": 3,
+    "directories": 422,
+    "files": 5545,
+    "links": 0
+  },
+  "fixtures": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "subsequentAffectedPathCheck": 1,
+    "nativeJunction": "EPERM preserved; reparse lstat boundary modeled without following it"
+  },
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "command": "node tools/wb08/r4-round17/check-host-preservation.mjs",
+  "result": "host-preservation/final-host-comparison.json; exclusive create, after business closes only",
+  "files": [
+    {
+      "name": "check-host-preservation.mjs",
+      "source": "tools/wb08/r4-round17/check-host-preservation.mjs",
+      "bytes": 8891,
+      "sha256": "c36c78c83b5940b54a218efcfe6e64676d5a104ac3acbfd87748c71e8d7fc08b"
+    },
+    {
+      "name": "wb08-r17-host-preservation.test.mjs",
+      "source": "tests/product/wb08-r17-host-preservation.test.mjs",
+      "bytes": 6599,
+      "sha256": "57154c44691db4c202352d99b74947ff8d0960dad4414eaa116858f2044746ea"
+    },
+    {
+      "name": "tests-red.log",
+      "source": ".task-work/wb08-r17-host-preservation-red.log",
+      "bytes": 7354,
+      "sha256": "ec815e6c4a33e9a4c1360722cdd1f4c770d4cafba2468cd151efadc72a34665b"
+    },
+    {
+      "name": "tests-native-junction-EPERM.log",
+      "source": ".task-work/wb08-r17-host-preservation-green.log",
+      "bytes": 2160,
+      "sha256": "4a393606d3d27a4adf650b54195a4febda0faae3c22cd021ee87dfe8797ce942"
+    },
+    {
+      "name": "tests-six-green.log",
+      "source": ".task-work/wb08-r17-host-preservation-green-02.log",
+      "bytes": 702,
+      "sha256": "d81877aefbc333a3aa1c748714a9b41984ac51e98c31fd52a62de2c8999e9fb8"
+    },
+    {
+      "name": "tests-path-final.log",
+      "source": ".task-work/wb08-r17-host-preservation-path-final.log",
+      "bytes": 208,
+      "sha256": "4df5c2124f4e151d493ee4ca9c8bf22b86982248c0512d8b76d95373a7c8a3d2"
+    },
+    {
+      "name": "lint-final.log",
+      "source": ".task-work/wb08-r17-tools-lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

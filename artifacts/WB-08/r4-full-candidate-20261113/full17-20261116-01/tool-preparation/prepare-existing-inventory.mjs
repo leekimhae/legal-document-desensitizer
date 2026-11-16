@@ -1,0 +1,21 @@
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+const a=path.dirname(fileURLToPath(import.meta.url)),round=path.dirname(a),sha=b=>createHash('sha256').update(b).digest('hex'),rows=[],fixtures=path.join(a,'existing-fixture-bytes');fs.mkdirSync(fixtures);
+const add=(name,bytes,source)=>{if(rows.some(r=>r.name.toLowerCase()===name.toLowerCase()))throw Error('DUPLICATE_EXISTING_LEAF');rows.push({name,bytes:bytes.length,sha256:sha(bytes),source});fs.writeFileSync(path.join(fixtures,name),bytes,{flag:'wx'});};
+const receiptPath=path.join(round,'bridge-stage-helper-libs.json'),receiptBytes=fs.readFileSync(receiptPath),receipt=JSON.parse(receiptBytes.toString('utf8').replace(/^\uFEFF/u,''));
+const inputPath=path.join(round,'input-stage-helper-libs.json'),input=JSON.parse(fs.readFileSync(inputPath,'utf8'));
+const h=JSON.parse(fs.readFileSync(path.join(a,'helper-package/staging/helper-libs-manifest.json'),'utf8'));
+if(!receipt.success||receipt.output.length!==1||receipt.output[0].status!=='STAGED'||receipt.output[0].run!=='full17-20261116-01'||receipt.output[0].businessCalls!==0||receipt.output[0].productStarted!==false||receipt.expectedRemoteSha256!==receipt.remoteSha256||receipt.remoteSha256!==input.actualInput.hostSha256||receipt.output[0].members.length!==28)throw Error('PREPARATION_RECEIPT_REQUIRED');
+for(const row of h.members){const actual=receipt.output[0].members.find(x=>x.name===row.name);if(!actual||actual.bytes!==row.bytes||actual.sha256!==row.sha256)throw Error('HELPER_RECEIPT_DIFFERS '+row.name);add(row.name,fs.readFileSync(path.join(a,'helper-package/staging',row.name)),'helper02-manifest-and-actual-STAGED-receipt');}
+for(const name of ['helper-libs.zip','helper-libs-expected.json'])add(name,fs.readFileSync(path.join(a,'helper-package',name)),'helper02-delivered-exact-bytes');
+add('helper-libs-manifest.json',fs.readFileSync(path.join(a,'helper-package/staging/helper-libs-manifest.json')),'helper02-extracted-manifest');
+add('preflight-binding.json',fs.readFileSync(path.join(round,'preflight-binding.json')),'actual-preflight-preserved-by-root');
+add('bridge-stage-helper-libs.json',receiptBytes,'actual-guest-receipt-fetched-by-root');
+const actionName=path.win32.basename(input.actualInput.guestPath),token=/^action-stage-helper-libs-([a-f0-9-]{36})\.ps1$/u.exec(actionName)?.[1];if(!token)throw Error('PREPARATION_ACTION_ID');
+const binding=JSON.parse(fs.readFileSync("E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\r17-preparation-01\\binding.json",'utf8'));if(!binding.session)throw Error('BOUND_SESSION_REQUIRED');const outbox=path.join(binding.session,'outbox');
+const actionBytes=fs.readFileSync(path.join(outbox,token+'-'+actionName));if(sha(actionBytes)!==receipt.remoteSha256)throw Error('PREPARATION_ACTION_PIN');add(actionName,actionBytes,'actual-bridge-input-and-outbox');
+const transports=fs.readdirSync(outbox).filter(n=>n.startsWith(token+'-transport-')&&n.endsWith('.ps1'));if(transports.length!==1)throw Error('ONE_PREPARATION_TRANSPORT_REQUIRED');
+add(transports[0].slice(token.length+1),fs.readFileSync(path.join(outbox,transports[0])),'actual-bridge-preparation-transport');
+add('stage-helper-libs.claim.json',Buffer.from(JSON.stringify({run:'full17-20261116-01',label:'stage-helper-libs',actualInput:input.actualInput,claimedBeforeAction:true}),'utf8'),'exact-bridge-claim-construction-bound-to-input');
+if(rows.length!==36)throw Error('EXPECTED_36_EXACT_PREPARATION_FILES');
+const inventory={kind:'R17_PREPARATION_ONLY_EXACT_EXISTING_FILES',run:'full17-20261116-01',sourceReceiptSha256:sha(receiptBytes),businessStarted:false,productStarted:false,files:rows};
+const destination=path.join(a,'existing-preparation-inventory.json'),bytes=Buffer.from(JSON.stringify(inventory,null,2)+'\n');if(fs.existsSync(destination)){if(!fs.readFileSync(destination).equals(bytes))throw Error('EXISTING_INVENTORY_WOULD_CHANGE');}else fs.writeFileSync(destination,bytes,{flag:'wx'});console.log(JSON.stringify({files:rows.length,sha256:sha(fs.readFileSync(destination))}));

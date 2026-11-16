@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "run": "full17-20261116-01",
+  "kind": "ROUND17_AUDITOR_REVISION02_VALIDATION",
+  "originalRevisionPreserved": true,
+  "businessOperations": 0,
+  "tests": {
+    "affected": 4,
+    "pass": 4,
+    "fail": 0
+  },
+  "snapshot": {
+    "step3Pass": false,
+    "requiresGroupingAudit": true
+  },
+  "toolRoot": "r17-preparation-02",
+  "files": [
+    {
+      "name": "auditor-source-manifest.json",
+      "source": ".task-work/r17-auditor-source-02/r4-full17-review/auditor-source-manifest.json",
+      "bytes": 2383,
+      "sha256": "2dbdb1e8699bf0abe26df7a48fef422f1748b0398dd248ff5d4fe8f97091549c"
+    },
+    {
+      "name": "snapshot-semantics-red.log",
+      "source": ".task-work/wb08-r17-snapshot-semantics-red.log",
+      "bytes": 22357,
+      "sha256": "9c13912e119360724855ef3f51327c03f1f0744b7c7a0ab054c696ce2d6e1125"
+    },
+    {
+      "name": "proof-root02-red.log",
+      "source": ".task-work/wb08-r17-proof-root02-red.log",
+      "bytes": 1222,
+      "sha256": "cbb4b7e436c0de77ddbaa71b6e1062a1abe6ffbf07a9b62137e3bddb489c1d4d"
+    },
+    {
+      "name": "affected-four-green.log",
+      "source": ".task-work/wb08-r17-snapshot-root02-green.log",
+      "bytes": 552,
+      "sha256": "1126f6b14955b3d673c1269d2b2d1c0a287c8ec9f94c04efd1dc9b19259763e9"
+    },
+    {
+      "name": "lint-final.log",
+      "source": ".task-work/wb08-r17-tools-lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stage-current-proof.mjs",
+      "source": "tools/wb08/r4-round17/stage-current-proof.mjs",
+      "bytes": 11077,
+      "sha256": "5628d121ca25ee657691a3c38857703a4268e568641ebf24e7e4cb96184eed4a"
+    }
+  ]
+}

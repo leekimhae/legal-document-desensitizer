@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "OBSERVED_TOOL_RESULT_SUMMARY_NOT_ORIGINAL_STDOUT",
+  "run": "full17-20261116-01",
+  "command": "node --test tests/product/wb08-r17-audit.test.mjs",
+  "tests": 9,
+  "pass": 9,
+  "fail": 0,
+  "durationMs": 5184.532,
+  "testRerunForArchiving": false,
+  "guestExecuted": false,
+  "OCRorProductFunctionExecuted": false,
+  "scope": [
+    "frozen R16 source lineage and retained six-document constraint",
+    "initial six Unicode source audit and live-PID binding",
+    "reject SPECIAL/old-round/compatibility/missing coverage/orphans/tampered bytes",
+    "normal resolve.decide second generation valid with six ledger rows",
+    "dynamic scoped snapshot counts and distinct grouping/review decisions",
+    "explicit R17 transfer root/run/round/once boundaries",
+    "complete current132/snapshot133 owning SHA closures",
+    "PS5.1 UTF8 ParseInput of new capture source"
+  ],
+  "sources": [
+    {
+      "file": "tools/wb08/r4-round17/prepare-auditor.mjs",
+      "bytes": 7165,
+      "sha256": "a61065cb71681f6360ded2ab73a2daa1af0bec2f2ea45176b98e049c62768a3b"
+    },
+    {
+      "file": "tools/wb08/r4-round17/stage-current-proof.mjs",
+      "bytes": 11077,
+      "sha256": "1ae9774faf006369a37b878e9c31bc5079bebe2edf4a842797a4df1e5a30cc51"
+    },
+    {
+      "file": "tools/wb08/r4-round17/snapshot-render-template.mjs",
+      "bytes": 10198,
+      "sha256": "882915065162a8a0ca0b72e03ca662a464a839b97913878482baaaeb04007def"
+    },
+    {
+      "file": "tests/product/wb08-r17-audit.test.mjs",
+      "bytes": 12332,
+      "sha256": "fb74bb8442ad74e33d9cea75c75e7393a9b49720444eea3d609197ebc98b9ce0"
+    },
+    {
+      "file": "tests/product/fixtures/wb08-r17-audit-fixture.mjs",
+      "bytes": 8487,
+      "sha256": "e458a8e460f7af24267040a74bcae1c6a2d3d89ecfbba87ae6d4ffdb4c97e413"
+    }
+  ],
+  "note": "Transcribed from the already observed tool-call result; no standalone original stdout log was written and none was reconstructed."
+}

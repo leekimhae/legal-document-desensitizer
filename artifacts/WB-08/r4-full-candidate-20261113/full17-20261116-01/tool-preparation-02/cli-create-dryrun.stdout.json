@@ -1,0 +1,26 @@
+{
+  "status": "DRY_RUN_PASS",
+  "tableSha256": "193f1a05073cab8b48e93cce29eb405040250e07707e2777c30f34afce277ad5",
+  "calls": 542,
+  "files": 392,
+  "call": {
+    "id": "create-positive",
+    "mode": "ui",
+    "label": "create-positive",
+    "file": "r17-control/resume-create.ps1",
+    "token": "e7bea64c-3a48-4003-9a6f-b6907d14b5d2",
+    "actionName": "action-create-positive-e7bea64c-3a48-4003-9a6f-b6907d14b5d2.ps1",
+    "receiptName": "bridge-create-positive.json",
+    "extras": [
+      {
+        "file": "r4-full17/action-create-positive.ps1",
+        "name": "action-create-positive.ps1"
+      }
+    ],
+    "transportNames": [
+      "transport-e7bea64c-3a48-4003-9a6f-b6907d14b5d2-1.ps1",
+      "transport-e7bea64c-3a48-4003-9a6f-b6907d14b5d2-2.ps1"
+    ]
+  },
+  "stoppedBefore": "binding/session/credentials/mkdir/stage/input/claim/once/RPC/process"
+}

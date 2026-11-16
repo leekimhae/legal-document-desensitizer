@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "run": "full17-20261116-01",
+  "round": 17,
+  "status": "PASS_NO_REMAINING_HOST_PREPARATION_BLOCKER",
+  "reviewedRoot": ".task-work/r17-preparation-02",
+  "callTableSha256": "193f1a05073cab8b48e93cce29eb405040250e07707e2777c30f34afce277ad5",
+  "sourceManifestSha256": "1852d65863fba0e11e0789c525fc4cd044d157916e3e606c79f9ff7541144c00",
+  "inventoryFiles": 392,
+  "explicitCalls": 542,
+  "stagedCalls": 259,
+  "auditDependencyFiles": 132,
+  "snapshotAuditDependencyFiles": 133,
+  "checkedEntrypoints": 17,
+  "dispatchableCheckedEntrypoints": 16,
+  "step03DependencyFiles": 24,
+  "bindingDigestAgreement": true,
+  "sixMaterialScope": true,
+  "specialOneMaterialScopeImported": false,
+  "prepareGroupsOnlyRecoveryDispatchable": false,
+  "snapshotStep3PassClaim": false,
+  "snapshotRequiresGroupingAudit": true,
+  "groupSemanticAuditor": "r4-full17-review/audit-step03.mjs",
+  "groupSemanticAuditorSha256": "160262038a9c1131ed7b19b1a1a45ae0a5585c2b17f01151034cad5efd0c79a8",
+  "readinessSourceSha256": "01e1b9276c8998b76aa13aeb566ad34ab005ac99ea32bd4639b519b934bf29f1",
+  "readinessIndependentReview": "Reviewed separately by special_audit; the implementer did not self-certify independent review.",
+  "guestProtectionOriginal": {
+    "file": "preservation/guest-protection/result.json",
+    "status": "PREFLIGHT_PASS_NO_PRODUCT_START",
+    "frozenDirectories": 197,
+    "additionalFrozenFiles": 651,
+    "additionalRoots": 3
+  },
+  "requiredPreparationOrder": [
+    "Final table preflight before credentials, dispatch, transport claims or product once.",
+    "Initialize only the new round17 guest root.",
+    "Root CreateNew-writes the actual ordinary guest-protection result as preflight-binding.json without discarding any additional preservation fields.",
+    "Upload and stage the pinned 28-member helper package; preserve and fetch its actual receipt.",
+    "Build the exact 36-file existing-preparation inventory from that receipt, original input/outbox bytes and the actual preflight binding.",
+    "Strictly extract and verify the 24-file/17-entrypoint round17 dependency package using that inventory; no business calls or product start.",
+    "Stage the 11-file external tool package and complete ordinary preflight-read/prestart checks.",
+    "The unique start entry repeats the complete table check, then writes the product once with CreateNew before the original ordinary Paddle05 entry.",
+    "Use at most 12 bound read-only readiness observations; only explicit initialization busy can be PENDING. Positive-case creation requires an actual READY receipt bound to the same current PID/start.",
+    "Six-material import/parse remain on02; independent current scan proof precedes navigation03."
+  ],
+  "step03NormalOrder": [
+    "02 policy/read, unique scan, strict six-source audit and proof transfer.",
+    "03 load-review once, initial grouping once, verify current initial resolve; legitimate initial conflicts are data, not automatic failure or PASS.",
+    "Prepare name split, submit it once as resolve.decide, read/capture the latest state.",
+    "Strict current lifecycle/source audit plus auditGroups must establish buyer/reference identity, distinct supplier entity/token, organization consistency and decoy behavior.",
+    "Refresh review once using its new ActionId after the final grouping, then verify the dynamic snapshot rendering. Only the conjunction can support Step3 PASS."
+  ],
+  "stopPolicy": "Any unexpected BLOCKED, FAIL or UNKNOWN stops this round. Preserve receipts/intents/once; no same-round fix/replay, no round18.",
+  "reviewScope": "Read-only source, static metadata, digest agreement and protocol review. Owner-passed preflight/closure/package tests were not repeated.",
+  "productExecution": "NOT_PERFORMED_BY_REVIEWER",
+  "businessSteps1Through10": "NOT_ASSERTED_BY_REVIEW",
+  "limits": [
+    "Source preparation and this review do not pass business steps4-10 or formal G/full/WB09 gates.",
+    "Actual guest preparation, PID/start, runtime facts, secret-input lifecycle, normal restart and closeout still require Root execution and original evidence.",
+    "Snapshot readability is distinct from complete Step3 grouping semantics and from release validity."
+  ]
+}

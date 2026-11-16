@@ -1,0 +1,30 @@
+✔ an exact old tree passes while only real direct full17 directories are excluded (19.4387ms)
+✔ changed old bytes and added or missing paths cannot pass an exact set comparison (20.3957ms)
+✔ same-name directory replacement is detected even when its file bytes are preserved (20.0724ms)
+✖ a full17-prefixed directory link is reported and never followed or excluded (12.7895ms)
+✔ baseline digest, counts and unsafe paths are refused before traversal (9.7858ms)
+✔ result creation is restricted to this full17 artifact and never replaces an existing result (20.7912ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.4514
+
+✖ failing tests:
+
+test at tests\product\wb08-r17-host-preservation.test.mjs:40:1
+✖ a full17-prefixed directory link is reported and never followed or excluded (12.7895ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{8473c260-627d-49ec-9e90-1b56785f16d9}\Temp\wb08-r17-host-ojo7ew\outside-old-roots' -> 'C:\Users\29628\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{8473c260-627d-49ec-9e90-1b56785f16d9}\Temp\wb08-r17-host-ojo7ew\artifacts\WB-08\r4-full-candidate-20261113\full17-link'
+      at Object.symlinkSync (node:fs:1937:11)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r17-host-preservation.test.mjs:41:187)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{8473c260-627d-49ec-9e90-1b56785f16d9}\\Temp\\wb08-r17-host-ojo7ew\\outside-old-roots',
+    dest: 'C:\\Users\\29628\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{8473c260-627d-49ec-9e90-1b56785f16d9}\\Temp\\wb08-r17-host-ojo7ew\\artifacts\\WB-08\\r4-full-candidate-20261113\\full17-link'
+  }

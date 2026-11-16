@@ -1,0 +1,30 @@
+✔ single real-input proof schema accepts exactly one current TXT (0.8887ms)
+✔ proof rejects six material scope (1.1908ms)
+✔ proof rejects old label (0.2725ms)
+✔ proof rejects old output (0.2019ms)
+✔ proof rejects stored byte drift (0.1864ms)
+✔ proof rejects source SHA drift (0.1642ms)
+✔ proof rejects wrong material (0.1545ms)
+✔ proof rejects OCR attempt (0.1319ms)
+✔ proof rejects OCR engine (0.1671ms)
+✔ proof rejects unparsed input (0.2935ms)
+✔ proof rejects external parse artifact (4.2533ms)
+✔ proof rejects empty parsed artifact (0.6374ms)
+✔ proof rejects duplicate import receipt (0.1278ms)
+✔ proof rejects invalid PID (0.2542ms)
+✔ proof rejects non-TXT selection (0.1562ms)
+✔ old protected case cannot be reused even with synthetic matching metadata (0.2465ms)
+✔ scope AST replacement preserves BOM and every byte outside the exact function (1206.5292ms)
+✔ ambiguous duplicate scope functions are rejected (780.5726ms)
+✔ complete dependency graph refuses missing transitive helper (0.2658ms)
+✔ PowerShell single-scope validator rejects stale PID, focus scope and OCR without any UI call (1043.3209ms)
+✔ basic dependency checker validates tools only and never loads business scripts (1259.0553ms)
+✔ basic code keeps parse submission separate, has initial focus/read and never forces close (0.8617ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4394.967

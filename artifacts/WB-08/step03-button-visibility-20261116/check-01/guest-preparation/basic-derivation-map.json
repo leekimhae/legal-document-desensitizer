@@ -1,0 +1,72 @@
+{
+  "scope": "SINGLE_TXT_SPECIAL_ONLY",
+  "generated": [
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/step1-lib.ps1",
+      "sourceSha256": "e54429397dae8f11ad003a9de44f442bc763ea2e7c45586e42baa69916843842",
+      "output": "step1-lib.ps1",
+      "outputSha256": "ede030c11500b4a7a759e2ff25880e2cca490993acf57765ef40ee7adf6f70c8",
+      "transformations": [
+        "'run-context.ps1'",
+        "'picker.ps1'",
+        "$CaseLabel='WB08-VM-R4-20261113-正例'",
+        "$PublishParent=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'WB08虚拟机输出-R4-20261113-第12次\\正例'",
+        "    [ordered]@{mainPid=$proc.Id;",
+        "session=$proc.SessionId}\r\n}",
+        "function Get-StepMaterials {\r\n    $m=Read-StepJson (Join-Path $Bundle '版本与素材清单.json')\r\n    $items=@($m.materials | Where-Object role -ceq 'positive')\r\n    $expectedNames=@(Get-R4PositiveFiles|ForEach-Object {[IO.Path]::GetFileName($_)})\r\n    if($items.Count -ne 6){throw 'MANIFEST_POSITIVE_COUNT_DIFFERENT'}\r\n    $observed=@()\r\n    foreach($i in $items) {\r\n        $name=[IO.Path]::GetFileName($i.path)\r\n        if($name -notin $expectedNames -or $name -in $observed -or $i.path -cne ('materials/positive/'+$name)){throw 'MANIFEST_POSITIVE_NAME_DIFFERENT'}\r\n        $observed+=$name\r\n        $file=Get-Item -LiteralPath (Join-Path $Bundle $i.path)\r\n        $hash=Get-StepHash $file.FullName\r\n        if($hash -cne $i.sha256 -or $file.Length -ne $i.bytes){throw \"BUNDLE_MATERIAL_DIGEST_DIFFERENT $name\"}\r\n        [pscustomobject]@{name=$name;base=$file.BaseName;source=$file.FullName;bytes=$file.Length;sha256=$hash}\r\n    }\r\n}\r\n"
+      ]
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/create-case.ps1",
+      "sourceSha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829",
+      "output": "create-case.ps1",
+      "outputSha256": "2056c77a491ff27847842fac2013ba9dcfe51f82922746c9a2bb1f0878896829",
+      "transformations": []
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/import-six.ps1",
+      "sourceSha256": "76549a0d2d826fe70615f02d9204bf8bc9a73b6ac1d5619314fcaccc6f31f904",
+      "output": "import-one.ps1",
+      "outputSha256": "f86a553a215605265677d7b2e93fb9d3bf8a95e1c1a68aa1c9ab824b81558022",
+      "transformations": [
+        "^0[1-6]-",
+        "if($rows.Count -eq 6)",
+        "if($rows.Count -ne 6)",
+        "for($i=1;$i -lt 6;$i++){$patterns[$i].AddToSelection()}",
+        ".Count -ne 6 -or",
+        "SIX_NATIVE_SELECTION_READBACK_FAILED"
+      ]
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/verify-six.ps1",
+      "sourceSha256": "c18da34cc640aa84ef795a2577be302ba6eaa79f3445f0de839ac79736084b51",
+      "output": "verify-one.ps1",
+      "outputSha256": "dbbd6263961351fad49ed60bafbd172625fb477dfb58b0648af1ae80d4164d2a",
+      "transformations": [
+        "$shown.Count -eq 6",
+        "@($r.files).Count -eq 6",
+        "$shown.Count -eq 6"
+      ]
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/step02-activate.ps1",
+      "sourceSha256": "2d65b4626c301f8d6629f3b1be21d774c38212e37f4d0c02e2ec3e3bd462ad10",
+      "output": "parse-once.ps1",
+      "outputSha256": "1feda30b826af70644f080be8cdcbd77e299ab5899cc437d51439c48e719c3b7",
+      "transformations": [
+        "$inputs.materials.Count -ne 6",
+        "^解析全部待处理[（(]6[）)]$",
+        "USER_ORDER_SCAN_BEFORE_03"
+      ]
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/step02-observe.ps1",
+      "sourceSha256": "40663bece411326e8b1c471206c2080d1ca5b97c6518a0eeb6743de90a37111c",
+      "output": "observe-parse.ps1",
+      "outputSha256": "40663bece411326e8b1c471206c2080d1ca5b97c6518a0eeb6743de90a37111c",
+      "transformations": []
+    }
+  ],
+  "canonicalR4NotModified": true,
+  "fullR4AcceptanceClaimed": false
+}

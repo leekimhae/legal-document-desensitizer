@@ -1,0 +1,29 @@
+{
+  "scope": "SPECIAL_SINGLE_TXT_BASIC_UI_ONLY",
+  "sourceCount": 3,
+  "sources": [
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/controls.ps1",
+      "destination": "basic-controls.ps1",
+      "sourceSha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "bytes": 6192,
+      "transformation": "EXACT_BYTES"
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/native-path.ps1",
+      "destination": "basic-native-path.ps1",
+      "sourceSha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8",
+      "bytes": 1707,
+      "transformation": "EXACT_BYTES"
+    },
+    {
+      "source": "artifacts/WB-08/r4-full-candidate-20261113/full12-20261115-01/tool-preparation/stopped-tools-snapshot/r4-full12/picker.ps1",
+      "destination": "basic-picker.ps1",
+      "sourceSha256": "5b6dcb7175e92555f4448146d81ccbb34184d6710f86f2b834ccb3bb7ab28a01",
+      "transformation": "ONLY_Get-R4CaseField_AND_Set-R4CaseLabel_FUNCTIONS",
+      "outputSha256": "c93497999e8cea68cd5f995b9dd13882e984bdd49df437dad2c42d458745a8ff"
+    }
+  ],
+  "canonicalVisibilityNotCopied": true,
+  "sourceResultsNotReused": true
+}

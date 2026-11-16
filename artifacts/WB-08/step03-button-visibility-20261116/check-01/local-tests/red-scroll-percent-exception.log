@@ -1,0 +1,32 @@
+✖ a throwing percent getter preserves the measured narrow scroll clip and cannot permit a click outside it (1757.8174ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1852.4391
+
+✖ failing tests:
+
+test at tests\product\wb08-r4-step03-visibility.test.mjs:110:1
+✖ a throwing percent getter preserves the measured narrow scroll clip and cannot permit a click outside it (1757.8174ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'available'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-step03-visibility.test.mjs:111:333)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'available',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

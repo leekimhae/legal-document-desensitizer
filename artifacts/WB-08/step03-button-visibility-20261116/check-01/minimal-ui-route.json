@@ -1,0 +1,183 @@
+{
+  "task": "WB08_STEP03_BUTTON_VISIBILITY_20261116",
+  "preparationOnly": true,
+  "productStarted": false,
+  "caseCreated": false,
+  "imports": 0,
+  "parsing": 0,
+  "recognitionClicks": 0,
+  "scope": "One new synthetic TXT case and one actual recognition activation; no OCR, resolve, grouping, publication, mapping or full R4/15.",
+  "newOutputName": "WB08-ButtonVisibility-20261116-01",
+  "newWorkspaceId": null,
+  "newMainPid": null,
+  "connection": {
+    "state": "SESSION_EXPIRED",
+    "ping": "RESPONSE_TIMEOUT",
+    "nic": "UNKNOWN",
+    "productProcesses": "UNKNOWN",
+    "newOutputExists": "UNKNOWN",
+    "requiresNewReadyConnection": true
+  },
+  "sourceReferences": [
+    {
+      "path": ".task-work/r4-full14/controls.ps1",
+      "bytes": 6219,
+      "sha256": "17ed29e22dabee30c4d37b13671030499811480361df34bd6398d2dd4910815d",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/picker.ps1",
+      "bytes": 4439,
+      "sha256": "433fc9015e22c92691f0940ad38fdf1c0b006573caefbdfe7e2cd3d61a50caed",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/native-path.ps1",
+      "bytes": 1709,
+      "sha256": "f61f17c679c78bf5e6dc91af1f0c1d0da203d5bbabfa3e0617e6ec4d1d77d8d3",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/step1-lib.ps1",
+      "bytes": 5718,
+      "sha256": "48580ead1069b62a7fa3a506f76462aeff8fb911466a21472b6a97190f442dc7",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/create-case.ps1",
+      "bytes": 2058,
+      "sha256": "90bdd6ba42281b06c0deca1cb2e3e90f202eb3ec5916b9448331d3ce3f356860",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/import-six.ps1",
+      "bytes": 4367,
+      "sha256": "9fe1a2849a7a7cbd50f6e2f6fc84e84d9eac180f183f68e935f5199282fa7d89",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/step02-activate.ps1",
+      "bytes": 2285,
+      "sha256": "5af0bcdad78744d2cd5af9dcb99c18e523009678754ddab6219e5869cb812089",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14/step02-observe.ps1",
+      "bytes": 2899,
+      "sha256": "6e6c5480630257482335d4c8791d6a3de4e47e0d8796ffbe23233a69d4906b19",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14-review/load-policy.ps1",
+      "bytes": 1231,
+      "sha256": "4d9d2a1f3075b2794d9c3e0eb4f2b2ea20c719a8a64d1126d21b4bcdb6f7a88f",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14-review/run-recognition-once.ps1",
+      "bytes": 1048,
+      "sha256": "b33d4f10dd29339b511923840c0577d8540d2b79e0f5468be97ce949976189e3",
+      "use": "read-only reference; never execute with R14 bindings"
+    },
+    {
+      "path": ".task-work/r4-full14-review/review-ui.ps1",
+      "bytes": 18999,
+      "sha256": "52a90a64ea018364292056e188f010df277224b862056337aa9e82f4ad4616d4",
+      "use": "read-only reference; never execute with R14 bindings"
+    }
+  ],
+  "minimalLogicalScripts": [
+    {
+      "name": "special-config.json",
+      "purpose": "Independent task/run/output/one input SHA; no R4 round or previous workspace binding."
+    },
+    {
+      "name": "special-ui-common.ps1",
+      "purpose": "Only scoped UIA/native-picker primitives and new-case guards; adapt controlled functions from controls/picker/native-path. Never load old run-context or step1-lib unchanged."
+    },
+    {
+      "name": "special-actions.ps1",
+      "purpose": "Dispatch one phase per Root call: start, create, import-one, parse-once, read-policy, recognize-once. Each mutation uses its own CreateNew intent."
+    },
+    {
+      "name": "special-observe.ps1",
+      "purpose": "Read-only UI/PID/case/import/route/current-scan evidence; no implicit activation or navigation to03."
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "phase": "fresh-preflight",
+      "action": "After the new connection is READY: ordinary user PS5 with original flags; NIC Disconnected, product/native count0, new English desktop output absent; freeze existing roots/evidence including completed14 separately.",
+      "writes": "New task evidence only."
+    },
+    {
+      "n": 2,
+      "phase": "start-and-create",
+      "action": "Root starts existing C5 start-portable.cmd through cmd /d /c from install directory, observes real app name/window and records PID/exe/start/session; create a new uniquely labelled case via actual UI and native folder picker.",
+      "guards": "Output is the new English path. New UUID is discovered from the actual create receipt and manifest; no old UUID is supplied."
+    },
+    {
+      "n": 3,
+      "phase": "import-one-txt",
+      "action": "Select one explicitly named synthetic TXT through the native file picker, verify exactly1 selected row, create import intent, activate safe import once.",
+      "guards": "Exactly1 import receipt/material; new workspace UUID, source and stored bytes/SHA agree. No six-file count or old input directory assumed."
+    },
+    {
+      "n": 4,
+      "phase": "parse-one-txt",
+      "action": "On02 verify current UUID and activate the real parse-all-pending(1) button once. Observe to terminal and verify actual route/document hash.",
+      "guards": "Exactly1 successful TXT route with no OCR attempt/job. No03 navigation and no hidden scan/resolve."
+    },
+    {
+      "n": 5,
+      "phase": "read-policy",
+      "action": "While remaining02, activate read-categories/current-recognition-state once. Locate the unique run-current-case-recognition button without requiring visibility first.",
+      "guards": "Policy data belongs to the new case; no view errors. An offscreen button is the input to preparation rather than a reason to stop before scrolling."
+    },
+    {
+      "n": 6,
+      "phase": "prepare-button",
+      "action": "Record initial control geometry/offscreen state; scroll using supported real UIA scroll mechanics, set real foreground and focus, then reacquire the unique control and record updated state.",
+      "guards": "Same PID/new-case UUID. Enabled, not offscreen, positive geometry within actual window, real foreground handle and focused-element equality all pass before any activation. Record unsupported scroll/focus as failure, no bypass."
+    },
+    {
+      "n": 7,
+      "phase": "recognition-once",
+      "action": "After the final fresh guards, CreateNew the sole recognition intent, invoke once, then only observe actual UI/current-scan receipt.",
+      "guards": "Existing intent means observe-only. If Invoke returns an ambiguous error, do not retry. Do not enter03 or resolve/group."
+    },
+    {
+      "n": 8,
+      "phase": "observe-and-close",
+      "action": "Validate new workspace/version/material scope and one-document actual scan evidence; preserve before/after screenshots and control facts; normally close only the new bound process and preserve old evidence.",
+      "guards": "An initially visible button proves only the visible path; do not claim the offscreen scrolling branch was covered. No full-R4 or business acceptance promotion."
+    }
+  ],
+  "newBindingsRequired": [
+    "New READY broker directory and expiry",
+    "New run/evidence directory under the allowed GuestRoot",
+    "New output and unique case label",
+    "Synthetic TXT filename/bytes/SHA and expected document text check",
+    "Actual new main PID/exe/start time/session/window handle",
+    "Actual new workspace UUID/caseRoot/publishRoot/version/materialId from receipts",
+    "Actual button initial/final geometry, offscreen/enabled/focus/foreground facts",
+    "Actual recognition intent and current scan receipt after the one permitted click"
+  ],
+  "importantAdaptations": [
+    "Old start creates R14 positive/negative roots; it must not be executed as-is.",
+    "Old step1-lib/review-ui/import/parse assertions hardcode6 materials and R14 paths; the special scope is1.",
+    "Old load-policy waits for the running button to be visible before scroll; prepare the button before visible-state assertion.",
+    "Keep all R14 originals read-only. Changes and new receipt paths belong only to this new task."
+  ],
+  "notExecuted": [
+    "Product start",
+    "New output creation",
+    "Case creation",
+    "Import",
+    "Parsing",
+    "Policy read",
+    "Scrolling/focusing",
+    "Recognition click"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "FROZEN_AFTER_40_TESTS_PASS",
+  "capturedAtUtc": "2026-11-16T06:18:49.179Z",
+  "previousManifest": "frozen-source-manifest.json",
+  "previousBytesPreservedIn": "frozen-source-v1",
+  "changedLeaves": [
+    "controls.ps1"
+  ],
+  "reason": "I1 supported ScrollPattern per-axis percent validation and retained viewport geometry",
+  "testLog": "green-final-02.log",
+  "tests": 40,
+  "files": [
+    {
+      "name": "controls.ps1",
+      "path": "tools\\wb08\\r4-step03\\scripts\\controls.ps1",
+      "bytes": 17204,
+      "sha256": "5e724841fce3d5a2c9cea48b058d9c9e1501fbd0980d721488fcf4f30ea9aa12"
+    },
+    {
+      "name": "review-ui.ps1",
+      "path": "tools\\wb08\\r4-step03\\scripts\\review-ui.ps1",
+      "bytes": 23059,
+      "sha256": "62642ef4e207eaa3525c91ba9b12eb7eeaa999044d21ecf11a1f8ec98d06d169"
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "path": "tools\\wb08\\r4-step03\\scripts\\step03-assertions.ps1",
+      "bytes": 3237,
+      "sha256": "93006c3be01dee5da844027c0674dfba9f72b7a3437dadbc1cec07f46cfbdfad"
+    },
+    {
+      "name": "load-policy.ps1",
+      "path": "tools\\wb08\\r4-step03\\scripts\\load-policy.ps1",
+      "bytes": 2577,
+      "sha256": "9a1f8e1c820fcba1be3cacc5d7c7d34a294ed30ca0222376275769666c852393"
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "path": "tools\\wb08\\r4-step03\\scripts\\run-recognition-once.ps1",
+      "bytes": 1260,
+      "sha256": "36838dcce6aa37c6c46069cb22d340a49fe2a0b421652caec3d567891e2f9d23"
+    }
+  ],
+  "sourceChangesAfterGreen": false
+}

@@ -60,3 +60,9 @@ test('generated entry gate permits its original entry after the complete transfe
  const result=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(command,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true});
  assert.equal(result.status,0,result.stderr);assert.equal(fs.readFileSync(path.join(f.destination,'entry-ran.txt'),'utf8'),'ran');
 });
+test('canonical visibility overrides keep the real source-map closure at21 files and15 entries',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'wb08-real-source-map-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const result=spawnSync(process.execPath,[builder,path.join(repo,'tools/wb08/r4-step03/source-map.json'),path.join(root,'transfer')],{encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'transfer/manifest.json'),'utf8'));assert.equal(manifest.files.length,21);assert.equal(manifest.entrypoints.length,15);
+ for(const name of ['controls.ps1','review-ui.ps1','step03-assertions.ps1','load-policy.ps1','run-recognition-once.ps1'])assert.equal(manifest.files.find(row=>row.name===name).source,path.join(repo,'tools/wb08/r4-step03/scripts',name));
+});

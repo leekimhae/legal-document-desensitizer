@@ -1,0 +1,39 @@
+✔ already visible target invokes once after fresh scope and target check (2073.5632ms)
+✔ ScrollIntoView and Focus each reacquire before invoking a fresh element once (1470.0097ms)
+✔ persistent offscreen target returns BLOCKED with actual geometry and zero intent or Invoke (1509.4514ms)
+✔ disabled target never creates intent or invokes (1306.379ms)
+✔ missing target never creates intent or invokes (1258.3123ms)
+✔ duplicate target never creates intent or invokes (1300.9913ms)
+✔ duplicate-disabled target never creates intent or invokes (1281.6045ms)
+✔ wrong case remains a hard rejection with zero Invoke (1169.305ms)
+✔ stale ScrollIntoView object is discarded and only a newly acquired element invokes (1502.0999ms)
+✔ unsupported ScrollItem records support state and can use actual Focus result (1424.6496ms)
+✔ Invoke exception after durable intent reports SUBMISSION_UNKNOWN without retry (1443.5261ms)
+✔ passive disabled save button may be offscreen while the action target remains visible (1147.5642ms)
+✔ load-policy waits for appearance then positions the run target before reporting policy ready (1592.7769ms)
+✔ run entry positions before single scan submission and never navigates03 (1397.6986ms)
+✔ existing scan and existing intent keep recognition entry read-only (2294.9049ms)
+✔ positioning returns only serializable data, never an element or pattern handle (1405.2736ms)
+✔ zero-bounds never turns a successful method return into click permission (1497.9537ms)
+✔ out-of-clip never turns a successful method return into click permission (1494.8649ms)
+✔ focus-no-effect never turns a successful method return into click permission (1497.9132ms)
+✔ case change after positioning still prevents the final intent and Invoke (1404.3287ms)
+✔ run entry disabled preserves geometry diagnostics and does not submit (1315.197ms)
+✔ run entry missing preserves geometry diagnostics and does not submit (1293.9085ms)
+✔ run entry duplicate preserves geometry diagnostics and does not submit (1315.6149ms)
+✔ run entry duplicate-disabled preserves geometry diagnostics and does not submit (1270.9268ms)
+✔ transfer closure includes unconditional dependency at the end of review-ui before any tool runs (113.771ms)
+✔ conditional capture is transferred even when its branch is not executed (105.2074ms)
+✔ unresolvable dynamic executable reads stop package creation before staging (100.5157ms)
+✔ unsupported direct dot-source syntax is rejected rather than silently omitted from the transfer set (95.1781ms)
+✔ generated entry gate stops before loading any helper even when the caller bypasses the wrapper (1606.754ms)
+✔ generated entry gate permits its original entry after the complete transfer set passes (1212.496ms)
+✔ canonical visibility overrides keep the real source-map closure at21 files and15 entries (122.9768ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34770.2362

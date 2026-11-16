@@ -1,0 +1,38 @@
+✔ supported ScrollPattern reports each measured percentage axis including legal NoScroll minus one (1761.9975ms)
+✔ supported ScrollPattern percent-nan is unavailable without inventing a percentage or losing valid geometry (1237.2164ms)
+✔ supported ScrollPattern percent-infinity is unavailable without inventing a percentage or losing valid geometry (1211.4852ms)
+✔ supported ScrollPattern percent-null is unavailable without inventing a percentage or losing valid geometry (1223.1102ms)
+✔ supported ScrollPattern percent-too-large is unavailable without inventing a percentage or losing valid geometry (1217.747ms)
+✔ supported ScrollPattern percent-invalid-negative is unavailable without inventing a percentage or losing valid geometry (1213.5148ms)
+✖ a throwing percent getter preserves the measured narrow scroll clip and cannot permit a click outside it (1247.9884ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9200.697
+
+✖ failing tests:
+
+test at tests\product\wb08-r4-step03-visibility.test.mjs:110:1
+✖ a throwing percent getter preserves the measured narrow scroll clip and cannot permit a click outside it (1247.9884ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PERCENT_READ_FAILED/u. Input:
+  
+  'SCROLL_PERCENT_NULL'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-step03-visibility.test.mjs:111:530)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SCROLL_PERCENT_NULL',
+    expected: /PERCENT_READ_FAILED/u,
+    operator: 'match',
+    diff: 'simple'
+  }

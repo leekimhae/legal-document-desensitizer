@@ -1,0 +1,72 @@
+{
+  "status": "BASIC_PREPARED_NOT_EXECUTED",
+  "scope": "Single TXT special UI only; not canonical2-entry nor fullR4",
+  "files": 20,
+  "entrypoints": [
+    "start-product.ps1",
+    "focus-read-initial.ps1",
+    "create-case.ps1",
+    "import-one.ps1",
+    "verify-one.ps1",
+    "parse-once.ps1",
+    "observe-parse.ps1",
+    "observe-scan.ps1",
+    "normal-close.ps1",
+    "postcheck-old.ps1"
+  ],
+  "invokers": [
+    {
+      "entry": "start-product.ps1",
+      "invoker": "invoke-start-product.ps1",
+      "sha256": "8a572b14c95ed1a62cc52ed4ce91fd01c58c8b80a4138f60c4d0632923032546"
+    },
+    {
+      "entry": "focus-read-initial.ps1",
+      "invoker": "invoke-focus-read-initial.ps1",
+      "sha256": "189b071f2504db4ea350fef6dd3ddd193173eae291827611129f46956dcef870"
+    },
+    {
+      "entry": "create-case.ps1",
+      "invoker": "invoke-create-case.ps1",
+      "sha256": "0974cb32f9e40f2ffc6218347a78bf787aeefd0dc32014165f88a720b1c80b48"
+    },
+    {
+      "entry": "import-one.ps1",
+      "invoker": "invoke-import-one.ps1",
+      "sha256": "e3ed3d7d3a9c1c40bd3b7d2d89bb5245c8517fb8ad3578b8c8c6db96a1033254"
+    },
+    {
+      "entry": "verify-one.ps1",
+      "invoker": "invoke-verify-one.ps1",
+      "sha256": "6a97104afcdf0539142846993010faabc916b2547945b97c091a9c512c1b5828"
+    },
+    {
+      "entry": "parse-once.ps1",
+      "invoker": "invoke-parse-once.ps1",
+      "sha256": "118626beb8005000277229eb85ee98f022c2aaa249801d5ec6d30d43b3725858"
+    },
+    {
+      "entry": "observe-parse.ps1",
+      "invoker": "invoke-observe-parse.ps1",
+      "sha256": "a46fcba82c589f9c8eca40344ae79c6f58a09be04d65786e27c2e8add91f858c"
+    },
+    {
+      "entry": "observe-scan.ps1",
+      "invoker": "invoke-observe-scan.ps1",
+      "sha256": "5c85ad21ed72c0128ee8eb5bfcdf5db53862d8b90f091a12dac3ae411091196e"
+    },
+    {
+      "entry": "normal-close.ps1",
+      "invoker": "invoke-normal-close.ps1",
+      "sha256": "957494f12cdf30fa45635f847be7226bc25a65c3c258c48167d24b1210918d59"
+    },
+    {
+      "entry": "postcheck-old.ps1",
+      "invoker": "invoke-postcheck-old.ps1",
+      "sha256": "19bce013afb96ffa96d2980e114f1b6a8f0f679e1389b89a9aab1b849ab84047"
+    }
+  ],
+  "archiveSha256": "0abc8f043640429433e4ed3bf545710121a22a2936d085912ac0ed977545a21c",
+  "manifestSha256": "5e1bade9071ccbaf2521f21be1c6c30cb8bc3010ddb8c7568549fbcb8f9a74d2",
+  "productStarted": false
+}

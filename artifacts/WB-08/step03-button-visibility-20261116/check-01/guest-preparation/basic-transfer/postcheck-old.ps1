@@ -1,0 +1,37 @@
+& {
+param([string]$BaselinePath,[string]$BaselineSha256,[string]$ConfigPath,[string]$ConfigSha256,[string]$EvidencePath,[switch]$AllowExistingSpecialOutput)
+$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
+function Sha-File([string]$Path){$h=[Security.Cryptography.SHA256]::Create();$s=[IO.File]::OpenRead($Path);try{([BitConverter]::ToString($h.ComputeHash($s))).Replace('-','').ToLowerInvariant()}finally{$s.Dispose();$h.Dispose()}}
+function Read-Checked([string]$Path,[string]$Sha){if((Sha-File $Path)-cne$Sha){throw 'ADMISSION_INPUT_SHA_DIFFERS'};[IO.File]::ReadAllText($Path,[Text.Encoding]::UTF8)|ConvertFrom-Json}
+function Plain([string]$Path){$p=[IO.Path]::GetFullPath($Path);while($p){if([IO.File]::GetAttributes($p)-band[IO.FileAttributes]::ReparsePoint){throw 'ADMISSION_REPARSE_FORBIDDEN'};$p=[IO.Path]::GetDirectoryName($p)}}
+function Environment-Facts{[pscustomobject]@{network=@(Get-NetAdapter|Select-Object Name,Status,MediaConnectionState);processes=@(Get-CimInstance Win32_Process|Where-Object{$_.ExecutablePath-like'C:\PaddleCandidate-05\*'-or$_.Name-in@('electron.exe','法律文书脱敏助手.exe','CaseRedactor.exe','MineruHost.exe','SidecarHost.exe','PathBroker.exe')}|Select-Object ProcessId,ParentProcessId,Name,ExecutablePath,SessionId)}}
+$record=[ordered]@{utc=[DateTime]::UtcNow.ToString('o');status='READ_ONLY_ADMISSION_FAIL';inspectionOnly=$true;scope='This readonly probe only; action counters are not cumulative business results';productStarted=$false;caseCreated=$false;imports=0;parsing=0;recognitionClicks=0}
+try{
+ $baseline=Read-Checked $BaselinePath $BaselineSha256;$config=Read-Checked $ConfigPath $ConfigSha256
+ $self=Get-CimInstance Win32_Process -Filter "ProcessId=$PID"
+ $record.context=[pscustomobject]@{identity=[Security.Principal.WindowsIdentity]::GetCurrent().Name;elevated=([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator);session=(Get-Process -Id $PID).SessionId;executablePath=$self.ExecutablePath;commandLine=$self.CommandLine;psVersion=$PSVersionTable.PSVersion.ToString();apartment=[Threading.Thread]::CurrentThread.GetApartmentState().ToString();effectivePolicy=(Get-ExecutionPolicy).ToString();policyList=@(Get-ExecutionPolicy -List|ForEach-Object{[pscustomobject]@{scope=$_.Scope.ToString();policy=$_.ExecutionPolicy.ToString()}});processPolicy=$env:PSExecutionPolicyPreference}
+ if($env:COMPUTERNAME-cne'DESKTOP-NTBK127'-or$record.context.identity-cne$config.expectedIdentity-or$record.context.elevated-or$record.context.session-ne1-or$record.context.apartment-cne'STA'){throw 'ADMISSION_ORDINARY_CONTEXT_DIFFERS'}
+ $record.before=Environment-Facts
+ if($record.before.processes.Count-ne0-or$record.before.network.Count-eq0-or@($record.before.network|Where-Object Status -ne 'Disconnected').Count-ne0){throw 'ADMISSION_IDLE_OFFLINE_REQUIRED'}
+ $desktop=[Environment]::GetFolderPath('DesktopDirectory');$expected=Join-Path $desktop 'WB08-ButtonVisibility-20261116-01'
+ if($expected-cne$config.outputRoot){throw 'ADMISSION_DESKTOP_DIFFERS'}
+ $record.output=[pscustomobject]@{desktop=$desktop;path=$expected;exists=(Test-Path -LiteralPath $expected)}
+ if($record.output.exists-and-not$AllowExistingSpecialOutput){throw 'ADMISSION_NEW_OUTPUT_MUST_BE_ABSENT'}
+ $record.directories=@(foreach($old in $baseline.directories){Plain $old.path;$id=((& fsutil file queryfileid $old.path 2>&1)|Out-String).Trim();if($LASTEXITCODE-ne0){throw 'ADMISSION_DIRECTORY_ID_READ_FAILED'};$sddl=(Get-Acl -LiteralPath $old.path).Sddl;[pscustomobject]@{path=$old.path;id=$id;sddl=$sddl;idMatch=($id-ceq$old.id);sddlMatch=($sddl-ceq$old.sddl)}})
+ $record.oldPinnedFiles=@(foreach($old in $baseline.oldPinnedFiles){Plain $old.path;$sha=Sha-File $old.path;[pscustomobject]@{path=$old.path;sha256=$sha;expectedSha256=$old.expectedSha256;match=($sha-ceq$old.expectedSha256)}})
+ $root=$baseline.protectedCase.source;Plain $root;$seen=@();$stack=[Collections.Generic.Stack[string]]::new();$stack.Push($root)
+ while($stack.Count){foreach($entry in [IO.Directory]::EnumerateFileSystemEntries($stack.Pop())){Plain $entry;$a=[IO.File]::GetAttributes($entry);if($a-band[IO.FileAttributes]::Directory){$stack.Push($entry)}else{$seen+=@($entry.Substring($root.Length+1).Replace('\','/'))}}}
+ $record.old14Case=[ordered]@{source=$root;expectedFiles=@($baseline.protectedCase.files).Count;actualFiles=$seen.Count;files=@(foreach($file in $baseline.protectedCase.files){$p=Join-Path $root $file.relativePath;$bytes=(Get-Item -LiteralPath $p).Length;$sha=Sha-File $p;[pscustomobject]@{relativePath=$file.relativePath;bytes=$bytes;sha256=$sha;expectedBytes=$file.bytes;expectedSha256=$file.sha256;match=($bytes-eq$file.bytes-and$sha-ceq$file.sha256)}})}
+ $expectedNames=@($baseline.protectedCase.files.relativePath|Sort-Object);$actualNames=@($seen|Sort-Object)
+ if($record.old14Case.actualFiles-ne$record.old14Case.expectedFiles-or($expectedNames-join'|')-cne($actualNames-join'|')){throw 'ADMISSION_OLD14_CASE_FILE_SET_CHANGED'}
+ $record.additionalDirectoryBaseline=@(foreach($p in $baseline.additionalAdmissionDirectories){if(Test-Path -LiteralPath $p -PathType Container){Plain $p;$id=((& fsutil file queryfileid $p 2>&1)|Out-String).Trim();if($LASTEXITCODE-ne0){throw 'ADMISSION_ADDITIONAL_DIRECTORY_ID_FAILED'};[pscustomobject]@{path=$p;exists=$true;id=$id;sddl=(Get-Acl -LiteralPath $p).Sddl;scope='Admission baseline only; no historical ID/SDDL comparison claimed'}}else{[pscustomobject]@{path=$p;exists=$false;scope='Observed absent; no historical existence claim'}}})
+ if($AllowExistingSpecialOutput){foreach($prior in @($baseline.additionalExpected)){$actual=@($record.additionalDirectoryBaseline|Where-Object path -IEQ $prior.path);if($actual.Count-ne1-or$actual[0].exists-ne$prior.exists-or($prior.exists-and($actual[0].id-cne$prior.id-or$actual[0].sddl-cne$prior.sddl))){throw 'POSTCHECK_ADDITIONAL_OLD14_DIRECTORY_CHANGED'}}}
+ if($record.directories.Count-ne$baseline.directories.Count-or@($record.directories|Where-Object{-not$_.idMatch-or-not$_.sddlMatch}).Count-ne0-or@($record.oldPinnedFiles|Where-Object{-not$_.match}).Count-ne0-or@($record.old14Case.files|Where-Object{-not$_.match}).Count-ne0){throw 'ADMISSION_OLD_EVIDENCE_CHANGED'}
+ $record.status=$(if($AllowExistingSpecialOutput){'READ_ONLY_POSTCHECK_PASS'}else{'READ_ONLY_ADMISSION_PASS'})
+}catch{$record.error=[ordered]@{message=$_.Exception.Message;id=$_.FullyQualifiedErrorId;position=$_.InvocationInfo.PositionMessage}}
+$record.after=Environment-Facts
+if($record.after.processes.Count-ne0-or@($record.after.network|Where-Object Status -ne 'Disconnected').Count-ne0){$record.status='READ_ONLY_ADMISSION_FAIL';$record.finalContextError='ADMISSION_FINAL_CONTEXT_CHANGED'}
+$record.finished=[DateTime]::UtcNow.ToString('o')
+$bytes=[Text.UTF8Encoding]::new($false).GetBytes(($record|ConvertTo-Json -Depth 18));$s=[IO.File]::Open($EvidencePath,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read);try{$s.Write($bytes,0,$bytes.Length);$s.Flush($true)}finally{$s.Dispose()}
+
+} -BaselinePath (Join-Path $RunDir 'old14-postcheck-baseline.json') -BaselineSha256 'd3ee95a12bf577db1611c39b3d02c55c169f13e2b2e77333a36623c04bf931db' -ConfigPath (Join-Path $RunDir 'special-config.json') -ConfigSha256 'c893eb4fd027d73480a641efa5ed623ed92b99375aa5947679c772bfe2f77f03' -EvidencePath (Join-Path $RunDir 'old-state-postcheck.json') -AllowExistingSpecialOutput

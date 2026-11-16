@@ -1,0 +1,30 @@
+{
+  "task": "WB08-STEP03-BUTTON-VISIBILITY-20261116",
+  "origin": "CURRENT_USER_REQUEST",
+  "sourceFile": "user-instruction-source.txt",
+  "sourceSha256": "9034da544a0d362acb78f6afd7fe9f82e0e0d5fbdbb77e5f4683c4418d5354ec",
+  "requestedAction": "Position and focus the actual run-recognition button, verify visible/enabled, then one real click; diagnose unavailable geometry without generic FAIL",
+  "fullR4Allowed": false,
+  "round15Allowed": false,
+  "focusedTestPlan": {
+    "case": "new single-TXT case",
+    "expectedMaterialCount": 1,
+    "parseActivationsAllowed": 1,
+    "recognitionClicksAllowed": 1,
+    "ocrAllowed": false,
+    "enter03Allowed": false,
+    "resolveAllowed": false,
+    "output": "C:\\Users\\小李\\Desktop\\WB08-ButtonVisibility-20261116-01"
+  },
+  "ruling": "Use a new isolated case for the requested real action so that the failed R14 case is never modified; one TXT parse supplies the actual recognized source. This is a focused tool verification, not a full R4 run.",
+  "originalR14MustRemainUnchanged": true,
+  "guestPolicyMustRemainUnchanged": true,
+  "guestBypassAllowed": false,
+  "sourceManifest": "local-tests/frozen-source-manifest-02.json",
+  "review": {
+    "critical": 0,
+    "important": 0,
+    "initialViewportDiagnosticIssueClosed": true
+  },
+  "vmBusinessStarted": false
+}

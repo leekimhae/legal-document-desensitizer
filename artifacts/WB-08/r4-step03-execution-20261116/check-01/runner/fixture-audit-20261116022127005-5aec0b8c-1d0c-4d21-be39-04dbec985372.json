@@ -1,0 +1,392 @@
+{
+    "utc":  "2026-11-16T02:21:28.7993361Z",
+    "inspectionOnly":  true,
+    "businessStarted":  false,
+    "round14Started":  false,
+    "fixtures":  [
+                     {
+                         "label":  "positive",
+                         "declaredFiles":  22,
+                         "presentDeclared":  22,
+                         "missingDeclared":  [
+
+                                             ],
+                         "mismatchedDeclared":  [
+
+                                                ],
+                         "manifestSha256":  "36dc0c929e9acb1bdfde65bf2db8921bec54bacce126af785fbc79d51f4b8781",
+                         "wrapperSha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+                         "entryReached":  true,
+                         "files":  [
+                                       {
+                                           "name":  "read-view.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1327,
+                                           "actualBytes":  1327,
+                                           "expectedSha256":  "8733ea3466e8d03f02445194f0f2a1bfc89865564d2d1f7196599a25351f7c89",
+                                           "actualSha256":  "8733ea3466e8d03f02445194f0f2a1bfc89865564d2d1f7196599a25351f7c89"
+                                       },
+                                       {
+                                           "name":  "review-ui.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  18999,
+                                           "actualBytes":  18999,
+                                           "expectedSha256":  "3485b2554f7585f29fe40f6c5e57e57959579098348a56c5f6bf79efc355cf39",
+                                           "actualSha256":  "3485b2554f7585f29fe40f6c5e57e57959579098348a56c5f6bf79efc355cf39"
+                                       },
+                                       {
+                                           "name":  "controls.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  6219,
+                                           "actualBytes":  6219,
+                                           "expectedSha256":  "0199065855b0aa17f4fdf21c9f3a45621eeda53c1d30e8b18f7333b9af6123d6",
+                                           "actualSha256":  "0199065855b0aa17f4fdf21c9f3a45621eeda53c1d30e8b18f7333b9af6123d6"
+                                       },
+                                       {
+                                           "name":  "round-bindings.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  3798,
+                                           "actualBytes":  3798,
+                                           "expectedSha256":  "2515e7ad7a4e45e3bacc787420394375ac1cde199829cfde6cc3a7c246d8897b",
+                                           "actualSha256":  "2515e7ad7a4e45e3bacc787420394375ac1cde199829cfde6cc3a7c246d8897b"
+                                       },
+                                       {
+                                           "name":  "step03-readiness.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  3509,
+                                           "actualBytes":  3509,
+                                           "expectedSha256":  "07438b7d49bbf95dab4eb8897062d25f26a1114e51f26508db06bfa12acc9f7d",
+                                           "actualSha256":  "07438b7d49bbf95dab4eb8897062d25f26a1114e51f26508db06bfa12acc9f7d"
+                                       },
+                                       {
+                                           "name":  "load-policy.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2459,
+                                           "actualBytes":  2459,
+                                           "expectedSha256":  "84c9c1d3229aae80e9559f2e5238dea6d5ca0989d350c5e4e24b64b4b5be589a",
+                                           "actualSha256":  "84c9c1d3229aae80e9559f2e5238dea6d5ca0989d350c5e4e24b64b4b5be589a"
+                                       },
+                                       {
+                                           "name":  "step03-assertions.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2853,
+                                           "actualBytes":  2853,
+                                           "expectedSha256":  "0d183e497854357c45c8aec0e583188987c700d2f0efbe9315dd029d795596bd",
+                                           "actualSha256":  "0d183e497854357c45c8aec0e583188987c700d2f0efbe9315dd029d795596bd"
+                                       },
+                                       {
+                                           "name":  "run-recognition-once.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2285,
+                                           "actualBytes":  2285,
+                                           "expectedSha256":  "3a387d42aeadf8f208a8ef5890e935c701028ba3c5ab1f85849d24a79a2f010d",
+                                           "actualSha256":  "3a387d42aeadf8f208a8ef5890e935c701028ba3c5ab1f85849d24a79a2f010d"
+                                       },
+                                       {
+                                           "name":  "read-recognition.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1675,
+                                           "actualBytes":  1675,
+                                           "expectedSha256":  "e7796c16d137428a651bb904575fed4cfbbb5e77080cc56bd380bef1c9e01af6",
+                                           "actualSha256":  "e7796c16d137428a651bb904575fed4cfbbb5e77080cc56bd380bef1c9e01af6"
+                                       },
+                                       {
+                                           "name":  "load-review.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  5850,
+                                           "actualBytes":  5850,
+                                           "expectedSha256":  "b9a04e63f110e749d1ea9a8111248ff719266f769829ce7e806f4d1c102f6800",
+                                           "actualSha256":  "b9a04e63f110e749d1ea9a8111248ff719266f769829ce7e806f4d1c102f6800"
+                                       },
+                                       {
+                                           "name":  "generate-groups-once.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  5709,
+                                           "actualBytes":  5709,
+                                           "expectedSha256":  "29aeb556c82e540292ac8168d44744d084ea2305ec00153d9fa302ea46bfad4a",
+                                           "actualSha256":  "29aeb556c82e540292ac8168d44744d084ea2305ec00153d9fa302ea46bfad4a"
+                                       },
+                                       {
+                                           "name":  "capture-review.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  8583,
+                                           "actualBytes":  8583,
+                                           "expectedSha256":  "a73d872369a706843d47d0bd4dfb7994a72faa7bd045ac9a03799939f6c6f2b6",
+                                           "actualSha256":  "a73d872369a706843d47d0bd4dfb7994a72faa7bd045ac9a03799939f6c6f2b6"
+                                       },
+                                       {
+                                           "name":  "read-idle.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2233,
+                                           "actualBytes":  2233,
+                                           "expectedSha256":  "93f41b6cd4a64a6766ed147e62090ff8a49bc84a84119b3098f13ab41b0844d1",
+                                           "actualSha256":  "93f41b6cd4a64a6766ed147e62090ff8a49bc84a84119b3098f13ab41b0844d1"
+                                       },
+                                       {
+                                           "name":  "prepare-name-split.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  3065,
+                                           "actualBytes":  3065,
+                                           "expectedSha256":  "b4964e18b47fdaaee5e98144b4d25c10e2cad1978c57c04efb7ca2fedd4cebf0",
+                                           "actualSha256":  "b4964e18b47fdaaee5e98144b4d25c10e2cad1978c57c04efb7ca2fedd4cebf0"
+                                       },
+                                       {
+                                           "name":  "submit-name-split-once.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2053,
+                                           "actualBytes":  2053,
+                                           "expectedSha256":  "4cd5c17742cb6107190c193f16c9cde7cf36831c075e65a46e4939b875c00b90",
+                                           "actualSha256":  "4cd5c17742cb6107190c193f16c9cde7cf36831c075e65a46e4939b875c00b90"
+                                       },
+                                       {
+                                           "name":  "read-after-split.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1756,
+                                           "actualBytes":  1756,
+                                           "expectedSha256":  "b09cc1a303899282b9163e186ef40ab77c2b7da4601970ec21d528fd277facfb",
+                                           "actualSha256":  "b09cc1a303899282b9163e186ef40ab77c2b7da4601970ec21d528fd277facfb"
+                                       },
+                                       {
+                                           "name":  "read-name-groups.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1563,
+                                           "actualBytes":  1563,
+                                           "expectedSha256":  "ef81214a51178893f71be5617157b51534130debde3a49f6534ba55aca25df93",
+                                           "actualSha256":  "ef81214a51178893f71be5617157b51534130debde3a49f6534ba55aca25df93"
+                                       },
+                                       {
+                                           "name":  "read-visible-groups.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1938,
+                                           "actualBytes":  1938,
+                                           "expectedSha256":  "0ff3239840c4cc8491927a790994aae2aba469f4783f840d169394b4738a42d4",
+                                           "actualSha256":  "0ff3239840c4cc8491927a790994aae2aba469f4783f840d169394b4738a42d4"
+                                       },
+                                       {
+                                           "name":  "inspect-summary.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1618,
+                                           "actualBytes":  1618,
+                                           "expectedSha256":  "6291b4d2d276a80763d4e0fdfa54fe1ea19012b0bacf4f21b88a2acb0f303c4d",
+                                           "actualSha256":  "6291b4d2d276a80763d4e0fdfa54fe1ea19012b0bacf4f21b88a2acb0f303c4d"
+                                       },
+                                       {
+                                           "name":  "verify-dependencies.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  5375,
+                                           "actualBytes":  5375,
+                                           "expectedSha256":  "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+                                           "actualSha256":  "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e"
+                                       },
+                                       {
+                                           "name":  "invoke-checked-step03.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2495,
+                                           "actualBytes":  2495,
+                                           "expectedSha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+                                           "actualSha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a"
+                                       },
+                                       {
+                                           "name":  "execution-probe.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  734,
+                                           "actualBytes":  734,
+                                           "expectedSha256":  "5d9c618faa53ec1c2bf904df08f84804b689ca1fdec4906a17e4579065de00e4",
+                                           "actualSha256":  "5d9c618faa53ec1c2bf904df08f84804b689ca1fdec4906a17e4579065de00e4"
+                                       }
+                                   ]
+                     },
+                     {
+                         "label":  "negative",
+                         "declaredFiles":  22,
+                         "presentDeclared":  21,
+                         "missingDeclared":  [
+                                                 "round-bindings.ps1"
+                                             ],
+                         "mismatchedDeclared":  [
+
+                                                ],
+                         "manifestSha256":  "36dc0c929e9acb1bdfde65bf2db8921bec54bacce126af785fbc79d51f4b8781",
+                         "wrapperSha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+                         "entryReached":  false,
+                         "files":  [
+                                       {
+                                           "name":  "read-view.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1327,
+                                           "actualBytes":  1327,
+                                           "expectedSha256":  "8733ea3466e8d03f02445194f0f2a1bfc89865564d2d1f7196599a25351f7c89",
+                                           "actualSha256":  "8733ea3466e8d03f02445194f0f2a1bfc89865564d2d1f7196599a25351f7c89"
+                                       },
+                                       {
+                                           "name":  "review-ui.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  18999,
+                                           "actualBytes":  18999,
+                                           "expectedSha256":  "3485b2554f7585f29fe40f6c5e57e57959579098348a56c5f6bf79efc355cf39",
+                                           "actualSha256":  "3485b2554f7585f29fe40f6c5e57e57959579098348a56c5f6bf79efc355cf39"
+                                       },
+                                       {
+                                           "name":  "controls.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  6219,
+                                           "actualBytes":  6219,
+                                           "expectedSha256":  "0199065855b0aa17f4fdf21c9f3a45621eeda53c1d30e8b18f7333b9af6123d6",
+                                           "actualSha256":  "0199065855b0aa17f4fdf21c9f3a45621eeda53c1d30e8b18f7333b9af6123d6"
+                                       },
+                                       {
+                                           "name":  "round-bindings.ps1",
+                                           "exists":  false,
+                                           "expectedBytes":  3798,
+                                           "actualBytes":  null,
+                                           "expectedSha256":  "2515e7ad7a4e45e3bacc787420394375ac1cde199829cfde6cc3a7c246d8897b",
+                                           "actualSha256":  null
+                                       },
+                                       {
+                                           "name":  "step03-readiness.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  3509,
+                                           "actualBytes":  3509,
+                                           "expectedSha256":  "07438b7d49bbf95dab4eb8897062d25f26a1114e51f26508db06bfa12acc9f7d",
+                                           "actualSha256":  "07438b7d49bbf95dab4eb8897062d25f26a1114e51f26508db06bfa12acc9f7d"
+                                       },
+                                       {
+                                           "name":  "load-policy.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2459,
+                                           "actualBytes":  2459,
+                                           "expectedSha256":  "84c9c1d3229aae80e9559f2e5238dea6d5ca0989d350c5e4e24b64b4b5be589a",
+                                           "actualSha256":  "84c9c1d3229aae80e9559f2e5238dea6d5ca0989d350c5e4e24b64b4b5be589a"
+                                       },
+                                       {
+                                           "name":  "step03-assertions.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2853,
+                                           "actualBytes":  2853,
+                                           "expectedSha256":  "0d183e497854357c45c8aec0e583188987c700d2f0efbe9315dd029d795596bd",
+                                           "actualSha256":  "0d183e497854357c45c8aec0e583188987c700d2f0efbe9315dd029d795596bd"
+                                       },
+                                       {
+                                           "name":  "run-recognition-once.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2285,
+                                           "actualBytes":  2285,
+                                           "expectedSha256":  "3a387d42aeadf8f208a8ef5890e935c701028ba3c5ab1f85849d24a79a2f010d",
+                                           "actualSha256":  "3a387d42aeadf8f208a8ef5890e935c701028ba3c5ab1f85849d24a79a2f010d"
+                                       },
+                                       {
+                                           "name":  "read-recognition.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1675,
+                                           "actualBytes":  1675,
+                                           "expectedSha256":  "e7796c16d137428a651bb904575fed4cfbbb5e77080cc56bd380bef1c9e01af6",
+                                           "actualSha256":  "e7796c16d137428a651bb904575fed4cfbbb5e77080cc56bd380bef1c9e01af6"
+                                       },
+                                       {
+                                           "name":  "load-review.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  5850,
+                                           "actualBytes":  5850,
+                                           "expectedSha256":  "b9a04e63f110e749d1ea9a8111248ff719266f769829ce7e806f4d1c102f6800",
+                                           "actualSha256":  "b9a04e63f110e749d1ea9a8111248ff719266f769829ce7e806f4d1c102f6800"
+                                       },
+                                       {
+                                           "name":  "generate-groups-once.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  5709,
+                                           "actualBytes":  5709,
+                                           "expectedSha256":  "29aeb556c82e540292ac8168d44744d084ea2305ec00153d9fa302ea46bfad4a",
+                                           "actualSha256":  "29aeb556c82e540292ac8168d44744d084ea2305ec00153d9fa302ea46bfad4a"
+                                       },
+                                       {
+                                           "name":  "capture-review.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  8583,
+                                           "actualBytes":  8583,
+                                           "expectedSha256":  "a73d872369a706843d47d0bd4dfb7994a72faa7bd045ac9a03799939f6c6f2b6",
+                                           "actualSha256":  "a73d872369a706843d47d0bd4dfb7994a72faa7bd045ac9a03799939f6c6f2b6"
+                                       },
+                                       {
+                                           "name":  "read-idle.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2233,
+                                           "actualBytes":  2233,
+                                           "expectedSha256":  "93f41b6cd4a64a6766ed147e62090ff8a49bc84a84119b3098f13ab41b0844d1",
+                                           "actualSha256":  "93f41b6cd4a64a6766ed147e62090ff8a49bc84a84119b3098f13ab41b0844d1"
+                                       },
+                                       {
+                                           "name":  "prepare-name-split.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  3065,
+                                           "actualBytes":  3065,
+                                           "expectedSha256":  "b4964e18b47fdaaee5e98144b4d25c10e2cad1978c57c04efb7ca2fedd4cebf0",
+                                           "actualSha256":  "b4964e18b47fdaaee5e98144b4d25c10e2cad1978c57c04efb7ca2fedd4cebf0"
+                                       },
+                                       {
+                                           "name":  "submit-name-split-once.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2053,
+                                           "actualBytes":  2053,
+                                           "expectedSha256":  "4cd5c17742cb6107190c193f16c9cde7cf36831c075e65a46e4939b875c00b90",
+                                           "actualSha256":  "4cd5c17742cb6107190c193f16c9cde7cf36831c075e65a46e4939b875c00b90"
+                                       },
+                                       {
+                                           "name":  "read-after-split.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1756,
+                                           "actualBytes":  1756,
+                                           "expectedSha256":  "b09cc1a303899282b9163e186ef40ab77c2b7da4601970ec21d528fd277facfb",
+                                           "actualSha256":  "b09cc1a303899282b9163e186ef40ab77c2b7da4601970ec21d528fd277facfb"
+                                       },
+                                       {
+                                           "name":  "read-name-groups.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1563,
+                                           "actualBytes":  1563,
+                                           "expectedSha256":  "ef81214a51178893f71be5617157b51534130debde3a49f6534ba55aca25df93",
+                                           "actualSha256":  "ef81214a51178893f71be5617157b51534130debde3a49f6534ba55aca25df93"
+                                       },
+                                       {
+                                           "name":  "read-visible-groups.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1938,
+                                           "actualBytes":  1938,
+                                           "expectedSha256":  "0ff3239840c4cc8491927a790994aae2aba469f4783f840d169394b4738a42d4",
+                                           "actualSha256":  "0ff3239840c4cc8491927a790994aae2aba469f4783f840d169394b4738a42d4"
+                                       },
+                                       {
+                                           "name":  "inspect-summary.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  1618,
+                                           "actualBytes":  1618,
+                                           "expectedSha256":  "6291b4d2d276a80763d4e0fdfa54fe1ea19012b0bacf4f21b88a2acb0f303c4d",
+                                           "actualSha256":  "6291b4d2d276a80763d4e0fdfa54fe1ea19012b0bacf4f21b88a2acb0f303c4d"
+                                       },
+                                       {
+                                           "name":  "verify-dependencies.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  5375,
+                                           "actualBytes":  5375,
+                                           "expectedSha256":  "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+                                           "actualSha256":  "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e"
+                                       },
+                                       {
+                                           "name":  "invoke-checked-step03.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  2495,
+                                           "actualBytes":  2495,
+                                           "expectedSha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+                                           "actualSha256":  "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a"
+                                       },
+                                       {
+                                           "name":  "execution-probe.ps1",
+                                           "exists":  true,
+                                           "expectedBytes":  734,
+                                           "actualBytes":  734,
+                                           "expectedSha256":  "5d9c618faa53ec1c2bf904df08f84804b689ca1fdec4906a17e4579065de00e4",
+                                           "actualSha256":  "5d9c618faa53ec1c2bf904df08f84804b689ca1fdec4906a17e4579065de00e4"
+                                       }
+                                   ]
+                     }
+                 ]
+}

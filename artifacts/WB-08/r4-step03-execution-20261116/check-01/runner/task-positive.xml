@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <URI>\WB08-step03-execution-20261116-positive</URI>
+  </RegistrationInfo>
+  <Principals>
+    <Principal id="Author">
+      <UserId>S-1-5-21-2495684262-3924623351-999977332-1001</UserId>
+      <LogonType>InteractiveToken</LogonType>
+    </Principal>
+  </Principals>
+  <Settings>
+    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <IdleSettings>
+      <Duration>PT10M</Duration>
+      <WaitTimeout>PT1H</WaitTimeout>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>
+  </Settings>
+  <Triggers />
+  <Actions Context="Author">
+    <Exec>
+      <Command>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Command>
+      <Arguments>-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAJABiAD0AWwBJAE8ALgBGAGkAbABlAF0AOgA6AFIAZQBhAGQAQQBsAGwAQgB5AHQAZQBzACgAJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAB0AG8AbwBsAC0AYwBoAGUAYwBrAHMAXABzAHQAZQBwADAAMwAtAGUAeABlAGMAdQB0AGkAbwBuAC0AMgAwADIANgAxADEAMQA2AFwAaABhAHIAbgBlAHMAcwAtAHAAbwBzAGkAdABpAHYAZQAuAHAAcwAxACcAKQA7ACQAaAA9AFsAUwBlAGMAdQByAGkAdAB5AC4AQwByAHkAcAB0AG8AZwByAGEAcABoAHkALgBTAEgAQQAyADUANgBdADoAOgBDAHIAZQBhAHQAZQAoACkAOwB0AHIAeQB7ACQAYQA9ACgAWwBCAGkAdABDAG8AbgB2AGUAcgB0AGUAcgBdADoAOgBUAG8AUwB0AHIAaQBuAGcAKAAkAGgALgBDAG8AbQBwAHUAdABlAEgAYQBzAGgAKAAkAGIAKQApACkALgBSAGUAcABsAGEAYwBlACgAJwAtACcALAAnACcAKQAuAFQAbwBMAG8AdwBlAHIASQBuAHYAYQByAGkAYQBuAHQAKAApAH0AZgBpAG4AYQBsAGwAeQB7ACQAaAAuAEQAaQBzAHAAbwBzAGUAKAApAH0AOwBpAGYAKAAkAGEALQBjAG4AZQAnADMAOAA3ADMAZgBhADkAYgBlADUANABiAGUAMgA2AGUAYwA2AGEAMABmAGMAMABkADUANQA1ADIANwAzADEAZgA5AGYAOQBhAGIAYQAyAGYAZABjADYAOQA2AGIAYgBkADgAOQA2ADMAMABhAGQAYQA0ADgAYQAxADIAOAAzADUAJwApAHsAdABoAHIAbwB3ACAAJwBIAEEAUgBOAEUAUwBTAF8AUwBIAEEAMgA1ADYAXwBEAEkARgBGAEUAUgBTACcAfQA7ACYAIAAoAFsAcwBjAHIAaQBwAHQAYgBsAG8AYwBrAF0AOgA6AEMAcgBlAGEAdABlACgAWwBUAGUAeAB0AC4ARQBuAGMAbwBkAGkAbgBnAF0AOgA6AFUAVABGADgALgBHAGUAdABTAHQAcgBpAG4AZwAoACQAYgApAC4AVAByAGkAbQBTAHQAYQByAHQAKABbAGMAaABhAHIAXQAwAHgAZgBlAGYAZgApACkAKQA=</Arguments>
+    </Exec>
+  </Actions>
+</Task>

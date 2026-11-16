@@ -21,9 +21,11 @@ if($ManifestSha256 -cnotmatch '^[a-f0-9]{64}$' -or (Get-CheckedSha $manifestByte
 $manifest=[Text.Encoding]::UTF8.GetString($manifestBytes).TrimStart([char]0xfeff)|ConvertFrom-Json
 $checker=Join-Path $ToolRoot 'verify-dependencies.ps1'
 $pin=@($manifest.files|Where-Object name -ceq 'verify-dependencies.ps1')
-if($pin.Count -ne 1 -or ([IO.File]::GetAttributes($checker) -band [IO.FileAttributes]::ReparsePoint) -or (Get-CheckedSha ([IO.File]::ReadAllBytes($checker))) -cne $pin[0].sha256){throw 'DEPENDENCY_CHECKER_SHA256_DIFFERS'}
+if($pin.Count -ne 1 -or ([IO.File]::GetAttributes($checker) -band [IO.FileAttributes]::ReparsePoint)){throw 'DEPENDENCY_CHECKER_SHA256_DIFFERS'}
+$checkerBytes=[IO.File]::ReadAllBytes($checker)
+if((Get-CheckedSha $checkerBytes) -cne $pin[0].sha256){throw 'DEPENDENCY_CHECKER_SHA256_DIFFERS'}
 # This is the only code loaded before the full gate. It parses tools as data.
-$verified=@(& $checker -ToolRoot $ToolRoot -ManifestPath $ManifestPath -EntryFile $EntryFile)
+$verified=@(& ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($checkerBytes).TrimStart([char]0xfeff))) -ToolRoot $ToolRoot -ManifestPath $ManifestPath -EntryFile $EntryFile)
 if($verified.Count -ne 1 -or $verified[0].status -cne 'DEPENDENCIES_PASS'){throw 'DEPENDENCIES_NOT_PASSED'}
 # No UI/business tool is read as executable until every listed file has passed.
 $entry=Join-Path $ToolRoot $EntryFile

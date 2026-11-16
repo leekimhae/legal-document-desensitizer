@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source": "fixture-audit-20261116022127005-5aec0b8c-1d0c-4d21-be39-04dbec985372.json",
+  "inspectionOnly": true,
+  "fixtures": [
+    {
+      "label": "positive",
+      "declaredFiles": 22,
+      "presentDeclared": 22,
+      "missingDeclared": [],
+      "mismatchedDeclared": [],
+      "manifestSha256": "36dc0c929e9acb1bdfde65bf2db8921bec54bacce126af785fbc79d51f4b8781",
+      "wrapperSha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "entryReached": true
+    },
+    {
+      "label": "negative",
+      "declaredFiles": 22,
+      "presentDeclared": 21,
+      "missingDeclared": [
+        "round-bindings.ps1"
+      ],
+      "mismatchedDeclared": [],
+      "manifestSha256": "36dc0c929e9acb1bdfde65bf2db8921bec54bacce126af785fbc79d51f4b8781",
+      "wrapperSha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "entryReached": false
+    }
+  ]
+}

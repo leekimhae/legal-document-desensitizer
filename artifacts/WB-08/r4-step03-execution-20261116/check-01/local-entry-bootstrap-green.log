@@ -1,0 +1,17 @@
+✔ host-pinned bootstrap invokes only the checked entry with literal quoted paths (1164.308ms)
+✔ changed remote wrapper is refused before any of its executable text runs (884.1463ms)
+✔ checked entry runs only the selected entry after checking all helper bytes without loading helpers (1145.2568ms)
+✔ a missing transitive helper stops the selected entry before its first side effect (1107.9991ms)
+✔ checking one directory cannot authorize an entry that reads helpers from a different RunDir (798.1572ms)
+✔ a missing checker stops before the selected entry (942.1584ms)
+✔ changed checker bytes cannot execute before their pinned hash is checked (892.872ms)
+✔ a checker replaced with a reparse path is refused before the selected entry (879.7548ms)
+✔ the pinned UTF8 checker also loads when it has a BOM (972.1607ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6873.9306

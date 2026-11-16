@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-11-16T01:47:06.6975530Z",
+  "purpose": "connection-only; no guest tool or business action",
+  "attempts": [
+    {
+      "error": "LOCAL_CLIENT_ERROR",
+      "ok": false,
+      "requestId": "edc5f3a93ff845a2a6a1d2c9f698355e",
+      "context": "default sandbox"
+    },
+    {
+      "error": "RESPONSE_TIMEOUT",
+      "ok": false,
+      "requestId": "cd99d2481e1a4ed5bad39926b507aa60",
+      "timeoutSeconds": 30,
+      "context": "authorized elevated host queue access"
+    }
+  ],
+  "status": {
+    "state": "READY",
+    "details": {
+      "expiresAt": "2026-11-16T13:46:17.8761058+08:00",
+      "proofFile": "C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-step03-20261116\\inbox\\connection-proof-a2b686d60395491099ef4c85610bf99c.json",
+      "elevated": true,
+      "credentialSaved": false,
+      "administratorMember": true
+    },
+    "processId": 27236,
+    "updatedAt": "2026-11-16T09:46:58.9846538+08:00",
+    "credentialSaved": false
+  }
+}

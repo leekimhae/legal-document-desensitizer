@@ -1,0 +1,54 @@
+✖ fixed readback aliases fetch the declared remote basename and retain exclusive local output (17.0645ms)
+✖ final collection readback requires the same-round successful receipt, exact bundle path and ZIP digest (12.0187ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.4667
+
+✖ failing tests:
+
+test at tests\product\wb08-r4-host-preflight.test.mjs:123:1
+✖ fixed readback aliases fetch the declared remote basename and retain exclusive local output (17.0645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'C:\\WB08-test\\postcheck-final-raw.json'
+  -   'C:\\WB08-test\\postcheck-final.raw.json'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-host-preflight.test.mjs:130:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'C:\\WB08-test\\postcheck-final-raw.json' ],
+    expected: [ 'C:\\WB08-test\\postcheck-final.raw.json' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-r4-host-preflight.test.mjs:133:1
+✖ final collection readback requires the same-round successful receipt, exact bundle path and ZIP digest (12.0187ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'C:\\WB08-test\\final-results.zip'
+  -   'C:\\bundle\\回传结果\\run-20261116T000000Z-00000000-0000-4000-8000-000000000001\\results.zip'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-host-preflight.test.mjs:144:62)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'C:\\WB08-test\\final-results.zip' ],
+    expected: [ 'C:\\bundle\\回传结果\\run-20261116T000000Z-00000000-0000-4000-8000-000000000001\\results.zip' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,49 @@
+✖ fixed remote readbacks and bounded capture labels pass without treating them as local scripts (110.5722ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.9518
+
+✖ failing tests:
+
+test at tests\product\wb08-r4-host-preflight.test.mjs:68:1
+✖ fixed remote readbacks and bounded capture labels pass without treating them as local scripts (110.5722ms)
+  AssertionError [ERR_ASSERTION]: node:path:199
+          validateString(path, `paths[${i}]`);
+          ^
+  
+  TypeError [ERR_INVALID_ARG_TYPE]: The "paths[1]" argument must be of type string. Received undefined
+      at Object.resolve (node:path:199:9)
+      at absolute (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/r4-host/planning.mjs:50:34)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/r4-host/planning.mjs:79:41
+      at Array.map (<anonymous>)
+      at preflightTable (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/r4-host/planning.mjs:79:31)
+      at prepare (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/r4-host/planning.mjs:94:15)
+      at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/r4-host/bridge.mjs:9:22
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+    code: 'ERR_INVALID_ARG_TYPE'
+  }
+  
+  Node.js v24.22.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-host-preflight.test.mjs:72:66)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

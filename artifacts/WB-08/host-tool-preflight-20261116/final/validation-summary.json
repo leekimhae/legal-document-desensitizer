@@ -1,0 +1,78 @@
+{
+  "task": "WB08-HOST-PREFLIGHT-20261116",
+  "status": "PASS",
+  "scope": "HOST_ONLY_TOOL_REPAIR_AND_DRY_RUN",
+  "baseCommit": "5804f80d",
+  "preparationCommit": "0fd5c883",
+  "tests": {
+    "totalDistinct": 32,
+    "passingAfterTargetedCorrection": 32,
+    "newHostRegression": 22,
+    "immutableR15Evidence": 5,
+    "navigation": 5,
+    "initial": {
+      "exitCode": 1,
+      "pass": 31,
+      "fail": 1,
+      "failure": "initial project guidance remains bounded: navigation exceeded8192B"
+    },
+    "corrected": {
+      "change": "Shorten navigation links without raising budget",
+      "command": "node --test --test-name-pattern=\"initial project guidance remains bounded\" tests/product/project-navigation.test.mjs",
+      "exitCode": 0,
+      "pass": 1
+    },
+    "command": "node --test tests/product/wb08-r4-host-preflight.test.mjs tests/product/wb08-r4-host-inventory.test.mjs tests/product/wb08-r4-attempt15-evidence.test.mjs tests/product/project-navigation.test.mjs"
+  },
+  "checks": {
+    "lint": {
+      "exitCode": 0,
+      "warnings": 0,
+      "command": ".\\node_modules\\.bin\\oxlint.cmd tools/wb08/r4-host tests/product/wb08-r4-host-preflight.test.mjs tests/product/wb08-r4-host-inventory.test.mjs"
+    },
+    "nodeSyntax": {
+      "exitCode": 0,
+      "files": 6
+    },
+    "wholeTable": {
+      "status": "PASS",
+      "calls": 302,
+      "stagedCalls": 149,
+      "readbackTemplates": 19,
+      "files": 218
+    },
+    "createPositiveDryRun": "PASS",
+    "startDryRun": "PASS",
+    "collisionNegatives": 2,
+    "allMutationCredentialProcessBoundariesUntouched": true,
+    "protectedFiles": 913,
+    "protectedMembershipUnchanged": true,
+    "archive": {
+      "files": 220,
+      "bytes": 339772,
+      "sha256": "2c2dfd1bef8a2c807c9c28821ebd4f708ef0b2fd3e69102a11fd991a42579c56",
+      "crcAndEachSha256": "PASS"
+    },
+    "independentReview": "PASS_AFTER_P1_ROUND_SCOPE_FIX"
+  },
+  "limits": {
+    "vmActions": 0,
+    "productStarts": 0,
+    "businessActions": 0,
+    "ocr": 0,
+    "newOnceMarkers": 0,
+    "round16Started": false,
+    "existingRound15Status": "FAIL",
+    "formalGatesPromoted": false,
+    "futureRoundRebindingVerified": false,
+    "actualGuestReadbackVerified": false,
+    "productRebuildOrFullSuiteRun": false
+  },
+  "finalWorkingCopy": ".task-work/wb08-host-tool-fix-20261116-03",
+  "intermediateCopiesPreserved": true,
+  "notes": [
+    "The initial actual dry-run path error is preserved in the parent evidence directory.",
+    "The new bridge sources and their tests were checked independently; original product, model and guest tests were not rerun.",
+    "Current frozen R15 repair table remains HOST_REPAIR_ONLY even if binding is edited."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "kind": "reserved-action-name",
+      "status": "EXPECTED_REJECTION_PASS",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "--import",
+        "file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-preflight-negatives-20261116/no-effects.mjs",
+        ".task-work\\wb08-host-tool-fix-20261116-02\\start.mjs",
+        "--root",
+        "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-host-preflight-negatives-20261116\\reserved-action-name"
+      ],
+      "error": "file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:34\r\n  if(seen.has(key)||reserved||/^transport-[a-f0-9-]{36}-[12]\\.ps1$/iu.test(name))throw Error('STAGED_NAME_COLLISION '+name);\r\n                                                                                       ^\r\n\r\nError: STAGED_NAME_COLLISION action-create-positive-00000000-0000-4000-8000-000000000001.ps1\r\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:34:88\r\n    at Array.map (<anonymous>)\r\n    at planNames (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:30:33)\r\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:61:24\r\n    at Array.map (<anonymous>)\r\n    at preflightTable (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:56:26)\r\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/start.mjs:8:14\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\r\n    at async node:internal/modules/esm/loader:647:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\r\n\r\nNode.js v24.22.1\r\n",
+      "allMutationCredentialProcessBoundariesUntouched": true,
+      "onceExists": false
+    },
+    {
+      "kind": "duplicate-extras",
+      "status": "EXPECTED_REJECTION_PASS",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "--import",
+        "file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-preflight-negatives-20261116/no-effects.mjs",
+        ".task-work\\wb08-host-tool-fix-20261116-02\\start.mjs",
+        "--root",
+        "E:\\CodexData\\Projects\\2026案件脱敏软件\\.task-work\\wb08-host-preflight-negatives-20261116\\duplicate-extras"
+      ],
+      "error": "file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:34\r\n  if(seen.has(key)||reserved||/^transport-[a-f0-9-]{36}-[12]\\.ps1$/iu.test(name))throw Error('STAGED_NAME_COLLISION '+name);\r\n                                                                                       ^\r\n\r\nError: STAGED_NAME_COLLISION ACTION-create-positive.ps1\r\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:34:88\r\n    at Array.map (<anonymous>)\r\n    at planNames (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:30:33)\r\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:61:24\r\n    at Array.map (<anonymous>)\r\n    at preflightTable (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/planning.mjs:56:26)\r\n    at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.task-work/wb08-host-tool-fix-20261116-02/start.mjs:8:14\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\r\n    at async node:internal/modules/esm/loader:647:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\r\n\r\nNode.js v24.22.1\r\n",
+      "allMutationCredentialProcessBoundariesUntouched": true,
+      "onceExists": false
+    }
+  ]
+}

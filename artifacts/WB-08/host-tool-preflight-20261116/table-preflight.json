@@ -1,0 +1,2104 @@
+{
+  "status": "PREFLIGHT_PASS",
+  "tableSha256": "9268fdaffb654e7a7c9a724416ee9f347a6e43427906f842d296f3ab7abfe412",
+  "calls": 149,
+  "files": 218,
+  "plans": [
+    {
+      "id": "r4-full15-capture-native",
+      "mode": "ui",
+      "label": "r4-full15-capture-native",
+      "file": "r4-full15/capture-native.ps1",
+      "token": "00c74095-abbd-43d5-a0b9-d411c8edb63d",
+      "actionName": "action-r4-full15-capture-native-00c74095-abbd-43d5-a0b9-d411c8edb63d.ps1",
+      "receiptName": "bridge-r4-full15-capture-native.json",
+      "extras": [],
+      "transportNames": [
+        "transport-00c74095-abbd-43d5-a0b9-d411c8edb63d-1.ps1",
+        "transport-00c74095-abbd-43d5-a0b9-d411c8edb63d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-import-six",
+      "mode": "ui",
+      "label": "r4-full15-import-six",
+      "file": "r4-full15/import-six.ps1",
+      "token": "c64f8134-c9a3-4d0e-a8b8-c8453e889719",
+      "actionName": "action-r4-full15-import-six-c64f8134-c9a3-4d0e-a8b8-c8453e889719.ps1",
+      "receiptName": "bridge-r4-full15-import-six.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c64f8134-c9a3-4d0e-a8b8-c8453e889719-1.ps1",
+        "transport-c64f8134-c9a3-4d0e-a8b8-c8453e889719-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-observe",
+      "mode": "ui",
+      "label": "r4-full15-observe",
+      "file": "r4-full15/observe.ps1",
+      "token": "9b77ae4b-2453-4db0-9bfe-788387ecc9f3",
+      "actionName": "action-r4-full15-observe-9b77ae4b-2453-4db0-9bfe-788387ecc9f3.ps1",
+      "receiptName": "bridge-r4-full15-observe.json",
+      "extras": [],
+      "transportNames": [
+        "transport-9b77ae4b-2453-4db0-9bfe-788387ecc9f3-1.ps1",
+        "transport-9b77ae4b-2453-4db0-9bfe-788387ecc9f3-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preflight-read",
+      "mode": "ui",
+      "label": "r4-full15-preflight-read",
+      "file": "r4-full15/preflight-read.ps1",
+      "token": "f27e7da2-a23c-4f4c-b4be-2c4aeb905f50",
+      "actionName": "action-r4-full15-preflight-read-f27e7da2-a23c-4f4c-b4be-2c4aeb905f50.ps1",
+      "receiptName": "bridge-r4-full15-preflight-read.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f27e7da2-a23c-4f4c-b4be-2c4aeb905f50-1.ps1",
+        "transport-f27e7da2-a23c-4f4c-b4be-2c4aeb905f50-2.ps1"
+      ]
+    },
+    {
+      "id": "stage-helper-libs",
+      "mode": "admin",
+      "label": "stage-helper-libs",
+      "file": "r4-full15/stage-helper-libs.ps1",
+      "token": "e51c0b46-eaa8-48aa-bd0a-fb7e0a1829ce",
+      "actionName": "action-stage-helper-libs-e51c0b46-eaa8-48aa-bd0a-fb7e0a1829ce.ps1",
+      "receiptName": "bridge-stage-helper-libs.json",
+      "extras": [
+        {
+          "file": "attachments/helper-libs-expected.json",
+          "name": "helper-libs-expected.json"
+        }
+      ],
+      "transportNames": [
+        "transport-e51c0b46-eaa8-48aa-bd0a-fb7e0a1829ce-1.ps1",
+        "transport-e51c0b46-eaa8-48aa-bd0a-fb7e0a1829ce-2.ps1"
+      ]
+    },
+    {
+      "id": "start-product",
+      "mode": "ui",
+      "label": "start-product",
+      "file": "r4-full15/start.ps1",
+      "token": "f4aca0e3-6c35-48ac-bc05-96faf9632b5d",
+      "actionName": "action-start-product-f4aca0e3-6c35-48ac-bc05-96faf9632b5d.ps1",
+      "receiptName": "bridge-start-product.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f4aca0e3-6c35-48ac-bc05-96faf9632b5d-1.ps1",
+        "transport-f4aca0e3-6c35-48ac-bc05-96faf9632b5d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-step02-activate",
+      "mode": "ui",
+      "label": "r4-full15-step02-activate",
+      "file": "r4-full15/step02-activate.ps1",
+      "token": "1907cf9b-bb9f-40d9-a4bb-bd0394168e1a",
+      "actionName": "action-r4-full15-step02-activate-1907cf9b-bb9f-40d9-a4bb-bd0394168e1a.ps1",
+      "receiptName": "bridge-r4-full15-step02-activate.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1907cf9b-bb9f-40d9-a4bb-bd0394168e1a-1.ps1",
+        "transport-1907cf9b-bb9f-40d9-a4bb-bd0394168e1a-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-step02-observe",
+      "mode": "ui",
+      "label": "r4-full15-step02-observe",
+      "file": "r4-full15/step02-observe.ps1",
+      "token": "09fa5c09-3407-4397-b6ac-d5cf2ce45598",
+      "actionName": "action-r4-full15-step02-observe-09fa5c09-3407-4397-b6ac-d5cf2ce45598.ps1",
+      "receiptName": "bridge-r4-full15-step02-observe.json",
+      "extras": [],
+      "transportNames": [
+        "transport-09fa5c09-3407-4397-b6ac-d5cf2ce45598-1.ps1",
+        "transport-09fa5c09-3407-4397-b6ac-d5cf2ce45598-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-stop-evidence",
+      "mode": "ui",
+      "label": "r4-full15-stop-evidence",
+      "file": "r4-full15/stop-evidence.ps1",
+      "token": "5ebf0eee-4aa0-4550-8b47-11b1c2a9ced5",
+      "actionName": "action-r4-full15-stop-evidence-5ebf0eee-4aa0-4550-8b47-11b1c2a9ced5.ps1",
+      "receiptName": "bridge-r4-full15-stop-evidence.json",
+      "extras": [],
+      "transportNames": [
+        "transport-5ebf0eee-4aa0-4550-8b47-11b1c2a9ced5-1.ps1",
+        "transport-5ebf0eee-4aa0-4550-8b47-11b1c2a9ced5-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-tool-bindings",
+      "mode": "ui",
+      "label": "r4-full15-tool-bindings",
+      "file": "r4-full15/tool-bindings.ps1",
+      "token": "07e2f0aa-ad2b-413c-b2a8-a5cceb5f304b",
+      "actionName": "action-r4-full15-tool-bindings-07e2f0aa-ad2b-413c-b2a8-a5cceb5f304b.ps1",
+      "receiptName": "bridge-r4-full15-tool-bindings.json",
+      "extras": [],
+      "transportNames": [
+        "transport-07e2f0aa-ad2b-413c-b2a8-a5cceb5f304b-1.ps1",
+        "transport-07e2f0aa-ad2b-413c-b2a8-a5cceb5f304b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-verify-six",
+      "mode": "ui",
+      "label": "r4-full15-verify-six",
+      "file": "r4-full15/verify-six.ps1",
+      "token": "ef74fbd6-edbe-44bc-a634-d4790651b7d1",
+      "actionName": "action-r4-full15-verify-six-ef74fbd6-edbe-44bc-a634-d4790651b7d1.ps1",
+      "receiptName": "bridge-r4-full15-verify-six.json",
+      "extras": [],
+      "transportNames": [
+        "transport-ef74fbd6-edbe-44bc-a634-d4790651b7d1-1.ps1",
+        "transport-ef74fbd6-edbe-44bc-a634-d4790651b7d1-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-inspect-selection",
+      "mode": "ui",
+      "label": "r4-full15-review-inspect-selection",
+      "file": "r4-full15-review/inspect-selection.ps1",
+      "token": "f3dce224-cad6-4e54-9d97-f51f254afcd8",
+      "actionName": "action-r4-full15-review-inspect-selection-f3dce224-cad6-4e54-9d97-f51f254afcd8.ps1",
+      "receiptName": "bridge-r4-full15-review-inspect-selection.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f3dce224-cad6-4e54-9d97-f51f254afcd8-1.ps1",
+        "transport-f3dce224-cad6-4e54-9d97-f51f254afcd8-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-notify-selection-key",
+      "mode": "ui",
+      "label": "r4-full15-review-notify-selection-key",
+      "file": "r4-full15-review/notify-selection-key.ps1",
+      "token": "dc0f2933-9dc4-4e3f-a565-7f8902fd534a",
+      "actionName": "action-r4-full15-review-notify-selection-key-dc0f2933-9dc4-4e3f-a565-7f8902fd534a.ps1",
+      "receiptName": "bridge-r4-full15-review-notify-selection-key.json",
+      "extras": [],
+      "transportNames": [
+        "transport-dc0f2933-9dc4-4e3f-a565-7f8902fd534a-1.ps1",
+        "transport-dc0f2933-9dc4-4e3f-a565-7f8902fd534a-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-open-manual-load",
+      "mode": "ui",
+      "label": "r4-full15-review-open-manual-load",
+      "file": "r4-full15-review/open-manual-load.ps1",
+      "token": "7876c50d-e5cf-4766-9bd3-88fa1622287b",
+      "actionName": "action-r4-full15-review-open-manual-load-7876c50d-e5cf-4766-9bd3-88fa1622287b.ps1",
+      "receiptName": "bridge-r4-full15-review-open-manual-load.json",
+      "extras": [],
+      "transportNames": [
+        "transport-7876c50d-e5cf-4766-9bd3-88fa1622287b-1.ps1",
+        "transport-7876c50d-e5cf-4766-9bd3-88fa1622287b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-batch-options",
+      "mode": "ui",
+      "label": "r4-full15-review-read-batch-options",
+      "file": "r4-full15-review/read-batch-options.ps1",
+      "token": "4baa88a0-0752-403e-ae9d-74655702cab4",
+      "actionName": "action-r4-full15-review-read-batch-options-4baa88a0-0752-403e-ae9d-74655702cab4.ps1",
+      "receiptName": "bridge-r4-full15-review-read-batch-options.json",
+      "extras": [],
+      "transportNames": [
+        "transport-4baa88a0-0752-403e-ae9d-74655702cab4-1.ps1",
+        "transport-4baa88a0-0752-403e-ae9d-74655702cab4-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-decision-options",
+      "mode": "ui",
+      "label": "r4-full15-review-read-decision-options",
+      "file": "r4-full15-review/read-decision-options.ps1",
+      "token": "ab7bd61f-643c-4a02-95f2-8db4bbb120e3",
+      "actionName": "action-r4-full15-review-read-decision-options-ab7bd61f-643c-4a02-95f2-8db4bbb120e3.ps1",
+      "receiptName": "bridge-r4-full15-review-read-decision-options.json",
+      "extras": [],
+      "transportNames": [
+        "transport-ab7bd61f-643c-4a02-95f2-8db4bbb120e3-1.ps1",
+        "transport-ab7bd61f-643c-4a02-95f2-8db4bbb120e3-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-manual-options",
+      "mode": "ui",
+      "label": "r4-full15-review-read-manual-options",
+      "file": "r4-full15-review/read-manual-options.ps1",
+      "token": "01217abf-c5bf-4fcc-a415-19b609e58c2a",
+      "actionName": "action-r4-full15-review-read-manual-options-01217abf-c5bf-4fcc-a415-19b609e58c2a.ps1",
+      "receiptName": "bridge-r4-full15-review-read-manual-options.json",
+      "extras": [],
+      "transportNames": [
+        "transport-01217abf-c5bf-4fcc-a415-19b609e58c2a-1.ps1",
+        "transport-01217abf-c5bf-4fcc-a415-19b609e58c2a-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-select-single-direct",
+      "mode": "ui",
+      "label": "r4-full15-review-select-single-direct",
+      "file": "r4-full15-review/select-single-direct.ps1",
+      "token": "00c94243-0e69-486a-87f1-dd34b2ae4261",
+      "actionName": "action-r4-full15-review-select-single-direct-00c94243-0e69-486a-87f1-dd34b2ae4261.ps1",
+      "receiptName": "bridge-r4-full15-review-select-single-direct.json",
+      "extras": [],
+      "transportNames": [
+        "transport-00c94243-0e69-486a-87f1-dd34b2ae4261-1.ps1",
+        "transport-00c94243-0e69-486a-87f1-dd34b2ae4261-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-buyer-confirm",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-buyer-confirm",
+      "file": "r4-full15-review/step04-buyer-confirm.ps1",
+      "token": "44c4ee52-32aa-4fd6-9c7b-6e82d38322fd",
+      "actionName": "action-r4-full15-review-step04-buyer-confirm-44c4ee52-32aa-4fd6-9c7b-6e82d38322fd.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-buyer-confirm.json",
+      "extras": [],
+      "transportNames": [
+        "transport-44c4ee52-32aa-4fd6-9c7b-6e82d38322fd-1.ps1",
+        "transport-44c4ee52-32aa-4fd6-9c7b-6e82d38322fd-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-email-apply",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-email-apply",
+      "file": "r4-full15-review/step04-email-apply.ps1",
+      "token": "918ed1dd-6d86-4d7f-8d4a-c027ee1846e2",
+      "actionName": "action-r4-full15-review-step04-email-apply-918ed1dd-6d86-4d7f-8d4a-c027ee1846e2.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-email-apply.json",
+      "extras": [],
+      "transportNames": [
+        "transport-918ed1dd-6d86-4d7f-8d4a-c027ee1846e2-1.ps1",
+        "transport-918ed1dd-6d86-4d7f-8d4a-c027ee1846e2-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-email-plan",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-email-plan",
+      "file": "r4-full15-review/step04-email-plan.ps1",
+      "token": "1519d8ae-0ab9-4953-903c-21f23b825740",
+      "actionName": "action-r4-full15-review-step04-email-plan-1519d8ae-0ab9-4953-903c-21f23b825740.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-email-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1519d8ae-0ab9-4953-903c-21f23b825740-1.ps1",
+        "transport-1519d8ae-0ab9-4953-903c-21f23b825740-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-enterprise-apply",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-enterprise-apply",
+      "file": "r4-full15-review/step04-enterprise-apply.ps1",
+      "token": "c22cd5f5-f5e4-4e8c-adf8-24c9e1941435",
+      "actionName": "action-r4-full15-review-step04-enterprise-apply-c22cd5f5-f5e4-4e8c-adf8-24c9e1941435.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-enterprise-apply.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c22cd5f5-f5e4-4e8c-adf8-24c9e1941435-1.ps1",
+        "transport-c22cd5f5-f5e4-4e8c-adf8-24c9e1941435-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-enterprise-plan",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-enterprise-plan",
+      "file": "r4-full15-review/step04-enterprise-plan.ps1",
+      "token": "60330367-d1ec-4223-bd59-922c62903f3b",
+      "actionName": "action-r4-full15-review-step04-enterprise-plan-60330367-d1ec-4223-bd59-922c62903f3b.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-enterprise-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-60330367-d1ec-4223-bd59-922c62903f3b-1.ps1",
+        "transport-60330367-d1ec-4223-bd59-922c62903f3b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-manual-apply",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-manual-apply",
+      "file": "r4-full15-review/step04-manual-apply.ps1",
+      "token": "29e6038f-9888-49f1-97d2-3b7349aaf8ba",
+      "actionName": "action-r4-full15-review-step04-manual-apply-29e6038f-9888-49f1-97d2-3b7349aaf8ba.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-manual-apply.json",
+      "extras": [],
+      "transportNames": [
+        "transport-29e6038f-9888-49f1-97d2-3b7349aaf8ba-1.ps1",
+        "transport-29e6038f-9888-49f1-97d2-3b7349aaf8ba-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-manual-plan",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-manual-plan",
+      "file": "r4-full15-review/step04-manual-plan.ps1",
+      "token": "db2d0dc8-89aa-49e9-a6fc-38a1061b0152",
+      "actionName": "action-r4-full15-review-step04-manual-plan-db2d0dc8-89aa-49e9-a6fc-38a1061b0152.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-manual-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-db2d0dc8-89aa-49e9-a6fc-38a1061b0152-1.ps1",
+        "transport-db2d0dc8-89aa-49e9-a6fc-38a1061b0152-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-manual-revoke",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-manual-revoke",
+      "file": "r4-full15-review/step04-manual-revoke.ps1",
+      "token": "6796d9a7-cea5-414b-9988-85dbed720097",
+      "actionName": "action-r4-full15-review-step04-manual-revoke-6796d9a7-cea5-414b-9988-85dbed720097.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-manual-revoke.json",
+      "extras": [],
+      "transportNames": [
+        "transport-6796d9a7-cea5-414b-9988-85dbed720097-1.ps1",
+        "transport-6796d9a7-cea5-414b-9988-85dbed720097-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-batch-apply",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-batch-apply",
+      "file": "r4-full15-review/step04-name-batch-apply.ps1",
+      "token": "0fe58ec7-9864-4568-a01e-8e2dcfc2c0ce",
+      "actionName": "action-r4-full15-review-step04-name-batch-apply-0fe58ec7-9864-4568-a01e-8e2dcfc2c0ce.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-batch-apply.json",
+      "extras": [],
+      "transportNames": [
+        "transport-0fe58ec7-9864-4568-a01e-8e2dcfc2c0ce-1.ps1",
+        "transport-0fe58ec7-9864-4568-a01e-8e2dcfc2c0ce-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-batch-plan",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-batch-plan",
+      "file": "r4-full15-review/step04-name-batch-plan.ps1",
+      "token": "4f209fde-e68d-43b8-9bf4-652e6363d9c4",
+      "actionName": "action-r4-full15-review-step04-name-batch-plan-4f209fde-e68d-43b8-9bf4-652e6363d9c4.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-batch-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-4f209fde-e68d-43b8-9bf4-652e6363d9c4-1.ps1",
+        "transport-4f209fde-e68d-43b8-9bf4-652e6363d9c4-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-confirm",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-confirm",
+      "file": "r4-full15-review/step04-name-confirm.ps1",
+      "token": "921653a6-535d-44c6-88e1-441ab0606f19",
+      "actionName": "action-r4-full15-review-step04-name-confirm-921653a6-535d-44c6-88e1-441ab0606f19.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-confirm.json",
+      "extras": [],
+      "transportNames": [
+        "transport-921653a6-535d-44c6-88e1-441ab0606f19-1.ps1",
+        "transport-921653a6-535d-44c6-88e1-441ab0606f19-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-edit",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-edit",
+      "file": "r4-full15-review/step04-name-edit.ps1",
+      "token": "1205c051-f2cb-4873-b565-05d024ca1cf6",
+      "actionName": "action-r4-full15-review-step04-name-edit-1205c051-f2cb-4873-b565-05d024ca1cf6.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-edit.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1205c051-f2cb-4873-b565-05d024ca1cf6-1.ps1",
+        "transport-1205c051-f2cb-4873-b565-05d024ca1cf6-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-final",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-final",
+      "file": "r4-full15-review/step04-name-final.ps1",
+      "token": "8eb87e55-4891-4b31-8e02-24a892d53a9a",
+      "actionName": "action-r4-full15-review-step04-name-final-8eb87e55-4891-4b31-8e02-24a892d53a9a.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-final.json",
+      "extras": [],
+      "transportNames": [
+        "transport-8eb87e55-4891-4b31-8e02-24a892d53a9a-1.ps1",
+        "transport-8eb87e55-4891-4b31-8e02-24a892d53a9a-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-keep",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-keep",
+      "file": "r4-full15-review/step04-name-keep.ps1",
+      "token": "a0c4e34c-919b-4fcf-8f65-ee8eb14ab67f",
+      "actionName": "action-r4-full15-review-step04-name-keep-a0c4e34c-919b-4fcf-8f65-ee8eb14ab67f.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-keep.json",
+      "extras": [],
+      "transportNames": [
+        "transport-a0c4e34c-919b-4fcf-8f65-ee8eb14ab67f-1.ps1",
+        "transport-a0c4e34c-919b-4fcf-8f65-ee8eb14ab67f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step04-name-revoke",
+      "mode": "ui",
+      "label": "r4-full15-review-step04-name-revoke",
+      "file": "r4-full15-review/step04-name-revoke.ps1",
+      "token": "0daa4fc2-3d51-42ab-b6a9-a987f3b24081",
+      "actionName": "action-r4-full15-review-step04-name-revoke-0daa4fc2-3d51-42ab-b6a9-a987f3b24081.ps1",
+      "receiptName": "bridge-r4-full15-review-step04-name-revoke.json",
+      "extras": [],
+      "transportNames": [
+        "transport-0daa4fc2-3d51-42ab-b6a9-a987f3b24081-1.ps1",
+        "transport-0daa4fc2-3d51-42ab-b6a9-a987f3b24081-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-read-preview-idle",
+      "mode": "ui",
+      "label": "r4-full15-preview-read-preview-idle",
+      "file": "r4-full15-preview/read-preview-idle.ps1",
+      "token": "2632de39-9053-4d23-898f-90675a49317b",
+      "actionName": "action-r4-full15-preview-read-preview-idle-2632de39-9053-4d23-898f-90675a49317b.ps1",
+      "receiptName": "bridge-r4-full15-preview-read-preview-idle.json",
+      "extras": [],
+      "transportNames": [
+        "transport-2632de39-9053-4d23-898f-90675a49317b-1.ps1",
+        "transport-2632de39-9053-4d23-898f-90675a49317b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-confirm",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-confirm",
+      "file": "r4-full15-preview/step05-confirm.ps1",
+      "token": "990559db-233a-4a05-813d-e40ba1c60dda",
+      "actionName": "action-r4-full15-preview-step05-confirm-990559db-233a-4a05-813d-e40ba1c60dda.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-confirm.json",
+      "extras": [],
+      "transportNames": [
+        "transport-990559db-233a-4a05-813d-e40ba1c60dda-1.ps1",
+        "transport-990559db-233a-4a05-813d-e40ba1c60dda-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-expand-coordinates",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-expand-coordinates",
+      "file": "r4-full15-preview/step05-expand-coordinates.ps1",
+      "token": "21096be7-2e54-4c0d-9644-c519c7c4610b",
+      "actionName": "action-r4-full15-preview-step05-expand-coordinates-21096be7-2e54-4c0d-9644-c519c7c4610b.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-expand-coordinates.json",
+      "extras": [],
+      "transportNames": [
+        "transport-21096be7-2e54-4c0d-9644-c519c7c4610b-1.ps1",
+        "transport-21096be7-2e54-4c0d-9644-c519c7c4610b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-page1-into-view",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-page1-into-view",
+      "file": "r4-full15-preview/step05-page1-into-view.ps1",
+      "token": "81082d17-9ed1-4e5c-80a6-8632ca1cacb7",
+      "actionName": "action-r4-full15-preview-step05-page1-into-view-81082d17-9ed1-4e5c-80a6-8632ca1cacb7.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-page1-into-view.json",
+      "extras": [],
+      "transportNames": [
+        "transport-81082d17-9ed1-4e5c-80a6-8632ca1cacb7-1.ps1",
+        "transport-81082d17-9ed1-4e5c-80a6-8632ca1cacb7-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-page2-into-view",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-page2-into-view",
+      "file": "r4-full15-preview/step05-page2-into-view.ps1",
+      "token": "a1da2090-b9bf-493a-9b05-1791c493a4d7",
+      "actionName": "action-r4-full15-preview-step05-page2-into-view-a1da2090-b9bf-493a-9b05-1791c493a4d7.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-page2-into-view.json",
+      "extras": [],
+      "transportNames": [
+        "transport-a1da2090-b9bf-493a-9b05-1791c493a4d7-1.ps1",
+        "transport-a1da2090-b9bf-493a-9b05-1791c493a4d7-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-plan",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-plan",
+      "file": "r4-full15-preview/step05-plan.ps1",
+      "token": "c9088f9f-3297-46dc-b6c1-ef554e6a8e78",
+      "actionName": "action-r4-full15-preview-step05-plan-c9088f9f-3297-46dc-b6c1-ef554e6a8e78.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c9088f9f-3297-46dc-b6c1-ef554e6a8e78-1.ps1",
+        "transport-c9088f9f-3297-46dc-b6c1-ef554e6a8e78-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-read",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-read",
+      "file": "r4-full15-preview/step05-read.ps1",
+      "token": "81818ba9-3ef1-4b78-8e1d-e5a8466fd56e",
+      "actionName": "action-r4-full15-preview-step05-read-81818ba9-3ef1-4b78-8e1d-e5a8466fd56e.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-read.json",
+      "extras": [],
+      "transportNames": [
+        "transport-81818ba9-3ef1-4b78-8e1d-e5a8466fd56e-1.ps1",
+        "transport-81818ba9-3ef1-4b78-8e1d-e5a8466fd56e-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-readiness",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-readiness",
+      "file": "r4-full15-preview/step05-readiness.ps1",
+      "token": "e88739c7-8b50-4859-abb8-2147a441f59f",
+      "actionName": "action-r4-full15-preview-step05-readiness-e88739c7-8b50-4859-abb8-2147a441f59f.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-readiness.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e88739c7-8b50-4859-abb8-2147a441f59f-1.ps1",
+        "transport-e88739c7-8b50-4859-abb8-2147a441f59f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-render",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-render",
+      "file": "r4-full15-preview/step05-render.ps1",
+      "token": "f8ae7f4a-d12c-4290-8e56-987b04a740dc",
+      "actionName": "action-r4-full15-preview-step05-render-f8ae7f4a-d12c-4290-8e56-987b04a740dc.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-render.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f8ae7f4a-d12c-4290-8e56-987b04a740dc-1.ps1",
+        "transport-f8ae7f4a-d12c-4290-8e56-987b04a740dc-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-show-page1",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-show-page1",
+      "file": "r4-full15-preview/step05-show-page1.ps1",
+      "token": "300388d8-5329-431b-b311-759d603ed2cd",
+      "actionName": "action-r4-full15-preview-step05-show-page1-300388d8-5329-431b-b311-759d603ed2cd.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-show-page1.json",
+      "extras": [],
+      "transportNames": [
+        "transport-300388d8-5329-431b-b311-759d603ed2cd-1.ps1",
+        "transport-300388d8-5329-431b-b311-759d603ed2cd-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-show-page2",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-show-page2",
+      "file": "r4-full15-preview/step05-show-page2.ps1",
+      "token": "f032b246-cdb8-445c-90a5-b35d654d5ead",
+      "actionName": "action-r4-full15-preview-step05-show-page2-f032b246-cdb8-445c-90a5-b35d654d5ead.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-show-page2.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f032b246-cdb8-445c-90a5-b35d654d5ead-1.ps1",
+        "transport-f032b246-cdb8-445c-90a5-b35d654d5ead-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-suggestion",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-suggestion",
+      "file": "r4-full15-preview/step05-suggestion.ps1",
+      "token": "1fce92bb-57c1-4c71-bf6b-5bdce10e67f7",
+      "actionName": "action-r4-full15-preview-step05-suggestion-1fce92bb-57c1-4c71-bf6b-5bdce10e67f7.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-suggestion.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1fce92bb-57c1-4c71-bf6b-5bdce10e67f7-1.ps1",
+        "transport-1fce92bb-57c1-4c71-bf6b-5bdce10e67f7-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-text",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-text",
+      "file": "r4-full15-preview/step05-text.ps1",
+      "token": "1113e31d-7164-489e-aabd-e4fc06012626",
+      "actionName": "action-r4-full15-preview-step05-text-1113e31d-7164-489e-aabd-e4fc06012626.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-text.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1113e31d-7164-489e-aabd-e4fc06012626-1.ps1",
+        "transport-1113e31d-7164-489e-aabd-e4fc06012626-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step05-unconfirmed-check",
+      "mode": "ui",
+      "label": "r4-full15-preview-step05-unconfirmed-check",
+      "file": "r4-full15-preview/step05-unconfirmed-check.ps1",
+      "token": "d4070aa8-bc61-47ea-b449-a07ed210932c",
+      "actionName": "action-r4-full15-preview-step05-unconfirmed-check-d4070aa8-bc61-47ea-b449-a07ed210932c.ps1",
+      "receiptName": "bridge-r4-full15-preview-step05-unconfirmed-check.json",
+      "extras": [],
+      "transportNames": [
+        "transport-d4070aa8-bc61-47ea-b449-a07ed210932c-1.ps1",
+        "transport-d4070aa8-bc61-47ea-b449-a07ed210932c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-confirm-publication",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-confirm-publication",
+      "file": "r4-full15-preview/step06-confirm-publication.ps1",
+      "token": "fe3785da-e2b6-45f6-9c28-92b2776a6d2d",
+      "actionName": "action-r4-full15-preview-step06-confirm-publication-fe3785da-e2b6-45f6-9c28-92b2776a6d2d.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-confirm-publication.json",
+      "extras": [],
+      "transportNames": [
+        "transport-fe3785da-e2b6-45f6-9c28-92b2776a6d2d-1.ps1",
+        "transport-fe3785da-e2b6-45f6-9c28-92b2776a6d2d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-enter",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-enter",
+      "file": "r4-full15-preview/step06-enter.ps1",
+      "token": "d3aa06b9-cd09-41b9-8992-14bb615e8960",
+      "actionName": "action-r4-full15-preview-step06-enter-d3aa06b9-cd09-41b9-8992-14bb615e8960.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-enter.json",
+      "extras": [],
+      "transportNames": [
+        "transport-d3aa06b9-cd09-41b9-8992-14bb615e8960-1.ps1",
+        "transport-d3aa06b9-cd09-41b9-8992-14bb615e8960-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-grant-tab",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-grant-tab",
+      "file": "r4-full15-preview/step06-grant-tab.ps1",
+      "token": "9f4af8a6-0fbb-426c-8fc4-4b1665fd3a7c",
+      "actionName": "action-r4-full15-preview-step06-grant-tab-9f4af8a6-0fbb-426c-8fc4-4b1665fd3a7c.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-grant-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-9f4af8a6-0fbb-426c-8fc4-4b1665fd3a7c-1.ps1",
+        "transport-9f4af8a6-0fbb-426c-8fc4-4b1665fd3a7c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-plan",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-plan",
+      "file": "r4-full15-preview/step06-plan.ps1",
+      "token": "da222f90-90a5-46e1-b361-65a58cd5528a",
+      "actionName": "action-r4-full15-preview-step06-plan-da222f90-90a5-46e1-b361-65a58cd5528a.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-da222f90-90a5-46e1-b361-65a58cd5528a-1.ps1",
+        "transport-da222f90-90a5-46e1-b361-65a58cd5528a-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-post-publish-status",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-post-publish-status",
+      "file": "r4-full15-preview/step06-post-publish-status.ps1",
+      "token": "c7d6aada-bf2d-48b6-b42f-1872a2ad5f30",
+      "actionName": "action-r4-full15-preview-step06-post-publish-status-c7d6aada-bf2d-48b6-b42f-1872a2ad5f30.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-post-publish-status.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c7d6aada-bf2d-48b6-b42f-1872a2ad5f30-1.ps1",
+        "transport-c7d6aada-bf2d-48b6-b42f-1872a2ad5f30-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-publish-tab",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-publish-tab",
+      "file": "r4-full15-preview/step06-publish-tab.ps1",
+      "token": "907a4ad1-9ac8-4e42-9624-807206808e5d",
+      "actionName": "action-r4-full15-preview-step06-publish-tab-907a4ad1-9ac8-4e42-9624-807206808e5d.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-publish-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-907a4ad1-9ac8-4e42-9624-807206808e5d-1.ps1",
+        "transport-907a4ad1-9ac8-4e42-9624-807206808e5d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-publish",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-publish",
+      "file": "r4-full15-preview/step06-publish.ps1",
+      "token": "93fe700c-86b4-48b0-a534-62443db49127",
+      "actionName": "action-r4-full15-preview-step06-publish-93fe700c-86b4-48b0-a534-62443db49127.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-publish.json",
+      "extras": [],
+      "transportNames": [
+        "transport-93fe700c-86b4-48b0-a534-62443db49127-1.ps1",
+        "transport-93fe700c-86b4-48b0-a534-62443db49127-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-read-modal",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-read-modal",
+      "file": "r4-full15-preview/step06-read-modal.ps1",
+      "token": "f742c14b-2777-47e1-b90b-609522e372b5",
+      "actionName": "action-r4-full15-preview-step06-read-modal-f742c14b-2777-47e1-b90b-609522e372b5.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-read-modal.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f742c14b-2777-47e1-b90b-609522e372b5-1.ps1",
+        "transport-f742c14b-2777-47e1-b90b-609522e372b5-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-read",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-read",
+      "file": "r4-full15-preview/step06-read.ps1",
+      "token": "899e4b7f-04ff-4513-adbb-f52bfc29eff9",
+      "actionName": "action-r4-full15-preview-step06-read-899e4b7f-04ff-4513-adbb-f52bfc29eff9.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-read.json",
+      "extras": [],
+      "transportNames": [
+        "transport-899e4b7f-04ff-4513-adbb-f52bfc29eff9-1.ps1",
+        "transport-899e4b7f-04ff-4513-adbb-f52bfc29eff9-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-recovery-tab",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-recovery-tab",
+      "file": "r4-full15-preview/step06-recovery-tab.ps1",
+      "token": "01a9df16-3607-40ac-8763-919e1ea3393e",
+      "actionName": "action-r4-full15-preview-step06-recovery-tab-01a9df16-3607-40ac-8763-919e1ea3393e.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-recovery-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-01a9df16-3607-40ac-8763-919e1ea3393e-1.ps1",
+        "transport-01a9df16-3607-40ac-8763-919e1ea3393e-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-reviewer",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-reviewer",
+      "file": "r4-full15-preview/step06-reviewer.ps1",
+      "token": "e3ffc770-de8a-4958-b8b1-6b2141d6f6d1",
+      "actionName": "action-r4-full15-preview-step06-reviewer-e3ffc770-de8a-4958-b8b1-6b2141d6f6d1.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-reviewer.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e3ffc770-de8a-4958-b8b1-6b2141d6f6d1-1.ps1",
+        "transport-e3ffc770-de8a-4958-b8b1-6b2141d6f6d1-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-sign-details",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-sign-details",
+      "file": "r4-full15-preview/step06-sign-details.ps1",
+      "token": "06421dff-13c4-4f2f-8ab9-a71cfe754301",
+      "actionName": "action-r4-full15-preview-step06-sign-details-06421dff-13c4-4f2f-8ab9-a71cfe754301.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-sign-details.json",
+      "extras": [],
+      "transportNames": [
+        "transport-06421dff-13c4-4f2f-8ab9-a71cfe754301-1.ps1",
+        "transport-06421dff-13c4-4f2f-8ab9-a71cfe754301-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-sign-status",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-sign-status",
+      "file": "r4-full15-preview/step06-sign-status.ps1",
+      "token": "8cbbe9e7-d7c5-4116-8be5-55b78f694b6b",
+      "actionName": "action-r4-full15-preview-step06-sign-status-8cbbe9e7-d7c5-4116-8be5-55b78f694b6b.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-sign-status.json",
+      "extras": [],
+      "transportNames": [
+        "transport-8cbbe9e7-d7c5-4116-8be5-55b78f694b6b-1.ps1",
+        "transport-8cbbe9e7-d7c5-4116-8be5-55b78f694b6b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-sign-tab",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-sign-tab",
+      "file": "r4-full15-preview/step06-sign-tab.ps1",
+      "token": "baa42688-1c14-4bb9-a012-cafbc32ff024",
+      "actionName": "action-r4-full15-preview-step06-sign-tab-baa42688-1c14-4bb9-a012-cafbc32ff024.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-sign-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-baa42688-1c14-4bb9-a012-cafbc32ff024-1.ps1",
+        "transport-baa42688-1c14-4bb9-a012-cafbc32ff024-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-sign",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-sign",
+      "file": "r4-full15-preview/step06-sign.ps1",
+      "token": "6f75ffb1-759a-464a-a93e-00952c9b9303",
+      "actionName": "action-r4-full15-preview-step06-sign-6f75ffb1-759a-464a-a93e-00952c9b9303.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-sign.json",
+      "extras": [],
+      "transportNames": [
+        "transport-6f75ffb1-759a-464a-a93e-00952c9b9303-1.ps1",
+        "transport-6f75ffb1-759a-464a-a93e-00952c9b9303-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-preview-step06-status",
+      "mode": "ui",
+      "label": "r4-full15-preview-step06-status",
+      "file": "r4-full15-preview/step06-status.ps1",
+      "token": "75f72573-d719-4f4c-b3ef-c9de2efdd708",
+      "actionName": "action-r4-full15-preview-step06-status-75f72573-d719-4f4c-b3ef-c9de2efdd708.ps1",
+      "receiptName": "bridge-r4-full15-preview-step06-status.json",
+      "extras": [],
+      "transportNames": [
+        "transport-75f72573-d719-4f4c-b3ef-c9de2efdd708-1.ps1",
+        "transport-75f72573-d719-4f4c-b3ef-c9de2efdd708-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-capture-recovery-metadata",
+      "mode": "ui",
+      "label": "r4-full15-handoff-capture-recovery-metadata",
+      "file": "r4-full15-handoff/capture-recovery-metadata.ps1",
+      "token": "22c76572-4ea3-4d05-8b85-60fdb3850bfd",
+      "actionName": "action-r4-full15-handoff-capture-recovery-metadata-22c76572-4ea3-4d05-8b85-60fdb3850bfd.ps1",
+      "receiptName": "bridge-r4-full15-handoff-capture-recovery-metadata.json",
+      "extras": [],
+      "transportNames": [
+        "transport-22c76572-4ea3-4d05-8b85-60fdb3850bfd-1.ps1",
+        "transport-22c76572-4ea3-4d05-8b85-60fdb3850bfd-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-later-read",
+      "mode": "ui",
+      "label": "r4-full15-handoff-later-read",
+      "file": "r4-full15-handoff/later-read.ps1",
+      "token": "363fd1a3-8950-4fba-adb5-effa3ccbe301",
+      "actionName": "action-r4-full15-handoff-later-read-363fd1a3-8950-4fba-adb5-effa3ccbe301.ps1",
+      "receiptName": "bridge-r4-full15-handoff-later-read.json",
+      "extras": [],
+      "transportNames": [
+        "transport-363fd1a3-8950-4fba-adb5-effa3ccbe301-1.ps1",
+        "transport-363fd1a3-8950-4fba-adb5-effa3ccbe301-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-read-network-evidence",
+      "mode": "ui",
+      "label": "r4-full15-handoff-read-network-evidence",
+      "file": "r4-full15-handoff/read-network-evidence.ps1",
+      "token": "27502ac1-9212-498f-9200-43734ea3abb4",
+      "actionName": "action-r4-full15-handoff-read-network-evidence-27502ac1-9212-498f-9200-43734ea3abb4.ps1",
+      "receiptName": "bridge-r4-full15-handoff-read-network-evidence.json",
+      "extras": [],
+      "transportNames": [
+        "transport-27502ac1-9212-498f-9200-43734ea3abb4-1.ps1",
+        "transport-27502ac1-9212-498f-9200-43734ea3abb4-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-read-probe-reports",
+      "mode": "ui",
+      "label": "r4-full15-handoff-read-probe-reports",
+      "file": "r4-full15-handoff/read-probe-reports.ps1",
+      "token": "a359ae8e-fc9e-4f6f-a555-8e97f9ed188c",
+      "actionName": "action-r4-full15-handoff-read-probe-reports-a359ae8e-fc9e-4f6f-a555-8e97f9ed188c.ps1",
+      "receiptName": "bridge-r4-full15-handoff-read-probe-reports.json",
+      "extras": [],
+      "transportNames": [
+        "transport-a359ae8e-fc9e-4f6f-a555-8e97f9ed188c-1.ps1",
+        "transport-a359ae8e-fc9e-4f6f-a555-8e97f9ed188c-2.ps1"
+      ]
+    },
+    {
+      "id": "stage-external-tools",
+      "mode": "admin",
+      "label": "stage-external-tools",
+      "file": "r4-full15-handoff/stage-tools.ps1",
+      "token": "b77767f6-675c-479c-a6e7-e5cf8ca637d4",
+      "actionName": "action-stage-external-tools-b77767f6-675c-479c-a6e7-e5cf8ca637d4.ps1",
+      "receiptName": "bridge-stage-external-tools.json",
+      "extras": [],
+      "transportNames": [
+        "transport-b77767f6-675c-479c-a6e7-e5cf8ca637d4-1.ps1",
+        "transport-b77767f6-675c-479c-a6e7-e5cf8ca637d4-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-access-tab",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-access-tab",
+      "file": "r4-full15-handoff/step07-access-tab.ps1",
+      "token": "f9f00aec-275b-46c3-a8e5-5e7960fa98d6",
+      "actionName": "action-r4-full15-handoff-step07-access-tab-f9f00aec-275b-46c3-a8e5-5e7960fa98d6.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-access-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f9f00aec-275b-46c3-a8e5-5e7960fa98d6-1.ps1",
+        "transport-f9f00aec-275b-46c3-a8e5-5e7960fa98d6-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-close-diagnostic",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-close-diagnostic",
+      "file": "r4-full15-handoff/step07-close-diagnostic.ps1",
+      "token": "658b3c42-b55f-4b6a-8eae-85c0aa298237",
+      "actionName": "action-r4-full15-handoff-step07-close-diagnostic-658b3c42-b55f-4b6a-8eae-85c0aa298237.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-close-diagnostic.json",
+      "extras": [],
+      "transportNames": [
+        "transport-658b3c42-b55f-4b6a-8eae-85c0aa298237-1.ps1",
+        "transport-658b3c42-b55f-4b6a-8eae-85c0aa298237-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-grant",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-grant",
+      "file": "r4-full15-handoff/step07-grant.ps1",
+      "token": "31b7c747-2e24-4426-99fb-c08f2b9a72d9",
+      "actionName": "action-r4-full15-handoff-step07-grant-31b7c747-2e24-4426-99fb-c08f2b9a72d9.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-grant.json",
+      "extras": [],
+      "transportNames": [
+        "transport-31b7c747-2e24-4426-99fb-c08f2b9a72d9-1.ps1",
+        "transport-31b7c747-2e24-4426-99fb-c08f2b9a72d9-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-list",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-list",
+      "file": "r4-full15-handoff/step07-list.ps1",
+      "token": "ec5e8153-285f-46aa-9ee6-ac7ed941138f",
+      "actionName": "action-r4-full15-handoff-step07-list-ec5e8153-285f-46aa-9ee6-ac7ed941138f.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-list.json",
+      "extras": [],
+      "transportNames": [
+        "transport-ec5e8153-285f-46aa-9ee6-ac7ed941138f-1.ps1",
+        "transport-ec5e8153-285f-46aa-9ee6-ac7ed941138f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-open-positive",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-open-positive",
+      "file": "r4-full15-handoff/step07-open-positive.ps1",
+      "token": "e39335d8-7336-49a3-ad91-b111c81b7fe1",
+      "actionName": "action-r4-full15-handoff-step07-open-positive-e39335d8-7336-49a3-ad91-b111c81b7fe1.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-open-positive.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e39335d8-7336-49a3-ad91-b111c81b7fe1-1.ps1",
+        "transport-e39335d8-7336-49a3-ad91-b111c81b7fe1-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-probe-a1",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-probe-a1",
+      "file": "r4-full15-handoff/step07-probe-a1.ps1",
+      "token": "1ec8c4c2-4ca7-4c65-83be-75d2b5f5d830",
+      "actionName": "action-r4-full15-handoff-step07-probe-a1-1ec8c4c2-4ca7-4c65-83be-75d2b5f5d830.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-probe-a1.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1ec8c4c2-4ca7-4c65-83be-75d2b5f5d830-1.ps1",
+        "transport-1ec8c4c2-4ca7-4c65-83be-75d2b5f5d830-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-probe-a2",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-probe-a2",
+      "file": "r4-full15-handoff/step07-probe-a2.ps1",
+      "token": "9a00905d-7084-4b98-8ec4-059cec16fb4c",
+      "actionName": "action-r4-full15-handoff-step07-probe-a2-9a00905d-7084-4b98-8ec4-059cec16fb4c.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-probe-a2.json",
+      "extras": [],
+      "transportNames": [
+        "transport-9a00905d-7084-4b98-8ec4-059cec16fb4c-1.ps1",
+        "transport-9a00905d-7084-4b98-8ec4-059cec16fb4c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-probe-a3-check",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-probe-a3-check",
+      "file": "r4-full15-handoff/step07-probe-a3-check.ps1",
+      "token": "524e0c6a-af83-463c-a87b-bdc981a4c8bf",
+      "actionName": "action-r4-full15-handoff-step07-probe-a3-check-524e0c6a-af83-463c-a87b-bdc981a4c8bf.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-probe-a3-check.json",
+      "extras": [],
+      "transportNames": [
+        "transport-524e0c6a-af83-463c-a87b-bdc981a4c8bf-1.ps1",
+        "transport-524e0c6a-af83-463c-a87b-bdc981a4c8bf-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-probe-a3-prepare",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-probe-a3-prepare",
+      "file": "r4-full15-handoff/step07-probe-a3-prepare.ps1",
+      "token": "67c2ee22-fadf-4475-8a7c-68eda08b8026",
+      "actionName": "action-r4-full15-handoff-step07-probe-a3-prepare-67c2ee22-fadf-4475-8a7c-68eda08b8026.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-probe-a3-prepare.json",
+      "extras": [],
+      "transportNames": [
+        "transport-67c2ee22-fadf-4475-8a7c-68eda08b8026-1.ps1",
+        "transport-67c2ee22-fadf-4475-8a7c-68eda08b8026-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-publish-tab",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-publish-tab",
+      "file": "r4-full15-handoff/step07-publish-tab.ps1",
+      "token": "55e1bce9-10ec-459d-9a6e-5b0873c01cec",
+      "actionName": "action-r4-full15-handoff-step07-publish-tab-55e1bce9-10ec-459d-9a6e-5b0873c01cec.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-publish-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-55e1bce9-10ec-459d-9a6e-5b0873c01cec-1.ps1",
+        "transport-55e1bce9-10ec-459d-9a6e-5b0873c01cec-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-read-options",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-read-options",
+      "file": "r4-full15-handoff/step07-read-options.ps1",
+      "token": "20db4924-5a07-4110-964e-70b91b77d89b",
+      "actionName": "action-r4-full15-handoff-step07-read-options-20db4924-5a07-4110-964e-70b91b77d89b.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-read-options.json",
+      "extras": [],
+      "transportNames": [
+        "transport-20db4924-5a07-4110-964e-70b91b77d89b-1.ps1",
+        "transport-20db4924-5a07-4110-964e-70b91b77d89b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-read",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-read",
+      "file": "r4-full15-handoff/step07-read.ps1",
+      "token": "7765ee4f-7139-4677-b3f3-5519a54c39eb",
+      "actionName": "action-r4-full15-handoff-step07-read-7765ee4f-7139-4677-b3f3-5519a54c39eb.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-read.json",
+      "extras": [],
+      "transportNames": [
+        "transport-7765ee4f-7139-4677-b3f3-5519a54c39eb-1.ps1",
+        "transport-7765ee4f-7139-4677-b3f3-5519a54c39eb-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-select-safe",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-select-safe",
+      "file": "r4-full15-handoff/step07-select-safe.ps1",
+      "token": "07850ca5-8569-4fd2-af51-6c1b1648f444",
+      "actionName": "action-r4-full15-handoff-step07-select-safe-07850ca5-8569-4fd2-af51-6c1b1648f444.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-select-safe.json",
+      "extras": [],
+      "transportNames": [
+        "transport-07850ca5-8569-4fd2-af51-6c1b1648f444-1.ps1",
+        "transport-07850ca5-8569-4fd2-af51-6c1b1648f444-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-start-diagnostic",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-start-diagnostic",
+      "file": "r4-full15-handoff/step07-start-diagnostic.ps1",
+      "token": "a9c33c26-ae03-42b0-ad26-9403359ae51f",
+      "actionName": "action-r4-full15-handoff-step07-start-diagnostic-a9c33c26-ae03-42b0-ad26-9403359ae51f.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-start-diagnostic.json",
+      "extras": [],
+      "transportNames": [
+        "transport-a9c33c26-ae03-42b0-ad26-9403359ae51f-1.ps1",
+        "transport-a9c33c26-ae03-42b0-ad26-9403359ae51f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-v2-confirm-publication",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-v2-confirm-publication",
+      "file": "r4-full15-handoff/step07-v2-confirm-publication.ps1",
+      "token": "02445713-d0fa-407b-8405-7f5add25ba87",
+      "actionName": "action-r4-full15-handoff-step07-v2-confirm-publication-02445713-d0fa-407b-8405-7f5add25ba87.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-v2-confirm-publication.json",
+      "extras": [],
+      "transportNames": [
+        "transport-02445713-d0fa-407b-8405-7f5add25ba87-1.ps1",
+        "transport-02445713-d0fa-407b-8405-7f5add25ba87-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-v2-plan",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-v2-plan",
+      "file": "r4-full15-handoff/step07-v2-plan.ps1",
+      "token": "24ff9030-43f4-4bf2-858a-677cfaa0f514",
+      "actionName": "action-r4-full15-handoff-step07-v2-plan-24ff9030-43f4-4bf2-858a-677cfaa0f514.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-v2-plan.json",
+      "extras": [],
+      "transportNames": [
+        "transport-24ff9030-43f4-4bf2-858a-677cfaa0f514-1.ps1",
+        "transport-24ff9030-43f4-4bf2-858a-677cfaa0f514-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step07-v2-publish",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step07-v2-publish",
+      "file": "r4-full15-handoff/step07-v2-publish.ps1",
+      "token": "55916e57-1a8f-461f-b7eb-8038cbd8f130",
+      "actionName": "action-r4-full15-handoff-step07-v2-publish-55916e57-1a8f-461f-b7eb-8038cbd8f130.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step07-v2-publish.json",
+      "extras": [],
+      "transportNames": [
+        "transport-55916e57-1a8f-461f-b7eb-8038cbd8f130-1.ps1",
+        "transport-55916e57-1a8f-461f-b7eb-8038cbd8f130-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-actor",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-actor",
+      "file": "r4-full15-handoff/step08-actor.ps1",
+      "token": "237eaa8b-8646-4da7-96c1-841f19a54be3",
+      "actionName": "action-r4-full15-handoff-step08-actor-237eaa8b-8646-4da7-96c1-841f19a54be3.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-actor.json",
+      "extras": [],
+      "transportNames": [
+        "transport-237eaa8b-8646-4da7-96c1-841f19a54be3-1.ps1",
+        "transport-237eaa8b-8646-4da7-96c1-841f19a54be3-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-audit",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-audit",
+      "file": "r4-full15-handoff/step08-audit.ps1",
+      "token": "121973f9-b390-4839-b3b1-1715e4b2d79c",
+      "actionName": "action-r4-full15-handoff-step08-audit-121973f9-b390-4839-b3b1-1715e4b2d79c.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-audit.json",
+      "extras": [],
+      "transportNames": [
+        "transport-121973f9-b390-4839-b3b1-1715e4b2d79c-1.ps1",
+        "transport-121973f9-b390-4839-b3b1-1715e4b2d79c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-check-five",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-check-five",
+      "file": "r4-full15-handoff/step08-check-five.ps1",
+      "token": "bb4da0f9-82ea-436b-9cc8-68eed1b87aef",
+      "actionName": "action-r4-full15-handoff-step08-check-five-bb4da0f9-82ea-436b-9cc8-68eed1b87aef.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-check-five.json",
+      "extras": [],
+      "transportNames": [
+        "transport-bb4da0f9-82ea-436b-9cc8-68eed1b87aef-1.ps1",
+        "transport-bb4da0f9-82ea-436b-9cc8-68eed1b87aef-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-close",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-close",
+      "file": "r4-full15-handoff/step08-close.ps1",
+      "token": "21fa2d99-d81c-476b-a392-3f6794c1cdcb",
+      "actionName": "action-r4-full15-handoff-step08-close-21fa2d99-d81c-476b-a392-3f6794c1cdcb.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-close.json",
+      "extras": [],
+      "transportNames": [
+        "transport-21fa2d99-d81c-476b-a392-3f6794c1cdcb-1.ps1",
+        "transport-21fa2d99-d81c-476b-a392-3f6794c1cdcb-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-confirm-warnings",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-confirm-warnings",
+      "file": "r4-full15-handoff/step08-confirm-warnings.ps1",
+      "token": "f9e12415-13b7-4ccb-8d77-37dfadc4db38",
+      "actionName": "action-r4-full15-handoff-step08-confirm-warnings-f9e12415-13b7-4ccb-8d77-37dfadc4db38.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-confirm-warnings.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f9e12415-13b7-4ccb-8d77-37dfadc4db38-1.ps1",
+        "transport-f9e12415-13b7-4ccb-8d77-37dfadc4db38-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-create",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-create",
+      "file": "r4-full15-handoff/step08-create.ps1",
+      "token": "cb7396ca-207c-4bd1-8c78-282e64a90bd7",
+      "actionName": "action-r4-full15-handoff-step08-create-cb7396ca-207c-4bd1-8c78-282e64a90bd7.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-create.json",
+      "extras": [],
+      "transportNames": [
+        "transport-cb7396ca-207c-4bd1-8c78-282e64a90bd7-1.ps1",
+        "transport-cb7396ca-207c-4bd1-8c78-282e64a90bd7-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-recover",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-recover",
+      "file": "r4-full15-handoff/step08-recover.ps1",
+      "token": "15e34541-2ca7-4f3a-b701-01ae4491e5cc",
+      "actionName": "action-r4-full15-handoff-step08-recover-15e34541-2ca7-4f3a-b701-01ae4491e5cc.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-recover.json",
+      "extras": [],
+      "transportNames": [
+        "transport-15e34541-2ca7-4f3a-b701-01ae4491e5cc-1.ps1",
+        "transport-15e34541-2ca7-4f3a-b701-01ae4491e5cc-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-recovery-tab",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-recovery-tab",
+      "file": "r4-full15-handoff/step08-recovery-tab.ps1",
+      "token": "9b0bcad2-c1ec-4072-a868-a7d792c0086d",
+      "actionName": "action-r4-full15-handoff-step08-recovery-tab-9b0bcad2-c1ec-4072-a868-a7d792c0086d.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-recovery-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-9b0bcad2-c1ec-4072-a868-a7d792c0086d-1.ps1",
+        "transport-9b0bcad2-c1ec-4072-a868-a7d792c0086d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-status",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-status",
+      "file": "r4-full15-handoff/step08-status.ps1",
+      "token": "8884c9ae-1617-46ff-be4b-3cc9e8fdb98d",
+      "actionName": "action-r4-full15-handoff-step08-status-8884c9ae-1617-46ff-be4b-3cc9e8fdb98d.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-status.json",
+      "extras": [],
+      "transportNames": [
+        "transport-8884c9ae-1617-46ff-be4b-3cc9e8fdb98d-1.ps1",
+        "transport-8884c9ae-1617-46ff-be4b-3cc9e8fdb98d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-verify",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-verify",
+      "file": "r4-full15-handoff/step08-verify.ps1",
+      "token": "c7ca6585-dacc-41dd-85fa-6371935446ca",
+      "actionName": "action-r4-full15-handoff-step08-verify-c7ca6585-dacc-41dd-85fa-6371935446ca.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-verify.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c7ca6585-dacc-41dd-85fa-6371935446ca-1.ps1",
+        "transport-c7ca6585-dacc-41dd-85fa-6371935446ca-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step08-warnings",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step08-warnings",
+      "file": "r4-full15-handoff/step08-warnings.ps1",
+      "token": "7d2e8766-83f5-42d6-bfcb-d784681d6ac6",
+      "actionName": "action-r4-full15-handoff-step08-warnings-7d2e8766-83f5-42d6-bfcb-d784681d6ac6.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step08-warnings.json",
+      "extras": [],
+      "transportNames": [
+        "transport-7d2e8766-83f5-42d6-bfcb-d784681d6ac6-1.ps1",
+        "transport-7d2e8766-83f5-42d6-bfcb-d784681d6ac6-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-audit",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-audit",
+      "file": "r4-full15-handoff/step09-audit.ps1",
+      "token": "934521b3-aa35-4d63-a860-622c8f24d147",
+      "actionName": "action-r4-full15-handoff-step09-audit-934521b3-aa35-4d63-a860-622c8f24d147.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-audit.json",
+      "extras": [],
+      "transportNames": [
+        "transport-934521b3-aa35-4d63-a860-622c8f24d147-1.ps1",
+        "transport-934521b3-aa35-4d63-a860-622c8f24d147-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-close",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-close",
+      "file": "r4-full15-handoff/step09-close.ps1",
+      "token": "b0f3c57a-8db9-469f-b2b8-347c1a6374d6",
+      "actionName": "action-r4-full15-handoff-step09-close-b0f3c57a-8db9-469f-b2b8-347c1a6374d6.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-close.json",
+      "extras": [],
+      "transportNames": [
+        "transport-b0f3c57a-8db9-469f-b2b8-347c1a6374d6-1.ps1",
+        "transport-b0f3c57a-8db9-469f-b2b8-347c1a6374d6-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-current",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-current",
+      "file": "r4-full15-handoff/step09-current.ps1",
+      "token": "e471724a-96fa-447c-a327-de4a7a695a23",
+      "actionName": "action-r4-full15-handoff-step09-current-e471724a-96fa-447c-a327-de4a7a695a23.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-current.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e471724a-96fa-447c-a327-de4a7a695a23-1.ps1",
+        "transport-e471724a-96fa-447c-a327-de4a7a695a23-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-mapping-status",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-mapping-status",
+      "file": "r4-full15-handoff/step09-mapping-status.ps1",
+      "token": "02ed3fbc-373e-4abd-af93-019d9214d9df",
+      "actionName": "action-r4-full15-handoff-step09-mapping-status-02ed3fbc-373e-4abd-af93-019d9214d9df.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-mapping-status.json",
+      "extras": [],
+      "transportNames": [
+        "transport-02ed3fbc-373e-4abd-af93-019d9214d9df-1.ps1",
+        "transport-02ed3fbc-373e-4abd-af93-019d9214d9df-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-mapping-verify",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-mapping-verify",
+      "file": "r4-full15-handoff/step09-mapping-verify.ps1",
+      "token": "ec172290-8aac-4cb6-a4c5-fa0198e68a5f",
+      "actionName": "action-r4-full15-handoff-step09-mapping-verify-ec172290-8aac-4cb6-a4c5-fa0198e68a5f.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-mapping-verify.json",
+      "extras": [],
+      "transportNames": [
+        "transport-ec172290-8aac-4cb6-a4c5-fa0198e68a5f-1.ps1",
+        "transport-ec172290-8aac-4cb6-a4c5-fa0198e68a5f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-open-positive",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-open-positive",
+      "file": "r4-full15-handoff/step09-open-positive.ps1",
+      "token": "b4e4f74d-db9d-40ef-bef6-792cff68a956",
+      "actionName": "action-r4-full15-handoff-step09-open-positive-b4e4f74d-db9d-40ef-bef6-792cff68a956.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-open-positive.json",
+      "extras": [],
+      "transportNames": [
+        "transport-b4e4f74d-db9d-40ef-bef6-792cff68a956-1.ps1",
+        "transport-b4e4f74d-db9d-40ef-bef6-792cff68a956-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-recovery-tab",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-recovery-tab",
+      "file": "r4-full15-handoff/step09-recovery-tab.ps1",
+      "token": "56d55c60-c946-4acc-aa46-99454eb1a90b",
+      "actionName": "action-r4-full15-handoff-step09-recovery-tab-56d55c60-c946-4acc-aa46-99454eb1a90b.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-recovery-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-56d55c60-c946-4acc-aa46-99454eb1a90b-1.ps1",
+        "transport-56d55c60-c946-4acc-aa46-99454eb1a90b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-sign-tab",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-sign-tab",
+      "file": "r4-full15-handoff/step09-sign-tab.ps1",
+      "token": "41b70c94-67b9-4738-852e-7340adb13621",
+      "actionName": "action-r4-full15-handoff-step09-sign-tab-41b70c94-67b9-4738-852e-7340adb13621.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-sign-tab.json",
+      "extras": [],
+      "transportNames": [
+        "transport-41b70c94-67b9-4738-852e-7340adb13621-1.ps1",
+        "transport-41b70c94-67b9-4738-852e-7340adb13621-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step09-start",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step09-start",
+      "file": "r4-full15-handoff/step09-start.ps1",
+      "token": "c59e936c-e24d-46e8-9a2d-c0a45f66a02d",
+      "actionName": "action-r4-full15-handoff-step09-start-c59e936c-e24d-46e8-9a2d-c0a45f66a02d.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step09-start.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c59e936c-e24d-46e8-9a2d-c0a45f66a02d-1.ps1",
+        "transport-c59e936c-e24d-46e8-9a2d-c0a45f66a02d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-close",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-close",
+      "file": "r4-full15-handoff/step10-close.ps1",
+      "token": "6851d8ee-4095-4948-8567-2ec22396100d",
+      "actionName": "action-r4-full15-handoff-step10-close-6851d8ee-4095-4948-8567-2ec22396100d.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-close.json",
+      "extras": [],
+      "transportNames": [
+        "transport-6851d8ee-4095-4948-8567-2ec22396100d-1.ps1",
+        "transport-6851d8ee-4095-4948-8567-2ec22396100d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-collect",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-collect",
+      "file": "r4-full15-handoff/step10-collect.ps1",
+      "token": "bcf6c6cc-f391-4284-9b7d-102a9e2d8282",
+      "actionName": "action-r4-full15-handoff-step10-collect-bcf6c6cc-f391-4284-9b7d-102a9e2d8282.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-collect.json",
+      "extras": [],
+      "transportNames": [
+        "transport-bcf6c6cc-f391-4284-9b7d-102a9e2d8282-1.ps1",
+        "transport-bcf6c6cc-f391-4284-9b7d-102a9e2d8282-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-create-negative",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-create-negative",
+      "file": "r4-full15-handoff/step10-create-negative.ps1",
+      "token": "615b8a16-c692-4213-83c4-ba054e9791e1",
+      "actionName": "action-r4-full15-handoff-step10-create-negative-615b8a16-c692-4213-83c4-ba054e9791e1.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-create-negative.json",
+      "extras": [],
+      "transportNames": [
+        "transport-615b8a16-c692-4213-83c4-ba054e9791e1-1.ps1",
+        "transport-615b8a16-c692-4213-83c4-ba054e9791e1-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-import-negative",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-import-negative",
+      "file": "r4-full15-handoff/step10-import-negative.ps1",
+      "token": "8be2052f-f14d-4e67-831b-96f18d3f9e4f",
+      "actionName": "action-r4-full15-handoff-step10-import-negative-8be2052f-f14d-4e67-831b-96f18d3f9e4f.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-import-negative.json",
+      "extras": [],
+      "transportNames": [
+        "transport-8be2052f-f14d-4e67-831b-96f18d3f9e4f-1.ps1",
+        "transport-8be2052f-f14d-4e67-831b-96f18d3f9e4f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-observe-negative",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-observe-negative",
+      "file": "r4-full15-handoff/step10-observe-negative.ps1",
+      "token": "702532d8-b56d-43bf-8d58-e56600efa6f7",
+      "actionName": "action-r4-full15-handoff-step10-observe-negative-702532d8-b56d-43bf-8d58-e56600efa6f7.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-observe-negative.json",
+      "extras": [],
+      "transportNames": [
+        "transport-702532d8-b56d-43bf-8d58-e56600efa6f7-1.ps1",
+        "transport-702532d8-b56d-43bf-8d58-e56600efa6f7-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-parse-negative-once",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-parse-negative-once",
+      "file": "r4-full15-handoff/step10-parse-negative-once.ps1",
+      "token": "e35a3852-d5e4-45ef-882c-7b982c6c3f7f",
+      "actionName": "action-r4-full15-handoff-step10-parse-negative-once-e35a3852-d5e4-45ef-882c-7b982c6c3f7f.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-parse-negative-once.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e35a3852-d5e4-45ef-882c-7b982c6c3f7f-1.ps1",
+        "transport-e35a3852-d5e4-45ef-882c-7b982c6c3f7f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-start",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-start",
+      "file": "r4-full15-handoff/step10-start.ps1",
+      "token": "816f0eaa-7ad3-4558-a4b6-e6cfa86a0176",
+      "actionName": "action-r4-full15-handoff-step10-start-816f0eaa-7ad3-4558-a4b6-e6cfa86a0176.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-start.json",
+      "extras": [],
+      "transportNames": [
+        "transport-816f0eaa-7ad3-4558-a4b6-e6cfa86a0176-1.ps1",
+        "transport-816f0eaa-7ad3-4558-a4b6-e6cfa86a0176-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-handoff-step10-verify-negative-import",
+      "mode": "ui",
+      "label": "r4-full15-handoff-step10-verify-negative-import",
+      "file": "r4-full15-handoff/step10-verify-negative-import.ps1",
+      "token": "60212495-00c0-407c-9835-7ca3c30012f4",
+      "actionName": "action-r4-full15-handoff-step10-verify-negative-import-60212495-00c0-407c-9835-7ca3c30012f4.ps1",
+      "receiptName": "bridge-r4-full15-handoff-step10-verify-negative-import.json",
+      "extras": [],
+      "transportNames": [
+        "transport-60212495-00c0-407c-9835-7ca3c30012f4-1.ps1",
+        "transport-60212495-00c0-407c-9835-7ca3c30012f4-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-button-focus",
+      "mode": "ui",
+      "label": "r15-control-button-focus",
+      "file": "r15-control/button-focus.ps1",
+      "token": "aee37a7e-1c59-4fcb-adff-1e061e60e5d0",
+      "actionName": "action-r15-control-button-focus-aee37a7e-1c59-4fcb-adff-1e061e60e5d0.ps1",
+      "receiptName": "bridge-r15-control-button-focus.json",
+      "extras": [],
+      "transportNames": [
+        "transport-aee37a7e-1c59-4fcb-adff-1e061e60e5d0-1.ps1",
+        "transport-aee37a7e-1c59-4fcb-adff-1e061e60e5d0-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-capture-render-final",
+      "mode": "ui",
+      "label": "r15-control-capture-render-final",
+      "file": "r15-control/capture-render-final.ps1",
+      "token": "1daada74-1153-4ad1-bffd-7826e11223dd",
+      "actionName": "action-r15-control-capture-render-final-1daada74-1153-4ad1-bffd-7826e11223dd.ps1",
+      "receiptName": "bridge-r15-control-capture-render-final.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1daada74-1153-4ad1-bffd-7826e11223dd-1.ps1",
+        "transport-1daada74-1153-4ad1-bffd-7826e11223dd-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-capture-render",
+      "mode": "ui",
+      "label": "r15-control-capture-render",
+      "file": "r15-control/capture-render.ps1",
+      "token": "fae7e931-9cb3-48d3-94e8-55d433fef1dd",
+      "actionName": "action-r15-control-capture-render-fae7e931-9cb3-48d3-94e8-55d433fef1dd.ps1",
+      "receiptName": "bridge-r15-control-capture-render.json",
+      "extras": [],
+      "transportNames": [
+        "transport-fae7e931-9cb3-48d3-94e8-55d433fef1dd-1.ps1",
+        "transport-fae7e931-9cb3-48d3-94e8-55d433fef1dd-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-capture-workbench",
+      "mode": "ui",
+      "label": "r15-control-capture-workbench",
+      "file": "r15-control/capture-workbench.ps1",
+      "token": "25aae761-ab99-40d3-9dcd-9373a1b19a4e",
+      "actionName": "action-r15-control-capture-workbench-25aae761-ab99-40d3-9dcd-9373a1b19a4e.ps1",
+      "receiptName": "bridge-r15-control-capture-workbench.json",
+      "extras": [],
+      "transportNames": [
+        "transport-25aae761-ab99-40d3-9dcd-9373a1b19a4e-1.ps1",
+        "transport-25aae761-ab99-40d3-9dcd-9373a1b19a4e-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-close-after-failure",
+      "mode": "ui",
+      "label": "r15-control-close-after-failure",
+      "file": "r15-control/close-after-failure.ps1",
+      "token": "b84d5a24-500f-4b63-98ee-3995ff796ae6",
+      "actionName": "action-r15-control-close-after-failure-b84d5a24-500f-4b63-98ee-3995ff796ae6.ps1",
+      "receiptName": "bridge-r15-control-close-after-failure.json",
+      "extras": [],
+      "transportNames": [
+        "transport-b84d5a24-500f-4b63-98ee-3995ff796ae6-1.ps1",
+        "transport-b84d5a24-500f-4b63-98ee-3995ff796ae6-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-export-settled",
+      "mode": "ui",
+      "label": "r15-control-export-settled",
+      "file": "r15-control/export-settled.ps1",
+      "token": "1b787256-df61-4468-ae57-825a7150edc3",
+      "actionName": "action-r15-control-export-settled-1b787256-df61-4468-ae57-825a7150edc3.ps1",
+      "receiptName": "bridge-r15-control-export-settled.json",
+      "extras": [],
+      "transportNames": [
+        "transport-1b787256-df61-4468-ae57-825a7150edc3-1.ps1",
+        "transport-1b787256-df61-4468-ae57-825a7150edc3-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-export-step2",
+      "mode": "ui",
+      "label": "r15-control-export-step2",
+      "file": "r15-control/export-step2.ps1",
+      "token": "dda17b76-47e5-43ed-9aac-beb20afff2a9",
+      "actionName": "action-r15-control-export-step2-dda17b76-47e5-43ed-9aac-beb20afff2a9.ps1",
+      "receiptName": "bridge-r15-control-export-step2.json",
+      "extras": [],
+      "transportNames": [
+        "transport-dda17b76-47e5-43ed-9aac-beb20afff2a9-1.ps1",
+        "transport-dda17b76-47e5-43ed-9aac-beb20afff2a9-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-focus-policy",
+      "mode": "ui",
+      "label": "r15-control-focus-policy",
+      "file": "r15-control/focus-policy.ps1",
+      "token": "2b8d7368-035c-4569-bcd1-0267d1280b20",
+      "actionName": "action-r15-control-focus-policy-2b8d7368-035c-4569-bcd1-0267d1280b20.ps1",
+      "receiptName": "bridge-r15-control-focus-policy.json",
+      "extras": [],
+      "transportNames": [
+        "transport-2b8d7368-035c-4569-bcd1-0267d1280b20-1.ps1",
+        "transport-2b8d7368-035c-4569-bcd1-0267d1280b20-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-focus-recognition-run",
+      "mode": "ui",
+      "label": "r15-control-focus-recognition-run",
+      "file": "r15-control/focus-recognition-run.ps1",
+      "token": "e586f552-bf1c-487b-8e1c-2a36520be6c5",
+      "actionName": "action-r15-control-focus-recognition-run-e586f552-bf1c-487b-8e1c-2a36520be6c5.ps1",
+      "receiptName": "bridge-r15-control-focus-recognition-run.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e586f552-bf1c-487b-8e1c-2a36520be6c5-1.ps1",
+        "transport-e586f552-bf1c-487b-8e1c-2a36520be6c5-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-focus-review-data",
+      "mode": "ui",
+      "label": "r15-control-focus-review-data",
+      "file": "r15-control/focus-review-data.ps1",
+      "token": "66d7a580-7015-4825-920e-a43dfd24fbc9",
+      "actionName": "action-r15-control-focus-review-data-66d7a580-7015-4825-920e-a43dfd24fbc9.ps1",
+      "receiptName": "bridge-r15-control-focus-review-data.json",
+      "extras": [],
+      "transportNames": [
+        "transport-66d7a580-7015-4825-920e-a43dfd24fbc9-1.ps1",
+        "transport-66d7a580-7015-4825-920e-a43dfd24fbc9-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-postcheck",
+      "mode": "ui",
+      "label": "r15-control-postcheck",
+      "file": "r15-control/postcheck.ps1",
+      "token": "2ccef561-771b-4994-97bb-ccf81a5f3677",
+      "actionName": "action-r15-control-postcheck-2ccef561-771b-4994-97bb-ccf81a5f3677.ps1",
+      "receiptName": "bridge-r15-control-postcheck.json",
+      "extras": [],
+      "transportNames": [
+        "transport-2ccef561-771b-4994-97bb-ccf81a5f3677-1.ps1",
+        "transport-2ccef561-771b-4994-97bb-ccf81a5f3677-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-read-active-worker",
+      "mode": "ui",
+      "label": "r15-control-read-active-worker",
+      "file": "r15-control/read-active-worker.ps1",
+      "token": "21d107b1-70f0-49d0-b42a-f7d747e59e4b",
+      "actionName": "action-r15-control-read-active-worker-21d107b1-70f0-49d0-b42a-f7d747e59e4b.ps1",
+      "receiptName": "bridge-r15-control-read-active-worker.json",
+      "extras": [],
+      "transportNames": [
+        "transport-21d107b1-70f0-49d0-b42a-f7d747e59e4b-1.ps1",
+        "transport-21d107b1-70f0-49d0-b42a-f7d747e59e4b-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-read-initial",
+      "mode": "ui",
+      "label": "r15-control-read-initial",
+      "file": "r15-control/read-initial.ps1",
+      "token": "0b33f59d-c8be-414a-bad6-ca58eb09140f",
+      "actionName": "action-r15-control-read-initial-0b33f59d-c8be-414a-bad6-ca58eb09140f.ps1",
+      "receiptName": "bridge-r15-control-read-initial.json",
+      "extras": [],
+      "transportNames": [
+        "transport-0b33f59d-c8be-414a-bad6-ca58eb09140f-1.ps1",
+        "transport-0b33f59d-c8be-414a-bad6-ca58eb09140f-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-read-preview-ready",
+      "mode": "ui",
+      "label": "r15-control-read-preview-ready",
+      "file": "r15-control/read-preview-ready.ps1",
+      "token": "ad4c530f-52e2-4f35-be9c-6668f49a1965",
+      "actionName": "action-r15-control-read-preview-ready-ad4c530f-52e2-4f35-be9c-6668f49a1965.ps1",
+      "receiptName": "bridge-r15-control-read-preview-ready.json",
+      "extras": [],
+      "transportNames": [
+        "transport-ad4c530f-52e2-4f35-be9c-6668f49a1965-1.ps1",
+        "transport-ad4c530f-52e2-4f35-be9c-6668f49a1965-2.ps1"
+      ]
+    },
+    {
+      "id": "create-positive",
+      "mode": "ui",
+      "label": "create-positive",
+      "file": "r15-control/resume-create.ps1",
+      "token": "799e053c-e53c-43db-b2bd-9dabb2186f78",
+      "actionName": "action-create-positive-799e053c-e53c-43db-b2bd-9dabb2186f78.ps1",
+      "receiptName": "bridge-create-positive.json",
+      "extras": [
+        {
+          "file": "r4-full15/action-create-positive.ps1",
+          "name": "action-create-positive.ps1"
+        }
+      ],
+      "transportNames": [
+        "transport-799e053c-e53c-43db-b2bd-9dabb2186f78-1.ps1",
+        "transport-799e053c-e53c-43db-b2bd-9dabb2186f78-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-run-postcheck",
+      "mode": "ui",
+      "label": "r15-control-run-postcheck",
+      "file": "r15-control/run-postcheck.ps1",
+      "token": "ff348929-b43b-4ff2-a3ad-657b81050073",
+      "actionName": "action-r15-control-run-postcheck-ff348929-b43b-4ff2-a3ad-657b81050073.ps1",
+      "receiptName": "bridge-r15-control-run-postcheck.json",
+      "extras": [],
+      "transportNames": [
+        "transport-ff348929-b43b-4ff2-a3ad-657b81050073-1.ps1",
+        "transport-ff348929-b43b-4ff2-a3ad-657b81050073-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-screenshot",
+      "mode": "ui",
+      "label": "r15-control-screenshot",
+      "file": "r15-control/screenshot.ps1",
+      "token": "3933ee4a-6608-4ca3-a212-1fed1370b68b",
+      "actionName": "action-r15-control-screenshot-3933ee4a-6608-4ca3-a212-1fed1370b68b.ps1",
+      "receiptName": "bridge-r15-control-screenshot.json",
+      "extras": [],
+      "transportNames": [
+        "transport-3933ee4a-6608-4ca3-a212-1fed1370b68b-1.ps1",
+        "transport-3933ee4a-6608-4ca3-a212-1fed1370b68b-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-wait-safe-page1",
+      "mode": "ui",
+      "label": "r15-control-wait-safe-page1",
+      "file": "r15-control/wait-safe-page1.ps1",
+      "token": "eb41fb0a-eba5-46f8-83b1-99935f0b3b1b",
+      "actionName": "action-r15-control-wait-safe-page1-eb41fb0a-eba5-46f8-83b1-99935f0b3b1b.ps1",
+      "receiptName": "bridge-r15-control-wait-safe-page1.json",
+      "extras": [],
+      "transportNames": [
+        "transport-eb41fb0a-eba5-46f8-83b1-99935f0b3b1b-1.ps1",
+        "transport-eb41fb0a-eba5-46f8-83b1-99935f0b3b1b-2.ps1"
+      ]
+    },
+    {
+      "id": "r15-control-wait-safe-page2",
+      "mode": "ui",
+      "label": "r15-control-wait-safe-page2",
+      "file": "r15-control/wait-safe-page2.ps1",
+      "token": "7c46cfb8-0338-472b-a6af-1cff12340399",
+      "actionName": "action-r15-control-wait-safe-page2-7c46cfb8-0338-472b-a6af-1cff12340399.ps1",
+      "receiptName": "bridge-r15-control-wait-safe-page2.json",
+      "extras": [],
+      "transportNames": [
+        "transport-7c46cfb8-0338-472b-a6af-1cff12340399-1.ps1",
+        "transport-7c46cfb8-0338-472b-a6af-1cff12340399-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-view",
+      "mode": "ui",
+      "label": "r4-full15-review-read-view",
+      "file": "checked-entries/read-view.ps1",
+      "token": "39b8a8c1-64fe-4adc-8746-71ee2028404e",
+      "actionName": "action-r4-full15-review-read-view-39b8a8c1-64fe-4adc-8746-71ee2028404e.ps1",
+      "receiptName": "bridge-r4-full15-review-read-view.json",
+      "extras": [],
+      "transportNames": [
+        "transport-39b8a8c1-64fe-4adc-8746-71ee2028404e-1.ps1",
+        "transport-39b8a8c1-64fe-4adc-8746-71ee2028404e-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-step03-readiness",
+      "mode": "ui",
+      "label": "r4-full15-review-step03-readiness",
+      "file": "checked-entries/step03-readiness.ps1",
+      "token": "f89e25d7-4b2c-48c6-be49-96d47f4ba53c",
+      "actionName": "action-r4-full15-review-step03-readiness-f89e25d7-4b2c-48c6-be49-96d47f4ba53c.ps1",
+      "receiptName": "bridge-r4-full15-review-step03-readiness.json",
+      "extras": [],
+      "transportNames": [
+        "transport-f89e25d7-4b2c-48c6-be49-96d47f4ba53c-1.ps1",
+        "transport-f89e25d7-4b2c-48c6-be49-96d47f4ba53c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-load-policy",
+      "mode": "ui",
+      "label": "r4-full15-review-load-policy",
+      "file": "checked-entries/load-policy.ps1",
+      "token": "3be618d8-52ba-4c60-b7e9-e6c5029312bf",
+      "actionName": "action-r4-full15-review-load-policy-3be618d8-52ba-4c60-b7e9-e6c5029312bf.ps1",
+      "receiptName": "bridge-r4-full15-review-load-policy.json",
+      "extras": [],
+      "transportNames": [
+        "transport-3be618d8-52ba-4c60-b7e9-e6c5029312bf-1.ps1",
+        "transport-3be618d8-52ba-4c60-b7e9-e6c5029312bf-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-run-recognition-once",
+      "mode": "ui",
+      "label": "r4-full15-review-run-recognition-once",
+      "file": "checked-entries/run-recognition-once.ps1",
+      "token": "93ab98a9-cecb-44bb-8d60-860a97e7cf8c",
+      "actionName": "action-r4-full15-review-run-recognition-once-93ab98a9-cecb-44bb-8d60-860a97e7cf8c.ps1",
+      "receiptName": "bridge-r4-full15-review-run-recognition-once.json",
+      "extras": [],
+      "transportNames": [
+        "transport-93ab98a9-cecb-44bb-8d60-860a97e7cf8c-1.ps1",
+        "transport-93ab98a9-cecb-44bb-8d60-860a97e7cf8c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-recognition",
+      "mode": "ui",
+      "label": "r4-full15-review-read-recognition",
+      "file": "checked-entries/read-recognition.ps1",
+      "token": "829966bd-6105-40da-a2fb-cdf9cd31725c",
+      "actionName": "action-r4-full15-review-read-recognition-829966bd-6105-40da-a2fb-cdf9cd31725c.ps1",
+      "receiptName": "bridge-r4-full15-review-read-recognition.json",
+      "extras": [],
+      "transportNames": [
+        "transport-829966bd-6105-40da-a2fb-cdf9cd31725c-1.ps1",
+        "transport-829966bd-6105-40da-a2fb-cdf9cd31725c-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-load-review",
+      "mode": "ui",
+      "label": "r4-full15-review-load-review",
+      "file": "checked-entries/load-review.ps1",
+      "token": "965528d8-605d-4975-a488-b7e6fc435a5b",
+      "actionName": "action-r4-full15-review-load-review-965528d8-605d-4975-a488-b7e6fc435a5b.ps1",
+      "receiptName": "bridge-r4-full15-review-load-review.json",
+      "extras": [],
+      "transportNames": [
+        "transport-965528d8-605d-4975-a488-b7e6fc435a5b-1.ps1",
+        "transport-965528d8-605d-4975-a488-b7e6fc435a5b-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-generate-groups-once",
+      "mode": "ui",
+      "label": "r4-full15-review-generate-groups-once",
+      "file": "checked-entries/generate-groups-once.ps1",
+      "token": "2cecf3d9-6d22-4265-a5ea-1998e2fc7101",
+      "actionName": "action-r4-full15-review-generate-groups-once-2cecf3d9-6d22-4265-a5ea-1998e2fc7101.ps1",
+      "receiptName": "bridge-r4-full15-review-generate-groups-once.json",
+      "extras": [],
+      "transportNames": [
+        "transport-2cecf3d9-6d22-4265-a5ea-1998e2fc7101-1.ps1",
+        "transport-2cecf3d9-6d22-4265-a5ea-1998e2fc7101-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-capture-review",
+      "mode": "ui",
+      "label": "r4-full15-review-capture-review",
+      "file": "checked-entries/capture-review.ps1",
+      "token": "c06054ed-5bd4-4e78-b8cc-27b1413fc560",
+      "actionName": "action-r4-full15-review-capture-review-c06054ed-5bd4-4e78-b8cc-27b1413fc560.ps1",
+      "receiptName": "bridge-r4-full15-review-capture-review.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c06054ed-5bd4-4e78-b8cc-27b1413fc560-1.ps1",
+        "transport-c06054ed-5bd4-4e78-b8cc-27b1413fc560-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-idle",
+      "mode": "ui",
+      "label": "r4-full15-review-read-idle",
+      "file": "checked-entries/read-idle.ps1",
+      "token": "7b25343d-8bcb-4220-8eba-d025833f62e4",
+      "actionName": "action-r4-full15-review-read-idle-7b25343d-8bcb-4220-8eba-d025833f62e4.ps1",
+      "receiptName": "bridge-r4-full15-review-read-idle.json",
+      "extras": [],
+      "transportNames": [
+        "transport-7b25343d-8bcb-4220-8eba-d025833f62e4-1.ps1",
+        "transport-7b25343d-8bcb-4220-8eba-d025833f62e4-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-prepare-name-split",
+      "mode": "ui",
+      "label": "r4-full15-review-prepare-name-split",
+      "file": "checked-entries/prepare-name-split.ps1",
+      "token": "0276208e-d37a-44de-80b1-49b3871a6b1d",
+      "actionName": "action-r4-full15-review-prepare-name-split-0276208e-d37a-44de-80b1-49b3871a6b1d.ps1",
+      "receiptName": "bridge-r4-full15-review-prepare-name-split.json",
+      "extras": [],
+      "transportNames": [
+        "transport-0276208e-d37a-44de-80b1-49b3871a6b1d-1.ps1",
+        "transport-0276208e-d37a-44de-80b1-49b3871a6b1d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-submit-name-split-once",
+      "mode": "ui",
+      "label": "r4-full15-review-submit-name-split-once",
+      "file": "checked-entries/submit-name-split-once.ps1",
+      "token": "688fffac-ce45-4cea-9053-b95cda225970",
+      "actionName": "action-r4-full15-review-submit-name-split-once-688fffac-ce45-4cea-9053-b95cda225970.ps1",
+      "receiptName": "bridge-r4-full15-review-submit-name-split-once.json",
+      "extras": [],
+      "transportNames": [
+        "transport-688fffac-ce45-4cea-9053-b95cda225970-1.ps1",
+        "transport-688fffac-ce45-4cea-9053-b95cda225970-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-after-split",
+      "mode": "ui",
+      "label": "r4-full15-review-read-after-split",
+      "file": "checked-entries/read-after-split.ps1",
+      "token": "b29de6d8-551e-4c4a-befc-6ec34aa08b6f",
+      "actionName": "action-r4-full15-review-read-after-split-b29de6d8-551e-4c4a-befc-6ec34aa08b6f.ps1",
+      "receiptName": "bridge-r4-full15-review-read-after-split.json",
+      "extras": [],
+      "transportNames": [
+        "transport-b29de6d8-551e-4c4a-befc-6ec34aa08b6f-1.ps1",
+        "transport-b29de6d8-551e-4c4a-befc-6ec34aa08b6f-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-name-groups",
+      "mode": "ui",
+      "label": "r4-full15-review-read-name-groups",
+      "file": "checked-entries/read-name-groups.ps1",
+      "token": "9e69931d-6cfa-4d95-9758-b6c7913b9550",
+      "actionName": "action-r4-full15-review-read-name-groups-9e69931d-6cfa-4d95-9758-b6c7913b9550.ps1",
+      "receiptName": "bridge-r4-full15-review-read-name-groups.json",
+      "extras": [],
+      "transportNames": [
+        "transport-9e69931d-6cfa-4d95-9758-b6c7913b9550-1.ps1",
+        "transport-9e69931d-6cfa-4d95-9758-b6c7913b9550-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-read-visible-groups",
+      "mode": "ui",
+      "label": "r4-full15-review-read-visible-groups",
+      "file": "checked-entries/read-visible-groups.ps1",
+      "token": "9b3959d8-b423-48f9-b859-f7ae0c87c90d",
+      "actionName": "action-r4-full15-review-read-visible-groups-9b3959d8-b423-48f9-b859-f7ae0c87c90d.ps1",
+      "receiptName": "bridge-r4-full15-review-read-visible-groups.json",
+      "extras": [],
+      "transportNames": [
+        "transport-9b3959d8-b423-48f9-b859-f7ae0c87c90d-1.ps1",
+        "transport-9b3959d8-b423-48f9-b859-f7ae0c87c90d-2.ps1"
+      ]
+    },
+    {
+      "id": "r4-full15-review-inspect-summary",
+      "mode": "ui",
+      "label": "r4-full15-review-inspect-summary",
+      "file": "checked-entries/inspect-summary.ps1",
+      "token": "c3678b14-2793-42cb-982e-bee7fdeeae9d",
+      "actionName": "action-r4-full15-review-inspect-summary-c3678b14-2793-42cb-982e-bee7fdeeae9d.ps1",
+      "receiptName": "bridge-r4-full15-review-inspect-summary.json",
+      "extras": [],
+      "transportNames": [
+        "transport-c3678b14-2793-42cb-982e-bee7fdeeae9d-1.ps1",
+        "transport-c3678b14-2793-42cb-982e-bee7fdeeae9d-2.ps1"
+      ]
+    },
+    {
+      "id": "upload-helper-libs",
+      "mode": "upload",
+      "label": "helper-libs",
+      "file": "attachments/helper-libs.zip",
+      "token": "e1b3e46a-3d8a-488c-bbc6-4bd6a963aef8",
+      "actionName": null,
+      "receiptName": "bridge-helper-libs.json",
+      "extras": [],
+      "transportNames": [
+        "transport-e1b3e46a-3d8a-488c-bbc6-4bd6a963aef8-1.ps1",
+        "transport-e1b3e46a-3d8a-488c-bbc6-4bd6a963aef8-2.ps1"
+      ]
+    },
+    {
+      "id": "upload-external-tools",
+      "mode": "upload",
+      "label": "external-tools",
+      "file": "attachments/external-tools.zip",
+      "token": "bb1ddc02-9b29-48c0-a197-3bd8d535f3f9",
+      "actionName": null,
+      "receiptName": "bridge-external-tools.json",
+      "extras": [],
+      "transportNames": [
+        "transport-bb1ddc02-9b29-48c0-a197-3bd8d535f3f9-1.ps1",
+        "transport-bb1ddc02-9b29-48c0-a197-3bd8d535f3f9-2.ps1"
+      ]
+    }
+  ]
+}

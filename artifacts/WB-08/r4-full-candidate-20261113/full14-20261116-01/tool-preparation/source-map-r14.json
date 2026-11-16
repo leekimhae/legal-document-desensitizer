@@ -1,0 +1,59 @@
+{
+  "baseDir": "E:\\CodexData\\Projects\\2026案件脱敏软件",
+  "gateEntrypoints": true,
+  "sourceRoots": [
+    ".task-work/r4-full14-review",
+    ".task-work/r4-full14"
+  ],
+  "entrypoints": [
+    "read-view.ps1",
+    "step03-readiness.ps1",
+    "load-policy.ps1",
+    "run-recognition-once.ps1",
+    "read-recognition.ps1",
+    "load-review.ps1",
+    "generate-groups-once.ps1",
+    "capture-review.ps1",
+    "read-idle.ps1",
+    "prepare-name-split.ps1",
+    "submit-name-split-once.ps1",
+    "read-after-split.ps1",
+    "read-name-groups.ps1",
+    "read-visible-groups.ps1",
+    "inspect-summary.ps1"
+  ],
+  "extraFiles": [
+    {
+      "path": "tools/wb08/r4-step03/verify-dependencies.ps1",
+      "dependencies": []
+    },
+    {
+      "path": "tools/wb08/r4-step03/invoke-checked-step03.ps1",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ]
+    }
+  ],
+  "runtimeData": [
+    {
+      "name": "step01-materials.json",
+      "phase": "after-step1",
+      "source": "current round import proof; never fabricate before case creation"
+    },
+    {
+      "name": "step03-current-scan-valid.json",
+      "phase": "before-entering03",
+      "source": "Independent current scan/source audit; require accepted R14 auditor output and actual preserved evidence."
+    },
+    {
+      "name": "step03-group-preparation.json",
+      "phase": "before-initial-grouping",
+      "source": "current scan-bound preparation created once by load-review"
+    },
+    {
+      "name": "name-split-prepared.json",
+      "phase": "before-name-rebind",
+      "source": "current resolve-bound UI preparation"
+    }
+  ]
+}

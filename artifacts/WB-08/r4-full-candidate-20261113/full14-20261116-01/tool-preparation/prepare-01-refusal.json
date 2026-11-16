@@ -1,0 +1,26 @@
+{
+  "kind": "HOST_PREPARATION_GUARD_REFUSAL",
+  "error": "NEW_TOOL_ROOT_ALREADY_EXISTS",
+  "businessStarted": false,
+  "productStarted": false,
+  "vmActionsByThisAgent": 0,
+  "files": [
+    {
+      "name": "connection-context.ps1",
+      "path": ".task-work/r4-full14/connection-context.ps1",
+      "bytes": 6830,
+      "sha256": "73a949d0c64ed6fdd83be2caa5a378f8b75a9391888f5ceec0e85e6a48cd1bd2",
+      "owner": "execution_context_audit",
+      "confirmedByOwner": true
+    },
+    {
+      "name": "preflight-connection.mjs",
+      "path": ".task-work/r4-full14/preflight-connection.mjs",
+      "bytes": 6905,
+      "sha256": "c8e79a56454345b52f11c396db0e866d130cb4d55eb7f429c394d91c9275c5c1",
+      "owner": "execution_context_audit",
+      "confirmedByOwner": true
+    }
+  ],
+  "resolution": "Root and owner confirmed exact two read-only preflight source files. Preserve them; all derived targets still CreateNew."
+}

@@ -1,0 +1,14 @@
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+const a=path.dirname(fileURLToPath(import.meta.url)),snapshot=path.join(a,'prepared-tools-snapshot'),sha=b=>createHash('sha256').update(b).digest('hex'),rows=[];fs.mkdirSync(snapshot);
+for(const name of ['r4-full14','r4-full14-review','r4-full14-preview','r4-full14-handoff','r14-control']){
+ const dir=path.resolve('.task-work',name),to=path.join(snapshot,name);fs.mkdirSync(to);
+ for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(!e.isFile()||! /\.(ps1|mjs|json|py)$/u.test(e.name))continue;const source=path.join(dir,e.name),b=fs.readFileSync(source),dest=path.join(to,e.name);fs.writeFileSync(dest,b,{flag:'wx'});rows.push({source,snapshot:path.relative(a,dest),bytes:b.length,sha256:sha(b)});}
+}
+const external=path.resolve('.task-work/r4-full14-handoff/external-tools'),m=JSON.parse(fs.readFileSync(path.join(external,'tool-manifest.json'),'utf8'));
+for(const name of [...m.members.map(r=>r.path),'tool-manifest.json']){const b=fs.readFileSync(path.join(external,name)),dest=path.join(a,'external-tools',name);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,b,{flag:'wx'});rows.push({source:path.join(external,name),snapshot:path.relative(a,dest),bytes:b.length,sha256:sha(b)});}
+for(const row of rows)assert.equal(sha(fs.readFileSync(row.source)),row.sha256);
+fs.writeFileSync(path.join(a,'prepared-tools-manifest.json'),JSON.stringify({run:'full14-20261116-01',files:rows.length,rows,businessStarted:false,productStarted:false,vmActions:0},null,2)+'\n',{flag:'wx'});
+const ps=JSON.parse(fs.readFileSync(path.join(a,'ps-parse-r14.json'),'utf8')),node=JSON.parse(fs.readFileSync(path.join(a,'node-parse-r14.json'),'utf8')),zip=JSON.parse(fs.readFileSync(path.join(a,'zip-verification.json'),'utf8'));
+assert.equal(ps.status,'PASS');assert.equal(node.status,'PASS');assert.equal(zip.status,'PASS');
+fs.writeFileSync(path.join(a,'validation-summary.json'),JSON.stringify({run:'full14-20261116-01',status:'HOST_TOOL_PREPARATION_PASS_NOT_BUSINESS',bindingsAndCurrentAuditTests:39,additionalExternalLeafTest:1,powershell:{version:ps.version,scripts:ps.scripts,failures:ps.failed,executedScripts:0},nodeSyntaxFiles:node.files,zipArchives:zip.archives.length,sourceSnapshotFiles:rows.length,businessStarted:false,productStarted:false,vmActionsByThisAgent:0,guestChecks:'PENDING_ROOT_TRANSFER_AND_REMOTE_CHECK',finalPackageManifest:'packages-final-02.json',originalPreparationFailuresPreserved:['prepare-01-refusal.json','prepare-02.log','R14-step03-tools.zip']},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({status:'HOST_TOOL_PREPARATION_PASS_NOT_BUSINESS',snapshotFiles:rows.length,tests:40,psScripts:ps.scripts,nodeFiles:node.files,zipArchives:3,vmActions:0}));

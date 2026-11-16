@@ -1,0 +1,56 @@
+✖ explicit config binds current14 to previous13 and includes old13 plus tool-check roots (1244.5357ms)
+✔ prior and dynamic roots are preserved and deduplicated without a frozen-count constant (1025.6209ms)
+✔ refuses existing output (870.6525ms)
+✔ refuses existing receipt (889.2041ms)
+✔ refuses wrong output (894.6536ms)
+✔ refuses changed pin (899.1136ms)
+✔ refuses changed pin size (881.1329ms)
+✔ refuses missing pin (891.3954ms)
+✔ refuses connected NIC (900.4091ms)
+✔ refuses unknown NIC (914.9481ms)
+✔ refuses missing NIC (902.1543ms)
+✔ refuses running candidate (906.5342ms)
+✔ refuses running window (892.2798ms)
+✔ refuses previous12 (901.3097ms)
+✔ refuses wrong prior round (885.822ms)
+✔ refuses changed prior bytes (884.9894ms)
+✔ refuses missing prior directories (879.916ms)
+✔ refuses dropped old coverage (903.0907ms)
+✔ refuses duplicate directory (908.9361ms)
+✔ refuses failed directory ID (928.4736ms)
+✔ refuses missing SDDL (881.908ms)
+✔ refuses changed prior ID (915.3399ms)
+✔ refuses changed prior ACL (886.7829ms)
+✔ new output, its descendants and relative paths cannot enter freeze set (874.975ms)
+✔ a missing required directory is rejected before ID or ACL reads (886.2328ms)
+✔ CreateNew replay leaves the first evidence bytes intact (901.5865ms)
+✔ PS7 host dry plan uses today's broker and root-contained14 metadata destinations (380.6822ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24229.3292
+
+✖ failing tests:
+
+test at artifacts\WB-08\r4-full-candidate-20261113\full14-20261116-01\test-preflight.mjs:33:1
+✖ explicit config binds current14 to previous13 and includes old13 plus tool-check roots (1244.5357ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /第14次$/u. Input:
+  
+  'C:\\Users\\С��\\Desktop\\WB08��������-R4-20261113-��14��'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/r4-full-candidate-20261113/full14-20261116-01/test-preflight.mjs:37:84)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\Users\\С��\\Desktop\\WB08��������-R4-20261113-��14��',
+    expected: /第14次$/u,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,44 @@
+{
+  "run": "full16-20261116-01",
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01",
+  "stage": [
+    {
+      "name": "closeout-binding.json",
+      "bytes": 65687,
+      "sha256": "9300c9293867b39e72f71c89a833fbab00a6f07e75a0cd771ad48a48c37f2c7f",
+      "hostPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\closeout-preparation\\closeout-binding.json",
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\closeout-binding.json"
+    },
+    {
+      "name": "closeout.ps1",
+      "bytes": 19623,
+      "sha256": "3e56daf49a2959de730d3108ec5a3282239092a0af77bc6d622fdb884cc04b65",
+      "hostPath": "E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\closeout-preparation\\closeout.ps1",
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\closeout.ps1"
+    }
+  ],
+  "createGuestDirectoryScript": "$ErrorActionPreference='Stop';$p='C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01';if(Test-Path -LiteralPath $p){throw 'CLOSEOUT_CHILD_EXISTS_OBSERVE_ONLY'};[void][IO.Directory]::CreateDirectory($p)",
+  "ordinaryTask": {
+    "name": "WB08-R16-closeout-20261116-01",
+    "bootstrap": "$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';$p='C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\closeout.ps1';if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()-cne'3e56daf49a2959de730d3108ec5a3282239092a0af77bc6d622fdb884cc04b65'){throw 'CLOSEOUT_SCRIPT_SHA256_DIFFERS'};& ([scriptblock]::Create([Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($p)).TrimStart([char]0xfeff))) -BindingPath 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\closeout-binding.json'|Out-Null",
+    "arguments": "-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAJABQAHIAbwBnAHIAZQBzAHMAUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwBpAGwAZQBuAHQAbAB5AEMAbwBuAHQAaQBuAHUAZQAnADsAJABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAByAGUAcwB1AGwAdABzAFwAZgB1AGwAbAAxADYALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALgBwAHMAMQAnADsAaQBmACgAKABHAGUAdAAtAEYAaQBsAGUASABhAHMAaAAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABwACAALQBBAGwAZwBvAHIAaQB0AGgAbQAgAFMASABBADIANQA2ACkALgBIAGEAcwBoAC4AVABvAEwAbwB3AGUAcgBJAG4AdgBhAHIAaQBhAG4AdAAoACkALQBjAG4AZQAnADMAZQA1ADYAZABhAGYANAA5AGEAMgA5ADUAOQBkAGUANwAzADAAZAAzADEAMAA4AGUAYwA1AGEAMwAyADgAMgAyADMAOQAwADkAMgBhADAAYQBmADcANwBiAGMANgBkADYAMgAyAGYAZABiADgAOAA0AGMAYwAwADQAYgA2ADUAJwApAHsAdABoAHIAbwB3ACAAJwBDAEwATwBTAEUATwBVAFQAXwBTAEMAUgBJAFAAVABfAFMASABBADIANQA2AF8ARABJAEYARgBFAFIAUwAnAH0AOwAmACAAKABbAHMAYwByAGkAcAB0AGIAbABvAGMAawBdADoAOgBDAHIAZQBhAHQAZQAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABCAHkAdABlAHMAKAAkAHAAKQApAC4AVAByAGkAbQBTAHQAYQByAHQAKABbAGMAaABhAHIAXQAwAHgAZgBlAGYAZgApACkAKQAgAC0AQgBpAG4AZABpAG4AZwBQAGEAdABoACAAJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAByAGUAcwB1AGwAdABzAFwAZgB1AGwAbAAxADYALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALQBiAGkAbgBkAGkAbgBnAC4AagBzAG8AbgAnAHwATwB1AHQALQBOAHUAbABsAA==",
+    "launchScript": "$ErrorActionPreference='Stop';$n='WB08-R16-closeout-20261116-01';if(Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue){throw 'CLOSEOUT_TASK_EXISTS_OBSERVE_ONLY'};$a=New-ScheduledTaskAction -Execute 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' -Argument '-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAJABQAHIAbwBnAHIAZQBzAHMAUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwBpAGwAZQBuAHQAbAB5AEMAbwBuAHQAaQBuAHUAZQAnADsAJABwAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAByAGUAcwB1AGwAdABzAFwAZgB1AGwAbAAxADYALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALgBwAHMAMQAnADsAaQBmACgAKABHAGUAdAAtAEYAaQBsAGUASABhAHMAaAAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABwACAALQBBAGwAZwBvAHIAaQB0AGgAbQAgAFMASABBADIANQA2ACkALgBIAGEAcwBoAC4AVABvAEwAbwB3AGUAcgBJAG4AdgBhAHIAaQBhAG4AdAAoACkALQBjAG4AZQAnADMAZQA1ADYAZABhAGYANAA5AGEAMgA5ADUAOQBkAGUANwAzADAAZAAzADEAMAA4AGUAYwA1AGEAMwAyADgAMgAyADMAOQAwADkAMgBhADAAYQBmADcANwBiAGMANgBkADYAMgAyAGYAZABiADgAOAA0AGMAYwAwADQAYgA2ADUAJwApAHsAdABoAHIAbwB3ACAAJwBDAEwATwBTAEUATwBVAFQAXwBTAEMAUgBJAFAAVABfAFMASABBADIANQA2AF8ARABJAEYARgBFAFIAUwAnAH0AOwAmACAAKABbAHMAYwByAGkAcAB0AGIAbABvAGMAawBdADoAOgBDAHIAZQBhAHQAZQAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEkATwAuAEYAaQBsAGUAXQA6ADoAUgBlAGEAZABBAGwAbABCAHkAdABlAHMAKAAkAHAAKQApAC4AVAByAGkAbQBTAHQAYQByAHQAKABbAGMAaABhAHIAXQAwAHgAZgBlAGYAZgApACkAKQAgAC0AQgBpAG4AZABpAG4AZwBQAGEAdABoACAAJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAByAGUAcwB1AGwAdABzAFwAZgB1AGwAbAAxADYALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALQAyADAAMgA2ADEAMQAxADYALQAwADEAXABjAGwAbwBzAGUAbwB1AHQALQBiAGkAbgBkAGkAbgBnAC4AagBzAG8AbgAnAHwATwB1AHQALQBOAHUAbABsAA==';$p=New-ScheduledTaskPrincipal -UserId 'DESKTOP-NTBK127\\小李' -LogonType Interactive -RunLevel Limited;$null=Register-ScheduledTask -TaskName $n -Action $a -Principal $p;Start-ScheduledTask -TaskName $n"
+  },
+  "fetchFiles": [
+    {
+      "name": "result.json",
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\result.json"
+    },
+    {
+      "name": "r4-attempt16-stopped-evidence-20261116.zip",
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\r4-attempt16-stopped-evidence-20261116.zip"
+    }
+  ],
+  "failureFile": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full16-20261116-01\\closeout-20261116-01\\failure.json",
+  "rules": [
+    "Root alone performs broker stage/run/fetch. This plan has not been executed.",
+    "Copy payloads to a unique session outbox name first; stage-file accepts the recorded exact bytes.",
+    "Poll the same task/result. Never replay a task or collector after a failure/timeout.",
+    "The canonical 496-call table and all product/OCR sources remain frozen."
+  ]
+}

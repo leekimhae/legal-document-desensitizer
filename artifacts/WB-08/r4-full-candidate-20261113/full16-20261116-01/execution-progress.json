@@ -1,0 +1,84 @@
+{
+  "run": "full16-20261116-01",
+  "round": 16,
+  "status": "FAIL",
+  "phase": "COMPLETE_FIRST_ERROR_STOP_AND_CLOSEOUT",
+  "preparationCommit": "5f1ee27c",
+  "workspaceId": "a4f94565-49f9-4d87-8a9a-4e688e3c9a85",
+  "mainPid": 5872,
+  "steps": [
+    {
+      "step": 1,
+      "name": "六件导入与来源",
+      "status": "PASS",
+      "executed": true
+    },
+    {
+      "step": 2,
+      "name": "六路解析及两页扫描",
+      "status": "PASS",
+      "executed": true
+    },
+    {
+      "step": 3,
+      "name": "敏感识别/分组/复核快照",
+      "status": "FAIL",
+      "executed": true
+    },
+    {
+      "step": 4,
+      "name": "批量及人工应用撤销",
+      "status": "UNKNOWN",
+      "executed": false
+    },
+    {
+      "step": 5,
+      "name": "最终预览与原值残留",
+      "status": "UNKNOWN",
+      "executed": false
+    },
+    {
+      "step": 6,
+      "name": "发布与签署",
+      "status": "UNKNOWN",
+      "executed": false
+    },
+    {
+      "step": 7,
+      "name": "授权生命周期",
+      "status": "UNKNOWN",
+      "executed": false
+    },
+    {
+      "step": 8,
+      "name": "映射导出恢复",
+      "status": "UNKNOWN",
+      "executed": false
+    },
+    {
+      "step": 9,
+      "name": "正常重启同案",
+      "status": "UNKNOWN",
+      "executed": false
+    },
+    {
+      "step": 10,
+      "name": "独立损坏件负例",
+      "status": "UNKNOWN",
+      "executed": false
+    }
+  ],
+  "firstError": "first-error.json",
+  "entered03": true,
+  "scanSubmitted": true,
+  "round17Started": false,
+  "toolRoot": ".task-work/r16-preparation-hostfix02",
+  "tableSha256": "b558b833f403253656005c793c46e27d0eef7b4fabad1923422f32c4e86afbd8",
+  "productStarted": true,
+  "currentScanValidated": true,
+  "groupGenerationSubmitted": false,
+  "resolveInvoked": false,
+  "productClosed": true,
+  "evidenceVerified": true,
+  "finalResult": "r4-result.json"
+}

@@ -1,0 +1,31 @@
+{
+  "run": "full16-20261116-01",
+  "sourceZipMember": "runtime/step03-before-review-data-read-20261116T0948465823890Z.json",
+  "sourceSha256": "67f3f79dd0374bbe809c126b798af9eb015e57206e70714fc67f99ebac958383",
+  "utc": "2026-11-16T09:48:46.0747775Z",
+  "workspaceId": "a4f94565-49f9-4d87-8a9a-4e688e3c9a85",
+  "control": [
+    {
+      "name": "读取本案复核数据",
+      "type": "Button",
+      "id": "",
+      "className": "",
+      "enabled": true,
+      "offscreen": true
+    }
+  ],
+  "busyRows": [
+    {
+      "name": "正在浏览",
+      "type": "Text",
+      "id": "",
+      "className": "",
+      "enabled": true,
+      "offscreen": false
+    }
+  ],
+  "errors": [
+    "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+  ],
+  "limits": "Original saved pre-invoke snapshot; later stop snapshot does not replace this state."
+}

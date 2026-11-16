@@ -1,0 +1,72 @@
+{
+  "run": "full16-20261116-01",
+  "businessStatus": "FAIL",
+  "steps": [
+    "PASS",
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN"
+  ],
+  "preparationCommit": "5f1ee27c",
+  "preparation": {
+    "hostToolTests": 14,
+    "admissionDistinctTests": 32,
+    "psSyntaxFiles": 203,
+    "nodeSyntaxFiles": 25,
+    "toolZipMembersVerified": 62,
+    "finalCallTable": 496,
+    "inventory": 350,
+    "auditorDependencies": 132
+  },
+  "closeout": {
+    "bindingTests": 3,
+    "hostPs51FixtureTests": 4,
+    "actualGuestOrdinaryPs51Sta": "RECORDED_AND_VERIFIED",
+    "verifierBaselineTests": 26,
+    "addedLegacySchemaTests": 2,
+    "affectedVerifierSubsetRerunPass": 3,
+    "actualArchiveStatus": "PASS",
+    "archiveBytes": 1261468,
+    "archiveSha256": "a6c41bb1a9416f324d68198e25a3af4614c06d68dbbabf87cd486d1a70494f43",
+    "members": 320,
+    "initialVerifierFailurePreserved": true,
+    "initialFailureSource": "initial verifier stdout, later copied byte-for-byte to archive-verification.json",
+    "sameArchiveUsedForRecheck": true,
+    "businessReruns": 0,
+    "productRestarts": 0
+  },
+  "evidenceRegression": {
+    "distinct": 5,
+    "initialPass": 4,
+    "initialFailure": "Missing copy of original FAIL stdout at declared archive-verification.json path",
+    "correction": "Preserved original saved stdout bytes and provenance; no verifier/ZIP/business rerun",
+    "failedItemRerunPass": 1
+  },
+  "navigationTests": 5,
+  "newEvidenceTestLint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "oldProtection": {
+    "hostFiles": 4315,
+    "originalR15FourRoots": 913,
+    "guestDirectories": 86,
+    "candidatePins": 5,
+    "oldPinSha256": 4,
+    "oldPinOriginalSizesRecorded": 0,
+    "oldArchiveSizeAndSha256": 7,
+    "oldCaseFilesSizeAndSha256": 44
+  },
+  "independentFinalReview": "NO_MATERIAL_FINDINGS",
+  "sourceDirectoryMovesRenamesOrDeletes": 0,
+  "guestPolicyOrNetworkChanged": false,
+  "forceKillUsed": false,
+  "round17Started": false,
+  "formalGatesPromoted": false
+}

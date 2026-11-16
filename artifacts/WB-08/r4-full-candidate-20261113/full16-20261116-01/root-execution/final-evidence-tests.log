@@ -1,0 +1,34 @@
+✔ R16 result follows the original third-step guard failure and leaves seven steps unexecuted (2.5447ms)
+✔ first two PASS values are backed by six identical stored sources and the independent content audit (1.4207ms)
+✔ original offscreen guard state is preserved even though the later stop snapshot shows a ready button (1.1915ms)
+✔ normal failure close is tied to the original PID and start time without counting as restart acceptance (0.5461ms)
+✖ final archive verification keeps the earlier schema-assertion failure and honest legacy size coverage (0.2902ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.4682
+
+✖ failing tests:
+
+test at tests\product\wb08-r4-attempt16-evidence.test.mjs:45:1
+✖ final archive verification keeps the earlier schema-assertion failure and honest legacy size coverage (0.2902ms)
+  Error: ENOENT: no such file or directory, open 'E:\CodexData\Projects\2026案件脱敏软件\artifacts\WB-08\r4-full-candidate-20261113\full16-20261116-01\closeout-return-01\archive-verification.json'
+      at Object.openSync (node:fs:621:18)
+      at Object.readFileSync (node:fs:487:35)
+      at bytes (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-attempt16-evidence.test.mjs:7:22)
+      at read (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-attempt16-evidence.test.mjs:8:29)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-r4-attempt16-evidence.test.mjs:46:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\artifacts\\WB-08\\r4-full-candidate-20261113\\full16-20261116-01\\closeout-return-01\\archive-verification.json'
+  }

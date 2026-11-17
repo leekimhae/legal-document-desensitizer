@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 1 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 133.6914
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 2 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 25.7666
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 3 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.1213
+  type: 'test'
+  ...
+# Subtest: Git ignores new root-level deliveries and keeps the WB08 prerequisite documents tracked
+ok 4 - Git ignores new root-level deliveries and keeps the WB08 prerequisite documents tracked
+  ---
+  duration_ms: 101.1782
+  type: 'test'
+  ...
+# Subtest: WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+ok 5 - WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze
+  ---
+  duration_ms: 3.0422
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 377.7644

@@ -1,0 +1,49 @@
+{
+  "kind": "WB08_P2_FIFTH_FINAL",
+  "run": "p2-readiness-diag-20261117-05",
+  "status": "FAIL",
+  "notR18": true,
+  "diagnosticDispatches": 1,
+  "actualProductStarts": 1,
+  "actualP1Samples": 0,
+  "firstError": {
+    "stage": "WINDOW",
+    "code": "P2_RECORDER_ENTRY_UNPROVEN",
+    "type": "System.Management.Automation.RuntimeException",
+    "hresult": -2146233087
+  },
+  "recorderFailure": {
+    "code": "CAPTURE_UNPROVEN",
+    "stage": "METADATA",
+    "pid": 8588,
+    "errorType": "System.Management.Automation.RuntimeException",
+    "hresult": -2146233087,
+    "nativeErrorCode": null
+  },
+  "originalCloseStatus": "UNKNOWN",
+  "originalNormalCloseCalls": 0,
+  "userReportedNormalClose": true,
+  "automaticExitProof": "UNKNOWN",
+  "originalGuiBirthBinding": "UNKNOWN",
+  "scriptProtectionBefore": true,
+  "scriptProtectionAfter": true,
+  "guestProtectionAfterManualClose": "UNKNOWN_NOT_MEASURED",
+  "hostProtectionFinal": "PASS_541_DIRECTORIES_7335_FILES_58_FLAT",
+  "networkTaskRemoved": true,
+  "mainTaskRemoved": true,
+  "taskXmlSha256": "b36030079407b2ac6ebdd5ab551cf20a45f7ba2d699eed2b93c005719799c212",
+  "originalResultSha256": "ab3bc2963c81225deead2b56ede300a4b7285d662b6b6b6d74765bfbea09d982",
+  "p1Diagnostics": "NOT_PRODUCED",
+  "providerCause": "UNKNOWN_NO_FIELD_SUBSTAGE",
+  "localVerification": {
+    "fifthTools": 79,
+    "administrativeCloseout": 3,
+    "navigation": 5,
+    "lintExit": 0,
+    "independentReview": "PASS"
+  },
+  "nextP2Allowed": false,
+  "p3Allowed": false,
+  "nextLocalPatchImplemented": false,
+  "utc": "2026-11-17T13:32:49.5209559Z"
+}

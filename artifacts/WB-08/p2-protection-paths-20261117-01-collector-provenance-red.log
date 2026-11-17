@@ -1,0 +1,33 @@
+Command: node --test --test-name-pattern="denied outer provenance" tests/product/wb08-p2-protection-paths.test.mjs
+Exit code: 1
+✖ denied outer provenance cannot be downgraded to missing by an inner FileNotFoundException (785.4648ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 885.726
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-protection-paths.test.mjs:64:1
+✖ denied outer provenance cannot be downgraded to missing by an inner FileNotFoundException (785.4648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  865 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-paths.test.mjs:66:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 865,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

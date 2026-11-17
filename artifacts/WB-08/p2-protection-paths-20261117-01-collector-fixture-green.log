@@ -1,0 +1,21 @@
+Command: node --test --test-name-pattern="duplicates|default Get-Item|arbitrary provider" tests/product/wb08-p2-protection-paths.test.mjs
+Exit code: 0
+✔ duplicates and original row identity survive callback and original-input mutations (1600.966ms)
+✔ default Get-Item reads literal own file, existing temp directory and known missing path using metadata only (1116.5821ms)
+✔ arbitrary provider objects remain unproven and private getters or ToString are never evaluated (626.7777ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3434.1681
+
+The collector source was unchanged after attempt1. Five other cases already passed
+on that identical source. The three failed cases were fixture corrections only:
+JS literal escaping; reflected CLR PSObject expectation; and a plain known-missing
+literal. PS5.1 silently returned no item for a missing bracket-containing literal;
+that unproven result correctly remained UNKNOWN and was not called missing.
+No actual guest measurement or historical run04 cause was inferred.
+

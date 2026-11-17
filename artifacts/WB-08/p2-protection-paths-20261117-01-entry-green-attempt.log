@@ -1,0 +1,15 @@
+✔ ordinary pinned input reaches all865 metadata reads without claiming a new P2 run (1033.6474ms)
+✔ invalid ordinary context blocks before any target read: $ctx.elevated=$true (700.0754ms)
+✔ invalid ordinary context blocks before any target read: $ctx.session='1' (674.6534ms)
+✔ invalid ordinary context blocks before any target read: $ctx.identity='other' (669.5375ms)
+✔ invalid ordinary context blocks before any target read: $ctx.scopes[0].policy='Bypass' (671.7167ms)
+✔ one retargeted path is rejected before any865 reads even when counts match (659.1947ms)
+✔ nested context secrets and raw exception text never enter the report (1007.2086ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5516.3678

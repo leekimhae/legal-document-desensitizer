@@ -1,0 +1,25 @@
+Command: node --test tests/product/wb08-p2-protection-paths.test.mjs
+Exit code: 0
+✔ complete ordered 865-row metadata projection retains only safe scalar evidence (1727.9676ms)
+✔ invalid counts, sequence, type, path, or schema reject before any ReadItem callback (3268.276ms)
+✔ duplicates and original row identity survive callback and original-input mutations (1632.4349ms)
+✔ only known not-found failures prove missing; denied, drive and other failures remain unknown and all rows continue (802.3696ms)
+✔ an attribute getter failure is unknown even when its exception is FileNotFoundException (1219.8725ms)
+✔ actual CLR type and reparse attribute are reported without treating expected type as observed type (1683.2971ms)
+✔ default Get-Item reads literal own file, existing temp directory and known missing path using metadata only (1129.304ms)
+✔ arbitrary provider objects remain unproven and private getters or ToString are never evaluated (680.0667ms)
+✔ denied outer provenance cannot be downgraded to missing by an inner FileNotFoundException (775.5506ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13019.8146
+
+Final collector SHA256: aaebebc97b0a1fec88d4c5f27997e10af8c900106473263402ff5e37d94124c4
+Scope: local injected fixtures and own zero-byte temporary file metadata only.
+No actual guest metadata measurement, target content/hash/ACL/children, product,
+UIA, process source, network, directory creation/deletion, repair or budget change.
+

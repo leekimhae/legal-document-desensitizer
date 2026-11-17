@@ -1,0 +1,72 @@
+{
+  "measurement": "p2-protection-paths-20261117-01",
+  "scope": "FIXED_PATH_METADATA_ONLY_NOT_NEW_P2",
+  "status": "COMPLETED",
+  "context": {
+    "identity": "DESKTOP-NTBK127\\小李",
+    "session": 1,
+    "elevated": false,
+    "psVersion": "5.1.26100.9818",
+    "apartment": "STA",
+    "effectivePolicy": "Restricted",
+    "processPolicy": null,
+    "scopes": [
+      {
+        "scope": "MachinePolicy",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "UserPolicy",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "Process",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "CurrentUser",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "LocalMachine",
+        "policy": "Undefined"
+      }
+    ]
+  },
+  "measurements": 1,
+  "rows": 865,
+  "uniquePaths": 860,
+  "present": 864,
+  "missing": 1,
+  "unknown": 0,
+  "typeMismatches": 0,
+  "issues": [
+    {
+      "index": 863,
+      "group": "additionalRoot",
+      "groupIndex": 10,
+      "path": "C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-01",
+      "expectedType": "Directory",
+      "exists": false,
+      "actualType": "MISSING",
+      "actualClrType": null,
+      "error": {
+        "stage": "READ_ITEM",
+        "code": "PATH_NOT_FOUND",
+        "errorType": "System.Management.Automation.ItemNotFoundException",
+        "hresult": -2146233087,
+        "nativeErrorCode": null
+      }
+    }
+  ],
+  "productStarts": 0,
+  "uiaSamples": 0,
+  "directoryChanges": false,
+  "budgetAdjusted": false,
+  "claim04Reused": false,
+  "source04ConfigUnchanged": true,
+  "taskRemoved": true,
+  "stopped": true,
+  "newP2Requested": false,
+  "p3Entered": false
+}

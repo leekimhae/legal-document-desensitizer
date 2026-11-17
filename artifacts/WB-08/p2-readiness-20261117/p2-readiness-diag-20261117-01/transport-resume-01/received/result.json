@@ -1,0 +1,39 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261117-01",
+    "utc":  "2026-11-17T02:31:10.1931567Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  0,
+    "maxSamples":  1,
+    "samples":  0,
+    "anchor":  null,
+    "verdict":  null,
+    "close":  null,
+    "protection":  {
+                       "beforeVerified":  false,
+                       "afterVerified":  false,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  2
+                   },
+    "error":  {
+                  "stage":  "ADMISSION",
+                  "code":  "P2_ALL_ADAPTERS_DISCONNECTED_REQUIRED",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false
+}

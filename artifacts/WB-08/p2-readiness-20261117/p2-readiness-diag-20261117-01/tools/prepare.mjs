@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+
+export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const required=['config.json','diagnose.ps1','readiness.ps1','driver.mjs','prepare.mjs','transport.mjs'];
+const fail=code=>{throw Error(code);};
+function scope(config){
+ if(config.kind!=='WB08_P2_READINESS_DIAGNOSTIC'||!/^p2-readiness-diag-\d{8}-\d{2}$/u.test(config.run)||config.budget?.maxStarts!==1||config.budget?.maxSamples!==1||!config.guestRoot?.endsWith('\\'+config.run)||!config.outputRoot?.includes('只读诊断-P2-'))fail('P2_SCOPE');
+}
+function plain(file){const stat=fs.lstatSync(file);if(stat.isSymbolicLink()||!stat.isFile())fail('P2_NOT_PLAIN_FILE');return stat;}
+export function writeDiagnostic({root,config,sources}){
+ scope(config);const labels=['config.json','manifest.json'];
+ for(const item of sources){if(!/^[a-z][a-z0-9.-]*$/iu.test(item.name)||labels.includes(item.name.toLowerCase()))fail('P2_LABEL_COLLISION');labels.push(item.name.toLowerCase());plain(item.source);}
+ if(required.some(name=>!labels.includes(name))||labels.length!==required.length+1)fail('P2_CLOSURE_INCOMPLETE');
+ if(fs.existsSync(root))fail('P2_ROOT_COLLISION');
+ fs.mkdirSync(root,{recursive:true});
+ fs.writeFileSync(path.join(root,'config.json'),JSON.stringify(config,null,2)+'\n',{flag:'wx'});
+ for(const item of sources)fs.copyFileSync(item.source,path.join(root,item.name),fs.constants.COPYFILE_EXCL);
+ const files=required.map(name=>{const bytes=fs.readFileSync(path.join(root,name));return {name,bytes:bytes.length,sha256:digest(bytes)};});
+ fs.writeFileSync(path.join(root,'manifest.json'),JSON.stringify({schemaVersion:1,kind:'WB08_P2_TOOL_MANIFEST',run:config.run,files},null,2)+'\n',{flag:'wx'});
+ return verifyClosure(root);
+}
+export function verifyClosure(root){
+ plain(path.join(root,'manifest.json'));const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
+ if(manifest.kind!=='WB08_P2_TOOL_MANIFEST'||!Array.isArray(manifest.files)||manifest.files.length!==required.length)fail('P2_MANIFEST');
+ const names=new Set();for(const row of manifest.files){
+  if(!required.includes(row.name)||names.has(row.name.toLowerCase()))fail('P2_LABEL_COLLISION');names.add(row.name.toLowerCase());
+  const file=path.join(root,row.name);if(!fs.existsSync(file))fail('MISSING_TOOL '+row.name);plain(file);
+  const bytes=fs.readFileSync(file);if(bytes.length!==row.bytes||digest(bytes)!==row.sha256)fail('TOOL_SHA_DIFFERS '+row.name);
+ }
+ if(fs.readdirSync(root).some(name=>!required.includes(name)&&name!=='manifest.json'))fail('P2_UNLISTED_TOOL');
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config.json'),'utf8'));scope(config);if(config.run!==manifest.run)fail('P2_SCOPE');
+ return {kind:'WB08_P2_HOST_PREFLIGHT',run:config.run,files:manifest.files.length,manifestSha256:digest(fs.readFileSync(path.join(root,'manifest.json'))),vmActions:0};
+}
+export function snapshotTrees(roots){
+ const directories=[],files=[];
+ function visit(dir){
+  const stat=fs.lstatSync(dir);if(stat.isSymbolicLink()||!stat.isDirectory())fail('P2_OLD_ROOT_NOT_PLAIN');
+  directories.push({path:dir,id:String(stat.ino),birthtimeMs:stat.birthtimeMs,mode:stat.mode});
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
+   const file=path.join(dir,entry.name);if(entry.isSymbolicLink())fail('P2_OLD_REPARSE');if(entry.isDirectory()){visit(file);continue;}
+   const st=plain(file),bytes=fs.readFileSync(file);files.push({path:file,id:String(st.ino),bytes:bytes.length,sha256:digest(bytes),mtimeMs:st.mtimeMs,mode:st.mode});
+  }
+ }
+ for(const root of [...new Set(roots.map(item=>path.resolve(item)))].sort())visit(root);
+ return {kind:'WB08_P2_OLD_HOST_FINGERPRINTS',roots:roots.map(item=>path.resolve(item)),directories,files};
+}
+export function taskCommand(config,manifestSha,runnerSha){
+ scope(config);if(!/^[a-f0-9]{64}$/u.test(manifestSha)||!/^[a-f0-9]{64}$/u.test(runnerSha))fail('P2_TASK_PIN');
+ const q=value=>"'"+value.replaceAll("'","''")+"'",taskName='WB08-'+config.run.toUpperCase();
+ const bootstrap="$ErrorActionPreference='Stop';$r="+q(config.guestRoot)+";foreach($v in @(@('manifest.json',"+q(manifestSha)+"),@('diagnose.ps1',"+q(runnerSha)+"))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_BOOTSTRAP_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'diagnose.ps1'),[Text.Encoding]::UTF8))) -Root $r";
+ const encoded=Buffer.from(bootstrap,'utf16le').toString('base64');if(encoded.length>=7000)fail('P2_COMMAND_TOO_LONG');
+ const argument='-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand '+encoded;
+ const script="$ErrorActionPreference='Stop';$n="+q(taskName)+";if(Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue){throw 'P2_TASK_COLLISION'};$a=New-ScheduledTaskAction -Execute 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' -Argument "+q(argument)+";$p=New-ScheduledTaskPrincipal -UserId 'DESKTOP-NTBK127\\小李' -LogonType Interactive -RunLevel Limited;$null=Register-ScheduledTask -TaskName $n -Action $a -Principal $p;Start-ScheduledTask -TaskName $n;[ordered]@{status='P2_TASK_STARTED';task=$n;productStartBudget=1;sampleBudget=1}|ConvertTo-Json -Compress";
+ return {taskName,bootstrap,argument,script};
+}
+export const returnNames=['result.json','before.json','early-anchor.json','anchor.json','sample.json','after.json','start.claim.json','sample.claim.json','start.stdout.txt','start.stderr.txt'];
+export function assertCloseProof(result){
+ if(result.close?.status!=='CLOSED'||result.close.forceUsed!==false||!Array.isArray(result.close.remaining)||result.close.remaining.length)fail('P2_CLOSE_NOT_PROVEN');
+}
+export function planCollection(inventory){
+ if(inventory.kind!=='WB08_P2_RETURN_INVENTORY'||!/^p2-readiness-diag-\d{8}-\d{2}$/u.test(inventory.run)||!Array.isArray(inventory.files)||inventory.files.length!==returnNames.length)fail('P2_RETURN_INVENTORY');
+ const seen=new Set();for(const row of inventory.files){
+  if(!returnNames.includes(row.name)||seen.has(row.name)||typeof row.exists!=='boolean')fail('P2_RETURN_INVENTORY');seen.add(row.name);
+  if(row.exists&&(!Number.isSafeInteger(row.bytes)||row.bytes<0||!/^[a-f0-9]{64}$/u.test(row.sha256)))fail('P2_RETURN_PIN');
+ }
+ return {available:inventory.files.filter(row=>row.exists),missing:inventory.files.filter(row=>!row.exists).map(row=>row.name)};
+}
+export function receivePinned({directory,file,row}){
+ if(!returnNames.includes(row.name))fail('P2_RETURN_NAME');plain(file);const bytes=fs.readFileSync(file);
+ if(bytes.length!==row.bytes||digest(bytes)!==row.sha256)fail('P2_RETURN_SHA');
+ fs.mkdirSync(directory,{recursive:true});const target=path.join(directory,row.name);
+ if(fs.existsSync(target)){plain(target);const existing=fs.readFileSync(target);if(existing.length!==row.bytes||digest(existing)!==row.sha256)fail('P2_RECEIVED_COLLISION');return 'VERIFIED_EXISTING';}
+ fs.copyFileSync(file,target,fs.constants.COPYFILE_EXCL);return 'COPIED';
+}
+export function cleanupCommand(config,task){
+ scope(config);const q=value=>"'"+value.replaceAll("'","''")+"'",argumentSha=digest(Buffer.from(task.argument,'utf8'));
+ return "$ErrorActionPreference='Stop';$n="+q(task.taskName)+";$t=Get-ScheduledTask -TaskName $n;$i=Get-ScheduledTaskInfo -TaskName $n;$h=[Security.Cryptography.SHA256]::Create();try{$aSha=([BitConverter]::ToString($h.ComputeHash([Text.Encoding]::UTF8.GetBytes($t.Actions[0].Arguments)))).Replace('-','').ToLowerInvariant()}finally{$h.Dispose()};if($t.State-ne'Ready'-or$i.LastTaskResult-ne0-or$t.Principal.RunLevel-ne'Limited'-or$t.Principal.LogonType-ne'Interactive'-or$t.Principal.UserId-notin@('DESKTOP-NTBK127\\小李','小李','S-1-5-21-2495684262-3924623351-999977332-1001')-or$t.Actions.Count-ne1-or$t.Actions[0].Execute-ine'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'-or$aSha-cne"+q(argumentSha)+"){throw 'P2_CLEANUP_BINDING'};$xml=Export-ScheduledTask -TaskName $n;$p="+q(config.guestRoot+'\\task.xml')+";$s=[IO.File]::Open($p,[IO.FileMode]::CreateNew);try{$b=[Text.UTF8Encoding]::new($false).GetBytes($xml);$s.Write($b,0,$b.Length)}finally{$s.Dispose()};Unregister-ScheduledTask -TaskName $n -Confirm:$false;[ordered]@{status='P2_TASK_REMOVED';remaining=[bool](Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue);forceUsed=$false;xmlSha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}|ConvertTo-Json -Compress";
+}

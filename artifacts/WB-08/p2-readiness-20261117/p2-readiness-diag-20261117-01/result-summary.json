@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_P2_HANDOFF_RESULT",
+  "run": "p2-readiness-diag-20261117-01",
+  "status": "ADMISSION_BLOCKED_NETWORK_NOT_OFFLINE",
+  "utc": "2026-11-17T02:49:39.070Z",
+  "originalDiagnostic": {
+    "status": "FAIL",
+    "error": {
+      "stage": "ADMISSION",
+      "code": "P2_ALL_ADAPTERS_DISCONNECTED_REQUIRED",
+      "type": "System.Management.Automation.RuntimeException",
+      "hresult": -2146233087
+    },
+    "starts": 0,
+    "samples": 0,
+    "anchor": null,
+    "verdict": null,
+    "close": null,
+    "protection": {
+      "beforeVerified": false,
+      "afterVerified": false,
+      "oldDirectories": 197,
+      "oldFiles": 651,
+      "additionalRoots": 2
+    }
+  },
+  "network": [
+    {
+      "name": "Ethernet0",
+      "status": "Up"
+    }
+  ],
+  "ordinaryContext": {
+    "identity": "DESKTOP-NTBK127\\小李",
+    "session": 1,
+    "elevated": false,
+    "psVersion": "5.1.26100.9818",
+    "apartment": "STA",
+    "effectivePolicy": "Restricted",
+    "scopes": [
+      {
+        "scope": "MachinePolicy",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "UserPolicy",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "Process",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "CurrentUser",
+        "policy": "Undefined"
+      },
+      {
+        "scope": "LocalMachine",
+        "policy": "Undefined"
+      }
+    ],
+    "processPolicy": null
+  },
+  "supplementalCloseout": {
+    "status": "NO_START_OLD_PROTECTION_VERIFIED",
+    "oldDirectories": 197,
+    "oldFiles": 651,
+    "installPins": 5,
+    "additionalRoots": [
+      {
+        "root": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01",
+        "directories": 7,
+        "files": 103,
+        "beforeAfterComparisonClaimed": false
+      },
+      {
+        "root": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次",
+        "directories": 3,
+        "files": 0,
+        "beforeAfterComparisonClaimed": false
+      }
+    ],
+    "remainingCandidateProcesses": [],
+    "temporaryTasksRemaining": [],
+    "forceUsed": false
+  },
+  "hostPreservation": {
+    "kind": "WB08_P2_HOST_PRESERVATION_AFTER",
+    "utc": "2026-11-17T02:40:18.806Z",
+    "unchanged": true,
+    "directories": 498,
+    "files": 6635,
+    "beforeSha256": "a4164072903e20c1752aa03af76e673470a7ba788fc914c62324de1d97cc7bb3",
+    "afterSha256": "a4164072903e20c1752aa03af76e673470a7ba788fc914c62324de1d97cc7bb3"
+  },
+  "rootCauseClassification": "UNKNOWN_NO_UIA_SAMPLE",
+  "nextStageAllowed": false,
+  "fullR4Executed": false,
+  "round18Started": false,
+  "productSourceChanged": false,
+  "networkSettingsChangedByThisRun": false,
+  "manifestSha256": "adf3fb3f5eeed0484a9aa4debc0db64ae32437ccfb5ca59430c8f1ae8e019850",
+  "tests": {
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0
+  },
+  "independentEvidenceReview": "PASS",
+  "nextMinimalPlan": [
+    "Have the VMware virtual network cable disconnected; read back Ethernet0 Disconnected under the same ordinary context.",
+    "Request a new independent P2 run and manifest with one original-entry start and one read-only sample, then normal bound-process close.",
+    "Keep this failed run immutable; do not enter P3 or complete R4 for trial-and-error."
+  ]
+}

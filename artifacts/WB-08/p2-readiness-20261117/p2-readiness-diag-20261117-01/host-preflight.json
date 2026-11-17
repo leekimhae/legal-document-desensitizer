@@ -1,0 +1,33 @@
+{
+  "kind": "WB08_P2_HOST_PREFLIGHT",
+  "run": "p2-readiness-diag-20261117-01",
+  "files": 6,
+  "manifestSha256": "adf3fb3f5eeed0484a9aa4debc0db64ae32437ccfb5ca59430c8f1ae8e019850",
+  "vmActions": 0,
+  "utc": "2026-11-17T02:21:02.182Z",
+  "root": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\p2-readiness-20261117\\p2-readiness-diag-20261117-01\\tools",
+  "oldHostDirectories": 498,
+  "oldHostFiles": 6635,
+  "oldGuestDirectories": 197,
+  "oldGuestFiles": 651,
+  "additionalGuestRoots": 2,
+  "negativeTests": [
+    {
+      "name": "actual-closure-missing-readiness",
+      "rejected": true
+    },
+    {
+      "name": "actual-tool-root-collision",
+      "rejected": true,
+      "manifestUnchanged": true
+    }
+  ],
+  "localTests": {
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0
+  },
+  "independentReview": "PASS",
+  "productStarts": 0,
+  "samples": 0
+}

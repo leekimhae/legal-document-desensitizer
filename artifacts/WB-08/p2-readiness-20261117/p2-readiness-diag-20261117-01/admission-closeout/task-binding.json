@@ -1,0 +1,6 @@
+{
+  "task": "WB08-P2-ADMISSION-CLOSEOUT-20261117-01",
+  "argumentSha256": "908cbc13bf5d91c1133c6c6c8d26df7becdf90056602ec9c7a9850a8d047364e",
+  "manifestSha256": "b8a5977f05a7c28f2ec66f6501cbb817accc5980ab945fd6be21a3b5a4ef2819",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01';foreach($v in @(@('admission-closeout-probe.ps1','af842550e0f070054926c04bb1db52a97d767bb7a52a7b64598a7c817b101651'),@('admission-closeout-manifest.json','b8a5977f05a7c28f2ec66f6501cbb817accc5980ab945fd6be21a3b5a4ef2819'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_POST_SOURCE_PIN'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'admission-closeout-probe.ps1'),[Text.Encoding]::UTF8)))"
+}

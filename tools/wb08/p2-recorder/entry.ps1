@@ -48,11 +48,11 @@ function Retry-P2RecorderEntryCleanupCore($Runner) {
  }
  Get-P2RecorderEntryCleanupStatus $Runner
 }
-function Invoke-P2RecorderEntryBridge($Runner,[scriptblock]$LaunchAndPin,[scriptblock]$ReleaseCaller,[scriptblock]$AfterAccepted=$null) {
+function Invoke-P2RecorderEntryBridge($Runner,[scriptblock]$LaunchAndPin,[scriptblock]$ReleaseCaller,[scriptblock]$AfterAccepted=$null,[scriptblock]$MetadataFailureLookup=$null) {
  if(!$Runner.entryGate.Wait(0)){throw 'P2_ENTRY_CONCURRENT_INVOCATION'}
- try {Invoke-P2RecorderEntryBridgeCore $Runner $LaunchAndPin $ReleaseCaller $AfterAccepted} finally {$null=$Runner.entryGate.Release()}
+ try {Invoke-P2RecorderEntryBridgeCore $Runner $LaunchAndPin $ReleaseCaller $AfterAccepted $MetadataFailureLookup} finally {$null=$Runner.entryGate.Release()}
 }
-function Invoke-P2RecorderEntryBridgeCore($Runner,[scriptblock]$LaunchAndPin,[scriptblock]$ReleaseCaller,[scriptblock]$AfterAccepted=$null) {
+function Invoke-P2RecorderEntryBridgeCore($Runner,[scriptblock]$LaunchAndPin,[scriptblock]$ReleaseCaller,[scriptblock]$AfterAccepted=$null,[scriptblock]$MetadataFailureLookup=$null) {
  $ErrorActionPreference='Stop'
  if($null-eq$LaunchAndPin-or$null-eq$ReleaseCaller){throw 'P2_ENTRY_CALLBACKS_REQUIRED'}
  $report=Get-P2RecorderRunnerReport $Runner
@@ -84,10 +84,11 @@ function Invoke-P2RecorderEntryBridgeCore($Runner,[scriptblock]$LaunchAndPin,[sc
    $resource=$null
   }
  } catch {
-  $result.failure=Get-P2RecorderError $_ 'ENTRY_UNPROVEN' 'ENTRY'
+  $record=$_;$source=$null;if($null-ne$MetadataFailureLookup){try{$source=& $MetadataFailureLookup $record}catch{}}
+  $result.failure=Get-P2RecorderError $record 'ENTRY_UNPROVEN' 'ENTRY' $null $null $source
   if($null-ne$resource-and$resource.phase-ceq'OWNED'){$result.callerReleaseVerified=Invoke-P2RecorderEntryRelease $Runner $resource}
   # A submitted but unacknowledged handoff remains private for FIFO ack recovery.
-  elseif($null-ne$resource){$resource.failure=Get-P2RecorderError $_ 'HANDOFF_UNACKNOWLEDGED' 'HANDOFF';$result.callerReleaseVerified=$false}
+  elseif($null-ne$resource){$resource.failure=Get-P2RecorderError $record 'HANDOFF_UNACKNOWLEDGED' 'HANDOFF';$result.callerReleaseVerified=$false}
  }
  $result.entryCleanup=Get-P2RecorderEntryCleanupStatus $Runner
  return [pscustomobject]$result
@@ -113,13 +114,13 @@ function ConvertTo-P2RecorderLegacyAnchor($Report,$Config,[string]$Binding) {
  $anchor.run=$Binding;$anchor.expectedApplicationName='法律文书脱敏助手';$anchor.bindingStage='WINDOW';$anchor.lineage=@($Report.nodes)
  [pscustomobject]$anchor
 }
-function Invoke-P2RecorderLegacyAdapter($Runner,$Config,[string]$Binding,[scriptblock]$LaunchAndPin,[scriptblock]$ReleaseCaller,[scriptblock]$AfterAccepted=$null) {
+function Invoke-P2RecorderLegacyAdapter($Runner,$Config,[string]$Binding,[scriptblock]$LaunchAndPin,[scriptblock]$ReleaseCaller,[scriptblock]$AfterAccepted=$null,[scriptblock]$MetadataFailureLookup=$null) {
  $ErrorActionPreference='Stop'
  if(!$Binding){throw 'P2_ENTRY_EXPLICIT_BINDING_REQUIRED'}
  $limit=[long]$Config.maxCaptureMs+[long]$Config.maxCallMs
  if($limit-le0-or$limit-gt40000-or$Config.pollMs-lt1-or$Config.pollMs-gt1000){throw 'P2_ENTRY_WAIT_CONFIG_INVALID'}
  $wait=[Diagnostics.Stopwatch]::StartNew()
- $result=Invoke-P2RecorderEntryBridge $Runner $LaunchAndPin $ReleaseCaller $AfterAccepted
+ $result=Invoke-P2RecorderEntryBridge $Runner $LaunchAndPin $ReleaseCaller $AfterAccepted $MetadataFailureLookup
  $result|Add-Member NoteProperty anchor $null
  if($result.failure-or!$result.report.lastHandoffAccepted){return $result}
  while($result.report.status-ceq'CAPTURING') {

@@ -65,6 +65,7 @@ function New-P2RecorderNativeEntryCallbacks($Config,$Provider=$null,[scriptblock
    Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\cmd.exe') -WorkingDirectory $directory -ArgumentList '/d /c start-portable.cmd' -WindowStyle Hidden -PassThru
   }
  }
+ $lookup=$null;if([object].GetMethod('GetType').Invoke($Provider,@())-eq[hashtable]){$candidate=[hashtable].GetProperty('Item').GetValue($Provider,@('MetadataFailureLookup'));if($candidate-is[scriptblock]){$lookup=$candidate}}
  $context=@{install=$install;provider=$Provider;start=$StartEntry;started=$false;pins=[Collections.Generic.List[object]]::new();wrappers=[Collections.Generic.List[object]]::new();released=[Collections.Generic.List[object]]::new();accepted=[Collections.Generic.List[object]]::new();find=${function:Find-P2NativeEntryResource};release=${function:Release-P2NativeEntryResource};detach=${function:Detach-P2NativeEntryResource};close=${function:Close-P2NativeEntryWrapper};cleanup=${function:Get-P2NativeEntryCallerCleanup};read=${function:Read-P2RecorderProperty};error=${function:Get-P2RecorderError}}
  @{
   LaunchAndPin={param($permit)
@@ -107,6 +108,7 @@ function New-P2RecorderNativeEntryCallbacks($Config,$Provider=$null,[scriptblock
    & $context.detach $context $resource
   }.GetNewClosure()
   CleanupCaller={& $context.cleanup $context}.GetNewClosure()
+  MetadataFailureLookup=$lookup
  }
 }
 function Invoke-P2RecorderLegacyEntry($Runner,$Config,[string]$Binding,$Callbacks=$null,[string]$ModuleRoot=(Join-Path (Get-Location) 'tools\wb08\p2-recorder')) {
@@ -124,7 +126,8 @@ function Invoke-P2RecorderLegacyEntry($Runner,$Config,[string]$Binding,$Callback
   $Runner.PSObject.Properties.Add([Management.Automation.PSNoteProperty]::new('nativeEntryCallbacks',$Callbacks))
   $Runner.PSObject.Properties.Add([Management.Automation.PSNoteProperty]::new('nativeEntryBinding',$Binding))
  }
- try {$result=Invoke-P2RecorderLegacyAdapter $Runner $Config $Binding $Callbacks.LaunchAndPin $Callbacks.ReleaseCaller $Callbacks.AfterAccepted}
+ $lookup=$null;if([object].GetMethod('GetType').Invoke($Callbacks,@())-eq[hashtable]){$candidate=[hashtable].GetProperty('Item').GetValue($Callbacks,@('MetadataFailureLookup'));if($candidate-is[scriptblock]){$lookup=$candidate}}
+ try {$result=Invoke-P2RecorderLegacyAdapter $Runner $Config $Binding $Callbacks.LaunchAndPin $Callbacks.ReleaseCaller $Callbacks.AfterAccepted $lookup}
  catch {$result=[pscustomobject]@{scope='LOCAL_REFERENCE_ONLY';launchInvoked=$null;callerReleaseVerified=$null;failure=(Get-P2RecorderError $_ 'LEGACY_ENTRY_UNPROVEN' 'LEGACY_ENTRY');report=$null;entryCleanup=$null;anchor=$null}}
  try {$entryCleanup=Retry-P2RecorderEntryCleanup $Runner}
  catch {$entryCleanup=[pscustomobject]@{verified=$false;remainingCount=$null;errors=@(Get-P2RecorderError $_ 'ENTRY_CLEANUP_UNVERIFIED' 'ENTRY_CLEANUP')}}

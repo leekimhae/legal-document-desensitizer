@@ -1,0 +1,98 @@
+TAP version 13
+# Subtest: diagnostic projection never invokes exception Message or Data getters and ignores forged source notes
+not ok 1 - diagnostic projection never invokes exception Message or Data getters and ignores forged source notes
+  ---
+  duration_ms: 917.0935
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    24 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 24
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:86:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: current postcheck and node validation context cannot be replaced by reused exception source fields
+not ok 2 - current postcheck and node validation context cannot be replaced by reused exception source fields
+  ---
+  duration_ms: 856.5139
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'SOURCE_OWNER',
+    +   'SOURCE_OWNER'
+    -   'CALL_POSTCHECK',
+    -   'NODE_VALIDATE'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'CALL_POSTCHECK'
+    1: 'NODE_VALIDATE'
+  actual:
+    0: 'SOURCE_OWNER'
+    1: 'SOURCE_OWNER'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:90:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: precheck distinguishes an existing budget refusal from an invalid metadata callback using no extra clock reads
+not ok 3 - precheck distinguishes an existing budget refusal from an invalid metadata callback using no extra clock reads
+  ---
+  duration_ms: 869.0396
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'CLOCK'
+    - 'CAPTURE_BUDGET'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'CAPTURE_BUDGET'
+  actual: 'CLOCK'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:94:109)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2779.2777

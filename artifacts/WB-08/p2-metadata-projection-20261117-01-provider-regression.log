@@ -1,0 +1,40 @@
+✔ provider projects full snapshot and capability probe while normal release leaves no own resources (876.5355ms)
+✔ failed acquire plus close is privately retained until cleanup retry succeeds (804.9046ms)
+✔ probe close failure retains its private pin for later normal cleanup (630.7262ms)
+✔ snapshot close failure stays in registry until normal cleanup succeeds (651.3478ms)
+✔ snapshot read plus close failure stays in registry until normal cleanup succeeds (616.2296ms)
+✔ cleanup continues after one recovery resource refuses close (651.0023ms)
+✔ active proof keeps the UTC lower bound from before Wait rather than a post-call stamp (617.7399ms)
+✔ signaled proof uses same-handle exit time even when exit occurs during the check (648.2096ms)
+✔ exit backwards cannot return a usable life proof (600.2935ms)
+✔ exit slow cannot return a usable life proof (596.166ms)
+✔ metadata classifies the old bootstrap whitelist and projects only safe bound scalars (694.6939ms)
+✔ metadata rejects pid drift without returning raw metadata (699.5676ms)
+✔ metadata rejects birth drift without returning raw metadata (722.4545ms)
+✔ metadata rejects parent drift without returning raw metadata (669.7113ms)
+✔ metadata rejects account drift without returning raw metadata (653.4898ms)
+✔ metadata rejects session drift without returning raw metadata (686.6878ms)
+✔ metadata rejects exe drift without returning raw metadata (697.6412ms)
+✔ metadata rejects window drift without returning raw metadata (680.6958ms)
+✔ metadata rejects argument drift without returning raw metadata (691.1133ms)
+✔ metadata rejects scalar drift without returning raw metadata (667.9842ms)
+✔ remaining distinguishes unclosed own pins from failed recovery snapshots (608.4535ms)
+✔ native metadata wrapper queries exactly one PID and selected CIM fields without reading window titles (681.964ms)
+✔ snapshot primary native diagnostics survive recorder projection and retained cleanup projection (846.4347ms)
+✔ provider detaches a transferred pin without disposing the worker-owned handle (627.5786ms)
+✔ native CIM mapping rejects empty before returning metadata (606.6075ms)
+✔ native CIM mapping rejects multiple before returning metadata (615.6475ms)
+✔ native CIM mapping rejects wrong-pid before returning metadata (605.0788ms)
+✔ native CIM mapping rejects bad-owner before returning metadata (641.8537ms)
+✔ native CIM mapping rejects owner-string before returning metadata (636.9323ms)
+✔ native CIM mapping rejects bad-field before returning metadata (598.2946ms)
+✔ native CIM mapping rejects missing-command before returning metadata (633.0077ms)
+✔ real provider registry and capability contract work inside the single-owner background runspace with Fake APIs (1032.0533ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21875.2111

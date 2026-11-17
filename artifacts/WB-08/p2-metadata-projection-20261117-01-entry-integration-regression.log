@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: all concrete layers capture a synthetic old-entry anchor with immediate caller pin and close every fake handle normally
+ok 1 - all concrete layers capture a synthetic old-entry anchor with immediate caller pin and close every fake handle normally
+  ---
+  duration_ms: 1178.9175
+  type: 'test'
+  ...
+# Subtest: all concrete layers capture a synthetic old-entry anchor with worker-first CMD pin and close every fake handle normally
+ok 2 - all concrete layers capture a synthetic old-entry anchor with worker-first CMD pin and close every fake handle normally
+  ---
+  duration_ms: 1154.7332
+  type: 'test'
+  ...
+# Subtest: the complete PS5.1 reference parses as strict UTF-8 and has definitions only at file scope
+ok 3 - the complete PS5.1 reference parses as strict UTF-8 and has definitions only at file scope
+  ---
+  duration_ms: 377.2442
+  type: 'test'
+  ...
+# Subtest: both C\# helpers compile together without constructing a native provider or making a source query
+ok 4 - both C\# helpers compile together without constructing a native provider or making a source query
+  ---
+  duration_ms: 518.3757
+  type: 'test'
+  ...
+# Subtest: all real adapter modules parse as definitions only and the three native helpers compile with read-only imports
+ok 5 - all real adapter modules parse as definitions only and the three native helpers compile with read-only imports
+  ---
+  duration_ms: 599.3092
+  type: 'test'
+  ...
+# Subtest: caller starts once pins before metadata and normally disposes the launch wrapper
+ok 6 - caller starts once pins before metadata and normally disposes the launch wrapper
+  ---
+  duration_ms: 529.6743
+  type: 'test'
+  ...
+# Subtest: one callback bundle refuses a second original-entry launch
+ok 7 - one callback bundle refuses a second original-entry launch
+  ---
+  duration_ms: 460.217
+  type: 'test'
+  ...
+# Subtest: accepted handoff detaches caller tracking and caller cleanup never releases the worker pin
+ok 8 - accepted handoff detaches caller tracking and caller cleanup never releases the worker pin
+  ---
+  duration_ms: 481.0542
+  type: 'test'
+  ...
+# Subtest: function-local loading keeps callback helper dependencies reachable after the loader returns
+ok 9 - function-local loading keeps callback helper dependencies reachable after the loader returns
+  ---
+  duration_ms: 497.4631
+  type: 'test'
+  ...
+# Subtest: returned ownership without an acknowledgement stays private and unverified
+ok 10 - returned ownership without an acknowledgement stays private and unverified
+  ---
+  duration_ms: 499.7366
+  type: 'test'
+  ...
+# Subtest: partial metadata failure normally releases its acquired pin
+ok 11 - partial metadata failure normally releases its acquired pin
+  ---
+  duration_ms: 498.1049
+  type: 'test'
+  ...
+# Subtest: partial metadata failure retains a refused release for retry
+ok 12 - partial metadata failure retains a refused release for retry
+  ---
+  duration_ms: 476.7835
+  type: 'test'
+  ...
+# Subtest: a wrapper that refuses Dispose stays privately recoverable and blocks cleanup until normal retry
+ok 13 - a wrapper that refuses Dispose stays privately recoverable and blocks cleanup until normal retry
+  ---
+  duration_ms: 493.4987
+  type: 'test'
+  ...
+# Subtest: accepted detach failure retries only tracking removal and never closes the accepted pin
+ok 14 - accepted detach failure retries only tracking removal and never closes the accepted pin
+  ---
+  duration_ms: 515.3918
+  type: 'test'
+  ...
+# Subtest: Pin failure still disposes the launch wrapper and checks provider recovery resources
+ok 15 - Pin failure still disposes the launch wrapper and checks provider recovery resources
+  ---
+  duration_ms: 489.511
+  type: 'test'
+  ...
+# Subtest: legacy orchestration uses one original launch and returns the captured anchor without stopping or sampling
+ok 16 - legacy orchestration uses one original launch and returns the captured anchor without stopping or sampling
+  ---
+  duration_ms: 580.8595
+  type: 'test'
+  ...
+# Subtest: the actual runspace runner integrates with native caller callbacks and legacy projection using only fake sources
+ok 17 - the actual runspace runner integrates with native caller callbacks and legacy projection using only fake sources
+  ---
+  duration_ms: 894.4902
+  type: 'test'
+  ...
+# Subtest: rejected worker handoff releases the caller pin and never supplies a legacy anchor
+ok 18 - rejected worker handoff releases the caller pin and never supplies a legacy anchor
+  ---
+  duration_ms: 526.1809
+  type: 'test'
+  ...
+# Subtest: unexpected adapter failure retains callback recovery privately and returns only safe failure fields
+ok 19 - unexpected adapter failure retains callback recovery privately and returns only safe failure fields
+  ---
+  duration_ms: 516.5246
+  type: 'test'
+  ...
+# Subtest: a second legacy binding cannot relabel the already captured launch
+ok 20 - a second legacy binding cannot relabel the already captured launch
+  ---
+  duration_ms: 572.8108
+  type: 'test'
+  ...
+# Subtest: malformed provider recovery output cannot escape the caller cleanup projection
+ok 21 - malformed provider recovery output cannot escape the caller cleanup projection
+  ---
+  duration_ms: 435.9977
+  type: 'test'
+  ...
+# Subtest: invalid binding "" cannot reach a launch callback
+ok 22 - invalid binding "" cannot reach a launch callback
+  ---
+  duration_ms: 425.4493
+  type: 'test'
+  ...
+# Subtest: invalid binding "fixture-binding" cannot reach a launch callback
+ok 23 - invalid binding "fixture-binding" cannot reach a launch callback
+  ---
+  duration_ms: 432.351
+  type: 'test'
+  ...
+# Subtest: invalid binding "p2-readiness-diag-20261117-1" cannot reach a launch callback
+ok 24 - invalid binding "p2-readiness-diag-20261117-1" cannot reach a launch callback
+  ---
+  duration_ms: 421.1258
+  type: 'test'
+  ...
+# Subtest: default callbacks retain the exact original hidden cmd command through injected PowerShell command seams
+ok 25 - default callbacks retain the exact original hidden cmd command through injected PowerShell command seams
+  ---
+  duration_ms: 451.9209
+  type: 'test'
+  ...
+# Subtest: the native entry module has definitions only and no claims samples writes or force-stop APIs
+ok 26 - the native entry module has definitions only and no claims samples writes or force-stop APIs
+  ---
+  duration_ms: 397.1845
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14856.8178

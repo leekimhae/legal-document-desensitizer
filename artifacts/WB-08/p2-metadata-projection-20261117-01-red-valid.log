@@ -1,0 +1,204 @@
+TAP version 13
+# Subtest: query zero rows and private source exceptions retain distinct fixed source diagnostics without a second query
+not ok 1 - query zero rows and private source exceptions retain distinct fixed source diagnostics without a second query
+  ---
+  duration_ms: 909.5194
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'SOURCE_QUERY'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'SOURCE_QUERY'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:58:68)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: owner denial projects only the already-read status type and never reads owner private getters
+not ok 2 - owner denial projects only the already-read status type and never reads owner private getters
+  ---
+  duration_ms: 829.3661
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'SOURCE_OWNER'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'SOURCE_OWNER'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:61:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: schema birth and row rejections identify their existing failed field without exposing values or weakening guards
+not ok 3 - schema birth and row rejections identify their existing failed field without exposing values or weakening guards
+  ---
+  duration_ms: 826.3271
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'SOURCE_SCHEMA'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'SOURCE_SCHEMA'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:64:292)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: window source failure keeps its own substage and omits unavailable type without another window call
+not ok 4 - window source failure keeps its own substage and omits unavailable type without another window call
+  ---
+  duration_ms: 846.3858
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'SOURCE_WINDOW'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'SOURCE_WINDOW'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:67:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: unapproved role keeps a fixed reason while raw argument and nested exception sentinels stay private
+not ok 5 - unapproved role keeps a fixed reason while raw argument and nested exception sentinels stay private
+  ---
+  duration_ms: 879.0563
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'ARGUMENT_ROLE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ARGUMENT_ROLE'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:70:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a slow metadata return reports the unchanged call budget check instead of stale provider field context
+not ok 6 - a slow metadata return reports the unchanged call budget check instead of stale provider field context
+  ---
+  duration_ms: 833.5925
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'CALL_POSTCHECK'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'CALL_POSTCHECK'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:73:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: node validation is distinct and its first failure survives failed cleanup then normal pin recovery
+not ok 7 - node validation is distinct and its first failure survives failed cleanup then normal pin recovery
+  ---
+  duration_ms: 795.6955
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-recorder-metadata-projection.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'NODE_VALIDATE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'NODE_VALIDATE'
+  operator: 'strictEqual'
+  stack: |-
+    projection (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:55:34)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-projection.test.mjs:76:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6025.7273

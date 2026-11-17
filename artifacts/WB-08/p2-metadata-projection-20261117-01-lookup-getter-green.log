@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: caller bridge forwards only a private lookup note while preserving the original launch failure and no ownership transfer
+ok 1 - caller bridge forwards only a private lookup note while preserving the original launch failure and no ownership transfer
+  ---
+  duration_ms: 941.7362
+  type: 'test'
+  ...
+# Subtest: an optional metadata lookup does not execute a provider ETS getter or replace the source exception
+ok 2 - an optional metadata lookup does not execute a provider ETS getter or replace the source exception
+  ---
+  duration_ms: 842.0282
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1874.8808

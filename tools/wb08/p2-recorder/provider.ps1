@@ -16,50 +16,124 @@ function Add-P2ProviderRecovery($Context,$Record){
  if($e-is[Wb08.P2Recorder.QueryPinException]){$pin=$e.TakeRecoveryPin();if($null-ne$pin){$Context.recoveryPins.Add($pin)}}
  if($e-is[Wb08.P2Recorder.SnapshotException]-and$e.HasRetainedSnapshot){$Context.snapshots.Add($e)}
 }
-function Get-P2ProviderRole([string]$Line,[string]$Install,[string]$Exe){
- if([string]::IsNullOrWhiteSpace($Line)){throw 'P2_PROVIDER_ARGUMENTS_UNAVAILABLE'}
- $cmd=Join-Path $env:SystemRoot 'System32\cmd.exe';$electron=Join-Path $Install 'runtime\electron\electron.exe'
- if($Exe.Equals($cmd,[StringComparison]::OrdinalIgnoreCase)){
-  $prefix='^\s*(?:"'+[regex]::Escape($cmd)+'"|'+[regex]::Escape($cmd)+')\s+'
-  if($Line-cmatch($prefix+'/d\s+/c\s+start-portable\.cmd\s*$')){return 'CMD'}
- }elseif($Exe.Equals($electron,[StringComparison]::OrdinalIgnoreCase)){
-  $prefix='^\s*(?:"'+[regex]::Escape($electron)+'"|'+[regex]::Escape($electron)+')\s+'
-  foreach($pair in @(@('BOOTSTRAP',(Join-Path $Install 'tools\portable-start.mjs')),@('GUI',$Install))){$arg=[regex]::Escape($pair[1]);if($Line-cmatch($prefix+'(?:"'+$arg+'"|'+$arg+')\s*$')){return $pair[0]}}
-  if($Line-cmatch$prefix-and$Line-match'(?i)(?:^|\s)--type(?:=|\s)(?:renderer|gpu-process|utility|crashpad-handler)(?:\s|$)'){return 'IGNORE'}
- }
- throw 'P2_PROVIDER_ROLE_UNAPPROVED'
+function Get-P2ProviderRole([string]$Line,[string]$Install,[string]$Exe,$Projection=$null){
+ if($null-eq$Projection){$Projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}}
+ $detail=@{metadataSubstage='ARGUMENT_ROLE';reasonCode='SOURCE_EXCEPTION';fieldCode='ARGUMENT_TEXT';observedClrType=(& $Projection.TypeOf $Line)}
+ try {
+  if([string]::IsNullOrWhiteSpace($Line)){$detail.reasonCode='P2_PROVIDER_ARGUMENTS_UNAVAILABLE';throw 'P2_PROVIDER_ARGUMENTS_UNAVAILABLE'}
+  $cmd=Join-Path $env:SystemRoot 'System32\cmd.exe';$electron=Join-Path $Install 'runtime\electron\electron.exe'
+  if($Exe.Equals($cmd,[StringComparison]::OrdinalIgnoreCase)){
+   $prefix='^\s*(?:"'+[regex]::Escape($cmd)+'"|'+[regex]::Escape($cmd)+')\s+'
+   if($Line-cmatch($prefix+'/d\s+/c\s+start-portable\.cmd\s*$')){return 'CMD'}
+  }elseif($Exe.Equals($electron,[StringComparison]::OrdinalIgnoreCase)){
+   $prefix='^\s*(?:"'+[regex]::Escape($electron)+'"|'+[regex]::Escape($electron)+')\s+'
+   foreach($pair in @(@('BOOTSTRAP',(Join-Path $Install 'tools\portable-start.mjs')),@('GUI',$Install))){$arg=[regex]::Escape($pair[1]);if($Line-cmatch($prefix+'(?:"'+$arg+'"|'+$arg+')\s*$')){return $pair[0]}}
+   if($Line-cmatch$prefix-and$Line-match'(?i)(?:^|\s)--type(?:=|\s)(?:renderer|gpu-process|utility|crashpad-handler)(?:\s|$)'){return 'IGNORE'}
+  }
+  $detail.reasonCode='P2_PROVIDER_ROLE_UNAPPROVED';throw 'P2_PROVIDER_ROLE_UNAPPROVED'
+ } catch {& $Projection.Annotate $_ $detail $Projection.Store;throw}
 }
-function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null){
+function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$null){
  $ErrorActionPreference='Stop'
- if($ProcessId-le0){throw 'P2_PROVIDER_METADATA_PID_INVALID'}
- if($null-eq$Dependencies){$Dependencies=@{Query={param($id,$properties)Get-CimInstance -ClassName Win32_Process -Filter ('ProcessId = '+$id) -Property $properties -ErrorAction Stop};Owner={param($c)Invoke-CimMethod -InputObject $c -MethodName GetOwner -ErrorAction Stop};WindowApi=[Wb08.P2Recorder.NativeWindowMetadataApi]::new()}}
- if($Dependencies.Query-isnot[scriptblock]-or$Dependencies.Owner-isnot[scriptblock]-or$Dependencies.WindowApi-isnot[Wb08.P2Recorder.IWindowMetadataApi]){throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
- $properties=@('ProcessId','ParentProcessId','CreationDate','SessionId','ExecutablePath','CommandLine')
- $rows=@(& $Dependencies.Query $ProcessId $properties)
- if($rows.Count-ne1){throw 'P2_PROVIDER_METADATA_UNAVAILABLE'};$c=$rows[0]
- $owner=& $Dependencies.Owner $c
- if($owner.ReturnValue-isnot[uint32]-or$owner.ReturnValue-ne0-or$owner.Domain-isnot[string]-or$owner.User-isnot[string]-or!$owner.User){throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
- foreach($key in @('ProcessId','ParentProcessId','SessionId')){if($c.$key-isnot[uint32]-or$c.$key-gt[int]::MaxValue){throw 'P2_PROVIDER_METADATA_TYPE'}}
- if($c.CreationDate-isnot[DateTime]-or$c.ExecutablePath-isnot[string]-or$c.CommandLine-isnot[string]){throw 'P2_PROVIDER_METADATA_TYPE'}
- if($c.ProcessId-ne$ProcessId){throw 'P2_PROVIDER_METADATA_PID_RACED'}
- $window=[Wb08.P2Recorder.WindowMetadataReader]::Read($Dependencies.WindowApi,$ProcessId)
- # CommandLine exists only in this private transient result and is classified before projection.
- [pscustomobject]@{pid=[int]$c.ProcessId;parentPid=[int]$c.ParentProcessId;startedUtc=$c.CreationDate.ToUniversalTime().ToString('o');session=[int]$c.SessionId;exe=$c.ExecutablePath;account=($owner.Domain+'\'+$owner.User);commandLine=$c.CommandLine;handle=[long]$window.Handle;visible=[bool]$window.Visible;windowPid=$(if($window.Handle-gt0){$ProcessId}else{0})}
+ if($null-eq$Projection){$Projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}}
+ $detail=@{metadataSubstage='SOURCE_SCHEMA';reasonCode='SOURCE_EXCEPTION';fieldCode='PID';observedClrType=(& $Projection.TypeOf $ProcessId)}
+ try {
+  if($ProcessId-le0){$detail.reasonCode='P2_PROVIDER_METADATA_PID_INVALID';throw 'P2_PROVIDER_METADATA_PID_INVALID'}
+  if($null-eq$Dependencies){$Dependencies=@{Query={param($id,$properties)Get-CimInstance -ClassName Win32_Process -Filter ('ProcessId = '+$id) -Property $properties -ErrorAction Stop};Owner={param($c)Invoke-CimMethod -InputObject $c -MethodName GetOwner -ErrorAction Stop};WindowApi=[Wb08.P2Recorder.NativeWindowMetadataApi]::new()}}
+  $detail.metadataSubstage='SOURCE_QUERY';$detail.fieldCode='DEPENDENCIES';$detail.observedClrType=$null
+  $value=$Dependencies.Query;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[scriptblock]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
+  $detail.observedClrType=$null;$value=$Dependencies.Owner;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[scriptblock]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
+  $detail.observedClrType=$null;$value=$Dependencies.WindowApi;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[Wb08.P2Recorder.IWindowMetadataApi]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
+  $properties=@('ProcessId','ParentProcessId','CreationDate','SessionId','ExecutablePath','CommandLine')
+  $detail.fieldCode='QUERY_ROWS';$detail.observedClrType=$null
+  $rows=@(& $Dependencies.Query $ProcessId $properties);$detail.observedClrType=& $Projection.TypeOf $rows
+  if($rows.Count-ne1){$detail.reasonCode='P2_PROVIDER_METADATA_UNAVAILABLE';throw 'P2_PROVIDER_METADATA_UNAVAILABLE'};$c=$rows[0]
+  $detail.metadataSubstage='SOURCE_OWNER';$detail.fieldCode='OWNER_STATUS';$detail.observedClrType=$null
+  $owner=& $Dependencies.Owner $c
+  # Keep the original short-circuit getter order; diagnostics reuse each read.
+  $value=$owner.ReturnValue;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[uint32]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.observedClrType=$null;$value=$owner.ReturnValue;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-ne0){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.fieldCode='OWNER_DOMAIN';$detail.observedClrType=$null;$value=$owner.Domain;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.fieldCode='OWNER_USER';$detail.observedClrType=$null;$value=$owner.User;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.observedClrType=$null;$value=$owner.User;$detail.observedClrType=& $Projection.TypeOf $value
+  if(!$value){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.metadataSubstage='SOURCE_SCHEMA';$fields=@{ProcessId='PID';ParentProcessId='PARENT_PID';SessionId='SESSION'}
+  foreach($key in @('ProcessId','ParentProcessId','SessionId')){
+   $detail.fieldCode=$fields[$key];$detail.observedClrType=$null;$value=$c.$key;$detail.observedClrType=& $Projection.TypeOf $value
+   if($value-isnot[uint32]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+   $detail.observedClrType=$null;$value=$c.$key;$detail.observedClrType=& $Projection.TypeOf $value
+   if($value-gt[int]::MaxValue){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  }
+  $detail.fieldCode='BIRTH_UTC';$detail.observedClrType=$null;$value=$c.CreationDate;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[DateTime]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  $detail.fieldCode='EXE';$detail.observedClrType=$null;$value=$c.ExecutablePath;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  $detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType=$null;$value=$c.CommandLine;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  $detail.fieldCode='PID';$detail.observedClrType=$null;$value=$c.ProcessId;$detail.observedClrType=& $Projection.TypeOf $value
+  if($value-ne$ProcessId){$detail.reasonCode='P2_PROVIDER_METADATA_PID_RACED';throw 'P2_PROVIDER_METADATA_PID_RACED'}
+  $detail.metadataSubstage='SOURCE_WINDOW';$detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
+  $window=[Wb08.P2Recorder.WindowMetadataReader]::Read($Dependencies.WindowApi,$ProcessId)
+  $detail.metadataSubstage='SOURCE_SCHEMA';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
+  # Original projection/getter order is retained; the private note is scalar-only.
+  [pscustomobject]@{pid=[int]$c.ProcessId;parentPid=[int]$c.ParentProcessId;startedUtc=$c.CreationDate.ToUniversalTime().ToString('o');session=[int]$c.SessionId;exe=$c.ExecutablePath;account=($owner.Domain+'\'+$owner.User);commandLine=$c.CommandLine;handle=[long]$window.Handle;visible=[bool]$window.Visible;windowPid=$(if($window.Handle-gt0){$ProcessId}else{0})}
+ } catch {& $Projection.Annotate $_ $detail $Projection.Store;throw}
 }
 function Read-P2ProviderMetadata($Context,$Pin,$Row){
  $ErrorActionPreference='Stop'
- if($Pin-isnot[Wb08.P2Recorder.QueryPin]-or!$Pin.IdentityVerified-or$Pin.IsClosed){throw 'P2_PROVIDER_PIN_REQUIRED'}
- $raw=& $Context.dependencies.ReadMetadata $Pin.Pid
- $safe=@{};foreach($key in @('pid','parentPid','startedUtc','account','session','exe','commandLine','handle','visible','windowPid')){$safe[$key]=& $Context.ReadProperty $raw $key}
- if($safe.pid-isnot[int]-or$safe.pid-ne$Pin.Pid-or$safe.parentPid-isnot[int]-or$safe.parentPid-lt0-or$safe.startedUtc-isnot[string]-or$safe.account-isnot[string]-or$safe.account-cne$Context.account-or$safe.session-isnot[int]-or$safe.session-ne$Context.session-or$safe.exe-isnot[string]-or$safe.commandLine-isnot[string]-or$safe.visible-isnot[bool]-or($safe.handle-isnot[int]-and$safe.handle-isnot[long])-or$safe.handle-lt0-or$safe.windowPid-isnot[int]){throw 'P2_PROVIDER_METADATA_INVALID'}
- $born=[DateTime]::ParseExact($safe.startedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
- $pinned=[DateTime]::ParseExact($Pin.StartedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
- # CIM truncates to microseconds. Only the same retained query handle supplies the output birth time.
- if($born.Kind-ne[DateTimeKind]::Utc-or[math]::Abs(($pinned-$born).Ticks)-ge10){throw 'P2_PROVIDER_BIRTH_RACED'}
- if($null-ne$Row-and($Row.pid-isnot[int]-or$Row.pid-ne$safe.pid-or$Row.parentPid-isnot[int]-or$Row.parentPid-ne$safe.parentPid-or$Row.name-isnot[string]-or!([IO.Path]::GetFileName($safe.exe)).Equals($Row.name,[StringComparison]::OrdinalIgnoreCase))){throw 'P2_PROVIDER_ROW_RACED'}
- if(($safe.handle-gt0-and(!$safe.visible-or$safe.windowPid-ne$Pin.Pid))-or($safe.handle-eq0-and($safe.visible-or$safe.windowPid-ne0))){throw 'P2_PROVIDER_WINDOW_RACED'}
- $role=& $Context.GetRole $safe.commandLine $Context.install $safe.exe
- [pscustomobject]@{mainPid=$Pin.Pid;startedUtc=$Pin.StartedUtc;parentPid=$safe.parentPid;account=$safe.account;session=$safe.session;exe=$safe.exe;role=$role;argumentKind=@{CMD='START_PORTABLE';BOOTSTRAP='PORTABLE_START';GUI='INSTALL_ROOT';IGNORE='CHROMIUM_CHILD'}[$role];handle=[long]$safe.handle;visible=$safe.visible}
+ $null=[hashtable].GetMethod('Clear').Invoke($Context.Projection.Store,@())
+ $detail=@{metadataSubstage='IDENTITY_BIND';reasonCode='SOURCE_EXCEPTION';fieldCode='PIN';observedClrType=$null}
+ try {
+  if($Pin-isnot[Wb08.P2Recorder.QueryPin]-or!$Pin.IdentityVerified-or$Pin.IsClosed){$detail.reasonCode='P2_PROVIDER_PIN_REQUIRED';throw 'P2_PROVIDER_PIN_REQUIRED'}
+  $detail.metadataSubstage='PROPERTY_READ';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
+  $raw=& $Context.dependencies.ReadMetadata $Pin.Pid
+  $safe=@{};$fields=@{pid='PID';parentPid='PARENT_PID';startedUtc='BIRTH_UTC';account='ACCOUNT';session='SESSION';exe='EXE';commandLine='ARGUMENT_TEXT';handle='HWND';visible='VISIBLE';windowPid='WINDOW_PID'}
+  foreach($key in @('pid','parentPid','startedUtc','account','session','exe','commandLine','handle','visible','windowPid')){
+   $detail.fieldCode=$fields[$key];$detail.observedClrType=$null;$value=& $Context.ReadProperty $raw $key;$detail.observedClrType=& $Context.TypeOf $value;$safe[$key]=$value
+  }
+  $detail.metadataSubstage='IDENTITY_BIND';$detail.fieldCode='PID';$detail.observedClrType=& $Context.TypeOf $safe.pid
+  if($safe.pid-isnot[int]-or$safe.pid-ne$Pin.Pid){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='PARENT_PID';$detail.observedClrType=& $Context.TypeOf $safe.parentPid
+  if($safe.parentPid-isnot[int]-or$safe.parentPid-lt0){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='BIRTH_UTC';$detail.observedClrType=& $Context.TypeOf $safe.startedUtc
+  if($safe.startedUtc-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='ACCOUNT';$detail.observedClrType=& $Context.TypeOf $safe.account
+  if($safe.account-isnot[string]-or$safe.account-cne$Context.account){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='SESSION';$detail.observedClrType=& $Context.TypeOf $safe.session
+  if($safe.session-isnot[int]-or$safe.session-ne$Context.session){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='EXE';$detail.observedClrType=& $Context.TypeOf $safe.exe
+  if($safe.exe-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType=& $Context.TypeOf $safe.commandLine
+  if($safe.commandLine-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='VISIBLE';$detail.observedClrType=& $Context.TypeOf $safe.visible
+  if($safe.visible-isnot[bool]){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='HWND';$detail.observedClrType=& $Context.TypeOf $safe.handle
+  if(($safe.handle-isnot[int]-and$safe.handle-isnot[long])-or$safe.handle-lt0){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='WINDOW_PID';$detail.observedClrType=& $Context.TypeOf $safe.windowPid
+  if($safe.windowPid-isnot[int]){$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw 'P2_PROVIDER_METADATA_INVALID'}
+  $detail.fieldCode='BIRTH_UTC';$detail.observedClrType=& $Context.TypeOf $safe.startedUtc
+  $born=[DateTime]::ParseExact($safe.startedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
+  $detail.observedClrType=$null;$pinStartedUtc=$Pin.StartedUtc;$detail.observedClrType=& $Context.TypeOf $pinStartedUtc
+  $pinned=[DateTime]::ParseExact($pinStartedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
+  if($pinStartedUtc-is[string]-and$pinned.Kind-eq[DateTimeKind]::Utc-and$pinStartedUtc-cmatch'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{7}Z$'){$detail.cachedPinStartedUtc=$pinStartedUtc}
+  # CIM truncates to microseconds. Only the same retained query handle supplies the output birth time.
+  if($born.Kind-ne[DateTimeKind]::Utc-or[math]::Abs(($pinned-$born).Ticks)-ge10){$detail.reasonCode='P2_PROVIDER_BIRTH_RACED';throw 'P2_PROVIDER_BIRTH_RACED'}
+  $detail.fieldCode='ROW_BINDING';$detail.observedClrType=$null
+  if($null-ne$Row-and($Row.pid-isnot[int]-or$Row.pid-ne$safe.pid-or$Row.parentPid-isnot[int]-or$Row.parentPid-ne$safe.parentPid-or$Row.name-isnot[string]-or!([IO.Path]::GetFileName($safe.exe)).Equals($Row.name,[StringComparison]::OrdinalIgnoreCase))){$detail.reasonCode='P2_PROVIDER_ROW_RACED';throw 'P2_PROVIDER_ROW_RACED'}
+  $detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
+  if(($safe.handle-gt0-and(!$safe.visible-or$safe.windowPid-ne$Pin.Pid))-or($safe.handle-eq0-and($safe.visible-or$safe.windowPid-ne0))){$detail.reasonCode='P2_PROVIDER_WINDOW_RACED';throw 'P2_PROVIDER_WINDOW_RACED'}
+  $detail.metadataSubstage='ARGUMENT_ROLE';$detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType=& $Context.TypeOf $safe.commandLine
+  $role=& $Context.GetRole $safe.commandLine $Context.install $safe.exe $Context.Projection
+  $detail.metadataSubstage='IDENTITY_BIND';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
+  [pscustomobject]@{mainPid=$Pin.Pid;startedUtc=$Pin.StartedUtc;parentPid=$safe.parentPid;account=$safe.account;session=$safe.session;exe=$safe.exe;role=$role;argumentKind=@{CMD='START_PORTABLE';BOOTSTRAP='PORTABLE_START';GUI='INSTALL_ROOT';IGNORE='CHROMIUM_CHILD'}[$role];handle=[long]$safe.handle;visible=$safe.visible}
+ } catch {& $Context.Annotate $_ $detail $Context.Projection.Store;throw}
 }
 function Read-P2ProviderExit($Context,$Pin){
  $ErrorActionPreference='Stop'
@@ -90,16 +164,28 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  $ErrorActionPreference='Stop'
  $install=Read-P2RecorderProperty $Config 'install';$account=Read-P2RecorderProperty $Config 'account';$session=Read-P2RecorderProperty $Config 'session';$maxCall=Read-P2RecorderProperty $Config 'maxCallMs'
  if($install-isnot[string]-or![IO.Path]::IsPathRooted($install)-or$account-isnot[string]-or!$account-or$session-isnot[int]-or$session-lt1-or($maxCall-isnot[int]-and$maxCall-isnot[long])-or$maxCall-lt1-or$maxCall-gt10000){throw 'P2_PROVIDER_CONFIG_INVALID'}
+ $projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}
  if($null-eq$Dependencies){
   Initialize-P2NativeTypes $ModuleRoot;$watch=[Diagnostics.Stopwatch]::StartNew()
   $readNative=(Get-Command Read-P2NativeMetadata -CommandType Function).ScriptBlock
-  $Dependencies=@{QueryApi=[Wb08.P2Recorder.NativeQueryApi]::new();SnapshotApi=[Wb08.P2Recorder.NativeProcessSnapshotApi]::new();CurrentPid=[int]$PID;Clock={$watch.ElapsedMilliseconds}.GetNewClosure();UtcNow={[DateTime]::UtcNow};ReadMetadata={param($id)& $readNative $id}.GetNewClosure()}
+  $Dependencies=@{QueryApi=[Wb08.P2Recorder.NativeQueryApi]::new();SnapshotApi=[Wb08.P2Recorder.NativeProcessSnapshotApi]::new();CurrentPid=[int]$PID;Clock={$watch.ElapsedMilliseconds}.GetNewClosure();UtcNow={[DateTime]::UtcNow};ReadMetadata={param($id)& $readNative $id $null $projection}.GetNewClosure()}
  }
  foreach($key in @('QueryApi','SnapshotApi','CurrentPid','Clock','UtcNow','ReadMetadata')){if(!$Dependencies.ContainsKey($key)){throw 'P2_PROVIDER_DEPENDENCIES_INCOMPLETE'}}
  if($Dependencies.QueryApi-isnot[Wb08.P2Recorder.IQueryApi]-or$Dependencies.SnapshotApi-isnot[Wb08.P2Recorder.IProcessSnapshotApi]-or$Dependencies.CurrentPid-isnot[int]-or$Dependencies.CurrentPid-le0){throw 'P2_PROVIDER_DEPENDENCIES_INVALID'}
  foreach($key in @('Clock','UtcNow','ReadMetadata')){if($Dependencies[$key]-isnot[scriptblock]){throw 'P2_PROVIDER_DEPENDENCIES_INVALID'}}
+ # This optional internal seam shares storage only, never foreign callbacks or ETS.
+ try {
+  $getType=[object].GetMethod('GetType');$item=[hashtable].GetProperty('Item')
+  if($getType.Invoke($Dependencies,@())-eq[hashtable]) {
+   $hint=$item.GetValue($Dependencies,@('MetadataProjection'))
+   if($null-ne$hint-and$getType.Invoke($hint,@())-eq[hashtable]) {
+    $store=$item.GetValue($hint,@('Store'))
+    if($null-ne$store-and$getType.Invoke($store,@())-eq[hashtable]){$projection.Store=$store}
+   }
+  }
+ } catch {} # A malformed optional hint must not change source behavior.
  $deps=@{};foreach($key in $Dependencies.Keys){$deps[$key]=$Dependencies[$key]}
- $context=@{dependencies=$deps;install=$install;account=$account;session=$session;maxCallMs=$maxCall;pins=[Collections.Generic.List[object]]::new();recoveryPins=[Collections.Generic.List[object]]::new();snapshots=[Collections.Generic.List[object]]::new()}
+ $context=@{dependencies=$deps;install=$install;account=$account;session=$session;maxCallMs=$maxCall;pins=[Collections.Generic.List[object]]::new();recoveryPins=[Collections.Generic.List[object]]::new();snapshots=[Collections.Generic.List[object]]::new();Projection=$projection;TypeOf=$projection.TypeOf;Annotate=$projection.Annotate;Lookup=$projection.Lookup}
  # Closures may outlive a local runspace-loader scope. Capture helpers explicitly,
  # rather than resolving their names from GetNewClosure's dynamic module.
  foreach($pair in @(@('FindException','Get-P2ProviderException'),@('AddRecovery','Add-P2ProviderRecovery'),@('ReadProperty','Read-P2RecorderProperty'),@('GetRole','Get-P2ProviderRole'),@('GetError','Get-P2RecorderError'),@('ReadMetadata','Read-P2ProviderMetadata'),@('ReadExit','Read-P2ProviderExit'),@('ReleasePin','Release-P2ProviderPin'),@('ReadRemaining','Read-P2ProviderRemaining'))){$context[$pair[0]]=(Get-Command $pair[1] -CommandType Function).ScriptBlock}
@@ -121,6 +207,7 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
    try{$pin=[Wb08.P2Recorder.QueryPin]::Acquire($context.dependencies.QueryApi,$row.pid);$context.pins.Add($pin);return $pin}catch{& $context.AddRecovery $context $_;throw}
   }.GetNewClosure()
   Metadata={param($pin,$row)& $context.ReadMetadata $context $pin $row}.GetNewClosure()
+  MetadataFailureLookup={param($record)& $context.Lookup $record $context.Projection.Store}.GetNewClosure()
   Exit={param($pin)& $context.ReadExit $context $pin}.GetNewClosure()
   Release={param($pin)& $context.ReleasePin $context $pin}.GetNewClosure()
   Detach={param($pin)$context.pins.Remove($pin)}.GetNewClosure()

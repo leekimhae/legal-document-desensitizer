@@ -1,0 +1,70 @@
+{
+  "kind": "WB08_P2_METADATA_PROJECTION_LOCAL_VERIFICATION",
+  "sourcePins": [
+    {
+      "path": "tools/wb08/p2-recorder/recorder.ps1",
+      "sha256": "e2b9251dec1eee562b733d491f46fc6cef608a14f319addf5f822a096ff8d33d"
+    },
+    {
+      "path": "tools/wb08/p2-recorder/provider.ps1",
+      "sha256": "d601b4301b5aea10a3aa6d3b8fc39cd66a18ed0a8739671446e88241764217f4"
+    },
+    {
+      "path": "tools/wb08/p2-recorder/entry.ps1",
+      "sha256": "0019d1ea7b6f623f582fb6bec2cb2645b93fa4353adb46436a1aa058fb0af727"
+    },
+    {
+      "path": "tools/wb08/p2-recorder/native-entry.ps1",
+      "sha256": "740a5b030dec64c5442d6204bcb1b200f91c2b67048aa20066b087417bcc1bb7"
+    },
+    {
+      "path": "tests/product/wb08-p2-recorder-metadata-projection.test.mjs",
+      "sha256": "f6474535b8a6868acbbe0b4ca64c44999a868bd05d2ae22e38b5d37f89d63d6c"
+    },
+    {
+      "path": "tests/product/wb08-p2-recorder-metadata-worker.test.mjs",
+      "sha256": "42e2ef389d76e6a7d5be40c5b3757a91369ce57bff968d81427cda8632a799a2"
+    }
+  ],
+  "validInitialRed": {
+    "failedClasses": 7,
+    "exit": 1,
+    "log": "p2-metadata-projection-20261117-01-red-valid.log"
+  },
+  "passing": {
+    "newProjection": 15,
+    "newOwnerWorker": 1,
+    "provider": 32,
+    "recorderRunner": 78,
+    "entryIntegrationLocalContract": 26,
+    "navigation": 5
+  },
+  "parser": {
+    "version": "5.1.26100.9818",
+    "files": 4,
+    "errors": 0,
+    "topLevelExecutable": 0
+  },
+  "lintExit": 0,
+  "independentReview": "PASS",
+  "preservation": {
+    "checked": 134,
+    "unchanged": 132,
+    "intentionalCurrentEntryProjectionFiles": 2,
+    "unexpected": 0
+  },
+  "scope": {
+    "vmCalls": 0,
+    "brokerCalls": 0,
+    "actualProductStarts": 0,
+    "actualUiaSamples": 0,
+    "newSourceQueries": 0,
+    "guardsChanged": false,
+    "budgetsChanged": false,
+    "newActualP2Run": false,
+    "old05Reused": false,
+    "nextRealTestRequiresFreshApproval": true,
+    "stopped": true
+  },
+  "batchedCasesNotDoubleCounted": true
+}

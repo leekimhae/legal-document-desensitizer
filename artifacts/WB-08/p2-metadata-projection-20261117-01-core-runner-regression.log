@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: worker refreshes READY independently of caller report requests and loading is inert
+ok 1 - worker refreshes READY independently of caller report requests and loading is inert
+  ---
+  duration_ms: 776.5297
+  type: 'test'
+  ...
+# Subtest: startup probe failure cannot invoke the entry launch callback
+ok 2 - startup probe failure cannot invoke the entry launch callback
+  ---
+  duration_ms: 718.9257
+  type: 'test'
+  ...
+# Subtest: one fresh permit invokes one original-entry callback and accepted pin belongs to worker
+ok 3 - one fresh permit invokes one original-entry callback and accepted pin belongs to worker
+  ---
+  duration_ms: 825.8458
+  type: 'test'
+  ...
+# Subtest: capture proceeds before handoff and reconciles exactly matching independently pinned CMD
+ok 4 - capture proceeds before handoff and reconciles exactly matching independently pinned CMD
+  ---
+  duration_ms: 875.1013
+  type: 'test'
+  ...
+# Subtest: duplicate CMD release failure rejects caller pin and retains resources for a normal Stop retry
+ok 5 - duplicate CMD release failure rejects caller pin and retains resources for a normal Stop retry
+  ---
+  duration_ms: 919.1556
+  type: 'test'
+  ...
+# Subtest: identity mismatch refuses duplicate adoption and caller releases its own pin
+ok 6 - identity mismatch refuses duplicate adoption and caller releases its own pin
+  ---
+  duration_ms: 919.6486
+  type: 'test'
+  ...
+# Subtest: legacy anchor projects only validated identity with an explicit future binding
+ok 7 - legacy anchor projects only validated identity with an explicit future binding
+  ---
+  duration_ms: 909.3472
+  type: 'test'
+  ...
+# Subtest: caller pin acquired before a malformed launcher return is released normally
+ok 8 - caller pin acquired before a malformed launcher return is released normally
+  ---
+  duration_ms: 767.528
+  type: 'test'
+  ...
+# Subtest: failed caller release remains privately recoverable and normal entry cleanup retries it
+ok 9 - failed caller release remains privately recoverable and normal entry cleanup retries it
+  ---
+  duration_ms: 761.2136
+  type: 'test'
+  ...
+# Subtest: accepted caller pin stays worker-owned if recorder validation subsequently blocks
+ok 10 - accepted caller pin stays worker-owned if recorder validation subsequently blocks
+  ---
+  duration_ms: 903.5112
+  type: 'test'
+  ...
+# Subtest: legacy adapter orchestrates the callable future bridge and bounded capture without sampling
+ok 11 - legacy adapter orchestrates the callable future bridge and bounded capture without sampling
+  ---
+  duration_ms: 919.9663
+  type: 'test'
+  ...
+# Subtest: original-entry Process wrapper is normally disposed even when immediate pin acquisition fails
+ok 12 - original-entry Process wrapper is normally disposed even when immediate pin acquisition fails
+  ---
+  duration_ms: 445.8128
+  type: 'test'
+  ...
+# Subtest: delayed handoff acknowledgement uses its own reply and detaches accepted caller ownership
+ok 13 - delayed handoff acknowledgement uses its own reply and detaches accepted caller ownership
+  ---
+  duration_ms: 811.1177
+  type: 'test'
+  ...
+# Subtest: accepted detach failure remains retryable and never reverts to caller ownership
+ok 14 - accepted detach failure remains retryable and never reverts to caller ownership
+  ---
+  duration_ms: 826.5169
+  type: 'test'
+  ...
+# Subtest: reentrant bridge invocation is rejected before another callback or permit
+ok 15 - reentrant bridge invocation is rejected before another callback or permit
+  ---
+  duration_ms: 796.2178
+  type: 'test'
+  ...
+# Subtest: legacy adapter rejects a late fake report with its own monotonic wait bound
+ok 16 - legacy adapter rejects a late fake report with its own monotonic wait bound
+  ---
+  duration_ms: 453.9685
+  type: 'test'
+  ...
+# Subtest: pre-provider startup source failure exposes only a safe error and no source factory call
+ok 17 - pre-provider startup source failure exposes only a safe error and no source factory call
+  ---
+  duration_ms: 2066.396
+  type: 'test'
+  ...
+# Subtest: reports and successful Stop replies are detached from owner state and terminal cache
+ok 18 - reports and successful Stop replies are detached from owner state and terminal cache
+  ---
+  duration_ms: 931.9614
+  type: 'test'
+  ...
+# Subtest: legacy anchor rejects a different supplied installation context
+ok 19 - legacy anchor rejects a different supplied installation context
+  ---
+  duration_ms: 917.7812
+  type: 'test'
+  ...
+# Subtest: terminal Stop acknowledges a concurrently queued caller handoff as rejected without adopting its pin
+ok 20 - terminal Stop acknowledges a concurrently queued caller handoff as rejected without adopting its pin
+  ---
+  duration_ms: 745.4723
+  type: 'test'
+  ...
+# Subtest: two complete no-candidate baselines arm the observer without claiming live process-birth proof
+ok 21 - two complete no-candidate baselines arm the observer without claiming live process-birth proof
+  ---
+  duration_ms: 528.1519
+  type: 'test'
+  ...
+# Subtest: a before-ready permit cannot authorize another recording start
+ok 22 - a before-ready permit cannot authorize another recording start
+  ---
+  duration_ms: 499.6204
+  type: 'test'
+  ...
+# Subtest: a wrong-generation permit cannot authorize another recording start
+ok 23 - a wrong-generation permit cannot authorize another recording start
+  ---
+  duration_ms: 558.4527
+  type: 'test'
+  ...
+# Subtest: a reused permit cannot authorize another recording start
+ok 24 - a reused permit cannot authorize another recording start
+  ---
+  duration_ms: 554.5727
+  type: 'test'
+  ...
+# Subtest: ordinary query-handle capability refusal blocks before a baseline or launch permit
+ok 25 - ordinary query-handle capability refusal blocks before a baseline or launch permit
+  ---
+  duration_ms: 490.6278
+  type: 'test'
+  ...
+# Subtest: baseline null cannot masquerade as a complete empty candidate set
+ok 26 - baseline null cannot masquerade as a complete empty candidate set
+  ---
+  duration_ms: 518.7529
+  type: 'test'
+  ...
+# Subtest: baseline incomplete cannot masquerade as a complete empty candidate set
+ok 27 - baseline incomplete cannot masquerade as a complete empty candidate set
+  ---
+  duration_ms: 535.1325
+  type: 'test'
+  ...
+# Subtest: baseline null-rows cannot masquerade as a complete empty candidate set
+ok 28 - baseline null-rows cannot masquerade as a complete empty candidate set
+  ---
+  duration_ms: 517.166
+  type: 'test'
+  ...
+# Subtest: baseline empty-full-snapshot cannot masquerade as a complete empty candidate set
+ok 29 - baseline empty-full-snapshot cannot masquerade as a complete empty candidate set
+  ---
+  duration_ms: 526.8647
+  type: 'test'
+  ...
+# Subtest: baseline null-errors cannot masquerade as a complete empty candidate set
+ok 30 - baseline null-errors cannot masquerade as a complete empty candidate set
+  ---
+  duration_ms: 527.7379
+  type: 'test'
+  ...
+# Subtest: baseline denied cannot masquerade as a complete empty candidate set
+ok 31 - baseline denied cannot masquerade as a complete empty candidate set
+  ---
+  duration_ms: 517.8542
+  type: 'test'
+  ...
+# Subtest: all cheap candidate rows are pinned before any metadata and retained parents can already have exited
+ok 32 - all cheap candidate rows are pinned before any metadata and retained parents can already have exited
+  ---
+  duration_ms: 729.4455
+  type: 'test'
+  ...
+# Subtest: a bootstrap missed wholly between snapshots stays an unobserved parent rather than inferred from GUI parent PID
+ok 33 - a bootstrap missed wholly between snapshots stays an unobserved parent rather than inferred from GUI parent PID
+  ---
+  duration_ms: 666.9569
+  type: 'test'
+  ...
+# Subtest: capture rejects wrong-parent without fixing a GUI candidate
+ok 34 - capture rejects wrong-parent without fixing a GUI candidate
+  ---
+  duration_ms: 686.8755
+  type: 'test'
+  ...
+# Subtest: capture rejects child-before-parent without fixing a GUI candidate
+ok 35 - capture rejects child-before-parent without fixing a GUI candidate
+  ---
+  duration_ms: 674.2832
+  type: 'test'
+  ...
+# Subtest: capture rejects child-after-exit without fixing a GUI candidate
+ok 36 - capture rejects child-after-exit without fixing a GUI candidate
+  ---
+  duration_ms: 664.7894
+  type: 'test'
+  ...
+# Subtest: capture rejects pid-reuse without fixing a GUI candidate
+ok 37 - capture rejects pid-reuse without fixing a GUI candidate
+  ---
+  duration_ms: 671.2069
+  type: 'test'
+  ...
+# Subtest: capture rejects foreign-account without fixing a GUI candidate
+ok 38 - capture rejects foreign-account without fixing a GUI candidate
+  ---
+  duration_ms: 724.9333
+  type: 'test'
+  ...
+# Subtest: capture rejects foreign-session without fixing a GUI candidate
+ok 39 - capture rejects foreign-session without fixing a GUI candidate
+  ---
+  duration_ms: 684.7517
+  type: 'test'
+  ...
+# Subtest: capture rejects foreign-exe without fixing a GUI candidate
+ok 40 - capture rejects foreign-exe without fixing a GUI candidate
+  ---
+  duration_ms: 672.4937
+  type: 'test'
+  ...
+# Subtest: two GUI candidates remain ambiguous even if only one has a window
+ok 41 - two GUI candidates remain ambiguous even if only one has a window
+  ---
+  duration_ms: 667.7393
+  type: 'test'
+  ...
+# Subtest: pin-denied retains the original CLR failure and blocks ownership
+ok 42 - pin-denied retains the original CLR failure and blocks ownership
+  ---
+  duration_ms: 639.4731
+  type: 'test'
+  ...
+# Subtest: getter-denied retains the original CLR failure and blocks ownership
+ok 43 - getter-denied retains the original CLR failure and blocks ownership
+  ---
+  duration_ms: 658.2317
+  type: 'test'
+  ...
+# Subtest: slow-snapshot ends capture with no late success
+ok 44 - slow-snapshot ends capture with no late success
+  ---
+  duration_ms: 627.476
+  type: 'test'
+  ...
+# Subtest: slow-metadata ends capture with no late success
+ok 45 - slow-metadata ends capture with no late success
+  ---
+  duration_ms: 646.8437
+  type: 'test'
+  ...
+# Subtest: backward ends capture with no late success
+ok 46 - backward ends capture with no late success
+  ---
+  duration_ms: 622.2249
+  type: 'test'
+  ...
+# Subtest: the gap bound cannot be exceeded to obtain a candidate
+ok 47 - the gap bound cannot be exceeded to obtain a candidate
+  ---
+  duration_ms: 631.7926
+  type: 'test'
+  ...
+# Subtest: the deadline bound cannot be exceeded to obtain a candidate
+ok 48 - the deadline bound cannot be exceeded to obtain a candidate
+  ---
+  duration_ms: 676.3365
+  type: 'test'
+  ...
+# Subtest: the frames bound cannot be exceeded to obtain a candidate
+ok 49 - the frames bound cannot be exceeded to obtain a candidate
+  ---
+  duration_ms: 640.2075
+  type: 'test'
+  ...
+# Subtest: the pins bound cannot be exceeded to obtain a candidate
+ok 50 - the pins bound cannot be exceeded to obtain a candidate
+  ---
+  duration_ms: 659.6825
+  type: 'test'
+  ...
+# Subtest: the records bound cannot be exceeded to obtain a candidate
+ok 51 - the records bound cannot be exceeded to obtain a candidate
+  ---
+  duration_ms: 570.0898
+  type: 'test'
+  ...
+# Subtest: a late successful pin remains owned and is released even though capture is already blocked by its elapsed time
+ok 52 - a late successful pin remains owned and is released even though capture is already blocked by its elapsed time
+  ---
+  duration_ms: 664.9751
+  type: 'test'
+  ...
+# Subtest: a stopped observer cannot issue a recording permit from a stale READY status
+ok 53 - a stopped observer cannot issue a recording permit from a stale READY status
+  ---
+  duration_ms: 653.8291
+  type: 'test'
+  ...
+# Subtest: a stopped capture never queries sources or obtains new pins after its verified cleanup
+ok 54 - a stopped capture never queries sources or obtains new pins after its verified cleanup
+  ---
+  duration_ms: 756.5929
+  type: 'test'
+  ...
+# Subtest: an object in role is type-rejected before its text or nested payload can be used
+ok 55 - an object in role is type-rejected before its text or nested payload can be used
+  ---
+  duration_ms: 752.2178
+  type: 'test'
+  ...
+# Subtest: an object in account is type-rejected before its text or nested payload can be used
+ok 56 - an object in account is type-rejected before its text or nested payload can be used
+  ---
+  duration_ms: 696.251
+  type: 'test'
+  ...
+# Subtest: an object in session is type-rejected before its text or nested payload can be used
+ok 57 - an object in session is type-rejected before its text or nested payload can be used
+  ---
+  duration_ms: 686.0062
+  type: 'test'
+  ...
+# Subtest: an object in argumentKind is type-rejected before its text or nested payload can be used
+ok 58 - an object in argumentKind is type-rejected before its text or nested payload can be used
+  ---
+  duration_ms: 711.5464
+  type: 'test'
+  ...
+# Subtest: a known retained bootstrap cannot silently change its parent PID in a later complete snapshot
+ok 59 - a known retained bootstrap cannot silently change its parent PID in a later complete snapshot
+  ---
+  duration_ms: 682.4193
+  type: 'test'
+  ...
+# Subtest: the completed frame interval includes snapshot time even when each call fits its individual bound
+ok 60 - the completed frame interval includes snapshot time even when each call fits its individual bound
+  ---
+  duration_ms: 635.5527
+  type: 'test'
+  ...
+# Subtest: a pending GUI receives fresh same-identity metadata before a later visible HWND is recorded
+ok 61 - a pending GUI receives fresh same-identity metadata before a later visible HWND is recorded
+  ---
+  duration_ms: 723.0292
+  type: 'test'
+  ...
+# Subtest: fresh GUI metadata with a changed identity is rejected while its original query pin is retained
+ok 62 - fresh GUI metadata with a changed identity is rejected while its original query pin is retained
+  ---
+  duration_ms: 727.7585
+  type: 'test'
+  ...
+# Subtest: a future exit-check timestamp is not accepted as present retained-handle evidence
+ok 63 - a future exit-check timestamp is not accepted as present retained-handle evidence
+  ---
+  duration_ms: 668.2106
+  type: 'test'
+  ...
+# Subtest: slow-release invalidates cleanup but still attempts every owned release and the final check
+ok 64 - slow-release invalidates cleanup but still attempts every owned release and the final check
+  ---
+  duration_ms: 684.6378
+  type: 'test'
+  ...
+# Subtest: slow-remaining invalidates cleanup but still attempts every owned release and the final check
+ok 65 - slow-remaining invalidates cleanup but still attempts every owned release and the final check
+  ---
+  duration_ms: 713.6324
+  type: 'test'
+  ...
+# Subtest: provider completion and capability flags must be CLR booleans rather than coercible values
+ok 66 - provider completion and capability flags must be CLR booleans rather than coercible values
+  ---
+  duration_ms: 2459.9112
+  type: 'test'
+  ...
+# Subtest: a cheap cmd name cannot be paired with bootstrap metadata from an electron image
+ok 67 - a cheap cmd name cannot be paired with bootstrap metadata from an electron image
+  ---
+  duration_ms: 673.9682
+  type: 'test'
+  ...
+# Subtest: an invalid later snapshot row prevents every earlier candidate pin from being acquired
+ok 68 - an invalid later snapshot row prevents every earlier candidate pin from being acquired
+  ---
+  duration_ms: 638.0552
+  type: 'test'
+  ...
+# Subtest: GUI without a visible HWND remains pending until the capture budget expires
+ok 69 - GUI without a visible HWND remains pending until the capture budget expires
+  ---
+  duration_ms: 695.7925
+  type: 'test'
+  ...
+# Subtest: explicit stop releases every retained process pin once and never closes or kills a process
+ok 70 - explicit stop releases every retained process pin once and never closes or kills a process
+  ---
+  duration_ms: 682.8388
+  type: 'test'
+  ...
+# Subtest: remaining-null leaves cleanup explicitly unverified
+ok 71 - remaining-null leaves cleanup explicitly unverified
+  ---
+  duration_ms: 687.8091
+  type: 'test'
+  ...
+# Subtest: remaining-failure leaves cleanup explicitly unverified
+ok 72 - remaining-failure leaves cleanup explicitly unverified
+  ---
+  duration_ms: 700.0469
+  type: 'test'
+  ...
+# Subtest: remaining-null-errors leaves cleanup explicitly unverified
+ok 73 - remaining-null-errors leaves cleanup explicitly unverified
+  ---
+  duration_ms: 752.0032
+  type: 'test'
+  ...
+# Subtest: release-failure leaves cleanup explicitly unverified
+ok 74 - release-failure leaves cleanup explicitly unverified
+  ---
+  duration_ms: 693.8727
+  type: 'test'
+  ...
+# Subtest: the local reference has no event source dependency launch action UI action or force-stop API
+ok 75 - the local reference has no event source dependency launch action UI action or force-stop API
+  ---
+  duration_ms: 415.4929
+  type: 'test'
+  ...
+# Subtest: a nonterminating provider permission error cannot become READY under a Continue caller
+ok 76 - a nonterminating provider permission error cannot become READY under a Continue caller
+  ---
+  duration_ms: 518.9164
+  type: 'test'
+  ...
+# Subtest: a provider cannot mutate its delivered row to lose ownership of the pin it just returned
+ok 77 - a provider cannot mutate its delivered row to lose ownership of the pin it just returned
+  ---
+  duration_ms: 841.9554
+  type: 'test'
+  ...
+# Subtest: cumulative individually timely metadata calls cannot authorize a stale completed frame
+ok 78 - cumulative individually timely metadata calls cannot authorize a stale completed frame
+  ---
+  duration_ms: 820.5098
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56878.5443

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a slow metadata return reports the unchanged call budget check instead of stale provider field context
+ok 1 - a slow metadata return reports the unchanged call budget check instead of stale provider field context
+  ---
+  duration_ms: 899.4534
+  type: 'test'
+  ...
+# Subtest: node validation is distinct and its first failure survives failed cleanup then normal pin recovery
+ok 2 - node validation is distinct and its first failure survives failed cleanup then normal pin recovery
+  ---
+  duration_ms: 875.7587
+  type: 'test'
+  ...
+# Subtest: diagnostic projection never invokes exception Message or Data getters and ignores forged source notes
+ok 3 - diagnostic projection never invokes exception Message or Data getters and ignores forged source notes
+  ---
+  duration_ms: 870.1061
+  type: 'test'
+  ...
+# Subtest: current postcheck and node validation context cannot be replaced by reused exception source fields
+ok 4 - current postcheck and node validation context cannot be replaced by reused exception source fields
+  ---
+  duration_ms: 869.637
+  type: 'test'
+  ...
+# Subtest: precheck distinguishes an existing budget refusal from an invalid metadata callback using no extra clock reads
+ok 5 - precheck distinguishes an existing budget refusal from an invalid metadata callback using no extra clock reads
+  ---
+  duration_ms: 856.7481
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4470.5798

@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-FIFTH-NETWORK-20261117-05",
+  "argumentSha256": "d42a18c86d648e7a0085104854956e85ce17e700fddda48da30c60ba4251b876",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fifth-network-precheck-20261117-05';foreach($v in @(@('probe.ps1','276f250e0cfccd91a73cd38ae6bf849c73342a3f36c195f636cf35826f5c6510'),@('context-source.ps1','cd4cd81819d4b701e7f1a6f21e97f8389707e734cdad2402e90c09aeab1385f6'),@('manifest.json','ec95f5a81e4810a710f3037cf4640dbc7e8426baf19d82f84dfc63b132c47f02'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_FIFTH_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

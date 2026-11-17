@@ -1,0 +1,63 @@
+{
+  "kind": "WB08_P2_THIRD_FINAL_LOCAL_VALIDATION",
+  "run": "p2-readiness-diag-20261117-03",
+  "utc": "2026-11-17T06:10:43.980Z",
+  "tests": {
+    "binding": 8,
+    "evidence": 9,
+    "navigation": 5,
+    "totalDistinctPassed": 22,
+    "fail": 0,
+    "skipped": 0
+  },
+  "ps51": {
+    "strictUtf8": true,
+    "mainSourceAndDispatchInputs": 5,
+    "auxiliaryNetworkParseRecords": 6,
+    "manualCloseoutAndCleanupParseRecords": 5,
+    "parseErrors": 0,
+    "auxiliaryProbeAstProductStarts": 0,
+    "auxiliaryProbeAstUiaSamples": 0,
+    "auxiliaryProbeAstAutomaticCloses": 0
+  },
+  "nodeSyntax": "PASS",
+  "scopedOxlint": "PASS",
+  "independentRebindAndEvidenceReview": "PASS",
+  "actualDiagnostic": {
+    "starts": 1,
+    "samples": 0,
+    "status": "FAIL",
+    "stage": "WINDOW",
+    "code": "P2_LINEAGE_PARENT_UNPROVEN",
+    "bootstrapSeenBySnapshot": "UNKNOWN",
+    "p1TreeEvidence": "NOT_SAMPLED",
+    "r17RootCause": "UNKNOWN"
+  },
+  "closeout": {
+    "mode": "USER_NORMAL_CLOSE_WITH_READONLY_MONITOR",
+    "pid": 7448,
+    "startUtc": "2026-11-17T05:52:09.3130169Z",
+    "userConfirmedNormalClose": true,
+    "toolAutomaticCloseCalls": 0,
+    "observedExitCode": 0,
+    "remaining": [],
+    "threeTemporaryTasksRemaining": false,
+    "forceUsed": false,
+    "exactExitUtc": "NOT_RECORDED"
+  },
+  "preservation": {
+    "guestDirectories": 197,
+    "guestFiles": 651,
+    "installPins": 5,
+    "additionalRoots": 5,
+    "hostDirectories": 514,
+    "hostFiles": 6885,
+    "extraHostArchiveFiles": 6,
+    "unchanged": true
+  },
+  "p1Changed": false,
+  "canonicalP2ToolsChanged": false,
+  "p3Started": false,
+  "round18Started": false,
+  "nextMeasurementRequiresFreshApproval": true
+}

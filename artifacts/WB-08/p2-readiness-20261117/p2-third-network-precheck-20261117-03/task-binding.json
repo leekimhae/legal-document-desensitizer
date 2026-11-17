@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-THIRD-NETWORK-20261117-03",
+  "argumentSha256": "cf779e3b63356987fefb93f78a77fbf47d796ed902b76ee3d16db50ad5e280ac",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-third-network-precheck-20261117-03';foreach($v in @(@('probe.ps1','d451cbbb7fab9c9bbd37ffab7b1ed81a9cc1d9b538cab506a87f49e2ad78764d'),@('context-source.ps1','715b04b04f2b713a4b0096d3a27d42698e761e51f36eaffad274f9502702ef1d'),@('manifest.json','31e39dc79170ece900366d007e6367db756690ead73aeb6b49e40a2aa2ae44da'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_THIRD_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

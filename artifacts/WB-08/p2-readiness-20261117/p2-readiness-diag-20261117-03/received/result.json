@@ -1,0 +1,115 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261117-03",
+    "utc":  "2026-11-17T05:52:12.7539847Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  1,
+    "maxSamples":  1,
+    "samples":  0,
+    "anchor":  null,
+    "verdict":  null,
+    "close":  {
+                  "status":  "UNKNOWN",
+                  "normalCloseRequested":  false,
+                  "closeCalls":  0,
+                  "forceUsed":  false,
+                  "anchor":  null,
+                  "before":  null,
+                  "remaining":  [
+                                    {
+                                        "ProcessId":  7448,
+                                        "ParentProcessId":  1460,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  10840,
+                                        "ParentProcessId":  7448,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  10284,
+                                        "ParentProcessId":  7448,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  9060,
+                                        "ParentProcessId":  7448,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  5632,
+                                        "ParentProcessId":  7448,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                                        "Name":  "PathBroker.exe"
+                                    }
+                                ],
+                  "remainingChecked":  true,
+                  "error":  {
+                                "stage":  "CLOSE",
+                                "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                                "type":  "System.Management.Automation.RuntimeException",
+                                "hresult":  -2146233087
+                            },
+                  "remainingError":  null,
+                  "errors":  [
+                                 {
+                                     "stage":  "CLOSE",
+                                     "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                                     "type":  "System.Management.Automation.RuntimeException",
+                                     "hresult":  -2146233087
+                                 }
+                             ]
+              },
+    "protection":  {
+                       "beforeVerified":  true,
+                       "afterVerified":  true,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  5
+                   },
+    "error":  {
+                  "stage":  "WINDOW",
+                  "code":  "P2_LINEAGE_PARENT_UNPROVEN",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+                        {
+                            "stage":  "CLOSE",
+                            "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                            "type":  "System.Management.Automation.RuntimeException",
+                            "hresult":  -2146233087
+                        }
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "launchLineage":  {
+                          "mainPid":  4252,
+                          "startedUtc":  "2026-11-17T05:52:09.1783879Z",
+                          "parentPid":  1380,
+                          "account":  "DESKTOP-NTBK127\\小李",
+                          "session":  1,
+                          "exe":  "C:\\WINDOWS\\System32\\cmd.exe",
+                          "handle":  0,
+                          "appName":  "",
+                          "role":  "CMD",
+                          "argumentKind":  "START_PORTABLE",
+                          "firstObservedUtc":  "2026-11-17T05:52:09.1783879Z",
+                          "lastObservedUtc":  "2026-11-17T05:52:09.1783879Z",
+                          "exitObservedUtc":  "2026-11-17T05:52:09.5611821Z",
+                          "pinRetained":  true
+                      }
+}

@@ -1,0 +1,32 @@
+✖ P1 verdict sees original values before the safe output envelope removes raw command and field strings (447.8578ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 542.0978
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-guest.test.mjs:38:1
+✖ P1 verdict sees original values before the safe output envelope removes raw command and field strings (447.8578ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'System.String'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-guest.test.mjs:40:38)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'System.String',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

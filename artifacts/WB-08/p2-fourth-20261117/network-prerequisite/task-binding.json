@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-FOURTH-NETWORK-20261117-04",
+  "argumentSha256": "bf9dba6e2105be7bb4300bcd62a7dfb4aef23507dde01a5697c8a95dfa58830d",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04';foreach($v in @(@('probe.ps1','fbcff25af47d90f85849092fe705f5a8e82a7a2d650cebcfe4a3212526e296fe'),@('context-source.ps1','cd4cd81819d4b701e7f1a6f21e97f8389707e734cdad2402e90c09aeab1385f6'),@('manifest.json','c37388ef79fb81819efa76bb319cc2fd17d2b67cdbed34361741efee893e1c81'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_FOURTH_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

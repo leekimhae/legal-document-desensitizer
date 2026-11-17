@@ -1,0 +1,40 @@
+{
+  "status": "DEPLOYED_CLOSURE_PARSE_PASS",
+  "scripts": [
+    {
+      "errors": 0,
+      "file": "diagnose.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "recorder.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "provider.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "runner.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "entry.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "native-entry.ps1"
+    }
+  ],
+  "p1ByteIdenticalTo03": true,
+  "p1Sha256": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850",
+  "recorderBudget": {
+    "pollMs": 20,
+    "maxGapMs": 100,
+    "maxCallMs": 100,
+    "maxCaptureMs": 1500,
+    "maxFrames": 50,
+    "maxPins": 32,
+    "maxRecords": 200
+  }
+}

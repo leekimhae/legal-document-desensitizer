@@ -1,0 +1,61 @@
+{
+  "localCodeChecks": {
+    "network": 8,
+    "mainBindingAndGuest": 46,
+    "zeroStartCleanup": 4,
+    "codeTotal": 58,
+    "navigation": 5,
+    "totalIndependentTests": 63,
+    "allPassed": true,
+    "fullOld158Rerun": false
+  },
+  "actualGuestDiagnostic": {
+    "status": "FAIL",
+    "starts": 0,
+    "samples": 0,
+    "firstError": {
+      "stage": "PROTECTION_BEFORE",
+      "code": "P2_OPERATION_UNAVAILABLE",
+      "type": "System.Management.Automation.ItemNotFoundException",
+      "hresult": -2146233087
+    },
+    "guestProtectionVerified": false,
+    "productOrRecorderCapabilityProven": false
+  },
+  "checks": {
+    "deploymentScriptsPs51Parses": 6,
+    "p1ByteIdentity": true,
+    "manifestMembers": 14,
+    "fixedBudgets": true,
+    "targetedLint": true,
+    "zeroStartFullScriptParseErrors": 0,
+    "zeroStartFullScriptForbiddenCommands": 0,
+    "shortBootstrapParseErrors": 0,
+    "hostOriginalProtection": true,
+    "xmlBeforeUnregisterAndSha": true,
+    "normalTaskRemoval": true
+  },
+  "rawLogs": [
+    "validation/p2-fourth-final-local.log",
+    "validation/zero-start-cleanup-taskpath-green.log",
+    "validation/navigation-final.log"
+  ],
+  "networkLogKind": "Observed agent tool execution 8 RED then 8 GREEN; no raw stdout artifact claimed",
+  "reviews": [
+    "review_fourth_guards: main + network + generated artifacts passed",
+    "p2_final_review: zero-start helper and outer invocation passed"
+  ],
+  "limitations": [
+    "Actual run failed before recorder/product/P1",
+    "Specific missing protection path not retained; no extra measurement performed",
+    "Guest full old-directory protection remains UNKNOWN",
+    "Current-task15 logs relocated with hashes; six excluded explicitly in normalized copy; directory write times may have changed",
+    "Administrative long transport timeout and Buffer too small preserved; same-byte short-file epilogue only, not a P2 retry"
+  ],
+  "codeCommits": {
+    "network": "0b966024",
+    "main": "e4c94a3b",
+    "administrativeCleanup": "1bdebe0e"
+  },
+  "githubPushed": false
+}

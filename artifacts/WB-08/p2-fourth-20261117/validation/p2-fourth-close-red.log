@@ -1,0 +1,155 @@
+✔ actual retained GUI exit and independent recorder/caller cleanup permit normal task removal (7.2264ms)
+✖ task cleanup rejects unproven recorder even with an empty process snapshot (1.6091ms)
+✖ task cleanup rejects unproven callerCleanup even with an empty process snapshot (0.6596ms)
+✖ task cleanup rejects unproven proof even with an empty process snapshot (0.6368ms)
+✖ task cleanup rejects unproven pid even with an empty process snapshot (0.5027ms)
+✖ task cleanup rejects unproven birth even with an empty process snapshot (0.5553ms)
+✖ task cleanup rejects unproven source even with an empty process snapshot (0.4799ms)
+✖ task cleanup rejects unproven exited even with an empty process snapshot (0.5126ms)
+✖ task cleanup rejects unproven time even with an empty process snapshot (0.4741ms)
+✖ a zero-start explicit readiness refusal permits task cleanup without becoming a diagnostic success (0.6856ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.2554
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven recorder even with an empty process snapshot (1.6091ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven callerCleanup even with an empty process snapshot (0.6596ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven proof even with an empty process snapshot (0.6368ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven pid even with an empty process snapshot (0.5027ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven birth even with an empty process snapshot (0.5553ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven source even with an empty process snapshot (0.4799ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven exited even with an empty process snapshot (0.5126ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:72:96
+✖ task cleanup rejects unproven time even with an empty process snapshot (0.4741ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /P2_CLOSE_NOT_PROVEN/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-fourth-binding.test.mjs:78:1
+✖ a zero-start explicit readiness refusal permits task cleanup without becoming a diagnostic success (0.6856ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "P2_CLOSE_NOT_PROVEN"
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:79:321)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: P2_CLOSE_NOT_PROVEN
+        at fail (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/p2-fourth/prepare.mjs:10:25)
+        at Module.assertCloseProof (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/p2-fourth/prepare.mjs:65:119)
+        at file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:79:340
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-fourth-binding.test.mjs:79:321)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }

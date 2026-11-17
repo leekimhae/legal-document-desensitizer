@@ -1,0 +1,69 @@
+{
+  "run": "p2-readiness-diag-20261117-04",
+  "status": "FAIL_PROTECTION_BEFORE",
+  "notR18": true,
+  "actualDiagnosticDispatches": 1,
+  "actualProductStarts": 0,
+  "actualP1Samples": 0,
+  "firstError": {
+    "stage": "PROTECTION_BEFORE",
+    "code": "P2_OPERATION_UNAVAILABLE",
+    "type": "System.Management.Automation.ItemNotFoundException",
+    "hresult": -2146233087
+  },
+  "originalLaterErrors": [
+    {
+      "stage": "PIN_RELEASE",
+      "code": "P2_RECORDER_CLEANUP_UNVERIFIED",
+      "type": null,
+      "hresult": null
+    },
+    {
+      "stage": "RECORDER_RECEIPT",
+      "code": "P2_OPERATION_UNAVAILABLE",
+      "type": "System.ArgumentNullException",
+      "hresult": -2147467261
+    }
+  ],
+  "recorderConstructed": false,
+  "providerActualAvailability": "UNKNOWN",
+  "p1EvidenceAvailable": false,
+  "fullBirthProof": "UNKNOWN",
+  "productClose": "NOT_STARTED",
+  "networkPrerequisite": "P2_FOURTH_OFFLINE_CONTEXT_PASS",
+  "vmwareCableConfirmation": "USER_CONFIRMED_NOT_AUTOMATICALLY_READ",
+  "temporaryTasks": {
+    "networkRemoved": true,
+    "mainRemoved": true,
+    "mainXmlSha256": "35ca087121360519ba8864470096f19cc3e076b59999ae9c8766e95f8299d2d8"
+  },
+  "guestProtection": "UNKNOWN_BEFORE_FAILED_AFTER_NOT_PRODUCED",
+  "hostProtection": {
+    "status": "PASS_ORIGINAL_FROZEN_ROWS",
+    "directories": 533,
+    "files": 7185,
+    "directoryWriteTimesExcluded": true,
+    "currentTaskLogLocationCorrection": "preparation-log-location-correction.json",
+    "originalFingerprintRetained": true,
+    "normalizedCopy": "host-before-original-inputs.json"
+  },
+  "administrativeTransportFailureRetained": true,
+  "administrativeShortFileSameBytes": true,
+  "noProductRetry": true,
+  "noAdditionalMeasurement": true,
+  "enteredP3": false,
+  "nextMeasurementAuthorized": false,
+  "suggestedNextMeasurement": {
+    "ordinarySession": true,
+    "pathItems": 865,
+    "scope": "ONLY_FIXED_PATH_EXISTENCE_TYPE_SAFE_ERRORS",
+    "productStarts": 0,
+    "uiaSamples": 0,
+    "changesToDirectories": false
+  },
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "stopped": true
+}

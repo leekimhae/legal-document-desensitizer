@@ -1,0 +1,42 @@
+✔ the fresh fourth closure pins all fourteen files and preserves frozen P1 and old protection pins (46.7765ms)
+✔ missing recorder.ps1 prevents creation of a partial fourth closure (6.3398ms)
+✔ missing provider.ps1 prevents creation of a partial fourth closure (5.7619ms)
+✔ missing runner.ps1 prevents creation of a partial fourth closure (5.684ms)
+✔ missing entry.ps1 prevents creation of a partial fourth closure (6.3731ms)
+✔ missing native-entry.ps1 prevents creation of a partial fourth closure (5.8438ms)
+✔ missing query-pin.cs prevents creation of a partial fourth closure (6.0782ms)
+✔ missing process-snapshot.cs prevents creation of a partial fourth closure (5.5592ms)
+✔ missing window-metadata.cs prevents creation of a partial fourth closure (5.2529ms)
+✔ fourth binding rejects run drift before any write (5.1345ms)
+✔ fourth binding rejects guestRoot drift before any write (3.7109ms)
+✔ fourth binding rejects outputRoot drift before any write (3.478ms)
+✔ fourth binding rejects budget drift before any write (3.3675ms)
+✔ case-insensitive labels and existing roots cannot overwrite previous evidence (10.5301ms)
+✔ fourth scope rejects recorder weakening before creating output (3.8858ms)
+✔ fourth scope rejects recorderPoll weakening before creating output (3.327ms)
+✔ fourth scope rejects directories weakening before creating output (3.3695ms)
+✔ fourth scope rejects files weakening before creating output (3.501ms)
+✔ fourth scope rejects installPins weakening before creating output (3.4119ms)
+✔ a changed recorder pin and an unlisted file invalidate preflight (36.804ms)
+✔ dispatch and cleanup bind the exact fourth identity without changing policy or privileges (4.214ms)
+✔ transport return inventory includes the recorder and actual-close receipts (3.5199ms)
+✔ new host modules parse without evaluating their driver entry points (252.7916ms)
+✔ actual retained GUI exit and independent recorder/caller cleanup permit normal task removal (0.9765ms)
+✔ task cleanup rejects unproven recorder even with an empty process snapshot (0.5283ms)
+✔ task cleanup rejects unproven callerCleanup even with an empty process snapshot (0.4579ms)
+✔ task cleanup rejects unproven proof even with an empty process snapshot (0.367ms)
+✔ task cleanup rejects unproven pid even with an empty process snapshot (0.3812ms)
+✔ task cleanup rejects unproven birth even with an empty process snapshot (0.3554ms)
+✔ task cleanup rejects unproven source even with an empty process snapshot (0.3552ms)
+✔ task cleanup rejects unproven exited even with an empty process snapshot (0.3619ms)
+✔ task cleanup rejects unproven time even with an empty process snapshot (0.3451ms)
+✔ a zero-start explicit readiness refusal permits task cleanup without becoming a diagnostic success (0.5602ms)
+✔ task cleanup requires separately returned recorder and close receipts to match the embedded proofs (0.5626ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 540.8754

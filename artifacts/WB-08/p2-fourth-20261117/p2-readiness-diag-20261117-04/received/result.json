@@ -1,0 +1,100 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261117-04",
+    "utc":  "2026-11-17T11:28:07.8101167Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  0,
+    "maxSamples":  1,
+    "samples":  0,
+    "anchor":  null,
+    "verdict":  null,
+    "close":  {
+                  "status":  "NOT_STARTED",
+                  "normalCloseRequested":  false,
+                  "closeCalls":  0,
+                  "forceUsed":  false,
+                  "anchor":  null,
+                  "before":  null,
+                  "exitProof":  null,
+                  "remaining":  [
+
+                                ],
+                  "remainingChecked":  false,
+                  "error":  null,
+                  "remainingError":  null,
+                  "errors":  [
+
+                             ]
+              },
+    "recorder":  null,
+    "callerCleanup":  {
+                          "verified":  true,
+                          "entry":  {
+                                        "verified":  true,
+                                        "remainingCount":  0,
+                                        "errors":  [
+
+                                                   ]
+                                    },
+                          "callbacks":  {
+                                            "verified":  true,
+                                            "remainingCount":  0,
+                                            "errors":  [
+
+                                                       ]
+                                        },
+                          "gui":  {
+                                      "complete":  true,
+                                      "remaining":  [
+
+                                                    ],
+                                      "errors":  [
+
+                                                 ],
+                                      "error":  null
+                                  },
+                          "wrapperRemainingCount":  0,
+                          "errors":  [
+
+                                     ]
+                      },
+    "protection":  {
+                       "beforeVerified":  false,
+                       "afterVerified":  false,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  12
+                   },
+    "error":  {
+                  "stage":  "PROTECTION_BEFORE",
+                  "code":  "P2_OPERATION_UNAVAILABLE",
+                  "type":  "System.Management.Automation.ItemNotFoundException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+                        {
+                            "stage":  "PIN_RELEASE",
+                            "code":  "P2_RECORDER_CLEANUP_UNVERIFIED",
+                            "type":  null,
+                            "hresult":  null
+                        },
+                        {
+                            "stage":  "RECORDER_RECEIPT",
+                            "code":  "P2_OPERATION_UNAVAILABLE",
+                            "type":  "System.ArgumentNullException",
+                            "hresult":  -2147467261
+                        }
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "launchLineage":  null
+}

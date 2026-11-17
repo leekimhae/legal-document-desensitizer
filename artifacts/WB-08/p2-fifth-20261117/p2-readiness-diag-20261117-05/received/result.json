@@ -1,0 +1,225 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261117-05",
+    "utc":  "2026-11-17T13:12:32.3286483Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  1,
+    "maxSamples":  1,
+    "samples":  0,
+    "anchor":  null,
+    "verdict":  null,
+    "close":  {
+                  "status":  "UNKNOWN",
+                  "normalCloseRequested":  false,
+                  "closeCalls":  0,
+                  "forceUsed":  false,
+                  "anchor":  null,
+                  "before":  null,
+                  "exitProof":  null,
+                  "remaining":  [
+                                    {
+                                        "ProcessId":  10532,
+                                        "ParentProcessId":  8016,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    }
+                                ],
+                  "remainingChecked":  true,
+                  "error":  {
+                                "stage":  "CLOSE",
+                                "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                                "type":  "System.Management.Automation.RuntimeException",
+                                "hresult":  -2146233087
+                            },
+                  "remainingError":  null,
+                  "errors":  [
+                                 {
+                                     "stage":  "CLOSE",
+                                     "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                                     "type":  "System.Management.Automation.RuntimeException",
+                                     "hresult":  -2146233087
+                                 }
+                             ]
+              },
+    "recorder":  {
+                     "schemaVersion":  1,
+                     "scope":  "LOCAL_REFERENCE_ONLY",
+                     "generation":  "f5ccd665-6739-4588-9d90-d59fce03e0ae",
+                     "status":  "BLOCKED",
+                     "failure":  {
+                                     "code":  "CAPTURE_UNPROVEN",
+                                     "stage":  "METADATA",
+                                     "pid":  8588,
+                                     "errorType":  "System.Management.Automation.RuntimeException",
+                                     "hresult":  -2146233087,
+                                     "nativeErrorCode":  null
+                                 },
+                     "frameCount":  7,
+                     "nodes":  [
+
+                               ],
+                     "records":  [
+                                     {
+                                         "sequence":  1,
+                                         "kind":  "PROBE",
+                                         "pid":  null,
+                                         "atMs":  106
+                                     },
+                                     {
+                                         "sequence":  2,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  186
+                                     },
+                                     {
+                                         "sequence":  3,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  270
+                                     },
+                                     {
+                                         "sequence":  4,
+                                         "kind":  "READY",
+                                         "pid":  null,
+                                         "atMs":  313
+                                     },
+                                     {
+                                         "sequence":  5,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  337
+                                     },
+                                     {
+                                         "sequence":  6,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  402
+                                     },
+                                     {
+                                         "sequence":  7,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  446
+                                     },
+                                     {
+                                         "sequence":  8,
+                                         "kind":  "REFERENCE_PERMIT",
+                                         "pid":  null,
+                                         "atMs":  494
+                                     },
+                                     {
+                                         "sequence":  9,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  513
+                                     },
+                                     {
+                                         "sequence":  10,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  597
+                                     },
+                                     {
+                                         "sequence":  11,
+                                         "kind":  "PIN",
+                                         "pid":  8588,
+                                         "atMs":  658
+                                     }
+                                 ],
+                     "guiCandidate":  null,
+                     "cleanup":  {
+                                     "verified":  true,
+                                     "checked":  true,
+                                     "remaining":  [
+
+                                                   ],
+                                     "errors":  [
+
+                                                ]
+                                 },
+                     "stopped":  true,
+                     "lastHandoffAccepted":  false,
+                     "fullBirthProof":  "UNKNOWN",
+                     "actualProviderAvailable":  "UNKNOWN",
+                     "hardCallDeadline":  "UNKNOWN",
+                     "p1DecisionChanged":  false,
+                     "nextStageAllowed":  false,
+                     "productStarts":  0,
+                     "uiaSamples":  0
+                 },
+    "callerCleanup":  {
+                          "verified":  true,
+                          "entry":  {
+                                        "verified":  true,
+                                        "remainingCount":  0,
+                                        "errors":  [
+
+                                                   ]
+                                    },
+                          "callbacks":  {
+                                            "verified":  true,
+                                            "remainingCount":  0,
+                                            "errors":  [
+
+                                                       ],
+                                            "providerRemaining":  {
+                                                                      "complete":  true,
+                                                                      "remaining":  [
+
+                                                                                    ],
+                                                                      "error":  null,
+                                                                      "errors":  [
+
+                                                                                 ]
+                                                                  }
+                                        },
+                          "gui":  {
+                                      "complete":  true,
+                                      "remaining":  [
+
+                                                    ],
+                                      "errors":  [
+
+                                                 ],
+                                      "error":  null
+                                  },
+                          "wrapperRemainingCount":  0,
+                          "errors":  [
+
+                                     ]
+                      },
+    "protection":  {
+                       "beforeVerified":  true,
+                       "afterVerified":  true,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  13,
+                       "flatEvidenceFiles":  10
+                   },
+    "error":  {
+                  "stage":  "WINDOW",
+                  "code":  "P2_RECORDER_ENTRY_UNPROVEN",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+                        {
+                            "stage":  "CLOSE",
+                            "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                            "type":  "System.Management.Automation.RuntimeException",
+                            "hresult":  -2146233087
+                        }
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "launchLineage":  null
+}

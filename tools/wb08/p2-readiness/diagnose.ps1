@@ -187,8 +187,62 @@ function ConvertTo-P2LineageNode($Node,$State,[DateTime]$ObservedUtc){
  $safe.firstObservedUtc=$ObservedUtc.ToUniversalTime().ToString('o');$safe.lastObservedUtc=$safe.firstObservedUtc;$safe.exitObservedUtc=$null;$safe.pinRetained=(Test-P2RetainedPin $Node)
  [pscustomobject]$safe
 }
+function Read-P2RejectionScalar($Object,[string]$Property,[string]$Kind,$CaptureErrors){
+ try{
+  if($Object-is[Collections.IDictionary]){if(!$Object.Contains($Property)){throw 'P2_DIAGNOSTIC_PROPERTY_MISSING'};$v=$Object[$Property]}
+  else{$v=Read-P2ProcessProperty $Object $Property}
+  $valid=switch($Kind){integer{($v-is[int]-or$v-is[long])}string{($v-is[string])}boolean{($v-is[bool])}default{$false}}
+  if(!$valid){$CaptureErrors.Add('INVALID_TYPE_'+$Property);return $null}
+  return ,$v
+ }catch{$CaptureErrors.Add('PROPERTY_READ_FAILED_'+$Property);return $null}
+}
+function ConvertTo-P2RejectionIdentity($Node,$CaptureErrors){
+ if($null-eq$Node){return $null};$identity=[ordered]@{}
+ foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','role','argumentKind','handle')){
+  $kind=$(if($key-in@('mainPid','parentPid','session','handle')){'integer'}else{'string'})
+  $identity[$key]=Read-P2RejectionScalar $Node $key $kind $CaptureErrors
+ }
+ [pscustomobject]$identity
+}
+function Set-P2ParentRejection($State,$Candidate,$Snapshot,[string]$ExpectedParentRole,$Parents,[string]$Branch,[string]$FailedRole,$ExitUtc=$null,[switch]$ExitWasRead,[string]$SubCondition=$null){
+ if($null-ne$State.lineageRejection){return}
+ try{
+  $captureErrors=New-Object 'Collections.Generic.List[string]'
+  $candidateId=ConvertTo-P2RejectionIdentity $Candidate $captureErrors
+  $parentList=@($Parents);$parent=$null;if($parentList.Count-eq1){$parent=$parentList[0]}
+  $selected=ConvertTo-P2RejectionIdentity $parent $captureErrors
+  $proof=[ordered]@{processPinRetained=$null;processPinSource='NOT_EVALUATED';processPinRelation='CACHED_AT_LINEAGE_OBSERVATION';actualExitUtc=$null;actualExitSource='NOT_EVALUATED';lastObservedUtc=$null;lastObservedSource='NOT_EVALUATED'}
+  if($null-ne$parent){
+   $proof.processPinRetained=Read-P2RejectionScalar $parent 'pinRetained' 'boolean' $captureErrors;$proof.processPinSource='Test-P2RetainedPin'
+   $proof.lastObservedUtc=Read-P2RejectionScalar $parent 'lastObservedUtc' 'string' $captureErrors;$proof.lastObservedSource='ACCEPTED_LINEAGE_LAST_OBSERVATION'
+  }
+  if($ExitWasRead){
+   # Consume the existing result only. Cached pin=true plus a null return does
+   # not establish that the parent was still running when exit was queried.
+   if($ExitUtc-is[DateTime]){$proof.actualExitUtc=$ExitUtc.ToUniversalTime().ToString('o');$proof.actualExitSource='RETAINED_PROCESS_HANDLE_EXITTIME'}
+   elseif($null-eq$ExitUtc){$proof.actualExitSource='GET_P2_PIN_EXIT_UTC_RETURNED_NULL'}
+   else{$proof.actualExitSource='UNEXPECTED_EXIT_RESULT';$captureErrors.Add('INVALID_TYPE_actualExitUtc')}
+  }
+  $candidatePin=Read-P2RejectionScalar $Candidate 'pinRetained' 'boolean' $captureErrors
+  $candidates=@();$seen=@{}
+  foreach($group in @(@{source='ACCEPTED_LINEAGE';nodes=@($State.nodes)},@{source='CURRENT_SNAPSHOT';nodes=@($Snapshot)})){
+   foreach($node in $group.nodes){
+    $id=ConvertTo-P2RejectionIdentity $node $captureErrors
+    if($null-ne$id-and($id.role-ceq$ExpectedParentRole-or$id.mainPid-eq$candidateId.parentPid)){
+     # The key contains only projected scalars; never stringify provider objects.
+     $key=$id|ConvertTo-Json -Depth 3 -Compress
+     if(!$seen.ContainsKey($key)){$seen[$key]=$true;$candidates+=@([pscustomobject]@{source=$group.source;identity=$id})}
+    }
+   }
+  }
+  $State.lineageRejection=[pscustomobject][ordered]@{schemaVersion=1;code='P2_LINEAGE_PARENT_UNPROVEN';branch=$Branch;failedRole=$FailedRole;candidate=$candidateId;candidateProof=[pscustomobject]@{processPinRetained=$candidatePin;processPinSource='Test-P2RetainedPin';windowHandleSource='Get-P2ProcessIdentity.MainWindowHandle'};expectedParent=[pscustomobject]@{mainPid=$candidateId.parentPid;role=$ExpectedParentRole};parentCandidates=$candidates;selectedParent=$selected;parentProof=[pscustomobject]$proof;subCondition=$SubCondition;matchingParentCount=$parentList.Count;captureComplete=($captureErrors.Count-eq0);captureErrors=@($captureErrors.ToArray())}
+ }catch{
+  # Diagnostic failure cannot replace the admission error or add provider text.
+  $State.lineageRejection=[pscustomobject]@{schemaVersion=1;code='P2_LINEAGE_PARENT_UNPROVEN';branch=$Branch;failedRole=$FailedRole;captureComplete=$false;captureErrors=@('DIAGNOSTIC_CAPTURE_FAILED')}
+ }
+}
 function New-P2LaunchState($Launcher,[string]$Install,[string]$Account,[DateTime]$NotBefore){
- $state=[ordered]@{install=$Install;account=$Account;notBefore=$NotBefore.ToUniversalTime();launcherPid=$Launcher.mainPid;nodes=@();lastObservedUtc=$NotBefore.ToUniversalTime();anchor=$null}
+ $state=[ordered]@{install=$Install;account=$Account;notBefore=$NotBefore.ToUniversalTime();launcherPid=$Launcher.mainPid;nodes=@();lastObservedUtc=$NotBefore.ToUniversalTime();anchor=$null;lineageRejection=$null}
  if($Launcher.role-cne'CMD'-or$Launcher.handle-ne0){throw 'P2_LAUNCHER_CONTEXT_REQUIRED'}
  $at=[DateTime]::Parse($Launcher.startedUtc).ToUniversalTime();$state.nodes=@(ConvertTo-P2LineageNode $Launcher $state $at);$state.lastObservedUtc=$at
  $state
@@ -212,10 +266,14 @@ function Update-P2LaunchState($State,$Snapshot,[DateTime]$ObservedUtc){
    if(@($State.nodes|Where-Object{$_.mainPid-eq$row.mainPid}).Count){continue}
    if(@($State.nodes|Where-Object{$_.role-ceq$role}).Count){throw 'P2_UNIQUE_GUI_LINEAGE_REQUIRED'}
    $parentRole=$(if($role-ceq'BOOTSTRAP'){'CMD'}else{'BOOTSTRAP'});$parents=@($State.nodes|Where-Object{$_.role-ceq$parentRole-and$_.mainPid-eq$row.parentPid})
-   if($parents.Count-ne1){throw 'P2_LINEAGE_PARENT_UNPROVEN'};$parent=$parents[0];$born=[DateTime]::Parse($row.startedUtc).ToUniversalTime()
-   if($born-lt[DateTime]::Parse($parent.startedUtc).ToUniversalTime()){throw 'P2_LINEAGE_PARENT_UNPROVEN'}
+   if($parents.Count-ne1){Set-P2ParentRejection $State $safe $Snapshot $parentRole $parents 'PARENT_NOT_UNIQUE_OR_MISSING' $role;throw 'P2_LINEAGE_PARENT_UNPROVEN'};$parent=$parents[0];$born=[DateTime]::Parse($row.startedUtc).ToUniversalTime()
+   if($born-lt[DateTime]::Parse($parent.startedUtc).ToUniversalTime()){Set-P2ParentRejection $State $safe $Snapshot $parentRole $parents 'CHILD_BEFORE_PARENT' $role;throw 'P2_LINEAGE_PARENT_UNPROVEN'}
    $exit=Get-P2PinExitUtc $parent
-   if(($null-ne$exit-and$born-gt$exit)-or(!$parent.pinRetained-and$born-gt[DateTime]::Parse($parent.lastObservedUtc).ToUniversalTime())){throw 'P2_LINEAGE_PARENT_UNPROVEN'}
+   if(($null-ne$exit-and$born-gt$exit)-or(!$parent.pinRetained-and$born-gt[DateTime]::Parse($parent.lastObservedUtc).ToUniversalTime())){
+    $reason=$(if($null-ne$exit-and$born-gt$exit){'CHILD_AFTER_PARENT_EXIT'}else{'NO_RETAINED_PIN_OR_COVISIBILITY'})
+    Set-P2ParentRejection $State $safe $Snapshot $parentRole $parents 'PARENT_TEMPORAL_PROOF_MISSING' $role $exit -ExitWasRead -SubCondition $reason
+    throw 'P2_LINEAGE_PARENT_UNPROVEN'
+   }
    $State.nodes+=@($safe)
   }
  }
@@ -336,6 +394,7 @@ finally{
 }
 $result=[ordered]@{schemaVersion=1;kind='WB08_P2_READINESS_DIAGNOSTIC_RESULT';run='p2-readiness-diag-20261117-01';utc=[DateTime]::UtcNow.ToString('o');status='FAIL';maxStarts=1;starts=$script:P2Starts;maxSamples=1;samples=$script:P2Samples;anchor=$script:P2Anchor;verdict=$(if($observation){$observation.verdict}else{$null});close=$close;protection=[ordered]@{beforeVerified=($null-ne$before);afterVerified=($null-ne$after-and$after.protectionUnchanged-eq$true);oldDirectories=197;oldFiles=651;additionalRoots=2};error=$firstError;laterErrors=$laterErrors;forceUsed=$false;caseCreated=$false;businessReplayed=$false;fullR4PassClaimed=$false;nextRoundAllowed=$false;functionalAcceptance=$false;formalAcceptance=$false;distributionAllowed=$false;productionReady=$false}
 $result.launchLineage=$(if($script:P2LaunchState){@($script:P2LaunchState.nodes)}else{@()})
+$result.lineageRejection=if($null-ne$script:P2LaunchState){$script:P2LaunchState.lineageRejection}else{$null}
 if(!$firstError-and$laterErrors-is[array]-and$laterErrors.Count-eq0-and$observation-and(Test-P2CloseProof $close)-and$after.protectionUnchanged-eq$true){$result.status='DIAGNOSTIC_COMPLETED'}
 if($canWriteResult){Write-P2NewJson (Join-Path $Root 'result.json') $result}
 $result

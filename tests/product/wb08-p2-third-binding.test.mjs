@@ -10,6 +10,7 @@ const originalRun='p2-readiness-diag-20261117-01',previousRun='p2-readiness-diag
 const sourceCommit='aeddddbacb7fb0e4a8ff8f6e5bc19cf2d9de46ec';
 const evidence=path.resolve('artifacts/WB-08/p2-readiness-20261117');
 const previousTools=path.join(evidence,previousRun,'tools'),tools=path.join(evidence,run,'tools');
+const frozenDiagnostic=path.join(evidence,'p2-third-network-precheck-20261117-03','context-source.ps1');
 const guestBase=String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks`;
 const originalGuestRoot=guestBase+'\\'+originalRun,previousGuestRoot=guestBase+'\\'+previousRun,guestRoot=guestBase+'\\'+run;
 const originalOutput=String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-01`;
@@ -19,7 +20,6 @@ const previousNetworkRoot=String.raw`C:\Users\Public\Documents\WB08-Acceptance\t
 const protectedRoots=[...originalRoots,originalGuestRoot,previousGuestRoot,previousNetworkRoot];
 const required=['config.json','diagnose.ps1','readiness.ps1','driver.mjs','prepare.mjs','transport.mjs'];
 const canonical={
- 'diagnose.ps1':path.resolve('tools/wb08/p2-readiness/diagnose.ps1'),
  'readiness.ps1':path.resolve('tools/wb08/r4-round17/initial-readiness.ps1'),
  'driver.mjs':path.resolve('tools/wb08/p2-readiness/driver.mjs'),
  'prepare.mjs':path.resolve('tools/wb08/p2-readiness/prepare.mjs'),
@@ -45,11 +45,12 @@ test('P1 still matches its frozen bytes and known source hash before the third d
  assert.equal(sha(current),'6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850');
 });
 
-test('the third diagnostic derives from the repaired canonical tool with exactly nine reversible identity substitutions',()=>{
- const original=fs.readFileSync(canonical['diagnose.ps1']);
+test('the historical third diagnostic derives from its frozen AED source with exactly nine reversible identity substitutions',()=>{
+ const original=fs.readFileSync(frozenDiagnostic);
+ assert.equal(sha(original),'715b04b04f2b713a4b0096d3a27d42698e761e51f36eaffad274f9502702ef1d');
  const replacements=[[originalRun,run,6],[originalOutput,output,1],[originalRoots.join('|'),protectedRoots.join('|'),1],['additionalRoots=2','additionalRoots=5',1]];
  let expected=original.toString('utf8');
- for(const [before,after,count] of replacements){assert.equal(occurrences(expected,before),count,'canonical literal count: '+before);expected=expected.replaceAll(before,after);}
+ for(const [before,after,count] of replacements){assert.equal(occurrences(expected,before),count,'frozen source literal count: '+before);expected=expected.replaceAll(before,after);}
  const actual=readNew('diagnose.ps1');assert.deepEqual(actual,Buffer.from(expected,'utf8'),'no tool logic change may be hidden in the run binding');
  let restored=actual.toString('utf8');
  for(const [before,after,count] of [...replacements].reverse()){assert.equal(occurrences(restored,after),count,'third binding literal count: '+after);restored=restored.replaceAll(after,before);}

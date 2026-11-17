@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-OWNED-CLOSEOUT-20261117-02",
+  "argumentSha256": "73b771382f2d1ed77721c6785e8224988abdb1d55ad95d53254ca1909f140f29",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02';foreach($v in @(@('owned-closeout-probe.ps1','29b7aff5f7c5afd07d04a93ad2f5c62470ffb5381506515bebbbeb7164bea447'),@('owned-closeout-manifest.json','0f98bd018d2cc1c9d5cd39512b1ba3f95980a3b522baa1542fb0cf1412a9bc60'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'OWNED_CLOSE_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'owned-closeout-probe.ps1'),[Text.Encoding]::UTF8)))"
+}

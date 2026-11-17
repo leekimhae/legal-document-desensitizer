@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_P2_RETRY_HANDOFF_RESULT",
+  "run": "p2-readiness-diag-20261117-02",
+  "utc": "2026-11-17T04:02:46.089Z",
+  "status": "WINDOW_BINDING_FAILED_NO_UIA_SAMPLE",
+  "diagnosticAcceptance": "NOT_MET",
+  "sourceCommit": "3bb695b240fcfd6bd33beaca5fa21eb5f42a91c4",
+  "networkPrerequisite": {
+    "status": "P2_RETRY_OFFLINE_CONTEXT_PASS",
+    "context": {
+      "identity": "DESKTOP-NTBK127\\小李",
+      "session": 1,
+      "elevated": false,
+      "psVersion": "5.1.26100.9818",
+      "apartment": "STA",
+      "effectivePolicy": "Restricted",
+      "processPolicy": null,
+      "scopes": [
+        {
+          "scope": "MachinePolicy",
+          "policy": "Undefined"
+        },
+        {
+          "scope": "UserPolicy",
+          "policy": "Undefined"
+        },
+        {
+          "scope": "Process",
+          "policy": "Undefined"
+        },
+        {
+          "scope": "CurrentUser",
+          "policy": "Undefined"
+        },
+        {
+          "scope": "LocalMachine",
+          "policy": "Undefined"
+        }
+      ],
+      "commandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAJAByAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAB0AG8AbwBsAC0AYwBoAGUAYwBrAHMAXABwADIALQByAGUAdAByAHkALQBuAGUAdAB3AG8AcgBrAC0AcAByAGUAYwBoAGUAYwBrAC0AMgAwADIANgAxADEAMQA3AC0AMAAyAFwAcgBlAGEAZABiAGEAYwBrAC0AMAAyACcAOwBmAG8AcgBlAGEAYwBoACgAJAB2ACAAaQBuACAAQAAoAEAAKAAnAHAAcgBvAGIAZQAuAHAAcwAxACcALAAnAGUAZQA0AGIAMgBmADAAMgA0ADkANAA5AGYAYwA0ADAAMgBlAGQAYgBjAGUAZQAxADAANQAyAGIANwAwADAAYgAyAGUAZQBmADAAMwBhAGMANgA5AGIAMABjAGIAOQBjAGIANwA4AGEAYQA2ADYANQA1ADEANgBjADQAMQA3ADIAJwApACwAQAAoACcAbQBhAG4AaQBmAGUAcwB0AC4AagBzAG8AbgAnACwAJwBhAGMAMAA1AGIAZgBkADcANwA5ADEAYQBmAGIAMQBiADUANQA2ADkAZQA5AGIAMQA1AGYANgBjAGMAYQBjADMAYwAyAGYAYQAwAGIAOQA0ADEAYwA0AGYAOQA0AGMAYwA3ADcAMgA5AGUAMQA1ADYAZAA1AGMAMABjADAAZgAzACcAKQApACkAewBpAGYAKAAoAEcAZQB0AC0ARgBpAGwAZQBIAGEAcwBoACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAoAEoAbwBpAG4ALQBQAGEAdABoACAAJAByACAAJAB2AFsAMABdACkAIAAtAEEAbABnAG8AcgBpAHQAaABtACAAUwBIAEEAMgA1ADYAKQAuAEgAYQBzAGgALgBUAG8ATABvAHcAZQByAEkAbgB2AGEAcgBpAGEAbgB0ACgAKQAtAGMAbgBlACQAdgBbADEAXQApAHsAdABoAHIAbwB3ACAAJwBOAEUAVABXAE8AUgBLAF8AUgBFAEEARABCAEEAQwBLAF8AUwBIAEEAJwB9AH0AOwAmACAAKABbAHMAYwByAGkAcAB0AGIAbABvAGMAawBdADoAOgBDAHIAZQBhAHQAZQAoAFsASQBPAC4ARgBpAGwAZQBdADoAOgBSAGUAYQBkAEEAbABsAFQAZQB4AHQAKAAoAEoAbwBpAG4ALQBQAGEAdABoACAAJAByACAAJwBwAHIAbwBiAGUALgBwAHMAMQAnACkALABbAFQAZQB4AHQALgBFAG4AYwBvAGQAaQBuAGcAXQA6ADoAVQBUAEYAOAApACkAKQA="
+    },
+    "network": [
+      {
+        "name": "Ethernet0",
+        "status": "Disconnected"
+      }
+    ],
+    "agentChangedGuestNetworkConfiguration": false,
+    "userConfirmedVirtualCableDisconnected": true
+  },
+  "budget": {
+    "maxProductStarts": 1,
+    "productStarts": 1,
+    "maxUiaSamples": 1,
+    "uiaSamples": 0
+  },
+  "originalDiagnostic": {
+    "status": "FAIL",
+    "error": {
+      "stage": "WINDOW",
+      "code": "P2_OPERATION_UNAVAILABLE",
+      "type": "Microsoft.PowerShell.Commands.ProcessCommandException",
+      "hresult": -2146233087
+    },
+    "anchor": {
+      "mainPid": 9924,
+      "startedUtc": "2026-11-17T03:37:50.2046744Z",
+      "session": 1,
+      "exe": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+      "account": "DESKTOP-NTBK127\\小李",
+      "handle": 0,
+      "appName": "",
+      "parentPid": 10464,
+      "entry": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+      "launcherPid": 10464,
+      "launcher": "C:\\WINDOWS\\System32\\cmd.exe",
+      "parameters": "/d /c start-portable.cmd",
+      "run": "p2-readiness-diag-20261117-02",
+      "expectedApplicationName": "法律文书脱敏助手",
+      "bindingStage": "PROCESS"
+    },
+    "verdict": null,
+    "close": {
+      "status": "ALREADY_EXITED",
+      "normalCloseRequested": false,
+      "closeCalls": 0,
+      "forceUsed": false,
+      "anchor": {
+        "mainPid": 9924,
+        "startedUtc": "2026-11-17T03:37:50.2046744Z",
+        "session": 1,
+        "exe": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+        "account": "DESKTOP-NTBK127\\小李",
+        "handle": 0,
+        "appName": "",
+        "parentPid": 10464,
+        "entry": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+        "launcherPid": 10464,
+        "launcher": "C:\\WINDOWS\\System32\\cmd.exe",
+        "parameters": "/d /c start-portable.cmd",
+        "run": "p2-readiness-diag-20261117-02",
+        "expectedApplicationName": "法律文书脱敏助手",
+        "bindingStage": "PROCESS"
+      },
+      "before": null,
+      "remaining": [
+        {
+          "ProcessId": 10204,
+          "ParentProcessId": 9924,
+          "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+          "Name": "electron.exe"
+        },
+        {
+          "ProcessId": 10312,
+          "ParentProcessId": 10204,
+          "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+          "Name": "electron.exe"
+        },
+        {
+          "ProcessId": 3832,
+          "ParentProcessId": 10204,
+          "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+          "Name": "electron.exe"
+        },
+        {
+          "ProcessId": 11088,
+          "ParentProcessId": 10204,
+          "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+          "Name": "electron.exe"
+        },
+        {
+          "ProcessId": 8940,
+          "ParentProcessId": 10204,
+          "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+          "Name": "PathBroker.exe"
+        },
+        {
+          "ProcessId": 7932,
+          "ParentProcessId": 10204,
+          "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+          "Name": "PathBroker.exe"
+        }
+      ],
+      "remainingChecked": true,
+      "error": {
+        "stage": "CLOSE",
+        "code": "P2_NORMAL_CLOSE_INCOMPLETE",
+        "type": null,
+        "hresult": null
+      },
+      "remainingError": null
+    },
+    "protection": {
+      "beforeVerified": true,
+      "afterVerified": true,
+      "oldDirectories": 197,
+      "oldFiles": 651,
+      "additionalRoots": 3
+    }
+  },
+  "confirmedCurrentToolFault": "The diagnostic fixed its window binding to the early no-window process; the owned GUI descendant remained after that process exited.",
+  "r17BadNodeRootCause": "UNKNOWN_NOT_SAMPLED",
+  "treeDiagnostics": null,
+  "fieldCandidates": null,
+  "finalCloseout": {
+    "actualWindowAnchor": {
+      "mainPid": 10204,
+      "startedUtc": "2026-11-17T03:37:50.9851820Z",
+      "session": 1,
+      "exe": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+      "account": "DESKTOP-NTBK127\\小李",
+      "handle": 328550,
+      "appName": "卷宗工作台",
+      "parentPid": 9924
+    },
+    "close": {
+      "status": "CLOSED",
+      "normalCloseRequested": true,
+      "closeCalls": 1,
+      "forceUsed": false,
+      "anchor": {
+        "mainPid": 10204,
+        "startedUtc": "2026-11-17T03:37:50.9851820Z",
+        "session": 1,
+        "exe": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+        "account": "DESKTOP-NTBK127\\小李",
+        "handle": 328550,
+        "appName": "卷宗工作台",
+        "parentPid": 9924
+      },
+      "before": {
+        "mainPid": 10204,
+        "startedUtc": "2026-11-17T03:37:50.9851820Z",
+        "session": 1,
+        "exe": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+        "account": "DESKTOP-NTBK127\\小李",
+        "handle": 328550,
+        "appName": "卷宗工作台",
+        "parentPid": 9924
+      },
+      "remaining": [],
+      "remainingChecked": true,
+      "error": null,
+      "remainingError": null
+    },
+    "remaining": [],
+    "protectionVerified": true,
+    "oldDirectories": 197,
+    "oldFiles": 651,
+    "installPins": 5,
+    "additionalRoots": [
+      {
+        "root": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01",
+        "directories": 7,
+        "files": 103
+      },
+      {
+        "root": "C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次",
+        "directories": 3,
+        "files": 0
+      },
+      {
+        "root": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01",
+        "directories": 1,
+        "files": 17
+      }
+    ],
+    "networkAfter": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected"
+      }
+    ],
+    "temporaryTasksRemaining": [],
+    "forceUsed": false
+  },
+  "hostPreservation": {
+    "kind": "WB08_P2_RETRY_HOST_PRESERVATION_AFTER",
+    "utc": "2026-11-17T03:59:53.516Z",
+    "unchanged": true,
+    "directories": 506,
+    "files": 6741,
+    "extraFiles": 3,
+    "beforeSha256": "3700c0ec84b108b6931fd0533dee93dcae62a26123309c408193f286412d79e7",
+    "afterSha256": "3700c0ec84b108b6931fd0533dee93dcae62a26123309c408193f286412d79e7"
+  },
+  "manifestSha256": "dd85770929158f06574d790f08c9447fa6e619aa339938fe6869347fb8d03a57",
+  "bindingTests": {
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  "p1ReadinessUnchanged": true,
+  "canonicalP2ToolsUnchanged": true,
+  "fullR4Executed": false,
+  "round18Started": false,
+  "p3Started": false,
+  "nextStageAllowedWithoutApproval": false,
+  "nextMinimalPlan": [
+    "Approve a tool-only P3 change for cmd -> Node bootstrap -> GUI process handoff; retain the P1 verdict and product bytes.",
+    "Record source hashes and safe role/lineage fields; confirm a unique owned GUI window before freezing the PID/start/handle anchor.",
+    "Add synthetic handoff/foreign-process/PID-reuse/ambiguous-window/closeout-reading-failure regressions first; no VM during that local change.",
+    "A subsequent real sample needs a separately approved new P2 run and fresh claims; do not reuse run02 or call complete R4."
+  ]
+}

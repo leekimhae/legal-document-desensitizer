@@ -1,0 +1,129 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261117-02",
+    "utc":  "2026-11-17T03:38:18.4680173Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  1,
+    "maxSamples":  1,
+    "samples":  0,
+    "anchor":  {
+                   "mainPid":  9924,
+                   "startedUtc":  "2026-11-17T03:37:50.2046744Z",
+                   "session":  1,
+                   "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                   "account":  "DESKTOP-NTBK127\\小李",
+                   "handle":  0,
+                   "appName":  "",
+                   "parentPid":  10464,
+                   "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                   "launcherPid":  10464,
+                   "launcher":  "C:\\WINDOWS\\System32\\cmd.exe",
+                   "parameters":  "/d /c start-portable.cmd",
+                   "run":  "p2-readiness-diag-20261117-02",
+                   "expectedApplicationName":  "法律文书脱敏助手",
+                   "bindingStage":  "PROCESS"
+               },
+    "verdict":  null,
+    "close":  {
+                  "status":  "ALREADY_EXITED",
+                  "normalCloseRequested":  false,
+                  "closeCalls":  0,
+                  "forceUsed":  false,
+                  "anchor":  {
+                                 "mainPid":  9924,
+                                 "startedUtc":  "2026-11-17T03:37:50.2046744Z",
+                                 "session":  1,
+                                 "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                 "account":  "DESKTOP-NTBK127\\小李",
+                                 "handle":  0,
+                                 "appName":  "",
+                                 "parentPid":  10464,
+                                 "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                                 "launcherPid":  10464,
+                                 "launcher":  "C:\\WINDOWS\\System32\\cmd.exe",
+                                 "parameters":  "/d /c start-portable.cmd",
+                                 "run":  "p2-readiness-diag-20261117-02",
+                                 "expectedApplicationName":  "法律文书脱敏助手",
+                                 "bindingStage":  "PROCESS"
+                             },
+                  "before":  null,
+                  "remaining":  [
+                                    {
+                                        "ProcessId":  10204,
+                                        "ParentProcessId":  9924,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  10312,
+                                        "ParentProcessId":  10204,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  3832,
+                                        "ParentProcessId":  10204,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  11088,
+                                        "ParentProcessId":  10204,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  8940,
+                                        "ParentProcessId":  10204,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                                        "Name":  "PathBroker.exe"
+                                    },
+                                    {
+                                        "ProcessId":  7932,
+                                        "ParentProcessId":  10204,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                                        "Name":  "PathBroker.exe"
+                                    }
+                                ],
+                  "remainingChecked":  true,
+                  "error":  {
+                                "stage":  "CLOSE",
+                                "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                                "type":  null,
+                                "hresult":  null
+                            },
+                  "remainingError":  null
+              },
+    "protection":  {
+                       "beforeVerified":  true,
+                       "afterVerified":  true,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  3
+                   },
+    "error":  {
+                  "stage":  "WINDOW",
+                  "code":  "P2_OPERATION_UNAVAILABLE",
+                  "type":  "Microsoft.PowerShell.Commands.ProcessCommandException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+                        {
+                            "stage":  "CLOSE",
+                            "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                            "type":  null,
+                            "hresult":  null
+                        }
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false
+}

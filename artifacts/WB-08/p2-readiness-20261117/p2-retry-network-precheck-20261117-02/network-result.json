@@ -1,0 +1,57 @@
+{
+    "kind":  "WB08_P2_RETRY_NETWORK_PREREQUISITE",
+    "run":  "p2-readiness-diag-20261117-02",
+    "utc":  "2026-11-17T03:09:49.1322183Z",
+    "status":  "FAIL",
+    "computer":  "DESKTOP-NTBK127",
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "elevated":  false,
+                    "psVersion":  "5.1.26100.9818",
+                    "apartment":  "STA",
+                    "effectivePolicy":  "Restricted",
+                    "processPolicy":  null,
+                    "scopes":  [
+                                   {
+                                       "scope":  "MachinePolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "UserPolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "Process",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "CurrentUser",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "LocalMachine",
+                                       "policy":  "Undefined"
+                                   }
+                               ],
+                    "commandLine":  "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAJAByAD0AJwBDADoAXABVAHMAZQByAHMAXABQAHUAYgBsAGkAYwBcAEQAbwBjAHUAbQBlAG4AdABzAFwAVwBCADAAOAAtAEEAYwBjAGUAcAB0AGEAbgBjAGUAXAB0AG8AbwBsAC0AYwBoAGUAYwBrAHMAXABwADIALQByAGUAdAByAHkALQBuAGUAdAB3AG8AcgBrAC0AcAByAGUAYwBoAGUAYwBrAC0AMgAwADIANgAxADEAMQA3AC0AMAAyACcAOwBmAG8AcgBlAGEAYwBoACgAJAB2ACAAaQBuACAAQAAoAEAAKAAnAHAAcgBvAGIAZQAuAHAAcwAxACcALAAnADIAMwA0AGIAZgBkAGMAMgA5AGQAMwA3AGIAMAA5AGEAYwBlAGMAMwAzAGYANgA4ADEAMQBmADgAMAAzAGMAMQA3ADgAYgA3ADQAMwAzAGEAYQAwADQANQA1ADEAYQAxAGUAMQA1AGYAYQAwADIAMABhADUAOAAwADIAYgA1ADMAJwApACwAQAAoACcAbQBhAG4AaQBmAGUAcwB0AC4AagBzAG8AbgAnACwAJwBjAGIANABmADIAYQBkADEAZAAyADIAMwA4ADMANwA1AGUAOAA5AGMAZQBmADAANAA1ADMAYgBjADkAZgA0ADgAZQBkADAANQA5ADkANwA5ADEAOAA1ADQAMwAwAGEANQAwADIAMwBkADQAYwBmADMANgA0ADIAYwAyADkAMwBmACcAKQApACkAewBpAGYAKAAoAEcAZQB0AC0ARgBpAGwAZQBIAGEAcwBoACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAoAEoAbwBpAG4ALQBQAGEAdABoACAAJAByACAAJAB2AFsAMABdACkAIAAtAEEAbABnAG8AcgBpAHQAaABtACAAUwBIAEEAMgA1ADYAKQAuAEgAYQBzAGgALgBUAG8ATABvAHcAZQByAEkAbgB2AGEAcgBpAGEAbgB0ACgAKQAtAGMAbgBlACQAdgBbADEAXQApAHsAdABoAHIAbwB3ACAAJwBOAEUAVABXAE8AUgBLAF8AUABSAEUAQwBIAEUAQwBLAF8AUwBIAEEAJwB9AH0AOwAmACAAKABbAHMAYwByAGkAcAB0AGIAbABvAGMAawBdADoAOgBDAHIAZQBhAHQAZQAoAFsASQBPAC4ARgBpAGwAZQBdADoAOgBSAGUAYQBkAEEAbABsAFQAZQB4AHQAKAAoAEoAbwBpAG4ALQBQAGEAdABoACAAJAByACAAJwBwAHIAbwBiAGUALgBwAHMAMQAnACkALABbAFQAZQB4AHQALgBFAG4AYwBvAGQAaQBuAGcAXQA6ADoAVQBUAEYAOAApACkAKQA="
+                },
+    "network":  [
+                    {
+                        "name":  "Ethernet0",
+                        "status":  "Up"
+                    }
+                ],
+    "candidateProcesses":  [
+
+                           ],
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "networkChanged":  false,
+    "error":  {
+                  "stage":  "NETWORK_PREREQUISITE",
+                  "code":  "P2_OPERATION_UNAVAILABLE",
+                  "type":  "System.Management.Automation.PSArgumentException",
+                  "hresult":  -2147024809
+              }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "WB08_P2_HOST_PREFLIGHT",
+  "run": "p2-readiness-diag-20261117-02",
+  "files": 6,
+  "manifestSha256": "dd85770929158f06574d790f08c9447fa6e619aa339938fe6869347fb8d03a57",
+  "vmActions": 0,
+  "utc": "2026-11-17T03:34:22.767Z",
+  "oldHostDirectories": 506,
+  "oldHostFiles": 6741,
+  "extraOldHostFiles": 3,
+  "oldGuestDirectories": 197,
+  "oldGuestFiles": 651,
+  "additionalGuestRoots": 3,
+  "negativeTests": [
+    {
+      "name": "actual-retry-closure-missing-helper",
+      "rejected": true
+    },
+    {
+      "name": "actual-retry-root-collision",
+      "rejected": true
+    }
+  ],
+  "productStarts": 0,
+  "samples": 0
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_P2_RETRY_FINAL_LOCAL_VALIDATION",
+  "run": "p2-readiness-diag-20261117-02",
+  "utc": "2026-11-17T04:09:21.297Z",
+  "tests": {
+    "binding": {
+      "file": "tests/product/wb08-p2-retry-binding.test.mjs",
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "phase": "before-dispatch",
+      "redBeforeSnapshot": true
+    },
+    "evidence": {
+      "file": "tests/product/wb08-p2-retry-evidence.test.mjs",
+      "cases": 8,
+      "initialPass": 7,
+      "initialFailure": "fixture expected timestamp omitted a trailing zero present in the immutable original",
+      "correction": "expected timestamp only; originals unchanged",
+      "targetedRerunPass": 2,
+      "finalFail": 0,
+      "skipped": 0
+    },
+    "navigation": {
+      "file": "tests/product/project-navigation.test.mjs",
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "navigationBytes": 8156
+    },
+    "distinctPassedCases": 22
+  },
+  "parser": {
+    "runtime": "Windows PowerShell 5.1",
+    "encoding": "strict UTF-8",
+    "method": "Parser::ParseInput",
+    "fullSourceAndDispatchTextsPassed": 5,
+    "topLevelProductInvocation": false
+  },
+  "nodeSyntax": "PASS",
+  "scopedOxlint": "PASS",
+  "canonicalToolsUnchanged": true,
+  "p1VerdictUnchanged": true,
+  "old29ToolTestsRerun": false,
+  "evidenceIndependentReview": "PASS; report function names corrected to actual Find-P2EarlyAnchor and Get-P2WindowAnchor",
+  "actualOutcome": {
+    "productStarts": 1,
+    "uiaSamples": 0,
+    "originalStatus": "FAIL",
+    "originalErrorStage": "WINDOW",
+    "independentGuiNormalCloseCalls": 1,
+    "forceUsed": false,
+    "finalRemaining": [],
+    "temporaryTasksRemaining": [],
+    "r17BadNodeCause": "UNKNOWN",
+    "diagnosticAcceptance": "NOT_MET",
+    "p3Started": false,
+    "round18Started": false
+  },
+  "archiveVerification": "separate archive-verification.json validates exact members, sizes, independently computed CRC32, per-member SHA256 and zip SHA256"
+}

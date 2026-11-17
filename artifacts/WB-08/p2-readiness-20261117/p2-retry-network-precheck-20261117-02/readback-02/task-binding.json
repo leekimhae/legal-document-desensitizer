@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-NETWORK-READBACK-20261117-02",
+  "argumentSha256": "c1fbd7518f49bdd6c460b8fd51ff112345f159fb633084374987ed542c943218",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-retry-network-precheck-20261117-02\\readback-02';foreach($v in @(@('probe.ps1','ee4b2f024949fc402edbcee1052b700b2eef03ac69b0cb9cb78aa665516c4172'),@('manifest.json','ac05bfd7791afb1b5569e9b15f6ccac3c2fa0b941c4f94cc7729e156d5c0c0f3'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'NETWORK_READBACK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.Encoding]::UTF8)))"
+}

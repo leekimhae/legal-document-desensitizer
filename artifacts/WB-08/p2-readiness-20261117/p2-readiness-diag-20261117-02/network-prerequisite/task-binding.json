@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-NETWORK-PRECHECK-20261117-02",
+  "argumentSha256": "f1e619325a2525f89489a5d447ca96936f574ad4d78999b9db7d9eb935500148",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-retry-network-precheck-20261117-02';foreach($v in @(@('probe.ps1','234bfdc29d37b09acec33f6811f803c178b7433aa04551a1e15fa020a5802b53'),@('manifest.json','cb4f2ad1d2238375e89cef0453bc9f48ed059979185430a5023d4cf3642c293f'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'NETWORK_PRECHECK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.Encoding]::UTF8)))"
+}

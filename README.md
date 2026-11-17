@@ -2,7 +2,7 @@
 
 > 当前阶段：P00-P03、T04.1-T04.5、T05-T09（含 T08.4）已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 已完成（本机合成验收）；WB-04b 已完成（本机合成验收）；WB-04 发布链已收口（本机合成））；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
 
-WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[重新收口验证](docs/verification/WB-07-验收.md)。WB-08：[第17次结果](docs/verification/WB08-R4-第17次完整复测-20261116.md)：第1步工具就绪FAIL、2–10 UNKNOWN，未开18；[P2保护定位](docs/verification/WB08-P2-保护缺项定位-20261117.md)865项仅缺旧01输出目录，未修复；04仍FAIL，已停待批新P2。distributionAllowed=false，WB-09待验。
+WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[重新收口验证](docs/verification/WB-07-验收.md)。WB-08：[第17次结果](docs/verification/WB08-R4-第17次完整复测-20261116.md)：第1步工具就绪FAIL、2–10 UNKNOWN，未开18；[P2清单修补](docs/verification/WB08-P2-保护清单本地修补-20261117.md)已删旧01缺根，余864项不变；04仍FAIL，停待批准第五次。distributionAllowed=false，WB-09待验。
 
 Windows 本地离线脱敏工具，由律师复核；正式产品为 Electron/React/TypeScript/受控 Python，网页 Demo 仅用虚构数据。
 

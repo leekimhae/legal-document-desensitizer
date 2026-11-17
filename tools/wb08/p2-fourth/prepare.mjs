@@ -9,6 +9,7 @@ export const guestRoot=String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool
 export const outputRoot=String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-04`;
 export const required=['config.json','diagnose.ps1','readiness.ps1','driver.mjs','prepare.mjs','transport.mjs','recorder.ps1','provider.ps1','runner.ps1','entry.ps1','native-entry.ps1','query-pin.cs','process-snapshot.cs','window-metadata.cs'];
 export const recorderDefaults=Object.freeze({pollMs:20,maxGapMs:100,maxCallMs:100,maxCaptureMs:1500,maxFrames:50,maxPins:32,maxRecords:200});
+// P2-01 failed admission; the user confirmed its output was never created, so it is not old evidence.
 export const protectedRoots=Object.freeze([
  String.raw`C:\Users\Public\Documents\WB08-Acceptance\results\full17-20261116-01`,
  String.raw`C:\Users\小李\Desktop\WB08虚拟机输出-R4-20261113-第17次`,
@@ -19,7 +20,6 @@ export const protectedRoots=Object.freeze([
  String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-03`,
  String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-third-network-precheck-20261117-03`,
  String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\source-availability-20261117-01`,
- String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-01`,
  String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-02`,
  String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-fourth-network-precheck-20261117-04`,
 ]);

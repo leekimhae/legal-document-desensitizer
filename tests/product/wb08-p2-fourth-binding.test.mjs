@@ -23,7 +23,6 @@ function fixture(t){
   String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-03`,
   String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-third-network-precheck-20261117-03`,
   String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\source-availability-20261117-01`,
-  String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-01`,
   String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-02`,
   String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-fourth-network-precheck-20261117-04`,
  );

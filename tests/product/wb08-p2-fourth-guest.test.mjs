@@ -67,8 +67,8 @@ test('close wrapper Dispose failure retains private ownership until session clea
  assert.equal(r.close.status,'UNKNOWN');assert.equal(r.retained,1);assert.equal(r.first.callerCleanup.verified,false);assert.equal(r.last.callerCleanup.verified,true);assert.equal(r.remaining,0);assert.equal(r.disposes,3);assert.doesNotMatch(JSON.stringify(r),/PRIVATE|"process"/iu);
 });
 
-test('new guards bind only04 fourteen dependencies twelve frozen roots and fixed recorder budgets',()=>{
- const r=ps(`@{run04=($source-match"p2-readiness-diag-20261117-04");manifest14=($source-match'Count-ne14');root15=($source-match'Count-ne15');roots12=($source-match'additionalRoots=12');recorder=($source-match'pollMs=20;maxGapMs=100;maxCallMs=100;maxCaptureMs=1500;maxFrames=50;maxPins=32;maxRecords=200');reports=($source-match'recorder-report.json'-and$source-match'close-proof.json')}|ConvertTo-Json`);
+test('new guards bind only04 fourteen dependencies eleven required roots and fixed recorder budgets',()=>{
+ const r=ps(`@{run04=($source-match"p2-readiness-diag-20261117-04");manifest14=($source-match'Count-ne14');root15=($source-match'Count-ne15');roots11=(@(Get-P2FourthAdditionalRoots).Count-eq11-and$source-match'additionalRoots=11');recorder=($source-match'pollMs=20;maxGapMs=100;maxCallMs=100;maxCaptureMs=1500;maxFrames=50;maxPins=32;maxRecords=200');reports=($source-match'recorder-report.json'-and$source-match'close-proof.json')}|ConvertTo-Json`);
  assert.ok(Object.values(r).every(Boolean),JSON.stringify(r));
 });
 

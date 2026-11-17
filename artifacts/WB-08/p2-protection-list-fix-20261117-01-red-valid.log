@@ -1,0 +1,186 @@
+TAP version 13
+# Subtest: canonical protection list removes only the never-created P2-01 output and retains all other 864 rows
+not ok 1 - canonical protection list removes only the never-created P2-01 output and retains all other 864 rows
+  ---
+  duration_ms: 1.515
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-protection-list.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01',
+        'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次',
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01',
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02',
+    ...
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\source-availability-20261117-01',
+    +   'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-01',
+        'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-02',
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01'
+    1: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次'
+    2: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01'
+    3: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02'
+    4: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-retry-network-precheck-20261117-02'
+    5: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-03'
+    6: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-03'
+    7: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-third-network-precheck-20261117-03'
+    8: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\source-availability-20261117-01'
+    9: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-02'
+    10: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04'
+  actual:
+    0: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01'
+    1: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次'
+    2: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01'
+    3: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02'
+    4: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-retry-network-precheck-20261117-02'
+    5: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-03'
+    6: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-03'
+    7: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-third-network-precheck-20261117-03'
+    8: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\source-availability-20261117-01'
+    9: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-01'
+    10: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-02'
+    11: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:23:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: host preflight accepts the exact corrected list using only pure command generation
+not ok 2 - host preflight accepts the exact corrected list using only pure command generation
+  ---
+  duration_ms: 0.8235
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-protection-list.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception.
+    Actual message: "P2_SCOPE"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'P2_SCOPE'
+  stack: |-
+    fail (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/p2-fourth/prepare.mjs:26:25)
+    scope (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/p2-fourth/prepare.mjs:28:622)
+    taskCommand (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb08/p2-fourth/prepare.mjs:70:2)
+    command (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:12:23)
+    file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:37:26
+    getActual (node:assert:611:5)
+    strict.doesNotThrow (node:assert:779:32)
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:37:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:37:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: host preflight rejects restoring the excluded root or changing any remaining root or its order
+not ok 3 - host preflight rejects restoring the excluded root or changing any remaining root or its order
+  ---
+  duration_ms: 0.9886
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-protection-list.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: restore never-created output'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:41:121)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: PS5.1 guard accepts only the exact eleven-root list with filesystem dependencies replaced by fakes
+not ok 4 - PS5.1 guard accepts only the exact eleven-root list with filesystem dependencies replaced by fakes
+  ---
+  duration_ms: 843.7957
+  type: 'test'
+  location: 'E:\\CodexData\\Projects\\2026案件脱敏软件\\tests\\product\\wb08-p2-protection-list.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01',
+        'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次',
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01',
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02',
+    ...
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\source-availability-20261117-01',
+    +   'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-01',
+        'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-02',
+        'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01'
+    1: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次'
+    2: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01'
+    3: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02'
+    4: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-retry-network-precheck-20261117-02'
+    5: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-03'
+    6: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-03'
+    7: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-third-network-precheck-20261117-03'
+    8: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\source-availability-20261117-01'
+    9: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-02'
+    10: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04'
+  actual:
+    0: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\results\\full17-20261116-01'
+    1: 'C:\\Users\\小李\\Desktop\\WB08虚拟机输出-R4-20261113-第17次'
+    2: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-01'
+    3: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-02'
+    4: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-retry-network-precheck-20261117-02'
+    5: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261117-03'
+    6: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-03'
+    7: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-third-network-precheck-20261117-03'
+    8: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\source-availability-20261117-01'
+    9: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-01'
+    10: 'C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261117-02'
+    11: 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-fourth-network-precheck-20261117-04'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-protection-list.test.mjs:56:70)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 947.4972

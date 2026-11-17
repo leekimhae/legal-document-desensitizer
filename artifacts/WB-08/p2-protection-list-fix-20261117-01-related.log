@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: the fresh fourth closure pins all fourteen files and preserves frozen P1 and old protection pins
+ok 1 - the fresh fourth closure pins all fourteen files and preserves frozen P1 and old protection pins
+  ---
+  duration_ms: 368.2433
+  type: 'test'
+  ...
+# Subtest: missing recorder.ps1 prevents creation of a partial fourth closure
+ok 2 - missing recorder.ps1 prevents creation of a partial fourth closure
+  ---
+  duration_ms: 5.3076
+  type: 'test'
+  ...
+# Subtest: missing provider.ps1 prevents creation of a partial fourth closure
+ok 3 - missing provider.ps1 prevents creation of a partial fourth closure
+  ---
+  duration_ms: 4.9843
+  type: 'test'
+  ...
+# Subtest: missing runner.ps1 prevents creation of a partial fourth closure
+ok 4 - missing runner.ps1 prevents creation of a partial fourth closure
+  ---
+  duration_ms: 5.0904
+  type: 'test'
+  ...
+# Subtest: missing entry.ps1 prevents creation of a partial fourth closure
+ok 5 - missing entry.ps1 prevents creation of a partial fourth closure
+  ---
+  duration_ms: 5.0239
+  type: 'test'
+  ...
+# Subtest: missing native-entry.ps1 prevents creation of a partial fourth closure
+ok 6 - missing native-entry.ps1 prevents creation of a partial fourth closure
+  ---
+  duration_ms: 5.9519
+  type: 'test'
+  ...
+# Subtest: missing query-pin.cs prevents creation of a partial fourth closure
+ok 7 - missing query-pin.cs prevents creation of a partial fourth closure
+  ---
+  duration_ms: 5.0807
+  type: 'test'
+  ...
+# Subtest: missing process-snapshot.cs prevents creation of a partial fourth closure
+ok 8 - missing process-snapshot.cs prevents creation of a partial fourth closure
+  ---
+  duration_ms: 4.6798
+  type: 'test'
+  ...
+# Subtest: missing window-metadata.cs prevents creation of a partial fourth closure
+ok 9 - missing window-metadata.cs prevents creation of a partial fourth closure
+  ---
+  duration_ms: 4.8844
+  type: 'test'
+  ...
+# Subtest: fourth binding rejects run drift before any write
+ok 10 - fourth binding rejects run drift before any write
+  ---
+  duration_ms: 3.7799
+  type: 'test'
+  ...
+# Subtest: fourth binding rejects guestRoot drift before any write
+ok 11 - fourth binding rejects guestRoot drift before any write
+  ---
+  duration_ms: 4.2837
+  type: 'test'
+  ...
+# Subtest: fourth binding rejects outputRoot drift before any write
+ok 12 - fourth binding rejects outputRoot drift before any write
+  ---
+  duration_ms: 3.9112
+  type: 'test'
+  ...
+# Subtest: fourth binding rejects budget drift before any write
+ok 13 - fourth binding rejects budget drift before any write
+  ---
+  duration_ms: 5.6374
+  type: 'test'
+  ...
+# Subtest: case-insensitive labels and existing roots cannot overwrite previous evidence
+ok 14 - case-insensitive labels and existing roots cannot overwrite previous evidence
+  ---
+  duration_ms: 11.1277
+  type: 'test'
+  ...
+# Subtest: fourth scope rejects recorder weakening before creating output
+ok 15 - fourth scope rejects recorder weakening before creating output
+  ---
+  duration_ms: 5.4971
+  type: 'test'
+  ...
+# Subtest: fourth scope rejects recorderPoll weakening before creating output
+ok 16 - fourth scope rejects recorderPoll weakening before creating output
+  ---
+  duration_ms: 4.1105
+  type: 'test'
+  ...
+# Subtest: fourth scope rejects directories weakening before creating output
+ok 17 - fourth scope rejects directories weakening before creating output
+  ---
+  duration_ms: 3.197
+  type: 'test'
+  ...
+# Subtest: fourth scope rejects files weakening before creating output
+ok 18 - fourth scope rejects files weakening before creating output
+  ---
+  duration_ms: 3.1132
+  type: 'test'
+  ...
+# Subtest: fourth scope rejects installPins weakening before creating output
+ok 19 - fourth scope rejects installPins weakening before creating output
+  ---
+  duration_ms: 2.7945
+  type: 'test'
+  ...
+# Subtest: a changed recorder pin and an unlisted file invalidate preflight
+ok 20 - a changed recorder pin and an unlisted file invalidate preflight
+  ---
+  duration_ms: 32.0593
+  type: 'test'
+  ...
+# Subtest: dispatch and cleanup bind the exact fourth identity without changing policy or privileges
+ok 21 - dispatch and cleanup bind the exact fourth identity without changing policy or privileges
+  ---
+  duration_ms: 3.6872
+  type: 'test'
+  ...
+# Subtest: transport return inventory includes the recorder and actual-close receipts
+ok 22 - transport return inventory includes the recorder and actual-close receipts
+  ---
+  duration_ms: 3.0183
+  type: 'test'
+  ...
+# Subtest: new host modules parse without evaluating their driver entry points
+ok 23 - new host modules parse without evaluating their driver entry points
+  ---
+  duration_ms: 244.9121
+  type: 'test'
+  ...
+# Subtest: PS5.1 parses the generated bootstrap registration and normal task cleanup without executing them
+ok 24 - PS5.1 parses the generated bootstrap registration and normal task cleanup without executing them
+  ---
+  duration_ms: 364.2532
+  type: 'test'
+  ...
+# Subtest: actual retained GUI exit and independent recorder/caller cleanup permit normal task removal
+ok 25 - actual retained GUI exit and independent recorder/caller cleanup permit normal task removal
+  ---
+  duration_ms: 0.8602
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven recorder even with an empty process snapshot
+ok 26 - task cleanup rejects unproven recorder even with an empty process snapshot
+  ---
+  duration_ms: 0.5748
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven callerCleanup even with an empty process snapshot
+ok 27 - task cleanup rejects unproven callerCleanup even with an empty process snapshot
+  ---
+  duration_ms: 0.4003
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven proof even with an empty process snapshot
+ok 28 - task cleanup rejects unproven proof even with an empty process snapshot
+  ---
+  duration_ms: 0.3857
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven pid even with an empty process snapshot
+ok 29 - task cleanup rejects unproven pid even with an empty process snapshot
+  ---
+  duration_ms: 0.3827
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven birth even with an empty process snapshot
+ok 30 - task cleanup rejects unproven birth even with an empty process snapshot
+  ---
+  duration_ms: 0.3557
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven source even with an empty process snapshot
+ok 31 - task cleanup rejects unproven source even with an empty process snapshot
+  ---
+  duration_ms: 0.3466
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven exited even with an empty process snapshot
+ok 32 - task cleanup rejects unproven exited even with an empty process snapshot
+  ---
+  duration_ms: 0.3415
+  type: 'test'
+  ...
+# Subtest: task cleanup rejects unproven time even with an empty process snapshot
+ok 33 - task cleanup rejects unproven time even with an empty process snapshot
+  ---
+  duration_ms: 0.3289
+  type: 'test'
+  ...
+# Subtest: a zero-start explicit readiness refusal permits task cleanup without becoming a diagnostic success
+ok 34 - a zero-start explicit readiness refusal permits task cleanup without becoming a diagnostic success
+  ---
+  duration_ms: 0.6337
+  type: 'test'
+  ...
+# Subtest: task cleanup requires separately returned recorder and close receipts to match the embedded proofs
+ok 35 - task cleanup requires separately returned recorder and close receipts to match the embedded proofs
+  ---
+  duration_ms: 0.5444
+  type: 'test'
+  ...
+# Subtest: the full fourth wrapper parses on PS5.1 and uses one recorder startup original cmd and P1 sample
+ok 36 - the full fourth wrapper parses on PS5.1 and uses one recorder startup original cmd and P1 sample
+  ---
+  duration_ms: 468.8389
+  type: 'test'
+  ...
+# Subtest: P1 selected definitions retain byte-identical sample implementation and field diagnostics
+ok 37 - P1 selected definitions retain byte-identical sample implementation and field diagnostics
+  ---
+  duration_ms: 541.7206
+  type: 'test'
+  ...
+# Subtest: the real startup-attempt counter is spent immediately before the original startup and cannot retry
+ok 38 - the real startup-attempt counter is spent immediately before the original startup and cannot retry
+  ---
+  duration_ms: 395.8641
+  type: 'test'
+  ...
+# Subtest: one P1 observation preserves tree field and visibility diagnostics without resampling
+ok 39 - one P1 observation preserves tree field and visibility diagnostics without resampling
+  ---
+  duration_ms: 438.3245
+  type: 'test'
+  ...
+# Subtest: P1 verdict sees original values before the safe output envelope removes raw command and field strings
+ok 40 - P1 verdict sees original values before the safe output envelope removes raw command and field strings
+  ---
+  duration_ms: 456.7266
+  type: 'test'
+  ...
+# Subtest: normal close retains same PID birth query pin proves actual exit and closes the wrapper once
+ok 41 - normal close retains same PID birth query pin proves actual exit and closes the wrapper once
+  ---
+  duration_ms: 485.4347
+  type: 'test'
+  ...
+# Subtest: normal close drift failure stays UNKNOWN and preserves its first error
+ok 42 - normal close drift failure stays UNKNOWN and preserves its first error
+  ---
+  duration_ms: 468.8143
+  type: 'test'
+  ...
+# Subtest: normal close residual failure stays UNKNOWN and preserves its first error
+ok 43 - normal close residual failure stays UNKNOWN and preserves its first error
+  ---
+  duration_ms: 491.0975
+  type: 'test'
+  ...
+# Subtest: close wrapper Dispose failure retains private ownership until session cleanup can retry normally
+ok 44 - close wrapper Dispose failure retains private ownership until session cleanup can retry normally
+  ---
+  duration_ms: 508.4491
+  type: 'test'
+  ...
+# Subtest: new guards bind only04 fourteen dependencies eleven required roots and fixed recorder budgets
+ok 45 - new guards bind only04 fourteen dependencies eleven required roots and fixed recorder budgets
+  ---
+  duration_ms: 397.0366
+  type: 'test'
+  ...
+# Subtest: the concrete fourth capture helper integrates the actual runner and native callback bundle using only fake sources
+ok 46 - the concrete fourth capture helper integrates the actual runner and native callback bundle using only fake sources
+  ---
+  duration_ms: 969.9677
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6925.5792

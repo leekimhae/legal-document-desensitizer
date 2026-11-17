@@ -1,0 +1,55 @@
+{
+  "kind": "WB08_P2_PROTECTION_LIST_LOCAL_VERIFICATION",
+  "sourcePins": [
+    {
+      "path": "tools/wb08/p2-fourth/prepare.mjs",
+      "sha256": "d888a89e0224c4964f86fb65f580c21bf0cefaaea16e30dff6678d1fabd5902f"
+    },
+    {
+      "path": "tools/wb08/p2-fourth/diagnose.ps1",
+      "sha256": "b2d41cec75f4ae2f9c6446b1332608acb24c833fb3e1224de34647bbe4071907"
+    },
+    {
+      "path": "tests/product/wb08-p2-protection-list.test.mjs",
+      "sha256": "5eac6ee68e1fda14688d38ec492f10484ab4d914d247081958ebae8e44d5c2a2"
+    },
+    {
+      "path": "tests/product/wb08-p2-fourth-binding.test.mjs",
+      "sha256": "a0789d0fe2997f637ea67711908c8a882ce8e16ec2acea23cff5933c12e4b63c"
+    },
+    {
+      "path": "tests/product/wb08-p2-fourth-guest.test.mjs",
+      "sha256": "aa0606f6fc5b817a065233ba2c4c675a8a683f76f34cb0eb3087fb441f5ff6ec"
+    }
+  ],
+  "effectiveRed": {
+    "file": "artifacts/WB-08/p2-protection-list-fix-20261117-01-red-valid.log",
+    "exit": 1,
+    "failed": 4
+  },
+  "green": {
+    "newPassed": 4,
+    "relatedPassed": 46,
+    "navigationPassed": 5,
+    "lintExit": 0
+  },
+  "review": {
+    "status": "PASS",
+    "unresolved": 0,
+    "remainingRows": 864,
+    "uniquePaths": 859,
+    "duplicateOccurrences": 5,
+    "additionalRoots": 11,
+    "historicalToolsUnchanged": true
+  },
+  "boundaries": {
+    "vmCalls": 0,
+    "actualProductStarts": 0,
+    "newP2IdentityCreated": false,
+    "guestDirectoryRepair": false,
+    "budgetChanged": false,
+    "claimReused": false,
+    "nextP2Allowed": false,
+    "nextStageAllowed": false
+  }
+}

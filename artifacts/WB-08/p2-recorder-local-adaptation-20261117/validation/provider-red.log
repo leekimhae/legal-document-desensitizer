@@ -1,0 +1,408 @@
+✖ provider projects full snapshot and capability probe while normal release leaves no own resources (1.5598ms)
+✖ failed acquire plus close is privately retained until cleanup retry succeeds (0.3102ms)
+✖ snapshot close failure stays in registry until normal cleanup succeeds (0.2378ms)
+✖ snapshot read plus close failure stays in registry until normal cleanup succeeds (0.2453ms)
+✖ cleanup continues after one recovery resource refuses close (0.2837ms)
+✖ active proof keeps the UTC lower bound from before Wait rather than a post-call stamp (0.3173ms)
+✖ signaled proof uses same-handle exit time even when exit occurs during the check (0.2391ms)
+✖ exit backwards cannot return a usable life proof (0.3155ms)
+✖ exit slow cannot return a usable life proof (0.335ms)
+✖ metadata classifies the old bootstrap whitelist and projects only safe bound scalars (0.3288ms)
+✖ metadata rejects pid drift without returning raw metadata (0.26ms)
+✖ metadata rejects birth drift without returning raw metadata (0.2268ms)
+✖ metadata rejects parent drift without returning raw metadata (0.6806ms)
+✖ metadata rejects account drift without returning raw metadata (0.2708ms)
+✖ metadata rejects session drift without returning raw metadata (0.1859ms)
+✖ metadata rejects exe drift without returning raw metadata (0.2244ms)
+✖ metadata rejects window drift without returning raw metadata (0.1596ms)
+✖ metadata rejects argument drift without returning raw metadata (0.1502ms)
+✖ metadata rejects scalar drift without returning raw metadata (0.1476ms)
+✖ remaining distinguishes unclosed own pins from failed recovery snapshots (0.2004ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 0
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.3837
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:45:1
+✖ provider projects full snapshot and capability probe while normal release leaves no own resources (1.5598ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:50:1
+✖ failed acquire plus close is privately retained until cleanup retry succeeds (0.3102ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:51:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:55:35
+✖ snapshot close failure stays in registry until normal cleanup succeeds (0.2378ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:55:35
+✖ snapshot read plus close failure stays in registry until normal cleanup succeeds (0.2453ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:60:1
+✖ cleanup continues after one recovery resource refuses close (0.2837ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:65:1
+✖ active proof keeps the UTC lower bound from before Wait rather than a post-call stamp (0.3173ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:70:1
+✖ signaled proof uses same-handle exit time even when exit occurs during the check (0.2391ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:71:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:75:40
+✖ exit backwards cannot return a usable life proof (0.3155ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:76:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:75:40
+✖ exit slow cannot return a usable life proof (0.335ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:76:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:80:1
+✖ metadata classifies the old bootstrap whitelist and projects only safe bound scalars (0.3288ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:81:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects pid drift without returning raw metadata (0.26ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects birth drift without returning raw metadata (0.2268ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects parent drift without returning raw metadata (0.6806ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects account drift without returning raw metadata (0.2708ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects session drift without returning raw metadata (0.1859ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects exe drift without returning raw metadata (0.2244ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects window drift without returning raw metadata (0.1596ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects argument drift without returning raw metadata (0.1502ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:85:99
+✖ metadata rejects scalar drift without returning raw metadata (0.1476ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-provider.test.mjs:90:1
+✖ remaining distinguishes unclosed own pins from failed recovery snapshots (0.2004ms)
+  AssertionError [ERR_ASSERTION]: P2_REAL_PROVIDER_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:37:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-provider.test.mjs:91:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

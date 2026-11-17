@@ -1,0 +1,16 @@
+TRANSCRIPT-DERIVED SUMMARY; NOT A RAW EXECUTION LOG.
+
+Command: node --test tests/product/wb08-p2-recorder-runner.test.mjs
+Observed result: exit 0; tests 20; pass 20; fail 0; duration 16137.9857 ms.
+Tool receipt: initial chunk af2f3e, exec session 31859; completion chunk de9479.
+
+Coverage includes independent READY polling; startup refusal; one permit/launch;
+capture before caller handoff; exact duplicate CMD reconciliation; rejected and
+accepted caller ownership; failed cleanup/retry; lost exact-command ack recovery;
+accepted detach retry; concurrent invocation refusal; bounded legacy wait;
+pre-provider startup failure; detached reports; anchor context substitution;
+terminal Stop queue admission/drain ownership acknowledgement.
+
+All executions used local injected fixtures and PS5.1 runspaces only.
+No real native provider/source, product, VM, UIA sampling, run/manifest or claim.
+No additional final20 execution was performed solely to obtain a raw log.

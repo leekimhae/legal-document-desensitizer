@@ -1,0 +1,37 @@
+✔ caller starts once pins before metadata and normally disposes the launch wrapper (466.4746ms)
+✔ one callback bundle refuses a second original-entry launch (446.6007ms)
+✔ accepted handoff detaches caller tracking and caller cleanup never releases the worker pin (450.0001ms)
+✔ returned ownership without an acknowledgement stays private and unverified (452.9443ms)
+✔ partial metadata failure normally releases its acquired pin (452.8992ms)
+✔ partial metadata failure retains a refused release for retry (469.1866ms)
+✔ a wrapper that refuses Dispose stays privately recoverable and blocks cleanup until normal retry (457.9267ms)
+✔ accepted detach failure retries only tracking removal and never closes the accepted pin (461.7669ms)
+✔ Pin failure still disposes the launch wrapper and checks provider recovery resources (446.3442ms)
+✖ legacy orchestration uses one original launch and returns the captured anchor without stopping or sampling (524.1733ms)
+✔ rejected worker handoff releases the caller pin and never supplies a legacy anchor (501.4157ms)
+✔ invalid binding "" cannot reach a launch callback (402.2057ms)
+✔ invalid binding "fixture-binding" cannot reach a launch callback (395.9927ms)
+✔ invalid binding "p2-readiness-diag-20261117-1" cannot reach a launch callback (384.5468ms)
+✔ default callbacks retain the exact original hidden cmd command through injected PowerShell command seams (436.8065ms)
+✔ the native entry module has definitions only and no claims samples writes or force-stop APIs (398.4092ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7238.5937
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-native-entry.test.mjs:82:1
+✖ legacy orchestration uses one original launch and returns the captured anchor without stopping or sampling (524.1733ms)
+  TypeError [Error]: Cannot read properties of null (reading 'mainPid')
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-native-entry.test.mjs:84:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

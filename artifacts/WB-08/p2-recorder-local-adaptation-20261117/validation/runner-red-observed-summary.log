@@ -1,0 +1,21 @@
+TRANSCRIPT-DERIVED SUMMARY; NOT A RAW EXECUTION LOG.
+
+Initial RED command:
+node --test tests/product/wb08-p2-recorder-runner.test.mjs
+Observed result: exit 1; 7 failed; each P2_RECORDER_RUNNER_NOT_IMPLEMENTED.
+Tool receipt: chunk 717c55 (functions.exec result in current subtask transcript).
+
+Additional RED-before-fix observations in the same transcript:
+- Malformed launcher after pin acquisition: caller release 0, expected 1.
+- Failed caller cleanup: Retry-P2RecorderEntryCleanup function absent.
+- Legacy adapter orchestration: Invoke-P2RecorderLegacyAdapter function absent.
+- Original-entry wrapper Dispose on acquisition failure: 0, expected 1.
+- Delayed acknowledgement, accepted detach recovery, reentrant invocation, and
+  monotonic legacy wait bound: 4 failed before their implementation.
+- Wrong supplied installation context: rejected=false, expected true.
+- Terminal Stop with queued caller handoff: acknowledged=false, expected true;
+  the RED test paused Fake Snapshot, queued STOP then HANDOFF, then resumed.
+  Tool receipt: chunk 3428d4. The initial STA WaitAll fixture mistake was fixed
+  before observing this actual feature failure.
+
+These are accurately labeled observed outcomes, not reconstructed raw output.

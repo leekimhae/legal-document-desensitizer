@@ -1,0 +1,25 @@
+✔ the unique visible top-level Chromium window is returned after repeated ownership class and visibility checks (621.1427ms)
+✔ hidden windows yield an explicit zero HWND without exposing unrelated windows (435.2348ms)
+✔ empty windows yield an explicit zero HWND without exposing unrelated windows (454.3618ms)
+✔ owner-drift blocks instead of fixing a raced HWND (458.9329ms)
+✔ class-drift blocks instead of fixing a raced HWND (448.2097ms)
+✔ visible-drift blocks instead of fixing a raced HWND (458.3658ms)
+✔ two visible windows with the required class remain ambiguous (466.8713ms)
+✔ null handle enumeration is rejected before any window property query (460.6106ms)
+✔ duplicate handle enumeration is rejected before any window property query (470.8301ms)
+✔ zero handle enumeration is rejected before any window property query (477.1273ms)
+✔ negative handle enumeration is rejected before any window property query (477.2475ms)
+✔ limit handle enumeration is rejected before any window property query (461.6074ms)
+✔ denied is safely projected without retaining raw API payload (467.7665ms)
+✔ class-denied is safely projected without retaining raw API payload (449.8727ms)
+✔ null-class is safely projected without retaining raw API payload (451.0362ms)
+✔ a missing API or invalid process identity is rejected without a source query (481.7729ms)
+✔ the native API surface only reads window handles owners classes and visibility (0.8818ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7632.063

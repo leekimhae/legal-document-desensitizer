@@ -1,0 +1,97 @@
+{
+  "status": "PASS_LOCAL_ONLY",
+  "utc": "2026-11-17T10:18:34.521Z",
+  "independentCases": 158,
+  "finalUnresolvedFailures": 0,
+  "finalSkipped": 0,
+  "suites": [
+    {
+      "command": "node --test tests/product/wb08-p2-recorder.test.mjs tests/product/wb08-p2-recorder-provider.test.mjs tests/product/wb08-p2-recorder-local-contract.test.mjs",
+      "cases": 93,
+      "exitCode": 0,
+      "log": "validation/local-regression.log"
+    },
+    {
+      "command": "node --test tests/product/wb08-p2-recorder-window.test.mjs",
+      "cases": 17,
+      "exitCode": 0,
+      "log": "validation/window-green.log"
+    },
+    {
+      "command": "node --test tests/product/wb08-p2-recorder-runner.test.mjs",
+      "cases": 20,
+      "exitCode": 0,
+      "log": "validation/runner-final20-observed-summary.log",
+      "logKind": "TRANSCRIPT_DERIVED_SUMMARY_NOT_RAW",
+      "toolReceipt": "completion chunk de9479; exec session 31859"
+    },
+    {
+      "command": "node --test tests/product/wb08-p2-recorder-native-entry.test.mjs",
+      "cases": 20,
+      "exitCode": 0,
+      "log": "validation/native-entry-green.log"
+    },
+    {
+      "command": "node --test --test-name-pattern=\"actual runspace runner\" tests/product/wb08-p2-recorder-native-entry.test.mjs",
+      "cases": 1,
+      "exitCode": 0,
+      "log": "validation/native-entry-actual-runner-green.log"
+    },
+    {
+      "command": "node --test tests/product/wb08-p2-recorder-integration.test.mjs",
+      "cases": 2,
+      "exitCode": 0,
+      "log": "validation/integration-green.log",
+      "redStatus": "FIRST_RUN_GREEN_FIXES_ALREADY_PRESENT_NO_RED_CLAIM"
+    },
+    {
+      "command": "node --test tests/product/project-navigation.test.mjs",
+      "cases": 4,
+      "exitCode": 1,
+      "log": "validation/navigation.log",
+      "note": "4 passed; README reading-budget failure resolved by targeted follow-up"
+    },
+    {
+      "command": "node --test --test-name-pattern=\"initial project guidance\" tests/product/project-navigation.test.mjs",
+      "cases": 1,
+      "exitCode": 0,
+      "log": "validation/navigation-size-green.log"
+    }
+  ],
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0,
+    "logs": [
+      "validation/lint.log",
+      "validation/lint-integration-green.log"
+    ],
+    "note": "Initial integration unused import warning resolved; only failed file rechecked"
+  },
+  "parserAndCompile": {
+    "powershell": "5.1",
+    "strictUtf8": true,
+    "topLevelActions": 0,
+    "helpersCompiled": 3,
+    "allowedReadOnlyOrNormalReleaseNativeApiKinds": 12,
+    "includedInLocalRegression": true
+  },
+  "protection": {
+    "files": 468,
+    "before": "protection-before.json",
+    "after": "protection-after.json",
+    "status": "PASS"
+  },
+  "unrelatedDirtyEntriesPreserved": 89,
+  "fullRepositorySuite": {
+    "run": false,
+    "reason": "pnpm test invokes native/product/permission actions outside the user-authorized local-only scope"
+  },
+  "limits": [
+    "No actual native source/guest/product execution",
+    "No actual P2 run, identity, manifest, output or claim",
+    "Actual ordinary-session capability, latency, exited-CIM metadata, capture rate and HWND remain UNKNOWN",
+    "No hard wall-clock deadline or full birth proof",
+    "Legacy callable bridge implemented; frozen diagnose and deployment closure unchanged",
+    "Stop here; fresh identity and single-start/single-sample require later explicit approval"
+  ]
+}

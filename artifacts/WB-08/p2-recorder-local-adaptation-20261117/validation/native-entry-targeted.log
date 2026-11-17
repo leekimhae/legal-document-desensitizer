@@ -1,0 +1,27 @@
+✖ legacy orchestration uses one original launch and returns the captured anchor without stopping or sampling (541.1009ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 628.8981
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-native-entry.test.mjs:82:1
+✖ legacy orchestration uses one original launch and returns the captured anchor without stopping or sampling (541.1009ms)
+  AssertionError [ERR_ASSERTION]: {"releases":0,"detaches":1,"result":{"scope":"LOCAL_REFERENCE_ONLY","launchInvoked":true,"callerReleaseVerified":null,"failure":{"code":"LEGACY_WAIT_DEADLINE","stage":"WAIT","pid":null,"errorType":null,"hresult":null,"nativeErrorCode":null},"report":{"status":"CAPTURED","stopped":false,"generation":"fixture-generation","lastHandoffAccepted":true,"guiCandidate":{"mainPid":72,"startedUtc":"2026-11-17T00:00:00.0200000Z","parentPid":71,"account":"fixture\\user","session":1,"exe":"C:\\fixture\\runtime\\electron\\electron.exe","handle":444,"visible":true,"role":"GUI","argumentKind":"INSTALL_ROOT"},"nodes":[{"mainPid":90,"startedUtc":"2026-11-17T00:00:00.0000000Z","parentPid":80,"account":"fixture\\user","session":1,"exe":"C:\\WINDOWS\\System32\\cmd.exe","handle":0,"visible":false,"role":"CMD","argumentKind":"START_PORTABLE"},{"mainPid":72,"startedUtc":"2026-11-17T00:00:00.0200000Z","parentPid":71,"account":"fixture\\user","session":1,"exe":"C:\\fixture\\runtime\\electron\\electron.exe","handle":444,"visible":true,"role":"GUI","argumentKind":"INSTALL_ROOT"}],"uiaSamples":0,"productStarts":0},"entryCleanup":{"verified":true,"remainingCount":0,"errors":[]},"anchor":null,"callerCleanup":{"verified":true,"remainingCount":0,"errors":[],"providerRemaining":{"complete":true,"remaining":[],"error":null,"errors":[]}}},"handoffs":1,"starts":1,"stops":0}
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-native-entry.test.mjs:84:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,28 @@
+✔ provider projects full snapshot and capability probe while normal release leaves no own resources (577.3215ms)
+✔ failed acquire plus close is privately retained until cleanup retry succeeds (526.8784ms)
+✔ snapshot close failure stays in registry until normal cleanup succeeds (526.0658ms)
+✔ snapshot read plus close failure stays in registry until normal cleanup succeeds (529.9542ms)
+✔ cleanup continues after one recovery resource refuses close (539.3419ms)
+✔ active proof keeps the UTC lower bound from before Wait rather than a post-call stamp (556.9542ms)
+✔ signaled proof uses same-handle exit time even when exit occurs during the check (515.4326ms)
+✔ exit backwards cannot return a usable life proof (512.3014ms)
+✔ exit slow cannot return a usable life proof (540.7755ms)
+✔ metadata classifies the old bootstrap whitelist and projects only safe bound scalars (562.0983ms)
+✔ metadata rejects pid drift without returning raw metadata (528.2979ms)
+✔ metadata rejects birth drift without returning raw metadata (553.1606ms)
+✔ metadata rejects parent drift without returning raw metadata (549.0444ms)
+✔ metadata rejects account drift without returning raw metadata (518.6843ms)
+✔ metadata rejects session drift without returning raw metadata (528.3262ms)
+✔ metadata rejects exe drift without returning raw metadata (565.2223ms)
+✔ metadata rejects window drift without returning raw metadata (549.7951ms)
+✔ metadata rejects argument drift without returning raw metadata (580.114ms)
+✔ metadata rejects scalar drift without returning raw metadata (532.9276ms)
+✔ remaining distinguishes unclosed own pins from failed recovery snapshots (515.0681ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10903.1172

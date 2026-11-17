@@ -8,7 +8,9 @@ function Read-P2RecorderProperty($Object,[string]$Name){
 function Get-P2RecorderError($Record,[string]$Code,[string]$Stage,$ProcessId=$null){
  $e=$Record.Exception;if($null-eq$e-and$Record-is[Exception]){$e=$Record}
  $type=$null;$hr=$null;$native=$null
- if($null-ne$e){for($i=0;$i-lt8-and$null-ne$e.InnerException;$i++){$e=$e.InnerException};$type=$e.GetType().FullName;$hr=$e.HResult;if($e-is[ComponentModel.Win32Exception]){$native=$e.NativeErrorCode}}
+ if($null-ne$e){for($i=0;$i-lt8-and$null-ne$e.InnerException;$i++){$e=$e.InnerException};$type=$e.GetType().FullName;$hr=$e.HResult;if($e-is[ComponentModel.Win32Exception]){$native=$e.NativeErrorCode}
+  if($type-ceq'Wb08.P2Recorder.SnapshotException'){$type=$e.OriginalErrorType;$hr=$e.OriginalHResult;$native=$e.NativeErrorCode}
+ }
  [pscustomobject]@{code=$Code;stage=$Stage;pid=$ProcessId;errorType=$type;hresult=$hr;nativeErrorCode=$native}
 }
 function Set-P2RecorderFailure($State,[string]$Code,[string]$Stage,$Record=$null,$ProcessId=$null){

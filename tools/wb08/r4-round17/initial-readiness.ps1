@@ -48,18 +48,66 @@ function Test-R17ReadinessContext($Context){
  $line=$Context.commandLine
  $line-match'(?i)-NoProfile\b'-and$line-match'(?i)-NonInteractive\b'-and$line-match'(?i)-STA\b'-and$line-match'(?i)-WindowStyle\s+Hidden\b'-and$line-match'(?i)-EncodedCommand\b'-and$line-notmatch'(?i)-(?:ExecutionPolicy|ep)\s+Bypass'
 }
-function Get-R17ReadinessTree($Main,[ValidateRange(1,1800)][int]$Limit=1800,[scriptblock]$ReadElements={param($Root)@($Root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition))}){
- $mainPid=$Main.Current.ProcessId;if(($mainPid-isnot[int]-and$mainPid-isnot[long])-or$mainPid-le0){throw 'R17_READINESS_TREE_MAIN_UNAVAILABLE'};$elements=@(& $ReadElements $Main)
- if($elements.Count-gt$Limit){throw 'R17_READINESS_TREE_LIMIT_EXCEEDED'}
- $rows=@(foreach($element in $elements){
-  # Every node is accounted for. A stale provider/property is not skipped.
-  $p=$element.Current;$password=$p.IsPassword;if($password-isnot[bool]-or$password){throw 'R17_READINESS_TREE_UNEXPECTED_PASSWORD_OR_UNAVAILABLE'}
-  $name=$p.Name;$type=$p.ControlType.ProgrammaticName;$nodePid=$p.ProcessId;$enabled=$p.IsEnabled;$offscreen=$p.IsOffscreen
-  if($name-isnot[string]-or$type-isnot[string]-or!$type.StartsWith('ControlType.')-or($nodePid-isnot[int]-and$nodePid-isnot[long])-or$nodePid-ne$mainPid-or$enabled-isnot[bool]-or$offscreen-isnot[bool]){throw 'R17_READINESS_TREE_NODE_UNAVAILABLE_OR_FOREIGN'}
-  [ordered]@{name=$name;type=$type.Substring('ControlType.'.Length);pid=$nodePid;enabled=$enabled;offscreen=$offscreen}
- })
- if($rows.Count-ne$elements.Count-or$Main.Current.ProcessId-ne$mainPid){throw 'R17_READINESS_TREE_CHANGED'}
- [pscustomobject]@{complete=$true;count=$elements.Count;elements=$rows;mainPid=$mainPid;limit=$Limit}
+function Read-R17SafeUiaProp($Object,[string]$Property,[hashtable]$Diag=$null,[string]$Label=$Property){
+ try{
+  if($null-eq$Object){throw 'R17_READINESS_UIA_OBJECT_UNAVAILABLE'}
+  $prop=$Object.PSObject.Properties[$Property];if($null-eq$prop){throw 'R17_READINESS_UIA_PROPERTY_MISSING'}
+  # Calling the adapter getter as a method prevents silent CLR getter failures.
+  $value=$prop.GetType().GetProperty('Value').GetValue($prop,$null)
+  if($null-ne$Diag){if(!$Diag.ContainsKey('propertyTypes')){$Diag.propertyTypes=@{}};$Diag.propertyTypes[$Label]=if($null-eq$value){$null}else{$value.GetType().FullName}}
+  return ,$value
+ }catch{
+  $errorObject=$_.Exception
+  while($null-ne$errorObject.InnerException-and$errorObject.GetType().FullName-in@('System.Reflection.TargetInvocationException','System.Management.Automation.MethodInvocationException','System.Management.Automation.GetValueInvocationException')){$errorObject=$errorObject.InnerException}
+  if($null-ne$Diag){$Diag.property=$Label;$Diag.subCondition='PROPERTY_READ_FAILED';$Diag.errorType=$errorObject.GetType().FullName;$Diag.hresult=$errorObject.HResult}
+  # Provider messages and values can contain case content; only types/codes escape.
+  throw 'R17_READINESS_UIA_PROPERTY_UNAVAILABLE'
+ }
+}
+function Get-R17ReadinessTree($Main,[ValidateRange(1,1800)][int]$Limit=1800,[scriptblock]$ReadElements={param($Root)@($Root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition))},[hashtable]$Diag=@{}){
+ $Diag.Clear();$Diag.stage='MAIN';$Diag.failedIndex=$null;$Diag.subCondition=$null;$Diag.property=$null;$Diag.propertyTypes=@{};$Diag.errorType=$null;$Diag.hresult=$null;$Diag.enumeratedCount=$null;$Diag.readCount=0;$Diag.complete=$false
+ try{
+  $mainState=Read-R17SafeUiaProp $Main 'Current' $Diag;$mainPid=Read-R17SafeUiaProp $mainState 'ProcessId' $Diag
+  if(($mainPid-isnot[int]-and$mainPid-isnot[long])-or$mainPid-le0){throw 'R17_READINESS_TREE_MAIN_UNAVAILABLE'}
+  $Diag.stage='ENUMERATE';$elements=@(& $ReadElements $Main);$Diag.enumeratedCount=$elements.Count
+  if($elements.Count-gt$Limit){throw 'R17_READINESS_TREE_LIMIT_EXCEEDED'}
+  $Diag.stage='NODE';$rows=@(for($index=0;$index-lt$elements.Count;$index++){
+   # Every node is accounted for. A stale provider/property is not skipped.
+   $Diag.failedIndex=$index;$Diag.propertyTypes=@{};$p=Read-R17SafeUiaProp $elements[$index] 'Current' $Diag;$password=Read-R17SafeUiaProp $p 'IsPassword' $Diag
+   if($password-isnot[bool]-or$password){$Diag.property='IsPassword';$Diag.subCondition=if($password-isnot[bool]){'PASSWORD_NOT_BOOL'}else{'PASSWORD_TRUE'};throw 'R17_READINESS_TREE_UNEXPECTED_PASSWORD_OR_UNAVAILABLE'}
+   $name=Read-R17SafeUiaProp $p 'Name' $Diag;$controlType=Read-R17SafeUiaProp $p 'ControlType' $Diag;$type=Read-R17SafeUiaProp $controlType 'ProgrammaticName' $Diag 'ControlType.ProgrammaticName'
+   $nodePid=Read-R17SafeUiaProp $p 'ProcessId' $Diag;$enabled=Read-R17SafeUiaProp $p 'IsEnabled' $Diag;$offscreen=Read-R17SafeUiaProp $p 'IsOffscreen' $Diag
+   $failure=if($name-isnot[string]){@('NAME_NOT_STRING','Name')}elseif($type-isnot[string]){@('CONTROL_TYPE_NOT_STRING','ControlType.ProgrammaticName')}elseif(!$type.StartsWith('ControlType.')){@('CONTROL_TYPE_PREFIX','ControlType.ProgrammaticName')}elseif($nodePid-isnot[int]-and$nodePid-isnot[long]){@('PID_NOT_INTEGER','ProcessId')}elseif($nodePid-ne$mainPid){@('PID_DIFFERS','ProcessId')}elseif($enabled-isnot[bool]){@('ENABLED_NOT_BOOL','IsEnabled')}elseif($offscreen-isnot[bool]){@('OFFSCREEN_NOT_BOOL','IsOffscreen')}
+   if($failure){$Diag.subCondition=$failure[0];$Diag.property=$failure[1];throw 'R17_READINESS_TREE_NODE_UNAVAILABLE_OR_FOREIGN'}
+   $Diag.readCount++;[ordered]@{name=$name;type=$type.Substring('ControlType.'.Length);pid=$nodePid;enabled=$enabled;offscreen=$offscreen}
+  })
+  $Diag.stage='FINAL_IDENTITY';$Diag.failedIndex=$null;$afterState=Read-R17SafeUiaProp $Main 'Current' $Diag;$afterPid=Read-R17SafeUiaProp $afterState 'ProcessId' $Diag
+  if($rows.Count-ne$elements.Count-or$afterPid-ne$mainPid){throw 'R17_READINESS_TREE_CHANGED'}
+  $Diag.stage='COMPLETE';$Diag.complete=$true
+  [pscustomobject]@{complete=$true;count=$elements.Count;elements=$rows;mainPid=$mainPid;limit=$Limit}
+ }catch{
+  $errorObject=$_.Exception
+  while($null-ne$errorObject.InnerException-and$errorObject.GetType().FullName-in@('System.Reflection.TargetInvocationException','System.Management.Automation.MethodInvocationException','System.Management.Automation.GetValueInvocationException')){$errorObject=$errorObject.InnerException}
+  if(!$Diag.errorType){$Diag.errorType=$errorObject.GetType().FullName;$Diag.hresult=$errorObject.HResult}
+  if($_.Exception.Message-cmatch'^R17_READINESS_[A-Z_]+$'){throw}
+  throw 'R17_READINESS_TREE_MEASUREMENT_UNAVAILABLE'
+ }
+}
+function Get-R17FieldCandidates($Main,[hashtable]$Diag){
+ $Diag.complete=$false
+ $id=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Edit)
+ $elements=@($Main.FindAll([Windows.Automation.TreeScope]::Descendants,$id));if($elements.Count-gt1800){throw 'R17_READINESS_FIELD_CANDIDATE_LIMIT'}
+ foreach($element in $elements){
+  $p=Read-R17SafeUiaProp $element 'Current' $Diag
+  # Metadata projection only: never read Name, Value, or a ValuePattern here.
+  $row=[ordered]@{automationId=(Read-R17SafeUiaProp $p 'AutomationId' $Diag);className=(Read-R17SafeUiaProp $p 'ClassName' $Diag);frameworkId=(Read-R17SafeUiaProp $p 'FrameworkId' $Diag);pid=(Read-R17SafeUiaProp $p 'ProcessId' $Diag);enabled=(Read-R17SafeUiaProp $p 'IsEnabled' $Diag);offscreen=(Read-R17SafeUiaProp $p 'IsOffscreen' $Diag)}
+  foreach($key in @('automationId','className','frameworkId','pid','enabled','offscreen')){
+   $value=$row[$key];$safe=$null-eq$value-or$(if($key-eq'pid'){$value-is[int]-or$value-is[long]}elseif($key-in@('enabled','offscreen')){$value-is[bool]}else{$value-is[string]})
+   if(!$safe){$Diag.subCondition='CANDIDATE_METADATA_TYPE';$Diag.property=$key;throw 'R17_READINESS_FIELD_CANDIDATE_TYPE'}
+  }
+  $row
+ }
+ $Diag.complete=$true
 }
 function Get-R17InitialVerdict($Sample){
  $reasons=@();$product=$Sample.product;$anchor=$Sample.anchor;$fields=@($Sample.fields);$buttons=@($Sample.buttons);$chars=$null;$buttonCondition=$null
@@ -89,7 +137,7 @@ function Get-R17InitialVerdict($Sample){
  [ordered]@{status=$status;reasons=$reasons;caseLabelChars=$chars;createButtonCondition=$buttonCondition}
 }
 function Read-R17InitialSample($Anchor){
- $sample=[ordered]@{utc=[DateTime]::UtcNow.ToString('o');anchor=$Anchor;context=$null;product=$null;mainPid=$null;mainRect=$null;fields=@();buttons=@();busy=@();errors=@();contextError=$null;treeCount=$null;treeComplete=$false;createIntentExists=(Test-Path -LiteralPath (Join-Path $RunDir 'create-intent.json'));parentIntentExists=(Test-Path -LiteralPath (Join-Path $RunDir 'parent-intent.json'));positiveCaseExists=(Test-Path -LiteralPath (Join-Path $RunDir 'positive-case.json'))}
+ $sample=[ordered]@{utc=[DateTime]::UtcNow.ToString('o');anchor=$Anchor;context=$null;product=$null;mainPid=$null;mainRect=$null;fields=@();buttons=@();busy=@();errors=@();contextError=$null;treeCount=$null;treeComplete=$false;treeDiagnostics=@{};fieldCandidates=@();fieldCandidateDiagnostics=@{};createIntentExists=(Test-Path -LiteralPath (Join-Path $RunDir 'create-intent.json'));parentIntentExists=(Test-Path -LiteralPath (Join-Path $RunDir 'parent-intent.json'));positiveCaseExists=(Test-Path -LiteralPath (Join-Path $RunDir 'positive-case.json'))};$main=$null
  try{
   $identity=[Security.Principal.WindowsIdentity]::GetCurrent().Name;$session=(Get-Process -Id $PID).SessionId;$principal=[Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
   $sample.context=[ordered]@{identity=$identity;session=$session;elevated=$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator);psVersion=$PSVersionTable.PSVersion.ToString();apartment=[Threading.Thread]::CurrentThread.GetApartmentState().ToString();effectivePolicy=(Get-ExecutionPolicy).ToString();processPolicy=$env:PSExecutionPolicyPreference;scopes=@(Get-ExecutionPolicy -List|ForEach-Object{[ordered]@{scope=$_.Scope.ToString();policy=$_.ExecutionPolicy.ToString()}});commandLine=(Get-CimInstance Win32_Process -Filter ('ProcessId = '+$PID) -ErrorAction Stop).CommandLine}
@@ -98,13 +146,16 @@ function Read-R17InitialSample($Anchor){
   $sample.fields=@(foreach($field in @($main.FindAll([Windows.Automation.TreeScope]::Descendants,$id))){$p=$field.Current;$pattern=$null;$value=$null;$readOnly=$null;if(!$p.IsPassword-and$field.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern,[ref]$pattern)){$value=$pattern.Current.Value;$readOnly=$pattern.Current.IsReadOnly};[ordered]@{type=$p.ControlType.ProgrammaticName;pid=$p.ProcessId;password=$p.IsPassword;enabled=$p.IsEnabled;offscreen=$p.IsOffscreen;readOnly=$readOnly;value=$value;rect=(Get-R17ReadinessRect $p.BoundingRectangle)}})
   $name=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,'创建工作区')
   $sample.buttons=@(foreach($button in @($main.FindAll([Windows.Automation.TreeScope]::Descendants,$name))){$p=$button.Current;if($p.ControlType-ne[Windows.Automation.ControlType]::Button){continue};[ordered]@{type=$p.ControlType.ProgrammaticName;pid=$p.ProcessId;enabled=$p.IsEnabled;offscreen=$p.IsOffscreen;rect=(Get-R17ReadinessRect $p.BoundingRectangle)}})
-  $tree=Get-R17ReadinessTree $main -Limit 1800;$sample.treeCount=$tree.count;$sample.treeComplete=$tree.complete
+  $tree=Get-R17ReadinessTree $main -Limit 1800 -Diag $sample.treeDiagnostics;$sample.treeCount=$tree.count;$sample.treeComplete=$tree.complete
   $sample.busy=@($tree.elements|Where-Object{$_.type-ceq'Text'-and$_.name-match'^正在(?:处理工作区操作|读取工作区|加载工作区|打开工作区)'}|ForEach-Object{$_.name}|Select-Object -Unique)
   $sample.errors=@($tree.elements|Where-Object{$_.name-match'[（(][A-Z][A-Z0-9_]{2,}[）)]|已阻止继续处理'}|ForEach-Object{$_.name}|Select-Object -Unique)
   $afterProduct=Get-StepProcess;$afterMain=Get-R17Main
   if($afterProduct.mainPid-ne$sample.product.mainPid-or$afterProduct.startedUtc-cne$sample.product.startedUtc-or$afterMain.Current.ProcessId-ne$Anchor.mainPid){throw 'R17_READINESS_CONTEXT_CHANGED_DURING_SAMPLE'}
   $sample.createIntentExists=$sample.createIntentExists-or(Test-Path -LiteralPath (Join-Path $RunDir 'create-intent.json'));$sample.parentIntentExists=$sample.parentIntentExists-or(Test-Path -LiteralPath (Join-Path $RunDir 'parent-intent.json'));$sample.positiveCaseExists=$sample.positiveCaseExists-or(Test-Path -LiteralPath (Join-Path $RunDir 'positive-case.json'))
  }catch{$sample.contextError=$_.Exception.Message}
+ if($null-ne$main-and$sample.fields.Count-eq0){
+  try{$sample.fieldCandidates=@(Get-R17FieldCandidates $main $sample.fieldCandidateDiagnostics)}catch{$sample.fieldCandidateDiagnostics.complete=$false}
+ }
  [pscustomobject]$sample
 }
 function Wait-R17InitialReadiness([scriptblock]$ReadSample,[ValidateRange(0,30)][int]$Seconds=25,[ValidateRange(1,12)][int]$Index=1,$Budget,$Clock=$null){

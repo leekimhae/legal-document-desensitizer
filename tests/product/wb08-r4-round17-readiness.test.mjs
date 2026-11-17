@@ -31,6 +31,79 @@ test('an incomplete or unavailable tree cannot become PENDING or READY',()=>{for
 test('strict tree rejects truncation, stale or unknown nodes and foreign PID instead of dropping them',()=>{
  const r=ps(`$main=[pscustomobject]@{Current=[pscustomobject]@{ProcessId=7100}};function Element{[pscustomobject]@{Current=[pscustomobject]@{Name='fixture';ControlType=[pscustomobject]@{ProgrammaticName='ControlType.Text'};ProcessId=7100;IsPassword=$false;IsEnabled=$true;IsOffscreen=$false}}};$a=Element;$tree=Get-R17ReadinessTree $main 1800 {param($m)@($a,$a)};$rejected=0;foreach($mode in @('limit','stale','name','enabled','pid','password')){$element=Element;$reader={param($m)@($element)};switch($mode){limit{$reader={param($m)@(1..1801|ForEach-Object{$a})}}stale{$element=[pscustomobject]@{};$element|Add-Member ScriptProperty Current {throw 'STALE_UIA_FIXTURE'}}name{$element.Current.Name=$null}enabled{$element.Current.IsEnabled=$null}pid{$element.Current.ProcessId=9999}password{$element.Current.IsPassword=$true}};try{$null=Get-R17ReadinessTree $main 1800 $reader;throw 'INCOMPLETE_TREE_ACCEPTED'}catch{if($_.Exception.Message-eq'INCOMPLETE_TREE_ACCEPTED'){throw};$rejected++}};[ordered]@{complete=$tree.complete;count=$tree.count;rows=$tree.elements.Count;rejected=$rejected}|ConvertTo-Json`);assert.equal(r.complete,true);assert.equal(r.count,2);assert.equal(r.rows,2);assert.equal(r.rejected,6);
 });
+const treeFixture=`$main=[pscustomobject]@{Current=[pscustomobject]@{ProcessId=7100}};
+function Element{[pscustomobject]@{Current=[pscustomobject]@{Name='fixture';ControlType=[pscustomobject]@{ProgrammaticName='ControlType.Text'};ProcessId=7100;IsPassword=$false;IsEnabled=$true;IsOffscreen=$false}}};$good=Element;$element=Element;`;
+function treeObservation(change,reader='{param($m)@($good,$element)}'){
+ return ps(`${treeFixture}${change};$diag=@{};$s=${q(JSON.stringify(sample()))}|ConvertFrom-Json;$s.treeComplete=$false;
+ try{$tree=Get-R17ReadinessTree $main 1800 ${reader} $diag;$s.treeComplete=$tree.complete}catch{$s.contextError=$_.Exception.Message};
+ $s|Add-Member NoteProperty treeDiagnostics $diag;Wait-R17InitialReadiness {$s} 25 1 ([pscustomobject]@{priorElapsedMs=0})|ConvertTo-Json -Depth 20`);
+}
+function assertBlockedObservation(r){
+ assert.equal(r.status,'BLOCKED');assert.equal(r.observations,1);assert.equal(r.lastSample.treeComplete,false);
+ for(const key of ['clicked','navigated','focused','intentWritten','caseCreated','parentCreated','productStarted','submitted'])assert.equal(r[key],false,key);
+}
+for(const [condition,change,property,clrType]of [
+ ['PASSWORD_NOT_BOOL','$element.Current.IsPassword=1','IsPassword','System.Int32'],
+ ['PASSWORD_TRUE','$element.Current.IsPassword=$true','IsPassword','System.Boolean'],
+ ['NAME_NOT_STRING','$element.Current.Name=17','Name','System.Int32'],
+ ['CONTROL_TYPE_NOT_STRING','$element.Current.ControlType.ProgrammaticName=17','ControlType.ProgrammaticName','System.Int32'],
+ ['CONTROL_TYPE_PREFIX',"$element.Current.ControlType.ProgrammaticName='Other.Text'",'ControlType.ProgrammaticName','System.String'],
+ ['PID_NOT_INTEGER',"$element.Current.ProcessId='7100'",'ProcessId','System.String'],
+ ['PID_DIFFERS','$element.Current.ProcessId=9999','ProcessId','System.Int32'],
+ ['ENABLED_NOT_BOOL','$element.Current.IsEnabled=0','IsEnabled','System.Int32'],
+ ['OFFSCREEN_NOT_BOOL','$element.Current.IsOffscreen=0','IsOffscreen','System.Int32'],
+])test('tree diagnostics identify a rejected node without weakening BLOCKED: '+condition,()=>{
+ const r=treeObservation(change);assertBlockedObservation(r);const d=r.lastSample.treeDiagnostics;
+ assert.equal(d.failedIndex,1);assert.equal(d.subCondition,condition);assert.equal(d.property,property);assert.equal(d.propertyTypes[property],clrType);
+ assert.equal(d.enumeratedCount,2);assert.equal(d.readCount,1);assert.equal(d.complete,false);
+ assert.equal(typeof d.errorType,'string');assert.equal(typeof d.hresult,'number');
+});
+for(const property of ['Current','Name'])test('tree diagnostics retain the original CLR ElementNotAvailableException from '+property,()=>{
+ const change=`Add-Type -AssemblyName UIAutomationClient;Add-Type -AssemblyName UIAutomationTypes;
+ Add-Type -ReferencedAssemblies ([Windows.Automation.ElementNotAvailableException].Assembly.Location) -TypeDefinition ${q(`public class UnavailableNode { public object Current { get { ${property==='Current'?'throw new System.Windows.Automation.ElementNotAvailableException("PRIVATE_GETTER_MESSAGE");':'return new UnavailableState();'} } } } public class UnavailableState { public bool IsPassword { get { return false; } } public object Name { get { throw new System.Windows.Automation.ElementNotAvailableException("PRIVATE_GETTER_MESSAGE"); } } }`)};
+ $element=New-Object UnavailableNode`;
+ const r=treeObservation(change);assertBlockedObservation(r);const d=r.lastSample.treeDiagnostics;
+ assert.equal(d.failedIndex,1);assert.equal(d.subCondition,'PROPERTY_READ_FAILED');assert.equal(d.property,property);
+ assert.equal(d.errorType,'System.Windows.Automation.ElementNotAvailableException');assert.equal(d.hresult,-2147220991);
+ assert.doesNotMatch(JSON.stringify(r),/PRIVATE_GETTER_MESSAGE/u);
+});
+for(const message of ['PRIVATE_ENUMERATOR_MESSAGE','R17_READINESS_PRIVATE_CASE_NAME'])test('tree enumeration retains the CLR exception without provider message '+message,()=>{
+ const r=treeObservation(`Add-Type -AssemblyName UIAutomationTypes;Add-Type -ReferencedAssemblies ([Windows.Automation.ElementNotAvailableException].Assembly.Location) -TypeDefinition ${q('public class UnavailableEnumerator { public object[] Read() { throw new System.Windows.Automation.ElementNotAvailableException("'+message+'"); } }')};$enumerator=New-Object UnavailableEnumerator`,'{param($m)$enumerator.Read()}');
+ assertBlockedObservation(r);const d=r.lastSample.treeDiagnostics;
+ assert.equal(d.stage,'ENUMERATE');assert.equal(d.failedIndex,null);assert.equal(d.errorType,'System.Windows.Automation.ElementNotAvailableException');assert.equal(d.hresult,-2147220991);
+ assert.equal(JSON.stringify(r).includes(message),false);
+});
+function emptyFieldSample(change=''){
+ const seed=q(JSON.stringify(sample()));return ps(`Add-Type -AssemblyName UIAutomationClient;Add-Type -AssemblyName UIAutomationTypes;$seed=${seed}|ConvertFrom-Json;$script:valueReads=0;
+ $rect=[pscustomobject]@{X=30;Y=50;Width=200;Height=30};$script:candidate=[pscustomobject]@{Current=[pscustomobject]@{Name='fixture edit';ControlType=[Windows.Automation.ControlType]::Edit;ProcessId=7100;IsPassword=$false;IsEnabled=$false;IsOffscreen=$false;AutomationId='';ClassName='fixture-edit';FrameworkId='Chrome';BoundingRectangle=$rect}};
+ $script:candidate.Current|Add-Member ScriptProperty Value {$script:valueReads++;throw 'PRIVATE_FIELD_VALUE'};
+ $script:button=[pscustomobject]@{Current=[pscustomobject]@{ControlType=[Windows.Automation.ControlType]::Button;ProcessId=7100;IsEnabled=$false;IsOffscreen=$false;BoundingRectangle=$rect}};
+ $script:main=[pscustomobject]@{Current=[pscustomobject]@{ProcessId=7100;BoundingRectangle=[pscustomobject]@{X=0;Y=0;Width=1000;Height=800}}};
+ $script:main|Add-Member ScriptMethod FindAll {param($scope,$condition)if($condition-is[Windows.Automation.PropertyCondition]){if($condition.Property-eq[Windows.Automation.AutomationElement]::AutomationIdProperty){return @()};if($condition.Property-eq[Windows.Automation.AutomationElement]::NameProperty){return @($script:button)}};return @($script:candidate)};
+ function Get-StepProcess{$seed.product};function Get-R17Main{$script:main};function Get-Process{param($Id)[pscustomobject]@{SessionId=1}};
+ function Get-ExecutionPolicy{param([switch]$List)if($List){$seed.context.scopes|ForEach-Object{[pscustomobject]@{Scope=$_.scope;ExecutionPolicy=$_.policy}}}else{'Restricted'}};
+ function Get-CimInstance{[CmdletBinding()]param($ClassName,$Filter)[pscustomobject]@{CommandLine=$seed.context.commandLine}};
+ ${change};$captured=Read-R17InitialSample $seed.anchor;$captured.context=$seed.context;
+ $result=Wait-R17InitialReadiness {$captured} 25 1 ([pscustomobject]@{priorElapsedMs=0});[ordered]@{result=$result;valueReads=$script:valueReads}|ConvertTo-Json -Depth 20`);
+}
+test('zero case-label matches retain only safe Edit candidates and remain BLOCKED',()=>{
+ const r=emptyFieldSample();
+ assert.equal(r.result.status,'BLOCKED');assert.ok(r.result.reasons.includes('CASE_FIELD_NOT_UNIQUE'));assert.deepEqual(r.result.lastSample.fields,[]);
+ assert.equal(r.result.lastSample.treeComplete,true,JSON.stringify(r.result.lastSample));assert.equal(r.valueReads,0);const candidates=r.result.lastSample.fieldCandidates;
+ assert.equal(candidates?.length,1);assert.deepEqual(candidates[0],{automationId:'',className:'fixture-edit',frameworkId:'Chrome',pid:7100,enabled:false,offscreen:false});
+ assert.equal(r.result.lastSample.treeDiagnostics.complete,true);assert.doesNotMatch(JSON.stringify(r),/PRIVATE_FIELD_VALUE/u);
+});
+test('a failed tree keeps its diagnostic in the captured sample alongside safe candidates',()=>{
+ const r=emptyFieldSample('$script:candidate.Current.Name=17');assertBlockedObservation(r.result);
+ assert.equal(r.result.lastSample.treeDiagnostics.failedIndex,0);assert.equal(r.result.lastSample.treeDiagnostics.subCondition,'NAME_NOT_STRING');
+ assert.equal(r.result.lastSample.fieldCandidates.length,1);assert.equal(r.valueReads,0);
+});
+test('candidate metadata cannot serialize an unexpected object containing a Value',()=>{
+ const r=emptyFieldSample("$script:candidate.Current.AutomationId=[pscustomobject]@{Value='PRIVATE_METADATA_VALUE'}");
+ assert.equal(r.result.status,'BLOCKED');assert.ok(r.result.reasons.includes('CASE_FIELD_NOT_UNIQUE'));
+ assert.deepEqual(r.result.lastSample.fieldCandidates,[]);assert.equal(r.result.lastSample.fieldCandidateDiagnostics.subCondition,'CANDIDATE_METADATA_TYPE');
+ assert.doesNotMatch(JSON.stringify(r),/PRIVATE_METADATA_VALUE/u);
+});
 test('bounded observation polls only PENDING and ends immediately on an unsafe state',()=>{
  const seed=q(JSON.stringify(sample()));const r=ps(`$script:read=0;function Sample{${'$s='+seed+'|ConvertFrom-Json;return $s'}};$r=Wait-R17InitialReadiness { $script:read++;$s=Sample;if($script:read-lt3){$s.busy=@('正在处理工作区操作');$s.fields[0].enabled=$false};$s } 2 1 ([pscustomobject]@{priorElapsedMs=0}) ;$r|ConvertTo-Json -Depth 16`);assert.equal(r.status,'READY_TO_FILL');assert.equal(r.observations,3);assert.equal(r.intentWritten,false);assert.equal(r.clicked,false);assert.equal(r.navigated,false);assert.equal(r.productStarted,false);
  const bad=ps(`$s=${seed}|ConvertFrom-Json;$s.fields[0].enabled=$false;Wait-R17InitialReadiness {$s} 25 1 ([pscustomobject]@{priorElapsedMs=0})|ConvertTo-Json -Depth 16`);assert.equal(bad.status,'BLOCKED');assert.equal(bad.observations,1);

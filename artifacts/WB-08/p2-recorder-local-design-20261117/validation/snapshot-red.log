@@ -1,0 +1,267 @@
+✖ Toolhelp snapshot completes only after the normal no-more-files terminator and closes its handle (1.1605ms)
+✖ Toolhelp rejects Zero snapshot handles before enumeration (0.249ms)
+✖ Toolhelp rejects Invalid snapshot handles before enumeration (0.1838ms)
+✖ Toolhelp First failure 5 never becomes a complete empty snapshot (0.1934ms)
+✖ Toolhelp First failure 18 never becomes a complete empty snapshot (0.1766ms)
+✖ Toolhelp Next access failure preserves native error and cannot look like clean enumeration end (0.198ms)
+✖ duplicate process identifiers cannot be published as a complete snapshot (0.1723ms)
+✖ row limits stop enumeration and close the source instead of allocating unbounded results (0.1548ms)
+✖ invalid row metadata cannot become a complete source (0.1926ms)
+✖ a source CLR exception retains type and hresult without its raw message (0.3554ms)
+✖ a Close failure remains uncertain and retains private ownership for a normal retry (0.2236ms)
+✖ a primary enumeration failure is not replaced by a later close failure (0.1733ms)
+✖ the native adapter declares only read-only Toolhelp APIs and correct Unicode struct size setup (0.2209ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 0
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.6523
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:29:1
+✖ Toolhelp snapshot completes only after the normal no-more-files terminator and closes its handle (1.1605ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:34:40
+✖ Toolhelp rejects Zero snapshot handles before enumeration (0.249ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:36:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:34:40
+✖ Toolhelp rejects Invalid snapshot handles before enumeration (0.1838ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:36:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:40:26
+✖ Toolhelp First failure 5 never becomes a complete empty snapshot (0.1934ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:40:26
+✖ Toolhelp First failure 18 never becomes a complete empty snapshot (0.1766ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:45:1
+✖ Toolhelp Next access failure preserves native error and cannot look like clean enumeration end (0.198ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:50:1
+✖ duplicate process identifiers cannot be published as a complete snapshot (0.1723ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:51:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:55:1
+✖ row limits stop enumeration and close the source instead of allocating unbounded results (0.1548ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:60:1
+✖ invalid row metadata cannot become a complete source (0.1926ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:65:1
+✖ a source CLR exception retains type and hresult without its raw message (0.3554ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:70:1
+✖ a Close failure remains uncertain and retains private ownership for a normal retry (0.2236ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:71:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:75:1
+✖ a primary enumeration failure is not replaced by a later close failure (0.1733ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:76:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder-snapshot.test.mjs:80:1
+✖ the native adapter declares only read-only Toolhelp APIs and correct Unicode struct size setup (0.2209ms)
+  AssertionError [ERR_ASSERTION]: P2_RECORDER_PROCESS_SNAPSHOT_NOT_IMPLEMENTED
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-snapshot.test.mjs:81:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

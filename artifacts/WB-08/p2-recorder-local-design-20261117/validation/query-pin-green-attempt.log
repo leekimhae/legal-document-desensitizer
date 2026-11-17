@@ -1,0 +1,24 @@
+✔ query pin is acquired with minimum read and synchronize rights and never exports its raw handle (550.0652ms)
+✔ open permission denial preserves native code without manufacturing a retained pin (492.7535ms)
+✔ acquisition pid failure releases its newly opened pin (457.5633ms)
+✔ acquisition times failure releases its newly opened pin (467.5567ms)
+✔ acquisition born failure releases its newly opened pin (472.1649ms)
+✔ acquisition getter failure releases its newly opened pin (457.5579ms)
+✔ active exit proof never interprets undefined exit FILETIME as an actual exit (453.7214ms)
+✔ actual exit proof comes from the retained handle and validates creation identity (445.7979ms)
+✔ exit wait-failed is unavailable rather than fabricated completion (471.3679ms)
+✔ exit wait-unexpected is unavailable rather than fabricated completion (462.1512ms)
+✔ exit creation-drift is unavailable rather than fabricated completion (467.0428ms)
+✔ exit exit-before-birth is unavailable rather than fabricated completion (469.8225ms)
+✔ exit times-failed is unavailable rather than fabricated completion (469.2866ms)
+✔ a failed close remains owned and uncertain until a later successful normal release (463.5887ms)
+✔ failed acquisition cleanup retains a recovery pin instead of dropping ownership (465.8153ms)
+✔ native declarations are limited to the documented read-only handle API surface (1.7034ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7162.0002

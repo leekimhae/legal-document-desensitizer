@@ -1,0 +1,21 @@
+✔ Toolhelp snapshot completes only after the normal no-more-files terminator and closes its handle (482.271ms)
+✔ Toolhelp rejects Zero snapshot handles before enumeration (467.3881ms)
+✔ Toolhelp rejects Invalid snapshot handles before enumeration (463.5936ms)
+✔ Toolhelp First failure 5 never becomes a complete empty snapshot (464.279ms)
+✔ Toolhelp First failure 18 never becomes a complete empty snapshot (471.1846ms)
+✔ Toolhelp Next access failure preserves native error and cannot look like clean enumeration end (461.3954ms)
+✔ duplicate process identifiers cannot be published as a complete snapshot (474.2359ms)
+✔ row limits stop enumeration and close the source instead of allocating unbounded results (461.1102ms)
+✔ invalid row metadata cannot become a complete source (472.088ms)
+✔ a source CLR exception retains type and hresult without its raw message (460.8425ms)
+✔ a Close failure remains uncertain and retains private ownership for a normal retry (480.8435ms)
+✔ a primary enumeration failure is not replaced by a later close failure (470.1692ms)
+✔ the native adapter declares only read-only Toolhelp APIs and correct Unicode struct size setup (0.9236ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5724.7269

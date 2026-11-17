@@ -1,0 +1,183 @@
+✔ two complete no-candidate baselines arm the observer without claiming live process-birth proof (562.4426ms)
+✔ a before-ready permit cannot authorize another recording start (472.447ms)
+✔ a wrong-generation permit cannot authorize another recording start (530.8871ms)
+✔ a reused permit cannot authorize another recording start (532.8434ms)
+✔ ordinary query-handle capability refusal blocks before a baseline or launch permit (475.4217ms)
+✔ baseline null cannot masquerade as a complete empty candidate set (498.3675ms)
+✔ baseline incomplete cannot masquerade as a complete empty candidate set (514.681ms)
+✔ baseline null-rows cannot masquerade as a complete empty candidate set (500.3519ms)
+✔ baseline empty-full-snapshot cannot masquerade as a complete empty candidate set (512.5117ms)
+✔ baseline null-errors cannot masquerade as a complete empty candidate set (507.6214ms)
+✔ baseline denied cannot masquerade as a complete empty candidate set (515.8231ms)
+✔ all cheap candidate rows are pinned before any metadata and retained parents can already have exited (644.5814ms)
+✔ a bootstrap missed wholly between snapshots stays an unobserved parent rather than inferred from GUI parent PID (623.9669ms)
+✔ capture rejects wrong-parent without fixing a GUI candidate (613.4073ms)
+✔ capture rejects child-before-parent without fixing a GUI candidate (630.5937ms)
+✔ capture rejects child-after-exit without fixing a GUI candidate (635.9092ms)
+✔ capture rejects pid-reuse without fixing a GUI candidate (616.715ms)
+✔ capture rejects foreign-account without fixing a GUI candidate (618.4486ms)
+✔ capture rejects foreign-session without fixing a GUI candidate (624.8852ms)
+✔ capture rejects foreign-exe without fixing a GUI candidate (618.1166ms)
+✔ two GUI candidates remain ambiguous even if only one has a window (644.7857ms)
+✔ pin-denied retains the original CLR failure and blocks ownership (600.5996ms)
+✔ getter-denied retains the original CLR failure and blocks ownership (616.9039ms)
+✔ slow-snapshot ends capture with no late success (601.7501ms)
+✔ slow-metadata ends capture with no late success (619.4777ms)
+✔ backward ends capture with no late success (612.1947ms)
+✔ the gap bound cannot be exceeded to obtain a candidate (597.2599ms)
+✔ the deadline bound cannot be exceeded to obtain a candidate (607.8567ms)
+✔ the frames bound cannot be exceeded to obtain a candidate (591.148ms)
+✔ the pins bound cannot be exceeded to obtain a candidate (605.9483ms)
+✔ the records bound cannot be exceeded to obtain a candidate (550.7938ms)
+✔ a late successful pin remains owned and is released even though capture is already blocked by its elapsed time (656.4438ms)
+✖ a stopped observer cannot issue a recording permit from a stale READY status (554.4451ms)
+✔ a stopped capture never queries sources or obtains new pins after its verified cleanup (632.2738ms)
+✖ an object in role is type-rejected before its text or nested payload can be used (640.5635ms)
+✖ an object in account is type-rejected before its text or nested payload can be used (644.9754ms)
+✖ an object in session is type-rejected before its text or nested payload can be used (650.8303ms)
+✖ an object in argumentKind is type-rejected before its text or nested payload can be used (635.0385ms)
+✔ a known retained bootstrap cannot silently change its parent PID in a later complete snapshot (665.7241ms)
+✔ the completed frame interval includes snapshot time even when each call fits its individual bound (625.7379ms)
+✔ a pending GUI receives fresh same-identity metadata before a later visible HWND is recorded (674.8168ms)
+✔ fresh GUI metadata with a changed identity is rejected while its original query pin is retained (677.4369ms)
+✔ a future exit-check timestamp is not accepted as present retained-handle evidence (665.9607ms)
+✔ slow-release invalidates cleanup but still attempts every owned release and the final check (663.9498ms)
+✔ slow-remaining invalidates cleanup but still attempts every owned release and the final check (683.362ms)
+✔ provider completion and capability flags must be CLR booleans rather than coercible values (2278.5057ms)
+✔ a cheap cmd name cannot be paired with bootstrap metadata from an electron image (601.314ms)
+✔ an invalid later snapshot row prevents every earlier candidate pin from being acquired (599.7475ms)
+✔ GUI without a visible HWND remains pending until the capture budget expires (647.6605ms)
+✔ explicit stop releases every retained process pin once and never closes or kills a process (680.5725ms)
+✔ remaining-null leaves cleanup explicitly unverified (659.4506ms)
+✔ remaining-failure leaves cleanup explicitly unverified (654.7902ms)
+✔ remaining-null-errors leaves cleanup explicitly unverified (655.7248ms)
+✔ release-failure leaves cleanup explicitly unverified (674.7752ms)
+✔ the local reference has no event source dependency launch action UI action or force-stop API (399.6506ms)
+✔ a nonterminating provider permission error cannot become READY under a Continue caller (504.8788ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 51
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35430.0464
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:123:1
+✖ a stopped observer cannot issue a recording permit from a stale READY status (554.4451ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  {} !== null
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:125:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:133:64
+✖ an object in role is type-rejected before its text or nested payload can be used (640.5635ms)
+  AssertionError [ERR_ASSERTION]: #< CLIXML
+  <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><S S="Error">Add-Member : 无法添加名为“ToString”的成员，因为具有该名称的成员已存在。如果仍要覆盖该成员，请在命令中添加 Force 参数。_x000D__x000A_</S><S S="Error">所在位置 行:39 字符: 96_x000D__x000A_</S><S S="Error">+ ... SAFE'};$obj|Add-Member ScriptMethod ToString {$script:stringReads++;$ ..._x000D__x000A_</S><S S="Error">+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~_x000D__x000A_</S><S S="Error">    + CategoryInfo          : InvalidOperation: (@{safe=SAFE}:PSObject) [Add-Member]，InvalidOperationException_x000D__x000A_</S><S S="Error">    + FullyQualifiedErrorId : MemberAlreadyExists,Microsoft.PowerShell.Commands.AddMemberCommand_x000D__x000A_</S><S S="Error"> _x000D__x000A_</S></Objs>
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:13:9)
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:55:17)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:134:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:133:64
+✖ an object in account is type-rejected before its text or nested payload can be used (644.9754ms)
+  AssertionError [ERR_ASSERTION]: #< CLIXML
+  <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><S S="Error">Add-Member : 无法添加名为“ToString”的成员，因为具有该名称的成员已存在。如果仍要覆盖该成员，请在命令中添加 Force 参数。_x000D__x000A_</S><S S="Error">所在位置 行:39 字符: 105_x000D__x000A_</S><S S="Error">+ ... SAFE'};$obj|Add-Member ScriptMethod ToString {$script:stringReads++;$ ..._x000D__x000A_</S><S S="Error">+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~_x000D__x000A_</S><S S="Error">    + CategoryInfo          : InvalidOperation: (@{safe=SAFE}:PSObject) [Add-Member]，InvalidOperationException_x000D__x000A_</S><S S="Error">    + FullyQualifiedErrorId : MemberAlreadyExists,Microsoft.PowerShell.Commands.AddMemberCommand_x000D__x000A_</S><S S="Error"> _x000D__x000A_</S></Objs>
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:13:9)
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:55:17)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:134:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:133:64
+✖ an object in session is type-rejected before its text or nested payload can be used (650.8303ms)
+  AssertionError [ERR_ASSERTION]: #< CLIXML
+  <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><S S="Error">Add-Member : 无法添加名为“ToString”的成员，因为具有该名称的成员已存在。如果仍要覆盖该成员，请在命令中添加 Force 参数。_x000D__x000A_</S><S S="Error">所在位置 行:39 字符: 94_x000D__x000A_</S><S S="Error">+ ... SAFE'};$obj|Add-Member ScriptMethod ToString {$script:stringReads++;$ ..._x000D__x000A_</S><S S="Error">+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~_x000D__x000A_</S><S S="Error">    + CategoryInfo          : InvalidOperation: (@{safe=SAFE}:PSObject) [Add-Member]，InvalidOperationException_x000D__x000A_</S><S S="Error">    + FullyQualifiedErrorId : MemberAlreadyExists,Microsoft.PowerShell.Commands.AddMemberCommand_x000D__x000A_</S><S S="Error"> _x000D__x000A_</S></Objs>
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:13:9)
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:55:17)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:134:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:133:64
+✖ an object in argumentKind is type-rejected before its text or nested payload can be used (635.0385ms)
+  AssertionError [ERR_ASSERTION]: #< CLIXML
+  <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>正在准备首次使用模块。</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><S S="Error">Add-Member : 无法添加名为“ToString”的成员，因为具有该名称的成员已存在。如果仍要覆盖该成员，请在命令中添加 Force 参数。_x000D__x000A_</S><S S="Error">所在位置 行:39 字符: 105_x000D__x000A_</S><S S="Error">+ ... SAFE'};$obj|Add-Member ScriptMethod ToString {$script:stringReads++;$ ..._x000D__x000A_</S><S S="Error">+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~_x000D__x000A_</S><S S="Error">    + CategoryInfo          : InvalidOperation: (@{safe=SAFE}:PSObject) [Add-Member]，InvalidOperationException_x000D__x000A_</S><S S="Error">    + FullyQualifiedErrorId : MemberAlreadyExists,Microsoft.PowerShell.Commands.AddMemberCommand_x000D__x000A_</S><S S="Error"> _x000D__x000A_</S></Objs>
+  
+  1 !== 0
+  
+      at ps (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:13:9)
+      at run (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:55:17)
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:134:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

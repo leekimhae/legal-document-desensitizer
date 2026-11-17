@@ -1,0 +1,288 @@
+✔ two complete no-candidate baselines arm the observer without claiming live process-birth proof (638.42ms)
+✔ a before-ready permit cannot authorize another recording start (474.6966ms)
+✔ a wrong-generation permit cannot authorize another recording start (505.8797ms)
+✔ a reused permit cannot authorize another recording start (525.6ms)
+✔ ordinary query-handle capability refusal blocks before a baseline or launch permit (474.9919ms)
+✔ baseline null cannot masquerade as a complete empty candidate set (503.1254ms)
+✔ baseline incomplete cannot masquerade as a complete empty candidate set (499.7953ms)
+✔ baseline null-rows cannot masquerade as a complete empty candidate set (512.3873ms)
+✔ baseline empty-full-snapshot cannot masquerade as a complete empty candidate set (499.0979ms)
+✔ baseline null-errors cannot masquerade as a complete empty candidate set (496.0387ms)
+✔ baseline denied cannot masquerade as a complete empty candidate set (497.8337ms)
+✖ all cheap candidate rows are pinned before any metadata and retained parents can already have exited (581.8153ms)
+✖ a bootstrap missed wholly between snapshots stays an unobserved parent rather than inferred from GUI parent PID (575.0299ms)
+✔ capture rejects wrong-parent without fixing a GUI candidate (574.7559ms)
+✔ capture rejects child-before-parent without fixing a GUI candidate (575.1984ms)
+✔ capture rejects child-after-exit without fixing a GUI candidate (602.9429ms)
+✔ capture rejects pid-reuse without fixing a GUI candidate (581.1636ms)
+✔ capture rejects foreign-account without fixing a GUI candidate (585.5469ms)
+✔ capture rejects foreign-session without fixing a GUI candidate (593.7527ms)
+✔ capture rejects foreign-exe without fixing a GUI candidate (575.0889ms)
+✔ two GUI candidates remain ambiguous even if only one has a window (604.0149ms)
+✖ pin-denied retains the original CLR failure and blocks ownership (584.8071ms)
+✖ getter-denied retains the original CLR failure and blocks ownership (591.9065ms)
+✔ slow-snapshot ends capture with no late success (587.2263ms)
+✔ slow-metadata ends capture with no late success (606.0103ms)
+✔ backward ends capture with no late success (596.9246ms)
+✔ the gap bound cannot be exceeded to obtain a candidate (590.0936ms)
+✔ the deadline bound cannot be exceeded to obtain a candidate (588.8681ms)
+✔ the frames bound cannot be exceeded to obtain a candidate (604.0115ms)
+✔ the pins bound cannot be exceeded to obtain a candidate (594.8931ms)
+✔ the records bound cannot be exceeded to obtain a candidate (558.8637ms)
+✖ GUI without a visible HWND remains pending until the capture budget expires (599.5341ms)
+✖ explicit stop releases every retained process pin once and never closes or kills a process (620.7289ms)
+✖ remaining-null leaves cleanup explicitly unverified (640.48ms)
+✖ remaining-failure leaves cleanup explicitly unverified (590.4852ms)
+✖ remaining-null-errors leaves cleanup explicitly unverified (589.164ms)
+✖ release-failure leaves cleanup explicitly unverified (595.6688ms)
+✔ the local reference has no event source dependency launch action UI action or force-stop API (406.7728ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 28
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21546.0316
+
+✖ failing tests:
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:79:1
+✖ all cheap candidate rows are pinned before any metadata and retained parents can already have exited (581.8153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'BLOCKED'
+  - 'CAPTURED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:81:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'BLOCKED',
+    expected: 'CAPTURED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:87:1
+✖ a bootstrap missed wholly between snapshots stays an unobserved parent rather than inferred from GUI parent PID (575.0299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'LAUNCHER_REJECTED'
+  - 'PARENT_UNOBSERVED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:89:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'LAUNCHER_REJECTED',
+    expected: 'PARENT_UNOBSERVED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:101:50
+✖ pin-denied retains the original CLR failure and blocks ownership (584.8071ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.RuntimeException'
+  - 'System.UnauthorizedAccessException'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:103:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.RuntimeException',
+    expected: 'System.UnauthorizedAccessException',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:101:50
+✖ getter-denied retains the original CLR failure and blocks ownership (591.9065ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.RuntimeException'
+  - 'System.UnauthorizedAccessException'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:103:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.RuntimeException',
+    expected: 'System.UnauthorizedAccessException',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:116:1
+✖ GUI without a visible HWND remains pending until the capture budget expires (599.5341ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'BLOCKED'
+  - 'CAPTURING'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:118:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'BLOCKED',
+    expected: 'CAPTURING',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:121:1
+✖ explicit stop releases every retained process pin once and never closes or kills a process (620.7289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   71,
+  -   72,
+      90
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:123:147)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 90 ],
+    expected: [ 71, 72, 90 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:126:100
+✖ remaining-null leaves cleanup explicitly unverified (640.48ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   71,
+  -   72,
+      90
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:129:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 90 ],
+    expected: [ 71, 72, 90 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:126:100
+✖ remaining-failure leaves cleanup explicitly unverified (590.4852ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   71,
+  -   72,
+      90
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:129:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 90 ],
+    expected: [ 71, 72, 90 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:126:100
+✖ remaining-null-errors leaves cleanup explicitly unverified (589.164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   71,
+  -   72,
+      90
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:129:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 90 ],
+    expected: [ 71, 72, 90 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at E:\CodexData\Projects\2026案件脱敏软件\tests\product\wb08-p2-recorder.test.mjs:126:100
+✖ release-failure leaves cleanup explicitly unverified (595.6688ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder.test.mjs:128:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,194 @@
+{
+  "kind": "SYNTHETIC_LOCAL_FIXTURE_NOT_GUEST_CAPTURE",
+  "report": {
+    "schemaVersion": 1,
+    "scope": "LOCAL_REFERENCE_ONLY",
+    "generation": "ca2a2e40-fe55-459f-b87c-3b19f16445f8",
+    "status": "CAPTURED",
+    "failure": null,
+    "frameCount": 3,
+    "nodes": [
+      {
+        "mainPid": 90,
+        "startedUtc": "2026-11-17T00:00:00.0000000Z",
+        "parentPid": 80,
+        "account": "fixture\\user",
+        "session": 1,
+        "exe": "C:\\Windows\\System32\\cmd.exe",
+        "role": "CMD",
+        "argumentKind": "START_PORTABLE",
+        "handle": 0,
+        "visible": false,
+        "pinSource": "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+        "pinRetained": false,
+        "pinRetainedAtObservation": true,
+        "observedMs": 0,
+        "exitUtc": "2026-11-17T00:00:00.0300000Z",
+        "exitCheckedUtc": "2026-11-17T00:00:00.0400000Z",
+        "exitSource": "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+        "exited": true
+      },
+      {
+        "mainPid": 71,
+        "startedUtc": "2026-11-17T00:00:00.0100000Z",
+        "parentPid": 90,
+        "account": "fixture\\user",
+        "session": 1,
+        "exe": "C:\\fixture\\runtime\\electron\\electron.exe",
+        "role": "BOOTSTRAP",
+        "argumentKind": "PORTABLE_START",
+        "handle": 0,
+        "visible": false,
+        "pinSource": "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+        "pinRetained": false,
+        "pinRetainedAtObservation": true,
+        "observedMs": 40,
+        "exitUtc": "2026-11-17T00:00:00.0300000Z",
+        "exitCheckedUtc": "2026-11-17T00:00:00.0400000Z",
+        "exitSource": "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+        "exited": true
+      },
+      {
+        "mainPid": 72,
+        "startedUtc": "2026-11-17T00:00:00.0200000Z",
+        "parentPid": 71,
+        "account": "fixture\\user",
+        "session": 1,
+        "exe": "C:\\fixture\\runtime\\electron\\electron.exe",
+        "role": "GUI",
+        "argumentKind": "INSTALL_ROOT",
+        "handle": 123,
+        "visible": true,
+        "pinSource": "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+        "pinRetained": false,
+        "pinRetainedAtObservation": true,
+        "observedMs": 40,
+        "exitUtc": null,
+        "exitCheckedUtc": "2026-11-17T00:00:00.0400000Z",
+        "exitSource": "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+        "exited": false
+      }
+    ],
+    "records": [
+      {
+        "sequence": 1,
+        "kind": "PROBE",
+        "pid": null,
+        "atMs": 0
+      },
+      {
+        "sequence": 2,
+        "kind": "SNAPSHOT",
+        "pid": null,
+        "atMs": 0
+      },
+      {
+        "sequence": 3,
+        "kind": "SNAPSHOT",
+        "pid": null,
+        "atMs": 0
+      },
+      {
+        "sequence": 4,
+        "kind": "READY",
+        "pid": null,
+        "atMs": 0
+      },
+      {
+        "sequence": 5,
+        "kind": "REFERENCE_PERMIT",
+        "pid": null,
+        "atMs": 0
+      },
+      {
+        "sequence": 6,
+        "kind": "LAUNCHER_CONTRACT",
+        "pid": 90,
+        "atMs": 0
+      },
+      {
+        "sequence": 7,
+        "kind": "SNAPSHOT",
+        "pid": null,
+        "atMs": 40
+      },
+      {
+        "sequence": 8,
+        "kind": "PIN",
+        "pid": 71,
+        "atMs": 40
+      },
+      {
+        "sequence": 9,
+        "kind": "PIN",
+        "pid": 72,
+        "atMs": 40
+      },
+      {
+        "sequence": 10,
+        "kind": "METADATA",
+        "pid": 71,
+        "atMs": 40
+      },
+      {
+        "sequence": 11,
+        "kind": "METADATA",
+        "pid": 72,
+        "atMs": 40
+      },
+      {
+        "sequence": 12,
+        "kind": "EXIT_CHECK",
+        "pid": 90,
+        "atMs": 40
+      },
+      {
+        "sequence": 13,
+        "kind": "EXIT_CHECK",
+        "pid": 71,
+        "atMs": 40
+      },
+      {
+        "sequence": 14,
+        "kind": "EXIT_CHECK",
+        "pid": 72,
+        "atMs": 40
+      }
+    ],
+    "guiCandidate": {
+      "mainPid": 72,
+      "startedUtc": "2026-11-17T00:00:00.0200000Z",
+      "parentPid": 71,
+      "account": "fixture\\user",
+      "session": 1,
+      "exe": "C:\\fixture\\runtime\\electron\\electron.exe",
+      "role": "GUI",
+      "argumentKind": "INSTALL_ROOT",
+      "handle": 123,
+      "visible": true,
+      "pinSource": "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+      "pinRetained": false,
+      "pinRetainedAtObservation": true,
+      "observedMs": 40,
+      "exitUtc": null,
+      "exitCheckedUtc": "2026-11-17T00:00:00.0400000Z",
+      "exitSource": "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+      "exited": false
+    },
+    "cleanup": {
+      "verified": true,
+      "checked": true,
+      "remaining": [],
+      "errors": []
+    },
+    "stopped": true,
+    "lastHandoffAccepted": true,
+    "fullBirthProof": "UNKNOWN",
+    "actualProviderAvailable": "UNKNOWN",
+    "hardCallDeadline": "UNKNOWN",
+    "p1DecisionChanged": false,
+    "nextStageAllowed": false,
+    "productStarts": 0,
+    "uiaSamples": 0
+  }
+}

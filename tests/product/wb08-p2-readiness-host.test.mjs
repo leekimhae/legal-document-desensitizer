@@ -61,10 +61,36 @@ test('the frozen host entry resolves its entire local closure without connecting
  assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).vmActions,0);
  assert.equal(fs.existsSync(path.join(path.dirname(f.root),'stage.claim.json')),false);
 });
+function provenClose(){
+ return {error:{stage:'SAMPLE',code:'P2_MEASUREMENT_UNAVAILABLE'},laterErrors:[],close:{status:'CLOSED',forceUsed:false,normalCloseRequested:true,closeCalls:1,anchor:{role:'GUI',bindingStage:'WINDOW'},remainingChecked:true,remaining:[],error:null,remainingError:null,errors:[]}};
+}
 test('task cleanup requires a proven CLOSED state and a measured empty remainder',async()=>{
  const {assertCloseProof}=await api();assert.equal(typeof assertCloseProof,'function');
- assert.doesNotThrow(()=>assertCloseProof({close:{status:'CLOSED',forceUsed:false,remaining:[]}}));
- for(const close of [{status:'UNKNOWN',forceUsed:false,remaining:[]},{status:'CLOSED',forceUsed:false},{status:'CLOSED',forceUsed:false,remaining:[{pid:71}]},{status:'CLOSED',forceUsed:true,remaining:[]}])assert.throws(()=>assertCloseProof({close}),/P2_CLOSE_NOT_PROVEN/u);
+ for(const stage of [null,'ADMISSION','PROTECTION_BEFORE','START','WINDOW','SAMPLE']){const result=provenClose();result.error=stage===null?null:{stage,code:'P2_MEASUREMENT_UNAVAILABLE'};const original=structuredClone(result);assert.doesNotThrow(()=>assertCloseProof(result));assert.deepEqual(result,original,'cleanup proof must preserve the earlier diagnostic failure');}
+ for(const change of [{status:'UNKNOWN'},{remaining:undefined},{remaining:[{pid:71}]},{forceUsed:true}]){const invalid=provenClose();Object.assign(invalid.close,change);assert.throws(()=>assertCloseProof(invalid),/P2_CLOSE_NOT_PROVEN/u);}
+});
+for(const stage of ['PROTECTION_AFTER','AFTER_RECEIPT','PIN_RELEASE','UNKNOWN'])test('task cleanup rejects a primary '+stage+' error despite an otherwise proven close',async()=>{
+ const {assertCloseProof}=await api();const errors=stage==='UNKNOWN'?[{stage,code:'P2_OPERATION_UNAVAILABLE'},undefined,{}, {stage:null}]:[{stage,code:'P2_OLD_PROTECTION_CHANGED'}];
+ for(const error of errors){const result=provenClose();result.error=error;assert.throws(()=>assertCloseProof(result),/P2_CLOSE_NOT_PROVEN/u);}
+});
+for(const [name,change] of [
+ ['an uncompleted remaining-process check',{remainingChecked:false}],
+ ['a null remaining array',{remaining:null}],
+ ['a close error',{error:{stage:'CLOSE',code:'P2_OPERATION_UNAVAILABLE'}}],
+ ['a remaining-read error',{remainingError:{stage:'CLOSE_REMAINING',code:'P2_OPERATION_UNAVAILABLE'}}],
+ ['a null close-errors array',{errors:null}],
+ ['a nonempty close-errors array',{errors:[{stage:'CLOSE',code:'P2_OPERATION_UNAVAILABLE'}]}],
+ ['a refused normal-close request',{normalCloseRequested:false}],
+ ['no normal-close call',{closeCalls:0}],
+ ['multiple normal-close calls',{closeCalls:2}],
+ ['a bootstrap anchor',{anchor:{role:'BOOTSTRAP',bindingStage:'WINDOW'}}],
+ ['a process-only anchor',{anchor:{role:'GUI',bindingStage:'PROCESS'}}],
+ ['a missing GUI anchor',{anchor:null}],
+])test('task cleanup rejects CLOSED with '+name,async()=>{
+ const {assertCloseProof}=await api(),result=provenClose();Object.assign(result.close,change);assert.throws(()=>assertCloseProof(result),/P2_CLOSE_NOT_PROVEN/u);
+});
+for(const [name,laterErrors] of [['null',null],['nonempty',[{stage:'PROTECTION_AFTER',code:'P2_OPERATION_UNAVAILABLE'}]]])test('task cleanup rejects a '+name+' final-errors array',async()=>{
+ const {assertCloseProof}=await api(),result=provenClose();result.laterErrors=laterErrors;assert.throws(()=>assertCloseProof(result),/P2_CLOSE_NOT_PROVEN/u);
 });
 test('a missing sample never prevents collecting the measured after-check evidence',async()=>{
  const {planCollection}=await api();assert.equal(typeof planCollection,'function');

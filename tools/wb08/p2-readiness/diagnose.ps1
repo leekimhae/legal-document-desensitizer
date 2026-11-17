@@ -102,31 +102,141 @@ function Assert-P2ToolPins($Manifest,[string]$Directory){
  foreach($pin in $Manifest.files){$actual=Get-P2FilePin (Join-Path $Directory $pin.name);if($actual.bytes-ne$pin.bytes-or$actual.sha256-cne$pin.sha256){throw 'P2_TOOL_PIN_CHANGED'}}
  if((Get-P2FilePin (Join-Path $Directory 'manifest.json')).sha256-cne$Manifest.sha256){throw 'P2_MANIFEST_CHANGED'}
 }
+function Read-P2ProcessProperty($Object,[string]$Property){
+ if($null-eq$Object){throw 'P2_PROCESS_PROPERTY_UNAVAILABLE'}
+ $prop=$Object.PSObject.Properties[$Property];if($null-eq$prop){throw 'P2_PROCESS_PROPERTY_UNAVAILABLE'}
+ # Read as a method: PowerShell otherwise converts some CLR getter exceptions
+ # into null even under ErrorActionPreference=Stop.
+ $value=$prop.GetType().GetProperty('Value').GetValue($prop,$null)
+ return ,$value
+}
 function Get-P2ProcessIdentity([int]$ProcessId){
  $p=Get-Process -Id $ProcessId -ErrorAction Stop;$cim=Get-CimInstance Win32_Process -Filter ('ProcessId = '+$ProcessId) -ErrorAction Stop
  if(!$cim){throw 'P2_PROCESS_UNAVAILABLE'};$owner=Invoke-CimMethod -InputObject $cim -MethodName GetOwner -ErrorAction Stop;if($owner.ReturnValue-ne0){throw 'P2_PROCESS_OWNER_UNAVAILABLE'}
- [ordered]@{mainPid=$p.Id;startedUtc=$p.StartTime.ToUniversalTime().ToString('o');session=$p.SessionId;exe=$p.Path;account=($owner.Domain+'\'+$owner.User);handle=$p.MainWindowHandle.ToInt64();appName=$p.MainWindowTitle;parentPid=$cim.ParentProcessId}
+ $id=Read-P2ProcessProperty $p 'Id';$born=Read-P2ProcessProperty $p 'StartTime';$session=Read-P2ProcessProperty $p 'SessionId';$exe=Read-P2ProcessProperty $p 'Path';$handle=Read-P2ProcessProperty $p 'MainWindowHandle';$title=Read-P2ProcessProperty $p 'MainWindowTitle'
+ if($id-isnot[int]-or$id-ne$ProcessId-or$born-isnot[DateTime]-or$session-isnot[int]-or$exe-isnot[string]-or!$exe-or$handle-isnot[IntPtr]-or$title-isnot[string]){throw 'P2_PROCESS_PROPERTY_UNAVAILABLE'}
+ if($null-eq$cim.CreationDate-or[math]::Abs(($born.ToUniversalTime()-$cim.CreationDate.ToUniversalTime()).Ticks)-ge10-or$session-ne$cim.SessionId-or$exe-cne$cim.ExecutablePath){throw 'P2_PROCESS_IDENTITY_READ_RACED'}
+ [ordered]@{mainPid=$id;startedUtc=$born.ToUniversalTime().ToString('o');session=$session;exe=$exe;account=($owner.Domain+'\'+$owner.User);handle=$handle.ToInt64();appName=$title;parentPid=$cim.ParentProcessId}
 }
 function Assert-P2ProcessBinding($Actual,$Anchor,[switch]$ProcessOnly){
  $keys=@('mainPid','startedUtc','session','exe','account');if(!$ProcessOnly){$keys+=@('handle')}
+ if($null-ne$Anchor.parentPid){$keys+=@('parentPid')}
  foreach($key in $keys){if($null-eq$Actual.$key-or$Actual.$key-cne$Anchor.$key){throw 'P2_PROCESS_ANCHOR_CHANGED'}}
 }
-function Find-P2EarlyAnchor([string]$Install,[string]$Account,[DateTime]$NotBefore,[int]$LauncherId){
- $exe=Join-Path $Install 'runtime\electron\electron.exe'
- # Electron renderers and utility processes share the exe; only the main
- # process lacks --type. This probe never reads UIA or waits for a window.
- $rows=@(Get-CimInstance Win32_Process -Filter "Name='electron.exe'" -ErrorAction Stop|Where-Object{$_.ExecutablePath-ceq$exe-and$_.CommandLine-is[string]-and$_.CommandLine-notmatch'(?i)(?:^|\s)--type(?:=|\s)'-and$null-ne$_.CreationDate-and$_.CreationDate.ToUniversalTime()-ge$NotBefore})
- if(!$rows.Count){return $null};if($rows.Count-ne1){throw 'P2_UNIQUE_STARTED_PROCESS_REQUIRED'}
- $a=Get-P2ProcessIdentity $rows[0].ProcessId
- if($a.session-ne1-or$a.account-cne$Account-or$a.exe-cne$exe-or[DateTime]::Parse($a.startedUtc).ToUniversalTime()-lt$NotBefore){throw 'P2_STARTED_PROCESS_CONTEXT_DIFFERS'}
- $a.entry=Join-Path $Install 'start-portable.cmd';$a.launcherPid=$LauncherId;$a.launcher=Join-Path $env:SystemRoot 'System32\cmd.exe';$a.parameters='/d /c start-portable.cmd';$a.run='p2-readiness-diag-20261117-01';$a.expectedApplicationName='法律文书脱敏助手';$a.bindingStage='PROCESS'
- [pscustomobject]$a
+function Get-P2PinnedIdentity([int]$ProcessId,$Process=$null){
+ if($null-eq$script:P2ProcessPins){$script:P2ProcessPins=@{}}
+ $key=[string]$ProcessId
+ if($script:P2ProcessPins.ContainsKey($key)){$actual=Get-P2ProcessIdentity $ProcessId;if($actual.startedUtc-cne$script:P2ProcessPins[$key].startedUtc){throw 'P2_LINEAGE_PID_REUSED'};return $actual}
+ $p=$Process;if($null-eq$p){$p=Get-Process -Id $ProcessId -ErrorAction Stop}
+ try{
+  # Holding the process handle keeps its process object/PID reserved even after
+  # bootstrap exit. Do not serialize the handle or dispose it during handoff.
+  $handle=Read-P2ProcessProperty $p 'Handle'
+  if($handle-isnot[IntPtr]-or$handle-eq[IntPtr]::Zero){throw 'P2_PROCESS_PIN_UNAVAILABLE'}
+  $actual=Get-P2ProcessIdentity $ProcessId
+  $id=Read-P2ProcessProperty $p 'Id';$born=Read-P2ProcessProperty $p 'StartTime'
+  if($id-isnot[int]-or$id-ne$actual.mainPid-or$born-isnot[DateTime]-or$born.ToUniversalTime().ToString('o')-cne$actual.startedUtc){throw 'P2_LINEAGE_PID_REUSED'}
+  $script:P2ProcessPins[$key]=@{process=$p;startedUtc=$actual.startedUtc};$actual
+ }catch{$p.Dispose();throw}
 }
-function Get-P2WindowAnchor($EarlyAnchor){
- $a=Get-P2ProcessIdentity $EarlyAnchor.mainPid;Assert-P2ProcessBinding $a $EarlyAnchor -ProcessOnly
- if($a.handle-le0){return $null}
- foreach($key in @('entry','launcherPid','launcher','parameters','run','expectedApplicationName')){$a[$key]=$EarlyAnchor.$key};$a.bindingStage='WINDOW'
- [pscustomobject]$a
+function Test-P2RetainedPin($Node){
+ if($null-eq$script:P2ProcessPins-or!$script:P2ProcessPins.ContainsKey([string]$Node.mainPid)){return $false}
+ $pin=$script:P2ProcessPins[[string]$Node.mainPid]
+ try{$handle=Read-P2ProcessProperty $pin.process 'Handle';return ($pin.startedUtc-ceq$Node.startedUtc-and$handle-is[IntPtr]-and$handle-ne[IntPtr]::Zero)}catch{return $false}
+}
+function Get-P2PinExitUtc($Node){
+ if(!(Test-P2RetainedPin $Node)){return $null};$p=$script:P2ProcessPins[[string]$Node.mainPid].process
+ $exited=Read-P2ProcessProperty $p 'HasExited';if($exited-isnot[bool]){throw 'P2_PROCESS_EXIT_STATE_UNAVAILABLE'}
+ if($exited){$exit=Read-P2ProcessProperty $p 'ExitTime';if($exit-isnot[DateTime]){throw 'P2_PROCESS_EXIT_STATE_UNAVAILABLE'};return $exit.ToUniversalTime()};$null
+}
+function Close-P2ProcessPins {
+ $failed=$false
+ if($null-ne$script:P2ProcessPins){foreach($pin in $script:P2ProcessPins.Values){try{$pin.process.Dispose()}catch{$failed=$true}};$script:P2ProcessPins.Clear()}
+ if($failed){throw 'P2_PROCESS_PIN_RELEASE_FAILED'}
+}
+function Get-P2ArgumentRole([string]$Line,[string]$Install,[switch]$Cmd){
+ if([string]::IsNullOrWhiteSpace($Line)){throw 'P2_LINEAGE_ARGUMENTS_UNAVAILABLE'}
+ $exe=$(if($Cmd){Join-Path $env:SystemRoot 'System32\cmd.exe'}else{Join-Path $Install 'runtime\electron\electron.exe'})
+ $prefix='^\s*(?:"'+[regex]::Escape($exe)+'"|'+[regex]::Escape($exe)+')\s+'
+ if($Cmd){if($Line-cmatch($prefix+'/d\s+/c\s+start-portable\.cmd\s*$')){return 'CMD'};throw 'P2_LINEAGE_ROLE_UNAPPROVED'}
+ foreach($pair in @(@('BOOTSTRAP',(Join-Path $Install 'tools\portable-start.mjs')),@('GUI',$Install))){$arg=[regex]::Escape($pair[1]);if($Line-cmatch($prefix+'(?:"'+$arg+'"|'+$arg+')\s*$')){return $pair[0]}}
+ if($Line-match'(?i)(?:^|\s)--type(?:=|\s)(?:renderer|gpu-process|utility|crashpad-handler)(?:\s|$)'){return 'IGNORE'}
+ throw 'P2_LINEAGE_ROLE_UNAPPROVED'
+}
+function Get-P2LaunchSnapshot($State){
+ $all=@(Get-CimInstance Win32_Process -ErrorAction Stop);if(!$all.Count){throw 'P2_LINEAGE_SNAPSHOT_UNAVAILABLE'}
+ $known=@($State.nodes|ForEach-Object{$_.mainPid});$exe=Join-Path $State.install 'runtime\electron\electron.exe'
+ $rows=@($all|Where-Object{$_.ProcessId-in$known-or$_.ExecutablePath-ceq$exe});$result=@()
+ foreach($row in $rows){
+  $role=Get-P2ArgumentRole $row.CommandLine $State.install -Cmd:($row.ProcessId-eq$State.launcherPid)
+  if($role-ceq'IGNORE'){if($row.ProcessId-in$known){throw 'P2_LINEAGE_IDENTITY_CHANGED'};continue}
+  $a=Get-P2PinnedIdentity $row.ProcessId
+  if($null-eq$row.CreationDate-or[math]::Abs(([DateTime]::Parse($a.startedUtc).ToUniversalTime()-$row.CreationDate.ToUniversalTime()).Ticks)-ge10-or$a.parentPid-ne$row.ParentProcessId){throw 'P2_PROCESS_IDENTITY_READ_RACED'}
+  $a.role=$role;$a.argumentKind=@{CMD='START_PORTABLE';BOOTSTRAP='PORTABLE_START';GUI='INSTALL_ROOT'}[$role];$result+=@([pscustomobject]$a)
+ }
+ # Preserve an actual empty array, rather than PowerShell's null pipeline.
+ ,$result
+}
+function ConvertTo-P2LineageNode($Node,$State,[DateTime]$ObservedUtc){
+ foreach($key in @('mainPid','parentPid','startedUtc','account','session','exe','role','argumentKind','handle')){if($null-eq$Node.$key){throw 'P2_LINEAGE_NODE_SCHEMA'}}
+ $born=[DateTime]::Parse($Node.startedUtc).ToUniversalTime()
+ if($Node.mainPid-le0-or$Node.parentPid-le0-or$born-lt$State.notBefore-or$born-gt$ObservedUtc-or$Node.session-ne1-or$Node.account-cne$State.account){throw 'P2_STARTED_PROCESS_CONTEXT_DIFFERS'}
+ $expected=@{CMD=@((Join-Path $env:SystemRoot 'System32\cmd.exe'),'START_PORTABLE');BOOTSTRAP=@((Join-Path $State.install 'runtime\electron\electron.exe'),'PORTABLE_START');GUI=@((Join-Path $State.install 'runtime\electron\electron.exe'),'INSTALL_ROOT')}
+ if(!$expected.ContainsKey($Node.role)-or$Node.exe-cne$expected[$Node.role][0]-or$Node.argumentKind-cne$expected[$Node.role][1]){throw 'P2_LINEAGE_ROLE_UNAPPROVED'}
+ $safe=[ordered]@{};foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','handle','appName','role','argumentKind')){$safe[$key]=$Node.$key}
+ $safe.firstObservedUtc=$ObservedUtc.ToUniversalTime().ToString('o');$safe.lastObservedUtc=$safe.firstObservedUtc;$safe.exitObservedUtc=$null;$safe.pinRetained=(Test-P2RetainedPin $Node)
+ [pscustomobject]$safe
+}
+function New-P2LaunchState($Launcher,[string]$Install,[string]$Account,[DateTime]$NotBefore){
+ $state=[ordered]@{install=$Install;account=$Account;notBefore=$NotBefore.ToUniversalTime();launcherPid=$Launcher.mainPid;nodes=@();lastObservedUtc=$NotBefore.ToUniversalTime();anchor=$null}
+ if($Launcher.role-cne'CMD'-or$Launcher.handle-ne0){throw 'P2_LAUNCHER_CONTEXT_REQUIRED'}
+ $at=[DateTime]::Parse($Launcher.startedUtc).ToUniversalTime();$state.nodes=@(ConvertTo-P2LineageNode $Launcher $state $at);$state.lastObservedUtc=$at
+ $state
+}
+function Update-P2LaunchState($State,$Snapshot,[DateTime]$ObservedUtc){
+ if($null-eq$Snapshot-or$Snapshot-isnot[array]-or$ObservedUtc.ToUniversalTime()-lt$State.lastObservedUtc){throw 'P2_LINEAGE_SNAPSHOT_UNAVAILABLE'}
+ $State.lastObservedUtc=$ObservedUtc.ToUniversalTime();$ids=@($Snapshot|ForEach-Object{$_.mainPid})
+ if(@($ids|Select-Object -Unique).Count-ne$ids.Count){throw 'P2_LINEAGE_DUPLICATE_PID'}
+ foreach($old in $State.nodes){
+  $now=@($Snapshot|Where-Object{$_.mainPid-eq$old.mainPid})
+  if($now.Count){
+   Assert-P2ProcessBinding $now[0] $old -ProcessOnly
+   if($old.exitObservedUtc-or$now[0].role-cne$old.role-or$now[0].argumentKind-cne$old.argumentKind){throw 'P2_LINEAGE_IDENTITY_CHANGED'}
+   $old.lastObservedUtc=$ObservedUtc.ToUniversalTime().ToString('o');$old.handle=$now[0].handle;$old.appName=$now[0].appName
+  }elseif(!$old.exitObservedUtc){$old.exitObservedUtc=$ObservedUtc.ToUniversalTime().ToString('o')}
+  $old.pinRetained=(Test-P2RetainedPin $old)
+ }
+ foreach($role in @('BOOTSTRAP','GUI')){
+  foreach($row in @($Snapshot|Where-Object{$_.role-ceq$role})){
+   $safe=ConvertTo-P2LineageNode $row $State $ObservedUtc
+   if(@($State.nodes|Where-Object{$_.mainPid-eq$row.mainPid}).Count){continue}
+   if(@($State.nodes|Where-Object{$_.role-ceq$role}).Count){throw 'P2_UNIQUE_GUI_LINEAGE_REQUIRED'}
+   $parentRole=$(if($role-ceq'BOOTSTRAP'){'CMD'}else{'BOOTSTRAP'});$parents=@($State.nodes|Where-Object{$_.role-ceq$parentRole-and$_.mainPid-eq$row.parentPid})
+   if($parents.Count-ne1){throw 'P2_LINEAGE_PARENT_UNPROVEN'};$parent=$parents[0];$born=[DateTime]::Parse($row.startedUtc).ToUniversalTime()
+   if($born-lt[DateTime]::Parse($parent.startedUtc).ToUniversalTime()){throw 'P2_LINEAGE_PARENT_UNPROVEN'}
+   $exit=Get-P2PinExitUtc $parent
+   if(($null-ne$exit-and$born-gt$exit)-or(!$parent.pinRetained-and$born-gt[DateTime]::Parse($parent.lastObservedUtc).ToUniversalTime())){throw 'P2_LINEAGE_PARENT_UNPROVEN'}
+   $State.nodes+=@($safe)
+  }
+ }
+ if(@($Snapshot|Where-Object{$_.role-notin@('CMD','BOOTSTRAP','GUI')}).Count){throw 'P2_LINEAGE_ROLE_UNAPPROVED'}
+ $gui=@($Snapshot|Where-Object{$_.role-ceq'GUI'})
+ if($gui.Count-ne1-or$gui[0].handle-le0){return $null}
+ $a=[ordered]@{};foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','handle','appName','role','argumentKind')){$a[$key]=$gui[0].$key}
+ if($State.anchor){Assert-P2ProcessBinding $a $State.anchor}
+ $a.entry=Join-Path $State.install 'start-portable.cmd';$a.launcherPid=$State.launcherPid;$a.launcher=Join-Path $env:SystemRoot 'System32\cmd.exe';$a.parameters='/d /c start-portable.cmd';$a.run='p2-readiness-diag-20261117-01';$a.expectedApplicationName='法律文书脱敏助手';$a.bindingStage='WINDOW';$a.lineage=@($State.nodes)
+ $State.anchor=[pscustomobject]$a;$State.anchor
+}
+function Get-P2CandidateSnapshot([string]$Install){
+ $all=@(Get-CimInstance Win32_Process -ErrorAction Stop);if(!$all.Count-or@($all|Where-Object{$null-eq$_}).Count){throw 'P2_REMAINING_SNAPSHOT_UNAVAILABLE'}
+ $remaining=@($all|Where-Object{($_.ExecutablePath-and$_.ExecutablePath.StartsWith($Install+'\',[StringComparison]::OrdinalIgnoreCase))-or$_.Name-in@('electron.exe','法律文书脱敏助手.exe','MineruHost.exe','SidecarHost.exe','PathBroker.exe')}|Select-Object ProcessId,ParentProcessId,ExecutablePath,Name)
+ [ordered]@{completed=$true;remaining=$remaining;error=$null;errors=@()}
+}
+function Assert-P2CandidateSnapshot($Snapshot){
+ if($null-eq$Snapshot-or$Snapshot.completed-isnot[bool]-or!$Snapshot.completed-or$Snapshot.remaining-isnot[array]-or$null-ne$Snapshot.error-or$Snapshot.errors-isnot[array]-or$Snapshot.errors.Count){throw 'P2_REMAINING_SNAPSHOT_UNAVAILABLE'}
+}
+function Test-P2CloseProof($Close){
+ ($null-ne$Close-and$Close.status-ceq'CLOSED'-and$Close.forceUsed-eq$false-and$Close.normalCloseRequested-eq$true-and$Close.closeCalls-eq1-and$Close.anchor.role-ceq'GUI'-and$Close.anchor.bindingStage-ceq'WINDOW'-and$Close.remainingChecked-eq$true-and$Close.remaining-is[array]-and$Close.remaining.Count-eq0-and$null-eq$Close.error-and$null-eq$Close.remainingError-and$Close.errors-is[array]-and$Close.errors.Count-eq0)
 }
 function Get-StepProcess {
  $p=Get-P2ProcessIdentity $script:P2Anchor.mainPid;Assert-P2ProcessBinding $p $script:P2Anchor
@@ -148,28 +258,32 @@ function Invoke-P2SingleSample($Anchor){
  [ordered]@{sample=$sample;verdict=$verdict}
 }
 function Close-P2OwnedProcess($Anchor,[string]$Install){
- $r=[ordered]@{status='UNKNOWN';normalCloseRequested=$false;closeCalls=0;forceUsed=$false;anchor=$Anchor;before=$null;remaining=@();remainingChecked=$false;error=$null;remainingError=$null}
+ $r=[ordered]@{status='UNKNOWN';normalCloseRequested=$false;closeCalls=0;forceUsed=$false;anchor=$Anchor;before=$null;remaining=$null;remainingChecked=$false;error=$null;remainingError=$null;errors=@()}
  try{
-  if($null-eq$Anchor){throw 'P2_CLOSE_ANCHOR_UNAVAILABLE'}
-  $live=Get-Process -Id $Anchor.mainPid -ErrorAction SilentlyContinue
-  if($null-ne$live){$actual=Get-P2ProcessIdentity $Anchor.mainPid;Assert-P2ProcessBinding $actual $Anchor -ProcessOnly;$r.before=$actual;$r.closeCalls=1;$r.normalCloseRequested=$live.CloseMainWindow()}else{$r.status='ALREADY_EXITED'}
+  if($null-eq$Anchor-or$Anchor.role-cne'GUI'-or$Anchor.bindingStage-cne'WINDOW'-or$Anchor.handle-le0){throw 'P2_CLOSE_GUI_ANCHOR_REQUIRED'}
+  $actual=Get-P2ProcessIdentity $Anchor.mainPid;Assert-P2ProcessBinding $actual $Anchor;$r.before=$actual
+  $live=Get-Process -Id $Anchor.mainPid -ErrorAction Stop;$again=Get-P2ProcessIdentity $Anchor.mainPid;Assert-P2ProcessBinding $again $Anchor
+  $r.closeCalls=1;$r.normalCloseRequested=$live.CloseMainWindow();if(!$r.normalCloseRequested){throw 'P2_NORMAL_CLOSE_REFUSED'}
   $clock=[Diagnostics.Stopwatch]::StartNew()
-  do{$r.remaining=@(Get-P2Candidates $Install);$r.remainingChecked=$true;if(!$r.remaining.Count){$r.status='CLOSED';break};Start-Sleep -Milliseconds 250}while($clock.Elapsed.TotalSeconds-lt25)
+  do{$snapshot=Get-P2CandidateSnapshot $Install;Assert-P2CandidateSnapshot $snapshot;$r.remaining=$snapshot.remaining;$r.remainingChecked=$true;if(!$r.remaining.Count){$r.status='CLOSED';break};Start-Sleep -Milliseconds 250}while($clock.Elapsed.TotalSeconds-lt25)
+  if($r.status-cne'CLOSED'){throw 'P2_NORMAL_CLOSE_INCOMPLETE'}
  }catch{
-  $r.error=Get-P2SafeError $_ 'CLOSE';$r.status='UNKNOWN'
-  try{$r.remaining=@(Get-P2Candidates $Install);$r.remainingChecked=$true}catch{$r.remainingError=Get-P2SafeError $_ 'CLOSE_REMAINING'}
+  $r.error=Get-P2SafeError $_ 'CLOSE';$r.errors+=@($r.error);$r.status='UNKNOWN';$r.remaining=$null;$r.remainingChecked=$false
+  # A failed read is never converted to an empty successful observation.
+  try{$snapshot=Get-P2CandidateSnapshot $Install;Assert-P2CandidateSnapshot $snapshot;$r.remaining=$snapshot.remaining;$r.remainingChecked=$true}catch{$r.remainingError=Get-P2SafeError $_ 'CLOSE_REMAINING';$r.errors+=@($r.remainingError)}
  }
  $r
 }
 
-$script:P2Root=$Root;$script:P2Config=$null;$script:P2Anchor=$null;$script:P2Starts=0;$script:P2Samples=0
+$script:P2Root=$Root;$script:P2Config=$null;$script:P2Anchor=$null;$script:P2Starts=0;$script:P2Samples=0;$script:P2ProcessPins=@{};$script:P2LaunchState=$null
 $stage='ADMISSION';$firstError=$null;$laterErrors=@();$manifest=$null;$before=$null;$after=$null;$observation=$null;$close=$null;$admitted=$false;$canWriteResult=$false;$launchAttempted=$false
 try{
  if($Root-cne'C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-01'-or![IO.Path]::IsPathRooted($Root)-or[IO.Path]::GetFullPath($Root)-cne$Root){throw 'P2_CANONICAL_ABSOLUTE_ROOT_REQUIRED'}
  $manifest=Assert-P2Manifest $Root;$script:P2Config=Read-P2Json (Join-Path $Root 'config.json');Assert-P2Config $script:P2Config $Root
  $canWriteResult=$true
  $context=Get-P2Context;Assert-P2OrdinaryContext $context;$network=@(Get-P2OfflineNetwork)
- if(@(Get-P2Candidates $script:P2Config.install).Count){throw 'P2_PRODUCT_ALREADY_RUNNING'}
+ $initialCandidates=Get-P2CandidateSnapshot $script:P2Config.install;Assert-P2CandidateSnapshot $initialCandidates
+ if($initialCandidates.remaining.Count){throw 'P2_PRODUCT_ALREADY_RUNNING'}
  $stage='PROTECTION_BEFORE';$protection=Get-P2Protection $script:P2Config
  Assert-P2ToolPins $manifest $Root
  $before=[ordered]@{kind='WB08_P2_BEFORE';run=$script:P2Config.run;utc=[DateTime]::UtcNow.ToString('o');context=$context;network=$network;protection=$protection;manifest=$manifest}
@@ -184,18 +298,24 @@ try{
  foreach($name in @('ELECTRON_RUN_AS_NODE','ELECTRON_RENDERER_URL','T011_SMOKE','NODE_OPTIONS','CASE_REDACTOR_INSTALL_ROOT')){[Environment]::SetEnvironmentVariable($name,$null,'Process')}
  $stage='START';$launchUtc=[DateTime]::UtcNow;$launchAttempted=$true;$script:P2Starts++
  $launcher=Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\cmd.exe') -WorkingDirectory $Install -ArgumentList '/d /c start-portable.cmd' -WindowStyle Hidden -RedirectStandardOutput (Join-Path $Root 'start.stdout.txt') -RedirectStandardError (Join-Path $Root 'start.stderr.txt') -PassThru
+ $cmd=Get-P2PinnedIdentity $launcher.Id $launcher;$cmd.role='CMD';$cmd.argumentKind='START_PORTABLE'
+ $script:P2LaunchState=New-P2LaunchState $cmd $Install $script:P2Config.account $launchUtc
  $clock=[Diagnostics.Stopwatch]::StartNew()
- do{$script:P2Anchor=Find-P2EarlyAnchor $Install $script:P2Config.account $launchUtc $launcher.Id;if($script:P2Anchor){break};Start-Sleep -Milliseconds 200}while($clock.Elapsed.TotalSeconds-lt$script:P2Config.maxWaitSeconds)
- if(!$script:P2Anchor){throw 'P2_UNIQUE_STARTED_PROCESS_REQUIRED'}
- Write-P2NewJson (Join-Path $Root 'early-anchor.json') $script:P2Anchor
- $stage='WINDOW';$windowAnchor=$null
- do{$windowAnchor=Get-P2WindowAnchor $script:P2Anchor;if($windowAnchor){break};Start-Sleep -Milliseconds 200}while($clock.Elapsed.TotalSeconds-lt$script:P2Config.maxWaitSeconds)
+ $stage='WINDOW';$windowAnchor=$null;$earlyWritten=$false
+ do{
+  $snapshot=Get-P2LaunchSnapshot $script:P2LaunchState
+  $windowAnchor=Update-P2LaunchState $script:P2LaunchState $snapshot ([DateTime]::UtcNow)
+  # Keep the proven GUI available to finally even when a receipt write fails.
+  if($windowAnchor){$script:P2Anchor=$windowAnchor}
+  if(!$earlyWritten-and@($script:P2LaunchState.nodes|Where-Object{$_.role-ceq'BOOTSTRAP'}).Count){Write-P2NewJson (Join-Path $Root 'early-anchor.json') ([ordered]@{kind='WB08_P2_EARLY_LINEAGE';bindingStage='LINEAGE_ONLY';nodes=@($script:P2LaunchState.nodes)});$earlyWritten=$true}
+  if($windowAnchor){break};Start-Sleep -Milliseconds 100
+ }while($clock.Elapsed.TotalSeconds-lt$script:P2Config.maxWaitSeconds)
  if(!$windowAnchor){throw 'P2_BOUND_MAIN_WINDOW_UNAVAILABLE'}
  $script:P2Anchor=$windowAnchor;Write-P2NewJson (Join-Path $Root 'anchor.json') $script:P2Anchor
  $stage='SAMPLE';$observation=Invoke-P2SingleSample $script:P2Anchor
 }catch{$firstError=Get-P2SafeError $_ $stage}
 finally{
- if($launchAttempted){$close=Close-P2OwnedProcess $script:P2Anchor $script:P2Config.install;if($close.status-cne'CLOSED'-and!$close.error){$close.error=[ordered]@{stage='CLOSE';code='P2_NORMAL_CLOSE_INCOMPLETE';type=$null;hresult=$null}};if($close.error){if(!$firstError){$firstError=$close.error}else{$laterErrors+=@($close.error)}}}
+ if($launchAttempted){$close=Close-P2OwnedProcess $script:P2Anchor $script:P2Config.install;if(!(Test-P2CloseProof $close)-and!$close.error){$close.error=[ordered]@{stage='CLOSE';code='P2_NORMAL_CLOSE_INCOMPLETE';type=$null;hresult=$null};$close.errors+=@($close.error)};if($close.error){if(!$firstError){$firstError=$close.error}else{$laterErrors+=@($close.error)}};if($close.remainingError){$laterErrors+=@($close.remainingError)}}
  if($admitted){
   try{
    if($observation){Write-P2NewJson (Join-Path $Root 'sample.json') ([ordered]@{kind='WB08_P2_SINGLE_SAMPLE';run=$script:P2Config.run;samples=$script:P2Samples;observation=$observation})}
@@ -212,8 +332,10 @@ finally{
    if(!$after){$after=[ordered]@{kind='WB08_P2_AFTER';run=$script:P2Config.run;utc=[DateTime]::UtcNow.ToString('o');protectionUnchanged=$false;error=$safe};try{Write-P2NewJson (Join-Path $Root 'after.json') $after}catch{$laterErrors+=@(Get-P2SafeError $_ 'AFTER_RECEIPT')}}
   }
  }
+ try{Close-P2ProcessPins}catch{$safe=Get-P2SafeError $_ 'PIN_RELEASE';if(!$firstError){$firstError=$safe}else{$laterErrors+=@($safe)}}
 }
 $result=[ordered]@{schemaVersion=1;kind='WB08_P2_READINESS_DIAGNOSTIC_RESULT';run='p2-readiness-diag-20261117-01';utc=[DateTime]::UtcNow.ToString('o');status='FAIL';maxStarts=1;starts=$script:P2Starts;maxSamples=1;samples=$script:P2Samples;anchor=$script:P2Anchor;verdict=$(if($observation){$observation.verdict}else{$null});close=$close;protection=[ordered]@{beforeVerified=($null-ne$before);afterVerified=($null-ne$after-and$after.protectionUnchanged-eq$true);oldDirectories=197;oldFiles=651;additionalRoots=2};error=$firstError;laterErrors=$laterErrors;forceUsed=$false;caseCreated=$false;businessReplayed=$false;fullR4PassClaimed=$false;nextRoundAllowed=$false;functionalAcceptance=$false;formalAcceptance=$false;distributionAllowed=$false;productionReady=$false}
-if(!$firstError-and$observation-and$close.status-ceq'CLOSED'-and$after.protectionUnchanged-eq$true){$result.status='DIAGNOSTIC_COMPLETED'}
+$result.launchLineage=$(if($script:P2LaunchState){@($script:P2LaunchState.nodes)}else{@()})
+if(!$firstError-and$laterErrors-is[array]-and$laterErrors.Count-eq0-and$observation-and(Test-P2CloseProof $close)-and$after.protectionUnchanged-eq$true){$result.status='DIAGNOSTIC_COMPLETED'}
 if($canWriteResult){Write-P2NewJson (Join-Path $Root 'result.json') $result}
 $result

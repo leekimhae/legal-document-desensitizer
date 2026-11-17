@@ -35,13 +35,15 @@ const previousConfig=()=>JSON.parse(readOld('config.json').toString('utf8'));
 const occurrences=(text,literal)=>text.split(literal).length-1;
 const q=value=>"'"+value.replaceAll("'","''")+"'";
 
-test('the retry keeps the original canonical tools and frozen P1 bytes unchanged',()=>{
- for(const [name,file] of Object.entries(canonical))assert.deepEqual(fs.readFileSync(file),readOld(name),name+' canonical/frozen bytes');
+test('the historical retry keeps its frozen manifest bytes and the unchanged P1 source',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(oldTools,'manifest.json'),'utf8'));
+ for(const row of manifest.files){const bytes=readOld(row.name);assert.equal(bytes.length,row.bytes);assert.equal(sha(bytes),row.sha256);}
+ assert.deepEqual(fs.readFileSync(canonical['readiness.ps1']),readOld('readiness.ps1'));
  assert.equal(sha(readOld('readiness.ps1')),'6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850');
 });
 
 test('the derived diagnostic has exactly the nine approved literal substitutions and reverses byte for byte',()=>{
- const original=fs.readFileSync(canonical['diagnose.ps1']);
+ const original=readOld('diagnose.ps1');
  const replacements=[[oldRun,run,6],[oldOutput,output,1],[oldRoots.join('|'),[...oldRoots,oldGuestRoot].join('|'),1],['additionalRoots=2','additionalRoots=3',1]];
  let expected=original.toString('utf8');
  for(const [before,after,count] of replacements){assert.equal(occurrences(expected,before),count,'source literal count: '+before);expected=expected.replaceAll(before,after);}

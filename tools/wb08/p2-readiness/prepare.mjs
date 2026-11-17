@@ -57,7 +57,9 @@ export function taskCommand(config,manifestSha,runnerSha){
 }
 export const returnNames=['result.json','before.json','early-anchor.json','anchor.json','sample.json','after.json','start.claim.json','sample.claim.json','start.stdout.txt','start.stderr.txt'];
 export function assertCloseProof(result){
- if(result.close?.status!=='CLOSED'||result.close.forceUsed!==false||!Array.isArray(result.close.remaining)||result.close.remaining.length)fail('P2_CLOSE_NOT_PROVEN');
+ const close=result?.close;
+ if(result?.error!==null&&!['ADMISSION','PROTECTION_BEFORE','START','WINDOW','SAMPLE'].includes(result?.error?.stage))fail('P2_CLOSE_NOT_PROVEN');
+ if(close?.status!=='CLOSED'||close.forceUsed!==false||close.normalCloseRequested!==true||close.closeCalls!==1||close.anchor?.role!=='GUI'||close.anchor?.bindingStage!=='WINDOW'||close.remainingChecked!==true||!Array.isArray(close.remaining)||close.remaining.length||close.error!==null||close.remainingError!==null||!Array.isArray(close.errors)||close.errors.length||!Array.isArray(result.laterErrors)||result.laterErrors.length)fail('P2_CLOSE_NOT_PROVEN');
 }
 export function planCollection(inventory){
  if(inventory.kind!=='WB08_P2_RETURN_INVENTORY'||!/^p2-readiness-diag-\d{8}-\d{2}$/u.test(inventory.run)||!Array.isArray(inventory.files)||inventory.files.length!==returnNames.length)fail('P2_RETURN_INVENTORY');

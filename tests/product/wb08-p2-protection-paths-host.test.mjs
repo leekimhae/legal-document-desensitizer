@@ -5,10 +5,16 @@ import path from 'node:path';
 import os from 'node:os';
 import {createHash,randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import {spawnSync} from 'node:child_process';
 
 const source=path.resolve('tools/wb08/p2-fourth/protection-paths.mjs');
 const frozen=path.resolve('artifacts/WB-08/p2-fourth-20261117/p2-readiness-diag-20261117-04/tools/config.json');
 const sha=b=>createHash('sha256').update(b).digest('hex');
+test('the real CLI rejects an invalid mode through the workspace path including a junction alias',()=>{
+ const r=spawnSync(process.execPath,[source,'invalid-local-mode'],{encoding:'utf8',windowsHide:true,timeout:10000});
+ assert.notEqual(r.status,0,'CLI silently ignored its mode because the workspace path differed from the resolved module URL');
+ assert.match(r.stderr,/P2_PATH_MODE/u);
+});
 async function fixture(t,{badStage=false,badResultPin=false,realParser=false}={}){
  assert.ok(fs.existsSync(source),'P2_PROTECTION_PATH_HOST_NOT_IMPLEMENTED');
  const api=await import(pathToFileURL(source));const base=fs.realpathSync(os.tmpdir()),prefix='wb08-protection-test-'+randomUUID();

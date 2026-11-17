@@ -110,6 +110,6 @@ export function createProtectionPathProbe(options={}){
  return Object.freeze({prepare,audit,stage,run,fetch,cleanup,bootstrap});
 }
 
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+if(process.argv[1]&&fs.realpathSync(process.argv[1])===fs.realpathSync(fileURLToPath(import.meta.url))){
  const mode=process.argv[2];if(!['prepare','audit','stage','run','fetch','cleanup'].includes(mode))fail('P2_PATH_MODE');const api=createProtectionPathProbe({enableBroker:['stage','run','fetch','cleanup'].includes(mode)});console.log(JSON.stringify(api[mode]()));
 }

@@ -2,7 +2,7 @@
 
 > 当前阶段：P00-P03、T04.1-T04.5、T05-T09（含 T08.4）已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 已完成（本机合成验收）；WB-04b 已完成（本机合成验收）；WB-04 发布链已收口（本机合成））；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
 
-WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[重新收口验证](docs/verification/WB-07-验收.md)。WB-08：[第16次结果](docs/verification/WB08-R4-第16次完整复测-20261116.md)：1–2 PASS、3工具控件离屏FAIL、4–10 UNKNOWN；已正常关闭，未开17。distributionAllowed=false，WB-09待验。
+WB-02：[验收](docs/WB-02-验收对应表.md)。WB-03 状态：已完成：[收口](docs/verification/WB-03-收口核验.md)。WB-04a–WB-06 已收口（本机合成）。WB-07：[重新收口验证](docs/verification/WB-07-验收.md)。WB-08：[第17次结果](docs/verification/WB08-R4-第17次完整复测-20261116.md)：第1步工具就绪FAIL、2–10 UNKNOWN，未开18；[P2普通来源探针](docs/verification/WB08-P2-来源可用性探针-20261117.md)未证实可用创建来源，已停，记录器待另批。distributionAllowed=false，WB-09待验。
 
 Windows 本地离线脱敏工具，由律师复核；正式产品为 Electron/React/TypeScript/受控 Python，网页 Demo 仅用虚构数据。
 

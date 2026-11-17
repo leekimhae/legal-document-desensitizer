@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/source_availability_safety",
+  "mode": "INDEPENDENT_READ_ONLY_REVIEW",
+  "predeploymentSourceReview": "PASS",
+  "transportBlockersFound": ["FAILED_TASK_CLEANUP_GATED_ON_SUCCESS", "FINAL_TASK_ENUMERATION_ERROR_COULD_APPEAR_EMPTY"],
+  "transportBlockersResolvedBeforeGuestDispatch": true,
+  "finalDeploymentReview": "PASS",
+  "returnedEvidenceReview": "PASS",
+  "ordinaryContextBeforeAfterEqual": true,
+  "sourceConclusions": {"Security/4688": "CURRENT_ORDINARY_SESSION_UNAVAILABLE_ONLY", "Sysmon/1": "UNKNOWN", "Win32_ProcessStartTrace": "UNKNOWN_NATIVE_CODE_1_NOT_ACCESS_DENIAL_PROOF"},
+  "confirmedAvailableSources": 0,
+  "sourceResultPinMatches": true,
+  "taskXmlPinMatches": true,
+  "ownSubscribersRemaining": 0,
+  "ownQueuedEventsRemaining": 0,
+  "cleanupErrors": [],
+  "ownTaskRemaining": false,
+  "fullBirthProof": "UNKNOWN",
+  "r17Attribution": "UNKNOWN",
+  "reviewerBrokerOrGuestActions": 0,
+  "recorderDesigned": false
+}

@@ -1,0 +1,160 @@
+{
+    "kind":  "WB08_P2_SOURCE_AVAILABILITY_RESULT",
+    "probeId":  "P2-SOURCE-AVAILABILITY-20261117-01",
+    "startedUtc":  "2026-11-17T08:11:37.3795035Z",
+    "finishedUtc":  "2026-11-17T08:11:38.2920760Z",
+    "status":  "SOURCE_CHECKS_COMPLETED",
+    "contextBefore":  {
+                          "identity":  "DESKTOP-NTBK127\\小李",
+                          "session":  1,
+                          "elevated":  false,
+                          "psVersion":  "5.1.26100.9818",
+                          "apartment":  "STA",
+                          "effectivePolicy":  "Restricted",
+                          "processPolicy":  null,
+                          "scopes":  [
+                                         {
+                                             "scope":  "MachinePolicy",
+                                             "policy":  "Undefined"
+                                         },
+                                         {
+                                             "scope":  "UserPolicy",
+                                             "policy":  "Undefined"
+                                         },
+                                         {
+                                             "scope":  "Process",
+                                             "policy":  "Undefined"
+                                         },
+                                         {
+                                             "scope":  "CurrentUser",
+                                             "policy":  "Undefined"
+                                         },
+                                         {
+                                             "scope":  "LocalMachine",
+                                             "policy":  "Undefined"
+                                         }
+                                     ],
+                          "requiredCommandFlags":  true,
+                          "bypassPresent":  false
+                      },
+    "contextAfter":  {
+                         "identity":  "DESKTOP-NTBK127\\小李",
+                         "session":  1,
+                         "elevated":  false,
+                         "psVersion":  "5.1.26100.9818",
+                         "apartment":  "STA",
+                         "effectivePolicy":  "Restricted",
+                         "processPolicy":  null,
+                         "scopes":  [
+                                        {
+                                            "scope":  "MachinePolicy",
+                                            "policy":  "Undefined"
+                                        },
+                                        {
+                                            "scope":  "UserPolicy",
+                                            "policy":  "Undefined"
+                                        },
+                                        {
+                                            "scope":  "Process",
+                                            "policy":  "Undefined"
+                                        },
+                                        {
+                                            "scope":  "CurrentUser",
+                                            "policy":  "Undefined"
+                                        },
+                                        {
+                                            "scope":  "LocalMachine",
+                                            "policy":  "Undefined"
+                                        }
+                                    ],
+                         "requiredCommandFlags":  true,
+                         "bypassPresent":  false
+                     },
+    "sources":  [
+                    {
+                        "source":  "Security/4688",
+                        "status":  "UNAVAILABLE",
+                        "reason":  "CURRENT_SESSION_ACCESS_DENIED",
+                        "failureStage":  "LIST_LOG",
+                        "channelPresent":  null,
+                        "logMetadataReadable":  false,
+                        "channelReadable":  false,
+                        "channelEnabled":  null,
+                        "existingRecordFound":  null,
+                        "record":  null,
+                        "error":  {
+                                      "type":  "System.UnauthorizedAccessException",
+                                      "hresult":  -2147024891,
+                                      "nativeErrorCode":  null,
+                                      "category":  "ACCESS_DENIED"
+                                  },
+                        "cleanupErrors":  [
+
+                                          ],
+                        "parentBirthProof":  "UNKNOWN",
+                        "payloadInspected":  false
+                    },
+                    {
+                        "source":  "Microsoft-Windows-Sysmon/Operational/1",
+                        "status":  "UNKNOWN",
+                        "reason":  "LOG_PRESENCE_UNCONFIRMED",
+                        "failureStage":  "LIST_LOG",
+                        "channelPresent":  null,
+                        "logMetadataReadable":  false,
+                        "channelReadable":  null,
+                        "channelEnabled":  null,
+                        "existingRecordFound":  null,
+                        "record":  null,
+                        "error":  {
+                                      "type":  "System.Exception",
+                                      "hresult":  -2146233088,
+                                      "nativeErrorCode":  null,
+                                      "category":  "LOG_UNCONFIRMED"
+                                  },
+                        "cleanupErrors":  [
+
+                                          ],
+                        "parentBirthProof":  "UNKNOWN",
+                        "payloadInspected":  false
+                    },
+                    {
+                        "source":  "root/cimv2:Win32_ProcessStartTrace",
+                        "status":  "UNKNOWN",
+                        "reason":  "QUERY_FAILED",
+                        "failureStage":  "SUBSCRIBE",
+                        "registrationAttempted":  true,
+                        "registrationAccepted":  false,
+                        "subscriptionConfirmed":  false,
+                        "sourceIdentifier":  "WB08-P2-SOURCE-AVAILABILITY-20261117-01",
+                        "deliveryValidated":  false,
+                        "parentBirthProof":  "UNKNOWN",
+                        "payloadInspected":  false,
+                        "error":  {
+                                      "type":  "Microsoft.Management.Infrastructure.CimException",
+                                      "hresult":  -2146233088,
+                                      "nativeErrorCode":  1,
+                                      "category":  "FAILED"
+                                  },
+                        "cleanup":  {
+                                        "verified":  true,
+                                        "remainingSubscribers":  0,
+                                        "remainingQueuedEvents":  0,
+                                        "errors":  [
+
+                                                   ]
+                                    }
+                    }
+                ],
+    "error":  null,
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "auditEnableAttempted":  false,
+    "servicesInstalled":  0,
+    "permissionsChanged":  false,
+    "networkConfigurationChanged":  false,
+    "processTriggerStarted":  false,
+    "recorderDesigned":  false,
+    "newReadinessRunCreated":  false,
+    "fullBirthProof":  "UNKNOWN",
+    "nextStageAllowed":  false
+}

@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE_CHECKS_COMPLETED",
+  "sourceStatuses": [
+    {
+      "source": "Security/4688",
+      "status": "UNAVAILABLE",
+      "reason": "CURRENT_SESSION_ACCESS_DENIED"
+    },
+    {
+      "source": "Microsoft-Windows-Sysmon/Operational/1",
+      "status": "UNKNOWN",
+      "reason": "LOG_PRESENCE_UNCONFIRMED"
+    },
+    {
+      "source": "root/cimv2:Win32_ProcessStartTrace",
+      "status": "UNKNOWN",
+      "reason": "QUERY_FAILED"
+    }
+  ],
+  "resultPin": {
+    "bytes": 7899,
+    "sha256": "af014b5ce14d3d081028c9e96c6e080145f682e305602b5ed40dfb1ad5c7d3a2"
+  }
+}

@@ -1,0 +1,27 @@
+✔ existing Security record is queried once and projected without event payload (500.2827ms)
+✔ existing Microsoft-Windows-Sysmon/Operational record is queried once and projected without event payload (431.9749ms)
+✔ unapproved log or event combinations are rejected before any source query (376.1078ms)
+✔ event source denied has the conservative UNAVAILABLE classification (421.7479ms)
+✔ event source noevents has the conservative UNKNOWN classification (446.9782ms)
+✔ event source nolog has the conservative UNKNOWN classification (422.8874ms)
+✔ event source missing has the conservative UNAVAILABLE classification (423.2975ms)
+✔ event source unknown has the conservative UNKNOWN classification (424.2889ms)
+✔ metadata getter failure cannot become AVAILABLE and the read record is still disposed (454.4759ms)
+✔ optional channel metadata getter failure is UNKNOWN and never leaks the provider body (444.9466ms)
+✔ log or record disposal failures cannot leave an AVAILABLE claim (914.7466ms)
+✔ temporary local subscription acceptance proves registration only and cleans its own subscriber (420.8467ms)
+✔ ordinary subscription access denial is UNAVAILABLE without escalating privileges (429.5819ms)
+✔ a registration that throws after creating a partial subscriber is still cleaned (440.1859ms)
+✔ an existing same-name subscriber is a collision and is never owned or removed by this probe (398.7508ms)
+✔ a preexisting same-name queued event is a collision and is never consumed by this probe (397.3712ms)
+✔ cleanup failure prevents a successful subscription availability claim (427.3439ms)
+✔ an uninspected queued indication does not become process-birth evidence (434.6305ms)
+✔ the probe AST contains no product, audit, service, permission or permanent-subscription mutation (394.0802ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8702.2266

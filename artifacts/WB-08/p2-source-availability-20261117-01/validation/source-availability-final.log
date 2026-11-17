@@ -1,0 +1,31 @@
+✔ existing Security record is queried once and projected without event payload (463.6584ms)
+✔ existing Microsoft-Windows-Sysmon/Operational record is queried once and projected without event payload (442.6183ms)
+✔ unapproved log or event combinations are rejected before any source query (401.6997ms)
+✔ event source denied has the conservative UNAVAILABLE classification (422.2338ms)
+✔ event source noevents has the conservative UNKNOWN classification (454.0598ms)
+✔ event source nolog has the conservative UNKNOWN classification (430.8804ms)
+✔ event source missing has the conservative UNAVAILABLE classification (420.3103ms)
+✔ event source unknown has the conservative UNKNOWN classification (420.8223ms)
+✔ metadata getter failure cannot become AVAILABLE and the read record is still disposed (451.4483ms)
+✔ optional channel metadata getter failure is UNKNOWN and never leaks the provider body (441.322ms)
+✔ an access-denied event metadata getter is UNKNOWN rather than evidence of query permission denial (482.9318ms)
+✔ an access-denied channel metadata getter is UNKNOWN rather than a log access conclusion (451.3554ms)
+✔ log or record disposal failures cannot leave an AVAILABLE claim (916.4331ms)
+✔ temporary local subscription acceptance proves registration only and cleans its own subscriber (433.2551ms)
+✔ ordinary subscription access denial is UNAVAILABLE without escalating privileges (433.5195ms)
+✔ a registration that throws after creating a partial subscriber is still cleaned (443.6976ms)
+✔ an existing same-name subscriber is a collision and is never owned or removed by this probe (399.554ms)
+✔ a preexisting same-name queued event is a collision and is never consumed by this probe (408.4582ms)
+✔ cleanup failure prevents a successful subscription availability claim (432.5655ms)
+✔ an uninspected queued indication does not become process-birth evidence (418.1494ms)
+✔ ordinary context guard accepts the approved identity and five Undefined scopes without source queries (382.6297ms)
+✔ ordinary context guard rejects identity session elevation runtime policy scopes and command drift before source queries (437.956ms)
+✔ the probe AST contains no product, audit, service, permission or permanent-subscription mutation (385.0333ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10468.6729

@@ -52,9 +52,7 @@ pnpm schema:check
 pnpm --dir demo dev
 ```
 
-Demo 依赖未准备时先在 demo 目录运行 `pnpm install`。源码见 [demo/app](demo/app/)，测试见 [demo/tests](demo/tests/)。Demo 不读取真实案件材料；开发服务器不代表已发布。
-
-带到另一台 Windows 电脑的展示包、解压和构建方法见 [离线演示包交付](docs/离线演示包交付.md)。正式解析器离线包与演示包用途不同，不要混淆。
+网页版源码见 [demo/app](demo/app/)、测试见 [demo/tests](demo/tests/)。律师现场展示使用 [OFFLINE-LAWYER-DEMO-01](demo-standalone/lawyer-showcase/README.md)：解压后双击、虚构案件四步交互。验证见[交付记录](docs/verification/OFFLINE-LAWYER-DEMO-01-20261117.md)；[旧演示包](docs/离线演示包交付.md)保留。演示不处理真实案件。
 
 ## 协作要求
 

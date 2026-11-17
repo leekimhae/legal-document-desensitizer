@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>卷宗工作台 · 律师离线展示</title>
+  <!-- SHOWCASE_STYLE -->
+</head>
+<body>
+  <p id="source-template-note">这是源码模板。请使用打包后的“双击开始演示.html”离线展示入口。</p>
+  <div class="app-shell soft-cards-shell">
+  <a class="skip-link" href="#main-content">跳到主内容</a>
+  <header class="titlebar">
+    <div class="brand-lockup" aria-label="卷宗工作台"><span class="brand-mark" aria-hidden="true">卷</span><div><strong>卷宗工作台</strong><span>案件材料脱敏工作区</span></div><small class="showcase-badge">虚构案例 · 交互演示</small></div>
+    <div class="connection-state"><div class="global-tools" aria-label="演示工具">
+      <button id="toggle-tips" class="header-button" aria-pressed="true">讲解提示</button>
+      <label class="font-control">字号 <select id="font-size" aria-label="字号"><option value="standard">标准</option><option value="large">放大</option><option value="largest">特大</option></select></label>
+      <button id="fullscreen" class="header-button">全屏</button>
+      <button id="reset-demo" class="header-button">重置演示</button>
+    </div><div class="offline-state"><span aria-hidden="true"></span>离线展示模式</div></div>
+  </header>
+
+    <aside class="workflow-rail" aria-label="案件处理流程">
+      <div class="rail-heading"><p>处理流程</p><span>4 个步骤</span></div>
+      <nav aria-label="四步导航"><ol>
+        <li><button data-step="materials" aria-current="step"><span class="stage-index">01</span><span class="stage-copy"><strong>添加材料</strong><small>添加待处理的案件文件</small></span><span class="step-check" aria-hidden="true"></span></button></li>
+        <li><button data-step="analysis" disabled><span class="stage-index">02</span><span class="stage-copy"><strong>自动解析</strong><small>点击开始，载入模拟结果</small></span><span class="step-check" aria-hidden="true"></span></button></li>
+        <li><button data-step="review" disabled><span class="stage-index">03</span><span class="stage-copy"><strong>复核结果</strong><small>确认替换或保留原文</small></span><span class="step-check" aria-hidden="true"></span></button></li>
+        <li><button data-step="export" disabled><span class="stage-index">04</span><span class="stage-copy"><strong>导出材料</strong><small>检查后下载虚构成果</small></span><span class="step-check" aria-hidden="true"></span></button></li>
+      </ol></nav>
+    </aside>
+
+  <div class="main-row">
+    <aside class="task-board" aria-label="当前任务看板"><div class="task-board-heading"><h2>任务看板</h2><span>虚构演示</span></div><div class="board-cards"><div class="stat-card"><span class="stat-icon" aria-hidden="true"></span><div><small>当前案件</small><strong data-board-case>未加载演示案件</strong></div></div><div class="stat-card"><span class="stat-icon" aria-hidden="true"></span><div><small>正在浏览</small><strong data-board-stage>添加材料</strong></div></div><div class="stat-card"><span class="stat-icon" aria-hidden="true"></span><div><small>当前操作</small><strong data-board-state role="status">等待添加示例材料</strong></div></div></div><p class="board-note">按上方步骤浏览演示。使用内置虚构材料，不选择或读取本机真实文件。</p><div class="board-principles"><strong>导出前请复核</strong><p>所有预置发现都需确认替换或保留。右侧步骤切换只浏览页面，不执行处理。</p></div></aside>
+    <main id="main-content" class="workspace" tabindex="-1">
+      <div class="demo-notice"><span class="notice-label">虚构案例 / 交互演示</span><span>使用预置模拟结果展示工作流程，复核与文本替换可实际操作。</span></div>
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+      <section id="step-materials" class="step-section" aria-labelledby="materials-heading">
+        <div class="workspace-heading page-heading"><div><p class="eyebrow">案件材料 / 01</p><h1 id="materials-heading">从案件材料开始</h1><p class="heading-copy">添加一组虚构材料，建立演示案件，再进入脱敏流程。</p></div><span class="heading-tag">虚构案例 · 约 10–15 分钟</span></div>
+        <div class="intro-grid">
+          <div class="case-intro card"><span class="eyebrow">演示案情</span><h2>一笔定金，<br>三份关联材料。</h2><p>买方林知夏支付定金后，卖方陈远航未按约配合过户。双方经置业公司居间，争议进入诉讼。</p><div class="case-facts"><span><strong>520 万元</strong>合同价款</span><span><strong>30 万元</strong>已付定金</span><span><strong>3 份</strong>演示材料</span></div><p class="fine-print">案情、姓名、号码、地址均为虚构。金额与履约事实用于说明脱敏后的材料可读性。</p></div>
+          <div class="material-collector card"><div class="collector-top"><span class="folder-icon" aria-hidden="true">▱</span><span class="eyebrow">案件材料集</span></div><h2>添加预置演示材料</h2><p>一次装入起诉状、房屋买卖合同和证据说明。</p><button id="add-materials" class="button primary">＋ 添加三份示例材料</button><div id="materials-empty" class="empty-caption">仅加载本页内置文本，无需选择本机文件</div><ul id="material-list" class="material-list" hidden></ul></div>
+        </div>
+        <aside class="presenter-tip"><span>讲解提示</span><p>先说明：同一个人在三份材料里出现多次。我们要管理的是全案一致的决定，而不是逐个涂黑文字。</p></aside>
+        <div class="step-footer"><p>保留案件事实，控制身份信息。</p><button id="to-analysis" class="button primary" disabled>下一步：自动解析 <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section id="step-analysis" class="step-section" aria-labelledby="analysis-heading" hidden>
+        <div class="workspace-heading page-heading"><div><p class="eyebrow">案件材料 / 02</p><h1 id="analysis-heading">查看解析与识别建议</h1><p class="heading-copy">载入预置模拟结果，再核对敏感信息建议；本页不运行真实识别引擎。</p></div><span class="heading-tag">预置结果演示</span></div>
+        <div class="analysis-card card"><div class="analysis-symbol" aria-hidden="true">⌕</div><h2 id="analysis-title">三份材料已就绪</h2><p id="analysis-description">点击下方按钮，载入虚构材料的预置解析结果。<br>此操作不运行真实 OCR 或敏感信息识别引擎。</p><button id="run-analysis" class="button primary">载入模拟解析结果</button><div id="analysis-results" class="analysis-results" hidden></div></div>
+        <div class="principle-grid"><div><span>01</span><h3>统一识别对象</h3><p>跨材料出现的同一信息，合并为一个复核项目。</p></div><div><span>02</span><h3>律师保留决定权</h3><p>示例发现不等于最终结论，仍需确认替换或保留。</p></div><div><span>03</span><h3>允许人工补充</h3><p>发现遗漏时，直接从原文选词并全案替换。</p></div></div>
+        <aside class="presenter-tip"><span>讲解提示</span><p>强调“发现”和“决定”的区别。稍后演示一处有意保留的遗漏：居间人员“周明”。</p></aside>
+        <div class="step-footer"><button class="button secondary" data-go="materials">← 返回材料</button><button id="to-review" class="button primary" disabled>下一步：律师复核 →</button></div>
+      </section>
+
+      <section id="step-review" class="step-section" aria-labelledby="review-heading" hidden>
+        <div class="workspace-heading page-heading compact"><div><p class="eyebrow">案件材料 / 03</p><h1 id="review-heading">每一处替换，由你确认</h1><p class="heading-copy">核对建议与上下文，逐项确认替换或保留；待复核项目仍显示原文。</p></div></div>
+        <div class="category-bar card"><div><strong>本案脱敏类别</strong><small>关闭的类别保留原文，不计入待复核。</small></div><div id="category-switches" class="category-switches"></div></div>
+        <div class="review-grid">
+          <aside class="findings-panel card" aria-label="全案复核项目"><div class="panel-heading"><h2>全案发现 <span id="entity-count">7</span></h2><span id="pending-count" class="pill warning">7 项待复核</span></div><button id="review-all" class="button secondary batch-button">将待复核项全部确认为替换</button><p class="panel-description">可逐项修改代称，或明确保留原文。</p><div id="findings-list" class="findings-list"></div></aside>
+          <div class="workbench card"><div class="document-toolbar"><label for="document-select">当前文书</label><select id="document-select" aria-label="切换文书"><option value="complaint">01 · 民事起诉状</option><option value="contract">02 · 房屋买卖合同</option><option value="evidence">03 · 证据说明</option></select><span id="document-position" class="subtle">1 / 3</span></div><div class="comparison"><div class="document-column"><div class="document-label"><span>原文</span><small>可在下方框选词语</small></div><div id="original-text" class="paper original-paper" tabindex="0" aria-label="当前文书原文"></div></div><div class="document-column"><div class="document-label"><span>脱敏草稿</span><small>随复核决定实时更新</small></div><div id="preview-text" class="paper" tabindex="0" aria-label="当前文书脱敏草稿"></div></div></div><div class="preview-legend"><span><i class="legend-dot pending"></i>待复核：原文</span><span><i class="legend-dot replace"></i>已确认替换</span><span><i class="legend-dot keep"></i>保留 / 类别关闭</span><span><i class="legend-dot manual"></i>人工替换</span></div></div>
+        </div>
+        <section class="manual-panel card" aria-labelledby="manual-heading"><div class="manual-heading"><div><span class="eyebrow">HUMAN IN THE LOOP</span><h2 id="manual-heading">补充一处遗漏，全案同步。</h2><p>从左侧原文框选词语，或点击演示入口；规则只作用于这三份虚构材料。</p></div><button id="preset-manual" class="button secondary">补充遗漏“周明”</button></div><form id="manual-form" class="manual-form"><label>选中的原词<input id="manual-source" maxlength="100" placeholder="框选原文，或输入周明" autocomplete="off"></label><span class="manual-arrow" aria-hidden="true">→</span><label>统一替换为<input id="manual-replacement" maxlength="100" value="居间人员甲" placeholder="输入代称" autocomplete="off"></label><button id="add-manual" type="submit" class="button primary">全案替换</button><button id="undo-manual" type="button" class="button ghost" disabled>撤销最近规则</button></form><div id="manual-feedback" class="manual-feedback" role="status" aria-live="polite"></div><ul id="manual-rules" class="manual-rules"></ul></section>
+        <aside class="presenter-tip"><span>讲解提示</span><p>先替换一个姓名，再切换文书看统一代称；演示一个“保留”决定。最后框选“周明”补充遗漏，撤销后再添加。</p></aside>
+        <div class="step-footer"><button class="button secondary" data-go="analysis">← 返回解析</button><div class="footer-action"><span id="review-gate">待复核项目未完成</span><button id="to-export" class="button primary">下一步：检查导出 →</button></div></div>
+      </section>
+
+      <section id="step-export" class="step-section" aria-labelledby="export-heading" hidden>
+        <div class="workspace-heading page-heading"><div><p class="eyebrow">案件材料 / 04</p><h1 id="export-heading">只交付已确认的材料</h1><p class="heading-copy">检查当前决定并下载虚构成果；修改决定后需要重新生成。</p></div></div>
+        <div class="export-grid"><div class="export-summary card"><span class="eyebrow">本次复核摘要</span><h2>一宗案件，一组统一决定。</h2><div id="export-statistics" class="export-statistics"></div><div id="export-decisions" class="export-decisions"></div><div class="export-caution">关闭类别与明确保留的项目会出现在成果中。请按展示目的检查；本页不替代真实案件复核。</div></div><div class="export-delivery card"><div class="export-icon" aria-hidden="true">↓</div><h2>虚构脱敏成果</h2><p>三份材料合为一个 Markdown 文本文件。<br>内容与当前脱敏草稿一致，附模拟声明。</p><p id="publish-status" class="publish-status" role="status">尚未生成本次成果</p><button id="publish-draft" class="button primary">检查并生成本次成果</button><button id="download-export" class="button secondary" disabled>下载本次成果 .md</button><p class="fine-print">仅触发浏览器文本下载；无真实签署、加密或磁盘发布服务。</p></div></div>
+        <aside class="presenter-tip"><span>讲解提示</span><p>下载后可打开文本看最终效果。返回复核修改任一决定，再回到此处，演示旧的完成状态已经失效。</p></aside>
+        <div class="step-footer"><button id="back-review" class="button secondary">← 返回复核修改</button><p>最终决定，始终由律师作出。</p></div>
+      </section>
+      <footer class="page-footer"><span>卷宗工作台 · 律师离线展示</span><span>本页仅含虚构材料 · 不连接云端 · 不读取真实文件</span></footer>
+    </main>
+    <nav class="stage-navigation" aria-label="步骤切换"><span class="nav-hint">浏览步骤不会执行材料处理</span><div><button id="prev-stage" class="text-link" data-step="materials" disabled>← 上一步</button><button id="next-stage" class="text-link" data-step="analysis" disabled>查看下一步 →</button></div></nav>
+  </div>
+  <footer class="app-statusbar"><div class="local-mode"><strong>虚构案例 · 离线交互演示</strong><p>仅使用内置文本，不读取真实文件</p></div><section class="assurance-strip" aria-label="处理原则"><div><span>01</span><p><strong>本机展示</strong><small>演示不连接互联网</small></p></div><div><span>02</span><p><strong>律师复核</strong><small>替换结果逐项确认</small></p></div><div><span>03</span><p><strong>受控导出</strong><small>仅下载已确认示例</small></p></div></section></footer>
+  </div>
+  <noscript>请启用 JavaScript 后打开此展示。此源码模板需要打包为“双击开始演示.html”使用。</noscript>
+  <!-- SHOWCASE_SCRIPT -->
+</body>
+</html>

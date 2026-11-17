@@ -1,0 +1,42 @@
+{
+  "task": "OFFLINE-LAWYER-DEMO-01",
+  "status": "passed",
+  "checks": [
+    "browser offline mode verified by failed outgoing request",
+    "current desktop soft-cards shell / horizontal steps / task board / right navigation",
+    "pending / confirmed / category toggles / aliases remain consistent across documents",
+    "real source selection / manual rule / undo / all-document replacement",
+    "unreviewed drafts blocked / keep is a valid decision / reviewed draft can generate",
+    "download contains current decisions and clearly labelled synthetic text",
+    "editing decisions invalidates the generated draft until regeneration",
+    "same-source alias cannot falsely claim a successful replacement",
+    "1366x768 / 1920x1080 / 1024x768 and larger type remain operable",
+    "presenter hints and fullscreen can be toggled",
+    "reset and reload return to the start without stale draft state",
+    "zero external requests and zero browser errors"
+  ],
+  "screenshots": [
+    "01-添加材料.png",
+    "02-模拟解析.png",
+    "03-律师复核.png",
+    "04-未复核阻断.png",
+    "05-生成成果.png",
+    "06-大屏复核.png"
+  ],
+  "errors": [],
+  "requests": [],
+  "archiveSha256": "d9624589256f53310de518861fd37e16272511e9ae6d1fd896d258e0d4c633bc",
+  "entrySha256": "7120dc23dbbe98f3ff308c76919ba3a9821e658d9c4dfa3a1c5c7702a53d73d1",
+  "sourceSha256": {
+    "index.html": "6e0c765c4222c4154e5dafa38dae223ba1e139719f70760bd4145484f8122c19",
+    "styles.css": "b028e0a4ab3253d4aaa4aebe33491bf919aefbdf83eef8172b2f24c7e1240eff",
+    "model.mjs": "53e5b42581e72de0aa5303b3065aba0be8ac5aecf2bdc70206f37f96c27247f0",
+    "app.mjs": "0487272db2e1968287de77a0ca14582112f02ebbae9549255ec799dec751836b"
+  },
+  "uiBasisSha256": {
+    "desktop/renderer/src/App.tsx": "cd809f42a64732815d06318c324dcc4014063e4257bb89417c473ad616b7759d",
+    "desktop/renderer/src/styles.css": "477a01782a211c141db81e0b983c50dca6e947b871b67d08f651e5c1ed2ae174",
+    "desktop/renderer/src/shell-model.ts": "de990dbcc59155ee55813c905fd36484ececbacdc20474cd376dc665b54c3618"
+  },
+  "browser": "157.0.4341.60"
+}

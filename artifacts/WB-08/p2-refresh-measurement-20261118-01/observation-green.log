@@ -1,0 +1,26 @@
+✔ the definition-only READY refresh observation source exists (0.9171ms)
+✔ frozen07 baseline and one refresh preserve all thirteen original clocks and three snapshots (686.0811ms)
+✔ exactly100ms source and completed frame gap retain the original inclusive boundary (650.5694ms)
+✔ one101ms snapshot fails the call guard without a diagnostic clock reread (680.5082ms)
+✔ entry gap101ms rejects before the third source and before the original frame increment (698.6245ms)
+✔ a fast source can fail completed frame gap101ms independently of call duration (712.3106ms)
+✔ a backwards clock preserves the first failure with no catch-time read (675.2159ms)
+✔ a noninteger clock preserves the first failure with no catch-time read (698.8344ms)
+✔ a throw clock preserves the first failure with no catch-time read (680.3507ms)
+✔ a snapshot source exception leaves its postclock absent and projects no raw error (697.7673ms)
+✔ snapshot incomplete is diagnosed without reading the source again (678.2271ms)
+✔ snapshot empty-rows is diagnosed without reading the source again (688.8553ms)
+✔ snapshot nonarray-rows is diagnosed without reading the source again (692.369ms)
+✔ snapshot source-error-field is diagnosed without reading the source again (689.9471ms)
+✔ snapshot errors-present is diagnosed without reading the source again (674.4815ms)
+✔ an invalid row preserves the original row guard and source/clock counts (691.1894ms)
+✔ a failing complete getter is observed once and never formatted or reread (696.462ms)
+✔ an unexpected baseline candidate stops before any Pin or Metadata source (675.2451ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11752.2974

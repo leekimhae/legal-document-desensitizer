@@ -1,0 +1,222 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_REFRESH_MEASUREMENT_RESULT",
+    "run":  "p2-refresh-measurement-20261118-01",
+    "scope":  "READY_REFRESH_ONLY",
+    "branch":  "NO_QUEUE_PERIODIC_TAIL",
+    "original07Branch":  "UNKNOWN",
+    "status":  "OBSERVED",
+    "measurements":  1,
+    "maxMeasurements":  1,
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "elevated":  false,
+                    "psVersion":  "5.1.26100.9818",
+                    "apartment":  "STA",
+                    "effectivePolicy":  "Restricted",
+                    "processPolicy":  null,
+                    "scopes":  [
+                                   {
+                                       "scope":  "MachinePolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "UserPolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "Process",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "CurrentUser",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "LocalMachine",
+                                       "policy":  "Undefined"
+                                   }
+                               ],
+                    "commandFlags":  {
+                                         "nonInteractive":  true,
+                                         "noProfile":  true,
+                                         "sta":  true,
+                                         "noBypass":  true,
+                                         "hidden":  true,
+                                         "encodedCommand":  true
+                                     }
+                },
+    "network":  [
+                    {
+                        "name":  "Ethernet0",
+                        "status":  "Disconnected"
+                    }
+                ],
+    "measurement":  {
+                        "status":  "OBSERVED",
+                        "startup":  {
+                                        "status":  "READY",
+                                        "failure":  null,
+                                        "frameCount":  2,
+                                        "stopped":  false,
+                                        "readyMs":  null,
+                                        "cleanup":  {
+                                                        "verified":  false,
+                                                        "checked":  false,
+                                                        "remainingCount":  null,
+                                                        "errors":  [
+
+                                                                   ]
+                                                    }
+                                    },
+                        "refreshed":  {
+                                          "status":  "READY",
+                                          "failure":  null,
+                                          "frameCount":  3,
+                                          "stopped":  false,
+                                          "readyMs":  619,
+                                          "cleanup":  {
+                                                          "verified":  false,
+                                                          "checked":  false,
+                                                          "remainingCount":  null,
+                                                          "errors":  [
+
+                                                                     ]
+                                                      }
+                                      },
+                        "stopped":  {
+                                        "status":  "STOPPED",
+                                        "failure":  null,
+                                        "frameCount":  3,
+                                        "stopped":  true,
+                                        "readyMs":  619,
+                                        "cleanup":  {
+                                                        "verified":  true,
+                                                        "checked":  true,
+                                                        "remainingCount":  0,
+                                                        "errors":  [
+
+                                                                   ]
+                                                    }
+                                    },
+                        "observation":  {
+                                            "schemaVersion":  1,
+                                            "frameCount":  3,
+                                            "frames":  [
+                                                           {
+                                                               "index":  1,
+                                                               "baseline":  true,
+                                                               "entryMs":  349,
+                                                               "previousLastFrameMs":  null,
+                                                               "providerBeforeMs":  361,
+                                                               "providerAfterMs":  376,
+                                                               "providerElapsedMs":  15,
+                                                               "entryGapMs":  null,
+                                                               "frameGapMs":  null,
+                                                               "snapshotPresent":  true,
+                                                               "complete":  true,
+                                                               "completeIsBoolean":  true,
+                                                               "errorPresent":  false,
+                                                               "errorsIsArray":  true,
+                                                               "rowsIsArray":  true,
+                                                               "errorCount":  0,
+                                                               "rowCount":  144,
+                                                               "candidateCount":  0,
+                                                               "pass":  true,
+                                                               "snapshotErrorStage":  null,
+                                                               "snapshotCleanupVerified":  null,
+                                                               "reasonCodes":  [
+
+                                                                               ],
+                                                               "error":  null
+                                                           },
+                                                           {
+                                                               "index":  2,
+                                                               "baseline":  true,
+                                                               "entryMs":  463,
+                                                               "previousLastFrameMs":  376,
+                                                               "providerBeforeMs":  466,
+                                                               "providerAfterMs":  473,
+                                                               "providerElapsedMs":  7,
+                                                               "entryGapMs":  87,
+                                                               "frameGapMs":  97,
+                                                               "snapshotPresent":  true,
+                                                               "complete":  true,
+                                                               "completeIsBoolean":  true,
+                                                               "errorPresent":  false,
+                                                               "errorsIsArray":  true,
+                                                               "rowsIsArray":  true,
+                                                               "errorCount":  0,
+                                                               "rowCount":  144,
+                                                               "candidateCount":  0,
+                                                               "pass":  true,
+                                                               "snapshotErrorStage":  null,
+                                                               "snapshotCleanupVerified":  null,
+                                                               "reasonCodes":  [
+
+                                                                               ],
+                                                               "error":  null
+                                                           },
+                                                           {
+                                                               "index":  3,
+                                                               "baseline":  true,
+                                                               "entryMs":  530,
+                                                               "previousLastFrameMs":  473,
+                                                               "providerBeforeMs":  531,
+                                                               "providerAfterMs":  535,
+                                                               "providerElapsedMs":  4,
+                                                               "entryGapMs":  57,
+                                                               "frameGapMs":  62,
+                                                               "snapshotPresent":  true,
+                                                               "complete":  true,
+                                                               "completeIsBoolean":  true,
+                                                               "errorPresent":  false,
+                                                               "errorsIsArray":  true,
+                                                               "rowsIsArray":  true,
+                                                               "errorCount":  0,
+                                                               "rowCount":  144,
+                                                               "candidateCount":  0,
+                                                               "pass":  true,
+                                                               "snapshotErrorStage":  null,
+                                                               "snapshotCleanupVerified":  null,
+                                                               "reasonCodes":  [
+
+                                                                               ],
+                                                               "error":  null
+                                                           }
+                                                       ]
+                                        },
+                        "calls":  {
+                                      "warmup":  1,
+                                      "initialize":  1,
+                                      "startupReport":  1,
+                                      "refresh":  1,
+                                      "stop":  1
+                                  },
+                        "error":  null,
+                        "recoveryRetained":  false
+                    },
+    "owner":  {
+                  "apartment":  "STA",
+                  "threadOptions":  "ReuseThread",
+                  "completed":  true,
+                  "recoveryRetained":  false
+              },
+    "cleanup":  {
+                    "pipelineDisposed":  true,
+                    "runspaceClosed":  true,
+                    "runspaceDisposed":  true,
+                    "ownerResourcesVerified":  true,
+                    "recorderVerified":  true,
+                    "verified":  true
+                },
+    "error":  null,
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "permits":  0,
+    "nextP2Allowed":  false,
+    "nextStageAllowed":  false,
+    "startedUtc":  "2026-11-18T03:23:18.3389992Z",
+    "completedUtc":  "2026-11-18T03:23:20.0464143Z"
+}

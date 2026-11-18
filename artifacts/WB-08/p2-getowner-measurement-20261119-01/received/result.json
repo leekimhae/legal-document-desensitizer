@@ -1,0 +1,192 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_GETOWNER_MEASUREMENT_RESULT",
+    "run":  "p2-getowner-measurement-20261119-01",
+    "scope":  "SAME_CMD_GETOWNER_PAIR",
+    "status":  "OBSERVED",
+    "measurements":  1,
+    "maxMeasurements":  1,
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "elevated":  false,
+                    "psVersion":  "5.1.26100.9818",
+                    "apartment":  "STA",
+                    "effectivePolicy":  "Restricted",
+                    "processPolicy":  null,
+                    "scopes":  [
+                                   {
+                                       "scope":  "MachinePolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "UserPolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "Process",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "CurrentUser",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "LocalMachine",
+                                       "policy":  "Undefined"
+                                   }
+                               ],
+                    "commandFlags":  {
+                                         "nonInteractive":  true,
+                                         "noProfile":  true,
+                                         "sta":  true,
+                                         "noBypass":  true,
+                                         "hidden":  true,
+                                         "encodedCommand":  true
+                                     }
+                },
+    "network":  [
+                    {
+                        "name":  "Ethernet0",
+                        "status":  "Disconnected"
+                    }
+                ],
+    "measurement":  {
+                        "sample":  {
+                                       "pid":  3604,
+                                       "startedUtc":  "2026-11-18T16:32:56.1369818Z",
+                                       "session":  1,
+                                       "pinSource":  "OPEN_PROCESS_QUERY_LIMITED_SYNCHRONIZE",
+                                       "pinIdentityVerified":  true
+                                   },
+                        "observation":  {
+                                            "schemaVersion":  1,
+                                            "status":  "OBSERVED",
+                                            "identity":  {
+                                                             "pid":  3604,
+                                                             "startedUtc":  "2026-11-18T16:32:56.1369818Z",
+                                                             "queryPidMatched":  true,
+                                                             "queryBirthMatched":  true
+                                                         },
+                                            "calls":  {
+                                                          "query":  1,
+                                                          "ownerActive":  1,
+                                                          "requestExit":  1,
+                                                          "ownerExited":  1,
+                                                          "checkLive":  4
+                                                      },
+                                            "query":  {
+                                                          "status":  "OK",
+                                                          "rowCount":  1,
+                                                          "elapsedMs":  94,
+                                                          "error":  null
+                                                      },
+                                            "active":  {
+                                                           "status":  "OK",
+                                                           "before":  {
+                                                                          "checked":  true,
+                                                                          "exited":  false,
+                                                                          "exitUtc":  null,
+                                                                          "elapsedMs":  25,
+                                                                          "error":  null
+                                                                      },
+                                                           "after":  {
+                                                                         "checked":  true,
+                                                                         "exited":  false,
+                                                                         "exitUtc":  null,
+                                                                         "elapsedMs":  3,
+                                                                         "error":  null
+                                                                     },
+                                                           "lifetime":  "ACTIVE_BRACKET",
+                                                           "elapsedMs":  33,
+                                                           "returnReadMs":  12,
+                                                           "returnValue":  0,
+                                                           "returnValueClrType":  "System.UInt32",
+                                                           "error":  null
+                                                       },
+                                            "exit":  {
+                                                         "status":  "OK",
+                                                         "elapsedMs":  44,
+                                                         "proof":  {
+                                                                       "checked":  true,
+                                                                       "exited":  true,
+                                                                       "exitUtc":  "2026-11-18T16:32:56.5402705Z",
+                                                                       "elapsedMs":  44,
+                                                                       "error":  null
+                                                                   },
+                                                         "error":  null
+                                                     },
+                                            "exited":  {
+                                                           "status":  "ERROR",
+                                                           "before":  {
+                                                                          "checked":  true,
+                                                                          "exited":  true,
+                                                                          "exitUtc":  "2026-11-18T16:32:56.5402705Z",
+                                                                          "elapsedMs":  0,
+                                                                          "error":  null
+                                                                      },
+                                                           "after":  {
+                                                                         "checked":  true,
+                                                                         "exited":  true,
+                                                                         "exitUtc":  "2026-11-18T16:32:56.5402705Z",
+                                                                         "elapsedMs":  0,
+                                                                         "error":  null
+                                                                     },
+                                                           "lifetime":  "EXITED_BRACKET",
+                                                           "elapsedMs":  50,
+                                                           "returnReadMs":  null,
+                                                           "returnValue":  null,
+                                                           "returnValueClrType":  null,
+                                                           "error":  {
+                                                                         "stage":  "EXITED_OWNER",
+                                                                         "code":  "P2_GETOWNER_OWNER_ERROR",
+                                                                         "errorType":  "Microsoft.Management.Infrastructure.CimException",
+                                                                         "hresult":  -2146233088,
+                                                                         "cimStatusCode":  6,
+                                                                         "cimNativeErrorCode":  "NotFound"
+                                                                     }
+                                                       },
+                                            "totalMs":  425,
+                                            "firstError":  {
+                                                               "stage":  "EXITED_OWNER",
+                                                               "code":  "P2_GETOWNER_OWNER_ERROR",
+                                                               "errorType":  "Microsoft.Management.Infrastructure.CimException",
+                                                               "hresult":  -2146233088,
+                                                               "cimStatusCode":  6,
+                                                               "cimNativeErrorCode":  "NotFound"
+                                                           },
+                                            "exitSequence":  "ACTIVE_TO_EXITED"
+                                        },
+                        "sampleStarts":  1,
+                        "coreAttempts":  1
+                    },
+    "owner":  null,
+    "cleanup":  {
+                    "verified":  true,
+                    "stdinClosed":  true,
+                    "processExitConfirmed":  true,
+                    "pinExitConfirmed":  true,
+                    "pinReleased":  true,
+                    "wrapperDisposed":  true,
+                    "exitCode":  1,
+                    "errors":  [
+
+                               ],
+                    "retainedResourceCount":  0
+                },
+    "error":  {
+                  "stage":  "EXITED_OWNER",
+                  "code":  "P2_GETOWNER_OWNER_ERROR",
+                  "errorType":  "Microsoft.Management.Infrastructure.CimException",
+                  "hresult":  -2146233088,
+                  "cimStatusCode":  6,
+                  "cimNativeErrorCode":  "NotFound"
+              },
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "permits":  0,
+    "nextP2Allowed":  false,
+    "nextStageAllowed":  false,
+    "startedUtc":  "2026-11-18T16:32:56.0708136Z",
+    "completedUtc":  "2026-11-18T16:32:56.7455494Z"
+}

@@ -1,0 +1,47 @@
+{
+  "run": "p2-getowner-measurement-20261119-01",
+  "manifestSha256": "64e7750520722190e4c53a3d90d734d5dcb7c67fd988d8ce67da6c9117c46112",
+  "dispatchReceipts": 1,
+  "guestReturn": [
+    {
+      "name": "result.json",
+      "exists": true,
+      "bytes": 12022,
+      "sha256": "bf99437781485fafb5acfd7af85fe68b2c8b8a33f82d4224fea9556855275fbc"
+    },
+    {
+      "name": "measurement.claim.json",
+      "exists": true,
+      "bytes": 264,
+      "sha256": "7408481eeca2d317b38ea79284f9e34102c0cb4cdcb90455d570e5da88c9f254"
+    }
+  ],
+  "sample": {
+    "pid": 3604,
+    "startedUtc": "2026-11-18T16:32:56.1369818Z",
+    "session": 1,
+    "pinSource": "OPEN_PROCESS_QUERY_LIMITED_SYNCHRONIZE",
+    "pinIdentityVerified": true
+  },
+  "timingMs": {
+    "cimQuery": 94,
+    "activeOwner": 33,
+    "returnRead": 12,
+    "normalExit": 44,
+    "exitedOwner": 50,
+    "total": 425
+  },
+  "exitUtc": "2026-11-18T16:32:56.5402705Z",
+  "exitedOwnerError": {
+    "stage": "EXITED_OWNER",
+    "code": "P2_GETOWNER_OWNER_ERROR",
+    "errorType": "Microsoft.Management.Infrastructure.CimException",
+    "hresult": -2146233088,
+    "cimStatusCode": 6,
+    "cimNativeErrorCode": "NotFound"
+  },
+  "cleanupVerified": true,
+  "taskRemaining": false,
+  "taskXmlSha256": "21c85be5eb9e0e4167a04e121e267c3aa4071b00315b0e03f07b0b4e9056a5b3",
+  "historical09Trigger": "UNCONFIRMED"
+}

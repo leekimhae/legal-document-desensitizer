@@ -1,0 +1,42 @@
+{
+  "run": "p2-getowner-measurement-20261119-01",
+  "manifestSha256": "64e7750520722190e4c53a3d90d734d5dcb7c67fd988d8ce67da6c9117c46112",
+  "taskArgumentSha256": "41d7189159515839ff26e31143d36671df7b12370103fcea5ef41e6689555a99",
+  "members": [
+    {
+      "name": "probe.ps1",
+      "bytes": 23039,
+      "sha256": "8866ac84cb77e34d2f3cf5174f0da94f73d2df3f2f5f2db908de17530d07f34d"
+    },
+    {
+      "name": "timing.ps1",
+      "bytes": 13974,
+      "sha256": "364312622812d6c14d66dde6724b1ed4fbe2ac815a41e71f8540a63cbdf80c4f"
+    },
+    {
+      "name": "query-pin.cs",
+      "bytes": 7910,
+      "sha256": "99a7b62709d06ffbe394d4b98f45a62b33d5f1f0279711d43d6a2f45d815694e"
+    }
+  ],
+  "powershell": "5.1.26100.9818",
+  "nativePinCompile": true,
+  "scripts": [
+    {
+      "name": "probe.ps1",
+      "parseErrors": 0
+    },
+    {
+      "name": "timing.ps1",
+      "parseErrors": 0
+    },
+    {
+      "name": "bootstrap",
+      "parseErrors": 0
+    },
+    {
+      "name": "dispatch",
+      "parseErrors": 0
+    }
+  ]
+}

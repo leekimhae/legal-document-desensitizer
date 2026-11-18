@@ -1,0 +1,152 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261118-08",
+    "utc":  "2026-11-18T03:48:04.1560462Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  0,
+    "maxSamples":  1,
+    "samples":  0,
+    "anchor":  null,
+    "verdict":  null,
+    "close":  {
+                  "status":  "NOT_STARTED",
+                  "normalCloseRequested":  false,
+                  "closeCalls":  0,
+                  "forceUsed":  false,
+                  "anchor":  null,
+                  "before":  null,
+                  "exitProof":  null,
+                  "remaining":  [
+
+                                ],
+                  "remainingChecked":  false,
+                  "error":  null,
+                  "remainingError":  null,
+                  "errors":  [
+
+                             ]
+              },
+    "recorder":  {
+                     "schemaVersion":  1,
+                     "scope":  "LOCAL_REFERENCE_ONLY",
+                     "generation":  "6342d62c-16ce-4305-9f15-988e96592253",
+                     "status":  "BLOCKED",
+                     "failure":  {
+                                     "code":  "READINESS_UNPROVEN",
+                                     "stage":  "SNAPSHOT",
+                                     "pid":  null,
+                                     "errorType":  "System.Management.Automation.RuntimeException",
+                                     "hresult":  -2146233087,
+                                     "nativeErrorCode":  null
+                                 },
+                     "frameCount":  1,
+                     "nodes":  [
+
+                               ],
+                     "records":  [
+                                     {
+                                         "sequence":  1,
+                                         "kind":  "PROBE",
+                                         "pid":  null,
+                                         "atMs":  248
+                                     },
+                                     {
+                                         "sequence":  2,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  306
+                                     }
+                                 ],
+                     "guiCandidate":  null,
+                     "cleanup":  {
+                                     "verified":  true,
+                                     "checked":  true,
+                                     "remaining":  [
+
+                                                   ],
+                                     "errors":  [
+
+                                                ]
+                                 },
+                     "stopped":  true,
+                     "lastHandoffAccepted":  false,
+                     "fullBirthProof":  "UNKNOWN",
+                     "actualProviderAvailable":  "UNKNOWN",
+                     "hardCallDeadline":  "UNKNOWN",
+                     "p1DecisionChanged":  false,
+                     "nextStageAllowed":  false,
+                     "productStarts":  0,
+                     "uiaSamples":  0
+                 },
+    "entryFailure":  null,
+    "callerCleanup":  {
+                          "verified":  true,
+                          "entry":  {
+                                        "verified":  true,
+                                        "remainingCount":  0,
+                                        "errors":  [
+
+                                                   ]
+                                    },
+                          "callbacks":  {
+                                            "verified":  true,
+                                            "remainingCount":  0,
+                                            "errors":  [
+
+                                                       ],
+                                            "providerRemaining":  {
+                                                                      "complete":  true,
+                                                                      "remaining":  [
+
+                                                                                    ],
+                                                                      "error":  null,
+                                                                      "errors":  [
+
+                                                                                 ]
+                                                                  }
+                                        },
+                          "gui":  {
+                                      "complete":  true,
+                                      "remaining":  [
+
+                                                    ],
+                                      "errors":  [
+
+                                                 ],
+                                      "error":  null
+                                  },
+                          "wrapperRemainingCount":  0,
+                          "errors":  [
+
+                                     ]
+                      },
+    "protection":  {
+                       "beforeVerified":  true,
+                       "afterVerified":  true,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  24,
+                       "flatEvidenceFiles":  10
+                   },
+    "error":  {
+                  "stage":  "WINDOW",
+                  "code":  "P2_RECORDER_ENTRY_UNPROVEN",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "launchLineage":  null
+}

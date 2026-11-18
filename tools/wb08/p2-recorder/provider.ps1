@@ -33,7 +33,29 @@ function Get-P2ProviderRole([string]$Line,[string]$Install,[string]$Exe,$Project
   $detail.reasonCode='P2_PROVIDER_ROLE_UNAPPROVED';throw 'P2_PROVIDER_ROLE_UNAPPROVED'
  } catch {& $Projection.Annotate $_ $detail $Projection.Store;throw}
 }
-function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$null){
+function Read-P2MetadataWarmupClock($Budget,$SegmentStart=$null) {
+ $now=& $Budget.Clock
+ if(($now-isnot[int]-and$now-isnot[long])-or$now-lt0-or($null-ne$Budget.last-and$now-lt$Budget.last)){throw 'P2_PROVIDER_WARMUP_CLOCK_INVALID'}
+ $Budget.last=[long]$now
+ if($null-ne$SegmentStart-and$now-$SegmentStart-gt$Budget.segmentMs){throw 'P2_PROVIDER_WARMUP_SOURCE_LAGGED'}
+ if($null-ne$Budget.start-and$now-$Budget.start-gt$Budget.totalMs){throw 'P2_PROVIDER_WARMUP_TOTAL_LAGGED'}
+ return [long]$now
+}
+function Invoke-P2NativeMetadataWarmup($Context,$ReadClock=${function:Read-P2MetadataWarmupClock}) {
+ $ErrorActionPreference='Stop'
+ if($Context.metadataWarmupUsed){throw 'P2_PROVIDER_WARMUP_ALREADY_USED'}
+ $Context.metadataWarmupUsed=$true
+ # Three measured sources, each limited by the existing call limit and at most 100 ms.
+ $limit=[Math]::Min([long]$Context.maxCallMs,[long]100)
+ $budget=@{Clock=$Context.dependencies.Clock;ReadClock=$ReadClock;start=$null;last=$null;segmentMs=$limit;totalMs=3*$limit}
+ $budget.start=& $ReadClock $budget
+ $self=$Context.dependencies.CurrentPid
+ $raw=& $Context.dependencies.ReadMetadata $self $budget
+ if($null-eq$raw-or$raw.pid-isnot[int]-or$raw.pid-ne$self-or$raw.account-cne$Context.account-or$raw.session-ne$Context.session){throw 'P2_PROVIDER_WARMUP_IDENTITY_UNPROVEN'}
+ $null=& $ReadClock $budget
+ return $true
+}
+function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$null,$Warmup=$null){
  $ErrorActionPreference='Stop'
  if($null-eq$Projection){$Projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}}
  $detail=@{metadataSubstage='SOURCE_SCHEMA';reasonCode='SOURCE_EXCEPTION';fieldCode='PID';observedClrType=(& $Projection.TypeOf $ProcessId)}
@@ -49,10 +71,15 @@ function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$
   if($value-isnot[Wb08.P2Recorder.IWindowMetadataApi]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
   $properties=@('ProcessId','ParentProcessId','CreationDate','SessionId','ExecutablePath','CommandLine')
   $detail.fieldCode='QUERY_ROWS';$detail.observedClrType=$null
-  $rows=@(& $Dependencies.Query $ProcessId $properties);$detail.observedClrType=& $Projection.TypeOf $rows
+  if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
+  $rows=@(& $Dependencies.Query $ProcessId $properties)
+  if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
+  $detail.observedClrType=& $Projection.TypeOf $rows
   if($rows.Count-ne1){$detail.reasonCode='P2_PROVIDER_METADATA_UNAVAILABLE';throw 'P2_PROVIDER_METADATA_UNAVAILABLE'};$c=$rows[0]
   $detail.metadataSubstage='SOURCE_OWNER';$detail.fieldCode='OWNER_STATUS';$detail.observedClrType=$null
+  if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
   $owner=& $Dependencies.Owner $c
+  if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
   # Keep the original short-circuit getter order; diagnostics reuse each read.
   $value=$owner.ReturnValue;$detail.observedClrType=& $Projection.TypeOf $value
   if($value-isnot[uint32]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
@@ -80,7 +107,9 @@ function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$
   $detail.fieldCode='PID';$detail.observedClrType=$null;$value=$c.ProcessId;$detail.observedClrType=& $Projection.TypeOf $value
   if($value-ne$ProcessId){$detail.reasonCode='P2_PROVIDER_METADATA_PID_RACED';throw 'P2_PROVIDER_METADATA_PID_RACED'}
   $detail.metadataSubstage='SOURCE_WINDOW';$detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
+  if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
   $window=[Wb08.P2Recorder.WindowMetadataReader]::Read($Dependencies.WindowApi,$ProcessId)
+  if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
   $detail.metadataSubstage='SOURCE_SCHEMA';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
   # Original projection/getter order is retained; the private note is scalar-only.
   [pscustomobject]@{pid=[int]$c.ProcessId;parentPid=[int]$c.ParentProcessId;startedUtc=$c.CreationDate.ToUniversalTime().ToString('o');session=[int]$c.SessionId;exe=$c.ExecutablePath;account=($owner.Domain+'\'+$owner.User);commandLine=$c.CommandLine;handle=[long]$window.Handle;visible=[bool]$window.Visible;windowPid=$(if($window.Handle-gt0){$ProcessId}else{0})}
@@ -165,10 +194,11 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  $install=Read-P2RecorderProperty $Config 'install';$account=Read-P2RecorderProperty $Config 'account';$session=Read-P2RecorderProperty $Config 'session';$maxCall=Read-P2RecorderProperty $Config 'maxCallMs'
  if($install-isnot[string]-or![IO.Path]::IsPathRooted($install)-or$account-isnot[string]-or!$account-or$session-isnot[int]-or$session-lt1-or($maxCall-isnot[int]-and$maxCall-isnot[long])-or$maxCall-lt1-or$maxCall-gt10000){throw 'P2_PROVIDER_CONFIG_INVALID'}
  $projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}
- if($null-eq$Dependencies){
+ $native=$null-eq$Dependencies
+ if($native){
   Initialize-P2NativeTypes $ModuleRoot;$watch=[Diagnostics.Stopwatch]::StartNew()
   $readNative=(Get-Command Read-P2NativeMetadata -CommandType Function).ScriptBlock
-  $Dependencies=@{QueryApi=[Wb08.P2Recorder.NativeQueryApi]::new();SnapshotApi=[Wb08.P2Recorder.NativeProcessSnapshotApi]::new();CurrentPid=[int]$PID;Clock={$watch.ElapsedMilliseconds}.GetNewClosure();UtcNow={[DateTime]::UtcNow};ReadMetadata={param($id)& $readNative $id $null $projection}.GetNewClosure()}
+  $Dependencies=@{QueryApi=[Wb08.P2Recorder.NativeQueryApi]::new();SnapshotApi=[Wb08.P2Recorder.NativeProcessSnapshotApi]::new();CurrentPid=[int]$PID;Clock={$watch.ElapsedMilliseconds}.GetNewClosure();UtcNow={[DateTime]::UtcNow};ReadMetadata={param($id,$warmup=$null)& $readNative $id $null $projection $warmup}.GetNewClosure()}
  }
  foreach($key in @('QueryApi','SnapshotApi','CurrentPid','Clock','UtcNow','ReadMetadata')){if(!$Dependencies.ContainsKey($key)){throw 'P2_PROVIDER_DEPENDENCIES_INCOMPLETE'}}
  if($Dependencies.QueryApi-isnot[Wb08.P2Recorder.IQueryApi]-or$Dependencies.SnapshotApi-isnot[Wb08.P2Recorder.IProcessSnapshotApi]-or$Dependencies.CurrentPid-isnot[int]-or$Dependencies.CurrentPid-le0){throw 'P2_PROVIDER_DEPENDENCIES_INVALID'}
@@ -189,7 +219,7 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  # Closures may outlive a local runspace-loader scope. Capture helpers explicitly,
  # rather than resolving their names from GetNewClosure's dynamic module.
  foreach($pair in @(@('FindException','Get-P2ProviderException'),@('AddRecovery','Add-P2ProviderRecovery'),@('ReadProperty','Read-P2RecorderProperty'),@('GetRole','Get-P2ProviderRole'),@('GetError','Get-P2RecorderError'),@('ReadMetadata','Read-P2ProviderMetadata'),@('ReadExit','Read-P2ProviderExit'),@('ReleasePin','Release-P2ProviderPin'),@('ReadRemaining','Read-P2ProviderRemaining'))){$context[$pair[0]]=(Get-Command $pair[1] -CommandType Function).ScriptBlock}
- @{
+ $provider=@{
   Clock={& $context.dependencies.Clock}.GetNewClosure();UtcNow={& $context.dependencies.UtcNow}.GetNewClosure()
   Probe={
    $ErrorActionPreference='Stop';$pin=$null
@@ -213,4 +243,10 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
   Detach={param($pin)$context.pins.Remove($pin)}.GetNewClosure()
   Remaining={& $context.ReadRemaining $context}.GetNewClosure()
  }
+ if($native) {
+  $context.metadataWarmupUsed=$false
+  $warmup=${function:Invoke-P2NativeMetadataWarmup};$readClock=${function:Read-P2MetadataWarmupClock}
+  $provider.MetadataWarmup={& $warmup $context $readClock}.GetNewClosure()
+ }
+ return $provider
 }

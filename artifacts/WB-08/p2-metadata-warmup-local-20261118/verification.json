@@ -1,0 +1,61 @@
+{
+  "kind": "P2_METADATA_WARMUP_LOCAL_VERIFICATION",
+  "sources": [
+    {
+      "path": "tools/wb08/p2-recorder/provider.ps1",
+      "sha256": "c926f90f71ae9549e1bf4396a3de455943109ae2caf29d041ab20e20445418f7"
+    },
+    {
+      "path": "tools/wb08/p2-recorder/runner.ps1",
+      "sha256": "0bb5493c20660c88f5e9f40529d94e8ad571e6b888d894e708aa156b9bfc0573"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs",
+      "sha256": "f472891a29d8fda59f34db84a2c95ee65de1f7550691cfe0fcc14683e3f30714"
+    },
+    {
+      "path": "tests/product/wb08-p2-recorder-metadata-warmup-runner.test.mjs",
+      "sha256": "b04245312f33db158257f784e929e4aca57520fcacdbd83265a201c106ace401"
+    },
+    {
+      "path": "tests/product/wb08-p2-recorder-metadata-warmup-native.test.mjs",
+      "sha256": "30a2a0db64bd50030f0e3fdb3e43520f14958f9e2bdc90718f5b2e5e7e7b45dd"
+    }
+  ],
+  "preserved": {
+    "artifacts/WB-08/p2-fifth-20261117/p2-readiness-diag-20261117-05/received/result.json": "ab3bc2963c81225deead2b56ede300a4b7285d662b6b6b6d74765bfbea09d982",
+    "artifacts/WB-08/p2-sixth-20261118/p2-readiness-diag-20261118-06/received/result.json": "73dc4a012e48649253447ebfb0a42f6121e8378cb0f04d955b81b105341d1f71",
+    "artifacts/WB-08/p2-sixth-20261118/p2-readiness-diag-20261118-06/tools/manifest.json": "cc47ce0ed0351d72672cfa9a97c8edc87d878fb399dce30c87ab6e8cea55c29c",
+    "artifacts/WB-08/p2-metadata-timing-20261118-01/received/result.json": "391499ef7458d0fd4299bb1d6834d46b15157ba37e1b3053a0ac4e31449cb84a"
+  },
+  "red": {
+    "providerMissing": 8,
+    "runnerIgnored": 15,
+    "oldRunnerControlPassed": 1,
+    "oldDefaultNativeZeroCalls": 1
+  },
+  "green": {
+    "newProvider": 8,
+    "newRunner": 16,
+    "newDefaultNative": 1,
+    "providerRelated": 55,
+    "runnerEntryRelated": 53,
+    "navigation": 5
+  },
+  "runnerFirstAttempt": {
+    "passed": 15,
+    "failed": 1,
+    "code": "P2_RUNNER_COMMAND_UNACKNOWLEDGED",
+    "targetedSameSourceRecheck": "PASS"
+  },
+  "scope": {
+    "vmCalls": 0,
+    "productStarts": 0,
+    "actualMetadataCalls": 0,
+    "newActualP2Run": false,
+    "requiresNewApproval": true
+  },
+  "utc": "2026-11-18T02:23:55.042Z"
+}

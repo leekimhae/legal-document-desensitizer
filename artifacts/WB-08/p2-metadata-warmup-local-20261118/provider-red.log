@@ -1,0 +1,196 @@
+✖ one bounded warmup targets the own PID and handles the measured 280 ms case once (2165.0244ms)
+✖ exact 100 ms per source and 300 ms total are permitted (1879.7685ms)
+✖ query at 101 ms is rejected before any later source, even if maxCallMs is 1000 (1845.0079ms)
+✖ owner at 101 ms is rejected before any later source, even if maxCallMs is 1000 (1846.2356ms)
+✖ window at 101 ms is rejected before any later source, even if maxCallMs is 1000 (1792.2775ms)
+✖ warmup total cap rejects 301 ms with individually valid sources (1779.0191ms)
+✖ an exhausted total blocks the next source and a bad clock blocks further reads (1734.5177ms)
+✖ source exception remains the first error with no retry, and returned self identity must match (1808.0336ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14928.8586
+
+✖ failing tests:
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:23:1
+✖ one bounded warmup targets the own PID and handles the measured 280 ms case once (2165.0244ms)
+  AssertionError [ERR_ASSERTION]: {"ok":null,"failure":"System.Management.Automation.CommandNotFoundException","retryRejected":false,"query":0,"owner":0,"window":0,"reads":0,"pid":null,"ms":0}
+  
+  null !== true
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:25:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:33:1
+✖ exact 100 ms per source and 300 ms total are permitted (1879.7685ms)
+  AssertionError [ERR_ASSERTION]: {"ok":null,"failure":"System.Management.Automation.CommandNotFoundException","retryRejected":false,"query":0,"owner":0,"window":0,"reads":0,"pid":null,"ms":0}
+  
+  null !== true
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:35:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:41:2
+✖ query at 101 ms is rejected before any later source, even if maxCallMs is 1000 (1845.0079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.CommandNotFoundException'
+  - 'P2_PROVIDER_WARMUP_SOURCE_LAGGED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.CommandNotFoundException',
+    expected: 'P2_PROVIDER_WARMUP_SOURCE_LAGGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:41:2
+✖ owner at 101 ms is rejected before any later source, even if maxCallMs is 1000 (1846.2356ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.CommandNotFoundException'
+  - 'P2_PROVIDER_WARMUP_SOURCE_LAGGED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.CommandNotFoundException',
+    expected: 'P2_PROVIDER_WARMUP_SOURCE_LAGGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:41:2
+✖ window at 101 ms is rejected before any later source, even if maxCallMs is 1000 (1792.2775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.CommandNotFoundException'
+  - 'P2_PROVIDER_WARMUP_SOURCE_LAGGED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.CommandNotFoundException',
+    expected: 'P2_PROVIDER_WARMUP_SOURCE_LAGGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:48:1
+✖ warmup total cap rejects 301 ms with individually valid sources (1779.0191ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.CommandNotFoundException'
+  - 'P2_PROVIDER_WARMUP_TOTAL_LAGGED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:50:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.CommandNotFoundException',
+    expected: 'P2_PROVIDER_WARMUP_TOTAL_LAGGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:55:1
+✖ an exhausted total blocks the next source and a bad clock blocks further reads (1734.5177ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.CommandNotFoundException'
+  - 'P2_PROVIDER_WARMUP_TOTAL_LAGGED'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:57:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.CommandNotFoundException',
+    expected: 'P2_PROVIDER_WARMUP_TOTAL_LAGGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb08-p2-recorder-metadata-warmup-provider.test.mjs:64:1
+✖ source exception remains the first error with no retry, and returned self identity must match (1808.0336ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'System.Management.Automation.CommandNotFoundException'
+  - 'System.InvalidOperationException'
+  
+      at TestContext.<anonymous> (file:///E:/CodexData/Projects/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb08-p2-recorder-metadata-warmup-provider.test.mjs:66:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'System.Management.Automation.CommandNotFoundException',
+    expected: 'System.InvalidOperationException',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

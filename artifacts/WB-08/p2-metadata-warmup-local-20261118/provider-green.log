@@ -1,0 +1,16 @@
+✔ one bounded warmup targets the own PID and handles the measured 280 ms case once (584.6648ms)
+✔ exact 100 ms per source and 300 ms total are permitted (533.1103ms)
+✔ query at 101 ms is rejected before any later source, even if maxCallMs is 1000 (514.4709ms)
+✔ owner at 101 ms is rejected before any later source, even if maxCallMs is 1000 (516.7102ms)
+✔ window at 101 ms is rejected before any later source, even if maxCallMs is 1000 (524.3644ms)
+✔ warmup total cap rejects 301 ms with individually valid sources (524.8361ms)
+✔ an exhausted total blocks the next source and a bad clock blocks further reads (1038.3384ms)
+✔ source exception remains the first error with no retry, and returned self identity must match (1046.0477ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5371.936

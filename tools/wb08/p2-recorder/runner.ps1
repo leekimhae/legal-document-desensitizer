@@ -71,7 +71,7 @@ function Invoke-P2RecorderRunnerWorker($Config,$Queue,$Wake,$Startup,$Shared,[st
   if($parseErrors.Count){throw 'P2_RUNNER_MODULE_PARSE'}
   foreach($function in $ast.FindAll({param($n)$n-is[Management.Automation.Language.FunctionDefinitionAst]},$true)){. ([scriptblock]::Create($function.Extent.Text))}
  }
- $state=$null;$provider=$null;$finish=$false
+ $state=$null;$provider=$null;$finish=$false;$startupStage='STARTUP'
  try {
   $state=New-P2RecorderState $Config
   if($SetupScript){. ([scriptblock]::Create($SetupScript))}
@@ -85,9 +85,17 @@ function Invoke-P2RecorderRunnerWorker($Config,$Queue,$Wake,$Startup,$Shared,[st
    $provider=New-P2NativeProvider -Config $Config -ModuleRoot $ModuleRoot
   }
   if($provider-isnot[Collections.IDictionary]){throw 'P2_RUNNER_PROVIDER_INVALID'}
+  if($provider.Contains('MetadataWarmup')){
+   $startupStage='METADATA_WARMUP'
+   $warmup=$provider['MetadataWarmup']
+   if($warmup-isnot[scriptblock]){throw 'P2_RUNNER_WARMUP_CONTRACT'}
+   $ready=& $warmup
+   if(!(Test-P2RecorderTrue $ready)){throw 'P2_RUNNER_WARMUP_UNPROVEN'}
+   $startupStage='STARTUP'
+  }
   Initialize-P2Recorder $state $provider
  } catch {
-  if($null-ne$state){Set-P2RecorderFailure $state 'RUNNER_STARTUP_UNPROVEN' 'STARTUP' $_}
+  if($null-ne$state){Set-P2RecorderFailure $state 'RUNNER_STARTUP_UNPROVEN' $startupStage $_}
  }
  if($null-eq$state) {
   # No recorder/provider was acquired, so there are no worker resources to recover.

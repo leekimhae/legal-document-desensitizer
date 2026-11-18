@@ -1,0 +1,142 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_BASELINE_MEASUREMENT_RESULT",
+    "run":  "p2-baseline-measurement-20261118-01",
+    "scope":  "DUAL_BASELINE_ONLY",
+    "status":  "BLOCKED",
+    "measurements":  1,
+    "maxMeasurements":  1,
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "elevated":  false,
+                    "psVersion":  "5.1.26100.9818",
+                    "apartment":  "STA",
+                    "effectivePolicy":  "Restricted",
+                    "processPolicy":  null,
+                    "scopes":  [
+                                   {
+                                       "scope":  "MachinePolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "UserPolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "Process",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "CurrentUser",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "LocalMachine",
+                                       "policy":  "Undefined"
+                                   }
+                               ],
+                    "commandFlags":  {
+                                         "nonInteractive":  true,
+                                         "noProfile":  true,
+                                         "sta":  true,
+                                         "noBypass":  true,
+                                         "hidden":  true,
+                                         "encodedCommand":  true
+                                     }
+                },
+    "network":  [
+                    {
+                        "name":  "Ethernet0",
+                        "status":  "Disconnected"
+                    }
+                ],
+    "measurement":  {
+                        "status":  "BLOCKED",
+                        "initialized":  {
+                                            "status":  "BLOCKED",
+                                            "failure":  {
+                                                            "code":  "READINESS_UNPROVEN",
+                                                            "stage":  "SNAPSHOT",
+                                                            "pid":  null,
+                                                            "errorType":  "System.Management.Automation.RuntimeException",
+                                                            "hresult":  -2146233087,
+                                                            "nativeErrorCode":  null
+                                                        },
+                                            "frameCount":  1,
+                                            "readyMs":  null
+                                        },
+                        "stopped":  {
+                                        "status":  "BLOCKED",
+                                        "failure":  {
+                                                        "code":  "READINESS_UNPROVEN",
+                                                        "stage":  "SNAPSHOT",
+                                                        "pid":  null,
+                                                        "errorType":  "System.Management.Automation.RuntimeException",
+                                                        "hresult":  -2146233087,
+                                                        "nativeErrorCode":  null
+                                                    },
+                                        "frameCount":  1,
+                                        "stopped":  true,
+                                        "readyMs":  null,
+                                        "cleanup":  {
+                                                        "verified":  true,
+                                                        "checked":  true,
+                                                        "remainingCount":  0,
+                                                        "errors":  [
+
+                                                                   ]
+                                                    }
+                                    },
+                        "observation":  {
+                                            "schemaVersion":  1,
+                                            "firstRowAudit":  {
+                                                                  "started":  true,
+                                                                  "passed":  true,
+                                                                  "validatedRows":  139,
+                                                                  "totalRows":  139,
+                                                                  "failureCode":  null,
+                                                                  "elapsedTicks":  739085,
+                                                                  "elapsedMs":  73.9085
+                                                              },
+                                            "secondEntry":  {
+                                                                "entered":  true,
+                                                                "entryMs":  510,
+                                                                "previousLastFrameMs":  397,
+                                                                "entryGapMs":  113,
+                                                                "reasonCode":  "P2_RECORDER_POLL_LAGGED_ENTRY",
+                                                                "snapshotEntered":  false
+                                                            },
+                                            "firstFailureCode":  "P2_RECORDER_POLL_LAGGED_ENTRY"
+                                        },
+                        "calls":  {
+                                      "warmup":  1,
+                                      "initialize":  1,
+                                      "stop":  1
+                                  },
+                        "error":  null,
+                        "recoveryRetained":  false
+                    },
+    "owner":  {
+                  "apartment":  "STA",
+                  "threadOptions":  "ReuseThread",
+                  "completed":  true,
+                  "recoveryRetained":  false
+              },
+    "cleanup":  {
+                    "pipelineDisposed":  true,
+                    "runspaceClosed":  true,
+                    "runspaceDisposed":  true,
+                    "ownerResourcesVerified":  true,
+                    "recorderVerified":  true,
+                    "verified":  true
+                },
+    "error":  null,
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "permits":  0,
+    "nextP2Allowed":  false,
+    "nextStageAllowed":  false,
+    "startedUtc":  "2026-11-18T04:01:17.8255925Z",
+    "completedUtc":  "2026-11-18T04:01:19.3532166Z"
+}

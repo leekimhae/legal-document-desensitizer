@@ -1,0 +1,20 @@
+✔ the independent baseline observation extension exists (0.8673ms)
+✔ frozen08 and frozen refresh observation complete both baselines with nine original clocks (743.7907ms)
+✔ first-frame invalid identity is recorded after SNAPSHOT accounting and before any second source (738.9173ms)
+✔ a first-row getter failure remains a safe audit failure without rereading the getter (763.9976ms)
+✔ a valid candidate row finishes its audit but stops at the existing cap before Pin or Metadata (799.1066ms)
+✔ audit work reaching second-entry gap101ms leaves the second source unentered (737.6354ms)
+✔ exactly100ms entry and completed gaps remain allowed without adding clocks (721.0563ms)
+✔ second-entry throw clock cannot enter another snapshot (751.3306ms)
+✔ second-entry backwards clock cannot enter another snapshot (735.844ms)
+✔ second-entry noninteger clock cannot enter another snapshot (739.9704ms)
+✔ second provider preclock failure is distinct from frame entry and does not enter the source (754.5055ms)
+✔ a second source exception records entry without inventing its postclock (762.7218ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8327.7982

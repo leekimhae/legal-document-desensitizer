@@ -1,0 +1,40 @@
+{
+  "run": "p2-baseline-measurement-20261118-01",
+  "manifestSha256": "db1ae988a0dd1f409dda2e95f6d89b391a1eb32244766af6316b1c2bdd3c59e0",
+  "dispatchReceipts": 1,
+  "measurements": 1,
+  "guestReturn": [
+    {
+      "name": "result.json",
+      "exists": true,
+      "bytes": 7613,
+      "sha256": "2c728397d85bcb70676115cb8d2e2ad26defd29e5f17e61e4ce45730ef9e5899"
+    },
+    {
+      "name": "measurement.claim.json",
+      "exists": true,
+      "bytes": 260,
+      "sha256": "a1e8790be508b4c16c601e5dcd29e18b25a319263b04f2709eae026f32f3ba7d"
+    }
+  ],
+  "firstRowAudit": {
+    "started": true,
+    "passed": true,
+    "validatedRows": 139,
+    "totalRows": 139,
+    "failureCode": null,
+    "elapsedTicks": 739085,
+    "elapsedMs": 73.9085
+  },
+  "secondEntry": {
+    "entered": true,
+    "entryMs": 510,
+    "previousLastFrameMs": 397,
+    "entryGapMs": 113,
+    "reasonCode": "P2_RECORDER_POLL_LAGGED_ENTRY",
+    "snapshotEntered": false
+  },
+  "ownerCleanupVerified": true,
+  "taskRemaining": false,
+  "taskXmlSha256": "2fa6e8d8fb1743a89876c7afdae7de5229117093c521c471bc60dd2d2dd779e1"
+}

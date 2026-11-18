@@ -1,0 +1,309 @@
+# Local provider contract only. Loading this file performs no source query.
+function Read-P2RecorderProperty($Object,[string]$Name){
+ if($null-eq$Object){throw 'P2_RECORDER_PROPERTY_UNAVAILABLE'}
+ if($Object-is[Collections.IDictionary]){if(!$Object.Contains($Name)){throw 'P2_RECORDER_PROPERTY_UNAVAILABLE'};return ,$Object[$Name]}
+ $p=$Object.PSObject.Properties[$Name];if($null-eq$p){throw 'P2_RECORDER_PROPERTY_UNAVAILABLE'}
+ return ,($p.GetType().GetProperty('Value').GetValue($p,$null))
+}
+function Get-P2MetadataClrType($Value){
+ if($null-eq$Value){return $null}
+ # Invoke Object.GetType directly: do not execute an ETS GetType/ToString member.
+ try{$name=[object].GetMethod('GetType').Invoke($Value,@()).FullName}catch{return 'OTHER'}
+ if($name-cin@('System.String','System.Boolean','System.Int32','System.UInt32','System.Int64','System.UInt64','System.Int16','System.UInt16','System.Byte','System.SByte','System.Single','System.Double','System.Decimal','System.DateTime','System.Object[]','System.String[]')){return $name};'OTHER'
+}
+function Add-P2MetadataFailure($Record,$Details,$Store){
+ # Per-call private scalar notes; never inspect Exception.Data or Message.
+ try{
+  if($null-eq$Store-or$null-eq$Details-or[object].GetMethod('GetType').Invoke($Store,@())-ne[hashtable]-or[object].GetMethod('GetType').Invoke($Details,@())-ne[hashtable]){return}
+  $e=$Record.Exception;if($null-eq$e-and$Record-is[Exception]){$e=$Record};$target=$e;$held=$null
+  if($Store.exception-is[WeakReference]){$held=$Store.exception.Target}
+  for($i=0;$i-le8-and$null-ne$e;$i++){
+   if($null-ne$held-and[object]::ReferenceEquals($e,$held)){
+    if($Store.note-is[hashtable]-and$null-eq$Store.note['cachedPinStartedUtc']-and$Details.Contains('cachedPinStartedUtc')-and$Details['cachedPinStartedUtc']-is[string]){$Store.note['cachedPinStartedUtc']=$Details['cachedPinStartedUtc']}
+    return
+   }
+   $e=$e.InnerException
+  }
+  if($null-eq$target){return};$copy=@{}
+  foreach($key in @('metadataSubstage','reasonCode','fieldCode','observedClrType','cachedPinStartedUtc')){if($Details.Contains($key)-and($null-eq$Details[$key]-or$Details[$key]-is[string])){$copy[$key]=$Details[$key]}}
+  $Store.exception=[WeakReference]::new($target);$Store.note=$copy
+ }catch{} # A diagnostic annotation can never replace the original failure.
+}
+function Get-P2MetadataFailure($Record,$Store){
+ try{
+  if($null-eq$Store-or[object].GetMethod('GetType').Invoke($Store,@())-ne[hashtable]-or$Store.exception-isnot[WeakReference]-or$Store.note-isnot[hashtable]){return $null}
+  $held=$Store.exception.Target;if($null-eq$held){return $null}
+  $e=$Record.Exception;if($null-eq$e-and$Record-is[Exception]){$e=$Record}
+  for($i=0;$i-le8-and$null-ne$e;$i++){
+   if([object]::ReferenceEquals($e,$held)){$copy=@{};foreach($key in @('metadataSubstage','reasonCode','fieldCode','observedClrType','cachedPinStartedUtc')){if($Store.note.ContainsKey($key)){$copy[$key]=$Store.note[$key]}};return $copy}
+   $e=$e.InnerException
+  }
+ }catch{};return $null
+}
+function Get-P2RecorderError($Record,[string]$Code,[string]$Stage,$ProcessId=$null,$MetadataContext=$null,$SourceNote=$null){
+ $e=$Record.Exception;if($null-eq$e-and$Record-is[Exception]){$e=$Record}
+ $substage=@('CALL_PRECHECK','PROVIDER_CALL','SOURCE_QUERY','SOURCE_OWNER','SOURCE_SCHEMA','SOURCE_WINDOW','PROPERTY_READ','IDENTITY_BIND','ARGUMENT_ROLE','CALL_POSTCHECK','NODE_VALIDATE')
+ $reasons=@('SOURCE_EXCEPTION','P2_PROVIDER_METADATA_PID_INVALID','P2_PROVIDER_METADATA_DEPENDENCIES_INVALID','P2_PROVIDER_METADATA_UNAVAILABLE','P2_PROVIDER_OWNER_UNAVAILABLE','P2_PROVIDER_METADATA_TYPE','P2_PROVIDER_METADATA_PID_RACED','P2_PROVIDER_PIN_REQUIRED','P2_PROVIDER_METADATA_INVALID','P2_PROVIDER_BIRTH_RACED','P2_PROVIDER_ROW_RACED','P2_PROVIDER_WINDOW_RACED','P2_PROVIDER_ARGUMENTS_UNAVAILABLE','P2_PROVIDER_ROLE_UNAPPROVED','P2_RECORDER_CLOCK_INVALID','P2_RECORDER_PROVIDER_CONTRACT','P2_RECORDER_CALL_LAGGED','P2_RECORDER_CAPTURE_DEADLINE','P2_RECORDER_POLL_LAGGED','P2_RECORDER_PROPERTY_UNAVAILABLE','P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_SNAPSHOT_IDENTITY_RACED','P2_RECORDER_ROLE_INVALID','P2_RECORDER_REFRESH_IDENTITY_DRIFT')
+ $fields=@('QUERY_ROWS','OWNER_STATUS','OWNER_DOMAIN','OWNER_USER','PID','PARENT_PID','BIRTH_UTC','SESSION','ACCOUNT','EXE','ARGUMENT_TEXT','HWND','VISIBLE','WINDOW_PID','PIN','DEPENDENCIES','IDENTITY','ROW_BINDING','WINDOW_API','CLOCK','CALL_DURATION','CAPTURE_BUDGET','PROVIDER','ARGUMENT_KIND','ROLE')
+ $types=@('System.String','System.Boolean','System.Int32','System.UInt32','System.Int64','System.UInt64','System.Int16','System.UInt16','System.Byte','System.SByte','System.Single','System.Double','System.Decimal','System.DateTime','System.Object[]','System.String[]','OTHER')
+ $note=$null
+ $type=$null;$hr=$null;$native=$null
+ if($null-ne$e){for($i=0;$i-lt8-and$null-ne$e.InnerException;$i++){$e=$e.InnerException};$type=$e.GetType().FullName;$hr=$e.HResult;if($e-is[ComponentModel.Win32Exception]){$native=$e.NativeErrorCode}
+  if($type-ceq'Wb08.P2Recorder.SnapshotException'){$type=$e.OriginalErrorType;$hr=$e.OriginalHResult;$native=$e.NativeErrorCode}
+ }
+ $safe=[ordered]@{code=$Code;stage=$Stage;pid=$ProcessId;errorType=$type;hresult=$hr;nativeErrorCode=$native}
+ $contextOk=($null-ne$MetadataContext-and[object].GetMethod('GetType').Invoke($MetadataContext,@())-eq[hashtable])
+ $sourceOk=($null-ne$SourceNote-and[object].GetMethod('GetType').Invoke($SourceNote,@())-eq[hashtable])
+ $preferContext=($contextOk-and$MetadataContext['metadataSubstage']-cin@('CALL_PRECHECK','CALL_POSTCHECK','NODE_VALIDATE'))
+ if(!$preferContext-and$sourceOk){
+  $s=$SourceNote['metadataSubstage'];$r=$SourceNote['reasonCode'];$f=$SourceNote['fieldCode'];$t=$SourceNote['observedClrType']
+  if($s-is[string]-and$s-cin@('SOURCE_QUERY','SOURCE_OWNER','SOURCE_SCHEMA','SOURCE_WINDOW','PROPERTY_READ','IDENTITY_BIND','ARGUMENT_ROLE')-and$r-is[string]-and$r-cin$reasons-and$f-is[string]-and$f-cin$fields-and($null-eq$t-or($t-is[string]-and$t-cin$types))){$note=@{metadataSubstage=$s;reasonCode=$r;fieldCode=$f;observedClrType=$t;cachedPinStartedUtc=$SourceNote['cachedPinStartedUtc']}}
+ }
+ if($null-eq$note-and$contextOk){
+  $s=$MetadataContext['metadataSubstage'];$f=$MetadataContext['fieldCode'];$t=$MetadataContext['observedClrType']
+  $r=$MetadataContext['reasonCode'];if($r-isnot[string]-or$r-cnotin$reasons){$r='SOURCE_EXCEPTION'}
+  if($s-is[string]-and$s-cin$substage-and$f-is[string]-and$f-cin$fields-and($null-eq$t-or($t-is[string]-and$t-cin$types))){$note=@{metadataSubstage=$s;reasonCode=$r;fieldCode=$f;observedClrType=$t;cachedPinStartedUtc=$MetadataContext['cachedPinStartedUtc']}}
+ }
+ if($null-ne$note){
+  foreach($key in @('metadataSubstage','reasonCode','fieldCode','observedClrType')){$safe[$key]=$note[$key]}
+  $safe.cachedSnapshotPid=$null;$safe.cachedSnapshotParentPid=$null;$safe.cachedSnapshotName=$null;$safe.cachedPinStartedUtc=$null
+  if($contextOk){
+   $id=$MetadataContext['cachedSnapshotPid'];$parent=$MetadataContext['cachedSnapshotParentPid'];$name=$MetadataContext['cachedSnapshotName']
+   if($id-is[int]-and$id-gt0-and$parent-is[int]-and$parent-ge0-and$name-is[string]-and$name-in@('cmd.exe','electron.exe')){$safe.cachedSnapshotPid=$id;$safe.cachedSnapshotParentPid=$parent;$safe.cachedSnapshotName=$name.ToLowerInvariant()}
+  }
+  $text=$note['cachedPinStartedUtc'];$date=[DateTime]::MinValue
+  if($text-is[string]-and$text-cmatch'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{7}Z$'-and[DateTime]::TryParseExact($text,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind,[ref]$date)-and$date.Kind-eq[DateTimeKind]::Utc){$safe.cachedPinStartedUtc=$text}
+ }
+ [pscustomobject]$safe
+}
+function Set-P2RecorderFailure($State,[string]$Code,[string]$Stage,$Record=$null,$ProcessId=$null){
+ if($null-eq$State.failure){$context=$(if($Stage-ceq'METADATA'){$State.metadataDiagnostic}else{$null});$source=$(if($null-ne$context){$context.sourceNote}else{$null});$State.failure=Get-P2RecorderError $Record $Code $Stage $ProcessId $context $source}
+ $State.status='BLOCKED';$State.guiCandidate=$null
+}
+function Test-P2RecorderTrue($Value){return ($Value-is[bool]-and$Value)}
+function Read-P2RecorderClock($State,$Provider){
+ $ErrorActionPreference='Stop'
+ $v=& $Provider.Clock
+ if($State.stage-ceq'METADATA'-and$null-ne$State.metadataDiagnostic-and$State.metadataDiagnostic.fieldCode-ceq'CLOCK'){$State.metadataDiagnostic.observedClrType=Get-P2MetadataClrType $v}
+ if(($v-isnot[int]-and$v-isnot[long])-or$v-lt0-or($null-ne$State.lastClock-and$v-lt$State.lastClock)){if($State.stage-ceq'METADATA'-and$null-ne$State.metadataDiagnostic){$State.metadataDiagnostic.reasonCode='P2_RECORDER_CLOCK_INVALID'};throw 'P2_RECORDER_CLOCK_INVALID'}
+ $State.lastClock=[long]$v;return [long]$v
+}
+function Assert-P2RecorderBudget($State,[long]$Now){
+ if($null-ne$State.captureStart-and$Now-$State.captureStart-ge$State.config.maxCaptureMs){if($State.stage-ceq'METADATA'-and$null-ne$State.metadataDiagnostic){$State.metadataDiagnostic.fieldCode='CAPTURE_BUDGET';$State.metadataDiagnostic.observedClrType='System.Int64';$State.metadataDiagnostic.reasonCode='P2_RECORDER_CAPTURE_DEADLINE'};throw 'P2_RECORDER_CAPTURE_DEADLINE'}
+ if($null-ne$State.captureStart-and$null-ne$State.lastFrame-and$Now-$State.lastFrame-gt$State.config.maxGapMs){if($State.stage-ceq'METADATA'-and$null-ne$State.metadataDiagnostic){$State.metadataDiagnostic.fieldCode='CAPTURE_BUDGET';$State.metadataDiagnostic.observedClrType='System.Int64';$State.metadataDiagnostic.reasonCode='P2_RECORDER_POLL_LAGGED'};throw 'P2_RECORDER_POLL_LAGGED'}
+}
+function Copy-P2RecorderRow($Row){[pscustomobject]@{pid=$Row.pid;parentPid=$Row.parentPid;name=$Row.name}}
+function Invoke-P2RecorderProvider($State,$Provider,[string]$Method,[object[]]$Arguments=@(),[string]$OwnershipKey=$null,$OwnershipRow=$null){
+ $ErrorActionPreference='Stop'
+ if($Method-ceq'Metadata'){
+  $State.metadataDiagnostic=@{metadataSubstage='CALL_PRECHECK';reasonCode='SOURCE_EXCEPTION';fieldCode='CLOCK';observedClrType=$null;sourceNote=$null;cachedSnapshotPid=$null;cachedSnapshotParentPid=$null;cachedSnapshotName=$null;cachedPinStartedUtc=$null}
+  $key=[string]$State.activePid;if($State.pins.ContainsKey($key)){$row=$State.pins[$key].row;if($null-ne$row){$State.metadataDiagnostic.cachedSnapshotPid=$row.pid;$State.metadataDiagnostic.cachedSnapshotParentPid=$row.parentPid;$State.metadataDiagnostic.cachedSnapshotName=$row.name}}
+ }
+ $State.stage=$Method.ToUpperInvariant();$before=Read-P2RecorderClock $State $Provider;Assert-P2RecorderBudget $State $before
+ $methodValue=$Provider[$Method]
+ if($methodValue-isnot[scriptblock]){if($Method-ceq'Metadata'){$State.metadataDiagnostic.fieldCode='PROVIDER';$State.metadataDiagnostic.observedClrType=Get-P2MetadataClrType $methodValue;$State.metadataDiagnostic.reasonCode='P2_RECORDER_PROVIDER_CONTRACT'};throw 'P2_RECORDER_PROVIDER_CONTRACT'}
+ if($Method-ceq'Metadata'){$State.metadataDiagnostic.metadataSubstage='PROVIDER_CALL';$State.metadataDiagnostic.fieldCode='PROVIDER';$State.metadataDiagnostic.observedClrType=$null}
+ try{$value=& $Provider[$Method] @Arguments}catch{
+  $record=$_
+  if($Method-ceq'Metadata'){try{if([object].GetMethod('GetType').Invoke($Provider,@())-eq[hashtable]){$lookup=[hashtable].GetProperty('Item').GetValue($Provider,@('MetadataFailureLookup'));if($lookup-is[scriptblock]){$State.metadataDiagnostic.sourceNote=& $lookup $record}}}catch{}}
+  throw
+ }
+ if($Method-ceq'Pin'-and$null-ne$value){$State.pins[$OwnershipKey]=@{pin=$value;row=$OwnershipRow;node=$null;released=$false}}
+ if($Method-ceq'Metadata'){$State.metadataDiagnostic.metadataSubstage='CALL_POSTCHECK';$State.metadataDiagnostic.fieldCode='CLOCK';$State.metadataDiagnostic.observedClrType=$null}
+ $after=Read-P2RecorderClock $State $Provider
+ if($Method-ceq'Metadata'){$State.metadataDiagnostic.fieldCode='CALL_DURATION';$State.metadataDiagnostic.observedClrType='System.Int64'}
+ if($after-$before-gt$State.config.maxCallMs){if($Method-ceq'Metadata'){$State.metadataDiagnostic.reasonCode='P2_RECORDER_CALL_LAGGED'};throw 'P2_RECORDER_CALL_LAGGED'}
+ if($Method-ceq'Metadata'){$State.metadataDiagnostic.fieldCode='CAPTURE_BUDGET';$State.metadataDiagnostic.observedClrType='System.Int64'}
+ Assert-P2RecorderBudget $State $after
+ return ,$value
+}
+function Add-P2RecorderRecord($State,[string]$Kind,$ProcessId=$null){
+ if($State.records.Count-ge$State.config.maxRecords){throw 'P2_RECORDER_RECORD_LIMIT'}
+ $State.records.Add([pscustomobject]@{sequence=($State.records.Count+1);kind=$Kind;pid=$ProcessId;atMs=$State.lastClock})
+}
+function New-P2RecorderState($Config){
+ $c=@{};foreach($key in @('install','account','session','pollMs','maxGapMs','maxCallMs','maxCaptureMs','maxFrames','maxPins','maxRecords')){$c[$key]=Read-P2RecorderProperty $Config $key}
+ if($c.install-isnot[string]-or!$c.install-or![IO.Path]::IsPathRooted($c.install)-or$c.account-isnot[string]-or!$c.account){throw 'P2_RECORDER_CONFIG_INVALID'}
+ foreach($pair in @(@('session',65535),@('pollMs',1000),@('maxGapMs',10000),@('maxCallMs',10000),@('maxCaptureMs',30000),@('maxFrames',1500),@('maxPins',128),@('maxRecords',2000))){$v=$c[$pair[0]];if(($v-isnot[int]-and$v-isnot[long])-or$v-lt1-or$v-gt$pair[1]){throw 'P2_RECORDER_CONFIG_INVALID'}}
+ [ordered]@{config=$c;generation=[guid]::NewGuid().ToString();status='NEW';failure=$null;metadataDiagnostic=$null;stage='NEW';activePid=$null;lastClock=$null;lastFrame=$null;readyMs=$null;captureStart=$null;frameCount=0;permit=$null;permitUsed=$false;launcher=$null;lastHandoffAccepted=$false;pins=@{};nodes=[Collections.Generic.List[object]]::new();records=[Collections.Generic.List[object]]::new();guiCandidate=$null;stopped=$false;cleanup=[ordered]@{verified=$false;checked=$false;remaining=$null;errors=@()}}
+}
+function ConvertTo-P2RecorderNode($State,$Metadata,$Pin,$Row){
+ $n=[ordered]@{}
+ $diag=$(if($State.stage-ceq'METADATA'){$State.metadataDiagnostic}else{$null})
+ $aliases=@{mainPid='PID';startedUtc='BIRTH_UTC';parentPid='PARENT_PID';account='ACCOUNT';session='SESSION';exe='EXE';role='ROLE';argumentKind='ARGUMENT_KIND';handle='HWND';visible='VISIBLE'}
+ foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','role','argumentKind','handle','visible')){
+  if($null-ne$diag){$diag.metadataSubstage='NODE_VALIDATE';$diag.reasonCode='SOURCE_EXCEPTION';$diag.fieldCode=$aliases[$key];$diag.observedClrType=$null}
+  $n[$key]=Read-P2RecorderProperty $Metadata $key
+  if($null-ne$diag){$diag.observedClrType=Get-P2MetadataClrType $n[$key]}
+ }
+ if($null-ne$diag){$diag.fieldCode='PIN';$diag.observedClrType=$null}
+ $pidValue=Read-P2RecorderProperty $Pin 'Pid';$bornValue=Read-P2RecorderProperty $Pin 'StartedUtc'
+ if($null-ne$diag){$diag.cachedPinStartedUtc=$(if($bornValue-is[string]-and$bornValue-cmatch'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{7}Z$'){$bornValue}else{$null});$diag.fieldCode='IDENTITY';$diag.observedClrType=$null}
+ if($n.mainPid-isnot[int]-or$n.mainPid-le0-or$pidValue-isnot[int]-or$n.mainPid-ne$pidValue-or$n.startedUtc-isnot[string]-or$bornValue-isnot[string]-or$n.startedUtc-cne$bornValue-or$n.parentPid-isnot[int]-or$n.parentPid-lt0-or$n.account-isnot[string]-or$n.account-cne$State.config.account-or$n.session-isnot[int]-or$n.session-ne$State.config.session-or$n.role-isnot[string]-or$n.argumentKind-isnot[string]-or$n.exe-isnot[string]-or$n.visible-isnot[bool]-or($n.handle-isnot[int]-and$n.handle-isnot[long])-or$n.handle-lt0){
+  if($null-ne$diag){
+   $field=$null
+   if($n.mainPid-isnot[int]-or$n.mainPid-le0-or$pidValue-isnot[int]-or$n.mainPid-ne$pidValue){$field='mainPid'}
+   elseif($n.startedUtc-isnot[string]-or$bornValue-isnot[string]-or$n.startedUtc-cne$bornValue){$field='startedUtc'}
+   elseif($n.parentPid-isnot[int]-or$n.parentPid-lt0){$field='parentPid'}
+   elseif($n.account-isnot[string]-or$n.account-cne$State.config.account){$field='account'}
+   elseif($n.session-isnot[int]-or$n.session-ne$State.config.session){$field='session'}
+   elseif($n.role-isnot[string]){$field='role'}elseif($n.argumentKind-isnot[string]){$field='argumentKind'}elseif($n.exe-isnot[string]){$field='exe'}elseif($n.visible-isnot[bool]){$field='visible'}else{$field='handle'}
+   $diag.fieldCode=$aliases[$field];$diag.observedClrType=Get-P2MetadataClrType $n[$field]
+  }
+  if($null-ne$diag){$diag.reasonCode='P2_RECORDER_IDENTITY_INVALID'};throw 'P2_RECORDER_IDENTITY_INVALID'
+ }
+ if($null-ne$diag){$diag.fieldCode='BIRTH_UTC';$diag.observedClrType='System.String'}
+ $born=[DateTime]::ParseExact($n.startedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
+ if($born.Kind-ne[DateTimeKind]::Utc){if($null-ne$diag){$diag.reasonCode='P2_RECORDER_IDENTITY_INVALID'};throw 'P2_RECORDER_IDENTITY_INVALID'}
+ if($null-ne$diag){$diag.fieldCode='ROW_BINDING';$diag.observedClrType=$null}
+ if($null-ne$Row-and($n.mainPid-ne$Row.pid-or$n.parentPid-ne$Row.parentPid-or!([IO.Path]::GetFileName($n.exe)).Equals($Row.name,[StringComparison]::OrdinalIgnoreCase))){if($null-ne$diag){$diag.reasonCode='P2_RECORDER_SNAPSHOT_IDENTITY_RACED'};throw 'P2_RECORDER_SNAPSHOT_IDENTITY_RACED'}
+ $expected=Join-Path $State.config.install 'runtime\electron\electron.exe'
+ if($null-ne$diag){$diag.fieldCode='ARGUMENT_KIND';$diag.observedClrType='System.String';$diag.reasonCode='P2_RECORDER_ROLE_INVALID'}
+ switch -CaseSensitive ($n.role){
+  'CMD'{if($n.argumentKind-cne'START_PORTABLE'-or!$n.exe.Equals((Join-Path $env:SystemRoot 'System32\cmd.exe'),[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
+  'BOOTSTRAP'{if($n.argumentKind-cne'PORTABLE_START'-or!$n.exe.Equals($expected,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
+  'GUI'{if($n.argumentKind-cne'INSTALL_ROOT'-or!$n.exe.Equals($expected,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
+  'IGNORE'{if($n.argumentKind-cne'CHROMIUM_CHILD'-or!$n.exe.Equals($expected,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
+  default{throw 'P2_RECORDER_ROLE_INVALID'}
+ }
+ if($null-ne$diag){$diag.reasonCode='SOURCE_EXCEPTION'}
+ $n.pinSource='PROVIDER_QUERY_PIN_BEFORE_METADATA';$n.pinRetained=$true;$n.pinRetainedAtObservation=$true;$n.observedMs=$State.lastClock;$n.exitUtc=$null;$n.exitCheckedUtc=$null;$n.exitSource='NOT_CHECKED';$n.exited=$null
+ [pscustomobject]$n
+}
+function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
+ $now=Read-P2RecorderClock $State $Provider;Assert-P2RecorderBudget $State $now
+ if($null-ne$State.lastFrame-and$now-$State.lastFrame-gt$State.config.maxGapMs){throw 'P2_RECORDER_POLL_LAGGED'}
+ if($State.frameCount-ge$State.config.maxFrames){throw 'P2_RECORDER_FRAME_LIMIT'}
+ $State.frameCount++;$frame=Invoke-P2RecorderProvider $State $Provider 'Snapshot'
+ if($null-eq$frame-or!(Test-P2RecorderTrue (Read-P2RecorderProperty $frame 'complete'))-or$null-ne(Read-P2RecorderProperty $frame 'error')){throw 'P2_RECORDER_SNAPSHOT_INCOMPLETE'}
+ $errors=Read-P2RecorderProperty $frame 'errors';$rows=Read-P2RecorderProperty $frame 'rows'
+ if($errors-isnot[array]-or$errors.Count-or$rows-isnot[array]-or!$rows.Count-or$rows.Count-gt8192){throw 'P2_RECORDER_SNAPSHOT_INCOMPLETE'}
+ if($null-ne$State.lastFrame-and$State.lastClock-$State.lastFrame-gt$State.config.maxGapMs){throw 'P2_RECORDER_POLL_LAGGED'}
+ $State.lastFrame=$State.lastClock;Add-P2RecorderRecord $State 'SNAPSHOT'
+ $seen=@{};$new=[Collections.Generic.List[object]]::new();$candidates=[Collections.Generic.List[object]]::new();$refresh=[Collections.Generic.List[object]]::new()
+ foreach($row in $rows){
+  $id=Read-P2RecorderProperty $row 'pid';$parent=Read-P2RecorderProperty $row 'parentPid';$name=Read-P2RecorderProperty $row 'name'
+  if($id-isnot[int]-or$id-lt0-or$parent-isnot[int]-or$parent-lt0-or$name-isnot[string]-or!$name-or$seen.ContainsKey([string]$id)){throw 'P2_RECORDER_ROW_INVALID'};$seen[[string]$id]=$true
+  $safeRow=[pscustomobject]@{pid=$id;parentPid=$parent;name=$name}
+  $key=[string]$id
+  if($State.pins.ContainsKey($key)){
+   $entry=$State.pins[$key];$old=$entry.node
+   if($null-eq$old-or$old.parentPid-ne$parent-or!([IO.Path]::GetFileName($old.exe)).Equals($name,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_KNOWN_IDENTITY_DRIFT'}
+   if($old.role-ceq'GUI'-and$old.exited-ne$true){$refresh.Add(@{entry=$entry;row=$safeRow})};continue
+  }
+  if($name-notin@('cmd.exe','electron.exe')){continue};$candidates.Add($safeRow)
+ }
+ foreach($row in $candidates){
+  $id=$row.pid;$key=[string]$id
+  if($State.pins.Count-ge$State.config.maxPins){throw 'P2_RECORDER_PIN_LIMIT'}
+  $State.activePid=$id;$State.stage='PIN';$pin=Invoke-P2RecorderProvider $State $Provider 'Pin' @((Copy-P2RecorderRow $row)) -OwnershipKey $key -OwnershipRow $row
+  # Ownership transfers before any pin property or metadata getter is read.
+  $entry=$State.pins[$key];$new.Add($entry)
+  if($null-eq$pin-or(Read-P2RecorderProperty $pin 'Pid')-ne$id){throw 'P2_RECORDER_PIN_IDENTITY_INVALID'}
+  Add-P2RecorderRecord $State 'PIN' $id
+ }
+ foreach($entry in $new){
+  $State.activePid=$entry.row.pid;$meta=Invoke-P2RecorderProvider $State $Provider 'Metadata' @($entry.pin,(Copy-P2RecorderRow $entry.row))
+  $node=ConvertTo-P2RecorderNode $State $meta $entry.pin $entry.row
+  if($Baseline){throw 'P2_RECORDER_BASELINE_CANDIDATE_PRESENT'}
+  $entry.node=$node;$State.nodes.Add($node);Add-P2RecorderRecord $State 'METADATA' $node.mainPid
+ }
+ foreach($item in $refresh){
+  $entry=$item.entry;$old=$entry.node;$State.activePid=$old.mainPid
+  $meta=Invoke-P2RecorderProvider $State $Provider 'Metadata' @($entry.pin,(Copy-P2RecorderRow $item.row));$fresh=ConvertTo-P2RecorderNode $State $meta $entry.pin $item.row
+  foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','role','argumentKind')){if($old.$key-cne$fresh.$key){$State.metadataDiagnostic.fieldCode=@{mainPid='PID';startedUtc='BIRTH_UTC';parentPid='PARENT_PID';account='ACCOUNT';session='SESSION';exe='EXE';role='ROLE';argumentKind='ARGUMENT_KIND'}[$key];$State.metadataDiagnostic.observedClrType=Get-P2MetadataClrType $fresh.$key;$State.metadataDiagnostic.reasonCode='P2_RECORDER_REFRESH_IDENTITY_DRIFT';throw 'P2_RECORDER_REFRESH_IDENTITY_DRIFT'}}
+  $old.handle=$fresh.handle;$old.visible=$fresh.visible;$old.observedMs=$State.lastClock;Add-P2RecorderRecord $State 'WINDOW_REFRESH' $old.mainPid
+ }
+ $State.activePid=$null
+}
+function Initialize-P2Recorder($State,$Provider){
+ if($State.stopped-or$State.status-cne'NEW'){Set-P2RecorderFailure $State 'INVALID_INITIALIZE' 'INITIALIZE';return}
+ try{
+  $probe=Invoke-P2RecorderProvider $State $Provider 'Probe'
+  if($null-eq$probe-or!(Test-P2RecorderTrue (Read-P2RecorderProperty $probe 'complete'))-or!(Test-P2RecorderTrue (Read-P2RecorderProperty $probe 'queryHandles'))-or!(Test-P2RecorderTrue (Read-P2RecorderProperty $probe 'readOnly'))-or$null-ne(Read-P2RecorderProperty $probe 'error')){throw 'P2_RECORDER_CAPABILITY_UNPROVEN'}
+  $probeErrors=Read-P2RecorderProperty $probe 'errors';if($probeErrors-isnot[array]-or$probeErrors.Count){throw 'P2_RECORDER_CAPABILITY_UNPROVEN'}
+  Add-P2RecorderRecord $State 'PROBE';Read-P2RecorderFrame $State $Provider -Baseline;Read-P2RecorderFrame $State $Provider -Baseline
+  $State.readyMs=Read-P2RecorderClock $State $Provider;$State.status='READY';Add-P2RecorderRecord $State 'READY'
+ }catch{Set-P2RecorderFailure $State 'READINESS_UNPROVEN' $State.stage $_ $State.activePid}
+}
+function Request-P2RecorderPermit($State,$Provider,[string]$Generation){
+ try{
+  if($State.stopped-or$State.status-cne'READY'-or$State.permitUsed-or$Generation-cne$State.generation){throw 'P2_RECORDER_PERMIT_INVALID'}
+  $now=Read-P2RecorderClock $State $Provider;if($now-$State.readyMs-gt$State.config.maxGapMs){throw 'P2_RECORDER_READY_STALE'}
+  $State.permitUsed=$true;$State.permit=[guid]::NewGuid().ToString();$State.captureStart=$now;$State.status='CAPTURING';Add-P2RecorderRecord $State 'REFERENCE_PERMIT';return $State.permit
+ }catch{Set-P2RecorderFailure $State 'PERMIT_REJECTED' 'PERMIT' $_;return ,$null}
+}
+function Set-P2RecorderLauncher($State,[string]$Permit,$Launcher,$Pin){
+ $State.lastHandoffAccepted=$false
+ if($State.stopped-or$State.status-cne'CAPTURING'){return}
+ try{
+  if(!$Permit-or$Permit-cne$State.permit-or$null-ne$State.launcher){throw 'P2_RECORDER_LAUNCHER_REJECTED'}
+  $id=Read-P2RecorderProperty $Launcher 'mainPid';if($id-isnot[int]-or$id-le0-or$State.pins.ContainsKey([string]$id)-or$State.pins.Count-ge$State.config.maxPins){throw 'P2_RECORDER_LAUNCHER_REJECTED'}
+  $State.pins[[string]$id]=@{pin=$Pin;node=$null;row=$null;released=$false}
+  $State.lastHandoffAccepted=$true
+  $node=ConvertTo-P2RecorderNode $State $Launcher $Pin $null;if($node.role-cne'CMD'){throw 'P2_RECORDER_LAUNCHER_REJECTED'}
+  $node.pinSource='ORIGINAL_ENTRY_QUERY_PIN_CONTRACT';$State.pins[[string]$id].node=$node;$State.launcher=$node;$State.nodes.Add($node);Add-P2RecorderRecord $State 'LAUNCHER_CONTRACT' $id
+ }catch{Set-P2RecorderFailure $State 'LAUNCHER_REJECTED' 'LAUNCHER' $_}
+}
+function Update-P2RecorderExits($State,$Provider){
+ foreach($node in $State.nodes){
+  if($node.exited-eq$true){continue};$State.activePid=$node.mainPid
+  $proof=Invoke-P2RecorderProvider $State $Provider 'Exit' @($State.pins[[string]$node.mainPid].pin)
+  $checked=Read-P2RecorderProperty $proof 'checked';$exited=Read-P2RecorderProperty $proof 'exited';$exit=Read-P2RecorderProperty $proof 'exitUtc';$at=Read-P2RecorderProperty $proof 'checkedUtc'
+  if(!(Test-P2RecorderTrue $checked)-or$exited-isnot[bool]-or$at-isnot[string]){throw 'P2_RECORDER_EXIT_UNAVAILABLE'}
+  $atDate=[DateTime]::ParseExact($at,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
+  $nowUtc=Invoke-P2RecorderProvider $State $Provider 'UtcNow'
+  if($nowUtc-isnot[DateTime]-or$nowUtc.Kind-ne[DateTimeKind]::Utc-or$atDate.Kind-ne[DateTimeKind]::Utc-or$atDate-gt$nowUtc-or$atDate-lt[DateTime]::Parse($node.startedUtc).ToUniversalTime()){throw 'P2_RECORDER_EXIT_UNAVAILABLE'}
+  if($exited){if($exit-isnot[string]){throw 'P2_RECORDER_EXIT_UNAVAILABLE'};$exitDate=[DateTime]::ParseExact($exit,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind);if($exitDate.Kind-ne[DateTimeKind]::Utc-or$exitDate-lt[DateTime]::Parse($node.startedUtc).ToUniversalTime()-or$exitDate-gt$atDate){throw 'P2_RECORDER_EXIT_UNAVAILABLE'}}elseif($null-ne$exit){throw 'P2_RECORDER_EXIT_UNAVAILABLE'}
+  $node.exited=$exited;$node.exitUtc=$exit;$node.exitCheckedUtc=$at;$node.exitSource='RETAINED_QUERY_PIN_EXIT_CONTRACT';Add-P2RecorderRecord $State 'EXIT_CHECK' $node.mainPid
+ }
+ $State.activePid=$null
+}
+function Resolve-P2RecorderChain($State){
+ if($null-eq$State.launcher){throw 'P2_RECORDER_LAUNCHER_REQUIRED'}
+ foreach($role in @('CMD','BOOTSTRAP','GUI')){if(@($State.nodes|Where-Object{$_.role-ceq$role}).Count-gt1){throw 'P2_RECORDER_ROLE_NOT_UNIQUE'}}
+ foreach($node in @($State.nodes|Where-Object{$_.role-in@('BOOTSTRAP','GUI')})){
+  $parentRole=if($node.role-ceq'BOOTSTRAP'){'CMD'}else{'BOOTSTRAP'}
+  $parents=@($State.nodes|Where-Object{$_.role-ceq$parentRole-and$_.mainPid-eq$node.parentPid})
+  if($parents.Count-ne1){Set-P2RecorderFailure $State 'PARENT_UNOBSERVED' 'CHAIN' $null $node.mainPid;return}
+  $parent=$parents[0];$born=[DateTime]::Parse($node.startedUtc).ToUniversalTime()
+  if($born-lt[DateTime]::Parse($parent.startedUtc).ToUniversalTime()-or$null-eq$parent.exited-or($parent.exited-and$born-gt[DateTime]::Parse($parent.exitUtc).ToUniversalTime())-or(!$parent.exited-and$born-gt[DateTime]::Parse($parent.exitCheckedUtc).ToUniversalTime())){throw 'P2_RECORDER_PARENT_TEMPORAL_UNPROVEN'}
+ }
+ $gui=@($State.nodes|Where-Object{$_.role-ceq'GUI'})
+ if($gui.Count-eq1-and$gui[0].handle-gt0-and$gui[0].visible-and$gui[0].exited-eq$false){$State.guiCandidate=$gui[0];$State.status='CAPTURED'}
+}
+function Invoke-P2RecorderTick($State,$Provider){
+ if($State.stopped-or$State.status-cne'CAPTURING'){return}
+ try{Read-P2RecorderFrame $State $Provider;Update-P2RecorderExits $State $Provider;Resolve-P2RecorderChain $State;Assert-P2RecorderBudget $State (Read-P2RecorderClock $State $Provider)}catch{Set-P2RecorderFailure $State 'CAPTURE_UNPROVEN' $State.stage $_ $State.activePid}
+}
+function Invoke-P2RecorderCleanupCall($State,$Provider,[string]$Method,[object[]]$Arguments=@()){
+ $ErrorActionPreference='Stop';$before=$null
+ try{$before=Read-P2RecorderClock $State $Provider}catch{$State.cleanup.errors+=@(Get-P2RecorderError $_ 'CLEANUP_CLOCK_UNVERIFIED' $Method)}
+ $value=& $Provider[$Method] @Arguments
+ try{$after=Read-P2RecorderClock $State $Provider;if($null-eq$before-or$after-$before-gt$State.config.maxCallMs){throw 'P2_RECORDER_CLEANUP_LAGGED'}}catch{$State.cleanup.errors+=@(Get-P2RecorderError $_ 'CLEANUP_CALL_LAGGED' $Method)}
+ return ,$value
+}
+function Stop-P2Recorder($State,$Provider){
+ if($State.stopped-and$State.cleanup.verified){return};$State.stopped=$true;$State.cleanup.verified=$false;$State.cleanup.checked=$false;$State.cleanup.errors=@();$State.cleanup.remaining=$null
+ if($State.status-notin@('CAPTURED','BLOCKED')){$State.status='STOPPED'}
+ foreach($entry in $State.pins.Values){
+  if($entry.released){continue}
+  try{$ok=Invoke-P2RecorderCleanupCall $State $Provider 'Release' @($entry.pin);if($ok-isnot[bool]-or!$ok){throw 'P2_RECORDER_RELEASE_UNVERIFIED'};$entry.released=$true;if($null-ne$entry.node){$entry.node.pinRetained=$false}}catch{$State.cleanup.errors+=@(Get-P2RecorderError $_ 'PIN_RELEASE_UNVERIFIED' 'RELEASE')}
+ }
+ try{
+  $last=Invoke-P2RecorderCleanupCall $State $Provider 'Remaining'
+  if($null-eq$last-or!(Test-P2RecorderTrue (Read-P2RecorderProperty $last 'complete'))-or$null-ne(Read-P2RecorderProperty $last 'error')){throw 'P2_RECORDER_REMAINING_UNAVAILABLE'}
+  $remaining=Read-P2RecorderProperty $last 'remaining';$errors=Read-P2RecorderProperty $last 'errors'
+  if($remaining-isnot[array]-or$errors-isnot[array]-or$errors.Count){throw 'P2_RECORDER_REMAINING_UNAVAILABLE'}
+  if(@($remaining|Where-Object{($_-isnot[int]-and$_-isnot[long])-or$_-le0}).Count){throw 'P2_RECORDER_REMAINING_UNAVAILABLE'}
+  $State.cleanup.remaining=@($remaining);$State.cleanup.checked=$true
+  if($remaining.Count){throw 'P2_RECORDER_PIN_REMAINING'}
+ }catch{$State.cleanup.errors+=@(Get-P2RecorderError $_ 'REMAINING_UNVERIFIED' 'REMAINING')}
+ $State.cleanup.verified=($State.cleanup.checked-and$null-ne$State.cleanup.remaining-and$State.cleanup.remaining.Count-eq0-and$State.cleanup.errors.Count-eq0-and@($State.pins.Values|Where-Object{!$_.released}).Count-eq0)
+ if(!$State.cleanup.verified){Set-P2RecorderFailure $State 'CLEANUP_UNVERIFIED' 'CLEANUP'}
+}
+function Get-P2RecorderReport($State){
+ # Only objects created by this module enter the report. Private pins stay private.
+ $safe=[ordered]@{schemaVersion=1;scope='LOCAL_REFERENCE_ONLY';generation=$State.generation;status=$State.status;failure=$State.failure;frameCount=$State.frameCount;nodes=@($State.nodes.ToArray());records=@($State.records.ToArray());guiCandidate=$State.guiCandidate;cleanup=$State.cleanup;stopped=$State.stopped;lastHandoffAccepted=$State.lastHandoffAccepted;fullBirthProof='UNKNOWN';actualProviderAvailable='UNKNOWN';hardCallDeadline='UNKNOWN';p1DecisionChanged=$false;nextStageAllowed=$false;productStarts=0;uiaSamples=0}
+ ($safe|ConvertTo-Json -Depth 16)|ConvertFrom-Json
+}

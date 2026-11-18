@@ -1,0 +1,42 @@
+{
+  "run": "p2-metadata-timing-20261118-01",
+  "task": "WB08-P2-METADATA-TIMING-20261118-01",
+  "manifestSha256": "53b82370efce1e33508324b4424b2b737fd0cb69a881137c33ed9673ed386956",
+  "resultSha256": "391499ef7458d0fd4299bb1d6834d46b15157ba37e1b3053a0ac4e31449cb84a",
+  "xmlSha256": "22a9c2c47f5367e25d6c5cee5f4211e91cab9b7f4faa6a4e5b78eef834c708a4",
+  "originalsVerified": 4,
+  "attempts": 2,
+  "timing": [
+    {
+      "index": 1,
+      "status": "METADATA_TIMEOUT",
+      "totalMs": 280,
+      "queryMs": 94,
+      "ownerMs": 20,
+      "windowMs": 16,
+      "otherMs": 150
+    },
+    {
+      "index": 2,
+      "status": "OK",
+      "totalMs": 53,
+      "queryMs": 23,
+      "ownerMs": 15,
+      "windowMs": 0,
+      "otherMs": 15
+    }
+  ],
+  "sampleCleanupVerified": true,
+  "taskUnregistered": true,
+  "productStarts": 0,
+  "uiaSamples": 0,
+  "original06Preserved": true,
+  "local": {
+    "core": 8,
+    "entry": 9,
+    "transport": 4,
+    "navigation": 5,
+    "parser": "PASS",
+    "lint": "PASS"
+  }
+}

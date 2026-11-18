@@ -1,0 +1,157 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_METADATA_TIMING_RESULT",
+    "run":  "p2-metadata-timing-20261118-01",
+    "scope":  "READ_P2_NATIVE_METADATA_ONLY",
+    "status":  "OK",
+    "attempts":  [
+                     {
+                         "schemaVersion":  1,
+                         "kind":  "WB08_P2_METADATA_TIMING_ATTEMPT",
+                         "run":  "p2-metadata-timing-20261118-01",
+                         "index":  1,
+                         "status":  "METADATA_TIMEOUT",
+                         "sample":  {
+                                        "pid":  4104,
+                                        "startedUtc":  "2026-11-18T01:58:13.7135319Z",
+                                        "session":  1,
+                                        "handleHeld":  true
+                                    },
+                         "timingResult":  {
+                                              "schemaVersion":  1,
+                                              "scope":  "READ_P2_NATIVE_METADATA_ONLY",
+                                              "status":  "METADATA_TIMEOUT",
+                                              "timing":  {
+                                                             "totalMs":  280,
+                                                             "queryMs":  94,
+                                                             "ownerMs":  20,
+                                                             "windowMs":  16,
+                                                             "otherMs":  150
+                                                         },
+                                              "calls":  {
+                                                            "nativeReader":  1,
+                                                            "query":  1,
+                                                            "owner":  1,
+                                                            "window":  1
+                                                        },
+                                              "errorCode":  null
+                                          },
+                         "cleanup":  {
+                                         "verified":  true,
+                                         "stdinClosed":  true,
+                                         "exitConfirmed":  true,
+                                         "disposed":  true,
+                                         "exitCode":  1,
+                                         "errors":  [
+
+                                                    ]
+                                     },
+                         "error":  null,
+                         "productStarts":  0,
+                         "uiaSamples":  0
+                     },
+                     {
+                         "schemaVersion":  1,
+                         "kind":  "WB08_P2_METADATA_TIMING_ATTEMPT",
+                         "run":  "p2-metadata-timing-20261118-01",
+                         "index":  2,
+                         "status":  "OK",
+                         "sample":  {
+                                        "pid":  7364,
+                                        "startedUtc":  "2026-11-18T01:58:14.4438567Z",
+                                        "session":  1,
+                                        "handleHeld":  true
+                                    },
+                         "timingResult":  {
+                                              "schemaVersion":  1,
+                                              "scope":  "READ_P2_NATIVE_METADATA_ONLY",
+                                              "status":  "OK",
+                                              "timing":  {
+                                                             "totalMs":  53,
+                                                             "queryMs":  23,
+                                                             "ownerMs":  15,
+                                                             "windowMs":  0,
+                                                             "otherMs":  15
+                                                         },
+                                              "calls":  {
+                                                            "nativeReader":  1,
+                                                            "query":  1,
+                                                            "owner":  1,
+                                                            "window":  1
+                                                        },
+                                              "errorCode":  null
+                                          },
+                         "cleanup":  {
+                                         "verified":  true,
+                                         "stdinClosed":  true,
+                                         "exitConfirmed":  true,
+                                         "disposed":  true,
+                                         "exitCode":  1,
+                                         "errors":  [
+
+                                                    ]
+                                     },
+                         "error":  null,
+                         "productStarts":  0,
+                         "uiaSamples":  0
+                     }
+                 ],
+    "sampleStarts":  2,
+    "maxAttempts":  3,
+    "limitReached":  false,
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "elevated":  false,
+                    "psVersion":  "5.1.26100.9818",
+                    "apartment":  "STA",
+                    "effectivePolicy":  "Restricted",
+                    "processPolicy":  null,
+                    "scopes":  [
+                                   {
+                                       "scope":  "MachinePolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "UserPolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "Process",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "CurrentUser",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "LocalMachine",
+                                       "policy":  "Undefined"
+                                   }
+                               ],
+                    "commandFlags":  {
+                                         "nonInteractive":  true,
+                                         "noProfile":  true,
+                                         "sta":  true,
+                                         "noBypass":  true,
+                                         "hidden":  true,
+                                         "encodedCommand":  true
+                                     }
+                },
+    "network":  [
+                    {
+                        "name":  "Ethernet0",
+                        "status":  "Disconnected"
+                    }
+                ],
+    "startedUtc":  "2026-11-18T01:58:13.6468689Z",
+    "completedUtc":  "2026-11-18T01:58:14.6587076Z",
+    "error":  null,
+    "retainedResourceCount":  0,
+    "roleClassificationIncluded":  false,
+    "ownerRunspaceIncluded":  false,
+    "nextP2Allowed":  false,
+    "nextStageAllowed":  false
+}

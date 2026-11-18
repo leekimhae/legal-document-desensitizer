@@ -1,0 +1,45 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_METADATA_TIMING_ATTEMPT",
+    "run":  "p2-metadata-timing-20261118-01",
+    "index":  2,
+    "status":  "OK",
+    "sample":  {
+                   "pid":  7364,
+                   "startedUtc":  "2026-11-18T01:58:14.4438567Z",
+                   "session":  1,
+                   "handleHeld":  true
+               },
+    "timingResult":  {
+                         "schemaVersion":  1,
+                         "scope":  "READ_P2_NATIVE_METADATA_ONLY",
+                         "status":  "OK",
+                         "timing":  {
+                                        "totalMs":  53,
+                                        "queryMs":  23,
+                                        "ownerMs":  15,
+                                        "windowMs":  0,
+                                        "otherMs":  15
+                                    },
+                         "calls":  {
+                                       "nativeReader":  1,
+                                       "query":  1,
+                                       "owner":  1,
+                                       "window":  1
+                                   },
+                         "errorCode":  null
+                     },
+    "cleanup":  {
+                    "verified":  true,
+                    "stdinClosed":  true,
+                    "exitConfirmed":  true,
+                    "disposed":  true,
+                    "exitCode":  1,
+                    "errors":  [
+
+                               ]
+                },
+    "error":  null,
+    "productStarts":  0,
+    "uiaSamples":  0
+}

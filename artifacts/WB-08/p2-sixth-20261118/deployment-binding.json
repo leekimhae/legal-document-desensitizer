@@ -1,0 +1,79 @@
+{
+  "kind": "WB08_P2_HOST_PREFLIGHT",
+  "run": "p2-readiness-diag-20261118-06",
+  "files": 14,
+  "manifestSha256": "cc47ce0ed0351d72672cfa9a97c8edc87d878fb399dce30c87ab6e8cea55c29c",
+  "vmActions": 0,
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261118-06",
+  "outputRoot": "C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261118-06",
+  "protectionPaths": 869,
+  "flatEvidenceFiles": 10,
+  "networkSha256": "83c19381f79f15ec4007832fed4f43daaab6e3ab01256906e34302ee89264441",
+  "sourcePins": [
+    {
+      "name": "diagnose.ps1",
+      "source": "artifacts\\WB-08\\p2-sixth-20261118\\local-tools\\diagnose.ps1",
+      "sha256": "a55209191c065b3b9b58fcbe510d6fe2cb7b81285a4f3e6835aad38989163e7f"
+    },
+    {
+      "name": "readiness.ps1",
+      "source": "artifacts\\WB-08\\p2-fifth-20261117\\p2-readiness-diag-20261117-05\\tools\\readiness.ps1",
+      "sha256": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850"
+    },
+    {
+      "name": "driver.mjs",
+      "source": "artifacts\\WB-08\\p2-sixth-20261118\\local-tools\\driver.mjs",
+      "sha256": "db345b3259c6df69d28f856671d80effad41731e8bcfa7dca58ddb12ea0ae587"
+    },
+    {
+      "name": "prepare.mjs",
+      "source": "artifacts\\WB-08\\p2-sixth-20261118\\local-tools\\prepare.mjs",
+      "sha256": "38f2a17b5ca0fc3f40ca7149cb09ebcccd14e5135e214c9773ac2aba0e89decc"
+    },
+    {
+      "name": "transport.mjs",
+      "source": "artifacts\\WB-08\\p2-sixth-20261118\\local-tools\\transport.mjs",
+      "sha256": "d562c34276d5f8f21a77017a8a2fb59d6b896ad6317449140c9002f83df33722"
+    },
+    {
+      "name": "recorder.ps1",
+      "source": "tools\\wb08\\p2-recorder\\recorder.ps1",
+      "sha256": "e2b9251dec1eee562b733d491f46fc6cef608a14f319addf5f822a096ff8d33d"
+    },
+    {
+      "name": "provider.ps1",
+      "source": "tools\\wb08\\p2-recorder\\provider.ps1",
+      "sha256": "d601b4301b5aea10a3aa6d3b8fc39cd66a18ed0a8739671446e88241764217f4"
+    },
+    {
+      "name": "runner.ps1",
+      "source": "tools\\wb08\\p2-recorder\\runner.ps1",
+      "sha256": "01ae0fa278b3b2a91ff3874ae20c0aaaf61dfe34a0ebe89a3f1c92d3f1210eec"
+    },
+    {
+      "name": "entry.ps1",
+      "source": "tools\\wb08\\p2-recorder\\entry.ps1",
+      "sha256": "0019d1ea7b6f623f582fb6bec2cb2645b93fa4353adb46436a1aa058fb0af727"
+    },
+    {
+      "name": "native-entry.ps1",
+      "source": "tools\\wb08\\p2-recorder\\native-entry.ps1",
+      "sha256": "740a5b030dec64c5442d6204bcb1b200f91c2b67048aa20066b087417bcc1bb7"
+    },
+    {
+      "name": "query-pin.cs",
+      "source": "tools\\wb08\\p2-recorder\\query-pin.cs",
+      "sha256": "99a7b62709d06ffbe394d4b98f45a62b33d5f1f0279711d43d6a2f45d815694e"
+    },
+    {
+      "name": "process-snapshot.cs",
+      "source": "tools\\wb08\\p2-recorder\\process-snapshot.cs",
+      "sha256": "f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03"
+    },
+    {
+      "name": "window-metadata.cs",
+      "source": "tools\\wb08\\p2-recorder\\window-metadata.cs",
+      "sha256": "4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac"
+    }
+  ]
+}

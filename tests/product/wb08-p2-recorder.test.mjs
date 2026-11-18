@@ -62,6 +62,74 @@ test('two complete no-candidate baselines arm the observer without claiming live
  assert.equal(r.report.fullBirthProof,'UNKNOWN');assert.equal(r.report.nextStageAllowed,false);assert.equal(r.report.p1DecisionChanged,false);privateSafe(r.report);
 });
 
+const timedBaselineRow=`
+function Timed-Row([int]$auditMs){
+ $row=[pscustomobject]@{parentPid=[int]0;name='System';auditMs=$auditMs}
+ $row|Add-Member ScriptProperty pid {$script:ms+=$this.auditMs;[int]4}
+ $row
+}
+`;
+
+for(const [label,rowMs,idleMs,snapshotMs,expectedError,snapshots] of [
+ ['measured 113ms entry and completed frame',74,39,7,null,2],
+ ['adjusted entry at 100ms',74,100,0,null,2],
+ ['adjusted entry at 101ms',74,101,0,'P2_RECORDER_POLL_LAGGED',1],
+ ['adjusted completion at 100ms',74,90,10,null,2],
+ ['adjusted completion at 101ms',74,90,11,'P2_RECORDER_POLL_LAGGED',2],
+ ['row exclusion capped at 74ms',75,100,0,'P2_RECORDER_POLL_LAGGED',1],
+ ['snapshot call still capped at 100ms',74,0,101,'P2_RECORDER_CALL_LAGGED',2],
+])test('baseline gap guard: '+label,()=>{
+ const r=run(timedBaselineRow+`
+ $script:ms=397;$script:frames=@((Frame @((Timed-Row ${rowMs}))));$script:state=New-P2RecorderState $config
+ Read-P2RecorderFrame $script:state $provider -Baseline
+ $script:ms+=${idleMs};$entry=$script:ms
+ $provider.Snapshot={$script:calls+=@('snapshot');$script:ms+=${snapshotMs};Frame @($script:system)}
+ $failure=$null;try{Read-P2RecorderFrame $script:state $provider -Baseline}catch{$failure=$_.Exception.Message}
+ @{failure=$failure;times=@($script:state.records|ForEach-Object atMs);entry=$entry;snapshots=$script:calls.Count}|ConvertTo-Json
+ `);
+ assert.equal(r.failure,expectedError);assert.equal(r.snapshots,snapshots);
+ assert.deepEqual(r.times,expectedError===null?[397,r.entry+snapshotMs]:[397]);
+});
+
+test('baseline audit clock reversal blocks readiness before a second snapshot',()=>{
+ const r=run(timedBaselineRow+`$script:ms=397;$script:frames=@((Frame @((Timed-Row -1))));Arm;@{report=(Get-P2RecorderReport $script:state);calls=$script:calls}|ConvertTo-Json -Depth 16`);
+ blocked(r.report);assert.equal(r.report.failure.code,'READINESS_UNPROVEN');assert.equal(r.report.failure.stage,'SNAPSHOT');
+ assert.equal(r.calls.filter(x=>x==='snapshot').length,1);
+});
+
+test('the latest baseline replaces the previous row allowance before a third frame',()=>{
+ const r=run(timedBaselineRow+`
+ $script:frames=@((Frame @((Timed-Row 74))));Arm
+ $initial=Get-P2RecorderReport $script:state
+ $script:ms+=101
+ $failure=$null;try{Read-P2RecorderFrame $script:state $provider -Baseline}catch{$failure=$_.Exception.Message}
+ @{failure=$failure;initial=$initial;snapshots=@($script:calls|Where-Object {$_-ceq'snapshot'}).Count}|ConvertTo-Json -Depth 16
+ `);
+ assert.equal(r.initial.status,'READY');assert.equal(r.failure,'P2_RECORDER_POLL_LAGGED');assert.equal(r.snapshots,2);
+});
+
+test('active capture still charges raw gap from the preceding baseline',()=>{
+ const r=run(timedBaselineRow+`
+ $script:frames=@((Frame @($script:system)),(Frame @((Timed-Row 74))));Launch
+ $script:ms+=27;Invoke-P2RecorderTick $script:state $provider
+ @{report=(Get-P2RecorderReport $script:state);calls=$script:calls}|ConvertTo-Json -Depth 16
+ `);
+ blocked(r.report);assert.equal(r.report.failure.code,'CAPTURE_UNPROVEN');
+ assert.equal(r.calls.filter(x=>x==='snapshot').length,2);
+});
+
+test('unadjusted capture deadline blocks at exactly 1500ms with a timely previous frame',()=>{
+ const r=run(`
+ Launch
+ for($at=80;$at-lt1500;$at+=80){$script:ms=$at;Invoke-P2RecorderTick $script:state $provider}
+ $before=Get-P2RecorderReport $script:state
+ $script:ms=1500;Invoke-P2RecorderTick $script:state $provider
+ @{before=$before;after=(Get-P2RecorderReport $script:state);snapshots=@($script:calls|Where-Object {$_-ceq'snapshot'}).Count}|ConvertTo-Json -Depth 16
+ `);
+ assert.equal(r.before.status,'CAPTURING');blocked(r.after);assert.equal(r.after.failure.code,'CAPTURE_UNPROVEN');
+ assert.equal(r.before.frameCount,20);assert.equal(r.after.frameCount,20);assert.equal(r.snapshots,20);
+});
+
 for(const mode of ['before-ready','wrong-generation','reused'])test('a '+mode+' permit cannot authorize another recording start',()=>{
  const r=run(`$script:state=New-P2RecorderState $config;if(${q(mode)}-cne'before-ready'){Initialize-P2Recorder $script:state $provider};try{$g=(Get-P2RecorderReport $script:state).generation;if(${q(mode)}-ceq'wrong-generation'){$g='foreign-generation'};$null=Request-P2RecorderPermit $script:state $provider $g;if(${q(mode)}-ceq'reused'){$null=Request-P2RecorderPermit $script:state $provider $g}}catch{};Out-Report`);
  blocked(r);

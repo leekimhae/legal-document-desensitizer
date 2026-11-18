@@ -10,6 +10,7 @@ import {spawnSync} from 'node:child_process';
 const directory=path.resolve('artifacts/WB-08/p2-eighth-20261118/local-tools');
 const previous=path.resolve('artifacts/WB-08/p2-seventh-20261118/p2-readiness-diag-20261118-07/tools');
 const run='p2-readiness-diag-20261118-08';
+const archivedTools=path.resolve(directory,'..',run,'tools');
 const guestRoot=String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261118-08`;
 const outputRoot=String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261118-08`;
 const newRoots=["C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261118-07","C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261118-07","C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-refresh-measurement-20261118-01","C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-eighth-network-precheck-20261118-08"];
@@ -22,7 +23,7 @@ function fixture(t,m){
  t.after(()=>{const resolved=fs.realpathSync(temporary);assert.equal(path.dirname(resolved),fs.realpathSync(os.tmpdir()));assert.ok(path.basename(resolved).startsWith('wb08-p2-eighth-preparation-'));fs.rmSync(resolved,{recursive:true,force:true});});
  const config=JSON.parse(fs.readFileSync(path.join(previous,'config.json'),'utf8'));
  Object.assign(config,{run,guestRoot,outputRoot,recorder:{...defaults}});config.protection.additionalRoots=[...m.protectedRoots];
- const sources=m.required.filter(name=>name!=='config.json').map(name=>({name,source:name==='readiness.ps1'?path.join(previous,name):['diagnose.ps1','prepare.mjs','driver.mjs','transport.mjs'].includes(name)?path.join(directory,name):path.resolve('tools/wb08/p2-recorder',name)}));
+ const sources=m.required.filter(name=>name!=='config.json').map(name=>({name,source:['diagnose.ps1','prepare.mjs','driver.mjs','transport.mjs'].includes(name)?path.join(directory,name):path.join(archivedTools,name)}));
  return {temporary,root:path.join(temporary,'fixture-tools'),config,sources};
 }
 function ps(body,payload=null){
@@ -50,11 +51,15 @@ test('eighth rejects old identity changed budgets missing roots and reordered ro
  }
 });
 
-test('the new fourteen-member fixture pins current patched PS modules and retains original P1 bytes',async t=>{
+test('the fourteen-member fixture reproduces the archived eighth tools and retains original P1 bytes',async t=>{
  const m=await api(),f=fixture(t,m),report=m.writeDiagnostic(f);assert.equal(report.run,run);assert.equal(report.files,14);assert.equal(report.vmActions,0);
  const manifest=JSON.parse(fs.readFileSync(path.join(f.root,'manifest.json'),'utf8'));assert.equal(manifest.run,run);assert.equal(manifest.files.length,14);
+ const archivedBytes=fs.readFileSync(path.join(archivedTools,'manifest.json'));
+ assert.equal(sha(archivedBytes),'16bef82a9dae62b8f6d56bdda19e5ba999eeaa7c77a0ea55102cfeeac4f71c03');
+ const archivedManifest=JSON.parse(archivedBytes);
+ assert.deepEqual(manifest.files.filter(row=>row.name!=='config.json'),archivedManifest.files.filter(row=>row.name!=='config.json'));
  const old=JSON.parse(fs.readFileSync(path.join(previous,'manifest.json'),'utf8'));
- for(const name of ['provider.ps1','runner.ps1']){const row=manifest.files.find(p=>p.name===name);assert.equal(row.sha256,sha(fs.readFileSync(path.resolve('tools/wb08/p2-recorder',name))));assert.equal(row.sha256,old.files.find(p=>p.name===name).sha256,name);}
+ for(const name of ['provider.ps1','runner.ps1'])assert.equal(manifest.files.find(p=>p.name===name).sha256,old.files.find(p=>p.name===name).sha256,name);
  assert.equal(sha(fs.readFileSync(path.join(f.root,'readiness.ps1'))),'6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850');
  const before=fs.readFileSync(path.join(f.root,'manifest.json'));assert.throws(()=>m.writeDiagnostic(f),/P2_ROOT_COLLISION/u);assert.deepEqual(fs.readFileSync(path.join(f.root,'manifest.json')),before);
 });

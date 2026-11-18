@@ -39,6 +39,7 @@ $p=New-P2NativeProvider $config $deps
 $p.Snapshot={ $rows=@([pscustomobject]@{pid=[int]4;parentPid=[int]0;name='System'});if($track.phase){$rows+=@([pscustomobject]@{pid=[int]90;parentPid=[int]80;name='cmd.exe'},[pscustomobject]@{pid=[int]71;parentPid=[int]90;name='electron.exe'})};[pscustomobject]@{complete=$true;rows=$rows;error=$null;errors=@()} }.GetNewClosure()
 $state=New-P2RecorderState $config;Initialize-P2Recorder $state $p
 if($state.status-cne'READY'){throw 'PROJECTION_FIXTURE_READY'}
+$readyClocks=$track.clocks
 $permit=Request-P2RecorderPermit $state $p $state.generation;$query.ActualPid=90;$launcherPin=& $p.Pin ([pscustomobject]@{pid=[int]90})
 $launcher=[pscustomobject]@{mainPid=[int]90;startedUtc=$launcherPin.StartedUtc;parentPid=[int]80;account='fixture\user';session=[int]1;exe=(Join-Path $env:SystemRoot 'System32\cmd.exe');role='CMD';argumentKind='START_PORTABLE';handle=[long]0;visible=$false}
 Set-P2RecorderLauncher $state $permit $launcher $launcherPin;$query.ActualPid=71
@@ -50,7 +51,7 @@ if($mode-ceq'node'){$query.CloseOk=$false;Stop-P2Recorder $state $p;$failedClean
 Stop-P2Recorder $state $p
 $report=Get-P2RecorderReport $state
 TAIL
-@{report=$report;first=$first;failedCleanup=$failedCleanup;extra=$extra;queryCalls=$track.query;ownerCalls=$track.owner;windowCalls=$window.Calls;clocks=$track.clocks;closes=$query.Closes;privateReads=$track.privateReads}|ConvertTo-Json -Depth 16
+@{report=$report;first=$first;failedCleanup=$failedCleanup;extra=$extra;queryCalls=$track.query;ownerCalls=$track.owner;windowCalls=$window.Calls;readyClocks=$readyClocks;clocks=$track.clocks;closes=$query.Closes;privateReads=$track.privateReads}|ConvertTo-Json -Depth 16
 `.replace('MODE',q(mode)).replace('TAIL',tail);
  const code=`$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$src=(@(${['query-pin.cs','process-snapshot.cs','window-metadata.cs'].map(f=>q(path.join(dir,f))).join(',')})|ForEach-Object{[IO.File]::ReadAllText($_)})-join[Environment]::NewLine;$imports=([regex]::Matches($src,'(?m)^using [^;]+;')|ForEach-Object{$_.Value}|Select-Object -Unique)-join[Environment]::NewLine;Add-Type -TypeDefinition ($imports+[Environment]::NewLine+[regex]::Replace($src,'(?m)^using [^;]+;','')+${q(fake)});foreach($file in @('recorder.ps1','provider.ps1')){. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path ${q(dir)} $file))))};${setup}`;
  const r=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-STA','-EncodedCommand',Buffer.from(code,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:25000});
@@ -77,7 +78,7 @@ test('unapproved role keeps a fixed reason while raw argument and nested excepti
  const r=run('role');projection(r,'ARGUMENT_ROLE','P2_PROVIDER_ROLE_UNAPPROVED','ARGUMENT_TEXT','System.String');assert.equal(r.report.failure.cachedPinStartedUtc,'2026-11-17T00:00:00.0000000Z');assert.equal(r.queryCalls,1);assert.equal(r.windowCalls,1);assert.equal(r.closes,3);
 });
 test('a slow metadata return reports the unchanged call budget check instead of stale provider field context',()=>{
- const r=run('slow');projection(r,'CALL_POSTCHECK','P2_RECORDER_CALL_LAGGED','CALL_DURATION','System.Int64');assert.equal(r.queryCalls,0);assert.equal(r.clocks,23);assert.equal(r.closes,3);
+ const r=run('slow');projection(r,'CALL_POSTCHECK','P2_RECORDER_CALL_LAGGED','CALL_DURATION','System.Int64');assert.equal(r.queryCalls,0);assert.equal(r.readyClocks,13);assert.equal(r.clocks-r.readyClocks,14);assert.equal(r.closes,3);
 });
 test('node validation is distinct and its first failure survives failed cleanup then normal pin recovery',()=>{
  const r=run('node');projection(r,'NODE_VALIDATE','P2_RECORDER_IDENTITY_INVALID','PID','System.String');assert.deepEqual(r.first.failure,r.failedCleanup.failure);assert.deepEqual(r.first.failure,r.report.failure);assert.equal(r.failedCleanup.cleanup.verified,false);assert.equal(r.closes,5);assert.equal(r.queryCalls,0);

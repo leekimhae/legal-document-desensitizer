@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-NINTH-NETWORK-20261119-09",
+  "argumentSha256": "074e78ed986d635837d1aa20d7a6c612c3c012dee4021f30ab726eeeab5a8270",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-ninth-network-precheck-20261119-09';foreach($v in @(@('probe.ps1','df09039c5a92c016b83bfa5b4e8ef0704a85ca359f8d0b783dcb90f7af623d1d'),@('context-source.ps1','cd4cd81819d4b701e7f1a6f21e97f8389707e734cdad2402e90c09aeab1385f6'),@('manifest.json','2ce7d55e1251a5b2e3673f1c5d9930c1cf76a4ec198a1466dc10fd9600fbf570'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_NINTH_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

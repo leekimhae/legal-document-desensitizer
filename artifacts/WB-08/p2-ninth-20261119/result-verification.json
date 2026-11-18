@@ -1,0 +1,41 @@
+{
+  "run": "p2-readiness-diag-20261119-09",
+  "manifestSha256": "ebd7a8fbfeebafdcfef899610b86203dc3d31cf3c657c916709e987810b54510",
+  "resultSha256": "4e032c560e29599b81e6b865252c0af16e2ad895c6a061881e2250b46fa6b183",
+  "status": "FAIL",
+  "starts": 1,
+  "samples": 0,
+  "originalsVerified": 8,
+  "missing": [
+    "early-anchor.json",
+    "anchor.json",
+    "sample.json",
+    "sample.claim.json"
+  ],
+  "guestProtectionUnchanged": true,
+  "hostProtectionUnchanged": true,
+  "readyAtMs": 492,
+  "permitAtMs": 751,
+  "frameCount": 7,
+  "recorderFailure": {
+    "code": "CAPTURE_UNPROVEN",
+    "stage": "METADATA",
+    "pid": 2280,
+    "errorType": "Microsoft.Management.Infrastructure.CimException",
+    "hresult": -2146233088,
+    "nativeErrorCode": null,
+    "metadataSubstage": "SOURCE_OWNER",
+    "reasonCode": "SOURCE_EXCEPTION",
+    "fieldCode": "OWNER_STATUS",
+    "observedClrType": null,
+    "cachedSnapshotPid": 2280,
+    "cachedSnapshotParentPid": 1244,
+    "cachedSnapshotName": "cmd.exe",
+    "cachedPinStartedUtc": null
+  },
+  "originalCloseStatus": "UNKNOWN",
+  "samePidStartExitVerified": false,
+  "taskUnregistered": true,
+  "xmlSha256": "091699afbe7e01504b3a0b9d58e37ec9dc00a69fe2d19ac30df10732cd610e4a",
+  "utc": "2026-11-18T16:17:39.150Z"
+}

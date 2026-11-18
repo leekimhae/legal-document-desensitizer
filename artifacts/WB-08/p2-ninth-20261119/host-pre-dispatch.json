@@ -1,0 +1,66 @@
+{
+  "run": "p2-readiness-diag-20261119-09",
+  "manifestSha256": "ebd7a8fbfeebafdcfef899610b86203dc3d31cf3c657c916709e987810b54510",
+  "task": "WB08-P2-READINESS-DIAG-20261119-09",
+  "taskArgumentSha256": "fde239ee4e3183476b96ff4ae09fe76f4e5028b798315e92ef6b70569eab5468",
+  "hostOldFrozen": true,
+  "networkFrozen": true,
+  "hostOld": {
+    "status": "HOST_OLD_PROTECTION_PASS",
+    "roots": 25,
+    "directories": 578,
+    "files": 7928,
+    "flatEvidence": 109
+  },
+  "network": {
+    "sha256": "d9d6796abc4293f11fc892490dac14566681cb21f788cf2b2ba6deb31ed633cd",
+    "directories": 1,
+    "files": 29
+  },
+  "parser": {
+    "powershell": "5.1.26100.9818",
+    "scripts": [
+      {
+        "name": "diagnose.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "readiness.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "recorder.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "provider.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "runner.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "entry.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "native-entry.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "bootstrap",
+        "parseErrors": 0
+      },
+      {
+        "name": "dispatch",
+        "parseErrors": 0
+      },
+      {
+        "name": "cleanup",
+        "parseErrors": 0
+      }
+    ]
+  },
+  "utc": "2026-11-18T16:10:11.831Z"
+}

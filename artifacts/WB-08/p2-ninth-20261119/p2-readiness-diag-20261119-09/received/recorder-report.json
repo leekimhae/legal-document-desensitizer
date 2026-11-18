@@ -1,0 +1,114 @@
+{
+    "schemaVersion":  1,
+    "scope":  "LOCAL_REFERENCE_ONLY",
+    "generation":  "2f363f79-f984-4f44-8417-4c8dd675b8ca",
+    "status":  "BLOCKED",
+    "failure":  {
+                    "code":  "CAPTURE_UNPROVEN",
+                    "stage":  "METADATA",
+                    "pid":  2280,
+                    "errorType":  "Microsoft.Management.Infrastructure.CimException",
+                    "hresult":  -2146233088,
+                    "nativeErrorCode":  null,
+                    "metadataSubstage":  "SOURCE_OWNER",
+                    "reasonCode":  "SOURCE_EXCEPTION",
+                    "fieldCode":  "OWNER_STATUS",
+                    "observedClrType":  null,
+                    "cachedSnapshotPid":  2280,
+                    "cachedSnapshotParentPid":  1244,
+                    "cachedSnapshotName":  "cmd.exe",
+                    "cachedPinStartedUtc":  null
+                },
+    "frameCount":  7,
+    "nodes":  [
+
+              ],
+    "records":  [
+                    {
+                        "sequence":  1,
+                        "kind":  "PROBE",
+                        "pid":  null,
+                        "atMs":  284
+                    },
+                    {
+                        "sequence":  2,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  333
+                    },
+                    {
+                        "sequence":  3,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  423
+                    },
+                    {
+                        "sequence":  4,
+                        "kind":  "READY",
+                        "pid":  null,
+                        "atMs":  492
+                    },
+                    {
+                        "sequence":  5,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  513
+                    },
+                    {
+                        "sequence":  6,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  588
+                    },
+                    {
+                        "sequence":  7,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  683
+                    },
+                    {
+                        "sequence":  8,
+                        "kind":  "REFERENCE_PERMIT",
+                        "pid":  null,
+                        "atMs":  751
+                    },
+                    {
+                        "sequence":  9,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  770
+                    },
+                    {
+                        "sequence":  10,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  868
+                    },
+                    {
+                        "sequence":  11,
+                        "kind":  "PIN",
+                        "pid":  2280,
+                        "atMs":  936
+                    }
+                ],
+    "guiCandidate":  null,
+    "cleanup":  {
+                    "verified":  true,
+                    "checked":  true,
+                    "remaining":  [
+
+                                  ],
+                    "errors":  [
+
+                               ]
+                },
+    "stopped":  true,
+    "lastHandoffAccepted":  false,
+    "fullBirthProof":  "UNKNOWN",
+    "actualProviderAvailable":  "UNKNOWN",
+    "hardCallDeadline":  "UNKNOWN",
+    "p1DecisionChanged":  false,
+    "nextStageAllowed":  false,
+    "productStarts":  0,
+    "uiaSamples":  0
+}

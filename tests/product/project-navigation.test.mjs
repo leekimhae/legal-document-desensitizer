@@ -60,14 +60,19 @@ test('Git ignores new root-level deliveries and keeps the WB08 prerequisite docu
   for (const path of documents) assert.ok(read('agents.md').includes(`](${path})`));
 });
 
-test('WB08 EXIT 01 gate receipts are tracked and 02 output paths follow the artifact ignore rule', () => {
+test('WB08 EXIT original receipts are tracked and transient 02 files follow the artifact ignore rule', () => {
   const gitLines = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/u);
   const first = 'artifacts/WB-08/p2-exit-measurement-20261119-01/received/';
   const originals = ['cleanup.json', 'measurement.claim.json', 'result.json'].map(name => first + name);
   assert.deepEqual(gitLines('ls-files', '--', ...originals), originals);
   const second = 'artifacts/WB-08/p2-exit-measurement-20261119-02/';
-  const local = ['authorization.json', 'tools/manifest.json'].map(name => second + name);
+  const evidence = ['.gitattributes', 'authorization.json', 'dispatch.claim.json', 'received/cleanup.json',
+    'received/measurement.claim.json', 'received/result.json', 'received/return-inventory.json', 'received/task.xml',
+    'stage-complete.json', 'stage.claim.json', 'tools/manifest.json'].map(name => second + name);
+  assert.deepEqual(gitLines('ls-files', '--', ...evidence), evidence);
+  const local = ['cleanup-task.ps1', 'tools/probe.ps1', 'transport-dispatch-untracked.json'].map(name => second + name);
   assert.deepEqual(gitLines('check-ignore', '--no-index', '--', ...local), local);
+  assert.equal(execFileSync('git', ['ls-files', '--', ...local], {cwd:root, encoding:'utf8'}), '');
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

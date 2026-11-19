@@ -5,21 +5,25 @@ import {registerHooks} from 'node:module';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 
-// Replay 01 with its original validator and task builder from Git.
-const revision = '4fd302f81fa348ef3fd541b2e4334cc6a009a4dd';
 const transportPath = 'tools/wb08/p2-exit-measurement/transport.mjs';
 const repo = new URL('../../', import.meta.url);
-const historicalTransport = new URL(`${transportPath}?revision=${revision}`, repo);
-const hooks = registerHooks({load(url, context, nextLoad) {
-  if (url !== historicalTransport.href) return nextLoad(url, context);
-  const source = execFileSync('git', ['cat-file', 'blob', `${revision}:${transportPath}`],
-    {cwd:fileURLToPath(repo), encoding:'utf8'});
-  return {format:'module', source, shortCircuit:true};
-}});
+
+// Replay each guest run with its reviewed validator and task builder from Git.
+function loadTransport(revision) {
+  const historicalTransport = new URL(`${transportPath}?revision=${revision}`, repo);
+  const hooks = registerHooks({load(url, context, nextLoad) {
+    if (url !== historicalTransport.href) return nextLoad(url, context);
+    const source = execFileSync('git', ['cat-file', 'blob', `${revision}:${transportPath}`],
+      {cwd:fileURLToPath(repo), encoding:'utf8'});
+    return {format:'module', source, shortCircuit:true};
+  }});
+  return import(historicalTransport.href).finally(() => hooks.deregister());
+}
+
 const {
   assertAuthorization, assertMeasurement, assertMeasurementClaim, assertReturnInventory, buildTaskSpec,
   makeDispatchClaim, makeManifest, makeStageClaim, run, sha, sourceInputs, task,
-} = await import(historicalTransport.href).finally(() => hooks.deregister());
+} = await loadTransport('4fd302f81fa348ef3fd541b2e4334cc6a009a4dd');
 
 const root = new URL('../../artifacts/WB-08/p2-exit-measurement-20261119-01/', import.meta.url);
 const read = name => readFileSync(new URL(name, root));
@@ -106,4 +110,91 @@ test('cleanup attests zero retained handles and the exact exported task before u
   });
   assert.equal(result.cleanupVerified, true);
   assert.equal(result.remainingHandles, 0);
+});
+
+const secondTransport = await loadTransport('c97be4f57fc742972e1e4fa17d58d104c4145f89');
+const secondRoot = new URL('../../artifacts/WB-08/p2-exit-measurement-20261119-02/', import.meta.url);
+const readSecond = name => readFileSync(new URL(name, secondRoot));
+const secondPins = {
+  manifestSha256: '3ca530a7a4b757f451b4d6789c25c84de95a98d8340be81adc14a4238df93905',
+  authorizationSha256: 'cf081171bb8b8777e5ba9fef37a69e1574a8effca28699b802202bda2decd7d2',
+  resultSha256: '00350378a8618a6ba89f4f80108dc98d50530c9313302b9751c13e58b1704190',
+  claimSha256: 'ad8749ce93f7f7f0016b026a4f36eb2cbcc505eb667aeff060d88efc59425002',
+  inventorySha256: '9ef8b8c465f97450caa1bc27ae4c33691926ac40f21ab937044b077fdbf62f4f',
+  cleanupSha256: '3ab5477c7b00ab999d5370e3c190d4585a543a0b8541daf1465ff1bdfc1388d2',
+  xmlSha256: '9b7169ca31c0f8f5496a97dc54d3d0bc87df6ee36148306b83b35ac53a6c6898',
+  taskArgumentSha256: '894897399fc6d3093982d8091eaa1aa7148048ff7798c0e3b66a8e4038708f4b',
+};
+const secondNonce = 'e1b402fb-b684-4203-8d96-081ec27b859d';
+const secondResultBytes = readSecond('received/result.json');
+const secondResult = parse(secondResultBytes);
+
+test('02 authorization, stage, and original scalar receipts bind the single zero-product measurement', () => {
+  const manifestBytes = readSecond('tools/manifest.json');
+  const authorizationBytes = readSecond('authorization.json');
+  assert.equal(sha(manifestBytes), secondPins.manifestSha256);
+  assert.equal(sha(authorizationBytes), secondPins.authorizationSha256);
+  secondTransport.assertAuthorization(parse(authorizationBytes), secondPins.manifestSha256);
+
+  const stageBytes = readSecond('stage.claim.json');
+  assert.deepEqual(parse(stageBytes), secondTransport.makeStageClaim(secondPins, secondNonce));
+  assert.deepEqual(readSecond('stage-complete.json'), stageBytes);
+
+  const claimBytes = readSecond('received/measurement.claim.json');
+  const inventoryBytes = readSecond('received/return-inventory.json');
+  assert.equal(sha(secondResultBytes), secondPins.resultSha256);
+  assert.equal(sha(claimBytes), secondPins.claimSha256);
+  assert.equal(sha(inventoryBytes), secondPins.inventorySha256);
+  assert.deepEqual(secondTransport.assertReturnInventory(parse(inventoryBytes), name => readSecond('received/' + name)),
+    [secondResultBytes, claimBytes]);
+  secondTransport.assertMeasurement(secondResult, secondPins, secondNonce);
+  secondTransport.assertMeasurementClaim(parse(claimBytes), secondResult);
+  assert.equal(secondResult.run, 'p2-exit-measurement-20261119-02');
+  assert.equal(secondResult.task, 'WB08-P2-EXIT-MEASUREMENT-20261119-02');
+  assert.equal(secondResult.claimUtc, '2026-11-19T12:42:07.9846005Z');
+  assert.deepEqual([secondResult.measurements, secondResult.maxMeasurements, secondResult.sampleStarts], [1, 1, 1]);
+  for (const key of ['productStarts', 'uiaSamples', 'permits']) assert.equal(secondResult[key], 0, key);
+});
+
+test('02 completes warmup and records the first-frame gap failure before either FILETIME proof', () => {
+  const expected = {
+    status: 'OBSERVED', outcome: 'FAIL', errorCode: 'CAPTURE_UNPROVEN', errorStage: 'EXIT',
+    reasonCode: 'P2_RECORDER_POLL_LAGGED', substageCode: 'CALL_POSTCHECK', operationCode: 'UTC_NOW',
+    fieldCode: 'CAPTURE_BUDGET', nativeReasonCode: null,
+    warmupMs: 209.062, warmupAcquirePinMs: 15.092, warmupQueryMs: 5.701, warmupOwnerMs: 4.773,
+    warmupWindowApiMs: 5.523, warmupProviderMetadataMs: 45.829, warmupExitProofMs: 36.668,
+    warmupReleaseTemporaryPinMs: 5.623, warmupInternalTotalMs: 178.659,
+    baselineFrames: 2, baselineReady: true, captureFrames: 1,
+    snapshotMs: 3.731, pinMs: 2.699, metadataMs: 21.492, liveExitMs: 17.132, liveUtcNowMs: 15.438,
+    frameMs: 159.474, frameGuardMs: 113, stdinCloseWaitMs: null, exitedExitMs: null, exitedUtcNowMs: null,
+    liveChecked: false, liveExited: false, liveCheckedUtc: null,
+    exitChecked: false, exited: false, exitUtc: null, checkedUtc: null, exactFiletimeUtc: false,
+  };
+  for (const [key, value] of Object.entries(expected)) assert.equal(secondResult[key], value, key);
+});
+
+test('02 original cleanup verifies the sample exit, handle count, and exact unregistered task', () => {
+  const manifest = parse(readSecond('tools/manifest.json'));
+  const {run, task, buildTaskSpec, makeDispatchClaim} = secondTransport;
+  const {argument, actionSha} = buildTaskSpec({...secondPins, probeSha256:manifest.files[0].sha256}, secondNonce);
+  assert.equal(actionSha, secondPins.taskArgumentSha256);
+  assert.deepEqual(parse(readSecond('dispatch.claim.json')), makeDispatchClaim(secondPins, secondNonce, actionSha));
+
+  const xmlBytes = readSecond('received/task.xml');
+  assert.equal(sha(xmlBytes), secondPins.xmlSha256);
+  assert.deepEqual(xmlBytes.subarray(0, 2), Buffer.from([0xff, 0xfe]));
+  const xml = new TextDecoder('utf-16le', {fatal:true}).decode(xmlBytes);
+  assert.ok(xml.includes(`<URI>\\${task}</URI>`));
+  assert.ok(xml.includes('<LogonType>InteractiveToken</LogonType>'));
+  assert.ok(xml.includes('<Command>C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe</Command>'));
+  assert.ok(xml.includes(`<Arguments>${argument}</Arguments>`));
+
+  const cleanupBytes = readSecond('received/cleanup.json');
+  assert.equal(sha(cleanupBytes), secondPins.cleanupSha256);
+  assert.deepEqual(parse(cleanupBytes), {
+    run, task, remaining:false, xmlSha256:secondPins.xmlSha256, resultSha256:secondPins.resultSha256, taskArgumentSha256:actionSha,
+  });
+  assert.equal(secondResult.cleanupVerified, true);
+  assert.equal(secondResult.sampleExited, true);
+  assert.equal(secondResult.remainingHandles, 0);
 });

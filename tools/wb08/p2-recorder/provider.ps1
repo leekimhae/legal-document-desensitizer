@@ -65,15 +65,14 @@ function Invoke-P2NativeMetadataWarmup($Context,$ReadClock=${function:Read-P2Met
     if($null-ne$timer){$timer.Record('ProviderMetadata',$at)}
     $segmentStart=& $ReadClock $budget
     if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
-    $proof=if($null-ne$Context.WarmFrame){& $Context.WarmProvider.Exit $pin}else{& $Context.ReadExit $Context $pin}
-    if($null-ne$timer){$timer.Record('ExitProof',$at)}
-    if($proof.checked-isnot[bool]-or!$proof.checked-or$proof.exited-isnot[bool]-or$proof.exited-or$null-ne$proof.exitUtc){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
-    $null=& $ReadClock $budget $segmentStart
-    if($null-ne$Context.WarmFrame){
-     $warmState=$Context.WarmState;$Context.WarmState=$null
-     & $Context.WarmFrame $Context.ReadCandidates $Context.ReadExits $warmState $Context.WarmProvider $pin $proof
-     $null=& $ReadClock $budget
+    if($null-ne$Context.WarmProvider){
+     & $Context.CheckSelfExit $Context.ReadExits $Context.WarmProvider $pin $limit
+    }else{
+     $proof=& $Context.ReadExit $Context $pin
+     if($proof.checked-isnot[bool]-or!$proof.checked-or$proof.exited-isnot[bool]-or$proof.exited-or$null-ne$proof.exitUtc){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
     }
+    if($null-ne$timer){$timer.Record('ExitProof',$at)}
+    $null=& $ReadClock $budget $segmentStart
    }
    catch{$sourceFailed=$true;throw}
    finally{
@@ -232,7 +231,13 @@ function Read-P2ProviderMetadata($Context,$Pin,$Row,$Warmup=$null){
    # The self pin binds PowerShell. CMD/Electron roles and snapshot rows
    # are evaluated on the real observation.
    if($null-ne$Warmup){return}
+   $cmdMetadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryBoundCmdMetadata($safe,$Pin,$pinStartedUtc,$Context.CmdPath,$Row)
+   if($null-ne$cmdMetadata){return $cmdMetadata}
   }else{$safe=& $Context.ReadLegacyBinding $Context $Pin $pinStartedUtc $detail}
+  & $Context.ProjectMetadata $Context $Pin $Row $safe $pinStartedUtc $detail
+ } catch {& $Context.Annotate $_ $detail $Context.Projection.Store;throw}
+}
+function ConvertTo-P2ProviderMetadataReceipt($Context,$Pin,$Row,$safe,$pinStartedUtc,$detail){
   $detail.metadataSubstage='IDENTITY_BIND'
   $detail.cachedPinStartedUtc=$pinStartedUtc
   $detail.fieldCode='ROW_BINDING';$detail.observedClrType=$null
@@ -240,14 +245,9 @@ function Read-P2ProviderMetadata($Context,$Pin,$Row,$Warmup=$null){
   $detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
   if($null-eq$Context.ProcessMetadataReader-and(($safe.handle-gt0-and(!$safe.visible-or$safe.windowPid-ne$Pin.Pid))-or($safe.handle-eq0-and($safe.visible-or$safe.windowPid-ne0)))){$detail.reasonCode='P2_PROVIDER_WINDOW_RACED';throw 'P2_PROVIDER_WINDOW_RACED'}
   $detail.metadataSubstage='ARGUMENT_ROLE';$detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType='System.String'
-  if($null-ne$Context.ProcessMetadataReader){
-   $cmdMetadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdMetadata($safe,$Pin,$pinStartedUtc,$Context.CmdPath)
-   if($null-ne$cmdMetadata){return $cmdMetadata}
-  }
   $role=& $Context.GetRole $safe.commandLine $Context.install $safe.exe $Context.Projection
   $detail.metadataSubstage='IDENTITY_BIND';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
   @{mainPid=$Pin.Pid;startedUtc=$pinStartedUtc;parentPid=$safe.parentPid;account=$safe.account;session=$safe.session;exe=$safe.exe;role=$role;argumentKind=@{CMD='START_PORTABLE';BOOTSTRAP='PORTABLE_START';GUI='INSTALL_ROOT';IGNORE='CHROMIUM_CHILD'}[$role];handle=[long]$safe.handle;visible=$safe.visible}
- } catch {& $Context.Annotate $_ $detail $Context.Projection.Store;throw}
 }
 function Read-P2ProviderExit($Context,$Pin){
  $ErrorActionPreference='Stop'
@@ -262,6 +262,19 @@ function Read-P2ProviderExit($Context,$Pin){
   $detail.exitSubstage='WALL_BRACKET';$detail.fieldCode='AFTER_UTC';$detail.reasonCode='SOURCE_EXCEPTION'
   $afterUtc=& $Context.dependencies.UtcNow
   $detail.fieldCode='AFTER_CLOCK';$afterMs=& $Context.dependencies.Clock
+  $result=[Wb08.P2Recorder.NativeRecorderProjection]::TryReadNativeExit($beforeMs,$beforeUtc,$Pin,$proof,$afterUtc,$afterMs,$Context.maxCallMs)
+  if($null-ne$result){return $result}
+  & $Context.ProjectExit $Context $Pin $proof $beforeMs $beforeUtc $afterUtc $afterMs $detail
+ }catch{
+  if($detail.exitSubstage-ceq'PIN_PROOF'-and$detail.fieldCode-ceq'PIN'){
+   $native=& $Context.FindException $_
+   if($native-is[Wb08.P2Recorder.QueryPinException]){$detail.nativeReasonCode=$native.SafeCode}
+  }
+  & $Context.Annotate $_ $detail $Context.ExitStore
+  throw
+ }
+}
+function ConvertTo-P2ProviderExitReceipt($Context,$Pin,$proof,$beforeMs,$beforeUtc,$afterUtc,$afterMs,$detail){
   $detail.reasonCode='P2_PROVIDER_EXIT_CLOCK_INVALID';$badField=$null
   if(($beforeMs-isnot[int]-and$beforeMs-isnot[long])-or$beforeMs-lt0){$badField='BEFORE_CLOCK';$badValue=$beforeMs}
   elseif($afterMs-isnot[int]-and$afterMs-isnot[long]){$badField='AFTER_CLOCK';$badValue=$afterMs}
@@ -286,10 +299,26 @@ function Read-P2ProviderExit($Context,$Pin){
    $at=$afterUtc
   }
   @{checked=$true;exited=$proof.Exited;exitUtc=$proof.ExitUtc;checkedUtc=$at.ToString('o',$culture)}
+}
+function Read-P2DefaultProviderExit($Context,$Pin){
+ if($Pin-isnot[Wb08.P2Recorder.QueryPin]){return (& $Context.ReadExit $Context $Pin)}
+ $ErrorActionPreference='Stop'
+ $Context.ExitStore.Clear()
+ $sample=[Wb08.P2Recorder.NativeRecorderProjection+NativeExitBracket]::new()
+ $detail=$null
+ try{
+  $result=$sample.Read($Context.NativeClock,$Pin,$Context.maxCallMs)
+  if($null-ne$result){return $result}
+  $detail=@{exitSubstage='WALL_BRACKET';reasonCode='SOURCE_EXCEPTION';fieldCode=$sample.FieldCode;observedClrType=$null}
+  & $Context.ProjectExit $Context $Pin $sample.Proof $sample.BeforeMs $sample.BeforeUtc $sample.AfterUtc $sample.AfterMs $detail
  }catch{
-  if($detail.exitSubstage-ceq'PIN_PROOF'-and$detail.fieldCode-ceq'PIN'){
-   $native=& $Context.FindException $_
-   if($native-is[Wb08.P2Recorder.QueryPinException]){$detail.nativeReasonCode=$native.SafeCode}
+  if($null-eq$detail){
+   $detail=@{exitSubstage='WALL_BRACKET';reasonCode='SOURCE_EXCEPTION';fieldCode=$sample.FieldCode;observedClrType=$null}
+   if($sample.FieldCode-ceq'PIN'){
+    $detail.exitSubstage='PIN_PROOF';$detail.reasonCode='P2_PROVIDER_EXIT_UNAVAILABLE'
+    $native=& $Context.FindException $_
+    if($native-is[Wb08.P2Recorder.QueryPinException]){$detail.nativeReasonCode=$native.SafeCode}
+   }
   }
   & $Context.Annotate $_ $detail $Context.ExitStore
   throw
@@ -362,6 +391,10 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  $context.ReleaseTemporaryPin=${function:Release-P2ProviderTemporaryPin}
  $context.ReadRetainedMetadata=${function:Read-P2RetainedMetadata}
  $context.ReadLegacyBinding=${function:Read-P2LegacyMetadataBinding}
+ $context.ProjectMetadata=${function:ConvertTo-P2ProviderMetadataReceipt}
+ $context.ProjectExit=${function:ConvertTo-P2ProviderExitReceipt}
+ $exitReader=$context.ReadExit
+ if($native-and$watch-is[Diagnostics.Stopwatch]){$context.NativeClock=$watch;$exitReader=${function:Read-P2DefaultProviderExit}}
  $context.CmdPath=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
  $provider=@{
   Clock={& $context.dependencies.Clock}.GetNewClosure();UtcNow={& $context.dependencies.UtcNow}.GetNewClosure()
@@ -379,21 +412,19 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
   Pin={param($row)& $context.AcquirePin $context $row.pid}.GetNewClosure()
   Metadata={param($pin,$row)& $context.ReadMetadata $context $pin $row}.GetNewClosure()
   MetadataFailureLookup={param($record)& $context.Lookup $record $context.Projection.Store}.GetNewClosure()
-  Exit={param($pin)& $context.ReadExit $context $pin}.GetNewClosure()
+  Exit={param($pin)& $exitReader $context $pin}.GetNewClosure()
   ExitFailureLookup={param($record)& $context.Lookup $record $context.ExitStore}.GetNewClosure()
   Release={param($pin)& $context.ReleasePin $context $pin}.GetNewClosure()
   Detach={param($pin)$context.pins.Remove($pin)}.GetNewClosure()
   Remaining={& $context.ReadRemaining $context}.GetNewClosure()
  }
+ if($native){$provider.NativeCapture=$true}
  if($null-ne$metadataReader) {
   if($native){
-   $context.WarmFrame=${function:Invoke-P2RecorderCandidateWarmup}
-   $context.ReadCandidates=${function:Read-P2RecorderCandidates}
+   $context.CheckSelfExit=${function:Confirm-P2RecorderSelfExit}
    $context.ReadExits=${function:Update-P2RecorderExits}
-   $warmConfig=@{install=$install;account=$account;session=$session;pollMs=20;maxGapMs=100;
-    maxCallMs=[Math]::Min([long]$maxCall,[long]100);maxCaptureMs=1500;maxFrames=1;maxPins=1;maxRecords=3}
-   $context.WarmState=New-P2RecorderState $warmConfig
-   $context.WarmProvider=@{Clock=$provider.Clock;Exit=$provider.Exit;UtcNow=$provider.UtcNow}
+   $context.WarmProvider=@{Clock=$provider.Clock;Exit=$provider.Exit;UtcNow=$provider.UtcNow;
+    ExitFailureLookup=$provider.ExitFailureLookup;NativeCapture=$true}
   }
   $context.metadataWarmupUsed=$false
   $warmup=${function:Invoke-P2NativeMetadataWarmup};$readClock=${function:Read-P2MetadataWarmupClock}

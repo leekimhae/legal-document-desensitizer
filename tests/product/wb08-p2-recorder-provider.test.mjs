@@ -120,6 +120,90 @@ test('signaled proof uses same-handle exit time even when exit occurs during the
  assert.equal(r.exited,true);assert.equal(r.exitUtc,'2026-11-17T00:00:00.1300000Z');assert.equal(r.checkedUtc,'2026-11-17T00:00:00.1400000Z');safe(r);
 });
 
+test('compiled EXIT checks preserve both brackets and reject mismatches for existing diagnostics',()=>{
+ const result=run(create+String.raw`
+$pin=& $p.Pin @{pid=71}
+$projection=[Wb08.P2Recorder.NativeRecorderProjection]
+try{
+ $before=$t0.AddMilliseconds(110);$after=$t0.AddMilliseconds(130)
+ $raw=$pin.ExitProof()
+ $live=$projection::TryReadNativeExit([long]110,$before,$pin,$raw,$after,[long]130,100)
+ $badClock=$projection::TryReadNativeExit('110',$before,$pin,$raw,$after,[long]130,100)
+ $badDuration=$projection::TryReadNativeExit([long]0,$before,$pin,$raw,$before,[long]100,99)
+ $query.WaitResult=0;$query.Exit=$t0.AddMilliseconds(120).ToFileTimeUtc();$raw=$pin.ExitProof()
+ $exited=$projection::TryReadNativeExit([long]110,$before,$pin,$raw,$after,[long]130,100)
+ $future=$projection::TryReadNativeExit([long]110,$before,$pin,$raw,$before,[long]110,100)
+ $liveView=$projection::TryReadExitProof($live);$exitView=$projection::TryReadExitProof($exited)
+ $proven=$projection::TryVerifyExitProof($exitView.CheckedAt,$pin.StartedUtc,$after,$exitView.Exited,$exitView.ExitUtc)
+ $unproven=$projection::TryVerifyExitProof($exitView.CheckedAt,$pin.StartedUtc,$before,$exitView.Exited,$exitView.ExitUtc)
+ $liveWithExit=$projection::TryVerifyExitProof($liveView.CheckedAt,$pin.StartedUtc,$after,$false,$exited.exitUtc)
+ $wrongShape=$projection::TryReadExitProof(@{checked='true';exited=$false;exitUtc=$null;checkedUtc=$live.checkedUtc})
+ @{live=$live;exited=$exited;accepted=$proven;refused=@($badClock,$badDuration,$future,$unproven,$liveWithExit,$wrongShape)} | ConvertTo-Json -Depth 7
+}finally{$null=& $p.Release $pin}
+`);
+ assert.deepEqual(result.live,{checked:true,exited:false,exitUtc:null,checkedUtc:'2026-11-17T00:00:00.1100000Z'});
+ assert.deepEqual(result.exited,{checked:true,exited:true,exitUtc:'2026-11-17T00:00:00.1200000Z',checkedUtc:'2026-11-17T00:00:00.1300000Z'});
+ assert.equal(result.accepted,true);
+ assert.deepEqual(result.refused,[null,null,null,false,false,null]);
+});
+
+test('compiled recorder preserves the EXIT first error and never repeats a provider observation',()=>{
+ const result=run(create+String.raw`
+$config+=@{pollMs=20;maxGapMs=100;maxCaptureMs=1500;maxFrames=3;maxPins=1;maxRecords=4}
+$p.NativeCapture=$true
+$rows=@(foreach($mode in @('lag','shape','order')){
+ $state=New-P2RecorderState $config;$state.captureStart=[long]0;$state.lastFrame=[long]0
+ $node=[pscustomobject]@{mainPid=[int]71;startedUtc=$t0.ToString('o');exited=$null;exitUtc=$null;exitCheckedUtc=$null;exitSource='NOT_CHECKED'}
+ $state.nodes.Add($node);$state.pins['71']=@{pin='unused'}
+ $track=@{ms=[long]81;exit=0;utc=0}
+ $p.Clock={$track.ms}.GetNewClosure()
+ $p.Exit={
+  $track.exit++
+  $checked=if($mode-ceq'shape'){'true'}else{$true}
+  @{checked=$checked;exited=$false;exitUtc=$null;checkedUtc=$t0.AddMilliseconds(1).ToString('o')}
+ }.GetNewClosure()
+ $p.UtcNow={
+  $track.utc++
+  if($mode-ceq'lag'){$track.ms+=20}
+  if($mode-ceq'order'){$t0}else{$t0.AddMilliseconds(2)}
+ }.GetNewClosure()
+ try{Update-P2RecorderExits $state $p}catch{Set-P2RecorderFailure $state 'CAPTURE_UNPROVEN' $state.stage $_ $state.activePid}
+ @{failure=$state.failure;source=$node.exitSource;records=$state.records.Count;exit=$track.exit;utc=$track.utc}
+})
+$rows | ConvertTo-Json -Depth 7
+`);
+ assert.deepEqual(result.map(row=>[row.failure.stage,row.failure.exitSubstage,row.failure.exitOperation,row.failure.fieldCode,row.failure.reasonCode]),[
+   ['EXIT','CALL_POSTCHECK','UTC_NOW','CAPTURE_BUDGET','P2_RECORDER_POLL_LAGGED'],
+   ['EXIT','PROOF_VALIDATE','EXIT_PROOF','CHECKED','P2_RECORDER_EXIT_UNAVAILABLE'],
+   ['EXIT','PROOF_VALIDATE','EXIT_PROOF','CHECKED_AFTER_NOW','P2_RECORDER_EXIT_UNAVAILABLE'],
+ ]);
+ assert.deepEqual(result.map(row=>[row.records,row.exit,row.utc,row.source]),[
+   [0,1,1,'NOT_CHECKED'],[0,1,0,'NOT_CHECKED'],[0,1,1,'NOT_CHECKED'],
+ ]);
+});
+
+test('compiled candidate path owns a late pin before its guard and releases it exactly once',()=>{
+ const result=run(create+String.raw`
+$config+=@{pollMs=20;maxGapMs=100;maxCaptureMs=1500;maxFrames=3;maxPins=1;maxRecords=4}
+$p.NativeCapture=$true
+$state=New-P2RecorderState $config;$state.captureStart=[long]0;$state.lastFrame=[long]0
+$rows=[Collections.Generic.List[object]]::new();$rows.Add(@{pid=[int]71;parentPid=[int]90;name='cmd.exe'})
+$source=$p.Pin;$track=@{ms=[long]0;pin=0;metadata=0}
+$p.Clock={$track.ms}.GetNewClosure()
+$p.Pin={param($row);$track.pin++;$pin=& $source $row;$track.ms=[long]101;$pin}.GetNewClosure()
+$p.Metadata={$track.metadata++;throw 'PRIVATE_UNEXPECTED'}.GetNewClosure()
+$failure=$null
+try{Read-P2RecorderCandidates $state $p $rows $false}catch{$failure=$_.Exception.InnerException.Message}
+$owned=$state.pins.Count
+Stop-P2Recorder $state $p
+@{failure=$failure;owned=$owned;pin=$track.pin;metadata=$track.metadata;records=$state.records.Count;cleanup=$state.cleanup;closed=$query.Closes} | ConvertTo-Json -Depth 7
+`);
+ assert.equal(result.failure,'P2_RECORDER_CALL_LAGGED');
+ assert.deepEqual([result.owned,result.pin,result.metadata,result.records,result.closed],[1,1,0,0,1]);
+ assert.equal(result.cleanup.verified,true);
+ assert.deepEqual(result.cleanup.remaining,[]);
+});
+
 for(const mode of ['backwards','slow'])test('exit '+mode+' cannot return a usable life proof',()=>{
  const r=run(`${mode==='slow'?'$config.maxCallMs=1;':''}`+create+`$pin=& $p.Pin ([pscustomobject]@{pid=71});$clock.mode='${mode==='slow'?'advance':mode}';$failed=$false;try{$null=& $p.Exit $pin}catch{$failed=$true};$null=& $p.Release $pin;@{failed=$failed}|ConvertTo-Json`);
  assert.equal(r.failed,true);
@@ -184,7 +268,7 @@ test('native EXIT distinguishes retained-handle refusals and UTC bracket failure
   ...['NOT_HELD','WAIT_FAILED','WAIT_UNEXPECTED','TIMES_FAILED','IDENTITY_CHANGED','EXIT_INVALID','API_FAILED']
     .map(code=>['PIN_PROOF',unavailable,'PIN',null,'P2_QUERY_PIN_'+code]),
  ];
- assert.deepEqual(result.map(({failure})=>[
+ assert.deepEqual(result.map(({failure})=>failure&&[
   failure.exitSubstage,failure.reasonCode,failure.fieldCode,failure.observedClrType,
   ...(failure.nativeReasonCode?[failure.nativeReasonCode]:[]),
  ]),expected);

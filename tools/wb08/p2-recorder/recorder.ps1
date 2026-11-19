@@ -110,13 +110,24 @@ function Set-P2RecorderFailure($State,[string]$Code,[string]$Stage,$Record=$null
 function Test-P2RecorderTrue($Value){return ($Value-is[bool]-and$Value)}
 function Read-P2RecorderClock($State,$Provider){
  $ErrorActionPreference='Stop'
- $v=& $Provider.Clock
+ Set-P2RecorderClock $State (& $Provider.Clock)
+}
+function Set-P2RecorderClock($State,$v){
  if(($v-isnot[int]-and$v-isnot[long])-or$v-lt0-or($null-ne$State.lastClock-and$v-lt$State.lastClock)){
   $diag=if($State.stage-ceq'METADATA'){$State.metadataDiagnostic}elseif($State.stage-ceq'EXIT'){$State.exitDiagnostic}
   if($null-ne$diag){$diag.fieldCode='CLOCK';$diag.observedClrType=Get-P2MetadataClrType $v;$diag.reasonCode='P2_RECORDER_CLOCK_INVALID'}
   throw 'P2_RECORDER_CLOCK_INVALID'
  }
  $State.lastClock=[long]$v;return [long]$v
+}
+function Test-P2RecorderObservedClock($State,$Value,$Before,$diagnostic){
+ $now=Set-P2RecorderClock $State $Value
+ if($null-ne$Before-and$now-$Before-gt$State.config.maxCallMs){
+  if($null-ne$diagnostic){$diagnostic.fieldCode='CALL_DURATION';$diagnostic.observedClrType='System.Int64';$diagnostic.reasonCode='P2_RECORDER_CALL_LAGGED'}
+  throw 'P2_RECORDER_CALL_LAGGED'
+ }
+ Assert-P2RecorderBudget $State $now
+ $now
 }
 function Assert-P2RecorderBudget($State,[long]$Now){
  $reason=$null
@@ -176,6 +187,9 @@ function ConvertTo-P2RecorderNode($State,$Metadata,$Pin,$Row){
   $cmd=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdNode($Metadata,$Pin,$Row,$State.config.account,$State.config.session,$env:SystemRoot,$State.lastClock)
   if($null-ne$cmd){return [pscustomobject]$cmd}
  }
+ ConvertTo-P2RecorderNodeWithDiagnostics $State $Metadata $Pin $Row
+}
+function ConvertTo-P2RecorderNodeWithDiagnostics($State,$Metadata,$Pin,$Row){
  $n=[ordered]@{}
  $diag=$(if($State.stage-ceq'METADATA'){$State.metadataDiagnostic}else{$null})
  $aliases=@{mainPid='PID';startedUtc='BIRTH_UTC';parentPid='PARENT_PID';account='ACCOUNT';session='SESSION';exe='EXE';role='ROLE';argumentKind='ARGUMENT_KIND';handle='HWND';visible='VISIBLE'}
@@ -277,6 +291,17 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
 }
 function Read-P2RecorderCandidates($State,$Provider,$Candidates,$Baseline){
  if(!$Candidates.Count){return}
+ if($Provider-is[hashtable]-and$Provider.NativeCapture-is[bool]-and$Provider.NativeCapture-and
+  $State-is[Collections.Specialized.OrderedDictionary]-and$Provider.Clock-is[scriptblock]-and
+  $Provider.Pin-is[scriptblock]-and$Provider.Metadata-is[scriptblock]){
+  $ErrorActionPreference='Stop'
+  [Wb08.P2Recorder.NativeRecorderProjection]::ReadCandidates($State,$Provider,$Candidates,[bool]$Baseline,
+   ${function:Test-P2RecorderObservedClock},${function:ConvertTo-P2RecorderNodeWithDiagnostics},${function:Add-P2RecorderRecord},$env:SystemRoot)
+  return
+ }
+ Read-P2RecorderCandidateRows $State $Provider $Candidates $Baseline
+}
+function Read-P2RecorderCandidateRows($State,$Provider,$Candidates,$Baseline){
  $new=[Collections.Generic.List[object]]::new()
  foreach($row in $Candidates){
   $id=$row.pid;$key=[string]$id
@@ -323,12 +348,8 @@ function Set-P2RecorderLauncher($State,[string]$Permit,$Launcher,$Pin){
   $node.pinSource='ORIGINAL_ENTRY_QUERY_PIN_CONTRACT';$State.pins[[string]$id].node=$node;$State.launcher=$node;$State.nodes.Add($node);Add-P2RecorderRecord $State 'LAUNCHER_CONTRACT' $id
  }catch{Set-P2RecorderFailure $State 'LAUNCHER_REJECTED' 'LAUNCHER' $_}
 }
-function Update-P2RecorderExits($State,$Provider){
+function Read-P2RecorderExitFields($proof,$diag){
  $culture=[Globalization.CultureInfo]::InvariantCulture;$styles=[Globalization.DateTimeStyles]::RoundtripKind
- foreach($node in $State.nodes){
-  if($node.exited-eq$true){continue};$State.activePid=$node.mainPid
-  $proof=Invoke-P2RecorderProvider $State $Provider 'Exit' @($State.pins[[string]$node.mainPid].pin)
-  $diag=$State.exitDiagnostic;$diag.exitSubstage='PROOF_VALIDATE';$diag.reasonCode='P2_RECORDER_EXIT_UNAVAILABLE'
   $diag.fieldCode='CHECKED';$checked=Read-P2RecorderProperty $proof 'checked'
   if($checked-isnot[bool]-or!$checked){$diag.observedClrType=Get-P2MetadataClrType $checked;throw $diag.reasonCode}
   $diag.fieldCode='EXITED';$exited=Read-P2RecorderProperty $proof 'exited'
@@ -338,13 +359,14 @@ function Update-P2RecorderExits($State,$Provider){
   if($at-isnot[string]){$diag.observedClrType=Get-P2MetadataClrType $at;throw $diag.reasonCode}
   $atDate=[DateTime]::MinValue
   if(![DateTime]::TryParseExact($at,'o',$culture,$styles,[ref]$atDate)-or$atDate.Kind-ne[DateTimeKind]::Utc){$diag.observedClrType='System.String';throw $diag.reasonCode}
-  $nowUtc=Invoke-P2RecorderProvider $State $Provider 'UtcNow'
-  $utcDiag=$State.exitDiagnostic;$utcDiag.exitSubstage='UTC_NOW';$utcDiag.reasonCode='P2_RECORDER_EXIT_UNAVAILABLE';$utcDiag.fieldCode='UTC_NOW'
-  if($nowUtc-isnot[DateTime]-or$nowUtc.Kind-ne[DateTimeKind]::Utc){$utcDiag.observedClrType=Get-P2MetadataClrType $nowUtc;throw $utcDiag.reasonCode}
-  $State.exitDiagnostic=$diag;$diag.fieldCode='CHECKED_UTC'
+  @{Exited=$exited;ExitUtc=$exit;CheckedUtc=$at;CheckedAt=$atDate}
+}
+function Assert-P2RecorderExitOrdering($atDate,$birth,$nowUtc,$exited,$exit,$diag){
+ $culture=[Globalization.CultureInfo]::InvariantCulture;$styles=[Globalization.DateTimeStyles]::RoundtripKind
+  $diag.fieldCode='CHECKED_UTC'
   if($atDate-gt$nowUtc){$diag.fieldCode='CHECKED_AFTER_NOW';$diag.observedClrType='System.String';throw $diag.reasonCode}
   $diag.fieldCode='BIRTH_UTC';$born=[DateTime]::MinValue
-  if(![DateTime]::TryParseExact($node.startedUtc,'o',$culture,$styles,[ref]$born)-or$born.Kind-ne[DateTimeKind]::Utc){$diag.observedClrType='System.String';throw $diag.reasonCode}
+  if(![DateTime]::TryParseExact($birth,'o',$culture,$styles,[ref]$born)-or$born.Kind-ne[DateTimeKind]::Utc){$diag.observedClrType='System.String';throw $diag.reasonCode}
   if($atDate-lt$born){$diag.fieldCode='CHECKED_BEFORE_BIRTH';$diag.observedClrType='System.String';throw $diag.reasonCode}
   $diag.fieldCode='EXIT_UTC'
   if($exited){
@@ -353,33 +375,50 @@ function Update-P2RecorderExits($State,$Provider){
    if($exitDate-lt$born){$diag.fieldCode='EXIT_BEFORE_BIRTH';$diag.observedClrType='System.String';throw $diag.reasonCode}
    if($exitDate-gt$atDate){$diag.fieldCode='EXIT_AFTER_CHECK';$diag.observedClrType='System.String';throw $diag.reasonCode}
   }elseif($null-ne$exit){$diag.observedClrType=Get-P2MetadataClrType $exit;throw $diag.reasonCode}
+}
+function Assert-P2RecorderExitUtc($nowUtc,$utcDiag){
+ $utcDiag.exitSubstage='UTC_NOW';$utcDiag.reasonCode='P2_RECORDER_EXIT_UNAVAILABLE';$utcDiag.fieldCode='UTC_NOW'
+ if($nowUtc-isnot[DateTime]-or$nowUtc.Kind-ne[DateTimeKind]::Utc){$utcDiag.observedClrType=Get-P2MetadataClrType $nowUtc;throw $utcDiag.reasonCode}
+}
+function Update-P2RecorderExits($State,$Provider){
+ if($Provider-is[hashtable]-and$Provider.NativeCapture-is[bool]-and$Provider.NativeCapture-and
+  $State-is[Collections.Specialized.OrderedDictionary]-and$Provider.Clock-is[scriptblock]-and
+  $Provider.Exit-is[scriptblock]-and$Provider.UtcNow-is[scriptblock]){
+  $ErrorActionPreference='Stop'
+  [Wb08.P2Recorder.NativeRecorderProjection]::ReadExits($State,$Provider,${function:Test-P2RecorderObservedClock},
+   ${function:Read-P2RecorderExitFields},${function:Assert-P2RecorderExitUtc},${function:Assert-P2RecorderExitOrdering},${function:Add-P2RecorderRecord})
+  return
+ }
+ Update-P2RecorderExitRows $State $Provider
+}
+function Update-P2RecorderExitRows($State,$Provider){
+ foreach($node in $State.nodes){
+  if($node.exited-eq$true){continue};$State.activePid=$node.mainPid
+  $proof=Invoke-P2RecorderProvider $State $Provider 'Exit' @($State.pins[[string]$node.mainPid].pin)
+  $diag=$State.exitDiagnostic;$diag.exitSubstage='PROOF_VALIDATE';$diag.reasonCode='P2_RECORDER_EXIT_UNAVAILABLE'
+  $fields=Read-P2RecorderExitFields $proof $diag
+  $nowUtc=Invoke-P2RecorderProvider $State $Provider 'UtcNow'
+  Assert-P2RecorderExitUtc $nowUtc $State.exitDiagnostic
+  $State.exitDiagnostic=$diag
+  Assert-P2RecorderExitOrdering $fields.CheckedAt $node.startedUtc $nowUtc $fields.Exited $fields.ExitUtc $diag
   $diag.exitSubstage='RECORD';$diag.reasonCode='P2_RECORDER_RECORD_LIMIT';$diag.fieldCode='RECORD'
   Add-P2RecorderRecord $State 'EXIT_CHECK' $node.mainPid
-  $node.exited=$exited;$node.exitUtc=$exit;$node.exitCheckedUtc=$at;$node.exitSource='RETAINED_QUERY_PIN_EXIT_CONTRACT'
+  $node.exited=$fields.Exited;$node.exitUtc=$fields.ExitUtc;$node.exitCheckedUtc=$fields.CheckedUtc;$node.exitSource='RETAINED_QUERY_PIN_EXIT_CONTRACT'
  }
  if($State.stage-ceq'EXIT'){
   $diag=$State.exitDiagnostic;$diag.exitSubstage='FRAME_POSTCHECK';$diag.reasonCode='SOURCE_EXCEPTION';$diag.fieldCode='CLOCK'
  }
  $State.activePid=$null
 }
-function Invoke-P2RecorderCandidateWarmup($ReadCandidates,$ReadExits,$State,$Provider,$Pin,$Proof){
- # Only the private replay borrows the self pin and uses a synthetic CMD row.
- # The real recorder and the provider's pin ledger never receive the replay state.
- $cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
- $row=@{pid=$Pin.Pid;parentPid=0;name='cmd.exe'}
- $safe=@{parentPid=0;account=$State.config.account;session=[int]$State.config.session;exe=$cmd;
-  commandLine=('"'+$cmd+'" /d /c start-portable.cmd');handle=[long]0;visible=$false}
- $metadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdMetadata($safe,$Pin,$Pin.StartedUtc,$cmd)
- if($null-eq$metadata){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
- $replay=@{Clock=$Provider.Clock;UtcNow=$Provider.UtcNow;Exit={$Proof}.GetNewClosure();
-  Pin={$Pin}.GetNewClosure();Metadata={$metadata}.GetNewClosure()}
- $State.captureStart=& $replay.Clock
- $State.lastFrame=$State.captureStart
- $candidates=[Collections.Generic.List[object]]::new();$candidates.Add($row)
- & $ReadCandidates $State $replay $candidates $false
- & $ReadExits $State $replay
- if($State.records.Count-ne3-or$State.records[2].kind-cne'EXIT_CHECK'-or
-  $State.nodes.Count-ne1-or$State.nodes[0].exited-isnot[bool]-or$State.nodes[0].exited){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
+function Confirm-P2RecorderSelfExit($ReadExits,$Provider,$Pin,[long]$Limit){
+ # Exercise the actual self proof once with the already owned pin. The private
+ # observation has no snapshot or candidate role and is never added to a run.
+ $self=[pscustomobject]@{mainPid=$Pin.Pid;startedUtc=$Pin.StartedUtc;exited=$null;exitSource='NOT_CHECKED';exitUtc=$null;exitCheckedUtc=$null}
+ $nodes=[Collections.Generic.List[object]]::new();$nodes.Add($self)
+ $state=[ordered]@{config=@{maxCallMs=$Limit;maxRecords=1};nodes=$nodes;pins=@{([string]$Pin.Pid)=@{pin=$Pin}};
+  records=[Collections.Generic.List[object]]::new();lastClock=$null;captureStart=$null}
+ & $ReadExits $state $Provider
+ if($state.records.Count-ne1-or$self.exited-isnot[bool]-or$self.exited){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
 }
 function Resolve-P2RecorderChain($State){
  $State.stage='CHAIN'

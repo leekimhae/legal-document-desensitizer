@@ -7,6 +7,7 @@ namespace Wb08.P2Recorder
     using System.ComponentModel;
     using System.Diagnostics;
     using System.Globalization;
+    using System.Management.Automation;
     using System.Runtime.InteropServices;
     using System.Text;
     using System.Text.RegularExpressions;
@@ -80,6 +81,303 @@ namespace Wb08.P2Recorder
 
     public static class NativeRecorderProjection
     {
+        public sealed class ExitProofFields
+        {
+            public bool Exited { get; internal set; }
+            public object ExitUtc { get; internal set; }
+            public string CheckedUtc { get; internal set; }
+            public DateTime CheckedAt { get; internal set; }
+        }
+
+        public sealed class NativeExitBracket
+        {
+            public long BeforeMs { get; private set; }
+            public DateTime BeforeUtc { get; private set; }
+            public PinExitProof Proof { get; private set; }
+            public DateTime AfterUtc { get; private set; }
+            public long AfterMs { get; private set; }
+            public string FieldCode { get; private set; }
+
+            public Hashtable Read(Stopwatch clock, QueryPin pin, long maxCallMs)
+            {
+                FieldCode = "BEFORE_CLOCK";
+                BeforeMs = clock.ElapsedMilliseconds;
+                FieldCode = "BEFORE_UTC";
+                BeforeUtc = NativeUtcClock.Now();
+                FieldCode = "PIN";
+                Proof = pin.ExitProof();
+                FieldCode = "AFTER_UTC";
+                AfterUtc = NativeUtcClock.Now();
+                FieldCode = "AFTER_CLOCK";
+                AfterMs = clock.ElapsedMilliseconds;
+                return TryReadNativeExit(BeforeMs, BeforeUtc, pin, Proof, AfterUtc, AfterMs, maxCallMs);
+            }
+        }
+
+        private static bool TryClock(object value, out long milliseconds)
+        {
+            if (value is long) { milliseconds = (long)value; return true; }
+            if (value is int) { milliseconds = (int)value; return true; }
+            milliseconds = 0;
+            return false;
+        }
+
+        private static bool TryUtc(object value, out DateTime utc)
+        {
+            utc = DateTime.MinValue;
+            return value is string && DateTime.TryParseExact((string)value, "o", CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind, out utc) && utc.Kind == DateTimeKind.Utc;
+        }
+
+        // Validate the already sampled bracket. A failed projection leaves the same
+        // observations available to the caller for diagnostics, without another read.
+        public static Hashtable TryReadNativeExit(object beforeClock, object beforeWall, QueryPin pin,
+            PinExitProof proof, object afterWall, object afterClock, long maxCallMs)
+        {
+            long beforeMs, afterMs;
+            if (!TryClock(beforeClock, out beforeMs) || !TryClock(afterClock, out afterMs) || beforeMs < 0 ||
+                afterMs < beforeMs || afterMs - beforeMs > maxCallMs || !(beforeWall is DateTime) ||
+                !(afterWall is DateTime)) return null;
+
+            DateTime beforeUtc = (DateTime)beforeWall, afterUtc = (DateTime)afterWall;
+            if (beforeUtc.Kind != DateTimeKind.Utc || afterUtc.Kind != DateTimeKind.Utc || afterUtc < beforeUtc)
+                return null;
+            double wallMs = (afterUtc - beforeUtc).TotalMilliseconds;
+            if (wallMs > maxCallMs || Math.Abs(wallMs - (afterMs - beforeMs)) > maxCallMs ||
+                beforeUtc < pin.BirthUtc() || proof == null || !proof.Checked) return null;
+
+            DateTime checkedAt = beforeUtc;
+            if (proof.Exited)
+            {
+                DateTime exitedAt;
+                if (!TryUtc(proof.ExitUtc, out exitedAt) || exitedAt > afterUtc) return null;
+                checkedAt = afterUtc;
+            }
+            return new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                { "checked", true }, { "exited", proof.Exited }, { "exitUtc", proof.ExitUtc },
+                { "checkedUtc", checkedAt.ToString("o", CultureInfo.InvariantCulture) }
+            };
+        }
+
+        public static ExitProofFields TryReadExitProof(Hashtable proof)
+        {
+            if (proof == null || proof.GetType() != typeof(Hashtable) || !(proof["checked"] is bool) ||
+                !(bool)proof["checked"] || !(proof["exited"] is bool) || !proof.ContainsKey("exitUtc")) return null;
+            string checkedUtc = proof["checkedUtc"] as string;
+            DateTime checkedAt;
+            if (!TryUtc(checkedUtc, out checkedAt)) return null;
+            return new ExitProofFields {
+                Exited = (bool)proof["exited"], ExitUtc = proof["exitUtc"], CheckedUtc = checkedUtc, CheckedAt = checkedAt
+            };
+        }
+
+        public static bool TryVerifyExitProof(DateTime checkedAt, object birth, DateTime nowUtc, bool exited, object exitUtc)
+        {
+            DateTime born, exitedAt;
+            return checkedAt.Kind == DateTimeKind.Utc && nowUtc.Kind == DateTimeKind.Utc && checkedAt <= nowUtc &&
+                TryUtc(birth, out born) && born <= checkedAt &&
+                (exited ? TryUtc(exitUtc, out exitedAt) && born <= exitedAt && exitedAt <= checkedAt : exitUtc == null);
+        }
+
+        private static PSObject CopyRow(Hashtable row)
+        {
+            var copy = new PSObject();
+            copy.Properties.Add(new PSNoteProperty("pid", row["pid"]));
+            copy.Properties.Add(new PSNoteProperty("parentPid", row["parentPid"]));
+            copy.Properties.Add(new PSNoteProperty("name", row["name"]));
+            return copy;
+        }
+
+        private static PSObject RecordFields(params object[] pairs)
+        {
+            var item = new PSObject();
+            for (int i = 0; i < pairs.Length; i += 2)
+                item.Properties.Add(new PSNoteProperty((string)pairs[i], pairs[i + 1]));
+            return item;
+        }
+
+        private static void AppendRecord(OrderedDictionary state, ScriptBlock onOverflow, string kind, int pid)
+        {
+            var records = (List<object>)state["records"];
+            if (records.Count >= Convert.ToInt64(((Hashtable)state["config"])["maxRecords"]))
+            {
+                onOverflow.InvokeReturnAsIs(state, kind, pid);
+                return;
+            }
+            records.Add(RecordFields("sequence", records.Count + 1, "kind", kind, "pid", pid, "atMs", state["lastClock"]));
+        }
+
+        private static object Unwrap(object value)
+        {
+            var wrapper = value as PSObject;
+            return wrapper == null ? value : wrapper.BaseObject;
+        }
+
+        private static long ReadRecorderClock(OrderedDictionary state, Hashtable provider, long? before,
+            Hashtable diagnostic, ScriptBlock onInvalidClock)
+        {
+            var clock = (ScriptBlock)provider["Clock"];
+            object value = Unwrap(clock.InvokeReturnAsIs());
+            long now, last, start, frame;
+            var config = (Hashtable)state["config"];
+            if (!TryClock(value, out now) || now < 0 ||
+                (state["lastClock"] != null && (!TryClock(state["lastClock"], out last) || now < last)) ||
+                (before.HasValue && now - before.Value > Convert.ToInt64(config["maxCallMs"])) ||
+                (state["captureStart"] != null && (!TryClock(state["captureStart"], out start) ||
+                 now - start >= Convert.ToInt64(config["maxCaptureMs"]) ||
+                 (state["lastFrame"] != null && (!TryClock(state["lastFrame"], out frame) ||
+                  now - frame > Convert.ToInt64(config["maxGapMs"]))))))
+                return (long)Unwrap(onInvalidClock.InvokeReturnAsIs(state, value, before, diagnostic));
+            state["lastClock"] = now;
+            return now;
+        }
+
+        private static object CallRecorderSource(OrderedDictionary state, Hashtable provider, string method,
+            object[] arguments, string key, Hashtable row, ScriptBlock onInvalidClock)
+        {
+            Hashtable diagnostic = null;
+            string substage = null;
+            bool exit = method == "Exit" || method == "UtcNow";
+            state["stage"] = exit ? "EXIT" : method.ToUpperInvariant();
+            if (method == "Metadata")
+            {
+                substage = "metadataSubstage";
+                diagnostic = new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                    { substage, "CALL_PRECHECK" }, { "reasonCode", "SOURCE_EXCEPTION" },
+                    { "fieldCode", "CLOCK" }, { "observedClrType", null }, { "sourceNote", null },
+                    { "cachedSnapshotPid", row["pid"] }, { "cachedSnapshotParentPid", row["parentPid"] },
+                    { "cachedSnapshotName", row["name"] }, { "cachedPinStartedUtc", null }
+                };
+                state["metadataDiagnostic"] = diagnostic;
+            }
+            else if (exit)
+            {
+                substage = "exitSubstage";
+                diagnostic = new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                    { substage, "CALL_PRECHECK" }, { "reasonCode", "SOURCE_EXCEPTION" },
+                    { "exitOperation", method == "Exit" ? "EXIT_PROOF" : "UTC_NOW" },
+                    { "fieldCode", "CLOCK" }, { "observedClrType", null }, { "sourceNote", null }
+                };
+                state["exitDiagnostic"] = diagnostic;
+            }
+            long before = ReadRecorderClock(state, provider, null, diagnostic, onInvalidClock);
+            if (diagnostic != null) { diagnostic[substage] = "PROVIDER_CALL"; diagnostic["fieldCode"] = "PROVIDER"; }
+            object value;
+            try { value = Unwrap(((ScriptBlock)provider[method]).InvokeReturnAsIs(arguments)); }
+            catch (RuntimeException error)
+            {
+                if (method == "Metadata" || method == "Exit")
+                {
+                    var lookup = provider[method + "FailureLookup"] as ScriptBlock;
+                    if (lookup != null) try { diagnostic["sourceNote"] = Unwrap(lookup.InvokeReturnAsIs(error.ErrorRecord)); }
+                    catch (RuntimeException) { /* Keep the original provider error. */ }
+                }
+                throw;
+            }
+            if (method == "Pin" && value != null)
+                ((Hashtable)state["pins"])[key] = new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                    { "pin", value }, { "row", row }, { "node", null }, { "released", false }
+                };
+            if (diagnostic != null) { diagnostic[substage] = "CALL_POSTCHECK"; diagnostic["fieldCode"] = "CLOCK"; }
+            ReadRecorderClock(state, provider, before, diagnostic, onInvalidClock);
+            return value;
+        }
+
+        public static void ReadCandidates(OrderedDictionary state, Hashtable provider, List<object> candidates,
+            bool baseline, ScriptBlock onInvalidClock, ScriptBlock diagnoseNode, ScriptBlock record, string systemRoot)
+        {
+            var config = (Hashtable)state["config"];
+            var pins = (Hashtable)state["pins"];
+            var nodes = (List<object>)state["nodes"];
+            var acquired = new List<Hashtable>(candidates.Count);
+            foreach (Hashtable row in candidates)
+            {
+                int pid = (int)row["pid"];
+                string key = pid.ToString(CultureInfo.InvariantCulture);
+                if (pins.Count >= Convert.ToInt64(config["maxPins"])) throw new InvalidOperationException("P2_RECORDER_PIN_LIMIT");
+                state["activePid"] = pid;
+                state["stage"] = "PIN";
+                var pin = CallRecorderSource(state, provider, "Pin", new object[] { CopyRow(row) }, key, row, onInvalidClock) as QueryPin;
+                if (pin == null || pin.Pid != pid) throw new InvalidOperationException("P2_RECORDER_PIN_IDENTITY_INVALID");
+                acquired.Add((Hashtable)pins[key]);
+                AppendRecord(state, record, "PIN", pid);
+            }
+            foreach (Hashtable entry in acquired)
+            {
+                var row = (Hashtable)entry["row"];
+                var pin = (QueryPin)entry["pin"];
+                int pid = (int)row["pid"];
+                state["activePid"] = pid;
+                object metadata = CallRecorderSource(state, provider, "Metadata", new object[] { pin, CopyRow(row) }, null, row, onInvalidClock);
+                var native = metadata as Hashtable;
+                var command = native == null ? null : TryCmdNode(native, pin, row, (string)config["account"],
+                    Convert.ToInt64(config["session"]), systemRoot, (long)state["lastClock"]);
+                object node;
+                if (command == null) node = diagnoseNode.InvokeReturnAsIs(state, metadata, pin, row);
+                else
+                {
+                    var projected = new PSObject();
+                    foreach (DictionaryEntry field in command)
+                        projected.Properties.Add(new PSNoteProperty((string)field.Key, field.Value));
+                    node = projected;
+                }
+                if (baseline) throw new InvalidOperationException("P2_RECORDER_BASELINE_CANDIDATE_PRESENT");
+                entry["node"] = node;
+                nodes.Add(node);
+                AppendRecord(state, record, "METADATA", pid);
+            }
+        }
+
+        public static void ReadExits(OrderedDictionary state, Hashtable provider, ScriptBlock onInvalidClock,
+            ScriptBlock onInvalidFields, ScriptBlock onInvalidUtc, ScriptBlock onInvalidOrder, ScriptBlock record)
+        {
+            var pins = (Hashtable)state["pins"];
+            foreach (PSObject node in (List<object>)state["nodes"])
+            {
+                if (Object.Equals(node.Properties["exited"].Value, true)) continue;
+                int pid = (int)node.Properties["mainPid"].Value;
+                state["activePid"] = pid;
+                var entry = (Hashtable)pins[pid.ToString(CultureInfo.InvariantCulture)];
+                object proof = CallRecorderSource(state, provider, "Exit", new[] { entry["pin"] }, null, null, onInvalidClock);
+                var diagnostic = (Hashtable)state["exitDiagnostic"];
+                diagnostic["exitSubstage"] = "PROOF_VALIDATE";
+                diagnostic["reasonCode"] = "P2_RECORDER_EXIT_UNAVAILABLE";
+                ExitProofFields fields = TryReadExitProof(proof as Hashtable);
+                if (fields == null)
+                {
+                    var parsed = (Hashtable)Unwrap(onInvalidFields.InvokeReturnAsIs(proof, diagnostic));
+                    fields = new ExitProofFields {
+                        CheckedAt = (DateTime)parsed["CheckedAt"], CheckedUtc = (string)parsed["CheckedUtc"],
+                        Exited = (bool)parsed["Exited"], ExitUtc = parsed["ExitUtc"]
+                    };
+                }
+                object wall = CallRecorderSource(state, provider, "UtcNow", new object[0], null, null, onInvalidClock);
+                var utcDiagnostic = (Hashtable)state["exitDiagnostic"];
+                if (!(wall is DateTime) || ((DateTime)wall).Kind != DateTimeKind.Utc)
+                    onInvalidUtc.InvokeReturnAsIs(wall, utcDiagnostic);
+                state["exitDiagnostic"] = diagnostic;
+                object birth = node.Properties["startedUtc"].Value;
+                if (!TryVerifyExitProof(fields.CheckedAt, birth, (DateTime)wall, fields.Exited, fields.ExitUtc))
+                    onInvalidOrder.InvokeReturnAsIs(fields.CheckedAt, birth, wall, fields.Exited, fields.ExitUtc, diagnostic);
+                diagnostic["exitSubstage"] = "RECORD";
+                diagnostic["reasonCode"] = "P2_RECORDER_RECORD_LIMIT";
+                diagnostic["fieldCode"] = "RECORD";
+                AppendRecord(state, record, "EXIT_CHECK", pid);
+                node.Properties["exited"].Value = fields.Exited;
+                node.Properties["exitUtc"].Value = fields.ExitUtc;
+                node.Properties["exitCheckedUtc"].Value = fields.CheckedUtc;
+                node.Properties["exitSource"].Value = "RETAINED_QUERY_PIN_EXIT_CONTRACT";
+            }
+            if (Object.Equals(state["stage"], "EXIT"))
+            {
+                var diagnostic = (Hashtable)state["exitDiagnostic"];
+                diagnostic["exitSubstage"] = "FRAME_POSTCHECK";
+                diagnostic["reasonCode"] = "SOURCE_EXCEPTION";
+                diagnostic["fieldCode"] = "CLOCK";
+            }
+            state["activePid"] = null;
+        }
+
         public static bool MatchesCmdRole(string line, string cmd)
         {
             string exe = Regex.Escape(cmd);
@@ -87,7 +385,7 @@ namespace Wb08.P2Recorder
         }
 
         // The provider calls this after validating the retained metadata and snapshot row.
-        public static Hashtable TryCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd)
+        private static Hashtable TryCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd)
         {
             string exe = (string)value["exe"], line = (string)value["commandLine"];
             if (!String.Equals(exe, cmd, StringComparison.OrdinalIgnoreCase) ||
@@ -98,6 +396,29 @@ namespace Wb08.P2Recorder
                 { "role", "CMD" }, { "argumentKind", "START_PORTABLE" },
                 { "handle", value["handle"] }, { "visible", value["visible"] }
             };
+        }
+
+        public static Hashtable TryBoundCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd, PSObject row)
+        {
+            if (row == null || !String.Equals((string)value["exe"], cmd, StringComparison.OrdinalIgnoreCase)) return null;
+            object pid, parent, name;
+            var table = row.BaseObject as Hashtable;
+            if (table != null && table.GetType() == typeof(Hashtable))
+            {
+                pid = table["pid"]; parent = table["parentPid"]; name = table["name"];
+            }
+            else if (row.BaseObject is PSCustomObject)
+            {
+                var pidProperty = row.Properties["pid"] as PSNoteProperty;
+                var parentProperty = row.Properties["parentPid"] as PSNoteProperty;
+                var nameProperty = row.Properties["name"] as PSNoteProperty;
+                if (pidProperty == null || parentProperty == null || nameProperty == null) return null;
+                pid = pidProperty.Value; parent = parentProperty.Value; name = nameProperty.Value;
+            }
+            else return null;
+            if (!Object.Equals(pid, value["pid"]) || !Object.Equals(parent, value["parentPid"]) ||
+                !String.Equals(name as string, "cmd.exe", StringComparison.OrdinalIgnoreCase)) return null;
+            return TryCmdMetadata(value, pin, birth, cmd);
         }
 
         // The fast path accepts only a fully validated CMD projection with a

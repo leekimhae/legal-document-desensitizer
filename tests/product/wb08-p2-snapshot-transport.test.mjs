@@ -70,6 +70,8 @@ test('manifest members bind exact tenth bytes and authorization only admits one 
   assert.equal(manifest.files[1].sha256,'ba68ef15701bd77f247a22f96f08ffa018246841b17683313842469943c9a466');
   const digest = sha(Buffer.from(JSON.stringify(manifest)));
   const auth = makeAuthorization(digest);
+  assert.equal(run,'p2-snapshot-measurement-20261119-02');
+  assert.equal(task,'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02');
   assert.equal(auth.run,run);
   assert.equal(auth.task,task);
   assert.deepEqual([auth.maxMeasurements,auth.productStartsAllowed,auth.uiaSamplesAllowed,auth.permitAllowed],[1,0,0,false]);
@@ -77,13 +79,14 @@ test('manifest members bind exact tenth bytes and authorization only admits one 
   for (const changes of [
     {maxMeasurements:2},{productStartsAllowed:1},{uiaSamplesAllowed:1},{permitAllowed:true},
     {priorResultSha256:pins.manifestSha256},{priorManifestSha256:pins.manifestSha256},{priorCleanupSha256:pins.manifestSha256},
-    {task:'old-task'},{extra:true},
+    {run:'p2-snapshot-measurement-20261119-01'},{task:'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-01'},{extra:true},
   ]) assert.throws(()=>assertAuthorization({...auth,...changes},digest));
   assert.throws(()=>assertAuthorization(auth,pins.manifestSha256));
 });
 
 test('task and stage commands bind both documents, the nonce and the exact ordinary interactive PowerShell action',()=>{
   const spec = buildTaskSpec(pins.manifestSha256,pins.authorizationSha256,pins.probeSha256,nonce);
+  assert.equal(guestRoot,'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-snapshot-measurement-20261119-02');
   const flags = '-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand ';
   assert.ok(spec.argument.startsWith(flags));
   assert.equal(Buffer.from(spec.argument.slice(flags.length),'base64').toString('utf16le'),spec.bootstrap);

@@ -6,8 +6,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {encodedCommand} from '../p2-fifth/transport.mjs';
 
-export const run = 'p2-snapshot-measurement-20261119-01';
-export const task = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-01';
+export const run = 'p2-snapshot-measurement-20261119-02';
+export const task = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02';
 export const guestRoot = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + run;
 const account = 'DESKTOP-NTBK127\\小李';
 const executable = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';

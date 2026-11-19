@@ -97,11 +97,14 @@ test('PS5.1 launcher has one native measurement call and no product, UIA, policy
   const r = ps(String.raw`
 $cmd=@($ast.FindAll({param($n)$n-is[Management.Automation.Language.CommandAst]},$true)|ForEach-Object{$_.GetCommandName()})
 $method=@($ast.FindAll({param($n)$n-is[Management.Automation.Language.InvokeMemberExpressionAst]},$true)|ForEach-Object{$_.Member.Value})
-@{version=$PSVersionTable.PSVersion.ToString();native=@($cmd|Where-Object{$_-ceq'Invoke-P2RecorderNativeSnapshotMeasurement'}).Count
+@{version=$PSVersionTable.PSVersion.ToString();run=$script:P2SnapshotRun;task=$script:P2SnapshotTask
+ native=@($cmd|Where-Object{$_-ceq'Invoke-P2RecorderNativeSnapshotMeasurement'}).Count
  forbidden=@($cmd|Where-Object{$_-match'^(Start-Process|Stop-Process|Start-P2RecorderRunner|Request-P2RecorderPermit|Invoke-CimMethod|Get-CimInstance|Set-ExecutionPolicy|Set-NetAdapter|Enable-NetAdapter|Disable-NetAdapter|Add-Type)$'})
  methods=@($method|Where-Object{$_-in@('Kill','Terminate','CloseMainWindow','Start')})}|ConvertTo-Json
 `);
   assert.match(r.version,/^5\.1\./u);
+  assert.equal(r.run,'p2-snapshot-measurement-20261119-02');
+  assert.equal(r.task,'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02');
   assert.deepEqual([r.native,r.forbidden,r.methods],[1,[],[]]);
 });
 
@@ -271,6 +274,8 @@ test('pinned eight-member closure holds all file locks, rejects byte and manifes
 test('authorization budget, stage nonce and unexpected files block before a claim exists',t=>{
   const f = inputFixture(t);
   assert.equal(readFixture(f,f.bind({maxMeasurements:2})).valid,false);
+  assert.equal(readFixture(f,f.bind({run:'p2-snapshot-measurement-20261119-01'})).valid,false);
+  assert.equal(readFixture(f,f.bind({task:'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-01'})).valid,false);
   assert.equal(readFixture(f,f.bind({},'00000000-0000-0000-0000-000000000000')).valid,false);
   const pins = f.bind();
   fs.writeFileSync(path.join(f.directory,'extra.json'),'{}');

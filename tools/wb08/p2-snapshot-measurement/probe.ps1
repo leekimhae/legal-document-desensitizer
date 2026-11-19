@@ -8,8 +8,8 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $WarningPreference = 'SilentlyContinue'
 
-$script:P2SnapshotRun = 'p2-snapshot-measurement-20261119-01'
-$script:P2SnapshotTask = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-01'
+$script:P2SnapshotRun = 'p2-snapshot-measurement-20261119-02'
+$script:P2SnapshotTask = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02'
 $script:P2SnapshotAccount = 'DESKTOP-NTBK127\小李'
 $script:P2SnapshotRoot = 'C:\Users\Public\Documents\WB08-Acceptance\tool-checks\' + $script:P2SnapshotRun
 $script:P2SnapshotPriorResult = 'a612ad9d33f820c9727026c6d75cbc1f9d524c585ab372016dca469bffdf0857'

@@ -148,7 +148,7 @@ function Invoke-P2RecorderProvider($State,$Provider,[string]$Method,[object[]]$A
  $methodValue=$Provider[$Method]
  if($methodValue-isnot[scriptblock]){if($null-ne$diag){$diag.fieldCode='PROVIDER';$diag.observedClrType=Get-P2MetadataClrType $methodValue;$diag.reasonCode='P2_RECORDER_PROVIDER_CONTRACT'};throw 'P2_RECORDER_PROVIDER_CONTRACT'}
  if($null-ne$diag){$diag[$substage]='PROVIDER_CALL';$diag.fieldCode='PROVIDER'}
- try{$value=& $Provider[$Method] @Arguments}catch{
+ try{$value=& $methodValue @Arguments}catch{
   $record=$_
   if($Method-cin@('Metadata','Exit')){try{if([object].GetMethod('GetType').Invoke($Provider,@())-eq[hashtable]){$lookup=[hashtable].GetProperty('Item').GetValue($Provider,@($Method+'FailureLookup'));if($lookup-is[scriptblock]){$diag.sourceNote=& $lookup $record}}}catch{}}
   throw
@@ -171,6 +171,11 @@ function New-P2RecorderState($Config){
  [ordered]@{config=$c;generation=[guid]::NewGuid().ToString();status='NEW';failure=$null;metadataDiagnostic=$null;exitDiagnostic=$null;stage='NEW';activePid=$null;lastClock=$null;lastFrame=$null;baselineRowAuditMs=0;readyMs=$null;captureStart=$null;frameCount=0;permit=$null;permitUsed=$false;launcher=$null;lastHandoffAccepted=$false;pins=@{};nodes=[Collections.Generic.List[object]]::new();records=[Collections.Generic.List[object]]::new();guiCandidate=$null;stopped=$false;cleanup=[ordered]@{verified=$false;checked=$false;remaining=$null;errors=@()}}
 }
 function ConvertTo-P2RecorderNode($State,$Metadata,$Pin,$Row){
+ if($Metadata-is[hashtable]-and$Row-is[hashtable]-and$null-ne$State.lastClock-and
+   ('Wb08.P2Recorder.QueryPin'-as[type])-and$Pin-is[Wb08.P2Recorder.QueryPin]){
+  $cmd=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdNode($Metadata,$Pin,$Row,$State.config.account,$State.config.session,$env:SystemRoot,$State.lastClock)
+  if($null-ne$cmd){return [pscustomobject]$cmd}
+ }
  $n=[ordered]@{}
  $diag=$(if($State.stage-ceq'METADATA'){$State.metadataDiagnostic}else{$null})
  $aliases=@{mainPid='PID';startedUtc='BIRTH_UTC';parentPid='PARENT_PID';account='ACCOUNT';session='SESSION';exe='EXE';role='ROLE';argumentKind='ARGUMENT_KIND';handle='HWND';visible='VISIBLE'}
@@ -199,10 +204,10 @@ function ConvertTo-P2RecorderNode($State,$Metadata,$Pin,$Row){
  if($born.Kind-ne[DateTimeKind]::Utc){if($null-ne$diag){$diag.reasonCode='P2_RECORDER_IDENTITY_INVALID'};throw 'P2_RECORDER_IDENTITY_INVALID'}
  if($null-ne$diag){$diag.fieldCode='ROW_BINDING';$diag.observedClrType=$null}
  if($null-ne$Row-and($n.mainPid-ne$Row.pid-or$n.parentPid-ne$Row.parentPid-or!([IO.Path]::GetFileName($n.exe)).Equals($Row.name,[StringComparison]::OrdinalIgnoreCase))){if($null-ne$diag){$diag.reasonCode='P2_RECORDER_SNAPSHOT_IDENTITY_RACED'};throw 'P2_RECORDER_SNAPSHOT_IDENTITY_RACED'}
- $expected=Join-Path $State.config.install 'runtime\electron\electron.exe'
  if($null-ne$diag){$diag.fieldCode='ARGUMENT_KIND';$diag.observedClrType='System.String';$diag.reasonCode='P2_RECORDER_ROLE_INVALID'}
+ if($n.role-cne'CMD'){$expected=Join-Path $State.config.install 'runtime\electron\electron.exe'}
  switch -CaseSensitive ($n.role){
-  'CMD'{if($n.argumentKind-cne'START_PORTABLE'-or!$n.exe.Equals((Join-Path $env:SystemRoot 'System32\cmd.exe'),[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
+  'CMD'{if($n.argumentKind-cne'START_PORTABLE'-or!$n.exe.Equals([IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe'),[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
   'BOOTSTRAP'{if($n.argumentKind-cne'PORTABLE_START'-or!$n.exe.Equals($expected,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
   'GUI'{if($n.argumentKind-cne'INSTALL_ROOT'-or!$n.exe.Equals($expected,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
   'IGNORE'{if($n.argumentKind-cne'CHROMIUM_CHILD'-or!$n.exe.Equals($expected,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_ROLE_INVALID'}}
@@ -225,7 +230,7 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
  if($null-ne$gapAnchor-and$State.lastClock-$gapAnchor-gt$State.config.maxGapMs){throw 'P2_RECORDER_POLL_LAGGED'}
  $State.lastFrame=$State.lastClock;$State.baselineRowAuditMs=0;Add-P2RecorderRecord $State 'SNAPSHOT'
  $seen=[Collections.Generic.HashSet[int]]::new();$new=[Collections.Generic.List[object]]::new();$candidates=[Collections.Generic.List[object]]::new();$refresh=[Collections.Generic.List[object]]::new()
- $noteValue=[Management.Automation.PSNoteProperty].GetProperty('Value')
+ $noteValue=$null
  $auditMs=0
  if($Baseline){$auditStart=Read-P2RecorderClock $State $Provider}
  foreach($row in $rows){
@@ -236,6 +241,7 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
    $properties=$row.PSObject.Properties
    $idProperty=$properties['pid'];$parentProperty=$properties['parentPid'];$nameProperty=$properties['name']
    if($idProperty-is[Management.Automation.PSNoteProperty]-and$parentProperty-is[Management.Automation.PSNoteProperty]-and$nameProperty-is[Management.Automation.PSNoteProperty]){
+    if($null-eq$noteValue){$noteValue=[Management.Automation.PSNoteProperty].GetProperty('Value')}
     $id=$noteValue.GetValue($idProperty,$null);$parent=$noteValue.GetValue($parentProperty,$null);$name=$noteValue.GetValue($nameProperty,$null)
    }else{
     $id=Read-P2RecorderProperty $row 'pid';$parent=Read-P2RecorderProperty $row 'parentPid';$name=Read-P2RecorderProperty $row 'name'
@@ -253,7 +259,7 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
    }
   }
   if(![string]::Equals($name,'cmd.exe',[StringComparison]::OrdinalIgnoreCase)-and![string]::Equals($name,'electron.exe',[StringComparison]::OrdinalIgnoreCase)){continue}
-  $candidates.Add([pscustomobject]@{pid=$id;parentPid=$parent;name=$name})
+  $candidates.Add(@{pid=$id;parentPid=$parent;name=$name})
  }
  if($Baseline){
   # Cap the exclusion at the measured 73.9085 ms rounded up to the clock's ms resolution.

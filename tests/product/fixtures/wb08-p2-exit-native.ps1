@@ -3,7 +3,8 @@ param(
  [ValidateSet('live','new','exit')][string]$Scenario='live',
  [ValidateRange(1,288)][int]$Count=1,
  [ValidateRange(0,288)][int]$Priming=0,
- [int]$SyntheticGapMs=0
+ [int]$SyntheticGapMs=0,
+ [switch]$WarmupTiming
 )
 $ErrorActionPreference='Stop'
 $principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -66,6 +67,8 @@ function Measure-NativeExitFrame($Run,$Provider,$Config,$Observe,[string]$Case,[
    sinceSnapshotAtPinMs=$pinAt;sinceSnapshotAtMetadataMs=$metaAt;sinceSnapshotAtExitMs=$exitAt
    birthLeadMs=$Observe.lastBirthLeadMs;exitLeadMs=$Observe.lastExitLeadMs;frameworkExitLeadMs=$Observe.frameworkExitLeadMs;proofPath=$Observe.proofPath
    exited=$node.exited;verified=$state.cleanup.verified;exitChecked=($null-ne$exit);failure=$failure
+   exactFiletimeUtc=($Case-ceq'exit'-and$node.exited-eq$true-and
+    $node.exitUtc-ceq$child.ExitTime.ToUniversalTime().ToString('o',[Globalization.CultureInfo]::InvariantCulture))
   }
  }finally{
   try{if(!$state.stopped){Stop-P2Recorder $state $Provider}}
@@ -92,8 +95,9 @@ try{
  $tickMs=1000.0/[Diagnostics.Stopwatch]::Frequency
  $run=@{StartInfo=$startInfo;TickMs=$tickMs}
  $provider=New-P2NativeProvider $config -ModuleRoot $ModuleRoot
+ $warmupSegments=$null
  $warmStart=[Diagnostics.Stopwatch]::GetTimestamp()
- $warmed=& $provider.MetadataWarmup
+ $warmed=if($WarmupTiming){& $provider.MetadataWarmup ([ref]$warmupSegments)}else{& $provider.MetadataWarmup}
  $warmMs=([Diagnostics.Stopwatch]::GetTimestamp()-$warmStart)*$tickMs
  $warmRemaining=& $provider.Remaining
  if(!$warmed-or!$warmRemaining.complete-or$warmRemaining.remaining.Count-or$warmRemaining.errors.Count){throw 'FIXTURE_WARMUP_LEAK'}
@@ -145,7 +149,7 @@ try{
   $sample=Measure-NativeExitFrame $run $provider $config $observe $case $SyntheticGapMs
   if($i-ge$Priming){$sample}
  })
- [pscustomobject]@{warmMs=$warmMs;warmupRemaining=$warmRemaining.remaining.Count;rows=$rows} | ConvertTo-Json -Depth 8 -Compress
+ [pscustomobject]@{warmMs=$warmMs;warmupSegments=$warmupSegments;warmupRemaining=$warmRemaining.remaining.Count;rows=$rows} | ConvertTo-Json -Depth 8 -Compress
 }finally{
  [IO.File]::Delete((Join-Path $root 'start-portable.cmd'))
  [IO.Directory]::Delete($root)

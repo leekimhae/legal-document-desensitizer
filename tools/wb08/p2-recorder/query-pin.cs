@@ -1,11 +1,15 @@
 namespace Wb08.P2Recorder
 {
     using System;
+    using System.Collections;
     using System.Collections.Generic;
+    using System.Collections.Specialized;
     using System.ComponentModel;
+    using System.Diagnostics;
     using System.Globalization;
     using System.Runtime.InteropServices;
     using System.Text;
+    using System.Text.RegularExpressions;
 
     // The seam permits local fixtures to execute every lifetime path without querying a process.
     public interface IQueryApi
@@ -71,6 +75,76 @@ namespace Wb08.P2Recorder
             long fileTime;
             GetSystemTimePreciseAsFileTime(out fileTime);
             return DateTime.FromFileTimeUtc(fileTime);
+        }
+    }
+
+    public static class NativeRecorderProjection
+    {
+        public static bool MatchesCmdRole(string line, string cmd)
+        {
+            string exe = Regex.Escape(cmd);
+            return Regex.IsMatch(line, "^\\s*(?:\"" + exe + "\"|" + exe + ")\\s+/d\\s+/c\\s+start-portable\\.cmd\\s*$");
+        }
+
+        // The fast path accepts only a fully validated CMD projection with a
+        // native pin and a plain snapshot row. Let the recorder diagnose all other inputs.
+        public static OrderedDictionary TryCmdNode(Hashtable metadata, QueryPin pin, Hashtable row,
+            string account, long session, string systemRoot, long observedMs)
+        {
+            if (metadata.GetType() != typeof(Hashtable) || row.GetType() != typeof(Hashtable) ||
+                !String.Equals(metadata["role"] as string, "CMD", StringComparison.Ordinal) ||
+                !String.Equals(metadata["argumentKind"] as string, "START_PORTABLE", StringComparison.Ordinal))
+                return null;
+
+            object pid = metadata["mainPid"], parent = metadata["parentPid"], sessionValue = metadata["session"];
+            string birth = metadata["startedUtc"] as string, exe = metadata["exe"] as string;
+            object handle = metadata["handle"], visible = metadata["visible"];
+            DateTime born;
+            if (!(pid is int) || (int)pid <= 0 || (int)pid != pin.Pid || !Object.Equals(pid, row["pid"]) ||
+                !(parent is int) || (int)parent < 0 || !Object.Equals(parent, row["parentPid"]) ||
+                birth == null || birth != pin.StartedUtc ||
+                !DateTime.TryParseExact(birth, "o", CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out born) ||
+                born.Kind != DateTimeKind.Utc ||
+                !String.Equals(metadata["account"] as string, account, StringComparison.Ordinal) ||
+                !(sessionValue is int) || (int)sessionValue != session ||
+                exe == null || !String.Equals(exe, System.IO.Path.Combine(systemRoot, @"System32\cmd.exe"), StringComparison.OrdinalIgnoreCase) ||
+                !String.Equals(System.IO.Path.GetFileName(exe), row["name"] as string, StringComparison.OrdinalIgnoreCase) ||
+                !(visible is bool) || (!(handle is int) && !(handle is long)) || Convert.ToInt64(handle) < 0)
+                return null;
+
+            return new OrderedDictionary(StringComparer.OrdinalIgnoreCase) {
+                { "mainPid", pid }, { "startedUtc", birth }, { "parentPid", parent }, { "account", account },
+                { "session", sessionValue }, { "exe", exe }, { "role", "CMD" }, { "argumentKind", "START_PORTABLE" },
+                { "handle", handle }, { "visible", visible },
+                { "pinSource", "PROVIDER_QUERY_PIN_BEFORE_METADATA" }, { "pinRetained", true },
+                { "pinRetainedAtObservation", true }, { "observedMs", observedMs }, { "exitUtc", null },
+                { "exitCheckedUtc", null }, { "exitSource", "NOT_CHECKED" }, { "exited", null }
+            };
+        }
+    }
+
+    public sealed class MetadataWarmupTiming
+    {
+        private static readonly double TickMs = 1000.0 / Stopwatch.Frequency;
+        private readonly long started = Stopwatch.GetTimestamp();
+        private readonly OrderedDictionary segments = new OrderedDictionary {
+            { "AcquirePin", null }, { "Query", null }, { "Owner", null }, { "WindowApi", null },
+            { "ProviderMetadata", null }, { "ExitProof", null }, { "ReleaseTemporaryPin", null }, { "Total", null }
+        };
+
+        public void Record(string segment, long from)
+        {
+            if (!segments.Contains(segment)) throw new ArgumentException("segment");
+            double elapsed = (Stopwatch.GetTimestamp() - from) * TickMs;
+            if (segment == "ProviderMetadata")
+                elapsed -= (double)segments["Query"] + (double)segments["Owner"] + (double)segments["WindowApi"];
+            segments[segment] = elapsed;
+        }
+
+        public OrderedDictionary Finish()
+        {
+            Record("Total", started);
+            return segments;
         }
     }
 
@@ -250,6 +324,34 @@ namespace Wb08.P2Recorder
         {
             if (metadataApi == null) throw new ArgumentNullException("metadataApi");
             api = metadataApi;
+        }
+
+        // Only the provider's private projection from the typed retained readers is passed here.
+        public static string BindingFailure(Hashtable value, QueryPin pin, string account, int session)
+        {
+            if ((int)value["pid"] != pin.Pid) return "PID";
+            if (!String.Equals((string)value["account"], account, StringComparison.Ordinal)) return "ACCOUNT";
+            if ((int)value["session"] != session) return "SESSION";
+            if (!String.Equals((string)value["startedUtc"], pin.StartedUtc, StringComparison.Ordinal)) return "BIRTH_UTC";
+            long handle = (long)value["handle"];
+            bool visible = (bool)value["visible"];
+            int windowPid = (int)value["windowPid"];
+            if (handle < 0 || (handle > 0 ? !visible || windowPid != pin.Pid : visible || windowPid != 0))
+                return "WINDOW_API";
+            return null;
+        }
+
+        public Hashtable ReadAfterWindow(QueryPin pin, ProcessMetadata query, ProcessMetadataAccount owner,
+            long handle, bool visible)
+        {
+            // Bracket PID-only session and window calls with liveness on the retained process.
+            RequireAlive(pin);
+            return new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                { "pid", query.Pid }, { "parentPid", query.ParentPid }, { "startedUtc", query.StartedUtc },
+                { "session", query.Session }, { "exe", query.Exe }, { "commandLine", query.CommandLine },
+                { "account", owner.Domain + "\\" + owner.User },
+                { "handle", handle }, { "visible", visible }, { "windowPid", handle > 0 ? query.Pid : 0 }
+            };
         }
 
         internal static ProcessMetadataException QueryType(string field, Type observed)

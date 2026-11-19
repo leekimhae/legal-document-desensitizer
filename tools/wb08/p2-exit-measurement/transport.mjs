@@ -10,6 +10,8 @@ export const run = 'p2-exit-measurement-20261119-01';
 export const task = 'WB08-P2-EXIT-MEASUREMENT-20261119-01';
 export const guestRoot = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + run;
 export const reviewedCommit = '27834cfc66ad1a3152ce0353b8de44c97c5b5d89';
+const preparedCommit = '3044f9c1afcd7d8ecafcd7abad3dd3372d02c8d5';
+const probePin = '2effada640d2b5bcd55e795f82bed4513fd9dca609c887959f24d27aefa0cbc2';
 export const reviewedSourcePins = Object.freeze({
   'recorder.ps1':'fd8ab2cee8362c017215ee020ed6f58c34e22157373e2135f79b111a48102409',
   'runner.ps1':'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e',
@@ -89,13 +91,21 @@ export function original12Gate(directory = twelfthRoot) {
     close.originalCloseStatus===result.close.status && close.samePidStartExitVerified===false);
 }
 
+function reviewedBlob(revision, file, digest) {
+  const blob = spawnSync('git',['cat-file','blob',revision+':'+file],{
+    cwd:sourceDir,windowsHide:true,timeout:10000,
+  });
+  assert.equal(blob.status,0,'EXIT_REVIEWED_SOURCE_UNAVAILABLE');
+  assert.equal(sha(blob.stdout),digest,'EXIT_REVIEWED_SOURCE_PIN');
+  return blob.stdout;
+}
+
 export function sourceInputs() {
   original12Gate();
-  const inputs = {'probe.ps1':plainFile(path.join(sourceDir,'probe.ps1'))};
+  // Replay the original one-use closure using the reviewed and prepared Git objects.
+  const inputs = {'probe.ps1':reviewedBlob(preparedCommit,'tools/wb08/p2-exit-measurement/probe.ps1',probePin)};
   for (const [name,digest] of Object.entries(reviewedSourcePins)) {
-    const bytes = plainFile(path.join(sourceDir,'../p2-recorder',name));
-    assert.equal(sha(bytes),digest,'EXIT_REVIEWED_SOURCE_PIN');
-    inputs[name] = bytes;
+    inputs[name] = reviewedBlob(reviewedCommit,'tools/wb08/p2-recorder/'+name,digest);
   }
   return inputs;
 }

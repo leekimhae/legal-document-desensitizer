@@ -21,14 +21,16 @@ function Get-P2ProviderRole([string]$Line,[string]$Install,[string]$Exe,$Project
  $detail=@{metadataSubstage='ARGUMENT_ROLE';reasonCode='SOURCE_EXCEPTION';fieldCode='ARGUMENT_TEXT';observedClrType='System.String'}
  try {
   if([string]::IsNullOrWhiteSpace($Line)){$detail.reasonCode='P2_PROVIDER_ARGUMENTS_UNAVAILABLE';throw 'P2_PROVIDER_ARGUMENTS_UNAVAILABLE'}
-  $cmd=Join-Path $env:SystemRoot 'System32\cmd.exe';$electron=Join-Path $Install 'runtime\electron\electron.exe'
+  $cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
   if($Exe.Equals($cmd,[StringComparison]::OrdinalIgnoreCase)){
-   $prefix='^\s*(?:"'+[regex]::Escape($cmd)+'"|'+[regex]::Escape($cmd)+')\s+'
-   if($Line-cmatch($prefix+'/d\s+/c\s+start-portable\.cmd\s*$')){return 'CMD'}
-  }elseif($Exe.Equals($electron,[StringComparison]::OrdinalIgnoreCase)){
-   $prefix='^\s*(?:"'+[regex]::Escape($electron)+'"|'+[regex]::Escape($electron)+')\s+'
-   foreach($pair in @(@('BOOTSTRAP',(Join-Path $Install 'tools\portable-start.mjs')),@('GUI',$Install))){$arg=[regex]::Escape($pair[1]);if($Line-cmatch($prefix+'(?:"'+$arg+'"|'+$arg+')\s*$')){return $pair[0]}}
-   if($Line-cmatch$prefix-and$Line-match'(?i)(?:^|\s)--type(?:=|\s)(?:renderer|gpu-process|utility|crashpad-handler)(?:\s|$)'){return 'IGNORE'}
+   if([Wb08.P2Recorder.NativeRecorderProjection]::MatchesCmdRole($Line,$cmd)){return 'CMD'}
+  }else{
+   $electron=Join-Path $Install 'runtime\electron\electron.exe'
+   if($Exe.Equals($electron,[StringComparison]::OrdinalIgnoreCase)){
+    $prefix='^\s*(?:"'+[regex]::Escape($electron)+'"|'+[regex]::Escape($electron)+')\s+'
+    foreach($pair in @(@('BOOTSTRAP',(Join-Path $Install 'tools\portable-start.mjs')),@('GUI',$Install))){$arg=[regex]::Escape($pair[1]);if($Line-cmatch($prefix+'(?:"'+$arg+'"|'+$arg+')\s*$')){return $pair[0]}}
+    if($Line-cmatch$prefix-and$Line-match'(?i)(?:^|\s)--type(?:=|\s)(?:renderer|gpu-process|utility|crashpad-handler)(?:\s|$)'){return 'IGNORE'}
+   }
   }
   $detail.reasonCode='P2_PROVIDER_ROLE_UNAPPROVED';throw 'P2_PROVIDER_ROLE_UNAPPROVED'
  } catch {& $Projection.Annotate $_ $detail $Projection.Store;throw}
@@ -41,64 +43,71 @@ function Read-P2MetadataWarmupClock($Budget,$SegmentStart=$null) {
  if($null-ne$Budget.start-and$now-$Budget.start-gt$Budget.totalMs){throw 'P2_PROVIDER_WARMUP_TOTAL_LAGGED'}
  return [long]$now
 }
-function Invoke-P2NativeMetadataWarmup($Context,$ReadClock=${function:Read-P2MetadataWarmupClock},$Provider=$null) {
+function Invoke-P2NativeMetadataWarmup($Context,$ReadClock=${function:Read-P2MetadataWarmupClock},$Timing) {
  $ErrorActionPreference='Stop'
  if($Context.metadataWarmupUsed){throw 'P2_PROVIDER_WARMUP_ALREADY_USED'}
  $Context.metadataWarmupUsed=$true
  # Three measured sources, each limited by the existing call limit and at most 100 ms.
  $limit=[Math]::Min([long]$Context.maxCallMs,[long]100)
- $budget=@{Clock=$Context.dependencies.Clock;ReadClock=$ReadClock;start=$null;last=$null;segmentMs=$limit;totalMs=3*$limit}
- $budget.start=& $ReadClock $budget
- $self=$Context.dependencies.CurrentPid
- if($null-ne$Context.ProcessMetadataReader){
-  $pin=& $Context.AcquirePin $Context $self
-  $sourceFailed=$false
-  try{
-   $Context.warmupBudget=$budget
-   try{$metadata=& $Provider.Metadata $pin $null}finally{$Context.warmupBudget=$null}
-   $null=& $ReadClock $budget
-   $warmState=& $Context.NewState $Context.config
-   # Replay one private frame with the existing self pin and already read metadata.
-   $row=[pscustomobject]@{pid=$self;parentPid=$metadata.parentPid;name='cmd.exe'}
-   $frameProvider=$Provider.Clone()
-   $frameProvider.Snapshot={[pscustomobject]@{complete=$true;rows=@($row);error=$null;errors=@()}}.GetNewClosure()
-   $frameProvider.Pin={$pin}.GetNewClosure()
-   $frameProvider.Metadata={$metadata}.GetNewClosure()
-   & $Context.ReadFrame $warmState $frameProvider
-   $segmentStart=& $ReadClock $budget
-   & $Context.UpdateExits $warmState $frameProvider
-   $node=$warmState.nodes[0]
-   if($node.exited-isnot[bool]-or$node.exited-or$node.exitSource-cne'RETAINED_QUERY_PIN_EXIT_CONTRACT'){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
-   $null=& $ReadClock $budget $segmentStart
+ $timer=$null
+ if($null-ne$Timing){$timer=[Wb08.P2Recorder.MetadataWarmupTiming]::new()}
+ $budget=@{Clock=$Context.dependencies.Clock;ReadClock=$ReadClock;start=$null;last=$null;segmentMs=$limit;totalMs=3*$limit;timer=$timer}
+ try{
+  $budget.start=& $ReadClock $budget
+  $self=$Context.dependencies.CurrentPid
+  if($null-ne$Context.ProcessMetadataReader){
+   if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
+   $pin=& $Context.AcquirePin $Context $self
+   $sourceFailed=$false
+   try{
+    if($null-ne$timer){$timer.Record('AcquirePin',$at);$at=[Diagnostics.Stopwatch]::GetTimestamp()}
+    $null=& $Context.ReadMetadata $Context $pin $null $budget
+    if($null-ne$timer){$timer.Record('ProviderMetadata',$at)}
+    $segmentStart=& $ReadClock $budget
+    if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
+    $proof=& $Context.ReadExit $Context $pin
+    if($null-ne$timer){$timer.Record('ExitProof',$at)}
+    if($proof.checked-isnot[bool]-or!$proof.checked-or$proof.exited-isnot[bool]-or$proof.exited-or$null-ne$proof.exitUtc){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
+    $null=& $ReadClock $budget $segmentStart
+   }
+   catch{$sourceFailed=$true;throw}
+   finally{
+    if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
+    try{& $Context.ReleaseTemporaryPin $Context $pin}catch{if(!$sourceFailed){throw}}
+    finally{if($null-ne$timer){$timer.Record('ReleaseTemporaryPin',$at)}}
+   }
+  }else{
+   $raw=& $Context.dependencies.ReadMetadata $self $budget
+   if($null-eq$raw-or$raw.pid-isnot[int]-or$raw.pid-ne$self-or$raw.account-cne$Context.account-or$raw.session-ne$Context.session){throw 'P2_PROVIDER_WARMUP_IDENTITY_UNPROVEN'}
   }
-  catch{$sourceFailed=$true;throw}
-  finally{try{& $Context.ReleaseTemporaryPin $Context $pin}catch{if(!$sourceFailed){throw}}}
- }else{
-  $raw=& $Context.dependencies.ReadMetadata $self $budget
-  if($null-eq$raw-or$raw.pid-isnot[int]-or$raw.pid-ne$self-or$raw.account-cne$Context.account-or$raw.session-ne$Context.session){throw 'P2_PROVIDER_WARMUP_IDENTITY_UNPROVEN'}
+  $null=& $ReadClock $budget
+ }finally{
+  if($null-ne$timer){$Timing.Value=$timer.Finish()}
  }
- $null=& $ReadClock $budget
  return $true
 }
 function Read-P2RetainedMetadata($Context,$Pin,$Warmup=$null){
  $ErrorActionPreference='Stop'
  $detail=@{metadataSubstage='SOURCE_QUERY';reasonCode='SOURCE_EXCEPTION';fieldCode='PIN';observedClrType=$null;cachedPinStartedUtc=$Pin.StartedUtc}
  try {
-  if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
+  $timer=$null;if($null-ne$Warmup){$timer=$Warmup.timer;$segmentStart=& $Warmup.ReadClock $Warmup}
+  if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
   $query=$Context.ProcessMetadataReader.ReadQuery($Pin)
+  if($null-ne$timer){$timer.Record('Query',$at)}
   if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
   $detail.metadataSubstage='SOURCE_OWNER';$detail.fieldCode='OWNER_STATUS'
   if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
+  if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
   $owner=$Context.ProcessMetadataReader.ReadOwner($Pin)
+  if($null-ne$timer){$timer.Record('Owner',$at)}
   if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
   $detail.metadataSubstage='SOURCE_WINDOW';$detail.fieldCode='WINDOW_API'
   if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
+  if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
   $window=[Wb08.P2Recorder.WindowMetadataReader]::Read($Context.WindowApi,$Pin.Pid)
+  if($null-ne$timer){$timer.Record('WindowApi',$at)}
   if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
-  # Bracket PID-only session and window calls with liveness on the retained process.
-  $Context.ProcessMetadataReader.RequireAlive($Pin)
-  $handle=$window.Handle
-  @{pid=$query.Pid;parentPid=$query.ParentPid;startedUtc=$query.StartedUtc;session=$query.Session;exe=$query.Exe;account=($owner.Domain+'\'+$owner.User);commandLine=$query.CommandLine;handle=$handle;visible=$window.Visible;windowPid=$(if($handle-gt0){$query.Pid}else{0})}
+  $Context.ProcessMetadataReader.ReadAfterWindow($Pin,$query,$owner,$window.Handle,$window.Visible)
  } catch {
   $e=& $Context.FindException $_
   if($e-is[Wb08.P2Recorder.ProcessMetadataException]){
@@ -165,53 +174,66 @@ function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$
   [pscustomobject]@{pid=[int]$ids.ProcessId;parentPid=[int]$ids.ParentProcessId;startedUtc=$born.ToUniversalTime().ToString('o');session=[int]$ids.SessionId;exe=$exe;account=($domain+'\'+$user);commandLine=$commandLine;handle=$handle;visible=[bool]$window.Visible;windowPid=$(if($handle-gt0){$ProcessId}else{0})}
  } catch {& $Projection.Annotate $_ $detail $Projection.Store;throw}
 }
+function Read-P2LegacyMetadataBinding($Context,$Pin,$PinStartedUtc,$Detail){
+ $raw=& $Context.dependencies.ReadMetadata $Pin.Pid
+ $safe=@{};$fields=@{pid='PID';parentPid='PARENT_PID';startedUtc='BIRTH_UTC';account='ACCOUNT';session='SESSION';exe='EXE';commandLine='ARGUMENT_TEXT';handle='HWND';visible='VISIBLE';windowPid='WINDOW_PID'}
+ foreach($key in @('pid','parentPid','startedUtc','account','session','exe','commandLine','handle','visible','windowPid')){
+  $detail.fieldCode=$fields[$key];$safe[$key]=& $Context.ReadProperty $raw $key
+ }
+ $detail.metadataSubstage='IDENTITY_BIND';$badField=$null
+ if($safe.pid-isnot[int]-or$safe.pid-ne$Pin.Pid){$badField='PID';$badValue=$safe.pid}
+ elseif($safe.parentPid-isnot[int]-or$safe.parentPid-lt0){$badField='PARENT_PID';$badValue=$safe.parentPid}
+ elseif($safe.startedUtc-isnot[string]){$badField='BIRTH_UTC';$badValue=$safe.startedUtc}
+ elseif($safe.account-isnot[string]-or$safe.account-cne$Context.account){$badField='ACCOUNT';$badValue=$safe.account}
+ elseif($safe.session-isnot[int]-or$safe.session-ne$Context.session){$badField='SESSION';$badValue=$safe.session}
+ elseif($safe.exe-isnot[string]){$badField='EXE';$badValue=$safe.exe}
+ elseif($safe.commandLine-isnot[string]){$badField='ARGUMENT_TEXT';$badValue=$safe.commandLine}
+ elseif($safe.visible-isnot[bool]){$badField='VISIBLE';$badValue=$safe.visible}
+ elseif(($safe.handle-isnot[int]-and$safe.handle-isnot[long])-or$safe.handle-lt0){$badField='HWND';$badValue=$safe.handle}
+ elseif($safe.windowPid-isnot[int]){$badField='WINDOW_PID';$badValue=$safe.windowPid}
+ if($null-ne$badField){$detail.fieldCode=$badField;$detail.observedClrType=& $Context.TypeOf $badValue;$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw $detail.reasonCode}
+ $detail.fieldCode='BIRTH_UTC';$detail.cachedPinStartedUtc=$pinStartedUtc
+ if($safe.startedUtc-cne$pinStartedUtc){
+  $detail.observedClrType='System.String'
+  # The legacy injected source can round FILETIME to whole microseconds.
+  $born=[DateTime]::ParseExact($safe.startedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
+  if($born.Kind-ne[DateTimeKind]::Utc-or[math]::Abs(($Pin.BirthUtc()-$born).Ticks)-gt9){$detail.reasonCode='P2_PROVIDER_BIRTH_RACED';throw $detail.reasonCode}
+ }
+ return $safe
+}
 function Read-P2ProviderMetadata($Context,$Pin,$Row,$Warmup=$null){
  $ErrorActionPreference='Stop'
- $null=$Context.ClearStore.Invoke($Context.Projection.Store,@())
+ if($null-eq$Context.ClearStore){$Context.Projection.Store=@{}}
+ else{$null=$Context.ClearStore.Invoke($Context.Projection.Store,@())}
  $detail=@{metadataSubstage='IDENTITY_BIND';reasonCode='SOURCE_EXCEPTION';fieldCode='PIN';observedClrType=$null}
  try {
   if($Pin-isnot[Wb08.P2Recorder.QueryPin]-or!$Pin.IdentityVerified-or$Pin.IsClosed){$detail.reasonCode='P2_PROVIDER_PIN_REQUIRED';throw 'P2_PROVIDER_PIN_REQUIRED'}
   $detail.metadataSubstage='PROPERTY_READ';$detail.fieldCode='IDENTITY'
+  $pinStartedUtc=$Pin.StartedUtc
   if($null-ne$Context.ProcessMetadataReader){
-   # This hashtable is assembled exclusively from the typed retained-handle readers.
+   # The native shape is assembled exclusively from the typed retained-handle readers.
    $safe=& $Context.ReadRetainedMetadata $Context $Pin $Warmup
-  }else{
-   $raw=& $Context.dependencies.ReadMetadata $Pin.Pid
-   $safe=@{};$fields=@{pid='PID';parentPid='PARENT_PID';startedUtc='BIRTH_UTC';account='ACCOUNT';session='SESSION';exe='EXE';commandLine='ARGUMENT_TEXT';handle='HWND';visible='VISIBLE';windowPid='WINDOW_PID'}
-   foreach($key in @('pid','parentPid','startedUtc','account','session','exe','commandLine','handle','visible','windowPid')){
-    $detail.fieldCode=$fields[$key];$safe[$key]=& $Context.ReadProperty $raw $key
+   $failed=[Wb08.P2Recorder.ProcessMetadataReader]::BindingFailure($safe,$Pin,$Context.account,$Context.session)
+   if($null-ne$failed){
+    $detail.metadataSubstage='IDENTITY_BIND';$detail.fieldCode=$failed
+    switch -CaseSensitive ($failed) {
+     'BIRTH_UTC' {$detail.cachedPinStartedUtc=$pinStartedUtc;$detail.observedClrType='System.String';$detail.reasonCode='P2_PROVIDER_BIRTH_RACED'}
+     'WINDOW_API' {$detail.cachedPinStartedUtc=$pinStartedUtc;$detail.reasonCode='P2_PROVIDER_WINDOW_RACED'}
+     'ACCOUNT' {$detail.observedClrType='System.String';$detail.reasonCode='P2_PROVIDER_METADATA_INVALID'}
+     default {$detail.observedClrType='System.Int32';$detail.reasonCode='P2_PROVIDER_METADATA_INVALID'}
+    }
+    throw $detail.reasonCode
    }
-  }
-  $detail.metadataSubstage='IDENTITY_BIND';$badField=$null
-  if($safe.pid-isnot[int]-or$safe.pid-ne$Pin.Pid){$badField='PID';$badValue=$safe.pid}
-  elseif($safe.parentPid-isnot[int]-or$safe.parentPid-lt0){$badField='PARENT_PID';$badValue=$safe.parentPid}
-  elseif($safe.startedUtc-isnot[string]){$badField='BIRTH_UTC';$badValue=$safe.startedUtc}
-  elseif($safe.account-isnot[string]-or$safe.account-cne$Context.account){$badField='ACCOUNT';$badValue=$safe.account}
-  elseif($safe.session-isnot[int]-or$safe.session-ne$Context.session){$badField='SESSION';$badValue=$safe.session}
-  elseif($safe.exe-isnot[string]){$badField='EXE';$badValue=$safe.exe}
-  elseif($safe.commandLine-isnot[string]){$badField='ARGUMENT_TEXT';$badValue=$safe.commandLine}
-  elseif($safe.visible-isnot[bool]){$badField='VISIBLE';$badValue=$safe.visible}
-  elseif(($safe.handle-isnot[int]-and$safe.handle-isnot[long])-or$safe.handle-lt0){$badField='HWND';$badValue=$safe.handle}
-  elseif($safe.windowPid-isnot[int]){$badField='WINDOW_PID';$badValue=$safe.windowPid}
-  if($null-ne$badField){$detail.fieldCode=$badField;$detail.observedClrType=& $Context.TypeOf $badValue;$detail.reasonCode='P2_PROVIDER_METADATA_INVALID';throw $detail.reasonCode}
-  $detail.fieldCode='BIRTH_UTC';$pinStartedUtc=$Pin.StartedUtc
+   # The self pin binds PowerShell. CMD/Electron roles and snapshot rows
+   # are evaluated on the real observation.
+   if($null-ne$Warmup){return}
+  }else{$safe=& $Context.ReadLegacyBinding $Context $Pin $pinStartedUtc $detail}
+  $detail.metadataSubstage='IDENTITY_BIND'
   $detail.cachedPinStartedUtc=$pinStartedUtc
-  if($safe.startedUtc-cne$pinStartedUtc){
-   $detail.observedClrType='System.String'
-   # The legacy injected source can round FILETIME to whole microseconds.
-   if($null-ne$Context.ProcessMetadataReader){$detail.reasonCode='P2_PROVIDER_BIRTH_RACED';throw $detail.reasonCode}
-   $born=[DateTime]::ParseExact($safe.startedUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
-   if($born.Kind-ne[DateTimeKind]::Utc-or[math]::Abs(($Pin.BirthUtc()-$born).Ticks)-gt9){$detail.reasonCode='P2_PROVIDER_BIRTH_RACED';throw $detail.reasonCode}
-  }
   $detail.fieldCode='ROW_BINDING';$detail.observedClrType=$null
   if($null-ne$Row-and($Row.pid-isnot[int]-or$Row.pid-ne$safe.pid-or$Row.parentPid-isnot[int]-or$Row.parentPid-ne$safe.parentPid-or$Row.name-isnot[string]-or!([IO.Path]::GetFileName($safe.exe)).Equals($Row.name,[StringComparison]::OrdinalIgnoreCase))){$detail.reasonCode='P2_PROVIDER_ROW_RACED';throw 'P2_PROVIDER_ROW_RACED'}
   $detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
-  if(($safe.handle-gt0-and(!$safe.visible-or$safe.windowPid-ne$Pin.Pid))-or($safe.handle-eq0-and($safe.visible-or$safe.windowPid-ne0))){$detail.reasonCode='P2_PROVIDER_WINDOW_RACED';throw 'P2_PROVIDER_WINDOW_RACED'}
-  if($null-ne$Warmup){
-   # Exercise the CMD projection on private data derived from our own temporary pin.
-   $safe.exe=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
-   $safe.commandLine='"'+$safe.exe+'" /d /c start-portable.cmd'
-  }
+  if($null-eq$Context.ProcessMetadataReader-and(($safe.handle-gt0-and(!$safe.visible-or$safe.windowPid-ne$Pin.Pid))-or($safe.handle-eq0-and($safe.visible-or$safe.windowPid-ne0)))){$detail.reasonCode='P2_PROVIDER_WINDOW_RACED';throw 'P2_PROVIDER_WINDOW_RACED'}
   $detail.metadataSubstage='ARGUMENT_ROLE';$detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType='System.String'
   $role=& $Context.GetRole $safe.commandLine $Context.install $safe.exe $Context.Projection
   $detail.metadataSubstage='IDENTITY_BIND';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
@@ -311,24 +333,26 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  }elseif(!$Dependencies.ContainsKey('ReadMetadata')){throw 'P2_PROVIDER_DEPENDENCIES_INCOMPLETE'}
  elseif($Dependencies.ReadMetadata-isnot[scriptblock]){throw 'P2_PROVIDER_DEPENDENCIES_INVALID'}
  # This optional internal seam shares storage only, never foreign callbacks or ETS.
+ $clearStore=$null
  try {
   $getType=[object].GetMethod('GetType');$item=[hashtable].GetProperty('Item')
   if($getType.Invoke($Dependencies,@())-eq[hashtable]) {
    $hint=$item.GetValue($Dependencies,@('MetadataProjection'))
    if($null-ne$hint-and$getType.Invoke($hint,@())-eq[hashtable]) {
     $store=$item.GetValue($hint,@('Store'))
-    if($null-ne$store-and$getType.Invoke($store,@())-eq[hashtable]){$projection.Store=$store}
+    if($null-ne$store-and$getType.Invoke($store,@())-eq[hashtable]){$projection.Store=$store;$clearStore=[hashtable].GetMethod('Clear')}
    }
   }
  } catch {} # A malformed optional hint must not change source behavior.
  $deps=@{};foreach($key in $Dependencies.Keys){$deps[$key]=$Dependencies[$key]}
- $context=@{dependencies=$deps;install=$install;account=$account;session=$session;maxCallMs=$maxCall;pins=[Collections.Generic.List[object]]::new();recoveryPins=[Collections.Generic.List[object]]::new();snapshots=[Collections.Generic.List[object]]::new();Projection=$projection;TypeOf=$projection.TypeOf;Annotate=$projection.Annotate;Lookup=$projection.Lookup;ProcessMetadataReader=$metadataReader;WindowApi=$deps.WindowApi;ExitStore=@{};ClearStore=[hashtable].GetMethod('Clear')}
+ $context=@{dependencies=$deps;install=$install;account=$account;session=$session;maxCallMs=$maxCall;pins=[Collections.Generic.List[object]]::new();recoveryPins=[Collections.Generic.List[object]]::new();snapshots=[Collections.Generic.List[object]]::new();Projection=$projection;TypeOf=$projection.TypeOf;Annotate=$projection.Annotate;Lookup=$projection.Lookup;ProcessMetadataReader=$metadataReader;WindowApi=$deps.WindowApi;ExitStore=@{};ClearStore=$clearStore}
  # Closures may outlive a local runspace-loader scope. Capture helpers explicitly,
  # rather than resolving their names from GetNewClosure's dynamic module.
  foreach($pair in @(@('FindException','Get-P2ProviderException'),@('AddRecovery','Add-P2ProviderRecovery'),@('ReadProperty','Read-P2RecorderProperty'),@('GetRole','Get-P2ProviderRole'),@('GetError','Get-P2RecorderError'),@('ReadMetadata','Read-P2ProviderMetadata'),@('ReadExit','Read-P2ProviderExit'),@('ReleasePin','Release-P2ProviderPin'),@('ReadRemaining','Read-P2ProviderRemaining'))){$context[$pair[0]]=(Get-Command $pair[1] -CommandType Function).ScriptBlock}
  $context.AcquirePin=${function:New-P2ProviderPin}
  $context.ReleaseTemporaryPin=${function:Release-P2ProviderTemporaryPin}
  $context.ReadRetainedMetadata=${function:Read-P2RetainedMetadata}
+ $context.ReadLegacyBinding=${function:Read-P2LegacyMetadataBinding}
  $provider=@{
   Clock={& $context.dependencies.Clock}.GetNewClosure();UtcNow={& $context.dependencies.UtcNow}.GetNewClosure()
   Probe={
@@ -343,7 +367,7 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
    [pscustomobject]@{complete=$frame.Complete;rows=@(foreach($row in $frame.Rows){@{pid=$row.Pid;parentPid=$row.ParentPid;name=$row.Name}});error=$null;errors=@()}
   }.GetNewClosure()
   Pin={param($row)& $context.AcquirePin $context $row.pid}.GetNewClosure()
-  Metadata={param($pin,$row)& $context.ReadMetadata $context $pin $row $context.warmupBudget}.GetNewClosure()
+  Metadata={param($pin,$row)& $context.ReadMetadata $context $pin $row}.GetNewClosure()
   MetadataFailureLookup={param($record)& $context.Lookup $record $context.Projection.Store}.GetNewClosure()
   Exit={param($pin)& $context.ReadExit $context $pin}.GetNewClosure()
   ExitFailureLookup={param($record)& $context.Lookup $record $context.ExitStore}.GetNewClosure()
@@ -353,13 +377,8 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  }
  if($null-ne$metadataReader) {
   $context.metadataWarmupUsed=$false
-  $context.config=@{install=$install;account=$account;session=$session;maxCallMs=$maxCall;pollMs=20;maxGapMs=100;maxCaptureMs=1500;maxFrames=1;maxPins=1;maxRecords=4}
-  $context.NewState=${function:New-P2RecorderState}
-  $context.ReadFrame=${function:Read-P2RecorderFrame}
-  $context.UpdateExits=${function:Update-P2RecorderExits}
   $warmup=${function:Invoke-P2NativeMetadataWarmup};$readClock=${function:Read-P2MetadataWarmupClock}
-  $warmProvider=@{Clock=$provider.Clock;UtcNow=$provider.UtcNow;Metadata=$provider.Metadata;Exit=$provider.Exit;ExitFailureLookup=$provider.ExitFailureLookup}
-  $provider.MetadataWarmup={& $warmup $context $readClock $warmProvider}.GetNewClosure()
+  $provider.MetadataWarmup={param([ref]$timing) & $warmup $context $readClock $timing}.GetNewClosure()
  }
  return $provider
 }

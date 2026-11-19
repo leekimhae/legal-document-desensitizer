@@ -364,14 +364,71 @@ $api=[ProviderMetadataFake]::new();$window=[ProviderWindowFake]::new()
 $deps.Remove('ReadMetadata');$deps.ProcessMetadataApi=$api;$deps.WindowApi=$window
 $deps.Clock={if($api.Images-gt0){[long]101}else{[long]0}}.GetNewClosure()
 $p=New-P2NativeProvider $config $deps
-$errorCode=$null;try{$null=& $p.MetadataWarmup}catch{$errorCode=$_.Exception.Message}
+$timing=$null;$errorCode=$null;try{$null=& $p.MetadataWarmup ([ref]$timing)}catch{$errorCode=$_.Exception.Message}
 $again=$null;try{$null=& $p.MetadataWarmup}catch{$again=$_.Exception.Message}
-@{errorCode=$errorCode;again=$again;query=$api.Images;owner=$api.Opens;window=$window.Reads;pinCloses=$query.Closes;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+@{errorCode=$errorCode;again=$again;query=$api.Images;owner=$api.Opens;window=$window.Reads;pinCloses=$query.Closes;remaining=(&$p.Remaining);timing=$timing}|ConvertTo-Json -Depth 8
 `);
  assert.equal(r.errorCode,'P2_PROVIDER_WARMUP_SOURCE_LAGGED');
  assert.equal(r.again,'P2_PROVIDER_WARMUP_ALREADY_USED');
  assert.deepEqual([r.query,r.owner,r.window,r.pinCloses],[1,0,0,1]);
+ assert.deepEqual(Object.keys(r.timing),['AcquirePin','Query','Owner','WindowApi','ProviderMetadata','ExitProof','ReleaseTemporaryPin','Total']);
+ for (const key of ['AcquirePin','Query','ReleaseTemporaryPin','Total']) assert.ok(Number.isFinite(r.timing[key]));
+ for (const key of ['Owner','WindowApi','ProviderMetadata','ExitProof']) assert.equal(r.timing[key],null);
  assert.deepEqual(r.remaining,{complete:true,remaining:[],error:null,errors:[]});safe(r);
+});
+
+test('retained warmup rejects a different account or session before EXIT and releases the pin', () => {
+ const result=run(String.raw`
+$cases=@(foreach($wrong in @('ACCOUNT','SESSION')){
+ $query=[ProviderQueryFake]::new();$api=[ProviderMetadataFake]::new()
+ if($wrong-ceq'ACCOUNT'){$api.User='PRIVATE_OTHER_USER'}else{$api.SessionValue=2}
+ $deps.QueryApi=$query;$deps.Remove('ReadMetadata');$deps.ProcessMetadataApi=$api;$deps.WindowApi=[ProviderWindowFake]::new()
+ $p=New-P2NativeProvider $config $deps
+ $note=$null;$timing=$null;$utcBefore=$clock.utcCalls
+ try{$null=& $p.MetadataWarmup ([ref]$timing)}catch{$note=& $p.MetadataFailureLookup $_}
+ @{note=$note;exit=$timing.ExitProof;utcCalls=($clock.utcCalls-$utcBefore);closed=$query.Closes;tokens=$api.Outstanding;remaining=(&$p.Remaining)}
+})
+$cases | ConvertTo-Json -Depth 8
+`);
+ for(const [index,item] of result.entries()){
+  assert.equal(item.note.metadataSubstage,'IDENTITY_BIND');
+  assert.equal(item.note.reasonCode,'P2_PROVIDER_METADATA_INVALID');
+  assert.equal(item.note.fieldCode,['ACCOUNT','SESSION'][index]);
+  assert.equal(item.exit,null);
+  assert.deepEqual([item.utcCalls,item.closed,item.tokens],[0,1,0]);
+  assert.deepEqual(item.remaining,{complete:true,remaining:[],error:null,errors:[]});
+ }
+ safe(result);
+});
+
+test('native CMD node projection binds the snapshot and seven-digit birth, with diagnostics on drift', () => {
+ const result=run(String.raw`
+$p=New-P2NativeProvider $config $deps
+$pin=& $p.Pin @{pid=71}
+$config.pollMs=20;$config.maxGapMs=100;$config.maxCaptureMs=1500;$config.maxFrames=1;$config.maxPins=1;$config.maxRecords=4
+$s=New-P2RecorderState $config;$s.stage='METADATA';$s.lastClock=[long]14;$s.metadataDiagnostic=@{}
+$cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
+$meta=@{mainPid=71;startedUtc=$pin.StartedUtc;parentPid=90;account=$config.account;session=1;exe=$cmd;role='CMD';argumentKind='START_PORTABLE';handle=[long]0;visible=$false}
+$row=@{pid=71;parentPid=90;name='cmd.exe'}
+try{
+ $node=ConvertTo-P2RecorderNode $s $meta $pin $row
+ $cases=@(foreach($broken in @('parent','birth','kind')){
+  $data=$meta.Clone();$item=$row.Clone()
+  switch($broken){'parent'{$item.parentPid=91};'birth'{$data.startedUtc='2026-11-17T00:00:00.0000001Z'};'kind'{$data.argumentKind='OTHER'}}
+  try{$null=ConvertTo-P2RecorderNode $s $data $pin $item;throw 'FIXTURE_ACCEPTED_DRIFT'}
+  catch{@{reason=$_.Exception.Message;field=$s.metadataDiagnostic.fieldCode}}
+ })
+ @{role=$node.role;observed=$node.observedMs;birth=$node.startedUtc;failures=$cases} | ConvertTo-Json -Depth 8
+}finally{$null=& $p.Release $pin}
+`);
+ assert.equal(result.role,'CMD');
+ assert.equal(result.observed,14);
+ assert.equal(result.birth,'2026-11-17T00:00:00.0000000Z');
+ assert.deepEqual(result.failures,[
+  {reason:'P2_RECORDER_SNAPSHOT_IDENTITY_RACED',field:'ROW_BINDING'},
+  {reason:'P2_RECORDER_IDENTITY_INVALID',field:'BIRTH_UTC'},
+  {reason:'P2_RECORDER_ROLE_INVALID',field:'ARGUMENT_KIND'},
+ ]);
 });
 
 test('injected CIM and window properties are read once and only validated values are projected',()=>{

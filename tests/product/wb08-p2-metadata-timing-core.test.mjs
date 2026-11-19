@@ -3,9 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 
 const source=path.resolve('tools/wb08/p2-metadata-timing/timing.ps1');
-const provider=path.resolve('tools/wb08/p2-recorder/provider.ps1');
+const archivedTools=path.resolve('artifacts/WB-08/p2-metadata-timing-20261118-01/tools');
+const provider=path.join(archivedTools,'provider.ps1');
+const archivedTiming=path.join(archivedTools,'timing.ps1');
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const q=s=>"'"+s.replaceAll("'","''")+"'";
 const seed=String.raw`
 $state=@{ms=[long]0;query=0;owner=0;window=0;mode='normal';properties=@();sameOwner=$false;sameWindow=$false}
@@ -15,9 +19,9 @@ $owner={param($Row)$state.owner++;$state.ms+=40;if($state.mode-ceq'owner-error')
 $window={param($Api,$Id)$state.window++;$state.ms+=30;if($state.mode-ceq'window-error'){throw 'PRIVATE_WINDOW'};[pscustomobject]@{safe='PRIVATE_WINDOW_RAW'}}.GetNewClosure()
 $reader={param($Id,$Dependencies,$Projection)$state.ms+=7;$row=& $Dependencies.Query $Id @('fixed');$null=& $Dependencies.Owner $row;$null=& $Dependencies.TimingWindow $Dependencies.WindowApi $Id;$state.ms+=8;$raw=[pscustomobject]@{};foreach($key in @('CommandLine','Title','Value','Handle')){$raw|Add-Member ScriptProperty $key {throw 'PRIVATE_RESULT_GETTER'}};$raw}.GetNewClosure()
 `;
-function ps(body){
- assert.ok(fs.existsSync(source),'P2_TIMING_CORE_NOT_IMPLEMENTED');
- const code=`$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);. ([scriptblock]::Create([IO.File]::ReadAllText(${q(source)},[Text.UTF8Encoding]::new($false,$true))));${seed}${body}`;
+function ps(body,script=source){
+ assert.ok(fs.existsSync(script),'P2_TIMING_CORE_NOT_IMPLEMENTED');
+ const code=`$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);. ([scriptblock]::Create([IO.File]::ReadAllText(${q(script)},[Text.UTF8Encoding]::new($false,$true))));${seed}${body}`;
  const r=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-STA','-EncodedCommand',Buffer.from(code,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000,maxBuffer:1024*1024});
  assert.equal(r.status,0,String(r.error??'')+r.stderr+r.stdout);return JSON.parse(r.stdout.replace(/^\uFEFF/u,''));
 }
@@ -51,12 +55,21 @@ $owner={param($Row)$state.owner++;$state.sameOwner=[object]::ReferenceEquals($Ro
 $window={param($WindowApi,$Id)$state.window++;$state.sameWindow=([object]::ReferenceEquals($WindowApi,$api)-and$Id-eq71);$state.ms+=30;[pscustomobject]@{Handle=[long]0;Visible=$false}}.GetNewClosure()
 `;
 test('default reader reuses the exact pinned native definition with one window-line substitution',()=>{
- const r=ps(fakeApi+`$r=Invoke-P2TimingAttempt -ProcessId 71 -Query $query -Owner $owner -Window $window -Clock $clock -WindowApi $api -ProviderPath ${q(provider)};@{r=$r;properties=$state.properties;ownerSame=$state.sameOwner;windowSame=$state.sameWindow;apiCalls=$api.Calls}|ConvertTo-Json -Depth 8`);
+ const manifestBytes=fs.readFileSync(path.join(archivedTools,'manifest.json'));
+ assert.equal(sha(manifestBytes),'53b82370efce1e33508324b4424b2b737fd0cb69a881137c33ed9673ed386956');
+ const manifest=JSON.parse(manifestBytes);
+ for(const name of ['provider.ps1','recorder.ps1','timing.ps1'])assert.equal(sha(fs.readFileSync(path.join(archivedTools,name))),manifest.files.find(row=>row.name===name).sha256,name);
+ const r=ps(fakeApi+`$r=Invoke-P2TimingAttempt -ProcessId 71 -Query $query -Owner $owner -Window $window -Clock $clock -WindowApi $api -ProviderPath ${q(provider)};@{r=$r;properties=$state.properties;ownerSame=$state.sameOwner;windowSame=$state.sameWindow;apiCalls=$api.Calls}|ConvertTo-Json -Depth 8`,archivedTiming);
  assert.equal(r.r.status,'METADATA_TIMEOUT');assert.deepEqual(r.r.timing,{totalMs:105,queryMs:35,ownerMs:40,windowMs:30,otherMs:0});assert.deepEqual(r.properties,['ProcessId','ParentProcessId','CreationDate','SessionId','ExecutablePath','CommandLine']);assert.equal(r.ownerSame,true);assert.equal(r.windowSame,true);assert.equal(r.apiCalls,0);safe(r.r);
 });
 test('a zero-row query retains native cardinality rejection with no owner or window call',()=>{
- const r=ps(fakeApi+`$query={param($Id,$Properties)$state.query++;$state.ms+=125;return @()}.GetNewClosure();Invoke-P2TimingAttempt -ProcessId 71 -Query $query -Owner $owner -Window $window -Clock $clock -WindowApi $api -ProviderPath ${q(provider)}|ConvertTo-Json -Depth 8`);
+ const r=ps(fakeApi+`$query={param($Id,$Properties)$state.query++;$state.ms+=125;return @()}.GetNewClosure();Invoke-P2TimingAttempt -ProcessId 71 -Query $query -Owner $owner -Window $window -Clock $clock -WindowApi $api -ProviderPath ${q(provider)}|ConvertTo-Json -Depth 8`,archivedTiming);
  assert.equal(r.status,'ERROR');assert.equal(r.errorCode,'P2_PROVIDER_METADATA_UNAVAILABLE');assert.deepEqual(r.calls,{nativeReader:1,query:1,owner:0,window:0});assert.equal(r.timing.totalMs,125);safe(r);
+});
+test('current timing core can instrument the active reader using its validated window API',()=>{
+ const activeProvider=path.resolve('tools/wb08/p2-recorder/provider.ps1');
+ const r=ps(fakeApi+`$r=Invoke-P2TimingAttempt -ProcessId 71 -Query $query -Owner $owner -Window $window -Clock $clock -WindowApi $api -ProviderPath ${q(activeProvider)};@{r=$r;ownerSame=$state.sameOwner;windowSame=$state.sameWindow;apiCalls=$api.Calls}|ConvertTo-Json -Depth 8`);
+ assert.equal(r.r.status,'METADATA_TIMEOUT');assert.deepEqual(r.r.timing,{totalMs:105,queryMs:35,ownerMs:40,windowMs:30,otherMs:0});assert.equal(r.ownerSame,true);assert.equal(r.windowSame,true);assert.equal(r.apiCalls,0);safe(r.r);
 });
 test('normal return missing a stage is an error and the core never retries a native reader',()=>{
  const r=ps(`$reader={param($Id,$Dependencies,$Projection)$null=& $Dependencies.Query $Id @();$null=& $Dependencies.Owner $null};${attempt}|ConvertTo-Json -Depth 8`);

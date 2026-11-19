@@ -55,65 +55,89 @@ function Invoke-P2NativeMetadataWarmup($Context,$ReadClock=${function:Read-P2Met
  $null=& $ReadClock $budget
  return $true
 }
+function New-P2NativeMetadataSources($Cim) {
+ @{
+  Query={param($id,$properties)
+   if($Cim.closed){throw 'P2_PROVIDER_METADATA_SESSION_CLOSED'}
+   if($null-eq$Cim.session){$Cim.session=New-CimSession -ErrorAction Stop}
+   # The local DCOM session resolves Win32_Process by its string Handle key.
+   $key=[Microsoft.Management.Infrastructure.CimInstance]::new('Win32_Process','root/cimv2')
+   try {
+    $key.CimInstanceProperties.Add([Microsoft.Management.Infrastructure.CimProperty]::Create('Handle',$id.ToString([Globalization.CultureInfo]::InvariantCulture),'String','Key'))
+    Get-CimInstance -InputObject $key -CimSession $Cim.session -ErrorAction Stop
+   } catch [Microsoft.Management.Infrastructure.CimException] {
+    # A missing key is the zero-row case. GetOwner still propagates CIM failures.
+    if($_.Exception.NativeErrorCode-ne[Microsoft.Management.Infrastructure.NativeErrorCode]::NotFound){throw}
+   } finally {$key.Dispose()}
+  }.GetNewClosure()
+  Owner={param($c)Invoke-CimMethod -InputObject $c -MethodName GetOwner -CimSession $Cim.session -ErrorAction Stop}.GetNewClosure()
+  WindowApi=[Wb08.P2Recorder.NativeWindowMetadataApi]::new()
+ }
+}
+function Close-P2NativeMetadataSession($Cim) {
+ $Cim.closed=$true
+ if($null-ne$Cim.session){
+  Remove-CimSession -CimSession $Cim.session -ErrorAction Stop
+  $Cim.session=$null
+ }
+}
 function Read-P2NativeMetadata([int]$ProcessId,$Dependencies=$null,$Projection=$null,$Warmup=$null){
  $ErrorActionPreference='Stop'
  if($null-eq$Projection){$Projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}}
  $detail=@{metadataSubstage='SOURCE_SCHEMA';reasonCode='SOURCE_EXCEPTION';fieldCode='PID';observedClrType=(& $Projection.TypeOf $ProcessId)}
+ $ownedCim=$null
  try {
   if($ProcessId-le0){$detail.reasonCode='P2_PROVIDER_METADATA_PID_INVALID';throw 'P2_PROVIDER_METADATA_PID_INVALID'}
-  if($null-eq$Dependencies){$Dependencies=@{Query={param($id,$properties)Get-CimInstance -ClassName Win32_Process -Filter ('ProcessId = '+$id) -Property $properties -ErrorAction Stop};Owner={param($c)Invoke-CimMethod -InputObject $c -MethodName GetOwner -ErrorAction Stop};WindowApi=[Wb08.P2Recorder.NativeWindowMetadataApi]::new()}}
+  if($null-eq$Dependencies){$ownedCim=@{session=$null;closed=$false};$Dependencies=New-P2NativeMetadataSources $ownedCim}
   $detail.metadataSubstage='SOURCE_QUERY';$detail.fieldCode='DEPENDENCIES';$detail.observedClrType=$null
-  $value=$Dependencies.Query;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[scriptblock]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
-  $detail.observedClrType=$null;$value=$Dependencies.Owner;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[scriptblock]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
-  $detail.observedClrType=$null;$value=$Dependencies.WindowApi;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[Wb08.P2Recorder.IWindowMetadataApi]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
+  $query=$Dependencies.Query;$detail.observedClrType=& $Projection.TypeOf $query
+  if($query-isnot[scriptblock]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
+  $detail.observedClrType=$null;$readOwner=$Dependencies.Owner;$detail.observedClrType=& $Projection.TypeOf $readOwner
+  if($readOwner-isnot[scriptblock]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
+  $detail.observedClrType=$null;$windowApi=$Dependencies.WindowApi;$detail.observedClrType=& $Projection.TypeOf $windowApi
+  if($windowApi-isnot[Wb08.P2Recorder.IWindowMetadataApi]){$detail.reasonCode='P2_PROVIDER_METADATA_DEPENDENCIES_INVALID';throw 'P2_PROVIDER_METADATA_DEPENDENCIES_INVALID'}
   $properties=@('ProcessId','ParentProcessId','CreationDate','SessionId','ExecutablePath','CommandLine')
   $detail.fieldCode='QUERY_ROWS';$detail.observedClrType=$null
   if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
-  $rows=@(& $Dependencies.Query $ProcessId $properties)
+  $rows=@(& $query $ProcessId $properties)
   if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
   $detail.observedClrType=& $Projection.TypeOf $rows
   if($rows.Count-ne1){$detail.reasonCode='P2_PROVIDER_METADATA_UNAVAILABLE';throw 'P2_PROVIDER_METADATA_UNAVAILABLE'};$c=$rows[0]
   $detail.metadataSubstage='SOURCE_OWNER';$detail.fieldCode='OWNER_STATUS';$detail.observedClrType=$null
   if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
-  $owner=& $Dependencies.Owner $c
+  $owner=& $readOwner $c
   if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
-  # Keep the original short-circuit getter order; diagnostics reuse each read.
+  # Validate and project the same values in the original first-read order.
   $value=$owner.ReturnValue;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[uint32]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
-  $detail.observedClrType=$null;$value=$owner.ReturnValue;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-ne0){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
-  $detail.fieldCode='OWNER_DOMAIN';$detail.observedClrType=$null;$value=$owner.Domain;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
-  $detail.fieldCode='OWNER_USER';$detail.observedClrType=$null;$value=$owner.User;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
-  $detail.observedClrType=$null;$value=$owner.User;$detail.observedClrType=& $Projection.TypeOf $value
-  if(!$value){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  if($value-isnot[uint32]-or$value-ne0){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.fieldCode='OWNER_DOMAIN';$detail.observedClrType=$null;$domain=$owner.Domain;$detail.observedClrType=& $Projection.TypeOf $domain
+  if($domain-isnot[string]){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
+  $detail.fieldCode='OWNER_USER';$detail.observedClrType=$null;$user=$owner.User;$detail.observedClrType=& $Projection.TypeOf $user
+  if($user-isnot[string]-or!$user){$detail.reasonCode='P2_PROVIDER_OWNER_UNAVAILABLE';throw 'P2_PROVIDER_OWNER_UNAVAILABLE'}
   $detail.metadataSubstage='SOURCE_SCHEMA';$fields=@{ProcessId='PID';ParentProcessId='PARENT_PID';SessionId='SESSION'}
+  $ids=@{}
   foreach($key in @('ProcessId','ParentProcessId','SessionId')){
    $detail.fieldCode=$fields[$key];$detail.observedClrType=$null;$value=$c.$key;$detail.observedClrType=& $Projection.TypeOf $value
-   if($value-isnot[uint32]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
-   $detail.observedClrType=$null;$value=$c.$key;$detail.observedClrType=& $Projection.TypeOf $value
-   if($value-gt[int]::MaxValue){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+   if($value-isnot[uint32]-or$value-gt[int]::MaxValue){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+   $ids[$key]=$value
   }
-  $detail.fieldCode='BIRTH_UTC';$detail.observedClrType=$null;$value=$c.CreationDate;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[DateTime]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
-  $detail.fieldCode='EXE';$detail.observedClrType=$null;$value=$c.ExecutablePath;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
-  $detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType=$null;$value=$c.CommandLine;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
-  $detail.fieldCode='PID';$detail.observedClrType=$null;$value=$c.ProcessId;$detail.observedClrType=& $Projection.TypeOf $value
-  if($value-ne$ProcessId){$detail.reasonCode='P2_PROVIDER_METADATA_PID_RACED';throw 'P2_PROVIDER_METADATA_PID_RACED'}
+  $detail.fieldCode='BIRTH_UTC';$detail.observedClrType=$null;$born=$c.CreationDate;$detail.observedClrType=& $Projection.TypeOf $born
+  if($born-isnot[DateTime]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  $detail.fieldCode='EXE';$detail.observedClrType=$null;$exe=$c.ExecutablePath;$detail.observedClrType=& $Projection.TypeOf $exe
+  if($exe-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  $detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType=$null;$commandLine=$c.CommandLine;$detail.observedClrType=& $Projection.TypeOf $commandLine
+  if($commandLine-isnot[string]){$detail.reasonCode='P2_PROVIDER_METADATA_TYPE';throw 'P2_PROVIDER_METADATA_TYPE'}
+  $detail.fieldCode='PID';$detail.observedClrType=& $Projection.TypeOf $ids.ProcessId
+  if($ids.ProcessId-ne$ProcessId){$detail.reasonCode='P2_PROVIDER_METADATA_PID_RACED';throw 'P2_PROVIDER_METADATA_PID_RACED'}
   $detail.metadataSubstage='SOURCE_WINDOW';$detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
   if($null-ne$Warmup){$segmentStart=& $Warmup.ReadClock $Warmup}
-  $window=[Wb08.P2Recorder.WindowMetadataReader]::Read($Dependencies.WindowApi,$ProcessId)
+  $window=[Wb08.P2Recorder.WindowMetadataReader]::Read($windowApi,$ProcessId)
   if($null-ne$Warmup){$null=& $Warmup.ReadClock $Warmup $segmentStart}
   $detail.metadataSubstage='SOURCE_SCHEMA';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
-  # Original projection/getter order is retained; the private note is scalar-only.
-  [pscustomobject]@{pid=[int]$c.ProcessId;parentPid=[int]$c.ParentProcessId;startedUtc=$c.CreationDate.ToUniversalTime().ToString('o');session=[int]$c.SessionId;exe=$c.ExecutablePath;account=($owner.Domain+'\'+$owner.User);commandLine=$c.CommandLine;handle=[long]$window.Handle;visible=[bool]$window.Visible;windowPid=$(if($window.Handle-gt0){$ProcessId}else{0})}
+  $handle=[long]$window.Handle
+  [pscustomobject]@{pid=[int]$ids.ProcessId;parentPid=[int]$ids.ParentProcessId;startedUtc=$born.ToUniversalTime().ToString('o');session=[int]$ids.SessionId;exe=$exe;account=($domain+'\'+$user);commandLine=$commandLine;handle=$handle;visible=[bool]$window.Visible;windowPid=$(if($handle-gt0){$ProcessId}else{0})}
  } catch {& $Projection.Annotate $_ $detail $Projection.Store;throw}
+ finally {if($null-ne$ownedCim){Close-P2NativeMetadataSession $ownedCim}}
 }
 function Read-P2ProviderMetadata($Context,$Pin,$Row){
  $ErrorActionPreference='Stop'
@@ -180,6 +204,9 @@ function Release-P2ProviderPin($Context,$Pin){
 }
 function Read-P2ProviderRemaining($Context){
  $ErrorActionPreference='Stop';$errors=[Collections.Generic.List[object]]::new()
+ if($null-ne$Context.metadataCim){
+  try{& $Context.CloseMetadataSession $Context.metadataCim}catch{$errors.Add((& $Context.GetError $_ 'RECOVERY_CIM_SESSION_UNRELEASED' 'RECOVERY'))}
+ }
  foreach($pin in @($Context.recoveryPins.ToArray())){try{$pin.Dispose();$null=$Context.recoveryPins.Remove($pin)}catch{$errors.Add((& $Context.GetError $_ 'RECOVERY_PIN_UNRELEASED' 'RECOVERY'))}}
  foreach($snapshot in @($Context.snapshots.ToArray())){
   try{
@@ -187,7 +214,8 @@ function Read-P2ProviderRemaining($Context){
   }catch{$errors.Add((& $Context.GetError $_ 'RECOVERY_SNAPSHOT_UNRELEASED' 'RECOVERY'))}
  }
  $remaining=@(foreach($pin in $Context.pins){if(!$pin.IsClosed){$pin.Pid}})
- [pscustomobject]@{complete=($errors.Count-eq0-and$Context.recoveryPins.Count-eq0-and$Context.snapshots.Count-eq0);remaining=$remaining;error=$null;errors=@($errors.ToArray())}
+ $cimReleased=$null-eq$Context.metadataCim-or$null-eq$Context.metadataCim.session
+ [pscustomobject]@{complete=($errors.Count-eq0-and$cimReleased-and$Context.recoveryPins.Count-eq0-and$Context.snapshots.Count-eq0);remaining=$remaining;error=$null;errors=@($errors.ToArray())}
 }
 function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(Join-Path (Get-Location) 'tools\wb08\p2-recorder')){
  $ErrorActionPreference='Stop'
@@ -195,10 +223,13 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  if($install-isnot[string]-or![IO.Path]::IsPathRooted($install)-or$account-isnot[string]-or!$account-or$session-isnot[int]-or$session-lt1-or($maxCall-isnot[int]-and$maxCall-isnot[long])-or$maxCall-lt1-or$maxCall-gt10000){throw 'P2_PROVIDER_CONFIG_INVALID'}
  $projection=@{TypeOf=(Get-Command Get-P2MetadataClrType -CommandType Function).ScriptBlock;Annotate=(Get-Command Add-P2MetadataFailure -CommandType Function).ScriptBlock;Lookup=(Get-Command Get-P2MetadataFailure -CommandType Function).ScriptBlock;Store=@{}}
  $native=$null-eq$Dependencies
+ $metadataCim=$null
  if($native){
   Initialize-P2NativeTypes $ModuleRoot;$watch=[Diagnostics.Stopwatch]::StartNew()
   $readNative=(Get-Command Read-P2NativeMetadata -CommandType Function).ScriptBlock
-  $Dependencies=@{QueryApi=[Wb08.P2Recorder.NativeQueryApi]::new();SnapshotApi=[Wb08.P2Recorder.NativeProcessSnapshotApi]::new();CurrentPid=[int]$PID;Clock={$watch.ElapsedMilliseconds}.GetNewClosure();UtcNow={[DateTime]::UtcNow};ReadMetadata={param($id,$warmup=$null)& $readNative $id $null $projection $warmup}.GetNewClosure()}
+  $metadataCim=@{session=$null;closed=$false}
+  $metadataSources=New-P2NativeMetadataSources $metadataCim
+  $Dependencies=@{QueryApi=[Wb08.P2Recorder.NativeQueryApi]::new();SnapshotApi=[Wb08.P2Recorder.NativeProcessSnapshotApi]::new();CurrentPid=[int]$PID;Clock={$watch.ElapsedMilliseconds}.GetNewClosure();UtcNow={[DateTime]::UtcNow};ReadMetadata={param($id,$warmup=$null)& $readNative $id $metadataSources $projection $warmup}.GetNewClosure()}
  }
  foreach($key in @('QueryApi','SnapshotApi','CurrentPid','Clock','UtcNow','ReadMetadata')){if(!$Dependencies.ContainsKey($key)){throw 'P2_PROVIDER_DEPENDENCIES_INCOMPLETE'}}
  if($Dependencies.QueryApi-isnot[Wb08.P2Recorder.IQueryApi]-or$Dependencies.SnapshotApi-isnot[Wb08.P2Recorder.IProcessSnapshotApi]-or$Dependencies.CurrentPid-isnot[int]-or$Dependencies.CurrentPid-le0){throw 'P2_PROVIDER_DEPENDENCIES_INVALID'}
@@ -215,7 +246,7 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
   }
  } catch {} # A malformed optional hint must not change source behavior.
  $deps=@{};foreach($key in $Dependencies.Keys){$deps[$key]=$Dependencies[$key]}
- $context=@{dependencies=$deps;install=$install;account=$account;session=$session;maxCallMs=$maxCall;pins=[Collections.Generic.List[object]]::new();recoveryPins=[Collections.Generic.List[object]]::new();snapshots=[Collections.Generic.List[object]]::new();Projection=$projection;TypeOf=$projection.TypeOf;Annotate=$projection.Annotate;Lookup=$projection.Lookup}
+ $context=@{dependencies=$deps;install=$install;account=$account;session=$session;maxCallMs=$maxCall;pins=[Collections.Generic.List[object]]::new();recoveryPins=[Collections.Generic.List[object]]::new();snapshots=[Collections.Generic.List[object]]::new();Projection=$projection;TypeOf=$projection.TypeOf;Annotate=$projection.Annotate;Lookup=$projection.Lookup;metadataCim=$metadataCim;CloseMetadataSession=${function:Close-P2NativeMetadataSession}}
  # Closures may outlive a local runspace-loader scope. Capture helpers explicitly,
  # rather than resolving their names from GetNewClosure's dynamic module.
  foreach($pair in @(@('FindException','Get-P2ProviderException'),@('AddRecovery','Add-P2ProviderRecovery'),@('ReadProperty','Read-P2RecorderProperty'),@('GetRole','Get-P2ProviderRole'),@('GetError','Get-P2RecorderError'),@('ReadMetadata','Read-P2ProviderMetadata'),@('ReadExit','Read-P2ProviderExit'),@('ReleasePin','Release-P2ProviderPin'),@('ReadRemaining','Read-P2ProviderRemaining'))){$context[$pair[0]]=(Get-Command $pair[1] -CommandType Function).ScriptBlock}

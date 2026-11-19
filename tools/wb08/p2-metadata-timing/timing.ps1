@@ -7,9 +7,9 @@ function New-P2TimingNativePlan([string]$ProviderPath) {
  $functions=@($ast.FindAll({param($node)$node-is[Management.Automation.Language.FunctionDefinitionAst]-and$node.Name-ceq'Read-P2NativeMetadata'},$true))
  if($functions.Count-ne1){throw 'P2_TIMING_READER_SOURCE'}
  $definition=$functions[0].Extent.Text
- $original='$window=[Wb08.P2Recorder.WindowMetadataReader]::Read($Dependencies.WindowApi,$ProcessId)'
- if([regex]::Matches($definition,[regex]::Escape($original)).Count-ne1){throw 'P2_TIMING_READER_SOURCE'}
- $definition=$definition.Replace($original,'$window=& $Dependencies.TimingWindow $Dependencies.WindowApi $ProcessId')
+ $calls=[regex]::Matches($definition,'\$window=\[Wb08\.P2Recorder\.WindowMetadataReader\]::Read\((?<api>\$Dependencies\.WindowApi|\$windowApi),\$ProcessId\)')
+ if($calls.Count-ne1){throw 'P2_TIMING_READER_SOURCE'}
+ $definition=$definition.Replace($calls[0].Value,('$window=& $Dependencies.TimingWindow '+$calls[0].Groups['api'].Value+' $ProcessId'))
  . ([scriptblock]::Create($definition))
  $reader=(Get-Command Read-P2NativeMetadata -CommandType Function).ScriptBlock
  $recorder=Join-Path ([IO.Path]::GetDirectoryName($ProviderPath)) 'recorder.ps1'

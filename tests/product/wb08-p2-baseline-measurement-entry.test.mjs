@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {fake as nativeFake,legacyCimSetup} from './fixtures/wb08-p2-native-warmup.mjs';
 
 const source=path.resolve('tools/wb08/p2-baseline-measurement/probe.ps1');
 const frozen=path.resolve('artifacts/WB-08/p2-eighth-20261118/p2-readiness-diag-20261118-08/tools');
@@ -84,11 +85,7 @@ test('warmup initialization and cleanup failures keep first failure and block th
 
 
 test('the frozen original provider and recorder run only the two original baselines inside the real owner against only Fake native sources',()=>{
- const fixture=fs.readFileSync(path.resolve('tests/product/wb08-p2-recorder-metadata-warmup-native.test.mjs'),'utf8');
- const between=(start,end)=>{const at=fixture.indexOf(start);assert.ok(at>=0);const to=fixture.indexOf(end,at+start.length);assert.ok(to>=0);return fixture.slice(at+start.length,to);};
- const nativeFake=between('const fake=String.raw`','`;');
- let setup=between('const setup=String.raw`','`;').replace("$global:PSModuleAutoLoadingPreference='None'",'').replace(" $requested=[int]$Matches[1];"," [P2WarmupDefaultControl]::SelfPid=[int]$PID;$requested=[int]$Matches[1];").replace("Domain='fixture';User='user'","Domain='DESKTOP-NTBK127';User='小李'");
- assert.ok(setup.includes('[P2WarmupDefaultControl]::SelfPid=[int]$PID;'));
+ const setup=legacyCimSetup.replace("Domain='fixture';User='user'","Domain='DESKTOP-NTBK127';User='小李'");
  const sources=Object.fromEntries(['recorder.ps1','provider.ps1','query-pin.cs','process-snapshot.cs','window-metadata.cs'].map(name=>[name,fs.readFileSync(path.join(frozen,name),'utf8')]));
  sources['provider.ps1']=sources['provider.ps1'].replace('$watch=[Diagnostics.Stopwatch]::StartNew()','$watch=[P2WarmupDefaultClock]::new()')+'\n'+setup;
  for(const [name,type] of [['query-pin.cs','NativeQueryApi'],['process-snapshot.cs','NativeProcessSnapshotApi'],['window-metadata.cs','NativeWindowMetadataApi']])sources[name]=sources[name].replaceAll(type,'UnusedProduction'+type);

@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-ELEVENTH-NETWORK-20261119-11",
+  "argumentSha256": "047c76e003235900fd4e565b9e243cd8ce145cca69356128baa5ba755cc09feb",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-eleventh-network-precheck-20261119-11';foreach($v in @(@('probe.ps1','70b1c4eea6a00cef5953ca32cfbb3e110f5b4d6cd6ea207062d63464137c7ae2'),@('context-source.ps1','ffa36f1e99ad7f6738445582078220d1820bf04ffeb2aace3075e6af9b7492a6'),@('manifest.json','92f360b092c6081b92c5db2f866f31112461899fda1cafec3f163bda9d8c0e64'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_ELEVENTH_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

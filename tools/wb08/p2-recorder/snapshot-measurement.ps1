@@ -52,7 +52,7 @@ function New-P2MeasuredRecorderSource([string]$ModuleRoot){
  $bytes=[IO.File]::ReadAllBytes($path)
  $sha=[Security.Cryptography.SHA256]::Create()
  try{$digest=([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}
- if($digest-cne'd714b3a46815b3e8987b76c8634e64501211e7f0aaaa8991b50b008569498682'){throw 'P2_SNAPSHOT_MEASUREMENT_SOURCE_PIN'}
+ if($digest-cne'13aa309991b4214f90a3a45acd000244b77e2bb00e81890471ddf6f961604b3a'){throw 'P2_SNAPSHOT_MEASUREMENT_SOURCE_PIN'}
  $text=[Text.UTF8Encoding]::new($false,$true).GetString($bytes).Replace("`r`n","`n")
  # Attach to the original clock and guards. No error message is used as a classification.
  $text=Add-P2SnapshotSourceHook $text '$v=& $Provider.Clock' @'
@@ -144,12 +144,10 @@ $auditStart=Read-P2RecorderClock $State $Provider
  $rowIndex=0
  try{
 '@
- $text=Add-P2SnapshotSourceHook $text 'foreach($row in $rows){' 'foreach($row in $rows){$rowIndex++'
- $text=Add-P2SnapshotSourceHook $text @'
-$id=Read-P2RecorderProperty $row 'pid';$parent=Read-P2RecorderProperty $row 'parentPid';$name=Read-P2RecorderProperty $row 'name'
-'@ @'
-try{$id=Read-P2RecorderProperty $row 'pid';$parent=Read-P2RecorderProperty $row 'parentPid';$name=Read-P2RecorderProperty $row 'name'}
-  catch{Set-P2RecorderSnapshotReason $State 'ROW_INVALID';throw}
+ $text=Add-P2SnapshotSourceHook $text 'foreach($row in $rows){' 'foreach($row in $rows){$rowIndex++;try{'
+ $text=Add-P2SnapshotSourceHook $text '  if($id-isnot[int]-or$id-lt0-or$parent-isnot[int]' @'
+  }catch{Set-P2RecorderSnapshotReason $State 'ROW_INVALID';throw}
+  if($id-isnot[int]-or$id-lt0-or$parent-isnot[int]
 '@
  $text=Add-P2SnapshotSourceHook $text "throw 'P2_RECORDER_ROW_INVALID'" 'Set-P2RecorderSnapshotReason $State ''ROW_INVALID'';throw ''P2_RECORDER_ROW_INVALID'''
  $text=Add-P2SnapshotSourceHook $text "throw 'P2_RECORDER_KNOWN_IDENTITY_DRIFT'" 'Set-P2RecorderSnapshotReason $State ''KNOWN_IDENTITY_DRIFT'';throw ''P2_RECORDER_KNOWN_IDENTITY_DRIFT'''
@@ -230,7 +228,7 @@ function Invoke-P2RecorderSnapshotMeasurement($Config,$Provider,[scriptblock]$Wa
   for($index=0;$index-lt4;$index++){
    if($index){
     $state.snapshotMeasurement.current=$null
-    $null=& $WaitBetweenFrames $state.config.pollMs
+    $null=& $WaitBetweenFrames (Get-P2RecorderRunnerWaitMs $state)
    }
    Invoke-P2RecorderRunnerPendingTick $state $source
    if($state.status-cne'CAPTURING'){throw 'P2_RECORDER_MEASUREMENT_STOP'}
@@ -260,12 +258,15 @@ function Invoke-P2RecorderSnapshotMeasurement($Config,$Provider,[scriptblock]$Wa
 }
 function Invoke-P2RecorderNativeSnapshotMeasurement([string]$Install,[string]$Account,[int]$Session,[string]$ModuleRoot){
  $ErrorActionPreference='Stop'
+ $wake=$null
  try{
   $config=@{install=$Install;account=$Account;session=$Session;pollMs=20;maxGapMs=100;maxCallMs=100;maxCaptureMs=1500;maxFrames=50;maxPins=32;maxRecords=200}
   foreach($file in @('recorder.ps1','provider.ps1')){
    . (Read-P2SnapshotModuleDefinitions (Join-Path $ModuleRoot $file))
   }
   $provider=New-P2NativeProvider -Config $config -ModuleRoot $ModuleRoot
-  Invoke-P2RecorderSnapshotMeasurement $config $provider {param($PollMs)[Threading.Thread]::Sleep([int]$PollMs)} $ModuleRoot
+  $wake=[Threading.AutoResetEvent]::new($false)
+  Invoke-P2RecorderSnapshotMeasurement $config $provider {param($PollMs)$null=$wake.WaitOne([int]$PollMs)} $ModuleRoot
  }catch{Get-P2RecorderSnapshotMeasurementReport $null $false}
+ finally{if($null-ne$wake){$wake.Dispose()}}
 }

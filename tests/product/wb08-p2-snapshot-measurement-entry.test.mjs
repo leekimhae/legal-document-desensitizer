@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -229,7 +229,8 @@ Invoke-P2SnapshotOnce $d $binding $ops
 
 function inputFixture(t) {
   const directory = temporary(t);
-  const sources = {'probe.ps1':fs.readFileSync(probe),'snapshot-measurement.ps1':fs.readFileSync(measurement),...original10Gate()};
+  const reviewedMeasurement = execFileSync('git',['show','9e9f69aa:tools/wb08/p2-recorder/snapshot-measurement.ps1'],{windowsHide:true});
+  const sources = {'probe.ps1':fs.readFileSync(probe),'snapshot-measurement.ps1':reviewedMeasurement,...original10Gate()};
   for (const name of toolNames) fs.writeFileSync(path.join(directory,name),sources[name]);
   function bind(authChanges={},nonce=stageNonce) {
     const manifest = Buffer.from(JSON.stringify(makeManifest(sources)));

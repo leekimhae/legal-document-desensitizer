@@ -26,7 +26,7 @@ const additionalRoots = [
 ];
 const localMembers = ['diagnose.ps1', 'driver.mjs', 'prepare.mjs', 'transport.mjs'];
 const defaults = {pollMs:20,maxGapMs:100,maxCallMs:100,maxCaptureMs:1500,maxFrames:50,maxPins:32,maxRecords:200};
-const recorder = path.resolve('tools/wb08/p2-recorder/recorder.ps1');
+const recorder = path.join(artifact, run, 'tools', 'recorder.ps1');
 const recorderSha = 'd714b3a46815b3e8987b76c8634e64501211e7f0aaaa8991b50b008569498682';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));

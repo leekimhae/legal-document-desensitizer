@@ -70,6 +70,58 @@ const snapshotChecks=new Set([
 const reportScalars='schemaVersion captureStartMs captureDeadlineMs lastFrameMs productStarts uiaSamples cleanupVerified reasonCode';
 const frameScalars='sequence phase entryMs previousLastFrameMs entryGapMs baselineRowAllowanceMs sourceCalled sourceStartedMs sourceReturned sourceReturnedMs sourceElapsedMs returnGapMs bookedMs rowStartMs rowEndMs rowFailureMs rowFailureIndex frameEndMs reasonCode';
 const checkScalars='frameSequence phase check atMs lastFrameMs elapsedCaptureMs sinceLastFrameMs reasonCode';
+test('200 note-property rows bypass row fallback and preserve mixed row validation',()=>{
+ const r=run(`
+$script:originalProperty=(Get-Command Read-P2RecorderProperty).ScriptBlock
+$script:rowFallbacks=0;$script:getterReads=0
+function Read-P2RecorderProperty($Object,[string]$Name){
+ if($Name-in@('pid','parentPid','name')){$script:rowFallbacks++}
+ return ,(& $script:originalProperty $Object $Name)
+}
+$rows=@(1..200|ForEach-Object {Row $_ 0 'System'})
+$provider.Snapshot={Frame $script:fixtureRows}
+function Audit($Rows){
+ $script:fixtureRows=$Rows;$state=New-P2RecorderState $config
+ try{Read-P2RecorderFrame $state $provider -Baseline;'PASS'}catch{$_.Exception.Message}
+}
+$fast=Audit $rows;$fastFallbacks=$script:rowFallbacks
+$scriptRow=[pscustomobject]@{parentPid=[int]0;name='System'}
+$scriptRow|Add-Member ScriptProperty pid {$script:getterReads++;[int]202}
+$dictionary=[ordered]@{pid=[int]201;parentPid=[int]0;name='System'}
+$mixed=Audit ($rows+@($dictionary,$scriptRow));$mixedFallbacks=$script:rowFallbacks-$fastFallbacks
+$duplicate=Audit ($rows+@(@{pid=[int]200;parentPid=[int]0;name='System'}))
+$missing=Audit @([pscustomobject]@{pid=[int]1;name='System'})
+$wrongType=Audit @([pscustomobject]@{pid=[long]1;parentPid=[int]0;name='System'})
+$arrayType=Audit @([pscustomobject]@{pid=@([int]1);parentPid=[int]0;name='System'})
+@{fast=$fast;fastFallbacks=$fastFallbacks;mixed=$mixed;mixedFallbacks=$mixedFallbacks;getterReads=$script:getterReads;duplicate=$duplicate;missing=$missing;wrongType=$wrongType;arrayType=$arrayType}|ConvertTo-Json
+`);
+ assert.deepEqual(r,{fast:'PASS',fastFallbacks:0,mixed:'PASS',mixedFallbacks:6,getterReads:1,
+  duplicate:'P2_RECORDER_ROW_INVALID',missing:'P2_RECORDER_PROPERTY_UNAVAILABLE',
+  wrongType:'P2_RECORDER_ROW_INVALID',arrayType:'P2_RECORDER_ROW_INVALID'});
+});
+
+test('local measurement uses runner wait budget while leaving capture row time charged',()=>{
+ const r=run(`
+$script:frameNumber=0;$script:waitMs=@()
+$provider.Snapshot={
+ $script:frameNumber++
+ $row=[pscustomobject]@{parentPid=[int]0;name='System';auditMs=[int]0}
+ if($script:frameNumber-eq4){$row.auditMs=7}
+ if($script:frameNumber-eq5){$row.auditMs=77}
+ $row|Add-Member ScriptProperty pid {$script:ms+=$this.auditMs;[int]4}
+ Frame @($row)
+}
+$report=Invoke-P2RecorderSnapshotMeasurement $config $provider {param($budget)$script:waitMs+=@($budget);$script:ms+=$budget} ${q(moduleRoot)}
+@{report=$report;waitMs=$script:waitMs}|ConvertTo-Json -Depth 12
+`);
+ assert.equal(r.report.reasonCode,'NOT_REPRODUCED');
+ assert.deepEqual(r.waitMs,[13,0,20]);
+ const capture=r.report.frames.slice(3);
+ assert.deepEqual(capture.map(frame=>frame.rowEndMs-frame.rowStartMs),[7,77,0,0]);
+ assert.deepEqual(capture.slice(1).map(frame=>frame.entryGapMs),[20,77,20]);
+ assert.ok(capture.every(frame=>frame.baselineRowAllowanceMs===0));
+});
+
 function snapshotScalars(record,keys){
  assert.deepEqual(Object.keys(record).sort(),keys.split(' ').sort());
  for(const [key,value] of Object.entries(record)){

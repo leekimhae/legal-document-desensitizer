@@ -54,6 +54,24 @@ function ps(body){
 }
 const safe=r=>assert.doesNotMatch(JSON.stringify(r),/PRIVATE_|PrivateTag|CommandLine|nativeHandle|queryHandle|"appName"/u);
 
+test('capture wait uses the remaining poll budget without blocking at zero or consuming future wakes',()=>{
+ const r=ps(`
+$state=@{status='READY';config=@{pollMs=20};lastFrame=[long]0;lastClock=[long]77}
+$ready=Get-P2RecorderRunnerWaitMs $state
+$state.status='CAPTURING';$state.lastFrame=$null;$unbooked=Get-P2RecorderRunnerWaitMs $state
+$state.lastFrame=[long]0;$state.lastClock=$null;$noClock=Get-P2RecorderRunnerWaitMs $state
+$state.lastClock=[long]0;$sameClock=Get-P2RecorderRunnerWaitMs $state
+$state.lastClock=[long]7;$partial=Get-P2RecorderRunnerWaitMs $state
+$state.lastClock=[long]20;$edge=Get-P2RecorderRunnerWaitMs $state
+$state.lastClock=[long]77;$over=Get-P2RecorderRunnerWaitMs $state
+$wake=[Threading.AutoResetEvent]::new($false)
+try{$notSignaled=$wake.WaitOne($over);$null=$wake.Set();$signaled=$wake.WaitOne($over);$reset=$wake.WaitOne($over)}finally{$wake.Dispose()}
+@{ready=$ready;unbooked=$unbooked;noClock=$noClock;sameClock=$sameClock;partial=$partial;edge=$edge;over=$over;notSignaled=$notSignaled;signaled=$signaled;reset=$reset}|ConvertTo-Json
+`);
+ assert.deepEqual(r,{ready:20,unbooked:20,noClock:20,sameClock:20,partial:13,edge:0,over:0,
+  notSignaled:false,signaled:true,reset:false});
+});
+
 test('worker refreshes READY independently of caller report requests and loading is inert',()=>{
  const r=ps(`$r=Start-Fixture;$before=$f.Snapshots;Wait-Fixture {$f.Snapshots-ge($before+3)};$report=Get-P2RecorderRunnerReport $r;$stop=Stop-P2RecorderRunner $r;@{before=$before;after=$f.Snapshots;report=$report;stop=$stop}|ConvertTo-Json -Depth 20`);
  assert.ok(r.after>=r.before+3);assert.equal(r.report.status,'READY');assert.equal(r.stop.cleanup.verified,true);safe(r);

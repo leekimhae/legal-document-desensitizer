@@ -182,20 +182,32 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
  if($errors-isnot[array]-or$errors.Count-or$rows-isnot[array]-or!$rows.Count-or$rows.Count-gt8192){throw 'P2_RECORDER_SNAPSHOT_INCOMPLETE'}
  if($null-ne$gapAnchor-and$State.lastClock-$gapAnchor-gt$State.config.maxGapMs){throw 'P2_RECORDER_POLL_LAGGED'}
  $State.lastFrame=$State.lastClock;$State.baselineRowAuditMs=0;Add-P2RecorderRecord $State 'SNAPSHOT'
- $seen=@{};$new=[Collections.Generic.List[object]]::new();$candidates=[Collections.Generic.List[object]]::new();$refresh=[Collections.Generic.List[object]]::new()
+ $seen=[Collections.Generic.HashSet[int]]::new();$new=[Collections.Generic.List[object]]::new();$candidates=[Collections.Generic.List[object]]::new();$refresh=[Collections.Generic.List[object]]::new()
+ $noteValue=[Management.Automation.PSNoteProperty].GetProperty('Value')
  $auditMs=0
  if($Baseline){$auditStart=Read-P2RecorderClock $State $Provider}
  foreach($row in $rows){
-  $id=Read-P2RecorderProperty $row 'pid';$parent=Read-P2RecorderProperty $row 'parentPid';$name=Read-P2RecorderProperty $row 'name'
-  if($id-isnot[int]-or$id-lt0-or$parent-isnot[int]-or$parent-lt0-or$name-isnot[string]-or!$name-or$seen.ContainsKey([string]$id)){throw 'P2_RECORDER_ROW_INVALID'};$seen[[string]$id]=$true
-  $safeRow=[pscustomobject]@{pid=$id;parentPid=$parent;name=$name}
-  $key=[string]$id
-  if($State.pins.ContainsKey($key)){
-   $entry=$State.pins[$key];$old=$entry.node
-   if($null-eq$old-or$old.parentPid-ne$parent-or!([IO.Path]::GetFileName($old.exe)).Equals($name,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_KNOWN_IDENTITY_DRIFT'}
-   if($old.role-ceq'GUI'-and$old.exited-ne$true){$refresh.Add(@{entry=$entry;row=$safeRow})};continue
+  $idProperty=$null;$parentProperty=$null;$nameProperty=$null
+  if($null-ne$row-and$row-isnot[Collections.IDictionary]){
+   $properties=$row.PSObject.Properties
+   $idProperty=$properties['pid'];$parentProperty=$properties['parentPid'];$nameProperty=$properties['name']
   }
-  if($name-notin@('cmd.exe','electron.exe')){continue};$candidates.Add($safeRow)
+  if($idProperty-is[Management.Automation.PSNoteProperty]-and$parentProperty-is[Management.Automation.PSNoteProperty]-and$nameProperty-is[Management.Automation.PSNoteProperty]){
+   $id=$noteValue.GetValue($idProperty,$null);$parent=$noteValue.GetValue($parentProperty,$null);$name=$noteValue.GetValue($nameProperty,$null)
+  }else{
+   $id=Read-P2RecorderProperty $row 'pid';$parent=Read-P2RecorderProperty $row 'parentPid';$name=Read-P2RecorderProperty $row 'name'
+  }
+  if($id-isnot[int]-or$id-lt0-or$parent-isnot[int]-or$parent-lt0-or$name-isnot[string]-or!$name-or!$seen.Add($id)){throw 'P2_RECORDER_ROW_INVALID'}
+  if($State.pins.Count-gt0){
+   $key=[string]$id
+   if($State.pins.ContainsKey($key)){
+    $entry=$State.pins[$key];$old=$entry.node
+    if($null-eq$old-or$old.parentPid-ne$parent-or!([IO.Path]::GetFileName($old.exe)).Equals($name,[StringComparison]::OrdinalIgnoreCase)){throw 'P2_RECORDER_KNOWN_IDENTITY_DRIFT'}
+    if($old.role-ceq'GUI'-and$old.exited-ne$true){$refresh.Add(@{entry=$entry;row=[pscustomobject]@{pid=$id;parentPid=$parent;name=$name}})};continue
+   }
+  }
+  if(![string]::Equals($name,'cmd.exe',[StringComparison]::OrdinalIgnoreCase)-and![string]::Equals($name,'electron.exe',[StringComparison]::OrdinalIgnoreCase)){continue}
+  $candidates.Add([pscustomobject]@{pid=$id;parentPid=$parent;name=$name})
  }
  if($Baseline){
   # Cap the exclusion at the measured 73.9085 ms rounded up to the clock's ms resolution.

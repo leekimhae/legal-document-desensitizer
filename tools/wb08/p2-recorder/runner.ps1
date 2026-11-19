@@ -2,6 +2,13 @@
 function New-P2RecorderRunnerReply {
  [hashtable]::Synchronized(@{done=[Threading.ManualResetEvent]::new($false);result=$null;completed=$false})
 }
+function Get-P2RecorderRunnerWaitMs($State) {
+ $pollMs=[int]$State.config.pollMs
+ if($State.status-ceq'CAPTURING'-and$null-ne$State.lastFrame-and$null-ne$State.lastClock){
+  return [int][Math]::Max(0L,($pollMs-($State.lastClock-$State.lastFrame)))
+ }
+ return $pollMs
+}
 function Invoke-P2RecorderRunnerPendingTick($State,$Provider) {
  if($State.stopped-or$State.status-cne'CAPTURING'){return}
  if($null-ne$State.launcher){Invoke-P2RecorderTick $State $Provider;return}
@@ -138,7 +145,7 @@ function Invoke-P2RecorderRunnerWorker($Config,$Queue,$Wake,$Startup,$Shared,[st
   # Only this runspace accesses state, provider, pins, and recovery registries.
   Update-P2RecorderRunnerReady $state $provider
   Invoke-P2RecorderRunnerPendingTick $state $provider
-  $null=$Wake.WaitOne([int]$state.config.pollMs)
+  $null=$Wake.WaitOne((Get-P2RecorderRunnerWaitMs $state))
  }
 }
 function Start-P2RecorderRunner($Config,[scriptblock]$ProviderFactory=$null,[string]$SetupScript='',[string]$ModuleRoot=(Join-Path (Get-Location) 'tools\wb08\p2-recorder')) {

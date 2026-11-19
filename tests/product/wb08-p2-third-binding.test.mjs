@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {spawnSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {cleanupCommand,taskCommand,verifyClosure} from '../../tools/wb08/p2-readiness/prepare.mjs';
 
 const originalRun='p2-readiness-diag-20261117-01',previousRun='p2-readiness-diag-20261117-02',run='p2-readiness-diag-20261117-03';
@@ -21,9 +21,9 @@ const protectedRoots=[...originalRoots,originalGuestRoot,previousGuestRoot,previ
 const required=['config.json','diagnose.ps1','readiness.ps1','driver.mjs','prepare.mjs','transport.mjs'];
 const canonical={
  'readiness.ps1':path.resolve('tools/wb08/r4-round17/initial-readiness.ps1'),
- 'driver.mjs':path.resolve('tools/wb08/p2-readiness/driver.mjs'),
- 'prepare.mjs':path.resolve('tools/wb08/p2-readiness/prepare.mjs'),
- 'transport.mjs':path.resolve('tools/wb08/r4-host/transport.mjs'),
+ 'driver.mjs':'tools/wb08/p2-readiness/driver.mjs',
+ 'prepare.mjs':'tools/wb08/p2-readiness/prepare.mjs',
+ 'transport.mjs':'tools/wb08/r4-host/transport.mjs',
 };
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const q=value=>"'"+value.replaceAll("'","''")+"'";
@@ -75,7 +75,11 @@ test('the third config retains 197 directory pins, 651 file pins and five instal
 });
 
 test('the third snapshot copies the unchanged P1 and the repaired host closure byte for byte',()=>{
- for(const name of ['readiness.ps1','driver.mjs','prepare.mjs','transport.mjs'])assert.deepEqual(readNew(name),fs.readFileSync(canonical[name]),name+' must match its approved canonical bytes');
+ assert.deepEqual(readNew('readiness.ps1'),fs.readFileSync(canonical['readiness.ps1']));
+ for(const name of ['driver.mjs','prepare.mjs','transport.mjs']){
+  const approved=execFileSync('git',['show','54ece4bf:'+canonical[name]],{windowsHide:true});
+  assert.deepEqual(readNew(name),approved,name+' must match its approved canonical bytes');
+ }
 });
 
 test('the third manifest pins exactly its six files and cannot reuse either earlier manifest',()=>{

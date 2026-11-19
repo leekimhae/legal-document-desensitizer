@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -58,10 +58,11 @@ test('the read-only tenth gate validates exact result, manifest and normal task-
 test('manifest members bind exact tenth bytes and authorization only admits one zero-start zero-UIA measurement',()=>{
   const inputs = {
     'probe.ps1':fs.readFileSync('tools/wb08/p2-snapshot-measurement/probe.ps1'),
-    'snapshot-measurement.ps1':fs.readFileSync('tools/wb08/p2-recorder/snapshot-measurement.ps1'),
+    'snapshot-measurement.ps1':execFileSync('git',['show','9e9f69aa:tools/wb08/p2-recorder/snapshot-measurement.ps1'],{windowsHide:true}),
     ...original10Gate(),
   };
   const manifest = makeManifest(inputs);
+  assert.deepEqual(manifest, JSON.parse(fs.readFileSync('artifacts/WB-08/p2-snapshot-measurement-20261119-02/tools/manifest.json','utf8')));
   assert.deepEqual(manifest.files.map(row=>row.name),toolNames);
   for (const {name,bytes,sha256} of manifest.files) {
     assert.equal(bytes,inputs[name].length);

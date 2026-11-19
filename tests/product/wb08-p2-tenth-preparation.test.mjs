@@ -67,15 +67,21 @@ test('tenth uses fresh main and precheck identities and preserves 32 guest roots
   assert.deepEqual(psRoots, prepare.protectedRoots);
 });
 
-test('build input audit pins the archived P1 and frame guard without creating a run', () => {
+test('build input audit pins the archived P1 and frame guard without creating a run', t => {
+  const cwd = temporaryRoot(t);
+  const archivedInputs = path.join(cwd, path.relative(process.cwd(), priorTools));
+  fs.cpSync(priorTools, archivedInputs, {recursive:true});
+  const recorderRoot = path.join(cwd, 'tools', 'wb08', 'p2-recorder');
+  fs.mkdirSync(recorderRoot, {recursive:true});
+  fs.copyFileSync(path.join(archivedInputs, 'recorder.ps1'), path.join(recorderRoot, 'recorder.ps1'));
   const audit = spawnSync(process.execPath, [path.join(tenth, 'build.mjs'), 'audit-inputs'], {
-    encoding:'utf8', timeout:15000, windowsHide:true,
+    cwd, encoding:'utf8', timeout:15000, windowsHide:true,
   });
   assert.equal(audit.status, 0, audit.stderr);
   assert.deepEqual(JSON.parse(audit.stdout), {run, sources:13, protectedRoots:32, p1Sha256:p1Sha});
   const archivedRecorder = fs.readFileSync(path.join(priorTools, 'recorder.ps1'));
   assert.equal(prepare.digest(archivedRecorder), recorderSha);
-  assert.deepEqual(archivedRecorder, fs.readFileSync('tools/wb08/p2-recorder/recorder.ps1'));
+  assert.deepEqual(archivedRecorder, fs.readFileSync(path.join(tenth, run, 'tools', 'recorder.ps1')));
 });
 
 test('a fresh manifest retains exact P1 and recorder bytes and rejects an old manifest or reused tool root', t => {

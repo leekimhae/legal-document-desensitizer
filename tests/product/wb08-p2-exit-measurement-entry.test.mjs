@@ -27,14 +27,14 @@ function temporary(t) {
   return directory;
 }
 
-function fixture(t, overrides = '', mutate = () => {}, wrapProvider = false, sourceOverrides = {}) {
+function fixture(t, overrides = '', mutate = () => {}, wrapProvider = false, changeAuthorization = () => {}) {
   const directory = temporary(t);
-  const inputs = {...sourceInputs(), ...sourceOverrides};
-  const localPins = Object.entries(sourceOverrides).map(([name, bytes]) =>
-    `$script:P2ExitSources[${q(name)}]=${q(sha(bytes))}`).join('\n');
+  const inputs = sourceInputs();
   const manifest = json(makeManifest(inputs));
   const manifestSha256 = sha(manifest);
-  const auth = json(makeAuthorization(manifestSha256));
+  const authorization = makeAuthorization(manifestSha256);
+  changeAuthorization(authorization);
+  const auth = json(authorization);
   const authorizationSha256 = sha(auth);
   const pins = {manifestSha256, authorizationSha256, probeSha256:sha(inputs['probe.ps1'])};
   const code = String.raw`
@@ -54,7 +54,6 @@ foreach($statement in $ast.EndBlock.Statements){
 $script:P2ExitRoot=$d
 $script:P2ExitAccount=(Get-P2ExitContext).identity
 function Get-NetAdapter { [pscustomobject]@{Name='Ethernet0';Status='Disconnected'} }
-${localPins}
 ${overrides}
 try { Invoke-P2ExitProbe $d ${q(manifestSha256)} ${q(authorizationSha256)} ${q(nonce)} }
 catch { [Console]::Error.WriteLine('BLOCKED'); exit 1 }
@@ -79,13 +78,15 @@ catch { [Console]::Error.WriteLine('BLOCKED'); exit 1 }
   return {directory, execute, receipt};
 }
 
-test('ordinary PS5.1 STA measures a single real no-window CMD through both retained EXIT checks', t => {
+test('03 pinned sources measure a single real no-window CMD through both retained EXIT checks in PS5.1 STA', t => {
   const {directory,execute,receipt} = fixture(t);
   const child = execute();
   assert.equal(child.status,0,child.error?.message ?? child.stderr);
   assert.equal(child.stdout,'');
   assert.equal(child.stderr,'');
   const result = receipt();
+  assert.equal(result.run,'p2-exit-measurement-20261119-03');
+  assert.equal(result.task,'WB08-P2-EXIT-MEASUREMENT-20261119-03');
   assert.equal(result.status,'OBSERVED',JSON.stringify(result));
   assert.equal(result.outcome,'PASS',JSON.stringify(result));
   assert.ok(result.warmupMs<=300 && result.frameGuardMs<=100);
@@ -101,20 +102,15 @@ test('ordinary PS5.1 STA measures a single real no-window CMD through both retai
   assert.deepEqual(fs.readFileSync(path.join(directory,'result.json')),original);
 });
 
-test('current recorder warms privately, then proves the first real CMD frame and exact FILETIME in PS5.1', t => {
-  const names = ['recorder.ps1', 'provider.ps1', 'query-pin.cs'];
-  const sources = Object.fromEntries(names.map(name => [name, fs.readFileSync(`tools/wb08/p2-recorder/${name}`)]));
-  const {execute,receipt} = fixture(t, '', undefined, false, sources);
+test('03 probe rejects a rehashed authorization with a wrong 02 receipt digest before claim', t => {
+  const {directory,execute} = fixture(t, '', undefined, false, auth => {
+    auth.secondExitClaimSha256 = '0'.repeat(64);
+  });
   const child = execute();
-  assert.equal(child.status, 0, child.error?.message ?? child.stderr);
-  const result = receipt();
-  assert.equal(result.outcome, 'PASS', JSON.stringify(result));
-  assert.ok(result.frameGuardMs <= 100 && result.warmupMs <= 300);
-  assert.deepEqual([result.baselineFrames, result.captureFrames, result.sampleStarts, result.liveChecked,
-    result.liveExited, result.exitChecked, result.exited, result.exactFiletimeUtc, result.sampleExited,
-    result.cleanupVerified, result.remainingHandles, result.productStarts, result.uiaSamples, result.permits],
-  [2, 1, 1, true, false, true, true, true, true, true, 0, 0, 0, 0]);
-  t.diagnostic(JSON.stringify(result));
+  assert.equal(child.status,1,child.stderr);
+  assert.match(child.stderr,/^BLOCKED\s*$/u);
+  assert.ok(!fs.existsSync(path.join(directory,'measurement.claim.json')));
+  assert.ok(!fs.existsSync(path.join(directory,'result.json')));
 });
 
 test('warmup over the probe limit reports all measured segments and leaves no sample or handles', t => {

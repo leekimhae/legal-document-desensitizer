@@ -8,8 +8,8 @@ import {encodedCommand} from '../../tools/wb08/p2-fifth/transport.mjs';
 import {
   assertAuthorization,assertMeasurement,assertMeasurementClaim,assertReturnInventory,buildCleanupScript,
   buildDispatchScript,buildReturnInventory,buildStageCreate,buildStageVerification,buildTaskSpec,
-  firstExitFiles,firstExitRoot,guestRoot,makeAuthorization,makeManifest,original01Gate,original12Gate,priorFiles,reviewedCommit,reviewedSourcePins,
-  run,sha,sourceInputs,task,toolNames,twelfthRoot,
+  firstExitFiles,firstExitRoot,guestRoot,makeAuthorization,makeManifest,original01Gate,original02Gate,original12Gate,
+  priorFiles,reviewedCommit,reviewedSourcePins,run,secondExitFiles,secondExitRoot,sha,sourceInputs,task,toolNames,twelfthRoot,
 } from '../../tools/wb08/p2-exit-measurement/transport.mjs';
 
 const pins = {manifestSha256:'a'.repeat(64),authorizationSha256:'b'.repeat(64),probeSha256:'c'.repeat(64)};
@@ -34,12 +34,17 @@ function powershell(code, payload) {
     {input:JSON.stringify(payload),encoding:'utf8',windowsHide:true,timeout:12000});
 }
 
-test('02 checks seven read-only originals before loading the exact six blobs from 4fd302f8', t => {
+test('03 checks ten read-only originals before loading the exact six blobs from 4b2848b0', t => {
   const directory = fixtureDirectory(t);
   const inputs = sourceInputs();
-  assert.equal(reviewedCommit,'4fd302f81fa348ef3fd541b2e4334cc6a009a4dd');
+  assert.equal(reviewedCommit,'4b2848b05a83c6e992fabaae12911f0b9d4ef3bb');
   assert.deepEqual(Object.keys(inputs),toolNames);
-  assert.equal(makeManifest(inputs).reviewedCommit,reviewedCommit);
+  const manifest = makeManifest(inputs);
+  assert.equal(manifest.reviewedCommit,reviewedCommit);
+  const manifestSha256 = sha(Buffer.from(JSON.stringify(manifest,null,2)+'\n'));
+  assert.equal(manifestSha256,'3de93df88cd4c71b415b45b62c7b4d095b36ea71a1ce9a77a2debf1db8a093e2');
+  assert.equal(sha(Buffer.from(JSON.stringify(makeAuthorization(manifestSha256),null,2)+'\n')),
+    'e9065510bfe8be225c94c366c99a59ff03448c07e8b290e64b6878b536fdf507');
   for (const [name,digest] of Object.entries(reviewedSourcePins)) {
     const bytes = execFileSync('git',['cat-file','blob',`${reviewedCommit}:tools/wb08/p2-recorder/${name}`]);
     assert.equal(sha(bytes),digest);
@@ -48,6 +53,7 @@ test('02 checks seven read-only originals before loading the exact six blobs fro
   for (const [root,files,gate,count,error] of [
     [twelfthRoot,priorFiles,original12Gate,4,/TWELFTH_PIN/u],
     [firstExitRoot,firstExitFiles,original01Gate,3,/FIRST_EXIT_PIN/u],
+    [secondExitRoot,secondExitFiles,original02Gate,3,/SECOND_EXIT_PIN/u],
   ]) {
     const copy = path.join(directory,path.basename(root));
     assert.equal(Object.keys(files).length,count);
@@ -72,9 +78,9 @@ test('02 checks seven read-only originals before loading the exact six blobs fro
 });
 
 test('authorization is closed and task construction is fixed to the limited interactive guest account', () => {
-  assert.equal(run,'p2-exit-measurement-20261119-02');
-  assert.equal(task,'WB08-P2-EXIT-MEASUREMENT-20261119-02');
-  assert.equal(guestRoot,String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-02`);
+  assert.equal(run,'p2-exit-measurement-20261119-03');
+  assert.equal(task,'WB08-P2-EXIT-MEASUREMENT-20261119-03');
+  assert.equal(guestRoot,String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-03`);
   const auth = makeAuthorization(pins.manifestSha256);
   assertAuthorization(auth,pins.manifestSha256);
   assert.deepEqual([auth.maxMeasurements,auth.productStartsAllowed,auth.uiaSamplesAllowed,auth.permitAllowed],[1,0,0,false]);
@@ -82,6 +88,12 @@ test('authorization is closed and task construction is fixed to the limited inte
     {priorManualCloseSha256:'a'.repeat(64)},{firstExitResultSha256:'a'.repeat(64)},
     {firstExitClaimSha256:'a'.repeat(64)},{firstExitCleanupSha256:'a'.repeat(64)}]) {
     assert.throws(()=>assertAuthorization({...auth,...patch},pins.manifestSha256));
+  }
+  for (const key of ['secondExitResultSha256','secondExitClaimSha256','secondExitCleanupSha256']) {
+    const missing = {...auth};
+    delete missing[key];
+    assert.throws(()=>assertAuthorization(missing,pins.manifestSha256));
+    assert.throws(()=>assertAuthorization({...auth,[key]:'0'.repeat(64)},pins.manifestSha256));
   }
   assert.match(spec.argument,/^-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand [A-Za-z0-9+/]+=*$/u);
   assert.equal(Buffer.from(spec.argument.split(' ').at(-1),'base64').toString('utf16le'),spec.bootstrap);

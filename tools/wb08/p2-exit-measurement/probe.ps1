@@ -8,16 +8,16 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $WarningPreference = 'SilentlyContinue'
-$script:P2ExitRun = 'p2-exit-measurement-20261119-02'
-$script:P2ExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-02'
+$script:P2ExitRun = 'p2-exit-measurement-20261119-03'
+$script:P2ExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-03'
 $script:P2ExitAccount = 'DESKTOP-NTBK127\小李'
 $script:P2ExitRoot = 'C:\Users\Public\Documents\WB08-Acceptance\tool-checks\' + $script:P2ExitRun
-$script:P2ExitCommit = '4fd302f81fa348ef3fd541b2e4334cc6a009a4dd'
+$script:P2ExitCommit = '4b2848b05a83c6e992fabaae12911f0b9d4ef3bb'
 $script:P2ExitSources = [ordered]@{
- 'recorder.ps1' = '67818ba3e98630db49b7e57336314ea03de5c0237871fd5825332de84ebea9d0'
+ 'recorder.ps1' = 'd56304b5a3d2f58da61ed158ded2b45a92f50c8bbe62945eddf2749328cdf924'
  'runner.ps1' = 'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e'
- 'provider.ps1' = '605b669c565c0f9c291a477866e7f59cf04e257f9e91d7e995cac10fe24c30dd'
- 'query-pin.cs' = '371d5adf4fed11c0ee4fe726b8f432b0b3ee822c433f3419e25d479766fdb904'
+ 'provider.ps1' = 'c195f08736de2bed65e1aff017e3c749caf7a0ed78ed9293c4349b82d1ad2430'
+ 'query-pin.cs' = 'f4bbfa076e673c4b8ad2ebb83daef19b9ac722c760da36107ae0f7659adacd10'
  'process-snapshot.cs' = 'f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03'
  'window-metadata.cs' = '4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac'
 }
@@ -29,6 +29,9 @@ $script:P2ExitPriorPins = [ordered]@{
  firstExitResultSha256 = '544337f7ac2210019241962c396888555e9185a1bdf0a008ba7c10e7c60c43f1'
  firstExitClaimSha256 = 'ed455c29d443efc42fef2be575e88338fdfbfaf539f9743ddc8b0193916d8e8d'
  firstExitCleanupSha256 = 'e0a35aa8a4fb4c3e0ce5b57d0559ab29452263d4dd5ec7b2d19012deac6a4cf2'
+ secondExitResultSha256 = '00350378a8618a6ba89f4f80108dc98d50530c9313302b9751c13e58b1704190'
+ secondExitClaimSha256 = 'ad8749ce93f7f7f0016b026a4f36eb2cbcc505eb667aeff060d88efc59425002'
+ secondExitCleanupSha256 = '3ab5477c7b00ab999d5370e3c190d4585a543a0b8541daf1465ff1bdfc1388d2'
 }
 $script:P2ExitWarmupFields = [ordered]@{
  AcquirePin = 'warmupAcquirePinMs'

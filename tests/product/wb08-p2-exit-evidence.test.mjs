@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {registerHooks} from 'node:module';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
+import {makeAuthorization, original02Gate} from '../../tools/wb08/p2-exit-measurement/transport.mjs';
 
 const transportPath = 'tools/wb08/p2-exit-measurement/transport.mjs';
 const repo = new URL('../../', import.meta.url);
@@ -128,6 +129,14 @@ const secondPins = {
 const secondNonce = 'e1b402fb-b684-4203-8d96-081ec27b859d';
 const secondResultBytes = readSecond('received/result.json');
 const secondResult = parse(secondResultBytes);
+
+test('03 authorization pins the exact archived 02 result, one-use claim and completed cleanup', () => {
+  original02Gate(fileURLToPath(secondRoot));
+  const auth = makeAuthorization('a'.repeat(64));
+  assert.equal(auth.run, 'p2-exit-measurement-20261119-03');
+  assert.deepEqual([auth.secondExitResultSha256, auth.secondExitClaimSha256, auth.secondExitCleanupSha256],
+    [secondPins.resultSha256, secondPins.claimSha256, secondPins.cleanupSha256]);
+});
 
 test('02 authorization, stage, and original scalar receipts bind the single zero-product measurement', () => {
   const manifestBytes = readSecond('tools/manifest.json');

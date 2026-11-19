@@ -6,16 +6,16 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {encodedCommand} from '../p2-fifth/transport.mjs';
 
-export const run = 'p2-exit-measurement-20261119-02';
-export const task = 'WB08-P2-EXIT-MEASUREMENT-20261119-02';
+export const run = 'p2-exit-measurement-20261119-03';
+export const task = 'WB08-P2-EXIT-MEASUREMENT-20261119-03';
 export const guestRoot = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + run;
-export const reviewedCommit = '4fd302f81fa348ef3fd541b2e4334cc6a009a4dd';
-const probePin = 'f8001bb50cc2d1e0e29b113106e3f4be59a1c4dec84bf2d6c68a9ba949d21187';
+export const reviewedCommit = '4b2848b05a83c6e992fabaae12911f0b9d4ef3bb';
+const probePin = '93f1a0bb439091150a9f85a5adaef25cfe81846446ee14a3c20bdd13e47c8fc5';
 export const reviewedSourcePins = Object.freeze({
-  'recorder.ps1':'67818ba3e98630db49b7e57336314ea03de5c0237871fd5825332de84ebea9d0',
+  'recorder.ps1':'d56304b5a3d2f58da61ed158ded2b45a92f50c8bbe62945eddf2749328cdf924',
   'runner.ps1':'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e',
-  'provider.ps1':'605b669c565c0f9c291a477866e7f59cf04e257f9e91d7e995cac10fe24c30dd',
-  'query-pin.cs':'371d5adf4fed11c0ee4fe726b8f432b0b3ee822c433f3419e25d479766fdb904',
+  'provider.ps1':'c195f08736de2bed65e1aff017e3c749caf7a0ed78ed9293c4349b82d1ad2430',
+  'query-pin.cs':'f4bbfa076e673c4b8ad2ebb83daef19b9ac722c760da36107ae0f7659adacd10',
   'process-snapshot.cs':'f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03',
   'window-metadata.cs':'4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac',
 });
@@ -39,14 +39,22 @@ export const priorFiles = Object.freeze({
 });
 const firstExitRun = 'p2-exit-measurement-20261119-01';
 const firstExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-01';
-const firstExitResult = 'received/result.json';
-const firstExitClaim = 'received/measurement.claim.json';
-const firstExitCleanup = 'received/cleanup.json';
+const secondExitRun = 'p2-exit-measurement-20261119-02';
+const secondExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-02';
+const exitResult = 'received/result.json';
+const exitClaim = 'received/measurement.claim.json';
+const exitCleanup = 'received/cleanup.json';
 export const firstExitRoot = path.join(artifactRoot,firstExitRun);
 export const firstExitFiles = Object.freeze({
-  [firstExitResult]:'544337f7ac2210019241962c396888555e9185a1bdf0a008ba7c10e7c60c43f1',
-  [firstExitClaim]:'ed455c29d443efc42fef2be575e88338fdfbfaf539f9743ddc8b0193916d8e8d',
-  [firstExitCleanup]:'e0a35aa8a4fb4c3e0ce5b57d0559ab29452263d4dd5ec7b2d19012deac6a4cf2',
+  [exitResult]:'544337f7ac2210019241962c396888555e9185a1bdf0a008ba7c10e7c60c43f1',
+  [exitClaim]:'ed455c29d443efc42fef2be575e88338fdfbfaf539f9743ddc8b0193916d8e8d',
+  [exitCleanup]:'e0a35aa8a4fb4c3e0ce5b57d0559ab29452263d4dd5ec7b2d19012deac6a4cf2',
+});
+export const secondExitRoot = path.join(artifactRoot,secondExitRun);
+export const secondExitFiles = Object.freeze({
+  [exitResult]:'00350378a8618a6ba89f4f80108dc98d50530c9313302b9751c13e58b1704190',
+  [exitClaim]:'ad8749ce93f7f7f0016b026a4f36eb2cbcc505eb667aeff060d88efc59425002',
+  [exitCleanup]:'3ab5477c7b00ab999d5370e3c190d4585a543a0b8541daf1465ff1bdfc1388d2',
 });
 
 const account = 'DESKTOP-NTBK127\\小李';
@@ -105,22 +113,34 @@ export function original12Gate(directory = twelfthRoot) {
     close.originalCloseStatus===result.close.status && close.samePidStartExitVerified===false);
 }
 
-export function original01Gate(directory = firstExitRoot) {
-  const {[firstExitResult]:result,[firstExitClaim]:claim,[firstExitCleanup]:cleanup} =
-    pinnedOriginals(directory,firstExitFiles,'EXIT_FIRST_EXIT_PIN');
+function archivedExitResult(directory,files,error,archivedRun,archivedTask) {
+  const {[exitResult]:result,[exitClaim]:claim,[exitCleanup]:cleanup} = pinnedOriginals(directory,files,error);
   assert.ok(result.schemaVersion===1 && result.kind==='WB08_P2_EXIT_MEASUREMENT_RESULT' &&
-    result.run===firstExitRun && result.task===firstExitTask && result.status==='OBSERVED' && result.outcome==='FAIL' &&
-    result.measurements===1 && result.maxMeasurements===1 && result.errorCode==='WARMUP_UNPROVEN' &&
-    result.errorStage==='WARMUP' && result.reasonCode==='P2_PROVIDER_WARMUP_TOTAL_LAGGED' &&
-    result.cleanupVerified===true && result.remainingHandles===0);
-  assert.deepEqual([result.sampleStarts,result.productStarts,result.uiaSamples,result.permits],[0,0,0,0]);
+    result.run===archivedRun && result.task===archivedTask && result.status==='OBSERVED' && result.outcome==='FAIL' &&
+    result.measurements===1 && result.maxMeasurements===1 && result.cleanupVerified===true && result.remainingHandles===0);
+  assert.deepEqual([result.productStarts,result.uiaSamples,result.permits],[0,0,0]);
   assert.ok(isSha(result.manifestSha256) && isSha(result.authorizationSha256) && isNonce(result.stageNonce) && utc(result.claimUtc));
-  assert.deepEqual(claim,{schemaVersion:1,run:firstExitRun,task:firstExitTask,manifestSha256:result.manifestSha256,
+  assert.deepEqual(claim,{schemaVersion:1,run:archivedRun,task:archivedTask,manifestSha256:result.manifestSha256,
     authorizationSha256:result.authorizationSha256,stageNonce:result.stageNonce,maxMeasurements:1,
     productStarts:0,uiaSamples:0,permits:0,utc:result.claimUtc});
   assert.ok(isSha(cleanup.xmlSha256) && isSha(cleanup.taskArgumentSha256));
-  assert.deepEqual(cleanup,{run:firstExitRun,task:firstExitTask,remaining:false,xmlSha256:cleanup.xmlSha256,
-    resultSha256:firstExitFiles[firstExitResult],taskArgumentSha256:cleanup.taskArgumentSha256});
+  assert.deepEqual(cleanup,{run:archivedRun,task:archivedTask,remaining:false,xmlSha256:cleanup.xmlSha256,
+    resultSha256:files[exitResult],taskArgumentSha256:cleanup.taskArgumentSha256});
+  return result;
+}
+
+export function original01Gate(directory = firstExitRoot) {
+  const result = archivedExitResult(directory,firstExitFiles,'EXIT_FIRST_EXIT_PIN',firstExitRun,firstExitTask);
+  assert.deepEqual([result.sampleStarts,result.errorCode,result.errorStage,result.reasonCode],
+    [0,'WARMUP_UNPROVEN','WARMUP','P2_PROVIDER_WARMUP_TOTAL_LAGGED']);
+}
+
+export function original02Gate(directory = secondExitRoot) {
+  const result = archivedExitResult(directory,secondExitFiles,'EXIT_SECOND_EXIT_PIN',secondExitRun,secondExitTask);
+  assert.deepEqual([result.sampleStarts,result.sampleExited,result.baselineReady,result.captureFrames,result.exactFiletimeUtc],
+    [1,true,true,1,false]);
+  assert.deepEqual([result.errorCode,result.errorStage,result.reasonCode,result.substageCode,result.operationCode,result.fieldCode],
+    ['CAPTURE_UNPROVEN','EXIT','P2_RECORDER_POLL_LAGGED','CALL_POSTCHECK','UTC_NOW','CAPTURE_BUDGET']);
 }
 
 function reviewedBlob(revision, file, digest) {
@@ -135,6 +155,7 @@ function reviewedBlob(revision, file, digest) {
 export function sourceInputs() {
   original12Gate();
   original01Gate();
+  original02Gate();
   const probe = plainFile(path.join(sourceDir,'probe.ps1'));
   assert.equal(sha(probe),probePin,'EXIT_PROBE_PIN');
   const inputs = {'probe.ps1':probe};
@@ -154,8 +175,9 @@ export function makeAuthorization(manifestSha256) {
   return {schemaVersion:1,run,task,maxMeasurements:1,productStartsAllowed:0,uiaSamplesAllowed:0,permitAllowed:false,
     manifestSha256,priorResultSha256:priorFiles[priorResult],priorManifestSha256:priorFiles[priorManifest],
     priorCleanupSha256:priorFiles[priorCleanup],priorManualCloseSha256:priorFiles[priorManualClose],
-    firstExitResultSha256:firstExitFiles[firstExitResult],firstExitClaimSha256:firstExitFiles[firstExitClaim],
-    firstExitCleanupSha256:firstExitFiles[firstExitCleanup]};
+    firstExitResultSha256:firstExitFiles[exitResult],firstExitClaimSha256:firstExitFiles[exitClaim],
+    firstExitCleanupSha256:firstExitFiles[exitCleanup],secondExitResultSha256:secondExitFiles[exitResult],
+    secondExitClaimSha256:secondExitFiles[exitClaim],secondExitCleanupSha256:secondExitFiles[exitCleanup]};
 }
 
 export function assertAuthorization(auth,manifestSha256) {

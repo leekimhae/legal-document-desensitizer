@@ -5,10 +5,12 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 
 const source=path.resolve('tools/wb08/p2-recorder/recorder.ps1');
+const moduleRoot=path.dirname(source);
+const measurement=path.join(moduleRoot,'snapshot-measurement.ps1');
 const q=s=>"'"+s.replaceAll("'","''")+"'";
 function ps(body){
  assert.ok(fs.existsSync(source),'P2_RECORDER_REFERENCE_NOT_IMPLEMENTED');
- const code=`$ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$tokens=$null;$errors=$null;$text=[IO.File]::ReadAllText(${q(source)},[Text.UTF8Encoding]::new($false,$true));$ast=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors);if($errors.Count){throw 'RECORDER_FIXTURE_PARSE'};foreach($f in @($ast.FindAll({param($n)$n-is[Management.Automation.Language.FunctionDefinitionAst]},$true))){. ([scriptblock]::Create($f.Extent.Text))};${body}`;
+ const code=`$ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);foreach($file in @(${q(source)},${q(measurement)})){$tokens=$null;$errors=$null;$text=[IO.File]::ReadAllText($file,[Text.UTF8Encoding]::new($false,$true));$ast=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors);if($errors.Count){throw 'RECORDER_FIXTURE_PARSE'};foreach($f in @($ast.FindAll({param($n)$n-is[Management.Automation.Language.FunctionDefinitionAst]},$true))){. ([scriptblock]::Create($f.Extent.Text))}};${body}`;
  const r=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-STA','-EncodedCommand',Buffer.from(code,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:15000});
  assert.equal(r.status,0,String(r.error??'')+r.stderr+r.stdout);
  return JSON.parse(r.stdout.replace(/^\uFEFF/u,''));
@@ -56,6 +58,135 @@ const run=body=>ps(seed+body);
 function blocked(r){assert.equal(r.status,'BLOCKED');assert.ok(typeof r.failure?.code==='string'&&r.failure.code.length);assert.equal(r.guiCandidate,null);}
 function privateSafe(r){assert.doesNotMatch(JSON.stringify(r),/PRIVATE_|"(?:CommandLine|Value|appName|nativeHandle|queryHandle)"/iu);}
 
+const snapshotReasons=new Set([
+ 'ROW_INVALID','KNOWN_IDENTITY_DRIFT','CAPTURE_DEADLINE','FRAME_LIMIT','POLL_LAGGED+ENTRY','CALL_LAGGED',
+ 'SNAPSHOT_INCOMPLETE','POLL_LAGGED+RETURN','CLOCK_INVALID','OTHER_UNPROVEN','NOT_REPRODUCED',
+]);
+const snapshotPhases=new Set(['BASELINE','READY_REFRESH','CAPTURE']);
+const snapshotChecks=new Set([
+ 'ENTRY_GAP','FRAME_LIMIT','CALL_LIMIT','RETURN_GAP','READY_FRESHNESS',
+ 'FRAME_ENTRY','SOURCE_PRECHECK','SOURCE_RETURN','BOOKED','ROWS_START','ROWS_END','FRAME_END','TICK_END',
+]);
+const reportScalars='schemaVersion captureStartMs captureDeadlineMs lastFrameMs productStarts uiaSamples cleanupVerified reasonCode';
+const frameScalars='sequence phase entryMs previousLastFrameMs entryGapMs baselineRowAllowanceMs sourceCalled sourceStartedMs sourceReturned sourceReturnedMs sourceElapsedMs returnGapMs bookedMs rowStartMs rowEndMs rowFailureMs rowFailureIndex frameEndMs reasonCode';
+const checkScalars='frameSequence phase check atMs lastFrameMs elapsedCaptureMs sinceLastFrameMs reasonCode';
+function snapshotScalars(record,keys){
+ assert.deepEqual(Object.keys(record).sort(),keys.split(' ').sort());
+ for(const [key,value] of Object.entries(record)){
+  if(value===null)continue;
+  if(key==='reasonCode')assert.ok(snapshotReasons.has(value));
+  else if(key==='phase')assert.ok(snapshotPhases.has(value));
+  else if(key==='check')assert.ok(snapshotChecks.has(value));
+  else assert.ok(typeof value==='boolean'||Number.isSafeInteger(value),key);
+ }
+}
+function measureSnapshot(mode){
+ return run(`
+$script:measureMode='${mode}';$script:snapshots=0;$script:waits=0
+if($script:measureMode-ceq'frame-limit'){$config.maxFrames=4}
+if($script:measureMode-ceq'clock-throws'){
+ $provider.Clock={if($script:snapshots-eq4){throw 'PRIVATE_CLOCK_EXCEPTION'};$script:ms}
+}
+$provider.Snapshot={
+ $script:snapshots++;$script:calls+=@('snapshot')
+ if($script:snapshots-eq4){
+  switch -CaseSensitive ($script:measureMode){
+   'row' {
+    $row=[pscustomobject]@{parentPid=[int]0;name='PRIVATE_ROW_NAME'}
+    $row|Add-Member ScriptProperty pid {$script:ms+=7;throw 'PRIVATE_ROW_EXCEPTION'}
+    return (Frame @($script:system,$row))
+   }
+   'candidate' {return (Frame @($script:system,(Row 717171 616161)))}
+   'incomplete' {$f=Frame @($script:system);$f.complete=$false;return $f}
+   'call' {$script:ms+=101}
+   'source' {throw 'P2_RECORDER_ROW_INVALID'}
+   'clock' {$script:ms=-1}
+   'clock-range' {$script:ms=[long]::MaxValue}
+  }
+ }
+ if($script:snapshots-eq5-and$script:measureMode-ceq'return'){$script:ms+=21}
+ return (Frame @($script:system))
+}
+function Wait-Fixture($pollMs){
+ $script:waits++
+ $script:ms+=switch -CaseSensitive ($script:measureMode){'entry'{101};'return'{80};'deadline'{1500};'entry-clock'{-1};default{$pollMs}}
+}
+$report=Invoke-P2RecorderSnapshotMeasurement $config $provider (Get-Command Wait-Fixture).ScriptBlock ${q(moduleRoot)}
+@{report=$report;snapshots=$script:snapshots;waits=$script:waits;calls=$script:calls}|ConvertTo-Json -Depth 12
+`);
+}
+
+for(const [mode,reason,snapshots,waits] of [
+ ['row','ROW_INVALID',4,0],['deadline','CAPTURE_DEADLINE',4,1],
+ ['entry','POLL_LAGGED+ENTRY',4,1],['return','POLL_LAGGED+RETURN',5,1],
+ ['clean','NOT_REPRODUCED',7,3],['call','CALL_LAGGED',4,0],
+ ['incomplete','SNAPSHOT_INCOMPLETE',4,0],['clock','CLOCK_INVALID',4,0],
+ ['clock-throws','CLOCK_INVALID',4,0],['clock-range','CLOCK_INVALID',4,0],
+ ['entry-clock','CLOCK_INVALID',4,1],
+ ['frame-limit','FRAME_LIMIT',4,1],
+ ['source','OTHER_UNPROVEN',4,0],['candidate','OTHER_UNPROVEN',4,0],
+])test('controlled snapshot measurement '+mode+' stops at the observed boundary and projects only scalars',()=>{
+ const {report,snapshots:actual,waits:actualWaits,calls}=measureSnapshot(mode);
+ const {frames,budgetChecks,...scalars}=report;
+ snapshotScalars(scalars,reportScalars);frames.forEach(frame=>snapshotScalars(frame,frameScalars));
+ budgetChecks.forEach(check=>snapshotScalars(check,checkScalars));
+ assert.equal(scalars.reasonCode,reason);assert.equal(scalars.lastFrameMs,mode==='clean'?60:0);
+ assert.equal(scalars.captureStartMs,0);assert.equal(scalars.captureDeadlineMs,1500);
+ assert.equal(scalars.productStarts,0);assert.equal(scalars.uiaSamples,0);assert.equal(scalars.cleanupVerified,true);
+ assert.equal(actual,snapshots);assert.equal(actualWaits,waits);
+ assert.deepEqual(calls,['probe',...Array(snapshots).fill('snapshot'),'remaining']);
+ assert.deepEqual(frames.slice(0,3).map(f=>f.phase),['BASELINE','BASELINE','READY_REFRESH']);
+ assert.deepEqual(frames.map(f=>f.sequence),Array.from({length:frames.length},(_,index)=>index+1));
+ const last=frames.at(-1);
+ if(mode==='row'){
+  assert.equal(last.bookedMs,0);assert.equal(last.rowStartMs,0);
+  assert.equal(last.rowFailureMs,7);assert.equal(last.rowFailureIndex,2);
+  assert.equal(last.rowEndMs,null);assert.equal(last.frameEndMs,null);assert.equal(frames.length,4);
+ }else if(mode==='entry'||mode==='deadline'){
+  assert.equal(last.sequence,5);assert.equal(last.entryMs,mode==='entry'?101:1500);
+  assert.equal(last.sourceCalled,false);assert.equal(last.sourceStartedMs,null);assert.equal(last.sourceReturnedMs,null);
+  assert.equal(budgetChecks.at(-1).check,'FRAME_ENTRY');assert.equal(budgetChecks.at(-1).reasonCode,reason);
+ }else if(mode==='return'){
+  assert.equal(last.sequence,5);assert.equal(last.entryGapMs,80);assert.equal(last.previousLastFrameMs,0);
+  assert.equal(last.sourceCalled,true);assert.equal(last.sourceReturned,true);assert.equal(last.sourceStartedMs,80);
+  assert.equal(last.sourceElapsedMs,21);assert.equal(last.sourceReturnedMs,101);assert.equal(last.returnGapMs,101);
+  assert.equal(last.bookedMs,null);
+  assert.equal(budgetChecks.at(-1).check,'SOURCE_RETURN');assert.equal(budgetChecks.at(-1).reasonCode,reason);
+ }else if(mode==='clean'){
+  assert.equal(last.sequence,7);assert.equal(last.frameEndMs,60);assert.equal(last.rowEndMs,60);
+  assert.equal(last.reasonCode,null);assert.equal(budgetChecks.at(-1).check,'TICK_END');
+ }else if(mode.startsWith('clock')||mode==='source'){
+  assert.equal(last.sourceCalled,true);assert.equal(last.sourceReturned,mode!=='source');
+  assert.equal(last.sourceReturnedMs,null);assert.equal(last.bookedMs,null);
+ }else if(mode==='frame-limit'){
+  assert.equal(last.sequence,5);assert.equal(last.entryMs,20);assert.equal(last.sourceCalled,false);
+  assert.equal(budgetChecks.at(-1).check,'FRAME_LIMIT');assert.equal(budgetChecks.at(-1).reasonCode,reason);
+ }else if(mode==='entry-clock'){
+  assert.equal(last.sequence,5);assert.equal(last.entryMs,null);assert.equal(last.sourceCalled,false);
+  assert.equal(budgetChecks.at(-1).check,'TICK_END');
+ }else if(mode==='call'){
+  assert.equal(last.sourceElapsedMs,101);assert.equal(last.bookedMs,null);
+  assert.equal(budgetChecks.at(-1).check,'CALL_LIMIT');assert.equal(budgetChecks.at(-1).reasonCode,reason);
+ }
+ assert.doesNotMatch(JSON.stringify(report),/PRIVATE|P2_RECORDER_|717171|616161|fixture|exception/iu);
+});
+
+test('controlled snapshot measurement rejects an unpinned recorder before entering any provider callback',()=>{
+ const r=run(`
+$root=Join-Path ([IO.Path]::GetTempPath()) ('wb08-p2-unpinned-'+[guid]::NewGuid().ToString('n'))
+$null=[IO.Directory]::CreateDirectory($root)
+$file=Join-Path $root 'recorder.ps1'
+try{
+ [IO.File]::WriteAllText($file,"throw 'PRIVATE_UNPINNED_SOURCE'")
+ $report=Invoke-P2RecorderSnapshotMeasurement $config $provider {} $root
+ @{report=$report;calls=$script:calls}|ConvertTo-Json -Depth 12
+}finally{[IO.File]::Delete($file);[IO.Directory]::Delete($root)}
+`);
+ assert.deepEqual(r.calls,[]);assert.equal(r.report.reasonCode,'OTHER_UNPROVEN');
+ assert.deepEqual(r.report.frames,[]);assert.deepEqual(r.report.budgetChecks,[]);
+ assert.doesNotMatch(JSON.stringify(r),/PRIVATE/u);
+});
+
 test('two complete no-candidate baselines arm the observer without claiming live process-birth proof',()=>{
  const r=run(`Arm;@{report=(Get-P2RecorderReport $script:state);calls=$script:calls}|ConvertTo-Json -Depth 16`);
  assert.equal(r.report.status,'READY');assert.equal(r.calls.filter(x=>x==='snapshot').length,2);assert.equal(r.report.cleanup.verified,false);
@@ -69,6 +200,43 @@ function Timed-Row([int]$auditMs){
  $row
 }
 `;
+
+for(const [mode,count,auditMs,callMs,expectedPhase,allowance,rawGap] of [
+ ['baseline cap',2,75,100,'BASELINE',74,175],
+ ['active raw gap',4,74,27,'CAPTURE',0,101],
+])test('controlled snapshot measurement preserves '+mode,()=>{
+ const {frames,reasonCode}=run(timedBaselineRow+`
+$script:snapshots=0
+$provider.Snapshot={
+ $script:snapshots++
+ if($script:snapshots-eq${count-1}){return (Frame @((Timed-Row ${auditMs})))}
+ if($script:snapshots-eq${count}){$script:ms+=${callMs}}
+ Frame @($script:system)
+}
+Invoke-P2RecorderSnapshotMeasurement $config $provider {} ${q(moduleRoot)} | ConvertTo-Json -Depth 12
+`);
+ const last=frames.at(-1);
+ assert.equal(reasonCode,'POLL_LAGGED+RETURN');assert.equal(frames.length,count);
+ assert.equal(last.phase,expectedPhase);assert.equal(last.baselineRowAllowanceMs,allowance);
+ assert.equal(last.returnGapMs,rawGap);assert.equal(last.sourceElapsedMs,callMs);assert.equal(last.bookedMs,null);
+});
+
+test('controlled snapshot measurement keeps drift distinct from a malformed row without disclosing its identity',()=>{
+ const r=run(`
+Launch
+. (New-P2MeasuredRecorderSource ${q(moduleRoot)})
+$script:state['snapshotMeasurement']=@{
+ phase='CAPTURE';reasonCode=$null;current=$null
+ frames=[Collections.Generic.List[object]]::new();budgetChecks=[Collections.Generic.List[object]]::new()
+}
+$script:frames=@((Frame @($script:system,(Row 90 999999 'cmd.exe'))))
+try{Read-P2RecorderFrame $script:state $provider}catch{}
+Get-P2RecorderSnapshotMeasurementReport $script:state $true | ConvertTo-Json -Depth 12
+`);
+ assert.equal(r.reasonCode,'KNOWN_IDENTITY_DRIFT');assert.equal(r.frames[0].rowFailureIndex,2);
+ assert.equal(r.frames[0].rowFailureMs,0);assert.equal(r.frames[0].rowEndMs,null);
+ assert.doesNotMatch(JSON.stringify(r),/999999|cmd\.exe|fixture/iu);
+});
 
 for(const [label,rowMs,idleMs,snapshotMs,expectedError,snapshots] of [
  ['measured 113ms entry and completed frame',74,39,7,null,2],

@@ -86,7 +86,7 @@ test('the recorder accepted CMD metadata, then blocked at EXIT without a GUI bin
     [10860, 9128, 'CMD', 'START_PORTABLE', 0, true, 'NOT_CHECKED', null]);
 });
 
-test('automatic product close is unproven and the main task was left registered by this run', () => {
+test('the original diagnostic has no automatic close proof or diagnostic cleanup', () => {
   const result = json(received, 'result.json');
   const recorder = json(received, 'recorder-report.json');
   const close = json(received, 'close-proof.json');
@@ -99,8 +99,40 @@ test('automatic product close is unproven and the main task was left registered 
   assert.deepEqual(close.remaining.map(row => [row.ProcessId, row.ParentProcessId, row.Name]), [[10912, 4716, 'electron.exe']]);
   assert.throws(() => assertCloseProof(result, {recorder, close}), /P2_CLOSE_NOT_PROVEN/u);
   assert.equal(fs.existsSync(new URL('task-cleanup.json', diagnostic)), false);
-  assert.equal(fs.existsSync(new URL('task.xml', received)), false);
   assert.equal(fs.readdirSync(diagnostic).filter(name => name.startsWith('transport-cleanup-')).length, 0);
+});
+
+test('the user-reported close and task XML bind the administrative removal receipt', () => {
+  const result = json(received, 'result.json');
+  const {recordedUtc, ...confirmation} = json(root, 'manual-close-confirmation.json');
+  assert.deepEqual(confirmation, {run, source: 'USER_MESSAGE_THIS_TURN', userStatement: '完成窗口关闭',
+    normalClosed: true, originalCloseStatus: 'UNKNOWN', samePidStartExitVerified: false});
+  assert.ok(Date.parse(recordedUtc) > Date.parse(result.utc));
+
+  assert.equal(digest(bytes(tools, 'manifest.json')), manifestSha256);
+  const command = taskCommand(json(tools, 'config.json'), manifestSha256, digest(bytes(tools, 'diagnose.ps1')));
+  const argumentSha = digest(Buffer.from(command.argument));
+  assert.equal(command.taskName, mainTask);
+  const xmlBytes = bytes(received, 'task.xml');
+  const xml = xmlBytes.toString('utf8');
+  const actions = [...xml.matchAll(/<Exec>\s*<Command>([^<]+)<\/Command>\s*<Arguments>([^<]+)<\/Arguments>\s*<\/Exec>/gu)];
+  assert.equal(actions.length, 1);
+  assert.equal(actions[0][1].toLowerCase(), String.raw`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`.toLowerCase());
+  assert.equal(digest(Buffer.from(actions[0][2])), argumentSha);
+  assert.ok(xml.includes(`<URI>\\${mainTask}</URI>`));
+  assert.ok(xml.includes('<UserId>S-1-5-21-2495684262-3924623351-999977332-1001</UserId>'));
+  assert.ok(xml.includes('<LogonType>InteractiveToken</LogonType>'));
+  const runLevel = xml.match(/<RunLevel>([^<]*)<\/RunLevel>/u)?.[1];
+  assert.ok(runLevel === undefined || runLevel === 'LeastPrivilege');
+
+  const {utc, ...receipt} = json(received, 'completed-task-cleanup.json');
+  assert.ok(Date.parse(utc) >= Date.parse(recordedUtc));
+  assert.deepEqual(receipt, {status: 'COMPLETED_TASK_REMOVED', run, task: mainTask, remaining: false, forceUsed: false,
+    originalResultSha256: digest(bytes(received, 'result.json')),
+    originalCloseSha256: digest(bytes(received, 'close-proof.json')), originalManifestSha256: manifestSha256,
+    taskArgumentSha256: argumentSha, originalStatus: 'FAIL', originalCloseStatus: 'UNKNOWN',
+    productCloseSource: 'USER_REPORTED_NORMAL_CLOSE', processExitVerified: false, productStartsAdded: 0,
+    uiaSamplesAdded: 0, xmlSha256: digest(xmlBytes), role: 'ADMINISTRATIVE_TASK_METADATA_ONLY'});
 });
 
 test('guest and host protection receipts match and the guest output is empty', () => {

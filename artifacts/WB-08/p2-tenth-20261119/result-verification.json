@@ -1,0 +1,52 @@
+{
+  "run": "p2-readiness-diag-20261119-10",
+  "status": "FAIL",
+  "starts": 1,
+  "samples": 0,
+  "anchor": null,
+  "error": {
+    "stage": "WINDOW",
+    "code": "P2_RECORDER_ENTRY_UNPROVEN",
+    "type": "System.Management.Automation.RuntimeException",
+    "hresult": -2146233087
+  },
+  "entryFailure": null,
+  "recorderFailure": {
+    "code": "CAPTURE_UNPROVEN",
+    "stage": "SNAPSHOT",
+    "pid": null,
+    "errorType": "System.Management.Automation.RuntimeException",
+    "hresult": -2146233087,
+    "nativeErrorCode": null
+  },
+  "frameCount": 6,
+  "readyAtMs": 622,
+  "permitAtMs": 906,
+  "p1": null,
+  "closeStatus": "UNKNOWN",
+  "closeCalls": 0,
+  "samePidStartExitVerified": false,
+  "exitProof": null,
+  "remainingChecked": true,
+  "remaining": [
+    {
+      "ProcessId": 11064,
+      "ParentProcessId": 3216,
+      "ExecutablePath": "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+      "Name": "electron.exe"
+    }
+  ],
+  "guestProtectionUnchanged": true,
+  "guestOfflineVerified": true,
+  "manifestSha256": "3cf6c6ca970b7026e86235157e97216da7eb0d861641930f91dff598775c7713",
+  "resultSha256": "a612ad9d33f820c9727026c6d75cbc1f9d524c585ab372016dca469bffdf0857",
+  "originalsVerified": 8,
+  "missing": [
+    "early-anchor.json",
+    "anchor.json",
+    "sample.json",
+    "sample.claim.json"
+  ],
+  "hostProtectionUnchanged": true,
+  "utc": "2026-11-19T01:45:01.091Z"
+}

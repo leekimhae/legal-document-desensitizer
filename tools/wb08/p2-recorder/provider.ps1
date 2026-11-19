@@ -65,10 +65,15 @@ function Invoke-P2NativeMetadataWarmup($Context,$ReadClock=${function:Read-P2Met
     if($null-ne$timer){$timer.Record('ProviderMetadata',$at)}
     $segmentStart=& $ReadClock $budget
     if($null-ne$timer){$at=[Diagnostics.Stopwatch]::GetTimestamp()}
-    $proof=& $Context.ReadExit $Context $pin
+    $proof=if($null-ne$Context.WarmFrame){& $Context.WarmProvider.Exit $pin}else{& $Context.ReadExit $Context $pin}
     if($null-ne$timer){$timer.Record('ExitProof',$at)}
     if($proof.checked-isnot[bool]-or!$proof.checked-or$proof.exited-isnot[bool]-or$proof.exited-or$null-ne$proof.exitUtc){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
     $null=& $ReadClock $budget $segmentStart
+    if($null-ne$Context.WarmFrame){
+     $warmState=$Context.WarmState;$Context.WarmState=$null
+     & $Context.WarmFrame $Context.ReadCandidates $Context.ReadExits $warmState $Context.WarmProvider $pin $proof
+     $null=& $ReadClock $budget
+    }
    }
    catch{$sourceFailed=$true;throw}
    finally{
@@ -235,6 +240,10 @@ function Read-P2ProviderMetadata($Context,$Pin,$Row,$Warmup=$null){
   $detail.fieldCode='WINDOW_API';$detail.observedClrType=$null
   if($null-eq$Context.ProcessMetadataReader-and(($safe.handle-gt0-and(!$safe.visible-or$safe.windowPid-ne$Pin.Pid))-or($safe.handle-eq0-and($safe.visible-or$safe.windowPid-ne0)))){$detail.reasonCode='P2_PROVIDER_WINDOW_RACED';throw 'P2_PROVIDER_WINDOW_RACED'}
   $detail.metadataSubstage='ARGUMENT_ROLE';$detail.fieldCode='ARGUMENT_TEXT';$detail.observedClrType='System.String'
+  if($null-ne$Context.ProcessMetadataReader){
+   $cmdMetadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdMetadata($safe,$Pin,$pinStartedUtc,$Context.CmdPath)
+   if($null-ne$cmdMetadata){return $cmdMetadata}
+  }
   $role=& $Context.GetRole $safe.commandLine $Context.install $safe.exe $Context.Projection
   $detail.metadataSubstage='IDENTITY_BIND';$detail.fieldCode='IDENTITY';$detail.observedClrType=$null
   @{mainPid=$Pin.Pid;startedUtc=$pinStartedUtc;parentPid=$safe.parentPid;account=$safe.account;session=$safe.session;exe=$safe.exe;role=$role;argumentKind=@{CMD='START_PORTABLE';BOOTSTRAP='PORTABLE_START';GUI='INSTALL_ROOT';IGNORE='CHROMIUM_CHILD'}[$role];handle=[long]$safe.handle;visible=$safe.visible}
@@ -353,6 +362,7 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  $context.ReleaseTemporaryPin=${function:Release-P2ProviderTemporaryPin}
  $context.ReadRetainedMetadata=${function:Read-P2RetainedMetadata}
  $context.ReadLegacyBinding=${function:Read-P2LegacyMetadataBinding}
+ $context.CmdPath=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
  $provider=@{
   Clock={& $context.dependencies.Clock}.GetNewClosure();UtcNow={& $context.dependencies.UtcNow}.GetNewClosure()
   Probe={
@@ -376,6 +386,15 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
   Remaining={& $context.ReadRemaining $context}.GetNewClosure()
  }
  if($null-ne$metadataReader) {
+  if($native){
+   $context.WarmFrame=${function:Invoke-P2RecorderCandidateWarmup}
+   $context.ReadCandidates=${function:Read-P2RecorderCandidates}
+   $context.ReadExits=${function:Update-P2RecorderExits}
+   $warmConfig=@{install=$install;account=$account;session=$session;pollMs=20;maxGapMs=100;
+    maxCallMs=[Math]::Min([long]$maxCall,[long]100);maxCaptureMs=1500;maxFrames=1;maxPins=1;maxRecords=3}
+   $context.WarmState=New-P2RecorderState $warmConfig
+   $context.WarmProvider=@{Clock=$provider.Clock;Exit=$provider.Exit;UtcNow=$provider.UtcNow}
+  }
   $context.metadataWarmupUsed=$false
   $warmup=${function:Invoke-P2NativeMetadataWarmup};$readClock=${function:Read-P2MetadataWarmupClock}
   $provider.MetadataWarmup={param([ref]$timing) & $warmup $context $readClock $timing}.GetNewClosure()

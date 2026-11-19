@@ -27,9 +27,11 @@ function temporary(t) {
   return directory;
 }
 
-function fixture(t, overrides = '', mutate = () => {}, wrapProvider = false) {
+function fixture(t, overrides = '', mutate = () => {}, wrapProvider = false, sourceOverrides = {}) {
   const directory = temporary(t);
-  const inputs = sourceInputs();
+  const inputs = {...sourceInputs(), ...sourceOverrides};
+  const localPins = Object.entries(sourceOverrides).map(([name, bytes]) =>
+    `$script:P2ExitSources[${q(name)}]=${q(sha(bytes))}`).join('\n');
   const manifest = json(makeManifest(inputs));
   const manifestSha256 = sha(manifest);
   const auth = json(makeAuthorization(manifestSha256));
@@ -52,6 +54,7 @@ foreach($statement in $ast.EndBlock.Statements){
 $script:P2ExitRoot=$d
 $script:P2ExitAccount=(Get-P2ExitContext).identity
 function Get-NetAdapter { [pscustomobject]@{Name='Ethernet0';Status='Disconnected'} }
+${localPins}
 ${overrides}
 try { Invoke-P2ExitProbe $d ${q(manifestSha256)} ${q(authorizationSha256)} ${q(nonce)} }
 catch { [Console]::Error.WriteLine('BLOCKED'); exit 1 }
@@ -96,6 +99,22 @@ test('ordinary PS5.1 STA measures a single real no-window CMD through both retai
   const original = fs.readFileSync(path.join(directory,'result.json'));
   assert.equal(execute().status,1);
   assert.deepEqual(fs.readFileSync(path.join(directory,'result.json')),original);
+});
+
+test('current recorder warms privately, then proves the first real CMD frame and exact FILETIME in PS5.1', t => {
+  const names = ['recorder.ps1', 'provider.ps1', 'query-pin.cs'];
+  const sources = Object.fromEntries(names.map(name => [name, fs.readFileSync(`tools/wb08/p2-recorder/${name}`)]));
+  const {execute,receipt} = fixture(t, '', undefined, false, sources);
+  const child = execute();
+  assert.equal(child.status, 0, child.error?.message ?? child.stderr);
+  const result = receipt();
+  assert.equal(result.outcome, 'PASS', JSON.stringify(result));
+  assert.ok(result.frameGuardMs <= 100 && result.warmupMs <= 300);
+  assert.deepEqual([result.baselineFrames, result.captureFrames, result.sampleStarts, result.liveChecked,
+    result.liveExited, result.exitChecked, result.exited, result.exactFiletimeUtc, result.sampleExited,
+    result.cleanupVerified, result.remainingHandles, result.productStarts, result.uiaSamples, result.permits],
+  [2, 1, 1, true, false, true, true, true, true, true, 0, 0, 0, 0]);
+  t.diagnostic(JSON.stringify(result));
 });
 
 test('warmup over the probe limit reports all measured segments and leaves no sample or handles', t => {

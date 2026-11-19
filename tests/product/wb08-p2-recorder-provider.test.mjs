@@ -301,6 +301,31 @@ $last=& $p.Remaining;$again=& $p.Remaining
  safe(r);
 });
 
+test('native CMD metadata fast path requires a bound row and an exact approved invocation',()=>{
+ const result=run(retainedFixture+String.raw`
+$cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
+$api.ImageValue=$cmd;$api.CommandValue='"'+$cmd+'" /d /c start-portable.cmd';$row.name='cmd.exe'
+try{
+ $accepted=& $p.Metadata $pin $row
+ $failures=@(foreach($mode in @('parent','argument')){
+  $candidate=$row.Clone()
+  if($mode-ceq'parent'){$candidate.parentPid++}else{$api.CommandValue+=' PRIVATE_UNAPPROVED'}
+  try{$null=& $p.Metadata $pin $candidate;throw 'FIXTURE_ACCEPTED_DRIFT'}
+  catch{& $p.MetadataFailureLookup $_}
+ })
+}finally{$null=& $p.Release $pin}
+@{accepted=$accepted;failures=$failures;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+`);
+ assert.deepEqual(Object.keys(result.accepted).sort(),
+   ['account','argumentKind','exe','handle','mainPid','parentPid','role','session','startedUtc','visible']);
+ assert.deepEqual([result.accepted.role,result.accepted.argumentKind,result.accepted.parentPid],['CMD','START_PORTABLE',90]);
+ assert.deepEqual(result.failures.map(note=>[note.fieldCode,note.reasonCode]),[
+   ['ROW_BINDING','P2_PROVIDER_ROW_RACED'],['ARGUMENT_TEXT','P2_PROVIDER_ROLE_UNAPPROVED'],
+ ]);
+ assert.deepEqual(result.remaining,{complete:true,remaining:[],error:null,errors:[]});
+ safe(result);
+});
+
 test('retained metadata denies unsafe query and owner fields and releases a token on read failure',()=>{
  const r=run(retainedFixture+String.raw`
 $results=@(foreach($case in @(

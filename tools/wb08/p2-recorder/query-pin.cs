@@ -86,6 +86,20 @@ namespace Wb08.P2Recorder
             return Regex.IsMatch(line, "^\\s*(?:\"" + exe + "\"|" + exe + ")\\s+/d\\s+/c\\s+start-portable\\.cmd\\s*$");
         }
 
+        // The provider calls this after validating the retained metadata and snapshot row.
+        public static Hashtable TryCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd)
+        {
+            string exe = (string)value["exe"], line = (string)value["commandLine"];
+            if (!String.Equals(exe, cmd, StringComparison.OrdinalIgnoreCase) ||
+                String.IsNullOrWhiteSpace(line) || !MatchesCmdRole(line, cmd)) return null;
+            return new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                { "mainPid", pin.Pid }, { "startedUtc", birth }, { "parentPid", value["parentPid"] },
+                { "account", value["account"] }, { "session", value["session"] }, { "exe", exe },
+                { "role", "CMD" }, { "argumentKind", "START_PORTABLE" },
+                { "handle", value["handle"] }, { "visible", value["visible"] }
+            };
+        }
+
         // The fast path accepts only a fully validated CMD projection with a
         // native pin and a plain snapshot row. Let the recorder diagnose all other inputs.
         public static OrderedDictionary TryCmdNode(Hashtable metadata, QueryPin pin, Hashtable row,

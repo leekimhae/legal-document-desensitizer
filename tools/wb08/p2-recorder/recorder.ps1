@@ -229,7 +229,7 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
  if($errors-isnot[array]-or$errors.Count-or$rows-isnot[array]-or!$rows.Count-or$rows.Count-gt8192){throw 'P2_RECORDER_SNAPSHOT_INCOMPLETE'}
  if($null-ne$gapAnchor-and$State.lastClock-$gapAnchor-gt$State.config.maxGapMs){throw 'P2_RECORDER_POLL_LAGGED'}
  $State.lastFrame=$State.lastClock;$State.baselineRowAuditMs=0;Add-P2RecorderRecord $State 'SNAPSHOT'
- $seen=[Collections.Generic.HashSet[int]]::new();$new=[Collections.Generic.List[object]]::new();$candidates=[Collections.Generic.List[object]]::new();$refresh=[Collections.Generic.List[object]]::new()
+ $seen=[Collections.Generic.HashSet[int]]::new();$candidates=[Collections.Generic.List[object]]::new();$refresh=[Collections.Generic.List[object]]::new()
  $noteValue=$null
  $auditMs=0
  if($Baseline){$auditStart=Read-P2RecorderClock $State $Provider}
@@ -266,7 +266,19 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
   $auditEnd=Read-P2RecorderClock $State $Provider
   $auditMs=[Math]::Min([long]74,($auditEnd-$auditStart))
  }
- foreach($row in $candidates){
+ Read-P2RecorderCandidates $State $Provider $candidates $Baseline
+ foreach($item in $refresh){
+  $entry=$item.entry;$old=$entry.node;$State.activePid=$old.mainPid
+  $meta=Invoke-P2RecorderProvider $State $Provider 'Metadata' @($entry.pin,(Copy-P2RecorderRow $item.row));$fresh=ConvertTo-P2RecorderNode $State $meta $entry.pin $item.row
+  foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','role','argumentKind')){if($old.$key-cne$fresh.$key){$State.metadataDiagnostic.fieldCode=@{mainPid='PID';startedUtc='BIRTH_UTC';parentPid='PARENT_PID';account='ACCOUNT';session='SESSION';exe='EXE';role='ROLE';argumentKind='ARGUMENT_KIND'}[$key];$State.metadataDiagnostic.observedClrType=Get-P2MetadataClrType $fresh.$key;$State.metadataDiagnostic.reasonCode='P2_RECORDER_REFRESH_IDENTITY_DRIFT';throw 'P2_RECORDER_REFRESH_IDENTITY_DRIFT'}}
+  $old.handle=$fresh.handle;$old.visible=$fresh.visible;$old.observedMs=$State.lastClock;Add-P2RecorderRecord $State 'WINDOW_REFRESH' $old.mainPid
+ }
+ $State.activePid=$null;$State.baselineRowAuditMs=$auditMs
+}
+function Read-P2RecorderCandidates($State,$Provider,$Candidates,$Baseline){
+ if(!$Candidates.Count){return}
+ $new=[Collections.Generic.List[object]]::new()
+ foreach($row in $Candidates){
   $id=$row.pid;$key=[string]$id
   if($State.pins.Count-ge$State.config.maxPins){throw 'P2_RECORDER_PIN_LIMIT'}
   $State.activePid=$id;$State.stage='PIN';$pin=Invoke-P2RecorderProvider $State $Provider 'Pin' @((Copy-P2RecorderRow $row)) -OwnershipKey $key -OwnershipRow $row
@@ -281,13 +293,6 @@ function Read-P2RecorderFrame($State,$Provider,[switch]$Baseline){
   if($Baseline){throw 'P2_RECORDER_BASELINE_CANDIDATE_PRESENT'}
   $entry.node=$node;$State.nodes.Add($node);Add-P2RecorderRecord $State 'METADATA' $node.mainPid
  }
- foreach($item in $refresh){
-  $entry=$item.entry;$old=$entry.node;$State.activePid=$old.mainPid
-  $meta=Invoke-P2RecorderProvider $State $Provider 'Metadata' @($entry.pin,(Copy-P2RecorderRow $item.row));$fresh=ConvertTo-P2RecorderNode $State $meta $entry.pin $item.row
-  foreach($key in @('mainPid','startedUtc','parentPid','account','session','exe','role','argumentKind')){if($old.$key-cne$fresh.$key){$State.metadataDiagnostic.fieldCode=@{mainPid='PID';startedUtc='BIRTH_UTC';parentPid='PARENT_PID';account='ACCOUNT';session='SESSION';exe='EXE';role='ROLE';argumentKind='ARGUMENT_KIND'}[$key];$State.metadataDiagnostic.observedClrType=Get-P2MetadataClrType $fresh.$key;$State.metadataDiagnostic.reasonCode='P2_RECORDER_REFRESH_IDENTITY_DRIFT';throw 'P2_RECORDER_REFRESH_IDENTITY_DRIFT'}}
-  $old.handle=$fresh.handle;$old.visible=$fresh.visible;$old.observedMs=$State.lastClock;Add-P2RecorderRecord $State 'WINDOW_REFRESH' $old.mainPid
- }
- $State.activePid=$null;$State.baselineRowAuditMs=$auditMs
 }
 function Initialize-P2Recorder($State,$Provider){
  if($State.stopped-or$State.status-cne'NEW'){Set-P2RecorderFailure $State 'INVALID_INITIALIZE' 'INITIALIZE';return}
@@ -356,6 +361,25 @@ function Update-P2RecorderExits($State,$Provider){
   $diag=$State.exitDiagnostic;$diag.exitSubstage='FRAME_POSTCHECK';$diag.reasonCode='SOURCE_EXCEPTION';$diag.fieldCode='CLOCK'
  }
  $State.activePid=$null
+}
+function Invoke-P2RecorderCandidateWarmup($ReadCandidates,$ReadExits,$State,$Provider,$Pin,$Proof){
+ # Only the private replay borrows the self pin and uses a synthetic CMD row.
+ # The real recorder and the provider's pin ledger never receive the replay state.
+ $cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
+ $row=@{pid=$Pin.Pid;parentPid=0;name='cmd.exe'}
+ $safe=@{parentPid=0;account=$State.config.account;session=[int]$State.config.session;exe=$cmd;
+  commandLine=('"'+$cmd+'" /d /c start-portable.cmd');handle=[long]0;visible=$false}
+ $metadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdMetadata($safe,$Pin,$Pin.StartedUtc,$cmd)
+ if($null-eq$metadata){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
+ $replay=@{Clock=$Provider.Clock;UtcNow=$Provider.UtcNow;Exit={$Proof}.GetNewClosure();
+  Pin={$Pin}.GetNewClosure();Metadata={$metadata}.GetNewClosure()}
+ $State.captureStart=& $replay.Clock
+ $State.lastFrame=$State.captureStart
+ $candidates=[Collections.Generic.List[object]]::new();$candidates.Add($row)
+ & $ReadCandidates $State $replay $candidates $false
+ & $ReadExits $State $replay
+ if($State.records.Count-ne3-or$State.records[2].kind-cne'EXIT_CHECK'-or
+  $State.nodes.Count-ne1-or$State.nodes[0].exited-isnot[bool]-or$State.nodes[0].exited){throw 'P2_PROVIDER_WARMUP_EXIT_UNPROVEN'}
 }
 function Resolve-P2RecorderChain($State){
  $State.stage='CHAIN'

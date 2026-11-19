@@ -7,8 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   assertAuthorization, assertMeasurement, assertMeasurementClaim, buildCleanupScript, buildReturnInventory, buildStageCreate,
-  buildStageVerification, buildTaskSpec, guestRoot, makeAuthorization, makeManifest, original10Gate,
-  parseGuestJson, run, task, tenthRoot, toolNames,
+  buildStageVerification, buildTaskSpec, guestRoot, makeAuthorization, makeManifest, original10Gate, original02Gate,
+  parseGuestJson, run, sourceInputs, task, tenthRoot, toolNames,
 } from '../../tools/wb08/p2-snapshot-measurement/transport.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -55,24 +55,49 @@ test('the read-only tenth gate validates exact result, manifest and normal task-
   assert.deepEqual(original10Gate(),originals);
 });
 
-test('manifest members bind exact tenth bytes and authorization only admits one zero-start zero-UIA measurement',()=>{
-  const inputs = {
-    'probe.ps1':fs.readFileSync('tools/wb08/p2-snapshot-measurement/probe.ps1'),
-    'snapshot-measurement.ps1':execFileSync('git',['show','9e9f69aa:tools/wb08/p2-recorder/snapshot-measurement.ps1'],{windowsHide:true}),
-    ...original10Gate(),
+test('the read-only 02 gate rejects missing or changed original receipt, claim and cleanup',t=>{
+  const directory = temporary(t,'original-02');
+  const archived = 'artifacts/WB-08/p2-snapshot-measurement-20261119-02/received';
+  fs.mkdirSync(path.join(directory,'received'));
+  const receiptNames = ['result.json','measurement.claim.json','cleanup.json'];
+  for (const name of receiptNames) fs.copyFileSync(path.join(archived,name),path.join(directory,'received',name));
+  original02Gate();
+  original02Gate(directory);
+  for (const name of receiptNames) {
+    const file = path.join(directory,'received',name);
+    const bytes = fs.readFileSync(file);
+    fs.appendFileSync(file,'\n');
+    assert.throws(()=>original02Gate(directory),/P2_SNAPSHOT_02_PIN/u);
+    fs.writeFileSync(file,bytes);
+  }
+  fs.unlinkSync(path.join(directory,'received','cleanup.json'));
+  assert.throws(()=>original02Gate(directory));
+});
+
+test('03 manifest binds the patch commit and frozen tenth bytes with one zero-start zero-UIA authorization',()=>{
+  const inputs = sourceInputs();
+  const patched = {
+    'snapshot-measurement.ps1':'12fce8f4064614bcc5feb66875091ba3feab7255ac6cbd6b9f46cb27c8711c5e',
+    'recorder.ps1':'13aa309991b4214f90a3a45acd000244b77e2bb00e81890471ddf6f961604b3a',
+    'runner.ps1':'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e',
   };
+  const frozen = original10Gate();
   const manifest = makeManifest(inputs);
-  assert.deepEqual(manifest, JSON.parse(fs.readFileSync('artifacts/WB-08/p2-snapshot-measurement-20261119-02/tools/manifest.json','utf8')));
   assert.deepEqual(manifest.files.map(row=>row.name),toolNames);
   for (const {name,bytes,sha256} of manifest.files) {
-    assert.equal(bytes,inputs[name].length);
-    assert.equal(sha256,sha(inputs[name]));
+    const original = Object.hasOwn(patched,name)
+      ? execFileSync('git',['show',`71b6f7bb7e692778ea913ed0da370ed1b77e9d6d:tools/wb08/p2-recorder/${name}`],{windowsHide:true})
+      : name==='probe.ps1' ? fs.readFileSync('tools/wb08/p2-snapshot-measurement/probe.ps1') : frozen[name];
+    assert.deepEqual(inputs[name],original,name);
+    assert.equal(bytes,original.length);
+    assert.equal(sha256,patched[name] ?? sha(original));
   }
-  assert.equal(manifest.files[1].sha256,'ba68ef15701bd77f247a22f96f08ffa018246841b17683313842469943c9a466');
   const digest = sha(Buffer.from(JSON.stringify(manifest)));
   const auth = makeAuthorization(digest);
-  assert.equal(run,'p2-snapshot-measurement-20261119-02');
-  assert.equal(task,'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02');
+  assert.equal(run,'p2-snapshot-measurement-20261119-03');
+  assert.equal(task,'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-03');
+  assert.equal(manifest.run,run);
+  assert.equal(manifest.task,task);
   assert.equal(auth.run,run);
   assert.equal(auth.task,task);
   assert.deepEqual([auth.maxMeasurements,auth.productStartsAllowed,auth.uiaSamplesAllowed,auth.permitAllowed],[1,0,0,false]);
@@ -80,14 +105,14 @@ test('manifest members bind exact tenth bytes and authorization only admits one 
   for (const changes of [
     {maxMeasurements:2},{productStartsAllowed:1},{uiaSamplesAllowed:1},{permitAllowed:true},
     {priorResultSha256:pins.manifestSha256},{priorManifestSha256:pins.manifestSha256},{priorCleanupSha256:pins.manifestSha256},
-    {run:'p2-snapshot-measurement-20261119-01'},{task:'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-01'},{extra:true},
+    {run:'p2-snapshot-measurement-20261119-02'},{task:'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02'},{extra:true},
   ]) assert.throws(()=>assertAuthorization({...auth,...changes},digest));
   assert.throws(()=>assertAuthorization(auth,pins.manifestSha256));
 });
 
 test('task and stage commands bind both documents, the nonce and the exact ordinary interactive PowerShell action',()=>{
   const spec = buildTaskSpec(pins.manifestSha256,pins.authorizationSha256,pins.probeSha256,nonce);
-  assert.equal(guestRoot,'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-snapshot-measurement-20261119-02');
+  assert.equal(guestRoot,'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-snapshot-measurement-20261119-03');
   const flags = '-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand ';
   assert.ok(spec.argument.startsWith(flags));
   assert.equal(Buffer.from(spec.argument.slice(flags.length),'base64').toString('utf16le'),spec.bootstrap);

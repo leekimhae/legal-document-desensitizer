@@ -6,9 +6,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {encodedCommand} from '../p2-fifth/transport.mjs';
 
-export const run = 'p2-snapshot-measurement-20261119-02';
-export const task = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02';
-export const guestRoot = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + run;
+export const run = 'p2-snapshot-measurement-20261119-03';
+export const task = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-03';
+const currentIdentity = Object.freeze({run,task});
+const guestRootFor = runId => 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + runId;
+export const guestRoot = guestRootFor(run);
 const account = 'DESKTOP-NTBK127\\小李';
 const executable = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
 const session = 'C:\\VMs\\WB08-Acceptance-20261113\\guest-connection-session-20261113';
@@ -17,12 +19,22 @@ const artifactRoot = path.resolve(sourceDir, '../../../artifacts/WB-08');
 const hostRoot = path.join(artifactRoot, run);
 const priorRun = 'p2-readiness-diag-20261119-10';
 export const tenthRoot = path.join(artifactRoot, 'p2-tenth-20261119', priorRun);
+const original02Root = path.join(artifactRoot, 'p2-snapshot-measurement-20261119-02');
 const priorResultSha256 = 'a612ad9d33f820c9727026c6d75cbc1f9d524c585ab372016dca469bffdf0857';
 const priorManifestSha256 = '3cf6c6ca970b7026e86235157e97216da7eb0d861641930f91dff598775c7713';
 const priorCleanupSha256 = 'd91c50b92d0aa0117707fa748d09daa39bd3536f50e12eeed3189b455d9d23cf';
-const reviewedSnapshotSha = 'ba68ef15701bd77f247a22f96f08ffa018246841b17683313842469943c9a466';
-const frozenNames = ['recorder.ps1','runner.ps1','provider.ps1','query-pin.cs','process-snapshot.cs','window-metadata.cs'];
-export const toolNames = Object.freeze(['probe.ps1','snapshot-measurement.ps1',...frozenNames]);
+const original02Receipts = Object.freeze({
+  'result.json':'a43bfa716c86e0145588b96f598512bb2556db0d47da1d7d8c1ae05904904259',
+  'measurement.claim.json':'4f563824895b919c47742cae4c46affdbde16f20a48e6aa10f1af1b0e6d78c09',
+  'cleanup.json':'6df586bbccb75fc2864d66f78af2aea41771b10ff14647f0c8df458e90e80037',
+});
+const reviewedSourcePins = Object.freeze({
+  'snapshot-measurement.ps1':'12fce8f4064614bcc5feb66875091ba3feab7255ac6cbd6b9f46cb27c8711c5e',
+  'recorder.ps1':'13aa309991b4214f90a3a45acd000244b77e2bb00e81890471ddf6f961604b3a',
+  'runner.ps1':'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e',
+});
+const tenthNames = ['recorder.ps1','runner.ps1','provider.ps1','query-pin.cs','process-snapshot.cs','window-metadata.cs'];
+export const toolNames = Object.freeze(['probe.ps1','snapshot-measurement.ps1',...tenthNames]);
 const metadataNames = ['manifest.json','authorization.json','remote-root-proof.json'];
 const resultNames = ['result.json','measurement.claim.json'];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -96,7 +108,7 @@ export function original10Gate(directory = tenthRoot) {
   assert.equal(closure.productCloseSource, 'USER_REPORTED_NORMAL_CLOSE');
   assert.equal(closure.productStartsAdded, 0);
   assert.equal(closure.uiaSamplesAdded, 0);
-  return Object.fromEntries(frozenNames.map(name => {
+  return Object.fromEntries(tenthNames.map(name => {
     const pin = manifest.files.find(file => file.name === name);
     const bytes = plainFile(path.join(directory,'tools',name));
     assert.deepEqual(pin, {name,bytes:bytes.length,sha256:sha(bytes)});
@@ -104,11 +116,26 @@ export function original10Gate(directory = tenthRoot) {
   }));
 }
 
-function sourceInputs(frozen) {
-  const probe = plainFile(path.join(sourceDir,'probe.ps1'));
-  const measurement = plainFile(path.join(sourceDir,'../p2-recorder/snapshot-measurement.ps1'));
-  assert.equal(sha(measurement), reviewedSnapshotSha);
-  return {'probe.ps1':probe,'snapshot-measurement.ps1':measurement,...frozen};
+export function original02Gate(directory = original02Root) {
+  for (const [name,digest] of Object.entries(original02Receipts)) {
+    assert.equal(sha(plainFile(path.join(directory,'received',name))),digest,'P2_SNAPSHOT_02_PIN');
+  }
+}
+
+export function sourceInputs() {
+  const tenth = original10Gate();
+  original02Gate();
+  const inputs = {'probe.ps1':plainFile(path.join(sourceDir,'probe.ps1'))};
+  for (const name of toolNames.slice(1)) {
+    if (Object.hasOwn(reviewedSourcePins,name)) {
+      const bytes = plainFile(path.join(sourceDir,'../p2-recorder',name));
+      assert.equal(sha(bytes),reviewedSourcePins[name],'P2_SNAPSHOT_REVIEWED_PIN');
+      inputs[name] = bytes;
+    } else {
+      inputs[name] = tenth[name];
+    }
+  }
+  return inputs;
 }
 
 export function makeManifest(inputs) {
@@ -116,14 +143,14 @@ export function makeManifest(inputs) {
     files:toolNames.map(name => ({name,bytes:inputs[name].length,sha256:sha(inputs[name])}))};
 }
 
-export function makeAuthorization(manifestSha256) {
+export function makeAuthorization(manifestSha256, {run,task} = currentIdentity) {
   assert.ok(exactSha(manifestSha256));
   return {schemaVersion:1,run,task,maxMeasurements:1,productStartsAllowed:0,uiaSamplesAllowed:0,permitAllowed:false,
     manifestSha256,priorResultSha256,priorManifestSha256,priorCleanupSha256};
 }
 
-export function assertAuthorization(auth, manifestSha256) {
-  assert.deepEqual(auth,makeAuthorization(manifestSha256));
+export function assertAuthorization(auth, manifestSha256, identity = currentIdentity) {
+  assert.deepEqual(auth,makeAuthorization(manifestSha256,identity));
 }
 
 function prepare(inputs, manifest) {
@@ -150,7 +177,8 @@ function authorizedPins(inputs, expectedManifest) {
   return {manifestSha256,authorizationSha256:sha(auth),probeSha256:expectedManifest.files[0].sha256};
 }
 
-const prefix = "$ErrorActionPreference='Stop';$r=" + q(guestRoot) + ';';
+const prefixFor = root => "$ErrorActionPreference='Stop';$r=" + q(root) + ';';
+const prefix = prefixFor(guestRoot);
 const guestSha = "function Get-SnapshotDigest($p){$s=[IO.File]::OpenRead($p);try{$h=[Security.Cryptography.SHA256]::Create();" +
   "try{[BitConverter]::ToString($h.ComputeHash($s)).Replace('-','').ToLowerInvariant()}finally{$h.Dispose()}}finally{$s.Dispose()}};";
 const guestPlain = "function Assert-SnapshotPlain($p){$i=Get-Item -LiteralPath $p -Force -ErrorAction Stop;while($i){if($i.Attributes-band[IO.FileAttributes]::ReparsePoint){throw 'SNAPSHOT_REPARSE'};$i=if($i.PSIsContainer){$i.Parent}else{$i.Directory}}};";
@@ -158,9 +186,10 @@ const guestCreate = "function Write-SnapshotNew($p,[byte[]]$b){$s=[IO.File]::Ope
 const guestJson = (name, value) => 'Write-SnapshotNew (Join-Path $r ' + q(name) + ') ([Text.UTF8Encoding]::new($false).GetBytes((' +
   value + '|ConvertTo-Json -Depth 8)));';
 
-export function buildTaskSpec(manifestSha256, authorizationSha256, probeSha256, stageNonce) {
+export function buildTaskSpec(manifestSha256, authorizationSha256, probeSha256, stageNonce, {run,task} = currentIdentity) {
   assert.ok([manifestSha256,authorizationSha256,probeSha256].every(exactSha) && exactNonce(stageNonce));
-  const bootstrap = prefix +
+  const taskPrefix = prefixFor(guestRootFor(run));
+  const bootstrap = taskPrefix +
     "try{$b=[IO.File]::ReadAllBytes((Join-Path $r 'probe.ps1'));$h=[Security.Cryptography.SHA256]::Create();" +
     "$d=[BitConverter]::ToString($h.ComputeHash($b)).Replace('-','');$h.Dispose();" +
     "if($d-ine" + q(probeSha256) + "){exit 1};" +
@@ -169,7 +198,7 @@ export function buildTaskSpec(manifestSha256, authorizationSha256, probeSha256, 
     "}catch{exit 1}";
   const argument = '-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand ' + encodedCommand(bootstrap);
   const actionSha = sha(Buffer.from(argument));
-  const dispatchScript = prefix + '$n=' + q(task) + ';' +
+  const dispatchScript = taskPrefix + '$n=' + q(task) + ';' +
     "if(@(Get-ScheduledTask -TaskPath '\\'|Where-Object TaskName -eq $n).Count){throw 'SNAPSHOT_TASK_COLLISION'};" +
     "if(Test-Path -LiteralPath (Join-Path $r 'measurement.claim.json')){throw 'SNAPSHOT_ALREADY_CLAIMED'};" +
     '$a=New-ScheduledTaskAction -Execute ' + q(executable) + ' -Argument ' + q(argument) + ';' +
@@ -342,7 +371,7 @@ function assertReport(value) {
   if (value.reasonCode==='NOT_REPRODUCED') assert.ok(value.cleanupVerified && value.frames.length===7);
 }
 
-export function assertMeasurement(result, pins, stageNonce) {
+export function assertMeasurement(result, pins, stageNonce, {run,task} = currentIdentity) {
   shape(result,['schemaVersion','kind','run','task','manifestSha256','authorizationSha256','stageNonce','status','gateCode',
     'measurements','maxMeasurements','productStarts','uiaSamples','permits','cleanupVerified','measurement','claimUtc']);
   assert.equal(result.schemaVersion,1);
@@ -379,7 +408,7 @@ export function assertMeasurement(result, pins, stageNonce) {
   return result;
 }
 
-export function assertMeasurementClaim(claim, result) {
+export function assertMeasurementClaim(claim, result, {run,task} = currentIdentity) {
   if (result.measurements===0) assert.equal(claim,null);
   else assert.deepEqual(claim,{schemaVersion:1,run,task,manifestSha256:result.manifestSha256,
     authorizationSha256:result.authorizationSha256,stageNonce:result.stageNonce,maxMeasurements:1,
@@ -501,7 +530,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1])===fs.realpathSync(fileUR
   const name = process.argv[2];
   try {
     assert.ok(process.argv.length===3 && (name==='prepare' || Object.hasOwn(actions,name)));
-    const inputs = sourceInputs(original10Gate());
+    const inputs = sourceInputs();
     const manifest = makeManifest(inputs);
     const output = name==='prepare' ? prepare(inputs,manifest) : actions[name](authorizedPins(inputs,manifest));
     console.log(JSON.stringify(output));

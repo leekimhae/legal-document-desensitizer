@@ -3,11 +3,14 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {
-  assertAuthorization, assertMeasurement, assertMeasurementClaim, buildTaskSpec, guestRoot,
-  original10Gate, parseGuestJson, run, task,
+  assertAuthorization, assertMeasurement, assertMeasurementClaim, buildTaskSpec, original10Gate, parseGuestJson,
 } from '../../tools/wb08/p2-snapshot-measurement/transport.mjs';
 
 const root = new URL('../../artifacts/WB-08/p2-snapshot-measurement-20261119-02/', import.meta.url);
+const run = 'p2-snapshot-measurement-20261119-02';
+const task = 'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02';
+const guestRoot = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + run;
+const archivedIdentity = Object.freeze({run,task});
 const read = name => readFileSync(new URL(name, root));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const manifestBytes = read('tools/manifest.json');
@@ -35,13 +38,13 @@ test('run 02 original result and claim preserve the authorized scope and the clo
   assert.deepEqual(manifest.files.slice(2), Object.entries(original10Gate()).map(([name, bytes]) => ({
     name, bytes: bytes.length, sha256: sha256(bytes),
   })));
-  assertAuthorization(parseGuestJson(authorizationBytes), pins.manifestSha256);
+  assertAuthorization(parseGuestJson(authorizationBytes), pins.manifestSha256, archivedIdentity);
   assert.deepEqual(stage, {
     run, task, root: guestRoot, nonce: '77ec225b-a016-4e87-8bc5-5b52fe669184',
     manifestSha256: pins.manifestSha256, authorizationSha256: pins.authorizationSha256,
   });
-  assertMeasurement(result, pins, stage.nonce);
-  assertMeasurementClaim(claim, result);
+  assertMeasurement(result, pins, stage.nonce, archivedIdentity);
+  assertMeasurementClaim(claim, result, archivedIdentity);
   assert.equal(result.status, 'OBSERVED');
   assert.equal(result.gateCode, null);
   assert.equal(result.measurements, 1);
@@ -99,7 +102,7 @@ test('run 02 return inventory and task cleanup attest the exact guest bytes and 
     {name: 'measurement.claim.json', exists: true, bytes: claimBytes.length, sha256: claimSha256},
   ]});
 
-  const spec = buildTaskSpec(pins.manifestSha256, pins.authorizationSha256, pins.probeSha256, stage.nonce);
+  const spec = buildTaskSpec(pins.manifestSha256, pins.authorizationSha256, pins.probeSha256, stage.nonce, archivedIdentity);
   const taskArgumentSha256 = '960526114dd86e2510429a5e7b9068666e5fcd21bdd737ce1b38022ef93901e0';
   assert.equal(spec.actionSha, taskArgumentSha256);
   assert.deepEqual(parseGuestJson(read('dispatch.claim.json')), {

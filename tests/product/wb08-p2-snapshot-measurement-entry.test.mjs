@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync, spawnSync} from 'node:child_process';
+import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  assertMeasurement, assertMeasurementClaim, makeAuthorization, makeManifest, original10Gate,
-  parseGuestJson, run, task, toolNames,
+  assertMeasurement, assertMeasurementClaim, makeAuthorization, makeManifest,
+  parseGuestJson, run, sourceInputs, task, toolNames,
 } from '../../tools/wb08/p2-snapshot-measurement/transport.mjs';
 
 const probe = path.resolve('tools/wb08/p2-snapshot-measurement/probe.ps1');
@@ -103,8 +103,8 @@ $method=@($ast.FindAll({param($n)$n-is[Management.Automation.Language.InvokeMemb
  methods=@($method|Where-Object{$_-in@('Kill','Terminate','CloseMainWindow','Start')})}|ConvertTo-Json
 `);
   assert.match(r.version,/^5\.1\./u);
-  assert.equal(r.run,'p2-snapshot-measurement-20261119-02');
-  assert.equal(r.task,'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02');
+  assert.equal(r.run,'p2-snapshot-measurement-20261119-03');
+  assert.equal(r.task,'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-03');
   assert.deepEqual([r.native,r.forbidden,r.methods],[1,[],[]]);
 });
 
@@ -229,8 +229,7 @@ Invoke-P2SnapshotOnce $d $binding $ops
 
 function inputFixture(t) {
   const directory = temporary(t);
-  const reviewedMeasurement = execFileSync('git',['show','9e9f69aa:tools/wb08/p2-recorder/snapshot-measurement.ps1'],{windowsHide:true});
-  const sources = {'probe.ps1':fs.readFileSync(probe),'snapshot-measurement.ps1':reviewedMeasurement,...original10Gate()};
+  const sources = sourceInputs();
   for (const name of toolNames) fs.writeFileSync(path.join(directory,name),sources[name]);
   function bind(authChanges={},nonce=stageNonce) {
     const manifest = Buffer.from(JSON.stringify(makeManifest(sources)));
@@ -275,8 +274,8 @@ test('pinned eight-member closure holds all file locks, rejects byte and manifes
 test('authorization budget, stage nonce and unexpected files block before a claim exists',t=>{
   const f = inputFixture(t);
   assert.equal(readFixture(f,f.bind({maxMeasurements:2})).valid,false);
-  assert.equal(readFixture(f,f.bind({run:'p2-snapshot-measurement-20261119-01'})).valid,false);
-  assert.equal(readFixture(f,f.bind({task:'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-01'})).valid,false);
+  assert.equal(readFixture(f,f.bind({run:'p2-snapshot-measurement-20261119-02'})).valid,false);
+  assert.equal(readFixture(f,f.bind({task:'WB08-P2-SNAPSHOT-MEASUREMENT-20261119-02'})).valid,false);
   assert.equal(readFixture(f,f.bind({},'00000000-0000-0000-0000-000000000000')).valid,false);
   const pins = f.bind();
   fs.writeFileSync(path.join(f.directory,'extra.json'),'{}');

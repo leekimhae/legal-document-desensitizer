@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {assertCloseProof, digest, planCollection, run, sourceBytePins, verifyClosure} from '../../artifacts/WB-08/p2-eleventh-20261119/local-tools/prepare.mjs';
+import {assertCloseProof, digest, planCollection, run, sourceBytePins, taskCommand, verifyClosure} from '../../artifacts/WB-08/p2-eleventh-20261119/local-tools/prepare.mjs';
 
 const root = new URL('../../artifacts/WB-08/p2-eleventh-20261119/', import.meta.url);
 const diagnostic = new URL(`${run}/`, root);
@@ -52,7 +52,7 @@ test('retrieved originals match guest byte pins; neither an anchor nor P1 artifa
   assert.deepEqual([start.run, start.maxStarts, start.maxSamples], [run, 1, 1]);
 });
 
-test('recorder blocked at metadata postcheck and unproven normal close forbids cleanup', () => {
+test('recorder blocked at metadata postcheck and original close cannot authorize diagnostic cleanup', () => {
   const result = json(received, 'result.json');
   const recorder = json(received, 'recorder-report.json');
   const close = json(received, 'close-proof.json');
@@ -82,7 +82,37 @@ test('recorder blocked at metadata postcheck and unproven normal close forbids c
   assert.deepEqual(close.remaining.map(row => [row.ProcessId, row.Name]), [[3696, 'electron.exe']]);
   assert.throws(() => assertCloseProof(result, {recorder, close}), /P2_CLOSE_NOT_PROVEN/u);
   assert.equal(fs.existsSync(new URL('task-cleanup.json', diagnostic)), false);
-  assert.equal(fs.existsSync(new URL('task.xml', received)), false);
+});
+
+test('user-reported close permits only the bound administrative task removal', () => {
+  const {recordedUtc, ...confirmation} = json(root, 'manual-close-confirmation.json');
+  const result = json(received, 'result.json');
+  assert.deepEqual(confirmation, {run, source: 'USER_MESSAGE_THIS_TURN', userStatement: '窗口已正常关闭',
+    normalClosed: true, originalCloseStatus: 'UNKNOWN', samePidStartExitVerified: false});
+  assert.ok(Date.parse(recordedUtc) > Date.parse(result.utc));
+  const tools = new URL('tools/', diagnostic);
+  assert.equal(digest(bytes(tools, 'manifest.json')), manifestSha);
+  const command = taskCommand(json(tools, 'config.json'), manifestSha, digest(bytes(tools, 'diagnose.ps1')));
+  const argumentSha = digest(Buffer.from(command.argument));
+  assert.equal(command.taskName, task);
+  const xmlBytes = bytes(received, 'task.xml');
+  const xml = xmlBytes.toString('utf8');
+  const actions = [...xml.matchAll(/<Exec>\s*<Command>([^<]+)<\/Command>\s*<Arguments>([^<]+)<\/Arguments>\s*<\/Exec>/gu)];
+  assert.equal(actions.length, 1);
+  assert.equal(actions[0][1].toLowerCase(), String.raw`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`.toLowerCase());
+  assert.equal(digest(Buffer.from(actions[0][2])), argumentSha);
+  assert.ok(xml.includes(`<URI>\\${task}</URI>`));
+  assert.ok(xml.includes('<LogonType>InteractiveToken</LogonType>'));
+  const runLevel = xml.match(/<RunLevel>([^<]*)<\/RunLevel>/u)?.[1];
+  assert.ok(runLevel === undefined || runLevel === 'LeastPrivilege');
+  const {utc, ...receipt} = json(received, 'completed-task-cleanup.json');
+  assert.ok(Date.parse(utc) >= Date.parse(recordedUtc));
+  assert.deepEqual(receipt, {status: 'COMPLETED_TASK_REMOVED', run, task, remaining: false, forceUsed: false,
+    originalResultSha256: digest(bytes(received, 'result.json')),
+    originalCloseSha256: digest(bytes(received, 'close-proof.json')), originalManifestSha256: manifestSha,
+    taskArgumentSha256: argumentSha, originalStatus: 'FAIL', originalCloseStatus: 'UNKNOWN',
+    productCloseSource: 'USER_REPORTED_NORMAL_CLOSE', processExitVerified: false, productStartsAdded: 0,
+    uiaSamplesAdded: 0, xmlSha256: digest(xmlBytes), role: 'ADMINISTRATIVE_TASK_METADATA_ONLY'});
 });
 
 test('guest and host protected originals are unchanged and output is empty', () => {

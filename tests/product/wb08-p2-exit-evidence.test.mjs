@@ -138,31 +138,36 @@ test('03 authorization pins the exact archived 02 result, one-use claim and comp
     [secondPins.resultSha256, secondPins.claimSha256, secondPins.cleanupSha256]);
 });
 
+function verifyExitReceipts(transport, read, pins, nonce, resultBytes) {
+  const manifestBytes = read('tools/manifest.json');
+  const authorizationBytes = read('authorization.json');
+  assert.equal(sha(manifestBytes), pins.manifestSha256);
+  assert.equal(sha(authorizationBytes), pins.authorizationSha256);
+  transport.assertAuthorization(parse(authorizationBytes), pins.manifestSha256);
+
+  const stageBytes = read('stage.claim.json');
+  assert.deepEqual(parse(stageBytes), transport.makeStageClaim(pins, nonce));
+  assert.deepEqual(read('stage-complete.json'), stageBytes);
+
+  const claimBytes = read('received/measurement.claim.json');
+  const inventoryBytes = read('received/return-inventory.json');
+  assert.equal(sha(resultBytes), pins.resultSha256);
+  assert.equal(sha(claimBytes), pins.claimSha256);
+  assert.equal(sha(inventoryBytes), pins.inventorySha256);
+  assert.deepEqual(transport.assertReturnInventory(parse(inventoryBytes), name => read('received/' + name)),
+    [resultBytes, claimBytes]);
+  const result = parse(resultBytes);
+  transport.assertMeasurement(result, pins, nonce);
+  transport.assertMeasurementClaim(parse(claimBytes), result);
+  assert.deepEqual([result.measurements, result.maxMeasurements, result.sampleStarts], [1, 1, 1]);
+  for (const key of ['productStarts', 'uiaSamples', 'permits']) assert.equal(result[key], 0, key);
+}
+
 test('02 authorization, stage, and original scalar receipts bind the single zero-product measurement', () => {
-  const manifestBytes = readSecond('tools/manifest.json');
-  const authorizationBytes = readSecond('authorization.json');
-  assert.equal(sha(manifestBytes), secondPins.manifestSha256);
-  assert.equal(sha(authorizationBytes), secondPins.authorizationSha256);
-  secondTransport.assertAuthorization(parse(authorizationBytes), secondPins.manifestSha256);
-
-  const stageBytes = readSecond('stage.claim.json');
-  assert.deepEqual(parse(stageBytes), secondTransport.makeStageClaim(secondPins, secondNonce));
-  assert.deepEqual(readSecond('stage-complete.json'), stageBytes);
-
-  const claimBytes = readSecond('received/measurement.claim.json');
-  const inventoryBytes = readSecond('received/return-inventory.json');
-  assert.equal(sha(secondResultBytes), secondPins.resultSha256);
-  assert.equal(sha(claimBytes), secondPins.claimSha256);
-  assert.equal(sha(inventoryBytes), secondPins.inventorySha256);
-  assert.deepEqual(secondTransport.assertReturnInventory(parse(inventoryBytes), name => readSecond('received/' + name)),
-    [secondResultBytes, claimBytes]);
-  secondTransport.assertMeasurement(secondResult, secondPins, secondNonce);
-  secondTransport.assertMeasurementClaim(parse(claimBytes), secondResult);
+  verifyExitReceipts(secondTransport, readSecond, secondPins, secondNonce, secondResultBytes);
   assert.equal(secondResult.run, 'p2-exit-measurement-20261119-02');
   assert.equal(secondResult.task, 'WB08-P2-EXIT-MEASUREMENT-20261119-02');
   assert.equal(secondResult.claimUtc, '2026-11-19T12:42:07.9846005Z');
-  assert.deepEqual([secondResult.measurements, secondResult.maxMeasurements, secondResult.sampleStarts], [1, 1, 1]);
-  for (const key of ['productStarts', 'uiaSamples', 'permits']) assert.equal(secondResult[key], 0, key);
 });
 
 test('02 completes warmup and records the first-frame gap failure before either FILETIME proof', () => {
@@ -182,15 +187,15 @@ test('02 completes warmup and records the first-frame gap failure before either 
   for (const [key, value] of Object.entries(expected)) assert.equal(secondResult[key], value, key);
 });
 
-test('02 original cleanup verifies the sample exit, handle count, and exact unregistered task', () => {
-  const manifest = parse(readSecond('tools/manifest.json'));
-  const {run, task, buildTaskSpec, makeDispatchClaim} = secondTransport;
-  const {argument, actionSha} = buildTaskSpec({...secondPins, probeSha256:manifest.files[0].sha256}, secondNonce);
-  assert.equal(actionSha, secondPins.taskArgumentSha256);
-  assert.deepEqual(parse(readSecond('dispatch.claim.json')), makeDispatchClaim(secondPins, secondNonce, actionSha));
+function verifyExitCleanup(transport, read, pins, nonce, result) {
+  const manifest = parse(read('tools/manifest.json'));
+  const {run, task, buildTaskSpec, makeDispatchClaim} = transport;
+  const {argument, actionSha} = buildTaskSpec({...pins, probeSha256:manifest.files[0].sha256}, nonce);
+  assert.equal(actionSha, pins.taskArgumentSha256);
+  assert.deepEqual(parse(read('dispatch.claim.json')), makeDispatchClaim(pins, nonce, actionSha));
 
-  const xmlBytes = readSecond('received/task.xml');
-  assert.equal(sha(xmlBytes), secondPins.xmlSha256);
+  const xmlBytes = read('received/task.xml');
+  assert.equal(sha(xmlBytes), pins.xmlSha256);
   assert.deepEqual(xmlBytes.subarray(0, 2), Buffer.from([0xff, 0xfe]));
   const xml = new TextDecoder('utf-16le', {fatal:true}).decode(xmlBytes);
   assert.ok(xml.includes(`<URI>\\${task}</URI>`));
@@ -198,12 +203,61 @@ test('02 original cleanup verifies the sample exit, handle count, and exact unre
   assert.ok(xml.includes('<Command>C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe</Command>'));
   assert.ok(xml.includes(`<Arguments>${argument}</Arguments>`));
 
-  const cleanupBytes = readSecond('received/cleanup.json');
-  assert.equal(sha(cleanupBytes), secondPins.cleanupSha256);
+  const cleanupBytes = read('received/cleanup.json');
+  assert.equal(sha(cleanupBytes), pins.cleanupSha256);
   assert.deepEqual(parse(cleanupBytes), {
-    run, task, remaining:false, xmlSha256:secondPins.xmlSha256, resultSha256:secondPins.resultSha256, taskArgumentSha256:actionSha,
+    run, task, remaining:false, xmlSha256:pins.xmlSha256, resultSha256:pins.resultSha256, taskArgumentSha256:actionSha,
   });
-  assert.equal(secondResult.cleanupVerified, true);
-  assert.equal(secondResult.sampleExited, true);
-  assert.equal(secondResult.remainingHandles, 0);
+  assert.equal(result.cleanupVerified, true);
+  assert.equal(result.sampleExited, true);
+  assert.equal(result.remainingHandles, 0);
+}
+
+test('02 original cleanup verifies the sample exit, handle count, and exact unregistered task', () => {
+  verifyExitCleanup(secondTransport, readSecond, secondPins, secondNonce, secondResult);
+});
+
+const thirdTransport = await loadTransport('eb01320504658eba1e9156537f78cbdc81b3f4f7');
+const thirdRoot = new URL('../../artifacts/WB-08/p2-exit-measurement-20261119-03/', import.meta.url);
+const readThird = name => readFileSync(new URL(name, thirdRoot));
+const thirdPins = {
+  manifestSha256:'3de93df88cd4c71b415b45b62c7b4d095b36ea71a1ce9a77a2debf1db8a093e2',
+  authorizationSha256:'e9065510bfe8be225c94c366c99a59ff03448c07e8b290e64b6878b536fdf507',
+  resultSha256:'62d13c4ec6d37b0c290591cfbce1383864692511aaa8dec6a1de97c02708c651',
+  claimSha256:'42202a3ed431254a3f52ec4014da69d3225a3a33257ec7f698b3a4fdefc251c0',
+  inventorySha256:'45fe5cd926db5f30b2fa388f2b62c3630a1ed92d8340b196f07bda2b892b5279',
+  cleanupSha256:'dc42898852f72575861727b5b674eeede60b962261986ce47c36032c178ad6a7',
+  xmlSha256:'b116456eb72ba8c124507b7d11499c219659608718d1a996fb6e005ac36004a7',
+  taskArgumentSha256:'f99cfd3c6f47354c2d25a751c7463dc7ee875d83111394e3e187e61be03ccf03',
+};
+const thirdNonce = 'b5d63f30-5533-43d7-bebb-0d088297f687';
+const thirdResultBytes = readThird('received/result.json');
+const thirdResult = parse(thirdResultBytes);
+
+test('03 original scalar evidence binds the authorized one-use guest measurement', () => {
+  verifyExitReceipts(thirdTransport, readThird, thirdPins, thirdNonce, thirdResultBytes);
+  assert.equal(thirdResult.run,'p2-exit-measurement-20261119-03');
+  assert.equal(thirdResult.task,'WB08-P2-EXIT-MEASUREMENT-20261119-03');
+  assert.equal(thirdResult.claimUtc,'2026-11-19T15:03:37.1025501Z');
+});
+
+test('03 proves the live frame and blocks at the post-STDIN EXIT precheck', () => {
+  const expected = {
+    status:'OBSERVED', outcome:'FAIL', errorCode:'EXIT_PROOF_UNPROVEN', errorStage:'EXIT',
+    reasonCode:'P2_RECORDER_POLL_LAGGED', substageCode:'CALL_PRECHECK', operationCode:'EXIT_PROOF',
+    fieldCode:'CAPTURE_BUDGET', nativeReasonCode:null,
+    warmupMs:239.353, warmupAcquirePinMs:17.802, warmupQueryMs:10.253, warmupOwnerMs:7.233,
+    warmupWindowApiMs:7.236, warmupProviderMetadataMs:40.629, warmupExitProofMs:91.618,
+    warmupReleaseTemporaryPinMs:7.316, warmupInternalTotalMs:205.022,
+    baselineFrames:2, baselineReady:true, captureFrames:1,
+    snapshotMs:6.16, pinMs:4.748, metadataMs:12.04, liveExitMs:0.408, liveUtcNowMs:0.917,
+    frameMs:59.327, frameGuardMs:43, liveChecked:true, liveExited:false, liveCheckedUtc:'2026-11-19T15:03:38.8023707Z',
+    stdinCloseWaitMs:11.377, exitedExitMs:null, exitedUtcNowMs:null,
+    exitChecked:false, exited:false, exitUtc:null, checkedUtc:null, exactFiletimeUtc:false,
+  };
+  for (const [key,value] of Object.entries(expected)) assert.equal(thirdResult[key], value, key);
+});
+
+test('03 original cleanup binds the sample exit, no handles, and verified task unregistration', () => {
+  verifyExitCleanup(thirdTransport, readThird, thirdPins, thirdNonce, thirdResult);
 });

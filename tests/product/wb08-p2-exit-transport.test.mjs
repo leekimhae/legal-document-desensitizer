@@ -8,7 +8,7 @@ import {encodedCommand} from '../../tools/wb08/p2-fifth/transport.mjs';
 import {
   assertAuthorization,assertMeasurement,assertMeasurementClaim,assertReturnInventory,buildCleanupScript,
   buildDispatchScript,buildReturnInventory,buildStageCreate,buildStageVerification,buildTaskSpec,
-  guestRoot,makeAuthorization,makeManifest,original12Gate,priorFiles,reviewedCommit,reviewedSourcePins,
+  firstExitFiles,firstExitRoot,guestRoot,makeAuthorization,makeManifest,original01Gate,original12Gate,priorFiles,reviewedCommit,reviewedSourcePins,
   run,sha,sourceInputs,task,toolNames,twelfthRoot,
 } from '../../tools/wb08/p2-exit-measurement/transport.mjs';
 
@@ -34,10 +34,10 @@ function powershell(code, payload) {
     {input:JSON.stringify(payload),encoding:'utf8',windowsHide:true,timeout:12000});
 }
 
-test('the four twelfth closeout originals are read-only pins and 27834cfc supplies the exact six blobs', t => {
+test('02 checks seven read-only originals before loading the exact six blobs from 4fd302f8', t => {
   const directory = fixtureDirectory(t);
   const inputs = sourceInputs();
-  assert.equal(reviewedCommit,'27834cfc66ad1a3152ce0353b8de44c97c5b5d89');
+  assert.equal(reviewedCommit,'4fd302f81fa348ef3fd541b2e4334cc6a009a4dd');
   assert.deepEqual(Object.keys(inputs),toolNames);
   assert.equal(makeManifest(inputs).reviewedCommit,reviewedCommit);
   for (const [name,digest] of Object.entries(reviewedSourcePins)) {
@@ -45,34 +45,42 @@ test('the four twelfth closeout originals are read-only pins and 27834cfc suppli
     assert.equal(sha(bytes),digest);
     assert.deepEqual(inputs[name],bytes);
   }
-  for (const [name,digest] of Object.entries(priorFiles)) {
-    const bytes = fs.readFileSync(path.join(twelfthRoot,name));
-    assert.equal(sha(bytes),digest);
-    fs.mkdirSync(path.dirname(path.join(directory,name)),{recursive:true});
-    fs.writeFileSync(path.join(directory,name),bytes);
+  for (const [root,files,gate,count,error] of [
+    [twelfthRoot,priorFiles,original12Gate,4,/TWELFTH_PIN/u],
+    [firstExitRoot,firstExitFiles,original01Gate,3,/FIRST_EXIT_PIN/u],
+  ]) {
+    const copy = path.join(directory,path.basename(root));
+    assert.equal(Object.keys(files).length,count);
+    for (const [name,digest] of Object.entries(files)) {
+      const bytes = fs.readFileSync(path.join(root,name));
+      assert.equal(sha(bytes),digest);
+      fs.mkdirSync(path.dirname(path.join(copy,name)),{recursive:true});
+      fs.writeFileSync(path.join(copy,name),bytes);
+    }
+    gate(copy);
+    for (const name of Object.keys(files)) {
+      const file = path.join(copy,name);
+      const bytes = fs.readFileSync(file);
+      fs.unlinkSync(file);
+      assert.throws(()=>gate(copy));
+      fs.writeFileSync(file,Buffer.concat([bytes,Buffer.from(' ')]));
+      assert.throws(()=>gate(copy),error);
+      fs.writeFileSync(file,bytes);
+    }
+    gate(copy);
   }
-  assert.equal(Object.keys(priorFiles).length,4);
-  original12Gate(directory);
-  for (const name of Object.keys(priorFiles)) {
-    const file = path.join(directory,name);
-    const bytes = fs.readFileSync(file);
-    fs.unlinkSync(file);
-    assert.throws(()=>original12Gate(directory));
-    fs.writeFileSync(file,Buffer.concat([bytes,Buffer.from(' ')]));
-    assert.throws(()=>original12Gate(directory),/TWELFTH_PIN/u);
-    fs.writeFileSync(file,bytes);
-  }
-  original12Gate(directory);
 });
 
 test('authorization is closed and task construction is fixed to the limited interactive guest account', () => {
-  assert.equal(run,'p2-exit-measurement-20261119-01');
-  assert.equal(task,'WB08-P2-EXIT-MEASUREMENT-20261119-01');
-  assert.equal(guestRoot,String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-01`);
+  assert.equal(run,'p2-exit-measurement-20261119-02');
+  assert.equal(task,'WB08-P2-EXIT-MEASUREMENT-20261119-02');
+  assert.equal(guestRoot,String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-02`);
   const auth = makeAuthorization(pins.manifestSha256);
   assertAuthorization(auth,pins.manifestSha256);
   assert.deepEqual([auth.maxMeasurements,auth.productStartsAllowed,auth.uiaSamplesAllowed,auth.permitAllowed],[1,0,0,false]);
-  for (const patch of [{maxMeasurements:2},{productStartsAllowed:1},{uiaSamplesAllowed:1},{permitAllowed:true},{extra:0},{priorManualCloseSha256:'a'.repeat(64)}]) {
+  for (const patch of [{maxMeasurements:2},{productStartsAllowed:1},{uiaSamplesAllowed:1},{permitAllowed:true},{extra:0},
+    {priorManualCloseSha256:'a'.repeat(64)},{firstExitResultSha256:'a'.repeat(64)},
+    {firstExitClaimSha256:'a'.repeat(64)},{firstExitCleanupSha256:'a'.repeat(64)}]) {
     assert.throws(()=>assertAuthorization({...auth,...patch},pins.manifestSha256));
   }
   assert.match(spec.argument,/^-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand [A-Za-z0-9+/]+=*$/u);
@@ -107,7 +115,9 @@ test('measurement receipt is a closed scalar schema and requires exact live and 
   const result = {schemaVersion:1,kind:'WB08_P2_EXIT_MEASUREMENT_RESULT',run,task,
     manifestSha256:pins.manifestSha256,authorizationSha256:pins.authorizationSha256,stageNonce:nonce,
     status:'OBSERVED',outcome:'PASS',measurements:1,maxMeasurements:1,sampleStarts:1,productStarts:0,uiaSamples:0,permits:0,
-    claimUtc:'2026-11-19T08:50:00.0000000Z',warmupMs:55,baselineFrames:2,baselineReady:true,captureFrames:1,
+    claimUtc:'2026-11-19T08:50:00.0000000Z',warmupMs:55,warmupAcquirePinMs:4,warmupQueryMs:3,warmupOwnerMs:2,
+    warmupWindowApiMs:1,warmupProviderMetadataMs:10,warmupExitProofMs:5,warmupReleaseTemporaryPinMs:2,
+    warmupInternalTotalMs:49,baselineFrames:2,baselineReady:true,captureFrames:1,
     snapshotMs:3,pinMs:2,metadataMs:7,liveExitMs:1,liveUtcNowMs:0.1,frameMs:17,frameGuardMs:12,
     liveChecked:true,liveExited:false,liveCheckedUtc:'2026-11-19T08:50:00.0000010Z',
     stdinCloseWaitMs:3,exitedExitMs:1,exitedUtcNowMs:0.2,exitChecked:true,exited:true,
@@ -118,7 +128,9 @@ test('measurement receipt is a closed scalar schema and requires exact live and 
   const claim = {schemaVersion:1,run,task,manifestSha256:pins.manifestSha256,authorizationSha256:pins.authorizationSha256,
     stageNonce:nonce,maxMeasurements:1,productStarts:0,uiaSamples:0,permits:0,utc:result.claimUtc};
   assertMeasurementClaim(claim,result);
-  for (const patch of [{pid:1},{exception:'private'},{warmupMs:300.001},{metadataMs:100.001},{frameGuardMs:101},
+  for (const patch of [{pid:1},{exception:'private'},{warmupExtraMs:0},{warmupMs:300.001},{metadataMs:100.001},{frameGuardMs:101},
+    {warmupAcquirePinMs:-1},{warmupQueryMs:'3'},{warmupOwnerMs:NaN},{warmupWindowApiMs:Infinity},
+    {warmupProviderMetadataMs:{value:10}},{warmupExitProofMs:null},{warmupInternalTotalMs:56},
     {snapshotMs:-1},{liveExited:true},{exitUtc:'2026-11-19T08:50:00.0000023Z'},{exitUtc:'2026-02-30T08:50:00.0000021Z'},
     {checkedUtc:'2026-11-19T08:50:00.000Z'},{checkedUtc:result.checkedUtc+'\n'},{exactFiletimeUtc:false},
     {remainingHandles:1},{permits:1},{reasonCode:'private'}]) {
@@ -131,6 +143,8 @@ test('measurement receipt is a closed scalar schema and requires exact live and 
     exited:false,exitChecked:false,exactFiletimeUtc:false,exitUtc:null,checkedUtc:null};
   assertMeasurement(failed,pins,nonce);
   assert.throws(()=>assertMeasurement({...failed,nativeReasonCode:'process detail'},pins,nonce));
+  const {warmupReleaseTemporaryPinMs: omitted,...incomplete} = result;
+  assert.throws(()=>assertMeasurement(incomplete,pins,nonce),/EXIT_CLOSED_KEYS/u);
 });
 
 test('generated commands parse on PS5.1 and simulated cleanup exports, validates, then unregisters exactly once', t => {

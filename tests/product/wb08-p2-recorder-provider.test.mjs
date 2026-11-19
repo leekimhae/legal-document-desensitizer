@@ -377,6 +377,22 @@ $again=$null;try{$null=& $p.MetadataWarmup}catch{$again=$_.Exception.Message}
  assert.deepEqual(r.remaining,{complete:true,remaining:[],error:null,errors:[]});safe(r);
 });
 
+test('late total warmup limit preserves all eight measured segments after releasing the self pin', () => {
+ const result=run(String.raw`
+$api=[ProviderMetadataFake]::new();$window=[ProviderWindowFake]::new()
+$deps.Remove('ReadMetadata');$deps.ProcessMetadataApi=$api;$deps.WindowApi=$window
+$deps.Clock={if($query.Closes-gt0){[long]301}else{[long]0}}.GetNewClosure()
+$p=New-P2NativeProvider $config $deps
+$timing=$null;$errorCode=$null;try{$null=& $p.MetadataWarmup ([ref]$timing)}catch{$errorCode=$_.Exception.Message}
+@{errorCode=$errorCode;timing=$timing;pinCloses=$query.Closes;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+`);
+ assert.equal(result.errorCode,'P2_PROVIDER_WARMUP_TOTAL_LAGGED');
+ assert.deepEqual(Object.keys(result.timing),['AcquirePin','Query','Owner','WindowApi','ProviderMetadata','ExitProof','ReleaseTemporaryPin','Total']);
+ for (const value of Object.values(result.timing)) assert.ok(Number.isFinite(value) && value>=0);
+ assert.equal(result.pinCloses,1);
+ assert.deepEqual(result.remaining,{complete:true,remaining:[],error:null,errors:[]});safe(result);
+});
+
 test('retained warmup rejects a different account or session before EXIT and releases the pin', () => {
  const result=run(String.raw`
 $cases=@(foreach($wrong in @('ACCOUNT','SESSION')){

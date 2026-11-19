@@ -8,16 +8,16 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $WarningPreference = 'SilentlyContinue'
-$script:P2ExitRun = 'p2-exit-measurement-20261119-01'
-$script:P2ExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-01'
+$script:P2ExitRun = 'p2-exit-measurement-20261119-02'
+$script:P2ExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-02'
 $script:P2ExitAccount = 'DESKTOP-NTBK127\小李'
 $script:P2ExitRoot = 'C:\Users\Public\Documents\WB08-Acceptance\tool-checks\' + $script:P2ExitRun
-$script:P2ExitCommit = '27834cfc66ad1a3152ce0353b8de44c97c5b5d89'
+$script:P2ExitCommit = '4fd302f81fa348ef3fd541b2e4334cc6a009a4dd'
 $script:P2ExitSources = [ordered]@{
- 'recorder.ps1' = 'fd8ab2cee8362c017215ee020ed6f58c34e22157373e2135f79b111a48102409'
+ 'recorder.ps1' = '67818ba3e98630db49b7e57336314ea03de5c0237871fd5825332de84ebea9d0'
  'runner.ps1' = 'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e'
- 'provider.ps1' = '30c7428c66833260725509449ab32ea783939160027c1cbed68bce724a3b7143'
- 'query-pin.cs' = 'c3ad86546088c15c4e5af7fa891aabb72d480ac5a0e0b8167323c2761319e0ef'
+ 'provider.ps1' = '605b669c565c0f9c291a477866e7f59cf04e257f9e91d7e995cac10fe24c30dd'
+ 'query-pin.cs' = '371d5adf4fed11c0ee4fe726b8f432b0b3ee822c433f3419e25d479766fdb904'
  'process-snapshot.cs' = 'f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03'
  'window-metadata.cs' = '4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac'
 }
@@ -26,6 +26,19 @@ $script:P2ExitPriorPins = [ordered]@{
  priorManifestSha256 = 'f48f348047619757d7edcc05c129d4f9736c26d945749e41ccbd3a84cfbe3db3'
  priorCleanupSha256 = 'e82a1cab8f93d7cdabe2226867be9b88577b94fbdc2b7c52e3d848ed8c3437dc'
  priorManualCloseSha256 = '63cba035ea3a7c6bd1cf017531fa5e2136424362aba0f2b9f2cf3ef04e7ab644'
+ firstExitResultSha256 = '544337f7ac2210019241962c396888555e9185a1bdf0a008ba7c10e7c60c43f1'
+ firstExitClaimSha256 = 'ed455c29d443efc42fef2be575e88338fdfbfaf539f9743ddc8b0193916d8e8d'
+ firstExitCleanupSha256 = 'e0a35aa8a4fb4c3e0ce5b57d0559ab29452263d4dd5ec7b2d19012deac6a4cf2'
+}
+$script:P2ExitWarmupFields = [ordered]@{
+ AcquirePin = 'warmupAcquirePinMs'
+ Query = 'warmupQueryMs'
+ Owner = 'warmupOwnerMs'
+ WindowApi = 'warmupWindowApiMs'
+ ProviderMetadata = 'warmupProviderMetadataMs'
+ ExitProof = 'warmupExitProofMs'
+ ReleaseTemporaryPin = 'warmupReleaseTemporaryPinMs'
+ Total = 'warmupInternalTotalMs'
 }
 $script:P2ExitReasons = @('SOURCE_EXCEPTION','WARMUP_LIMIT','FRAME_LIMIT','RECORD_ORDER','PROOF_INVALID','SAMPLE_TIMEOUT',
  'P2_PROVIDER_WARMUP_CLOCK_INVALID','P2_PROVIDER_WARMUP_SOURCE_LAGGED','P2_PROVIDER_WARMUP_TOTAL_LAGGED',
@@ -229,10 +242,23 @@ function Invoke-P2ExitMeasurement([string]$ModuleRoot,$Sources,$Context,$Result)
   $state = New-P2RecorderState $config
   $provider = New-P2NativeProvider $config -ModuleRoot $ModuleRoot
 
-  $stage='WARMUP';$code='WARMUP_UNPROVEN';$watch=[Diagnostics.Stopwatch]::StartNew()
-  try { $warmed = & $provider.MetadataWarmup }
-  finally { $Result.warmupMs = [Math]::Round($watch.Elapsed.TotalMilliseconds,3) }
-  if ($warmed -isnot [bool] -or !$warmed -or $Result.warmupMs -gt 300) { throw 'WARMUP_LIMIT' }
+  $stage='WARMUP';$code='WARMUP_UNPROVEN';$timing=$null
+  $watch=[Diagnostics.Stopwatch]::StartNew()
+  try { $warmed = & $provider.MetadataWarmup ([ref]$timing) }
+  finally {
+   $Result.warmupMs = [Math]::Round($watch.Elapsed.TotalMilliseconds,3)
+   if ($timing -is [Collections.Specialized.OrderedDictionary]) {
+    foreach ($segment in $script:P2ExitWarmupFields.Keys) {
+     $ms=$timing[$segment]
+     if ($ms -is [double] -and ![double]::IsNaN($ms) -and $ms -ge 0 -and $ms -le 600000) {
+      $Result[$script:P2ExitWarmupFields[$segment]] = [Math]::Round($ms,3)
+     }
+    }
+   }
+  }
+  if ($warmed -isnot [bool] -or !$warmed -or
+      @($script:P2ExitWarmupFields.Values | Where-Object {$null -eq $Result[$_]}).Count) { throw 'PROOF_INVALID' }
+  if ($Result.warmupMs -gt 300) { throw 'WARMUP_LIMIT' }
 
   # Keep real Toolhelp rows and audits. Only this process can be admitted as a candidate.
   foreach ($method in @('Snapshot','Pin','Metadata','Exit','UtcNow')) {
@@ -374,6 +400,7 @@ function Invoke-P2ExitProbe([string]$Directory,[string]$Digest,[string]$AuthDige
   sampleExited=$false;cleanupVerified=$false;remainingHandles=$null;errorCode='CONTEXT_UNPROVEN';errorStage='PREFLIGHT'
   reasonCode=$null;substageCode=$null;operationCode=$null;fieldCode=$null;nativeReasonCode=$null
  }
+ foreach ($field in $script:P2ExitWarmupFields.Values) { $result[$field]=$null }
  try {
   $context=Get-P2ExitContext
   Assert-P2ExitContext $context

@@ -12,7 +12,9 @@ import {
 const nonce = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
 const probe = path.resolve('tools/wb08/p2-exit-measurement/probe.ps1');
 const q = value => "'" + value.replaceAll("'", "''") + "'";
-const json = value => Buffer.from(JSON.stringify(value));
+const json = value => Buffer.from(JSON.stringify(value,null,2)+'\n');
+const warmupFields = ['warmupAcquirePinMs','warmupQueryMs','warmupOwnerMs','warmupWindowApiMs',
+  'warmupProviderMetadataMs','warmupExitProofMs','warmupReleaseTemporaryPinMs','warmupInternalTotalMs'];
 
 function temporary(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'wb08-exit-entry-'));
@@ -25,7 +27,7 @@ function temporary(t) {
   return directory;
 }
 
-function fixture(t, overrides = '', mutate = () => {}) {
+function fixture(t, overrides = '', mutate = () => {}, wrapProvider = false) {
   const directory = temporary(t);
   const inputs = sourceInputs();
   const manifest = json(makeManifest(inputs));
@@ -38,6 +40,9 @@ $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $d=${q(directory)}
 $text=[IO.File]::ReadAllText(${q(probe)},[Text.UTF8Encoding]::new($false,$true))
+if (${wrapProvider ? '$true' : '$false'}) {
+ $text=$text.Replace('$provider = New-P2NativeProvider $config', '$provider = New-P2TestNativeProvider $config')
+}
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors)
 if($errors.Count){throw 'PROBE_PARSE'}
@@ -81,6 +86,7 @@ test('ordinary PS5.1 STA measures a single real no-window CMD through both retai
   assert.equal(result.status,'OBSERVED',JSON.stringify(result));
   assert.equal(result.outcome,'PASS',JSON.stringify(result));
   assert.ok(result.warmupMs<=300 && result.frameGuardMs<=100);
+  for (const key of warmupFields) assert.ok(Number.isFinite(result[key]) && result[key]>=0,key);
   assert.deepEqual([result.baselineFrames,result.captureFrames,result.liveChecked,result.liveExited,
     result.exitChecked,result.exited,result.exactFiletimeUtc,result.sampleStarts,result.sampleExited,
     result.cleanupVerified,result.remainingHandles,result.productStarts,result.uiaSamples,result.permits],
@@ -90,6 +96,33 @@ test('ordinary PS5.1 STA measures a single real no-window CMD through both retai
   const original = fs.readFileSync(path.join(directory,'result.json'));
   assert.equal(execute().status,1);
   assert.deepEqual(fs.readFileSync(path.join(directory,'result.json')),original);
+});
+
+test('warmup over the probe limit reports all measured segments and leaves no sample or handles', t => {
+  const {execute,receipt} = fixture(t,String.raw`
+function New-P2TestNativeProvider($Config,[string]$ModuleRoot) {
+ $provider=New-P2NativeProvider $Config -ModuleRoot $ModuleRoot
+ $realWarmup=$provider.MetadataWarmup
+ $provider.MetadataWarmup={param([ref]$timing)
+  $warmed=& $realWarmup $timing
+  Start-Sleep -Milliseconds 301
+  $warmed
+ }.GetNewClosure()
+ $provider
+}
+`,undefined,true);
+  const child = execute();
+  assert.equal(child.status,0,child.error?.message ?? child.stderr);
+  assert.equal(child.stderr,'');
+  const result = receipt();
+  assert.deepEqual([result.status,result.outcome,result.errorCode,result.errorStage,result.reasonCode],
+    ['OBSERVED','FAIL','WARMUP_UNPROVEN','WARMUP','WARMUP_LIMIT']);
+  assert.ok(result.warmupMs>300);
+  for (const key of warmupFields) assert.ok(Number.isFinite(result[key]) && result[key]>=0,key);
+  assert.deepEqual([result.baselineFrames,result.captureFrames,result.sampleStarts,result.sampleExited,
+    result.cleanupVerified,result.remainingHandles,result.productStarts,result.uiaSamples,result.permits],
+  [0,0,0,false,true,0,0,0,0]);
+  t.diagnostic(JSON.stringify(result));
 });
 
 test('wrong account and connected network stop before the one-use claim and mask unexpected text', t => {
@@ -104,6 +137,7 @@ test('wrong account and connected network stop before the one-use claim and mask
     assert.equal(child.stderr,'');
     const result = receipt();
     assert.deepEqual([result.status,result.errorCode,result.measurements,result.sampleStarts],['BLOCKED',expected,0,0]);
+    for (const key of warmupFields) assert.equal(result[key],null,key);
   }
 });
 
@@ -131,6 +165,7 @@ test('existing claim, dispatch drift, source tampering, and an incompatible writ
   for (const mutate of [
     files => {files['measurement.claim.json']=Buffer.from('retain me');},
     files => {const dispatch=JSON.parse(files['dispatch.claim.json']); dispatch.taskArgumentSha256='0'.repeat(64); files['dispatch.claim.json']=json(dispatch);},
+    files => {const auth=JSON.parse(files['authorization.json']); auth.firstExitClaimSha256='0'.repeat(64); files['authorization.json']=json(auth);},
     files => {files['provider.ps1']=Buffer.concat([files['provider.ps1'],Buffer.from('\n# tampered')]);},
   ]) {
     const {directory,execute} = fixture(t,'',mutate);

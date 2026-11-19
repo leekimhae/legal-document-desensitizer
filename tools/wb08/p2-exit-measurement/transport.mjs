@@ -6,17 +6,16 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {encodedCommand} from '../p2-fifth/transport.mjs';
 
-export const run = 'p2-exit-measurement-20261119-01';
-export const task = 'WB08-P2-EXIT-MEASUREMENT-20261119-01';
+export const run = 'p2-exit-measurement-20261119-02';
+export const task = 'WB08-P2-EXIT-MEASUREMENT-20261119-02';
 export const guestRoot = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\' + run;
-export const reviewedCommit = '27834cfc66ad1a3152ce0353b8de44c97c5b5d89';
-const preparedCommit = '3044f9c1afcd7d8ecafcd7abad3dd3372d02c8d5';
-const probePin = '2effada640d2b5bcd55e795f82bed4513fd9dca609c887959f24d27aefa0cbc2';
+export const reviewedCommit = '4fd302f81fa348ef3fd541b2e4334cc6a009a4dd';
+const probePin = 'f8001bb50cc2d1e0e29b113106e3f4be59a1c4dec84bf2d6c68a9ba949d21187';
 export const reviewedSourcePins = Object.freeze({
-  'recorder.ps1':'fd8ab2cee8362c017215ee020ed6f58c34e22157373e2135f79b111a48102409',
+  'recorder.ps1':'67818ba3e98630db49b7e57336314ea03de5c0237871fd5825332de84ebea9d0',
   'runner.ps1':'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e',
-  'provider.ps1':'30c7428c66833260725509449ab32ea783939160027c1cbed68bce724a3b7143',
-  'query-pin.cs':'c3ad86546088c15c4e5af7fa891aabb72d480ac5a0e0b8167323c2761319e0ef',
+  'provider.ps1':'605b669c565c0f9c291a477866e7f59cf04e257f9e91d7e995cac10fe24c30dd',
+  'query-pin.cs':'371d5adf4fed11c0ee4fe726b8f432b0b3ee822c433f3419e25d479766fdb904',
   'process-snapshot.cs':'f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03',
   'window-metadata.cs':'4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac',
 });
@@ -37,6 +36,17 @@ export const priorFiles = Object.freeze({
   [priorManifest]:'f48f348047619757d7edcc05c129d4f9736c26d945749e41ccbd3a84cfbe3db3',
   [priorCleanup]:'e82a1cab8f93d7cdabe2226867be9b88577b94fbdc2b7c52e3d848ed8c3437dc',
   [priorManualClose]:'63cba035ea3a7c6bd1cf017531fa5e2136424362aba0f2b9f2cf3ef04e7ab644',
+});
+const firstExitRun = 'p2-exit-measurement-20261119-01';
+const firstExitTask = 'WB08-P2-EXIT-MEASUREMENT-20261119-01';
+const firstExitResult = 'received/result.json';
+const firstExitClaim = 'received/measurement.claim.json';
+const firstExitCleanup = 'received/cleanup.json';
+export const firstExitRoot = path.join(artifactRoot,firstExitRun);
+export const firstExitFiles = Object.freeze({
+  [firstExitResult]:'544337f7ac2210019241962c396888555e9185a1bdf0a008ba7c10e7c60c43f1',
+  [firstExitClaim]:'ed455c29d443efc42fef2be575e88338fdfbfaf539f9743ddc8b0193916d8e8d',
+  [firstExitCleanup]:'e0a35aa8a4fb4c3e0ce5b57d0559ab29452263d4dd5ec7b2d19012deac6a4cf2',
 });
 
 const account = 'DESKTOP-NTBK127\\小李';
@@ -71,12 +81,16 @@ function persist(file,bytes) {
   }
 }
 
-export function original12Gate(directory = twelfthRoot) {
-  const originals = Object.fromEntries(Object.entries(priorFiles).map(([name,digest]) => {
+function pinnedOriginals(directory,files,code) {
+  return Object.fromEntries(Object.entries(files).map(([name,digest]) => {
     const bytes = plainFile(path.join(directory,name));
-    assert.equal(sha(bytes),digest,'EXIT_TWELFTH_PIN');
+    assert.equal(sha(bytes),digest,code);
     return [name,parse(bytes)];
   }));
+}
+
+export function original12Gate(directory = twelfthRoot) {
+  const originals = pinnedOriginals(directory,priorFiles,'EXIT_TWELFTH_PIN');
   const {[priorResult]:result,[priorManifest]:manifest,[priorCleanup]:cleanup,[priorManualClose]:close} = originals;
   assert.ok(result.run===priorRun && result.status==='FAIL' && result.starts===1 && result.samples===0 &&
     result.anchor===null && result.verdict===null && result.close.status==='UNKNOWN' && result.recorder.frameCount===8 &&
@@ -91,6 +105,24 @@ export function original12Gate(directory = twelfthRoot) {
     close.originalCloseStatus===result.close.status && close.samePidStartExitVerified===false);
 }
 
+export function original01Gate(directory = firstExitRoot) {
+  const {[firstExitResult]:result,[firstExitClaim]:claim,[firstExitCleanup]:cleanup} =
+    pinnedOriginals(directory,firstExitFiles,'EXIT_FIRST_EXIT_PIN');
+  assert.ok(result.schemaVersion===1 && result.kind==='WB08_P2_EXIT_MEASUREMENT_RESULT' &&
+    result.run===firstExitRun && result.task===firstExitTask && result.status==='OBSERVED' && result.outcome==='FAIL' &&
+    result.measurements===1 && result.maxMeasurements===1 && result.errorCode==='WARMUP_UNPROVEN' &&
+    result.errorStage==='WARMUP' && result.reasonCode==='P2_PROVIDER_WARMUP_TOTAL_LAGGED' &&
+    result.cleanupVerified===true && result.remainingHandles===0);
+  assert.deepEqual([result.sampleStarts,result.productStarts,result.uiaSamples,result.permits],[0,0,0,0]);
+  assert.ok(isSha(result.manifestSha256) && isSha(result.authorizationSha256) && isNonce(result.stageNonce) && utc(result.claimUtc));
+  assert.deepEqual(claim,{schemaVersion:1,run:firstExitRun,task:firstExitTask,manifestSha256:result.manifestSha256,
+    authorizationSha256:result.authorizationSha256,stageNonce:result.stageNonce,maxMeasurements:1,
+    productStarts:0,uiaSamples:0,permits:0,utc:result.claimUtc});
+  assert.ok(isSha(cleanup.xmlSha256) && isSha(cleanup.taskArgumentSha256));
+  assert.deepEqual(cleanup,{run:firstExitRun,task:firstExitTask,remaining:false,xmlSha256:cleanup.xmlSha256,
+    resultSha256:firstExitFiles[firstExitResult],taskArgumentSha256:cleanup.taskArgumentSha256});
+}
+
 function reviewedBlob(revision, file, digest) {
   const blob = spawnSync('git',['cat-file','blob',revision+':'+file],{
     cwd:sourceDir,windowsHide:true,timeout:10000,
@@ -102,8 +134,10 @@ function reviewedBlob(revision, file, digest) {
 
 export function sourceInputs() {
   original12Gate();
-  // Replay the original one-use closure using the reviewed and prepared Git objects.
-  const inputs = {'probe.ps1':reviewedBlob(preparedCommit,'tools/wb08/p2-exit-measurement/probe.ps1',probePin)};
+  original01Gate();
+  const probe = plainFile(path.join(sourceDir,'probe.ps1'));
+  assert.equal(sha(probe),probePin,'EXIT_PROBE_PIN');
+  const inputs = {'probe.ps1':probe};
   for (const [name,digest] of Object.entries(reviewedSourcePins)) {
     inputs[name] = reviewedBlob(reviewedCommit,'tools/wb08/p2-recorder/'+name,digest);
   }
@@ -119,7 +153,9 @@ export function makeAuthorization(manifestSha256) {
   assert.ok(isSha(manifestSha256));
   return {schemaVersion:1,run,task,maxMeasurements:1,productStartsAllowed:0,uiaSamplesAllowed:0,permitAllowed:false,
     manifestSha256,priorResultSha256:priorFiles[priorResult],priorManifestSha256:priorFiles[priorManifest],
-    priorCleanupSha256:priorFiles[priorCleanup],priorManualCloseSha256:priorFiles[priorManualClose]};
+    priorCleanupSha256:priorFiles[priorCleanup],priorManualCloseSha256:priorFiles[priorManualClose],
+    firstExitResultSha256:firstExitFiles[firstExitResult],firstExitClaimSha256:firstExitFiles[firstExitClaim],
+    firstExitCleanupSha256:firstExitFiles[firstExitCleanup]};
 }
 
 export function assertAuthorization(auth,manifestSha256) {
@@ -285,7 +321,9 @@ function dispatchedBinding(pins) {
 const bindingFields = ['schemaVersion','run','task','manifestSha256','authorizationSha256','stageNonce'];
 const frameTimes = ['snapshotMs','pinMs','metadataMs','liveExitMs','liveUtcNowMs'];
 const exitTimes = ['exitedExitMs','exitedUtcNowMs'];
-const timingFields = ['warmupMs',...frameTimes,'frameMs','frameGuardMs','stdinCloseWaitMs',...exitTimes];
+const warmupTimes = ['warmupAcquirePinMs','warmupQueryMs','warmupOwnerMs','warmupWindowApiMs','warmupProviderMetadataMs',
+  'warmupExitProofMs','warmupReleaseTemporaryPinMs','warmupInternalTotalMs'];
+const timingFields = ['warmupMs',...warmupTimes,...frameTimes,'frameMs','frameGuardMs','stdinCloseWaitMs',...exitTimes];
 const diagnostics = {
   errorCode:['CONTEXT_UNPROVEN','OFFLINE_UNPROVEN','NATIVE_SETUP_UNPROVEN','WARMUP_UNPROVEN','READINESS_UNPROVEN',
     'SAMPLE_START_UNPROVEN','CAPTURE_UNPROVEN','LIVE_PROOF_UNPROVEN','SAMPLE_EXIT_UNPROVEN','EXIT_PROOF_UNPROVEN','CLEANUP_UNPROVEN'],
@@ -334,6 +372,8 @@ export function assertMeasurement(result,pins,stageNonce) {
   assert.equal(result.kind,'WB08_P2_EXIT_MEASUREMENT_RESULT');
   assert.deepEqual([result.maxMeasurements,result.productStarts,result.uiaSamples,result.permits],[1,0,0,0]);
   for (const key of timingFields) assert.ok(result[key]===null || (Number.isFinite(result[key]) && result[key]>=0 && result[key]<=600000),key);
+  assert.ok(warmupTimes.every(key=>result[key]===null || result.warmupMs!==null));
+  assert.ok(result.warmupInternalTotalMs===null || result.warmupInternalTotalMs<=result.warmupMs);
   for (const key of utcFields) assert.ok(result[key]===null || utc(result[key]),key);
   for (const key of [...proofFlags,'cleanupVerified','sampleExited','baselineReady']) assert.equal(typeof result[key],'boolean',key);
   for (const key of ['measurements','sampleStarts','captureFrames']) assert.ok([0,1].includes(result[key]),key);
@@ -377,6 +417,9 @@ export function assertMeasurement(result,pins,stageNonce) {
     assert.equal(result.outcome,'FAIL');
     assert.ok(result.errorCode && result.errorStage && result.errorStage!=='PREFLIGHT' && result.reasonCode);
     assert.ok(!['CONTEXT_UNPROVEN','OFFLINE_UNPROVEN'].includes(result.errorCode));
+    if (result.reasonCode==='WARMUP_LIMIT') {
+      assert.ok(result.errorStage==='WARMUP' && result.warmupMs>300 && warmupTimes.every(key=>result[key]!==null));
+    }
   }
   return result;
 }

@@ -1,10 +1,25 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
+import {registerHooks} from 'node:module';
 import test from 'node:test';
-import {
+import {fileURLToPath} from 'node:url';
+
+// Replay 01 with its original validator and task builder from Git.
+const revision = '4fd302f81fa348ef3fd541b2e4334cc6a009a4dd';
+const transportPath = 'tools/wb08/p2-exit-measurement/transport.mjs';
+const repo = new URL('../../', import.meta.url);
+const historicalTransport = new URL(`${transportPath}?revision=${revision}`, repo);
+const hooks = registerHooks({load(url, context, nextLoad) {
+  if (url !== historicalTransport.href) return nextLoad(url, context);
+  const source = execFileSync('git', ['cat-file', 'blob', `${revision}:${transportPath}`],
+    {cwd:fileURLToPath(repo), encoding:'utf8'});
+  return {format:'module', source, shortCircuit:true};
+}});
+const {
   assertAuthorization, assertMeasurement, assertMeasurementClaim, assertReturnInventory, buildTaskSpec,
   makeDispatchClaim, makeManifest, makeStageClaim, run, sha, sourceInputs, task,
-} from '../../tools/wb08/p2-exit-measurement/transport.mjs';
+} = await import(historicalTransport.href).finally(() => hooks.deregister());
 
 const root = new URL('../../artifacts/WB-08/p2-exit-measurement-20261119-01/', import.meta.url);
 const read = name => readFileSync(new URL(name, root));

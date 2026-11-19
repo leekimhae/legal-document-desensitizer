@@ -28,8 +28,9 @@ if (process.argv[2] === '--measure') {
 } else {
   test('native first-candidate chain checks live, newly launched and exited cmd and reaps all handles',
     {skip: process.platform !== 'win32'}, () => {
-      const {rows, warmupRemaining, warmMs} = probe(candidate, ['-Count', '3']);
+      const {rows, warmupRemaining, warmMs, warmupSegments} = probe(candidate, ['-Count', '3']);
       assert.equal(warmupRemaining, 0);
+      assert.equal(warmupSegments, null);
       assert.ok(warmMs < 300, JSON.stringify({warmMs}));
       for (const [index, row] of rows.entries()) {
         assert.equal(row.scenario, scenarios[index]);

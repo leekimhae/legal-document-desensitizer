@@ -8,7 +8,7 @@ import path from 'node:path';
 import {
   assertAuthorization, assertMeasurement, assertMeasurementClaim, buildCleanupScript, buildReturnInventory, buildStageCreate,
   buildStageVerification, buildTaskSpec, guestRoot, makeAuthorization, makeManifest, original10Gate, original02Gate,
-  parseGuestJson, run, sourceInputs, task, tenthRoot, toolNames,
+  parseGuestJson, run, task, tenthRoot, toolNames,
 } from '../../tools/wb08/p2-snapshot-measurement/transport.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -75,7 +75,8 @@ test('the read-only 02 gate rejects missing or changed original receipt, claim a
 });
 
 test('03 manifest binds the patch commit and frozen tenth bytes with one zero-start zero-UIA authorization',()=>{
-  const inputs = sourceInputs();
+  const archived = path.resolve('artifacts/WB-08/p2-snapshot-measurement-20261119-03/tools');
+  const inputs = Object.fromEntries(toolNames.map(name=>[name,fs.readFileSync(path.join(archived,name))]));
   const patched = {
     'snapshot-measurement.ps1':'12fce8f4064614bcc5feb66875091ba3feab7255ac6cbd6b9f46cb27c8711c5e',
     'recorder.ps1':'13aa309991b4214f90a3a45acd000244b77e2bb00e81890471ddf6f961604b3a',
@@ -83,11 +84,13 @@ test('03 manifest binds the patch commit and frozen tenth bytes with one zero-st
   };
   const frozen = original10Gate();
   const manifest = makeManifest(inputs);
+  assert.deepEqual(manifest, JSON.parse(fs.readFileSync(path.join(archived,'manifest.json'),'utf8')));
   assert.deepEqual(manifest.files.map(row=>row.name),toolNames);
   for (const {name,bytes,sha256} of manifest.files) {
+    if (name==='probe.ps1') continue;
     const original = Object.hasOwn(patched,name)
       ? execFileSync('git',['show',`71b6f7bb7e692778ea913ed0da370ed1b77e9d6d:tools/wb08/p2-recorder/${name}`],{windowsHide:true})
-      : name==='probe.ps1' ? fs.readFileSync('tools/wb08/p2-snapshot-measurement/probe.ps1') : frozen[name];
+      : frozen[name];
     assert.deepEqual(inputs[name],original,name);
     assert.equal(bytes,original.length);
     assert.equal(sha256,patched[name] ?? sha(original));

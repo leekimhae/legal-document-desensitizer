@@ -5,7 +5,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 
 const source=path.resolve('tools/wb08/p2-recorder/recorder.ps1');
-const moduleRoot=path.dirname(source);
+const moduleRoot=path.resolve('artifacts/WB-08/p2-snapshot-measurement-20261119-03/tools');
 const measurement=path.join(moduleRoot,'snapshot-measurement.ps1');
 const q=s=>"'"+s.replaceAll("'","''")+"'";
 function ps(body){
@@ -98,6 +98,110 @@ $arrayType=Audit @([pscustomobject]@{pid=@([int]1);parentPid=[int]0;name='System
  assert.deepEqual(r,{fast:'PASS',fastFallbacks:0,mixed:'PASS',mixedFallbacks:6,getterReads:1,
   duplicate:'P2_RECORDER_ROW_INVALID',missing:'P2_RECORDER_PROPERTY_UNAVAILABLE',
   wrongType:'P2_RECORDER_ROW_INVALID',arrayType:'P2_RECORDER_ROW_INVALID'});
+});
+
+test('EXIT and UTC_NOW preserve all guards, including the 81 ms boundary',()=>{
+ const cases=run(String.raw`
+$rows=@(foreach($method in @('Exit','UtcNow')){
+ foreach($mode in @('gap-before','gap-after','capture-before','capture-after','call-after','clock-before','clock-after','callback','81-plus-19','81-plus-20')){
+  $s=New-P2RecorderState $config
+  $s.captureStart=[long]0;$s.lastFrame=[long]100
+  $track=@{ms=[long]181;spent=0;calls=0}
+  switch($mode){
+   'gap-before'{$track.ms=[long]201}
+   'gap-after'{$track.ms=[long]195;$track.spent=6}
+   'capture-before'{$track.ms=[long]1500;$s.lastFrame=[long]1499}
+   'capture-after'{$track.ms=[long]1499;$track.spent=1;$s.lastFrame=[long]1499}
+   'call-after'{$track.ms=[long]100;$track.spent=101}
+   'clock-before'{$track.ms='PRIVATE_CLOCK'}
+   'clock-after'{$track.spent=-1}
+   '81-plus-19'{$track.spent=19}
+   '81-plus-20'{$track.spent=20}
+  }
+  $p=@{Clock={$track.ms}.GetNewClosure()}
+  $p[$method]={$track.calls++;$track.ms+=$track.spent;$true}.GetNewClosure()
+  if($mode-ceq'callback'){$p[$method]='PRIVATE_CALLBACK'}
+  try{$null=Invoke-P2RecorderProvider $s $p $method}
+  catch{Set-P2RecorderFailure $s 'CAPTURE_UNPROVEN' $s.stage $_ 71}
+  @{failure=$s.failure;calls=$track.calls}
+ }
+})
+$rows|ConvertTo-Json -Depth 8
+ `);
+ const reasons=['POLL_LAGGED','POLL_LAGGED','CAPTURE_DEADLINE','CAPTURE_DEADLINE','CALL_LAGGED','CLOCK_INVALID',
+  'CLOCK_INVALID','PROVIDER_CONTRACT',null,'POLL_LAGGED'];
+ const phases=['PRE','POST','PRE','POST','POST','PRE','POST','PRE',null,'POST'];
+ assert.equal(cases.length,20);
+ for(const [index,{failure,calls}] of cases.entries()){
+  const i=index%10;
+  assert.equal(calls,phases[i]==='PRE'?0:1);
+  if(reasons[i]===null){assert.equal(failure,null);continue;}
+  assert.equal(failure.stage,'EXIT');
+  assert.equal(failure.exitOperation,index<10?'EXIT_PROOF':'UTC_NOW');
+  assert.equal(failure.exitSubstage,'CALL_'+phases[i]+'CHECK');
+  assert.equal(failure.reasonCode,'P2_RECORDER_'+reasons[i]);
+ }
+ assert.doesNotMatch(JSON.stringify(cases),/PRIVATE/u);
+});
+
+test('EXIT proof validation pinpoints unsafe fields and preserves the unchecked node on refusal',()=>{
+ const cases=run(String.raw`
+$rows=@(foreach($mode in @('missing','checked','exited','bad-at','non-utc-at','future-at','bad-born','prebirth-at','bad-exit','prebirth-exit','future-exit','live-with-exit','utc-type','utc-kind','utc-throw','record')){
+ $s=New-P2RecorderState $config
+ $proof=@{checked=$true;exited=$true;exitUtc=(Born 30);checkedUtc=(Born 40)}
+ $n=[pscustomobject]@{mainPid=[int]71;startedUtc=(Born 20);exitSource='NOT_CHECKED';exited=$null;exitUtc=$null;exitCheckedUtc=$null}
+ $s.nodes.Add($n);$s.pins['71']=@{pin=@{Pid=[int]71}}
+ $wall=$script:t0.AddMilliseconds(50)
+ switch($mode){
+  'missing'{$proof.Remove('checked')}
+  'checked'{$proof.checked=1}
+  'exited'{$proof.exited='PRIVATE_BOOLEAN'}
+  'bad-at'{$proof.checkedUtc='PRIVATE_INVALID_TIME'}
+  'non-utc-at'{$proof.checkedUtc='2026-11-17T00:00:00.0400000'}
+  'future-at'{$proof.checkedUtc=Born 51}
+  'bad-born'{$n.startedUtc='PRIVATE_INVALID_BIRTH'}
+  'prebirth-at'{$proof.checkedUtc=Born 19}
+  'bad-exit'{$proof.exitUtc='PRIVATE_INVALID_EXIT'}
+  'prebirth-exit'{$proof.exitUtc=Born 19}
+  'future-exit'{$proof.exitUtc=Born 41}
+  'live-with-exit'{$proof.exited=$false}
+  'utc-type'{$wall='PRIVATE_INVALID_UTC'}
+  'utc-kind'{$wall=$wall.ToLocalTime()}
+  'record'{$s.config.maxRecords=0}
+ }
+ $p=@{Clock={[long]20};Exit={$proof}.GetNewClosure();UtcNow={if($mode-ceq'utc-throw'){throw 'PRIVATE_UTC_THROW'};$wall}.GetNewClosure()}
+ try{Update-P2RecorderExits $s $p}catch{Set-P2RecorderFailure $s 'CAPTURE_UNPROVEN' $s.stage $_ $s.activePid}
+ @{failure=$s.failure;checked=$n.exitSource;records=$s.records.Count}
+})
+$rows|ConvertTo-Json -Depth 8
+ `);
+ assert.deepEqual(cases.map(({failure})=>failure.fieldCode),[
+  'CHECKED','CHECKED','EXITED','CHECKED_UTC','CHECKED_UTC','CHECKED_AFTER_NOW','BIRTH_UTC',
+  'CHECKED_BEFORE_BIRTH','EXIT_UTC','EXIT_BEFORE_BIRTH','EXIT_AFTER_CHECK','EXIT_UTC','UTC_NOW','UTC_NOW','PROVIDER','RECORD',
+ ]);
+ assert.deepEqual(cases.slice(0,12).map(({failure})=>failure.exitSubstage),Array(12).fill('PROOF_VALIDATE'));
+ assert.deepEqual(cases.slice(12).map(({failure})=>[failure.exitSubstage,failure.exitOperation,failure.reasonCode]),[
+  ['UTC_NOW','UTC_NOW','P2_RECORDER_EXIT_UNAVAILABLE'],['UTC_NOW','UTC_NOW','P2_RECORDER_EXIT_UNAVAILABLE'],
+  ['PROVIDER_CALL','UTC_NOW','SOURCE_EXCEPTION'],['RECORD','EXIT_PROOF','P2_RECORDER_RECORD_LIMIT'],
+ ]);
+ for(const entry of cases){assert.equal(entry.checked,'NOT_CHECKED');assert.equal(entry.records,0);}
+ assert.doesNotMatch(JSON.stringify(cases),/PRIVATE/u);
+});
+
+test('the final frame guard distinguishes lag after an accepted EXIT_CHECK',()=>{
+ const r=run(String.raw`
+$s=New-P2RecorderState $config;$s.captureStart=[long]0;$s.lastFrame=[long]20
+$n=[pscustomobject]@{mainPid=[int]71;startedUtc=(Born 20);exitSource='NOT_CHECKED';exited=$null;exitUtc=$null;exitCheckedUtc=$null}
+$s.nodes.Add($n);$s.pins['71']=@{pin=@{Pid=[int]71}}
+$clock=[long]21;$wall=$script:t0.AddMilliseconds(30);$proof=@{checked=$true;exited=$false;exitUtc=$null;checkedUtc=(Born 29)}
+$p=@{Clock={$clock}.GetNewClosure();UtcNow={$wall}.GetNewClosure();Exit={$proof}.GetNewClosure()}
+try{Update-P2RecorderExits $s $p;Assert-P2RecorderBudget $s 121}catch{Set-P2RecorderFailure $s 'CAPTURE_UNPROVEN' $s.stage $_}
+@{failure=$s.failure;records=@($s.records.ToArray());status=$s.status}|ConvertTo-Json -Depth 8
+ `);
+ assert.equal(r.status,'BLOCKED');
+ assert.deepEqual(r.records.map(record=>record.kind),['EXIT_CHECK']);
+ assert.equal(r.failure.exitSubstage,'FRAME_POSTCHECK');
+ assert.equal(r.failure.reasonCode,'P2_RECORDER_POLL_LAGGED');
 });
 
 test('local measurement uses runner wait budget while leaving capture row time charged',()=>{

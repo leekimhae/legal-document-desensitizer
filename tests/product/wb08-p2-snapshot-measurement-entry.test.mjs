@@ -7,12 +7,12 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   assertMeasurement, assertMeasurementClaim, makeAuthorization, makeManifest,
-  parseGuestJson, run, sourceInputs, task, toolNames,
+  parseGuestJson, run, task, toolNames,
 } from '../../tools/wb08/p2-snapshot-measurement/transport.mjs';
 
-const probe = path.resolve('tools/wb08/p2-snapshot-measurement/probe.ps1');
-const measurement = path.resolve('tools/wb08/p2-recorder/snapshot-measurement.ps1');
-const recorderRoot = path.dirname(measurement);
+const recorderRoot = path.resolve('artifacts/WB-08/p2-snapshot-measurement-20261119-03/tools');
+const probe = path.join(recorderRoot,'probe.ps1');
+const measurement = path.join(recorderRoot,'snapshot-measurement.ps1');
 const q = value => "'" + value.replaceAll("'", "''") + "'";
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const stageNonce = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
@@ -229,7 +229,7 @@ Invoke-P2SnapshotOnce $d $binding $ops
 
 function inputFixture(t) {
   const directory = temporary(t);
-  const sources = sourceInputs();
+  const sources = Object.fromEntries(toolNames.map(name=>[name,fs.readFileSync(path.join(recorderRoot,name))]));
   for (const name of toolNames) fs.writeFileSync(path.join(directory,name),sources[name]);
   function bind(authChanges={},nonce=stageNonce) {
     const manifest = Buffer.from(JSON.stringify(makeManifest(sources)));

@@ -8,14 +8,19 @@ const dir=path.resolve('tools/wb08/p2-recorder');
 const q=s=>"'"+s.replaceAll("'","''")+"'";
 const fake=`
 public sealed class ProviderQueryFake : Wb08.P2Recorder.IQueryApi {
- public bool CloseOk=true,TimesOk=true; public int ActualPid=71,Closes,WaitDelay,Error=6;public uint WaitResult=258;
+ public bool CloseOk=true,TimesOk=true,ThrowWait; public int ActualPid=71,Closes,WaitDelay,Error=6;public uint WaitResult=258;
  public long Born=System.DateTime.Parse("2026-11-17T00:00:00Z").ToUniversalTime().ToFileTimeUtc();
  public long Exit=System.DateTime.Parse("2026-11-17T00:00:00.150Z").ToUniversalTime().ToFileTimeUtc();
  public System.IntPtr Open(uint access,bool inherit,int pid){return new System.IntPtr(12345);}
  public bool Times(System.IntPtr h,out long born,out long exit){born=Born;exit=Exit;return TimesOk;}
  public uint Pid(System.IntPtr h){return (uint)ActualPid;}
- public uint Wait(System.IntPtr h){if(WaitDelay>0)System.Threading.Thread.Sleep(WaitDelay);return WaitResult;}
+ public uint Wait(System.IntPtr h){if(ThrowWait)throw new System.InvalidOperationException("PRIVATE_WAIT_ERROR");if(WaitDelay>0)System.Threading.Thread.Sleep(WaitDelay);return WaitResult;}
  public bool Close(System.IntPtr h){Closes++;return CloseOk;}public int LastError{get{return Error;}}
+}
+public sealed class ProviderPrivateException : System.Exception {
+ public int MessageReads,DataReads;
+ public override string Message {get{MessageReads++;return "PRIVATE_EXCEPTION_TEXT";}}
+ public override System.Collections.IDictionary Data {get{DataReads++;return base.Data;}}
 }
 public sealed class ProviderSnapshotFake : Wb08.P2Recorder.IProcessSnapshotApi {
  public bool CloseOk=true,FirstOk=true;public int Closes;public int LastError{get{return FirstOk?18:5;}}
@@ -73,7 +78,8 @@ $deps=@{QueryApi=$query;SnapshotApi=$snapshot;CurrentPid=[int]71;Clock={$clock.m
 function run(body){
  assert.ok(fs.existsSync(path.join(dir,'provider.ps1')),'P2_REAL_PROVIDER_NOT_IMPLEMENTED');
  const code=`$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$parts=@(${q(path.join(dir,'query-pin.cs'))},${q(path.join(dir,'process-snapshot.cs'))},${q(path.join(dir,'window-metadata.cs'))});$src=($parts|ForEach-Object{[IO.File]::ReadAllText($_)})-join [Environment]::NewLine;$imports=([regex]::Matches($src,'(?m)^using [^;]+;')|ForEach-Object{$_.Value}|Select-Object -Unique)-join [Environment]::NewLine;Add-Type -TypeDefinition ($imports+[Environment]::NewLine+[regex]::Replace($src,'(?m)^using [^;]+;','')+${q(fake)});foreach($f in @(${q(path.join(dir,'recorder.ps1'))},${q(path.join(dir,'provider.ps1'))})){. ([scriptblock]::Create([IO.File]::ReadAllText($f)))};${seed}${body}`;
- const r=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-STA','-EncodedCommand',Buffer.from(code,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000});
+ const bootstrap='[Console]::InputEncoding=[Text.UTF8Encoding]::new($false,$true);& ([scriptblock]::Create([Console]::In.ReadToEnd()))';
+ const r=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-STA','-EncodedCommand',Buffer.from(bootstrap,'utf16le').toString('base64')],{input:code,encoding:'utf8',windowsHide:true,timeout:20000});
  assert.equal(r.status,0,String(r.error??'')+r.stderr+r.stdout);return JSON.parse(r.stdout.replace(/^\uFEFF/u,''));
 }
 const create=`$p=New-P2NativeProvider $config $deps;`;
@@ -117,6 +123,125 @@ test('signaled proof uses same-handle exit time even when exit occurs during the
 for(const mode of ['backwards','slow'])test('exit '+mode+' cannot return a usable life proof',()=>{
  const r=run(`${mode==='slow'?'$config.maxCallMs=1;':''}`+create+`$pin=& $p.Pin ([pscustomobject]@{pid=71});$clock.mode='${mode==='slow'?'advance':mode}';$failed=$false;try{$null=& $p.Exit $pin}catch{$failed=$true};$null=& $p.Release $pin;@{failed=$failed}|ConvertTo-Json`);
  assert.equal(r.failed,true);
+});
+
+test('native EXIT distinguishes retained-handle refusals and UTC bracket failures', () => {
+ const result=run(String.raw`
+ $config+=@{pollMs=20;maxGapMs=100;maxCaptureMs=1500;maxFrames=50;maxPins=32;maxRecords=200}
+ $cases=@(foreach($mode in @('before-ms','after-ms','reverse-ms','slow-ms','before-utc','after-utc','reverse-utc','slow-utc','birth','future','clock-throw','utc-throw','after-clock-throw','after-utc-throw','invalid-pin','closed-pin','wait-fails','wait-unexpected','times-fail','drift','early-exit','api-fault')){
+  $query=[ProviderQueryFake]::new();$deps.QueryApi=$query;$track=@{ms=0;utc=0}
+  $deps.Clock={
+   $track.ms++
+   if($track.ms-eq2){
+    if($mode-ceq'before-ms'){return 'PRIVATE_BAD_CLOCK'}
+    if($mode-ceq'clock-throw'){throw [InvalidOperationException]::new('PRIVATE_CLOCK_FAILURE')}
+   }
+   if($track.ms-eq3){switch($mode){'after-ms'{return 'PRIVATE_BAD_CLOCK'} 'reverse-ms'{return [long]99} 'slow-ms'{return [long]201} 'after-clock-throw'{throw 'PRIVATE_AFTER_CLOCK'}}}
+   [long]100
+  }.GetNewClosure()
+  $deps.UtcNow={
+   $track.utc++
+   if($mode-ceq'utc-throw'){throw [InvalidOperationException]::new('PRIVATE_UTC_FAILURE')}
+   if($mode-ceq'birth'){return $t0.AddTicks(-1)}
+   if($track.utc-eq1-and$mode-ceq'before-utc'){return 'PRIVATE_BAD_UTC'}
+   if($track.utc-eq2){
+    switch($mode){'after-utc'{return $t0.ToLocalTime()} 'reverse-utc'{return $t0.AddMilliseconds(99)} 'slow-utc'{return $t0.AddMilliseconds(201)} 'after-utc-throw'{throw 'PRIVATE_AFTER_UTC'}}
+   }
+   $t0.AddMilliseconds(100)
+  }.GetNewClosure()
+  $p=New-P2NativeProvider $config $deps
+  $pin=& $p.Pin @{pid=71};$inputPin=$pin
+  switch($mode){
+   'future'{$query.WaitResult=0;$query.Exit=$t0.AddMilliseconds(100).AddTicks(1).ToFileTimeUtc()}
+   'invalid-pin'{$inputPin='PRIVATE_PIN'}
+   'closed-pin'{$pin.Dispose()}
+   'wait-fails'{$query.WaitResult=[uint32]::MaxValue}
+   'wait-unexpected'{$query.WaitResult=128}
+   'times-fail'{$query.WaitResult=0;$query.TimesOk=$false}
+   'drift'{$query.WaitResult=0;$query.Born++}
+   'early-exit'{$query.WaitResult=0;$query.Exit=$query.Born-1}
+   'api-fault'{$query.ThrowWait=$true}
+  }
+  $s=New-P2RecorderState $config
+  try{$null=Invoke-P2RecorderProvider $s $p 'Exit' @($inputPin)}
+  catch{Set-P2RecorderFailure $s 'CAPTURE_UNPROVEN' $s.stage $_ 71}
+  finally{$null=& $p.Release $pin}
+  $remaining=& $p.Remaining
+  @{failure=$s.failure;remaining=$remaining.remaining.Count;complete=$remaining.complete;closed=$query.Closes}
+ })
+ $cases | ConvertTo-Json -Depth 8
+ `);
+ const clock='P2_PROVIDER_EXIT_CLOCK_INVALID', unavailable='P2_PROVIDER_EXIT_UNAVAILABLE';
+ const expected=[
+  ['WALL_BRACKET',clock,'BEFORE_CLOCK','System.String'],['WALL_BRACKET',clock,'AFTER_CLOCK','System.String'],
+  ['WALL_BRACKET',clock,'CLOCK_REVERSED','System.Int64'],['WALL_BRACKET',clock,'CALL_DURATION','System.Int64'],
+  ['WALL_BRACKET',clock,'BEFORE_UTC','System.String'],['WALL_BRACKET',clock,'AFTER_UTC','System.DateTime'],
+  ['WALL_BRACKET',clock,'UTC_REVERSED','System.DateTime'],['WALL_BRACKET',clock,'UTC_DURATION','System.Double'],
+  ['WALL_BRACKET',clock,'BIRTH_UTC','System.DateTime'],['PIN_PROOF','P2_PROVIDER_EXIT_FUTURE','EXIT_UTC','System.DateTime'],
+  ['WALL_BRACKET','SOURCE_EXCEPTION','BEFORE_CLOCK',null],['WALL_BRACKET','SOURCE_EXCEPTION','BEFORE_UTC',null],
+  ['WALL_BRACKET','SOURCE_EXCEPTION','AFTER_CLOCK',null],['WALL_BRACKET','SOURCE_EXCEPTION','AFTER_UTC',null],
+  ['PIN_PROOF',unavailable,'PIN','System.String'],
+  ...['NOT_HELD','WAIT_FAILED','WAIT_UNEXPECTED','TIMES_FAILED','IDENTITY_CHANGED','EXIT_INVALID','API_FAILED']
+    .map(code=>['PIN_PROOF',unavailable,'PIN',null,'P2_QUERY_PIN_'+code]),
+ ];
+ assert.deepEqual(result.map(({failure})=>[
+  failure.exitSubstage,failure.reasonCode,failure.fieldCode,failure.observedClrType,
+  ...(failure.nativeReasonCode?[failure.nativeReasonCode]:[]),
+ ]),expected);
+ for(const {failure,remaining,complete,closed} of result){
+  assert.equal(failure.exitOperation,'EXIT_PROOF');
+  assert.equal(failure.stage,'EXIT');
+  assert.deepEqual([remaining,complete,closed],[0,true,1]);
+ }
+ safe(result);
+});
+
+test('EXIT projection only outputs closed scalars and skips exception message, data and ETS lookup', () => {
+ const result=run(String.raw`
+ $config+=@{pollMs=20;maxGapMs=100;maxCaptureMs=1500;maxFrames=50;maxPins=32;maxRecords=200}
+ $poison=[ProviderPrivateException]::new()
+ $context=@{exitSubstage='PROVIDER_CALL';exitOperation='EXIT_PROOF';reasonCode='SOURCE_EXCEPTION';fieldCode='PROVIDER'}
+ $note=@{exitSubstage='PIN_PROOF';reasonCode='PRIVATE_CODE';fieldCode='PIN';observedClrType='System.String';private='PRIVATE_NOTE'}
+ $projected=Get-P2RecorderError $poison 'CAPTURE_UNPROVEN' 'EXIT' 71 $context $note
+ $track=@{lookup=0};$s=New-P2RecorderState $config
+ $p=@{Clock={[long]0};Exit={throw [UnauthorizedAccessException]::new('PRIVATE_SOURCE')}}
+ $p|Add-Member ScriptProperty ExitFailureLookup {$track.lookup++;throw 'PRIVATE_LOOKUP'}
+ try{$null=Invoke-P2RecorderProvider $s $p 'Exit'}catch{Set-P2RecorderFailure $s 'CAPTURE_UNPROVEN' $s.stage $_ 71}
+ @{projected=$projected;actual=$s.failure;reads=@($poison.MessageReads,$poison.DataReads,$track.lookup)}|ConvertTo-Json -Depth 8
+ `);
+ assert.deepEqual(result.reads,[0,0,0]);
+ for(const failure of [result.projected,result.actual]){
+  assert.deepEqual(Object.keys(failure).sort(),[
+   'code','stage','pid','errorType','hresult','nativeErrorCode','exitSubstage','exitOperation',
+   'reasonCode','fieldCode','observedClrType','nativeReasonCode',
+  ].sort());
+  assert.equal(failure.reasonCode,'SOURCE_EXCEPTION');
+  assert.equal(failure.exitSubstage,'PROVIDER_CALL');
+ }
+ assert.equal(result.projected.errorType,'OTHER');
+ assert.equal(result.actual.errorType,'System.UnauthorizedAccessException');
+ safe(result);
+});
+
+test('warmup uses its existing self pin for EXIT and retains only a failed close for cleanup', () => {
+ const result=run(String.raw`
+ $cases=@(foreach($closeOk in @($true,$false)){
+  $query=[ProviderQueryFake]::new();$query.CloseOk=$closeOk
+  $metadata=[ProviderMetadataFake]::new();$window=[ProviderWindowFake]::new()
+  $deps.QueryApi=$query;$deps.Remove('ReadMetadata');$deps.ProcessMetadataApi=$metadata;$deps.WindowApi=$window
+  $counts=@{utc=0};$deps.UtcNow={$counts.utc++;throw [InvalidOperationException]::new('PRIVATE_EXIT_WARMUP')}.GetNewClosure()
+  $p=New-P2NativeProvider $config $deps
+  $failure=$null
+  try{$null=& $p.MetadataWarmup}catch{$failure=(Get-P2RecorderError $_ 'WARMUP_UNPROVEN' 'METADATA_WARMUP').errorType}
+  $first=& $p.Remaining
+  $query.CloseOk=$true;$last=& $p.Remaining
+  @{failure=$failure;utc=$counts.utc;firstComplete=$first.complete;lastComplete=$last.complete;remaining=$last.remaining.Count;closes=$query.Closes;tokens=$metadata.Outstanding;tokenCloses=$metadata.Closes}
+ })
+ $cases|ConvertTo-Json -Depth 8
+ `);
+ const common={failure:'System.InvalidOperationException',utc:1,lastComplete:true,remaining:0,tokens:0,tokenCloses:1};
+ assert.deepEqual(result,[{...common,firstComplete:true,closes:1},{...common,firstComplete:false,closes:3}]);
+ safe(result);
 });
 
 test('metadata classifies the old bootstrap whitelist and projects only safe bound scalars',()=>{

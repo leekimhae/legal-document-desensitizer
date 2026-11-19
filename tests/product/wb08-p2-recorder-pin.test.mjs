@@ -72,12 +72,12 @@ test('failed acquisition cleanup retains a recovery pin instead of dropping owne
  assert.equal(r.error.safeCode,'P2_QUERY_PIN_PID_MISMATCH');assert.equal(r.error.nativeErrorCode,13);assert.equal(r.error.cleanupErrorCode,6);assert.equal(r.recoveryBefore,false);assert.equal(r.recoveryAfter,true);assert.equal(r.closes,2);
 });
 
-test('native declarations are limited to the documented read-only handle API surface',()=>{
+test('native declarations are limited to the documented read-only handle and clock API surface',()=>{
  assert.ok(fs.existsSync(source),'P2_QUERY_PIN_NOT_IMPLEMENTED');
  const text=fs.readFileSync(source,'utf8');
  const entries=[...text.matchAll(/extern\s+\w+\s+(\w+)\(/gu)].map(x=>x[1]).sort();
  assert.deepEqual(entries,[
-  'CloseHandle','CloseHandle','GetProcessId','GetProcessTimes','GetTokenInformation','IsValidSid','LookupAccountSidW',
+  'CloseHandle','CloseHandle','GetProcessId','GetProcessTimes','GetSystemTimePreciseAsFileTime','GetTokenInformation','IsValidSid','LookupAccountSidW',
   'NtQueryInformationProcess','OpenProcess','OpenProcessToken','ProcessIdToSessionId','QueryBasicInformation',
   'QueryFullProcessImageNameW','WaitForSingleObject',
  ]);

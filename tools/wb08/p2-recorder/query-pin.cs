@@ -46,16 +46,32 @@ namespace Wb08.P2Recorder
     public sealed class QueryPinException : Win32Exception
     {
         private QueryPin recovery;
+        public string SafeCode { get; private set; }
         public string CauseType { get; private set; }
         public int? CauseHResult { get; private set; }
         public int? CleanupErrorCode { get; private set; }
         internal QueryPinException(int code, string safeCode, Exception cause) : base(code, safeCode)
         {
+            SafeCode = safeCode;
             if (cause != null) { CauseType = cause.GetType().FullName; CauseHResult = cause.HResult; }
         }
         internal void RetainRecovery(QueryPin pin, int code) { recovery = pin; CleanupErrorCode = code; }
         // Method-only transfer avoids exposing the recovery object's private resources to serializers.
         public QueryPin TakeRecoveryPin() { QueryPin pin = recovery; recovery = null; return pin; }
+    }
+
+    public static class NativeUtcClock
+    {
+        [DllImport("kernel32.dll")]
+        private static extern void GetSystemTimePreciseAsFileTime(out long fileTime);
+
+        // GetProcessTimes supplies UTC FILETIME at finer resolution than .NET Framework UtcNow.
+        public static DateTime Now()
+        {
+            long fileTime;
+            GetSystemTimePreciseAsFileTime(out fileTime);
+            return DateTime.FromFileTimeUtc(fileTime);
+        }
     }
 
     public sealed class PinExitProof
@@ -141,6 +157,11 @@ namespace Wb08.P2Recorder
                 catch (QueryPinException) { throw; }
                 catch (Exception cause) { throw ApiFailure(cause); }
             }
+        }
+
+        public DateTime BirthUtc()
+        {
+            return DateTime.FromFileTimeUtc(bornFileTime);
         }
 
         public void Dispose()

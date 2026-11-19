@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {auditInputs} from '../../artifacts/WB-08/p2-twelfth-20261119/build.mjs';
+import {mirrorArchivedBuild} from './fixtures/wb08-p2-archived-build.mjs';
 import * as prepare from '../../artifacts/WB-08/p2-twelfth-20261119/local-tools/prepare.mjs';
 import * as network from '../../artifacts/WB-08/p2-twelfth-20261119/local-tools/network.mjs';
 
@@ -14,7 +13,6 @@ const eleventh = path.resolve('artifacts/WB-08/p2-eleventh-20261119');
 const eleventhRun = path.join(eleventh, 'p2-readiness-diag-20261119-11');
 const eleventhTools = path.join(eleventhRun, 'tools');
 const tenthTools = path.resolve('artifacts/WB-08/p2-tenth-20261119/p2-readiness-diag-20261119-10/tools');
-const recorderTools = path.resolve('tools/wb08/p2-recorder');
 const run = 'p2-readiness-diag-20261119-12';
 const taskName = 'WB08-P2-READINESS-DIAG-20261119-12';
 const guestBase = String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks`;
@@ -32,20 +30,24 @@ const providerSha256 = 'ab7c764286a11e2cc43e77d66c0af50c974a50d25d727e47a66404cd
 const queryPinSha256 = 'ce49c4bd0ff4562dea04bb1e9c368a252430b8260ba8135e172d44d9ef2a5ca0';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const node = args => spawnSync(process.execPath, args, {encoding:'utf8',timeout:15000,windowsHide:true});
+const patched = {'recorder.ps1':recorderSha256,'runner.ps1':runnerSha256,'provider.ps1':providerSha256,'query-pin.cs':queryPinSha256};
+const fixture = t => mirrorArchivedBuild(t, root, run, [eleventh], Object.keys(patched));
 
-test('input audit pins the manifest without changing the artifact directory', () => {
-  const before = fs.readdirSync(root);
-  const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
+test('input audit pins the manifest without changing the artifact directory', t => {
+  const {mirror,script} = fixture(t);
+  const before = fs.readdirSync(mirror);
+  const result = node([script, 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.deepEqual(JSON.parse(result.stdout), {run,sources:13,protectedRoots:40,protectionPaths:893,flatEvidenceFiles:10,
     p1Sha256,recorderSha256,runnerSha256,providerSha256,queryPinSha256,manifestSha256,eleventhManifestSha256,
     eleventhArchiveSha256,vmActions:0});
   assert.notEqual(manifestSha256, eleventhManifestSha256);
-  assert.deepEqual(fs.readdirSync(root), before);
+  assert.deepEqual(fs.readdirSync(mirror), before);
 });
 
-test('fresh identities preserve protection scope, ordered roots and flat evidence pins', () => {
+test('fresh identities preserve protection scope, ordered roots and flat evidence pins', async t => {
   const prior = read(path.join(eleventhTools, 'config.json'));
+  const {auditInputs} = await fixture(t).load();
   const {config} = auditInputs();
   assert.deepEqual([prepare.run,prepare.guestRoot,prepare.outputRoot], [run,guestRoot,outputRoot]);
   assert.deepEqual([config.run,config.guestRoot,config.outputRoot,config.account,config.session,config.budget],
@@ -64,7 +66,9 @@ test('fresh identities preserve protection scope, ordered roots and flat evidenc
   assert.match(diagnose, /additionalRoots=40;flatEvidenceFiles=10/u);
 });
 
-test('manifest binds reviewed patch bytes and the unchanged archived inputs, and rejects reuse', () => {
+test('manifest binds reviewed patch bytes and the unchanged archived inputs, and rejects reuse', async t => {
+  const {recorderTools,artifactRoot,load} = fixture(t);
+  const {auditInputs} = await load();
   const {config,sources,manifestSha256: auditedSha} = auditInputs();
   const {manifestBytes} = prepare.diagnosticInputs({config,sources});
   const manifest = JSON.parse(manifestBytes);
@@ -73,13 +77,12 @@ test('manifest binds reviewed patch bytes and the unchanged archived inputs, and
   assert.equal(prepare.digest(manifestBytes),auditedSha);
   assert.equal(auditedSha,manifestSha256);
   assert.equal(manifest.files.length,14);
-  const patched = {'recorder.ps1':recorderSha256,'runner.ps1':runnerSha256,'provider.ps1':providerSha256,'query-pin.cs':queryPinSha256};
   for (const [name,sha256] of Object.entries(patched)) {
     assert.equal(sources.find(row => row.name === name).source, path.join(recorderTools,name));
     assert.equal(manifest.files.find(row => row.name === name).sha256, sha256);
   }
   for (const name of ['readiness.ps1','entry.ps1','native-entry.ps1','process-snapshot.cs','window-metadata.cs']) {
-    assert.equal(sources.find(row => row.name === name).source, path.join(eleventhTools,name));
+    assert.equal(sources.find(row => row.name === name).source, path.join(artifactRoot,path.basename(eleventh),path.basename(eleventhRun),'tools',name));
     assert.deepEqual(manifest.files.find(row => row.name === name), previousManifest.files.find(row => row.name === name));
   }
   assert.equal(manifest.files.find(row => row.name === 'readiness.ps1').sha256, p1Sha256);
@@ -94,14 +97,8 @@ test('manifest binds reviewed patch bytes and the unchanged archived inputs, and
 });
 
 test('input audit detects changes to eleventh closeout originals in a temporary copy', t => {
-  const scratch = fs.mkdtempSync(path.join(os.tmpdir(),'wb08-p2-twelfth-audit-'));
-  t.after(() => fs.rmSync(scratch,{recursive:true,force:true}));
-  const archiveCopy = path.join(scratch,path.basename(eleventh));
-  const packageCopy = path.join(scratch,path.basename(root));
-  fs.cpSync(eleventh,archiveCopy,{recursive:true});
-  fs.mkdirSync(packageCopy);
-  fs.copyFileSync(path.join(root,'build.mjs'),path.join(packageCopy,'build.mjs'));
-  fs.cpSync(local,path.join(packageCopy,'local-tools'),{recursive:true});
+  const {artifactRoot,mirror,script} = fixture(t);
+  const archiveCopy = path.join(artifactRoot,path.basename(eleventh));
   const received = path.join(path.basename(eleventhRun),'received');
   for (const [name,error] of [
     ['manual-close-confirmation.json',/P2_ELEVENTH_CLOSEOUT_PIN .*manual-close-confirmation\.json/u],
@@ -113,21 +110,22 @@ test('input audit detects changes to eleventh closeout originals in a temporary 
     const original = fs.readFileSync(file);
     try {
       fs.appendFileSync(file,'\n');
-      const result = node([path.join(packageCopy,'build.mjs'),'audit-inputs']);
+      const result = node([script,'audit-inputs']);
       assert.equal(result.status,1,result.stderr || String(result.error));
       assert.match(result.stderr,error);
-      assert.ok(!fs.existsSync(path.join(packageCopy,run)));
+      assert.ok(!fs.existsSync(path.join(mirror,run)));
     } finally {
       fs.writeFileSync(file,original);
     }
   }
 });
 
-test('Node and Windows PowerShell 5.1 parse the package and generated commands locally', () => {
+test('Node and Windows PowerShell 5.1 parse the package and generated commands locally', async t => {
   for (const folder of [root,local]) for (const file of fs.readdirSync(folder).filter(name => name.endsWith('.mjs'))) {
     const result = node(['--check',path.join(folder,file)]);
     assert.equal(result.status,0,result.stderr || String(result.error));
   }
+  const {auditInputs} = await fixture(t).load();
   const {config,sources} = auditInputs();
   const diagnoseSha256 = prepare.digest(fs.readFileSync(path.join(local,'diagnose.ps1')));
   const task = prepare.taskCommand(config,manifestSha256,diagnoseSha256);

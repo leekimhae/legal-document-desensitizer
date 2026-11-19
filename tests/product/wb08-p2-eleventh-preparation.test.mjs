@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {mirrorArchivedBuild} from './fixtures/wb08-p2-archived-build.mjs';
 
 const root = path.resolve('artifacts/WB-08/p2-eleventh-20261119');
+const tenth = path.resolve('artifacts/WB-08/p2-tenth-20261119');
+const snapshot = path.resolve('artifacts/WB-08/p2-snapshot-measurement-20261119-03');
 const oldTools = path.resolve('artifacts/WB-08/p2-tenth-20261119/p2-readiness-diag-20261119-10/tools');
 const local = path.join(root, 'local-tools');
 const run = 'p2-readiness-diag-20261119-11';
@@ -17,17 +20,19 @@ const recorderSha256 = '13aa309991b4214f90a3a45acd000244b77e2bb00e81890471ddf6f9
 const runnerSha256 = 'b9ef4069bfa0bbba628be4973fb0d108edfac4250faf25c5c2503af2447baa9e';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const node = args => spawnSync(process.execPath, args, {encoding:'utf8',timeout:15000,windowsHide:true});
+const fixture = t => mirrorArchivedBuild(t, root, run, [tenth,snapshot], ['recorder.ps1','runner.ps1']);
 
-test('input audit derives a fresh binding without creating a deployment', () => {
-  const before = fs.existsSync(root) ? fs.readdirSync(root) : [];
-  const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
+test('input audit derives a fresh binding without creating a deployment', t => {
+  const {mirror,script} = fixture(t);
+  const before = fs.readdirSync(mirror);
+  const result = node([script, 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr);
   const {manifestSha256, tenthManifestSha256, ...audit} = JSON.parse(result.stdout);
   assert.deepEqual(audit, {run,sources:13,protectedRoots:37,protectionPaths:890,flatEvidenceFiles:10,
     p1Sha256,recorderSha256,runnerSha256,vmActions:0});
   assert.match(manifestSha256, /^[a-f0-9]{64}$/u);
   assert.notEqual(manifestSha256, tenthManifestSha256);
-  assert.deepEqual(fs.readdirSync(root), before);
+  assert.deepEqual(fs.readdirSync(mirror), before);
 });
 
 test('fresh identities and ordered guest protection roots agree across scripts', async () => {
@@ -45,10 +50,10 @@ test('fresh identities and ordered guest protection roots agree across scripts',
   assert.deepEqual(Array.from(roots.matchAll(/'(C:\\[^']+)'/gu), match => match[1]),prepare.protectedRoots);
 });
 
-test('manifest rejects reused roots, manifests and old recorder inputs; scripts parse without executing', async () => {
+test('manifest rejects reused roots, manifests and old recorder inputs; scripts parse without executing', async t => {
   const prepare = await import('../../artifacts/WB-08/p2-eleventh-20261119/local-tools/prepare.mjs');
   const network = await import('../../artifacts/WB-08/p2-eleventh-20261119/local-tools/network.mjs');
-  const {config,sources,manifestSha256} = (await import('../../artifacts/WB-08/p2-eleventh-20261119/build.mjs')).auditInputs();
+  const {config,sources,manifestSha256} = (await fixture(t).load()).auditInputs();
   assert.throws(() => prepare.verifyClosure(oldTools), /P2_MANIFEST/u);
   assert.throws(() => prepare.writeDiagnostic({root:oldTools,config,sources}), /P2_ROOT_COLLISION/u);
   const closure = prepare.diagnosticInputs({config,sources});

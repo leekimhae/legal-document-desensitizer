@@ -76,7 +76,13 @@ test('native declarations are limited to the documented read-only handle API sur
  assert.ok(fs.existsSync(source),'P2_QUERY_PIN_NOT_IMPLEMENTED');
  const text=fs.readFileSync(source,'utf8');
  const entries=[...text.matchAll(/extern\s+\w+\s+(\w+)\(/gu)].map(x=>x[1]).sort();
- assert.deepEqual(entries,['CloseHandle','GetProcessId','GetProcessTimes','OpenProcess','WaitForSingleObject']);
- assert.doesNotMatch(text,/TerminateProcess|CreateProcess|AdjustTokenPrivileges|PROCESS_ALL_ACCESS|ProcessStartTrace|GetWinEvent|Sysmon|Security\/4688|CommandLine|\bValue\b/u);
+ assert.deepEqual(entries,[
+  'CloseHandle','CloseHandle','GetProcessId','GetProcessTimes','GetTokenInformation','IsValidSid','LookupAccountSidW',
+  'NtQueryInformationProcess','OpenProcess','OpenProcessToken','ProcessIdToSessionId','QueryBasicInformation',
+  'QueryFullProcessImageNameW','WaitForSingleObject',
+ ]);
+ assert.doesNotMatch(text,/TerminateProcess|CreateProcess|AdjustTokenPrivileges|PROCESS_ALL_ACCESS|ProcessStartTrace|GetWinEvent|Sysmon|Security\/4688/u);
+ assert.match(text,/internal T WithMetadataHandle/u);
+ assert.doesNotMatch(text,/public IntPtr (?:Handle|WithMetadataHandle)\b/u);
  assert.match(text,/WaitForSingleObject\(handle,\s*0\)/u);
 });

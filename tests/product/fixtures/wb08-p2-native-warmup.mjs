@@ -1,7 +1,7 @@
 export const fake=String.raw`
 public sealed class P2WarmupDefaultClock { public long ElapsedMilliseconds { get { return 0L; } } }
 public static class P2WarmupDefaultControl {
- public static int SelfPid,QueryCalls,OwnerCalls,WindowCalls,QueryConstructed,SnapshotConstructed,WindowConstructed,SessionCreated,SessionRemoved,Opened,Closed,TimesCalls,QueryRemaining,SnapshotCreated,SnapshotClosed,SnapshotRemaining,DuplicateClose,LastQueryPid,LastProbePid;
+ public static int SelfPid,QueryCalls,OwnerCalls,WindowCalls,QueryConstructed,SnapshotConstructed,WindowConstructed,Opened,Closed,TimesCalls,QueryRemaining,SnapshotCreated,SnapshotClosed,SnapshotRemaining,DuplicateClose,LastQueryPid,LastProbePid;
  public static readonly System.DateTime Born=System.DateTime.Parse("2026-11-18T00:00:00Z").ToUniversalTime();
  public static readonly System.Collections.Concurrent.ConcurrentQueue<string> Events=new System.Collections.Concurrent.ConcurrentQueue<string>();
 }
@@ -31,6 +31,29 @@ namespace Wb08.P2Recorder {
   public int OwnerPid(long handle){throw new System.InvalidOperationException("FORBIDDEN_WINDOW_OWNER");}
   public bool Visible(long handle){throw new System.InvalidOperationException("FORBIDDEN_WINDOW_VISIBILITY");}
   public string ClassName(long handle){throw new System.InvalidOperationException("FORBIDDEN_WINDOW_CLASS");}
+ }
+}
+`;
+
+export const retainedMetadataFake=String.raw`
+namespace Wb08.P2Recorder {
+ public sealed class NativeProcessMetadataApi : IProcessMetadataApi {
+  private System.IntPtr self;
+  public string Image(System.IntPtr handle){
+   if(handle.ToInt64()!=4001||self!=System.IntPtr.Zero)throw new System.InvalidOperationException("FORBIDDEN_METADATA_HANDLE");
+   self=handle;P2WarmupDefaultControl.QueryCalls++;P2WarmupDefaultControl.Events.Enqueue("QUERY");
+   return @"C:\fixture\powershell.exe";
+  }
+  public uint Session(int pid){if(pid!=P2WarmupDefaultControl.SelfPid)throw new System.InvalidOperationException("FORBIDDEN_METADATA_PID");P2WarmupDefaultControl.LastQueryPid=pid;return 1;}
+  public int ParentPid(System.IntPtr handle,int pid){Check(handle);return 1;}
+  public string CommandLine(System.IntPtr handle){Check(handle);return "PRIVATE_WARMUP_COMMAND";}
+  public IProcessMetadataToken OpenToken(System.IntPtr handle){Check(handle);P2WarmupDefaultControl.OwnerCalls++;P2WarmupDefaultControl.Events.Enqueue("OPEN_TOKEN");return new FakeToken();}
+  private void Check(System.IntPtr handle){if(handle!=self||P2WarmupDefaultControl.QueryRemaining!=1)throw new System.InvalidOperationException("FORBIDDEN_METADATA_HANDLE");}
+  private sealed class FakeToken : IProcessMetadataToken {
+   private bool closed;
+   public ProcessMetadataAccount ReadAccount(){if(closed)throw new System.InvalidOperationException("FORBIDDEN_TOKEN");P2WarmupDefaultControl.Events.Enqueue("OWNER");return new ProcessMetadataAccount("fixture","user");}
+   public void Dispose(){if(closed)throw new System.InvalidOperationException("FORBIDDEN_TOKEN");closed=true;P2WarmupDefaultControl.Events.Enqueue("CLOSE_TOKEN");}
+  }
  }
 }
 `;

@@ -7,6 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 
 const directory=path.resolve('tools/wb08/p2-fourth');
+const archivedTools=path.resolve('artifacts/WB-08/p2-fourth-20261117/p2-readiness-diag-20261117-04/tools');
 const frozen=path.resolve('artifacts/WB-08/p2-readiness-20261117/p2-readiness-diag-20261117-03/tools');
 const run='p2-readiness-diag-20261117-04';
 const guestRoot=String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-04`;
@@ -26,7 +27,7 @@ function fixture(t){
   String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-02`,
   String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-fourth-network-precheck-20261117-04`,
  );
- const sources=required.filter(name=>name!=='config.json').map(name=>({name,source:name==='diagnose.ps1'?dummy:name==='readiness.ps1'?path.join(frozen,name):['driver.mjs','prepare.mjs','transport.mjs'].includes(name)?path.join(directory,name):path.resolve('tools/wb08/p2-recorder',name)}));
+ const sources=required.filter(name=>name!=='config.json').map(name=>({name,source:name==='diagnose.ps1'?dummy:path.join(archivedTools,name)}));
  return {root:path.join(temporary,'tools'),config,sources,temporary};
 }
 
@@ -35,6 +36,8 @@ test('the fresh fourth closure pins all fourteen files and preserves frozen P1 a
  const report=m.writeDiagnostic(f),manifest=JSON.parse(fs.readFileSync(path.join(f.root,'manifest.json'),'utf8'));
  assert.equal(report.run,run);assert.equal(report.files,14);assert.equal(report.vmActions,0);assert.deepEqual(manifest.files.map(row=>row.name).sort(),[...required].sort());
  for(const row of manifest.files){const bytes=fs.readFileSync(path.join(f.root,row.name));assert.equal(row.bytes,bytes.length);assert.equal(row.sha256,m.digest(bytes));}
+ const archivedManifest=JSON.parse(fs.readFileSync(path.join(archivedTools,'manifest.json'),'utf8'));
+ for(const name of ['provider.ps1','query-pin.cs'])assert.equal(manifest.files.find(row=>row.name===name).sha256,archivedManifest.files.find(row=>row.name===name).sha256,name);
  assert.deepEqual(fs.readFileSync(path.join(f.root,'readiness.ps1')),fs.readFileSync(path.join(frozen,'readiness.ps1')));
  assert.deepEqual(f.config.installPins,before.installPins);assert.deepEqual(f.config.protection.directories,before.protection.directories);assert.deepEqual(f.config.protection.files,before.protection.files);assert.equal(f.config.protection.directories.length,197);assert.equal(f.config.protection.files.length,651);assert.equal(f.config.installPins.length,5);
 });

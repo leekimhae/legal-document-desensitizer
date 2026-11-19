@@ -25,8 +25,41 @@ public sealed class ProviderSnapshotFake : Wb08.P2Recorder.IProcessSnapshotApi {
  public bool Close(System.IntPtr h){Closes++;return CloseOk;}
 }
 public sealed class ProviderWindowFake : Wb08.P2Recorder.IWindowMetadataApi {
- public long[] Handles(){return new long[0];}public int OwnerPid(long h){return 71;}
+ public ProviderQueryFake ExitsDuringRead;
+ public int Reads;
+ public long[] Handles(){Reads++;if(ExitsDuringRead!=null)ExitsDuringRead.WaitResult=0;return new long[0];}public int OwnerPid(long h){return 71;}
  public bool Visible(long h){return true;}public string ClassName(long h){return "Chrome_WidgetWin_1";}
+}
+public sealed class ProviderMetadataFake : Wb08.P2Recorder.IProcessMetadataApi {
+ public string ImageValue=@"C:\\fixture\\runtime\\electron\\electron.exe", CommandValue="\\"C:\\\\fixture\\\\runtime\\\\electron\\\\electron.exe\\" \\"C:\\\\fixture\\\\tools\\\\portable-start.mjs\\"";
+ public uint SessionValue=1;
+ public int Images, Opens, Closes, Outstanding, OpenError, ReadError, CloseError;
+ public string Domain="fixture", User="user";
+ private void Held(System.IntPtr handle){if(handle.ToInt64()!=12345)throw new System.InvalidOperationException("PRIVATE_WRONG_PIN");}
+ public string Image(System.IntPtr handle){Held(handle);Images++;return ImageValue;}
+ public uint Session(int pid){if(pid!=71)throw new System.InvalidOperationException("PRIVATE_WRONG_PID");return SessionValue;}
+ public int ParentPid(System.IntPtr handle,int pid){Held(handle);return 90;}
+ public string CommandLine(System.IntPtr handle){Held(handle);return CommandValue;}
+ public Wb08.P2Recorder.IProcessMetadataToken OpenToken(System.IntPtr handle){
+  Held(handle); Opens++;
+  if(OpenError!=0)throw new System.ComponentModel.Win32Exception(OpenError,"PRIVATE_ACCESS_DENIED");
+  Outstanding++;
+  return new Token(this);
+ }
+ private sealed class Token : Wb08.P2Recorder.IProcessMetadataToken {
+  private readonly ProviderMetadataFake api;
+  private bool closed;
+  public Token(ProviderMetadataFake api){this.api=api;}
+  public Wb08.P2Recorder.ProcessMetadataAccount ReadAccount(){
+   if(closed||api.ReadError!=0)throw new System.ComponentModel.Win32Exception(api.ReadError,"PRIVATE_TOKEN_INFO");
+   return new Wb08.P2Recorder.ProcessMetadataAccount(api.Domain,api.User);
+  }
+  public void Dispose(){
+   api.Closes++;
+   if(closed||api.CloseError!=0)throw new System.ComponentModel.Win32Exception(api.CloseError,"PRIVATE_CLOSE");
+   closed=true;api.Outstanding--;
+  }
+ }
 }`;
 const seed=`
 $query=[ProviderQueryFake]::new();$snapshot=[ProviderSnapshotFake]::new();$watch=[Diagnostics.Stopwatch]::StartNew()
@@ -109,77 +142,111 @@ test('native metadata wrapper queries exactly one PID and selected CIM fields wi
  assert.equal(r.pid,71);assert.equal(r.account,'fixture\\user');assert.equal(r.handle,0);assert.equal(r.seen.filter,71);assert.deepEqual(r.seen.properties,['ProcessId','ParentProcessId','CreationDate','SessionId','ExecutablePath','CommandLine']);assert.equal(r.seen.ownerCalls,1);safe({pid:r.pid,account:r.account,handle:r.handle});
 });
 
-const cimFixture=String.raw`
-Import-Module CimCmdlets -ErrorAction Stop
-$fakeCim=@{session=$null;opened=0;closeAttempts=0;closed=0;queryIds=[Collections.Generic.List[string]]::new();ownerCalls=0;mode='ok';failClose=$false;row=$null}
-$ctor=[Microsoft.Management.Infrastructure.CimException].GetConstructors('NonPublic,Instance') | Where-Object {$_.GetParameters().Count-eq3} | Select-Object -First 1
-$fakeCim.notFound=$ctor.Invoke(@([Enum]::ToObject($ctor.GetParameters()[0].ParameterType,6),'PRIVATE_EXITED_PROCESS',$null))
-function New-CimSession {
- [CmdletBinding()]param()
- if($null-ne$fakeCim.session){throw 'PRIVATE_DUPLICATE_SESSION'}
- $fakeCim.opened++;$fakeCim.session=[object]::new();$fakeCim.session
-}
-function Get-CimInstance {
- [CmdletBinding()]param($InputObject,$CimSession)
- if($null-eq$CimSession-or![object]::ReferenceEquals($CimSession,$fakeCim.session)){throw 'PRIVATE_WRONG_QUERY_SESSION'}
- $keys=@($InputObject.CimInstanceProperties)
- if($InputObject.CimSystemProperties.Namespace-cne'root/cimv2'-or$InputObject.CimSystemProperties.ClassName-cne'Win32_Process'-or$keys.Count-ne1-or$keys[0].Name-cne'Handle'-or$keys[0].Value-isnot[string]-or!($keys[0].Flags-band[Microsoft.Management.Infrastructure.CimFlags]::Key)){throw 'PRIVATE_NOT_KEY_LOOKUP'}
- $id=[int]$keys[0].Value;$fakeCim.queryIds.Add($keys[0].Value)
- if($fakeCim.mode-ceq'missing'){throw $fakeCim.notFound}
- $fakeCim.row=[pscustomobject]@{ProcessId=[uint32]$id;ParentProcessId=[uint32]90;CreationDate=$t0;SessionId=[uint32]1;ExecutablePath=$raw.exe;CommandLine=$raw.commandLine}
- $fakeCim.row
-}
-function Invoke-CimMethod {
- [CmdletBinding()]param($InputObject,[string]$MethodName,$CimSession)
- if($null-eq$CimSession-or![object]::ReferenceEquals($CimSession,$fakeCim.session)-or![object]::ReferenceEquals($InputObject,$fakeCim.row)-or$MethodName-cne'GetOwner'){throw 'PRIVATE_WRONG_OWNER_SOURCE'}
- $fakeCim.ownerCalls++
- if($fakeCim.mode-ceq'exited'){throw $fakeCim.notFound}
- [pscustomobject]@{ReturnValue=[uint32]0;Domain='fixture';User='user'}
-}
-function Remove-CimSession {
- [CmdletBinding()]param($CimSession)
- if($null-eq$CimSession-or![object]::ReferenceEquals($CimSession,$fakeCim.session)){throw 'PRIVATE_WRONG_SESSION_REMOVAL'}
- $fakeCim.closeAttempts++
- if($fakeCim.failClose){throw 'PRIVATE_SESSION_UNRELEASED'}
- $fakeCim.closed++;$fakeCim.session=$null
-}
-$p=New-P2NativeProvider $config
-$context=$p.MetadataWarmup.Module.SessionState.PSVariable.GetValue('context')
-$read=$context.dependencies.ReadMetadata
-$sources=$read.Module.SessionState.PSVariable.GetValue('metadataSources')
-$sources.WindowApi=[ProviderWindowFake]::new()
+
+const retainedFixture=String.raw`
+$api=[ProviderMetadataFake]::new();$deps.Remove('ReadMetadata')
+$deps.ProcessMetadataApi=$api;$deps.WindowApi=[ProviderWindowFake]::new()
+$p=New-P2NativeProvider $config $deps
+$row=@{pid=[int]71;parentPid=[int]90;name='electron.exe'}
+$pin=& $p.Pin $row
 `;
 
-test('native metadata reuses one local session and Remaining retries removal then prevents reopening',()=>{
- const r=run(cimFixture+String.raw`
-$openedAtFactory=$fakeCim.opened;$a=& $read 71;$b=& $read 72
-$fakeCim.failClose=$true;$first=& $p.Remaining;$retained=$null-ne$fakeCim.session
-$fakeCim.failClose=$false;$last=& $p.Remaining;$again=& $p.Remaining
-$reopenBlocked=$false;try{$null=& $read 73}catch{$reopenBlocked=$true}
-@{openedAtFactory=$openedAtFactory;pids=@($a.pid,$b.pid);queryIds=$fakeCim.queryIds;ownerCalls=$fakeCim.ownerCalls;opened=$fakeCim.opened;attempts=$fakeCim.closeAttempts;closed=$fakeCim.closed;retained=$retained;reopenBlocked=$reopenBlocked;first=$first;last=$last;again=$again}|ConvertTo-Json -Depth 8`);
- assert.equal(r.openedAtFactory,0);assert.deepEqual(r.pids,[71,72]);assert.deepEqual(r.queryIds,['71','72']);assert.equal(r.ownerCalls,2);
- assert.equal(r.first.complete,false);assert.equal(r.first.errors[0].code,'RECOVERY_CIM_SESSION_UNRELEASED');assert.equal(r.retained,true);
- assert.equal(r.last.complete,true);assert.deepEqual(r.last.remaining,[]);assert.deepEqual(r.again,r.last);assert.equal(r.reopenBlocked,true);
- assert.deepEqual([r.opened,r.attempts,r.closed],[1,2,1]);safe(r);
+test('retained metadata projects a bound row and Remaining retries a failed token close',()=>{
+ const r=run(retainedFixture+String.raw`
+$metadata=& $p.Metadata $pin $row
+$api.CloseError=6
+$note=$null;try{$null=& $p.Metadata $pin $row}catch{$note=& $p.MetadataFailureLookup $_}
+$released=& $p.Release $pin
+$first=& $p.Remaining;$held=$api.Outstanding
+$api.CloseError=0
+$last=& $p.Remaining;$again=& $p.Remaining
+@{metadata=$metadata;note=$note;released=$released;images=$api.Images;opens=$api.Opens;closes=$api.Closes;held=$held;tokens=$api.Outstanding;first=$first;last=$last;again=$again}|ConvertTo-Json -Depth 8
+`);
+ assert.equal(r.metadata.role,'BOOTSTRAP');
+ assert.equal(r.metadata.startedUtc,'2026-11-17T00:00:00.0000000Z');
+ assert.deepEqual(r.note,{metadataSubstage:'SOURCE_OWNER',reasonCode:'P2_PROVIDER_OWNER_UNAVAILABLE',fieldCode:'OWNER_STATUS',observedClrType:null,cachedPinStartedUtc:r.metadata.startedUtc});
+ assert.equal(r.released,true);
+ assert.equal(r.first.complete,false);
+ assert.equal(r.first.errors[0].code,'RECOVERY_TOKEN_UNRELEASED');
+ assert.equal(r.first.errors[0].nativeErrorCode,6);
+ assert.equal(r.last.complete,true);
+ assert.deepEqual(r.last.remaining,[]);
+ assert.deepEqual(r.again,r.last);
+ assert.deepEqual([r.images,r.opens,r.closes,r.held,r.tokens],[2,2,4,1,0]);
+ safe(r);
 });
 
-test('key NotFound maps to zero rows while GetOwner NotFound keeps the original CIM exception projection',()=>{
- const r=run(cimFixture+String.raw`
-$results=@(foreach($mode in 'missing','exited'){
- $fakeCim.mode=$mode
- try{$null=& $read 71;throw 'PRIVATE_METADATA_UNEXPECTEDLY_RETURNED'}catch{
+test('retained metadata denies unsafe query and owner fields and releases a token on read failure',()=>{
+ const r=run(retainedFixture+String.raw`
+$results=@(foreach($case in @(
+ @{field='PIN';code=1067;command=$api.CommandValue;wait=[uint32]0},@{field='EXE';code=13;command=$api.CommandValue;image=''},
+ @{field='ARGUMENT_TEXT';code=13;command="abc$([char]0)def"},@{field='SESSION';code=13;command=$api.CommandValue;session=[uint32]::MaxValue},
+ @{field='OWNER_STATUS';code=5;command=$api.CommandValue;open=5},@{field='OWNER_STATUS';code=5;command=$api.CommandValue;read=5},
+ @{field='OWNER_DOMAIN';code=13;command=$api.CommandValue;domain=''},@{field='OWNER_USER';code=13;command=$api.CommandValue;user=''}
+)){
+ $query.WaitResult=if($case.ContainsKey('wait')){$case.wait}else{[uint32]258}
+ $api.ImageValue=if($case.ContainsKey('image')){$case.image}else{'C:\fixture\runtime\electron\electron.exe'}
+ $api.SessionValue=if($case.ContainsKey('session')){$case.session}else{[uint32]1}
+ $api.CommandValue=$case.command;$api.OpenError=[int]$case.open;$api.ReadError=[int]$case.read
+ $api.Domain=if($case.ContainsKey('domain')){$case.domain}else{'fixture'}
+ $api.User=if($case.ContainsKey('user')){$case.user}else{'user'}
+ $failure=$null;$opens=$api.Opens;$images=$api.Images;$closes=$api.Closes
+ try{$null=& $p.Metadata $pin $row}catch{
   $note=& $p.MetadataFailureLookup $_
-  @{note=$note;errorType=$_.Exception.GetType().FullName;nativeErrorCode=$_.Exception.NativeErrorCode}
+  $failure=Get-P2RecorderError $_ 'P2_RECORDER_PROVIDER_FAILED' 'METADATA' $pin.Pid $null $note
  }
+ @{expected=$case.field;code=$case.code;failure=$failure;opens=$api.Opens-$opens;images=$api.Images-$images;closes=$api.Closes-$closes;tokens=$api.Outstanding}
 })
-$cleanup=& $p.Remaining
-@{results=$results;queryIds=$fakeCim.queryIds;ownerCalls=$fakeCim.ownerCalls;opened=$fakeCim.opened;closed=$fakeCim.closed;cleanup=$cleanup}|ConvertTo-Json -Depth 8`);
- const [missing,exited]=r.results;
- assert.deepEqual(missing.note,{metadataSubstage:'SOURCE_QUERY',reasonCode:'P2_PROVIDER_METADATA_UNAVAILABLE',fieldCode:'QUERY_ROWS',observedClrType:'System.Object[]'});
- assert.deepEqual(exited.note,{metadataSubstage:'SOURCE_OWNER',reasonCode:'SOURCE_EXCEPTION',fieldCode:'OWNER_STATUS',observedClrType:null});
- assert.equal(exited.errorType,'Microsoft.Management.Infrastructure.CimException');assert.equal(exited.nativeErrorCode,6);
- assert.deepEqual(r.queryIds,['71','71']);assert.equal(r.ownerCalls,1);assert.equal(r.cleanup.complete,true);
- assert.deepEqual([r.opened,r.closed],[1,1]);safe(r);
+$null=& $p.Release $pin
+@{results=$results;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+`);
+ for(const item of r.results){
+  const error=item.failure;
+  assert.equal(error.fieldCode,item.expected);
+  assert.equal(error.nativeErrorCode,item.code);
+  assert.equal(error.cachedPinStartedUtc,'2026-11-17T00:00:00.0000000Z');
+  assert.equal(item.tokens,0);
+ }
+ assert.deepEqual(r.results.map(x=>[x.failure.metadataSubstage,x.failure.reasonCode,x.failure.observedClrType]),[
+  ['SOURCE_QUERY','P2_PROVIDER_METADATA_UNAVAILABLE',null],
+  ['SOURCE_SCHEMA','P2_PROVIDER_METADATA_TYPE','System.String'],
+  ['SOURCE_SCHEMA','P2_PROVIDER_METADATA_TYPE','System.String'],
+  ['SOURCE_SCHEMA','P2_PROVIDER_METADATA_TYPE','System.UInt32'],
+  ['SOURCE_OWNER','P2_PROVIDER_OWNER_UNAVAILABLE',null],
+  ['SOURCE_OWNER','P2_PROVIDER_OWNER_UNAVAILABLE',null],
+  ['SOURCE_OWNER','P2_PROVIDER_OWNER_UNAVAILABLE','System.String'],
+  ['SOURCE_OWNER','P2_PROVIDER_OWNER_UNAVAILABLE','System.String'],
+ ]);
+ assert.deepEqual(r.results.map(x=>[x.images,x.opens,x.closes]),[[0,0,0],[1,0,0],[1,0,0],[1,0,0],[1,1,0],[1,1,1],[1,1,1],[1,1,1]]);
+ assert.equal(r.remaining.complete,true);
+ safe(r);
+});
+
+test('the retained life proof rejects exit during PID-based window enumeration',()=>{
+ const r=run(retainedFixture+String.raw`
+$deps.WindowApi.ExitsDuringRead=$query
+$note=$null;try{$null=& $p.Metadata $pin $row}catch{$note=& $p.MetadataFailureLookup $_}
+$null=& $p.Release $pin
+@{note=$note;window=$deps.WindowApi.Reads;tokens=$api.Outstanding;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+`);
+ assert.deepEqual(r.note,{metadataSubstage:'SOURCE_QUERY',reasonCode:'P2_PROVIDER_METADATA_UNAVAILABLE',fieldCode:'PIN',observedClrType:null,cachedPinStartedUtc:'2026-11-17T00:00:00.0000000Z'});
+ assert.equal(r.window,1);assert.equal(r.tokens,0);assert.equal(r.remaining.complete,true);safe(r);
+});
+
+test('retained warmup preserves the 100 ms source limit and closes its temporary pin even on failure',()=>{
+ const r=run(String.raw`
+$api=[ProviderMetadataFake]::new();$window=[ProviderWindowFake]::new()
+$deps.Remove('ReadMetadata');$deps.ProcessMetadataApi=$api;$deps.WindowApi=$window
+$deps.Clock={if($api.Images-gt0){[long]101}else{[long]0}}.GetNewClosure()
+$p=New-P2NativeProvider $config $deps
+$errorCode=$null;try{$null=& $p.MetadataWarmup}catch{$errorCode=$_.Exception.Message}
+$again=$null;try{$null=& $p.MetadataWarmup}catch{$again=$_.Exception.Message}
+@{errorCode=$errorCode;again=$again;query=$api.Images;owner=$api.Opens;window=$window.Reads;pinCloses=$query.Closes;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+`);
+ assert.equal(r.errorCode,'P2_PROVIDER_WARMUP_SOURCE_LAGGED');
+ assert.equal(r.again,'P2_PROVIDER_WARMUP_ALREADY_USED');
+ assert.deepEqual([r.query,r.owner,r.window,r.pinCloses],[1,0,0,1]);
+ assert.deepEqual(r.remaining,{complete:true,remaining:[],error:null,errors:[]});safe(r);
 });
 
 test('injected CIM and window properties are read once and only validated values are projected',()=>{

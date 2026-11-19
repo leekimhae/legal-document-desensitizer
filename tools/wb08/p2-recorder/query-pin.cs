@@ -1,9 +1,11 @@
 namespace Wb08.P2Recorder
 {
     using System;
+    using System.Collections.Generic;
     using System.ComponentModel;
     using System.Globalization;
     using System.Runtime.InteropServices;
+    using System.Text;
 
     // The seam permits local fixtures to execute every lifetime path without querying a process.
     public interface IQueryApi
@@ -155,6 +157,379 @@ namespace Wb08.P2Recorder
                 catch (Exception cause) { throw ApiFailure(cause); }
             }
         }
+        internal T WithMetadataHandle<T>(Func<IntPtr, T> read)
+        {
+            lock (sync)
+            {
+                if (handle == IntPtr.Zero || !IdentityVerified) throw Invalid("P2_QUERY_PIN_NOT_HELD");
+                return read(handle);
+            }
+        }
+
         public override string ToString() { return "P2_QUERY_PIN"; }
+    }
+
+    // The raw handle stays inside C#. Disposal and handle-backed reads share the pin lock.
+    public interface IProcessMetadataApi
+    {
+        string Image(IntPtr process);
+        uint Session(int pid);
+        int ParentPid(IntPtr process, int pid);
+        string CommandLine(IntPtr process);
+        IProcessMetadataToken OpenToken(IntPtr process);
+    }
+
+    public interface IProcessMetadataToken : IDisposable
+    {
+        ProcessMetadataAccount ReadAccount();
+    }
+
+    public sealed class ProcessMetadataAccount
+    {
+        public string Domain { get; private set; }
+        public string User { get; private set; }
+        public ProcessMetadataAccount(string domain, string user) { Domain = domain; User = user; }
+    }
+
+    public sealed class ProcessMetadata
+    {
+        public int Pid { get; internal set; }
+        public int ParentPid { get; internal set; }
+        public string StartedUtc { get; internal set; }
+        public int Session { get; internal set; }
+        public string Exe { get; internal set; }
+        public string CommandLine { get; internal set; }
+    }
+
+    public sealed class ProcessMetadataException : Win32Exception
+    {
+        public string MetadataSubstage { get; private set; }
+        public string ReasonCode { get; private set; }
+        public string FieldCode { get; private set; }
+        public string ObservedClrType { get; private set; }
+
+        internal ProcessMetadataException(int error, string stage, string reason, string field, Type observed)
+            : base(error, reason)
+        {
+            MetadataSubstage = stage;
+            ReasonCode = reason;
+            FieldCode = field;
+            ObservedClrType = observed == null ? null : observed.FullName;
+        }
+    }
+
+    public sealed class ProcessMetadataReader
+    {
+        private readonly IProcessMetadataApi api;
+        private readonly object tokenLock = new object();
+        private readonly List<IProcessMetadataToken> retainedTokens = new List<IProcessMetadataToken>();
+        public int OutstandingTokenCount { get { lock (tokenLock) { return retainedTokens.Count; } } }
+
+        public ProcessMetadataReader(IProcessMetadataApi metadataApi)
+        {
+            if (metadataApi == null) throw new ArgumentNullException("metadataApi");
+            api = metadataApi;
+        }
+
+        internal static ProcessMetadataException QueryType(string field, Type observed)
+        {
+            return new ProcessMetadataException(13, "SOURCE_SCHEMA", "P2_PROVIDER_METADATA_TYPE", field, observed);
+        }
+
+        internal static ProcessMetadataException OwnerFailure(int error, string field, Type observed)
+        {
+            return new ProcessMetadataException(error, "SOURCE_OWNER", "P2_PROVIDER_OWNER_UNAVAILABLE", field, observed);
+        }
+
+        private static ProcessMetadataException QueryFailure(int error, string field)
+        {
+            return new ProcessMetadataException(error, "SOURCE_QUERY", "P2_PROVIDER_METADATA_UNAVAILABLE", field, null);
+        }
+
+        private static int ErrorCode(Exception error)
+        {
+            var nativeError = error as Win32Exception;
+            return nativeError == null || nativeError.NativeErrorCode == 0 ? 13 : nativeError.NativeErrorCode;
+        }
+
+        private static T QueryField<T>(string field, Func<T> read)
+        {
+            try { return read(); }
+            catch (ProcessMetadataException) { throw; }
+            catch (Exception error) { throw QueryFailure(ErrorCode(error), field); }
+        }
+
+        public void RequireAlive(QueryPin pin)
+        {
+            if (pin == null) throw QueryFailure(6, "PIN");
+            if (QueryField("PIN", () => pin.ExitProof()).Exited) throw QueryFailure(1067, "PIN");
+        }
+
+        internal static bool ValidText(string value, int maximum)
+        {
+            return !String.IsNullOrWhiteSpace(value) && value.Length <= maximum && value.IndexOf('\0') < 0;
+        }
+
+        public ProcessMetadata ReadQuery(QueryPin pin)
+        {
+            if (pin == null) throw QueryFailure(6, "PIN");
+            return QueryField("PIN", () => pin.WithMetadataHandle(handle =>
+            {
+                RequireAlive(pin);
+                string exe = QueryField("EXE", () => api.Image(handle));
+                if (!ValidText(exe, 32767)) throw QueryType("EXE", exe == null ? null : typeof(string));
+                uint session = QueryField("SESSION", () => api.Session(pin.Pid));
+                if (session > Int32.MaxValue) throw QueryType("SESSION", typeof(uint));
+                int parent = QueryField("PARENT_PID", () => api.ParentPid(handle, pin.Pid));
+                if (parent < 0) throw QueryType("PARENT_PID", typeof(int));
+                string command = QueryField("ARGUMENT_TEXT", () => api.CommandLine(handle));
+                if (!ValidText(command, 32767)) throw QueryType("ARGUMENT_TEXT", command == null ? null : typeof(string));
+                return new ProcessMetadata {
+                    Pid = pin.Pid, ParentPid = parent, StartedUtc = pin.StartedUtc,
+                    Session = (int)session, Exe = exe, CommandLine = command
+                };
+            }));
+        }
+
+        public ProcessMetadataAccount ReadOwner(QueryPin pin)
+        {
+            if (pin == null) throw QueryFailure(6, "PIN");
+            return QueryField("PIN", () => pin.WithMetadataHandle(handle =>
+            {
+                RequireAlive(pin);
+                IProcessMetadataToken token = null;
+                ProcessMetadataException failure = null;
+                try
+                {
+                    token = api.OpenToken(handle);
+                    if (token == null) throw OwnerFailure(13, "OWNER_STATUS", null);
+                    ProcessMetadataAccount account = token.ReadAccount();
+                    if (account == null) throw OwnerFailure(13, "OWNER_STATUS", null);
+                    if (!ValidText(account.Domain, 32767) || account.Domain.IndexOf('\\') >= 0)
+                        throw OwnerFailure(13, "OWNER_DOMAIN", account.Domain == null ? null : typeof(string));
+                    if (!ValidText(account.User, 32767) || account.User.IndexOf('\\') >= 0)
+                        throw OwnerFailure(13, "OWNER_USER", account.User == null ? null : typeof(string));
+                    return account;
+                }
+                catch (Exception error)
+                {
+                    failure = error as ProcessMetadataException ?? OwnerFailure(ErrorCode(error), "OWNER_STATUS", null);
+                    throw failure;
+                }
+                finally
+                {
+                    if (token != null)
+                    {
+                        try { token.Dispose(); }
+                        catch (Exception error)
+                        {
+                            lock (tokenLock) { retainedTokens.Add(token); }
+                            // Preserve the source error. Remaining also retries and verifies cleanup.
+                            if (failure == null) throw OwnerFailure(ErrorCode(error), "OWNER_STATUS", null);
+                        }
+                    }
+                }
+            }));
+        }
+
+        public void RetryTokenCleanup()
+        {
+            lock (tokenLock)
+            {
+                ProcessMetadataException failure = null;
+                for (int i = retainedTokens.Count - 1; i >= 0; i--)
+                {
+                    try { retainedTokens[i].Dispose(); retainedTokens.RemoveAt(i); }
+                    catch (Exception error) { if (failure == null) failure = OwnerFailure(ErrorCode(error), "OWNER_STATUS", null); }
+                }
+                if (failure != null) throw failure;
+            }
+        }
+    }
+
+    public sealed class NativeProcessMetadataApi : IProcessMetadataApi
+    {
+        private const int InsufficientBuffer = 122;
+        private const int ProcessBasicInformation = 0;
+        private const int ProcessCommandLineInformation = 60;
+        private const int StatusInfoLengthMismatch = unchecked((int)0xC0000004);
+        private const int TokenUser = 1;
+        private const uint TokenQuery = 0x0008;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ProcessBasicInfo
+        {
+            public int ExitStatus;
+            public IntPtr Peb;
+            public UIntPtr AffinityMask;
+            public int BasePriority;
+            public UIntPtr Pid;
+            public UIntPtr ParentPid;
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        private static extern bool QueryFullProcessImageNameW(IntPtr process, uint flags, StringBuilder image, ref int length);
+        [DllImport("kernel32.dll", ExactSpelling = true, SetLastError = true)]
+        private static extern bool ProcessIdToSessionId(uint pid, out uint session);
+        [DllImport("ntdll.dll", EntryPoint = "NtQueryInformationProcess", ExactSpelling = true)]
+        private static extern int QueryBasicInformation(IntPtr process, int kind, out ProcessBasicInfo data, int capacity, out int length);
+        [DllImport("ntdll.dll", ExactSpelling = true)]
+        private static extern int NtQueryInformationProcess(IntPtr process, int kind, IntPtr data, int capacity, out int length);
+        [DllImport("advapi32.dll", ExactSpelling = true, SetLastError = true)]
+        private static extern bool OpenProcessToken(IntPtr process, uint rights, out IntPtr token);
+        [DllImport("advapi32.dll", ExactSpelling = true, SetLastError = true)]
+        private static extern bool GetTokenInformation(IntPtr token, int kind, IntPtr data, int capacity, out int length);
+        [DllImport("advapi32.dll", ExactSpelling = true)]
+        private static extern bool IsValidSid(IntPtr sid);
+        [DllImport("advapi32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        private static extern bool LookupAccountSidW(string system, IntPtr sid, StringBuilder name, ref int nameSize,
+            StringBuilder domain, ref int domainSize, out int use);
+        [DllImport("kernel32.dll", ExactSpelling = true, SetLastError = true)]
+        private static extern bool CloseHandle(IntPtr handle);
+
+        string IProcessMetadataApi.Image(IntPtr process)
+        {
+            var image = new StringBuilder(32768);
+            int length = image.Capacity;
+            if (!QueryFullProcessImageNameW(process, 0, image, ref length)) throw new Win32Exception(Marshal.GetLastWin32Error());
+            if (length <= 0 || length >= image.Capacity || length != image.Length)
+                throw ProcessMetadataReader.QueryType("EXE", typeof(string));
+            return image.ToString();
+        }
+
+        uint IProcessMetadataApi.Session(int pid)
+        {
+            uint session;
+            if (!ProcessIdToSessionId((uint)pid, out session)) throw new Win32Exception(Marshal.GetLastWin32Error());
+            return session;
+        }
+
+        int IProcessMetadataApi.ParentPid(IntPtr process, int pid)
+        {
+            ProcessBasicInfo data;
+            int length, size = Marshal.SizeOf(typeof(ProcessBasicInfo));
+            int status = QueryBasicInformation(process, ProcessBasicInformation, out data, size, out length);
+            if (status != 0) throw new Win32Exception(status);
+            if (length != size || data.ParentPid.ToUInt64() > Int32.MaxValue)
+                throw ProcessMetadataReader.QueryType("PARENT_PID", typeof(ulong));
+            if (data.Pid.ToUInt64() != (ulong)pid)
+                throw new ProcessMetadataException(13, "SOURCE_SCHEMA", "P2_PROVIDER_METADATA_PID_RACED", "PID", typeof(ulong));
+            return (int)data.ParentPid.ToUInt64();
+        }
+
+        string IProcessMetadataApi.CommandLine(IntPtr process)
+        {
+            int size, header = 2 * IntPtr.Size;
+            int status = NtQueryInformationProcess(process, ProcessCommandLineInformation, IntPtr.Zero, 0, out size);
+            if (status != StatusInfoLengthMismatch) throw new Win32Exception(status);
+            if (size <= header || size > header + 65536) throw ProcessMetadataReader.QueryType("ARGUMENT_TEXT", null);
+            IntPtr data = Marshal.AllocHGlobal(size);
+            try
+            {
+                int length;
+                status = NtQueryInformationProcess(process, ProcessCommandLineInformation, data, size, out length);
+                if (status != 0) throw new Win32Exception(status);
+                return DecodeCommandLine(data, size, length);
+            }
+            finally { Marshal.FreeHGlobal(data); }
+        }
+
+        internal static string DecodeCommandLine(IntPtr data, int capacity, int returned)
+        {
+            int header = 2 * IntPtr.Size;
+            if (data == IntPtr.Zero || returned <= header || returned > capacity)
+                throw ProcessMetadataReader.QueryType("ARGUMENT_TEXT", null);
+            int length = (ushort)Marshal.ReadInt16(data), maximum = (ushort)Marshal.ReadInt16(data, 2);
+            IntPtr text = Marshal.ReadIntPtr(data, IntPtr.Size);
+            if (length == 0 || ((length | maximum) & 1) != 0 || length > maximum ||
+                !Contains(data, returned, text, maximum, header, 2))
+                throw ProcessMetadataReader.QueryType("ARGUMENT_TEXT", null);
+            return Marshal.PtrToStringUni(text, length / 2);
+        }
+
+        private static bool Contains(IntPtr data, int length, IntPtr value, int bytes, int header, int alignment)
+        {
+            ulong start = IntPtr.Size == 4 ? unchecked((uint)data.ToInt32()) : unchecked((ulong)data.ToInt64());
+            ulong address = IntPtr.Size == 4 ? unchecked((uint)value.ToInt32()) : unchecked((ulong)value.ToInt64());
+            return bytes <= length && address >= start && address % (uint)alignment == 0 &&
+                address - start >= (ulong)header && address - start <= (ulong)(length - bytes);
+        }
+
+        IProcessMetadataToken IProcessMetadataApi.OpenToken(IntPtr process)
+        {
+            return NativeToken.Open(process);
+        }
+
+        internal static IntPtr DecodeTokenUserSid(IntPtr data, int capacity, int returned)
+        {
+            int header = 2 * IntPtr.Size;
+            if (data == IntPtr.Zero || returned < header + 8 || returned > capacity)
+                throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", null);
+            IntPtr sid = Marshal.ReadIntPtr(data);
+            if (!Contains(data, returned, sid, 8, header, 4))
+                throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", null);
+            int subAuthorities = Marshal.ReadByte(sid, 1);
+            if (subAuthorities > 15 || !Contains(data, returned, sid, 8 + 4 * subAuthorities, header, 4) || !IsValidSid(sid))
+                throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", null);
+            return sid;
+        }
+
+        private sealed class NativeToken : IProcessMetadataToken
+        {
+            private IntPtr token;
+
+            internal static NativeToken Open(IntPtr process)
+            {
+                var owner = new NativeToken();
+                if (!OpenProcessToken(process, TokenQuery, out owner.token)) throw new Win32Exception(Marshal.GetLastWin32Error());
+                if (owner.token == IntPtr.Zero || owner.token == new IntPtr(-1))
+                    throw ProcessMetadataReader.OwnerFailure(6, "OWNER_STATUS", null);
+                return owner;
+            }
+
+            public ProcessMetadataAccount ReadAccount()
+            {
+                int size, header = 2 * IntPtr.Size;
+                if (GetTokenInformation(token, TokenUser, IntPtr.Zero, 0, out size))
+                    throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", null);
+                int error = Marshal.GetLastWin32Error();
+                if (error != InsufficientBuffer) throw new Win32Exception(error);
+                if (size < header + 8 || size > header + 68) throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", null);
+                IntPtr data = Marshal.AllocHGlobal(size);
+                try
+                {
+                    int length;
+                    if (!GetTokenInformation(token, TokenUser, data, size, out length)) throw new Win32Exception(Marshal.GetLastWin32Error());
+                    return Lookup(DecodeTokenUserSid(data, size, length));
+                }
+                finally { Marshal.FreeHGlobal(data); }
+            }
+
+            private static ProcessMetadataAccount Lookup(IntPtr sid)
+            {
+                int userLength = 0, domainLength = 0, use;
+                if (LookupAccountSidW(null, sid, null, ref userLength, null, ref domainLength, out use))
+                    throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", null);
+                int error = Marshal.GetLastWin32Error();
+                if (error != InsufficientBuffer) throw new Win32Exception(error);
+                if (userLength < 2 || userLength > 32768) throw ProcessMetadataReader.OwnerFailure(13, "OWNER_USER", null);
+                if (domainLength < 2 || domainLength > 32768) throw ProcessMetadataReader.OwnerFailure(13, "OWNER_DOMAIN", null);
+                var user = new StringBuilder(userLength);
+                var domain = new StringBuilder(domainLength);
+                if (!LookupAccountSidW(null, sid, user, ref userLength, domain, ref domainLength, out use))
+                    throw new Win32Exception(Marshal.GetLastWin32Error());
+                if (use != 1) throw ProcessMetadataReader.OwnerFailure(13, "OWNER_STATUS", typeof(int)); // SidTypeUser
+                if (user.Length + 1 != user.Capacity) throw ProcessMetadataReader.OwnerFailure(13, "OWNER_USER", typeof(string));
+                if (domain.Length + 1 != domain.Capacity) throw ProcessMetadataReader.OwnerFailure(13, "OWNER_DOMAIN", typeof(string));
+                return new ProcessMetadataAccount(domain.ToString(), user.ToString());
+            }
+
+            public void Dispose()
+            {
+                if (token == IntPtr.Zero) return;
+                if (!CloseHandle(token)) throw new Win32Exception(Marshal.GetLastWin32Error());
+                token = IntPtr.Zero;
+            }
+        }
     }
 }

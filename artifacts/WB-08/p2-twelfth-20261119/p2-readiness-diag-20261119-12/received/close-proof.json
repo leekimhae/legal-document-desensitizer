@@ -1,0 +1,33 @@
+{
+    "status":  "UNKNOWN",
+    "normalCloseRequested":  false,
+    "closeCalls":  0,
+    "forceUsed":  false,
+    "anchor":  null,
+    "before":  null,
+    "exitProof":  null,
+    "remaining":  [
+                      {
+                          "ProcessId":  10912,
+                          "ParentProcessId":  4716,
+                          "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                          "Name":  "electron.exe"
+                      }
+                  ],
+    "remainingChecked":  true,
+    "error":  {
+                  "stage":  "CLOSE",
+                  "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "remainingError":  null,
+    "errors":  [
+                   {
+                       "stage":  "CLOSE",
+                       "code":  "P2_CLOSE_GUI_ANCHOR_REQUIRED",
+                       "type":  "System.Management.Automation.RuntimeException",
+                       "hresult":  -2146233087
+                   }
+               ]
+}

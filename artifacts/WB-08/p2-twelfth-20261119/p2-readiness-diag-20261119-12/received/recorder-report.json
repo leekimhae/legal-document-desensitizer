@@ -1,0 +1,137 @@
+{
+    "schemaVersion":  1,
+    "scope":  "LOCAL_REFERENCE_ONLY",
+    "generation":  "e1e0d97c-774a-41d1-82b7-903ee1e894af",
+    "status":  "BLOCKED",
+    "failure":  {
+                    "code":  "CAPTURE_UNPROVEN",
+                    "stage":  "EXIT",
+                    "pid":  10860,
+                    "errorType":  "System.Management.Automation.RuntimeException",
+                    "hresult":  -2146233087,
+                    "nativeErrorCode":  null
+                },
+    "frameCount":  8,
+    "nodes":  [
+                  {
+                      "mainPid":  10860,
+                      "startedUtc":  "2026-11-19T08:55:04.1995610Z",
+                      "parentPid":  9128,
+                      "account":  "DESKTOP-NTBK127\\小李",
+                      "session":  1,
+                      "exe":  "C:\\Windows\\System32\\cmd.exe",
+                      "role":  "CMD",
+                      "argumentKind":  "START_PORTABLE",
+                      "handle":  0,
+                      "visible":  false,
+                      "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                      "pinRetained":  false,
+                      "pinRetainedAtObservation":  true,
+                      "observedMs":  554,
+                      "exitUtc":  null,
+                      "exitCheckedUtc":  null,
+                      "exitSource":  "NOT_CHECKED",
+                      "exited":  null
+                  }
+              ],
+    "records":  [
+                    {
+                        "sequence":  1,
+                        "kind":  "PROBE",
+                        "pid":  null,
+                        "atMs":  162
+                    },
+                    {
+                        "sequence":  2,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  237
+                    },
+                    {
+                        "sequence":  3,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  271
+                    },
+                    {
+                        "sequence":  4,
+                        "kind":  "READY",
+                        "pid":  null,
+                        "atMs":  277
+                    },
+                    {
+                        "sequence":  5,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  302
+                    },
+                    {
+                        "sequence":  6,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  351
+                    },
+                    {
+                        "sequence":  7,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  378
+                    },
+                    {
+                        "sequence":  8,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  403
+                    },
+                    {
+                        "sequence":  9,
+                        "kind":  "REFERENCE_PERMIT",
+                        "pid":  null,
+                        "atMs":  422
+                    },
+                    {
+                        "sequence":  10,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  435
+                    },
+                    {
+                        "sequence":  11,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  473
+                    },
+                    {
+                        "sequence":  12,
+                        "kind":  "PIN",
+                        "pid":  10860,
+                        "atMs":  494
+                    },
+                    {
+                        "sequence":  13,
+                        "kind":  "METADATA",
+                        "pid":  10860,
+                        "atMs":  554
+                    }
+                ],
+    "guiCandidate":  null,
+    "cleanup":  {
+                    "verified":  true,
+                    "checked":  true,
+                    "remaining":  [
+
+                                  ],
+                    "errors":  [
+
+                               ]
+                },
+    "stopped":  true,
+    "lastHandoffAccepted":  false,
+    "fullBirthProof":  "UNKNOWN",
+    "actualProviderAvailable":  "UNKNOWN",
+    "hardCallDeadline":  "UNKNOWN",
+    "p1DecisionChanged":  false,
+    "nextStageAllowed":  false,
+    "productStarts":  0,
+    "uiaSamples":  0
+}

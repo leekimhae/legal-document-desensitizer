@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P2-TWELFTH-NETWORK-20261119-12",
+  "argumentSha256": "e4c496ef0cb031d29007df77ff9740acde1e491ff0680bae38d19c4c4aef8800",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-twelfth-network-precheck-20261119-12';foreach($v in @(@('probe.ps1','e644f6126fa9fe162fa2ff30a0a277020d4d98734fd3974073d9f4c1c2e773b8'),@('context-source.ps1','ffa36f1e99ad7f6738445582078220d1820bf04ffeb2aace3075e6af9b7492a6'),@('manifest.json','1000b11521713392f8a36d0d7046e24bcb539813a576ce4cdc0ac67ac7231115'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_TWELFTH_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

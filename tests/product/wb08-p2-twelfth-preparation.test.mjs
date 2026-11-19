@@ -33,11 +33,8 @@ const queryPinSha256 = 'ce49c4bd0ff4562dea04bb1e9c368a252430b8260ba8135e172d44d9
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const node = args => spawnSync(process.execPath, args, {encoding:'utf8',timeout:15000,windowsHide:true});
 
-test('input audit pins a fresh manifest without writing deployment or network artifacts', () => {
+test('input audit pins the manifest without changing the artifact directory', () => {
   const before = fs.readdirSync(root);
-  for (const name of [run,'network-prerequisite','deployment-binding.json','authorization.json']) {
-    assert.ok(!before.includes(name), name);
-  }
   const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.deepEqual(JSON.parse(result.stdout), {run,sources:13,protectedRoots:40,protectionPaths:893,flatEvidenceFiles:10,
@@ -102,7 +99,9 @@ test('input audit detects changes to eleventh closeout originals in a temporary 
   const archiveCopy = path.join(scratch,path.basename(eleventh));
   const packageCopy = path.join(scratch,path.basename(root));
   fs.cpSync(eleventh,archiveCopy,{recursive:true});
-  fs.cpSync(root,packageCopy,{recursive:true});
+  fs.mkdirSync(packageCopy);
+  fs.copyFileSync(path.join(root,'build.mjs'),path.join(packageCopy,'build.mjs'));
+  fs.cpSync(local,path.join(packageCopy,'local-tools'),{recursive:true});
   const received = path.join(path.basename(eleventhRun),'received');
   for (const [name,error] of [
     ['manual-close-confirmation.json',/P2_ELEVENTH_CLOSEOUT_PIN .*manual-close-confirmation\.json/u],

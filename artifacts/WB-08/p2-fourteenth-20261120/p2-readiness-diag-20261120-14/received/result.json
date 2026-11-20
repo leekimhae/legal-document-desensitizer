@@ -1,0 +1,956 @@
+{
+    "schemaVersion":  1,
+    "kind":  "WB08_P2_READINESS_DIAGNOSTIC_RESULT",
+    "run":  "p2-readiness-diag-20261120-14",
+    "utc":  "2026-11-20T02:57:05.0102078Z",
+    "status":  "FAIL",
+    "maxStarts":  1,
+    "starts":  1,
+    "maxSamples":  1,
+    "samples":  1,
+    "anchor":  {
+                   "mainPid":  6524,
+                   "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                   "parentPid":  3696,
+                   "account":  "DESKTOP-NTBK127\\小李",
+                   "session":  1,
+                   "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                   "handle":  132118,
+                   "role":  "GUI",
+                   "argumentKind":  "INSTALL_ROOT",
+                   "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                   "launcherPid":  7988,
+                   "launcher":  "C:\\WINDOWS\\System32\\cmd.exe",
+                   "parameters":  "/d /c start-portable.cmd",
+                   "run":  "p2-readiness-diag-20261120-14",
+                   "expectedApplicationName":  "法律文书脱敏助手",
+                   "bindingStage":  "WINDOW",
+                   "lineage":  [
+                                   {
+                                       "mainPid":  7988,
+                                       "startedUtc":  "2026-11-20T02:56:34.7389449Z",
+                                       "parentPid":  9452,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\Windows\\System32\\cmd.exe",
+                                       "role":  "CMD",
+                                       "argumentKind":  "START_PORTABLE",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  658,
+                                       "exitUtc":  "2026-11-20T02:56:34.8631131Z",
+                                       "exitCheckedUtc":  "2026-11-20T02:56:34.8836586Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  true
+                                   },
+                                   {
+                                       "mainPid":  3696,
+                                       "startedUtc":  "2026-11-20T02:56:34.7934030Z",
+                                       "parentPid":  7988,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "BOOTSTRAP",
+                                       "argumentKind":  "PORTABLE_START",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  689,
+                                       "exitUtc":  "2026-11-20T02:56:34.8544268Z",
+                                       "exitCheckedUtc":  "2026-11-20T02:56:34.8844201Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  true
+                                   },
+                                   {
+                                       "mainPid":  6524,
+                                       "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                       "parentPid":  3696,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "GUI",
+                                       "argumentKind":  "INSTALL_ROOT",
+                                       "handle":  132118,
+                                       "visible":  true,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1025,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   },
+                                   {
+                                       "mainPid":  6800,
+                                       "startedUtc":  "2026-11-20T02:56:35.0832077Z",
+                                       "parentPid":  6524,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "IGNORE",
+                                       "argumentKind":  "CHROMIUM_CHILD",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1011,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2192451Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   },
+                                   {
+                                       "mainPid":  3760,
+                                       "startedUtc":  "2026-11-20T02:56:35.0840084Z",
+                                       "parentPid":  6524,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "IGNORE",
+                                       "argumentKind":  "CHROMIUM_CHILD",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1015,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2232782Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   }
+                               ]
+               },
+    "verdict":  {
+                    "status":  "BLOCKED",
+                    "reasons":  [
+                                    "CONTEXT_OR_MEASUREMENT_UNAVAILABLE",
+                                    "COMPLETE_TREE_REQUIRED",
+                                    "CASE_FIELD_NOT_UNIQUE",
+                                    "CREATE_BUTTON_NOT_UNIQUE"
+                                ],
+                    "caseLabelChars":  null,
+                    "createButtonCondition":  null
+                },
+    "close":  {
+                  "status":  "UNKNOWN",
+                  "normalCloseRequested":  true,
+                  "closeCalls":  1,
+                  "forceUsed":  false,
+                  "anchor":  {
+                                 "mainPid":  6524,
+                                 "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                 "parentPid":  3696,
+                                 "account":  "DESKTOP-NTBK127\\小李",
+                                 "session":  1,
+                                 "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                 "handle":  132118,
+                                 "role":  "GUI",
+                                 "argumentKind":  "INSTALL_ROOT",
+                                 "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                                 "launcherPid":  7988,
+                                 "launcher":  "C:\\WINDOWS\\System32\\cmd.exe",
+                                 "parameters":  "/d /c start-portable.cmd",
+                                 "run":  "p2-readiness-diag-20261120-14",
+                                 "expectedApplicationName":  "法律文书脱敏助手",
+                                 "bindingStage":  "WINDOW",
+                                 "lineage":  [
+                                                 {
+                                                     "mainPid":  7988,
+                                                     "startedUtc":  "2026-11-20T02:56:34.7389449Z",
+                                                     "parentPid":  9452,
+                                                     "account":  "DESKTOP-NTBK127\\小李",
+                                                     "session":  1,
+                                                     "exe":  "C:\\Windows\\System32\\cmd.exe",
+                                                     "role":  "CMD",
+                                                     "argumentKind":  "START_PORTABLE",
+                                                     "handle":  0,
+                                                     "visible":  false,
+                                                     "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                                                     "pinRetained":  true,
+                                                     "pinRetainedAtObservation":  true,
+                                                     "observedMs":  658,
+                                                     "exitUtc":  "2026-11-20T02:56:34.8631131Z",
+                                                     "exitCheckedUtc":  "2026-11-20T02:56:34.8836586Z",
+                                                     "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                     "exited":  true
+                                                 },
+                                                 {
+                                                     "mainPid":  3696,
+                                                     "startedUtc":  "2026-11-20T02:56:34.7934030Z",
+                                                     "parentPid":  7988,
+                                                     "account":  "DESKTOP-NTBK127\\小李",
+                                                     "session":  1,
+                                                     "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                     "role":  "BOOTSTRAP",
+                                                     "argumentKind":  "PORTABLE_START",
+                                                     "handle":  0,
+                                                     "visible":  false,
+                                                     "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                     "pinRetained":  true,
+                                                     "pinRetainedAtObservation":  true,
+                                                     "observedMs":  689,
+                                                     "exitUtc":  "2026-11-20T02:56:34.8544268Z",
+                                                     "exitCheckedUtc":  "2026-11-20T02:56:34.8844201Z",
+                                                     "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                     "exited":  true
+                                                 },
+                                                 {
+                                                     "mainPid":  6524,
+                                                     "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                                     "parentPid":  3696,
+                                                     "account":  "DESKTOP-NTBK127\\小李",
+                                                     "session":  1,
+                                                     "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                     "role":  "GUI",
+                                                     "argumentKind":  "INSTALL_ROOT",
+                                                     "handle":  132118,
+                                                     "visible":  true,
+                                                     "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                     "pinRetained":  true,
+                                                     "pinRetainedAtObservation":  true,
+                                                     "observedMs":  1025,
+                                                     "exitUtc":  null,
+                                                     "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                                                     "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                     "exited":  false
+                                                 },
+                                                 {
+                                                     "mainPid":  6800,
+                                                     "startedUtc":  "2026-11-20T02:56:35.0832077Z",
+                                                     "parentPid":  6524,
+                                                     "account":  "DESKTOP-NTBK127\\小李",
+                                                     "session":  1,
+                                                     "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                     "role":  "IGNORE",
+                                                     "argumentKind":  "CHROMIUM_CHILD",
+                                                     "handle":  0,
+                                                     "visible":  false,
+                                                     "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                     "pinRetained":  true,
+                                                     "pinRetainedAtObservation":  true,
+                                                     "observedMs":  1011,
+                                                     "exitUtc":  null,
+                                                     "exitCheckedUtc":  "2026-11-20T02:56:35.2192451Z",
+                                                     "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                     "exited":  false
+                                                 },
+                                                 {
+                                                     "mainPid":  3760,
+                                                     "startedUtc":  "2026-11-20T02:56:35.0840084Z",
+                                                     "parentPid":  6524,
+                                                     "account":  "DESKTOP-NTBK127\\小李",
+                                                     "session":  1,
+                                                     "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                     "role":  "IGNORE",
+                                                     "argumentKind":  "CHROMIUM_CHILD",
+                                                     "handle":  0,
+                                                     "visible":  false,
+                                                     "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                     "pinRetained":  true,
+                                                     "pinRetainedAtObservation":  true,
+                                                     "observedMs":  1015,
+                                                     "exitUtc":  null,
+                                                     "exitCheckedUtc":  "2026-11-20T02:56:35.2232782Z",
+                                                     "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                     "exited":  false
+                                                 }
+                                             ]
+                             },
+                  "before":  {
+                                 "session":  1,
+                                 "account":  "DESKTOP-NTBK127\\小李",
+                                 "parentPid":  3696,
+                                 "mainPid":  6524,
+                                 "role":  "GUI",
+                                 "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                 "handle":  132118,
+                                 "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                 "visible":  true,
+                                 "argumentKind":  "INSTALL_ROOT"
+                             },
+                  "exitProof":  null,
+                  "remaining":  [
+                                    {
+                                        "ProcessId":  6524,
+                                        "ParentProcessId":  3696,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  6800,
+                                        "ParentProcessId":  6524,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  3760,
+                                        "ParentProcessId":  6524,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                        "Name":  "electron.exe"
+                                    },
+                                    {
+                                        "ProcessId":  3516,
+                                        "ParentProcessId":  6524,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                                        "Name":  "PathBroker.exe"
+                                    },
+                                    {
+                                        "ProcessId":  7432,
+                                        "ParentProcessId":  6524,
+                                        "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                                        "Name":  "PathBroker.exe"
+                                    }
+                                ],
+                  "remainingChecked":  true,
+                  "error":  {
+                                "stage":  "CLOSE",
+                                "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                                "type":  "System.Management.Automation.RuntimeException",
+                                "hresult":  -2146233087
+                            },
+                  "remainingError":  null,
+                  "errors":  [
+                                 {
+                                     "stage":  "CLOSE",
+                                     "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                                     "type":  "System.Management.Automation.RuntimeException",
+                                     "hresult":  -2146233087
+                                 }
+                             ]
+              },
+    "recorder":  {
+                     "schemaVersion":  1,
+                     "scope":  "LOCAL_REFERENCE_ONLY",
+                     "generation":  "639fc8d9-b287-4698-84fc-d018c1dde753",
+                     "status":  "CAPTURED",
+                     "failure":  null,
+                     "frameCount":  17,
+                     "nodes":  [
+                                   {
+                                       "mainPid":  7988,
+                                       "startedUtc":  "2026-11-20T02:56:34.7389449Z",
+                                       "parentPid":  9452,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\Windows\\System32\\cmd.exe",
+                                       "role":  "CMD",
+                                       "argumentKind":  "START_PORTABLE",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                                       "pinRetained":  false,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  658,
+                                       "exitUtc":  "2026-11-20T02:56:34.8631131Z",
+                                       "exitCheckedUtc":  "2026-11-20T02:56:34.8836586Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  true
+                                   },
+                                   {
+                                       "mainPid":  3696,
+                                       "startedUtc":  "2026-11-20T02:56:34.7934030Z",
+                                       "parentPid":  7988,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "BOOTSTRAP",
+                                       "argumentKind":  "PORTABLE_START",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  false,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  689,
+                                       "exitUtc":  "2026-11-20T02:56:34.8544268Z",
+                                       "exitCheckedUtc":  "2026-11-20T02:56:34.8844201Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  true
+                                   },
+                                   {
+                                       "mainPid":  6524,
+                                       "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                       "parentPid":  3696,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "GUI",
+                                       "argumentKind":  "INSTALL_ROOT",
+                                       "handle":  132118,
+                                       "visible":  true,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  false,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1025,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   },
+                                   {
+                                       "mainPid":  6800,
+                                       "startedUtc":  "2026-11-20T02:56:35.0832077Z",
+                                       "parentPid":  6524,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "IGNORE",
+                                       "argumentKind":  "CHROMIUM_CHILD",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  false,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1011,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2192451Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   },
+                                   {
+                                       "mainPid":  3760,
+                                       "startedUtc":  "2026-11-20T02:56:35.0840084Z",
+                                       "parentPid":  6524,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "IGNORE",
+                                       "argumentKind":  "CHROMIUM_CHILD",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  false,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1015,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2232782Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   }
+                               ],
+                     "records":  [
+                                     {
+                                         "sequence":  1,
+                                         "kind":  "PROBE",
+                                         "pid":  null,
+                                         "atMs":  276
+                                     },
+                                     {
+                                         "sequence":  2,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  322
+                                     },
+                                     {
+                                         "sequence":  3,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  358
+                                     },
+                                     {
+                                         "sequence":  4,
+                                         "kind":  "READY",
+                                         "pid":  null,
+                                         "atMs":  360
+                                     },
+                                     {
+                                         "sequence":  5,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  390
+                                     },
+                                     {
+                                         "sequence":  6,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  432
+                                     },
+                                     {
+                                         "sequence":  7,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  490
+                                     },
+                                     {
+                                         "sequence":  8,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  538
+                                     },
+                                     {
+                                         "sequence":  9,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  546
+                                     },
+                                     {
+                                         "sequence":  10,
+                                         "kind":  "REFERENCE_PERMIT",
+                                         "pid":  null,
+                                         "atMs":  554
+                                     },
+                                     {
+                                         "sequence":  11,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  565
+                                     },
+                                     {
+                                         "sequence":  12,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  604
+                                     },
+                                     {
+                                         "sequence":  13,
+                                         "kind":  "PIN",
+                                         "pid":  7988,
+                                         "atMs":  615
+                                     },
+                                     {
+                                         "sequence":  14,
+                                         "kind":  "METADATA",
+                                         "pid":  7988,
+                                         "atMs":  619
+                                     },
+                                     {
+                                         "sequence":  15,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  7988,
+                                         "atMs":  621
+                                     },
+                                     {
+                                         "sequence":  16,
+                                         "kind":  "LAUNCHER_CONTRACT",
+                                         "pid":  7988,
+                                         "atMs":  658
+                                     },
+                                     {
+                                         "sequence":  17,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  679
+                                     },
+                                     {
+                                         "sequence":  18,
+                                         "kind":  "PIN",
+                                         "pid":  3696,
+                                         "atMs":  685
+                                     },
+                                     {
+                                         "sequence":  19,
+                                         "kind":  "METADATA",
+                                         "pid":  3696,
+                                         "atMs":  689
+                                     },
+                                     {
+                                         "sequence":  20,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  7988,
+                                         "atMs":  692
+                                     },
+                                     {
+                                         "sequence":  21,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  3696,
+                                         "atMs":  693
+                                     },
+                                     {
+                                         "sequence":  22,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  719
+                                     },
+                                     {
+                                         "sequence":  23,
+                                         "kind":  "PIN",
+                                         "pid":  6524,
+                                         "atMs":  721
+                                     },
+                                     {
+                                         "sequence":  24,
+                                         "kind":  "METADATA",
+                                         "pid":  6524,
+                                         "atMs":  722
+                                     },
+                                     {
+                                         "sequence":  25,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  7988,
+                                         "atMs":  723
+                                     },
+                                     {
+                                         "sequence":  26,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  3696,
+                                         "atMs":  733
+                                     },
+                                     {
+                                         "sequence":  27,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  734
+                                     },
+                                     {
+                                         "sequence":  28,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  748
+                                     },
+                                     {
+                                         "sequence":  29,
+                                         "kind":  "WINDOW_REFRESH",
+                                         "pid":  6524,
+                                         "atMs":  767
+                                     },
+                                     {
+                                         "sequence":  30,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  808
+                                     },
+                                     {
+                                         "sequence":  31,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  816
+                                     },
+                                     {
+                                         "sequence":  32,
+                                         "kind":  "WINDOW_REFRESH",
+                                         "pid":  6524,
+                                         "atMs":  819
+                                     },
+                                     {
+                                         "sequence":  33,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  822
+                                     },
+                                     {
+                                         "sequence":  34,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  843
+                                     },
+                                     {
+                                         "sequence":  35,
+                                         "kind":  "WINDOW_REFRESH",
+                                         "pid":  6524,
+                                         "atMs":  847
+                                     },
+                                     {
+                                         "sequence":  36,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  850
+                                     },
+                                     {
+                                         "sequence":  37,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  859
+                                     },
+                                     {
+                                         "sequence":  38,
+                                         "kind":  "WINDOW_REFRESH",
+                                         "pid":  6524,
+                                         "atMs":  862
+                                     },
+                                     {
+                                         "sequence":  39,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  888
+                                     },
+                                     {
+                                         "sequence":  40,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  896
+                                     },
+                                     {
+                                         "sequence":  41,
+                                         "kind":  "WINDOW_REFRESH",
+                                         "pid":  6524,
+                                         "atMs":  899
+                                     },
+                                     {
+                                         "sequence":  42,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  905
+                                     },
+                                     {
+                                         "sequence":  43,
+                                         "kind":  "SNAPSHOT",
+                                         "pid":  null,
+                                         "atMs":  989
+                                     },
+                                     {
+                                         "sequence":  44,
+                                         "kind":  "PIN",
+                                         "pid":  6800,
+                                         "atMs":  1005
+                                     },
+                                     {
+                                         "sequence":  45,
+                                         "kind":  "PIN",
+                                         "pid":  3760,
+                                         "atMs":  1005
+                                     },
+                                     {
+                                         "sequence":  46,
+                                         "kind":  "METADATA",
+                                         "pid":  6800,
+                                         "atMs":  1011
+                                     },
+                                     {
+                                         "sequence":  47,
+                                         "kind":  "METADATA",
+                                         "pid":  3760,
+                                         "atMs":  1015
+                                     },
+                                     {
+                                         "sequence":  48,
+                                         "kind":  "WINDOW_REFRESH",
+                                         "pid":  6524,
+                                         "atMs":  1025
+                                     },
+                                     {
+                                         "sequence":  49,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6524,
+                                         "atMs":  1058
+                                     },
+                                     {
+                                         "sequence":  50,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  6800,
+                                         "atMs":  1060
+                                     },
+                                     {
+                                         "sequence":  51,
+                                         "kind":  "EXIT_CHECK",
+                                         "pid":  3760,
+                                         "atMs":  1063
+                                     }
+                                 ],
+                     "guiCandidate":  {
+                                          "mainPid":  6524,
+                                          "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                          "parentPid":  3696,
+                                          "account":  "DESKTOP-NTBK127\\小李",
+                                          "session":  1,
+                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                          "role":  "GUI",
+                                          "argumentKind":  "INSTALL_ROOT",
+                                          "handle":  132118,
+                                          "visible":  true,
+                                          "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                          "pinRetained":  false,
+                                          "pinRetainedAtObservation":  true,
+                                          "observedMs":  1025,
+                                          "exitUtc":  null,
+                                          "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                                          "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                          "exited":  false
+                                      },
+                     "cleanup":  {
+                                     "verified":  true,
+                                     "checked":  true,
+                                     "remaining":  [
+
+                                                   ],
+                                     "errors":  [
+
+                                                ]
+                                 },
+                     "stopped":  true,
+                     "lastHandoffAccepted":  true,
+                     "fullBirthProof":  "UNKNOWN",
+                     "actualProviderAvailable":  "UNKNOWN",
+                     "hardCallDeadline":  "UNKNOWN",
+                     "p1DecisionChanged":  false,
+                     "nextStageAllowed":  false,
+                     "productStarts":  0,
+                     "uiaSamples":  0
+                 },
+    "entryFailure":  null,
+    "callerCleanup":  {
+                          "verified":  true,
+                          "entry":  {
+                                        "verified":  true,
+                                        "remainingCount":  0,
+                                        "errors":  [
+
+                                                   ]
+                                    },
+                          "callbacks":  {
+                                            "verified":  true,
+                                            "remainingCount":  0,
+                                            "errors":  [
+
+                                                       ],
+                                            "providerRemaining":  {
+                                                                      "complete":  true,
+                                                                      "remaining":  [
+
+                                                                                    ],
+                                                                      "error":  null,
+                                                                      "errors":  [
+
+                                                                                 ]
+                                                                  }
+                                        },
+                          "gui":  {
+                                      "complete":  true,
+                                      "remaining":  [
+
+                                                    ],
+                                      "error":  null,
+                                      "errors":  [
+
+                                                 ]
+                                  },
+                          "wrapperRemainingCount":  0,
+                          "errors":  [
+
+                                     ]
+                      },
+    "protection":  {
+                       "beforeVerified":  true,
+                       "afterVerified":  true,
+                       "oldDirectories":  197,
+                       "oldFiles":  651,
+                       "additionalRoots":  49,
+                       "flatEvidenceFiles":  10
+                   },
+    "error":  {
+                  "stage":  "CLOSE",
+                  "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "laterErrors":  [
+
+                    ],
+    "forceUsed":  false,
+    "caseCreated":  false,
+    "businessReplayed":  false,
+    "fullR4PassClaimed":  false,
+    "nextRoundAllowed":  false,
+    "functionalAcceptance":  false,
+    "formalAcceptance":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "launchLineage":  [
+                          {
+                              "mainPid":  7988,
+                              "startedUtc":  "2026-11-20T02:56:34.7389449Z",
+                              "parentPid":  9452,
+                              "account":  "DESKTOP-NTBK127\\小李",
+                              "session":  1,
+                              "exe":  "C:\\Windows\\System32\\cmd.exe",
+                              "role":  "CMD",
+                              "argumentKind":  "START_PORTABLE",
+                              "handle":  0,
+                              "visible":  false,
+                              "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                              "pinRetained":  false,
+                              "pinRetainedAtObservation":  true,
+                              "observedMs":  658,
+                              "exitUtc":  "2026-11-20T02:56:34.8631131Z",
+                              "exitCheckedUtc":  "2026-11-20T02:56:34.8836586Z",
+                              "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                              "exited":  true
+                          },
+                          {
+                              "mainPid":  3696,
+                              "startedUtc":  "2026-11-20T02:56:34.7934030Z",
+                              "parentPid":  7988,
+                              "account":  "DESKTOP-NTBK127\\小李",
+                              "session":  1,
+                              "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                              "role":  "BOOTSTRAP",
+                              "argumentKind":  "PORTABLE_START",
+                              "handle":  0,
+                              "visible":  false,
+                              "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                              "pinRetained":  false,
+                              "pinRetainedAtObservation":  true,
+                              "observedMs":  689,
+                              "exitUtc":  "2026-11-20T02:56:34.8544268Z",
+                              "exitCheckedUtc":  "2026-11-20T02:56:34.8844201Z",
+                              "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                              "exited":  true
+                          },
+                          {
+                              "mainPid":  6524,
+                              "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                              "parentPid":  3696,
+                              "account":  "DESKTOP-NTBK127\\小李",
+                              "session":  1,
+                              "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                              "role":  "GUI",
+                              "argumentKind":  "INSTALL_ROOT",
+                              "handle":  132118,
+                              "visible":  true,
+                              "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                              "pinRetained":  false,
+                              "pinRetainedAtObservation":  true,
+                              "observedMs":  1025,
+                              "exitUtc":  null,
+                              "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                              "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                              "exited":  false
+                          },
+                          {
+                              "mainPid":  6800,
+                              "startedUtc":  "2026-11-20T02:56:35.0832077Z",
+                              "parentPid":  6524,
+                              "account":  "DESKTOP-NTBK127\\小李",
+                              "session":  1,
+                              "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                              "role":  "IGNORE",
+                              "argumentKind":  "CHROMIUM_CHILD",
+                              "handle":  0,
+                              "visible":  false,
+                              "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                              "pinRetained":  false,
+                              "pinRetainedAtObservation":  true,
+                              "observedMs":  1011,
+                              "exitUtc":  null,
+                              "exitCheckedUtc":  "2026-11-20T02:56:35.2192451Z",
+                              "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                              "exited":  false
+                          },
+                          {
+                              "mainPid":  3760,
+                              "startedUtc":  "2026-11-20T02:56:35.0840084Z",
+                              "parentPid":  6524,
+                              "account":  "DESKTOP-NTBK127\\小李",
+                              "session":  1,
+                              "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                              "role":  "IGNORE",
+                              "argumentKind":  "CHROMIUM_CHILD",
+                              "handle":  0,
+                              "visible":  false,
+                              "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                              "pinRetained":  false,
+                              "pinRetainedAtObservation":  true,
+                              "observedMs":  1015,
+                              "exitUtc":  null,
+                              "exitCheckedUtc":  "2026-11-20T02:56:35.2232782Z",
+                              "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                              "exited":  false
+                          }
+                      ]
+}

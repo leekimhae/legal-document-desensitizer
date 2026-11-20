@@ -44,11 +44,11 @@ function fixture(t) {
 
 test('the locally prepared audit verifies fourteen members without creating execution artifacts', t => {
   const actual = prepare.snapshotTrees([root]);
-  const files = actual.files.map(row => path.relative(root, row.path).split(path.sep).join('/')).sort();
-  assert.deepEqual(files, ['build.mjs', 'local-tools/diagnose.ps1', 'local-tools/driver.mjs',
-    'local-tools/network.mjs', 'local-tools/prepare.mjs', 'local-tools/transport.mjs']);
   const {mirror, script} = fixture(t);
   const before = prepare.snapshotTrees([mirror]);
+  const files = before.files.map(row => path.relative(mirror, row.path).split(path.sep).join('/')).sort();
+  assert.deepEqual(files, ['build.mjs', 'local-tools/diagnose.ps1', 'local-tools/driver.mjs',
+    'local-tools/network.mjs', 'local-tools/prepare.mjs', 'local-tools/transport.mjs']);
   const result = node([script, 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.deepEqual(JSON.parse(result.stdout), {

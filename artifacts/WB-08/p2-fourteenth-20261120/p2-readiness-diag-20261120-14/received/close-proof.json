@@ -1,0 +1,187 @@
+{
+    "status":  "UNKNOWN",
+    "normalCloseRequested":  true,
+    "closeCalls":  1,
+    "forceUsed":  false,
+    "anchor":  {
+                   "mainPid":  6524,
+                   "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                   "parentPid":  3696,
+                   "account":  "DESKTOP-NTBK127\\小李",
+                   "session":  1,
+                   "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                   "handle":  132118,
+                   "role":  "GUI",
+                   "argumentKind":  "INSTALL_ROOT",
+                   "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                   "launcherPid":  7988,
+                   "launcher":  "C:\\WINDOWS\\System32\\cmd.exe",
+                   "parameters":  "/d /c start-portable.cmd",
+                   "run":  "p2-readiness-diag-20261120-14",
+                   "expectedApplicationName":  "法律文书脱敏助手",
+                   "bindingStage":  "WINDOW",
+                   "lineage":  [
+                                   {
+                                       "mainPid":  7988,
+                                       "startedUtc":  "2026-11-20T02:56:34.7389449Z",
+                                       "parentPid":  9452,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\Windows\\System32\\cmd.exe",
+                                       "role":  "CMD",
+                                       "argumentKind":  "START_PORTABLE",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  658,
+                                       "exitUtc":  "2026-11-20T02:56:34.8631131Z",
+                                       "exitCheckedUtc":  "2026-11-20T02:56:34.8836586Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  true
+                                   },
+                                   {
+                                       "mainPid":  3696,
+                                       "startedUtc":  "2026-11-20T02:56:34.7934030Z",
+                                       "parentPid":  7988,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "BOOTSTRAP",
+                                       "argumentKind":  "PORTABLE_START",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  689,
+                                       "exitUtc":  "2026-11-20T02:56:34.8544268Z",
+                                       "exitCheckedUtc":  "2026-11-20T02:56:34.8844201Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  true
+                                   },
+                                   {
+                                       "mainPid":  6524,
+                                       "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                       "parentPid":  3696,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "GUI",
+                                       "argumentKind":  "INSTALL_ROOT",
+                                       "handle":  132118,
+                                       "visible":  true,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1025,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   },
+                                   {
+                                       "mainPid":  6800,
+                                       "startedUtc":  "2026-11-20T02:56:35.0832077Z",
+                                       "parentPid":  6524,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "IGNORE",
+                                       "argumentKind":  "CHROMIUM_CHILD",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1011,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2192451Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   },
+                                   {
+                                       "mainPid":  3760,
+                                       "startedUtc":  "2026-11-20T02:56:35.0840084Z",
+                                       "parentPid":  6524,
+                                       "account":  "DESKTOP-NTBK127\\小李",
+                                       "session":  1,
+                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                       "role":  "IGNORE",
+                                       "argumentKind":  "CHROMIUM_CHILD",
+                                       "handle":  0,
+                                       "visible":  false,
+                                       "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                       "pinRetained":  true,
+                                       "pinRetainedAtObservation":  true,
+                                       "observedMs":  1015,
+                                       "exitUtc":  null,
+                                       "exitCheckedUtc":  "2026-11-20T02:56:35.2232782Z",
+                                       "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                       "exited":  false
+                                   }
+                               ]
+               },
+    "before":  {
+                   "session":  1,
+                   "account":  "DESKTOP-NTBK127\\小李",
+                   "parentPid":  3696,
+                   "mainPid":  6524,
+                   "role":  "GUI",
+                   "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                   "handle":  132118,
+                   "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                   "visible":  true,
+                   "argumentKind":  "INSTALL_ROOT"
+               },
+    "exitProof":  null,
+    "remaining":  [
+                      {
+                          "ProcessId":  6524,
+                          "ParentProcessId":  3696,
+                          "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                          "Name":  "electron.exe"
+                      },
+                      {
+                          "ProcessId":  6800,
+                          "ParentProcessId":  6524,
+                          "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                          "Name":  "electron.exe"
+                      },
+                      {
+                          "ProcessId":  3760,
+                          "ParentProcessId":  6524,
+                          "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                          "Name":  "electron.exe"
+                      },
+                      {
+                          "ProcessId":  3516,
+                          "ParentProcessId":  6524,
+                          "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                          "Name":  "PathBroker.exe"
+                      },
+                      {
+                          "ProcessId":  7432,
+                          "ParentProcessId":  6524,
+                          "ExecutablePath":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\out\\native\\PathBroker.exe",
+                          "Name":  "PathBroker.exe"
+                      }
+                  ],
+    "remainingChecked":  true,
+    "error":  {
+                  "stage":  "CLOSE",
+                  "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                  "type":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "remainingError":  null,
+    "errors":  [
+                   {
+                       "stage":  "CLOSE",
+                       "code":  "P2_NORMAL_CLOSE_INCOMPLETE",
+                       "type":  "System.Management.Automation.RuntimeException",
+                       "hresult":  -2146233087
+                   }
+               ]
+}

@@ -1,0 +1,272 @@
+{
+    "kind":  "WB08_P2_SINGLE_SAMPLE",
+    "run":  "p2-readiness-diag-20261120-14",
+    "samples":  1,
+    "observation":  {
+                        "sample":  {
+                                       "utc":  "2026-11-20T02:56:35.7023719Z",
+                                       "anchor":  {
+                                                      "mainPid":  6524,
+                                                      "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                                      "parentPid":  3696,
+                                                      "account":  "DESKTOP-NTBK127\\小李",
+                                                      "session":  1,
+                                                      "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                      "handle":  132118,
+                                                      "role":  "GUI",
+                                                      "argumentKind":  "INSTALL_ROOT",
+                                                      "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                                                      "launcherPid":  7988,
+                                                      "launcher":  "C:\\WINDOWS\\System32\\cmd.exe",
+                                                      "parameters":  "/d /c start-portable.cmd",
+                                                      "run":  "p2-readiness-diag-20261120-14",
+                                                      "expectedApplicationName":  "法律文书脱敏助手",
+                                                      "bindingStage":  "WINDOW",
+                                                      "lineage":  [
+                                                                      {
+                                                                          "mainPid":  7988,
+                                                                          "startedUtc":  "2026-11-20T02:56:34.7389449Z",
+                                                                          "parentPid":  9452,
+                                                                          "account":  "DESKTOP-NTBK127\\小李",
+                                                                          "session":  1,
+                                                                          "exe":  "C:\\Windows\\System32\\cmd.exe",
+                                                                          "role":  "CMD",
+                                                                          "argumentKind":  "START_PORTABLE",
+                                                                          "handle":  0,
+                                                                          "visible":  false,
+                                                                          "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                                                                          "pinRetained":  true,
+                                                                          "pinRetainedAtObservation":  true,
+                                                                          "observedMs":  658,
+                                                                          "exitUtc":  "2026-11-20T02:56:34.8631131Z",
+                                                                          "exitCheckedUtc":  "2026-11-20T02:56:34.8836586Z",
+                                                                          "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                                          "exited":  true
+                                                                      },
+                                                                      {
+                                                                          "mainPid":  3696,
+                                                                          "startedUtc":  "2026-11-20T02:56:34.7934030Z",
+                                                                          "parentPid":  7988,
+                                                                          "account":  "DESKTOP-NTBK127\\小李",
+                                                                          "session":  1,
+                                                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                                          "role":  "BOOTSTRAP",
+                                                                          "argumentKind":  "PORTABLE_START",
+                                                                          "handle":  0,
+                                                                          "visible":  false,
+                                                                          "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                                          "pinRetained":  true,
+                                                                          "pinRetainedAtObservation":  true,
+                                                                          "observedMs":  689,
+                                                                          "exitUtc":  "2026-11-20T02:56:34.8544268Z",
+                                                                          "exitCheckedUtc":  "2026-11-20T02:56:34.8844201Z",
+                                                                          "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                                          "exited":  true
+                                                                      },
+                                                                      {
+                                                                          "mainPid":  6524,
+                                                                          "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                                                          "parentPid":  3696,
+                                                                          "account":  "DESKTOP-NTBK127\\小李",
+                                                                          "session":  1,
+                                                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                                          "role":  "GUI",
+                                                                          "argumentKind":  "INSTALL_ROOT",
+                                                                          "handle":  132118,
+                                                                          "visible":  true,
+                                                                          "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                                          "pinRetained":  true,
+                                                                          "pinRetainedAtObservation":  true,
+                                                                          "observedMs":  1025,
+                                                                          "exitUtc":  null,
+                                                                          "exitCheckedUtc":  "2026-11-20T02:56:35.2011950Z",
+                                                                          "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                                          "exited":  false
+                                                                      },
+                                                                      {
+                                                                          "mainPid":  6800,
+                                                                          "startedUtc":  "2026-11-20T02:56:35.0832077Z",
+                                                                          "parentPid":  6524,
+                                                                          "account":  "DESKTOP-NTBK127\\小李",
+                                                                          "session":  1,
+                                                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                                          "role":  "IGNORE",
+                                                                          "argumentKind":  "CHROMIUM_CHILD",
+                                                                          "handle":  0,
+                                                                          "visible":  false,
+                                                                          "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                                          "pinRetained":  true,
+                                                                          "pinRetainedAtObservation":  true,
+                                                                          "observedMs":  1011,
+                                                                          "exitUtc":  null,
+                                                                          "exitCheckedUtc":  "2026-11-20T02:56:35.2192451Z",
+                                                                          "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                                          "exited":  false
+                                                                      },
+                                                                      {
+                                                                          "mainPid":  3760,
+                                                                          "startedUtc":  "2026-11-20T02:56:35.0840084Z",
+                                                                          "parentPid":  6524,
+                                                                          "account":  "DESKTOP-NTBK127\\小李",
+                                                                          "session":  1,
+                                                                          "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                                          "role":  "IGNORE",
+                                                                          "argumentKind":  "CHROMIUM_CHILD",
+                                                                          "handle":  0,
+                                                                          "visible":  false,
+                                                                          "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                                                                          "pinRetained":  true,
+                                                                          "pinRetainedAtObservation":  true,
+                                                                          "observedMs":  1015,
+                                                                          "exitUtc":  null,
+                                                                          "exitCheckedUtc":  "2026-11-20T02:56:35.2232782Z",
+                                                                          "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                                                                          "exited":  false
+                                                                      }
+                                                                  ]
+                                                  },
+                                       "context":  {
+                                                       "identity":  "DESKTOP-NTBK127\\小李",
+                                                       "session":  1,
+                                                       "elevated":  false,
+                                                       "psVersion":  "5.1.26100.9818",
+                                                       "apartment":  "STA",
+                                                       "effectivePolicy":  "Restricted",
+                                                       "processPolicy":  null,
+                                                       "scopes":  [
+                                                                      {
+                                                                          "scope":  "MachinePolicy",
+                                                                          "policy":  "Undefined"
+                                                                      },
+                                                                      {
+                                                                          "scope":  "UserPolicy",
+                                                                          "policy":  "Undefined"
+                                                                      },
+                                                                      {
+                                                                          "scope":  "Process",
+                                                                          "policy":  "Undefined"
+                                                                      },
+                                                                      {
+                                                                          "scope":  "CurrentUser",
+                                                                          "policy":  "Undefined"
+                                                                      },
+                                                                      {
+                                                                          "scope":  "LocalMachine",
+                                                                          "policy":  "Undefined"
+                                                                      }
+                                                                  ],
+                                                       "commandFlags":  {
+                                                                            "noProfile":  true,
+                                                                            "nonInteractive":  true,
+                                                                            "sta":  true,
+                                                                            "hidden":  true,
+                                                                            "encodedCommand":  true,
+                                                                            "noBypass":  true
+                                                                        }
+                                                   },
+                                       "product":  {
+                                                       "mainPid":  6524,
+                                                       "startedUtc":  "2026-11-20T02:56:34.8428810Z",
+                                                       "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                                                       "mainSha256":  "00b4022e23954b75b903193712ae1a464df021fa91e83ff232c70b0355113e41",
+                                                       "entry":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\start-portable.cmd",
+                                                       "identity":  "DESKTOP-NTBK127\\小李",
+                                                       "session":  1,
+                                                       "expectedApplicationName":  "法律文书脱敏助手"
+                                                   },
+                                       "mainPid":  6524,
+                                       "mainRect":  {
+                                                        "x":  0,
+                                                        "y":  213,
+                                                        "width":  1076,
+                                                        "height":  780
+                                                    },
+                                       "fields":  [
+
+                                                  ],
+                                       "buttons":  [
+
+                                                   ],
+                                       "busy":  [
+
+                                                ],
+                                       "errors":  [
+
+                                                  ],
+                                       "contextError":  "P2_MEASUREMENT_UNAVAILABLE",
+                                       "treeCount":  null,
+                                       "treeComplete":  false,
+                                       "treeDiagnostics":  {
+                                                               "hresult":  -2146233087,
+                                                               "property":  "ProcessId",
+                                                               "readCount":  0,
+                                                               "failedIndex":  0,
+                                                               "errorType":  "System.Management.Automation.RuntimeException",
+                                                               "subCondition":  "PID_DIFFERS",
+                                                               "propertyTypes":  {
+                                                                                     "Name":  "System.String",
+                                                                                     "ControlType.ProgrammaticName":  "System.String",
+                                                                                     "IsOffscreen":  "System.Boolean",
+                                                                                     "ControlType":  "System.Windows.Automation.ControlType",
+                                                                                     "ProcessId":  "System.Int32",
+                                                                                     "Current":  "System.Windows.Automation.AutomationElement+AutomationElementInformation",
+                                                                                     "IsPassword":  "System.Boolean",
+                                                                                     "IsEnabled":  "System.Boolean"
+                                                                                 },
+                                                               "enumeratedCount":  117,
+                                                               "stage":  "NODE",
+                                                               "complete":  false
+                                                           },
+                                       "fieldCandidates":  [
+                                                               {
+                                                                   "automationId":  "case-label",
+                                                                   "className":  "",
+                                                                   "frameworkId":  "Chrome",
+                                                                   "pid":  6524,
+                                                                   "enabled":  false,
+                                                                   "offscreen":  false
+                                                               }
+                                                           ],
+                                       "fieldCandidateDiagnostics":  {
+                                                                         "complete":  true,
+                                                                         "propertyTypes":  {
+                                                                                               "ProcessId":  "System.Int32",
+                                                                                               "ClassName":  "System.String",
+                                                                                               "IsOffscreen":  "System.Boolean",
+                                                                                               "FrameworkId":  "System.String",
+                                                                                               "AutomationId":  "System.String",
+                                                                                               "Current":  "System.Windows.Automation.AutomationElement+AutomationElementInformation",
+                                                                                               "IsEnabled":  "System.Boolean"
+                                                                                           }
+                                                                     },
+                                       "createIntentExists":  false,
+                                       "parentIntentExists":  false,
+                                       "positiveCaseExists":  false,
+                                       "visible":  {
+                                                       "mainRect":  {
+                                                                        "x":  0,
+                                                                        "y":  213,
+                                                                        "width":  1076,
+                                                                        "height":  780
+                                                                    },
+                                                       "fields":  [
+
+                                                                  ],
+                                                       "buttons":  [
+
+                                                                   ]
+                                                   }
+                                   },
+                        "verdict":  {
+                                        "status":  "BLOCKED",
+                                        "reasons":  [
+                                                        "CONTEXT_OR_MEASUREMENT_UNAVAILABLE",
+                                                        "COMPLETE_TREE_REQUIRED",
+                                                        "CASE_FIELD_NOT_UNIQUE",
+                                                        "CREATE_BUTTON_NOT_UNIQUE"
+                                                    ],
+                                        "caseLabelChars":  null,
+                                        "createButtonCondition":  null
+                                    }
+                    }
+}

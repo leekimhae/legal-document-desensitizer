@@ -1,0 +1,105 @@
+{
+    "kind":  "WB08_P2_FOURTEENTH_NETWORK_PREREQUISITE",
+    "run":  "p2-readiness-diag-20261120-14",
+    "utc":  "2026-11-20T02:53:40.9837860Z",
+    "status":  "P2_FOURTEENTH_OFFLINE_CONTEXT_PASS",
+    "computer":  "DESKTOP-NTBK127",
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "elevated":  false,
+                    "psVersion":  "5.1.26100.9818",
+                    "apartment":  "STA",
+                    "effectivePolicy":  "Restricted",
+                    "processPolicy":  null,
+                    "scopes":  [
+                                   {
+                                       "scope":  "MachinePolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "UserPolicy",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "Process",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "CurrentUser",
+                                       "policy":  "Undefined"
+                                   },
+                                   {
+                                       "scope":  "LocalMachine",
+                                       "policy":  "Undefined"
+                                   }
+                               ]
+                },
+    "network":  [
+                    {
+                        "name":  "Ethernet0",
+                        "status":  "Disconnected"
+                    }
+                ],
+    "candidateProcesses":  [
+
+                           ],
+    "productStarts":  0,
+    "uiaSamples":  0,
+    "networkChanged":  false,
+    "diagnosticGuestRootExists":  false,
+    "outputRootExists":  false,
+    "flatEvidenceFiles":  [
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-paths.json",
+                                  "bytes":  239210,
+                                  "sha256":  "fd647a7c4e4bee46125077e22746b4a8b0c287d946ad3a55721c0d2787a22e58"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-collector.ps1",
+                                  "bytes":  5917,
+                                  "sha256":  "aaebebc97b0a1fec88d4c5f27997e10af8c900106473263402ff5e37d94124c4"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-probe.ps1",
+                                  "bytes":  8366,
+                                  "sha256":  "ed2332f52ffaf514f08f5110d4f5c42b58af3c205a21d69bc09da48e16ccb0f4"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-manifest.json",
+                                  "bytes":  813,
+                                  "sha256":  "8f1325f7e169b7103e132884e43bc7e2ff689c624d39ac89a91a5664de5703b4"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-stage-meta.json",
+                                  "bytes":  247,
+                                  "sha256":  "bb6eec2309df261218cfd4543652fb933743c5369fba80fce42f8db55b943f02"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-measurement.claim.json",
+                                  "bytes":  230,
+                                  "sha256":  "7878d6048f481616a5322e59e185e8f725038bcf0f76be012c9abe3e0025d318"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result.json",
+                                  "bytes":  624372,
+                                  "sha256":  "e723847d5e19fb574a007dd30e19041e9184ab0cba54a31cf0da8e72c3ac6f14"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result-meta.json",
+                                  "bytes":  227,
+                                  "sha256":  "9c77da156b16a542828da97ea5615790d55ffb23e3c76aaf05056248f75042f8"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-task.xml",
+                                  "bytes":  3645,
+                                  "sha256":  "9e800e5eccc69ad908890a8798ccb185c9ab12b7828a146cc125b89116f65e94"
+                              },
+                              {
+                                  "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-cleanup.json",
+                                  "bytes":  419,
+                                  "sha256":  "3269a4c218133834c844a82be0d9c8f5850389253fc2a5bf496b63852521b304"
+                              }
+                          ],
+    "error":  null
+}

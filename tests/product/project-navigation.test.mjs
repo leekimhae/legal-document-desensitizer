@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -166,6 +167,21 @@ test('WB08 P2 seventeenth tools and execution receipts are tracked at their orig
   assert.deepEqual(git('check-attr', 'text', '--', ...files).split(/\r?\n/u), files.map(name => name + ': text: unset'));
   const transient = ['replay.tmp', 'network-prerequisite/replay.tmp', `${diagnostic}replay.tmp`].map(name => directory + name);
   assert.deepEqual(git('check-ignore', '--no-index', '--', ...transient).split(/\r?\n/u), transient);
+});
+
+test('WB08 P3 readiness has a separate source and local verification trail with frozen P1', () => {
+  const report = 'docs/verification/WB08-P3-就绪树最小工具修复与本机验证-20261120.md';
+  const frozen = 'tools/wb08/r4-round17/initial-readiness.ps1';
+  const module = 'tools/wb08/r4-round18/initial-readiness-p3.ps1';
+  const p3Test = 'tests/product/wb08-r4-p3-readiness.test.mjs';
+  const tracked = execFileSync('git', ['ls-files', '--', module, p3Test],
+    {cwd: root, encoding: 'utf8'}).trim().split(/\r?\n/u);
+  assert.deepEqual(tracked, [p3Test, module]);
+  const p1Digest = createHash('sha256').update(readFileSync(resolve(root, frozen))).digest('hex');
+  assert.equal(p1Digest, '6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850');
+  assert.ok(read(report).includes(`](../../${module})`));
+  assert.ok(read(report).includes(`](../../${p3Test})`));
+  assert.ok(read('docs/操作日志.md').includes(`](verification/${report.split('/').at(-1)})`));
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

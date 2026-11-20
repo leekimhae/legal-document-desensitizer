@@ -57,9 +57,23 @@ function New-P2RecorderNativeEntryCallbacks($Config,$Provider=$null,[scriptblock
  $ErrorActionPreference='Stop'
  $install=Read-P2RecorderProperty $Config 'install'
  if($install-isnot[string]-or!$install-or![IO.Path]::IsPathRooted($install)){throw 'P2_NATIVE_ENTRY_INSTALL_REQUIRED'}
- if($null-eq$Provider){$Provider=New-P2NativeProvider $Config $null -ModuleRoot $ModuleRoot}
+ $ownsProvider=$null-eq$Provider
+ if($ownsProvider){$Provider=New-P2NativeProvider $Config $null -ModuleRoot $ModuleRoot}
  if($Provider-isnot[Collections.IDictionary]){throw 'P2_NATIVE_ENTRY_PROVIDER_REQUIRED'}
  foreach($name in @('Pin','Metadata','Release','Remaining')){if($Provider[$name]-isnot[scriptblock]){throw 'P2_NATIVE_ENTRY_PROVIDER_REQUIRED'}}
+ if($ownsProvider-and$Provider.Contains('MetadataWarmup')){
+  $warmup=$Provider['MetadataWarmup']
+  if($warmup-isnot[scriptblock]){throw 'P2_NATIVE_ENTRY_WARMUP_CONTRACT'}
+  try{
+   $ready=& $warmup
+   if(!(Test-P2RecorderTrue $ready)){throw 'P2_NATIVE_ENTRY_WARMUP_UNPROVEN'}
+  }catch{
+   $failure=$_
+   # Give the provider's normal recovery path a chance to release temporary resources.
+   try{$null=& $Provider['Remaining']}catch{}
+   throw $failure
+  }
+ }
  if($null-eq$StartEntry) {
   $StartEntry={param($directory)
    Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\cmd.exe') -WorkingDirectory $directory -ArgumentList '/d /c start-portable.cmd' -WindowStyle Hidden -PassThru

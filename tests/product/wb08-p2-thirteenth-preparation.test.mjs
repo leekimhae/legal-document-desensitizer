@@ -17,6 +17,7 @@ const exits = ['01', '02', '03'].map(id => 'p2-exit-measurement-20261119-' + id)
 const exitPaths = ['received/result.json', 'received/measurement.claim.json', 'received/cleanup.json',
   'received/task.xml', 'tools/manifest.json'];
 const run = 'p2-readiness-diag-20261119-13';
+const deployedTools = path.join(root, run, 'tools');
 const task = 'WB08-P2-READINESS-DIAG-20261119-13';
 const guestBase = 'C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks';
 const guestRoot = path.win32.join(guestBase, run);
@@ -45,9 +46,11 @@ function fixture(t) {
   return copy;
 }
 
-test('local audit binds the thirteenth manifest and archives without changing the execution archive', () => {
+test('the thirteenth audit replays the pinned sources without changing the execution archive', t => {
   const directory = prepare.snapshotTrees([root]);
-  const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
+  const {mirror, script} = fixture(t);
+  const before = prepare.snapshotTrees([mirror]);
+  const result = node([script, 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.deepEqual(JSON.parse(result.stdout), {
     run, sources:13, protectedRoots:46, protectionPaths:899, flatEvidenceFiles:10,
@@ -64,6 +67,7 @@ test('local audit binds the thirteenth manifest and archives without changing th
     },
     vmActions:0,
   });
+  assert.deepEqual(prepare.snapshotTrees([mirror]), before);
   assert.deepEqual(prepare.snapshotTrees([root]), directory);
 });
 
@@ -109,7 +113,7 @@ test('the manifest binds the reviewed Git blobs and all five unchanged archived 
     assert.equal(pinnedFile, path.join(copy.recorderTools, name));
     const bytes = fs.readFileSync(pinnedFile);
     assert.equal(prepare.digest(bytes), sha256);
-    assert.deepEqual(fs.readFileSync(path.join('tools/wb08/p2-recorder', name)), bytes);
+    assert.deepEqual(fs.readFileSync(path.join(deployedTools, name)), bytes);
     assert.equal(manifest.files.find(row => row.name === name).sha256, sha256);
     fs.appendFileSync(pinnedFile, '\n');
     assert.throws(auditInputs, {message:'P2_INPUT_PIN ' + name});

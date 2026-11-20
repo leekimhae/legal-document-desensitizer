@@ -88,6 +88,34 @@ test('capture proceeds before handoff and reconciles exactly matching independen
  const r=ps(`$r=Start-Fixture;$launch={param($Permit)$f.Launches++;$f.Phase=2;Wait-Fixture {$f.WorkerPins-ge3};@{launcher=(Caller-Node);pin=(Caller-Pin)}};$result=Invoke-P2RecorderEntryBridge $r $launch $release;Wait-Fixture {(Get-P2RecorderRunnerReport $r).status-cne'CAPTURING'};$report=Get-P2RecorderRunnerReport $r;$stop=Stop-P2RecorderRunner $r;@{result=$result;report=$report;workerPins=$f.WorkerPins;releases=$f.ReleaseCalls;callerReleases=$f.CallerReleases;stop=$stop}|ConvertTo-Json -Depth 20`);
  assert.equal(r.result.report.lastHandoffAccepted,true);assert.equal(r.report.status,'CAPTURED',JSON.stringify(r.report.failure));assert.equal(r.report.guiCandidate.mainPid,72);assert.equal(r.workerPins,3);assert.equal(r.releases,4);assert.equal(r.callerReleases,0);safe(r);
 });
+test('duplicate CMD adoption retains both kinds of existing proof for the same process instance',()=>{
+ const r=ps(String.raw`
+$f.CmdBorn='2026-11-17T00:00:00.0000000Z'
+$checked='2026-11-17T00:00:00.0200000Z';$exit='2026-11-17T00:00:00.0100000Z'
+$provider=@{Clock={[long]9};Release={param($pin)$f.ReleaseCalls++;$true}}
+$rows=@(foreach($kind in @('not-checked','live','exited')){
+ $state=New-P2RecorderState $config
+ $state.status='CAPTURING';$state.captureStart=[long]0;$state.lastFrame=[long]7;$state.permit='fixture-permit'
+ $workerPin=Caller-Pin;$workerPin.PrivateTag='worker'
+ $old=ConvertTo-P2RecorderNode $state (Caller-Node) $workerPin $null
+ if($kind-cne'not-checked'){
+  $old.exitSource='RETAINED_QUERY_PIN_EXIT_CONTRACT';$old.exitCheckedUtc=$checked
+  $old.exited=$kind-ceq'exited';if($old.exited){$old.exitUtc=$exit}
+ }
+ $state.nodes.Add($old);$state.pins['90']=@{pin=$workerPin;node=$old;released=$false}
+ $callerPin=Caller-Pin
+ Set-P2RecorderRunnerOwnedLauncher $state $provider 'fixture-permit' (Caller-Node) $callerPin
+ $node=$state.launcher
+ @{accepted=$state.lastHandoffAccepted;count=$state.nodes.Count;workerReleased=!$old.pinRetained;
+   callerOwned=[object]::ReferenceEquals($state.pins['90'].pin,$callerPin);proof=@($node.exited,$node.exitUtc,$node.exitCheckedUtc,$node.exitSource)}
+})
+@{rows=$rows;releases=$f.ReleaseCalls}|ConvertTo-Json -Depth 8
+`);
+ const proofs=[[null,null,null,'NOT_CHECKED'],[false,null,'2026-11-17T00:00:00.0200000Z','RETAINED_QUERY_PIN_EXIT_CONTRACT'],
+  [true,'2026-11-17T00:00:00.0100000Z','2026-11-17T00:00:00.0200000Z','RETAINED_QUERY_PIN_EXIT_CONTRACT']];
+ assert.deepEqual(r.rows,proofs.map(proof=>({accepted:true,count:1,workerReleased:true,callerOwned:true,proof})));
+ assert.equal(r.releases,3);
+});
 test('duplicate CMD release failure rejects caller pin and retains resources for a normal Stop retry',()=>{
  const r=ps(`$r=Start-Fixture;$launch={param($Permit)$f.Launches++;$f.Phase=1;Wait-Fixture {$f.WorkerPins-ge1};$f.FailRelease=$true;@{launcher=(Caller-Node);pin=(Caller-Pin)}};$result=Invoke-P2RecorderEntryBridge $r $launch $release;$failed=Stop-P2RecorderRunner $r;$f.FailRelease=$false;$stopped=Stop-P2RecorderRunner $r;$again=Stop-P2RecorderRunner $r;$restartRejected=$false;try{$null=Request-P2RecorderRunnerPermit $r $result.report.generation}catch{$restartRejected=$true};@{result=$result;failed=$failed;stopped=$stopped;again=$again;callerReleases=$f.CallerReleases;workerReleases=$f.CallerWorkerReleases;restartRejected=$restartRejected}|ConvertTo-Json -Depth 20`);
  assert.equal(r.result.report.lastHandoffAccepted,false);assert.equal(r.result.report.status,'BLOCKED');assert.equal(r.callerReleases,1);assert.equal(r.workerReleases,0);assert.equal(r.failed.cleanup.verified,false);assert.equal(r.stopped.cleanup.verified,true);assert.equal(r.again.cleanup.verified,true);assert.equal(r.restartRejected,true);safe(r);

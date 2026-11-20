@@ -140,6 +140,40 @@ test('default callbacks retain the exact original hidden cmd command through inj
  assert.equal(r.launch.arguments,'/d /c start-portable.cmd');assert.equal(r.launch.working,'C:\\fixture');assert.equal(r.launch.style,'Hidden');assert.equal(r.launch.passThru,true);assert.ok(r.launch.file.toLowerCase().endsWith('\\system32\\cmd.exe'));assert.equal(r.disposes,1);assert.equal(r.moduleRoot,'C:\\fixture-tools');
 });
 
+test('the caller warms its default provider once before requesting a permit',()=>{
+ const r=run(String.raw`
+$provider.MetadataWarmup={$f.calls.Add('warmup');$true}.GetNewClosure()
+$script:fixtureProvider=$provider
+function New-P2NativeProvider($c,$dependencies,[string]$ModuleRoot){$script:fixtureProvider}
+$callbacks=New-P2RecorderNativeEntryCallbacks $config $null $start
+$before=@{calls=@($f.calls.ToArray());permits=$runner.permits;starts=$f.starts}
+$null=Invoke-P2RecorderLegacyEntry $runner $config 'p2-readiness-diag-20990101-99' $callbacks
+@{before=$before;permits=$runner.permits;starts=$f.starts;warmups=@($f.calls|Where-Object{$_-ceq'warmup'}).Count}|ConvertTo-Json -Depth 6
+`);
+ assert.deepEqual(r,{before:{calls:['warmup'],permits:0,starts:0},permits:1,starts:1,warmups:1});
+});
+
+test('a rejected default caller warmup refuses entry and checks provider recovery',()=>{
+ const r=run(String.raw`
+$provider.MetadataWarmup={$f.calls.Add('warmup');$false}.GetNewClosure()
+$script:fixtureProvider=$provider
+function New-P2NativeProvider($c,$dependencies,[string]$ModuleRoot){$script:fixtureProvider}
+$reason=$null
+try{$null=Invoke-P2RecorderLegacyEntry $runner $config 'p2-readiness-diag-20990101-99'}catch{$reason=$_.Exception.Message}
+@{reason=$reason;calls=@($f.calls.ToArray());permits=$runner.permits;starts=$f.starts}|ConvertTo-Json -Depth 6
+`);
+ assert.deepEqual(r,{reason:'P2_NATIVE_ENTRY_WARMUP_UNPROVEN',calls:['warmup','remaining'],permits:0,starts:0});
+});
+
+test('explicitly supplied caller providers retain caller-managed warmup',()=>{
+ const r=run(String.raw`
+$provider.MetadataWarmup={throw 'PRIVATE_NOT_DEFAULT'}
+$callbacks=New-P2RecorderNativeEntryCallbacks $config $provider $start
+@{launch=($callbacks.LaunchAndPin-is[scriptblock]);calls=@($f.calls.ToArray())}|ConvertTo-Json -Depth 6
+`);
+ assert.deepEqual(r,{launch:true,calls:[]});
+});
+
 test('the native entry module has definitions only and no claims samples writes or force-stop APIs',()=>{
  assert.ok(fs.existsSync(source),'P2_NATIVE_ENTRY_NOT_IMPLEMENTED');
  const text=fs.readFileSync(source,'utf8');

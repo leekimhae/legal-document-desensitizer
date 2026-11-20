@@ -384,7 +384,7 @@ namespace Wb08.P2Recorder
             return Regex.IsMatch(line, "^\\s*(?:\"" + exe + "\"|" + exe + ")\\s+/d\\s+/c\\s+start-portable\\.cmd\\s*$");
         }
 
-        // The provider calls this after validating the retained metadata and snapshot row.
+        // The provider calls this after validating the retained metadata and any supplied snapshot row.
         private static Hashtable TryCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd)
         {
             string exe = (string)value["exe"], line = (string)value["commandLine"];
@@ -400,7 +400,8 @@ namespace Wb08.P2Recorder
 
         public static Hashtable TryBoundCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd, PSObject row)
         {
-            if (row == null || !String.Equals((string)value["exe"], cmd, StringComparison.OrdinalIgnoreCase)) return null;
+            if (!String.Equals((string)value["exe"], cmd, StringComparison.OrdinalIgnoreCase)) return null;
+            if (row == null) return TryCmdMetadata(value, pin, birth, cmd);
             object pid, parent, name;
             var table = row.BaseObject as Hashtable;
             if (table != null && table.GetType() == typeof(Hashtable))
@@ -422,11 +423,11 @@ namespace Wb08.P2Recorder
         }
 
         // The fast path accepts only a fully validated CMD projection with a
-        // native pin and a plain snapshot row. Let the recorder diagnose all other inputs.
+        // native pin. The caller handoff has no snapshot row of its own.
         public static OrderedDictionary TryCmdNode(Hashtable metadata, QueryPin pin, Hashtable row,
             string account, long session, string systemRoot, long observedMs)
         {
-            if (metadata.GetType() != typeof(Hashtable) || row.GetType() != typeof(Hashtable) ||
+            if (metadata.GetType() != typeof(Hashtable) || (row != null && row.GetType() != typeof(Hashtable)) ||
                 !String.Equals(metadata["role"] as string, "CMD", StringComparison.Ordinal) ||
                 !String.Equals(metadata["argumentKind"] as string, "START_PORTABLE", StringComparison.Ordinal))
                 return null;
@@ -435,16 +436,18 @@ namespace Wb08.P2Recorder
             string birth = metadata["startedUtc"] as string, exe = metadata["exe"] as string;
             object handle = metadata["handle"], visible = metadata["visible"];
             DateTime born;
-            if (!(pid is int) || (int)pid <= 0 || (int)pid != pin.Pid || !Object.Equals(pid, row["pid"]) ||
-                !(parent is int) || (int)parent < 0 || !Object.Equals(parent, row["parentPid"]) ||
+            if (!(pid is int) || (int)pid <= 0 || (int)pid != pin.Pid ||
+                !(parent is int) || (int)parent < 0 ||
                 birth == null || birth != pin.StartedUtc ||
                 !DateTime.TryParseExact(birth, "o", CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out born) ||
                 born.Kind != DateTimeKind.Utc ||
                 !String.Equals(metadata["account"] as string, account, StringComparison.Ordinal) ||
                 !(sessionValue is int) || (int)sessionValue != session ||
                 exe == null || !String.Equals(exe, System.IO.Path.Combine(systemRoot, @"System32\cmd.exe"), StringComparison.OrdinalIgnoreCase) ||
-                !String.Equals(System.IO.Path.GetFileName(exe), row["name"] as string, StringComparison.OrdinalIgnoreCase) ||
                 !(visible is bool) || (!(handle is int) && !(handle is long)) || Convert.ToInt64(handle) < 0)
+                return null;
+            if (row != null && (!Object.Equals(pid, row["pid"]) || !Object.Equals(parent, row["parentPid"]) ||
+                !String.Equals(System.IO.Path.GetFileName(exe), row["name"] as string, StringComparison.OrdinalIgnoreCase)))
                 return null;
 
             return new OrderedDictionary(StringComparer.OrdinalIgnoreCase) {

@@ -231,6 +231,7 @@ function Read-P2ProviderMetadata($Context,$Pin,$Row,$Warmup=$null){
    # The self pin binds PowerShell. CMD/Electron roles and snapshot rows
    # are evaluated on the real observation.
    if($null-ne$Warmup){return}
+   # The caller's original-entry pin has no snapshot row to bind.
    $cmdMetadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryBoundCmdMetadata($safe,$Pin,$pinStartedUtc,$Context.CmdPath,$Row)
    if($null-ne$cmdMetadata){return $cmdMetadata}
   }else{$safe=& $Context.ReadLegacyBinding $Context $Pin $pinStartedUtc $detail}

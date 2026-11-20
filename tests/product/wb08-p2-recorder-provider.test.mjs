@@ -385,21 +385,32 @@ $last=& $p.Remaining;$again=& $p.Remaining
  safe(r);
 });
 
-test('native CMD metadata fast path requires a bound row and an exact approved invocation',()=>{
- const result=run(retainedFixture+String.raw`
+test('native CMD metadata uses the fast path with or without a snapshot row and keeps the invocation bound',()=>{
+ const result=run(String.raw`
+$originalProjection=(Get-Command ConvertTo-P2ProviderMetadataReceipt -CommandType Function).ScriptBlock
+$calls=@{fallback=0}
+function ConvertTo-P2ProviderMetadataReceipt($context,$held,$observation,$safe,$birth,$detail){
+ $calls.fallback++
+ & $originalProjection $context $held $observation $safe $birth $detail
+}
+`+retainedFixture+String.raw`
 $cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
 $api.ImageValue=$cmd;$api.CommandValue='"'+$cmd+'" /d /c start-portable.cmd';$row.name='cmd.exe'
 try{
  $accepted=& $p.Metadata $pin $row
+ $caller=& $p.Metadata $pin $null
+ $successFallbacks=$calls.fallback
  $failures=@(foreach($mode in @('parent','argument')){
   $candidate=$row.Clone()
-  if($mode-ceq'parent'){$candidate.parentPid++}else{$api.CommandValue+=' PRIVATE_UNAPPROVED'}
+  if($mode-ceq'parent'){$candidate.parentPid++}else{$api.CommandValue+=' PRIVATE_UNAPPROVED';$candidate=$null}
   try{$null=& $p.Metadata $pin $candidate;throw 'FIXTURE_ACCEPTED_DRIFT'}
   catch{& $p.MetadataFailureLookup $_}
  })
 }finally{$null=& $p.Release $pin}
-@{accepted=$accepted;failures=$failures;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
+@{accepted=$accepted;caller=$caller;successFallbacks=$successFallbacks;failures=$failures;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 8
 `);
+ assert.deepEqual(result.caller,result.accepted);
+ assert.equal(result.successFallbacks,0);
  assert.deepEqual(Object.keys(result.accepted).sort(),
    ['account','argumentKind','exe','handle','mainPid','parentPid','role','session','startedUtc','visible']);
  assert.deepEqual([result.accepted.role,result.accepted.argumentKind,result.accepted.parentPid],['CMD','START_PORTABLE',90]);
@@ -554,6 +565,35 @@ try{
   {reason:'P2_RECORDER_IDENTITY_INVALID',field:'BIRTH_UTC'},
   {reason:'P2_RECORDER_ROLE_INVALID',field:'ARGUMENT_KIND'},
  ]);
+});
+
+test('native CMD handoff uses the compiled projection and rejects invalid metadata without a row',()=>{
+ const result=run(create+String.raw`
+$pin=& $p.Pin @{pid=71}
+$s=@{config=$config;stage='HANDOFF';lastClock=[long]19}
+$cmd=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
+$meta=@{mainPid=71;startedUtc=$pin.StartedUtc;parentPid=90;account=$config.account;session=1;exe=$cmd;role='CMD';argumentKind='START_PORTABLE';handle=[long]0;visible=$false}
+$fallback=(Get-Command ConvertTo-P2RecorderNodeWithDiagnostics -CommandType Function).ScriptBlock
+$calls=@{fallback=0}
+function ConvertTo-P2RecorderNodeWithDiagnostics($state,$value,$held,$row){
+ $calls.fallback++
+ & $fallback $state $value $held $row
+}
+try {
+ $node=ConvertTo-P2RecorderNode $s $meta $pin $null
+ $successFallbacks=$calls.fallback
+ $failures=@(foreach($field in @('mainPid','parentPid','startedUtc','account','session','exe','argumentKind','handle','visible')){
+  $invalid=$meta.Clone();$invalid[$field]=$null
+  try{$null=ConvertTo-P2RecorderNode $s $invalid $pin $null; 'ACCEPTED'}catch{$_.Exception.Message}
+ })
+ @{node=$node;successFallbacks=$successFallbacks;failures=$failures}|ConvertTo-Json -Depth 7
+}finally{$null=& $p.Release $pin}
+`);
+ assert.equal(result.successFallbacks,0);
+ assert.deepEqual([result.node.role,result.node.mainPid,result.node.observedMs,result.node.exitSource],['CMD',71,19,'NOT_CHECKED']);
+ assert.deepEqual(result.failures,['P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_IDENTITY_INVALID',
+  'P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_IDENTITY_INVALID',
+  'P2_RECORDER_IDENTITY_INVALID','P2_RECORDER_IDENTITY_INVALID']);
 });
 
 test('injected CIM and window properties are read once and only validated values are projected',()=>{

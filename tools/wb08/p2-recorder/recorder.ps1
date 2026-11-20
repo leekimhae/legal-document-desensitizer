@@ -182,7 +182,7 @@ function New-P2RecorderState($Config){
  [ordered]@{config=$c;generation=[guid]::NewGuid().ToString();status='NEW';failure=$null;metadataDiagnostic=$null;exitDiagnostic=$null;stage='NEW';activePid=$null;lastClock=$null;lastFrame=$null;baselineRowAuditMs=0;readyMs=$null;captureStart=$null;frameCount=0;permit=$null;permitUsed=$false;launcher=$null;lastHandoffAccepted=$false;pins=@{};nodes=[Collections.Generic.List[object]]::new();records=[Collections.Generic.List[object]]::new();guiCandidate=$null;stopped=$false;cleanup=[ordered]@{verified=$false;checked=$false;remaining=$null;errors=@()}}
 }
 function ConvertTo-P2RecorderNode($State,$Metadata,$Pin,$Row){
- if($Metadata-is[hashtable]-and$Row-is[hashtable]-and$null-ne$State.lastClock-and
+ if($Metadata-is[hashtable]-and($null-eq$Row-or$Row-is[hashtable])-and$null-ne$State.lastClock-and
    ('Wb08.P2Recorder.QueryPin'-as[type])-and$Pin-is[Wb08.P2Recorder.QueryPin]){
   $cmd=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdNode($Metadata,$Pin,$Row,$State.config.account,$State.config.session,$env:SystemRoot,$State.lastClock)
   if($null-ne$cmd){return [pscustomobject]$cmd}

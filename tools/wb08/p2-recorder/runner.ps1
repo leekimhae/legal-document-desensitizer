@@ -34,6 +34,7 @@ function Set-P2RecorderRunnerOwnedLauncher($State,$Provider,[string]$Permit,$Lau
   $candidate=ConvertTo-P2RecorderNode $State $Launcher $Pin $null
   if($candidate.role-cne'CMD'){throw 'P2_RUNNER_HANDOFF_REJECTED'}
   $key=[string]$candidate.mainPid
+  $previousExit=$null
   if($State.pins.ContainsKey($key)) {
    $old=$State.pins[$key];if($null-eq$old.node-or$old.released){throw 'P2_RUNNER_DUPLICATE_UNPROVEN'}
    foreach($field in @('mainPid','startedUtc','parentPid','account','session','exe','role','argumentKind')) {
@@ -45,10 +46,18 @@ function Set-P2RecorderRunnerOwnedLauncher($State,$Provider,[string]$Permit,$Lau
    if($ok-isnot[bool]-or!$ok){throw 'P2_RUNNER_DUPLICATE_RELEASE_UNVERIFIED'}
    $old.released=$true;$old.node.pinRetained=$false
    if($State.cleanup.errors.Count-ne$beforeErrors){throw 'P2_RUNNER_DUPLICATE_RELEASE_UNVERIFIED'}
+   if($old.node.exitSource-cne'NOT_CHECKED'){$previousExit=$old.node}
    $null=$State.nodes.Remove($old.node);$State.pins.Remove($key)
   }
   # Ack is supplied exclusively by the recorder after its ownership transfer point.
   Set-P2RecorderLauncher $State $Permit $Launcher $Pin
+  if($null-ne$previousExit-and$null-ne$State.launcher){
+   # The two pins were bound to the same PID and birth time.
+   $State.launcher.exited=$previousExit.exited
+   $State.launcher.exitUtc=$previousExit.exitUtc
+   $State.launcher.exitCheckedUtc=$previousExit.exitCheckedUtc
+   $State.launcher.exitSource=$previousExit.exitSource
+  }
  } catch {Set-P2RecorderFailure $State 'LAUNCHER_REJECTED' 'HANDOFF' $_}
 }
 function Close-P2RecorderRunnerAdmission($Queue,$Shared,$Terminal) {

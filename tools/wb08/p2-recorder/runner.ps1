@@ -146,7 +146,7 @@ function Invoke-P2RecorderRunnerWorker($Config,$Queue,$Wake,$Startup,$Shared,[st
     Set-P2RecorderFailure $state 'RUNNER_COMMAND_UNPROVEN' 'COMMAND' $_
     $command.reply.result=Get-P2RecorderReport $state
    } finally {
-    $command.reply.result=($command.reply.result|ConvertTo-Json -Depth 20|ConvertFrom-Json)
+    # Get-P2RecorderReport already detached the reply from owner state.
     $command.reply.completed=$true;$null=$command.reply.done.Set()
    }
   }

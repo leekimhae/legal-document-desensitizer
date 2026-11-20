@@ -421,6 +421,108 @@ try{
  safe(result);
 });
 
+test('native Electron metadata and nodes cover all approved roles while rejected input keeps diagnostics',()=>{
+ const result=run(String.raw`
+$legacyMetadata=(Get-Command ConvertTo-P2ProviderMetadataReceipt -CommandType Function).ScriptBlock
+$legacyNode=(Get-Command ConvertTo-P2RecorderNodeWithDiagnostics -CommandType Function).ScriptBlock
+$calls=@{metadata=0;node=0}
+function ConvertTo-P2ProviderMetadataReceipt($context,$held,$row,$safe,$birth,$detail){
+ $calls.metadata++; & $legacyMetadata $context $held $row $safe $birth $detail
+}
+function ConvertTo-P2RecorderNodeWithDiagnostics($state,$value,$held,$row){
+ $calls.node++; & $legacyNode $state $value $held $row
+}
+`+retainedFixture+String.raw`
+$config.pollMs=20;$config.maxGapMs=100;$config.maxCaptureMs=1500;$config.maxFrames=50;$config.maxPins=32;$config.maxRecords=200
+$state=New-P2RecorderState $config;$state.lastClock=[long]14;$state.stage='METADATA';$state.metadataDiagnostic=@{}
+$p.NativeCapture=$true
+$cases=@(
+ ('"'+$api.ImageValue+'" "'+(Join-Path $config.install 'tools\portable-start.mjs')+'"')
+ ($api.ImageValue+' '+$config.install)
+ ($api.ImageValue+' --type=renderer')
+ ($api.ImageValue+' --type gpu-process --another-flag')
+ ($api.ImageValue+' --TYPE=UTILITY')
+ ($api.ImageValue+' --type=crashpad-handler')
+)
+$roles=@(foreach($line in $cases){
+ $api.CommandValue=$line
+ $state.pins.Clear();$state.nodes.Clear()
+ # Keep the real compiled candidate loop. Its pin callback returns the fixture's held query pin.
+ $candidateProvider=$p.Clone();$candidateProvider.Pin={$pin}.GetNewClosure()
+ $rows=[Collections.Generic.List[object]]::new();$rows.Add($row)
+ Read-P2RecorderCandidates $state $candidateProvider $rows $false
+ $n=$state.nodes[0];@($n.role,$n.argumentKind) -join '/'
+})
+$fast=$calls.Clone()
+$rejects=@(foreach($mode in @('wrong-parent','unknown-type','case-drift')){
+ $candidate=$row.Clone()
+ if($mode-ceq'wrong-parent'){$candidate.parentPid++}
+ elseif($mode-ceq'unknown-type'){$api.CommandValue=$api.ImageValue+' --type=browser'}
+ else{$api.CommandValue=$api.ImageValue.ToUpperInvariant()+' '+$config.install}
+ try{$null=& $p.Metadata $pin $candidate;throw 'FIXTURE_ACCEPTED_DRIFT'}catch{(& $p.MetadataFailureLookup $_).reasonCode}
+})
+$api.CommandValue=$api.ImageValue+' '+$config.install
+$metadata=& $p.Metadata $pin $row;$metadata.argumentKind='CHROMIUM_CHILD'
+$reason=$null;try{$null=ConvertTo-P2RecorderNode $state $metadata $pin $row}catch{$reason=$_.Exception.Message}
+$null=& $p.Release $pin
+@{roles=$roles;fast=$fast;rejects=$rejects;reason=$reason;fallbacks=$calls;remaining=(&$p.Remaining)}|ConvertTo-Json -Depth 6
+`);
+ assert.deepEqual(result.roles,['BOOTSTRAP/PORTABLE_START','GUI/INSTALL_ROOT',
+  ...Array(4).fill('IGNORE/CHROMIUM_CHILD')]);
+ assert.deepEqual(result.fast,{metadata:0,node:0});
+ assert.deepEqual(result.rejects,['P2_PROVIDER_ROW_RACED','P2_PROVIDER_ROLE_UNAPPROVED','P2_PROVIDER_ROLE_UNAPPROVED']);
+ assert.equal(result.reason,'P2_RECORDER_ROLE_INVALID');
+ assert.deepEqual(result.fallbacks,{metadata:3,node:1});
+ assert.deepEqual(result.remaining,{complete:true,remaining:[],error:null,errors:[]});
+ safe(result);
+});
+
+test('compiled Electron chain handles pending and visible GUI states and delegates all rejected chains',()=>{
+ const result=run(String.raw`
+$fallbackCommand=Get-Command Resolve-P2RecorderChainWithDiagnostics -CommandType Function -ErrorAction SilentlyContinue
+if($null-eq$fallbackCommand){$fallbackCommand=Get-Command Resolve-P2RecorderChain -CommandType Function}
+$legacy=$fallbackCommand.ScriptBlock
+$calls=@{fallback=0}
+function Resolve-P2RecorderChainWithDiagnostics($state){$calls.fallback++; & $legacy $state}
+function Node([int]$id,[int]$parent,$role,[int]$after){
+ [pscustomobject]@{mainPid=$id;parentPid=$parent;role=$role;startedUtc=$t0.AddMilliseconds($after).ToString('o');
+  exitUtc=$null;exitCheckedUtc=$t0.AddMilliseconds(40).ToString('o');exited=$false;handle=[long]0;visible=$false}
+}
+$cases=@(foreach($mode in @('pending','captured','exited-parent','absent-launcher','duplicate','missing-parent','late-birth','early-birth','no-proof')){
+ $cmd=Node 71 1 CMD 5;$bootstrap=Node 72 71 BOOTSTRAP 10;$gui=Node 73 72 GUI 12;$child=Node 74 73 IGNORE 13
+ $items=[Collections.Generic.List[object]]::new();foreach($n in @($cmd,$bootstrap,$gui,$child)){$items.Add($n)}
+ $state=[ordered]@{launcher=$cmd;nodes=$items;status='CAPTURING';stage='EXIT';guiCandidate=$null;failure=$null}
+ if($mode-cne'pending'){$gui.handle=[long]456;$gui.visible=$true}
+ switch($mode){
+  'exited-parent'{$bootstrap.exited=$true;$bootstrap.exitUtc=$t0.AddMilliseconds(12).ToString('o')}
+  'absent-launcher'{$state.launcher=$null}
+  'duplicate'{$items.Add((Node 75 72 GUI 14))}
+  'missing-parent'{$gui.parentPid=90}
+  'late-birth'{$bootstrap.exited=$true;$bootstrap.exitUtc=$t0.AddMilliseconds(11).ToString('o')}
+  'early-birth'{$cmd.startedUtc=$t0.AddMilliseconds(11).ToString('o')}
+  'no-proof'{$bootstrap.exited=$null}
+ }
+ $before=$calls.fallback;$reason=$null
+ try{Resolve-P2RecorderChain $state}catch{$reason=$_.Exception.Message}
+ if($null-ne$state.failure){$reason=$state.failure.code}
+ @{mode=$mode;fallback=$calls.fallback-$before;status=$state.status;pid=$state.guiCandidate.mainPid;reason=$reason;stage=$state.stage}
+})
+@{cases=$cases}|ConvertTo-Json -Depth 6
+`);
+ const byMode=Object.fromEntries(result.cases.map(({mode,...facts})=>[mode,facts]));
+ assert.deepEqual(byMode.pending,{fallback:0,status:'CAPTURING',pid:null,reason:null,stage:'CHAIN'});
+ for(const mode of ['captured','exited-parent']) {
+  assert.deepEqual(byMode[mode],{fallback:0,status:'CAPTURED',pid:73,reason:null,stage:'CHAIN'});
+ }
+ for(const [mode,reason] of Object.entries({
+  'absent-launcher':'P2_RECORDER_LAUNCHER_REQUIRED',duplicate:'P2_RECORDER_ROLE_NOT_UNIQUE',
+  'missing-parent':'PARENT_UNOBSERVED','late-birth':'P2_RECORDER_PARENT_TEMPORAL_UNPROVEN',
+  'early-birth':'P2_RECORDER_PARENT_TEMPORAL_UNPROVEN','no-proof':'P2_RECORDER_PARENT_TEMPORAL_UNPROVEN',
+ })) {
+  assert.deepEqual(byMode[mode],{fallback:1,status:mode==='missing-parent'?'BLOCKED':'CAPTURING',pid:null,reason,stage:'CHAIN'});
+ }
+});
+
 test('retained metadata denies unsafe query and owner fields and releases a token on read failure',()=>{
  const r=run(retainedFixture+String.raw`
 $results=@(foreach($case in @(

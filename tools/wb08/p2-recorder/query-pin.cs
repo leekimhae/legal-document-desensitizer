@@ -310,14 +310,15 @@ namespace Wb08.P2Recorder
                 state["activePid"] = pid;
                 object metadata = CallRecorderSource(state, provider, "Metadata", new object[] { pin, CopyRow(row) }, null, row, onInvalidClock);
                 var native = metadata as Hashtable;
-                var command = native == null ? null : TryCmdNode(native, pin, row, (string)config["account"],
-                    Convert.ToInt64(config["session"]), systemRoot, (long)state["lastClock"]);
+                var fields = native == null ? null : TryNativeNode(native, pin, row, (string)config["account"],
+                    Convert.ToInt64(config["session"]), systemRoot, Unwrap(config["nativeElectronPath"]) as string,
+                    (long)state["lastClock"]);
                 object node;
-                if (command == null) node = diagnoseNode.InvokeReturnAsIs(state, metadata, pin, row);
+                if (fields == null) node = diagnoseNode.InvokeReturnAsIs(state, metadata, pin, row);
                 else
                 {
                     var projected = new PSObject();
-                    foreach (DictionaryEntry field in command)
+                    foreach (DictionaryEntry field in fields)
                         projected.Properties.Add(new PSNoteProperty((string)field.Key, field.Value));
                     node = projected;
                 }
@@ -384,24 +385,33 @@ namespace Wb08.P2Recorder
             return Regex.IsMatch(line, "^\\s*(?:\"" + exe + "\"|" + exe + ")\\s+/d\\s+/c\\s+start-portable\\.cmd\\s*$");
         }
 
-        // The provider calls this after validating the retained metadata and any supplied snapshot row.
-        private static Hashtable TryCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd)
+        private static bool MatchesElectronArgument(string line, string prefix, string argument)
         {
-            string exe = (string)value["exe"], line = (string)value["commandLine"];
-            if (!String.Equals(exe, cmd, StringComparison.OrdinalIgnoreCase) ||
-                String.IsNullOrWhiteSpace(line) || !MatchesCmdRole(line, cmd)) return null;
-            return new Hashtable(StringComparer.OrdinalIgnoreCase) {
-                { "mainPid", pin.Pid }, { "startedUtc", birth }, { "parentPid", value["parentPid"] },
-                { "account", value["account"] }, { "session", value["session"] }, { "exe", exe },
-                { "role", "CMD" }, { "argumentKind", "START_PORTABLE" },
-                { "handle", value["handle"] }, { "visible", value["visible"] }
-            };
+            string escaped = Regex.Escape(argument);
+            return Regex.IsMatch(line, prefix + "(?:\"" + escaped + "\"|" + escaped + ")\\s*$");
         }
 
-        public static Hashtable TryBoundCmdMetadata(Hashtable value, QueryPin pin, string birth, string cmd, PSObject row)
+        private static string ArgumentKind(string role)
         {
-            if (!String.Equals((string)value["exe"], cmd, StringComparison.OrdinalIgnoreCase)) return null;
-            if (row == null) return TryCmdMetadata(value, pin, birth, cmd);
+            switch (role)
+            {
+                case "CMD": return "START_PORTABLE";
+                case "BOOTSTRAP": return "PORTABLE_START";
+                case "GUI": return "INSTALL_ROOT";
+                case "IGNORE": return "CHROMIUM_CHILD";
+                default: return null;
+            }
+        }
+
+        private static object Note(PSObject value, string field)
+        {
+            var property = value.Properties[field] as PSNoteProperty;
+            return property == null ? null : property.Value;
+        }
+
+        private static bool MatchesBoundRow(PSObject row, Hashtable value, string imageName)
+        {
+            if (row == null) return true;
             object pid, parent, name;
             var table = row.BaseObject as Hashtable;
             if (table != null && table.GetType() == typeof(Hashtable))
@@ -410,27 +420,59 @@ namespace Wb08.P2Recorder
             }
             else if (row.BaseObject is PSCustomObject)
             {
-                var pidProperty = row.Properties["pid"] as PSNoteProperty;
-                var parentProperty = row.Properties["parentPid"] as PSNoteProperty;
-                var nameProperty = row.Properties["name"] as PSNoteProperty;
-                if (pidProperty == null || parentProperty == null || nameProperty == null) return null;
-                pid = pidProperty.Value; parent = parentProperty.Value; name = nameProperty.Value;
+                pid = Note(row, "pid"); parent = Note(row, "parentPid"); name = Note(row, "name");
             }
-            else return null;
-            if (!Object.Equals(pid, value["pid"]) || !Object.Equals(parent, value["parentPid"]) ||
-                !String.Equals(name as string, "cmd.exe", StringComparison.OrdinalIgnoreCase)) return null;
-            return TryCmdMetadata(value, pin, birth, cmd);
+            else return false;
+            return Object.Equals(pid, value["pid"]) && Object.Equals(parent, value["parentPid"]) &&
+                String.Equals(name as string, imageName, StringComparison.OrdinalIgnoreCase);
         }
 
-        // The fast path accepts only a fully validated CMD projection with a
-        // native pin. The caller handoff has no snapshot row of its own.
-        public static OrderedDictionary TryCmdNode(Hashtable metadata, QueryPin pin, Hashtable row,
-            string account, long session, string systemRoot, long observedMs)
+        // The provider has already validated the typed metadata against the retained pin.
+        public static Hashtable TryBoundNativeMetadata(Hashtable value, QueryPin pin, string birth,
+            string cmd, string electron, string portable, string install, PSObject row)
         {
-            if (metadata.GetType() != typeof(Hashtable) || (row != null && row.GetType() != typeof(Hashtable)) ||
-                !String.Equals(metadata["role"] as string, "CMD", StringComparison.Ordinal) ||
-                !String.Equals(metadata["argumentKind"] as string, "START_PORTABLE", StringComparison.Ordinal))
-                return null;
+            string exe = value["exe"] as string, line = value["commandLine"] as string;
+            if (exe == null || String.IsNullOrWhiteSpace(line)) return null;
+            string role;
+            if (String.Equals(exe, cmd, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!MatchesBoundRow(row, value, "cmd.exe") || !MatchesCmdRole(line, cmd)) return null;
+                role = "CMD";
+            }
+            else
+            {
+                if (!String.Equals(exe, electron, StringComparison.OrdinalIgnoreCase) ||
+                    String.IsNullOrEmpty(portable) || String.IsNullOrEmpty(install) ||
+                    !MatchesBoundRow(row, value, "electron.exe")) return null;
+                string escaped = Regex.Escape(electron);
+                string prefix = "^\\s*(?:\"" + escaped + "\"|" + escaped + ")\\s+";
+                if (MatchesElectronArgument(line, prefix, portable)) role = "BOOTSTRAP";
+                else if (MatchesElectronArgument(line, prefix, install)) role = "GUI";
+                else if (Regex.IsMatch(line, prefix) && Regex.IsMatch(line,
+                    "(?i)(?:^|\\s)--type(?:=|\\s)(?:renderer|gpu-process|utility|crashpad-handler)(?:\\s|$)")) role = "IGNORE";
+                else return null;
+            }
+
+            return new Hashtable(StringComparer.OrdinalIgnoreCase) {
+                { "mainPid", pin.Pid }, { "startedUtc", birth }, { "parentPid", value["parentPid"] },
+                { "account", value["account"] }, { "session", value["session"] }, { "exe", exe },
+                { "role", role }, { "argumentKind", ArgumentKind(role) },
+                { "handle", value["handle"] }, { "visible", value["visible"] }
+            };
+        }
+
+        public static OrderedDictionary TryNativeNode(Hashtable metadata, QueryPin pin, Hashtable row,
+            string account, long session, string systemRoot, string electron, long observedMs)
+        {
+            if (metadata.GetType() != typeof(Hashtable) || (row != null && row.GetType() != typeof(Hashtable))) return null;
+            string role = metadata["role"] as string, kind = ArgumentKind(role);
+            if (kind == null || !String.Equals(metadata["argumentKind"] as string, kind, StringComparison.Ordinal)) return null;
+            string expectedExe = electron;
+            if (role == "CMD")
+            {
+                if (String.IsNullOrEmpty(systemRoot)) return null;
+                expectedExe = System.IO.Path.Combine(systemRoot, @"System32\cmd.exe");
+            }
 
             object pid = metadata["mainPid"], parent = metadata["parentPid"], sessionValue = metadata["session"];
             string birth = metadata["startedUtc"] as string, exe = metadata["exe"] as string;
@@ -443,7 +485,7 @@ namespace Wb08.P2Recorder
                 born.Kind != DateTimeKind.Utc ||
                 !String.Equals(metadata["account"] as string, account, StringComparison.Ordinal) ||
                 !(sessionValue is int) || (int)sessionValue != session ||
-                exe == null || !String.Equals(exe, System.IO.Path.Combine(systemRoot, @"System32\cmd.exe"), StringComparison.OrdinalIgnoreCase) ||
+                exe == null || !String.Equals(exe, expectedExe, StringComparison.OrdinalIgnoreCase) ||
                 !(visible is bool) || (!(handle is int) && !(handle is long)) || Convert.ToInt64(handle) < 0)
                 return null;
             if (row != null && (!Object.Equals(pid, row["pid"]) || !Object.Equals(parent, row["parentPid"]) ||
@@ -452,12 +494,59 @@ namespace Wb08.P2Recorder
 
             return new OrderedDictionary(StringComparer.OrdinalIgnoreCase) {
                 { "mainPid", pid }, { "startedUtc", birth }, { "parentPid", parent }, { "account", account },
-                { "session", sessionValue }, { "exe", exe }, { "role", "CMD" }, { "argumentKind", "START_PORTABLE" },
+                { "session", sessionValue }, { "exe", exe }, { "role", role }, { "argumentKind", kind },
                 { "handle", handle }, { "visible", visible },
                 { "pinSource", "PROVIDER_QUERY_PIN_BEFORE_METADATA" }, { "pinRetained", true },
                 { "pinRetainedAtObservation", true }, { "observedMs", observedMs }, { "exitUtc", null },
                 { "exitCheckedUtc", null }, { "exitSource", "NOT_CHECKED" }, { "exited", null }
             };
+        }
+
+        private static bool HasProvenParent(PSObject child, PSObject parent)
+        {
+            if (parent == null) return false;
+            object id = Note(parent, "mainPid"), exited = Note(parent, "exited");
+            DateTime born, parentBorn, parentBound;
+            return id is int && Object.Equals(Note(child, "parentPid"), id) && exited is bool &&
+                TryUtc(Note(child, "startedUtc"), out born) && TryUtc(Note(parent, "startedUtc"), out parentBorn) &&
+                TryUtc(Note(parent, (bool)exited ? "exitUtc" : "exitCheckedUtc"), out parentBound) &&
+                born >= parentBorn && born <= parentBound;
+        }
+
+        // Reportable failures are handled by PowerShell on the original state.
+        public static bool TryResolveChain(OrderedDictionary state)
+        {
+            var launcher = state["launcher"] as PSObject;
+            var nodes = state["nodes"] as List<object>;
+            if (launcher == null || nodes == null) return false;
+            PSObject cmd = null, bootstrap = null, gui = null;
+            foreach (object entry in nodes)
+            {
+                var node = entry as PSObject;
+                if (node == null) return false;
+                switch (Note(node, "role") as string)
+                {
+                    case "CMD": if (cmd != null) return false; cmd = node; break;
+                    case "BOOTSTRAP": if (bootstrap != null) return false; bootstrap = node; break;
+                    case "GUI": if (gui != null) return false; gui = node; break;
+                    case "IGNORE": break;
+                    default: return false;
+                }
+            }
+            if (!Object.ReferenceEquals(cmd, launcher) ||
+                (bootstrap != null && !HasProvenParent(bootstrap, cmd)) ||
+                (gui != null && !HasProvenParent(gui, bootstrap))) return false;
+            if (gui == null) return true;
+
+            object visible = Note(gui, "visible"), exited = Note(gui, "exited");
+            long handle;
+            if (!(visible is bool) || !(exited is bool) || !TryClock(Note(gui, "handle"), out handle)) return false;
+            if (handle > 0 && (bool)visible && !(bool)exited)
+            {
+                state["guiCandidate"] = gui;
+                state["status"] = "CAPTURED";
+            }
+            return true;
         }
     }
 

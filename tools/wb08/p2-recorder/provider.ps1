@@ -232,8 +232,9 @@ function Read-P2ProviderMetadata($Context,$Pin,$Row,$Warmup=$null){
    # are evaluated on the real observation.
    if($null-ne$Warmup){return}
    # The caller's original-entry pin has no snapshot row to bind.
-   $cmdMetadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryBoundCmdMetadata($safe,$Pin,$pinStartedUtc,$Context.CmdPath,$Row)
-   if($null-ne$cmdMetadata){return $cmdMetadata}
+   $nativeMetadata=[Wb08.P2Recorder.NativeRecorderProjection]::TryBoundNativeMetadata($safe,$Pin,$pinStartedUtc,
+    $Context.CmdPath,$Context.ElectronPath,$Context.PortablePath,$Context.install,$Row)
+   if($null-ne$nativeMetadata){return $nativeMetadata}
   }else{$safe=& $Context.ReadLegacyBinding $Context $Pin $pinStartedUtc $detail}
   & $Context.ProjectMetadata $Context $Pin $Row $safe $pinStartedUtc $detail
  } catch {& $Context.Annotate $_ $detail $Context.Projection.Store;throw}
@@ -397,6 +398,12 @@ function New-P2NativeProvider($Config,$Dependencies=$null,[string]$ModuleRoot=(J
  $exitReader=$context.ReadExit
  if($native-and$watch-is[Diagnostics.Stopwatch]){$context.NativeClock=$watch;$exitReader=${function:Read-P2DefaultProviderExit}}
  $context.CmdPath=[IO.Path]::Combine($env:SystemRoot,'System32\cmd.exe')
+ if($null-ne$metadataReader){
+  try{
+   $context.ElectronPath=Join-Path $install 'runtime\electron\electron.exe' -ErrorAction Stop
+   $context.PortablePath=Join-Path $install 'tools\portable-start.mjs' -ErrorAction Stop
+  }catch{} # The existing projection diagnoses paths that cannot be resolved here.
+ }
  $provider=@{
   Clock={& $context.dependencies.Clock}.GetNewClosure();UtcNow={& $context.dependencies.UtcNow}.GetNewClosure()
   Probe={

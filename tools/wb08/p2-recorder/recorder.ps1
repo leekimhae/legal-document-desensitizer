@@ -179,13 +179,15 @@ function New-P2RecorderState($Config){
  $c=@{};foreach($key in @('install','account','session','pollMs','maxGapMs','maxCallMs','maxCaptureMs','maxFrames','maxPins','maxRecords')){$c[$key]=Read-P2RecorderProperty $Config $key}
  if($c.install-isnot[string]-or!$c.install-or![IO.Path]::IsPathRooted($c.install)-or$c.account-isnot[string]-or!$c.account){throw 'P2_RECORDER_CONFIG_INVALID'}
  foreach($pair in @(@('session',65535),@('pollMs',1000),@('maxGapMs',10000),@('maxCallMs',10000),@('maxCaptureMs',30000),@('maxFrames',1500),@('maxPins',128),@('maxRecords',2000))){$v=$c[$pair[0]];if(($v-isnot[int]-and$v-isnot[long])-or$v-lt1-or$v-gt$pair[1]){throw 'P2_RECORDER_CONFIG_INVALID'}}
+ try{$c.nativeElectronPath=Join-Path $c.install 'runtime\electron\electron.exe' -ErrorAction Stop}catch{} # Preserve the diagnostic fallback.
  [ordered]@{config=$c;generation=[guid]::NewGuid().ToString();status='NEW';failure=$null;metadataDiagnostic=$null;exitDiagnostic=$null;stage='NEW';activePid=$null;lastClock=$null;lastFrame=$null;baselineRowAuditMs=0;readyMs=$null;captureStart=$null;frameCount=0;permit=$null;permitUsed=$false;launcher=$null;lastHandoffAccepted=$false;pins=@{};nodes=[Collections.Generic.List[object]]::new();records=[Collections.Generic.List[object]]::new();guiCandidate=$null;stopped=$false;cleanup=[ordered]@{verified=$false;checked=$false;remaining=$null;errors=@()}}
 }
 function ConvertTo-P2RecorderNode($State,$Metadata,$Pin,$Row){
  if($Metadata-is[hashtable]-and($null-eq$Row-or$Row-is[hashtable])-and$null-ne$State.lastClock-and
    ('Wb08.P2Recorder.QueryPin'-as[type])-and$Pin-is[Wb08.P2Recorder.QueryPin]){
-  $cmd=[Wb08.P2Recorder.NativeRecorderProjection]::TryCmdNode($Metadata,$Pin,$Row,$State.config.account,$State.config.session,$env:SystemRoot,$State.lastClock)
-  if($null-ne$cmd){return [pscustomobject]$cmd}
+  $native=[Wb08.P2Recorder.NativeRecorderProjection]::TryNativeNode($Metadata,$Pin,$Row,$State.config.account,
+   $State.config.session,$env:SystemRoot,$State.config.nativeElectronPath,$State.lastClock)
+  if($null-ne$native){return [pscustomobject]$native}
  }
  ConvertTo-P2RecorderNodeWithDiagnostics $State $Metadata $Pin $Row
 }
@@ -422,6 +424,11 @@ function Confirm-P2RecorderSelfExit($ReadExits,$Provider,$Pin,[long]$Limit){
 }
 function Resolve-P2RecorderChain($State){
  $State.stage='CHAIN'
+ if($State-is[Collections.Specialized.OrderedDictionary]-and('Wb08.P2Recorder.NativeRecorderProjection'-as[type])-and
+  [Wb08.P2Recorder.NativeRecorderProjection]::TryResolveChain($State)){return}
+ Resolve-P2RecorderChainWithDiagnostics $State
+}
+function Resolve-P2RecorderChainWithDiagnostics($State){
  if($null-eq$State.launcher){throw 'P2_RECORDER_LAUNCHER_REQUIRED'}
  foreach($role in @('CMD','BOOTSTRAP','GUI')){if(@($State.nodes|Where-Object{$_.role-ceq$role}).Count-gt1){throw 'P2_RECORDER_ROLE_NOT_UNIQUE'}}
  foreach($node in @($State.nodes|Where-Object{$_.role-in@('BOOTSTRAP','GUI')})){

@@ -76,6 +76,29 @@ test('worker refreshes READY independently of caller report requests and loading
  const r=ps(`$r=Start-Fixture;$before=$f.Snapshots;Wait-Fixture {$f.Snapshots-ge($before+3)};$report=Get-P2RecorderRunnerReport $r;$stop=Stop-P2RecorderRunner $r;@{before=$before;after=$f.Snapshots;report=$report;stop=$stop}|ConvertTo-Json -Depth 20`);
  assert.ok(r.after>=r.before+3);assert.equal(r.report.status,'READY');assert.equal(r.stop.cleanup.verified,true);safe(r);
 });
+test('the worker publishes detached reports, permit and handoff replies without a second serialization',()=>{
+ const result=ps(String.raw`
+$setup+=@'
+function ConvertTo-Json {
+ [CmdletBinding()]param([Parameter(ValueFromPipeline=$true)]$InputObject,[int]$Depth)
+ process {
+  if($Depth-eq20){$script:fixture.ReplySerializations++}
+  Microsoft.PowerShell.Utility\ConvertTo-Json -InputObject $InputObject -Depth $Depth
+ }
+}
+'@
+$f.ReplySerializations=0
+$r=Start-Fixture
+try{
+ $report=Get-P2RecorderRunnerReport $r
+ $permit=Request-P2RecorderRunnerPermit $r $report.generation
+ $handoff=Set-P2RecorderRunnerLauncher $r $permit.permit (Caller-Node) (Caller-Pin)
+ $facts=@{status=$report.status;permit=[bool]$permit.permit;accepted=$handoff.lastHandoffAccepted;roundTrips=$f.ReplySerializations}
+}finally{$null=Stop-P2RecorderRunner $r}
+$facts|ConvertTo-Json
+`);
+ assert.deepEqual(result,{status:'READY',permit:true,accepted:true,roundTrips:0});
+});
 test('startup probe failure cannot invoke the entry launch callback',()=>{
  const r=ps(`$f.Mode='probe-denied';$r=Start-Fixture;$result=Invoke-P2RecorderEntryBridge $r { $f.Launches++;throw 'PRIVATE_NEVER' } $release;$stop=Stop-P2RecorderRunner $r;@{result=$result;launches=$f.Launches;stop=$stop}|ConvertTo-Json -Depth 20`);
  assert.equal(r.launches,0);assert.equal(r.result.report.status,'BLOCKED');assert.equal(r.stop.cleanup.verified,true);safe(r);

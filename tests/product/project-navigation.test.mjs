@@ -364,6 +364,25 @@ test('WB08 R18 navigation distinguishes host recovery fixes from the archived gu
   assert.match(text, /客机动作数为 0/u);
 });
 
+test('WB08 R18 navigation links candidate 07 and the 04 local lock without a guest dispatch', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项04准备-20261120.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-04/';
+  const members=['build-candidate.mjs','candidate-self-check.json','candidate.json','local-preflight.json',
+    'manifest.json','manifest.sha256'].map(name=>directory+name);
+  const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(git('ls-files','--',...members).split(/\r?\n/u),members);
+  assert.equal(git('ls-files','--',directory+'authorization.json',directory+'state'),'');
+  const candidate=JSON.parse(read(members[2]));
+  const receipt=JSON.parse(read(members[3]));
+  assert.deepEqual([candidate.id,receipt.closeout.remaining,receipt.vmActions],['paddle-20261120-07',false,0]);
+  const body=read('docs/'+report);
+  for(const sha of [candidate.sha256,candidate.payloadManifestSha256,receipt.manifestSha256])assert.ok(body.includes(sha));
+  assert.equal(receipt.manifestSha256,read(members[5]).trim());
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

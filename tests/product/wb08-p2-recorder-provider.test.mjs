@@ -204,6 +204,73 @@ Stop-P2Recorder $state $p
  assert.deepEqual(result.cleanup.remaining,[]);
 });
 
+test('compiled window refresh records a bound GUI and preserves the first diagnostic without rereading metadata',()=>{
+ const result=run(create+String.raw`
+$config+=@{pollMs=20;maxGapMs=100;maxCaptureMs=1500;maxFrames=3;maxPins=1;maxRecords=4}
+$p.NativeCapture=$true
+$row=@{pid=[int]71;parentPid=[int]90;name='electron.exe'}
+$pin=& $p.Pin $row
+$metadata=@{mainPid=[int]71;parentPid=[int]90;startedUtc=$pin.StartedUtc;account=$config.account;session=[int]1
+ exe=$raw.exe;role='GUI';argumentKind='INSTALL_ROOT';handle=[long]0;visible=$false}
+$legacyNode=(Get-Command ConvertTo-P2RecorderNodeWithDiagnostics -CommandType Function).ScriptBlock
+$legacyRecord=(Get-Command Add-P2RecorderRecord -CommandType Function).ScriptBlock
+function ConvertTo-P2RecorderNodeWithDiagnostics($State,$Metadata,$Pin,$Row){
+ $track.fallback++; & $legacyNode $State $Metadata $Pin $Row
+}
+function Add-P2RecorderRecord($State,$Kind,$ProcessId){
+ if($Kind-ceq'WINDOW_REFRESH'){$track.psRecord++}
+ & $legacyRecord $State $Kind $ProcessId
+}
+$results=@(foreach($mode in @('valid','identity','shape','lag')){
+ $state=New-P2RecorderState $config
+ $state.captureStart=[long]0;$state.lastClock=[long]70;$state.lastFrame=[long]70
+ $node=ConvertTo-P2RecorderNode $state $metadata $pin $row
+ $node.exited=$false;$node.exitCheckedUtc=$t0.AddMilliseconds(70).ToString('o');$node.exitSource='RETAINED_QUERY_PIN_EXIT_CONTRACT'
+ $state.nodes.Add($node);$state.pins['71']=@{pin=$pin;row=$row;node=$node;released=$false}
+ $track=@{ms=[long]80;metadata=0;fallback=0;psRecord=0}
+ $p.Clock={$track.ms}.GetNewClosure()
+ $p.Snapshot={@{complete=$true;error=$null;errors=@();rows=@($row)}}.GetNewClosure()
+ $p.Metadata={
+  param($held,$observed)
+  $track.metadata++
+  if(![object]::ReferenceEquals($held,$pin)-or$observed.pid-ne71-or$observed.parentPid-ne90-or$observed.name-cne'electron.exe'){
+   throw 'FIXTURE_REFRESH_BINDING'
+  }
+  $track.ms=if($mode-ceq'lag'){[long]181}else{[long]81}
+  $fresh=$metadata.Clone();$fresh.handle=[long]444;$fresh.visible=$true
+  if($mode-ceq'identity'){$fresh.exe=$fresh.exe.ToUpperInvariant()}
+  if($mode-ceq'shape'){$fresh.handle='444'}
+  $fresh
+ }.GetNewClosure()
+ try{Read-P2RecorderFrame $state $p}catch{Set-P2RecorderFailure $state 'CAPTURE_UNPROVEN' $state.stage $_ $state.activePid}
+ @{mode=$mode;track=$track;failure=$state.failure;activePid=$state.activePid;records=@($state.records.ToArray())
+  window=@($node.handle,$node.visible,$node.observedMs);exit=@($node.exited,$node.exitCheckedUtc,$node.exitSource)}
+})
+$null=& $p.Release $pin
+$results | ConvertTo-Json -Depth 8
+`);
+ assert.deepEqual(result.map(row=>[row.mode,row.track.metadata,row.track.fallback,row.track.psRecord]),[
+  ['valid',1,0,0],['identity',1,1,0],['shape',1,1,0],['lag',1,0,0],
+ ]);
+ const [valid,identity,shape,lag]=result;
+ assert.equal(valid.failure,null);
+ assert.equal(valid.activePid,null);
+ assert.deepEqual(valid.window,[444,true,81]);
+ assert.deepEqual(valid.records,[{sequence:1,kind:'SNAPSHOT',pid:null,atMs:80},{sequence:2,kind:'WINDOW_REFRESH',pid:71,atMs:81}]);
+ assert.deepEqual([identity,shape,lag].map(row=>[row.failure.stage,row.failure.pid,row.failure.metadataSubstage,
+  row.failure.fieldCode,row.failure.reasonCode]),[
+  ['METADATA',71,'NODE_VALIDATE','EXE','P2_RECORDER_REFRESH_IDENTITY_DRIFT'],
+  ['METADATA',71,'NODE_VALIDATE','HWND','P2_RECORDER_IDENTITY_INVALID'],
+  ['METADATA',71,'CALL_POSTCHECK','CALL_DURATION','P2_RECORDER_CALL_LAGGED'],
+ ]);
+ for(const row of [identity,shape,lag]){
+  assert.deepEqual(row.window,[0,false,70]);
+  assert.deepEqual(row.records,valid.records.slice(0,1));
+ }
+ for(const row of result)assert.deepEqual(row.exit,[false,'2026-11-17T00:00:00.0700000Z','RETAINED_QUERY_PIN_EXIT_CONTRACT']);
+ safe(result);
+});
+
 for(const mode of ['backwards','slow'])test('exit '+mode+' cannot return a usable life proof',()=>{
  const r=run(`${mode==='slow'?'$config.maxCallMs=1;':''}`+create+`$pin=& $p.Pin ([pscustomobject]@{pid=71});$clock.mode='${mode==='slow'?'advance':mode}';$failed=$false;try{$null=& $p.Exit $pin}catch{$failed=$true};$null=& $p.Release $pin;@{failed=$failed}|ConvertTo-Json`);
  assert.equal(r.failed,true);

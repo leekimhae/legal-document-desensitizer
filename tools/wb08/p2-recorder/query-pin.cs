@@ -329,6 +329,54 @@ namespace Wb08.P2Recorder
             }
         }
 
+        private static readonly string[] WindowIdentityFields = {
+            "mainPid", "startedUtc", "parentPid", "account", "session", "exe", "role", "argumentKind"
+        };
+
+        private static bool MatchesWindowIdentity(PSObject old, OrderedDictionary fresh)
+        {
+            foreach (string field in WindowIdentityFields)
+                if (!Object.Equals(Note(old, field), fresh[field])) return false;
+            return true;
+        }
+
+        public static void RefreshWindows(OrderedDictionary state, Hashtable provider, List<object> refresh,
+            ScriptBlock onInvalidClock, ScriptBlock diagnoseWindow, ScriptBlock record, string systemRoot)
+        {
+            var config = (Hashtable)state["config"];
+            foreach (Hashtable item in refresh)
+            {
+                var entry = (Hashtable)item["entry"];
+                var row = (Hashtable)item["row"];
+                int pid = (int)row["pid"];
+                state["activePid"] = pid;
+                object held = entry["pin"];
+                object metadata = CallRecorderSource(state, provider, "Metadata", new[] { held, CopyRow(row) },
+                    null, row, onInvalidClock);
+                var old = entry["node"] as PSObject;
+                var pin = held as QueryPin;
+                var native = metadata as Hashtable;
+                var fresh = native == null || pin == null ? null : TryNativeNode(native, pin, row,
+                    (string)config["account"], Convert.ToInt64(config["session"]), systemRoot,
+                    Unwrap(config["nativeElectronPath"]) as string, (long)state["lastClock"]);
+                var handle = old == null ? null : old.Properties["handle"] as PSNoteProperty;
+                var visible = old == null ? null : old.Properties["visible"] as PSNoteProperty;
+                var observedMs = old == null ? null : old.Properties["observedMs"] as PSNoteProperty;
+                if (fresh == null || handle == null || visible == null || observedMs == null ||
+                    !MatchesWindowIdentity(old, fresh))
+                {
+                    // Diagnose the same observation without reentering the provider.
+                    diagnoseWindow.InvokeReturnAsIs(state, entry["node"], metadata, held, row);
+                    continue;
+                }
+
+                handle.Value = fresh["handle"];
+                visible.Value = fresh["visible"];
+                observedMs.Value = state["lastClock"];
+                AppendRecord(state, record, "WINDOW_REFRESH", pid);
+            }
+        }
+
         public static void ReadExits(OrderedDictionary state, Hashtable provider, ScriptBlock onInvalidClock,
             ScriptBlock onInvalidFields, ScriptBlock onInvalidUtc, ScriptBlock onInvalidOrder, ScriptBlock record)
         {

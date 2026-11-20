@@ -1,0 +1,53 @@
+{
+    "run":  "r18-step03-single-20261120-04",
+    "task":  "WB08-R18-STEP03-SINGLE-20261120-04",
+    "remaining":  false,
+    "state":  null,
+    "lastTaskResult":  null,
+    "workspaceRecovery":  [
+                              {
+                                  "name":  "workspace-recovery-productName.json",
+                                  "bytes":  357,
+                                  "updatedUtc":  "2026-11-20T13:32:38.9982764Z",
+                                  "sha256":  "0a83d657b5ca6284869d823eee98d17ce4f54570a5bb56e35b335369318ae236",
+                                  "location":  "productName",
+                                  "status":  "PRESENT"
+                              },
+                              {
+                                  "status":  "ABSENT",
+                                  "location":  "packageName"
+                              }
+                          ],
+    "createEvidence":  [
+                           {
+                               "sha256":  "788d3598ea3e9f218d45859817bf52acc7d1ed91ad1ca18599c9638c32ef186d",
+                               "name":  "r18-pre-create-first.json",
+                               "bytes":  1555
+                           },
+                           {
+                               "sha256":  "e550f110a59121f22d1cefa0a8ba22f889790d18c71f1c06057739ac1eb8870c",
+                               "name":  "r18-pre-create-filled.json",
+                               "bytes":  1556
+                           },
+                           {
+                               "sha256":  "9d99235355a32d4ac9c593dfab841e0605cab67ecceecca234f3d91342441e60",
+                               "name":  "r18-fill.intent.json",
+                               "bytes":  78
+                           },
+                           {
+                               "sha256":  "b47537bc93c816750c16535661e90de335686c18b8e0b9e7d3c1f27a580cfbfd",
+                               "name":  "create-intent.json",
+                               "bytes":  833
+                           },
+                           {
+                               "sha256":  "122f6f766fa541c0eae19fd0c6c55312ae7e9c0a72c181c487685384c38b8d46",
+                               "name":  "parent-intent.json",
+                               "bytes":  141
+                           },
+                           {
+                               "sha256":  "47bb11353f511a32458186c45ce635f261472fc7fe26010d6e0f0d3724d35565",
+                               "name":  "positive-case.json",
+                               "bytes":  661
+                           }
+                       ]
+}

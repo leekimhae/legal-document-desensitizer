@@ -1,0 +1,199 @@
+{
+  "run": "r18-step03-single-20261120-04",
+  "task": "WB08-R18-STEP03-SINGLE-20261120-04",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261120-04",
+  "manifestSha256": "6978714a8be08cd2b4064ca746c3b15dfda0281557a00b17d32dda9647e2fb55",
+  "install": {
+    "status": "CANDIDATE_07_INSTALL_VERIFIED",
+    "portableManifestSha256": "5474b98ad07487f64f106be89cbe8ff38c829ab859e7e29b8aa6dfe20d5d489a",
+    "verifiedFiles": 15
+  },
+  "network": {
+    "status": "R18_OFFLINE_CONTEXT_PASS",
+    "dispatches": 1,
+    "remaining": false,
+    "forceUsed": false
+  },
+  "main": {
+    "verdict": "FAIL",
+    "dispatches": 1,
+    "starts": 1,
+    "requestCount": 7,
+    "stages": {
+      "admission": "READ_ONLY_ADMISSION_PASS",
+      "startup": "SPECIAL_PRODUCT_STARTED",
+      "preCreate": {
+        "r18-pre-create-first.json": {
+          "status": "READY_TO_FILL",
+          "attempts": 3,
+          "elapsedMs": 2939
+        },
+        "r18-pre-create-filled.json": {
+          "status": "READY_TO_CREATE",
+          "attempts": 1,
+          "elapsedMs": 916
+        }
+      },
+      "create": "SINGLE_CASE_CREATED",
+      "import": "PASS",
+      "parse": "PENDING",
+      "categories02": "NOT_REACHED",
+      "detect": "NOT_REACHED",
+      "review03": "NOT_REACHED",
+      "group": "NOT_REACHED",
+      "resolve": "NOT_REACHED",
+      "snapshot": "NOT_REACHED"
+    },
+    "driverStop": {
+      "run": "r18-step03-single-20261120-04",
+      "status": "FAIL",
+      "firstFault": "R18_FAILED_OBSERVEPARSE",
+      "retryAllowed": false,
+      "forceUsed": false
+    },
+    "guestStop": {
+      "code": "R18_REQUEST_TIMEOUT",
+      "stage": "REQUEST"
+    },
+    "closeStatus": "CLOSED",
+    "closeCalls": 1,
+    "forceUsed": false,
+    "remaining": false,
+    "state": null,
+    "parseObservation": "PENDING"
+  },
+  "workspaceRecovery": [
+    {
+      "name": "workspace-recovery-productName.json",
+      "bytes": 357,
+      "updatedUtc": "2026-11-20T13:32:38.9982764Z",
+      "sha256": "0a83d657b5ca6284869d823eee98d17ce4f54570a5bb56e35b335369318ae236",
+      "location": "productName",
+      "status": "PRESENT",
+      "fromCurrentLaunch": true,
+      "records": [
+        {
+          "phase": "markitdown",
+          "elapsedMs": 2275,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "mineru",
+          "elapsedMs": 2406,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "workspace-scan",
+          "elapsedMs": 1312,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "route-records",
+          "elapsedMs": 3978,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "startup",
+          "elapsedMs": 7711,
+          "outcome": "passed",
+          "code": null
+        }
+      ]
+    },
+    {
+      "status": "ABSENT",
+      "location": "packageName",
+      "records": []
+    }
+  ],
+  "protection": {
+    "host": {
+      "unchanged": true,
+      "before": {
+        "roots": 46,
+        "directories": 708,
+        "files": 9719,
+        "flatEvidenceFiles": 109,
+        "sha256": "4a26effc5c3ef29c514040b1180afd933d8e6ee1dae347b7dff4f0f35892f1ad",
+        "identitySha256": "361401c06c888761689e20f498678cc5c12be534baf5664fdf25e68fddba9956"
+      },
+      "after": {
+        "roots": 46,
+        "directories": 708,
+        "files": 9719,
+        "flatEvidenceFiles": 109,
+        "sha256": "4a26effc5c3ef29c514040b1180afd933d8e6ee1dae347b7dff4f0f35892f1ad",
+        "identitySha256": "361401c06c888761689e20f498678cc5c12be534baf5664fdf25e68fddba9956"
+      }
+    },
+    "offline": {
+      "unchanged": true,
+      "stagedSha256": "bde6e8e027fd67be9a48000adec84eb8bb7c8400888db4838713ff87455438ff",
+      "afterSha256": "bde6e8e027fd67be9a48000adec84eb8bb7c8400888db4838713ff87455438ff"
+    },
+    "guest": {
+      "beforePresent": true,
+      "afterPresent": true,
+      "unchanged": true,
+      "networkUnchanged": true,
+      "beforeSha256": "f7bb2591a47dd9403ca175685b05721238e30ed3ed94a45006ffb5f8cf884780",
+      "afterSha256": "413bbeda411810e32e98351423192db708797d3b30be4e6ebff8bb52240c26fc",
+      "optionalRoots": [
+        {
+          "path": "C:\\Users\\小李\\Desktop\\WB08-R18-Step03Single-20261120-03",
+          "present": true
+        }
+      ]
+    }
+  },
+  "bindings": {
+    "manifest.json": "6978714a8be08cd2b4064ca746c3b15dfda0281557a00b17d32dda9647e2fb55",
+    "authorization.json": "0e764436d8e9826bce75c7a9b9b08894858a57133512104c5b306f3a224e32e8",
+    "execution-verification.json": "61e7ee53fce57be094d26ef0a4d397bd60abb4f0e42189c672f30c9955fec002",
+    "candidate-install-verification.json": "ee545fd9c417430b595d5bed5b35d1f033eddadaa2aa762289836393e23a0b2d",
+    "state/install/reconnected/request.json": "6a46a812cc9861fce456899f6b54237144495ba96f3a7d281c2ec87ef3590a67",
+    "state/install/reconnected/receipt.json": "4a164569e8496ccda0b3222b11f1d345392207e78ed9ee4c1d3fd36e3dbd2841",
+    "state/network/stage-complete.json": "b25596cb5203bb46132cdc342272e6c5c55657f1ddbd6a6d244a84e7b5f8843a",
+    "state/network/dispatch.claim.json": "b25596cb5203bb46132cdc342272e6c5c55657f1ddbd6a6d244a84e7b5f8843a",
+    "state/network/network-result.json": "0b18ca4693bf323b59e28e0c8255b521a7220f8075741761994ee57a27641aad",
+    "state/network/cleanup.json": "d881a9b43d264224f6a3a9db776317d96c900c4019cc691046489819660b984f",
+    "state/network/task.xml": "14ef7a98da47b02eb30778e5080ab893d7764ed75eabab2c775466ad36bb4063",
+    "state/main/stage-complete.json": "400713162670b2da877739127a239d698f465618e7a3c72c55a97f153e6b8144",
+    "state/main/run-dispatch.claim.json": "085f73c315b8f904ac92262aa61339df649014a39ab3037944dcf581b990f170",
+    "state/main/host-protection-before.json": "2b188877c7700e1275e282686eac77d12e88a8472f866bf11391dd8333979dd4",
+    "state/main/host-protection-after.json": "2b188877c7700e1275e282686eac77d12e88a8472f866bf11391dd8333979dd4",
+    "state/main/protection-comparison.json": "e4c04884a0480d6594172475f6860d5354923ab81ff6ef5637948ea0bba245bc",
+    "state/main/host-terminated.json": "7b32427ed1361a722c96a27718034a5d171300e9ffaa0507990f3ac6fe1ac114",
+    "state/main/request-0001.json": "3a80c12ee1df90960c8215a03f982181d89af2ec382a81045758b35e4cd95f96",
+    "state/main/request-0002.json": "322881c4cfed79ff7574a2681c8118e316337951cd795724af441279c9bc7fa4",
+    "state/main/request-0003.json": "b6e912f3faec6091c96b33a144ccb783a44d6fb91566c9529af9a86230503173",
+    "state/main/request-0004.json": "e6dc869ab5e447ee4d35ee634821a9f6cf30ae49a14440ce31b484b41b7e225e",
+    "state/main/request-0005.json": "7de6fb09bb7ea9db4648af0d483751f6fd8633ab4013ddf40daa286e224ebee7",
+    "state/main/request-0006.json": "004cf08c0233df86cc071a067e5adde685028c2467ceae84a3ab2675d2773fb9",
+    "state/main/request-0007.json": "c9a7fa888f07ed11cad0dc80ff53d5447118030df288cc2a388183ac422d5012",
+    "state/main/received/ready.json": "48a49b4bda8d65931e7b91c37c5c00c9038ba79e3141af7f46e539aca7c650a1",
+    "state/main/received/result.json": "3d490d9014d692e8d902b0e5810fbdb90a9ebe7b5fa14ccb4dd6fee583c9ebce",
+    "state/main/received/close-proof.json": "4b0edc5f52080e7c3742aaede4ccb635a0dc851a4f72b7892beebefbc439979e",
+    "state/main/received/anchor.json": "146cf8001067854acf7ba865b93a128d4fdd97b147f31515069a77745a412b75",
+    "state/main/received/before.json": "f7bb2591a47dd9403ca175685b05721238e30ed3ed94a45006ffb5f8cf884780",
+    "state/main/received/after.json": "413bbeda411810e32e98351423192db708797d3b30be4e6ebff8bb52240c26fc",
+    "state/main/received/cleanup.json": "d2f2bba2a09068da708056a4c1053a5a92da08dda36df2c1fd6051da4d80db63",
+    "state/main/received/task.xml": "a481954e32d2c3eb25acaa26caaa08dc63345a4d63bd7e17fb6683925cff2788",
+    "state/main/received/recovery-and-task-readback.json": "411649779d14ce9e9f2a7940ba5918234f979c73466c47d3b1ab883e5cbfab4e",
+    "state/main/received/workspace-recovery-summary.json": "dd18bd121047c1f45fd2a7199842f65715e4851794079caf0c1e475f4b69e3a5",
+    "state/main/received/r18-pre-create-first.json": "788d3598ea3e9f218d45859817bf52acc7d1ed91ad1ca18599c9638c32ef186d",
+    "state/main/received/r18-pre-create-filled.json": "e550f110a59121f22d1cefa0a8ba22f889790d18c71f1c06057739ac1eb8870c",
+    "state/main/received/response-0001.json": "55eaeffc8992bc85422df367089214d60010bb67cbc9053912dc513bbc76e5a0",
+    "state/main/received/response-0002.json": "7309c8445953f71d78f073613d36e81d69fca276bc682d093198b1388fb536f7",
+    "state/main/received/response-0003.json": "2b68894f23ec58b2c818dc7f7a61b47675bafb672f53f803e7b208345f145e13",
+    "state/main/received/response-0004.json": "2b89eb50850dc1e616f3b7b50032bf3ff44618f79f1d468e3b49d2d19e892ff5",
+    "state/main/received/response-0005.json": "21ccbaadbf6be79ac8e3492e811867f96ffa5761c99df6de63d9db4e15ba73ce",
+    "state/main/received/response-0006.json": "c35f034bd94019b88f9be203bc499fbfae45baf67afb74b60623c23c59c52402",
+    "state/main/received/response-0007.json": "04a832126d37db4da96d006705a088d2e72690640a9566ebfb7c832122b8e4bd",
+    "state/main/received/workspace-recovery-productName.json": "0a83d657b5ca6284869d823eee98d17ce4f54570a5bb56e35b335369318ae236"
+  }
+}

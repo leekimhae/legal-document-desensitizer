@@ -374,7 +374,8 @@ test('WB08 R18 navigation links candidate 07 and the 04 local lock without a gue
     'manifest.json','manifest.sha256'].map(name=>directory+name);
   const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
   assert.deepEqual(git('ls-files','--',...members).split(/\r?\n/u),members);
-  assert.equal(git('ls-files','--',directory+'authorization.json',directory+'state/main',directory+'state/network'),'');
+  assert.equal(git('ls-tree','-r','--name-only','ef34c77d442c8f39d23f8965498ebd6f1b7cf5d7','--',
+    directory+'authorization.json',directory+'state'),'');
   const candidate=JSON.parse(read(members[2]));
   const receipt=JSON.parse(read(members[3]));
   assert.deepEqual([candidate.id,receipt.closeout.remaining,receipt.vmActions],['paddle-20261120-07',false,0]);
@@ -399,6 +400,21 @@ test('WB08 R18 navigation links the bridge timeout and preserves the 04 prepare 
   const body=read('docs/'+report);
   assert.match(body,/SESSION_EXPIRED/u);
   assert.ok(body.includes('](WB08-R18-第3步单材料客机专项04准备-20261120.md)'));
+});
+
+test('WB08 R18 navigation points to the resumed 04 result and its parse and startup evidence', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项04-20261120.md';
+  const directory='artifacts/WB-08/r18-step03-single-20261120-04/';
+  const members=['candidate-install-verification.json','execution-verification-reconnected.json',
+    'state/main/received/close-proof.json','state/main/received/response-0007.json',
+    'state/main/received/workspace-recovery-summary.json'].map(name=>directory+name);
+  const tracked=execFileSync('git',['ls-files','--',...members],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u),members);
+  const result=JSON.parse(read(members[1]));
+  assert.deepEqual([result.install.verifiedFiles,result.main.verdict,result.main.stages.parse], [15,'FAIL','PENDING']);
+  const body=read('docs/'+report);
+  assert.match(body,/R18_FAILED_OBSERVEPARSE/u);
+  assert.ok(body.includes('](../../'+members[1]+')'));
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

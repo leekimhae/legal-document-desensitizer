@@ -14,6 +14,8 @@ import {driverAction, verifyLiveChain} from '../../artifacts/WB-08/r18-step03-si
 import {networkAction} from '../../artifacts/WB-08/r18-step03-single-20261120-04/local-tools/network.mjs';
 import {prepareR18Step03, readR18Auditors, verifyR18Package}
   from '../../artifacts/WB-08/r18-step03-single-20261120-04/local-tools/prepare-step03.mjs';
+import {snapshotTrees}
+  from '../../artifacts/WB-08/p3-readiness-verify-20261120/local-tools/prepare.mjs';
 
 const file = name => path.join(root,name);
 const manifest = read(file('manifest.json'));
@@ -23,7 +25,10 @@ const lock = bytes(file('manifest.sha256')).toString('utf8').trim();
 const preflight = read(file('local-preflight.json'));
 const prior = path.resolve(root,'../r18-step03-single-20261120-03');
 const oldCandidate = read(path.join(prior,'candidate.json'));
-const noDispatchState = () => ['authorization.json','state/network','state/main',run].every(name=>!fs.existsSync(file(name)));
+const runtimeState = () => ({
+  authorization:digest(bytes(file('authorization.json'))),
+  state:snapshotTrees([file('state')]),
+});
 
 function temporary(t) {
   const parent=fs.realpathSync(os.tmpdir());
@@ -132,9 +137,8 @@ test('04 binds the fresh identities and the exact updated readiness script with 
   assert.notDeepEqual(poll,bytes(path.join(prior,'payload/basic/transfer/'+name)));
 });
 
-test('04 audit and both drivers reproduce the lock with zero transport and no authorization',async()=>{
-  assert(noDispatchState());
-  const installEvidence=['state/install/request.json','state/install/bridge-readback.json'].map(name=>digest(bytes(file(name))));
+test('04 audit and both drivers reproduce the lock with zero transport and preserve the execution archive',async()=>{
+  const before=runtimeState();
   const audited=await prepareDeployment();
   assert.deepEqual(audited.manifest,manifest);
   assert.equal(lock,digest(bytes(file('manifest.json'))));
@@ -145,10 +149,10 @@ test('04 audit and both drivers reproduce the lock with zero transport and no au
     const receipt=await action('preflight',{broker:forbidden,transportFactory:forbidden});
     assert.deepEqual([receipt.run,receipt.task,receipt.manifestSha256,receipt.vmActions],[run,expectedTask,lock,0]);
   }
-  assert.throws(()=>assertAuthorization(file('authorization.json'),lock),/ENOENT/u);
+  assert.throws(()=>assertAuthorization(file('unprovided-authorization.json'),lock),/ENOENT/u);
   assert.throws(()=>assertAuthorization(path.join(prior,'authorization.json'),lock),/R18_EXPLICIT_APPROVAL_REQUIRED/u);
-  assert(noDispatchState());
-  assert.deepEqual(['state/install/request.json','state/install/bridge-readback.json'].map(name=>digest(bytes(file(name)))),installEvidence);
+  assert.doesNotThrow(()=>assertAuthorization(file('authorization.json'),lock));
+  assert.deepEqual(runtimeState(),before);
 });
 
 test('04 builds the checked chain on its pinned live product and validates replayed scan, resolve and snapshot',async t=>{

@@ -417,6 +417,25 @@ test('WB08 R18 navigation points to the resumed 04 result and its parse and star
   assert.ok(body.includes('](../../'+members[1]+')'));
 });
 
+test('WB08 R18 navigation links the locked 05 polling repair and preserves the 04 outcome', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项05准备-20261120.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-05/';
+  const members=['local-preflight.json','manifest.json','manifest.sha256'].map(name=>directory+name);
+  const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(git('ls-files','--',...members).split(/\r?\n/u),members);
+  const receipt=JSON.parse(read(members[0]));
+  assert.deepEqual([receipt.vmActions,receipt.mainPreflight.vmActions,receipt.networkPreflight.vmActions,
+    receipt.closeout.remaining,receipt.guest.additionalRoots],[0,0,0,false,74]);
+  assert.equal(receipt.manifestSha256,read(members[2]).trim());
+  const body=read('docs/'+report);
+  for (const evidence of ['response-0007.json','PENDING','TXT_PARSE_PASS_NO_OCR',receipt.manifestSha256]) {
+    assert.ok(body.includes(evidence));
+  }
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

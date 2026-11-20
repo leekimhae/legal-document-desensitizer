@@ -1,0 +1,89 @@
+{
+  "run": "r18-step03-single-20261120-01",
+  "manifestSha256": "f2b30fc22adce02e3716becc81b25269c9fb8040170eea6c7144525639ee1889",
+  "verdict": "FAIL",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261120-01",
+  "networkStatus": "R18_OFFLINE_CONTEXT_PASS",
+  "networkTaskRemaining": false,
+  "task": "WB08-R18-STEP03-SINGLE-20261120-01",
+  "mainTaskRemaining": true,
+  "mainTaskState": "Ready",
+  "closeStatus": "UNKNOWN",
+  "forceUsed": false,
+  "starts": 1,
+  "createIntent": false,
+  "requests": [
+    {
+      "index": 1,
+      "phase": "basic",
+      "id": "admission"
+    },
+    {
+      "index": 2,
+      "phase": "basic",
+      "id": "start"
+    },
+    {
+      "index": 3,
+      "phase": "basic",
+      "id": "create"
+    }
+  ],
+  "completed": [
+    {
+      "index": 1,
+      "phase": "basic",
+      "id": "admission",
+      "status": "READ_ONLY_ADMISSION_PASS",
+      "sha256": "640d5ad6bf57efde81d8811a6cd4fc272deb69312a5ce7d3f6f36c18f3d4c907"
+    },
+    {
+      "index": 2,
+      "phase": "basic",
+      "id": "start",
+      "status": "SPECIAL_PRODUCT_STARTED",
+      "sha256": "de4090197837d7f4e294c1c54019575d0ea1184da8329ed5aa386cc49dadcc24"
+    }
+  ],
+  "firstFault": {
+    "code": "R18_PRE_CREATE_BLOCKED",
+    "stage": "create"
+  },
+  "preCreate": {
+    "status": "TIMEOUT",
+    "reason": "BUDGET_EXHAUSTED",
+    "attempts": 29,
+    "elapsedMs": 30358,
+    "treeStatus": "PENDING_INITIAL_STATUS",
+    "nodes": 117,
+    "ownedChildCount": 1,
+    "caseLabelCount": 1,
+    "createButtonCount": 1,
+    "busyCount": 2,
+    "errorCount": 0
+  },
+  "hostProtection": {
+    "unchanged": true,
+    "beforeSha256": "05a99fdc8f47a0baae9fa62f594caf3b53df67979e874c1abb06ca2d2fde6cc9",
+    "afterSha256": "05a99fdc8f47a0baae9fa62f594caf3b53df67979e874c1abb06ca2d2fde6cc9",
+    "offlineSnapshotSha256": "84e808c306a16523d516c4a0d355265d3e93dc78f6efa5a67d627907d41cf9e4"
+  },
+  "guestProtection": {
+    "unchanged": true,
+    "networkUnchanged": true,
+    "beforeSha256": "c736f1949d1ef300789878fb9f40927ffce98cf09f8b18e6d686b9d672f0a8f9",
+    "afterSha256": "016e91693ec78d8e418d5727bfda428d79b99ac13387c9aecdb0e5d1c78b896e",
+    "additionalRoots": 63,
+    "protectionPaths": 917,
+    "flatEvidenceFiles": 10,
+    "absentPaths": 1
+  },
+  "closure": {
+    "vmActions": 0,
+    "parser": {
+      "version": "5.1.26100.9818",
+      "files": 54
+    },
+    "closeoutFiles": 92
+  }
+}

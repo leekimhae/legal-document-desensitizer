@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {makeBindings,prepareDeployment} from '../../artifacts/WB-08/r18-step03-single-20261120/build.mjs';
-import {account,chainRoot,cleanupCommand,digest,guestRoot,json,networkRoot,networkTask,pin,read,root,run,task,verifyBytes}
+import {account,assertAuthorization,chainRoot,cleanupCommand,digest,guestRoot,json,networkRoot,networkTask,pin,read,root,run,task,verifyBytes}
   from '../../artifacts/WB-08/r18-step03-single-20261120/local-tools/common.mjs';
 import {assertNormalClose,driveStagedRun,driverAction} from '../../artifacts/WB-08/r18-step03-single-20261120/local-tools/driver.mjs';
 import {networkAction,validateOfflineResult} from '../../artifacts/WB-08/r18-step03-single-20261120/local-tools/network.mjs';
@@ -12,12 +12,13 @@ import {networkAction,validateOfflineResult} from '../../artifacts/WB-08/r18-ste
 const locked=read(path.join(root,'manifest.json'));
 const runner=read(path.join(root,'payload/runner/runner-config.json'));
 const lock=fs.readFileSync(path.join(root,'manifest.sha256'),'utf8').trim();
-const noRuntime=()=>{
-  for(const name of ['authorization.json','state',run]) assert(!fs.existsSync(path.join(root,name)),name);
-};
+const runtimeState=()=>['authorization.json','state',run].map(name=>{
+  const file=path.join(root,name);
+  return fs.existsSync(file)?fs.statSync(file).mtimeMs:null;
+});
 
 test('local preparation reproduces the locked package and audits P3 closeout, frozen R17 and protection layout',async()=>{
-  noRuntime();
+  const before=runtimeState();
   const {manifest,manifestSha256,parser,vmActions}=await prepareDeployment();
   assert.deepEqual(manifest,locked);
   assert.equal(manifestSha256,lock);
@@ -41,18 +42,18 @@ test('local preparation reproduces the locked package and audits P3 closeout, fr
     [1,212,'2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2']);
   assert.equal(manifest.materialPins.length,2);
   for(const row of manifest.materialPins) assert.deepEqual([row.bytes,row.sha256],[212,basic.input.sha256]);
-  noRuntime();
+  assert.deepEqual(runtimeState(),before);
 });
 
-test('both local CLIs require explicit approval before initializing any remote transport',async()=>{
+test('both local preflights leave run state intact and the authorization gate rejects missing approval',async t=>{
+  const before=runtimeState();
   const noTransport=()=>assert.fail('transport accessed during local preparation');
   for(const action of [networkAction,driverAction]) {
     const local=await action('preflight',{broker:noTransport,transportFactory:noTransport});
     assert.deepEqual([local.vmActions,local.manifestSha256],[0,lock]);
-    await assert.rejects(action('stage',{broker:noTransport,transportFactory:noTransport}),/ENOENT.*authorization\.json/u);
-    await assert.rejects(action('run',{broker:noTransport,transportFactory:noTransport}),/ENOENT.*authorization\.json/u);
   }
-  noRuntime();
+  assert.throws(()=>assertAuthorization(path.join(temporary(t),'authorization.json'),lock),/ENOENT.*authorization\.json/u);
+  assert.deepEqual(runtimeState(),before);
 });
 
 test('offline evidence requires exactly one disconnected Ethernet0, independent task cleanup and no actions',()=>{

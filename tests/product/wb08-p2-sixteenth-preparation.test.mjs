@@ -42,14 +42,13 @@ function fixture(t) {
   return copy;
 }
 
-test('the prepared audit binds the local closure without staging or dispatching it', t => {
+test('the prepared audit reproduces the deployed closure without changing the execution archive', t => {
   const actual = prepare.snapshotTrees([root]);
   const {mirror, script} = fixture(t);
   const before = prepare.snapshotTrees([mirror]);
   const files = before.files.map(row => path.relative(mirror, row.path).split(path.sep).join('/')).sort();
   assert.deepEqual(files, ['build.mjs', 'local-tools/diagnose.ps1', 'local-tools/driver.mjs',
     'local-tools/network.mjs', 'local-tools/prepare.mjs', 'local-tools/transport.mjs']);
-  assert.deepEqual(actual.files.map(row => path.relative(root, row.path).split(path.sep).join('/')).sort(), files);
   const result = node([script, 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.deepEqual(JSON.parse(result.stdout), {
@@ -62,6 +61,7 @@ test('the prepared audit binds the local closure without staging or dispatching 
     fifteenthArchiveSha256:'fc54ab8ee51b84d4a13b0157da92a74e78dd04b4c53ea64e5224884940abdce2',
     vmActions:0,
   });
+  assert.equal(prepare.verifyClosure(path.join(root, run, 'tools')).manifestSha256, manifestSha256);
   const denied = node([script, 'build']);
   assert.notEqual(denied.status, 0);
   assert.match(denied.stderr, /ENOENT[^\n]*authorization\.json/u);

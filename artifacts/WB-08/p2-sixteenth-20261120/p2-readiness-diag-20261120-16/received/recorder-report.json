@@ -1,0 +1,291 @@
+{
+    "schemaVersion":  1,
+    "scope":  "LOCAL_REFERENCE_ONLY",
+    "generation":  "89f6fd50-5c8e-4de5-b4b6-a92d74476b61",
+    "status":  "BLOCKED",
+    "failure":  {
+                    "code":  "CAPTURE_UNPROVEN",
+                    "stage":  "SNAPSHOT",
+                    "pid":  null,
+                    "errorType":  "System.Management.Automation.RuntimeException",
+                    "hresult":  -2146233087,
+                    "nativeErrorCode":  null
+                },
+    "frameCount":  13,
+    "nodes":  [
+                  {
+                      "mainPid":  1380,
+                      "startedUtc":  "2026-11-20T06:08:06.5738998Z",
+                      "parentPid":  8420,
+                      "account":  "DESKTOP-NTBK127\\小李",
+                      "session":  1,
+                      "exe":  "C:\\Windows\\System32\\cmd.exe",
+                      "role":  "CMD",
+                      "argumentKind":  "START_PORTABLE",
+                      "handle":  0,
+                      "visible":  false,
+                      "pinSource":  "ORIGINAL_ENTRY_QUERY_PIN_CONTRACT",
+                      "pinRetained":  false,
+                      "pinRetainedAtObservation":  true,
+                      "observedMs":  684,
+                      "exitUtc":  "2026-11-20T06:08:06.7043937Z",
+                      "exitCheckedUtc":  "2026-11-20T06:08:06.7850604Z",
+                      "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                      "exited":  true
+                  },
+                  {
+                      "mainPid":  1128,
+                      "startedUtc":  "2026-11-20T06:08:06.6308395Z",
+                      "parentPid":  1380,
+                      "account":  "DESKTOP-NTBK127\\小李",
+                      "session":  1,
+                      "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                      "role":  "BOOTSTRAP",
+                      "argumentKind":  "PORTABLE_START",
+                      "handle":  0,
+                      "visible":  false,
+                      "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                      "pinRetained":  false,
+                      "pinRetainedAtObservation":  true,
+                      "observedMs":  715,
+                      "exitUtc":  "2026-11-20T06:08:06.6976180Z",
+                      "exitCheckedUtc":  "2026-11-20T06:08:06.8156039Z",
+                      "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                      "exited":  true
+                  },
+                  {
+                      "mainPid":  5748,
+                      "startedUtc":  "2026-11-20T06:08:06.6874214Z",
+                      "parentPid":  1128,
+                      "account":  "DESKTOP-NTBK127\\小李",
+                      "session":  1,
+                      "exe":  "C:\\PaddleCandidate-05\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                      "role":  "GUI",
+                      "argumentKind":  "INSTALL_ROOT",
+                      "handle":  0,
+                      "visible":  false,
+                      "pinSource":  "PROVIDER_QUERY_PIN_BEFORE_METADATA",
+                      "pinRetained":  false,
+                      "pinRetainedAtObservation":  true,
+                      "observedMs":  786,
+                      "exitUtc":  null,
+                      "exitCheckedUtc":  "2026-11-20T06:08:06.8166245Z",
+                      "exitSource":  "RETAINED_QUERY_PIN_EXIT_CONTRACT",
+                      "exited":  false
+                  }
+              ],
+    "records":  [
+                    {
+                        "sequence":  1,
+                        "kind":  "PROBE",
+                        "pid":  null,
+                        "atMs":  286
+                    },
+                    {
+                        "sequence":  2,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  344
+                    },
+                    {
+                        "sequence":  3,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  413
+                    },
+                    {
+                        "sequence":  4,
+                        "kind":  "READY",
+                        "pid":  null,
+                        "atMs":  415
+                    },
+                    {
+                        "sequence":  5,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  438
+                    },
+                    {
+                        "sequence":  6,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  484
+                    },
+                    {
+                        "sequence":  7,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  532
+                    },
+                    {
+                        "sequence":  8,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  558
+                    },
+                    {
+                        "sequence":  9,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  581
+                    },
+                    {
+                        "sequence":  10,
+                        "kind":  "REFERENCE_PERMIT",
+                        "pid":  null,
+                        "atMs":  589
+                    },
+                    {
+                        "sequence":  11,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  604
+                    },
+                    {
+                        "sequence":  12,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  635
+                    },
+                    {
+                        "sequence":  13,
+                        "kind":  "PIN",
+                        "pid":  1380,
+                        "atMs":  648
+                    },
+                    {
+                        "sequence":  14,
+                        "kind":  "METADATA",
+                        "pid":  1380,
+                        "atMs":  652
+                    },
+                    {
+                        "sequence":  15,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1380,
+                        "atMs":  654
+                    },
+                    {
+                        "sequence":  16,
+                        "kind":  "LAUNCHER_CONTRACT",
+                        "pid":  1380,
+                        "atMs":  684
+                    },
+                    {
+                        "sequence":  17,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  707
+                    },
+                    {
+                        "sequence":  18,
+                        "kind":  "PIN",
+                        "pid":  1128,
+                        "atMs":  712
+                    },
+                    {
+                        "sequence":  19,
+                        "kind":  "METADATA",
+                        "pid":  1128,
+                        "atMs":  715
+                    },
+                    {
+                        "sequence":  20,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1380,
+                        "atMs":  715
+                    },
+                    {
+                        "sequence":  21,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1128,
+                        "atMs":  716
+                    },
+                    {
+                        "sequence":  22,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  736
+                    },
+                    {
+                        "sequence":  23,
+                        "kind":  "PIN",
+                        "pid":  5748,
+                        "atMs":  739
+                    },
+                    {
+                        "sequence":  24,
+                        "kind":  "METADATA",
+                        "pid":  5748,
+                        "atMs":  741
+                    },
+                    {
+                        "sequence":  25,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1380,
+                        "atMs":  741
+                    },
+                    {
+                        "sequence":  26,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1128,
+                        "atMs":  742
+                    },
+                    {
+                        "sequence":  27,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  5748,
+                        "atMs":  742
+                    },
+                    {
+                        "sequence":  28,
+                        "kind":  "SNAPSHOT",
+                        "pid":  null,
+                        "atMs":  767
+                    },
+                    {
+                        "sequence":  29,
+                        "kind":  "WINDOW_REFRESH",
+                        "pid":  5748,
+                        "atMs":  786
+                    },
+                    {
+                        "sequence":  30,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1380,
+                        "atMs":  860
+                    },
+                    {
+                        "sequence":  31,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  1128,
+                        "atMs":  861
+                    },
+                    {
+                        "sequence":  32,
+                        "kind":  "EXIT_CHECK",
+                        "pid":  5748,
+                        "atMs":  862
+                    }
+                ],
+    "guiCandidate":  null,
+    "cleanup":  {
+                    "verified":  true,
+                    "checked":  true,
+                    "remaining":  [
+
+                                  ],
+                    "errors":  [
+
+                               ]
+                },
+    "stopped":  true,
+    "lastHandoffAccepted":  true,
+    "fullBirthProof":  "UNKNOWN",
+    "actualProviderAvailable":  "UNKNOWN",
+    "hardCallDeadline":  "UNKNOWN",
+    "p1DecisionChanged":  false,
+    "nextStageAllowed":  false,
+    "productStarts":  0,
+    "uiaSamples":  0
+}

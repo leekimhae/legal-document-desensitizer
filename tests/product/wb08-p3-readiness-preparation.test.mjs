@@ -3,7 +3,6 @@ import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {auditInputs} from '../../artifacts/WB-08/p3-readiness-verify-20261120/build.mjs';
 import * as prepare from '../../artifacts/WB-08/p3-readiness-verify-20261120/local-tools/prepare.mjs';
 import * as network from '../../artifacts/WB-08/p3-readiness-verify-20261120/local-tools/network.mjs';
 import {mirrorArchivedBuild} from './fixtures/wb08-p2-archived-build.mjs';
@@ -19,15 +18,26 @@ const guestBase = String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-chec
 const networkRoot = path.win32.join(guestBase, 'p3-verify-network-precheck-20261120-01');
 const frozenP1 = 'tools/wb08/r4-round17/initial-readiness.ps1';
 const p3Source = 'tools/wb08/r4-round18/initial-readiness-p3.ps1';
+const archivedP3 = path.join(root, run, 'tools', 'initial-readiness-p3.ps1');
 const guestSource = path.join(root, 'local-tools', 'diagnose.ps1');
 const quote = value => "'" + value.replaceAll("'", "''") + "'";
 const read = name => JSON.parse(fs.readFileSync(name, 'utf8'));
 const manifestSha256 = '1404596a987437f77925dfcb75ee202040d091fdda69e5f2b80fc9861da696b5';
 const node = args => spawnSync(process.execPath, args, {encoding:'utf8', windowsHide:true, timeout:15000});
 
-test('the local audit reproduces the deployed closure without changing the execution archive', () => {
+function mirrorP3Archive(t) {
+  const copy = mirrorArchivedBuild(t, root, run, [previous], []);
+  const mirrorRepo = path.resolve(copy.artifactRoot, '../..');
+  for (const [name,source] of [[frozenP1,frozenP1],[p3Source,archivedP3]]) {
+    fs.mkdirSync(path.dirname(path.join(mirrorRepo,name)), {recursive:true});
+    fs.copyFileSync(source, path.join(mirrorRepo,name));
+  }
+  return {...copy,mirrorRepo};
+}
+
+test('the local audit reproduces the deployed closure without changing the execution archive', t => {
   const before = prepare.snapshotTrees([root]);
-  const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
+  const result = node([mirrorP3Archive(t).script, 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), {
     run, sources:8, protectedRoots:61, protectionPaths:914, flatEvidenceFiles:10,
@@ -41,12 +51,8 @@ test('the local audit reproduces the deployed closure without changing the execu
 });
 
 test('closeout, frozen P1 and standalone P3 byte drift each prevent preparation', async t => {
-  const copy = mirrorArchivedBuild(t, root, run, [previous], []);
-  const mirrorRepo = path.resolve(copy.artifactRoot, '../..');
-  for (const name of [frozenP1,p3Source]) {
-    fs.mkdirSync(path.dirname(path.join(mirrorRepo,name)), {recursive:true});
-    fs.copyFileSync(name, path.join(mirrorRepo,name));
-  }
+  const copy = mirrorP3Archive(t);
+  const {mirrorRepo} = copy;
   const {auditInputs: audit} = await copy.load();
   assert.equal(audit().manifestSha256, manifestSha256);
   const unauthorized = node([copy.script, 'build']);
@@ -67,7 +73,8 @@ test('closeout, frozen P1 and standalone P3 byte drift each prevent preparation'
   }
 });
 
-test('the manifest appends exactly three roots and binds a P3-only dispatch to the offline proof', () => {
+test('the manifest appends exactly three roots and binds a P3-only dispatch to the offline proof', async t => {
+  const {auditInputs} = await mirrorP3Archive(t).load();
   const {config,manifest,protectionPaths} = auditInputs();
   const prior = read(path.join(previous,previousRun,'tools','config.json'));
   assert.deepEqual(config.protection.additionalRoots,
@@ -80,7 +87,7 @@ test('the manifest appends exactly three roots and binds a P3-only dispatch to t
   assert.equal(Object.hasOwn(config,'recorder'), false);
   assert.deepEqual(manifest.files.map(row => row.name), prepare.required);
   const pins = new Map(manifest.files.map(row => [row.name,row.sha256]));
-  assert.equal(pins.get('initial-readiness-p3.ps1'), prepare.digest(fs.readFileSync(p3Source)));
+  assert.equal(pins.get('initial-readiness-p3.ps1'), prepare.digest(fs.readFileSync(archivedP3)));
   assert.equal(pins.get('readiness.ps1'), prepare.digest(fs.readFileSync(frozenP1)));
   const command = prepare.taskCommand(config,manifestSha256,pins.get('diagnose.ps1'));
   assert.equal(command.taskName,task);
@@ -117,7 +124,8 @@ function powerShell(body) {
   return JSON.parse(result.stdout.replace(/^\uFEFF/u,''));
 }
 
-test('the two pinned native sources compile together without the P2 recorder or runner', () => {
+test('the two pinned native sources compile together without the P2 recorder or runner', async t => {
+  const {auditInputs} = await mirrorP3Archive(t).load();
   const {sources} = auditInputs();
   const nativePaths = ['query-pin.cs','window-metadata.cs'].map(name=>sources.find(row=>row.name===name).source);
   const types = powerShell("$ErrorActionPreference='Stop'; Add-Type -Path @(" +
@@ -126,7 +134,8 @@ test('the two pinned native sources compile together without the P2 recorder or 
   assert.deepEqual(types,{queryPin:true,windowReader:true});
 });
 
-test('PowerShell 5.1 parses the closure and the observer uses only the original launch, a single sample and graceful close', () => {
+test('PowerShell 5.1 parses the closure and the observer uses only the original launch, a single sample and graceful close', async t => {
+  const {auditInputs} = await mirrorP3Archive(t).load();
   const {config,sources,manifest} = auditInputs();
   const command = prepare.taskCommand(config,manifestSha256,manifest.files.find(row=>row.name==='diagnose.ps1').sha256);
   const scripts = Object.fromEntries(sources.filter(row=>row.name.endsWith('.ps1'))

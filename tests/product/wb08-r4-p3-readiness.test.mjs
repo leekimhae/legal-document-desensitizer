@@ -159,13 +159,16 @@ test('stale providers, password flags, invalid types, and a 1801-node tree fail 
       'R17_READINESS_TREE_UNEXPECTED_PASSWORD_OR_UNAVAILABLE', 'PASSWORD_TRUE', 'IsPassword', 'System.Boolean'],
     ['$rows[2].Current.IsEnabled=0', nodeInvalid, 'ENABLED_NOT_BOOL', 'IsEnabled', 'System.Int32'],
     ["$rows[2].Current.ProcessId='7100'", nodeInvalid, 'PID_NOT_INTEGER', 'ProcessId', 'System.String'],
-    ["$rows[2].Current.ControlType.ProgrammaticName='Other.Text'", nodeInvalid, 'CONTROL_TYPE_PREFIX', 'ControlType.ProgrammaticName', 'System.String'],
+    ["$rows[2].Current.ControlType.ProgrammaticName='Other.Text'", nodeInvalid, 'CONTROL_TYPE_NOT_ALLOWED', 'ControlType.ProgrammaticName', 'System.String'],
+    ["$rows[2].Current.ControlType.ProgrammaticName='ControlType.PrivateCanary'", nodeInvalid, 'CONTROL_TYPE_NOT_ALLOWED', 'ControlType.ProgrammaticName', 'System.String'],
+    ["$rows[2].Current.ControlType.ProgrammaticName='ControlType.text'", nodeInvalid, 'CONTROL_TYPE_NOT_ALLOWED', 'ControlType.ProgrammaticName', 'System.String'],
   ]) {
     const {tree} = observe(change);
     const category = ['Current', 'IsPassword', 'ProcessId'].includes(property) ? null : 'OWNED_CHILD';
     const diag = blocked(tree, reason, 'NODE', 2, condition, property, category);
     assert.equal(diag.propertyTypes[property], clrType);
     assert.deepEqual([diag.enumeratedCount, diag.readCount], [3, 2]);
+    assert.doesNotMatch(JSON.stringify(tree), /PrivateCanary|Other\.Text|ControlType\.text/u);
   }
   const {tree, reads} = observe('$rows=@($rows[0]) * 1801');
   const diag = blocked(tree, 'R17_READINESS_TREE_LIMIT_EXCEEDED', 'ENUMERATE', null, 'LIMIT_EXCEEDED', null, null);

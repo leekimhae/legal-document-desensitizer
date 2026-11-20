@@ -203,6 +203,24 @@ test('WB08 P3 readiness has a separate source and local verification trail with 
   assert.ok(read('docs/操作日志.md').includes(`](verification/${report.split('/').at(-1)})`));
 });
 
+test('WB08 R18 navigation links the tracked host-only single-material tools and report', () => {
+  const report = 'verification/WB08-R18-第3步单材料专项本机验证-20261120.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/' + doc).includes(`](${report})`));
+  }
+  const members = ['initial-readiness-p3.ps1','pre-create.ps1','prepare-step03.mjs','read-resolve.ps1',
+    'readiness-poll.ps1','single-material-step03.mjs'].map(name=>'tools/wb08/r4-round18/' + name);
+  const testFile = 'tests/product/wb08-r4-round18-step03.test.mjs';
+  const files = ['docs/' + report,testFile,...members];
+  const git = (...args) => execFileSync('git', ['-c','core.quotePath=false',...args], {cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(git('ls-files','--',...files).split(/\r?\n/u),files);
+  assert.deepEqual(git('check-attr','text','--',...members).split(/\r?\n/u),members.map(name=>name+': text: unset'));
+  const body = read('docs/' + report);
+  for (const name of [...members,testFile]) assert.ok(body.includes(`](../../${name})`),name);
+  assert.match(body,/客机动作 0 次/u);
+  assert.match(body,/fullR4Allowed=false/u);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

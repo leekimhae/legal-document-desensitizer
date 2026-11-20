@@ -175,6 +175,19 @@ function Get-P3ReadinessTree {
         $ownedChildCount = 0
         $caseLabelCount = 0
         $createButtonCount = 0
+        $controlTypes = @(
+            'ControlType.AppBar', 'ControlType.Button', 'ControlType.Calendar', 'ControlType.CheckBox',
+            'ControlType.ComboBox', 'ControlType.Custom', 'ControlType.DataGrid', 'ControlType.DataItem',
+            'ControlType.Document', 'ControlType.Edit', 'ControlType.Group', 'ControlType.Header',
+            'ControlType.HeaderItem', 'ControlType.Hyperlink', 'ControlType.Image', 'ControlType.List',
+            'ControlType.ListItem', 'ControlType.Menu', 'ControlType.MenuBar', 'ControlType.MenuItem',
+            'ControlType.Pane', 'ControlType.ProgressBar', 'ControlType.RadioButton', 'ControlType.ScrollBar',
+            'ControlType.SemanticZoom', 'ControlType.Separator', 'ControlType.Slider', 'ControlType.Spinner',
+            'ControlType.SplitButton', 'ControlType.StatusBar', 'ControlType.Tab', 'ControlType.TabItem',
+            'ControlType.Table', 'ControlType.Text', 'ControlType.Thumb', 'ControlType.TitleBar',
+            'ControlType.ToolBar', 'ControlType.ToolTip', 'ControlType.Tree', 'ControlType.TreeItem',
+            'ControlType.Window'
+        )
         for ($index = 0; $index -lt $elements.Count; $index++) {
             $diag.failedIndex = $index
             $diag.failedPidCategory = $null
@@ -219,7 +232,7 @@ function Get-P3ReadinessTree {
             $invalid = if ($name -isnot [string]) { 'NAME_NOT_STRING', 'Name' }
             elseif ($automationId -isnot [string]) { 'AUTOMATION_ID_NOT_STRING', 'AutomationId' }
             elseif ($type -isnot [string]) { 'CONTROL_TYPE_NOT_STRING', 'ControlType.ProgrammaticName' }
-            elseif ($type -cnotmatch '^ControlType\.[A-Za-z][A-Za-z0-9]*$') { 'CONTROL_TYPE_PREFIX', 'ControlType.ProgrammaticName' }
+            elseif ($type -cnotin $controlTypes) { 'CONTROL_TYPE_NOT_ALLOWED', 'ControlType.ProgrammaticName' }
             elseif ($enabled -isnot [bool]) { 'ENABLED_NOT_BOOL', 'IsEnabled' }
             elseif ($offscreen -isnot [bool]) { 'OFFSCREEN_NOT_BOOL', 'IsOffscreen' }
             if ($invalid) {

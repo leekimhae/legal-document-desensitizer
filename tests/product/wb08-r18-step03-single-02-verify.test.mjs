@@ -103,3 +103,24 @@ test('guest baseline failure preserves the readback of old path existence and ab
   assert.deepEqual(manual.workspaceRecovery,{status:'ABSENT',locations:guard.workspaceRecovery});
   assert.deepEqual(guard.workspaceRecovery,['productName','packageName'].map(location=>({location,status:'ABSENT',records:[]})));
 });
+
+test('administrative closeout verifies the original task and removes it without starting or closing the product',()=>{
+  const cleanup=read('state/main/received/completed-task-cleanup.json');
+  const verification=read('administrative-closeout-verification.json');
+  assert.deepEqual(cleanup,{
+    status:'COMPLETED_TASK_REMOVED',run:manual.run,task:manual.task,remaining:false,forceUsed:false,
+    xmlSha256:hash('state/main/received/task.xml'),
+    taskArgumentSha256:read('manifest.json').taskArguments.main,
+    originalResultSha256:hash('state/main/received/result.json'),
+    originalCloseSha256:hash('state/main/received/close-proof.json'),
+    originalCloseStatus:'NOT_STARTED',productStartsAdded:0,uiaSamplesAdded:0,closeCallsAdded:0,
+  });
+  assert.deepEqual(verification,{...cleanup,cleanupSha256:hash('state/main/received/completed-task-cleanup.json'),vmActions:4});
+  const xml=readFileSync(join(root,'state/main/received/task.xml'),'utf8');
+  assert(xml.includes('<URI>\\'+manual.task+'</URI>'));
+  assert(xml.includes('<Command>C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe</Command>'));
+  const taskArguments=xml.match(/<Arguments>([^<]+)<\/Arguments>/u)?.[1];
+  assert.equal(createHash('sha256').update(taskArguments).digest('hex'),cleanup.taskArgumentSha256);
+  assert.deepEqual([manual.main.verdict,manual.main.starts,manual.main.closeStatus],
+    ['FAIL',0,'NOT_STARTED']);
+});

@@ -205,7 +205,7 @@ test('WB08 P3 readiness has a separate source and local verification trail with 
 
 test('WB08 R18 navigation links the tracked host-only single-material tools and report', () => {
   const report = 'verification/WB08-R18-第3步单材料专项本机验证-20261120.md';
-  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+  for (const doc of ['产品设计与分阶段任务书.md','操作日志.md']) {
     assert.ok(read('docs/' + doc).includes(`](${report})`));
   }
   const members = ['initial-readiness-p3.ps1','pre-create.ps1','prepare-step03.mjs','read-resolve.ps1',
@@ -219,6 +219,28 @@ test('WB08 R18 navigation links the tracked host-only single-material tools and 
   for (const name of [...members,testFile]) assert.ok(body.includes(`](../../${name})`),name);
   assert.match(body,/客机动作 0 次/u);
   assert.match(body,/fullR4Allowed=false/u);
+});
+
+test('WB08 R18 navigation links the locked guest preparation and keeps runtime state ignored', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项准备-20261120.md';
+  const directory='artifacts/WB-08/r18-step03-single-20261120/';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
+  const files=['build.mjs','local-preflight.json','manifest.json','manifest.sha256','local-tools/driver.mjs',
+    'local-tools/network.mjs','payload/basic/transfer/manifest.json','payload/runner/runner.ps1','payload/network/probe.ps1']
+    .sort().map(name=>directory+name);
+  assert.deepEqual(git('ls-files','--',...files).split(/\r?\n/u),files);
+  assert.deepEqual(git('check-attr','text','--',...files).split(/\r?\n/u),files.map(name=>name+': text: unset'));
+  const runtime=['authorization.json','state/network/dispatch.claim.json','state/main/run-dispatch.claim.json'].map(name=>directory+name);
+  assert.deepEqual(git('check-ignore','--no-index','--',...runtime).split(/\r?\n/u),runtime);
+  const receipt=JSON.parse(read(directory+'local-preflight.json'));
+  const lock=read(directory+'manifest.sha256').trim();
+  assert.equal(receipt.vmActions,0);
+  assert.equal(createHash('sha256').update(readFileSync(resolve(root,directory+'manifest.json'))).digest('hex'),lock);
+  assert.equal(receipt.manifestSha256,lock);
+  assert.ok(read('docs/'+report).includes(lock));
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

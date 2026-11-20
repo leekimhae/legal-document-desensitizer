@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "run": "r18-step03-single-20261120-01",
+  "phase": "basic",
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261120-01",
+  "authorization": "HOST_ONLY",
+  "executionScope": "R18_SINGLE_TXT_STEP03",
+  "expectedMaterialCount": 1,
+  "fullR4Allowed": false,
+  "ocrAllowed": false,
+  "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3",
+  "inventory": [
+    {
+      "name": "special-config.json",
+      "bytes": 2175,
+      "sha256": "93e0548541036284176d3884b0caa4d44e76192d27ca195b704cb417b49fb626",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\invoke-checked-step03.ps1",
+      "originSha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a"
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-step03\\verify-dependencies.ps1",
+      "originSha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e"
+    },
+    {
+      "name": "initial-readiness-p3.ps1",
+      "bytes": 16692,
+      "sha256": "0d8ca25c9b9f03423cd796297287cb39390847dda6a004619f1633aee01c7842",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-round18\\initial-readiness-p3.ps1",
+      "originSha256": "0d8ca25c9b9f03423cd796297287cb39390847dda6a004619f1633aee01c7842"
+    },
+    {
+      "name": "readiness-poll.ps1",
+      "bytes": 10318,
+      "sha256": "283b06e4a752f6def065b91acb51d7296b06ba756dbb867ecf93040484aee1f4",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-round18\\readiness-poll.ps1",
+      "originSha256": "283b06e4a752f6def065b91acb51d7296b06ba756dbb867ecf93040484aee1f4"
+    },
+    {
+      "name": "admission.ps1",
+      "bytes": 5136,
+      "sha256": "cce7a3495417c0f10fd07afe016874c90ecc40e87995023d0f52fcb9753ad5a1",
+      "dependencies": [
+        "step1-lib.ps1",
+        "directory-proof.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\admission.ps1",
+      "originSha256": "2a0b2770b06afe588df6cf4d7ba2dd5a7b75cf8e98da58b6227e75f9ae31b4ac"
+    },
+    {
+      "name": "start.ps1",
+      "bytes": 2616,
+      "sha256": "f9bc362920edb5d59efe05fbe0864ac19bbbdaaa15aafc70918c306755e84208",
+      "dependencies": [
+        "step1-lib.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\start.ps1",
+      "originSha256": "f9bc362920edb5d59efe05fbe0864ac19bbbdaaa15aafc70918c306755e84208"
+    },
+    {
+      "name": "pre-create.ps1",
+      "bytes": 3758,
+      "sha256": "e848b2900e06142045255433e0a712eb1d2fd2dd8bb3a7ea5793b7826c2a1b79",
+      "dependencies": [
+        "step1-lib.ps1",
+        "initial-readiness-p3.ps1",
+        "readiness-poll.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-round18\\pre-create.ps1",
+      "originSha256": "e848b2900e06142045255433e0a712eb1d2fd2dd8bb3a7ea5793b7826c2a1b79"
+    },
+    {
+      "name": "import-one.ps1",
+      "bytes": 4371,
+      "sha256": "f86a553a215605265677d7b2e93fb9d3bf8a95e1c1a68aa1c9ab824b81558022",
+      "dependencies": [
+        "step1-lib.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\import-one.ps1",
+      "originSha256": "f86a553a215605265677d7b2e93fb9d3bf8a95e1c1a68aa1c9ab824b81558022"
+    },
+    {
+      "name": "verify-one.ps1",
+      "bytes": 3358,
+      "sha256": "dbbd6263961351fad49ed60bafbd172625fb477dfb58b0648af1ae80d4164d2a",
+      "dependencies": [
+        "step1-lib.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\verify-one.ps1",
+      "originSha256": "dbbd6263961351fad49ed60bafbd172625fb477dfb58b0648af1ae80d4164d2a"
+    },
+    {
+      "name": "parse-once.ps1",
+      "bytes": 2284,
+      "sha256": "1feda30b826af70644f080be8cdcbd77e299ab5899cc437d51439c48e719c3b7",
+      "dependencies": [
+        "step1-lib.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\parse-once.ps1",
+      "originSha256": "1feda30b826af70644f080be8cdcbd77e299ab5899cc437d51439c48e719c3b7"
+    },
+    {
+      "name": "observe-parse.ps1",
+      "bytes": 4461,
+      "sha256": "8bb318a0589264db32e1c5232b64cb5466960ecd76189317dbbb787427e06d5c",
+      "dependencies": [
+        "step1-lib.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\observe-parse.ps1",
+      "originSha256": "8bb318a0589264db32e1c5232b64cb5466960ecd76189317dbbb787427e06d5c"
+    },
+    {
+      "name": "normal-close.ps1",
+      "bytes": 1040,
+      "sha256": "30d7b881f95620c4a16f496f51d3d513e409185bcb7cace6e7534d26f6821f18",
+      "dependencies": [
+        "step1-lib.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\normal-close.ps1",
+      "originSha256": "30d7b881f95620c4a16f496f51d3d513e409185bcb7cace6e7534d26f6821f18"
+    },
+    {
+      "name": "basic-controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\basic-controls.ps1",
+      "originSha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e"
+    },
+    {
+      "name": "basic-native-path.ps1",
+      "bytes": 1707,
+      "sha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\basic-native-path.ps1",
+      "originSha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8"
+    },
+    {
+      "name": "basic-picker.ps1",
+      "bytes": 2257,
+      "sha256": "c93497999e8cea68cd5f995b9dd13882e984bdd49df437dad2c42d458745a8ff",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\basic-picker.ps1",
+      "originSha256": "c93497999e8cea68cd5f995b9dd13882e984bdd49df437dad2c42d458745a8ff"
+    },
+    {
+      "name": "directory-proof.ps1",
+      "bytes": 1404,
+      "sha256": "8d1e546c14fa30b77851ea45195b8710c61908eb3f90ca755f5a9154258ce825",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\directory-proof.ps1",
+      "originSha256": "8d1e546c14fa30b77851ea45195b8710c61908eb3f90ca755f5a9154258ce825"
+    },
+    {
+      "name": "special-context.ps1",
+      "bytes": 2403,
+      "sha256": "60e57d2b2b45df52705b5462dc9ae5e464029723375a21ad036404760d6178d0",
+      "dependencies": [
+        "basic-controls.ps1",
+        "basic-native-path.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\special-context.ps1",
+      "originSha256": "5a9f82efcb69e497941a64276f92700ee9e62f7e752b801a90c9f9842414d0bc"
+    },
+    {
+      "name": "step1-lib.ps1",
+      "bytes": 5779,
+      "sha256": "ede030c11500b4a7a759e2ff25880e2cca490993acf57765ef40ee7adf6f70c8",
+      "dependencies": [
+        "special-context.ps1",
+        "basic-picker.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\step1-lib.ps1",
+      "originSha256": "ede030c11500b4a7a759e2ff25880e2cca490993acf57765ef40ee7adf6f70c8"
+    },
+    {
+      "name": "protection-baseline.json",
+      "bytes": 56453,
+      "sha256": "3ae966b87b8b2d900eaff023b5585a6e39ded98dec55abf24cbae4bef3466713",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\basic-revision-02\\basic-transfer\\protection-baseline.json",
+      "originSha256": "bc6e7f64cf563a8b279fe7bbd5cc4603772d093af217197b47d0171dd8656794"
+    }
+  ],
+  "calls": {
+    "admission": {
+      "entryFile": "admission.ps1",
+      "bootstrapSha256": "252836171f611da7dd008c7aa8af45e7875f17a7504eaeaa191edd659098ff0c",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "start": {
+      "entryFile": "start.ps1",
+      "bootstrapSha256": "e0f4065a9b7943df43e44e1f5a07e15d640158387373e17ef183ce30902b1bcd",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "create": {
+      "entryFile": "pre-create.ps1",
+      "bootstrapSha256": "84f1797c056345a4b96f1651443ae15be72ade48643988cfecab3539c60c6752",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "import": {
+      "entryFile": "import-one.ps1",
+      "bootstrapSha256": "469da292128c73553cc33f17147a146dfea5fd4eb560acb92670d38e356c9dc6",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "verifyImport": {
+      "entryFile": "verify-one.ps1",
+      "bootstrapSha256": "b911222dad1a62486a635140f958e4887eca44a55e7d1135f39d74a49b841bd6",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "parse": {
+      "entryFile": "parse-once.ps1",
+      "bootstrapSha256": "03e44f6cd74a3b399ff0211a258e38c667c2a5069a7fd03342e2c61ef1146ed6",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "observeParse": {
+      "entryFile": "observe-parse.ps1",
+      "bootstrapSha256": "02fd2629124c994a8e0da832df918704802256038b753be0296ee16aa4ae9d9f",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    },
+    "close": {
+      "entryFile": "normal-close.ps1",
+      "bootstrapSha256": "d2d69fdd9999a5ec4a286e5040639e7f2ad64370f479d5bdf3c7b2c09bf03b30",
+      "manifestSha256": "9f3eb711ac566e2bde8645de2175d4e5d963fee4420f42d827334a226380b2b3"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "run": "p2-readiness-diag-20261120-15",
+  "manifestSha256": "309bdc39846337e6af37d5a03eaf472f1b9ddca227968e4abd6b7488e6bbb8dd",
+  "task": "WB08-P2-READINESS-DIAG-20261120-15",
+  "taskArgumentSha256": "09c271daa1b02318c7f28f97e4f863f9828d5e0398c58a31d937c78fee42702f",
+  "hostOldFrozen": true,
+  "networkFrozen": true,
+  "hostOld": {
+    "status": "HOST_OLD_PROTECTION_PASS",
+    "roots": 39,
+    "directories": 635,
+    "files": 8872,
+    "flatEvidence": 109
+  },
+  "network": {
+    "root": "C:\\Users\\29628\\orca\\workspaces\\2026案件脱敏软件\\orca-wb08-smoke\\artifacts\\WB-08\\p2-fifteenth-20261120\\network-prerequisite",
+    "directories": 1,
+    "files": 29,
+    "sha256": "d3eea95bdce90bdac7d2c845919525739e9bf7440e2b6c5fad593a9d47dc435b"
+  },
+  "parser": {
+    "powershell": "5.1.26100.9818",
+    "scripts": [
+      {
+        "name": "diagnose.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "readiness.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "recorder.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "provider.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "runner.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "entry.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "native-entry.ps1",
+        "parseErrors": 0
+      },
+      {
+        "name": "bootstrap",
+        "parseErrors": 0
+      },
+      {
+        "name": "dispatch",
+        "parseErrors": 0
+      },
+      {
+        "name": "cleanup",
+        "parseErrors": 0
+      }
+    ]
+  },
+  "utc": "2026-11-20T04:05:48.711Z"
+}

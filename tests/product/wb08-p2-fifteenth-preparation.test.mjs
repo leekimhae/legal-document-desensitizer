@@ -42,7 +42,7 @@ function fixture(t) {
   return copy;
 }
 
-test('the locally prepared audit verifies fourteen members without creating execution artifacts', t => {
+test('the prepared audit reproduces the deployed closure without changing the execution archive', t => {
   const actual = prepare.snapshotTrees([root]);
   const {mirror, script} = fixture(t);
   const before = prepare.snapshotTrees([mirror]);
@@ -61,6 +61,7 @@ test('the locally prepared audit verifies fourteen members without creating exec
     fourteenthArchiveSha256:'db8b942ef12c400ff2902996283c14e76331dbb47c1744e15129d9a9cc0495d8',
     vmActions:0,
   });
+  assert.equal(prepare.verifyClosure(path.join(root, run, 'tools')).manifestSha256, manifestSha256);
   const denied = node([script, 'build']);
   assert.notEqual(denied.status, 0);
   assert.match(denied.stderr, /ENOENT[^\n]*authorization\.json/u);

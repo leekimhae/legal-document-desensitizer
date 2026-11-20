@@ -1,0 +1,80 @@
+{
+  "kind": "WB08_P2_HOST_PREFLIGHT",
+  "run": "p2-readiness-diag-20261120-15",
+  "files": 14,
+  "manifestSha256": "309bdc39846337e6af37d5a03eaf472f1b9ddca227968e4abd6b7488e6bbb8dd",
+  "vmActions": 0,
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-readiness-diag-20261120-15",
+  "outputRoot": "C:\\Users\\小李\\Desktop\\WB08只读诊断-P2-20261120-15",
+  "protectionPaths": 905,
+  "flatEvidenceFiles": 10,
+  "recorderCommit": "b90849b3085ecb4a7cf27920872245ff3c10b2d9",
+  "networkSha256": "cf34eb937d4b142c3a54513c07ad61a5a4ac03515cd1b8b3492e8743594cff1c",
+  "sourcePins": [
+    {
+      "name": "diagnose.ps1",
+      "source": "artifacts\\WB-08\\p2-fifteenth-20261120\\local-tools\\diagnose.ps1",
+      "sha256": "d181b696e8e1fa2dac9a57f76818f11e39d156b91dfc144b994de68dcd047f13"
+    },
+    {
+      "name": "readiness.ps1",
+      "source": "artifacts\\WB-08\\p2-fourteenth-20261120\\p2-readiness-diag-20261120-14\\tools\\readiness.ps1",
+      "sha256": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850"
+    },
+    {
+      "name": "driver.mjs",
+      "source": "artifacts\\WB-08\\p2-fifteenth-20261120\\local-tools\\driver.mjs",
+      "sha256": "007feb6b98b410752a6a9f7fd21173c97e0ad02c9afa2e5b505c222aea96ca33"
+    },
+    {
+      "name": "prepare.mjs",
+      "source": "artifacts\\WB-08\\p2-fifteenth-20261120\\local-tools\\prepare.mjs",
+      "sha256": "bce8cd0bb1a917b1c19048ba38f19358f57a31875095805f8b2fa8b3642a48f4"
+    },
+    {
+      "name": "transport.mjs",
+      "source": "artifacts\\WB-08\\p2-fifteenth-20261120\\local-tools\\transport.mjs",
+      "sha256": "d562c34276d5f8f21a77017a8a2fb59d6b896ad6317449140c9002f83df33722"
+    },
+    {
+      "name": "recorder.ps1",
+      "source": "tools\\wb08\\p2-recorder\\recorder.ps1",
+      "sha256": "ea0aa0d776ea93c5c9a992df42d12702b0fe2eda694d1b634c8a70f57efe7e03"
+    },
+    {
+      "name": "provider.ps1",
+      "source": "tools\\wb08\\p2-recorder\\provider.ps1",
+      "sha256": "8a73e055694344bb890bd5680404103454c92a2c4200df4665a12f83320a1bbe"
+    },
+    {
+      "name": "runner.ps1",
+      "source": "tools\\wb08\\p2-recorder\\runner.ps1",
+      "sha256": "40e7fe69ffc85a98edf3aa9bee47b4e44e653f692a7df29a59ac0b386fdbb9dc"
+    },
+    {
+      "name": "entry.ps1",
+      "source": "artifacts\\WB-08\\p2-fourteenth-20261120\\p2-readiness-diag-20261120-14\\tools\\entry.ps1",
+      "sha256": "0019d1ea7b6f623f582fb6bec2cb2645b93fa4353adb46436a1aa058fb0af727"
+    },
+    {
+      "name": "native-entry.ps1",
+      "source": "tools\\wb08\\p2-recorder\\native-entry.ps1",
+      "sha256": "9f60f7e7933618f779a78417b2e3d86902a13ed2b9ccd8881f132320c6d319bb"
+    },
+    {
+      "name": "query-pin.cs",
+      "source": "tools\\wb08\\p2-recorder\\query-pin.cs",
+      "sha256": "6b7114880887caac55c6cc397aa9d3a7e83a4f74651bf0cef4513573218dad32"
+    },
+    {
+      "name": "process-snapshot.cs",
+      "source": "artifacts\\WB-08\\p2-fourteenth-20261120\\p2-readiness-diag-20261120-14\\tools\\process-snapshot.cs",
+      "sha256": "f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03"
+    },
+    {
+      "name": "window-metadata.cs",
+      "source": "artifacts\\WB-08\\p2-fourteenth-20261120\\p2-readiness-diag-20261120-14\\tools\\window-metadata.cs",
+      "sha256": "4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac"
+    }
+  ]
+}

@@ -335,6 +335,24 @@ test('WB08 R18 navigation links the 02 removal evidence and the host-only 03 pre
   assert.ok(read('docs/'+report).includes(receipt.manifestSha256));
 });
 
+test('WB08 R18 navigation links the 03 guest result, closed tasks and recovery timings', () => {
+  const report = 'verification/WB08-R18-第3步单材料客机专项03-20261120.md';
+  for (const doc of ['项目导航.md', '产品设计与分阶段任务书.md', '操作日志.md']) {
+    assert.ok(read('docs/' + doc).includes('](' + report + ')'));
+  }
+  const directory = 'artifacts/WB-08/r18-step03-single-20261120-03/';
+  const files = ['execution-verification.json', 'state/main/protection-comparison.json',
+    'state/main/received/cleanup.json', 'state/main/received/r18-pre-create-first.json',
+    'state/main/received/result.json', 'state/main/received/workspace-recovery-productName.json',
+    'state/network/cleanup.json'].map(file => directory + file);
+  const tracked = execFileSync('git', ['ls-files', '--', ...files], {cwd:root, encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u), files);
+  const {main, network, workspaceRecovery} = JSON.parse(read(files[0]));
+  assert.deepEqual([main.verdict, main.closeStatus, main.remaining, network.remaining], ['FAIL', 'CLOSED', false, false]);
+  assert.match(read('docs/' + report), /PROPERTY_READ_FAILED/u);
+  assert.equal(workspaceRecovery.records.find(row => row.phase === 'startup').elapsedMs, 25001);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

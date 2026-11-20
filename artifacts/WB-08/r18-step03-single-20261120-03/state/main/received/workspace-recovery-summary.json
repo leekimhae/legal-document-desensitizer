@@ -1,0 +1,96 @@
+{
+  "run": "r18-step03-single-20261120-03",
+  "task": "WB08-R18-STEP03-SINGLE-20261120-03",
+  "remaining": false,
+  "state": null,
+  "lastTaskResult": null,
+  "workspaceRecovery": [
+    {
+      "updatedUtc": "2026-11-20T12:16:29.2709216Z",
+      "status": "PRESENT",
+      "sha256": "8dc2f583278016c1a496436d62be161446060ae709d9f01adc9177e170941e60",
+      "location": "productName",
+      "bytes": 369,
+      "fromCurrentLaunch": true,
+      "records": [
+        {
+          "phase": "mineru",
+          "elapsedMs": 2075,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "markitdown",
+          "elapsedMs": 2184,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "workspace-scan",
+          "elapsedMs": 5042,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "route-records",
+          "elapsedMs": 17766,
+          "outcome": "failed",
+          "code": "TIMEOUT"
+        },
+        {
+          "phase": "startup",
+          "elapsedMs": 25001,
+          "outcome": "failed",
+          "code": "TIMEOUT"
+        }
+      ]
+    },
+    {
+      "status": "ABSENT",
+      "location": "packageName",
+      "records": []
+    }
+  ],
+  "createEvidence": [
+    {
+      "sha256": "b4b7eca390bc598f81450c69972984e02a34e15038f1d485a63ee05f560410bd",
+      "name": "r18-pre-create-first.json",
+      "bytes": 1645
+    }
+  ],
+  "preCreate": {
+    "r18-pre-create-first.json": {
+      "status": "BLOCKED",
+      "reason": "TREE_BLOCKED",
+      "attempts": 22,
+      "elapsedMs": 19573,
+      "tree": {
+        "status": "BLOCKED",
+        "reason": "R17_READINESS_TREE_NODE_UNAVAILABLE_OR_FOREIGN",
+        "count": null,
+        "ownedChildCount": 0,
+        "caseLabelCount": 0,
+        "createButtonCount": 0,
+        "busyCount": 0,
+        "errorCount": 0,
+        "treeDiagnostics": {
+          "hresult": -2147220991,
+          "complete": false,
+          "property": "IsPassword",
+          "readCount": 51,
+          "failedIndex": 51,
+          "errorType": "System.Windows.Automation.ElementNotAvailableException",
+          "subCondition": "PROPERTY_READ_FAILED",
+          "propertyTypes": {
+            "Current": "System.Windows.Automation.AutomationElement+AutomationElementInformation",
+            "IsPassword": null
+          },
+          "enumeratedCount": 117,
+          "stage": "NODE",
+          "failedPidCategory": null
+        }
+      }
+    }
+  },
+  "vmActions": 3
+}

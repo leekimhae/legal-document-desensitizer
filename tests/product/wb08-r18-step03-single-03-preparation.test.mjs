@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
-import fs from 'node:fs';
+import {execFileSync,spawnSync} from 'node:child_process';
 import path from 'node:path';
 import test from 'node:test';
 import {auditCloseout,makeBindings,prepareDeployment} from '../../artifacts/WB-08/r18-step03-single-20261120-03/build.mjs';
@@ -9,6 +8,7 @@ import {assertAuthorization,bytes,digest,enc,guestRoot,install,networkRoot,netwo
 import {driverAction} from '../../artifacts/WB-08/r18-step03-single-20261120-03/local-tools/driver.mjs';
 import {networkAction} from '../../artifacts/WB-08/r18-step03-single-20261120-03/local-tools/network.mjs';
 import {inspectR18Sources,verifyR18Package} from '../../artifacts/WB-08/r18-step03-single-20261120-03/local-tools/prepare-step03.mjs';
+import {snapshotTrees} from '../../artifacts/WB-08/p3-readiness-verify-20261120/local-tools/prepare.mjs';
 
 const old=path.resolve(root,'..','r18-step03-single-20261120-02');
 const manifest=read(path.join(root,'manifest.json'));
@@ -17,10 +17,15 @@ const lock=bytes(path.join(root,'manifest.sha256')).toString('utf8').trim();
 const configPath=path.join(root,'payload/runner/runner-config.json');
 const config=read(configPath);
 const originalOutput='C:\\Users\\小李\\Desktop\\WB08-R18-Step03Single-20261120-01';
-const pristine=()=>['authorization.json','state',run].every(name=>!fs.existsSync(path.join(root,name)));
+const approval=path.join(root,'authorization.json');
+const runtime=()=>({approval:digest(bytes(approval)),state:snapshotTrees([path.join(root,'state')])});
 
 test('03 local audit reproduces the lock and pins all completed 02 evidence and frozen R17',async()=>{
-  assert(pristine());
+  const preparation='50246de586e1aee15f5a8aa5ccf9657fd7ba1f13';
+  const scope='artifacts/WB-08/r18-step03-single-20261120-03/';
+  const runtimePaths=['authorization.json','state',run].map(name=>scope+name);
+  assert.equal(execFileSync('git',['ls-tree','-r','--name-only',preparation,'--',...runtimePaths],{encoding:'utf8'}),'');
+  const original=runtime();
   const checked=await prepareDeployment();
   assert.deepEqual(checked.manifest,manifest);
   assert.deepEqual([checked.manifestSha256,checked.vmActions,checked.parser.files],
@@ -35,7 +40,7 @@ test('03 local audit reproduces the lock and pins all completed 02 evidence and 
     xmlSha256:'b2a734f4543760dcf2616fb2008c83fbfa44d22234bc86be39c619419f0dc18d',
     frozenR17Sha256:'6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850',
   });
-  assert(pristine());
+  assert.deepEqual(runtime(),original);
 });
 
 test('the approved 06 install and existing 01 output are bound in the 03 protection baseline',()=>{
@@ -108,12 +113,13 @@ test('03 checked bootstrap and chain bind the distinct run, task and output iden
 
 test('both 03 preflights do zero transport work and only the exact new authorization can pass the gate',async()=>{
   const noTransport=()=>assert.fail('guest transport accessed');
-  assert(pristine());
+  const original=runtime();
   for(const action of [networkAction,driverAction]) {
     const proof=await action('preflight',{broker:noTransport,transportFactory:noTransport});
     assert.deepEqual([proof.run,proof.manifestSha256,proof.vmActions],[run,lock,0]);
   }
-  assert.throws(()=>assertAuthorization(path.join(root,'authorization.json'),lock),/ENOENT.*authorization\.json/u);
+  assert.throws(()=>assertAuthorization(path.join(root,'unprovided-authorization.json'),lock),/ENOENT/u);
   assert.throws(()=>assertAuthorization(path.join(old,'authorization.json'),lock),/R18_EXPLICIT_APPROVAL_REQUIRED/u);
-  assert(pristine());
+  assert.doesNotThrow(()=>assertAuthorization(approval,lock));
+  assert.deepEqual(runtime(),original);
 });

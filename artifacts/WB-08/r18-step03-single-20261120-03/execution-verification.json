@@ -1,0 +1,187 @@
+{
+  "run": "r18-step03-single-20261120-03",
+  "task": "WB08-R18-STEP03-SINGLE-20261120-03",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261120-03",
+  "manifestSha256": "e73b6ea9299613ebfb0b869080b13a76be6b08eb51359fb2c545ef68fedb4719",
+  "guestBridgeState": "READY",
+  "network": {
+    "status": "R18_OFFLINE_CONTEXT_PASS",
+    "dispatches": 1,
+    "remaining": false,
+    "forceUsed": false
+  },
+  "main": {
+    "verdict": "FAIL",
+    "dispatches": 1,
+    "starts": 1,
+    "requestCount": 3,
+    "firstFault": {
+      "code": "R18_PRE_CREATE_BLOCKED",
+      "stage": "create"
+    },
+    "preCreate": {
+      "status": "BLOCKED",
+      "reason": "TREE_BLOCKED",
+      "attempts": 22,
+      "elapsedMs": 19573,
+      "tree": {
+        "status": "BLOCKED",
+        "reason": "R17_READINESS_TREE_NODE_UNAVAILABLE_OR_FOREIGN",
+        "count": null,
+        "ownedChildCount": 0,
+        "caseLabelCount": 0,
+        "createButtonCount": 0,
+        "busyCount": 0,
+        "errorCount": 0,
+        "treeDiagnostics": {
+          "hresult": -2147220991,
+          "complete": false,
+          "property": "IsPassword",
+          "readCount": 51,
+          "failedIndex": 51,
+          "errorType": "System.Windows.Automation.ElementNotAvailableException",
+          "subCondition": "PROPERTY_READ_FAILED",
+          "propertyTypes": {
+            "Current": "System.Windows.Automation.AutomationElement+AutomationElementInformation",
+            "IsPassword": null
+          },
+          "enumeratedCount": 117,
+          "stage": "NODE",
+          "failedPidCategory": null
+        }
+      }
+    },
+    "stages": {
+      "admission": "READ_ONLY_ADMISSION_PASS",
+      "startup": "SPECIAL_PRODUCT_STARTED",
+      "preCreate": "BLOCKED",
+      "create": "NOT_REACHED",
+      "import": "NOT_REACHED",
+      "parse": "NOT_REACHED",
+      "categories02": "NOT_REACHED",
+      "detect": "NOT_REACHED",
+      "review03": "NOT_REACHED",
+      "group": "NOT_REACHED",
+      "resolve": "NOT_REACHED",
+      "snapshot": "NOT_REACHED"
+    },
+    "driverStop": {
+      "run": "r18-step03-single-20261120-03",
+      "status": "FAIL",
+      "firstFault": "R18_TRANSPORT_FAILED run-guest 6c1720c4-442c-406d-a0d4-e305c5eeef0f",
+      "retryAllowed": false,
+      "forceUsed": false
+    },
+    "closeStatus": "CLOSED",
+    "closeCalls": 1,
+    "forceUsed": false,
+    "remaining": false
+  },
+  "workspaceRecovery": {
+    "updatedUtc": "2026-11-20T12:16:29.2709216Z",
+    "status": "PRESENT",
+    "sha256": "8dc2f583278016c1a496436d62be161446060ae709d9f01adc9177e170941e60",
+    "location": "productName",
+    "bytes": 369,
+    "fromCurrentLaunch": true,
+    "records": [
+      {
+        "phase": "mineru",
+        "elapsedMs": 2075,
+        "outcome": "passed",
+        "code": null
+      },
+      {
+        "phase": "markitdown",
+        "elapsedMs": 2184,
+        "outcome": "passed",
+        "code": null
+      },
+      {
+        "phase": "workspace-scan",
+        "elapsedMs": 5042,
+        "outcome": "passed",
+        "code": null
+      },
+      {
+        "phase": "route-records",
+        "elapsedMs": 17766,
+        "outcome": "failed",
+        "code": "TIMEOUT"
+      },
+      {
+        "phase": "startup",
+        "elapsedMs": 25001,
+        "outcome": "failed",
+        "code": "TIMEOUT"
+      }
+    ]
+  },
+  "protection": {
+    "host": {
+      "unchanged": true,
+      "before": {
+        "roots": 45,
+        "directories": 693,
+        "files": 9564,
+        "flatEvidenceFiles": 109,
+        "sha256": "be96a800837e84ed8c8fc20ce91b86dceaa818147c3238f644105928abd00070",
+        "identitySha256": "e70caea9710e33371d539a337e0fbca3986ef56c89bc944ed948eef2beed9aba"
+      },
+      "after": {
+        "roots": 45,
+        "directories": 693,
+        "files": 9564,
+        "flatEvidenceFiles": 109,
+        "sha256": "be96a800837e84ed8c8fc20ce91b86dceaa818147c3238f644105928abd00070",
+        "identitySha256": "e70caea9710e33371d539a337e0fbca3986ef56c89bc944ed948eef2beed9aba"
+      }
+    },
+    "offline": {
+      "unchanged": true,
+      "stagedSha256": "d7cbe4bc40703f69b80f7dc8c571a54e59ed17892500a2e2a5e92097b0bfe2de",
+      "afterSha256": "d7cbe4bc40703f69b80f7dc8c571a54e59ed17892500a2e2a5e92097b0bfe2de"
+    },
+    "guest": {
+      "beforePresent": true,
+      "afterPresent": true,
+      "unchanged": true,
+      "networkUnchanged": true,
+      "oldOutputProtected": true,
+      "beforeSha256": "82b381bb1a063a53bdc861a0ea1a98c3aff70f3ad3b52415a912fa83f1a59953",
+      "afterSha256": "50cbadad0d7281c0f261cd4f91ae9b0ce57a33c49e266ba7c9113e46d6595e4b"
+    }
+  },
+  "bindings": {
+    "authorization.json": "e3842296b13c7341fda1b784696722c5644ded623c6b6aaf84db6104c122581c",
+    "manifest.json": "e73b6ea9299613ebfb0b869080b13a76be6b08eb51359fb2c545ef68fedb4719",
+    "state/network/stage-complete.json": "0370e58a95bd1713964ccd27822543daa0dc347c7c73d181ee553d3d8374ffe7",
+    "state/network/dispatch.claim.json": "0370e58a95bd1713964ccd27822543daa0dc347c7c73d181ee553d3d8374ffe7",
+    "state/network/network-result.json": "ce51012caf353be1709ddfbe28cfa380a9cdb9a06763a8163eccab58ba263efb",
+    "state/network/cleanup.json": "2d46c11ccc114ea71bc00d0ac065a4b188100b3e541ab07ec7bec9f7bf41fe4e",
+    "state/network/task.xml": "4346ef367d390612ee39e8192175392b4f091db6d3232059938104d92e345d5a",
+    "state/main/stage-complete.json": "f4fdf0de2f8c822982bbcf9ff908a409846e5f91c891a37f87649c3fb76caca0",
+    "state/main/run-dispatch.claim.json": "a69444c6bf3d698d1763f31286621b04af0b747369b271c8b5416b3eb9976002",
+    "state/main/host-terminated.json": "800270ab7e42a9872aa2808cd424111f0bcf3a33aa6c5ebbf47a43bf31dc9948",
+    "state/main/host-protection-before.json": "6e84e2ed4aa11ee4927647f619fa1fd8e1a0f59c40607a7a2150ddc280d6bfee",
+    "state/main/host-protection-after.json": "6e84e2ed4aa11ee4927647f619fa1fd8e1a0f59c40607a7a2150ddc280d6bfee",
+    "state/main/protection-comparison.json": "1aba7ca4444339f21c51719becc6f5e886c4a494501db9ad9a4f69967a1a9b11",
+    "state/main/request-0001.json": "3e8beaa0b602d1cc2a1e9dabfd1478fd4f16125531b23d9b75c0bcb0f721a6d3",
+    "state/main/request-0002.json": "bb39963c2c2205d99d2606cdb25af8254b6ccdc094bdee58a1454b0bd1905a13",
+    "state/main/request-0003.json": "e112daea6d37fd5157da0bbb788442b8b3341d3bf27b9ba66eebbb2b115ad5f9",
+    "state/main/received/ready.json": "71bdb3081062521a15ff1b4368499fffdb8fed97e519bc01128480794de10b17",
+    "state/main/received/response-0001.json": "cb532442aac7c677055357bdc9465dc8020c5c31ad1ab09c6f08359d2cef2b7f",
+    "state/main/received/response-0002.json": "de4d09d9a9b2cd8f484afaeb8c308004a7f32df5af55e2a6a848ca66c6731a97",
+    "state/main/received/anchor.json": "1a0bc74c387204792d2fcb527fbe77cd4d4a1640a3eeb68f06c9af3988dc47e9",
+    "state/main/received/result.json": "2da232acbda70f1cc40f9ab447ef0796102964049eff1b860c660073b7282a6d",
+    "state/main/received/close-proof.json": "29be98a1d14c110ff1d49252b55c522b0424675e068aeab83e50e4c00a9cf7e8",
+    "state/main/received/task.xml": "be3d998ae27ee81c540e4793b02caf79ddf96c21e7501f553b021b996eb1fb6f",
+    "state/main/received/cleanup.json": "22f62781c7f3e5f4b60c3850814d444fbfe068069952fb4472318107706aa8d8",
+    "state/main/received/before.json": "82b381bb1a063a53bdc861a0ea1a98c3aff70f3ad3b52415a912fa83f1a59953",
+    "state/main/received/after.json": "50cbadad0d7281c0f261cd4f91ae9b0ce57a33c49e266ba7c9113e46d6595e4b",
+    "state/main/received/recovery-and-task-readback.json": "890c6e9aa226f8398868ef61820cc3515a48af7e580c3012c7e108f13362f302",
+    "state/main/received/workspace-recovery-summary.json": "19c73ad3c54c5fff43c87f2918b658a3b4cfc4422f61a67c103d3e12c69f6dc6",
+    "state/main/received/workspace-recovery-productName.json": "8dc2f583278016c1a496436d62be161446060ae709d9f01adc9177e170941e60",
+    "state/main/received/r18-pre-create-first.json": "b4b7eca390bc598f81450c69972984e02a34e15038f1d485a63ee05f560410bd"
+  }
+}

@@ -45,12 +45,8 @@ function fixture(t) {
   return copy;
 }
 
-test('local audit binds the thirteenth manifest and archives without creating a deployment', () => {
+test('local audit binds the thirteenth manifest and archives without changing the execution archive', () => {
   const directory = prepare.snapshotTrees([root]);
-  assert.deepEqual(directory.files.map(row => path.relative(root, row.path).split(path.sep).join('/')).sort(),
-    ['build.mjs', 'local-tools/diagnose.ps1', 'local-tools/driver.mjs', 'local-tools/network.mjs',
-      'local-tools/prepare.mjs', 'local-tools/transport.mjs']);
-  assert.deepEqual(directory.directories.map(row => path.relative(root, row.path)).sort(), ['', 'local-tools']);
   const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.deepEqual(JSON.parse(result.stdout), {

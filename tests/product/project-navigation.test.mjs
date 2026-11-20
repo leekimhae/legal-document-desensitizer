@@ -169,6 +169,20 @@ test('WB08 P2 seventeenth tools and execution receipts are tracked at their orig
   assert.deepEqual(git('check-ignore', '--no-index', '--', ...transient).split(/\r?\n/u), transient);
 });
 
+test('WB08 P3 guest preparation tracks the six local tools and keeps execution outputs ignored', () => {
+  const git = (...args) => execFileSync('git', args, {cwd:root,encoding:'utf8'}).trim();
+  const directory = 'artifacts/WB-08/p3-readiness-verify-20261120/';
+  const tools = ['build.mjs','local-tools/diagnose.ps1','local-tools/driver.mjs','local-tools/network.mjs',
+    'local-tools/prepare.mjs','local-tools/transport.mjs'].map(name=>directory+name);
+  assert.deepEqual(git('ls-files','--',directory).split(/\r?\n/u),tools);
+  const byteBound = [...tools,'tools/wb08/r4-round18/initial-readiness-p3.ps1'];
+  assert.deepEqual(git('check-attr','text','--',...byteBound).split(/\r?\n/u),
+    byteBound.map(name=>name+': text: unset'));
+  const generated = ['authorization.json','network-prerequisite/network-result.json',
+    'p3-readiness-verify-20261120-01/tools/manifest.json'].map(name=>directory+name);
+  assert.deepEqual(git('check-ignore','--no-index','--',...generated).split(/\r?\n/u),generated);
+});
+
 test('WB08 P3 readiness has a separate source and local verification trail with frozen P1', () => {
   const report = 'docs/verification/WB08-P3-就绪树最小工具修复与本机验证-20261120.md';
   const frozen = 'tools/wb08/r4-round17/initial-readiness.ps1';

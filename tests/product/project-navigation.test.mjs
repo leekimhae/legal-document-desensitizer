@@ -473,6 +473,26 @@ test('WB08 R18 navigation points to the locked 06 observation budgets and local 
   assert.ok(read('docs/'+report).includes(receipt.manifestSha256));
 });
 
+test('WB08 R18 navigation links the run 06 guest outcome and its protection comparison',()=>{
+  const report='verification/WB08-R18-第3步单材料客机专项06-20261120.md';
+  for(const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']){
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-06/';
+  const members=['execution-verification.json','state/main/protection-comparison.json','state/main/received/result.json']
+    .map(name=>directory+name);
+  const tracked=execFileSync('git',['ls-files','--',...members],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u),members);
+  const result=JSON.parse(read(members[0]));
+  const guest=JSON.parse(read(members[2]));
+  assert.equal(result.main.verdict,guest.status);
+  assert.deepEqual([result.network.remaining,result.protection.host.unchanged,result.protection.guest.unchanged],
+    [false,true,true]);
+  const body=read('docs/'+report);
+  assert.ok(body.includes('](../../'+members[0]+')'));
+  assert.ok(body.includes('](WB08-R18-第3步单材料客机专项06准备-20261120.md)'));
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

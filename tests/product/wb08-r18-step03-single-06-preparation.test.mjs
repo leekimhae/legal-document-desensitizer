@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import test from 'node:test';
 import {auditCloseout, prepareDeployment} from '../../artifacts/WB-08/r18-step03-single-20261120-06/build.mjs';
 import {bytes, digest, guestRoot, install, networkRoot, networkTask, outputRoot,
-  read, root, run, task} from '../../artifacts/WB-08/r18-step03-single-20261120-06/local-tools/common.mjs';
+  read, repo, root, run, task} from '../../artifacts/WB-08/r18-step03-single-20261120-06/local-tools/common.mjs';
 import {driverAction} from '../../artifacts/WB-08/r18-step03-single-20261120-06/local-tools/driver.mjs';
 import {networkAction} from '../../artifacts/WB-08/r18-step03-single-20261120-06/local-tools/network.mjs';
 import {hostObservation} from '../../artifacts/WB-08/r18-step03-single-20261120-06/local-tools/single-material-step03.mjs';
@@ -68,5 +68,7 @@ test('06 locks the host budgets and reproducibly preflights without opening a gu
   assert.equal(preflight.manifestSha256,digest(bytes(file('manifest.json'))));
   assert.deepEqual(await driverAction('preflight',options),preflight.mainPreflight);
   assert.deepEqual(await networkAction('preflight',options),preflight.networkPreflight);
-  for(const relative of ['authorization.json','state']) assert.equal(fs.existsSync(file(relative)),false);
+  const initial=execFileSync('git',['ls-tree','-r','--name-only','bd6190a05ee9f92d6986dfc6543faa3bbea1a3b6','--',
+    'artifacts/WB-08/r18-step03-single-20261120-06/authorization.json','artifacts/WB-08/r18-step03-single-20261120-06/state'],{cwd:repo,encoding:'utf8'});
+  assert.equal(initial,'');
 });

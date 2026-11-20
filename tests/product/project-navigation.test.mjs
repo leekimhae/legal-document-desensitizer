@@ -316,6 +316,25 @@ test('WB08 R18 navigation links manual install verification and the protection b
   assert.match(body,/R18_PRIOR_ABSENCE_CHANGED/u);
 });
 
+test('WB08 R18 navigation links the 02 removal evidence and the host-only 03 preparation', () => {
+  const directory02='artifacts/WB-08/r18-step03-single-20261120-02/';
+  const directory03='artifacts/WB-08/r18-step03-single-20261120-03/';
+  const report='verification/WB08-R18-第3步单材料客机专项03准备-20261120.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const files=[directory02+'administrative-closeout-verification.json',directory02+'state/main/received/task.xml',
+    directory03+'local-preflight.json',directory03+'manifest.json',directory03+'manifest.sha256'];
+  const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(git('ls-files','--',...files).split(/\r?\n/u),files);
+  const cleanup=JSON.parse(read(files[0]));
+  const receipt=JSON.parse(read(files[2]));
+  assert.deepEqual([cleanup.remaining,cleanup.originalCloseStatus,receipt.closeout.xmlSha256,receipt.vmActions],
+    [false,'NOT_STARTED',cleanup.xmlSha256,0]);
+  assert.equal(receipt.manifestSha256,read(files[4]).trim());
+  assert.ok(read('docs/'+report).includes(receipt.manifestSha256));
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

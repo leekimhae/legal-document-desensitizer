@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_STEP03_TOOL_DEPENDENCIES",
+  "run": "r18-step03-single-20261120-03",
+  "phase": "basic",
+  "expectedMaterialCount": 1,
+  "fullR4Toolset": false,
+  "fullR4Allowed": false,
+  "ocrAllowed": false,
+  "businessStarted": false,
+  "entrypoints": [
+    "admission.ps1",
+    "start.ps1",
+    "pre-create.ps1",
+    "import-one.ps1",
+    "verify-one.ps1",
+    "parse-once.ps1",
+    "observe-parse.ps1",
+    "normal-close.ps1"
+  ],
+  "files": [
+    {
+      "name": "special-config.json",
+      "bytes": 3832,
+      "sha256": "b2ee47c0f5ad1e89ebf1a5fdfc135c1d2544d0ee36b03d1448fb8cf87aef1c13",
+      "dependencies": []
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ]
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": []
+    },
+    {
+      "name": "initial-readiness-p3.ps1",
+      "bytes": 16692,
+      "sha256": "0d8ca25c9b9f03423cd796297287cb39390847dda6a004619f1633aee01c7842",
+      "dependencies": []
+    },
+    {
+      "name": "readiness-poll.ps1",
+      "bytes": 10318,
+      "sha256": "283b06e4a752f6def065b91acb51d7296b06ba756dbb867ecf93040484aee1f4",
+      "dependencies": []
+    },
+    {
+      "name": "admission.ps1",
+      "bytes": 5136,
+      "sha256": "87b7196e169c05d9afc29a1ea4fe4a0e150ab4718de6c4eb75f1e7e0dfcd6aba",
+      "dependencies": [
+        "step1-lib.ps1",
+        "directory-proof.ps1"
+      ]
+    },
+    {
+      "name": "start.ps1",
+      "bytes": 2616,
+      "sha256": "f9bc362920edb5d59efe05fbe0864ac19bbbdaaa15aafc70918c306755e84208",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "pre-create.ps1",
+      "bytes": 3758,
+      "sha256": "e848b2900e06142045255433e0a712eb1d2fd2dd8bb3a7ea5793b7826c2a1b79",
+      "dependencies": [
+        "step1-lib.ps1",
+        "initial-readiness-p3.ps1",
+        "readiness-poll.ps1"
+      ]
+    },
+    {
+      "name": "import-one.ps1",
+      "bytes": 4371,
+      "sha256": "f86a553a215605265677d7b2e93fb9d3bf8a95e1c1a68aa1c9ab824b81558022",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "verify-one.ps1",
+      "bytes": 3358,
+      "sha256": "dbbd6263961351fad49ed60bafbd172625fb477dfb58b0648af1ae80d4164d2a",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "parse-once.ps1",
+      "bytes": 2284,
+      "sha256": "1feda30b826af70644f080be8cdcbd77e299ab5899cc437d51439c48e719c3b7",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "observe-parse.ps1",
+      "bytes": 4461,
+      "sha256": "8bb318a0589264db32e1c5232b64cb5466960ecd76189317dbbb787427e06d5c",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "normal-close.ps1",
+      "bytes": 1040,
+      "sha256": "30d7b881f95620c4a16f496f51d3d513e409185bcb7cace6e7534d26f6821f18",
+      "dependencies": [
+        "step1-lib.ps1"
+      ]
+    },
+    {
+      "name": "basic-controls.ps1",
+      "bytes": 6192,
+      "sha256": "5dd252d97c70881f2d1c11235ebfa1613703b245339c0716bf5ee296be4af42e",
+      "dependencies": []
+    },
+    {
+      "name": "basic-native-path.ps1",
+      "bytes": 1707,
+      "sha256": "e5a7a2ebbd9e57bca4bb7c8c91c86372f6a3d54e7df284c42dc9faf203f47ee8",
+      "dependencies": []
+    },
+    {
+      "name": "basic-picker.ps1",
+      "bytes": 2257,
+      "sha256": "c93497999e8cea68cd5f995b9dd13882e984bdd49df437dad2c42d458745a8ff",
+      "dependencies": []
+    },
+    {
+      "name": "directory-proof.ps1",
+      "bytes": 1404,
+      "sha256": "8d1e546c14fa30b77851ea45195b8710c61908eb3f90ca755f5a9154258ce825",
+      "dependencies": []
+    },
+    {
+      "name": "special-context.ps1",
+      "bytes": 2403,
+      "sha256": "74aa37c385cb4b98799b04bbb432b49fb80d9d10d4a02350d611af798bf33196",
+      "dependencies": [
+        "basic-controls.ps1",
+        "basic-native-path.ps1"
+      ]
+    },
+    {
+      "name": "step1-lib.ps1",
+      "bytes": 5779,
+      "sha256": "ede030c11500b4a7a759e2ff25880e2cca490993acf57765ef40ee7adf6f70c8",
+      "dependencies": [
+        "special-context.ps1",
+        "basic-picker.ps1"
+      ]
+    },
+    {
+      "name": "protection-baseline.json",
+      "bytes": 56453,
+      "sha256": "b9090040f4c405512c26e7dcd920005fc9a4be223730a7d71d6f0ade80fdaece",
+      "dependencies": []
+    }
+  ],
+  "runtimeData": []
+}

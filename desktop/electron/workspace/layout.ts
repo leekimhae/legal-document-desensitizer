@@ -15,7 +15,7 @@ export function assertDisjoint(a: string, b: string): void {
   const inside = (root: string, path: string) => { const rel = relative(root, path); return rel === '' || (!isAbsolute(rel) && rel !== '..' && !rel.startsWith(`..${process.platform === 'win32' ? '\\' : '/'}`)); };
   if (inside(a, b) || inside(b, a)) invalid();
 }
-export async function plainDirectory(path: string, create = false, signal?: AbortSignal): Promise<string> {
+export async function plainDirectory(path: string, create = false, signal?: AbortSignal, broker?: NativePathBroker): Promise<string> {
   signal?.throwIfAborted();
   if (!isAbsolute(path) || path.includes('\0') || path.split(/[\\/]/).some((part) => part === '..' || part === '.')) invalid();
   const absolute = resolve(path); const root = parse(absolute).root;
@@ -34,7 +34,7 @@ export async function plainDirectory(path: string, create = false, signal?: Abor
   // Check the requested path before using its canonical form, so resolving a
   // reparse target cannot erase the original path's security-relevant segments.
   const inspect = (broker: NativePathBroker) => broker.inspect(absolute);
-  const info = signal ? await inspectForRecovery() : await withNativePaths(inspect);
+  const info = broker ? await inspect(broker) : signal ? await inspectForRecovery() : await withNativePaths(inspect);
   if (!info.directory) invalid();
   return canonical;
   async function inspectForRecovery() {
@@ -43,7 +43,8 @@ export async function plainDirectory(path: string, create = false, signal?: Abor
     finally { await broker.close(); }
   }
 }
-export async function readPlainFile(path: string): Promise<Buffer> {
-  try { return await withNativePaths((broker) => broker.read(path, { maxBytes: 256 * 1024 })); }
+export async function readPlainFile(path: string, broker?: NativePathBroker): Promise<Buffer> {
+  const read = (native:NativePathBroker) => native.read(path, {maxBytes:256 * 1024});
+  try { return broker ? await read(broker) : await withNativePaths(read); }
   catch { invalid(); }
 }

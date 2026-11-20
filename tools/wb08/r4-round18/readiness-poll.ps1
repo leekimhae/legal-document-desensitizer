@@ -149,15 +149,24 @@ function Wait-R18InitialReadiness {
             if ($tree.reason -ceq 'PRODUCT_ERROR' -or @($tree.errors).Count -gt 0) {
                 $result.reason = 'PRODUCT_ERROR'; return [pscustomobject]$result
             }
-            if ($tree.status -cnotin 'OBSERVED','PENDING_INITIAL_STATUS' -or
-                $tree.complete -isnot [bool] -or !$tree.complete -or $capture.calls -ne 1) {
-                $result.reason = 'TREE_BLOCKED'; return [pscustomobject]$result
-            }
-            if ($tree.mainPid -ne $Anchor.mainPid) { $result.reason = 'IDENTITY_DRIFT'; return [pscustomobject]$result }
-            if ($tree.caseLabelCount -gt 1 -or $tree.createButtonCount -gt 1) {
-                $result.reason = 'DUPLICATE_CONTROLS'; return [pscustomobject]$result
+            $diag = $tree.treeDiagnostics
+            $stale = $tree.status -ceq 'BLOCKED' -and $tree.complete -is [bool] -and !$tree.complete -and
+                $diag.complete -is [bool] -and !$diag.complete -and
+                $diag.subCondition -ceq 'PROPERTY_READ_FAILED' -and
+                $diag.errorType -ceq 'System.Windows.Automation.ElementNotAvailableException' -and
+                $diag.hresult -is [int] -and $diag.hresult -eq -2147220991
+            if (!$stale) {
+                if ($tree.status -cnotin 'OBSERVED','PENDING_INITIAL_STATUS' -or
+                    $tree.complete -isnot [bool] -or !$tree.complete -or $capture.calls -ne 1) {
+                    $result.reason = 'TREE_BLOCKED'; return [pscustomobject]$result
+                }
+                if ($tree.mainPid -ne $Anchor.mainPid) { $result.reason = 'IDENTITY_DRIFT'; return [pscustomobject]$result }
+                if ($tree.caseLabelCount -gt 1 -or $tree.createButtonCount -gt 1) {
+                    $result.reason = 'DUPLICATE_CONTROLS'; return [pscustomobject]$result
+                }
             }
             $candidate = $null
+            # A stale sample supplies no controls. Recheck the window identity and poll a fresh tree.
             $state = 'WAIT'
             if ($tree.status -ceq 'OBSERVED' -and !@($tree.busy).Count -and
                 $tree.caseLabelCount -eq 1 -and $tree.createButtonCount -eq 1) {

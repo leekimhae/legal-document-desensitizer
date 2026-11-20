@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync,spawnSync} from 'node:child_process';
 import path from 'node:path';
 import test from 'node:test';
-import {auditCloseout,makeBindings,prepareDeployment} from '../../artifacts/WB-08/r18-step03-single-20261120-03/build.mjs';
+import {auditCloseout,makeBindings} from '../../artifacts/WB-08/r18-step03-single-20261120-03/build.mjs';
 import {assertAuthorization,bytes,digest,enc,guestRoot,install,networkRoot,networkTask,outputRoot,quote,read,root,run,task}
   from '../../artifacts/WB-08/r18-step03-single-20261120-03/local-tools/common.mjs';
 import {driverAction} from '../../artifacts/WB-08/r18-step03-single-20261120-03/local-tools/driver.mjs';
@@ -20,17 +20,14 @@ const originalOutput='C:\\Users\\小李\\Desktop\\WB08-R18-Step03Single-20261120
 const approval=path.join(root,'authorization.json');
 const runtime=()=>({approval:digest(bytes(approval)),state:snapshotTrees([path.join(root,'state')])});
 
-test('03 local audit reproduces the lock and pins all completed 02 evidence and frozen R17',async()=>{
+test('03 archived audit binds the lock, all completed 02 evidence and frozen R17',()=>{
   const preparation='50246de586e1aee15f5a8aa5ccf9657fd7ba1f13';
   const scope='artifacts/WB-08/r18-step03-single-20261120-03/';
   const runtimePaths=['authorization.json','state',run].map(name=>scope+name);
   assert.equal(execFileSync('git',['ls-tree','-r','--name-only',preparation,'--',...runtimePaths],{encoding:'utf8'}),'');
   const original=runtime();
-  const checked=await prepareDeployment();
-  assert.deepEqual(checked.manifest,manifest);
-  assert.deepEqual([checked.manifestSha256,checked.vmActions,checked.parser.files],
-    [lock,0,54]);
   assert.deepEqual([local.manifestSha256,local.vmActions,local.parser.files],[lock,0,54]);
+  assert.match(local.parser.version,/^5\.1\./u);
   assert.equal(digest(bytes(path.join(root,'manifest.json'))),lock);
   const closeout=auditCloseout();
   assert.deepEqual(closeout,{
@@ -111,12 +108,13 @@ test('03 checked bootstrap and chain bind the distinct run, task and output iden
   assert.deepEqual([chain.run,chain.install,chain.outputRoot,chain.installPins],[run,install,outputRoot,manifest.candidate.pins]);
 });
 
-test('both 03 preflights do zero transport work and only the exact new authorization can pass the gate',async()=>{
+test('both 03 archived preflights reject the live product before transport and retain the original authorization gate',async()=>{
   const noTransport=()=>assert.fail('guest transport accessed');
+  const rejectsChangedProduct=error=>error.status===1 &&
+    error.message.includes('git diff --exit-code '+manifest.candidate.productCommit+' -- desktop package.json pnpm-lock.yaml');
   const original=runtime();
   for(const action of [networkAction,driverAction]) {
-    const proof=await action('preflight',{broker:noTransport,transportFactory:noTransport});
-    assert.deepEqual([proof.run,proof.manifestSha256,proof.vmActions],[run,lock,0]);
+    await assert.rejects(action('preflight',{broker:noTransport,transportFactory:noTransport}),rejectsChangedProduct);
   }
   assert.throws(()=>assertAuthorization(path.join(root,'unprovided-authorization.json'),lock),/ENOENT/u);
   assert.throws(()=>assertAuthorization(path.join(old,'authorization.json'),lock),/R18_EXPLICIT_APPROVAL_REQUIRED/u);

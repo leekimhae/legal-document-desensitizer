@@ -3,7 +3,7 @@ import { lstat, realpath } from 'node:fs/promises';
 import { isAbsolute, join, parse, resolve, relative } from 'node:path';
 import type { BigIntStats } from 'node:fs';
 import type { ImportCode } from '../../shared/import-contract.ts';
-import { withNativePaths, PathError } from '../paths/native-broker.ts';
+import { withNativePaths, PathError, type NativePathBroker } from '../paths/native-broker.ts';
 
 export class ImportError extends Error {
   readonly code: ImportCode;
@@ -22,7 +22,7 @@ export function validateLocalPath(path: string): void {
     if (!part || part === '.' || part === '..' || /[<>:"|?*]|[. ]$/.test(part) || /^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i.test(part)) refuse('IMPORT_PATH');
   }
 }
-export async function inspectSource(path: string): Promise<BigIntStats> {
+export async function inspectSource(path: string, broker?: NativePathBroker): Promise<BigIntStats> {
   validateLocalPath(path);
   const absolute = resolve(path); const root = parse(absolute).root; let current = root;
   const parts = absolute.slice(root.length).split(/[\\/]/);
@@ -38,7 +38,7 @@ export async function inspectSource(path: string): Promise<BigIntStats> {
   const equal = process.platform === 'win32' ? canonical.toLowerCase() === absolute.toLowerCase() : canonical === absolute;
   if (!equal) refuse('IMPORT_LINK');
   try {
-    const info = await withNativePaths((broker) => broker.inspect(path));
+    const info = broker ? await broker.inspect(path) : await withNativePaths(native => native.inspect(path));
     if (info.identity.split(':')[1] !== stat.ino.toString(16).padStart(16,'0')) refuse('IMPORT_CHANGED');
   } catch (error) {
     if (error instanceof PathError) refuse(error.code === 'PATH_LINK' ? 'IMPORT_LINK' : error.code === 'PATH_CHANGED' ? 'IMPORT_CHANGED' : 'IMPORT_IO');

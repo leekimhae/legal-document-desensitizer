@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  checkedR18Invoker, inspectR18Sources, install, prepareR18Step03, readR18Auditors, run, verifyR18Package,
+  checkedR18Invoker, inspectR18Sources, install, prepareR18Step03, productCommit, readR18Auditors, run, verifyR18Package,
 } from '../../artifacts/WB-08/r18-step03-single-20261120-02/local-tools/prepare-step03.mjs';
 import {runR18SingleMaterialStep03} from '../../artifacts/WB-08/r18-step03-single-20261120-02/local-tools/single-material-step03.mjs';
 import {checkedBootstrap} from '../../tools/wb08/r4-step03/checked-bootstrap.mjs';
@@ -185,6 +185,40 @@ $disabledButton=Observe @((Frame $edit $create)) 25
   }
 });
 
+test('transient UIA element loss discards that sample and polls a fresh tree within the same budget', () => {
+  const {strict, recovered, timeout, drift, other} = powershell(fixture + String.raw`
+Add-Type -ReferencedAssemblies ([Windows.Automation.ElementNotAvailableException].Assembly.Location) -TypeDefinition @'
+public class R18StaleNode {
+  public R18StaleNode Current { get { return this; } }
+  public bool IsPassword { get { throw new System.Windows.Automation.ElementNotAvailableException(); } }
+}
+'@
+$stale=New-Object R18StaleNode
+$strict=Get-P3ReadinessTree -Main $main -Install $install -ReadElements { $stale } -ReadProcess $readProcess
+$recovered=Observe @((Frame $stale $null),(Frame $edit $create))
+$timeout=Observe @((Frame $stale $null)) 25
+$mock.drift='birth'
+$drift=Observe @((Frame $stale $null),(Frame $edit $create))
+$mock.drift=''
+$nonstandard=Node -Type 'PrivateCanary'
+$other=Observe @((Frame $nonstandard $null),(Frame $edit $create))
+@{strict=$strict;recovered=$recovered;timeout=$timeout;drift=$drift;other=$other}|ConvertTo-Json -Depth 20
+`, psFiles);
+  assert.deepEqual([strict.status,strict.complete,strict.elements.length], ['BLOCKED',false,0]);
+  const fault = strict.treeDiagnostics;
+  assert.deepEqual([fault.property,fault.subCondition,fault.errorType,fault.hresult],
+    ['IsPassword','PROPERTY_READ_FAILED','System.Windows.Automation.ElementNotAvailableException',-2147220991]);
+  assert.deepEqual([recovered.status,recovered.casts,recovered.roots,recovered.elapsedMs,recovered.returnedEdit],
+    ['READY_TO_FILL',2,4,10,true]);
+  assert.deepEqual([timeout.status,timeout.reason,timeout.casts,timeout.elapsedMs,timeout.returnedEdit,timeout.returnedButton],
+    ['TIMEOUT','BUDGET_EXHAUSTED',3,25,false,false]);
+  assert.equal(timeout.tree.treeDiagnostics.hresult,-2147220991);
+  assert.deepEqual([drift.status,drift.reason,drift.casts],['BLOCKED','IDENTITY_DRIFT',1]);
+  assert.deepEqual([other.status,other.reason,other.casts,other.tree.treeDiagnostics.subCondition],
+    ['BLOCKED','TREE_BLOCKED',1,'CONTROL_TYPE_NOT_ALLOWED']);
+  assert.doesNotMatch(JSON.stringify({strict, recovered, timeout, drift, other}),/PrivateCanary|PRIVATE_/u);
+});
+
 test('duplicates, BLOCKED, PRODUCT_ERROR, identity drift and unsafe live controls stop on the first fault', () => {
   const result = powershell(fixture + String.raw`
 $dups=Observe @((Frame $edit $edit))
@@ -279,24 +313,31 @@ function replayFacts(root) {
     capture:name=>Buffer.from(rebind(name))};
 }
 
+function writeChainTemplate(root, sources) {
+  const transfer=path.join(root,'transfer');
+  fs.mkdirSync(transfer,{recursive:true});
+  for (const [name,entry] of sources.chain) fs.writeFileSync(path.join(transfer,name),entry.bytes);
+  const manifest=sources.manifests.find(item=>item.phase==='chain');
+  fs.writeFileSync(path.join(transfer,'manifest.json'),json(manifest));
+  return manifest;
+}
+
 test('source graph, call table and real PS5.1 checker contain and enforce all dependency byte pins', async t => {
   const root=temp(t);
-  const factsRoot=path.join(root,'fixtures');
-  replayFacts(factsRoot);
   const sources=inspectR18Sources();
   assert.deepEqual(sources.manifests.map(item=>item.phase),['basic','chain']);
   assert.equal(sha(fs.readFileSync('tools/wb08/r4-round17/initial-readiness.ps1')),
     '6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850');
   for (const phase of ['basic','chain']) {
     const dest=path.join(root,phase);
-    const result=await prepareR18Step03(dest,{phase,factsRoot:phase==='chain'?factsRoot:undefined});
-    const {table,manifest,tableSha256}=result;
+    const {table,manifest,tableSha256,vmActions}=phase==='basic' ? await prepareR18Step03(dest) :
+      {manifest:writeChainTemplate(dest,sources)};
     const libs=['initial-readiness-p3.ps1','readiness-poll.ps1',...(phase==='chain'?['group-preparation.ps1']:[])];
     for (const name of libs) {
       const file=path.join(dest,'transfer',name);
       const pin=manifest.files.find(row=>row.name===name);
       assert.equal(pin.sha256,sha(fs.readFileSync(file)));
-      assert.equal(table.inventory.find(row=>row.name===name).sha256,pin.sha256);
+      if (table) assert.equal(table.inventory.find(row=>row.name===name).sha256,pin.sha256);
     }
     if (phase==='chain') assert(manifest.files.find(row=>row.name==='load-review.ps1').dependencies.includes('group-preparation.ps1'));
     else assert.deepEqual(manifest.files.find(row=>row.name==='pre-create.ps1').dependencies,
@@ -318,28 +359,26 @@ test('source graph, call table and real PS5.1 checker contain and enforce all de
     assert.equal(resultPs.error,undefined);
     assert.equal(resultPs.status,'DEPENDENCIES_PASS');
     assert.equal(resultPs.filesChecked,manifest.files.length);
-    assert.equal(result.vmActions,0);
+    if (table) assert.equal(vmActions,0);
     for (const name of libs) {
       const target=path.join(tool,name);
       const original=fs.readFileSync(target);
       const changed=Buffer.from(original);
       changed[0]^=1;
       fs.writeFileSync(target,changed);
-      assert.throws(()=>verifyR18Package(dest,tableSha256),/R18_SOURCE_SHA256_DIFFERS/u);
+      if (table) assert.throws(()=>verifyR18Package(dest,tableSha256),/R18_SOURCE_SHA256_DIFFERS/u);
       const bad=powershell('try { $null='+invocation+'; @{unexpected=$true}|ConvertTo-Json } catch { @{error=$_.Exception.Message}|ConvertTo-Json }');
       assert(bad.error.includes(name+' sha256 mismatch'));
       fs.writeFileSync(target,original);
     }
-    assert.throws(()=>verifyR18Package(dest,'a'.repeat(64)),/R18_CALL_TABLE_SHA256_DIFFERS/u);
+    if (table) assert.throws(()=>verifyR18Package(dest,'a'.repeat(64)),/R18_CALL_TABLE_SHA256_DIFFERS/u);
   }
 });
 
 test('the PS5.1 checked bootstrap rejects a missing grouping dependency before loading its entry', async t => {
   const root=temp(t);
-  const factsRoot=path.join(root,'facts');
-  replayFacts(factsRoot);
   const dir=path.join(root,'chain');
-  await prepareR18Step03(dir,{phase:'chain',factsRoot});
+  writeChainTemplate(dir,inspectR18Sources());
   const transfer=path.join(dir,'transfer');
   const entryFile='read-resolve.ps1';
   const entry=Buffer.from("@{entryReached=$true}|ConvertTo-Json -Compress\n");
@@ -356,6 +395,9 @@ test('the PS5.1 checked bootstrap rejects a missing grouping dependency before l
 });
 
 test('the checked fake full chain requires independently audited scan, resolve and review snapshot', async t => {
+  const pin=spawnSync('git',['diff','--quiet',productCommit,'--','desktop','package.json','pnpm-lock.yaml']);
+  if (pin.status===1) return t.skip('the archived 06 replay requires its pinned product source tree');
+  assert.equal(pin.status,0,String(pin.error??pin.stderr));
   const root=temp(t);
   const factsRoot=path.join(root,'fixtures');
   const {workspaceId,settledBytes,capture}=replayFacts(factsRoot);

@@ -71,7 +71,8 @@ export async function removeRegionInput(broker: NativePathBroker, outputDirector
 /** Reap raw copies from killed jobs; safe outputs and audit files are untouched.
  *  Every deletion is fenced by the currently observed parent and child IDs. */
 export async function recoverRegionInputs(broker: NativePathBroker,
-  caseRoot: string): Promise<number> {
+  caseRoot: string, signal?: AbortSignal): Promise<number> {
+  signal?.throwIfAborted();
   const caseInfo = await broker.inspect(caseRoot);
   const jobsRoot = join(caseRoot, '02_解析中间产物');
   const jobsInfo = await broker.inspect(jobsRoot,
@@ -82,6 +83,7 @@ export async function recoverRegionInputs(broker: NativePathBroker,
   if (names.length > 4096) throw new RegionStageError('RESOURCE_LIMIT');
   let removed = 0;
   for (const name of names) {
+    signal?.throwIfAborted();
     const job = join(jobsRoot, name);
     const jobInfo = await broker.inspect(job,
       { anchor: jobsRoot, anchorIdentity: jobsInfo.identity });
@@ -92,6 +94,7 @@ export async function recoverRegionInputs(broker: NativePathBroker,
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue;
       throw error;
     }
+    signal?.throwIfAborted();
     await removeRegionInput(broker, job, jobInfo.identity);
     removed++;
   }

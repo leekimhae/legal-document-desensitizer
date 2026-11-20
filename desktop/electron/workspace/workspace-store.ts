@@ -67,15 +67,31 @@ export class WorkspaceStore {
    * available only to low-level legacy tooling, outside the product entry. */
   activateProductStoragePolicy():void{this.productStoragePolicy=true;}
   async storageFormat(id:string):Promise<'legacy-v1'|'activation-v2'>{return (await this.read(id)).schemaVersion===2?'activation-v2':'legacy-v1';}
-  async maintenanceWorkspaceIds(signal?: AbortSignal):Promise<string[]>{
-    const broker=new NativePathBroker(signal);try{return await this.maintenanceIds(broker,signal);}finally{await broker.close();}
+  // Main-only maintenance holds the workspace lock until journal recovery and the
+  // caller's checks finish. The lock owner also brokers all registration reads.
+  async forEachMaintenanceWorkspace(
+    maximum:number, operation:(id:string,caseRoot:string,broker:NativePathBroker)=>Promise<void>, signal?:AbortSignal,
+  ):Promise<boolean>{
+    return exclusively(await plainDirectory(this.internalRoot,false,signal),async broker=>{
+      const ids=await this.maintenanceIds(broker,signal);
+      if(ids.length>maximum)return false;
+      for(const id of ids){
+        signal?.throwIfAborted();
+        await this.recoverCase(broker,id);
+        signal?.throwIfAborted();
+        const {caseRoot}=await this.businessContext(id,broker);
+        signal?.throwIfAborted();
+        await operation(id,caseRoot,broker);
+      }
+      return true;
+    },signal);
   }
   private async maintenanceIds(broker:NativePathBroker, signal?: AbortSignal):Promise<string[]>{
     const ids:string[]=[];
     for(const id of await readdir(this.internalRoot))if(uuidSchema.safeParse(id).success){
       signal?.throwIfAborted();
       if(await isPendingV2Migration(broker,this.internalRoot,id))continue;
-      if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1')continue;
+      if(this.productStoragePolicy&&(await this.read(id,false,broker)).schemaVersion===1)continue;
       ids.push(id);
     }return ids;
   }
@@ -132,7 +148,11 @@ export class WorkspaceStore {
   async storageContext(id: string): Promise<V2StorageContext> {
     const manifest = await this.read(id);
     if (manifest.schemaVersion !== 2) throw new WorkspaceError('WORKSPACE_VERSION');
-    return { caseRoot: await plainDirectory(join(this.internalRoot, id)), publishRoot: manifest.publishRoot,
+    return this.v2Context(id,manifest);
+  }
+
+  private async v2Context(id:string,manifest:Extract<Manifest,{schemaVersion:2}>,broker?:NativePathBroker):Promise<V2StorageContext>{
+    return { caseRoot: await plainDirectory(join(this.internalRoot,id),false,undefined,broker), publishRoot: manifest.publishRoot,
       workspaceId: id, case: structuredClone(manifest.storage.case), publication: structuredClone(manifest.storage.publication) };
   }
 
@@ -156,7 +176,7 @@ export class WorkspaceStore {
     return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
       await this.recoverCase(broker,id);
       signal?.throwIfAborted();
-      return operation(await this.businessContext(id));
+      return operation(await this.businessContext(id,broker));
     },signal);
   }
   async beginImport(id:string,batchId:string):Promise<void> {
@@ -177,11 +197,11 @@ export class WorkspaceStore {
   }
 
   // Main-only integration point; never returned through the renderer bridge.
-  async businessContext(id: string): Promise<{caseRoot:string;publishRoot:string;storage?:V2StorageContext}> {
-    const manifest=await this.read(id);
-    if(manifest.schemaVersion===2){const storage=await this.storageContext(id);
+  async businessContext(id: string,broker?:NativePathBroker): Promise<{caseRoot:string;publishRoot:string;storage?:V2StorageContext}> {
+    const manifest=await this.read(id,false,broker);
+    if(manifest.schemaVersion===2){const storage=await this.v2Context(id,manifest,broker);
       return {caseRoot:storage.caseRoot,publishRoot:storage.publishRoot,storage};}
-    return {caseRoot:await plainDirectory(join(this.internalRoot,id)),publishRoot:manifest.publishRoot};
+    return {caseRoot:await plainDirectory(join(this.internalRoot,id),false,undefined,broker),publishRoot:manifest.publishRoot};
   }
 
   async importContext(id: string): Promise<{ caseRoot: string; publishRoot: string }> {
@@ -299,12 +319,12 @@ export class WorkspaceStore {
     await cleanAtomicTemps(broker,this.creationPath(id));await removeOwned(broker,this.creationPath(id),this.internalRoot);
   }
   private async recoverCase(broker:NativePathBroker,id:string):Promise<number> {
-    const root=await plainDirectory(join(this.internalRoot,id));
+    const root=await plainDirectory(join(this.internalRoot,id),false,undefined,broker);
     const journal=this.transactionPath(id);let count=0;
     await cleanAtomicTemps(broker,journal);
     if(await exists(journal)) {
-      const record=await readRecord(journal,transactionSchema);if(record.workspaceId!==id)recoveryFailed();
-      const current=await this.read(id,true),config=join(root,internalDirectories[0]);
+      const record=await readRecord(journal,transactionSchema,path=>readPlainFile(path,broker));if(record.workspaceId!==id)recoveryFailed();
+      const current=await this.read(id,true,broker),config=join(root,internalDirectories[0]);
       if(record.kind==='configuration') {
         const next=record.next;
         if(next.workspaceId!==id || next.revision!==record.previous+1 || current.publishRoot!==next.publishRoot || ![record.previous,next.revision].includes(current.revision))recoveryFailed();
@@ -312,41 +332,42 @@ export class WorkspaceStore {
             (next.schemaVersion !== 2 || !isDeepStrictEqual(current.storage, next.storage)))) recoveryFailed();
         const version=join(config,'versions',revisionName(next.revision));
         const versionIdentity=await exists(version)?(await broker.inspect(version)).identity:undefined;
-        if(versionIdentity && hash(await readPlainFile(version))!==hash(json(next)))recoveryFailed();
+        if(versionIdentity && hash(await readPlainFile(version,broker))!==hash(json(next)))recoveryFailed();
         if(current.revision===record.previous)await removeOwned(broker,version,root,versionIdentity);
         else if(hash(json(current))!==hash(json(next)))recoveryFailed();
         await cleanAtomicTemps(broker,version);await cleanAtomicTemps(broker,join(config,'current.json'));
         const lock=join(config,'.write-lock');
-        if(await exists(lock)){await plainDirectory(lock);if((await readdir(lock)).length)recoveryFailed();await removeOwned(broker,lock,root,undefined,true);}
+        if(await exists(lock)){await plainDirectory(lock,false,undefined,broker);if((await readdir(lock)).length)recoveryFailed();await removeOwned(broker,lock,root,undefined,true);}
       } else await recoverImport(broker,root,id,record.batchId,record.batchIdentity);
       await this.checkpoint('recovery:cleaned');
       await removeOwned(broker,journal,root);count++;
     }
-    count+=await recoverPathLease(broker,root,id,async()=>{const current=await this.read(id);return {publishRoot:current.publishRoot,
+    count+=await recoverPathLease(broker,root,id,async()=>{const current=await this.read(id,false,broker);return {publishRoot:current.publishRoot,
       ...(current.schemaVersion===2?{storage:{caseRoot:root,publishRoot:current.publishRoot,workspaceId:id,case:current.storage.case,publication:current.storage.publication}}:{})};});
     return count;
   }
 
-  private async read(id: string, ownsLock = false): Promise<Manifest> {
+  private async read(id: string, ownsLock = false, broker?:NativePathBroker): Promise<Manifest> {
     if (!uuidSchema.safeParse(id).success) invalid();
-    const internal = await plainDirectory(this.internalRoot);
-    const root = join(internal, id); await plainDirectory(root);
-    for (const directory of internalDirectories) await plainDirectory(join(root, directory));
+    const internal = await plainDirectory(this.internalRoot,false,undefined,broker);
+    const root = join(internal, id); await plainDirectory(root,false,undefined,broker);
+    for (const directory of internalDirectories) await plainDirectory(join(root,directory),false,undefined,broker);
     const config = join(root, internalDirectories[0]);
     if (!ownsLock && await exists(join(config, '.write-lock'))) throw new WorkspaceError('BUSY');
-    const pointer = decode(await readPlainFile(join(config, 'current.json')), configurationPointerSchema);
+    const pointer = decode(await readPlainFile(join(config,'current.json'),broker), configurationPointerSchema);
     if (pointer.workspaceId !== id) invalid();
-    const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)));
+    const bytes = await readPlainFile(join(config,'versions',revisionName(pointer.revision)),broker);
     if (hash(bytes) !== pointer.manifestSha256) invalid();
     const manifest = decodeManifest(bytes);
     if (manifest.workspaceId !== id || manifest.revision !== pointer.revision) invalid();
-    const publish = await plainDirectory(manifest.publishRoot); assertDisjoint(internal, publish);
+    const publish = await plainDirectory(manifest.publishRoot,false,undefined,broker); assertDisjoint(internal, publish);
     if (manifest.schemaVersion === 2) {
-      const broker = new NativePathBroker();
-      try { await verifyV2Registration(broker, root, manifest); } finally { await broker.close(); }
+      const verifier = broker ?? new NativePathBroker();
+      try { await verifyV2Registration(verifier, root, manifest); } finally { if(!broker)await verifier.close(); }
       const allowedV2 = new Set(['publication-format.v2.json', 'activation-v2', 'versions', PUBLISH_ROOT_INSTRUCTIONS_NAME]);
       for (const name of await readdir(publish)) if (!allowedV2.has(name)) invalid();
-      await plainDirectory(join(publish, 'versions')); await plainDirectory(join(publish, 'activation-v2'));
+      await plainDirectory(join(publish,'versions'),false,undefined,broker);
+      await plainDirectory(join(publish,'activation-v2'),false,undefined,broker);
       return manifest;
     }
     if (await exists(join(root, 'storage-format.v2.json')) || await exists(join(internal, `.v2-creation-${id}`)) ||

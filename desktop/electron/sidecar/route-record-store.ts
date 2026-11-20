@@ -6,7 +6,7 @@ import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { ocrResultSchema } from '../../shared/ocr-contract.ts';
 import { pdfSampleResultSchema } from '../../shared/pdf-routing-contract.ts';
 import { compareRouteSummaries,routeRecordSchema,routeSummary,type RouteRecord } from '../../shared/routing-contract.ts';
-import { importedInputs } from '../import/import-store.ts';
+import { importedInputs, importedInputsInTransaction } from '../import/import-store.ts';
 import { recoverRegionInputs } from '../case/region-input-stage.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -81,14 +81,15 @@ export class RouteRecordStore {
  }
  private async routesInContext(broker:NativePathBroker,caseRoot:string,workspaceId:string,inputs:ImportedSources){
      const parent=join(caseRoot,'02_解析中间产物'),parentInfo=await broker.inspect(parent),result=[];let count=0;
+     const materials=new Map(inputs.map(input=>[input.materialId,input]));
      const entries=await opendir(parent);
      for await(const entry of entries){
       if(++count>1024||!uuidSchema.safeParse(entry.name).success)throw Error();
       const directory=join(parent,entry.name),info=await broker.inspect(directory,{anchor:parent,anchorIdentity:parentInfo.identity});if(!info.directory)throw Error();
       const names=await readdir(directory);if(!names.includes('route.json'))continue;if(names.length!==1)throw Error();
       const record=routeRecordSchema.parse(json(await broker.read(join(directory,'route.json'),{anchor:directory,anchorIdentity:info.identity})));
-      if(record.workspaceId!==workspaceId||record.routeJobId!==entry.name||!inputs.some(i=>i.materialId===record.materialId&&i.sha256===record.sourceSha256))throw Error();
-      const material=inputs.find(i=>i.materialId===record.materialId)!;
+      const material=materials.get(record.materialId);
+      if(record.workspaceId!==workspaceId||record.routeJobId!==entry.name||material?.sha256!==record.sourceSha256)throw Error();
       if(!material.path.toLowerCase().endsWith('.pdf')&&(record.sample||record.attempts.some(a=>a.engine==='mineru'||a.status==='quality-rejected')))throw Error();
       if(material.path.toLowerCase().endsWith('.pdf')&&record.mode==='auto'&&record.attempts.length&&!record.sample)throw Error();
       if(record.sample)pdfSampleResultSchema.parse(record.sample);
@@ -237,15 +238,20 @@ export class RouteRecordStore {
       imageFiles};
  }
  async recover(signal?:AbortSignal){
-  let count=0;
-  for(const workspaceId of await this.store.maintenanceWorkspaceIds(signal)){
-   signal?.throwIfAborted();
-   if(++count>1024)throw new SidecarError('RESOURCE_LIMIT');
-   await this.store.transaction(workspaceId,async({caseRoot})=>{
-    const broker=new NativePathBroker();
-    try{await recoverRegionInputs(broker,caseRoot);}finally{await broker.close();}
-   }, signal);
-   await this.list(workspaceId,signal);
-  }
+  const reader=new NativePathBroker(signal);
+  try{
+   const complete=await this.store.forEachMaintenanceWorkspace(1024,async(workspaceId,caseRoot,lockOwner)=>{
+    await recoverRegionInputs(lockOwner,caseRoot,signal);
+    try{
+     const inputs=await importedInputsInTransaction(caseRoot,workspaceId,undefined,signal,reader);
+     await this.routesInContext(reader,caseRoot,workspaceId,inputs);
+    }catch(error){
+     signal?.throwIfAborted();
+     if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;
+     throw new SidecarError('INVALID_RESPONSE');
+    }
+   },signal);
+   if(!complete)throw new SidecarError('RESOURCE_LIMIT');
+  }finally{await reader.close();}
  }
 }

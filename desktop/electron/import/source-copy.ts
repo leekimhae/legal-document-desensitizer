@@ -5,7 +5,7 @@ import { extname, join } from 'node:path';
 import { extensionSchema, importLimits, type SourceRecord } from '../../shared/import-contract.ts';
 import { inspectSource, sameFile, refuse, displayName } from './source-path.ts';
 import { identifyFile, textEncoding } from './file-kind.ts';
-import { withNativePaths } from '../paths/native-broker.ts';
+import { withNativePaths, type NativePathBroker } from '../paths/native-broker.ts';
 
 export interface Candidate { path: string; selectionRoot: string; relativeSource: string }
 export async function hashHandle(handle: FileHandle, size: number, alive: () => boolean, consume?: (bytes: Buffer) => Promise<void>): Promise<string> {
@@ -19,13 +19,14 @@ export async function hashHandle(handle: FileHandle, size: number, alive: () => 
   if ((await handle.read(buffer, 0, 1, offset)).bytesRead !== 0) refuse('IMPORT_CHANGED');
   return hash.digest('hex');
 }
-export async function verifyStoredFile(path: string, size: number, expected: string, alive: () => boolean): Promise<void> {
-  const before = await inspectSource(path);
+export async function verifyStoredFile(path: string, size: number, expected: string, alive: () => boolean,
+  broker?: NativePathBroker): Promise<void> {
+  const before = await inspectSource(path,broker);
   if (!before.isFile() || before.size !== BigInt(size) || (before.mode & 0o222n) !== 0n) refuse('IMPORT_INTEGRITY');
   if (!alive()) refuse('IMPORT_CANCELLED');
-  const actual = await withNativePaths((broker) => broker.hash(path, { maxBytes: size }));
+  const actual = broker ? await broker.hash(path, {maxBytes:size}) : await withNativePaths(native => native.hash(path, {maxBytes:size}));
   if (!alive()) refuse('IMPORT_CANCELLED');
-  if (actual !== expected || !sameFile(before, await inspectSource(path))) refuse('IMPORT_INTEGRITY');
+  if (actual !== expected || !sameFile(before, await inspectSource(path,broker))) refuse('IMPORT_INTEGRITY');
 }
 
 export async function copySource(candidate: Candidate, destination: string, importedAt: string, alive: () => boolean, maxBytes = importLimits.fileBytes, checkpoint:(point:string)=>Promise<void> = async()=>{}): Promise<SourceRecord> {

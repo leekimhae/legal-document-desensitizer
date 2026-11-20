@@ -353,6 +353,17 @@ test('WB08 R18 navigation links the 03 guest result, closed tasks and recovery t
   assert.equal(workspaceRecovery.records.find(row => row.phase === 'startup').elapsedMs, 25001);
 });
 
+test('WB08 R18 navigation distinguishes host recovery fixes from the archived guest result', () => {
+  const report = 'verification/WB08-R18-启动恢复与预创建-20261120.md';
+  for (const doc of ['项目导航.md', '产品设计与分阶段任务书.md', '操作日志.md']) {
+    assert.ok(read('docs/' + doc).includes('](' + report + ')'));
+  }
+  const text = read('docs/' + report);
+  assert.match(text, /25,000 ms/u);
+  assert.match(text, /30,000 ms/u);
+  assert.match(text, /客机动作数为 0/u);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

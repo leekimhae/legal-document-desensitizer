@@ -243,7 +243,7 @@ test('WB08 R18 retains the locked local preparation and ignores untracked runtim
   assert.ok(read('docs/'+report).includes(lock));
 });
 
-test('WB08 R18 navigation links the guest result and preserves the pending close evidence', () => {
+test('WB08 R18 navigation links the guest result and administrative closeout evidence', () => {
   const report='verification/WB08-R18-第3步单材料客机专项-20261120.md';
   const directory='artifacts/WB-08/r18-step03-single-20261120/';
   for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
@@ -251,14 +251,17 @@ test('WB08 R18 navigation links the guest result and preserves the pending close
   }
   const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
   const files=['authorization.json','execution-verification.json','state/network/task.xml','state/network/cleanup.json',
+    'manual-close-confirmation.json','administrative-closeout-verification.json','state/main/received/task.xml','state/main/received/completed-task-cleanup.json',
     'state/main/received/result.json','state/main/received/r18-pre-create-first.json','state/main/received/close-proof.json',
     'state/main/received/execution-inventory.json','state/main/run-dispatch.claim.json'].sort().map(name=>directory+name);
   assert.deepEqual(git('ls-files','--',...files).split(/\r?\n/u),files);
   assert.deepEqual(git('check-attr','text','--',...files).split(/\r?\n/u),files.map(name=>name+': text: unset'));
   const result=JSON.parse(read(directory+'execution-verification.json'));
   assert.deepEqual([result.verdict,result.closeStatus,result.mainTaskRemaining,result.networkTaskRemaining],['FAIL','UNKNOWN',true,false]);
-  assert.equal(git('ls-files','--',directory+'state/main/received/task.xml'), '');
-  assert.match(read('docs/'+report),/主任务注销待用户人工确认正常关窗/u);
+  const closeout=JSON.parse(read(directory+'administrative-closeout-verification.json'));
+  assert.equal(closeout.remaining,false);
+  assert.match(read('docs/'+report),/用户确认客机产品窗口已关闭/u);
+  assert.match(read('docs/'+report),/注销回查 `remaining=false`/u);
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

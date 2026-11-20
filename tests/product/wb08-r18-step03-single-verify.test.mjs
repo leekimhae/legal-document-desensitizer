@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import {makeBindings} from '../../artifacts/WB-08/r18-step03-single-20261120/build.mjs';
 import {assertAuthorization,bytes,digest,networkTask,read,root,run,task} from
   '../../artifacts/WB-08/r18-step03-single-20261120/local-tools/common.mjs';
 import {assertNormalClose} from '../../artifacts/WB-08/r18-step03-single-20261120/local-tools/driver.mjs';
@@ -98,7 +99,7 @@ test('the only launch used the original entry and the run stopped on the creatio
   assert.deepEqual([brokerReceipt.action,brokerReceipt.response.ok,brokerReceipt.response.data.exitCode],['run-guest',false,1]);
 });
 
-test('readback confirms the task remains registered because normal close could not be proved',()=>{
+test('the execution readback captures the pending task and unproven same-instance exit',()=>{
   const summary=read(local('execution-verification.json'));
   const result=receipt('result.json');
   const close=receipt('close-proof.json');
@@ -124,4 +125,40 @@ test('readback confirms the task remains registered because normal close could n
   assert.deepEqual(namesAbsent,['r18-pre-create-filled.json','r18-fill.intent.json','create-intent.json',
     'parent-intent.json','positive-case.json','import-intent.json','step02-activation-intent.json','parse-proof.json']);
   assert.equal(fs.existsSync(main('cleanup.claim.json')),false);
+});
+
+test('manual close confirmation authorizes the scoped task removal without changing the execution verdict',()=>{
+  const manual=read(local('manual-close-confirmation.json'));
+  assert.deepEqual([manual.run,manual.task,manual.source,manual.guestWindowAbsentConfirmed,manual.originalCloseStatus,manual.samePidStartExitVerified],
+    [run,task,'USER_MESSAGE_THIS_TURN',true,'UNKNOWN',false]);
+  const cleanup=receipt('completed-task-cleanup.json');
+  assert.deepEqual([cleanup.run,cleanup.task,cleanup.status,cleanup.remaining,cleanup.forceUsed],
+    [run,task,'COMPLETED_TASK_REMOVED',false,false]);
+  assert.deepEqual([cleanup.productStartsAdded,cleanup.uiaSamplesAdded,cleanup.closeCallsAdded],[0,0,0]);
+  assert.deepEqual([cleanup.originalStatus,cleanup.originalCloseStatus,cleanup.processExitVerified,cleanup.productCloseSource,cleanup.role],
+    ['FAIL','UNKNOWN',false,'USER_REPORTED_NO_OPEN_PRODUCT_WINDOW','ADMINISTRATIVE_TASK_METADATA_ONLY']);
+  const xml=bytes(main('received/task.xml'));
+  assert.equal(cleanup.xmlSha256,digest(xml));
+  const xmlText=xml.toString('utf8');
+  const {main:binding}=makeBindings();
+  assert(xmlText.includes('<URI>\\'+task+'</URI>'));
+  assert(xmlText.includes('<Arguments>'+binding.argument+'</Arguments>'));
+  assert.equal(cleanup.taskArgumentSha256,digest(binding.argument));
+  assert.equal(cleanup.originalManifestSha256,manifestSha256);
+  assert.equal(cleanup.guestManifestSha256,read(local('manifest.json')).basic.manifestSha256);
+  for(const [field,file] of [['originalResultSha256',main('received/result.json')],['originalCloseSha256',main('received/close-proof.json')],
+    ['manualCloseConfirmationSha256',local('manual-close-confirmation.json')]]) {
+    assert.equal(cleanup[field],digest(bytes(file)));
+  }
+  const verification=read(local('administrative-closeout-verification.json'));
+  const execution=read(local('execution-verification.json'));
+  assert.deepEqual([verification.run,verification.task,verification.remaining,verification.manifestSha256,verification.xmlSha256],
+    [run,task,false,manifestSha256,cleanup.xmlSha256]);
+  assert.equal(verification.cleanupSha256,digest(bytes(main('received/completed-task-cleanup.json'))));
+  const {current,...protection}=verification.hostProtection;
+  assert.deepEqual(protection,execution.hostProtection);
+  assert.deepEqual(current,read(main('host-protection-before.json')));
+  assert.deepEqual(current,read(main('host-protection-after.json')));
+  assert.equal(verification.closure.vmActions,0);
+  assert.equal(verification.closure.parser.files,54);
 });

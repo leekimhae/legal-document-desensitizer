@@ -11,6 +11,8 @@ import type { CaseSessionRegistry } from '../case/session-registry.ts';
 import { noteWorkspaceStep as noteStep } from './switch-steps.ts';
 import { installationRoot } from '../sidecar/service.ts';
 import {ParsingBatchService} from '../sidecar/parsing-batch-service.ts';
+import { atomicWrite } from './atomic-file.ts';
+import { plainDirectory } from './layout.ts';
 
 export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore,session?:CaseSessionRegistry): WorkspaceController {
   const local = process.env.LOCALAPPDATA;
@@ -19,7 +21,12 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
   // roots; two stores would mean two readings of "the case currently open".
   const store = suppliedStore ?? new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());
   store.activateProductStoragePolicy();
-  const router=new DocumentRoutingService(store);
+  const router=new DocumentRoutingService(store, {
+    onStartupRecovery: async timings => {
+      const userData = await plainDirectory(app.getPath('userData'), true);
+      await atomicWrite(join(userData, 'workspace-recovery.json'), JSON.stringify(timings) + '\n', 'replace');
+    },
+  });
   const batch=new ParsingBatchService(store);
   bindSidecarLifetime(app,window,router);
   bindSidecarLifetime(app,window,batch);
@@ -40,7 +47,7 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
     });
     return result.canceled ? undefined : result.filePaths;
   }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')},batch,session);
-  return withStartupRecovery(store,controller,()=>router.recover());
+  return withStartupRecovery(store,controller,()=>router.recoverStartup());
 }
 /** `session` is optional so the existing callers and tests keep working; when it
  *  is supplied, opening or creating a case runs the §4.11 switch sequence around

@@ -13,11 +13,18 @@ import { SidecarService } from './service.ts';
 import { MineruOcrService } from './mineru-ocr-service.ts';
 import { SidecarError } from './supervisor.ts';
 import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
+import { untilRecoveryAbort, type RecoveryOptions } from './recovery.ts';
 
 type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onStarted?:(pid:number)=>void;expectedSource?:ParsingSource};
-type Child={convert:(input:unknown,options?:Options)=>Promise<unknown>;recover:()=>Promise<unknown>;close:()=>Promise<unknown>};
+type Child={convert:(input:unknown,options?:Options)=>Promise<unknown>;recover:(options?:RecoveryOptions)=>Promise<unknown>;close:()=>Promise<unknown>};
 type Records=Pick<RouteRecordStore,'inputs'|'commit'|'list'|'recover'>;
-type Dependencies={sidecar:Child&{samplePdf:(input:unknown,options?:Options)=>Promise<unknown>};mineru:Child;records:Records;now:()=>number;wallNow:()=>Date};
+type RecoveryPhase = 'startup' | 'markitdown' | 'mineru' | 'markitdown-retry' | 'mineru-retry' | 'workspace-scan' | 'route-records';
+type RecoveryCode = 'TIMEOUT' | 'CANCELLED' | 'BUSY' | 'TRANSPORT_ERROR';
+type RecoveryTiming = { phase: RecoveryPhase; elapsedMs: number; outcome: 'passed' | 'failed'; code: RecoveryCode | null };
+type Dependencies={sidecar:Child&{samplePdf:(input:unknown,options?:Options)=>Promise<unknown>};mineru:Child;records:Records;now:()=>number;wallNow:()=>Date;
+ onStartupRecovery?:(timings:readonly RecoveryTiming[])=>void|Promise<void>};
+const STARTUP_RECOVERY_MS = 25_000;
+const RECOVERY_SHUTDOWN_MS = 2_000;
 const recoverable=new Set<ErrorCode>(['INTERNAL_ERROR','TRANSPORT_ERROR','TIMEOUT','MODEL_LOAD_FAILED','MEMORY_LIMIT']);
 function code(error:unknown):ErrorCode {const parsed=errorCodeSchema.safeParse((error as {code?:unknown})?.code);return parsed.success?parsed.data:'INVALID_RESPONSE';}
 function job(error:unknown):string|null {const parsed=uuidSchema.safeParse((error as {jobId?:unknown})?.jobId);return parsed.success?parsed.data:null;}
@@ -27,10 +34,24 @@ function job(error:unknown):string|null {const parsed=uuidSchema.safeParse((erro
 // permanently dead run, so the classified, path-free BUSY is rethrown unchanged. Every other
 // failure keeps the generic code, so no private path from the record store reaches the surface.
 function contention(error:unknown):boolean {return error instanceof WorkspaceError&&error.code==='BUSY';}
+function recoveryCode(error: unknown): RecoveryCode {
+ if (contention(error)) return 'BUSY';
+ if (error instanceof SidecarError && (error.code === 'TIMEOUT' || error.code === 'CANCELLED')) return error.code;
+ return 'TRANSPORT_ERROR';
+}
 export class DocumentRoutingService {
  private readonly deps:Dependencies;private active:AbortController|null=null;private pending:Promise<RouteSummary>|null=null;
- private closed=false;private blocked=false;private recovery:Promise<void>|null=null;
- constructor(store:WorkspaceStore,deps:Partial<Dependencies>={}){this.deps={sidecar:deps.sidecar??new SidecarService(store),mineru:deps.mineru??new MineruOcrService(store),records:deps.records??new RouteRecordStore(store),now:deps.now??(()=>performance.now()),wallNow:deps.wallNow??(()=>new Date())};}
+ private readonly store:WorkspaceStore;
+ private closed=false;private blocked=false;private startupTimedOut=false;
+ private recovery:{controller:AbortController; work:Promise<void>}|null=null;
+ private readonly shutdown=new AbortController();
+ private closing?:Promise<void>;
+ private recoveryReport?:Promise<void>;
+ private readonly recoveryIO = new Set<Promise<unknown>>();
+ constructor(store:WorkspaceStore,deps:Partial<Dependencies>={}){
+  this.store=store;
+  this.deps={sidecar:deps.sidecar??new SidecarService(store),mineru:deps.mineru??new MineruOcrService(store),records:deps.records??new RouteRecordStore(store),now:deps.now??(()=>performance.now()),wallNow:deps.wallNow??(()=>new Date()),onStartupRecovery:deps.onStartupRecovery};
+ }
  async route(raw:unknown,options:Options={}):Promise<RouteSummary>{
   const parsed=routeInputSchema.safeParse(raw);if(!parsed.success)throw new SidecarError('INVALID_REQUEST');
   if(this.closed||this.blocked)throw new SidecarError('TRANSPORT_ERROR');if(this.active||this.recovery)throw new SidecarError('RESOURCE_LIMIT');
@@ -85,7 +106,10 @@ export class DocumentRoutingService {
       if(!recoverable.has(failure))break;
       // This single, child-bounded recovery is safety cleanup, even after the
       // processing deadline. Only the unchanged remaining budget permits fallback.
-      try{await this.deps[engine==='markitdown'?'sidecar':'mineru'].recover();}
+      try{
+       const signal=this.shutdown.signal;
+       await untilRecoveryAbort(signal,()=>this.trackRecovery(()=>this.deps[engine==='markitdown'?'sidecar':'mineru'].recover({signal})));
+      }
       catch{throw new SidecarError('ISOLATION_REQUIRED');}
       remaining();
      }
@@ -100,22 +124,118 @@ export class DocumentRoutingService {
   }finally{clearTimeout(timer);}
  }
  async list(workspaceId:string){if(this.closed||this.blocked)throw new SidecarError('TRANSPORT_ERROR');if(this.active||this.recovery)throw new SidecarError('RESOURCE_LIMIT');return this.deps.records.list(workspaceId);}
- async recover(){
-  if(this.closed||this.active)throw new SidecarError('RESOURCE_LIMIT');if(this.recovery)return this.recovery;
-  this.recovery=(async()=>{
-   try{
-    const children=[this.deps.sidecar,this.deps.mineru];
-    const first=await Promise.allSettled(children.map(async child=>child.recover()));
-    // Either service may hold the shared case lock needed by the other. Let both
-    // release their own retained grants before retrying only unsuccessful work.
-    const failed=children.filter((_child,index)=>first[index].status==='rejected');
-    const retry=await Promise.allSettled(failed.map(async child=>child.recover()));
-    const rejected=retry.filter(result=>result.status==='rejected');
-    if(rejected.some(result=>!contention(result.reason)))throw new SidecarError('TRANSPORT_ERROR');
-    if(rejected.length)throw rejected[0].reason;
-    await this.deps.records.recover();this.blocked=false;
-   }catch(error){if(contention(error))throw error;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}finally{this.recovery=null;}
-  })();return this.recovery;
+ recover() { return this.startRecovery(); }
+ recoverStartup() { return this.startRecovery(STARTUP_RECOVERY_MS); }
+
+ private trackRecovery(run:()=>Promise<unknown>):Promise<unknown> {
+  const work = run().finally(() => { this.recoveryIO.delete(work); });
+  this.recoveryIO.add(work);
+  return work;
  }
- async close(){this.closed=true;this.active?.abort();await this.pending?.catch(()=>undefined);await this.recovery?.catch(()=>undefined);const results=await Promise.allSettled([this.deps.sidecar.close(),this.deps.mineru.close()]);if(results.some(r=>r.status==='rejected'))throw new SidecarError('TRANSPORT_ERROR');}
+
+ private async startRecovery(budgetMs?:number):Promise<void> {
+  if (this.closed || this.active) throw new SidecarError('RESOURCE_LIMIT');
+  // The timed-out operation may still be unwinding an admitted disk transaction.
+  // This session stays sealed; another IPC cannot clear it or start overlapping recovery.
+  if (this.startupTimedOut) throw new SidecarError('TIMEOUT');
+  if (this.recovery) return this.recovery.work;
+
+  const controller = new AbortController(), { signal } = controller;
+  const startup = budgetMs !== undefined;
+  const started = this.deps.now(), deadline = startup ? started + budgetMs : Infinity;
+  const timings: RecoveryTiming[] = [];
+  const note = (phase:RecoveryPhase, since:number, code:RecoveryCode|null) => {
+   if (startup) timings.push({ phase, elapsedMs:Math.max(0,Math.floor(this.deps.now()-since)), outcome:code ? 'failed' : 'passed', code });
+  };
+  const expire = () => controller.abort(new SidecarError('TIMEOUT'));
+  const check = () => {
+   if (this.deps.now() >= deadline) expire();
+   signal.throwIfAborted();
+  };
+  const runPhase = async (phase:RecoveryPhase, run:()=>Promise<unknown>) => {
+   const start = this.deps.now();
+   try {
+    check();
+    await untilRecoveryAbort(signal, () => this.trackRecovery(run));
+    check();
+    note(phase, start, null);
+   } catch (error) {
+    if (this.deps.now() >= deadline) expire();
+    note(phase, start, recoveryCode(signal.aborted ? signal.reason : error));
+    throw error;
+   }
+  };
+
+  const timer = startup ? setTimeout(expire, budgetMs) : undefined;
+  const work = Promise.resolve().then(async () => {
+   let failure:RecoveryCode|null = null;
+   try {
+    const engines = ['markitdown', 'mineru'] as const;
+    const recoverEngine = (engine:typeof engines[number], retry = false) => runPhase(retry ? `${engine}-retry` : engine,
+     () => this.deps[engine === 'markitdown' ? 'sidecar' : 'mineru'].recover({ signal, recoverWorkspaces: !startup }));
+    const first = await Promise.allSettled(engines.map(engine => recoverEngine(engine)));
+    check();
+    const failed = engines.filter((_engine,index) => first[index].status === 'rejected');
+    const retry = await Promise.allSettled(failed.map(engine => recoverEngine(engine, true)));
+    check();
+    const rejected = retry.filter(result => result.status === 'rejected');
+    if (rejected.some(result => !contention(result.reason))) throw new SidecarError('TRANSPORT_ERROR');
+    if (rejected.length) throw rejected[0].reason;
+    if (startup) await runPhase('workspace-scan', () => this.store.recover(signal));
+    await runPhase('route-records', () => this.deps.records.recover(signal));
+    check();
+    this.blocked = false;
+   } catch (error) {
+    const reason = signal.aborted ? signal.reason : error;
+    failure = recoveryCode(reason);
+    if (contention(reason)) throw reason;
+    this.blocked = true;
+    if (startup && failure === 'TIMEOUT') this.startupTimedOut = true;
+    throw new SidecarError(failure === 'BUSY' ? 'TRANSPORT_ERROR' : failure);
+   } finally {
+    clearTimeout(timer);
+    this.recovery = null;
+    note('startup', started, failure);
+    if (startup && this.deps.onStartupRecovery) {
+     const report = (this.recoveryReport ?? Promise.resolve())
+      .then(() => this.deps.onStartupRecovery?.(timings)).catch(() => {}).finally(() => {
+       if (this.recoveryReport === report) this.recoveryReport = undefined;
+      });
+     this.recoveryReport = report;
+    }
+   }
+  });
+  this.recovery = { controller, work };
+  return work;
+ }
+
+ close():Promise<void> {
+  this.closed = true;
+  return this.closing ??= Promise.resolve().then(() => this.drain());
+ }
+
+ private async drain():Promise<void> {
+  const recovery = this.recovery;
+  const cancelled = new SidecarError('CANCELLED');
+  this.active?.abort();
+  this.shutdown.abort(cancelled);
+  recovery?.controller.abort(cancelled);
+  await this.pending?.catch(() => undefined);
+  await recovery?.work.catch(() => undefined);
+  const cleanup = Promise.allSettled([this.deps.sidecar.close(),this.deps.mineru.close()]).then(results => {
+   if (results.some(result => result.status === 'rejected')) throw new SidecarError('TRANSPORT_ERROR');
+  });
+  const interrupted = recovery || this.startupTimedOut || this.recoveryIO.size > 0;
+  if (!interrupted) await cleanup;
+  if (!interrupted && !this.recoveryReport) return;
+  // Native recovery transports have already been cancelled. Give cooperative
+  // disk cleanup and the diagnostic receipt a short drain without holding quit indefinitely.
+  const grace = new AbortController();
+  const timer = setTimeout(() => grace.abort(new SidecarError('TIMEOUT')), RECOVERY_SHUTDOWN_MS);
+  try {
+   await untilRecoveryAbort(grace.signal, () => Promise.all([
+    cleanup, this.recoveryReport, Promise.allSettled(this.recoveryIO),
+   ]));
+  } finally { clearTimeout(timer); }
+ }
 }

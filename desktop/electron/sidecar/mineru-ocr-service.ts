@@ -17,6 +17,7 @@ import {isParsingSession} from '../workspace/parsing-session.ts';
 import {WorkspaceError} from '../workspace/layout.ts';
 import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
 import {createMineruDiagnosticTrace,diagnosticPayload,mineruDiagnosticPayloadSchema} from './mineru-diagnostics.ts';
+import type { RecoveryOptions } from './recovery.ts';
 import {cleanDocumentFailures} from './document-failures.ts';
 
 function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
@@ -76,10 +77,15 @@ export class MineruOcrService {
  private active:AbortController|null=null;private pending:Promise<unknown>|null=null;private closed=false;private blocked=false;private isolationFailed=false;
  private readonly dirtyGrants=new Set<PathGrantService>();
  constructor(store:WorkspaceStore){this.store=store;this.recoveryRoot=join(store.internalRoot,'.mineru-runtime');this.runtime=new MineruService(this.install,this.recoveryRoot);}
- async recover(){
+ async recover({ signal, recoverWorkspaces = true }: RecoveryOptions = {}){
   if(this.active||this.closed)throw new SidecarError('RESOURCE_LIMIT');
   if(isParsingSession(this.store)){if(this.dirtyGrants.size||this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');this.blocked=false;return;}
-  try{for(const grant of this.dirtyGrants){await grant.close();this.dirtyGrants.delete(grant);}await this.runtime.recover();await this.store.recover();this.blocked=false;this.isolationFailed=false;}
+  try{
+   for(const grant of this.dirtyGrants){signal?.throwIfAborted();await grant.close();this.dirtyGrants.delete(grant);}
+   await this.runtime.recover(signal);
+   if (recoverWorkspaces) await this.store.recover(signal);
+   signal?.throwIfAborted();this.blocked=false;this.isolationFailed=false;
+  }
   catch(error){if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');}
  }
  async convert(raw:unknown,options:Options={}):Promise<Result&{jobId:string;materialId:string}>{

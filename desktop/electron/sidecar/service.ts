@@ -11,7 +11,8 @@ import { PathGrantService } from '../paths/path-grant-service.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { plainDirectory,WorkspaceError } from '../workspace/layout.ts';
-import { NativeHostTransport, hostEventSchema } from './host-transport.ts';
+import { NativeHostTransport } from './host-transport.ts';
+import { recoverNativeHost, type RecoveryOptions } from './recovery.ts';
 import { SidecarError, normalizeChildError, superviseConversation } from './supervisor.ts';
 import { strictJson } from '../ipc/strict-json.ts';
 import {isParsingSession} from '../workspace/parsing-session.ts';
@@ -48,35 +49,28 @@ export class SidecarService {
     try{return await task;}finally{this.active=null;this.pending=null;}
   }
   private get recoveryRoot():string{return join(this.store.internalRoot,'.sidecar-runtime');}
-  async recover():Promise<void> {
+  async recover(options: RecoveryOptions = {}):Promise<void> {
     if(this.active||this.closed)throw new SidecarError('RESOURCE_LIMIT');
     if(isParsingSession(this.store)){
       if(this.dirtyGrants.size||this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');
       this.blocked=false;this.ready=true;return;
     }
     if(this.recovery)return this.recovery;
-    this.recovery=this.recoverInternal().then(()=>{this.blocked=false;this.ready=true;this.isolationFailed=false;}).catch(error=>{if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;this.blocked=true;this.ready=false;throw new SidecarError('TRANSPORT_ERROR');}).finally(()=>{this.recovery=null;});
+    this.recovery=this.recoverInternal(options).then(()=>{options.signal?.throwIfAborted();this.blocked=false;this.ready=true;this.isolationFailed=false;}).catch(error=>{if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;this.blocked=true;this.ready=false;throw new SidecarError('TRANSPORT_ERROR');}).finally(()=>{this.recovery=null;});
     return this.recovery;
   }
-  private async recoverInternal():Promise<void> {
+  private async recoverInternal({ signal, recoverWorkspaces = true }: RecoveryOptions = {}):Promise<void> {
     // A failed lease close keeps its broker lock alive for a safe retry.
     for(const grant of this.dirtyGrants){await grant.close();this.dirtyGrants.delete(grant);}
-    await plainDirectory(this.store.internalRoot,true);
+    signal?.throwIfAborted();
+    await plainDirectory(this.store.internalRoot,true,signal);
     await mkdir(this.recoveryRoot).catch((error:NodeJS.ErrnoException)=>{if(error.code!=='EEXIST')throw error;});
-    const checker=new NativePathBroker();try {await checker.inspect(this.recoveryRoot);}finally{await checker.close();}
-    const host=new NativeHostTransport(this.installRoot);
-    await new Promise<void>((done,fail)=>{
-      let recovered=false,failed=false;const timer=setTimeout(()=>{failed=true;host.terminate();},60000);
-      host.on('message',(raw:unknown)=>{const parsed=hostEventSchema.safeParse(raw);
-        if(!parsed.success||parsed.data.event!=='recovered'||recovered){failed=true;host.terminate();return;}
-        recovered=true;host.close();});
-      host.on('fault',()=>{failed=true;host.terminate();});
-      host.on('close',(code:number|null)=>{clearTimeout(timer);if(code===0&&recovered&&!failed)done();else fail(new SidecarError('TRANSPORT_ERROR'));});
-      try {host.send({protocolVersion:1,type:'host.recover',installRoot:this.installRoot,recoveryRoot:this.recoveryRoot});}catch{host.terminate();}
-    });
+    const checker=new NativePathBroker(signal);try {await checker.inspect(this.recoveryRoot);}finally{await checker.close();}
+    signal?.throwIfAborted();
+    await recoverNativeHost(new NativeHostTransport(this.installRoot), this.installRoot, this.recoveryRoot, 60_000, signal);
     // Native has killed any abandoned Job and removed runtime/profile resources.
     // Existing recovery then validates/removes per-case SID grants from its journal.
-    await this.store.recover();
+    if (recoverWorkspaces) await this.store.recover(signal);
   }
   async convert(raw:unknown,options:Options={}):Promise<ConversionOutput> {
     const parsed=requestSchema.safeParse(raw);if(!parsed.success)throw new SidecarError('INVALID_REQUEST');

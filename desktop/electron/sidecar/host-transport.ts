@@ -41,7 +41,7 @@ export class HostFrameDecoder {
   }
   end():void {if(this.closed||this.body||this.headerLength)throw Error('PROTOCOL_ERROR');this.closed=true;}
 }
-export interface HostTransport extends EventEmitter {send(message:unknown):void;sendSecret(secret:Buffer):void;close():void;terminate():void;}
+export interface HostTransport extends EventEmitter {send(message:unknown):void;sendSecret(secret:Buffer):void;close():void;terminate(detach?:boolean):void;}
 export class NativeHostTransport extends EventEmitter implements HostTransport {
   private readonly child:ChildProcessWithoutNullStreams;private readonly decoder=new HostFrameDecoder();private failed=false;
   private readonly secretSalt=randomBytes(8);private secretSequence=0;
@@ -84,5 +84,15 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
     finally {secret.fill(0);}
   }
   close():void {this.child.stdin.end();}
-  terminate():void {this.child.kill();}
+  terminate(detach=false):void {
+    try { this.child.kill(); }
+    finally {
+      if (detach) {
+        this.child.stdin.destroy();
+        this.child.stdout.destroy();
+        this.child.stderr.destroy();
+        this.child.unref();
+      }
+    }
+  }
 }

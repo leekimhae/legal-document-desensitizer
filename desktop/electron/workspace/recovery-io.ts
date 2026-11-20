@@ -39,9 +39,10 @@ export async function cleanAtomicTemps(broker: NativePathBroker, target: string)
     }
   }
 }
-export async function exclusively<T>(root: string, callback: (broker: NativePathBroker)=>Promise<T>): Promise<T> {
+export async function exclusively<T>(root: string, callback: (broker: NativePathBroker)=>Promise<T>, signal?: AbortSignal): Promise<T> {
+  signal?.throwIfAborted();
   const broker=new NativePathBroker();
-  try { await broker.lock(root,'workspace');return await callback(broker); }
+  try { await broker.lock(root,'workspace');signal?.throwIfAborted();return await callback(broker); }
   catch(error) { if(error instanceof PathError && error.code==='PATH_BUSY')throw new WorkspaceError('BUSY');throw error; }
   finally { await broker.close(); }
 }

@@ -29,7 +29,7 @@ type RouteView=ReturnType<typeof routeSummary>;
 export class RouteRecordStore {
  private readonly store:WorkspaceStore;
  constructor(store:WorkspaceStore){this.store=store;}
- inputs(workspaceId:string,materialId?:string){return importedInputs(this.store,workspaceId,materialId?new Set([materialId]):undefined);}
+ inputs(workspaceId:string,materialId?:string,signal?:AbortSignal){return importedInputs(this.store,workspaceId,materialId?new Set([materialId]):undefined,signal);}
  private async validate(broker:NativePathBroker,parent:string,parentIdentity:string,record:RouteRecord){
   for(const attempt of record.attempts){
    if(!attempt.jobId)continue;
@@ -96,14 +96,14 @@ export class RouteRecordStore {
      }
      return result.sort(compareRouteSummaries);
  }
- async list(workspaceId:string){
+ async list(workspaceId:string,signal?:AbortSignal){
   try{
-   uuidSchema.parse(workspaceId);const inputs=await this.inputs(workspaceId);
+   uuidSchema.parse(workspaceId);const inputs=await this.inputs(workspaceId,undefined,signal);
    return await this.store.transaction(workspaceId,async({caseRoot})=>{
-    const broker=new NativePathBroker();try{
+    const broker=new NativePathBroker(signal);try{
      return await this.routesInContext(broker,caseRoot,workspaceId,inputs);
     }finally{await broker.close();}
-   });
+   }, signal);
   }catch(error){
    if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;
    throw new SidecarError('INVALID_RESPONSE');
@@ -236,15 +236,16 @@ export class RouteRecordStore {
       material:{documentId:materialId,text:pages.flatMap(page=>page.blocks.map(block=>block.text)).join('\n'),pages},
       imageFiles};
  }
- async recover(){
+ async recover(signal?:AbortSignal){
   let count=0;
-  for(const workspaceId of await this.store.maintenanceWorkspaceIds()){
+  for(const workspaceId of await this.store.maintenanceWorkspaceIds(signal)){
+   signal?.throwIfAborted();
    if(++count>1024)throw new SidecarError('RESOURCE_LIMIT');
    await this.store.transaction(workspaceId,async({caseRoot})=>{
     const broker=new NativePathBroker();
     try{await recoverRegionInputs(broker,caseRoot);}finally{await broker.close();}
-   });
-   await this.list(workspaceId);
+   }, signal);
+   await this.list(workspaceId,signal);
   }
  }
 }

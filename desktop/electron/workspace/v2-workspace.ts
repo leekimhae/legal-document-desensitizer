@@ -227,15 +227,17 @@ export async function createV2Workspace(broker: NativePathBroker, internal: stri
   return finish(broker, internal, journal, checkpoint);
 }
 
-export async function recoverV2Workspaces(broker: NativePathBroker, internal: string, checkpoint: Checkpoint): Promise<number> {
+export async function recoverV2Workspaces(broker: NativePathBroker, internal: string, checkpoint: Checkpoint, signal?: AbortSignal): Promise<number> {
   let recovered = 0;
   for (const name of await readdir(internal)) {
+    signal?.throwIfAborted();
     const match = /^\.v2-creation-([0-9a-f-]{36})$/.exec(name);
     if (!match || !id.safeParse(match[1]).success) continue;
     const journal = join(internal, name);
     // Completed origins are retained for the target's read-time verification.
     // They are not recovery jobs, nor dependencies of unrelated workspaces.
     if (await exists(join(journal, 'complete.json'))) continue;
+    signal?.throwIfAborted();
     try { await finish(broker, internal, journal, checkpoint); }
     catch { recovery(); }
     recovered++;

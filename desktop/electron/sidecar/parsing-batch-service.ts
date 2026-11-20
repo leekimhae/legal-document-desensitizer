@@ -11,7 +11,7 @@ import {cleanDocumentFailures as safeFailures} from './document-failures.ts';
 
 type Worker=Pick<DocumentRoutingService,'route'|'close'>;
 type Ocr=Pick<MineruOcrService,'convert'|'recover'|'close'>;
-type Dependencies={prepare:()=>Promise<void>;session:<T>(id:string,operation:(scoped:WorkspaceStore)=>Promise<T>)=>Promise<T>;
+type Dependencies={prepare:(signal:AbortSignal)=>Promise<void>;session:<T>(id:string,operation:(scoped:WorkspaceStore)=>Promise<T>)=>Promise<T>;
  inputs:typeof snapshotParsingInputs;worker:(scoped:WorkspaceStore,ocr:Ocr)=>Worker;ocr:(scoped:WorkspaceStore)=>Ocr};
 const recoverable=new Set<ErrorCode>(['INTERNAL_ERROR','TRANSPORT_ERROR','TIMEOUT','MODEL_LOAD_FAILED','MEMORY_LIMIT']);
 const errorCode=(error:unknown):ErrorCode=>{const parsed=errorCodeSchema.safeParse((error as {code?:unknown})?.code);return parsed.success?parsed.data:'INVALID_RESPONSE';};
@@ -24,7 +24,13 @@ export class ParsingBatchService{
  private controller:AbortController|null=null;private pending:Promise<void>|null=null;private blocked=false;private closed=false;
  private readonly admission=Symbol('parsing-batch');
  constructor(store:WorkspaceStore,deps:Partial<Dependencies>={}){
-  this.deps={prepare:deps.prepare??(async()=>{const router=new DocumentRoutingService(store);try{await router.recover();}finally{await router.close();}}),
+  this.deps={prepare:deps.prepare??(async signal=>{
+   signal.throwIfAborted();
+   const router=new DocumentRoutingService(store);
+   const cancel=()=>{void router.close().catch(()=>{});};
+   signal.addEventListener('abort',cancel,{once:true});
+   try{await router.recover();}finally{signal.removeEventListener('abort',cancel);await router.close();}
+  }),
    session:deps.session??((id,run)=>withParsingSession(store,id,run)),inputs:deps.inputs??snapshotParsingInputs,
    worker:deps.worker??((scoped,ocr)=>new DocumentRoutingService(scoped,{mineru:ocr})),ocr:deps.ocr??(scoped=>new MineruOcrService(scoped))};
  }
@@ -52,14 +58,14 @@ export class ParsingBatchService{
  private async run(input:ParsingBatchInput,signal:AbortSignal):Promise<void>{
   let unsafe=false,dispatched=false;
   try{
-   await this.deps.prepare();if(signal.aborted)return;
+   await this.deps.prepare(signal);if(signal.aborted)return;
    await this.deps.session(input.workspaceId,async scoped=>{
     const sources=await this.deps.inputs(scoped,input.workspaceId,new Set(input.materialIds));
     if(input.materialIds.some(id=>!sources.some(source=>source.materialId===id)))throw new SidecarError('FORBIDDEN');
     const ocr=this.deps.ocr(scoped);let ocrTail:Promise<unknown>=Promise.resolve();
     const sharedOcr={convert:(raw:unknown,options:Parameters<MineruOcrService['convert']>[1])=>{
      const task=ocrTail.then(async()=>{if(signal.aborted)throw new SidecarError('CANCELLED');
-      try{return await ocr.convert(raw,options);}catch(error){if(recoverable.has(errorCode(error)))await ocr.recover();throw error;}
+      try{return await ocr.convert(raw,options);}catch(error){if(!signal.aborted&&recoverable.has(errorCode(error)))await ocr.recover({signal});throw error;}
      });ocrTail=task.catch(()=>undefined);return task;
     // Each failed call has already performed its safe local reset while owning
     // the OCR permit. Never recover the service while a sibling is using it.
@@ -88,7 +94,8 @@ export class ParsingBatchService{
      // oxlint-disable-next-line no-unsafe-finally -- Cleanup uncertainty overrides any processing result.
      if([...results,...ocrResult].some(result=>result.status==='rejected'))throw new SidecarError('ISOLATION_REQUIRED');}
    });
-  }catch(error){unsafe=true;const rawCode=(error as {code?:unknown})?.code,code=rawCode==='BUSY'||rawCode==='PATH_BUSY'?'RESOURCE_LIMIT':errorCode(error);
+  }catch(error){if(signal.aborted&&!dispatched&&errorCode(error)==='CANCELLED')return;
+   unsafe=true;const rawCode=(error as {code?:unknown})?.code,code=rawCode==='BUSY'||rawCode==='PATH_BUSY'?'RESOURCE_LIMIT':errorCode(error);
    this.blocked=dispatched||!['FORBIDDEN','INVALID_REQUEST','RESOURCE_LIMIT'].includes(code);this.snapshot!.errorCode=code;
    const item=this.snapshot!.items.find(item=>item.state==='queued'||item.state==='running');
    if(item){item.state='failed';item.errorCode=code;}

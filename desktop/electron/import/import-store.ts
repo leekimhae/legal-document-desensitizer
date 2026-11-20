@@ -52,14 +52,14 @@ export async function listImports(store: WorkspaceStore, id: string, alive: () =
   });
 }
 // Main-only lookup: a module can receive only immutable, committed imported copies.
-export async function importedInputs(store: WorkspaceStore, id: string, selected?:ReadonlySet<string>): Promise<Array<{ materialId: string; path: string; sha256: string; bytes: number }>> {
+export async function importedInputs(store: WorkspaceStore, id: string, selected?:ReadonlySet<string>, signal?:AbortSignal): Promise<Array<{ materialId: string; path: string; sha256: string; bytes: number }>> {
   return store.transaction(id,async()=>{
   const context = await store.businessContext(id); await assertImportUnlocked(context.caseRoot);
     if(selected&&(!selected.size||[...selected].some(value=>!uuidSchema.safeParse(value).success)))refuse('IMPORT_INTEGRITY');
-    const { receipts } = await readReceipts(store, id, () => true,selected);
+    const { receipts } = await readReceipts(store, id, () => !signal?.aborted,selected);
     return receipts.flatMap((receipt) => receipt.files.filter(record=>!selected||selected.has(record.materialId)).map((record) => ({ materialId: record.materialId,
       path: join(context.caseRoot, '01_原始材料', receipt.batchId, `${record.materialId}${record.extension}`), sha256: record.sha256, bytes: record.bytes })));
-  });
+  }, signal);
 }
 async function acquireImportLock(caseRoot: string): Promise<string> {
   const lock = join(caseRoot, '00_任务配置/.import-lock');

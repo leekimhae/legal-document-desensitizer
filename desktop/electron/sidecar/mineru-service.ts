@@ -6,6 +6,7 @@ import { NativePathBroker } from '../paths/native-broker.ts';
 import { mineruReadySchema, sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { NativeHostTransport, hostEventSchema, type HostTransport } from './host-transport.ts';
 import { SidecarError, superviseConversation } from './supervisor.ts';
+import { recoverNativeHost } from './recovery.ts';
 
 const inputSchema=z.strictObject({timeoutMs:z.number().int().min(1).max(840000).default(300000)});
 type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void};
@@ -22,29 +23,19 @@ export class MineruService {
     this.installRoot=installRoot;this.recoveryRoot=recoveryRoot;
     this.createHost=createHost??(()=>new NativeHostTransport(installRoot,'mineru'));
   }
-  async recover():Promise<void>{
+  async recover(signal?: AbortSignal):Promise<void>{
     if(this.active||this.closed)throw new SidecarError('RESOURCE_LIMIT');
     if(this.recovery)return this.recovery;
-    this.recovery=this.recoverInternal().then(()=>{this.ready=true;this.blocked=false;})
+    this.recovery=this.recoverInternal(signal).then(()=>{signal?.throwIfAborted();this.ready=true;this.blocked=false;})
       .catch(()=>{this.ready=false;this.blocked=true;throw new SidecarError('TRANSPORT_ERROR');})
       .finally(()=>{this.recovery=null;});
     return this.recovery;
   }
-  private async recoverInternal():Promise<void>{
-    await plainDirectory(this.recoveryRoot,true);
-    const broker=new NativePathBroker();try{await broker.inspect(this.recoveryRoot);}finally{await broker.close();}
-    const host=this.createHost();
-    await new Promise<void>((resolve,reject)=>{
-      let recovered=false,failed=false;
-      const timer=setTimeout(()=>{failed=true;host.terminate();},600000);
-      host.on('message',(raw:unknown)=>{const parsed=hostEventSchema.safeParse(raw);
-        if(!parsed.success||parsed.data.event!=='recovered'||recovered){failed=true;host.terminate();return;}
-        recovered=true;host.close();});
-      host.on('fault',()=>{failed=true;host.terminate();});
-      host.on('close',(code:number|null)=>{clearTimeout(timer);if(code===0&&recovered&&!failed)resolve();else reject(new SidecarError('TRANSPORT_ERROR'));});
-      try{host.send({protocolVersion:1,type:'host.recover',installRoot:this.installRoot,recoveryRoot:this.recoveryRoot});}
-      catch{host.terminate();}
-    });
+  private async recoverInternal(signal?: AbortSignal):Promise<void>{
+    await plainDirectory(this.recoveryRoot,true,signal);
+    const broker=new NativePathBroker(signal);try{await broker.inspect(this.recoveryRoot);}finally{await broker.close();}
+    signal?.throwIfAborted();
+    await recoverNativeHost(this.createHost(), this.installRoot, this.recoveryRoot, 600_000, signal);
     if((await readdir(this.recoveryRoot)).length!==0)throw new SidecarError('TRANSPORT_ERROR');
   }
   async initialize(raw:unknown={},options:Options={}):Promise<z.infer<typeof mineruReadySchema>>{

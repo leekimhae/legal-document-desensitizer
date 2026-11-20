@@ -67,12 +67,13 @@ export class WorkspaceStore {
    * available only to low-level legacy tooling, outside the product entry. */
   activateProductStoragePolicy():void{this.productStoragePolicy=true;}
   async storageFormat(id:string):Promise<'legacy-v1'|'activation-v2'>{return (await this.read(id)).schemaVersion===2?'activation-v2':'legacy-v1';}
-  async maintenanceWorkspaceIds():Promise<string[]>{
-    const broker=new NativePathBroker();try{return await this.maintenanceIds(broker);}finally{await broker.close();}
+  async maintenanceWorkspaceIds(signal?: AbortSignal):Promise<string[]>{
+    const broker=new NativePathBroker(signal);try{return await this.maintenanceIds(broker,signal);}finally{await broker.close();}
   }
-  private async maintenanceIds(broker:NativePathBroker):Promise<string[]>{
+  private async maintenanceIds(broker:NativePathBroker, signal?: AbortSignal):Promise<string[]>{
     const ids:string[]=[];
     for(const id of await readdir(this.internalRoot))if(uuidSchema.safeParse(id).success){
+      signal?.throwIfAborted();
       if(await isPendingV2Migration(broker,this.internalRoot,id))continue;
       if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1')continue;
       ids.push(id);
@@ -137,19 +138,26 @@ export class WorkspaceStore {
 
   // Main startup and reopening are the recovery entry points; renderer receives
   // only the existing bounded summary or a fixed, path-free failure message.
-  async recover(): Promise<{recovered:number}> {
-    return exclusively(await plainDirectory(this.internalRoot,true),async(broker)=>{
-      let recovered=await this.recoverCreations(broker);
-      for(const id of await this.maintenanceIds(broker))recovered+=await this.recoverCase(broker,id);
+  async recover(signal?: AbortSignal): Promise<{recovered:number}> {
+    return exclusively(await plainDirectory(this.internalRoot,true,signal),async(broker)=>{
+      // Keep the lock until this journal operation reaches a safe boundary.
+      let recovered=await this.recoverCreations(broker,signal);
+      for(const id of await this.maintenanceIds(broker,signal)){
+        signal?.throwIfAborted();
+        recovered+=await this.recoverCase(broker,id);
+      }
       return {recovered};
-    });
+    },signal);
   }
-  async transaction<T>(id:string, operation:(context:{caseRoot:string;publishRoot:string})=>Promise<T>):Promise<T> {
+  async transaction<T>(id:string, operation:(context:{caseRoot:string;publishRoot:string})=>Promise<T>, signal?: AbortSignal):Promise<T> {
+    signal?.throwIfAborted();
     if(!uuidSchema.safeParse(id).success)invalid();
     if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1')throw new WorkspaceError('WORKSPACE_READ_ONLY');
     return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
-      await this.recoverCase(broker,id);return operation(await this.businessContext(id));
-    });
+      await this.recoverCase(broker,id);
+      signal?.throwIfAborted();
+      return operation(await this.businessContext(id));
+    },signal);
   }
   async beginImport(id:string,batchId:string):Promise<void> {
     await writeRecord(this.transactionPath(id),transactionSchema.parse({schemaVersion:1,kind:'import',workspaceId:id,batchId,batchIdentity:null}));
@@ -221,10 +229,11 @@ export class WorkspaceStore {
 
   private transactionPath(id:string):string { return join(this.internalRoot,id,'04_审计与恢复/.transaction.json'); }
   private creationPath(id:string):string { return join(this.internalRoot,`.creation-${id}.json`); }
-  private async recoverCreations(broker:NativePathBroker):Promise<number> {
-    let count=await recoverV2Workspaces(broker,this.internalRoot,this.checkpoint);
+  private async recoverCreations(broker:NativePathBroker, signal?:AbortSignal):Promise<number> {
+    let count=await recoverV2Workspaces(broker,this.internalRoot,this.checkpoint,signal);
     if(this.productStoragePolicy)return count;
     for(const name of await readdir(this.internalRoot)) {
+      signal?.throwIfAborted();
       const match=/^\.creation-([0-9a-f-]{36})\.json$/.exec(name);
       if(match && uuidSchema.safeParse(match[1]).success) {
         const record=await readRecord(join(this.internalRoot,name),creationSchema);

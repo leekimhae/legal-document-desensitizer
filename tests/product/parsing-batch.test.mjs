@@ -28,6 +28,20 @@ test('cancel drains active workers and never dispatches queued documents',async(
  await f.service.drain();assert.equal(starts,2);assert.equal(f.metrics().active,0);
  const result=f.service.status(f.workspaceId,first.batchId);assert.equal(result.state,'cancelled');assert.ok(result.items.every(item=>item.state==='cancelled'));
 });
+test('close cancels preparatory recovery before dispatch and drains as cancelled',async()=>{
+ const {ParsingBatchService}=await import('../../desktop/electron/sidecar/parsing-batch-service.ts');
+ const workspaceId=randomUUID();
+ let signal;
+ const service=new ParsingBatchService({}, {
+  prepare: value=>{signal=value;return new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject({code:'CANCELLED'}),{once:true}));},
+  session:async()=>assert.fail('closing batch must not start a workspace session'),
+ });
+ const {batchId}=service.start({workspaceId,materialIds:[randomUUID()],mode:'auto',timeoutMs:1000});
+ await service.close();
+ assert.equal(signal.aborted,true);
+ assert.equal(service.status(workspaceId,batchId).state,'cancelled');
+ assert.equal(service.requiresRecovery,false);
+});
 test('security failure stops queued work, drains siblings, and stale identifiers fail closed',async()=>{
  const f=await fixture(async()=>{throw {code:'ISOLATION_REQUIRED'};});const first=f.service.start(f.input);await f.service.drain();
  assert.equal(f.service.status(f.workspaceId,first.batchId).state,'failed');

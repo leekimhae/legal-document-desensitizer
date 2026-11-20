@@ -37,7 +37,21 @@ export class NativePathBroker {
   private child?: ChildProcessWithoutNullStreams;
   private pending = new Map<string, { resolve: (value: unknown) => void; reject: (error: PathError) => void; timer: NodeJS.Timeout }>();
   private buffer = ''; private closed = false;
+  private readonly inspectionSignal?: AbortSignal;
+  // An abortable broker is reserved for read-only recovery path validation.
+  constructor(inspectionSignal?: AbortSignal) { this.inspectionSignal = inspectionSignal; }
+  private readonly abortInspection = () => {
+    this.fail();
+    const child = this.child;
+    if (child) {
+      child.stdin.destroy();
+      child.stdout.destroy();
+      child.stderr.destroy();
+      child.unref();
+    }
+  };
   private start(): void {
+    this.inspectionSignal?.throwIfAborted();
     if (this.child) return;
     if (this.closed || process.platform !== 'win32') throw new PathError('PATH_IO');
     const child = spawn(binaryPath(), [], { windowsHide: true, stdio: 'pipe', env: { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR } }); this.child = child;
@@ -53,6 +67,8 @@ export class NativePathBroker {
       }
     });
     child.stderr.on('data', () => this.fail()); child.on('error', () => this.fail()); child.on('exit', () => this.fail());
+    this.inspectionSignal?.addEventListener('abort', this.abortInspection, { once: true });
+    child.once('close', () => this.inspectionSignal?.removeEventListener('abort', this.abortInspection));
   }
   private fail(): void {
     this.closed = true; this.child?.kill();
@@ -221,8 +237,21 @@ export class NativePathBroker {
   }
   async close(): Promise<void> {
     this.closed = true;
-    const child = this.child; if (!child || child.exitCode !== null) return;
-    await new Promise<void>((resolve) => { child.once('exit', () => resolve()); child.stdin.end(); const timer = setTimeout(() => child.kill(), 2000); timer.unref(); });
+    const child = this.child;
+    if (!child || child.exitCode !== null || child.signalCode !== null || this.inspectionSignal?.aborted) return;
+    await new Promise<void>(resolve => {
+      const done = () => {
+        clearTimeout(timer);
+        child.removeListener('exit', done);
+        this.inspectionSignal?.removeEventListener('abort', done);
+        resolve();
+      };
+      const timer = setTimeout(() => child.kill(), 2000);
+      timer.unref();
+      child.once('exit', done);
+      this.inspectionSignal?.addEventListener('abort', done, { once: true });
+      child.stdin.end();
+    });
   }
 }
 

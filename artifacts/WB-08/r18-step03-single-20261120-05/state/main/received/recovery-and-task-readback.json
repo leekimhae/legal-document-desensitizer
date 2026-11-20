@@ -1,0 +1,35 @@
+{
+    "run":  "r18-step03-single-20261120-05",
+    "remaining":  false,
+    "preCreate":  [
+                      {
+                          "updatedUtc":  "2026-11-20T14:02:02.1575713Z",
+                          "sha256":  "4c031927bb4d4c380f6699d2bd7c6aef932aef232c6e623ffc0c2ed5facefa13",
+                          "name":  "r18-pre-create-first.json",
+                          "bytes":  1555
+                      },
+                      {
+                          "updatedUtc":  "2026-11-20T14:02:03.6081256Z",
+                          "sha256":  "9c1d168fe51271316b3caaaf617706da5394d08c3663e4edaa2607294d71ebed",
+                          "name":  "r18-pre-create-filled.json",
+                          "bytes":  1557
+                      }
+                  ],
+    "lastTaskResult":  null,
+    "state":  null,
+    "workspaceRecovery":  [
+                              {
+                                  "bytes":  357,
+                                  "updatedUtc":  "2026-11-20T14:02:00.6489730Z",
+                                  "status":  "PRESENT",
+                                  "name":  "workspace-recovery-productName.json",
+                                  "location":  "productName",
+                                  "sha256":  "1b08709a7808f2d2af9afdda5a135bf21762e0ad2a57c1ca259e5a3639deb35e"
+                              },
+                              {
+                                  "status":  "ABSENT",
+                                  "location":  "packageName"
+                              }
+                          ],
+    "task":  "WB08-R18-STEP03-SINGLE-20261120-05"
+}

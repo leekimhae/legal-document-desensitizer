@@ -436,6 +436,26 @@ test('WB08 R18 navigation links the locked 05 polling repair and preserves the 0
   }
 });
 
+test('WB08 R18 navigation records run 05 parse completion separately from the host timeout', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项05-20261120.md';
+  for(const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']){
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-05/';
+  const members=['execution-verification.json','state/main/host-terminated.json','state/main/received/response-0013.json']
+    .map(name=>directory+name);
+  const tracked=execFileSync('git',['ls-files','--',...members],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u),members);
+  const result=JSON.parse(read(members[0]));
+  assert.deepEqual([result.main.verdict,result.main.stages.parse,result.main.driverStop.firstFault],
+    ['FAIL','TXT_PARSE_PASS_NO_OCR','R18_TIMEOUT_OBSERVEPARSE']);
+  assert.deepEqual([result.observeParse.pendingCount,result.observeParse.guestCompleted,result.observeParse.hostAccepted],
+    [6,true,false]);
+  const body=read('docs/'+report);
+  assert.ok(body.includes('](../../'+members[0]+')'));
+  assert.ok(body.includes('](WB08-R18-第3步单材料客机专项05准备-20261120.md)'));
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

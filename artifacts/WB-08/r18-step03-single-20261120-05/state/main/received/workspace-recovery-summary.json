@@ -1,0 +1,51 @@
+{
+  "run": "r18-step03-single-20261120-05",
+  "records": [
+    {
+      "bytes": 357,
+      "updatedUtc": "2026-11-20T14:02:00.6489730Z",
+      "status": "PRESENT",
+      "name": "workspace-recovery-productName.json",
+      "location": "productName",
+      "sha256": "1b08709a7808f2d2af9afdda5a135bf21762e0ad2a57c1ca259e5a3639deb35e",
+      "fromCurrentLaunch": true,
+      "records": [
+        {
+          "phase": "markitdown",
+          "elapsedMs": 1168,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "mineru",
+          "elapsedMs": 1166,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "workspace-scan",
+          "elapsedMs": 1866,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "route-records",
+          "elapsedMs": 5964,
+          "outcome": "passed",
+          "code": null
+        },
+        {
+          "phase": "startup",
+          "elapsedMs": 9013,
+          "outcome": "passed",
+          "code": null
+        }
+      ]
+    },
+    {
+      "status": "ABSENT",
+      "location": "packageName",
+      "records": []
+    }
+  ]
+}

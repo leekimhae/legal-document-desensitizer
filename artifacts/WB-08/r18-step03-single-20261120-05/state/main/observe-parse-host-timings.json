@@ -1,0 +1,30 @@
+{
+  "run": "r18-step03-single-20261120-05",
+  "source": "HOST_FILE_LAST_WRITE_UTC",
+  "defaultObservationBudgetMs": 45000,
+  "milestones": [
+    {
+      "name": "request-0007.json",
+      "observedWriteUtc": "2026-11-20T14:02:38.045Z",
+      "sha256": "3d55e385b5d34c005fa558086c154cc8cc39309646be257df538f89ad7b47165"
+    },
+    {
+      "name": "received/response-0013.json",
+      "observedWriteUtc": "2026-11-20T14:03:27.587Z",
+      "sha256": "c2a7ce319f7e74444ddc2f76bb4bc4e2753632b990edd05573766cc7c055663e"
+    },
+    {
+      "name": "facts/parse-proof.json",
+      "observedWriteUtc": "2026-11-20T14:03:33.113Z",
+      "sha256": "a036c7b3786caf98e3d3326df96372d98b0e66f04c549ea5bd964830a94fa712"
+    },
+    {
+      "name": "host-terminated.json",
+      "observedWriteUtc": "2026-11-20T14:03:33.115Z",
+      "sha256": "c86c82d6c2d264fc7237c5b11b8b6f253bcd3eb8563561624a9a3d2de7c4f4e1"
+    }
+  ],
+  "responseElapsedMs": 49542,
+  "parseProofElapsedMs": 55068,
+  "hostStopElapsedMs": 55070
+}

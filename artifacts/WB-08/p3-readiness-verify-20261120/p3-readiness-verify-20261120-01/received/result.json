@@ -1,0 +1,95 @@
+{
+    "kind":  "WB08_P3_READINESS_VERIFICATION_RESULT",
+    "run":  "p3-readiness-verify-20261120-01",
+    "status":  "FAIL",
+    "starts":  1,
+    "samples":  1,
+    "maxStarts":  1,
+    "maxSamples":  1,
+    "caseCreated":  false,
+    "uiaActuations":  0,
+    "anchor":  {
+                   "mainPid":  6236,
+                   "startedUtc":  "2026-11-20T07:53:57.0356779Z",
+                   "handle":  852260,
+                   "windowClass":  "Chrome_WidgetWin_1",
+                   "session":  1,
+                   "account":  "DESKTOP-NTBK127\\小李"
+               },
+    "sample":  {
+                   "status":  "OBSERVED",
+                   "reason":  {
+
+                              },
+                   "complete":  true,
+                   "count":  9,
+                   "ownedChildCount":  1,
+                   "caseLabelCount":  0,
+                   "createButtonCount":  0,
+                   "busy":  [
+
+                            ],
+                   "errors":  [
+
+                              ],
+                   "treeDiagnostics":  {
+                                           "hresult":  null,
+                                           "complete":  true,
+                                           "property":  null,
+                                           "readCount":  9,
+                                           "failedIndex":  null,
+                                           "errorType":  null,
+                                           "subCondition":  null,
+                                           "propertyTypes":  {
+                                                                 "Current":  "System.Windows.Automation.AutomationElement+AutomationElementInformation",
+                                                                 "ProcessId":  "System.Int32"
+                                                             },
+                                           "enumeratedCount":  9,
+                                           "stage":  "COMPLETE",
+                                           "failedPidCategory":  null
+                                       }
+               },
+    "close":  {
+                  "status":  "UNKNOWN",
+                  "forceUsed":  false,
+                  "normalCloseRequested":  true,
+                  "closeCalls":  1,
+                  "anchor":  {
+                                 "mainPid":  6236,
+                                 "startedUtc":  "2026-11-20T07:53:57.0356779Z",
+                                 "handle":  852260,
+                                 "windowClass":  "Chrome_WidgetWin_1",
+                                 "session":  1,
+                                 "account":  "DESKTOP-NTBK127\\小李"
+                             },
+                  "exitProof":  null,
+                  "remaining":  null,
+                  "remainingChecked":  false,
+                  "error":  {
+                                "stage":  "CLOSE",
+                                "code":  "P3_CLOSE_EXIT_UNPROVEN",
+                                "type":  "System.Management.Automation.RuntimeException",
+                                "hresult":  -2146233087
+                            }
+              },
+    "cleanup":  {
+                    "verified":  true,
+                    "error":  null
+                },
+    "protection":  {
+                       "paths":  914,
+                       "beforeVerified":  true,
+                       "afterVerified":  true,
+                       "flatEvidenceFiles":  10
+                   },
+    "error":  null,
+    "laterErrors":  [
+                        {
+                            "stage":  "CLOSE",
+                            "code":  "P3_CLOSE_EXIT_UNPROVEN",
+                            "type":  "System.Management.Automation.RuntimeException",
+                            "hresult":  -2146233087
+                        }
+                    ],
+    "utc":  "2026-11-20T07:54:27.9978948Z"
+}

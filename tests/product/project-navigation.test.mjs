@@ -169,18 +169,23 @@ test('WB08 P2 seventeenth tools and execution receipts are tracked at their orig
   assert.deepEqual(git('check-ignore', '--no-index', '--', ...transient).split(/\r?\n/u), transient);
 });
 
-test('WB08 P3 guest preparation tracks the six local tools and keeps execution outputs ignored', () => {
+test('WB08 P3 guest verification tracks the tools and execution evidence at their original bytes', () => {
   const git = (...args) => execFileSync('git', args, {cwd:root,encoding:'utf8'}).trim();
   const directory = 'artifacts/WB-08/p3-readiness-verify-20261120/';
-  const tools = ['build.mjs','local-tools/diagnose.ps1','local-tools/driver.mjs','local-tools/network.mjs',
-    'local-tools/prepare.mjs','local-tools/transport.mjs'].map(name=>directory+name);
-  assert.deepEqual(git('ls-files','--',directory).split(/\r?\n/u),tools);
-  const byteBound = [...tools,'tools/wb08/r4-round18/initial-readiness-p3.ps1'];
+  const diagnostic = 'p3-readiness-verify-20261120-01/';
+  const files = ['authorization.json','build.mjs','deployment-binding.json','host-pre-dispatch.json',
+    'host-protection-before.json','host-protection-after.json','host-protection-comparison.json',
+    'local-tools/diagnose.ps1','local-tools/driver.mjs','local-tools/network.mjs','local-tools/prepare.mjs','local-tools/transport.mjs',
+    'network-prerequisite/cleanup.json','network-prerequisite/dispatch.claim.json','network-prerequisite/network-result.json',
+    'network-prerequisite/task.xml', ...['received/anchor.json','received/close-proof.json','received/result.json','received/sample.json','run-dispatch.claim.json',
+      'run-dispatch.json','stage-complete.json','stage.claim.json','tools/manifest.json'].map(name=>diagnostic+name),
+  ].sort().map(name=>directory+name);
+  assert.deepEqual(git('ls-files','--',...files).split(/\r?\n/u),files);
+  const byteBound = [...files,'tools/wb08/r4-round18/initial-readiness-p3.ps1'];
   assert.deepEqual(git('check-attr','text','--',...byteBound).split(/\r?\n/u),
     byteBound.map(name=>name+': text: unset'));
-  const generated = ['authorization.json','network-prerequisite/network-result.json',
-    'p3-readiness-verify-20261120-01/tools/manifest.json'].map(name=>directory+name);
-  assert.deepEqual(git('check-ignore','--no-index','--',...generated).split(/\r?\n/u),generated);
+  const transient = ['replay.tmp','network-prerequisite/replay.tmp',diagnostic+'replay.tmp'].map(name=>directory+name);
+  assert.deepEqual(git('check-ignore','--no-index','--',...transient).split(/\r?\n/u),transient);
 });
 
 test('WB08 P3 readiness has a separate source and local verification trail with frozen P1', () => {

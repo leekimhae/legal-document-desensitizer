@@ -1,0 +1,55 @@
+{
+  "kind": "WB08_P3_HOST_PREFLIGHT",
+  "run": "p3-readiness-verify-20261120-01",
+  "files": 9,
+  "manifestSha256": "1404596a987437f77925dfcb75ee202040d091fdda69e5f2b80fc9861da696b5",
+  "vmActions": 0,
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p3-readiness-verify-20261120-01",
+  "outputRoot": "C:\\Users\\小李\\Desktop\\WB08只读验证-P3-20261120-01",
+  "protectionPaths": 914,
+  "flatEvidenceFiles": 10,
+  "p3Commit": "076f750e27ec5cbffcd803d68dbae7ca3d2d1c0b",
+  "networkSha256": "358b37acf48914564c237962c55d79fef7f3665f1f89062a059c5e7b191913af",
+  "sourcePins": [
+    {
+      "name": "diagnose.ps1",
+      "source": "artifacts\\WB-08\\p3-readiness-verify-20261120\\local-tools\\diagnose.ps1",
+      "sha256": "1da6f25671200a0880a5a91eecb57ab87e68999c03e155f5491ff6cbb070e546"
+    },
+    {
+      "name": "initial-readiness-p3.ps1",
+      "source": "tools\\wb08\\r4-round18\\initial-readiness-p3.ps1",
+      "sha256": "79ce2839fedad1af3bafdf840994a5c66d8992aa45d0c1dd28e918c8e4d60d67"
+    },
+    {
+      "name": "readiness.ps1",
+      "source": "artifacts\\WB-08\\p2-seventeenth-20261120\\p2-readiness-diag-20261120-17\\tools\\readiness.ps1",
+      "sha256": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850"
+    },
+    {
+      "name": "driver.mjs",
+      "source": "artifacts\\WB-08\\p3-readiness-verify-20261120\\local-tools\\driver.mjs",
+      "sha256": "ae32db0241406bb44b9c5938a4f2e40ab6b985ba76f90d999b8fea91201d76ae"
+    },
+    {
+      "name": "prepare.mjs",
+      "source": "artifacts\\WB-08\\p3-readiness-verify-20261120\\local-tools\\prepare.mjs",
+      "sha256": "4b796f1f59fa3c8e6e66e21fb2fa685fced494c28bbdc5bd0426c9b3d2d89e13"
+    },
+    {
+      "name": "transport.mjs",
+      "source": "artifacts\\WB-08\\p3-readiness-verify-20261120\\local-tools\\transport.mjs",
+      "sha256": "d562c34276d5f8f21a77017a8a2fb59d6b896ad6317449140c9002f83df33722"
+    },
+    {
+      "name": "query-pin.cs",
+      "source": "artifacts\\WB-08\\p2-seventeenth-20261120\\p2-readiness-diag-20261120-17\\tools\\query-pin.cs",
+      "sha256": "040b9a2b25cb45360db46aac83a2b124b7018e6f308ea11fe65c6e0a4ee34830"
+    },
+    {
+      "name": "window-metadata.cs",
+      "source": "artifacts\\WB-08\\p2-seventeenth-20261120\\p2-readiness-diag-20261120-17\\tools\\window-metadata.cs",
+      "sha256": "4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac"
+    }
+  ]
+}

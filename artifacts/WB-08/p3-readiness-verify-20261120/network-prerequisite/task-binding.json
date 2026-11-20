@@ -1,0 +1,5 @@
+{
+  "task": "WB08-P3-VERIFY-NETWORK-20261120-01",
+  "argumentSha256": "3d1746c16847f25d76ad99d7f991e72d7fe0287333a3746cdb57ec6b47dda06b",
+  "bootstrap": "$ErrorActionPreference='Stop';$r='C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p3-verify-network-precheck-20261120-01';foreach($v in @(@('probe.ps1','4d5549833f1320c89f8551944cd0d5030565027534d3e00248ec3108bc2223da'),@('context-source.ps1','ffa36f1e99ad7f6738445582078220d1820bf04ffeb2aace3075e6af9b7492a6'),@('manifest.json','773f01e50d247feb9a5edb8ae624d932ea5ddd6bceb8d959e177e86b11994216'))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P3_VERIFY_NETWORK_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'probe.ps1'),[Text.UTF8Encoding]::new($false,$true))))"
+}

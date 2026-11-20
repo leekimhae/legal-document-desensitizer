@@ -25,7 +25,7 @@ const read = name => JSON.parse(fs.readFileSync(name, 'utf8'));
 const manifestSha256 = '1404596a987437f77925dfcb75ee202040d091fdda69e5f2b80fc9861da696b5';
 const node = args => spawnSync(process.execPath, args, {encoding:'utf8', windowsHide:true, timeout:15000});
 
-test('the local audit binds the frozen sources and all 102 closeout files without staging or dispatch', () => {
+test('the local audit reproduces the deployed closure without changing the execution archive', () => {
   const before = prepare.snapshotTrees([root]);
   const result = node([path.join(root, 'build.mjs'), 'audit-inputs']);
   assert.equal(result.status, 0, result.stderr);
@@ -36,11 +36,7 @@ test('the local audit binds the frozen sources and all 102 closeout files withou
     closeoutSha256:'56f91e565c3d842c4eff9807092e3562826bab9067ac8e6e9c067512fc401788',
     manifestSha256, vmActions:0,
   });
-  assert.deepEqual(fs.readdirSync(root).sort(), ['build.mjs','local-tools']);
-  assert.equal(before.files.length, 6);
-  const unauthorized = node([path.join(root, 'build.mjs'), 'build']);
-  assert.notEqual(unauthorized.status, 0);
-  assert.match(unauthorized.stderr, /ENOENT[^\n]*authorization\.json/u);
+  assert.equal(prepare.verifyClosure(path.join(root,run,'tools')).manifestSha256, manifestSha256);
   assert.deepEqual(prepare.snapshotTrees([root]), before);
 });
 
@@ -53,6 +49,10 @@ test('closeout, frozen P1 and standalone P3 byte drift each prevent preparation'
   }
   const {auditInputs: audit} = await copy.load();
   assert.equal(audit().manifestSha256, manifestSha256);
+  const unauthorized = node([copy.script, 'build']);
+  assert.notEqual(unauthorized.status, 0);
+  assert.match(unauthorized.stderr, /ENOENT[^\n]*authorization\.json/u);
+  assert.deepEqual(fs.readdirSync(copy.mirror).sort(), ['build.mjs','local-tools']);
   const archive = path.join(copy.artifactRoot,path.basename(previous));
   for (const [file, error] of [
     [path.join(archive,'manual-close-confirmation.json'), /P3_CLOSEOUT_PIN/u],

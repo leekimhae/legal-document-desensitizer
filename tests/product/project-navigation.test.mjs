@@ -264,6 +264,27 @@ test('WB08 R18 navigation links the guest result and administrative closeout evi
   assert.match(read('docs/'+report),/注销回查 `remaining=false`/u);
 });
 
+test('WB08 R18 navigation records the separate 02 product candidate and host-only lock', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项02准备-20261120.md';
+  for(const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-02/';
+  const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
+  const files=['build-candidate.mjs','build.mjs','candidate.json','local-preflight.json','manifest.json','manifest.sha256',
+    'local-tools/driver.mjs','local-tools/network.mjs','local-tools/prepare-step03.mjs','payload/runner/runner-config.json']
+    .sort().map(name=>directory+name);
+  assert.deepEqual(git('ls-files','--',...files).split(/\r?\n/u),files);
+  assert.deepEqual(git('check-attr','text','--',...files).split(/\r?\n/u),files.map(file=>file+': text: unset'));
+  const runtime=['authorization.json','state/main/run-dispatch.claim.json'].map(name=>directory+name);
+  assert.deepEqual(git('check-ignore','--no-index','--',...runtime).split(/\r?\n/u),runtime);
+  const receipt=JSON.parse(read(directory+'local-preflight.json'));
+  const candidate=JSON.parse(read(directory+'candidate.json'));
+  assert.deepEqual([receipt.vmActions,candidate.vmActions],[0,0]);
+  assert.ok(read('docs/'+report).includes(candidate.sha256));
+  assert.ok(read('docs/'+report).includes(receipt.manifestSha256));
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

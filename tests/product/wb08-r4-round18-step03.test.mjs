@@ -6,9 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  checkedR18Invoker, inspectR18Sources, prepareR18Step03, readR18Auditors, run, verifyR18Package,
-} from '../../tools/wb08/r4-round18/prepare-step03.mjs';
-import {runR18SingleMaterialStep03} from '../../tools/wb08/r4-round18/single-material-step03.mjs';
+  checkedR18Invoker, inspectR18Sources, install, prepareR18Step03, readR18Auditors, run, verifyR18Package,
+} from '../../artifacts/WB-08/r18-step03-single-20261120-02/local-tools/prepare-step03.mjs';
+import {runR18SingleMaterialStep03} from '../../artifacts/WB-08/r18-step03-single-20261120-02/local-tools/single-material-step03.mjs';
 import {checkedBootstrap} from '../../tools/wb08/r4-step03/checked-bootstrap.mjs';
 
 const source = path.resolve('tools/wb08/r4-round18');
@@ -33,7 +33,7 @@ function powershell(body, scripts = []) {
 
 const fixture = String.raw`
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,WindowsBase
-$install='C:\PaddleCandidate-05\CaseRedactor-Paddle'
+$install='C:\PaddleCandidate-06\CaseRedactor-Paddle'
 $exe=Join-Path $install 'runtime\electron\electron.exe'
 $born=[DateTime]::new(2026,11,20,2,56,0,[DateTimeKind]::Utc)
 $anchor=[pscustomobject]@{mainPid=6524;startedUtc=$born.ToString('o');exe=$exe;session=1}
@@ -267,7 +267,8 @@ function replayFacts(root) {
   fs.mkdirSync(root);
   const rebind = name => fs.readFileSync(path.join(archived,name),'utf8')
     .replaceAll('step03-chain-20261116-01',run)
-    .replaceAll('WB08-Step03Chain-20261116-01','WB08-R18-Step03Single-20261120-01');
+    .replaceAll('WB08-Step03Chain-20261116-01','WB08-R18-Step03Single-20261120-02')
+    .replaceAll('PaddleCandidate-05','PaddleCandidate-06');
   for (const file of ['product-bound.json','product-launch.intent.json','step01-materials.json','parse-proof.json']) {
     fs.writeFileSync(path.join(root,file),rebind(file.replace('.intent','-intent')));
   }
@@ -347,8 +348,7 @@ test('the PS5.1 checked bootstrap rejects a missing grouping dependency before l
   const manifest=JSON.parse(fs.readFileSync(manifestPath));
   Object.assign(manifest.files.find(row=>row.name===entryFile),{bytes:entry.length,sha256:sha(entry),dependencies:[]});
   fs.writeFileSync(manifestPath,json(manifest));
-  const {script}=checkedBootstrap({transferRoot:transfer,toolRoot:transfer,
-    install:'C:\\PaddleCandidate-05\\CaseRedactor-Paddle',entryFile});
+  const {script}=checkedBootstrap({transferRoot:transfer,toolRoot:transfer,install,entryFile});
   const command="try { & { "+script+" } } catch { @{error=$_.Exception.Message}|ConvertTo-Json -Compress }";
   assert.deepEqual(powershell(command),{entryReached:true});
   fs.unlinkSync(path.join(transfer,'group-preparation.ps1'));

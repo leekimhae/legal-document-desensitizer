@@ -122,7 +122,7 @@ test('the anchored P3 sample observed nine nodes with one owned child and yielde
     }});
 });
 
-test('the accepted graceful-close request lacks same-instance exit proof and leaves main task cleanup pending', () => {
+test('the accepted graceful-close request leaves same-instance exit and automatic cleanup unproven', () => {
   const result = json(received, 'result.json');
   const close = json(received, 'close-proof.json');
   assert.deepEqual(result.close, close);
@@ -135,4 +135,35 @@ test('the accepted graceful-close request lacks same-instance exit proof and lea
   assert.throws(() => assertCloseProof(result, {close}), /P3_CLOSE_NOT_PROVEN/u);
   assert.equal(fs.existsSync(new URL('task-cleanup.json', diagnostic)), false);
   assert.equal(fs.readdirSync(diagnostic).filter(name=>name.startsWith('transport-cleanup-')).length, 0);
+});
+
+test('the user-confirmed absence of an open product window and exported task XML bind the administrative removal', () => {
+  const result = json(received, 'result.json');
+  const {recordedUtc, ...confirmation} = json(root, 'manual-close-confirmation.json');
+  assert.deepEqual(confirmation, {run, source: 'USER_MESSAGE_THIS_TURN', userStatement: 'User confirmed no open product window on guest VM.',
+    guestWindowAbsentConfirmed: true, originalCloseStatus: 'UNKNOWN', samePidStartExitVerified: false});
+  assert.ok(Date.parse(recordedUtc) > Date.parse(result.utc));
+
+  const command = taskCommand(json(tools, 'config.json'), manifestSha256, digest(bytes(tools, 'diagnose.ps1')));
+  const argumentSha = digest(command.argument);
+  assert.equal(command.taskName, mainTask);
+  const xmlBytes = bytes(received, 'task.xml');
+  const xml = xmlBytes.toString('utf8');
+  const actions = [...xml.matchAll(/<Exec>\s*<Command>([^<]+)<\/Command>\s*<Arguments>([^<]+)<\/Arguments>\s*<\/Exec>/gu)];
+  assert.equal(actions.length, 1);
+  assert.equal(actions[0][1].toLowerCase(), String.raw`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`.toLowerCase());
+  assert.equal(digest(actions[0][2]), argumentSha);
+  assert.ok(xml.includes(`<URI>\\${mainTask}</URI>`));
+  assert.ok(xml.includes('<UserId>S-1-5-21-2495684262-3924623351-999977332-1001</UserId>'));
+  assert.ok(xml.includes('<LogonType>InteractiveToken</LogonType>'));
+  const runLevel = xml.match(/<RunLevel>([^<]*)<\/RunLevel>/u)?.[1];
+  assert.ok(runLevel === undefined || runLevel === 'LeastPrivilege');
+
+  const {utc, ...receipt} = json(received, 'completed-task-cleanup.json');
+  assert.ok(Date.parse(utc) >= Date.parse(recordedUtc));
+  assert.deepEqual(receipt, {status: 'COMPLETED_TASK_REMOVED', run, task: mainTask, remaining: false, forceUsed: false,
+    originalResultSha256: digest(bytes(received, 'result.json')), originalCloseSha256: digest(bytes(received, 'close-proof.json')),
+    originalManifestSha256: manifestSha256, taskArgumentSha256: argumentSha, originalStatus: 'FAIL', originalCloseStatus: 'UNKNOWN',
+    productCloseSource: 'USER_REPORTED_NO_OPEN_PRODUCT_WINDOW', processExitVerified: false, productStartsAdded: 0, uiaSamplesAdded: 0,
+    xmlSha256: digest(xmlBytes), role: 'ADMINISTRATIVE_TASK_METADATA_ONLY'});
 });

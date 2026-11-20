@@ -1,0 +1,100 @@
+{
+  "run": "r18-step03-single-20261120-02",
+  "task": "WB08-R18-STEP03-SINGLE-20261120-02",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261120-02",
+  "manifestSha256": "6aa833813f19d1259344d67d3408ac76c222d8618dbb60f195c36e939d8a595a",
+  "guestBridgeState": "READY",
+  "install": {
+    "status": "CANDIDATE_06_INSTALL_VERIFIED",
+    "path": "C:\\PaddleCandidate-06\\CaseRedactor-Paddle",
+    "portableManifestSha256": "300a43543ca6ac907ecf332d731abc0db1b09f5709ebbab335bb4e939d019429",
+    "verifiedFiles": 15,
+    "productStarts": 0,
+    "uiaSamples": 0
+  },
+  "network": {
+    "status": "R18_OFFLINE_CONTEXT_PASS",
+    "dispatches": 1,
+    "remaining": false,
+    "forceUsed": false
+  },
+  "main": {
+    "verdict": "FAIL",
+    "dispatches": 1,
+    "starts": 0,
+    "firstFault": {
+      "code": "R18_PRIOR_ABSENCE_CHANGED",
+      "stage": "PROTECTION_BEFORE"
+    },
+    "driverStop": "R18_TRANSPORT_FAILED run-guest 2975ecee-833d-48ab-be4e-b9e43394ed11",
+    "closeStatus": "NOT_STARTED",
+    "closeCalls": 0,
+    "forceUsed": false,
+    "remaining": true,
+    "state": "Ready",
+    "lastTaskResult": 0,
+    "requests": 0,
+    "stages": {
+      "startup": "NOT_RUN",
+      "preCreate": "NOT_RUN",
+      "create": "NOT_RUN",
+      "import": "NOT_RUN",
+      "parse": "NOT_RUN",
+      "categories02": "NOT_RUN",
+      "detect": "NOT_RUN",
+      "review03": "NOT_RUN",
+      "group": "NOT_RUN",
+      "resolve": "NOT_RUN",
+      "snapshot": "NOT_RUN"
+    }
+  },
+  "protection": {
+    "hostUnchanged": true,
+    "offlineUnchanged": true,
+    "guest": "BASELINE_REJECTED",
+    "beforePresent": false,
+    "afterPresent": false,
+    "protectedAbsence": [
+      {
+        "path": "C:\\Users\\小李\\Desktop\\WB08只读验证-P3-20261120-01",
+        "exists": false
+      },
+      {
+        "path": "C:\\Users\\小李\\Desktop\\WB08-R18-Step03Single-20261120-01",
+        "exists": true
+      }
+    ]
+  },
+  "workspaceRecovery": {
+    "status": "ABSENT",
+    "locations": [
+      {
+        "location": "productName",
+        "status": "ABSENT",
+        "records": []
+      },
+      {
+        "location": "packageName",
+        "status": "ABSENT",
+        "records": []
+      }
+    ]
+  },
+  "bindings": {
+    "candidate-install-verification.json": "76610bbae1d6229b8cdb6787ae0e3da46b2e6c8a0f446333e310c98f9888f713",
+    "authorization.json": "1234dad3573d66ec5135fbed3e54a10cc3daee0c222f54ae0740c8d39cacf9df",
+    "state/network/dispatch.claim.json": "6c81ee374fd919a2f5eff4f2a4f724349ef12531c72dbec050cb773f719f4f8f",
+    "state/network/network-result.json": "796ef2225555e458f046f1b50ced8b2ef4ed0709821eca6feaa57d8c5d5bc000",
+    "state/network/cleanup.json": "9dadd70aaa83000161223735f3595034233ae19edfa51a769294b9280f5d32d1",
+    "state/network/task.xml": "28b2016cff86b70b7dbbe1e6ab4cd79919dcbd90214e8bf201859ba96931c857",
+    "state/main/stage-complete.json": "f56a97024d7b73e526ed0660449ef37d9e4a938efab4472b08702f63c974ea65",
+    "state/main/run-dispatch.claim.json": "79faec4bf9a65a31eb7d7196923a2aa1230e41178595f878d4974a43921354fa",
+    "state/main/host-terminated.json": "041d25c99bcf0921ff7eee77e1aa52889887eceba886e78a25ecadff94e2f8ab",
+    "state/main/transport/2975ecee-833d-48ab-be4e-b9e43394ed11.json": "da9d5bf70816033aa74976352c9419cac4b4216d007270a6682b47ad5543e428",
+    "state/main/received/result.json": "768ce482ed448abb506b1bb21eccba8e2de68a53028acb9482bb050534919be5",
+    "state/main/received/close-proof.json": "56aed86ef5b4ff6b579a72d3215b671110302f1c53ced5718bf946023b8b6370",
+    "state/main/task-readback.json": "f821e2b3cc3cceafcd00788f35dc92f749ebb40ddd3cca7b67d407c97b242f19",
+    "state/main/received/protection-and-recovery-readback.json": "1a17142effcda40f22bdaa88d41bfbfb53180201e77b055fb2a9cdc2a0ba9849",
+    "state/main/host-protection-comparison.json": "fb3f1a6d32f835bbaaec76591f8896cf9dbfc54744729a33bd936fe8d39d77ec"
+  }
+}

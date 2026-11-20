@@ -17,7 +17,10 @@ const candidate=read(path.join(root,'candidate.json'));
 const runner=read(path.join(root,'payload/runner/runner-config.json'));
 const lock=bytes(path.join(root,'manifest.sha256')).toString('utf8').trim();
 const previous=path.resolve(root,'..','r18-step03-single-20261120');
-const absent=()=>['authorization.json','state/main','state/network',run].every(name=>!fs.existsSync(path.join(root,name)));
+const runtimeState=()=>['authorization.json','state/main','state/network',run].map(name=>{
+  const target=path.join(root,name);
+  return fs.existsSync(target)?fs.statSync(target).mtimeMs:null;
+});
 
 test('candidate ZIP readback proves full offline closure and binds each product component',()=>{
   const archive=path.join(repo,candidate.archive);
@@ -32,7 +35,7 @@ test('candidate ZIP readback proves full offline closure and binds each product 
 });
 
 test('fresh local audit reproduces every locked input and preserves zero-action preparation',async()=>{
-  assert(absent());
+  const before=runtimeState();
   const actual=await prepareDeployment();
   assert.deepEqual(actual.manifest,manifest);
   assert.equal(digest(bytes(path.join(root,'manifest.json'))),lock);
@@ -47,7 +50,7 @@ test('fresh local audit reproduces every locked input and preserves zero-action 
   assert.deepEqual([manifest.materialPins[0].bytes,manifest.materialPins[0].sha256],
     [212,'2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2']);
   assert.deepEqual([read(path.join(root,'local-preflight.json')).manifestSha256,read(path.join(root,'local-preflight.json')).vmActions],[lock,0]);
-  assert(absent());
+  assert.deepEqual(runtimeState(),before);
 });
 
 test('guest admission pins the new install and retains prior install and case protections',()=>{
@@ -107,14 +110,14 @@ test('auditors load against the pinned product contracts and new install scope',
   }
 });
 
-test('local preflights do zero transport work and an unapproved stage is refused',async()=>{
+test('local preflights leave execution state intact and the authorization gate rejects missing approval',async()=>{
   const noTransport=()=>assert.fail('guest transport accessed');
-  assert(absent());
+  const before=runtimeState();
   for(const action of [networkAction,driverAction]) {
     const result=await action('preflight',{broker:noTransport,transportFactory:noTransport});
     assert.deepEqual([result.run,result.manifestSha256,result.vmActions],[run,lock,0]);
-    await assert.rejects(action('stage',{broker:noTransport,transportFactory:noTransport}),/ENOENT.*authorization\.json/u);
   }
+  assert.throws(()=>assertAuthorization(path.join(root,'missing-approval.json'),lock),/ENOENT.*missing-approval\.json/u);
   assert.throws(()=>assertAuthorization(path.join(previous,'authorization.json'),lock));
-  assert(absent());
+  assert.deepEqual(runtimeState(),before);
 });

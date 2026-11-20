@@ -300,6 +300,22 @@ test('WB08 R18 navigation links the 02 installation fault and its original metad
     ['FAILED_PRECHECK','NOT_RUN',false]);
 });
 
+test('WB08 R18 navigation links manual install verification and the protection baseline rejection', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项02-20261120.md';
+  const directory='artifacts/WB-08/r18-step03-single-20261120-02/';
+  const files=['candidate-install-verification.json','execution-verification-manual-install.json',
+    'state/main/received/protection-and-recovery-readback.json','state/main/received/result.json',
+    'state/main/task-readback.json','state/network/cleanup.json'].map(name=>directory+name);
+  const tracked=execFileSync('git',['ls-files','--',...files],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u),files);
+  const body=read('docs/'+report);
+  assert(body.includes('](../../'+files[1]+')'));
+  const evidence=JSON.parse(read(files[1]));
+  assert.deepEqual([evidence.install.verifiedFiles,evidence.network.remaining,evidence.main.verdict,evidence.main.remaining],
+    [15,false,'FAIL',true]);
+  assert.match(body,/R18_PRIOR_ABSENCE_CHANGED/u);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

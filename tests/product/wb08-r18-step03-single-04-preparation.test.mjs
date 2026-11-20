@@ -23,7 +23,7 @@ const lock = bytes(file('manifest.sha256')).toString('utf8').trim();
 const preflight = read(file('local-preflight.json'));
 const prior = path.resolve(root,'../r18-step03-single-20261120-03');
 const oldCandidate = read(path.join(prior,'candidate.json'));
-const pristine = () => ['authorization.json','state',run].every(name=>!fs.existsSync(file(name)));
+const noDispatchState = () => ['authorization.json','state/network','state/main',run].every(name=>!fs.existsSync(file(name)));
 
 function temporary(t) {
   const parent=fs.realpathSync(os.tmpdir());
@@ -133,7 +133,8 @@ test('04 binds the fresh identities and the exact updated readiness script with 
 });
 
 test('04 audit and both drivers reproduce the lock with zero transport and no authorization',async()=>{
-  assert(pristine());
+  assert(noDispatchState());
+  const installEvidence=['state/install/request.json','state/install/bridge-readback.json'].map(name=>digest(bytes(file(name))));
   const audited=await prepareDeployment();
   assert.deepEqual(audited.manifest,manifest);
   assert.equal(lock,digest(bytes(file('manifest.json'))));
@@ -146,7 +147,8 @@ test('04 audit and both drivers reproduce the lock with zero transport and no au
   }
   assert.throws(()=>assertAuthorization(file('authorization.json'),lock),/ENOENT/u);
   assert.throws(()=>assertAuthorization(path.join(prior,'authorization.json'),lock),/R18_EXPLICIT_APPROVAL_REQUIRED/u);
-  assert(pristine());
+  assert(noDispatchState());
+  assert.deepEqual(['state/install/request.json','state/install/bridge-readback.json'].map(name=>digest(bytes(file(name)))),installEvidence);
 });
 
 test('04 builds the checked chain on its pinned live product and validates replayed scan, resolve and snapshot',async t=>{

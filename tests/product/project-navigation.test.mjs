@@ -366,7 +366,7 @@ test('WB08 R18 navigation distinguishes host recovery fixes from the archived gu
 
 test('WB08 R18 navigation links candidate 07 and the 04 local lock without a guest dispatch', () => {
   const report='verification/WB08-R18-第3步单材料客机专项04准备-20261120.md';
-  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+  for (const doc of ['产品设计与分阶段任务书.md','操作日志.md']) {
     assert.ok(read('docs/'+doc).includes(']('+report+')'));
   }
   const directory='artifacts/WB-08/r18-step03-single-20261120-04/';
@@ -374,13 +374,31 @@ test('WB08 R18 navigation links candidate 07 and the 04 local lock without a gue
     'manifest.json','manifest.sha256'].map(name=>directory+name);
   const git=(...args)=>execFileSync('git',['-c','core.quotePath=false',...args],{cwd:root,encoding:'utf8'}).trim();
   assert.deepEqual(git('ls-files','--',...members).split(/\r?\n/u),members);
-  assert.equal(git('ls-files','--',directory+'authorization.json',directory+'state'),'');
+  assert.equal(git('ls-files','--',directory+'authorization.json',directory+'state/main',directory+'state/network'),'');
   const candidate=JSON.parse(read(members[2]));
   const receipt=JSON.parse(read(members[3]));
   assert.deepEqual([candidate.id,receipt.closeout.remaining,receipt.vmActions],['paddle-20261120-07',false,0]);
   const body=read('docs/'+report);
   for(const sha of [candidate.sha256,candidate.payloadManifestSha256,receipt.manifestSha256])assert.ok(body.includes(sha));
   assert.equal(receipt.manifestSha256,read(members[5]).trim());
+});
+
+test('WB08 R18 navigation links the bridge timeout and preserves the 04 prepare record', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项04-20261120.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-04/';
+  const members=['execution-verification.json','state/install/bridge-readback.json','state/install/request.json']
+    .map(name=>directory+name);
+  const tracked=execFileSync('git',['ls-files','--',...members],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u),members);
+  const result=JSON.parse(read(members[0]));
+  assert.deepEqual([result.verdict,result.install.status,result.main.dispatches,result.network.dispatches],
+    ['NOT_RUN','UNVERIFIED_BRIDGE_TIMEOUT',0,0]);
+  const body=read('docs/'+report);
+  assert.match(body,/SESSION_EXPIRED/u);
+  assert.ok(body.includes('](WB08-R18-第3步单材料客机专项04准备-20261120.md)'));
 });
 
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {

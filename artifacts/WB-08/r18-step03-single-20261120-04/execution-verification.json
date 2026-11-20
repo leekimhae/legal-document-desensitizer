@@ -1,0 +1,66 @@
+{
+  "run": "r18-step03-single-20261120-04",
+  "task": "WB08-R18-STEP03-SINGLE-20261120-04",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261120-04",
+  "manifestSha256": "6978714a8be08cd2b4064ca746c3b15dfda0281557a00b17d32dda9647e2fb55",
+  "initialBridgeState": "READY",
+  "install": {
+    "status": "UNVERIFIED_BRIDGE_TIMEOUT",
+    "path": "C:\\PaddleCandidate-07\\CaseRedactor-Paddle",
+    "expectedPortableSha256": "5474b98ad07487f64f106be89cbe8ff38c829ab859e7e29b8aa6dfe20d5d489a",
+    "requiredFiles": 15,
+    "verifiedFiles": 0,
+    "requestsSubmitted": 1,
+    "receiptPresent": false,
+    "readback": {
+      "requestId": "ba3836f482a345df82455cd8f312d737",
+      "action": "run-guest",
+      "requestSha256": "3f34f6185ce3d7e480c7d267effe57585f69410725db1a44b04f053702057af2",
+      "scriptSha256": "fc5f33d480ae768243c35524ead5eaa30a77fcfc6938136321add3aa590003e8",
+      "requestWrittenUtc": "2026-11-20T13:19:28.021Z",
+      "expiresAt": "2026-11-20T13:20:58.0053359+00:00",
+      "bridgeState": "SESSION_EXPIRED",
+      "bridgeStatusUtc": "2026-11-20T21:18:32.9313850+08:00",
+      "responsePresent": false,
+      "clientExitCode": 2,
+      "clientCode": "RESPONSE_TIMEOUT",
+      "failure": "R18_BROKER_PROCESS run-guest",
+      "guestExecutionConfirmed": false
+    }
+  },
+  "verdict": "NOT_RUN",
+  "authorizationWritten": false,
+  "stageResults": {
+    "startup": "NOT_RUN",
+    "preCreate": "NOT_RUN",
+    "create": "NOT_RUN",
+    "import": "NOT_RUN",
+    "parse": "NOT_RUN",
+    "categories02": "NOT_RUN",
+    "detect": "NOT_RUN",
+    "review03": "NOT_RUN",
+    "group": "NOT_RUN",
+    "resolve": "NOT_RUN",
+    "snapshot": "NOT_RUN"
+  },
+  "network": {
+    "dispatches": 0,
+    "remaining": null
+  },
+  "main": {
+    "dispatches": 0,
+    "productStarts": 0,
+    "closeStatus": null,
+    "remaining": null
+  },
+  "workspaceRecovery": "NOT_COLLECTED",
+  "protection": {
+    "hostCompared": false,
+    "guestCompared": false
+  },
+  "bindings": {
+    "manifest.json": "6978714a8be08cd2b4064ca746c3b15dfda0281557a00b17d32dda9647e2fb55",
+    "state/install/request.json": "09299869b311bbe958417cbf8b098d6e094e04d7517fd180d895fba8ae8f8a7b",
+    "state/install/bridge-readback.json": "74f4ff271041e6c2a1ec8172105c7ff076500cbf25cc418691d26172d8d3f516"
+  }
+}

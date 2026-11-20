@@ -285,6 +285,21 @@ test('WB08 R18 navigation records the separate 02 product candidate and host-onl
   assert.ok(read('docs/'+report).includes(receipt.manifestSha256));
 });
 
+test('WB08 R18 navigation links the 02 installation fault and its original metadata', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项02-20261120.md';
+  for(const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md']) {
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  }
+  const directory='artifacts/WB-08/r18-step03-single-20261120-02/';
+  const files=['execution-verification.json','state/install/transport-01.json','state/install/transport-02.json']
+    .map(name=>directory+name);
+  const tracked=execFileSync('git',['ls-files','--',...files],{cwd:root,encoding:'utf8'}).trim();
+  assert.deepEqual(tracked.split(/\r?\n/u),files);
+  const evidence=JSON.parse(read(files[0]));
+  assert.deepEqual([evidence.candidate.installStatus,evidence.verdict,evidence.mainDispatched],
+    ['FAILED_PRECHECK','NOT_RUN',false]);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

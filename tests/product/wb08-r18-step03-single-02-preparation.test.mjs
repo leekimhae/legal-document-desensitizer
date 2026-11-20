@@ -17,7 +17,7 @@ const candidate=read(path.join(root,'candidate.json'));
 const runner=read(path.join(root,'payload/runner/runner-config.json'));
 const lock=bytes(path.join(root,'manifest.sha256')).toString('utf8').trim();
 const previous=path.resolve(root,'..','r18-step03-single-20261120');
-const absent=()=>['authorization.json','state',run].every(name=>!fs.existsSync(path.join(root,name)));
+const absent=()=>['authorization.json','state/main','state/network',run].every(name=>!fs.existsSync(path.join(root,name)));
 
 test('candidate ZIP readback proves full offline closure and binds each product component',()=>{
   const archive=path.join(repo,candidate.archive);

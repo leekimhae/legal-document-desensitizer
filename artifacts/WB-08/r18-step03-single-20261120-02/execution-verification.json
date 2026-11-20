@@ -1,0 +1,51 @@
+{
+  "run": "r18-step03-single-20261120-02",
+  "manifestSha256": "6aa833813f19d1259344d67d3408ac76c222d8618dbb60f195c36e939d8a595a",
+  "task": "WB08-R18-STEP03-SINGLE-20261120-02",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261120-02",
+  "candidate": {
+    "id": "paddle-20261120-06",
+    "install": "C:\\PaddleCandidate-06\\CaseRedactor-Paddle",
+    "archiveSha256": "fb23dad405f2dbc84958653ef3c1ecb4ccea4026252823e6d9ab6efe41602250",
+    "hostArchiveVerified": true,
+    "installStatus": "FAILED_PRECHECK",
+    "targetAbsenceVerified": false,
+    "archiveTransferred": false,
+    "extractionStarted": false,
+    "portableManifestVerifiedOnGuest": false,
+    "boundFilesVerifiedOnGuest": 0
+  },
+  "firstFault": {
+    "stage": "install-precheck",
+    "requestId": "8288beeb2ef845b49ab97cb572f825ac",
+    "action": "run-guest",
+    "error": "VMWARE_COMMAND_FAILED",
+    "exitCode": 1,
+    "output": "Guest program exited with non-zero exit code: 1"
+  },
+  "guestBridgeState": "READY",
+  "guestCommandsSubmitted": 1,
+  "authorizationWritten": false,
+  "networkDispatched": false,
+  "networkRemaining": null,
+  "mainDispatched": false,
+  "mainRemaining": null,
+  "verdict": "NOT_RUN",
+  "stages": {
+    "startup": "NOT_RUN",
+    "preCreate": "NOT_RUN",
+    "create": "NOT_RUN",
+    "import": "NOT_RUN",
+    "parse": "NOT_RUN",
+    "categories02": "NOT_RUN",
+    "detect": "NOT_RUN",
+    "review03": "NOT_RUN",
+    "group": "NOT_RUN",
+    "resolve": "NOT_RUN",
+    "snapshot": "NOT_RUN"
+  },
+  "closeStatus": null,
+  "forceUsed": false,
+  "guestProtectionCompared": false,
+  "hostProtectionCompared": false
+}

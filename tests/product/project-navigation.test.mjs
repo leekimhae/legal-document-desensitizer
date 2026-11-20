@@ -96,6 +96,18 @@ test('WB08 P2 thirteenth tools and execution receipts are tracked with original 
   assert.deepEqual(git('check-ignore', '--no-index', '--', ...transient).trim().split(/\r?\n/u), transient);
 });
 
+test('WB08 P2 fourteenth preparation tracks only the six local tools at their original bytes', () => {
+  const git = (...args) => execFileSync('git', args, {cwd:root, encoding:'utf8'}).trim();
+  const directory = 'artifacts/WB-08/p2-fourteenth-20261120/';
+  const files = ['build.mjs', 'local-tools/diagnose.ps1', 'local-tools/driver.mjs', 'local-tools/network.mjs',
+    'local-tools/prepare.mjs', 'local-tools/transport.mjs'].map(name => directory + name);
+  assert.deepEqual(git('ls-files', '--', directory).split(/\r?\n/u), files);
+  assert.deepEqual(git('check-attr', 'text', '--', ...files).split(/\r?\n/u), files.map(name => name + ': text: unset'));
+  const execution = ['authorization.json', 'deployment-binding.json', 'network-prerequisite/network-result.json',
+    'p2-readiness-diag-20261120-14/tools/manifest.json'].map(name => directory + name);
+  assert.deepEqual(git('check-ignore', '--no-index', '--', ...execution).split(/\r?\n/u), execution);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

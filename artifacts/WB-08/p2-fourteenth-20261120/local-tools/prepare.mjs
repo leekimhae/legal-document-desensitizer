@@ -1,0 +1,200 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
+
+export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+export const run='p2-readiness-diag-20261120-14';
+export const recorderCommit='b90849b3085ecb4a7cf27920872245ff3c10b2d9';
+export const guestRoot=String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261120-14`;
+export const outputRoot=String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261120-14`;
+const networkRoot=String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-fourteenth-network-precheck-20261120-14`;
+const networkTask='WB08-P2-FOURTEENTH-NETWORK-20261120-14';
+export const required=['config.json','diagnose.ps1','readiness.ps1','driver.mjs','prepare.mjs','transport.mjs','recorder.ps1','provider.ps1','runner.ps1','entry.ps1','native-entry.ps1','query-pin.cs','process-snapshot.cs','window-metadata.cs'];
+export const sourceBytePins=Object.freeze({
+ 'readiness.ps1':'6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850',
+ 'recorder.ps1':'ea0aa0d776ea93c5c9a992df42d12702b0fe2eda694d1b634c8a70f57efe7e03',
+ 'provider.ps1':'8a73e055694344bb890bd5680404103454c92a2c4200df4665a12f83320a1bbe',
+ 'runner.ps1':'40e7fe69ffc85a98edf3aa9bee47b4e44e653f692a7df29a59ac0b386fdbb9dc',
+ 'entry.ps1':'0019d1ea7b6f623f582fb6bec2cb2645b93fa4353adb46436a1aa058fb0af727',
+ 'native-entry.ps1':'9f60f7e7933618f779a78417b2e3d86902a13ed2b9ccd8881f132320c6d319bb',
+ 'query-pin.cs':'6b7114880887caac55c6cc397aa9d3a7e83a4f74651bf0cef4513573218dad32',
+ 'process-snapshot.cs':'f1db60b92a4071585863fff7a1bc3a2431c6dfc6ca75fefdb943e9230a7e6a03',
+ 'window-metadata.cs':'4461e8efc27a9b7b09fb50f993196e31dfa75da63f9df1c7397bb82b19ae33ac',
+});
+export const recorderDefaults=Object.freeze({pollMs:20,maxGapMs:100,maxCallMs:100,maxCaptureMs:1500,maxFrames:50,maxPins:32,maxRecords:200});
+export const flatEvidencePaths=Object.freeze(['paths.json','collector.ps1','probe.ps1','manifest.json','stage-meta.json','measurement.claim.json','result.json','result-meta.json','task.xml','cleanup.json'].map(name=>String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-protection-paths-20261117-01-`+name));
+// P2-01 failed admission; the user confirmed its output was never created, so it is not old evidence.
+export const protectedRoots=Object.freeze([
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\results\full17-20261116-01`,
+ String.raw`C:\Users\小李\Desktop\WB08虚拟机输出-R4-20261113-第17次`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-01`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-02`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-retry-network-precheck-20261117-02`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-03`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-03`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-third-network-precheck-20261117-03`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\source-availability-20261117-01`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-02`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-fourth-network-precheck-20261117-04`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-04`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-fifth-network-precheck-20261117-05`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261117-05`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261117-05`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-sixth-network-precheck-20261118-06`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261118-06`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261118-06`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-metadata-timing-20261118-01`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-seventh-network-precheck-20261118-07`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261118-07`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261118-07`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-refresh-measurement-20261118-01`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-eighth-network-precheck-20261118-08`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261118-08`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261118-08`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-baseline-measurement-20261118-01`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-ninth-network-precheck-20261119-09`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261119-09`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261119-09`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-getowner-measurement-20261119-01`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-tenth-network-precheck-20261119-10`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261119-10`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261119-10`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-snapshot-measurement-20261119-02`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-snapshot-measurement-20261119-03`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-eleventh-network-precheck-20261119-11`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261119-11`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261119-11`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-twelfth-network-precheck-20261119-12`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261119-12`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261119-12`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-01`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-02`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-exit-measurement-20261119-03`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-thirteenth-network-precheck-20261119-13`,
+ String.raw`C:\Users\Public\Documents\WB08-Acceptance\tool-checks\p2-readiness-diag-20261119-13`,
+ String.raw`C:\Users\小李\Desktop\WB08只读诊断-P2-20261119-13`,
+ networkRoot,
+]);
+const fail=code=>{throw Error(code);};
+export function assertFlatEvidencePins(pins){
+ if(!Array.isArray(pins)||pins.length!==flatEvidencePaths.length)fail('P2_FLAT_EVIDENCE_SCHEMA');
+ for(const [index,pin] of pins.entries())if(!pin||typeof pin!=='object'||Array.isArray(pin)||Object.keys(pin).sort().join(',')!=='bytes,path,sha256'||pin.path!==flatEvidencePaths[index]||!Number.isSafeInteger(pin.bytes)||pin.bytes<0||typeof pin.sha256!=='string'||!/^[a-f0-9]{64}$/u.test(pin.sha256))fail('P2_FLAT_EVIDENCE_SCHEMA');
+}
+function scope(config){
+ if(!config||config.kind!=='WB08_P2_READINESS_DIAGNOSTIC'||config.run!==run||config.budget?.maxStarts!==1||config.budget?.maxSamples!==1||config.guestRoot!==guestRoot||config.outputRoot!==outputRoot||config.install!==String.raw`C:\PaddleCandidate-05\CaseRedactor-Paddle`||config.account!==String.raw`DESKTOP-NTBK127\小李`||config.session!==1||config.maxWaitSeconds!==30||config.installPins?.length!==5||config.protection?.directories?.length!==197||config.protection?.files?.length!==651||!isDeepStrictEqual(config.protection?.additionalRoots,[...protectedRoots])||!isDeepStrictEqual(config.recorder,{...recorderDefaults}))fail('P2_SCOPE');
+ assertFlatEvidencePins(config.protection.flatEvidenceFiles);
+}
+export function assertDispatchProof({authorization,deployment,network,networkSha256,cleanup,xmlSha256,preDispatch,manifest},config,report,task,mode){
+ scope(config);
+ if(!['stage','run'].includes(mode)||authorization?.run!==run||authorization.approvedSingleDiagnostic!==true||authorization.notR18!==true||authorization.p3Authorized!==false||authorization.maxStarts!==1||authorization.maxSamples!==1||authorization.vmwareCable?.disconnected!==true||!['USER_CONFIRMED_THIS_TURN','VMWARE_DEVICE_MENU'].includes(authorization.vmwareCable.source))fail('P2_DISPATCH_AUTHORIZATION');
+ if(deployment?.run!==run||deployment.manifestSha256!==report.manifestSha256||deployment.networkSha256!==networkSha256||!/^[a-f0-9]{64}$/u.test(networkSha256)||deployment.guestRoot!==guestRoot||deployment.outputRoot!==outputRoot||deployment.protectionPaths!==902||deployment.recorderCommit!==recorderCommit||deployment.flatEvidenceFiles!==10)fail('P2_DEPLOYMENT_PROOF');
+ const members=Array.isArray(manifest?.files)?manifest.files.filter(row=>row?.name!=='config.json'):[];
+ if(manifest?.run!==run||members.length!==required.length-1||!Array.isArray(deployment.sourcePins)||deployment.sourcePins.length!==members.length||!members.every((row,i)=>row?.name===deployment.sourcePins[i]?.name&&row?.sha256===deployment.sourcePins[i]?.sha256))fail('P2_DEPLOYMENT_MEMBER_PINS');
+ if(network?.kind!=='WB08_P2_FOURTEENTH_NETWORK_PREREQUISITE'||network.run!==run||network.status!=='P2_FOURTEENTH_OFFLINE_CONTEXT_PASS'||network.productStarts!==0||network.uiaSamples!==0||network.networkChanged!==false||network.diagnosticGuestRootExists!==false||network.outputRootExists!==false||network.error!==null||!Array.isArray(network.candidateProcesses)||network.candidateProcesses.length)fail('P2_NETWORK_PROOF');
+ if(!Array.isArray(network.network)||network.network.filter(row=>row?.name==='Ethernet0').length!==1||!network.network.every(row=>row?.status==='Disconnected'))fail('P2_NETWORK_DISCONNECTED_REQUIRED');
+ const context=network.context;
+ if(context?.identity!==config.account||context.session!==config.session||context.elevated!==false||typeof context.psVersion!=='string'||!context.psVersion.startsWith('5.1.')||context.apartment!=='STA'||context.effectivePolicy!=='Restricted'||context.processPolicy!==null)fail('P2_NETWORK_CONTEXT_REQUIRED');
+ const scopes=['CurrentUser','LocalMachine','MachinePolicy','Process','UserPolicy'];
+ if(!Array.isArray(context.scopes)||!isDeepStrictEqual(context.scopes.map(row=>row?.scope).sort(),scopes)||!context.scopes.every(row=>row?.policy==='Undefined'))fail('P2_NETWORK_POLICY_REQUIRED');
+ if(!isDeepStrictEqual(network.flatEvidenceFiles,config.protection.flatEvidenceFiles))fail('P2_NETWORK_EVIDENCE_PINS');
+ if(cleanup?.task!==networkTask||cleanup.remaining!==false||cleanup.forceUsed!==false||cleanup.productStarts!==0||cleanup.uiaSamples!==0||!/^[a-f0-9]{64}$/u.test(xmlSha256)||cleanup.xmlSha256!==xmlSha256)fail('P2_NETWORK_CLEANUP_PROOF');
+ if(mode==='run'&&(preDispatch?.run!==run||preDispatch.manifestSha256!==report.manifestSha256||preDispatch.task!==task.taskName||preDispatch.taskArgumentSha256!==digest(Buffer.from(task.argument,'utf8'))||preDispatch.hostOldFrozen!==true||preDispatch.networkFrozen!==true))fail('P2_PRE_DISPATCH_PROOF');
+}
+function plain(file){const stat=fs.lstatSync(file);if(stat.isSymbolicLink()||!stat.isFile())fail('P2_NOT_PLAIN_FILE');return stat;}
+export function diagnosticInputs({config,sources}){
+ scope(config);
+ const inputs=new Map([['config.json',Buffer.from(JSON.stringify(config,null,2)+'\n')]]);
+ for(const item of sources){
+  if(item.name==='manifest.json'||inputs.has(item.name))fail('P2_LABEL_COLLISION');
+  if(!required.includes(item.name))fail('P2_CLOSURE_INCOMPLETE');
+  plain(item.source);inputs.set(item.name,fs.readFileSync(item.source));
+ }
+ if(required.some(name=>!inputs.has(name)))fail('P2_CLOSURE_INCOMPLETE');
+ const files=required.map(name=>{const bytes=inputs.get(name);const sha256=digest(bytes);assertSourcePin(name,sha256);return {name,bytes:bytes.length,sha256};});
+ const manifestBytes=Buffer.from(JSON.stringify({schemaVersion:1,kind:'WB08_P2_TOOL_MANIFEST',run:config.run,files},null,2)+'\n');
+ return {inputs,manifestBytes};
+}
+function assertSourcePin(name,sha256){
+ if(Object.hasOwn(sourceBytePins,name)&&sourceBytePins[name]!==sha256)fail('P2_INPUT_PIN '+name);
+}
+export function writeDiagnostic({root,config,sources}){
+ if(fs.existsSync(root))fail('P2_ROOT_COLLISION');
+ const {inputs,manifestBytes}=diagnosticInputs({config,sources});
+ fs.mkdirSync(path.dirname(root),{recursive:true});
+ fs.mkdirSync(root);
+ for(const [name,bytes] of inputs)fs.writeFileSync(path.join(root,name),bytes,{flag:'wx'});
+ fs.writeFileSync(path.join(root,'manifest.json'),manifestBytes,{flag:'wx'});
+ return verifyClosure(root);
+}
+export function verifyClosure(root){
+ plain(path.join(root,'manifest.json'));const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
+ if(manifest.schemaVersion!==1||manifest.kind!=='WB08_P2_TOOL_MANIFEST'||manifest.run!==run||!Array.isArray(manifest.files)||manifest.files.length!==required.length)fail('P2_MANIFEST');
+ const names=new Set();for(const row of manifest.files){
+  if(!required.includes(row.name)||names.has(row.name.toLowerCase()))fail('P2_LABEL_COLLISION');names.add(row.name.toLowerCase());
+  if(!Number.isSafeInteger(row.bytes)||row.bytes<0||!/^[a-f0-9]{64}$/u.test(row.sha256))fail('P2_MANIFEST_PIN');
+  assertSourcePin(row.name,row.sha256);
+  const file=path.join(root,row.name);if(!fs.existsSync(file))fail('MISSING_TOOL '+row.name);plain(file);
+  const bytes=fs.readFileSync(file);if(bytes.length!==row.bytes||digest(bytes)!==row.sha256)fail('TOOL_SHA_DIFFERS '+row.name);
+ }
+ if(fs.readdirSync(root).some(name=>!required.includes(name)&&name!=='manifest.json'))fail('P2_UNLISTED_TOOL');
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config.json'),'utf8'));scope(config);if(config.run!==manifest.run)fail('P2_SCOPE');
+ return {kind:'WB08_P2_HOST_PREFLIGHT',run:config.run,files:manifest.files.length,manifestSha256:digest(fs.readFileSync(path.join(root,'manifest.json'))),vmActions:0};
+}
+export function snapshotTrees(roots){
+ const directories=[],files=[];
+ function visit(dir){
+  const stat=fs.lstatSync(dir);if(stat.isSymbolicLink()||!stat.isDirectory())fail('P2_OLD_ROOT_NOT_PLAIN');
+  directories.push({path:dir,id:String(stat.ino),birthtimeMs:stat.birthtimeMs,mode:stat.mode});
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
+   const file=path.join(dir,entry.name);if(entry.isSymbolicLink())fail('P2_OLD_REPARSE');if(entry.isDirectory()){visit(file);continue;}
+   const st=plain(file),bytes=fs.readFileSync(file);files.push({path:file,id:String(st.ino),bytes:bytes.length,sha256:digest(bytes),mtimeMs:st.mtimeMs,mode:st.mode});
+  }
+ }
+ for(const root of [...new Set(roots.map(item=>path.resolve(item)))].sort())visit(root);
+ return {kind:'WB08_P2_OLD_HOST_FINGERPRINTS',roots:roots.map(item=>path.resolve(item)),directories,files};
+}
+export function taskCommand(config,manifestSha,runnerSha){
+ scope(config);if(!/^[a-f0-9]{64}$/u.test(manifestSha)||!/^[a-f0-9]{64}$/u.test(runnerSha))fail('P2_TASK_PIN');
+ const q=value=>"'"+value.replaceAll("'","''")+"'",taskName='WB08-'+config.run.toUpperCase();
+ const bootstrap="$ErrorActionPreference='Stop';$r="+q(config.guestRoot)+";foreach($v in @(@('manifest.json',"+q(manifestSha)+"),@('diagnose.ps1',"+q(runnerSha)+"))){if((Get-FileHash -LiteralPath (Join-Path $r $v[0]) -Algorithm SHA256).Hash.ToLowerInvariant()-cne$v[1]){throw 'P2_BOOTSTRAP_SHA'}};& ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $r 'diagnose.ps1'),[Text.Encoding]::UTF8))) -Root $r";
+ const encoded=Buffer.from(bootstrap,'utf16le').toString('base64');if(encoded.length>=7000)fail('P2_COMMAND_TOO_LONG');
+ const argument='-NoProfile -NonInteractive -STA -WindowStyle Hidden -EncodedCommand '+encoded;
+ const script="$ErrorActionPreference='Stop';$n="+q(taskName)+";if(Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue){throw 'P2_TASK_COLLISION'};$a=New-ScheduledTaskAction -Execute 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' -Argument "+q(argument)+";$p=New-ScheduledTaskPrincipal -UserId 'DESKTOP-NTBK127\\小李' -LogonType Interactive -RunLevel Limited;$null=Register-ScheduledTask -TaskName $n -Action $a -Principal $p;Start-ScheduledTask -TaskName $n;[ordered]@{status='P2_TASK_STARTED';task=$n;productStartBudget=1;sampleBudget=1}|ConvertTo-Json -Compress";
+ return {taskName,bootstrap,argument,script};
+}
+export const returnNames=['result.json','before.json','early-anchor.json','anchor.json','sample.json','after.json','start.claim.json','sample.claim.json','start.stdout.txt','start.stderr.txt','recorder-report.json','close-proof.json'];
+export function assertCloseProof(result,receipts){
+ const close=result?.close;
+ if(result?.run!==run||result?.recorder?.cleanup?.verified!==true||result?.callerCleanup?.verified!==true||!Array.isArray(result?.laterErrors)||result.laterErrors.length||close?.forceUsed!==false||close?.error!==null||close?.remainingError!==null||!Array.isArray(close?.errors)||close.errors.length)fail('P2_CLOSE_NOT_PROVEN');
+ if(receipts&&(!isDeepStrictEqual(receipts.recorder,result.recorder)||!isDeepStrictEqual(receipts.close,close)))fail('P2_CLOSE_NOT_PROVEN');
+ if(result.starts===0&&result.samples===0&&result.status==='FAIL'&&typeof result.error?.code==='string'&&result.error.code&&typeof result.error?.stage==='string'&&result.error.stage&&close.status==='NOT_STARTED'&&close.normalCloseRequested===false&&close.closeCalls===0&&close.anchor===null&&close.exitProof===null)return;
+ if(result.starts!==1||![0,1].includes(result.samples)||result?.error!==null&&!['ADMISSION','PROTECTION_BEFORE','START','WINDOW','SAMPLE'].includes(result?.error?.stage))fail('P2_CLOSE_NOT_PROVEN');
+ if(close?.status!=='CLOSED'||close.forceUsed!==false||close.normalCloseRequested!==true||close.closeCalls!==1||close.anchor?.role!=='GUI'||close.anchor?.bindingStage!=='WINDOW'||close.remainingChecked!==true||!Array.isArray(close.remaining)||close.remaining.length||close.error!==null||close.remainingError!==null||!Array.isArray(close.errors)||close.errors.length||!Array.isArray(result.laterErrors)||result.laterErrors.length)fail('P2_CLOSE_NOT_PROVEN');
+ const proof=close.exitProof,utc=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{7}Z$/u;
+ if(!Number.isSafeInteger(close.anchor.mainPid)||close.anchor.mainPid<=0||proof?.checked!==true||proof.exited!==true||proof.pid!==close.anchor.mainPid||proof.startedUtc!==close.anchor.startedUtc||proof.source!=='GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE'||!utc.test(proof.startedUtc)||!utc.test(proof.exitUtc)||!Number.isFinite(Date.parse(proof.exitUtc))||proof.exitUtc<proof.startedUtc)fail('P2_CLOSE_NOT_PROVEN');
+}
+export function planCollection(inventory){
+ if(inventory.kind!=='WB08_P2_RETURN_INVENTORY'||inventory.run!==run||!Array.isArray(inventory.files)||inventory.files.length!==returnNames.length)fail('P2_RETURN_INVENTORY');
+ const seen=new Set();for(const row of inventory.files){
+  if(!returnNames.includes(row.name)||seen.has(row.name)||typeof row.exists!=='boolean')fail('P2_RETURN_INVENTORY');seen.add(row.name);
+  if(row.exists&&(!Number.isSafeInteger(row.bytes)||row.bytes<0||!/^[a-f0-9]{64}$/u.test(row.sha256)))fail('P2_RETURN_PIN');
+ }
+ return {available:inventory.files.filter(row=>row.exists),missing:inventory.files.filter(row=>!row.exists).map(row=>row.name)};
+}
+export function receivePinned({directory,file,row}){
+ if(!returnNames.includes(row.name))fail('P2_RETURN_NAME');plain(file);const bytes=fs.readFileSync(file);
+ if(bytes.length!==row.bytes||digest(bytes)!==row.sha256)fail('P2_RETURN_SHA');
+ fs.mkdirSync(directory,{recursive:true});const target=path.join(directory,row.name);
+ if(fs.existsSync(target)){plain(target);const existing=fs.readFileSync(target);if(existing.length!==row.bytes||digest(existing)!==row.sha256)fail('P2_RECEIVED_COLLISION');return 'VERIFIED_EXISTING';}
+ fs.copyFileSync(file,target,fs.constants.COPYFILE_EXCL);return 'COPIED';
+}
+export function cleanupCommand(config,task){
+ scope(config);const argumentSha=digest(Buffer.from(task.argument,'utf8'));
+ return rootTaskCleanupScript(task.taskName,argumentSha,config.guestRoot)+";[ordered]@{status='P2_TASK_REMOVED';remaining=$false;forceUsed=$false;xmlSha256=$xmlSha}|ConvertTo-Json -Compress";
+}
+export function rootTaskCleanupScript(taskName,argumentSha,root){
+ if(!/^[a-f0-9]{64}$/u.test(argumentSha)||!((taskName==='WB08-'+run.toUpperCase()&&root===guestRoot)||(taskName===networkTask&&root===networkRoot)))fail('P2_CLEANUP_BINDING');
+ const q=value=>"'"+value.replaceAll("'","''")+"'";
+ return "$ErrorActionPreference='Stop';$n="+q(taskName)+";$t=Get-ScheduledTask -TaskName $n -TaskPath '\\' -ErrorAction Stop;$i=Get-ScheduledTaskInfo -TaskName $n -TaskPath '\\' -ErrorAction Stop;$h=[Security.Cryptography.SHA256]::Create();try{$aSha=([BitConverter]::ToString($h.ComputeHash([Text.Encoding]::UTF8.GetBytes($t.Actions[0].Arguments)))).Replace('-','').ToLowerInvariant()}finally{$h.Dispose()};if($t.TaskName-cne$n-or$t.TaskPath-cne'\\'-or$t.State-ne'Ready'-or$i.LastTaskResult-ne0-or$t.Principal.RunLevel-ne'Limited'-or$t.Principal.LogonType-ne'Interactive'-or$t.Principal.UserId-notin@('DESKTOP-NTBK127\\小李','小李','S-1-5-21-2495684262-3924623351-999977332-1001')-or$t.Actions.Count-ne1-or$t.Actions[0].Execute-ine'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'-or$aSha-cne"+q(argumentSha)+"){throw 'P2_CLEANUP_BINDING'};$xml=Export-ScheduledTask -TaskName $n -TaskPath '\\' -ErrorAction Stop;$p="+q(root+'\\task.xml')+";$b=[Text.UTF8Encoding]::new($false).GetBytes($xml);$h=[Security.Cryptography.SHA256]::Create();try{$xmlSha=([BitConverter]::ToString($h.ComputeHash($b))).Replace('-','').ToLowerInvariant()}finally{$h.Dispose()};$s=[IO.File]::Open($p,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read);try{$s.Write($b,0,$b.Length);$s.Flush($true)}finally{$s.Dispose()};if((Get-FileHash -LiteralPath $p -Algorithm SHA256 -ErrorAction Stop).Hash.ToLowerInvariant()-cne$xmlSha){throw 'P2_CLEANUP_XML_PIN'};Unregister-ScheduledTask -TaskName $n -TaskPath '\\' -Confirm:$false -ErrorAction Stop;$remaining=@(Get-ScheduledTask -TaskPath '\\' -ErrorAction Stop|Where-Object{$_.TaskName-ceq$n-and$_.TaskPath-ceq'\\'});if($remaining.Count-ne0){throw 'P2_CLEANUP_TASK_REMAINING'}";
+}

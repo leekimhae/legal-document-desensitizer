@@ -59,15 +59,19 @@ function Node($Text='PRIVATE_DISPLAY_CANARY',$Type='Text',$Id='',$Process=6524,[
     IsEnabled=$Enabled;IsOffscreen=$false;BoundingRectangle=[Windows.Rect]::new(10,10,35,15)
   }}
 }
-$edit=Node -Type Edit -Id 'case-label'
-$edit | Add-Member -NotePropertyName Pattern -NotePropertyValue ([pscustomobject]@{
-  Current=[pscustomobject]@{Value='';IsReadOnly=$false}
-})
-$edit | Add-Member -MemberType ScriptMethod -Name TryGetCurrentPattern -Value {
-  param($Id,[ref]$Result)
-  $Result.Value=$this.Pattern
-  $true
+function CaseEdit([bool]$Enabled=$true) {
+  $control=Node -Type Edit -Id 'case-label' -Enabled $Enabled
+  $control | Add-Member -NotePropertyName Pattern -NotePropertyValue ([pscustomobject]@{
+    Current=[pscustomobject]@{Value='';IsReadOnly=$false}
+  })
+  $control | Add-Member -MemberType ScriptMethod -Name TryGetCurrentPattern -Value {
+    param($Id,[ref]$Result)
+    $Result.Value=$this.Pattern
+    $true
+  }
+  $control
 }
+$edit=CaseEdit
 $create=Node -Text '创建工作区' -Type Button -Enabled $false
 $busy=Node '正在读取工作区 PRIVATE_BUSY' -Process 7100
 $errorNode=Node '故障（WORKSPACE_INVALID） PRIVATE_ERROR' -Process 7100
@@ -85,11 +89,13 @@ function Frame($First,$Second) {
   $rows += if($Second){$Second}else{Node}
   @{rows=$rows}
 }
-function Observe($Frames,[int]$Budget=100) {
+function Observe($Frames,[int]$Budget=100,[int]$Interval=10) {
   $mock.sequence=$Frames
   $mock.elapsed=0;$mock.roots=0;$mock.casts=0;$mock.reports=0
   $controls=$null
-  $data=Wait-R18InitialReadiness -Anchor $anchor -Install $install -CaseLabel 'LOCAL_SYNTHETIC_CASE' -BudgetMs $Budget -IntervalMs 10 -Controls ([ref]$controls) -ReadRoot $bound -Clock {$mock.elapsed} -Pause {
+  $budgetArgs=@{}
+  if($Budget -gt 0){$budgetArgs.BudgetMs=$Budget}
+  $data=Wait-R18InitialReadiness -Anchor $anchor -Install $install -CaseLabel 'LOCAL_SYNTHETIC_CASE' @budgetArgs -IntervalMs $Interval -Controls ([ref]$controls) -ReadRoot $bound -Clock {$mock.elapsed} -Pause {
     param($Ms)
     if($mock.pause){$mock.elapsed+=$Ms}
   } -Enumerate {
@@ -145,6 +151,40 @@ $overrun=Observe @((Frame $edit $create)) 25
   assert.equal(result.overrun.casts,1);
 });
 
+test('a disabled valid case-label Edit can become ready to fill', () => {
+  const result = powershell(fixture + String.raw`
+$disabledEdit=CaseEdit -Enabled $false
+Observe @((Frame $disabledEdit $create),(Frame $edit $create)) | ConvertTo-Json -Depth 20
+`, psFiles);
+  assert.deepEqual([result.status,result.attempts,result.elapsedMs,result.returnedEdit,result.returnedButton],
+    ['READY_TO_FILL',2,10,true,false]);
+});
+
+test('after filling, the still-disabled Create button can become ready to invoke', () => {
+  const result = powershell(fixture + String.raw`
+$edit.Pattern.Current.Value='LOCAL_SYNTHETIC_CASE'
+$enabledCreate=Node -Text '创建工作区' -Type Button
+Observe @((Frame $edit $create),(Frame $edit $enabledCreate)) | ConvertTo-Json -Depth 20
+`, psFiles);
+  assert.deepEqual([result.status,result.attempts,result.elapsedMs,result.returnedEdit,result.returnedButton],
+    ['READY_TO_CREATE',2,10,false,true]);
+});
+
+test('persistently disabled valid controls time out at 30 seconds by default or at the supplied remaining budget', () => {
+  const {disabledEdit,disabledButton} = powershell(fixture + String.raw`
+$edit.Current.IsEnabled=$false
+$disabledEdit=Observe @((Frame $edit $create)) 0 1000
+$edit.Current.IsEnabled=$true
+$edit.Pattern.Current.Value='LOCAL_SYNTHETIC_CASE'
+$disabledButton=Observe @((Frame $edit $create)) 25
+@{disabledEdit=$disabledEdit;disabledButton=$disabledButton} | ConvertTo-Json -Depth 20
+`, psFiles);
+  for (const [result,elapsed,attempts] of [[disabledEdit,30000,30],[disabledButton,25,3]]) {
+    assert.deepEqual([result.status,result.reason,result.elapsedMs,result.attempts,result.returnedEdit,result.returnedButton],
+      ['TIMEOUT','BUDGET_EXHAUSTED',elapsed,attempts,false,false]);
+  }
+});
+
 test('duplicates, BLOCKED, PRODUCT_ERROR, identity drift and unsafe live controls stop on the first fault', () => {
   const result = powershell(fixture + String.raw`
 $dups=Observe @((Frame $edit $edit))
@@ -155,18 +195,31 @@ $fault=Observe @((Frame $errorNode $busy))
 $drifts=@{}
 foreach($kind in @('pid','birth','exe','session')){$mock.drift=$kind;$drifts[$kind]=Observe @((Frame $edit $create))}
 $mock.drift=''
+$edit.Current.IsEnabled=$false
 $edit.Pattern.Current.Value='PRIVATE_PREEXISTING_VALUE'
 $dirty=Observe @((Frame $edit $create))
 $edit.Pattern.Current.Value=''
+$edit.Pattern.Current.IsReadOnly=$true
+$readOnly=Observe @((Frame $edit $create))
+$edit.Pattern.Current.IsReadOnly=$false
 $create.Current.IsOffscreen=$true
 $hidden=Observe @((Frame $edit $create))
 $create.Current.IsOffscreen=$false
+$rect=$create.Current.BoundingRectangle
+$create.Current.BoundingRectangle=[Windows.Rect]::new(10,10,0,15)
+$zeroRect=Observe @((Frame $edit $create))
+$create.Current.BoundingRectangle=$rect
+$badCandidate=Node -Type Text -Id 'case-label' -Enabled $false
+$wrongType=Observe @(@{rows=@($edit,$create,$badCandidate)})
 $edit.Current.IsPassword=$true
 $password=Observe @((Frame $edit $create))
-@{dups=$dups;dupsBusy=$dupsBusy;blocked=$blocked;fault=$fault;drifts=$drifts;dirty=$dirty;hidden=$hidden;password=$password}|ConvertTo-Json -Depth 20
+@{dups=$dups;dupsBusy=$dupsBusy;blocked=$blocked;fault=$fault;drifts=$drifts;dirty=$dirty;readOnly=$readOnly;
+  hidden=$hidden;zeroRect=$zeroRect;wrongType=$wrongType;password=$password}|ConvertTo-Json -Depth 20
 `, psFiles);
   const cases = {dups:'DUPLICATE_CONTROLS',dupsBusy:'DUPLICATE_CONTROLS',blocked:'TREE_BLOCKED',
-    fault:'PRODUCT_ERROR',dirty:'PRE_CREATE_CONTROLS_BLOCKED',hidden:'PRE_CREATE_CONTROLS_BLOCKED',password:'TREE_BLOCKED'};
+    fault:'PRODUCT_ERROR',dirty:'PRE_CREATE_CONTROLS_BLOCKED',readOnly:'PRE_CREATE_CONTROLS_BLOCKED',
+    hidden:'PRE_CREATE_CONTROLS_BLOCKED',zeroRect:'PRE_CREATE_CONTROLS_BLOCKED',wrongType:'PRE_CREATE_CONTROLS_BLOCKED',
+    password:'TREE_BLOCKED'};
   for (const [key, reason] of Object.entries(cases)) {
     assert.deepEqual([result[key].status,result[key].reason,result[key].casts,result[key].returnedEdit],
       ['BLOCKED',reason,1,false], key);

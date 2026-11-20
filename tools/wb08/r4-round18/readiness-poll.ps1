@@ -50,7 +50,7 @@ function Read-R18PreCreateControls($Root, $Elements, [int]$MainPid, [string]$Cas
             $current.IsEnabled -isnot [bool] -or $rect.IsEmpty -or
             $rect.Width -le 0 -or $rect.Height -le 0 -or !$bounds.IntersectsWith($rect)) { return 'BLOCKED' }
         if ($isEdit) {
-            if ($edit -or $type -cne 'ControlType.Edit' -or !$current.IsEnabled) { return 'BLOCKED' }
+            if ($edit -or $type -cne 'ControlType.Edit') { return 'BLOCKED' }
             $edit = $element
         }
         if ($isButton) {
@@ -68,12 +68,16 @@ function Read-R18PreCreateControls($Root, $Elements, [int]$MainPid, [string]$Cas
     if (!$edit.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$pattern)) { return 'BLOCKED' }
     $value = $pattern.Current
     if ($value.IsReadOnly -isnot [bool] -or $value.IsReadOnly -or $value.Value -isnot [string]) { return 'BLOCKED' }
-    if ($button.Current.IsEnabled -isnot [bool]) { return 'BLOCKED' }
-    if ($value.Value -ceq '' -and !$button.Current.IsEnabled) {
+    $editEnabled = $edit.Current.IsEnabled
+    $buttonEnabled = $button.Current.IsEnabled
+    if ($editEnabled -isnot [bool] -or $buttonEnabled -isnot [bool]) { return 'BLOCKED' }
+    if ($value.Value -cne '' -and $value.Value -cne $CaseLabel) { return 'BLOCKED' }
+    if (!$editEnabled -or ($value.Value -ceq $CaseLabel -and !$buttonEnabled)) { return 'WAIT' }
+    if ($value.Value -ceq '' -and !$buttonEnabled) {
         $Controls.Value = @{ edit = $pattern; elements = @($edit,$button) }
         return 'READY_TO_FILL'
     }
-    if ($value.Value -ceq $CaseLabel -and $button.Current.IsEnabled) {
+    if ($value.Value -ceq $CaseLabel -and $buttonEnabled) {
         $Controls.Value = @{ button = $button; elements = @($edit,$button) }
         return 'READY_TO_CREATE'
     }
@@ -85,7 +89,7 @@ function Wait-R18InitialReadiness {
         [Parameter(Mandatory)]$Anchor,
         [Parameter(Mandatory)][string]$Install,
         [Parameter(Mandatory)][string]$CaseLabel,
-        [ValidateRange(1, 30000)][int]$BudgetMs = 8000,
+        [ValidateRange(1, 30000)][int]$BudgetMs = 30000,
         [ValidateRange(1, 1000)][int]$IntervalMs = 120,
         [ref]$Controls,
         [scriptblock]$ReadRoot = ${function:Read-R18ReadinessRoot},
@@ -158,7 +162,7 @@ function Wait-R18InitialReadiness {
             if ($tree.status -ceq 'OBSERVED' -and !@($tree.busy).Count -and
                 $tree.caseLabelCount -eq 1 -and $tree.createButtonCount -eq 1) {
                 $state = & $ReadControls $before.root $capture.elements $Anchor.mainPid $CaseLabel ([ref]$candidate)
-                if ($state -cnotin 'READY_TO_FILL','READY_TO_CREATE') {
+                if ($state -cnotin 'WAIT','READY_TO_FILL','READY_TO_CREATE') {
                     $result.reason = 'PRE_CREATE_CONTROLS_BLOCKED'; return [pscustomobject]$result
                 }
             }

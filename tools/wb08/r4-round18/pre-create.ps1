@@ -12,25 +12,26 @@ if ((Test-Path -LiteralPath $ExpectedRoot) -or !(Test-Path -LiteralPath $Publish
     throw 'R18_FRESH_PUBLISH_PARENT_REQUIRED'
 }
 
+$preCreateBudgetMs = 30000
 function Confirm-R18PreCreateControls($Recorded, [string]$ExpectedStatus) {
     $fresh = Read-R18ReadinessRoot $anchor $Install
     if (!$fresh -or $fresh.handle -ne $Recorded.handle) { throw 'R18_PRE_CREATE_WINDOW_CHANGED' }
     $confirmed = $null
     $state = Read-R18PreCreateControls $fresh.root $Recorded.elements $anchor.mainPid $CaseLabel ([ref]$confirmed)
-    if ($state -cne $ExpectedStatus -or $wholePoll.ElapsedMilliseconds -ge 8000) { throw 'R18_PRE_CREATE_STATE_CHANGED' }
+    if ($state -cne $ExpectedStatus -or $wholePoll.ElapsedMilliseconds -ge $preCreateBudgetMs) { throw 'R18_PRE_CREATE_STATE_CHANGED' }
     $confirmed
 }
 
 $wholePoll = [Diagnostics.Stopwatch]::StartNew()
 $controls = $null
-$initial = Wait-R18InitialReadiness -Anchor $anchor -Install $Install -CaseLabel $CaseLabel -Controls ([ref]$controls)
+$initial = Wait-R18InitialReadiness -Anchor $anchor -Install $Install -CaseLabel $CaseLabel -BudgetMs $preCreateBudgetMs -Controls ([ref]$controls)
 Save-StepEvidence 'r18-pre-create-first.json' $initial
 if ($initial.status -ceq 'READY_TO_FILL') {
     if (!$controls.edit) { throw 'R18_PRE_CREATE_EDIT_REQUIRED' }
     Save-StepEvidence 'r18-fill.intent.json' ([ordered]@{mainPid=$anchor.mainPid;startedUtc=$anchor.startedUtc})
     $target = Confirm-R18PreCreateControls $controls 'READY_TO_FILL'
     $target.edit.SetValue($CaseLabel)
-    $remaining = 8000 - $wholePoll.ElapsedMilliseconds
+    $remaining = $preCreateBudgetMs - $wholePoll.ElapsedMilliseconds
     if ($remaining -le 0) { throw 'R18_PRE_CREATE_BUDGET_EXHAUSTED' }
     $initial = Wait-R18InitialReadiness -Anchor $anchor -Install $Install -CaseLabel $CaseLabel -BudgetMs $remaining -Controls ([ref]$controls)
     Save-StepEvidence 'r18-pre-create-filled.json' $initial

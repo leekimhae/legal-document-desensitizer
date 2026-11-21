@@ -1,0 +1,900 @@
+{
+    "run":  "r4-round18-20261121-07",
+    "utc":  "2026-11-21T13:06:27.8563571Z",
+    "tasks":  [
+                  {
+                      "name":  "WB08-R4-ROUND18-20261121-07",
+                      "remaining":  true,
+                      "state":  "Ready",
+                      "lastTaskResult":  0,
+                      "lastRunUtc":  "2026-11-21T13:04:29.0000000Z"
+                  },
+                  {
+                      "name":  "WB08-R4-ROUND18-NETWORK-20261121-07",
+                      "remaining":  false
+                  }
+              ],
+    "guestRootPresent":  true,
+    "outputRootPresent":  true,
+    "flatEvidence":  [
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-paths.json",
+                             "sha256":  "fd647a7c4e4bee46125077e22746b4a8b0c287d946ad3a55721c0d2787a22e58",
+                             "bytes":  239210
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-collector.ps1",
+                             "sha256":  "aaebebc97b0a1fec88d4c5f27997e10af8c900106473263402ff5e37d94124c4",
+                             "bytes":  5917
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-probe.ps1",
+                             "sha256":  "ed2332f52ffaf514f08f5110d4f5c42b58af3c205a21d69bc09da48e16ccb0f4",
+                             "bytes":  8366
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-manifest.json",
+                             "sha256":  "8f1325f7e169b7103e132884e43bc7e2ff689c624d39ac89a91a5664de5703b4",
+                             "bytes":  813
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-stage-meta.json",
+                             "sha256":  "bb6eec2309df261218cfd4543652fb933743c5369fba80fce42f8db55b943f02",
+                             "bytes":  247
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-measurement.claim.json",
+                             "sha256":  "7878d6048f481616a5322e59e185e8f725038bcf0f76be012c9abe3e0025d318",
+                             "bytes":  230
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result.json",
+                             "sha256":  "e723847d5e19fb574a007dd30e19041e9184ab0cba54a31cf0da8e72c3ac6f14",
+                             "bytes":  624372
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result-meta.json",
+                             "sha256":  "9c77da156b16a542828da97ea5615790d55ffb23e3c76aaf05056248f75042f8",
+                             "bytes":  227
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-task.xml",
+                             "sha256":  "9e800e5eccc69ad908890a8798ccb185c9ab12b7828a146cc125b89116f65e94",
+                             "bytes":  3645
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-cleanup.json",
+                             "sha256":  "3269a4c218133834c844a82be0d9c8f5850389253fc2a5bf496b63852521b304",
+                             "bytes":  419
+                         }
+                     ],
+    "recovery":  [
+                     {
+                         "key":  "productName",
+                         "present":  true,
+                         "bytes":  355,
+                         "updatedUtc":  "2026-11-21T13:05:01.4187539Z",
+                         "sha256":  "3a8e131403b8e9c04a9a85dce34ffff96666743bda5504498a1ed7b04d915090",
+                         "base64":  "W3sicGhhc2UiOiJtaW5lcnUiLCJlbGFwc2VkTXMiOjc5OSwib3V0Y29tZSI6InBhc3NlZCIsImNvZGUiOm51bGx9LHsicGhhc2UiOiJtYXJraXRkb3duIiwiZWxhcHNlZE1zIjo4NzMsIm91dGNvbWUiOiJwYXNzZWQiLCJjb2RlIjpudWxsfSx7InBoYXNlIjoid29ya3NwYWNlLXNjYW4iLCJlbGFwc2VkTXMiOjE2MzAsIm91dGNvbWUiOiJwYXNzZWQiLCJjb2RlIjpudWxsfSx7InBoYXNlIjoicm91dGUtcmVjb3JkcyIsImVsYXBzZWRNcyI6NDI4NCwib3V0Y29tZSI6InBhc3NlZCIsImNvZGUiOm51bGx9LHsicGhhc2UiOiJzdGFydHVwIiwiZWxhcHNlZE1zIjo2Nzk4LCJvdXRjb21lIjoicGFzc2VkIiwiY29kZSI6bnVsbH1dCg=="
+                     },
+                     {
+                         "key":  "name",
+                         "present":  false
+                     }
+                 ],
+    "files":  [
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:58.2882081Z",
+                      "name":  "ack-1.json",
+                      "bytes":  92,
+                      "createdUtc":  "2026-11-21T13:04:58.2882081Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:34.7023735Z",
+                      "name":  "after.json",
+                      "bytes":  2541890,
+                      "createdUtc":  "2026-11-21T13:05:34.7006871Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:47.7872953Z",
+                      "name":  "before.json",
+                      "bytes":  2541890,
+                      "createdUtc":  "2026-11-21T13:04:47.7826907Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:47.1766432Z",
+                      "name":  "capture-review.ps1",
+                      "bytes":  8336,
+                      "createdUtc":  "2026-11-21T13:01:47.1766432Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:40.0065537Z",
+                      "name":  "context-source.ps1",
+                      "bytes":  30359,
+                      "createdUtc":  "2026-11-21T13:03:40.0065537Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:34.8503015Z",
+                      "name":  "controls.ps1",
+                      "bytes":  18730,
+                      "createdUtc":  "2026-11-21T13:01:34.8503015Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:35.5026110Z",
+                      "name":  "create-dialog.ps1",
+                      "bytes":  5776,
+                      "createdUtc":  "2026-11-21T13:03:35.5026110Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:08.8564495Z",
+                      "name":  "create-intent.json",
+                      "bytes":  821,
+                      "createdUtc":  "2026-11-21T13:05:08.8564495Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:36.1075811Z",
+                      "name":  "directory-identity.ps1",
+                      "bytes":  3516,
+                      "createdUtc":  "2026-11-21T13:01:36.1075811Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:21.8316665Z",
+                      "name":  "export-settled.ps1",
+                      "bytes":  176,
+                      "createdUtc":  "2026-11-21T13:03:21.8316665Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:22.9577344Z",
+                      "name":  "export-step2.ps1",
+                      "bytes":  10493,
+                      "createdUtc":  "2026-11-21T13:03:22.9577344Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:42.3405232Z",
+                      "name":  "fault.ps1",
+                      "bytes":  3589,
+                      "createdUtc":  "2026-11-21T13:03:42.3405232Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:48.3032587Z",
+                      "name":  "generate-groups-once.ps1",
+                      "bytes":  4772,
+                      "createdUtc":  "2026-11-21T13:01:48.3032587Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:26.3782951Z",
+                      "name":  "group-preparation.ps1",
+                      "bytes":  13862,
+                      "createdUtc":  "2026-11-21T13:03:26.3782951Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:37.2292439Z",
+                      "name":  "import-six.ps1",
+                      "bytes":  4669,
+                      "createdUtc":  "2026-11-21T13:01:37.2292439Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:32.0798662Z",
+                      "name":  "initial-readiness-p3.ps1",
+                      "bytes":  16692,
+                      "createdUtc":  "2026-11-21T13:03:32.0798662Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:49.3307430Z",
+                      "name":  "later-ui.ps1",
+                      "bytes":  10123,
+                      "createdUtc":  "2026-11-21T13:02:49.3307430Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:49.4357943Z",
+                      "name":  "load-policy.ps1",
+                      "bytes":  2542,
+                      "createdUtc":  "2026-11-21T13:01:49.4357943Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:50.5589051Z",
+                      "name":  "load-review.ps1",
+                      "bytes":  2306,
+                      "createdUtc":  "2026-11-21T13:01:50.5577803Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:47.8956743Z",
+                      "name":  "lookup-ready.json-0.json",
+                      "bytes":  5,
+                      "createdUtc":  "2026-11-21T13:04:47.8956743Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:55.7401508Z",
+                      "name":  "lookup-response-1.json-0.json",
+                      "bytes":  5,
+                      "createdUtc":  "2026-11-21T13:04:55.7401508Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:35.0738432Z",
+                      "name":  "lookup-response-2.json-0.json",
+                      "bytes":  7,
+                      "createdUtc":  "2026-11-21T13:05:35.0738432Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:01.0916245Z",
+                      "name":  "member-verification.json",
+                      "bytes":  25100,
+                      "createdUtc":  "2026-11-21T13:04:01.0916245Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:36.6218981Z",
+                      "name":  "native-dialog.cs",
+                      "bytes":  5094,
+                      "createdUtc":  "2026-11-21T13:03:36.6203664Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:38.3639438Z",
+                      "name":  "native-path.ps1",
+                      "bytes":  3650,
+                      "createdUtc":  "2026-11-21T13:01:38.3639438Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:50.4519467Z",
+                      "name":  "negative-lib.ps1",
+                      "bytes":  938,
+                      "createdUtc":  "2026-11-21T13:02:50.4519467Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:54.9604855Z",
+                      "name":  "observe-split.ps1",
+                      "bytes":  583,
+                      "createdUtc":  "2026-11-21T13:03:54.9599303Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:58.5036751Z",
+                      "name":  "open-bound-case.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:03:58.5036751Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:51.7772363Z",
+                      "name":  "open-manual-load.ps1",
+                      "bytes":  460,
+                      "createdUtc":  "2026-11-21T13:01:51.7772363Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:39.4802398Z",
+                      "name":  "picker.ps1",
+                      "bytes":  2777,
+                      "createdUtc":  "2026-11-21T13:01:39.4802398Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:24.0943520Z",
+                      "name":  "postcheck.ps1",
+                      "bytes":  21771,
+                      "createdUtc":  "2026-11-21T13:03:24.0938440Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:34.4443217Z",
+                      "name":  "pre-create.ps1",
+                      "bytes":  4469,
+                      "createdUtc":  "2026-11-21T13:03:34.4443217Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:52.9021670Z",
+                      "name":  "prepare-name-split.ps1",
+                      "bytes":  1964,
+                      "createdUtc":  "2026-11-21T13:01:52.9021670Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:20.6209753Z",
+                      "name":  "preview-ui.ps1",
+                      "bytes":  7926,
+                      "createdUtc":  "2026-11-21T13:02:20.6209753Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:55.3561452Z",
+                      "name":  "product-bound.json",
+                      "bytes":  440,
+                      "createdUtc":  "2026-11-21T13:04:55.3561452Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:37.7430680Z",
+                      "name":  "query-pin.cs",
+                      "bytes":  58038,
+                      "createdUtc":  "2026-11-21T13:03:37.7430680Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:06.7698978Z",
+                      "name":  "r18-fill.intent.json",
+                      "bytes":  78,
+                      "createdUtc":  "2026-11-21T13:05:06.7698978Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:08.8497580Z",
+                      "name":  "r18-pre-create-filled.json",
+                      "bytes":  1557,
+                      "createdUtc":  "2026-11-21T13:05:08.8497580Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:06.7674523Z",
+                      "name":  "r18-pre-create-first.json",
+                      "bytes":  1555,
+                      "createdUtc":  "2026-11-21T13:05:06.7674523Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:54.0278028Z",
+                      "name":  "read-recognition.ps1",
+                      "bytes":  442,
+                      "createdUtc":  "2026-11-21T13:01:54.0278028Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:27.5189683Z",
+                      "name":  "read-resolve.ps1",
+                      "bytes":  1126,
+                      "createdUtc":  "2026-11-21T13:03:27.5189683Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:33.2011630Z",
+                      "name":  "readiness-poll.ps1",
+                      "bytes":  10951,
+                      "createdUtc":  "2026-11-21T13:03:33.2011630Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:47.8032853Z",
+                      "name":  "ready.json",
+                      "bytes":  129,
+                      "createdUtc":  "2026-11-21T13:04:47.8032853Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:55.1779923Z",
+                      "name":  "refresh-review-only.ps1",
+                      "bytes":  1954,
+                      "createdUtc":  "2026-11-21T13:01:55.1779923Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:57.4333710Z",
+                      "name":  "release-tree.cs",
+                      "bytes":  6316,
+                      "createdUtc":  "2026-11-21T13:03:57.4333710Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:50.6867250Z",
+                      "name":  "request-1.json",
+                      "bytes":  67,
+                      "createdUtc":  "2026-11-21T13:04:50.6867250Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:01.5586085Z",
+                      "name":  "request-2.json",
+                      "bytes":  68,
+                      "createdUtc":  "2026-11-21T13:05:01.5586085Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:55.3614439Z",
+                      "name":  "response-1.json",
+                      "bytes":  157,
+                      "createdUtc":  "2026-11-21T13:04:55.3614439Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:34.9626995Z",
+                      "name":  "result.json",
+                      "bytes":  2032,
+                      "createdUtc":  "2026-11-21T13:05:34.9626995Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:28.7497390Z",
+                      "name":  "review-diagnostics.ps1",
+                      "bytes":  2482,
+                      "createdUtc":  "2026-11-21T13:03:28.7487357Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:30.9433495Z",
+                      "name":  "review-ui.ps1",
+                      "bytes":  29455,
+                      "createdUtc":  "2026-11-21T13:03:30.9433495Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:56.4278103Z",
+                      "name":  "round-bindings.ps1",
+                      "bytes":  3798,
+                      "createdUtc":  "2026-11-21T13:01:56.4251488Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:43.5794637Z",
+                      "name":  "run-config.json",
+                      "bytes":  982,
+                      "createdUtc":  "2026-11-21T13:03:43.5794637Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:40.7234075Z",
+                      "name":  "run-context.ps1",
+                      "bytes":  763,
+                      "createdUtc":  "2026-11-21T13:01:40.7234075Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:25.2145416Z",
+                      "name":  "run-postcheck.ps1",
+                      "bytes":  360,
+                      "createdUtc":  "2026-11-21T13:03:25.2130344Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:57.5451651Z",
+                      "name":  "run-recognition-once.ps1",
+                      "bytes":  1268,
+                      "createdUtc":  "2026-11-21T13:01:57.5451651Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:59.7346190Z",
+                      "name":  "runner-config.json",
+                      "bytes":  340835,
+                      "createdUtc":  "2026-11-21T13:03:59.7340744Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:56.0925844Z",
+                      "name":  "runner.ps1",
+                      "bytes":  10941,
+                      "createdUtc":  "2026-11-21T13:03:56.0925844Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:53.8409696Z",
+                      "name":  "save-policy.ps1",
+                      "bytes":  2226,
+                      "createdUtc":  "2026-11-21T13:03:53.8409696Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:42.5130068Z",
+                      "name":  "step02-activate.ps1",
+                      "bytes":  2553,
+                      "createdUtc":  "2026-11-21T13:01:42.5130068Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:43.6524727Z",
+                      "name":  "step02-observe.ps1",
+                      "bytes":  2899,
+                      "createdUtc":  "2026-11-21T13:01:43.6519657Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:29.8900572Z",
+                      "name":  "step03-assertions.ps1",
+                      "bytes":  3435,
+                      "createdUtc":  "2026-11-21T13:03:29.8890550Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:58.8172671Z",
+                      "name":  "step03-readiness.ps1",
+                      "bytes":  2276,
+                      "createdUtc":  "2026-11-21T13:01:58.8172671Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:59.9387338Z",
+                      "name":  "step04-buyer-confirm.ps1",
+                      "bytes":  439,
+                      "createdUtc":  "2026-11-21T13:01:59.9377335Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:01.1680505Z",
+                      "name":  "step04-email-apply.ps1",
+                      "bytes":  459,
+                      "createdUtc":  "2026-11-21T13:02:01.1680505Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:02.2404642Z",
+                      "name":  "step04-email-plan.ps1",
+                      "bytes":  428,
+                      "createdUtc":  "2026-11-21T13:02:02.2404642Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:03.4719246Z",
+                      "name":  "step04-enterprise-apply.ps1",
+                      "bytes":  470,
+                      "createdUtc":  "2026-11-21T13:02:03.4719246Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:04.5910914Z",
+                      "name":  "step04-enterprise-plan.ps1",
+                      "bytes":  433,
+                      "createdUtc":  "2026-11-21T13:02:04.5910914Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:05.7385038Z",
+                      "name":  "step04-manual-apply.ps1",
+                      "bytes":  569,
+                      "createdUtc":  "2026-11-21T13:02:05.7385038Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:06.8615893Z",
+                      "name":  "step04-manual-plan.ps1",
+                      "bytes":  414,
+                      "createdUtc":  "2026-11-21T13:02:06.8598120Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:08.0899485Z",
+                      "name":  "step04-manual-revoke.ps1",
+                      "bytes":  1196,
+                      "createdUtc":  "2026-11-21T13:02:08.0899485Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:09.2183937Z",
+                      "name":  "step04-name-batch-apply.ps1",
+                      "bytes":  463,
+                      "createdUtc":  "2026-11-21T13:02:09.2183937Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:10.3549298Z",
+                      "name":  "step04-name-batch-plan.ps1",
+                      "bytes":  427,
+                      "createdUtc":  "2026-11-21T13:02:10.3549298Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:12.5927196Z",
+                      "name":  "step04-name-confirm.ps1",
+                      "bytes":  438,
+                      "createdUtc":  "2026-11-21T13:02:12.5927196Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:13.7174192Z",
+                      "name":  "step04-name-edit.ps1",
+                      "bytes":  483,
+                      "createdUtc":  "2026-11-21T13:02:13.7174192Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:14.8550699Z",
+                      "name":  "step04-name-final.ps1",
+                      "bytes":  436,
+                      "createdUtc":  "2026-11-21T13:02:14.8550699Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:15.9769823Z",
+                      "name":  "step04-name-keep.ps1",
+                      "bytes":  435,
+                      "createdUtc":  "2026-11-21T13:02:15.9764719Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:17.1079976Z",
+                      "name":  "step04-name-revoke.ps1",
+                      "bytes":  449,
+                      "createdUtc":  "2026-11-21T13:02:17.1079976Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:21.8580745Z",
+                      "name":  "step05-confirm.ps1",
+                      "bytes":  122,
+                      "createdUtc":  "2026-11-21T13:02:21.8580745Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:22.9809361Z",
+                      "name":  "step05-expand-coordinates.ps1",
+                      "bytes":  116,
+                      "createdUtc":  "2026-11-21T13:02:22.9809361Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:24.2233089Z",
+                      "name":  "step05-page1-into-view.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:02:24.2223046Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:25.3358157Z",
+                      "name":  "step05-page2-into-view.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:02:25.3358157Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:26.3611205Z",
+                      "name":  "step05-plan.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:02:26.3611205Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:27.5898803Z",
+                      "name":  "step05-read.ps1",
+                      "bytes":  109,
+                      "createdUtc":  "2026-11-21T13:02:27.5898803Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:28.7235455Z",
+                      "name":  "step05-readiness.ps1",
+                      "bytes":  124,
+                      "createdUtc":  "2026-11-21T13:02:28.7235455Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:29.8622620Z",
+                      "name":  "step05-render.ps1",
+                      "bytes":  121,
+                      "createdUtc":  "2026-11-21T13:02:29.8622620Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:30.9952028Z",
+                      "name":  "step05-show-page1.ps1",
+                      "bytes":  113,
+                      "createdUtc":  "2026-11-21T13:02:30.9941990Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:32.1448453Z",
+                      "name":  "step05-show-page2.ps1",
+                      "bytes":  113,
+                      "createdUtc":  "2026-11-21T13:02:32.1443323Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:33.3793816Z",
+                      "name":  "step05-suggestion.ps1",
+                      "bytes":  125,
+                      "createdUtc":  "2026-11-21T13:02:33.3793816Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:34.6038975Z",
+                      "name":  "step05-text.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:02:34.6038975Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:35.7373266Z",
+                      "name":  "step05-unconfirmed-check.ps1",
+                      "bytes":  151,
+                      "createdUtc":  "2026-11-21T13:02:35.7373266Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:36.9696840Z",
+                      "name":  "step06-confirm-publication.ps1",
+                      "bytes":  115,
+                      "createdUtc":  "2026-11-21T13:02:36.9691818Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:38.0867012Z",
+                      "name":  "step06-enter.ps1",
+                      "bytes":  120,
+                      "createdUtc":  "2026-11-21T13:02:38.0867012Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:39.2390929Z",
+                      "name":  "step06-plan.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:02:39.2390929Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:40.3620268Z",
+                      "name":  "step06-post-publish-status.ps1",
+                      "bytes":  150,
+                      "createdUtc":  "2026-11-21T13:02:40.3620268Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:42.5873726Z",
+                      "name":  "step06-publish-tab.ps1",
+                      "bytes":  120,
+                      "createdUtc":  "2026-11-21T13:02:42.5858884Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:43.7441041Z",
+                      "name":  "step06-publish.ps1",
+                      "bytes":  122,
+                      "createdUtc":  "2026-11-21T13:02:43.7441041Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:44.8864135Z",
+                      "name":  "step06-reviewer.ps1",
+                      "bytes":  113,
+                      "createdUtc":  "2026-11-21T13:02:44.8858269Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:46.0382792Z",
+                      "name":  "step06-sign-status.ps1",
+                      "bytes":  126,
+                      "createdUtc":  "2026-11-21T13:02:46.0372764Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:47.1515943Z",
+                      "name":  "step06-sign-tab.ps1",
+                      "bytes":  120,
+                      "createdUtc":  "2026-11-21T13:02:47.1515943Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:48.3047109Z",
+                      "name":  "step06-sign.ps1",
+                      "bytes":  119,
+                      "createdUtc":  "2026-11-21T13:02:48.3047109Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:51.5917039Z",
+                      "name":  "step07-publish-tab.ps1",
+                      "bytes":  116,
+                      "createdUtc":  "2026-11-21T13:02:51.5917039Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:52.7117097Z",
+                      "name":  "step07-v2-confirm-publication.ps1",
+                      "bytes":  115,
+                      "createdUtc":  "2026-11-21T13:02:52.7117097Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:53.9555691Z",
+                      "name":  "step07-v2-plan.ps1",
+                      "bytes":  148,
+                      "createdUtc":  "2026-11-21T13:02:53.9555691Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:55.1908045Z",
+                      "name":  "step07-v2-publish.ps1",
+                      "bytes":  151,
+                      "createdUtc":  "2026-11-21T13:02:55.1908045Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:56.3314960Z",
+                      "name":  "step08-actor.ps1",
+                      "bytes":  106,
+                      "createdUtc":  "2026-11-21T13:02:56.3314960Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:57.5630537Z",
+                      "name":  "step08-check-five.ps1",
+                      "bytes":  118,
+                      "createdUtc":  "2026-11-21T13:02:57.5630537Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:58.6896448Z",
+                      "name":  "step08-confirm-warnings.ps1",
+                      "bytes":  157,
+                      "createdUtc":  "2026-11-21T13:02:58.6896448Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:59.8075815Z",
+                      "name":  "step08-create.ps1",
+                      "bytes":  147,
+                      "createdUtc":  "2026-11-21T13:02:59.8070642Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:01.0681860Z",
+                      "name":  "step08-recover.ps1",
+                      "bytes":  157,
+                      "createdUtc":  "2026-11-21T13:03:01.0681860Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:02.1879879Z",
+                      "name":  "step08-recovery-tab.ps1",
+                      "bytes":  116,
+                      "createdUtc":  "2026-11-21T13:03:02.1869843Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:03.3091727Z",
+                      "name":  "step08-status.ps1",
+                      "bytes":  147,
+                      "createdUtc":  "2026-11-21T13:03:03.3091727Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:04.4434807Z",
+                      "name":  "step08-verify.ps1",
+                      "bytes":  156,
+                      "createdUtc":  "2026-11-21T13:03:04.4434807Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:05.7804189Z",
+                      "name":  "step08-warnings.ps1",
+                      "bytes":  149,
+                      "createdUtc":  "2026-11-21T13:03:05.7804189Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:06.9156711Z",
+                      "name":  "step09-audit.ps1",
+                      "bytes":  146,
+                      "createdUtc":  "2026-11-21T13:03:06.9156711Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:08.0449180Z",
+                      "name":  "step09-current.ps1",
+                      "bytes":  148,
+                      "createdUtc":  "2026-11-21T13:03:08.0443925Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:09.2731774Z",
+                      "name":  "step09-mapping-status.ps1",
+                      "bytes":  155,
+                      "createdUtc":  "2026-11-21T13:03:09.2731774Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:10.4390407Z",
+                      "name":  "step09-mapping-verify.ps1",
+                      "bytes":  164,
+                      "createdUtc":  "2026-11-21T13:03:10.4390407Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:12.5373947Z",
+                      "name":  "step09-open-positive.ps1",
+                      "bytes":  132,
+                      "createdUtc":  "2026-11-21T13:03:12.5373947Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:13.7636269Z",
+                      "name":  "step09-recovery-tab.ps1",
+                      "bytes":  116,
+                      "createdUtc":  "2026-11-21T13:03:13.7636269Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:14.8882339Z",
+                      "name":  "step09-sign-tab.ps1",
+                      "bytes":  116,
+                      "createdUtc":  "2026-11-21T13:03:14.8882339Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:44.8827391Z",
+                      "name":  "step1-lib.ps1",
+                      "bytes":  5708,
+                      "createdUtc":  "2026-11-21T13:01:44.8827391Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:16.1498104Z",
+                      "name":  "step10-create-negative.ps1",
+                      "bytes":  4537,
+                      "createdUtc":  "2026-11-21T13:03:16.1498104Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:17.1906851Z",
+                      "name":  "step10-import-negative.ps1",
+                      "bytes":  1326,
+                      "createdUtc":  "2026-11-21T13:03:17.1906851Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:18.3144146Z",
+                      "name":  "step10-observe-negative.ps1",
+                      "bytes":  1203,
+                      "createdUtc":  "2026-11-21T13:03:18.3144146Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:19.5420247Z",
+                      "name":  "step10-parse-negative-once.ps1",
+                      "bytes":  832,
+                      "createdUtc":  "2026-11-21T13:03:19.5420247Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:20.6967040Z",
+                      "name":  "step10-verify-negative-import.ps1",
+                      "bytes":  1623,
+                      "createdUtc":  "2026-11-21T13:03:20.6967040Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:18.3485957Z",
+                      "name":  "step4-ui.ps1",
+                      "bytes":  5940,
+                      "createdUtc":  "2026-11-21T13:02:18.3485957Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:05:36.8346361Z",
+                      "name":  "stop.json",
+                      "bytes":  67,
+                      "createdUtc":  "2026-11-21T13:05:36.8346361Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:02:19.4993664Z",
+                      "name":  "submit-name-split-once.ps1",
+                      "bytes":  879,
+                      "createdUtc":  "2026-11-21T13:02:19.4993664Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:04:29.0250738Z",
+                      "name":  "task-dispatch.claim",
+                      "bytes":  0,
+                      "createdUtc":  "2026-11-21T13:04:29.0250738Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:06:16.4122388Z",
+                      "name":  "terminal-check-0.txt",
+                      "bytes":  4,
+                      "createdUtc":  "2026-11-21T13:06:16.4097482Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:01:46.0360522Z",
+                      "name":  "verify-six.ps1",
+                      "bytes":  3359,
+                      "createdUtc":  "2026-11-21T13:01:46.0360522Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:38.8796032Z",
+                      "name":  "window-metadata.cs",
+                      "bytes":  6489,
+                      "createdUtc":  "2026-11-21T13:03:38.8796032Z"
+                  },
+                  {
+                      "updatedUtc":  "2026-11-21T13:03:52.8119124Z",
+                      "name":  "版本与素材清单.json",
+                      "bytes":  1480,
+                      "createdUtc":  "2026-11-21T13:03:52.8119124Z"
+                  }
+              ],
+    "launchDirectories":  [
+                              "launch-start"
+                          ]
+}

@@ -1,0 +1,43 @@
+{
+    "run":  "r4-round18-20261121-07",
+    "requests":  2,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  7364,
+                                         "startedUtc":  "2026-11-21T13:04:54.2374841Z",
+                                         "exitUtc":  "2026-11-21T13:05:18.4607840Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "create",
+                  "phase":  "native-path",
+                  "code":  "R18_NATIVE_PATH_EDIT_WAIT",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "createDialogCancellation":  "CANCEL_POSTED",
+                  "nativePathDiagnostics":  {
+                                                "editorCount":  1,
+                                                "readyCount":  1,
+                                                "primaryMatchCount":  0,
+                                                "fallbackMatchCount":  0,
+                                                "patternFound":  false,
+                                                "isReadOnly":  null,
+                                                "automationIdCategory":  "UNRECOGNIZED"
+                                            }
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

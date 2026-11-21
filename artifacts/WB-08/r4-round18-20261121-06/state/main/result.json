@@ -1,0 +1,34 @@
+{
+    "run":  "r4-round18-20261121-06",
+    "requests":  2,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  5272,
+                                         "startedUtc":  "2026-11-21T12:39:07.4440262Z",
+                                         "exitUtc":  "2026-11-21T12:39:33.5559313Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "create",
+                  "phase":  "native-path",
+                  "code":  "R18_NATIVE_PATH_EDIT_WAIT",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "createDialogCancellation":  "CANCEL_POSTED"
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -94,7 +95,10 @@ test('07 verifies all ZIP member digests, reproduces the lock and preflights wit
     assert.deepEqual([result.task,result.manifestSha256,result.vmActions],[name,lock,0]);
   }
   assert.throws(()=>assertAuthorization(previous('authorization.json'),lock), /R18_EXPLICIT_APPROVAL_REQUIRED/u);
-  for (const name of ['authorization.json','state']) assert.equal(fs.existsSync(file(name)),false);
+  const preparationCommit = '8213348c3e390912ef34486ab787ae1fefc5360d';
+  const runtime = ['authorization.json','state'].map(name => path.relative(repo,file(name)).replaceAll('\\','/'));
+  assert.equal(execFileSync('git',['ls-tree','-r','--name-only',preparationCommit,'--',...runtime],
+    {cwd:repo,encoding:'utf8'}),'');
 });
 
 test('07 builds the checked chain on its pinned live product and validates replayed scan, resolve and snapshot',async t=>{

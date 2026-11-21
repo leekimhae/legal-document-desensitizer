@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "run": "r18-step03-single-20261121-07",
+  "phase": "chain",
+  "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-07\\step03-tools",
+  "authorization": "HOST_ONLY",
+  "executionScope": "R18_SINGLE_TXT_STEP03",
+  "expectedMaterialCount": 1,
+  "fullR4Allowed": false,
+  "ocrAllowed": false,
+  "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638",
+  "inventory": [
+    {
+      "name": "special-config.json",
+      "bytes": 3846,
+      "sha256": "70a5fd9b20ecb525226ad3725dca195d966d1196298cedc61e3afda6fc6edfcb",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\invoke-checked-step03.ps1",
+      "originSha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a"
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-step03\\verify-dependencies.ps1",
+      "originSha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e"
+    },
+    {
+      "name": "initial-readiness-p3.ps1",
+      "bytes": 16692,
+      "sha256": "0d8ca25c9b9f03423cd796297287cb39390847dda6a004619f1633aee01c7842",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-round18\\initial-readiness-p3.ps1",
+      "originSha256": "0d8ca25c9b9f03423cd796297287cb39390847dda6a004619f1633aee01c7842"
+    },
+    {
+      "name": "readiness-poll.ps1",
+      "bytes": 10951,
+      "sha256": "3a3ac73712ce34c6d989a0d8af200504a467e204eaaebc9cac6e58d2e0da238a",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-round18\\readiness-poll.ps1",
+      "originSha256": "3a3ac73712ce34c6d989a0d8af200504a467e204eaaebc9cac6e58d2e0da238a"
+    },
+    {
+      "name": "runtime-facts-seal.json",
+      "bytes": 1320,
+      "sha256": "aef43a055d220ad6b6bf231d14a2e4a6ba06dcad64e8ee37bc0234f51bd7a899",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "product-bound.json",
+      "bytes": 440,
+      "sha256": "2e55317428246c5beab850b9b02b7eaebfa48b84859456125c0ebd3b794d440d",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "product-launch-intent.json",
+      "bytes": 405,
+      "sha256": "6106d79d829d91b93549e78185458eacc53efa05cd7a8c687aa85eafc48d15c4",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "step01-materials.json",
+      "bytes": 3480,
+      "sha256": "e4b597086fb0037d0497e1a1ec6595d46d87ffa4d8f8173d3ba0f44760b51864",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "parse-proof.json",
+      "bytes": 1137,
+      "sha256": "194a6ee4d5e7003258a096836d3b58e5c11fa2a0288e2a9fde6f7fe0532c4f09",
+      "dependencies": [],
+      "origin": null,
+      "originSha256": null
+    },
+    {
+      "name": "export-settled.ps1",
+      "bytes": 10576,
+      "sha256": "27f8e0f980c6e640c59bf30f8ae5521f4eb69f42d2d23deba2c6b01a2263bf00",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\fixed-revision-02\\transfer\\export-settled.ps1",
+      "originSha256": "ca450f470ef440a1e037fd01b83bb859832ffc9301827d598a4e1c8c63a71a45"
+    },
+    {
+      "name": "load-policy.ps1",
+      "bytes": 2542,
+      "sha256": "be0586e2acf940d0cd2dea5ae25f933cfb578c4e77bcee4c2761f8e7c18b6050",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\load-policy.ps1",
+      "originSha256": "635316dfae285b621d5d4f223a10a30df80cd01da13b02e89966905db9236738"
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "bytes": 1268,
+      "sha256": "3c53b0d6ac15d0aad7f6260b48d5118a70b7670d9226dd23d7c95966c6740f33",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\run-recognition-once.ps1",
+      "originSha256": "5f0b6a498028840f1ac5026e955bddb0c86e0278fc8f671804e56bb1728d370e"
+    },
+    {
+      "name": "read-recognition.ps1",
+      "bytes": 442,
+      "sha256": "7f59a35d24d6efe8dfba458c4deab969858730dc75ace65aa710a20aa5efcea3",
+      "dependencies": [
+        "review-ui.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\fixed-revision-02\\transfer\\read-recognition.ps1",
+      "originSha256": "5aaa52b885bfe3b3820fe3b52c138a0b18e822fde2662cf808ec5a4871ee4370"
+    },
+    {
+      "name": "capture-review.ps1",
+      "bytes": 8151,
+      "sha256": "46a105bfd150a3604daaf5ec41c044544038ef5ddf63b2f0b6de98a2362bdb2d",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\fixed-revision-02\\transfer\\capture-review.ps1",
+      "originSha256": "5f82ace7aae334d1b17c1f3ee906a0a6e638d8ef2098b0eb2b00aab011b56eb5"
+    },
+    {
+      "name": "load-review.ps1",
+      "bytes": 2335,
+      "sha256": "50c10167e8056fe82c4b9694142fe5b9fc1d09ffed7def92a06bbc5557f87a52",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1",
+        "group-preparation.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\load-review.ps1",
+      "originSha256": "bd55e9ff57c428ae4b51ab41f9f230f1d9d2ec6c10f0f7d6b8355f4428c16753"
+    },
+    {
+      "name": "generate-groups-once.ps1",
+      "bytes": 4691,
+      "sha256": "6774ef2a2b03cd16f604712a8ba192051d891a2f6fe013ca7b787e529ecaed95",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1",
+        "group-preparation.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\generate-groups-once.ps1",
+      "originSha256": "fc7ddd6de6d314b00dba9292a3250115f13116c67b04212b7e603acc83e0c050"
+    },
+    {
+      "name": "read-resolve.ps1",
+      "bytes": 1096,
+      "sha256": "9f5fa80a007b5beddae2cf53f3e922467bf7e5d76a38143168dfadc364317067",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-round18\\read-resolve.ps1",
+      "originSha256": "009d549ea4c58f648b6ed6b826cd4ac3a1f03f0ae687b4bb1b5299c4f746d7ca"
+    },
+    {
+      "name": "refresh-review-only.ps1",
+      "bytes": 1937,
+      "sha256": "30309ef108e925f7c3b0da953754cc3bc8fad4e8f30e578400c5e242531d749b",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\refresh-review-only.ps1",
+      "originSha256": "2e90252f3d159133108fd959396056addceda65edabc4f7601ae3f1be83cef3f"
+    },
+    {
+      "name": "controls.ps1",
+      "bytes": 19743,
+      "sha256": "80b52f21a33bb8961ad33f76d464c2523b9d6effd2b259224ec8ce76c85d75f0",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\fixed-revision-02\\transfer\\controls.ps1",
+      "originSha256": "94d17089a328f11bb2de7180ce4bc7e61fde63e94b9d6112efadb5a5129adad6"
+    },
+    {
+      "name": "review-ui.ps1",
+      "bytes": 36804,
+      "sha256": "324a3b61de265ea247bbc7214a035c8263e62da6c1003283140468a80f85a99f",
+      "dependencies": [
+        "controls.ps1",
+        "round-bindings.ps1"
+      ],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\review-ui.ps1",
+      "originSha256": "f56ec3c699197ffc35668522617ed54d57458c1b18ad46ad5ff8230b6ac84b9b"
+    },
+    {
+      "name": "round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "904b530e2788e1a96526db053d15afd29a444ed4ca1b677e211bf7e0733df988",
+      "dependencies": [],
+      "origin": "artifacts\\WB-08\\step03-chain-20261116\\check-01\\fixed-revision-02\\transfer\\round-bindings.ps1",
+      "originSha256": "0160a8de5614ac36ce91941905a3a0a97517e99fee5d9cf56115b820d1061435"
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "bytes": 3250,
+      "sha256": "200e44239b6acba2e7817adf77b7ff416ad9bb2142bbd2318e55f37a3c8f3a5c",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\step03-assertions.ps1",
+      "originSha256": "93006c3be01dee5da844027c0674dfba9f72b7a3437dadbc1cec07f46cfbdfad"
+    },
+    {
+      "name": "group-preparation.ps1",
+      "bytes": 13790,
+      "sha256": "b70cce68b69d301bedf910d54e59a57e0a64bbd04e7630b1b36e7a138d6ddde0",
+      "dependencies": [],
+      "origin": "tools\\wb08\\r4-step03\\scripts\\group-preparation.ps1",
+      "originSha256": "ee0dbd27a5326ecc018266784709d10151bb6aa90165dcfc23a040834d697bca"
+    }
+  ],
+  "calls": {
+    "exportSettled": {
+      "entryFile": "export-settled.ps1",
+      "bootstrapSha256": "8d754e1c87595c90f0ed47066be711ee04469c6de529b38ee78ffb8fbdb54d03",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "categories": {
+      "entryFile": "load-policy.ps1",
+      "bootstrapSha256": "0eb3cb9fa230bc1f9b7df73dfd2c7d17d94d4498103280158638e1e16066ec68",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "detect": {
+      "entryFile": "run-recognition-once.ps1",
+      "bootstrapSha256": "9afee8f45e8094008989a684074b2bb33eb45e78b91c754c21a3af5a21fd0bf1",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "recognize": {
+      "entryFile": "read-recognition.ps1",
+      "bootstrapSha256": "08d65bdda38129c23c0c7d4bc444eaffa0f79e0acc626a8844bd8ee8953a813a",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "capture": {
+      "entryFile": "capture-review.ps1",
+      "bootstrapSha256": "69926e06f4b67f65d91b2324227c2de8fc9f0a817a45b4060c6acc541ac5f964",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "review": {
+      "entryFile": "load-review.ps1",
+      "bootstrapSha256": "f17740ba8f2b22ed5fad690a5245e4201812c50b756a636452e7b0236b6dedfe",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "group": {
+      "entryFile": "generate-groups-once.ps1",
+      "bootstrapSha256": "570ea4e4ed0cb83b1838576dd806db3ec07bc5d5eb6ef9b531d0a2cf59af874d",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "resolve": {
+      "entryFile": "read-resolve.ps1",
+      "bootstrapSha256": "d4c8e3f52132eda2e0c641d125b9114e700c7dee1abbb74455afcb0998779b76",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    },
+    "snapshot": {
+      "entryFile": "refresh-review-only.ps1",
+      "bootstrapSha256": "d216ab040ce9a349d1d334f61ce9da4ad71f59544cf32722284d3590e2a36b75",
+      "manifestSha256": "e485d3126620e026f708c12e5b3c013164ab4939e1e164b26cba9d5f39e72638"
+    }
+  },
+  "auditors": {
+    "audit.mjs": "2aaee930ba240382cd0064abdeb86de3b2e786b8014d8aa798a85a3bba4895c3",
+    "seal-runtime.mjs": "aa6a96a16d0f0fc8a5cabe2a54999153b7c57984479c2e00589787f4f736b886",
+    "snapshot-render-verifier.mjs": "b0fab6d6327ee7240f5c07186c88e55a452b5d9ea6045f296b659d6efc30a677"
+  }
+}

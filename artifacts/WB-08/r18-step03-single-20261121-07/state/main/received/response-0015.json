@@ -1,0 +1,114 @@
+{
+    "run":  "r18-step03-single-20261121-07",
+    "id":  "observeParse",
+    "files":  [
+                  {
+                      "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-07\\product-bound.json",
+                      "bytes":  440,
+                      "sha256":  "2e55317428246c5beab850b9b02b7eaebfa48b84859456125c0ebd3b794d440d"
+                  },
+                  {
+                      "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-07\\product-launch.intent.json",
+                      "bytes":  405,
+                      "sha256":  "6106d79d829d91b93549e78185458eacc53efa05cd7a8c687aa85eafc48d15c4"
+                  },
+                  {
+                      "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-07\\step01-materials.json",
+                      "bytes":  3480,
+                      "sha256":  "e4b597086fb0037d0497e1a1ec6595d46d87ffa4d8f8173d3ba0f44760b51864"
+                  },
+                  {
+                      "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-07\\parse-proof.json",
+                      "bytes":  1137,
+                      "sha256":  "194a6ee4d5e7003258a096836d3b58e5c11fa2a0288e2a9fde6f7fe0532c4f09"
+                  }
+              ],
+    "report":  {
+                   "utc":  "2026-11-21T04:53:34.3514079Z",
+                   "workspaceId":  "aeb25d39-1ea7-42f8-9d34-5d6433b198c1",
+                   "workspaceSeen":  true,
+                   "productPid":  9960,
+                   "page02":  true,
+                   "status":  [
+                                  "本批解析已结束，请查看每份结果。"
+                              ],
+                   "errors":  [
+
+                              ],
+                   "cancelControl":  [
+
+                                     ],
+                   "fileCountWithRoute":  1,
+                   "routeCount":  1,
+                   "materials":  [
+                                     {
+                                         "name":  "01-同名甲-合成.txt",
+                                         "materialId":  "0b5f8017-f720-4450-b8ce-876c3b457b93",
+                                         "ui":  [
+                                                    "01-同名甲-合成.txtTXT · 解析完成重新解析高级解析选项解析完成查看解析详情与质量报告解析历史（1 次）"
+                                                ],
+                                         "routes":  [
+                                                        {
+                                                            "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\aeb25d39-1ea7-42f8-9d34-5d6433b198c1\\02_解析中间产物\\ec40ef00-0fec-4335-9cd1-80eebb2011fa\\route.json",
+                                                            "routeSha256":  "42e5912e3e721bb7b90228b218baa7a75f0b08a942328273975c3193db4f8beb",
+                                                            "routeJobId":  "ec40ef00-0fec-4335-9cd1-80eebb2011fa",
+                                                            "sourceMatches":  true,
+                                                            "status":  "succeeded",
+                                                            "errorCode":  null,
+                                                            "failureStage":  null,
+                                                            "finalEngine":  "markitdown",
+                                                            "completedAt":  "2026-11-21T04:53:26.962Z",
+                                                            "durationMs":  58041,
+                                                            "attempts":  [
+                                                                             {
+                                                                                 "engine":  "markitdown",
+                                                                                 "engineVersion":  "0.1.7",
+                                                                                 "durationMs":  57904,
+                                                                                 "status":  "succeeded",
+                                                                                 "jobId":  "3c55d57b-d326-4dc9-b06a-a8a46bb22f32"
+                                                                             }
+                                                                         ],
+                                                            "artifact":  {
+                                                                             "jobId":  "3c55d57b-d326-4dc9-b06a-a8a46bb22f32",
+                                                                             "output":  "document.md",
+                                                                             "sha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                                             "bytes":  212
+                                                                         },
+                                                            "resultPath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\aeb25d39-1ea7-42f8-9d34-5d6433b198c1\\02_解析中间产物\\3c55d57b-d326-4dc9-b06a-a8a46bb22f32\\document.md",
+                                                            "resultSha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                            "resultBytes":  212,
+                                                            "resultVerified":  true
+                                                        }
+                                                    ]
+                                     }
+                                 ],
+                   "navigation":  {
+                                      "activation":  {
+                                                         "utc":  "2026-11-21T04:52:19.5610752Z",
+                                                         "workspaceId":  "aeb25d39-1ea7-42f8-9d34-5d6433b198c1",
+                                                         "button":  "解析全部待处理（1）",
+                                                         "materialIds":  [
+                                                                             "0b5f8017-f720-4450-b8ce-876c3b457b93"
+                                                                         ],
+                                                         "intendedActivations":  1
+                                                     },
+                                      "liveText":  "正在批量解析；切换页面后任务仍会继续。",
+                                      "liveUtc":  "2026-11-21T04:52:19.6107669Z",
+                                      "leftAt":  null,
+                                      "reviewHeading":  null,
+                                      "reviewObservedAt":  null,
+                                      "returnedAt":  null,
+                                      "recognizeHeading":  null,
+                                      "recognizeObservedAt":  null,
+                                      "statusAfterReturn":  null,
+                                      "statusObservedAt":  null,
+                                      "error":  null,
+                                      "status":  "NOT_EXECUTED",
+                                      "reason":  "SPECIAL_STAY02_NO_OCR_NO03",
+                                      "remainedOnPage":  "02"
+                                  },
+                   "specialStatus":  "TXT_PARSE_PASS_NO_OCR"
+               },
+    "phase":  "basic",
+    "index":  15
+}

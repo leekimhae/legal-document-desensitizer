@@ -508,6 +508,22 @@ test('WB08 R18 run 07 navigation links the candidate and the local-only preparat
     receipt.guest.additionalRoots,receipt.guest.protectionPaths],[0,0,0,80,977]);
 });
 
+test('WB08 R18 run 07 guest report links the installed candidate, execution and protection evidence', () => {
+  const report = 'verification/WB08-R18-第3步单材料客机专项07-20261121.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md'])
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  const directory = 'artifacts/WB-08/r18-step03-single-20261121-07/';
+  const body = read('docs/'+report);
+  for (const name of ['candidate-install-verification.json','execution-verification.json','state/main/protection-comparison.json']) {
+    const file = directory+name;
+    assert.ok(body.includes('](../../'+file+')'));
+    assert.equal(execFileSync('git',['ls-files','--',file],{cwd:root,encoding:'utf8'}).trim(),file);
+  }
+  const execution = JSON.parse(read(directory+'execution-verification.json'));
+  assert.equal(execution.main.verdict,JSON.parse(read(directory+'state/main/received/result.json')).status);
+  assert.ok(body.includes(execution.manifestSha256));
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

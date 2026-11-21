@@ -493,6 +493,21 @@ test('WB08 R18 navigation links the run 06 guest outcome and its protection comp
   assert.ok(body.includes('](WB08-R18-第3步单材料客机专项06准备-20261120.md)'));
 });
 
+test('WB08 R18 run 07 navigation links the candidate and the local-only preparation receipt', () => {
+  const report = 'verification/WB08-R18-第3步单材料客机专项07准备-20261121.md';
+  for (const name of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md'])
+    assert.ok(read('docs/'+name).includes(']('+report+')'));
+  const directory = 'artifacts/WB-08/r18-step03-single-20261121-07/';
+  const receipt = JSON.parse(read(directory+'local-preflight.json'));
+  const candidate = JSON.parse(read(directory+'candidate.json'));
+  const text = read('docs/'+report);
+  assert.equal(receipt.manifestSha256,read(directory+'manifest.sha256').trim());
+  for (const value of [candidate.sha256,candidate.payloadManifestSha256,receipt.manifestSha256,receipt.task,receipt.networkTask])
+    assert.ok(text.includes(value),value);
+  assert.deepEqual([receipt.vmActions,receipt.mainPreflight.vmActions,receipt.networkPreflight.vmActions,
+    receipt.guest.additionalRoots,receipt.guest.protectionPaths],[0,0,0,80,977]);
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

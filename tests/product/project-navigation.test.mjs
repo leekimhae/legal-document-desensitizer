@@ -179,6 +179,23 @@ test('candidate 08 run 06 execution links the edit wait fault and verified scope
   }
 });
 
+test('candidate 08 run 07 links the editor diagnostics and the audited no-action preparation', () => {
+  const report='verification/WB08-R4-候选08完整复测07准备-20261121.md';
+  for(const name of ['项目导航','产品设计与分阶段任务书','操作日志']){
+    assert.ok(read('docs/'+name+'.md').includes(']('+report+')'));
+  }
+  const dir='artifacts/WB-08/r4-round18-20261121-07/';
+  const receipt=JSON.parse(read(dir+'local-preflight.json'));
+  const text=read('docs/'+report);
+  assert.equal(receipt.vmActions,0);
+  assert.equal(receipt.closeout.run06.remaining,false);
+  assert.equal(receipt.closeout.run06.networkRemaining,false);
+  assert.ok(text.includes(receipt.manifestSha256));
+  for(const file of ['manifest.json','local-preflight.json','src/native-path.ps1']){
+    assert.ok(text.includes('](../../'+dir+file+')'));
+  }
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

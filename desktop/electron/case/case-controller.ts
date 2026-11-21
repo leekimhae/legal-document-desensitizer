@@ -233,14 +233,20 @@ export function createCaseController(deps: CaseControllerDeps) {
     }
   }
 
+  function defaultCasePolicy() {
+    return sensitivePolicySchema.parse({
+      policyVersion: catalogue.policyVersion,
+      enabled: catalogue.categories.map((entry) => entry.id),
+    });
+  }
+
   async function handlePolicyGet(workspaceId: string) {
     const caseRoot = await caseRootOf(workspaceId);
     return await withCaseLock(caseRoot, async (broker) => {
       const stored = await readCommitted(broker, caseRoot, 'policy.set');
       if (stored.kind === 'refused') throw new CaseRefusal(stored.code);
       if (stored.kind === 'none') {
-        const policy = sensitivePolicySchema.parse({ policyVersion: catalogue.policyVersion,
-          enabled: catalogue.categories.map((entry) => entry.id) });
+        const policy = defaultCasePolicy();
         return { policy, revision: 1, policyDigest: sha256(canonical(policy)) };
       }
       const policy = sensitivePolicySchema.parse(stored.container.payload);
@@ -273,8 +279,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         const current = await readCommitted(broker, caseRoot, 'policy.set');
         if (current.kind === 'refused') throw new CaseRefusal(current.code);
         const onDisk = current.kind === 'none'
-          ? sha256(canonical(sensitivePolicySchema.parse({ policyVersion: catalogue.policyVersion,
-            enabled: catalogue.categories.map((entry) => entry.id) })))
+          ? sha256(canonical(defaultCasePolicy()))
           : current.container.resultPayload.policyDigest as string;
         if (onDisk !== input.expectedPolicyDigest) throw new CaseRefusal('SENSITIVE_POLICY_STALE');
         const revision = (current.kind === 'none' ? 0 : current.container.resultPayload.revision as number) + 1;
@@ -308,7 +313,10 @@ export function createCaseController(deps: CaseControllerDeps) {
       // now", which is a comparison against the policy product, not against a
       // remembered value.
       const policy = await readCommitted(broker, caseRoot, 'policy.set');
-      const policyDigest = policy.kind === 'ok' ? policy.container.resultPayload.policyDigest as string : null;
+      if (policy.kind === 'refused') return { receipt, stale: true };
+      const policyDigest = policy.kind === 'none'
+        ? sha256(canonical(defaultCasePolicy()))
+        : policy.container.resultPayload.policyDigest as string;
       const receiptPolicy = stored.container.resultPayload.policyDigest as string | undefined;
       return { receipt, stale: policyDigest === null || receiptPolicy !== policyDigest };
     });
@@ -668,8 +676,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     const stored = await readCommitted(broker, caseRoot, 'policy.set');
     if (stored.kind === 'refused') throw new CaseRefusal(stored.code);
     if (stored.kind === 'none') {
-      const policy = sensitivePolicySchema.parse({ policyVersion: catalogue.policyVersion,
-        enabled: catalogue.categories.map((entry) => entry.id) });
+      const policy = defaultCasePolicy();
       if (expected !== null && sha256(canonical(policy)) !== expected) throw new CaseRefusal('SENSITIVE_POLICY_STALE');
       return policy;
     }

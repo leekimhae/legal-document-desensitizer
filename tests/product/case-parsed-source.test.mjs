@@ -58,7 +58,16 @@ const hooks = registerHooks({ load(url, context, next) {
   if (url.endsWith('/desktop/electron/paths/native-broker.ts')) return { format: 'module', shortCircuit: true,
     source: 'export const NativePathBroker=globalThis.caseParsedSourceBoundaryBroker; export const PathError=globalThis.caseParsedSourceBoundaryPathError; export async function withNativePaths(work){const b=new NativePathBroker();try{return await work(b);}finally{await b.close();}}' };
   if (url.endsWith('/desktop/electron/import/import-store.ts')) return { format: 'module', shortCircuit: true,
-    source: `export async function importedInputs(store,id){const f=globalThis[${JSON.stringify(stateKey)}];if(id!==f.workspaceId)throw Error('workspace binding');return f.inputs;}` };
+    source: `export async function importedInputs(store, id, selected) {
+      const f = globalThis[${JSON.stringify(stateKey)}];
+      if (store !== f.store) throw Error('workspace binding');
+      return importedInputsInTransaction(f.caseRoot, id, selected);
+    }
+    export async function importedInputsInTransaction(caseRoot, id, selected) {
+      const f = globalThis[${JSON.stringify(stateKey)}];
+      if (id !== f.workspaceId || caseRoot !== f.caseRoot) throw Error('workspace binding');
+      return selected ? f.inputs.filter(input => selected.has(input.materialId)) : f.inputs;
+    }` };
   return next(url, context);
 } });
 const { caseDocuments, EngineRefusal } = await import(pathToFileURL(join(repo, 'desktop/electron/case/engine-session.ts')).href);

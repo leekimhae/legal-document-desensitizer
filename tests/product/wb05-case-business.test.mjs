@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {makeCase,makeController,send,defaultPolicy,digestOf,scanRequest,resolveRunRequest,
  sealRequest,PASSPHRASE,prepareSid,grantRecoveryRoot,root} from './fixtures/case-engine-chain.mjs';
 import {withRegisteredCaseStorage} from '../../desktop/electron/case/case-storage.ts';
-import {readCommitted,CASE_ARTIFACTS} from '../../desktop/electron/case/commit-store.ts';
+import {readCommitted,withCaseLock,CASE_ARTIFACTS} from '../../desktop/electron/case/commit-store.ts';
 import {reviewContextDigest} from '../../desktop/shared/review-context.ts';
 import {decisionTrailDigest} from '../../desktop/shared/decision-contract.ts';
 import {caseRequestSchema} from '../../desktop/shared/case-contract.ts';
@@ -36,6 +36,65 @@ test('WB05 v2 controller refuses a deleted generation ledger and recovers only w
  const path=join(f.caseRoot,'04_审计与恢复/state-v2/.idempotency.v2.jsonl'),raw=await readFile(path);await rm(path);
  const response=await send(controller,request(f,'policy.get'));assert.equal(response.ok,false);assert.equal(response.error.code,'IDEMPOTENCY_LEDGER_INVALID');
  await writeFile(path,raw);assert.equal((await ok(controller,request(f,'policy.get'))).policyDigest,initial.policyDigest);
+});
+
+test('a fresh v2 case uses the default policy through scan, resolve and review', async t => {
+  const f = await fixture(t);
+  const recovery = join(f.base, 'recovery');
+  await mkdir(recovery);
+  grantRecoveryRoot(recovery, prepareSid(randomUUID(), root, recovery));
+  const controller = await makeController(f);
+  const initial = await ok(controller, request(f, 'policy.get'));
+  assert.equal(initial.policyDigest, digestOf(defaultPolicy()));
+  assert.deepEqual(await ok(controller, request(f, 'scan.receipt')), { receipt: null, stale: true });
+
+  const {policyDigest, ...receipt} = await ok(controller, scanRequest(f, {policyDigest:initial.policyDigest}));
+  assert.equal(policyDigest, initial.policyDigest);
+  assert.deepEqual(await ok(controller, request(f, 'scan.receipt')), { receipt, stale: false });
+
+  const resolution = await ok(controller, resolveRunRequest(f, digestOf(receipt)));
+  assert.deepEqual(await ok(controller, request(f, 'resolve.receipt')), resolution);
+  const snapshot = await ok(controller, request(f, 'review.snapshot'));
+  assert.deepEqual(snapshot.listing, await ok(controller, request(f, 'review.list')));
+  await withRegisteredCaseStorage(await f.store.storageContext(f.workspaceId), async broker => {
+    assert.deepEqual(await readCommitted(broker, f.caseRoot, 'policy.set'), {kind:'none'});
+  });
+
+  const changed = await ok(controller, request(f, 'policy.set', {
+    clientToken: randomUUID(),
+    expectedPolicyDigest: policyDigest,
+    policy: { ...initial.policy, enabled: initial.policy.enabled.slice(1) },
+  }));
+  assert.notEqual(changed.policyDigest, policyDigest);
+  assert.deepEqual(await ok(controller, request(f, 'scan.receipt')), { receipt, stale: true });
+});
+
+test('a refused policy cannot make a readable default-policy scan current', async t => {
+  const f = await makeCase('Legacy case with an unreadable policy');
+  t.after(f.cleanup);
+  const recovery = join(f.base, 'recovery');
+  await mkdir(recovery);
+  grantRecoveryRoot(recovery, prepareSid(randomUUID(), root, recovery));
+  const controller = await makeController(f);
+  const initial = await ok(controller, request(f, 'policy.get'));
+  const saved = await ok(controller, request(f, 'policy.set', {
+    clientToken: randomUUID(),
+    expectedPolicyDigest: initial.policyDigest,
+    policy: initial.policy,
+  }));
+  const {policyDigest, ...receipt} = await ok(controller, scanRequest(f, {policyDigest:saved.policyDigest}));
+  assert.equal(policyDigest, initial.policyDigest);
+  assert.deepEqual(await ok(controller, request(f, 'scan.receipt')), { receipt, stale: false });
+
+  // In legacy storage these artifacts are read independently. Damage only the
+  // policy so scan.receipt must distinguish a refused policy from an absent one.
+  await writeFile(join(f.caseRoot, CASE_ARTIFACTS['policy.set']), '{');
+  await withCaseLock(f.caseRoot, async broker => {
+    assert.equal((await readCommitted(broker, f.caseRoot, 'scan.run')).kind, 'ok');
+    assert.deepEqual(await readCommitted(broker, f.caseRoot, 'policy.set'),
+      {kind:'refused',code:'IDEMPOTENCY_LEDGER_INVALID'});
+  });
+  assert.deepEqual(await ok(controller, request(f, 'scan.receipt')), { receipt, stale: true });
 });
 
 test('WB05 v2 real isolated scan resolve seal and review append actions share registered state',async t=>{

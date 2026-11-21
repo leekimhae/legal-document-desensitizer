@@ -1,0 +1,71 @@
+{
+  "kind": "LOCAL_PREPARATION_ONLY",
+  "run": "r4-round18-20261121-04",
+  "manifestSha256": "a4f4d8b08e7260aa8a6f5f9fe9343c28c0fc103d1c2ac27d689800a03164362c",
+  "network": {
+    "run": "r4-round18-20261121-04",
+    "task": "WB08-R4-ROUND18-NETWORK-20261121-04",
+    "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-network-20261121-04",
+    "manifestSha256": "a4f4d8b08e7260aa8a6f5f9fe9343c28c0fc103d1c2ac27d689800a03164362c",
+    "vmActions": 0
+  },
+  "main": {
+    "run": "r4-round18-20261121-04",
+    "task": "WB08-R4-ROUND18-20261121-04",
+    "manifestSha256": "a4f4d8b08e7260aa8a6f5f9fe9343c28c0fc103d1c2ac27d689800a03164362c",
+    "vmActions": 0,
+    "steps": 113,
+    "protection": {
+      "host": {
+        "roots": 55,
+        "files": 12245,
+        "directories": 877,
+        "flatEvidenceFiles": 109,
+        "sha256": "1a7fbffc4ba97bab2e96b85d42168e2177152c681cf4797fef571a4eb24635b0"
+      },
+      "guest": {
+        "additionalRoots": 93,
+        "protectionPaths": 999,
+        "flatEvidenceFiles": 10,
+        "absentPaths": 3
+      }
+    }
+  },
+  "closeout": {
+    "commit": "d999c2f0f6b3bb7afadd50787159d0123338c321",
+    "verifiedBindings": 96,
+    "remaining": false,
+    "verdict": "PASS",
+    "frozenR17": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850",
+    "run01": {
+      "commit": "6a299cbfdf49a593eaec15761ed94317b64a80e0",
+      "networkRemaining": false,
+      "mainRemaining": false,
+      "mainDispatches": 0,
+      "evidenceBindings": 27
+    },
+    "run02": {
+      "commit": "6ece100df621810d215e59ba1b95dde079be5f2c",
+      "executionCommit": "3be08ecbe0e67a36427ac2d6d590d15cd3f184cd",
+      "remaining": false,
+      "starts": 0,
+      "closeStatus": "NOT_STARTED",
+      "xmlSha256": "c2ff8d60aba1f1040eff3c83cae49ea186c38b7c3a6537c00d14cb7538bcb5e7",
+      "evidenceBindings": 329
+    },
+    "run03": {
+      "commit": "5610d5436bc81bb86e7927d0b4dfea349b6b1f35",
+      "executionCommit": "168fef3b756e148abc4ebf87d45c19067cd3d3d4",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "a816ce34a3ffb4d73d6e96082a803e00406721043bcd1f80277d11b269f96947",
+      "evidenceBindings": 202
+    }
+  },
+  "transportFactoryOrBrokerCalls": 0,
+  "vmActions": 0,
+  "authorizationPresent": false,
+  "statePresent": false
+}

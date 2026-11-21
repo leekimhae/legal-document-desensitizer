@@ -88,6 +88,21 @@ test('candidate 08 run 03 execution links measured snapshots and the unresolved 
   assert.ok(text.includes('close.status=UNKNOWN'));
 });
 
+test('candidate 08 run 04 links local preparation and the completed run 03 closeout', () => {
+  const report='verification/WB08-R4-候选08完整复测04准备-20261121.md';
+  for (const name of ['项目导航','产品设计与分阶段任务书','操作日志']) {
+    assert.ok(read('docs/'+name+'.md').includes(']('+report+')'));
+  }
+  const dir='artifacts/WB-08/r4-round18-20261121-04/';
+  const receipt=JSON.parse(read(dir+'local-preflight.json'));
+  const text=read('docs/'+report);
+  assert.equal(receipt.closeout.run03.remaining,false);
+  assert.equal(receipt.vmActions,0);
+  assert.ok(text.includes(receipt.manifestSha256));
+  assert.ok(text.includes('](../../'+dir+'local-preflight.json)'));
+  assert.ok(text.includes('](../../'+dir+'src/create-flow.ps1)'));
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

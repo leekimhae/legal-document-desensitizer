@@ -98,3 +98,23 @@ test('recovery bytes belong to this launch and the guest packet passed integrity
   assert.equal(Object.keys(packet.members).length,summary.guestPacket.members);
   assert.equal(packet.members['launch-start/start.claim.json'].bytes,132);
 });
+
+test('manual confirmation authorizes only the scoped administrative unregister', () => {
+  const manual = json('closeout/manual-close-confirmation.json');
+  const closeout = json('closeout/administrative-closeout.json');
+  const cleanup = json('closeout/cleanup.json');
+  const xml = bytes('closeout/task.xml');
+  assert.deepEqual(manual,{run:summary.run,task:summary.main.task,source:'USER_CONFIRMED_THIS_TURN',
+    windowClosed:true,originalCloseStatus:'UNKNOWN',forceUsed:false});
+  assert.equal(closeout.manualCloseSha256,sha256(bytes('closeout/manual-close-confirmation.json')));
+  assert.equal(closeout.terminalSha256,sha256(bytes('state/main/result.json')));
+  assert.equal(closeout.manifestSha256,summary.manifestSha256);
+  assert.equal(closeout.task,summary.main.task);
+  assert.equal(closeout.remaining,false);
+  assert.deepEqual([closeout.addedLaunches,closeout.addedSamples,closeout.addedCloseCalls,closeout.forceUsed],[0,0,0,false]);
+  assert.deepEqual(cleanup,{task:manual.task,remaining:false,forceUsed:false,xmlSha256:sha256(xml)});
+  assert.equal(closeout.xmlSha256,cleanup.xmlSha256);
+  assert(xml.toString('utf8').includes('<URI>\\'+manual.task+'</URI>'));
+  assert.doesNotMatch(bytes('closeout/export.ps1').toString(),/Unregister-ScheduledTask/);
+  assert.match(bytes('closeout/unregister.ps1').toString(),/R18_ADMIN_XML_DRIFT[\s\S]+Unregister-ScheduledTask/);
+});

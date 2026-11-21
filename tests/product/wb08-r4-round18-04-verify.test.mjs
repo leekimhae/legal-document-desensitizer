@@ -37,7 +37,7 @@ test('one approved manifest binds the ready bridge, each single dispatch and all
   assert.equal(main('verified.json').manifestSha256,checksum);
 });
 
-test('exiting on the first fault leaves the unresolved main task registered and the network task absent', () => {
+test('the execution readback leaves the unresolved main task registered and the network task absent', () => {
   validateOfflineResult(offline);
   const cleanup=json('state/network/cleanup.json');
   assert.deepEqual(cleanup,{task:summary.network.task,remaining:false,forceUsed:false,
@@ -52,6 +52,29 @@ test('exiting on the first fault leaves the unresolved main task registered and 
   assert.deepEqual(terminal.closes,[{status:'UNKNOWN',closeCalls:1,normalCloseRequested:false,
     forceUsed:false,exitProof:null,remainingChecked:false,remaining:[]}]);
   assert(!existsSync(new URL('state/main/cleanup.claim',dir)));
+});
+
+test('after the user closed both windows only the exact main task was unregistered', () => {
+  const manual=json('closeout/manual-close-confirmation.json');
+  const closeout=json('closeout/administrative-closeout.json');
+  const xml=bytes('closeout/task.xml');
+  const cleanup=bytes('closeout/cleanup.json');
+  assert.deepEqual(manual,{run:summary.run,task:summary.main.task,source:'USER_CONFIRMED_THIS_TURN',
+    modalClosed:true,windowClosed:true,originalCloseStatus:'UNKNOWN',forceUsed:false});
+  assert.equal(closeout.remaining,false);
+  assert.equal(closeout.forceUsed,false);
+  assert.equal(closeout.previousCloseStatus,'UNKNOWN');
+  assert.deepEqual([closeout.addedLaunches,closeout.addedSamples,closeout.addedCloseCalls],[0,0,0]);
+  assert.equal(closeout.terminalSha256,summary.evidence['state/main/result.json']);
+  assert.equal(closeout.manualCloseSha256,sha256(bytes('closeout/manual-close-confirmation.json')));
+  assert.equal(closeout.xmlSha256,sha256(xml));
+  assert.equal(closeout.cleanupSha256,sha256(cleanup));
+  assert.deepEqual(JSON.parse(cleanup),{task:summary.main.task,remaining:false,forceUsed:false,xmlSha256:sha256(xml)});
+  assert(xml.toString('utf8').includes('<URI>\\'+summary.main.task+'</URI>'));
+  assert(xml.toString('utf8').includes('<LogonType>InteractiveToken</LogonType>'));
+  assert.doesNotMatch(xml.toString('utf8'),/<RunLevel>HighestAvailable<\/RunLevel>/u);
+  assert.match(bytes('closeout/unregister.ps1').toString(),/Unregister-ScheduledTask -TaskName \$n -TaskPath/u);
+  assert.doesNotMatch(bytes('closeout/unregister.ps1').toString(),/Start-ScheduledTask|Start-Process|Stop-Process|CloseMainWindow/u);
 });
 
 test('B01 terminates at the dialog wait with a closed receipt and the later checks are unobserved', () => {

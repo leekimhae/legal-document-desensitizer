@@ -12,6 +12,22 @@ const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/WorkBud
   'docs/superpowers/specs/2026-10-07-wb05-content-activation-design.md',
   'docs/superpowers/plans/2026-10-07-wb05-generation-store.md'];
 
+test('candidate 08 full R4 preparation links its locked manifest and zero-action receipt', () => {
+  const report = 'verification/WB08-R4-候选08完整复测准备-20261121.md';
+  for (const entry of ['项目导航', '产品设计与分阶段任务书', '操作日志']) {
+    assert.ok(read('docs/' + entry + '.md').includes('](' + report + ')'));
+  }
+  const directory = 'artifacts/WB-08/r4-round18-20261121-01/';
+  const receipt = JSON.parse(read(directory + 'local-preflight.json'));
+  const text = read('docs/' + report);
+  for (const name of ['manifest.json', 'local-preflight.json', 'plan.mjs']) {
+    assert.ok(text.includes('](../../' + directory + name + ')'));
+  }
+  assert.equal(receipt.vmActions, 0);
+  assert.equal(receipt.manifestSha256, createHash('sha256').update(readFileSync(resolve(root, directory + 'manifest.json'))).digest('hex'));
+  assert.ok(text.includes(receipt.manifestSha256));
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

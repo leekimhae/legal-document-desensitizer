@@ -1,0 +1,27 @@
+{
+    "run":  "r4-round18-20261121-04",
+    "requests":  2,
+    "closes":  [
+                   {
+                       "status":  "UNKNOWN",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  false,
+                       "forceUsed":  false,
+                       "exitProof":  null,
+                       "remainingChecked":  false,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "create",
+                  "phase":  "dialog-wait",
+                  "code":  "R18_CREATE_DIALOG_WAIT_FAILED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "createDialogCancellation":  "DIALOG_ABSENT"
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

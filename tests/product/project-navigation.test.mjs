@@ -28,6 +28,16 @@ test('candidate 08 full R4 preparation links its locked manifest and zero-action
   assert.ok(text.includes(receipt.manifestSha256));
 });
 
+test('candidate 08 full R4 execution distinguishes offline PASS from the undispatched main run', () => {
+  const report = 'verification/WB08-R4-候选08完整复测-20261121.md';
+  for (const name of ['项目导航', '产品设计与分阶段任务书', '操作日志']) {
+    assert.ok(read('docs/' + name + '.md').includes('](' + report + ')'));
+  }
+  const text = read('docs/' + report);
+  assert.ok(text.includes('close.status=NOT_STARTED'));
+  assert.ok(text.includes('execution-verification.json'));
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

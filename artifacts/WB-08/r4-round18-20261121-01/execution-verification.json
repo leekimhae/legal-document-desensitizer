@@ -1,0 +1,79 @@
+{
+  "run": "r4-round18-20261121-01",
+  "manifestSha256": "ff637868335b5362a3e6f08060c4004c5bb1b818ee50e29bed78a7c0a0f46a70",
+  "verdict": "STOPPED_BEFORE_MAIN_DISPATCH",
+  "bridge": {
+    "state": "READY",
+    "verifiedUtc": "2026-11-21T06:37:16.933Z",
+    "expiresAt": "2026-11-21T18:34:30.2830996+08:00"
+  },
+  "network": {
+    "task": "WB08-R4-ROUND18-NETWORK-20261121-01",
+    "status": "R18_OFFLINE_CONTEXT_PASS",
+    "dispatches": 1,
+    "remaining": false,
+    "forceUsed": false
+  },
+  "main": {
+    "task": "WB08-R4-ROUND18-20261121-01",
+    "dispatches": 0,
+    "starts": 0,
+    "closeCalls": 0,
+    "closeStatus": "NOT_STARTED",
+    "remaining": false,
+    "operatorCheckpoints": 0,
+    "forceUsed": false
+  },
+  "checkpoints": {
+    "B01": "NOT_RUN",
+    "B02": "NOT_RUN",
+    "B03": "NOT_RUN",
+    "B04": "NOT_RUN",
+    "B05": "NOT_RUN",
+    "B06": "NOT_RUN",
+    "B07": "NOT_RUN",
+    "B08": "NOT_RUN",
+    "B09": "NOT_RUN"
+  },
+  "protection": {
+    "host": "MATCH",
+    "guestFlatEvidence": "MATCH",
+    "guestFlatFiles": 10,
+    "fullGuestComparison": "NOT_RUN"
+  },
+  "workspaceRecovery": {
+    "attribution": "PRE_EXISTING_RUN_08",
+    "bytes": 357,
+    "sha256": "6d122b4a004dc02d9ca664150fd7f60f0814d648c6d19204b6ab75ac9a9d4021",
+    "updatedUtc": "2026-11-21T05:29:24.7644253Z"
+  },
+  "evidence": {
+    "authorization.json": "3edfa588af93681df68aaf3d17cd453577dfae5d37ed356e617d3cf04635f424",
+    "manifest.json": "ff637868335b5362a3e6f08060c4004c5bb1b818ee50e29bed78a7c0a0f46a70",
+    "state/main/administrative-readback.json": "c171310c8b63094eb731c19b933c7379ded802371c55b38bc4c6bc5a76e85d2d",
+    "state/main/administrative-readback.ps1": "713aa49924462b433b2265d1b046685e3e318f6df8285c771c763590a44e48cc",
+    "state/main/after.json": "81d6cc94194091cd93a3389fde51e547b262e565882d6ac57d2ecb9dcd324566",
+    "state/main/before.json": "81d6cc94194091cd93a3389fde51e547b262e565882d6ac57d2ecb9dcd324566",
+    "state/main/readback-transport/0ea53c75-6261-4bab-a0da-7cd58a58d214.json": "6e2ea82e1afe7ad050a869ebae616d25752adb9ceeefa8f47dfe41dc29479351",
+    "state/main/readback-transport/32368f9b-d703-455c-a34e-be3b80a0fc55.json": "10acdeebb72cee414d76c97db8ec39a85b03a71d7fe284e96d417288237367f8",
+    "state/main/workspace-recovery.json": "6d122b4a004dc02d9ca664150fd7f60f0814d648c6d19204b6ab75ac9a9d4021",
+    "state/network/cleanup.claim.json": "02acd57871a7da8205293f1cd67306b15b1b0f972b514081fa4eace1034338c3",
+    "state/network/cleanup.json": "85370608c29ec2945a74f4f65edc6b6dd786479c906f011bc9ae193869914ce5",
+    "state/network/dispatch.claim.json": "02acd57871a7da8205293f1cd67306b15b1b0f972b514081fa4eace1034338c3",
+    "state/network/network-result.json": "e03137887bd5c55eeefcc992e5636726dafdbfde294d7bf3e46383f9993e693b",
+    "state/network/stage-complete.json": "02acd57871a7da8205293f1cd67306b15b1b0f972b514081fa4eace1034338c3",
+    "state/network/stage.claim.json": "02acd57871a7da8205293f1cd67306b15b1b0f972b514081fa4eace1034338c3",
+    "state/network/task.xml": "04111c51e7cab80a4728f6708671ad6d0f3edf311a269bc919015e132404c0eb",
+    "state/network/transport/08e3baac-fba3-48a1-b3dd-f96168f79413.json": "37bf6c1cb4e22ce8bc559fdf2ad6f974739c9f9f5a1d58080385593b784e5de8",
+    "state/network/transport/100516cc-c4e6-460f-9a7e-f8d8b63572bf.json": "4808bc288ed48a51c0884c72d0e3fc583def7b0000b85e2cde251ef78b08cf4a",
+    "state/network/transport/13a09a26-2068-411e-a3ae-35a96c003841.json": "33de176a73169cf9ec0fd69d139312f2916311a1040c63476b9f8a21686fd02d",
+    "state/network/transport/195eae9e-7193-441a-b68a-00a452c9491e.json": "4f8f4e6d49f95c1bb8b4c7ccc60f9eb9d7e8ec0577b4e387b9815a2e8a655310",
+    "state/network/transport/234443e5-1596-4d9d-8b85-e3a1cdf969cc.json": "1e39cfa36cc526d2f7cd98afeac39eb92019d5cd4f2c282fc40ebdaee11113e2",
+    "state/network/transport/5b0cf20e-d134-4462-9e24-951c5e062ba2.json": "72d56cdb1c6af7182ef59f1cef67474c4a1dbe831c51437db2c03e5cc41b0167",
+    "state/network/transport/7605435f-e527-4e91-8e5a-31106dacc7fa.json": "b0dfa22e8c949f5a086648cb95899204efc29ebbe9f20a0b4b43321276b8b7ce",
+    "state/network/transport/8c325df3-a7ce-4763-ae43-444d27892e99.json": "b2e9279029c5ab81d6f1b220e98864fa78564496691211522a40ab4935c088c2",
+    "state/network/transport/afdbd192-ca43-42bf-8df3-a2cc8aec07de.json": "ba10375792cb8a1991a1af3b0455823d22496d5a94b90ee0b7065b120a830ae4",
+    "state/network/transport/b17a811b-05c2-4c3a-a23d-f656c28fe851.json": "61371d91e104f53ef81ad893de0713538004a0e733b36e495dbd0e8cb3d9fc66",
+    "state/network/transport/da564b8e-8e48-4228-ac43-92f3caf56bcd.json": "e2c2dd3c12531b80539190b29e71f99d6d75da053a9d9902546d6d24960f88fd"
+  }
+}

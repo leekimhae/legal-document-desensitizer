@@ -19,10 +19,14 @@ const manifest=read(file('manifest.json'));
 const ps=n=>text('payload/runner/'+n+'.ps1');
 const envStops={broker:assert.fail,factory:assert.fail,transportFactory:assert.fail};
 test('three public preflights verify the same locked closure without constructing transport',async()=>{
+ const presence=()=>['authorization.json','state'].map(n=>fs.existsSync(file(n)));
+ const initialPresence=presence();
  const d=await prepareDeployment(), n=await networkAction('preflight',envStops), m=await action('preflight',envStops);
  for(const result of [d,n,m]){assert.equal(result.vmActions,0);assert.equal(result.manifestSha256,sha(fs.readFileSync(file('manifest.json'))));}
  assert.equal(m.task,manifest.task);assert.equal(n.task,manifest.networkTask);
- assert.equal(fs.existsSync(file('authorization.json')),false);assert.equal(fs.existsSync(file('state')),false);
+ const prepared=read(file('local-preflight.json'));
+ assert.equal(prepared.authorizationPresent,false);assert.equal(prepared.statePresent,false);
+ assert.deepEqual(presence(),initialPresence);
  for(const b of Object.values(makeBindings())){assert.match(b.script,/CreateNew/);assert.match(b.script,/Start-ScheduledTask/);assert.match(b.bootstrap,/Get-FileHash/);}
 });
 test('closeout, fresh identities, admission sources and frozen R17 are bound',()=>{

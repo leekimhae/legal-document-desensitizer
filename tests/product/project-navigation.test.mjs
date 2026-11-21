@@ -231,6 +231,22 @@ test('candidate 08 run 08 preparation links the observed Win32 picker and audite
   }
 });
 
+test('candidate 08 run 08 execution links the created workspace, import fault and verified cleanup', () => {
+  const report='verification/WB08-R4-候选08完整复测08-20261121.md';
+  for(const name of ['项目导航','产品设计与分阶段任务书','操作日志']){
+    assert.ok(read('docs/'+name+'.md').includes(']('+report+')'));
+  }
+  const dir='artifacts/WB-08/r4-round18-20261121-08/';
+  const result=JSON.parse(read(dir+'execution-verification.json'));
+  const text=read('docs/'+report);
+  for(const value of [result.manifestSha256,result.overall,result.main.fault.code,'close.status=CLOSED']){
+    assert.ok(text.includes(value));
+  }
+  for(const file of ['execution-verification.json','state/main/guest-before.json','state/main/cleanup.json']){
+    assert.ok(text.includes('](../../'+dir+file+')'));
+  }
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

@@ -1,0 +1,27 @@
+{
+    "run":  "r4-round18-20261121-05",
+    "requests":  2,
+    "closes":  [
+                   {
+                       "status":  "UNKNOWN",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  false,
+                       "forceUsed":  false,
+                       "exitProof":  null,
+                       "remainingChecked":  false,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "create",
+                  "phase":  "native-path",
+                  "code":  "R18_CREATE_NATIVE_PATH_FAILED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "createDialogCancellation":  "CANCEL_FAILED"
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

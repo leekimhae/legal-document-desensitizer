@@ -1,0 +1,52 @@
+{
+  "kind": "LOCAL_PREPARATION_ONLY",
+  "run": "r4-round18-20261121-02",
+  "manifestSha256": "e278eebad76d8246d02beaa7449bcdf3e1a163f3b1b7d988dfeee47b948b9ff3",
+  "network": {
+    "run": "r4-round18-20261121-02",
+    "task": "WB08-R4-ROUND18-NETWORK-20261121-02",
+    "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-network-20261121-02",
+    "manifestSha256": "e278eebad76d8246d02beaa7449bcdf3e1a163f3b1b7d988dfeee47b948b9ff3",
+    "vmActions": 0
+  },
+  "main": {
+    "run": "r4-round18-20261121-02",
+    "task": "WB08-R4-ROUND18-20261121-02",
+    "manifestSha256": "e278eebad76d8246d02beaa7449bcdf3e1a163f3b1b7d988dfeee47b948b9ff3",
+    "vmActions": 0,
+    "steps": 113,
+    "protection": {
+      "host": {
+        "roots": 53,
+        "files": 11401,
+        "directories": 832,
+        "flatEvidenceFiles": 109,
+        "sha256": "c527ae69a188ebb663c37cf4d1fb0fdad691dbb0c61ea671f759f7e8cda7aa3e"
+      },
+      "guest": {
+        "additionalRoots": 87,
+        "protectionPaths": 987,
+        "flatEvidenceFiles": 10,
+        "absentPaths": 3
+      }
+    }
+  },
+  "closeout": {
+    "commit": "d999c2f0f6b3bb7afadd50787159d0123338c321",
+    "verifiedBindings": 96,
+    "remaining": false,
+    "verdict": "PASS",
+    "frozenR17": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850",
+    "run01": {
+      "commit": "6a299cbfdf49a593eaec15761ed94317b64a80e0",
+      "networkRemaining": false,
+      "mainRemaining": false,
+      "mainDispatches": 0,
+      "evidenceBindings": 27
+    }
+  },
+  "transportFactoryOrBrokerCalls": 0,
+  "vmActions": 0,
+  "authorizationPresent": false,
+  "statePresent": false
+}

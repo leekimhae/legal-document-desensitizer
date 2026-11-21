@@ -180,6 +180,52 @@ test('root markers are Main-mediated and still bind the original version', async
     ['issue', 'boundary', 'boundary', 'boundary']);
 });
 
+test('isolated B07 lifecycle returns closed denial envelopes and a fresh V2 material read', async () => {
+  const f = fixture();
+  const access = (action, fields) => request(action, fields);
+  const signal = new AbortController().signal;
+  const grant = async () => {
+    const response = await f.controller.grant(access('access.grant', {
+      ttlMs: 2000, clientToken: randomUUID(),
+    }), signal);
+    assert.equal(response.ok, true);
+    return response.result;
+  };
+  for (const [code, invalidate] of [
+    ['PATH_REVOKED', async granted => {
+      const response = await f.controller.revoke(access('access.revoke', {
+        grantId: granted.grantId, clientToken: randomUUID(),
+      }));
+      assert.equal(response.ok, true);
+    }],
+    ['PATH_EXPIRED', () => f.advance(2000)],
+    ['PUBLICATION_CHANGED', () => { f.change(); f.controller.publicationChanged(); }],
+  ]) {
+    const granted = await grant();
+    assert.equal(granted.releaseId, RELEASE);
+    assert.equal((await f.controller.read(access('access.read', { grantId: granted.grantId, path: PATH }), signal)).ok, true);
+    await invalidate(granted);
+    const request = access('access.read', { grantId: granted.grantId, path: PATH });
+    const readsBefore = f.events.filter(([kind]) => kind === 'read').length;
+    const response = await f.controller.read(request, signal);
+    assert.deepEqual(Object.keys(response).sort(), ['error', 'ok', 'protocolVersion', 'requestId']);
+    assert.deepEqual(Object.keys(response.error).sort(), ['code', 'message']);
+    assert.equal(response.ok, false);
+    assert.equal(response.requestId, request.requestId);
+    assert.equal(response.error.code, code);
+    assert.equal(f.events.filter(([kind]) => kind === 'read').length, readsBefore);
+  }
+  const fresh = await grant();
+  assert.equal(fresh.releaseId, OTHER);
+  const response = await f.controller.read(access('access.read', {
+    grantId: fresh.grantId, path: PATH.replace(RELEASE, OTHER),
+  }), signal);
+  assert.equal(response.ok, true);
+  assert.deepEqual(response.result, DISPLAY);
+  f.controller.invalidateAll();
+  assert.equal(await f.controller.reclaim(), true);
+});
+
 test('a different version never reaches a material read job', async () => {
   const f = fixture();
   const granted = await f.controller.grant(request('access.grant', {

@@ -38,6 +38,21 @@ test('candidate 08 full R4 execution distinguishes offline PASS from the undispa
   assert.ok(text.includes('execution-verification.json'));
 });
 
+test('candidate 08 run 02 preparation links the locked manifest and distinguishes B07 field proof', () => {
+  const report = 'verification/WB08-R4-候选08完整复测02准备-20261121.md';
+  for (const name of ['项目导航', '产品设计与分阶段任务书', '操作日志']) {
+    assert.ok(read('docs/' + name + '.md').includes('](' + report + ')'));
+  }
+  const dir = 'artifacts/WB-08/r4-round18-20261121-02/';
+  const evidence = JSON.parse(read(dir + 'local-preflight.json'));
+  const text = read('docs/' + report);
+  assert.equal(evidence.vmActions, 0);
+  assert.equal(evidence.manifestSha256, createHash('sha256').update(readFileSync(resolve(root, dir + 'manifest.json'))).digest('hex'));
+  assert.ok(text.includes(evidence.manifestSha256));
+  assert.ok(text.includes('](../../' + dir + 'local-preflight.json)'));
+  assert.ok(text.includes('B07_BACKEND_UNVERIFIED'));
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

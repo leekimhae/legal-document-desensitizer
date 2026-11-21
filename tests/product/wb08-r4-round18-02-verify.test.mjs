@@ -92,3 +92,25 @@ test('the guest packet is complete and the recovery bytes belong to the earlier 
   assert.equal(summary.workspaceRecovery.attribution,'PRE_EXISTING_RUN_08');
   assert(Date.parse(summary.workspaceRecovery.updatedUtc)<Date.parse(summary.bridge.verifiedUtc));
 });
+
+test('administrative closeout verified the exact task before unregistering and added no product work', () => {
+  const closeout = json('closeout/administrative-closeout.json');
+  const cleanup = json('closeout/cleanup.json');
+  const xml = bytes('closeout/task.xml');
+  assert.equal(closeout.run,summary.run);
+  assert.equal(closeout.task,summary.main.task);
+  assert.equal(closeout.manifestSha256,summary.manifestSha256);
+  assert.equal(closeout.terminalSha256,sha256(bytes('state/main/result.json')));
+  assert.equal(closeout.previousCloseStatus,'NOT_STARTED');
+  assert.equal(closeout.schedulerBefore,'Ready');
+  assert.deepEqual(cleanup,{task:closeout.task,remaining:false,forceUsed:false,xmlSha256:sha256(xml)});
+  assert.equal(closeout.remaining,false);
+  assert.equal(closeout.forceUsed,false);
+  assert.equal(closeout.addedLaunches+closeout.addedSamples+closeout.addedCloseCalls,0);
+  assert.equal(closeout.xmlSha256,cleanup.xmlSha256);
+  assert.equal(closeout.cleanupSha256,sha256(bytes('closeout/cleanup.json')));
+  assert(xml.toString('utf8').includes('<URI>\\'+closeout.task+'</URI>'));
+  assert.doesNotMatch(bytes('closeout/export.ps1').toString(), /Unregister-ScheduledTask/);
+  const script = bytes('closeout/unregister.ps1').toString();
+  assert(script.indexOf('R18_ADMIN_XML_DRIFT') < script.indexOf('Unregister-ScheduledTask'));
+});

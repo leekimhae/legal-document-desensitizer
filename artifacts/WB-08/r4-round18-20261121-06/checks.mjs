@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {run} from './plan.mjs';
+import {sha,read} from './assemble.mjs';
+const bad=new Set(['FAIL','FAILED','ERROR','PRODUCT_ERROR','BLOCKED','SUBMISSION_UNKNOWN','COUNT_DIFFERS','REFUSED']);
+function assertClean(report){
+ if(!report||typeof report!=='object')return;
+ assert(!bad.has(report.status),'R18_STEP_RESULT_BLOCKED');
+ if(Array.isArray(report.errors))assert.equal(report.errors.length,0,'R18_STEP_PRODUCT_ERROR');
+ for(const [k,v] of Object.entries(report))if(['intent','view','submitted','prepared','result','after'].includes(k))assertClean(v);
+ if(Array.isArray(report))report.forEach(assertClean);
+}
+export function transition(id,r){
+ if(id==='observe-negative'){
+  if(r.pending===true&&r.routes.length===0)return 'observe';
+  assert(r.expectedSafeRejectionObserved===true && r.routes.length===1 && r.routes[0].sourceBound);return 'advance';
+ }
+ if(id==='review' && r.reviewDiagnostic==='PASSIVE_SNAPSHOT_REFUSAL'){
+  const expected='发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）';
+  assert.deepEqual(r.view.errors,[expected]);assert.deepEqual(r.rawDiagnostics,[expected]);
+  assertClean({...r,view:{...r.view,errors:[]}});
+ }else assertClean(r);
+ switch(id){
+ case 'verify-import':
+  if(r.status==='UNKNOWN'&&r.receiptCount<=1)return 'observe';
+  assert(r.status==='PASS'&&r.materials.length===6);break;
+ case 'observe-parse':{
+  assert(r.workspaceSeen===true && r.page02===true && r.materials.length===6 && new Set(r.materials.map(x=>x.materialId)).size===6);
+  const routes=r.materials.flatMap(m=>{assert(m.routes.length<=1);return m.routes;});
+  for(const route of routes)assert(route.sourceMatches===true && route.status==='succeeded' && route.resultVerified===true && !route.errorCode);
+  if(routes.length<6)return 'observe';
+  assert.equal(routes.filter(x=>x.artifact.output==='ocr.json').length,1);
+  assert(r.materials.find(x=>x.name.startsWith('06-'))?.routes[0].artifact.output==='ocr.json');break;
+ }
+ case 'recognize':if(r.status==='PENDING')return 'observe'; assert.equal(r.status,'RECEIPT_OBSERVED');break;
+ case 'split':if(r.status==='SPLIT_PENDING')return 'observe';assert.equal(r.status,'SPLIT_OBSERVED');break;
+ case 'initial-resolve':if(r.status==='RESOLVE_PENDING')return 'observe';assert.equal(r.status,'RESOLVE_OBSERVED_REQUIRES_AUDIT');break;
+ case 'verify-negative':if(r.status==='PENDING_OR_DIFFERENT_IMPORT_COUNT'&&r.receipts===0)return 'observe';assert.equal(r.status,'PASS');break;
+ case 'postcheck':assert(r.status==='UNKNOWN'&&r.processStatus!=='FAIL'&&r.caseLeaseCount===0&&r.nativeJournalCount===0);break;
+ case 'review':assert.equal(r.status,'GROUP_PREPARATION_VIEW_ONLY');break;
+ case 'group':assert.equal(r.status,'SUBMITTED_REQUIRES_RESOLVE_AUDIT');break;
+ case 'detect':assert.equal(r.status,'SUBMITTED_ON02_ONCE');break;
+ case 'categories':assert.equal(r.status,'POLICY_READ_ON02');break;
+ case 'save-policy':assert.equal(r.status,'POLICY_SAVED');assert.equal(r.revisions,2);break;
+ case 'parse':assert.equal(r.status,'RETURNED_TO_02');break;
+ case 'create':assert.equal(r.status,'SINGLE_CASE_CREATED');break;
+ case 'scan':case 'capture-initial':case 'capture-split':case 'snapshot':assert.equal(r.complete,true);break;
+ default:assert(r!==null && r!==undefined,'R18_STEP_RESULT_MISSING');break;
+ }
+ return 'advance';
+}
+export const criteria={
+ 'closeout-evidence':['same-pid-exits','no-product-or-worker','lease-and-journal','temporary-profiles','case-acls','source-hashes','memory-grant-ended'],
+ 'review-evidence':['confirm','edit','revoke','keep','batch-organization','batch-email','manual-applied','manual-undone'],
+ 'page1-evidence':['scan-page-1','orientation-and-boxes','non-sensitive-regions'],
+ 'page2-evidence':['scan-page-2','orientation-and-boxes','non-sensitive-regions'],
+ 'unconfirmed-evidence':['unconfirmed-refusal'],
+ 'preview-evidence':['safe-text','confirmed-ready'],
+ 'publication-evidence':['v1-body','v1-manifest','v1-report','v1-index','v1-signature','sign-ledger'],
+ 'v2-review-evidence':['same-workspace','new-decision','new-confirmed-preview','same-main-session'],
+ 'b07-revoked-ui':['v1-authorized-material','revoke-confirmed','read-content-cleared','observation'],
+ 'b07-expired-ui':['v1-authorized-material','natural-expiry','read-content-cleared','observation'],
+ 'b07-v1-before-switch-ui':['v1-authorized-material','same-workspace-and-session','observation'],
+ 'b07-superseded-ui':['v2-current','v1-read-content-cleared','observation'],
+ 'b07-v2-read-ui':['v2-current','fresh-authorization','v2-authorized-material','observation'],
+ 'b07-server-audit':['server-refusal-audit'],
+ 'vault-created':['encrypted-mapping-created'],
+ 'recovery-evidence':['local-secret-prompt','warnings-acknowledged','restored-mapping','audit-digest'],
+ 'reopen-evidence':['same-case','same-publish-root','signature-persists','vault-persists','verification-audit'],
+ 'parse-evidence':['six-source-hashes','five-text-results','one-two-page-ocr','ocr-orientation','ocr-boxes','no-outbound'],
+};
+export function verifyWitness(dir,id,workspaceId){
+ const record=read(path.join(dir,id+'.json'));
+ assert.deepEqual(Object.keys(record).sort(),['checks','id','outcome','run','workspaceId']);
+ assert(record.run===run&&record.id===id&&record.workspaceId===workspaceId&&record.outcome==='VERIFIED');
+ assert.deepEqual(Object.keys(record.checks).sort(),[...criteria[id]].sort());
+ for(const row of Object.values(record.checks)){
+  assert.deepEqual(Object.keys(row).sort(),['file','sha256']);assert.match(row.file,/^[\w-]+\.(json|png|pdf|txt)$/);
+  const base=fs.realpathSync(path.join(dir,'evidence')),file=path.join(base,row.file);
+  assert(fs.lstatSync(file).isFile()&&fs.realpathSync(file)===file);
+  assert.equal(sha(fs.readFileSync(file)),row.sha256);
+ }
+ return record;
+}
+
+export const b07Instructions = {
+ 'b07-revoked-ui': '在同案用授权读取界面读取一份 V1 合成材料，撤销授权，记录确认提示及正文和读取控件清除。',
+ 'b07-expired-ui': '另开一次 V1 正常授权并读材料，在同一会话自然等待至少 302 秒。记录用时、到期提示及正文和读取控件清除。',
+ 'b07-v1-before-switch-ui': '在同案同一产品会话再开一次 V1 正常授权，读一份材料并记录版本。随后由驱动提交 V2。',
+ 'b07-superseded-ui': '确认 V2 成为当前版本并回到授权页，核对 V1 授权正文和读取控件已经清除。',
+ 'b07-v2-read-ui': '授予新的 V2 正常授权，选一份本案材料并在界面读取，记录 V2 和读取成功，随后撤销新授权。',
+ 'b07-server-audit': '核对同案同 V1 的现成服务端拒绝审计。若无可核验来源，记录 UNAVAILABLE。仅保存受限元数据。',
+};
+const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/u;
+const utc = value => /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/u.test(value) && Number.isFinite(Date.parse(value));
+
+function readAttachment(dir, id, workspaceId, key) {
+ const { file, sha256 } = verifyWitness(dir,id,workspaceId).checks[key];
+ assert(file.endsWith('.json'));
+ const raw = fs.readFileSync(path.join(dir,'evidence',file));
+ assert.equal(sha(raw),sha256);
+ return JSON.parse(raw.toString('utf8'));
+}
+
+export function evaluateB07(dir,workspaceId) {
+ const ids = ['b07-revoked-ui','b07-expired-ui','b07-v1-before-switch-ui','b07-superseded-ui','b07-v2-read-ui'];
+ const observations = ids.map((id,index) => {
+  const row = readAttachment(dir,id,workspaceId,'observation');
+  const expected = ['releaseId','utc'];
+  if(index===1){expected.push('elapsedMs');assert(Number.isSafeInteger(row.elapsedMs) && row.elapsedMs>=302000);}
+  if(index===3){expected.push('previousReleaseId');assert(uuid.test(row.previousReleaseId));}
+  assert.deepEqual(Object.keys(row).sort(),expected.sort());
+  assert(uuid.test(row.releaseId) && utc(row.utc));
+  return row;
+ });
+ const [revoked,expired,switchStart,superseded,readV2] = observations;
+ const {releaseId:v1}=revoked,{releaseId:v2}=superseded;
+ assert(expired.releaseId===v1 && switchStart.releaseId===v1 && superseded.previousReleaseId===v1 && v2!==v1 && readV2.releaseId===v2);
+ assert(observations.every((row,i)=>i===0 || Date.parse(row.utc)>=Date.parse(observations[i-1].utc)));
+
+ const audit = readAttachment(dir,'b07-server-audit',workspaceId,'server-refusal-audit');
+ if(audit.status==='UNAVAILABLE'){
+  assert.deepEqual(audit,{status:'UNAVAILABLE',reason:'NO_APPROVED_SERVER_AUDIT'});
+  return {status:'BACKEND_UNVERIFIED',ui:'VERIFIED',v1,v2};
+ }
+ assert.deepEqual(Object.keys(audit).sort(),['records','source','status']);
+ assert(audit.status==='OBSERVED' && audit.source==='SERVER_REFUSAL_AUDIT' && Array.isArray(audit.records) && audit.records.length===3);
+ assert.equal(new Set(audit.records.map(row=>row.requestId)).size,3);
+ const expected = [
+  ['REVOKED',['PATH_REVOKED'],null,revoked],
+  ['EXPIRED',['PATH_EXPIRED','PATH_REVOKED'],revoked,expired],
+  ['SUPERSEDED',['PUBLICATION_CHANGED'],switchStart,superseded],
+ ];
+ for(const [index,[event,codes,lower,upper]] of expected.entries()){
+  const row=audit.records[index];
+  assert.deepEqual(Object.keys(row).sort(),['action','code','event','releaseId','requestId','utc','workspaceId','zeroPayload']);
+  assert(row.action==='access.read' && row.event===event && codes.includes(row.code) &&
+    row.workspaceId===workspaceId && row.releaseId===v1 && row.zeroPayload===true && uuid.test(row.requestId) && utc(row.utc));
+  const at=Date.parse(row.utc),end=Date.parse(upper.utc);
+  assert(at<=end && at>=end-600000 && (!lower || at>Date.parse(lower.utc)));
+ }
+ return {status:'PASS',ui:'VERIFIED',v1,v2,audit:'OBSERVED'};
+}
+export async function withinBudget(step,request,{now=()=>performance.now(),pause=ms=>new Promise(r=>setTimeout(r,ms)),budgetMs,interval=2000}={}){
+ const start=now();
+ for(;;){
+  const remaining=budgetMs-(now()-start);
+  assert(remaining>0,'R18_OBSERVATION_BUDGET_EXHAUSTED');
+  const result=await request(remaining);const decision=transition(step,result.report);
+  if(decision==='advance')return result;
+  assert(now()-start+interval<budgetMs,'R18_OBSERVATION_BUDGET_EXHAUSTED');
+  await result.ack('observe');await pause(interval);assert(now()-start<budgetMs,'R18_OBSERVATION_BUDGET_EXHAUSTED');
+ }
+}
+

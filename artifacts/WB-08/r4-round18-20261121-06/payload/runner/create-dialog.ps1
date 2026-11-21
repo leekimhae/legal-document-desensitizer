@@ -1,0 +1,125 @@
+# Owned Win32 popups need not appear as children of the UIA desktop.
+function Get-R18WindowFromHandle([intptr]$Handle,[int]$ProductPid){
+    $window=[Windows.Automation.AutomationElement]::FromHandle($Handle)
+    if(!$window -or [intptr]$window.Current.NativeWindowHandle -ne $Handle -or $window.Current.ProcessId -ne $ProductPid){
+        throw 'R18_NATIVE_DIALOG_HANDLE_DRIFT'
+    }
+    $window
+}
+
+function Read-R18OwnedCreateDialog([string]$Title,[int]$ProductPid,[intptr]$MainHandle){
+    $handles=@([R18Ui.Native]::FindOwnedDialogs($ProductPid,$MainHandle,$Title))
+    if($handles.Count -gt 1){throw 'R18_CREATE_DIALOG_AMBIGUOUS'}
+    if(!$handles.Count){return}
+    try{Get-R18WindowFromHandle $handles[0] $ProductPid}
+    catch [Windows.Automation.ElementNotAvailableException] {return}
+}
+
+function Get-R18PublicationWindows {
+    if (!$life.active -or !$life.anchor) {throw 'R18_NATIVE_DIALOG_SCOPE'}
+    $handle=[intptr]$life.anchor.handle
+    $productPid=$life.anchor.mainPid
+    $popups=@([R18Ui.Native]::FindOwnedMessageDialogs($productPid,$handle))
+    if(!$popups.Count){Get-R18WindowFromHandle $handle $productPid;return}
+    foreach($popup in $popups){
+        Get-R18WindowFromHandle $popup $productPid
+    }
+}
+
+function Wait-R18OwnedCreateDialog([string]$Title,[int]$ProductPid,[intptr]$MainHandle,[ValidateRange(1,20000)][int]$BudgetMs=20000){
+    $clock=[Diagnostics.Stopwatch]::StartNew()
+    do{
+        $dialog=Read-R18OwnedCreateDialog $Title $ProductPid $MainHandle
+        if($dialog){return $dialog}
+        Start-Sleep -Milliseconds 150
+    }while($clock.ElapsedMilliseconds -lt $BudgetMs)
+    throw 'R18_CREATE_DIALOG_WAIT_FAILED'
+}
+
+function New-R18PickerBinding([string]$Title,$Dialog,[int]$ProductPid,[intptr]$MainHandle){
+    if(!$Dialog -or $ProductPid -le 0 -or $MainHandle -eq [intptr]::Zero){throw 'R18_NATIVE_DIALOG_SCOPE'}
+    $handle=[intptr]$Dialog.Current.NativeWindowHandle
+    if($handle -eq [intptr]::Zero -or $Dialog.Current.ProcessId -ne $ProductPid){throw 'R18_NATIVE_DIALOG_SCOPE'}
+    @{title=$Title;pid=$ProductPid;owner=$MainHandle;handle=$handle}
+}
+
+function Get-R18BoundPickerDialog($Picker){
+    $handles=@([R18Ui.Native]::FindOwnedDialogs($Picker.pid,$Picker.owner,$Picker.title))
+    if($handles.Count -ne 1 -or $handles[0] -ne $Picker.handle){throw 'R18_NATIVE_DIALOG_CHANGED'}
+    Get-R18WindowFromHandle $Picker.handle $Picker.pid
+}
+
+function Read-R18PickerButton($Dialog){
+    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::AutomationIdProperty,'1')
+    $buttons=@($Dialog.FindAll([Windows.Automation.TreeScope]::Descendants,$condition) | Where-Object {
+        $current=$_.Current
+        $current.ControlType.ProgrammaticName -cin 'ControlType.Button','ControlType.SplitButton' -and
+            $current.IsEnabled -eq $true -and $current.IsOffscreen -eq $false -and $current.IsPassword -eq $false
+    })
+    if($buttons.Count -gt 1){throw 'R18_NATIVE_CONFIRM_AMBIGUOUS'}
+    if($buttons.Count -eq 1){$buttons[0]}
+}
+
+function Wait-R18PickerControl([scriptblock]$Read,[string]$TimeoutCode,[ValidateRange(1,8000)][int]$BudgetMs=8000,
+    [scriptblock]$Clock,[scriptblock]$Pause={param($Ms) Start-Sleep -Milliseconds $Ms}){
+    if(!$Clock){
+        $watch=[Diagnostics.Stopwatch]::StartNew()
+        $Clock={$watch.ElapsedMilliseconds}
+    }
+    while((& $Clock) -lt $BudgetMs){
+        $control=$null
+        try{$control=& $Read}catch [Windows.Automation.ElementNotAvailableException] {}
+        catch{
+            if(Get-R18NativePickerFaultCode $_){throw}
+            throw [InvalidOperationException]::new($TimeoutCode,$_.Exception)
+        }
+        $remaining=$BudgetMs-(& $Clock)
+        if($remaining -le 0){break}
+        if($control){return $control}
+        $null=& $Pause ([Math]::Min(150,$remaining))
+    }
+    throw $TimeoutCode
+}
+
+function Invoke-R18CreateCancellation($Picker){
+    if(!$Picker){return 'DIALOG_UNBOUND'}
+    try{[R18Ui.Native]::PostOwnedDialogCancel($Picker.pid,$Picker.owner,$Picker.title,$Picker.handle)}
+    catch{return 'CANCEL_FAILED'}
+}
+
+function Get-R18NativePickerFaultCode($Record){
+    $codes=@('R18_NATIVE_DIALOG_CHANGED','R18_NATIVE_DIALOG_SCOPE','R18_NATIVE_DIALOG_HANDLE_DRIFT','R18_NATIVE_PATH_EDIT_WAIT',
+        'R18_NATIVE_PATH_SET_VALUE','R18_NATIVE_PATH_READBACK','R18_NATIVE_CONFIRM_WAIT','R18_NATIVE_CONFIRM_AMBIGUOUS')
+    $exception=$Record.Exception
+    for($depth=0;$null -ne $exception -and $depth -lt 16;$depth++){
+        if($exception.Message -cin $codes){return $exception.Message}
+        $exception=$exception.InnerException
+    }
+}
+
+function Get-R18CreateFailureCode([string]$Phase){
+    switch -CaseSensitive ($Phase){
+        'request' {'R18_CREATE_REQUEST_FAILED'}
+        'dependencies' {'R18_CREATE_DEPENDENCIES_FAILED'}
+        'preflight' {'R18_CREATE_PREFLIGHT_FAILED'}
+        'readiness' {'R18_CREATE_READINESS_FAILED'}
+        'fill' {'R18_CREATE_FILL_FAILED'}
+        'create-revalidate' {'R18_CREATE_REVALIDATE_FAILED'}
+        'create-invoke' {'R18_CREATE_INVOKE_FAILED'}
+        'dialog-wait' {'R18_CREATE_DIALOG_WAIT_FAILED'}
+        'native-path' {'R18_CREATE_NATIVE_PATH_FAILED'}
+        'parent-button' {'R18_CREATE_PARENT_BUTTON_FAILED'}
+        'parent-confirm' {'R18_CREATE_PARENT_CONFIRM_FAILED'}
+        'workspace-observe' {'R18_CREATE_WORKSPACE_OBSERVE_FAILED'}
+        'receipt' {'R18_CREATE_RECEIPT_FAILED'}
+        default {'R18_CREATE_EXECUTION_FAILED'}
+    }
+}
+
+function Get-R18CreateStepFault($Record,[string]$Stage,$Progress){
+    $fault=Get-R18StepFault $Record $Stage
+    $fault.phase=$Progress.phase
+    $fault.code=Get-R18CreateFailureCode $Progress.phase
+    $fault.createDialogCancellation=$Progress.cancel
+    $fault
+}

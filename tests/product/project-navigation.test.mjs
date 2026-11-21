@@ -53,6 +53,19 @@ test('candidate 08 run 02 preparation links the locked manifest and distinguishe
   assert.ok(text.includes('B07_BACKEND_UNVERIFIED'));
 });
 
+test('candidate 08 run 02 execution links its evidence and keeps the preparation record', () => {
+  const report = 'verification/WB08-R4-候选08完整复测02-20261121.md';
+  for (const name of ['项目导航','产品设计与分阶段任务书','操作日志']) {
+    assert.ok(read('docs/'+name+'.md').includes(']('+report+')'));
+  }
+  const text = read('docs/'+report);
+  const dir = 'artifacts/WB-08/r4-round18-20261121-02/';
+  const result = JSON.parse(read(dir+'execution-verification.json'));
+  assert.ok(text.includes('](../../'+dir+'execution-verification.json)'));
+  assert.ok(text.includes(result.manifestSha256));
+  assert.ok(text.includes(result.overall));
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

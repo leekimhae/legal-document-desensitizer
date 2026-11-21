@@ -49,7 +49,8 @@ test('preparation evidence is local and the historical run 01 directory is froze
   const receipt = read('local-preflight.json');
   for (const check of [receipt, receipt.main, receipt.network]) assert.equal(check.vmActions, 0);
   assert.equal(receipt.transportFactoryOrBrokerCalls, 0);
-  for (const name of ['authorization.json', 'state']) assert.equal(fs.existsSync(fileURLToPath(new URL(name, root))), false);
+  assert.equal(receipt.authorizationPresent, false);
+  assert.equal(receipt.statePresent, false);
   assert(config.protection.additionalRoots.some(path => path.endsWith('r4-round18-network-20261121-01')));
   assert(config.protectedAbsentRoots.some(path => path.endsWith('\\r4-round18-20261121-01')));
   assert(config.protectedAbsentRoots.some(path => path.endsWith('WB08完整复测-R18-20261121-01')));

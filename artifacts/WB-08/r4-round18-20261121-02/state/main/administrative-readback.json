@@ -1,0 +1,857 @@
+{
+    "run":  "r4-round18-20261121-02",
+    "utc":  "2026-11-21T09:44:58.9660949Z",
+    "tasks":  [
+                  {
+                      "name":  "WB08-R4-ROUND18-20261121-02",
+                      "remaining":  true,
+                      "state":  "Ready",
+                      "lastTaskResult":  0
+                  },
+                  {
+                      "name":  "WB08-R4-ROUND18-NETWORK-20261121-02",
+                      "remaining":  false
+                  }
+              ],
+    "guestRootPresent":  true,
+    "outputRootPresent":  true,
+    "flatEvidence":  [
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-paths.json",
+                             "sha256":  "fd647a7c4e4bee46125077e22746b4a8b0c287d946ad3a55721c0d2787a22e58",
+                             "bytes":  239210
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-collector.ps1",
+                             "sha256":  "aaebebc97b0a1fec88d4c5f27997e10af8c900106473263402ff5e37d94124c4",
+                             "bytes":  5917
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-probe.ps1",
+                             "sha256":  "ed2332f52ffaf514f08f5110d4f5c42b58af3c205a21d69bc09da48e16ccb0f4",
+                             "bytes":  8366
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-manifest.json",
+                             "sha256":  "8f1325f7e169b7103e132884e43bc7e2ff689c624d39ac89a91a5664de5703b4",
+                             "bytes":  813
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-stage-meta.json",
+                             "sha256":  "bb6eec2309df261218cfd4543652fb933743c5369fba80fce42f8db55b943f02",
+                             "bytes":  247
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-measurement.claim.json",
+                             "sha256":  "7878d6048f481616a5322e59e185e8f725038bcf0f76be012c9abe3e0025d318",
+                             "bytes":  230
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result.json",
+                             "sha256":  "e723847d5e19fb574a007dd30e19041e9184ab0cba54a31cf0da8e72c3ac6f14",
+                             "bytes":  624372
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result-meta.json",
+                             "sha256":  "9c77da156b16a542828da97ea5615790d55ffb23e3c76aaf05056248f75042f8",
+                             "bytes":  227
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-task.xml",
+                             "sha256":  "9e800e5eccc69ad908890a8798ccb185c9ab12b7828a146cc125b89116f65e94",
+                             "bytes":  3645
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-cleanup.json",
+                             "sha256":  "3269a4c218133834c844a82be0d9c8f5850389253fc2a5bf496b63852521b304",
+                             "bytes":  419
+                         }
+                     ],
+    "recovery":  [
+                     {
+                         "key":  "productName",
+                         "present":  true,
+                         "bytes":  357,
+                         "updatedUtc":  "2026-11-21T05:29:24.7644253Z",
+                         "sha256":  "6d122b4a004dc02d9ca664150fd7f60f0814d648c6d19204b6ab75ac9a9d4021",
+                         "base64":  "W3sicGhhc2UiOiJtaW5lcnUiLCJlbGFwc2VkTXMiOjEwNzAsIm91dGNvbWUiOiJwYXNzZWQiLCJjb2RlIjpudWxsfSx7InBoYXNlIjoibWFya2l0ZG93biIsImVsYXBzZWRNcyI6MTA5OCwib3V0Y29tZSI6InBhc3NlZCIsImNvZGUiOm51bGx9LHsicGhhc2UiOiJ3b3Jrc3BhY2Utc2NhbiIsImVsYXBzZWRNcyI6MjEzMSwib3V0Y29tZSI6InBhc3NlZCIsImNvZGUiOm51bGx9LHsicGhhc2UiOiJyb3V0ZS1yZWNvcmRzIiwiZWxhcHNlZE1zIjo2MjYwLCJvdXRjb21lIjoicGFzc2VkIiwiY29kZSI6bnVsbH0seyJwaGFzZSI6InN0YXJ0dXAiLCJlbGFwc2VkTXMiOjk1MDUsIm91dGNvbWUiOiJwYXNzZWQiLCJjb2RlIjpudWxsfV0K"
+                     },
+                     {
+                         "key":  "name",
+                         "present":  false
+                     }
+                 ],
+    "files":  [
+                  {
+                      "bytes":  76496818,
+                      "name":  "after.json"
+                  },
+                  {
+                      "bytes":  76496818,
+                      "name":  "before.json"
+                  },
+                  {
+                      "bytes":  8336,
+                      "name":  "capture-review.ps1"
+                  },
+                  {
+                      "bytes":  30359,
+                      "name":  "context-source.ps1"
+                  },
+                  {
+                      "bytes":  19743,
+                      "name":  "controls.ps1"
+                  },
+                  {
+                      "bytes":  3521,
+                      "name":  "directory-identity.ps1"
+                  },
+                  {
+                      "bytes":  176,
+                      "name":  "export-settled.ps1"
+                  },
+                  {
+                      "bytes":  10493,
+                      "name":  "export-step2.ps1"
+                  },
+                  {
+                      "bytes":  3589,
+                      "name":  "fault.ps1"
+                  },
+                  {
+                      "bytes":  4772,
+                      "name":  "generate-groups-once.ps1"
+                  },
+                  {
+                      "bytes":  13862,
+                      "name":  "group-preparation.ps1"
+                  },
+                  {
+                      "bytes":  4367,
+                      "name":  "import-six.ps1"
+                  },
+                  {
+                      "bytes":  16692,
+                      "name":  "initial-readiness-p3.ps1"
+                  },
+                  {
+                      "bytes":  10329,
+                      "name":  "later-ui.ps1"
+                  },
+                  {
+                      "bytes":  2542,
+                      "name":  "load-policy.ps1"
+                  },
+                  {
+                      "bytes":  2306,
+                      "name":  "load-review.ps1"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-0.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-1.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-10.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-11.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-12.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-13.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-14.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-15.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-16.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-17.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-18.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-19.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-2.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-20.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-21.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-22.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-23.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-24.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-25.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-26.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-27.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-28.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-29.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-3.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-30.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-31.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-32.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-33.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-34.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-35.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-4.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-5.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-6.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-7.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-8.json"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "lookup-ready.json-9.json"
+                  },
+                  {
+                      "bytes":  24496,
+                      "name":  "member-verification.json"
+                  },
+                  {
+                      "bytes":  1709,
+                      "name":  "native-path.ps1"
+                  },
+                  {
+                      "bytes":  941,
+                      "name":  "negative-lib.ps1"
+                  },
+                  {
+                      "bytes":  584,
+                      "name":  "observe-split.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "open-bound-case.ps1"
+                  },
+                  {
+                      "bytes":  460,
+                      "name":  "open-manual-load.ps1"
+                  },
+                  {
+                      "bytes":  4439,
+                      "name":  "picker.ps1"
+                  },
+                  {
+                      "bytes":  21771,
+                      "name":  "postcheck.ps1"
+                  },
+                  {
+                      "bytes":  3759,
+                      "name":  "pre-create.ps1"
+                  },
+                  {
+                      "bytes":  1964,
+                      "name":  "prepare-name-split.ps1"
+                  },
+                  {
+                      "bytes":  7904,
+                      "name":  "preview-ui.ps1"
+                  },
+                  {
+                      "bytes":  58038,
+                      "name":  "query-pin.cs"
+                  },
+                  {
+                      "bytes":  442,
+                      "name":  "read-recognition.ps1"
+                  },
+                  {
+                      "bytes":  1126,
+                      "name":  "read-resolve.ps1"
+                  },
+                  {
+                      "bytes":  10951,
+                      "name":  "readiness-poll.ps1"
+                  },
+                  {
+                      "bytes":  129,
+                      "name":  "ready.json"
+                  },
+                  {
+                      "bytes":  1954,
+                      "name":  "refresh-review-only.ps1"
+                  },
+                  {
+                      "bytes":  464,
+                      "name":  "result.json"
+                  },
+                  {
+                      "bytes":  2482,
+                      "name":  "review-diagnostics.ps1"
+                  },
+                  {
+                      "bytes":  29458,
+                      "name":  "review-ui.ps1"
+                  },
+                  {
+                      "bytes":  3798,
+                      "name":  "round-bindings.ps1"
+                  },
+                  {
+                      "bytes":  987,
+                      "name":  "run-config.json"
+                  },
+                  {
+                      "bytes":  768,
+                      "name":  "run-context.ps1"
+                  },
+                  {
+                      "bytes":  360,
+                      "name":  "run-postcheck.ps1"
+                  },
+                  {
+                      "bytes":  1268,
+                      "name":  "run-recognition-once.ps1"
+                  },
+                  {
+                      "bytes":  334045,
+                      "name":  "runner-config.json"
+                  },
+                  {
+                      "bytes":  8954,
+                      "name":  "runner.ps1"
+                  },
+                  {
+                      "bytes":  2227,
+                      "name":  "save-policy.ps1"
+                  },
+                  {
+                      "bytes":  335,
+                      "name":  "schedule-after-wait.json"
+                  },
+                  {
+                      "bytes":  161,
+                      "name":  "schedule-observation.json"
+                  },
+                  {
+                      "bytes":  322,
+                      "name":  "schedule-progress.json"
+                  },
+                  {
+                      "bytes":  238,
+                      "name":  "schedule-stop-check.json"
+                  },
+                  {
+                      "bytes":  2554,
+                      "name":  "step02-activate.ps1"
+                  },
+                  {
+                      "bytes":  2899,
+                      "name":  "step02-observe.ps1"
+                  },
+                  {
+                      "bytes":  3435,
+                      "name":  "step03-assertions.ps1"
+                  },
+                  {
+                      "bytes":  2276,
+                      "name":  "step03-readiness.ps1"
+                  },
+                  {
+                      "bytes":  439,
+                      "name":  "step04-buyer-confirm.ps1"
+                  },
+                  {
+                      "bytes":  459,
+                      "name":  "step04-email-apply.ps1"
+                  },
+                  {
+                      "bytes":  428,
+                      "name":  "step04-email-plan.ps1"
+                  },
+                  {
+                      "bytes":  470,
+                      "name":  "step04-enterprise-apply.ps1"
+                  },
+                  {
+                      "bytes":  433,
+                      "name":  "step04-enterprise-plan.ps1"
+                  },
+                  {
+                      "bytes":  569,
+                      "name":  "step04-manual-apply.ps1"
+                  },
+                  {
+                      "bytes":  414,
+                      "name":  "step04-manual-plan.ps1"
+                  },
+                  {
+                      "bytes":  1196,
+                      "name":  "step04-manual-revoke.ps1"
+                  },
+                  {
+                      "bytes":  463,
+                      "name":  "step04-name-batch-apply.ps1"
+                  },
+                  {
+                      "bytes":  427,
+                      "name":  "step04-name-batch-plan.ps1"
+                  },
+                  {
+                      "bytes":  438,
+                      "name":  "step04-name-confirm.ps1"
+                  },
+                  {
+                      "bytes":  483,
+                      "name":  "step04-name-edit.ps1"
+                  },
+                  {
+                      "bytes":  436,
+                      "name":  "step04-name-final.ps1"
+                  },
+                  {
+                      "bytes":  435,
+                      "name":  "step04-name-keep.ps1"
+                  },
+                  {
+                      "bytes":  449,
+                      "name":  "step04-name-revoke.ps1"
+                  },
+                  {
+                      "bytes":  122,
+                      "name":  "step05-confirm.ps1"
+                  },
+                  {
+                      "bytes":  116,
+                      "name":  "step05-expand-coordinates.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "step05-page1-into-view.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "step05-page2-into-view.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "step05-plan.ps1"
+                  },
+                  {
+                      "bytes":  109,
+                      "name":  "step05-read.ps1"
+                  },
+                  {
+                      "bytes":  124,
+                      "name":  "step05-readiness.ps1"
+                  },
+                  {
+                      "bytes":  121,
+                      "name":  "step05-render.ps1"
+                  },
+                  {
+                      "bytes":  113,
+                      "name":  "step05-show-page1.ps1"
+                  },
+                  {
+                      "bytes":  113,
+                      "name":  "step05-show-page2.ps1"
+                  },
+                  {
+                      "bytes":  125,
+                      "name":  "step05-suggestion.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "step05-text.ps1"
+                  },
+                  {
+                      "bytes":  151,
+                      "name":  "step05-unconfirmed-check.ps1"
+                  },
+                  {
+                      "bytes":  115,
+                      "name":  "step06-confirm-publication.ps1"
+                  },
+                  {
+                      "bytes":  120,
+                      "name":  "step06-enter.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "step06-plan.ps1"
+                  },
+                  {
+                      "bytes":  150,
+                      "name":  "step06-post-publish-status.ps1"
+                  },
+                  {
+                      "bytes":  120,
+                      "name":  "step06-publish-tab.ps1"
+                  },
+                  {
+                      "bytes":  122,
+                      "name":  "step06-publish.ps1"
+                  },
+                  {
+                      "bytes":  113,
+                      "name":  "step06-reviewer.ps1"
+                  },
+                  {
+                      "bytes":  126,
+                      "name":  "step06-sign-status.ps1"
+                  },
+                  {
+                      "bytes":  120,
+                      "name":  "step06-sign-tab.ps1"
+                  },
+                  {
+                      "bytes":  119,
+                      "name":  "step06-sign.ps1"
+                  },
+                  {
+                      "bytes":  116,
+                      "name":  "step07-publish-tab.ps1"
+                  },
+                  {
+                      "bytes":  115,
+                      "name":  "step07-v2-confirm-publication.ps1"
+                  },
+                  {
+                      "bytes":  148,
+                      "name":  "step07-v2-plan.ps1"
+                  },
+                  {
+                      "bytes":  151,
+                      "name":  "step07-v2-publish.ps1"
+                  },
+                  {
+                      "bytes":  106,
+                      "name":  "step08-actor.ps1"
+                  },
+                  {
+                      "bytes":  118,
+                      "name":  "step08-check-five.ps1"
+                  },
+                  {
+                      "bytes":  157,
+                      "name":  "step08-confirm-warnings.ps1"
+                  },
+                  {
+                      "bytes":  147,
+                      "name":  "step08-create.ps1"
+                  },
+                  {
+                      "bytes":  157,
+                      "name":  "step08-recover.ps1"
+                  },
+                  {
+                      "bytes":  116,
+                      "name":  "step08-recovery-tab.ps1"
+                  },
+                  {
+                      "bytes":  147,
+                      "name":  "step08-status.ps1"
+                  },
+                  {
+                      "bytes":  156,
+                      "name":  "step08-verify.ps1"
+                  },
+                  {
+                      "bytes":  149,
+                      "name":  "step08-warnings.ps1"
+                  },
+                  {
+                      "bytes":  146,
+                      "name":  "step09-audit.ps1"
+                  },
+                  {
+                      "bytes":  148,
+                      "name":  "step09-current.ps1"
+                  },
+                  {
+                      "bytes":  155,
+                      "name":  "step09-mapping-status.ps1"
+                  },
+                  {
+                      "bytes":  164,
+                      "name":  "step09-mapping-verify.ps1"
+                  },
+                  {
+                      "bytes":  132,
+                      "name":  "step09-open-positive.ps1"
+                  },
+                  {
+                      "bytes":  116,
+                      "name":  "step09-recovery-tab.ps1"
+                  },
+                  {
+                      "bytes":  116,
+                      "name":  "step09-sign-tab.ps1"
+                  },
+                  {
+                      "bytes":  5711,
+                      "name":  "step1-lib.ps1"
+                  },
+                  {
+                      "bytes":  3827,
+                      "name":  "step10-create-negative.ps1"
+                  },
+                  {
+                      "bytes":  1349,
+                      "name":  "step10-import-negative.ps1"
+                  },
+                  {
+                      "bytes":  1203,
+                      "name":  "step10-observe-negative.ps1"
+                  },
+                  {
+                      "bytes":  832,
+                      "name":  "step10-parse-negative-once.ps1"
+                  },
+                  {
+                      "bytes":  1623,
+                      "name":  "step10-verify-negative-import.ps1"
+                  },
+                  {
+                      "bytes":  5940,
+                      "name":  "step4-ui.ps1"
+                  },
+                  {
+                      "bytes":  67,
+                      "name":  "stop.json"
+                  },
+                  {
+                      "bytes":  879,
+                      "name":  "submit-name-split-once.ps1"
+                  },
+                  {
+                      "bytes":  0,
+                      "name":  "task-dispatch.claim"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-0.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-1.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-10.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-11.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-12.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-13.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-14.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-15.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-16.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-17.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-18.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-19.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-2.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-20.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-21.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-22.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-23.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-24.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-25.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-26.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-27.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-28.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-29.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-3.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-30.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-31.txt"
+                  },
+                  {
+                      "bytes":  4,
+                      "name":  "terminal-check-32.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-4.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-5.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-6.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-7.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-8.txt"
+                  },
+                  {
+                      "bytes":  5,
+                      "name":  "terminal-check-9.txt"
+                  },
+                  {
+                      "bytes":  3359,
+                      "name":  "verify-six.ps1"
+                  },
+                  {
+                      "bytes":  6489,
+                      "name":  "window-metadata.cs"
+                  },
+                  {
+                      "bytes":  1480,
+                      "name":  "版本与素材清单.json"
+                  }
+              ],
+    "launchDirectories":  [
+
+                          ]
+}

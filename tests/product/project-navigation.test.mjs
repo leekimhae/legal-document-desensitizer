@@ -524,6 +524,25 @@ test('WB08 R18 run 07 guest report links the installed candidate, execution and 
   assert.ok(body.includes(execution.manifestSha256));
 });
 
+test('WB08 R18 run 08 preparation links the local preflight, review fix and 07 marker evidence', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项08准备-20261121.md';
+  for (const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md'])
+    assert.ok(read('docs/'+doc).includes(']('+report+')'));
+  const dir='artifacts/WB-08/r18-step03-single-20261121-08/';
+  const receipt=JSON.parse(read(dir+'local-preflight.json'));
+  const body=read('docs/'+report);
+  for (const value of [receipt.run,receipt.task,receipt.networkTask,receipt.manifestSha256,receipt.closeout.commit])
+    assert.ok(body.includes(value),value);
+  assert.equal(receipt.manifestSha256,read(dir+'manifest.sha256').trim());
+  assert.deepEqual([receipt.vmActions,receipt.networkPreflight.vmActions,receipt.mainPreflight.vmActions,
+    receipt.guest.additionalRoots,receipt.guest.protectionPaths,receipt.closeout.remaining],[0,0,0,83,980,false]);
+  for (const file of [dir+'local-preflight.json','tools/wb08/r4-round18/review-diagnostics.ps1',
+    'artifacts/WB-08/r18-step03-single-20261121-07/state/main/received/post-stop-review-markers.json']) {
+    assert.ok(body.includes('](../../'+file+')'));
+    assert.equal(execFileSync('git',['ls-files','--',file],{cwd:root,encoding:'utf8'}).trim(),file);
+  }
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

@@ -1,0 +1,68 @@
+{
+  "run": "r18-step03-single-20261121-08",
+  "task": "WB08-R18-STEP03-SINGLE-20261121-08",
+  "networkTask": "WB08-R18-STEP03-SINGLE-NETWORK-20261121-08",
+  "manifestSha256": "1ee5219194f008fb3419510f1e61d83c2f4572fe6b69d3fd5b338d86742c5caf",
+  "closeout": {
+    "commit": "673447c778861c61cac13943688f7bfe61223a7c",
+    "files": 358,
+    "sha256": "224fe3aa3a1bcd141949bdd2365717c3d0694e5a0a81309db16f9fa6c7381809",
+    "remaining": false,
+    "originalCloseStatus": "CLOSED",
+    "xmlSha256": "290622c00524cf9890eb966bdee63ea14a1a4f882b28871b4fbfdaf2a55a9f55",
+    "networkXmlSha256": "88ae4b518df575f9f90b0743294f2fb1da8b18f058ca6f994dd5bd722e35a44a",
+    "frozenR17Sha256": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850"
+  },
+  "basic": {
+    "tableSha256": "3022af18e60214a386956b011b1cd8671c0f235a5b9790ef198359ed9fbe6dec",
+    "manifestSha256": "3fec50b2de7bf8d03938f1e22416f3c88d9fe5122c191bdec3bf565f8adbacad"
+  },
+  "hostObservation": {
+    "intervalMs": 2000,
+    "budgetsMs": {
+      "verifyImport": 60000,
+      "observeParse": 90000,
+      "recognize": 120000,
+      "resolve": 120000
+    }
+  },
+  "guest": {
+    "additionalRoots": 83,
+    "protectionPaths": 980,
+    "flatEvidenceFiles": 10,
+    "absentPaths": 1,
+    "optionalRoots": 0
+  },
+  "host": {
+    "roots": 50,
+    "directories": 790,
+    "files": 10805,
+    "flatEvidenceFiles": 109,
+    "sha256": "21b9447ed5574867c0ed569ae7224ca666c6c433f32863e01b58985a2529ecb0"
+  },
+  "parser": {
+    "version": "5.1.26100.9818",
+    "files": 55
+  },
+  "vmActions": 0,
+  "networkPreflight": {
+    "run": "r18-step03-single-20261121-08",
+    "task": "WB08-R18-STEP03-SINGLE-NETWORK-20261121-08",
+    "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-network-20261121-08",
+    "manifestSha256": "1ee5219194f008fb3419510f1e61d83c2f4572fe6b69d3fd5b338d86742c5caf",
+    "vmActions": 0
+  },
+  "mainPreflight": {
+    "run": "r18-step03-single-20261121-08",
+    "task": "WB08-R18-STEP03-SINGLE-20261121-08",
+    "manifestSha256": "1ee5219194f008fb3419510f1e61d83c2f4572fe6b69d3fd5b338d86742c5caf",
+    "guestProtection": {
+      "additionalRoots": 83,
+      "protectionPaths": 980,
+      "flatEvidenceFiles": 10,
+      "absentPaths": 1,
+      "optionalRoots": 0
+    },
+    "vmActions": 0
+  }
+}

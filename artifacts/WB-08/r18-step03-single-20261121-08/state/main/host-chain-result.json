@@ -1,0 +1,1384 @@
+{
+  "run": "r18-step03-single-20261121-08",
+  "workspaceId": "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+  "step3Pass": true,
+  "fullR4Allowed": false,
+  "ocrAllowed": false,
+  "verification": {
+    "status": "FACTS_ONLY",
+    "run": "r18-step03-single-20261121-08",
+    "mode": "strict-step03-special",
+    "admissionAllowed": true,
+    "workspaceId": "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+    "epochId": "26b48e1e-ba66-467c-a0f3-4dc518533c5f",
+    "step3Pass": true,
+    "completion": {
+      "valid": true,
+      "workspaceId": "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+      "documents": 1,
+      "mentions": 4,
+      "entityCount": 4,
+      "conflictCount": 0,
+      "resolveContainerSha256": "b3d9af3a88435fc42139a6bce180a3231ce5e3c7cc9c935e8b3d6045059b4a92",
+      "resolveOperationId": "10438469-8563-4594-ac51-289ff215199c",
+      "snapshotEvidence": "SCOPED_UIA_TEXT_RUN",
+      "rawSnapshot": "NOT_CAPTURED",
+      "snapshotReadable": true,
+      "rendered": true,
+      "records": 0,
+      "undecided": 4,
+      "titleIndex": 47,
+      "firstTextIndex": 48,
+      "lastTextIndex": 54,
+      "textRows": 7,
+      "paragraph": "共 4 处发现、已作决定 0 条、仍未决 4 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。",
+      "releaseValidity": "NOT_VERIFIED",
+      "releaseAllowed": false
+    },
+    "runtimeSealSha256": "668ebb54079fb06e4322732848949164122075877dde543dd19bdaadf39b00fa",
+    "product": {
+      "mainPid": 8188,
+      "startedUtc": "2026-11-21T05:29:14.6951649Z",
+      "exe": "C:\\PaddleCandidate-08\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+      "mainSha256": "4acedb6cd6d8522fca4a667d05cd0a1c28eb30f3e2cdfc7f23033f33cb710899",
+      "entry": "C:\\PaddleCandidate-08\\CaseRedactor-Paddle\\start-portable.cmd",
+      "title": "卷宗工作台",
+      "identity": "DESKTOP-NTBK127\\小李",
+      "session": 1
+    },
+    "resources": {
+      "policy": {
+        "kind": "none",
+        "genesisDigest": "c47a438cb2bb77401fd18660a45aa052d935b2679b10750a53dcffa6963027a9"
+      },
+      "scan": {
+        "kind": "current",
+        "container": {
+          "schemaVersion": 1,
+          "action": "scan.run",
+          "operationId": "0cb159e3-dd46-4ef3-bcf9-f0118faa2f09",
+          "requestDigest": "ba26e9ffae4ee52b86a992f7a6761f12d0244f4feb1fce8a36918ded6612c2ef",
+          "inputDigest": "62c95053099596ee085120f650187ccaf4e28acaf16171958ec6669060733931",
+          "preStateDigest": null,
+          "containerSha256": "82a8ed5ebc2a23f0edc005225f8a2f66677bbe243dffe759fafc18523d1c6a0e",
+          "resultPayload": {
+            "disabled": [],
+            "documents": [
+              {
+                "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+                "findings": [
+                  {
+                    "categoryId": "organization",
+                    "confidencePermille": 820,
+                    "contextAfter": "。联系人：林示例。联系邮箱：alpha@exam",
+                    "contextBefore": "仅供合成验收，不是真实案件。 甲方：",
+                    "end": 22,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 4,
+                    "ruleId": "organization:org-legal-form",
+                    "start": 18,
+                    "suggestedToken": "【企业1】",
+                    "text": "星河公司",
+                    "variant": "org-legal-form",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "。联系邮箱：alpha@example.com。",
+                    "contextBefore": "成验收，不是真实案件。 甲方：星河公司。联系人：",
+                    "end": 30,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "ruleId": "name:name-role",
+                    "start": 27,
+                    "suggestedToken": "【姓名1】",
+                    "text": "林示例",
+                    "variant": "name-role",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "email",
+                    "confidencePermille": 820,
+                    "contextAfter": "。 采购合同金额100元。王同名（采购方代表）确",
+                    "contextBefore": "件。 甲方：星河公司。联系人：林示例。联系邮箱：",
+                    "end": 53,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "not-applicable",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 17,
+                    "ruleId": "email:email",
+                    "start": 36,
+                    "suggestedToken": "【邮箱1】",
+                    "text": "alpha@example.com",
+                    "variant": "email",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "（采购方代表）确认收到办公用品。 ",
+                    "contextBefore": "example.com。 采购合同金额100元。",
+                    "end": 69,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "none",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "ruleId": "name:name-role",
+                    "start": 66,
+                    "suggestedToken": "【姓名2】",
+                    "text": "王同名",
+                    "variant": "name-role",
+                    "verified": true
+                  }
+                ],
+                "stats": {
+                  "byCategory": {
+                    "email": 1,
+                    "name": 2,
+                    "organization": 1
+                  },
+                  "findingCount": 4,
+                  "nestedCandidates": [],
+                  "nestedCount": 0,
+                  "nestedTruncated": false,
+                  "overlapCount": 0,
+                  "supersededByCategory": {},
+                  "supersededCount": 0,
+                  "unverifiedCount": 0,
+                  "verifiedCount": 4,
+                  "vetoedByCategory": {},
+                  "vetoedCount": 0
+                },
+                "textLength": 86,
+                "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+              }
+            ],
+            "enabled": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ],
+            "foldingVersion": "sensitive-folding-v1",
+            "policyDigest": "b3c3f19b27bbc5bc188b3131444f543e9fe31e5cb581642881d4a3bf00f29e0a",
+            "policyVersion": "sensitive-policy-v2",
+            "ruleSetVersion": "sensitive-rules-v4"
+          },
+          "stableDigest": "f454ecbff39ccbceefb80ae7498c5dcfa16ff1dc9abc3a8a028501876ba55dfe",
+          "payload": {
+            "disabled": [],
+            "documents": [
+              {
+                "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+                "findings": [
+                  {
+                    "categoryId": "organization",
+                    "confidencePermille": 820,
+                    "contextAfter": "。联系人：林示例。联系邮箱：alpha@exam",
+                    "contextBefore": "仅供合成验收，不是真实案件。 甲方：",
+                    "end": 22,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 4,
+                    "ruleId": "organization:org-legal-form",
+                    "start": 18,
+                    "suggestedToken": "【企业1】",
+                    "text": "星河公司",
+                    "variant": "org-legal-form",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "。联系邮箱：alpha@example.com。",
+                    "contextBefore": "成验收，不是真实案件。 甲方：星河公司。联系人：",
+                    "end": 30,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "ruleId": "name:name-role",
+                    "start": 27,
+                    "suggestedToken": "【姓名1】",
+                    "text": "林示例",
+                    "variant": "name-role",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "email",
+                    "confidencePermille": 820,
+                    "contextAfter": "。 采购合同金额100元。王同名（采购方代表）确",
+                    "contextBefore": "件。 甲方：星河公司。联系人：林示例。联系邮箱：",
+                    "end": 53,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "not-applicable",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 17,
+                    "ruleId": "email:email",
+                    "start": 36,
+                    "suggestedToken": "【邮箱1】",
+                    "text": "alpha@example.com",
+                    "variant": "email",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "（采购方代表）确认收到办公用品。 ",
+                    "contextBefore": "example.com。 采购合同金额100元。",
+                    "end": 69,
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "none",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "ruleId": "name:name-role",
+                    "start": 66,
+                    "suggestedToken": "【姓名2】",
+                    "text": "王同名",
+                    "variant": "name-role",
+                    "verified": true
+                  }
+                ],
+                "stats": {
+                  "byCategory": {
+                    "email": 1,
+                    "name": 2,
+                    "organization": 1
+                  },
+                  "findingCount": 4,
+                  "nestedCandidates": [],
+                  "nestedCount": 0,
+                  "nestedTruncated": false,
+                  "overlapCount": 0,
+                  "supersededByCategory": {},
+                  "supersededCount": 0,
+                  "unverifiedCount": 0,
+                  "verifiedCount": 4,
+                  "vetoedByCategory": {},
+                  "vetoedCount": 0
+                },
+                "textLength": 86,
+                "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+              }
+            ],
+            "enabled": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ],
+            "foldingVersion": "sensitive-folding-v1",
+            "policyVersion": "sensitive-policy-v2",
+            "ruleSetVersion": "sensitive-rules-v4"
+          }
+        },
+        "containerSha256": "8bfc2f50192697a4ccafc9cdfd8255986fb9c8f6abe80620e1246821cf64ab75",
+        "containerPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\46a859c3-b14b-4af1-b42e-2e83d762ee37\\04_审计与恢复\\state-v2\\scan\\objects\\8c2b2715-c621-42c0-807a-61576eca29bc\\container.json",
+        "activationSha256": "95be3f6cfc49fe5766254310e9a7a3e39d8568c09c509062454da991aebee71c",
+        "sequence": 1
+      },
+      "resolve": {
+        "kind": "current",
+        "container": {
+          "schemaVersion": 1,
+          "action": "resolve.run",
+          "operationId": "10438469-8563-4594-ac51-289ff215199c",
+          "requestDigest": "b2437c1f7aea071f7d1c709e63ec6899cf0c7445ee8e933fe82f76172513700e",
+          "inputDigest": "3492b67ef725335cfc3fcc780ec5fe1edec1a8b01d7fbf17a56d905f68ef8c81",
+          "preStateDigest": null,
+          "containerSha256": "939131c7e8694948faaa927231793670f28d0d725783619632810aa19ae4e981",
+          "resultPayload": {
+            "conflicts": [],
+            "decisions": [],
+            "documents": [
+              {
+                "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+                "findings": [
+                  {
+                    "categoryId": "organization",
+                    "confidencePermille": 820,
+                    "contextAfter": "。联系人：林示例。联系邮箱：alpha@exam",
+                    "contextBefore": "仅供合成验收，不是真实案件。 甲方：",
+                    "end": 22,
+                    "entityId": "organization-1",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 4,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18",
+                    "ruleId": "organization:org-legal-form",
+                    "start": 18,
+                    "suggestedToken": "【企业1】",
+                    "text": "星河公司",
+                    "variant": "org-legal-form",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "。联系邮箱：alpha@example.com。",
+                    "contextBefore": "成验收，不是真实案件。 甲方：星河公司。联系人：",
+                    "end": 30,
+                    "entityId": "name-1",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27",
+                    "ruleId": "name:name-role",
+                    "start": 27,
+                    "suggestedToken": "【姓名1】",
+                    "text": "林示例",
+                    "variant": "name-role",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "email",
+                    "confidencePermille": 820,
+                    "contextAfter": "。 采购合同金额100元。王同名（采购方代表）确",
+                    "contextBefore": "件。 甲方：星河公司。联系人：林示例。联系邮箱：",
+                    "end": 53,
+                    "entityId": "email-1",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "not-applicable",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 17,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36",
+                    "ruleId": "email:email",
+                    "start": 36,
+                    "suggestedToken": "【邮箱1】",
+                    "text": "alpha@example.com",
+                    "variant": "email",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "（采购方代表）确认收到办公用品。 ",
+                    "contextBefore": "example.com。 采购合同金额100元。",
+                    "end": 69,
+                    "entityId": "name-2",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "none",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66",
+                    "ruleId": "name:name-role",
+                    "start": 66,
+                    "suggestedToken": "【姓名2】",
+                    "text": "王同名",
+                    "variant": "name-role",
+                    "verified": true
+                  }
+                ],
+                "textLength": 86,
+                "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+              }
+            ],
+            "enabled": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ],
+            "entities": [
+              {
+                "basis": "identity",
+                "categoryId": "organization",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "organization-1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18"
+                ],
+                "ordinal": 1,
+                "surfaceForms": [
+                  "星河公司"
+                ],
+                "token": "【企业1】"
+              },
+              {
+                "basis": "surface",
+                "categoryId": "name",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "name-1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27"
+                ],
+                "ordinal": 1,
+                "surfaceForms": [
+                  "林示例"
+                ],
+                "token": "【姓名1】"
+              },
+              {
+                "basis": "identity",
+                "categoryId": "email",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "email-1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36"
+                ],
+                "ordinal": 1,
+                "surfaceForms": [
+                  "alpha@example.com"
+                ],
+                "token": "【邮箱1】"
+              },
+              {
+                "basis": "surface",
+                "categoryId": "name",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "name-2",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66"
+                ],
+                "ordinal": 2,
+                "surfaceForms": [
+                  "王同名"
+                ],
+                "token": "【姓名2】"
+              }
+            ],
+            "groups": [
+              {
+                "categoryId": "organization",
+                "entityIds": [
+                  "organization-1"
+                ],
+                "groupId": "organization#1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18"
+                ],
+                "outcome": "identity",
+                "unresolvedMentionIds": []
+              },
+              {
+                "categoryId": "name",
+                "entityIds": [
+                  "name-1"
+                ],
+                "groupId": "name#1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27"
+                ],
+                "outcome": "single",
+                "unresolvedMentionIds": []
+              },
+              {
+                "categoryId": "email",
+                "entityIds": [
+                  "email-1"
+                ],
+                "groupId": "email#1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36"
+                ],
+                "outcome": "identity",
+                "unresolvedMentionIds": []
+              },
+              {
+                "categoryId": "name",
+                "entityIds": [
+                  "name-2"
+                ],
+                "groupId": "name#2",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66"
+                ],
+                "outcome": "single",
+                "unresolvedMentionIds": []
+              }
+            ],
+            "normalizationVersion": "resolution-normalization-v1",
+            "policyVersion": "sensitive-policy-v2",
+            "resolutionVersion": "sensitive-resolution-v1",
+            "resolved": true,
+            "ruleSetVersion": "sensitive-rules-v4",
+            "stats": {
+              "basisCounts": {
+                "identity": 2,
+                "surface": 2
+              },
+              "byCategory": {
+                "email": 1,
+                "name": 2,
+                "organization": 1
+              },
+              "conflictCount": 0,
+              "decisionCount": 0,
+              "documentCount": 1,
+              "entityCount": 4,
+              "mentionCount": 4,
+              "mentionsByCategory": {
+                "email": 1,
+                "name": 2,
+                "organization": 1
+              },
+              "unifiedEntityCount": 0,
+              "unresolvedMentionCount": 0
+            }
+          },
+          "stableDigest": "6c50baecb6ba9727313bf02474dcf02fcc327b33ad97e0ea1654dfe0fcf1780c",
+          "payload": {
+            "conflicts": [],
+            "decisions": [],
+            "documents": [
+              {
+                "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+                "findings": [
+                  {
+                    "categoryId": "organization",
+                    "confidencePermille": 820,
+                    "contextAfter": "。联系人：林示例。联系邮箱：alpha@exam",
+                    "contextBefore": "仅供合成验收，不是真实案件。 甲方：",
+                    "end": 22,
+                    "entityId": "organization-1",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 4,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18",
+                    "ruleId": "organization:org-legal-form",
+                    "start": 18,
+                    "suggestedToken": "【企业1】",
+                    "text": "星河公司",
+                    "variant": "org-legal-form",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "。联系邮箱：alpha@example.com。",
+                    "contextBefore": "成验收，不是真实案件。 甲方：星河公司。联系人：",
+                    "end": 30,
+                    "entityId": "name-1",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27",
+                    "ruleId": "name:name-role",
+                    "start": 27,
+                    "suggestedToken": "【姓名1】",
+                    "text": "林示例",
+                    "variant": "name-role",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "email",
+                    "confidencePermille": 820,
+                    "contextAfter": "。 采购合同金额100元。王同名（采购方代表）确",
+                    "contextBefore": "件。 甲方：星河公司。联系人：林示例。联系邮箱：",
+                    "end": 53,
+                    "entityId": "email-1",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "confirmed",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "not-applicable",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 17,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36",
+                    "ruleId": "email:email",
+                    "start": 36,
+                    "suggestedToken": "【邮箱1】",
+                    "text": "alpha@example.com",
+                    "variant": "email",
+                    "verified": true
+                  },
+                  {
+                    "categoryId": "name",
+                    "confidencePermille": 880,
+                    "contextAfter": "（采购方代表）确认收到办公用品。 ",
+                    "contextBefore": "example.com。 采购合同金额100元。",
+                    "end": 69,
+                    "entityId": "name-2",
+                    "evidence": {
+                      "checksum": "not-applicable",
+                      "context": "none",
+                      "date": "not-applicable",
+                      "fold": "none",
+                      "lexicon": "valid",
+                      "plan": "not-applicable",
+                      "structure": "valid"
+                    },
+                    "length": 3,
+                    "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66",
+                    "ruleId": "name:name-role",
+                    "start": 66,
+                    "suggestedToken": "【姓名2】",
+                    "text": "王同名",
+                    "variant": "name-role",
+                    "verified": true
+                  }
+                ],
+                "textLength": 86,
+                "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+              }
+            ],
+            "enabled": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ],
+            "entities": [
+              {
+                "basis": "identity",
+                "categoryId": "organization",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "organization-1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18"
+                ],
+                "ordinal": 1,
+                "surfaceForms": [
+                  "星河公司"
+                ],
+                "token": "【企业1】"
+              },
+              {
+                "basis": "surface",
+                "categoryId": "name",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "name-1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27"
+                ],
+                "ordinal": 1,
+                "surfaceForms": [
+                  "林示例"
+                ],
+                "token": "【姓名1】"
+              },
+              {
+                "basis": "identity",
+                "categoryId": "email",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "email-1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36"
+                ],
+                "ordinal": 1,
+                "surfaceForms": [
+                  "alpha@example.com"
+                ],
+                "token": "【邮箱1】"
+              },
+              {
+                "basis": "surface",
+                "categoryId": "name",
+                "documentIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+                ],
+                "entityId": "name-2",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66"
+                ],
+                "ordinal": 2,
+                "surfaceForms": [
+                  "王同名"
+                ],
+                "token": "【姓名2】"
+              }
+            ],
+            "groups": [
+              {
+                "categoryId": "organization",
+                "entityIds": [
+                  "organization-1"
+                ],
+                "groupId": "organization#1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18"
+                ],
+                "outcome": "identity",
+                "unresolvedMentionIds": []
+              },
+              {
+                "categoryId": "name",
+                "entityIds": [
+                  "name-1"
+                ],
+                "groupId": "name#1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27"
+                ],
+                "outcome": "single",
+                "unresolvedMentionIds": []
+              },
+              {
+                "categoryId": "email",
+                "entityIds": [
+                  "email-1"
+                ],
+                "groupId": "email#1",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36"
+                ],
+                "outcome": "identity",
+                "unresolvedMentionIds": []
+              },
+              {
+                "categoryId": "name",
+                "entityIds": [
+                  "name-2"
+                ],
+                "groupId": "name#2",
+                "mentionIds": [
+                  "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66"
+                ],
+                "outcome": "single",
+                "unresolvedMentionIds": []
+              }
+            ],
+            "normalizationVersion": "resolution-normalization-v1",
+            "policyVersion": "sensitive-policy-v2",
+            "resolutionVersion": "sensitive-resolution-v1",
+            "resolved": true,
+            "ruleSetVersion": "sensitive-rules-v4",
+            "stats": {
+              "basisCounts": {
+                "identity": 2,
+                "surface": 2
+              },
+              "byCategory": {
+                "email": 1,
+                "name": 2,
+                "organization": 1
+              },
+              "conflictCount": 0,
+              "decisionCount": 0,
+              "documentCount": 1,
+              "entityCount": 4,
+              "mentionCount": 4,
+              "mentionsByCategory": {
+                "email": 1,
+                "name": 2,
+                "organization": 1
+              },
+              "unifiedEntityCount": 0,
+              "unresolvedMentionCount": 0
+            }
+          }
+        },
+        "containerSha256": "b3d9af3a88435fc42139a6bce180a3231ce5e3c7cc9c935e8b3d6045059b4a92",
+        "containerPath": "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\46a859c3-b14b-4af1-b42e-2e83d762ee37\\04_审计与恢复\\state-v2\\resolve\\objects\\180a5cd6-7d84-4bb0-8218-e5bcc15a3a3d\\container.json",
+        "activationSha256": "b6a8ec124d3c1803a606d4ff5a6f1d0a87c3b62900c7dea4067566e08150f91d",
+        "sequence": 1
+      }
+    },
+    "sourceBindings": [
+      {
+        "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+        "textLength": 86,
+        "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+      }
+    ],
+    "routeBindings": [
+      {
+        "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+        "routeJobId": "d2bdf392-02e9-4e36-9bdf-2afd94fe2fd2",
+        "artifactJobId": "d8ee9c98-bb6c-445d-9cd4-dff62fc0452e",
+        "artifactSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+        "textSource": "verified-utf8-markdown"
+      }
+    ],
+    "ledgerRows": 4,
+    "guardFacts": {
+      "workspaceId": "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+      "expectedWorkspaceId": "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+      "scanView": {
+        "receipt": {
+          "ruleSetVersion": "sensitive-rules-v4",
+          "policyVersion": "sensitive-policy-v2",
+          "foldingVersion": "sensitive-folding-v1",
+          "enabled": [
+            "id_card",
+            "credit_code",
+            "bank_card",
+            "plate",
+            "phone",
+            "email",
+            "name",
+            "organization",
+            "court",
+            "case_number",
+            "address",
+            "account"
+          ],
+          "disabled": [],
+          "documents": [
+            {
+              "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+              "textLength": 86,
+              "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+              "findings": [
+                {
+                  "categoryId": "organization",
+                  "ruleId": "organization:org-legal-form",
+                  "variant": "org-legal-form",
+                  "start": 18,
+                  "end": 22,
+                  "length": 4,
+                  "text": "星河公司",
+                  "contextBefore": "仅供合成验收，不是真实案件。 甲方：",
+                  "contextAfter": "。联系人：林示例。联系邮箱：alpha@exam",
+                  "suggestedToken": "【企业1】",
+                  "confidencePermille": 820,
+                  "evidence": {
+                    "checksum": "not-applicable",
+                    "date": "not-applicable",
+                    "plan": "not-applicable",
+                    "lexicon": "valid",
+                    "structure": "valid",
+                    "context": "confirmed",
+                    "fold": "none"
+                  },
+                  "verified": true
+                },
+                {
+                  "categoryId": "name",
+                  "ruleId": "name:name-role",
+                  "variant": "name-role",
+                  "start": 27,
+                  "end": 30,
+                  "length": 3,
+                  "text": "林示例",
+                  "contextBefore": "成验收，不是真实案件。 甲方：星河公司。联系人：",
+                  "contextAfter": "。联系邮箱：alpha@example.com。",
+                  "suggestedToken": "【姓名1】",
+                  "confidencePermille": 880,
+                  "evidence": {
+                    "checksum": "not-applicable",
+                    "date": "not-applicable",
+                    "plan": "not-applicable",
+                    "lexicon": "valid",
+                    "structure": "valid",
+                    "context": "confirmed",
+                    "fold": "none"
+                  },
+                  "verified": true
+                },
+                {
+                  "categoryId": "email",
+                  "ruleId": "email:email",
+                  "variant": "email",
+                  "start": 36,
+                  "end": 53,
+                  "length": 17,
+                  "text": "alpha@example.com",
+                  "contextBefore": "件。 甲方：星河公司。联系人：林示例。联系邮箱：",
+                  "contextAfter": "。 采购合同金额100元。王同名（采购方代表）确",
+                  "suggestedToken": "【邮箱1】",
+                  "confidencePermille": 820,
+                  "evidence": {
+                    "checksum": "not-applicable",
+                    "date": "not-applicable",
+                    "plan": "not-applicable",
+                    "lexicon": "not-applicable",
+                    "structure": "valid",
+                    "context": "confirmed",
+                    "fold": "none"
+                  },
+                  "verified": true
+                },
+                {
+                  "categoryId": "name",
+                  "ruleId": "name:name-role",
+                  "variant": "name-role",
+                  "start": 66,
+                  "end": 69,
+                  "length": 3,
+                  "text": "王同名",
+                  "contextBefore": "example.com。 采购合同金额100元。",
+                  "contextAfter": "（采购方代表）确认收到办公用品。 ",
+                  "suggestedToken": "【姓名2】",
+                  "confidencePermille": 880,
+                  "evidence": {
+                    "checksum": "not-applicable",
+                    "date": "not-applicable",
+                    "plan": "not-applicable",
+                    "lexicon": "valid",
+                    "structure": "valid",
+                    "context": "none",
+                    "fold": "none"
+                  },
+                  "verified": true
+                }
+              ],
+              "stats": {
+                "findingCount": 4,
+                "verifiedCount": 4,
+                "unverifiedCount": 0,
+                "supersededCount": 0,
+                "supersededByCategory": {},
+                "vetoedCount": 0,
+                "vetoedByCategory": {},
+                "nestedCount": 0,
+                "nestedTruncated": false,
+                "overlapCount": 0,
+                "nestedCandidates": [],
+                "byCategory": {
+                  "email": 1,
+                  "name": 2,
+                  "organization": 1
+                }
+              }
+            }
+          ]
+        },
+        "stale": false
+      },
+      "expectedSources": [
+        {
+          "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+          "textLength": 86,
+          "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2"
+        }
+      ],
+      "resolveState": "current",
+      "resolveReceipt": {
+        "resolutionVersion": "sensitive-resolution-v1",
+        "normalizationVersion": "resolution-normalization-v1",
+        "ruleSetVersion": "sensitive-rules-v4",
+        "policyVersion": "sensitive-policy-v2",
+        "enabled": [
+          "id_card",
+          "credit_code",
+          "bank_card",
+          "plate",
+          "phone",
+          "email",
+          "name",
+          "organization",
+          "court",
+          "case_number",
+          "address",
+          "account"
+        ],
+        "documents": [
+          {
+            "textSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+            "documentId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9",
+            "textLength": 86,
+            "findings": [
+              {
+                "categoryId": "organization",
+                "ruleId": "organization:org-legal-form",
+                "variant": "org-legal-form",
+                "start": 18,
+                "end": 22,
+                "length": 4,
+                "text": "星河公司",
+                "contextBefore": "仅供合成验收，不是真实案件。 甲方：",
+                "contextAfter": "。联系人：林示例。联系邮箱：alpha@exam",
+                "suggestedToken": "【企业1】",
+                "confidencePermille": 820,
+                "evidence": {
+                  "checksum": "not-applicable",
+                  "date": "not-applicable",
+                  "plan": "not-applicable",
+                  "lexicon": "valid",
+                  "structure": "valid",
+                  "context": "confirmed",
+                  "fold": "none"
+                },
+                "verified": true,
+                "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18",
+                "entityId": "organization-1"
+              },
+              {
+                "categoryId": "name",
+                "ruleId": "name:name-role",
+                "variant": "name-role",
+                "start": 27,
+                "end": 30,
+                "length": 3,
+                "text": "林示例",
+                "contextBefore": "成验收，不是真实案件。 甲方：星河公司。联系人：",
+                "contextAfter": "。联系邮箱：alpha@example.com。",
+                "suggestedToken": "【姓名1】",
+                "confidencePermille": 880,
+                "evidence": {
+                  "checksum": "not-applicable",
+                  "date": "not-applicable",
+                  "plan": "not-applicable",
+                  "lexicon": "valid",
+                  "structure": "valid",
+                  "context": "confirmed",
+                  "fold": "none"
+                },
+                "verified": true,
+                "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27",
+                "entityId": "name-1"
+              },
+              {
+                "categoryId": "email",
+                "ruleId": "email:email",
+                "variant": "email",
+                "start": 36,
+                "end": 53,
+                "length": 17,
+                "text": "alpha@example.com",
+                "contextBefore": "件。 甲方：星河公司。联系人：林示例。联系邮箱：",
+                "contextAfter": "。 采购合同金额100元。王同名（采购方代表）确",
+                "suggestedToken": "【邮箱1】",
+                "confidencePermille": 820,
+                "evidence": {
+                  "checksum": "not-applicable",
+                  "date": "not-applicable",
+                  "plan": "not-applicable",
+                  "lexicon": "not-applicable",
+                  "structure": "valid",
+                  "context": "confirmed",
+                  "fold": "none"
+                },
+                "verified": true,
+                "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36",
+                "entityId": "email-1"
+              },
+              {
+                "categoryId": "name",
+                "ruleId": "name:name-role",
+                "variant": "name-role",
+                "start": 66,
+                "end": 69,
+                "length": 3,
+                "text": "王同名",
+                "contextBefore": "example.com。 采购合同金额100元。",
+                "contextAfter": "（采购方代表）确认收到办公用品。 ",
+                "suggestedToken": "【姓名2】",
+                "confidencePermille": 880,
+                "evidence": {
+                  "checksum": "not-applicable",
+                  "date": "not-applicable",
+                  "plan": "not-applicable",
+                  "lexicon": "valid",
+                  "structure": "valid",
+                  "context": "none",
+                  "fold": "none"
+                },
+                "verified": true,
+                "mentionId": "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66",
+                "entityId": "name-2"
+              }
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "groupId": "organization#1",
+            "categoryId": "organization",
+            "outcome": "identity",
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18"
+            ],
+            "entityIds": [
+              "organization-1"
+            ],
+            "unresolvedMentionIds": []
+          },
+          {
+            "groupId": "name#1",
+            "categoryId": "name",
+            "outcome": "single",
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27"
+            ],
+            "entityIds": [
+              "name-1"
+            ],
+            "unresolvedMentionIds": []
+          },
+          {
+            "groupId": "email#1",
+            "categoryId": "email",
+            "outcome": "identity",
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36"
+            ],
+            "entityIds": [
+              "email-1"
+            ],
+            "unresolvedMentionIds": []
+          },
+          {
+            "groupId": "name#2",
+            "categoryId": "name",
+            "outcome": "single",
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66"
+            ],
+            "entityIds": [
+              "name-2"
+            ],
+            "unresolvedMentionIds": []
+          }
+        ],
+        "entities": [
+          {
+            "entityId": "organization-1",
+            "categoryId": "organization",
+            "ordinal": 1,
+            "token": "【企业1】",
+            "basis": "identity",
+            "surfaceForms": [
+              "星河公司"
+            ],
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:18"
+            ],
+            "documentIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+            ]
+          },
+          {
+            "entityId": "name-1",
+            "categoryId": "name",
+            "ordinal": 1,
+            "token": "【姓名1】",
+            "basis": "surface",
+            "surfaceForms": [
+              "林示例"
+            ],
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:27"
+            ],
+            "documentIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+            ]
+          },
+          {
+            "entityId": "email-1",
+            "categoryId": "email",
+            "ordinal": 1,
+            "token": "【邮箱1】",
+            "basis": "identity",
+            "surfaceForms": [
+              "alpha@example.com"
+            ],
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:36"
+            ],
+            "documentIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+            ]
+          },
+          {
+            "entityId": "name-2",
+            "categoryId": "name",
+            "ordinal": 2,
+            "token": "【姓名2】",
+            "basis": "surface",
+            "surfaceForms": [
+              "王同名"
+            ],
+            "mentionIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9:66"
+            ],
+            "documentIds": [
+              "39a145c3-5d13-4d8c-87ab-ffa3fc5ba7e9"
+            ]
+          }
+        ],
+        "conflicts": [],
+        "decisions": [],
+        "resolved": true,
+        "stats": {
+          "documentCount": 1,
+          "mentionCount": 4,
+          "entityCount": 4,
+          "conflictCount": 0,
+          "unresolvedMentionCount": 0,
+          "unifiedEntityCount": 0,
+          "decisionCount": 0,
+          "byCategory": {
+            "email": 1,
+            "name": 2,
+            "organization": 1
+          },
+          "mentionsByCategory": {
+            "email": 1,
+            "name": 2,
+            "organization": 1
+          },
+          "basisCounts": {
+            "identity": 2,
+            "surface": 2
+          }
+        }
+      },
+      "evidenceRefs": {
+        "workspaceId": "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+        "scan": {
+          "path": "capture.json",
+          "sha256": "1f20d45dbea993c68674080325648b96f2803e5fa4b594fd290e39c70a84f075"
+        },
+        "resolve": {
+          "path": "capture.json",
+          "sha256": "1f20d45dbea993c68674080325648b96f2803e5fa4b594fd290e39c70a84f075"
+        },
+        "parsedSources": {
+          "path": "settled.json",
+          "sha256": "087979ff357c52d3d1250d93536977487bebe2d3953dce0337f6be10af06ecd6"
+        },
+        "step01": {
+          "path": "step01-materials.json",
+          "sha256": "85a404f8ce3c267665b026931d1d6b6c78b85eb75bd2e17c768f97e1ae0c8691"
+        }
+      }
+    },
+    "currentScanProof": null,
+    "limits": [
+      "Strict single-material special only; never a full-R4 admission or completion result.",
+      "Immutable saved bytes, not a live locked transaction or original IPC capture.",
+      "The caller must independently freeze this auditor and its owning-schema import closure before the corresponding phase or current-proof action.",
+      "Only the continuous Text run inside the unique review-title frame is joined; this is UI rendering, not an original IPC response.",
+      "Zero review decisions and all four undecided rows remain unchanged. Release validity and permission are not verified by this Step3 special."
+    ],
+    "phase": "complete",
+    "captureSha256": "1f20d45dbea993c68674080325648b96f2803e5fa4b594fd290e39c70a84f075",
+    "releaseValidity": "NOT_VERIFIED",
+    "releaseAllowed": false
+  }
+}

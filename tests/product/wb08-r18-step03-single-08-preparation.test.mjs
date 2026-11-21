@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -77,7 +78,12 @@ test('08 reproduces the lock, SHA-pinned scripts and both zero-transport preflig
   for (const row of manifest.sources) assert.equal(digest(bytes(path.join(repo,row.file))),row.sha256);
   for (const row of manifest.files) assert.equal(digest(bytes(file(row.name))),row.sha256);
   assert.throws(()=>assertAuthorization(previous('authorization.json'),lock),/R18_EXPLICIT_APPROVAL_REQUIRED/u);
-  for(const name of ['authorization.json','state']) assert.equal(fs.existsSync(file(name)),false);
+  const preparedCommit='e757b7c8164bf63734e31ff66d47ee3347766626';
+  const prefix='artifacts/WB-08/r18-step03-single-20261121-08/';
+  assert.equal(digest(execFileSync('git',['show',preparedCommit+':'+prefix+'manifest.json'],{cwd:repo})),lock);
+  const dispatchFiles=execFileSync('git',['ls-tree','-r','--name-only',preparedCommit,'--',
+    prefix+'authorization.json',prefix+'state'],{cwd:repo,encoding:'utf8'});
+  assert.equal(dispatchFiles,'');
 });
 
 test('08 builds the checked chain on its pinned live product and validates replayed scan, resolve and snapshot',async t=>{

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_STEP03_TOOL_DEPENDENCIES",
+  "run": "r18-step03-single-20261121-08",
+  "phase": "chain",
+  "expectedMaterialCount": 1,
+  "fullR4Toolset": false,
+  "fullR4Allowed": false,
+  "ocrAllowed": false,
+  "businessStarted": false,
+  "entrypoints": [
+    "export-settled.ps1",
+    "load-policy.ps1",
+    "run-recognition-once.ps1",
+    "read-recognition.ps1",
+    "capture-review.ps1",
+    "load-review.ps1",
+    "generate-groups-once.ps1",
+    "read-resolve.ps1",
+    "refresh-review-only.ps1"
+  ],
+  "files": [
+    {
+      "name": "special-config.json",
+      "bytes": 3846,
+      "sha256": "da45392bf2c4f236dff582b514423ae47c2cb9403ec9c4d6b2023e507b1d727f",
+      "dependencies": []
+    },
+    {
+      "name": "invoke-checked-step03.ps1",
+      "bytes": 2495,
+      "sha256": "2b3a76ae58180aaee33b1366de2b4776dd579d0cc1af08455135a8d770282c6a",
+      "dependencies": [
+        "verify-dependencies.ps1"
+      ]
+    },
+    {
+      "name": "verify-dependencies.ps1",
+      "bytes": 5375,
+      "sha256": "8f69c7de298d99a7e1e9aaabe5a4df8c7b9eabebada45d853a020bb7a2f68f8e",
+      "dependencies": []
+    },
+    {
+      "name": "initial-readiness-p3.ps1",
+      "bytes": 16692,
+      "sha256": "0d8ca25c9b9f03423cd796297287cb39390847dda6a004619f1633aee01c7842",
+      "dependencies": []
+    },
+    {
+      "name": "readiness-poll.ps1",
+      "bytes": 10951,
+      "sha256": "3a3ac73712ce34c6d989a0d8af200504a467e204eaaebc9cac6e58d2e0da238a",
+      "dependencies": []
+    },
+    {
+      "name": "runtime-facts-seal.json",
+      "bytes": 1320,
+      "sha256": "668ebb54079fb06e4322732848949164122075877dde543dd19bdaadf39b00fa",
+      "dependencies": []
+    },
+    {
+      "name": "product-bound.json",
+      "bytes": 440,
+      "sha256": "3d362ef9a4e685f18db269d9edd471eba1315b65a91e6e2b0f296ae43c7e0ba4",
+      "dependencies": []
+    },
+    {
+      "name": "product-launch-intent.json",
+      "bytes": 405,
+      "sha256": "439180cc92c6e6756eab80f9e5f7fa9aa5a281e3bcdc5ad45c0f30ebd9080dcf",
+      "dependencies": []
+    },
+    {
+      "name": "step01-materials.json",
+      "bytes": 3480,
+      "sha256": "85a404f8ce3c267665b026931d1d6b6c78b85eb75bd2e17c768f97e1ae0c8691",
+      "dependencies": []
+    },
+    {
+      "name": "parse-proof.json",
+      "bytes": 1137,
+      "sha256": "b698e0d330db02fc0469cd9de6f3f06893cc3b6b0ef5d8107c1ce3cf3fdc393c",
+      "dependencies": []
+    },
+    {
+      "name": "export-settled.ps1",
+      "bytes": 10576,
+      "sha256": "1f101d7ac3e0b05200cdb6414950844f33fd163248402ee352ca086a3bf330b9",
+      "dependencies": []
+    },
+    {
+      "name": "load-policy.ps1",
+      "bytes": 2542,
+      "sha256": "be0586e2acf940d0cd2dea5ae25f933cfb578c4e77bcee4c2761f8e7c18b6050",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ]
+    },
+    {
+      "name": "run-recognition-once.ps1",
+      "bytes": 1268,
+      "sha256": "3c53b0d6ac15d0aad7f6260b48d5118a70b7670d9226dd23d7c95966c6740f33",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ]
+    },
+    {
+      "name": "read-recognition.ps1",
+      "bytes": 442,
+      "sha256": "7f59a35d24d6efe8dfba458c4deab969858730dc75ace65aa710a20aa5efcea3",
+      "dependencies": [
+        "review-ui.ps1"
+      ]
+    },
+    {
+      "name": "capture-review.ps1",
+      "bytes": 8170,
+      "sha256": "479461d33ebc5f4a6bc0ac651568053efe65ac529fd799c151e30e34600256c6",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ]
+    },
+    {
+      "name": "load-review.ps1",
+      "bytes": 2306,
+      "sha256": "1538b2e574eb0bfd79600de00bfa71f83827eddecb8d1f0bc60f62ad03efd4d7",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1",
+        "group-preparation.ps1"
+      ]
+    },
+    {
+      "name": "generate-groups-once.ps1",
+      "bytes": 4772,
+      "sha256": "b32e3fb2b4ce010f19dfddea90d4fb4f4150b6c02ad016f77c577c32c98010b9",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1",
+        "group-preparation.ps1"
+      ]
+    },
+    {
+      "name": "read-resolve.ps1",
+      "bytes": 1126,
+      "sha256": "622ea54d038f0d1ae367decd14004b793970af19b4ff6010e7027ec9e930b755",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1"
+      ]
+    },
+    {
+      "name": "refresh-review-only.ps1",
+      "bytes": 1961,
+      "sha256": "fc0931da1d17e82bb07a0a61b1b4e6e9c9ea9c82f28901bc3fe2b13245b26e66",
+      "dependencies": [
+        "review-ui.ps1",
+        "step03-assertions.ps1",
+        "round-bindings.ps1"
+      ]
+    },
+    {
+      "name": "controls.ps1",
+      "bytes": 19743,
+      "sha256": "80b52f21a33bb8961ad33f76d464c2523b9d6effd2b259224ec8ce76c85d75f0",
+      "dependencies": []
+    },
+    {
+      "name": "review-ui.ps1",
+      "bytes": 37751,
+      "sha256": "2b8de5e404ebf65b4bc01167412ae3da26a13ce80c6e6f574962667f4a68cf42",
+      "dependencies": [
+        "controls.ps1",
+        "round-bindings.ps1"
+      ]
+    },
+    {
+      "name": "round-bindings.ps1",
+      "bytes": 3798,
+      "sha256": "904b530e2788e1a96526db053d15afd29a444ed4ca1b677e211bf7e0733df988",
+      "dependencies": []
+    },
+    {
+      "name": "step03-assertions.ps1",
+      "bytes": 3442,
+      "sha256": "73aeb2afd655325d0d28056e9d1e0d596ee17537428ee3300ed7090a37737006",
+      "dependencies": [
+        "group-preparation.ps1",
+        "review-diagnostics.ps1"
+      ]
+    },
+    {
+      "name": "group-preparation.ps1",
+      "bytes": 13862,
+      "sha256": "049301c12880dfe487ffd64762efc3a6e6d66fe33f28a8c5984c6c1a23a16bb9",
+      "dependencies": []
+    },
+    {
+      "name": "review-diagnostics.ps1",
+      "bytes": 2482,
+      "sha256": "3d906e25ab996871329a20d6578045ff93a25024020e606247857e8132ea45df",
+      "dependencies": []
+    }
+  ],
+  "runtimeData": [
+    "step03-current-scan-valid.json",
+    "step03-resolve-valid.json"
+  ]
+}

@@ -1,0 +1,1202 @@
+{
+    "run":  "r18-step03-single-20261121-08",
+    "id":  "categories",
+    "files":  [
+
+              ],
+    "report":  {
+                   "stage":  "policy-read",
+                   "status":  "POLICY_READ_ON02",
+                   "workspaceId":  "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step03-policy-read",
+                                  "control":  "读取类别与本案识别状态",
+                                  "workspaceId":  "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+                                  "intent":  {
+                                                 "utc":  "2026-11-21T05:31:53.3676498Z",
+                                                 "actionId":  "step03-policy-read",
+                                                 "control":  "读取类别与本案识别状态",
+                                                 "workspaceId":  "46a859c3-b14b-4af1-b42e-2e83d762ee37"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-visibility-before-intent-20261121T0531529533589Z.json",
+                                  "value":  {
+
+                                            }
+                              },
+                   "choices":  [
+                                   {
+                                       "label":  "身份证号 居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "统一社会信用代码 18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "银行卡号 银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "车牌号 车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "电话 电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "电子邮箱 电子邮件地址，校验本地部分、域名与顶级域结构",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "姓名 自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "企业名称 企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "法院名称 人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "案号 法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "地址 住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "银行账户 银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   }
+                               ],
+                   "errors":  [
+
+                              ],
+                   "rows":  [
+                                {
+                                    "name":  "卷宗工作台",
+                                    "type":  "Pane",
+                                    "id":  "",
+                                    "className":  "RootView",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "卷宗工作台",
+                                    "type":  "Document",
+                                    "id":  "RootWebArea",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "",
+                                    "type":  "Group",
+                                    "id":  "root",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "跳到主要内容",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "skip-link",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "卷宗工作台",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "brand-lockup",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "卷宗工作台",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "案件材料脱敏工作区",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "离线工作模式",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "仅为系统连接信号，未探测互联网；不影响本机功能。",
+                                    "type":  "StatusBar",
+                                    "id":  "",
+                                    "className":  "network-signal",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "系统网络已断开",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  " · 无需联网",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "案件处理流程",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "workflow-rail",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "四步导航",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "添加材料添加待处理的案件文件",
+                                    "type":  "ListItem",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "添加材料 添加待处理的案件文件",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "自动解析点击开始，本机处理",
+                                    "type":  "ListItem",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "自动解析 点击开始，本机处理",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "复核结果确认替换或保留原文",
+                                    "type":  "ListItem",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "复核结果 确认替换或保留原文",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "导出材料检查后发布安全材料",
+                                    "type":  "ListItem",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "导出材料 检查后发布安全材料",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "当前任务看板",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "task-board",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "任务看板",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "当前案件",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "当前案件",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "WB08-R18-Step03Single-20261121-08",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "正在浏览",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "自动解析",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "当前操作",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "等待操作",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "按上方步骤处理案件。材料数量、处理结果与错误详情可在右侧对应板块查看。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "发布前请复核",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "确认脱敏结果后，再进入导出与受控发布。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "",
+                                    "type":  "Group",
+                                    "id":  "workspace-main",
+                                    "className":  "workspace",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "案件材料 / ",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "02",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "查看解析与识别建议",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "点击开始后自动选择解析方式，再核对敏感信息建议。测试版的 PaddleOCR 仅供合成材料验收。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "核心运行时：可在状态检查中查看",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "▸ 案件与工作区 WB08-R18-Step03Single-20261121-08 工作区编号：46a859c3-b14b-4af1-b42e-2e83d762ee37",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "▸",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "案件与工作区",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "WB08-R18-Step03Single-20261121-08",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "工作区编号：46a859c3-b14b-4af1-b42e-2e83d762ee37",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "46a859c3",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "批量解析案件材料",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "import-card recognition-panel",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "步骤 02",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "批量解析案件材料",
+                                    "type":  "Text",
+                                    "id":  "recognition-title",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "点击一次处理全部待解析材料。普通文档最多同时处理 2 份，扫描识别最多 1 份；完成的材料会保留。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "测试版：扫描件 OCR 目前仅支持受控合成 PDF；实际案件扫描件尚未开放。解析完成后，再选择下方的敏感信息类别。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "解析全部待处理（0）",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "primary-button",
+                                    "enabled":  false,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "本批解析已结束，请查看每份结果。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  " 已处理 ",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "1",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "/",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "1",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  " 份",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "待解析材料",
+                                    "type":  "List",
+                                    "id":  "",
+                                    "className":  "recognition-list",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "01-同名甲-合成.txtTXT · 解析完成重新解析高级解析选项解析完成查看解析详情与质量报告解析历史（1 次）",
+                                    "type":  "ListItem",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "01-同名甲-合成.txt",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "TXT",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  " · ",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "解析完成",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "重新解析",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "secondary-button",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "高级解析选项",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "高级解析选项",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "解析完成",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "查看解析详情与质量报告",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "查看解析详情与质量报告",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "解析历史（1 次）",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "解析历史（",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "1",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  " 次）",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "选择类别并查看识别建议",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "import-card",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "敏感信息识别",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "选择类别并查看识别建议",
+                                    "type":  "Text",
+                                    "id":  "case-recognition-title",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "类别由律师选择。扫描只处理当前案件的内部材料；结果仍需逐项复核。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "选择要识别的类别",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "选择要识别的类别",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "身份证号 居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "身份证号",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "统一社会信用代码 18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "统一社会信用代码",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "银行卡号 银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "银行卡号",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "车牌号 车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "车牌号",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "电话 电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "电话",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "电子邮箱 电子邮件地址，校验本地部分、域名与顶级域结构",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "电子邮箱",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "电子邮件地址，校验本地部分、域名与顶级域结构",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "姓名 自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "姓名",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "企业名称 企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "企业名称",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  true
+                                },
+                                {
+                                    "name":  "企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "法院名称 人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "法院名称",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "案号 法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "案号",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "地址 住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "地址",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "银行账户 银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档",
+                                    "type":  "CheckBox",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "银行账户",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "保存类别选择",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  false,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "运行本案识别",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "重新读取",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "本案还没有识别回执。",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "应用状态与诊断 待检查",
+                                    "type":  "Button",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "应用状态与诊断 ",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "待检查",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "步骤切换",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "stage-navigation",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "浏览步骤不会执行材料处理",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "← 上一步",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "text-link",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "查看下一步 →",
+                                    "type":  "Hyperlink",
+                                    "id":  "",
+                                    "className":  "text-link",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "材料仅在本机处理",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "处理原则",
+                                    "type":  "Group",
+                                    "id":  "",
+                                    "className":  "assurance-strip",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "01",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "本机处理",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "材料不上传互联网",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "02",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "律师复核",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "替换结果逐项确认",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "03",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "受控发布",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                },
+                                {
+                                    "name":  "仅输出已确认材料",
+                                    "type":  "Text",
+                                    "id":  "",
+                                    "className":  "",
+                                    "enabled":  true,
+                                    "offscreen":  false
+                                }
+                            ],
+                   "beforeEvidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-policy-before-20261121T0531465233102Z.json",
+                   "afterEvidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-policy-after-20261121T0531589619638Z.json",
+                   "positionEvidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-visibility-run-after-policy-20261121T0531573669136Z.json",
+                   "finalPositionEvidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-visibility-policy-final-20261121T0531592003572Z.json",
+                   "policyValidationPassed":  true,
+                   "entered03":  false
+               },
+    "phase":  "chain",
+    "index":  14
+}

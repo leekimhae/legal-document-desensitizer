@@ -543,6 +543,23 @@ test('WB08 R18 run 08 preparation links the local preflight, review fix and 07 m
   }
 });
 
+test('WB08 R18 run 08 guest report links the actual verdict, closure and recovery evidence', () => {
+  const report='verification/WB08-R18-第3步单材料客机专项08-20261121.md';
+  const dir='artifacts/WB-08/r18-step03-single-20261121-08/';
+  for(const doc of ['项目导航.md','产品设计与分阶段任务书.md','操作日志.md'])
+    assert.ok(read('docs/'+doc).includes(']('+report+')'),doc);
+  const body=read('docs/'+report);
+  for(const name of ['execution-verification.json','state/main/received/result.json',
+    'state/main/received/workspace-recovery-summary.json','state/main/protection-comparison.json']){
+    const file=dir+name;
+    assert.ok(body.includes('](../../'+file+')'),file);
+    assert.equal(execFileSync('git',['ls-files','--',file],{cwd:root,encoding:'utf8'}).trim(),file);
+  }
+  const run=JSON.parse(read(dir+'execution-verification.json'));
+  assert.equal(run.main.verdict,JSON.parse(read(dir+'state/main/received/result.json')).status);
+  assert.ok(body.includes(run.manifestSha256));
+});
+
 test('WB-08 reported UI follow-ups remain pending until repair and retest before WB-09 freeze', () => {
   const roadmap = read('docs/产品设计与分阶段任务书.md');
   const handoff = read('docs/WorkBuddy交付收口任务书.md');

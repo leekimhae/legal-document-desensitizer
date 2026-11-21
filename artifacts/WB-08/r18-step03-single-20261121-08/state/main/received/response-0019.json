@@ -1,0 +1,42 @@
+{
+    "run":  "r18-step03-single-20261121-08",
+    "id":  "group",
+    "files":  [
+
+              ],
+    "report":  {
+                   "status":  "SUBMITTED_REQUIRES_RESOLVE_AUDIT",
+                   "phase":  "group-submitted",
+                   "source":  "generate-groups-once.ps1",
+                   "workspaceId":  "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step03-initial-groups",
+                                  "control":  "生成初始跨文件分组",
+                                  "workspaceId":  "46a859c3-b14b-4af1-b42e-2e83d762ee37",
+                                  "intent":  {
+                                                 "utc":  "2026-11-21T05:33:42.1807694Z",
+                                                 "actionId":  "step03-initial-groups",
+                                                 "control":  "生成初始跨文件分组",
+                                                 "workspaceId":  "46a859c3-b14b-4af1-b42e-2e83d762ee37"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-visibility-before-intent-20261121T0533417591483Z.json",
+                                  "value":  {
+
+                                            }
+                              },
+                   "evidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r18-step03-single-20261121-08\\step03-tools\\step03-before-groups-20261121T0533369990862Z.json",
+                   "rawDiagnostics":  [
+                                          "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+                                      ],
+                   "submitted":  true,
+                   "step3Pass":  false,
+                   "snapshotValidated":  false,
+                   "requiresResolveAudit":  true
+               },
+    "phase":  "chain",
+    "index":  19
+}

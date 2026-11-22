@@ -1,0 +1,146 @@
+{
+    "run":  "r4-round18-20261122-13",
+    "utc":  "2026-11-22T08:08:08.0280012Z",
+    "guestRootPresent":  true,
+    "outputRootPresent":  false,
+    "tasks":  [
+                  {
+                      "name":  "WB08-R4-ROUND18-20261122-13",
+                      "remaining":  true,
+                      "state":  "Ready",
+                      "lastRunUtc":  "2026-11-22T08:02:43.0000000Z",
+                      "lastTaskResult":  1
+                  },
+                  {
+                      "name":  "WB08-R4-ROUND18-NETWORK-20261122-13",
+                      "remaining":  false
+                  }
+              ],
+    "launchDirectories":  [
+
+                          ],
+    "flatEvidence":  [
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-paths.json",
+                             "bytes":  239210,
+                             "sha256":  "fd647a7c4e4bee46125077e22746b4a8b0c287d946ad3a55721c0d2787a22e58"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-collector.ps1",
+                             "bytes":  5917,
+                             "sha256":  "aaebebc97b0a1fec88d4c5f27997e10af8c900106473263402ff5e37d94124c4"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-probe.ps1",
+                             "bytes":  8366,
+                             "sha256":  "ed2332f52ffaf514f08f5110d4f5c42b58af3c205a21d69bc09da48e16ccb0f4"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-manifest.json",
+                             "bytes":  813,
+                             "sha256":  "8f1325f7e169b7103e132884e43bc7e2ff689c624d39ac89a91a5664de5703b4"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-stage-meta.json",
+                             "bytes":  247,
+                             "sha256":  "bb6eec2309df261218cfd4543652fb933743c5369fba80fce42f8db55b943f02"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-measurement.claim.json",
+                             "bytes":  230,
+                             "sha256":  "7878d6048f481616a5322e59e185e8f725038bcf0f76be012c9abe3e0025d318"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result.json",
+                             "bytes":  624372,
+                             "sha256":  "e723847d5e19fb574a007dd30e19041e9184ab0cba54a31cf0da8e72c3ac6f14"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-result-meta.json",
+                             "bytes":  227,
+                             "sha256":  "9c77da156b16a542828da97ea5615790d55ffb23e3c76aaf05056248f75042f8"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-task.xml",
+                             "bytes":  3645,
+                             "sha256":  "9e800e5eccc69ad908890a8798ccb185c9ab12b7828a146cc125b89116f65e94"
+                         },
+                         {
+                             "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\p2-protection-paths-20261117-01-cleanup.json",
+                             "bytes":  419,
+                             "sha256":  "3269a4c218133834c844a82be0d9c8f5850389253fc2a5bf496b63852521b304"
+                         }
+                     ],
+    "recovery":  [
+                     {
+                         "key":  "productName",
+                         "present":  true,
+                         "bytes":  357,
+                         "updatedUtc":  "2026-11-22T07:12:49.4029532Z",
+                         "sha256":  "6ef4d364073fe2e28c8b184c56a3ca1a2b58833c35307262370ac0613265fa56",
+                         "base64":  "W3sicGhhc2UiOiJtaW5lcnUiLCJlbGFwc2VkTXMiOjExODAsIm91dGNvbWUiOiJwYXNzZWQiLCJjb2RlIjpudWxsfSx7InBoYXNlIjoibWFya2l0ZG93biIsImVsYXBzZWRNcyI6MTE5Nywib3V0Y29tZSI6InBhc3NlZCIsImNvZGUiOm51bGx9LHsicGhhc2UiOiJ3b3Jrc3BhY2Utc2NhbiIsImVsYXBzZWRNcyI6MTc1Nywib3V0Y29tZSI6InBhc3NlZCIsImNvZGUiOm51bGx9LHsicGhhc2UiOiJyb3V0ZS1yZWNvcmRzIiwiZWxhcHNlZE1zIjo1Mzc2LCJvdXRjb21lIjoicGFzc2VkIiwiY29kZSI6bnVsbH0seyJwaGFzZSI6InN0YXJ0dXAiLCJlbGFwc2VkTXMiOjgzNDUsIm91dGNvbWUiOiJwYXNzZWQiLCJjb2RlIjpudWxsfV0K"
+                     },
+                     {
+                         "key":  "packageName",
+                         "present":  false
+                     }
+                 ],
+    "files":  [
+                  {
+                      "name":  "lookup-ready.json-0.json",
+                      "bytes":  4,
+                      "sha256":  "4f618185f2ea5253635939166e5196b74642977aa2b03835f8b87277a8130f33",
+                      "createdUtc":  "2026-11-22T08:03:31.1197936Z",
+                      "updatedUtc":  "2026-11-22T08:03:31.1223364Z"
+                  },
+                  {
+                      "name":  "lookup-ready.json-1.json",
+                      "bytes":  4,
+                      "sha256":  "4f618185f2ea5253635939166e5196b74642977aa2b03835f8b87277a8130f33",
+                      "createdUtc":  "2026-11-22T08:04:21.1648968Z",
+                      "updatedUtc":  "2026-11-22T08:04:21.1648968Z"
+                  },
+                  {
+                      "name":  "lookup-ready.json-2.json",
+                      "bytes":  4,
+                      "sha256":  "4f618185f2ea5253635939166e5196b74642977aa2b03835f8b87277a8130f33",
+                      "createdUtc":  "2026-11-22T08:05:12.0967624Z",
+                      "updatedUtc":  "2026-11-22T08:05:12.0967624Z"
+                  },
+                  {
+                      "name":  "lookup-ready.json-3.json",
+                      "bytes":  4,
+                      "sha256":  "4f618185f2ea5253635939166e5196b74642977aa2b03835f8b87277a8130f33",
+                      "createdUtc":  "2026-11-22T08:06:02.6358054Z",
+                      "updatedUtc":  "2026-11-22T08:06:02.6358054Z"
+                  },
+                  {
+                      "name":  "lookup-ready.json-4.json",
+                      "bytes":  4,
+                      "sha256":  "4f618185f2ea5253635939166e5196b74642977aa2b03835f8b87277a8130f33",
+                      "createdUtc":  "2026-11-22T08:06:53.1350521Z",
+                      "updatedUtc":  "2026-11-22T08:06:53.1350521Z"
+                  },
+                  {
+                      "name":  "lookup-ready.json-5.json",
+                      "bytes":  4,
+                      "sha256":  "4f618185f2ea5253635939166e5196b74642977aa2b03835f8b87277a8130f33",
+                      "createdUtc":  "2026-11-22T08:07:45.7777459Z",
+                      "updatedUtc":  "2026-11-22T08:07:45.7777459Z"
+                  },
+                  {
+                      "name":  "task-dispatch.claim",
+                      "bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "createdUtc":  "2026-11-22T08:02:43.5880476Z",
+                      "updatedUtc":  "2026-11-22T08:02:43.5880476Z"
+                  }
+              ],
+    "packet":  {
+                   "name":  "guest-evidence-packet.zip",
+                   "bytes":  916,
+                   "sha256":  "71bb6ce17e3e17fbfad73215e4a4d0fac2a112fc780c089691e3aca375740e9e",
+                   "createdUtc":  "2026-11-22T08:08:08.0016763Z",
+                   "updatedUtc":  "2026-11-22T08:08:08.0280012Z"
+               }
+}

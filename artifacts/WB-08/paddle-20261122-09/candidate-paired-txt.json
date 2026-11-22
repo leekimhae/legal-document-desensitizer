@@ -1,0 +1,216 @@
+{
+  "id": "paddle-20261122-09",
+  "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+  "archiveSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30",
+  "manifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+  "chunk": "out/main/chunks/parsing-batch-service-Dqk97Syu.js",
+  "chunkSha256": "93b77e9863f3f03ab3f4754e128fd28b46cfcfcb279b86793a0e8bd810bf2e0f",
+  "packagedElectron": "44.1.1",
+  "inputSha256": [
+    "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+    "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650"
+  ],
+  "converted": {
+    "state": "completed",
+    "states": [
+      "succeeded",
+      "succeeded"
+    ],
+    "batchMs": 22408,
+    "attemptMs": [
+      16383,
+      20557
+    ],
+    "outputHashesVerified": 2,
+    "traces": [
+      [
+        {
+          "phase": "prepare",
+          "event": "reached",
+          "elapsedMs": 0,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "prepared",
+          "event": "reached",
+          "elapsedMs": 5889,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "grant-applied",
+          "event": "reached",
+          "elapsedMs": 6027,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "started",
+          "event": "reached",
+          "elapsedMs": 6053,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "worker-terminal",
+          "event": "reached",
+          "elapsedMs": 9354,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "exited",
+          "event": "reached",
+          "elapsedMs": 9364,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "cleaned",
+          "event": "reached",
+          "elapsedMs": 16364,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "cleaned",
+          "event": "final",
+          "elapsedMs": 16381,
+          "firstExpiredPhase": null,
+          "code": null
+        }
+      ],
+      [
+        {
+          "phase": "prepare",
+          "event": "reached",
+          "elapsedMs": 0,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "prepared",
+          "event": "reached",
+          "elapsedMs": 11960,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "grant-applied",
+          "event": "reached",
+          "elapsedMs": 12151,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "started",
+          "event": "reached",
+          "elapsedMs": 12170,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "worker-terminal",
+          "event": "reached",
+          "elapsedMs": 13534,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "exited",
+          "event": "reached",
+          "elapsedMs": 13539,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "cleaned",
+          "event": "reached",
+          "elapsedMs": 20542,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "cleaned",
+          "event": "final",
+          "elapsedMs": 20556,
+          "firstExpiredPhase": null,
+          "code": null
+        }
+      ]
+    ],
+    "remainingJournals": 0,
+    "remainingLeases": 0,
+    "reopened": true
+  },
+  "closed": {
+    "state": "cancelled",
+    "states": [
+      "cancelled",
+      "cancelled"
+    ],
+    "batchMs": 12035,
+    "attemptMs": [
+      10234,
+      456
+    ],
+    "closeMs": 9960,
+    "closeBarrier": {
+      "nativeJournals": 1,
+      "jobsStillPreparing": 2
+    },
+    "traces": [
+      [
+        {
+          "phase": "prepare",
+          "event": "reached",
+          "elapsedMs": 0,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "prepare",
+          "event": "final",
+          "elapsedMs": 455,
+          "firstExpiredPhase": null,
+          "code": "CANCELLED"
+        }
+      ],
+      [
+        {
+          "phase": "prepare",
+          "event": "reached",
+          "elapsedMs": 0,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "prepared",
+          "event": "reached",
+          "elapsedMs": 5998,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "cleaned",
+          "event": "reached",
+          "elapsedMs": 10219,
+          "firstExpiredPhase": null,
+          "code": null
+        },
+        {
+          "phase": "cleaned",
+          "event": "final",
+          "elapsedMs": 10233,
+          "firstExpiredPhase": null,
+          "code": "CANCELLED"
+        }
+      ]
+    ],
+    "remainingJournals": 0,
+    "remainingLeases": 0,
+    "reopened": true
+  },
+  "vmActions": 0
+}

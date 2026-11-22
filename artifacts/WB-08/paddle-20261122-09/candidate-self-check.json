@@ -1,0 +1,70 @@
+{
+  "id": "paddle-20261122-09",
+  "archiveSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30",
+  "previousArchiveSha256": "d334fe01a76b7d5fd246ecdf00f50275aa1776592030a46323fff74d62abe42e",
+  "portableManifest": {
+    "path": "便携清单.json",
+    "bytes": 5079546,
+    "sha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03"
+  },
+  "exitCode": 0,
+  "report": {
+    "conclusion": "PORTABLE-SELF-CHECK-OK",
+    "problems": [],
+    "profile": "full",
+    "appVersion": "0.1.0",
+    "rootIsLauncherParent": true,
+    "counts": {
+      "declaredEntries": 20741,
+      "declaredBytes": 1393752351,
+      "countedEntries": 20741,
+      "countedBytes": 1393752351,
+      "verifiedEntries": 20740,
+      "missingEntries": 0,
+      "mismatchedEntries": 0,
+      "manifestBytes": 5079546
+    },
+    "runtime": {
+      "electron": {
+        "path": "runtime/electron/electron.exe",
+        "insideRoot": true,
+        "status": 0,
+        "version": "v44.1.1"
+      },
+      "python": {
+        "path": ".runtime/python/python.exe",
+        "insideRoot": true,
+        "status": 0,
+        "version": "Python 3.12.10"
+      }
+    },
+    "engine": {
+      "coreInsideRoot": true,
+      "status": 0,
+      "report": {
+        "policyVersion": "sensitive-policy-v2",
+        "ruleSetVersion": "sensitive-rules-v4",
+        "catalogSize": 12,
+        "implementedSize": 12,
+        "findingCount": 1,
+        "verifiedCount": 1,
+        "categoriesFound": [
+          "email"
+        ],
+        "enabledCount": 1,
+        "disabledCount": 11,
+        "elapsedMs": 0.108
+      },
+      "stderrBytes": 0,
+      "stderrTail": "",
+      "stdoutTail": "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v4\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+    },
+    "launch": {
+      "program": "runtime/electron/electron.exe",
+      "programInsideRoot": true,
+      "argumentsInsideRoot": true,
+      "applicationManifestPresent": true
+    }
+  },
+  "vmActions": 0
+}

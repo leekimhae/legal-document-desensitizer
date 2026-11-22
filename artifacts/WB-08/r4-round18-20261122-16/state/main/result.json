@@ -1,0 +1,33 @@
+{
+    "run":  "r4-round18-20261122-16",
+    "requests":  18,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  6500,
+                                         "startedUtc":  "2026-11-22T12:01:32.5624838Z",
+                                         "exitUtc":  "2026-11-22T12:05:45.4759781Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "observe-parse",
+                  "phase":  "receipt",
+                  "code":  "R18_OBSERVE_PARSE_RECEIPT_FAILED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

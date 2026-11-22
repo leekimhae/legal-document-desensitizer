@@ -1,0 +1,28 @@
+{
+  "candidateId": "paddle-20261122-09",
+  "candidateZipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30",
+  "policyPath": "references/paddle/ocr-policy.json",
+  "policySha256": "6b86c75bb65573f2f1af0aa321b2401f5a091e4723a81d1f8cd1db4b53404039",
+  "policy": {
+    "schemaVersion": 1,
+    "scope": "synthetic-ocr-only",
+    "productionReady": false,
+    "allowedSourceSha256": [
+      "a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3",
+      "cfd79f35299dab470e990ffb69e958ac75f3ce225a9650e82d214f43a26ea52c",
+      "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+      "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba"
+    ]
+  },
+  "lockedFixtureSha256": "530c5217fca512cab07fa1fd62215ff938e5fcb651b9d4b8f076fcbce5052efe",
+  "importedSha256": "530c5217fca512cab07fa1fd62215ff938e5fcb651b9d4b8f076fcbce5052efe",
+  "allowed": false,
+  "routeAttempt": {
+    "engine": "mineru",
+    "engineVersion": "paddleocr-3.7.0",
+    "durationMs": 244,
+    "status": "failed",
+    "jobId": null,
+    "errorCode": "FORBIDDEN"
+  }
+}

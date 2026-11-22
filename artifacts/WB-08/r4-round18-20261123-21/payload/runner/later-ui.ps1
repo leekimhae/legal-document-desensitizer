@@ -1,0 +1,154 @@
+# Definitions only. No secret input API and no business action while loading.
+. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'preview-ui.ps1'),[Text.Encoding]::UTF8)))
+Add-Type -AssemblyName System.Windows.Forms
+function Test-R18NativeSecretPrompt { [R18Ui.Native]::HasVisibleSecretPrompt() }
+function Assert-R18NoSecretPrompt {if(Test-R18NativeSecretPrompt){throw 'NATIVE_SECRET_PROMPT_ACTIVE_USER_INPUT_ONLY'}}
+function Get-R18LaterScope([ValidateSet('positive','negative')][string]$Kind='positive'){
+ $p=[IO.File]::ReadAllText((Join-Path $RunDir 'step01-materials.json'))|ConvertFrom-Json
+ if($p.status -cne 'PASS'){throw 'R18_STEP01_BINDING_NOT_VALID'}
+ $case=if($Kind -ceq 'negative'){[IO.File]::ReadAllText((Join-Path $RunDir 'negative-case.json'))|ConvertFrom-Json}else{$p.workspace}
+ $label=if($Kind -ceq 'negative'){'负例'}else{'正例'}
+ $directory=if($Kind -ceq 'negative'){'negative'}else{'positive'}
+ $expected=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) ('WB08-R4-Round18-20261123-21\'+$directory+'\02_Agent脱敏材料')
+ if($case.publishRoot -ine $expected -or $case.caseLabel -cne ('WB08-R18-20261123-21-'+$label) -or $case.workspaceId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$'){throw 'R18_LATER_CASE_OR_OUTPUT_BINDING'}
+ $case
+}
+function Assert-R18LaterCase([ValidateSet('positive','negative')][string]$Kind='positive'){
+ Assert-R18NoSecretPrompt
+ $scope=Get-R18LaterScope $Kind
+ $tree=Get-R18Tree -Limit 2400
+ if(($tree.elements.name -join ' ') -notmatch [regex]::Escape($scope.workspaceId)){throw 'R18_LATER_ACTIVE_CASE_DIFFERS'}
+ $scope
+}
+function Get-R18LaterButtonScope([switch]$Opening){
+ if(!$life.active -or !$life.anchor.mainPid -or !$life.anchor.handle){throw 'R18_LATER_PRODUCT_BINDING'}
+ if($Opening){
+  Assert-R18NoSecretPrompt
+  $scope=Get-R18LaterScope
+ }else{$scope=Assert-R18LaterCase}
+ [pscustomobject]@{workspaceId=$scope.workspaceId;product=@{mainPid=$life.anchor.mainPid;handle=$life.anchor.handle}}
+}
+function Invoke-R18LaterAction([string]$Text,[string]$ActionId){
+ $pattern='^'+[regex]::Escape($Text)+'$'
+ Set-R18StepPhase 'release-ready'
+ $null=Assert-R18LaterCase
+ $null=Wait-R18Control $pattern -Area '受控发布'
+ Set-R18StepPhase 'release-invoke'
+ $result=Invoke-R18Button $pattern $ActionId '受控发布' -GetCaseScope {Get-R18LaterButtonScope} -AllowNoScrollPattern
+ if($result.status -cne 'INVOKED'){return $result}
+ [ordered]@{status='SUBMITTED';intent=$result.intent;requiresUserLocalInput=($Text -cin @('创建加密映射','输入口令并恢复映射'));nativeSecretPromptVisible=(Test-R18NativeSecretPrompt)}
+}
+function Select-R18LaterTab([ValidateSet('发布','签署','授权读取','恢复')][string]$Text){
+ Set-R18StepPhase 'release-entry'
+ $mounted=$false
+ try{$null=Get-R18Area '受控发布';$mounted=$true}
+ catch{if($_.Exception.Message -notmatch '^R18_AREA_COUNT=0(?:\s|$)'){throw}}
+ if(!$mounted){
+  $entered=Invoke-R18Button '^导出材料' ($stage.id+'-enter-release') -ControlType Hyperlink -GetCaseScope {Get-R18LaterButtonScope}
+  if($entered.status -cne 'INVOKED'){return $entered}
+ }
+ $pattern='^'+[regex]::Escape($Text)+'$'
+ $null=Wait-R18Control $pattern -Area '受控发布'
+ Set-R18StepPhase 'release-tab'
+ $result=Invoke-R18Button $pattern $stage.id '受控发布' -GetCaseScope {Get-R18LaterButtonScope} -AllowNoScrollPattern
+ if($result.status -cne 'INVOKED'){return $result}
+ [ordered]@{tab=$Text;businessAction=$false}
+}
+function Set-R18LaterActor {
+ Set-R18StepPhase 'recovery-actor'
+ $null=Wait-R18Control '^操作人标识$' Edit -Area '受控发布'
+ $null=Set-R18Edit '^操作人标识$' 'WB08-final-001' '受控发布' -GetCaseScope {Get-R18LaterButtonScope}
+ [ordered]@{actor='WB08-final-001';passwordInputSupported=$false}
+}
+function Set-R18RecoveryWarningChoices {
+ Set-R18StepPhase 'recovery-warnings'
+ $null=Assert-R18LaterCase
+ $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::CheckBox)
+ $items=@((Get-R18Area '受控发布').FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+ $labels=@($items | ForEach-Object {$_.Current.Name})
+ if($items.Count -ne 5 -or @($labels|Select-Object -Unique).Count -ne 5 -or @($labels|Where-Object {!$_}).Count){throw 'R18_WARNING_CHECKBOX_COUNT'}
+ foreach($label in $labels){
+  $null=Set-R18Check ('^'+[regex]::Escape($label)+'$') $true '受控发布' -GetCaseScope {Get-R18LaterButtonScope}
+ }
+ @($labels|ForEach-Object {@{label=$_;checked='On'}})
+}
+function Get-R18LaterView {
+ Assert-R18NoSecretPrompt
+ $scope=Get-R18LaterScope
+ $tree=Get-R18Tree -Limit 3200
+ [ordered]@{utc=$tree.utc;workspaceId=$scope.workspaceId;actualMainPid=(Get-R18Main).Current.ProcessId;rows=$tree.elements;errors=@($tree.elements|Where-Object {$_.type -ceq 'Text' -and $_.name -match '[（(][A-Z][A-Z0-9_]{2,}[）)]'})}
+}
+function Get-R18LaterSelectItems($Combo){
+ $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::ListItem)
+ $items=@($Combo.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+ if(!$items.Count){$items=@((Get-R18Main).FindAll([Windows.Automation.TreeScope]::Descendants,$condition)|Where-Object {
+  if($_.Current.IsOffscreen){return $false}
+  $selectionItem=$null;$_.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern,[ref]$selectionItem)
+ })}
+ $items
+}
+function Get-R18ReadContentOptions {
+ $null=Assert-R18LaterCase
+ $combo=Find-R18Element (Get-R18Main) '^选择要读取的内容$' ComboBox
+ $expand=$combo.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern);$expand.Expand()
+ try{
+  @(Get-R18LaterSelectItems $combo|ForEach-Object {$_.Current.Name})
+ }finally{$expand.Collapse()}
+}
+function Set-R18FirstSafeReadContent {
+ $null=Assert-R18LaterCase
+ $combo=Find-R18Element (Get-R18Main) '^选择要读取的内容$' ComboBox
+ $expand=$combo.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern);$expand.Expand()
+ $proof=[IO.File]::ReadAllText((Join-Path $RunDir 'step01-materials.json'))|ConvertFrom-Json
+ $material=@($proof.materials|Where-Object {$_.name -ceq '01-同名甲-合成.txt'})
+ if($material.Count -ne 1){throw 'R18_SAFE_READ_IMPORTED_MATERIAL_NOT_UNIQUE'}
+ $options=@(Get-R18LaterSelectItems $combo|Where-Object {$_.Current.Name -ceq $material[0].name})
+ if($options.Count -ne 1){$expand.Collapse();throw 'R18_NO_UNIQUE_REAL_SAFE_MATERIAL_OPTION'}
+ $selected=$options[0].Current.Name
+ $options[0].GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
+ $fresh=Find-R18Element (Get-R18Main) '^选择要读取的内容$' ComboBox
+ $read=$fresh.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value
+ if($read -cne $selected){throw 'R18_READ_CONTENT_SELECTION_READBACK'}
+ [ordered]@{selectedName=$selected;materialId=$material[0].materialId;actualChoices=$options.Count;note='UI option shows imported name. Actual access.read result and publication path require separate evidence.'}
+}
+function Open-R18PositiveCase([string]$ActionId){
+    $pickerStepProgress.phase='case-binding'
+    Assert-R18NoSecretPrompt
+    $scope=Get-R18LaterScope
+    $current=Get-R18Tree -Limit 2400
+    if(($current.elements.name -join ' ').Contains($scope.workspaceId)){
+        return @{status='CURRENT_CASE_OBSERVED_NO_REOPEN';workspaceId=$scope.workspaceId}
+    }
+    $pickerStepProgress.phase='dependencies'
+    . ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'picker.ps1'),[Text.Encoding]::UTF8)))
+    $pickerStepProgress.phase='open-picker'
+    $main=Get-R18Main
+    $field=Get-R18CaseField $main
+    if(!$field -or $field.Current.IsOffscreen){
+        $opened=Invoke-R18Button '^案件与工作区' ($ActionId+'-workspace-tools') -ActionPattern Expand -IntentControl '案件与工作区' -GetCaseScope {Get-R18LaterButtonScope -Opening} -AllowNoScrollPattern
+        if($opened.status -cnotin 'INVOKED','ALREADY_SET'){return $opened}
+    }
+    $null=Wait-R18Control '^打开已有工作区$' -Seconds 5
+    $result=Invoke-R18Button '^打开已有工作区$' $ActionId -GetCaseScope {Get-R18LaterButtonScope -Opening} -AllowNoScrollPattern
+    if($result.status -cne 'INVOKED'){return $result}
+    $pickerStepProgress.phase='bind-dialog'
+    $title='选择已有的内部工作区（UUID 文件夹）'
+    $dialog=Wait-R18OwnedCreateDialog $title $life.anchor.mainPid ([intptr]$life.anchor.handle) -BudgetMs 15000
+    $picker=New-R18PickerBinding $title $dialog $life.anchor.mainPid ([intptr]$life.anchor.handle)
+    $pickerProgress.binding=$picker
+    $confirm=Set-R18NativePath $picker $scope.caseRoot $pickerStepProgress
+    $pickerStepProgress.phase='confirm'
+    Invoke-R18PickerConfirm $picker $confirm $pickerStepProgress
+    $pickerStepProgress.phase='workspace-readback'
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    do{
+        try{$null=Assert-R18LaterCase;return [ordered]@{status='OPEN_SUBMITTED';intent=$result.intent}}
+        catch{if($_.Exception.Message -cne 'R18_LATER_ACTIVE_CASE_DIFFERS'){throw}}
+        Start-Sleep -Milliseconds 175
+    }while($timer.ElapsedMilliseconds -lt 20000)
+    throw 'R18_LATER_ACTIVE_CASE_DIFFERS'
+}
+function Confirm-R18V2PublishDialog {
+ Assert-R18NoSecretPrompt
+ Confirm-R18PublishDialog 'step07-v2-confirm-publication' 'step07-v2-publish'
+}

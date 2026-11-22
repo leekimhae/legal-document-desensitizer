@@ -1,0 +1,560 @@
+# Loading this file defines UI helpers. It does not start recognition or a write.
+. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'controls.ps1'))))
+. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'step03-assertions.ps1'),[Text.Encoding]::UTF8)))
+Add-Type -AssemblyName System.Windows.Forms
+
+function Get-R18Scope {
+    $direct=Join-Path $RunDir 'step01-materials.json'
+    if([IO.File]::Exists($direct)){$proof=[IO.File]::ReadAllText($direct)|ConvertFrom-Json}
+    else{throw 'R18_IMPORT_EVIDENCE_NOT_FOUND'}
+    if($proof.status -cne 'PASS' -or $proof.materials.Count -ne 6){throw 'R18_IMPORT_EVIDENCE_NOT_PASS'}
+    $expected=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'WB08-R4-Round18-20261123-21\positive\02_Agent脱敏材料'
+    if($proof.workspace.publishRoot -ine $expected -or $proof.workspace.caseLabel -cne 'WB08-R18-20261123-21-正例'){throw 'R18_DIFFERENT_CASE_OR_OUTPUT'}
+    if(@($proof.materials.materialId|Select-Object -Unique).Count -ne 6){throw 'R18_DUPLICATE_MATERIAL_IDS'}
+    [pscustomobject]@{workspaceId=$proof.workspace.workspaceId;caseLabel=$proof.workspace.caseLabel;publishRoot=$expected;materials=$proof.materials;product=$proof.product}
+}
+
+function Assert-R18ActiveCase {
+    $scope=Get-R18Scope
+    $main=Get-R18Main
+    if($scope.product.mainPid -and $main.Current.ProcessId -ne $scope.product.mainPid){throw 'R18_DIFFERENT_PRODUCT_WINDOW'}
+    $view=Get-R18Tree -Limit 1800
+    $names=($view.elements|ForEach-Object {$_.name}) -join ' '
+    if(!$names.Contains($scope.workspaceId) -or !$names.Contains($scope.caseLabel)){throw 'R18_ACTIVE_CASE_NOT_READ_BACK'}
+    $scope
+}
+
+function Get-R18View {
+    $scope=Assert-R18ActiveCase
+    $view=Get-R18Tree -Limit 3500
+    $texts=@($view.elements|Where-Object {$_.name}|ForEach-Object {$_.name})
+    $receipt=[regex]::Match(($texts -join ''),'当前识别[：:]\s*(\d+)\s*份材料[，,]\s*(\d+)\s*处建议')
+    [ordered]@{utc=$view.utc;workspaceId=$scope.workspaceId;hasScanReceipt=$receipt.Success;
+        documents=$(if($receipt.Success){[int]$receipt.Groups[1].Value}else{$null});
+        findings=$(if($receipt.Success){[int]$receipt.Groups[2].Value}else{$null});
+        errors=@($texts|Where-Object {$_ -match '[（(][A-Z][A-Z0-9_]{2,}[）)]|识别回执已失效'});
+        rows=$view.elements}
+}
+
+function Get-R18Area([string]$Name,$Main=$null) {
+    $main=if($null -ne $Main){$Main}else{Get-R18Main}
+    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$Name)
+    $matches=@($main.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+    $roots=@($matches|Where-Object {
+        $_.FindAll([Windows.Automation.TreeScope]::Descendants,
+            [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Button)).Count -gt 0
+    })
+    if($roots.Count -ne 1){throw "R18_AREA_COUNT=$($roots.Count) name=$Name"}
+    $roots[0]
+}
+
+function Wait-R18Control([string]$Pattern,[string]$Type='Button',[int]$Seconds=20,[string]$Area='') {
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    do {
+        try{
+            $root=if($Area){Get-R18Area $Area}else{Get-R18Main}
+            return Find-R18Element $root $Pattern $Type
+        }catch{if($_.Exception -isnot [Windows.Automation.ElementNotAvailableException] -and
+            $_.Exception.Message -notmatch '^(?:R4_CONTROL_COUNT|R18_AREA_COUNT)=0(?:\s|$)'){throw}}
+        Start-Sleep -Milliseconds 250
+    }while($timer.Elapsed.TotalSeconds -lt $Seconds)
+    throw 'R18_CONTROL_PENDING'
+}
+
+function Save-R18Intent([string]$ActionId,[string]$Control,[string]$WorkspaceId) {
+    if($ActionId -notmatch '^[a-z0-9-]+$'){throw 'R18_ACTION_ID_REQUIRED'}
+    if($WorkspaceId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$'){throw 'R18_ACTION_WORKSPACE_REQUIRED'}
+    $record=[ordered]@{utc=[datetime]::UtcNow.ToString('o');actionId=$ActionId;control=$Control;workspaceId=$WorkspaceId}
+    $path=Join-Path $RunDir ($ActionId+'.intent.json')
+    $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($record|ConvertTo-Json -Depth 5))
+    $stream=[IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
+    try{$stream.Write($bytes,0,$bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}
+    $record
+}
+
+function Get-R18ActionPattern($Control,[ValidateSet('Invoke','Toggle','Expand','Collapse')][string]$Action) {
+    $id=switch($Action){
+        'Invoke' {[Windows.Automation.InvokePattern]::Pattern}
+        'Toggle' {[Windows.Automation.TogglePattern]::Pattern}
+        default {[Windows.Automation.ExpandCollapsePattern]::Pattern}
+    }
+    $provider=$null
+    if($Control.TryGetCurrentPattern($id,[ref]$provider)){return ,$provider}
+}
+
+function Get-R18ActionState($Provider,[string]$Action) {
+    if($null -eq $Provider){return 'ACTION_PATTERN_UNSUPPORTED'}
+    if($Action -ceq 'Invoke'){return 'READY'}
+    if($Action -ceq 'Toggle'){
+        switch($Provider.Current.ToggleState.ToString()){
+            'Off' {return 'READY'}
+            'On' {return 'ALREADY_SET'}
+            default {return 'ACTION_STATE_UNAVAILABLE'}
+        }
+    }
+    $state=$Provider.Current.ExpandCollapseState.ToString()
+    if($state -cnotin 'Collapsed','Expanded'){return 'ACTION_STATE_UNAVAILABLE'}
+    if(($Action -ceq 'Expand' -and $state -ceq 'Expanded') -or
+        ($Action -ceq 'Collapse' -and $state -ceq 'Collapsed')){return 'ALREADY_SET'}
+    'READY'
+}
+
+function Invoke-R18Button(
+    [string]$Pattern,[string]$ActionId='',[string]$Area='',[switch]$EnsureVisible,[scriptblock]$BeforeInvoke,
+    [ValidateSet('Button','Hyperlink')][string]$ControlType='Button',
+    [ValidateSet('Invoke','Toggle','Expand','Collapse')][string]$ActionPattern='Invoke',
+    [scriptblock]$FindTargets,[string]$IntentControl='',
+    [ValidateSet('','02','03')][string]$ExpectedPage='',
+    [scriptblock]$GetCaseScope={Assert-R18ActiveCase},[switch]$AllowNoScrollPattern
+) {
+    # EnsureVisible is retained for old callers. There is no unguarded path.
+    $expectedWorkspace=$null
+    $positioningError={param($Record)
+        $problem=$Record.Exception
+        while($null-ne$problem){
+            if($problem -is [Windows.Automation.ElementNotAvailableException] -or $problem.Message -match 'R[0-9]+_(?:AREA_COUNT=|MAIN_WINDOW_COUNT=|PRODUCT_WINDOW_PROCESS_NOT_FOUND|VISIBILITY_PRODUCT_WINDOW_CHANGED|VISIBILITY_EXPECTED_PAGE(?:02|03)|DIFFERENT_PRODUCT_WINDOW|MANUAL_RULE_(?:NOT_UNIQUE|ROW_NOT_FOUND))'){return $true}
+            $problem=$problem.InnerException
+        }
+        $false
+    }
+    $blocked={param([string]$Reason)
+        $diagnostic=@{status='BLOCKED';canInvoke=$false;submitted=$false;reason=$Reason;snapshot=@{status='unavailable';available=$false;reason=$Reason}}
+        $evidence=Save-R18GuardEvidence 'step03-visibility-context-blocked' @{workspaceId=$expectedWorkspace;target=$Pattern;diagnostic=$diagnostic}
+        [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;reason=$Reason;diagnostic=$diagnostic;diagnosticPath=$evidence;automaticRetryAllowed=$false}
+    }
+    try {$scope=& $GetCaseScope}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    $expectedWorkspace=$scope.workspaceId;$expectedPid=$scope.product.mainPid
+    $bindingError=if(($expectedPid -isnot [int] -and $expectedPid -isnot [long]) -or $expectedPid -le 0){'POSITIVE_PRODUCT_PID_BINDING_REQUIRED'}elseif($ActionId -cnotmatch '^[a-z0-9-]+$'){'ACTION_ID_REQUIRED'}else{''}
+    if($bindingError){
+        $evidence=Save-R18GuardEvidence 'step03-visibility-context-blocked' @{workspaceId=$expectedWorkspace;target=$Pattern;reason=$bindingError}
+        return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;reason=$bindingError;diagnosticPath=$evidence;automaticRetryAllowed=$false}
+    }
+    $intentPath=Join-Path $RunDir ($ActionId+'.intent.json')
+    if($ActionPattern -ceq 'Invoke' -and [IO.File]::Exists($intentPath)){throw 'R18_ACTION_INTENT_EXISTS'}
+    if(!$ExpectedPage){if($Pattern -cin @('^读取类别与本案识别状态$','^运行本案识别$')){$ExpectedPage='02'}elseif($Area -ceq '逐项核对替换建议'){$ExpectedPage='03'}}
+    $expectedHandle=[long]$scope.product.handle
+    $getBoundMain={
+        $main=Get-R18Main
+        if($main.Current.ProcessId -ne $expectedPid -or ($expectedHandle -and $main.Current.NativeWindowHandle -ne $expectedHandle)){
+            throw 'R18_VISIBILITY_PRODUCT_WINDOW_CHANGED'
+        }
+        $main
+    }
+    $find={param($Main,$NamePattern)
+        $root=if($Area){Get-R18Area $Area $Main}else{$Main}
+        if($FindTargets){@(& $FindTargets $root $NamePattern)}else{
+            @($root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)|Where-Object {
+                try {!$_.Current.IsPassword -and $_.Current.ControlType.ProgrammaticName -ceq ('ControlType.'+$ControlType) -and $_.Current.Name -match $NamePattern}catch{$false}
+            })
+        }
+    }
+    $checkContext={
+        $current=& $GetCaseScope
+        if($current.workspaceId -cne $expectedWorkspace){throw 'R18_VISIBILITY_WORKSPACE_CHANGED'}
+        if($current.product.mainPid -ne $expectedPid -or ($current.product.handle -and $expectedHandle -and $current.product.handle -ne $expectedHandle)){
+            throw 'R18_VISIBILITY_PRODUCT_WINDOW_CHANGED'
+        }
+        $null=& $getBoundMain
+        if($ExpectedPage){
+            $view=Get-R18View;Assert-R18ViewScope $view $current
+            if ($ExpectedPage -ceq '03') {
+                $phaseGuard=if ($ActionId -ceq 'step03-review-refresh-after-resolve') {'AfterGroup'} else {'BeforeGroup'}
+                $null=Get-R18ReviewDiagnosticState $view $current $phaseGuard
+            }
+            $group=if($ExpectedPage -ceq '02'){'选择类别并查看识别建议'}else{'逐项核对替换建议'}
+            if(@($view.rows|Where-Object {$_.type -ceq 'Group' -and $_.name -ceq $group}).Count -ne 1){throw ('R18_VISIBILITY_EXPECTED_PAGE'+$ExpectedPage)}
+        }
+        $current
+    }
+    try {$null=& $checkContext}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    $scrollRequired=$ControlType -ceq 'Button' -and !$AllowNoScrollPattern
+    $position=Resolve-R18VisibleButton $Pattern -GetRoot $getBoundMain -FindTarget $find -RequireScrollIntoView $scrollRequired
+    $diagnosticPath=Save-R18GuardEvidence 'step03-visibility-position' @{workspaceId=$expectedWorkspace;target=$Pattern;area=$Area;position=$position.diagnostic;navigationPerformed=$false}
+    if(!$position.canInvoke){return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;target=$Pattern;reason=$position.diagnostic.reason;diagnosticPath=$diagnosticPath;diagnostic=$position.diagnostic}}
+    $expectedHandle=[long]$position.diagnostic.snapshot.main.handle
+    $targetId=$position.diagnostic.snapshot.target.runtimeId
+    if(!$expectedHandle -or $targetId.status -cne 'available' -or !@($targetId.value).Count){return (& $blocked 'TARGET_IDENTITY_UNAVAILABLE')}
+    $runtimeId=$targetId.value -join '.'
+    try {$current=& $checkContext}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    if($BeforeInvoke){$null=& $BeforeInvoke $current}
+    try {$current=& $checkContext}catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    # Bind the final sample to the original target and its main window.
+    $visibilityReason={param($snapshot)
+        if($snapshot.main.processId -ne $expectedPid -or $snapshot.main.handle -ne $expectedHandle -or $snapshot.target.processId -ne $expectedPid){return 'PRODUCT_WINDOW_CHANGED'}
+        if($snapshot.target.runtimeId.status -cne 'available' -or ($snapshot.target.runtimeId.value -join '.') -cne $runtimeId){return 'TARGET_IDENTITY_CHANGED'}
+        if($snapshot.target.name -isnot [string] -or $snapshot.target.name -notmatch $Pattern){return 'TARGET_NAME_UNAVAILABLE_OR_CHANGED'}
+        if($snapshot.target.enabled -ne $true){return 'TARGET_DISABLED_OR_UNAVAILABLE'}
+        if($snapshot.available -ne $true -or $snapshot.intersectsMeasuredClip -ne $true){return 'FINAL_POSITION_NOT_AVAILABLE'}
+        'READY'
+    }
+    $measure={
+        $main=& $getBoundMain
+        $targets=@(& $find $main $Pattern)
+        if($targets.Count -ne 1){return @{reason=('TARGET_COUNT_'+$targets.Count);snapshot=$null}}
+        $control=$targets[0]
+        $snapshot=Get-R18VisibilitySnapshot $control $main
+        @{main=$main;control=$control;snapshot=$snapshot;reason=(& $visibilityReason $snapshot)}
+    }
+    $alreadySet={
+        [pscustomobject]@{status='ALREADY_SET';canInvoke=$false;submitted=$false;workspaceId=$expectedWorkspace;diagnosticPath=$diagnosticPath}
+    }
+    try {
+        $finalTarget=& $measure
+        if($ActionPattern -cne 'Invoke' -and $finalTarget.reason -cin @('READY','FINAL_POSITION_NOT_AVAILABLE')){
+            $state=Get-R18ActionState (Get-R18ActionPattern $finalTarget.control $ActionPattern) $ActionPattern
+            if($state -ceq 'ALREADY_SET'){return (& $alreadySet)}
+            if($state -cne 'READY'){return (& $blocked $state)}
+            if([IO.File]::Exists($intentPath)){throw 'R18_ACTION_INTENT_EXISTS'}
+        }
+        $beforeRecovery=$finalTarget.snapshot
+        $recovery=$null
+        $clipBounds=if($beforeRecovery.viewport.containerObserved){$beforeRecovery.viewport.bounds}else{$beforeRecovery.main.bounds}
+        $recoverable=$finalTarget.reason -ceq 'FINAL_POSITION_NOT_AVAILABLE' -and $beforeRecovery.target.bounds.status -ceq 'available' -and
+            $beforeRecovery.foreground.status -ceq 'available' -and $beforeRecovery.foreground.matchesMain -eq $true -and
+            $clipBounds.status -ceq 'available' -and ($beforeRecovery.target.offscreen -eq $true -or $beforeRecovery.intersectsMeasuredClip -eq $false)
+        if($recoverable){
+            # Context and business validation are finished. Recover viewport drift only before the intent.
+            $recovery=Resolve-R18VisibleButton $Pattern -GetRoot $getBoundMain -FindTarget $find -RequireScrollIntoView $scrollRequired
+            $finalTarget=& $measure
+            if(!$recovery.canInvoke -and $finalTarget.reason -ceq 'READY'){$finalTarget.reason='FINAL_POSITION_NOT_AVAILABLE'}
+        }
+    }catch{if(& $positioningError $_){return (& $blocked $_.Exception.Message)};throw}
+    $canInvoke=$finalTarget.reason -ceq 'READY'
+    $final=[ordered]@{status=$(if($canInvoke){'READY'}else{'BLOCKED'});canInvoke=$canInvoke;targetPattern=$Pattern;area=$Area;
+        reason=$finalTarget.reason;snapshot=$finalTarget.snapshot;beforeRecovery=$beforeRecovery;
+        recoveryDiagnostic=$recovery.diagnostic;submitted=$false;policyValidationPassed=$false}
+    $finalPath=Save-R18GuardEvidence 'step03-visibility-before-intent' @{workspaceId=$expectedWorkspace;target=$Pattern;position=$final;navigationPerformed=$false}
+    if(!$canInvoke){return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;policyValidationPassed=$false;workspaceId=$expectedWorkspace;target=$Pattern;reason=$final.reason;diagnosticPath=$finalPath;diagnostic=$final;automaticRetryAllowed=$false}}
+    $control=$finalTarget.control
+    try {
+        $provider=Get-R18ActionPattern $control $ActionPattern
+        if(!$provider){return (& $blocked 'ACTION_PATTERN_UNSUPPORTED')}
+        $state=Get-R18ActionState $provider $ActionPattern
+        if($state -ceq 'ALREADY_SET'){return (& $alreadySet)}
+        if($state -cne 'READY'){return (& $blocked $state)}
+    }catch{if(& $positioningError $_){return (& $blocked 'ACTION_TARGET_UNAVAILABLE')};throw}
+    $intentName=if($IntentControl){$IntentControl}else{$finalTarget.snapshot.target.name}
+    $event=Save-R18Intent $ActionId $intentName $expectedWorkspace
+    # The CreateNew intent is durable and irrevocable. There is no positioning or retry after it.
+    $lastSnapshot=Get-R18VisibilitySnapshot $control $finalTarget.main
+    $lastReason=& $visibilityReason $lastSnapshot
+    if($lastReason -ceq 'READY'){
+        try {
+            $provider=Get-R18ActionPattern $control $ActionPattern
+            $lastReason=Get-R18ActionState $provider $ActionPattern
+            if($lastReason -ceq 'ALREADY_SET'){$lastReason='ACTION_STATE_CHANGED'}
+        }catch{if(& $positioningError $_){$lastReason='ACTION_TARGET_UNAVAILABLE'}else{throw}}
+    }
+    if($lastReason -cne 'READY'){
+        $late=Save-R18GuardEvidence 'step03-visibility-after-intent-blocked' @{workspaceId=$expectedWorkspace;reason=$lastReason;intent=$event;snapshot=$lastSnapshot}
+        return [pscustomobject]@{status='BLOCKED';canInvoke=$false;submitted=$false;workspaceId=$expectedWorkspace;reason=$lastReason;intent=$event;diagnosticPath=$late;automaticRetryAllowed=$false}
+    }
+    try {
+        switch($ActionPattern){
+            'Invoke' {$provider.Invoke()}
+            'Toggle' {$provider.Toggle()}
+            'Expand' {$provider.Expand()}
+            'Collapse' {$provider.Collapse()}
+        }
+    }catch{
+        $unknown=Save-R18GuardEvidence 'step03-visibility-submission-unknown' @{workspaceId=$expectedWorkspace;target=$Pattern;intent=$event;position=$final;error='UI_ACTION_CALL_FAILED';automaticRetryAllowed=$false}
+        return [pscustomobject]@{status='SUBMISSION_UNKNOWN';canInvoke=$false;submitted=$null;policyValidationPassed=$false;workspaceId=$expectedWorkspace;intent=$event;diagnosticPath=$unknown;automaticRetryAllowed=$false}
+    }
+    [pscustomobject]@{status='INVOKED';canInvoke=$true;submitted=$true;policyValidationPassed=$false;actionId=$event.actionId;control=$event.control;workspaceId=$expectedWorkspace;intent=$event;diagnosticPath=$finalPath;value=$null}
+}
+
+function Invoke-R18Page([ValidateSet('自动解析','复核结果','导出材料','添加材料')][string]$Label,[string]$ActionId='') {
+    if(!$ActionId){$ids=@{'自动解析'='parse';'复核结果'='review';'导出材料'='export';'添加材料'='import'};$ActionId='step03-page-'+$ids[$Label]}
+    $result=Invoke-R18Button ('^'+[regex]::Escape($Label)) $ActionId -ControlType Hyperlink
+    if($result.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){return $result}
+    $result|Add-Member -NotePropertyName page -NotePropertyValue $Label
+    $result
+}
+
+function Expand-R18Summary([string]$Pattern,[bool]$Expanded=$true,[string]$ActionId='') {
+    if(!$ActionId){
+        if($stage.id -cnotmatch '^[a-z0-9-]+$'){throw 'R18_ACTION_ID_REQUIRED'}
+        $hash=[Security.Cryptography.SHA256]::Create()
+        try{$key=([BitConverter]::ToString($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes($Pattern+'|'+$Expanded)))).Replace('-','').ToLowerInvariant()}finally{$hash.Dispose()}
+        $ActionId=$stage.id+'-summary-'+$key.Substring(0,16)
+    }
+    $wanted=if($Expanded){'Expanded'}else{'Collapsed'}
+    $action=if($Expanded){'Expand'}else{'Collapse'}
+    $result=Invoke-R18Button $Pattern $ActionId -ExpectedPage '03' -ActionPattern $action
+    if($result.status -cin @('BLOCKED','SUBMISSION_UNKNOWN')){return $result}
+    if($result.status -ceq 'INVOKED'){
+        $timer=[Diagnostics.Stopwatch]::StartNew()
+        do {
+            if((Assert-R18ActiveCase).workspaceId -cne $result.workspaceId){throw 'R18_VISIBILITY_WORKSPACE_CHANGED'}
+            $control=Find-R18Element (Get-R18Main) $Pattern 'Button'
+            $state=Get-R18ActionState (Get-R18ActionPattern $control $action) $action
+            if($state -ceq 'ALREADY_SET'){break}
+            if($state -cne 'READY'){throw 'R18_SUMMARY_STATE_BLOCKED'}
+            Start-Sleep -Milliseconds 100
+        }while($timer.ElapsedMilliseconds -lt 4000)
+        if($state -cne 'ALREADY_SET'){throw 'R18_SUMMARY_STATE_BLOCKED'}
+    }
+    $result|Add-Member -NotePropertyName summary -NotePropertyValue $Pattern
+    $result|Add-Member -NotePropertyName state -NotePropertyValue $wanted
+    $result
+}
+
+function Set-R18Edit([string]$Pattern,[string]$Value,[string]$Area='',[scriptblock]$GetCaseScope={Assert-R18ActiveCase}) {
+    $scope=& $GetCaseScope
+    $main=Get-R18Main
+    if($main.Current.ProcessId -ne $scope.product.mainPid -or
+        ($scope.product.handle -and $main.Current.NativeWindowHandle -ne $scope.product.handle)){throw 'R18_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
+    $root=if($Area){Get-R18Area $Area}else{$main}
+    $field=Find-R18Element $root $Pattern Edit
+    if($field.Current.IsPassword){throw 'R18_SECRET_FIELD_UNSUPPORTED'}
+    $handle=[intptr]$main.Current.NativeWindowHandle
+    [void][R18Ui.Native]::SetForegroundWindow($handle)
+    $field.SetFocus()
+    if([R18Ui.Native]::GetForegroundWindow() -ne $handle -or ![Windows.Automation.Automation]::Compare([Windows.Automation.AutomationElement]::FocusedElement,$field)){throw 'R18_EDIT_NOT_FOCUSED'}
+    $previous=[Windows.Forms.Clipboard]::GetDataObject()
+    try{
+        [Windows.Forms.Clipboard]::SetText($Value)
+        [Windows.Forms.SendKeys]::SendWait('^a')
+        [Windows.Forms.SendKeys]::SendWait('^v')
+        [Windows.Forms.SendKeys]::SendWait('{TAB}')
+    }finally{if($previous){[Windows.Forms.Clipboard]::SetDataObject($previous,$true)}else{[Windows.Forms.Clipboard]::Clear()}}
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    do{
+        $fresh=Get-R18Main
+        if($fresh.Current.ProcessId -ne $scope.product.mainPid -or [intptr]$fresh.Current.NativeWindowHandle -ne $handle){throw 'R18_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
+        $scopeRoot=if($Area){Get-R18Area $Area $fresh}else{$fresh}
+        $field=Find-R18Element $scopeRoot $Pattern Edit
+        $actual=$field.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value
+        if($actual -ceq $Value){break}
+        Start-Sleep -Milliseconds 100
+    }while($timer.Elapsed.TotalSeconds -lt 4)
+    if($actual -cne $Value){throw 'R18_EDIT_READBACK_DIFFERS'}
+    [ordered]@{utc=[datetime]::UtcNow.ToString('o');field=$field.Current.Name;value=$actual}
+}
+
+function Set-R18Choice([string]$Field,[string]$Option,[string]$Area='') {
+    $null=Assert-R18ActiveCase
+    # Row/summary changes can replace a ComboBox asynchronously. Only observe
+    # until one enabled control exists; ambiguous controls still fail at once.
+    $lookupTimer=[Diagnostics.Stopwatch]::StartNew()
+    $combo=$null
+    while($lookupTimer.ElapsedMilliseconds -lt 5000){
+        try{
+            $root=if($Area){Get-R18Area $Area}else{Get-R18Main}
+            $candidate=Find-R18Element $root ('^'+[regex]::Escape($Field)+'\s*$') ComboBox
+            if($candidate.Current.IsEnabled){$combo=$candidate;break}
+        }catch{if($_.Exception.Message -notmatch '^(R4_CONTROL_COUNT|R18_AREA_COUNT)=0(?:\s|$)'){throw}}
+        $remaining=5000-$lookupTimer.ElapsedMilliseconds
+        if($remaining -gt 0){Start-Sleep -Milliseconds ([Math]::Min(100,$remaining))}
+    }
+    if(!$combo){throw ('R18_COMBO_UNAVAILABLE_BEFORE_SELECT field='+$Field)}
+    $expand=$combo.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+    if($expand.Current.ExpandCollapseState.ToString() -ne 'Expanded'){$expand.Expand()}
+    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$Option)
+    $choices=@($combo.FindAll([Windows.Automation.TreeScope]::Descendants,$condition)|Where-Object {$_.Current.ControlType -eq [Windows.Automation.ControlType]::ListItem})
+    if($choices.Count -eq 0){$choices=@(Find-R18Element (Get-R18Main) ('^'+[regex]::Escape($Option)+'$') ListItem)}
+    if($choices.Count -ne 1){throw 'R18_OPTION_NOT_UNIQUE'}
+    $choices[0].GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    # Chromium exposes ValuePattern for the selected label. The quick row
+    # actions are handled separately because their controlled details close.
+    # Reacquire both root and ComboBox for readback. Never resend Select while
+    # waiting for the new child control or its controlled value to settle.
+    $readbackTimer=[Diagnostics.Stopwatch]::StartNew()
+    $actualOption=$null
+    while($readbackTimer.ElapsedMilliseconds -lt 5000){
+        try{
+            $root=if($Area){Get-R18Area $Area}else{Get-R18Main}
+            $freshCombo=Find-R18Element $root ('^'+[regex]::Escape($Field)+'\s*$') ComboBox
+            if($freshCombo.Current.IsEnabled){
+                $actualOption=$freshCombo.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value
+                if($actualOption -ceq $Option){break}
+            }
+        }catch{if($_.Exception.Message -notmatch '^(R4_CONTROL_COUNT|R18_AREA_COUNT)=0(?:\s|$)'){throw}}
+        $remaining=5000-$readbackTimer.ElapsedMilliseconds
+        if($remaining -gt 0){Start-Sleep -Milliseconds ([Math]::Min(100,$remaining))}
+    }
+    if($actualOption -cne $Option){throw ('R18_OPTION_READBACK_DIFFERS field='+$Field)}
+    [ordered]@{utc=[datetime]::UtcNow.ToString('o');field=$Field;option=$Option}
+}
+
+function Get-R18PolicyChoices {
+    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::CheckBox)
+    foreach($box in (Get-R18Main).FindAll([Windows.Automation.TreeScope]::Descendants,$condition)){
+        $toggle=$null
+        if($box.Current.IsPassword -or !$box.TryGetCurrentPattern([Windows.Automation.TogglePattern]::Pattern,[ref]$toggle)){continue}
+        [ordered]@{label=$box.Current.Name;state=$toggle.Current.ToggleState.ToString();enabled=$box.Current.IsEnabled}
+    }
+}
+
+function Set-R18Check([string]$Pattern,[bool]$Checked,[string]$Area='',[scriptblock]$GetCaseScope={Assert-R18ActiveCase}) {
+    $scope=& $GetCaseScope
+    $main=Get-R18Main
+    if($main.Current.ProcessId -ne $scope.product.mainPid -or
+        ($scope.product.handle -and $main.Current.NativeWindowHandle -ne $scope.product.handle)){throw 'R18_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
+    $root=if($Area){Get-R18Area $Area $main}else{$main}
+    $box=Find-R18Element $root $Pattern CheckBox
+    $toggle=$box.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern)
+    $target=if($Checked){'On'}else{'Off'}
+    $before=$toggle.Current.ToggleState.ToString()
+    if($before -eq 'Indeterminate'){throw 'R18_CHECK_INDETERMINATE'}
+    if($before -ne $target){$toggle.Toggle()}
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    do{
+        $main=Get-R18Main
+        if($main.Current.ProcessId -ne $scope.product.mainPid -or
+            ($scope.product.handle -and $main.Current.NativeWindowHandle -ne $scope.product.handle)){throw 'R18_VISIBILITY_PRODUCT_WINDOW_CHANGED'}
+        $root=if($Area){Get-R18Area $Area $main}else{$main}
+        $box=Find-R18Element $root $Pattern CheckBox
+        $actual=$box.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Current.ToggleState.ToString()
+        if($actual -eq $target){break}
+        Start-Sleep -Milliseconds 100
+    }while($timer.Elapsed.TotalSeconds -lt 4)
+    if($actual -ne $target){throw 'R18_CHECK_READBACK_DIFFERS'}
+    [ordered]@{utc=[datetime]::UtcNow.ToString('o');field=$box.Current.Name;before=$before;after=$actual}
+}
+
+function Get-R18Table([string]$Name) {
+    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$Name)
+    $matches=@((Get-R18Main).FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+    if($matches.Count -ne 1){throw 'R18_TABLE_NOT_UNIQUE'}
+    foreach($cell in $matches[0].FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)){
+        $p=$cell.Current
+        if($p.IsPassword -or !$p.ControlType -or !$p.Name){continue}
+        [ordered]@{type=$p.ControlType.ProgrammaticName;name=$p.Name;id=$p.AutomationId}
+    }
+}
+
+function Get-R18ViewUntil([scriptblock]$Predicate,[int]$Seconds=35) {
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    do{
+        $view=Get-R18View
+        if(& $Predicate $view){return $view}
+        Start-Sleep -Milliseconds 500
+    }while($timer.Elapsed.TotalSeconds -lt $Seconds)
+    $view
+}
+
+function Get-R18GroupFields {
+    $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Edit)
+    foreach($field in (Get-R18Main).FindAll([Windows.Automation.TreeScope]::Descendants,$condition)){
+        $p=$field.Current
+        if($p.IsPassword -or $p.Name -notmatch '^([A-Za-z0-9_-]+:\d+) 分组$'){continue}
+        [ordered]@{mentionId=$Matches[1];control=$p.Name;value=$field.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value}
+    }
+}
+
+function Get-R18Options([string]$Field,[string]$Area='') {
+    $root=if($Area){Get-R18Area $Area}else{Get-R18Main}
+    $combo=Find-R18Element $root ('^'+[regex]::Escape($Field)+'\s*$') ComboBox
+    $expand=$combo.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+    $opened=$expand.Current.ExpandCollapseState.ToString() -ne 'Expanded'
+    if($opened){$expand.Expand()}
+    try{
+        $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::ListItem)
+        $items=@($combo.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+        if(!$items.Count){
+            # Native select popup items can be siblings of the ComboBox.
+            # Navigation list items do not expose SelectionItemPattern.
+            $items=@((Get-R18Main).FindAll([Windows.Automation.TreeScope]::Descendants,$condition)|Where-Object {
+                if($_.Current.IsOffscreen){return $false}
+                $selectionItem=$null
+                $_.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern,[ref]$selectionItem)
+            })
+        }
+        if(!$items.Count){throw 'R18_OPTIONS_ARE_IN_POPUP_READ_CURRENT_TREE'}
+        foreach($item in $items){$item.Current.Name}
+    }finally{if($opened){$expand.Collapse()}}
+}
+
+function Select-R18SingleText([string]$Text) {
+    $null=Assert-R18ActiveCase
+    $main=Get-R18Main
+    $field=Find-R18Element (Get-R18Area '选择原文并先看影响范围') '^原文选区$' Edit
+    $handle=[intptr]$main.Current.NativeWindowHandle
+    [void][R18Ui.Native]::SetForegroundWindow($handle)
+    $field.SetFocus()
+    if([R18Ui.Native]::GetForegroundWindow() -ne $handle -or ![Windows.Automation.Automation]::Compare([Windows.Automation.AutomationElement]::FocusedElement,$field)){throw 'R18_SOURCE_NOT_FOCUSED'}
+    $provider=$field.GetCurrentPattern([Windows.Automation.TextPattern]::Pattern)
+    $source=$provider.DocumentRange.GetText(-1)
+    if(([regex]::Matches($source,[regex]::Escape($Text))).Count -ne 1){throw 'R18_SOURCE_NEEDS_ONE_REAL_OCCURRENCE'}
+    $range=$provider.DocumentRange.FindText($Text,$false,$false)
+    if(!$range -or $range.GetText(-1) -cne $Text){throw 'R18_SOURCE_TEXT_RANGE_NOT_FOUND'}
+    $range.Select()
+    # Match the separately observed notification helper: let the UIA Select
+    # settle before a real modifier key-up reports that range to Chromium.
+    Start-Sleep -Milliseconds 150
+    [R18Ui.Native]::keybd_event(0x10,0,0,[uintptr]::Zero)
+    [R18Ui.Native]::keybd_event(0x10,0,2,[uintptr]::Zero)
+    Start-Sleep -Milliseconds 300
+    $selected=$provider.GetSelection()
+    if($selected.Count -ne 1 -or $selected[0].GetText(-1) -cne $Text){throw 'R18_SELECTION_READBACK_DIFFERS'}
+    $start=$source.IndexOf($Text,[StringComparison]::Ordinal)
+    $expectedStatus='已选 '+$start+'–'+($start+$Text.Length)
+    $selectionReadback=[Diagnostics.Stopwatch]::StartNew()
+    $reactMatches=0
+    do{
+        $reactMatches=@((Get-R18View).rows|Where-Object {$_.type -eq 'Text' -and $_.name -ceq $expectedStatus}).Count
+        if($reactMatches -eq 1){break}
+        if($reactMatches -gt 1){throw 'R18_REACT_SELECTION_READBACK_AMBIGUOUS'}
+        Start-Sleep -Milliseconds 100
+    }while($selectionReadback.ElapsedMilliseconds -lt 3000)
+    if($reactMatches -ne 1){throw 'R18_REACT_SELECTION_READBACK_DIFFERS'}
+    [ordered]@{utc=[datetime]::UtcNow.ToString('o');selected=$Text;characters=$Text.Length;selectionStatus=$expectedStatus}
+}
+
+function Revoke-R18ManualRule([string]$RuleId,[string]$ActionId) {
+    if($RuleId -cnotmatch '^rule-\d{6}$'){throw 'R18_CURRENT_MANUAL_RULE_NOT_UNIQUE'}
+    $findRule={param($Root,$NamePattern)
+        $byName=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$RuleId)
+        $byType=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Text)
+        $condition=[Windows.Automation.AndCondition]::new([Windows.Automation.Condition[]]@($byName,$byType))
+        $matches=@($Root.FindAll([Windows.Automation.TreeScope]::Descendants,$condition))
+        if($matches.Count -eq 0){
+            $listType=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::ListItem)
+            $matches=@($Root.FindAll([Windows.Automation.TreeScope]::Descendants,$listType)|Where-Object {$_.Current.Name -match ('^'+[regex]::Escape($RuleId)+'(?:仅本处|当前位置|全部材料|\s)')})
+        }
+        if($matches.Count -ne 1){throw 'R18_MANUAL_RULE_NOT_UNIQUE'}
+        $walker=[Windows.Automation.TreeWalker]::ControlViewWalker
+        $row=if($matches[0].Current.ControlType -eq [Windows.Automation.ControlType]::ListItem){$matches[0]}else{$walker.GetParent($matches[0])}
+        while($row -and $row.Current.ControlType -ne [Windows.Automation.ControlType]::ListItem){
+            if([Windows.Automation.Automation]::Compare($row,$Root)){throw 'R18_MANUAL_RULE_ROW_NOT_FOUND'}
+            $row=$walker.GetParent($row)
+        }
+        if(!$row){throw 'R18_MANUAL_RULE_ROW_NOT_FOUND'}
+        @($row.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)|Where-Object {try{!$_.Current.IsPassword -and $_.Current.ControlType.ProgrammaticName -ceq 'ControlType.Button' -and $_.Current.Name -match $NamePattern}catch{$false}})
+    }
+    Invoke-R18Button '^撤销这一条$' $ActionId '选择原文并先看影响范围' -ExpectedPage '03' -FindTargets $findRule -IntentControl ('撤销规则 '+$RuleId)
+}
+
+. ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $RunDir 'round-bindings.ps1'))))
+
+
+function Wait-R18Step03Button($Scope,[string]$Name,[ValidateSet('Strict','BeforeGroup','AfterGroup','Final')][string]$ReviewPhase='Strict') {
+    $timer=[Diagnostics.Stopwatch]::StartNew()
+    while ($timer.ElapsedMilliseconds -lt 35000) {
+        $view=Get-R18View
+        Assert-R18ViewScope $view $Scope
+        $diagnostic=Get-R18ReviewDiagnosticState $view $Scope $ReviewPhase
+        $buttons=@($view.rows | Where-Object { $_.type -ceq 'Button' -and $_.name -ceq $Name })
+        if ($buttons.Count -gt 1) { throw 'R18_STEP03_BUTTON_NOT_UNIQUE' }
+        $pageReady=$true
+        if ($ReviewPhase -cne 'Strict') {
+            $panels=@($view.rows | Where-Object { $_.type -ceq 'Group' -and $_.name -ceq '逐项核对替换建议' })
+            if ($panels.Count -gt 1) { throw 'R18_REVIEW_PANEL_NOT_UNIQUE' }
+            $pageReady=$panels.Count -eq 1
+        }
+        $busy=@($view.rows | Where-Object {
+            $_.type -ceq 'Text' -and $_.name -match '^正在处理复核操作|^正在读取本案(?:件)?|^其他步骤正在运行'
+        })
+        $remaining=35000-$timer.ElapsedMilliseconds
+        if ($remaining -le 0) { break }
+        $finalReady=$ReviewPhase -cne 'Final' -or ($diagnostic -ceq 'CLEAR' -and @($view.rows | Where-Object {
+            $_.type -ceq 'Text' -and $_.id -ceq 'review-title' -and $_.name -ceq '复核进度'
+        }).Count -eq 1)
+        if ($pageReady -and $finalReady -and $buttons.Count -eq 1 -and $buttons[0].enabled -is [bool] -and $buttons[0].enabled -and !$busy.Count) {
+            return $view
+        }
+        Start-Sleep -Milliseconds ([int][Math]::Min(200,$remaining))
+    }
+    throw 'R18_STEP03_BUTTON_WAIT_TIMEOUT'
+}

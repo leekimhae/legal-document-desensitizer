@@ -4,7 +4,7 @@ import {readdirSync, readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {readCentralDirectory, readEntry} from '../../tools/portable/zip-read.mjs';
-import {assertAuthorization} from '../../artifacts/WB-08/r4-round18-20261122-14/local-tools/common.mjs';
+import {assertAuthorization, quote, taskCommand} from '../../artifacts/WB-08/r4-round18-20261122-14/local-tools/common.mjs';
 import {validateOfflineResult} from '../../artifacts/WB-08/r4-round18-20261122-14/local-tools/network.mjs';
 import {transition} from '../../artifacts/WB-08/r4-round18-20261122-14/checks.mjs';
 
@@ -49,18 +49,45 @@ test('R4-14 uses its locked package, valid bridge, one offline check and one mai
     ['main', manifest.task, 'dispatch.claim'], ['network', manifest.networkTask, 'dispatch.claim.json'],
   ]) {
     assert.deepEqual(json('state/' + branch + '/' + claim), {run: manifest.run, task, manifestSha256: pin});
-    if (branch === 'main' && summary.main.remaining) {
-      assert.equal(terminal.closes[0].status, 'UNKNOWN');
-      assert.deepEqual(admin.tasks.map(row => [row.name, row.remaining, row.state]),
-        [[manifest.task, true, 'Ready'], [manifest.networkTask, false, undefined]]);
-      continue;
-    }
+    assert.equal(summary[branch].remaining, false);
     const xml = bytes('state/' + branch + '/task.xml');
     assert(xml.toString('utf8').includes('<URI>\\' + task + '</URI>'));
     assert.deepEqual(json('state/' + branch + '/cleanup.json'), {
       task, remaining: false, forceUsed: false, xmlSha256: sha(xml),
     });
   }
+});
+
+test('administrative cleanup verifies the original task XML after visual confirmation and preserves the close receipt', () => {
+  const closeout = main('administrative-closeout.json');
+  const confirmation = main('manual-close-confirmation.json');
+  const xml = bytes('state/main/task.xml');
+  assert.deepEqual(admin.tasks.map(row => [row.name, row.remaining, row.state]),
+    [[manifest.task, true, 'Ready'], [manifest.networkTask, false, undefined]]);
+  assert.equal(confirmation.run, manifest.run);
+  assert.equal(confirmation.task, manifest.task);
+  assert.equal(confirmation.source, 'USER_VISUAL_CONFIRMATION');
+  assert.equal(confirmation.windowClosed, true);
+  assert.equal(confirmation.allDialogsClosed, true);
+  assert.equal(confirmation.bridge.state, 'READY');
+  assert(Date.parse(confirmation.recordedAt) < Date.parse(confirmation.bridge.expiresAt));
+  assert(Date.parse(confirmation.recordedAt) <= Date.parse(closeout.verifiedAt));
+  assert.equal(closeout.manualConfirmationSha256, sha(bytes('state/main/manual-close-confirmation.json')));
+  const {task, guestRoot, configSha} = manifest;
+  const binding = taskCommand(task, guestRoot, 'runner.ps1', manifest.files['payload/runner/runner.ps1'].sha256,
+    ' -Root ' + quote(guestRoot) + ' -ConfigSha ' + quote(configSha));
+  assert.equal(sha(binding.script), manifest.bindings.main);
+  assert.equal(closeout.bindingSha256, manifest.bindings.main);
+  assert.equal(closeout.argumentSha256, sha(binding.argument));
+  assert(xml.toString('utf8').includes('<Arguments>' + binding.argument + '</Arguments>'));
+  assert.equal(closeout.xmlSha256, sha(xml));
+  assert.equal(main('cleanup.json').xmlSha256, closeout.xmlSha256);
+  assert.equal(closeout.run, manifest.run);
+  assert.equal(closeout.task, task);
+  assert.equal(closeout.originalCloseStatus, terminal.closes[0].status);
+  assert.deepEqual([closeout.addedDispatches, closeout.addedProductStarts, closeout.addedSamples, closeout.addedCloseCalls], [0, 0, 0, 0]);
+  assert.deepEqual([closeout.remaining, closeout.networkRemaining, closeout.forceUsed], [false, false, false]);
+  assert.deepEqual(summary.administrativeCloseout, closeout);
 });
 
 test('each completed transition binds a numbered response and guest acknowledgement', () => {

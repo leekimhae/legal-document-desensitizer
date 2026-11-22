@@ -1,0 +1,21 @@
+{"run":"r4-round18-20261122-17","id":"parse-evidence","workspaceId":"97bf2332-c6cd-44b9-8878-e84416f4a372","required":["six-source-hashes","five-text-results","one-two-page-ocr","ocr-orientation","ocr-boxes","no-outbound"],"operatorAction":"按锁定的 inputs/truth/scan.json 核对两页 OCR 正文、方向和坐标。第 1 页金额为 208 元，第 2 页编号为 FINAL-SCAN-02，两页均有澄帆公司。"}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(win.dirname(file)===guestRoot&&/^review-capture-\d+Z\.json$/.test(win.basename(file)))
+
+    at drive (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261122-17/driver.mjs:61:29)
+    at async action (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261122-17/driver.mjs:121:7)
+    at async file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261122-17/driver.mjs:157:111 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

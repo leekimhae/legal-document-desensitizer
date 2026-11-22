@@ -1,0 +1,38 @@
+{
+    "run":  "r4-round18-20261122-19",
+    "report":  {
+                   "status":  "SUBMITTED_REQUIRES_RESOLVE_AUDIT",
+                   "phase":  "group-submitted",
+                   "source":  "generate-groups-once.ps1",
+                   "workspaceId":  "486ae695-3111-4c33-adbe-68b9f8c93912",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step03-initial-groups",
+                                  "control":  "生成初始跨文件分组",
+                                  "workspaceId":  "486ae695-3111-4c33-adbe-68b9f8c93912",
+                                  "intent":  {
+                                                 "utc":  "2026-11-22T14:38:00.5964134Z",
+                                                 "actionId":  "step03-initial-groups",
+                                                 "control":  "生成初始跨文件分组",
+                                                 "workspaceId":  "486ae695-3111-4c33-adbe-68b9f8c93912"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261122-19\\step03-visibility-before-intent-20261122T1438005938729Z.json",
+                                  "value":  {
+
+                                            }
+                              },
+                   "evidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261122-19\\step03-before-groups-20261122T1437557797900Z.json",
+                   "rawDiagnostics":  [
+                                          "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+                                      ],
+                   "submitted":  true,
+                   "step3Pass":  false,
+                   "snapshotValidated":  false,
+                   "requiresResolveAudit":  true
+               },
+    "id":  "group",
+    "seq":  34
+}

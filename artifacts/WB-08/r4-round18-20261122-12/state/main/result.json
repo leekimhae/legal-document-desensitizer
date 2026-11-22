@@ -1,0 +1,33 @@
+{
+    "run":  "r4-round18-20261122-12",
+    "requests":  5,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  8860,
+                                         "startedUtc":  "2026-11-22T07:12:40.6609352Z",
+                                         "exitUtc":  "2026-11-22T07:13:48.1514098Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "parse",
+                  "phase":  "wait-01",
+                  "code":  "R18_PARSE_WAIT_01_FAILED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

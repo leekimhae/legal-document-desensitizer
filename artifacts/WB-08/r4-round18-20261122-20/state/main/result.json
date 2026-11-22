@@ -1,0 +1,33 @@
+{
+    "run":  "r4-round18-20261122-20",
+    "requests":  48,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  428,
+                                         "startedUtc":  "2026-11-22T15:28:37.0778115Z",
+                                         "exitUtc":  "2026-11-22T15:44:52.0974848Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step04-name-confirm",
+                  "phase":  "row-kind",
+                  "code":  "R18_STEP_RESULT_BLOCKED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

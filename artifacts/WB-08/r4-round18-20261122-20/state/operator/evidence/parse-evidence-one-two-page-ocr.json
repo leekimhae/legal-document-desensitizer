@@ -1,0 +1,61 @@
+{
+  "run": "r4-round18-20261122-20",
+  "id": "parse-evidence",
+  "workspaceId": "7bac6962-8742-406e-89a3-13e56037b731",
+  "check": "one-two-page-ocr",
+  "result": "PASS",
+  "operatorConfirmation": {
+    "outcome": "PASS",
+    "messageId": "msg_baedd01671d0"
+  },
+  "sources": [
+    {
+      "file": "state/main/step02-material06-ocr-audit.json",
+      "bytes": 276,
+      "sha256": "3e238a045868c352dbd167da44f513e4b1845bd63d9eb9ce4d963a2e85d51e02"
+    },
+    {
+      "file": "state/main/step02-settled-originals.json",
+      "bytes": 294479,
+      "sha256": "42378236d05065e296294b3e2b145b199cc4157a1e6193ae4908cd4a892c8a9b"
+    }
+  ],
+  "materialId": "e8e1b462-4f5a-4f22-a60f-cccc3ee80d20",
+  "sourceSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+  "artifactSha256": "7ffc6b438066419087b024915bfe7ee5a0423d3f251191943d6444091ecbe9db",
+  "pages": [
+    {
+      "page": 1,
+      "rotation": 0,
+      "width": 721,
+      "height": 960,
+      "imageSha256": "31f0ce13729cc882ae35e88f1dfcdef525919d81f612f812ca67c349475b3fa9",
+      "text": [
+        "合成验收回执",
+        "当事人：澄帆公司",
+        "事由：办公用品采购",
+        "日期：2026年11月12日",
+        "金额：208元",
+        "仅供流程验收",
+        "WB08-FINAL-20261112"
+      ]
+    },
+    {
+      "page": 2,
+      "rotation": 0,
+      "width": 721,
+      "height": 960,
+      "imageSha256": "57c329a55a6314d56c5a5ed940b64c5916961f2bb2090fec1d81e87307103824",
+      "text": [
+        "合成材料清单",
+        "当事人：澄帆公司",
+        "编号：FINAL-SCAN-02",
+        "说明：验收后保留原件",
+        "本页不含真实案件信息",
+        "第2页",
+        "WB08-FINAL-20261112"
+      ]
+    }
+  ],
+  "organizationMentions": 2
+}

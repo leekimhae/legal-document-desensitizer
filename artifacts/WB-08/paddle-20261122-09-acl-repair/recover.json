@@ -1,0 +1,294 @@
+{
+    "status":  "PASS",
+    "utc":  "2026-11-22T11:49:19.2097916Z",
+    "install":  "C:\\PaddleCandidate-09\\CaseRedactor-Paddle",
+    "forceUsed":  false,
+    "context":  {
+                    "account":  "DESKTOP-NTBK127\\小李",
+                    "session":  1,
+                    "admin":  false,
+                    "network":  [
+                                    {
+                                        "Name":  "Ethernet0",
+                                        "status":  "Disconnected"
+                                    }
+                                ]
+                },
+    "writeDac":  [
+                     {
+                         "path":  ".",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  ".runtime",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  ".runtime\\python",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  ".runtime\\python\\python.exe",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  ".runtime\\markitdown-0.1.7",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  ".runtime\\markitdown-0.1.7\\markitdown\\__init__.py",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "python-core",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "python-core\\desensitizer_core",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "python-core\\desensitizer_core\\sidecar_worker.py",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "references",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "references\\runtime",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "references\\runtime\\python-3.12.10-embed-amd64.files.json",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "references\\markitdown",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "references\\markitdown\\runtime-lock.json",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "out\\native\\SidecarHost.exe",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     },
+                     {
+                         "path":  "便携清单.json",
+                         "owner":  "DESKTOP-NTBK127\\小李",
+                         "win32":  0
+                     }
+                 ],
+    "before":  {
+                   "manifestSha256":  "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+                   "pins":  [
+                                {
+                                    "path":  "out/main/chunks/parsing-batch-service-Dqk97Syu.js",
+                                    "bytes":  768210,
+                                    "sha256":  "93b77e9863f3f03ab3f4754e128fd28b46cfcfcb279b86793a0e8bd810bf2e0f"
+                                },
+                                {
+                                    "path":  "out/main/index.js",
+                                    "bytes":  601266,
+                                    "sha256":  "383af27addd5b3213bff6dba6a75058fe5c023ea6a84a74775fe2c3df6e9f36a"
+                                },
+                                {
+                                    "path":  "out/main/paddle-smoke.js",
+                                    "bytes":  11524,
+                                    "sha256":  "058859cb1f5583ba4a39a3e2cbafeca790f084eca6a372f74325401aa2783be4"
+                                },
+                                {
+                                    "path":  "out/native/MineruHost.exe",
+                                    "bytes":  66560,
+                                    "sha256":  "8a4d0590f6ece24d3a913457a3f3c6bd00d7f714ba46ac8b7a87cb22087a9914"
+                                },
+                                {
+                                    "path":  "out/native/PathBroker.exe",
+                                    "bytes":  41984,
+                                    "sha256":  "610d07fd6e84dade70d7ce2ada96c76d4cab65ac26e59676980a9bcf46202962"
+                                },
+                                {
+                                    "path":  "out/native/SecretPrompt.exe",
+                                    "bytes":  10752,
+                                    "sha256":  "16bbcdfb1cf429fb50a5c84504dc9cffd296578199b07b21db5b1fd3cab4c1a6"
+                                },
+                                {
+                                    "path":  "out/native/SidecarHost.exe",
+                                    "bytes":  78848,
+                                    "sha256":  "462a298145965df6065f6c4f2969203c1f8a77f0fbcdab524f2dfc4025cd7a22"
+                                },
+                                {
+                                    "path":  "out/preload/index.js",
+                                    "bytes":  548935,
+                                    "sha256":  "b0d920529a89cf6675fe1a5a055327c9c8475198959e63eabe869f93e97840a1"
+                                },
+                                {
+                                    "path":  "out/renderer/assets/index-9LSDjGGb.js",
+                                    "bytes":  1234343,
+                                    "sha256":  "a68cc91a43bf0703b75649773a56f7511002303be23c890612767713ea688d33"
+                                },
+                                {
+                                    "path":  "out/renderer/assets/index-CiDBeKvT.css",
+                                    "bytes":  57855,
+                                    "sha256":  "0db94f6ee1b4ec5a744f81936810916dd884f2070c92ac2d3b8d56981d7c23da"
+                                },
+                                {
+                                    "path":  "out/renderer/index.html",
+                                    "bytes":  518,
+                                    "sha256":  "117755f802defe1da6bcd32f561ba7146ea611de98aec717751bdbb506f3cb25"
+                                },
+                                {
+                                    "path":  "runtime/electron/electron.exe",
+                                    "bytes":  245289472,
+                                    "sha256":  "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+                                },
+                                {
+                                    "path":  "package.json",
+                                    "bytes":  183,
+                                    "sha256":  "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75"
+                                },
+                                {
+                                    "path":  "start-portable.cmd",
+                                    "bytes":  304,
+                                    "sha256":  "c95fd0d5ecd3c924b15db62906a34fa1f62778ba89b37113d4ea0b25924d09f1"
+                                },
+                                {
+                                    "path":  "tools/portable-start.mjs",
+                                    "bytes":  14093,
+                                    "sha256":  "93118a7335534005d33e4d75fdd25f70e1072cc255c297419cdfd97db484a766"
+                                }
+                            ]
+               },
+    "journal":  {
+                    "version":  2,
+                    "engine":  "markitdown",
+                    "jobId":  "d913f363-88cd-449c-83af-89ff946d91b6",
+                    "installKey":  "411287DA6F7480EB04D47491E8EB2E06800E5E7B00CB2905CD1D9D165660F673"
+                },
+    "entry":  {
+                  "exe":  "C:\\PaddleCandidate-09\\CaseRedactor-Paddle\\out\\native\\SidecarHost.exe",
+                  "arguments":  [
+
+                                ],
+                  "request":  {
+                                  "protocolVersion":  1,
+                                  "type":  "host.recover",
+                                  "installRoot":  "C:\\PaddleCandidate-09\\CaseRedactor-Paddle",
+                                  "recoveryRoot":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\.sidecar-runtime"
+                              }
+              },
+    "exitCode":  0,
+    "stderrBytes":  0,
+    "elapsedMs":  1403,
+    "native":  {
+                   "protocolVersion":  1,
+                   "type":  "host",
+                   "event":  "recovered",
+                   "jobs":  1
+               },
+    "journalsRemaining":  0,
+    "after":  {
+                  "manifestSha256":  "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+                  "pins":  [
+                               {
+                                   "path":  "out/main/chunks/parsing-batch-service-Dqk97Syu.js",
+                                   "bytes":  768210,
+                                   "sha256":  "93b77e9863f3f03ab3f4754e128fd28b46cfcfcb279b86793a0e8bd810bf2e0f"
+                               },
+                               {
+                                   "path":  "out/main/index.js",
+                                   "bytes":  601266,
+                                   "sha256":  "383af27addd5b3213bff6dba6a75058fe5c023ea6a84a74775fe2c3df6e9f36a"
+                               },
+                               {
+                                   "path":  "out/main/paddle-smoke.js",
+                                   "bytes":  11524,
+                                   "sha256":  "058859cb1f5583ba4a39a3e2cbafeca790f084eca6a372f74325401aa2783be4"
+                               },
+                               {
+                                   "path":  "out/native/MineruHost.exe",
+                                   "bytes":  66560,
+                                   "sha256":  "8a4d0590f6ece24d3a913457a3f3c6bd00d7f714ba46ac8b7a87cb22087a9914"
+                               },
+                               {
+                                   "path":  "out/native/PathBroker.exe",
+                                   "bytes":  41984,
+                                   "sha256":  "610d07fd6e84dade70d7ce2ada96c76d4cab65ac26e59676980a9bcf46202962"
+                               },
+                               {
+                                   "path":  "out/native/SecretPrompt.exe",
+                                   "bytes":  10752,
+                                   "sha256":  "16bbcdfb1cf429fb50a5c84504dc9cffd296578199b07b21db5b1fd3cab4c1a6"
+                               },
+                               {
+                                   "path":  "out/native/SidecarHost.exe",
+                                   "bytes":  78848,
+                                   "sha256":  "462a298145965df6065f6c4f2969203c1f8a77f0fbcdab524f2dfc4025cd7a22"
+                               },
+                               {
+                                   "path":  "out/preload/index.js",
+                                   "bytes":  548935,
+                                   "sha256":  "b0d920529a89cf6675fe1a5a055327c9c8475198959e63eabe869f93e97840a1"
+                               },
+                               {
+                                   "path":  "out/renderer/assets/index-9LSDjGGb.js",
+                                   "bytes":  1234343,
+                                   "sha256":  "a68cc91a43bf0703b75649773a56f7511002303be23c890612767713ea688d33"
+                               },
+                               {
+                                   "path":  "out/renderer/assets/index-CiDBeKvT.css",
+                                   "bytes":  57855,
+                                   "sha256":  "0db94f6ee1b4ec5a744f81936810916dd884f2070c92ac2d3b8d56981d7c23da"
+                               },
+                               {
+                                   "path":  "out/renderer/index.html",
+                                   "bytes":  518,
+                                   "sha256":  "117755f802defe1da6bcd32f561ba7146ea611de98aec717751bdbb506f3cb25"
+                               },
+                               {
+                                   "path":  "runtime/electron/electron.exe",
+                                   "bytes":  245289472,
+                                   "sha256":  "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+                               },
+                               {
+                                   "path":  "package.json",
+                                   "bytes":  183,
+                                   "sha256":  "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75"
+                               },
+                               {
+                                   "path":  "start-portable.cmd",
+                                   "bytes":  304,
+                                   "sha256":  "c95fd0d5ecd3c924b15db62906a34fa1f62778ba89b37113d4ea0b25924d09f1"
+                               },
+                               {
+                                   "path":  "tools/portable-start.mjs",
+                                   "bytes":  14093,
+                                   "sha256":  "93118a7335534005d33e4d75fdd25f70e1072cc255c297419cdfd97db484a766"
+                               }
+                           ]
+              },
+    "network":  [
+                    {
+                        "Name":  "Ethernet0",
+                        "status":  "Disconnected"
+                    }
+                ],
+    "candidateProcesses":  0
+}

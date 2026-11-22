@@ -62,7 +62,7 @@ export class DocumentRoutingService {
  private async run(input:ReturnType<typeof routeInputSchema.parse>,options:Options&{signal:AbortSignal},controller:AbortController):Promise<RouteSummary>{
   const started=this.deps.now(),deadline=started+input.timeoutMs;let expired=false;
   const elapsed=(since:number)=>Math.max(0,Math.floor(this.deps.now()-since));
-  const timer=setTimeout(()=>{expired=true;controller.abort();},input.timeoutMs);
+  const timer=setTimeout(()=>{expired=true;controller.abort(new SidecarError('TIMEOUT'));},input.timeoutMs);
   const remaining=()=>{if(options.signal.aborted)throw new SidecarError(expired?'TIMEOUT':'CANCELLED');const ms=Math.floor(deadline-this.deps.now());if(ms<1)throw new SidecarError('TIMEOUT');return ms;};
   try{
    const material=(await this.deps.records.inputs(input.workspaceId,input.materialId)).find(i=>i.materialId===input.materialId);

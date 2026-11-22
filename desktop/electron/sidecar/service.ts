@@ -18,6 +18,8 @@ import { strictJson } from '../ipc/strict-json.ts';
 import {isParsingSession} from '../workspace/parsing-session.ts';
 import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
 import {cleanDocumentFailures} from './document-failures.ts';
+import {batchPrepareGate,markitdownPrepareBudget} from './markitdown-prepare.ts';
+import {createMarkitdownTrace} from './markitdown-diagnostics.ts';
 
 // MinerU shares the native ACL mutex. Allow its bounded 60 s mutex wait plus
 // revocation work; conversion deadlines and prompt cancellation stay unchanged.
@@ -32,6 +34,9 @@ const requestSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema
 type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onStarted?:(pid:number)=>void;expectedSource?:ParsingSource};
 type ConversionOutput=z.infer<typeof conversionResultSchema>&{jobId:string;materialId:string};
 type SampleOutput=z.infer<typeof pdfSampleResultSchema>&{jobId:string};
+function cancellation(signal:AbortSignal):SidecarError {
+  return new SidecarError(signal.reason instanceof SidecarError && signal.reason.code==='TIMEOUT'?'TIMEOUT':'CANCELLED');
+}
 
 // Trusted Main API only. Renderer/Agent cannot supply paths, executable names or frames.
 export class SidecarService {
@@ -81,7 +86,7 @@ export class SidecarService {
     if(this.closed||this.blocked)throw new SidecarError('TRANSPORT_ERROR');
     if(this.active)throw new SidecarError('RESOURCE_LIMIT');
     const controller=new AbortController();this.active=controller;
-    const abort=()=>controller.abort();options.signal?.addEventListener('abort',abort,{once:true});
+    const abort=()=>controller.abort(options.signal?.reason);options.signal?.addEventListener('abort',abort,{once:true});
     if(options.signal?.aborted)abort();
     const task=this.run(parsed.data,{...options,signal:controller.signal},'document.convert');this.pending=task;
     try {return await task as ConversionOutput;}finally{options.signal?.removeEventListener('abort',abort);this.active=null;this.pending=null;}
@@ -95,16 +100,30 @@ export class SidecarService {
     if(this.closed||this.blocked)throw new SidecarError('TRANSPORT_ERROR');
     if(this.active)throw new SidecarError('RESOURCE_LIMIT');
     const controller=new AbortController();this.active=controller;
-    const abort=()=>controller.abort();options.signal?.addEventListener('abort',abort,{once:true});
+    const abort=()=>controller.abort(options.signal?.reason);options.signal?.addEventListener('abort',abort,{once:true});
     if(options.signal?.aborted)abort();
     const task=this.run(parsed.data,{...options,signal:controller.signal},'document.pdf-sample');this.pending=task;
     try {return await task as SampleOutput;}finally{options.signal?.removeEventListener('abort',abort);this.active=null;this.pending=null;}
   }
   private async run(input:z.infer<typeof requestSchema>,options:Options&{signal:AbortSignal},method:'document.convert'|'document.pdf-sample'='document.convert'):Promise<ConversionOutput|SampleOutput> {
     const jobId=randomUUID(),binding={owner:this.owner,workspaceId:input.workspaceId,jobId};
+    const trace=createMarkitdownTrace(this.store.internalRoot,jobId);
+    const prepareMs=markitdownPrepareBudget(input.timeoutMs), prepareDeadline=performance.now()+prepareMs;
+    let releasePrepare:((safe:boolean)=>void)|undefined, finalCode:string|undefined;
     const grants=new PathGrantService(this.store),broker=new NativePathBroker();let grantId:string|undefined;
-    let cleaned=false,boundJob=false;
+    let cleaned=false,boundJob=false,supervised=false;
     try {
+      const gate=batchPrepareGate(this.store);
+      if(gate){
+        const waiting=new AbortController();
+        const timer=setTimeout(()=>waiting.abort(new SidecarError('TIMEOUT')),prepareMs);
+        try { releasePrepare=await gate.acquire(AbortSignal.any([options.signal,waiting.signal])); }
+        catch(error){
+          if(options.signal.aborted)throw cancellation(options.signal);
+          throw error;
+        } finally { clearTimeout(timer); }
+      }
+      if(options.signal.aborted)throw cancellation(options.signal);
       const records=await importedInputs(this.store,input.workspaceId,new Set([input.materialId]));const material=records.find(r=>r.materialId===input.materialId);
       if(!material)throw new SidecarError('FORBIDDEN');
       assertParsingSource(material,options.expectedSource);
@@ -120,10 +139,15 @@ export class SidecarService {
       const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',requestId:randomUUID(),jobId,caseId:input.workspaceId,
         method,params:{inputPath:material.path,outputPath:join(outputDirectory,outputName),inputIdentity:inputInfo.identity,outputDirectoryIdentity:outputInfo.identity,format,sourceSha256:material.sha256},timeoutMs:input.timeoutMs});
       let sample:z.infer<typeof pdfSampleResultSchema>|undefined;
-      if(options.signal.aborted)throw new SidecarError('CANCELLED');
       await broker.inspect(this.recoveryRoot);
+      if(options.signal.aborted)throw cancellation(options.signal);
+      const prepareTimeoutMs=Math.floor(prepareDeadline-performance.now());
+      if(prepareTimeoutMs<1)throw new SidecarError('TIMEOUT');
       const host=new NativeHostTransport(this.installRoot);
-      const resultPromise=superviseConversation(host,request,{workingDirectory:outputDirectory,signal:options.signal,onProgress:options.onProgress,onStarted:options.onStarted,
+      supervised=true;
+      const resultPromise=superviseConversation(host,request,{workingDirectory:outputDirectory,signal:options.signal,onProgress:options.onProgress,
+        onStarted:pid=>{releasePrepare?.(true);options.onStarted?.(pid);},
+        prepareTimeoutMs,onLifecycle:trace.note,
         cleanupTimeoutMs:SHARED_ACL_CLEANUP_TIMEOUT_MS,
         onPrepared:async sid=>{await grants.applyAcl(grant.id,binding,sid);},
         onExited:async terminal=>{
@@ -159,13 +183,19 @@ export class SidecarService {
     } catch(error) {
       if(error instanceof SidecarError&&error.code==='ISOLATION_REQUIRED')this.isolationFailed=true;
       if(!cleaned && !(error instanceof SidecarError && (['CANCELLED','TIMEOUT','INVALID_REQUEST','FORBIDDEN'].includes(error.code)||isParsingSession(this.store)&&cleanDocumentFailures.has(error.code))))this.blocked=true;
-      throw normalizeChildError(error,boundJob?jobId:undefined,'TRANSPORT_ERROR');
+      const failure=normalizeChildError(error,boundJob?jobId:undefined,'TRANSPORT_ERROR');
+      finalCode=failure.code;
+      if(!supervised && finalCode==='TIMEOUT')trace.note('prepare','expired','TIMEOUT');
+      throw failure;
     } finally {
       try {if(grantId)await grants.revoke(grantId,binding);await grants.close();}
       // Cleanup failure deliberately overrides success/cancellation; processing stays blocked.
       // oxlint-disable-next-line no-unsafe-finally
-      catch {this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
-      finally{await broker.close();}
+      catch {this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;finalCode='ISOLATION_REQUIRED';throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}
+      finally{
+        try{await broker.close();}
+        finally{releasePrepare?.(!this.isolationFailed);trace.finish(finalCode);}
+      }
     }
   }
   async close():Promise<void>{

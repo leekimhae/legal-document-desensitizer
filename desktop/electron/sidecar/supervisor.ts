@@ -5,6 +5,7 @@ import { SidecarConversation } from '../ipc/sidecar-codec.ts';
 import { sidecarMessageSchema, type SidecarMessage, type SidecarRequest } from '../../shared/sidecar-contract.ts';
 import { ERROR_MESSAGES, type ErrorCode } from '../../shared/ipc-contract.ts';
 import { PathError } from '../paths/native-broker.ts';
+import type { MarkitdownObserver, MarkitdownPhase } from './markitdown-diagnostics.ts';
 
 function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
 
@@ -24,6 +25,7 @@ interface Hooks {
   onStarted?:(pid:number)=>void;
   workingDirectory?:string;signal:AbortSignal;onProgress?:(stage:string,percent:number)=>void;
   prepareTimeoutMs?:number;cleanupTimeoutMs?:number;
+  onLifecycle?:MarkitdownObserver;
   onDiagnostic?:(source:'main'|'native'|'worker',payload:ReturnType<typeof diagnosticPayload>)=>void;
   onRecovery?:(message:Extract<SidecarMessage,{type:'recovery.state'}>)=>void;
 }
@@ -36,6 +38,19 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
     let finished=false,prepared=false,exited=false,cancelSent=false,terminated=false,caseCleaned=false,requestSent=false;
     let queue=Promise.resolve(),queued=0,diagnosticQueued=0;const prepareDeadline=performance.now()+(hooks.prepareTimeoutMs??60_000);let deadline=prepareDeadline;
     let preparationDrainDeadline:number|null=null,preparationDrainExpired=false;
+    const lifecycle = (milestone:MarkitdownPhase, event:'reached'|'expired', code?:string) => {
+      try { hooks.onLifecycle?.(milestone,event,code); } catch { /* Observation is independent of isolation. */ }
+    };
+    let firstDeadlineObserved=false;
+    const expired = () => {
+      if(firstDeadlineObserved || !hooks.onLifecycle)return;
+      firstDeadlineObserved=true;
+      let waiting:MarkitdownPhase='cleaned';
+      if(phase==='preparing')waiting=prepared?'grant-applied':'prepare';
+      if(phase==='starting')waiting='started';
+      if(phase==='running')waiting=terminal?'exited':'worker-terminal';
+      lifecycle(waiting,'expired','TIMEOUT');
+    };
     const diagnosticStart=performance.now(),diagnosticSequences={native:0,worker:0};
     const note=(source:'main'|'native'|'worker',payload:ReturnType<typeof diagnosticPayload>)=>{try{hooks.onDiagnostic?.(source,payload);}catch{/* Diagnostic observers cannot alter supervision. */}};
     const observe=(phase:Parameters<typeof diagnosticPayload>[0],outcome:Parameters<typeof diagnosticPayload>[1],code?:string,fields:Parameters<typeof diagnosticPayload>[2]={})=>{try{if(hooks.onDiagnostic)note('main',diagnosticPayload(phase,outcome,{...fields,elapsedMs:Math.min(900000,Math.max(0,Math.floor(performance.now()-diagnosticStart))),code:safeDiagnosticCode(code??null)}));}catch{/* Diagnostics never alter business results. */}};
@@ -45,10 +60,12 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
     const expirePreparationDrain=()=>{
       if(preparationDrainDeadline===null||performance.now()<preparationDrainDeadline)return false;
       if(finished)return true;
+      expired();
       preparationDrainExpired=true;reason='ISOLATION_REQUIRED';host.terminate();settleClose(null);return true;
     };
     const checkPreparationDeadline=()=>{
       if(phase==='preparing'&&!terminated&&performance.now()>=prepareDeadline){
+        expired();
         reason??='TIMEOUT';terminated=true;
         // One existing cleanup budget covers pending preparation, case revocation and native cleanup.
         preparationDrainDeadline=prepareDeadline+(hooks.cleanupTimeoutMs??30_000);deadline=preparationDrainDeadline;
@@ -89,9 +106,9 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
         }
         if(message.event==='prepared') {
           if(prepared||phase!=='preparing')throw Error();
-          if(checkPreparationDeadline())return;prepared=true;observe('prepared','passed');
+          if(checkPreparationDeadline())return;prepared=true;observe('prepared','passed');lifecycle('prepared','reached');
           if(reason||hooks.signal.aborted){reason??='CANCELLED';await cleanup();return;}
-          try {await hooks.onPrepared(message.sid);observe('grant-applied','passed');}catch(error) {
+          try {await hooks.onPrepared(message.sid);observe('grant-applied','passed');lifecycle('grant-applied','reached');}catch(error) {
             observe('grant-applied','failed',(error as {code?:string})?.code??'PROTOCOL_ERROR');
             if(finished||checkPreparationDeadline())return;
             reason??='PROTOCOL_ERROR';await cleanup();return;
@@ -102,6 +119,8 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
         } else if(message.event==='started') {
           if(phase!=='starting')throw Error();
           workerPid=message.pid;
+          if(performance.now()>=deadline)expired();
+          lifecycle('started','reached');
           observe('started','passed',undefined,{pid:workerPid,terminalState:'none'});
           if(reason||hooks.signal.aborted||performance.now()>=deadline){reason??=hooks.signal.aborted?'CANCELLED':'TIMEOUT';terminate();return;}
           phase='running';conversation=new SidecarConversation(input);deadline=Infinity;
@@ -114,16 +133,21 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
           });
           if(message.stderrBytes>0)reason??='PROTOCOL_ERROR';
           if(message.exitCode!==0||!terminal)reason??='TRANSPORT_ERROR';
+          lifecycle('exited','reached',reason??undefined);
           await cleanup();
         } else if(message.event==='cleaned') {
-          if(phase!=='cleaning')throw Error();phase='cleaned';observe('cleaned','passed');host.close();
+          if(phase!=='cleaning')throw Error();phase='cleaned';observe('cleaned','passed');lifecycle('cleaned','reached');host.close();
         }
         return;
       }
       if(phase!=='running'||!conversation)throw Error();
-      const polling=conversation.poll();if(polling.cancel){reason??='TIMEOUT';cancelSent=true;send(polling.cancel);}if(polling.terminate){terminate();return;}
+      const polling=conversation.poll();if(polling.cancel){expired();reason??='TIMEOUT';cancelSent=true;send(polling.cancel);}if(polling.terminate){terminate();return;}
       const message=conversation.accept(sidecarMessageSchema.parse(raw));
-      if(message?.type==='result'||message?.type==='error') {terminal=message;if(message.type==='error'){observe('worker-progress','failed',message.error.code);reason??=message.error.code;}deadline=performance.now()+5000;}
+      if(message?.type==='result'||message?.type==='error') {
+        if(message.type==='error'&&message.error.code==='TIMEOUT')expired();
+        terminal=message;lifecycle('worker-terminal','reached',message.type==='error'?message.error.code:undefined);
+        if(message.type==='error'){observe('worker-progress','failed',message.error.code);reason??=message.error.code;}deadline=performance.now()+5000;
+      }
       else if(message?.type==='progress') {observe('worker-progress','observed',undefined,{count:message.percent});try {hooks.onProgress?.(message.stage,message.percent);}catch {/* Observers cannot interrupt cleanup. */}}
       else if(message?.type==='recovery.state') hooks.onRecovery?.(message);
     };
@@ -141,7 +165,11 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
         fatal();
       }).finally(()=>{if(diagnostic)diagnosticQueued--;else queued--;});
     };
-    const abort=()=>{observe('abort','observed','CANCELLED');cancel('CANCELLED');};
+    const abort=()=>{
+      const code=hooks.signal.reason instanceof SidecarError && hooks.signal.reason.code==='TIMEOUT'?'TIMEOUT':'CANCELLED';
+      if(code==='TIMEOUT'){expired();reason??=code;}
+      observe('abort','observed',code);cancel(code);
+    };
     const settleClose=(code:number|null)=>{
       if(finished)return;
       if(preparationDrainDeadline!==null&&performance.now()>=preparationDrainDeadline)reason='ISOLATION_REQUIRED';
@@ -155,8 +183,8 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
     const close=(code:number|null)=>{observe('host-close',code===0?'passed':'failed',code===0?undefined:'TRANSPORT_ERROR');if(preparationDrainExpired)settleClose(code);else void queue.then(()=>settleClose(code));};
     const timer=setInterval(()=>{
       if(finished)return;
-      if(conversation&&!terminal&&!exited) {const state=conversation.poll();if(state.cancel){reason??='TIMEOUT';cancelSent=true;send(state.cancel);}if(state.terminate)terminate();}
-      if(performance.now()>=deadline) {reason??='TIMEOUT';if(checkPreparationDeadline()||preparationDrainDeadline!==null)return;if(terminated||phase==='cleaning'||phase==='cleaned')host.terminate();else terminate();}
+      if(conversation&&!terminal&&!exited) {const state=conversation.poll();if(state.cancel){expired();reason??='TIMEOUT';cancelSent=true;send(state.cancel);}if(state.terminate)terminate();}
+      if(performance.now()>=deadline) {expired();reason??='TIMEOUT';if(checkPreparationDeadline()||preparationDrainDeadline!==null)return;if(terminated||phase==='cleaning'||phase==='cleaned')host.terminate();else terminate();}
     },10);
     host.on('message',listener);host.on('fault',fatal);host.on('close',close);
     hooks.signal.addEventListener('abort',abort,{once:true});if(hooks.signal.aborted)abort();

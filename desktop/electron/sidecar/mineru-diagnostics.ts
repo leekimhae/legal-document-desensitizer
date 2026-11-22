@@ -56,6 +56,14 @@ function directoryChain(path: string, create = false): void {
   }
 }
 
+/** Main generates the filename. Pin all subsequent writes to this exclusive fd. */
+export function openPrivateDiagnosticLog(directory: string, jobId: string): number {
+  if (!isAbsolute(directory)) throw new Error('DIAGNOSTIC_PATH');
+  uuidSchema.parse(jobId);
+  directoryChain(directory, true);
+  return fs.openSync(join(directory, `${jobId}.jsonl`), 'wx', 0o600);
+}
+
 /** A synchronous private observer. No exception or unvalidated value crosses this API. */
 export function createMineruDiagnosticTrace(options: {
   internalRoot: string; workspaceId: string; jobId: string; now?: () => number;
@@ -75,8 +83,7 @@ export function createMineruDiagnosticTrace(options: {
     if (!isAbsolute(options.internalRoot)) throw new Error('DIAGNOSTIC_PATH');
     directoryChain(options.internalRoot);
     directory = join(options.internalRoot, '.mineru-diagnostics', workspaceId);
-    directoryChain(directory, true);
-    fd = fs.openSync(join(directory, `${jobId}.jsonl`), 'wx', 0o600);
+    fd = openPrivateDiagnosticLog(directory, jobId);
     start = now();
     if (!Number.isFinite(start)) throw new Error('DIAGNOSTIC_CLOCK');
   } catch { failed(); }

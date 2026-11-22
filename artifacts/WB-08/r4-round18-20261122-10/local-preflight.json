@@ -1,0 +1,131 @@
+{
+  "kind": "LOCAL_PREPARATION_ONLY",
+  "run": "r4-round18-20261122-10",
+  "manifestSha256": "18d8a78a2778008b6d11225942093c11d8596d9d7d2808065856eb149e3a36fe",
+  "network": {
+    "run": "r4-round18-20261122-10",
+    "task": "WB08-R4-ROUND18-NETWORK-20261122-10",
+    "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-network-20261122-10",
+    "manifestSha256": "18d8a78a2778008b6d11225942093c11d8596d9d7d2808065856eb149e3a36fe",
+    "vmActions": 0
+  },
+  "main": {
+    "run": "r4-round18-20261122-10",
+    "task": "WB08-R4-ROUND18-20261122-10",
+    "manifestSha256": "18d8a78a2778008b6d11225942093c11d8596d9d7d2808065856eb149e3a36fe",
+    "vmActions": 0,
+    "steps": 113,
+    "protection": {
+      "host": {
+        "roots": 61,
+        "files": 14465,
+        "directories": 997,
+        "flatEvidenceFiles": 109,
+        "sha256": "a1471b36762e827eaa664233480b54aef9e7e4f59aec1f267330612ca7e686f8"
+      },
+      "guest": {
+        "additionalRoots": 111,
+        "protectionPaths": 1035,
+        "flatEvidenceFiles": 10,
+        "absentPaths": 3
+      }
+    }
+  },
+  "closeout": {
+    "commit": "d999c2f0f6b3bb7afadd50787159d0123338c321",
+    "verifiedBindings": 96,
+    "remaining": false,
+    "verdict": "PASS",
+    "frozenR17": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850",
+    "run01": {
+      "commit": "6a299cbfdf49a593eaec15761ed94317b64a80e0",
+      "networkRemaining": false,
+      "mainRemaining": false,
+      "mainDispatches": 0,
+      "evidenceBindings": 27
+    },
+    "run02": {
+      "commit": "6ece100df621810d215e59ba1b95dde079be5f2c",
+      "executionCommit": "3be08ecbe0e67a36427ac2d6d590d15cd3f184cd",
+      "remaining": false,
+      "starts": 0,
+      "closeStatus": "NOT_STARTED",
+      "xmlSha256": "c2ff8d60aba1f1040eff3c83cae49ea186c38b7c3a6537c00d14cb7538bcb5e7",
+      "evidenceBindings": 329
+    },
+    "run03": {
+      "commit": "5610d5436bc81bb86e7927d0b4dfea349b6b1f35",
+      "executionCommit": "168fef3b756e148abc4ebf87d45c19067cd3d3d4",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "a816ce34a3ffb4d73d6e96082a803e00406721043bcd1f80277d11b269f96947",
+      "evidenceBindings": 202
+    },
+    "run04": {
+      "commit": "a955fec61b1bd05668420586e6dddbdce65aefd1",
+      "executionCommit": "4e05c76fea82fc062774891e76ebc6add1413fb3",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "ff0ff0feef8eff1b347327816bc70972f7091fa43b5412aa7f1239d7d786c3d3",
+      "evidenceBindings": 204
+    },
+    "run05": {
+      "commit": "9f14ddc0375b5ca7529e8211524ba08fd9643212",
+      "executionCommit": "306f843e24435639a62f218e269de57c475a6296",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "139f0c6644eef7d6597757eb1d8059f124e187f799ee2731156261f801f92d88",
+      "evidenceBindings": 205
+    },
+    "run06": {
+      "commit": "2ba46761824c4b7a26ae2c07f6b2544f2d786dd0",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "6f91cb1f8c2b8bd023196dd5eee1946aa033afb23628692d6dba2a62d12f4175",
+      "evidenceBindings": 211
+    },
+    "run07": {
+      "commit": "b9ee8c0e779ff9df086c09b8e30e0e260d2a3076",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "37baba2bbaecdaa53b99409004e7387c12cd8ad811b79516f30eb14071c3dc2a",
+      "evidenceBindings": 211
+    },
+    "run08": {
+      "commit": "fa0b2da2199ad8bfe208f4588d6fa7e166e20c91",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "ca778261a63058c89e18bfde0f0f203d9a7c394f017777289773fdf4941f8d49",
+      "evidenceBindings": 226
+    },
+    "run09": {
+      "commit": "7163c4014e93cf909829980f55fd3a063ac6c1d4",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "bc3bf31061bddad0d7360f7215065cc2f799268983a858551adf96b1ff2caeff",
+      "evidenceBindings": 215
+    }
+  },
+  "transportFactoryOrBrokerCalls": 0,
+  "vmActions": 0,
+  "authorizationPresent": false,
+  "statePresent": false
+}

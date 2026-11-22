@@ -282,6 +282,22 @@ test('candidate 08 run 09 execution links the workspace observation fault and cl
   }
 });
 
+test('candidate 08 run 10 preparation links the dialog-close and workspace-observation checks', () => {
+  const report='verification/WB08-R4-候选08完整复测10准备-20261122.md';
+  for(const name of ['项目导航','产品设计与分阶段任务书','操作日志']){
+    assert.ok(read('docs/'+name+'.md').includes(']('+report+')'));
+  }
+  const dir='artifacts/WB-08/r4-round18-20261122-10/';
+  const preflight=JSON.parse(read(dir+'local-preflight.json'));
+  const text=read('docs/'+report);
+  for(const value of [preflight.manifestSha256,'vmActions=0','28 秒','ElementNotAvailableException','215 个证据绑定']){
+    assert.ok(text.includes(value));
+  }
+  for(const file of ['manifest.json','local-preflight.json','src/create-dialog.ps1','src/workspace-observe.ps1']){
+    assert.ok(text.includes('](../../'+dir+file+')'));
+  }
+});
+
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {
   for (const entry of entries) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

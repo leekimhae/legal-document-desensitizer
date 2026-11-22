@@ -1,4 +1,4 @@
-param([string]$Source,[string]$ProbeSource)
+param([string]$Source,[string]$ProbeSource,[switch]$VerifyCloseWait)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Windows.Forms
 Add-Type -Path (Join-Path $Source 'native-dialog.cs')
@@ -28,7 +28,9 @@ try {
         $file
     })
     $title='WB08 native multi-picker '+[guid]::NewGuid().ToString('N')
-    $child=Start-Process -FilePath $executable -ArgumentList ('"'+$root+'" "'+$title+'"') -WindowStyle Hidden -PassThru
+    $arguments='"'+$root+'" "'+$title+'"'
+    if($VerifyCloseWait){$arguments+=' wait-for-close-observation'}
+    $child=Start-Process -FilePath $executable -ArgumentList $arguments -WindowStyle Hidden -PassThru
     $ownerFile=Join-Path $root 'owner.txt'
     $clock=[Diagnostics.Stopwatch]::StartNew()
     while(!(Test-Path -LiteralPath $ownerFile) -and !$child.HasExited -and $clock.ElapsedMilliseconds -lt 5000){
@@ -43,7 +45,16 @@ try {
         throw 'NATIVE_MULTI_PICKER_CONFIRM_BINDING'
     }
     [IO.File]::WriteAllText((Join-Path $root 'intent.txt'),'intent before submit')
-    Invoke-R18PickerConfirm $picker $confirm
+    if($VerifyCloseWait){
+        if([R18Ui.Native]::IsOwnedDialogClosed($picker.pid,$picker.owner,$picker.title,$picker.handle)){throw 'NATIVE_PICKER_CLOSED_BEFORE_CONFIRM'}
+        Invoke-R18PickerConfirm $picker $confirm $progress
+        if($progress.phase -cne 'dialog-close' -or $child.HasExited -or
+            ![R18Ui.Native]::IsOwnedDialogClosed($picker.pid,$picker.owner,$picker.title,$picker.handle)){
+            throw 'NATIVE_PICKER_NOT_CLOSED_AFTER_CONFIRM'
+        }
+        [IO.File]::WriteAllText((Join-Path $root 'observed.txt'),'bound dialog closed')
+        'CLOSED_BEFORE_OBSERVATION'
+    }else{Invoke-R18PickerConfirm $picker $confirm}
     if(!$child.WaitForExit(8000) -or $child.ExitCode -ne 0){throw 'NATIVE_MULTI_PICKER_RESULT'}
     $actual=[IO.File]::ReadAllLines((Join-Path $root 'selected.txt'))
     if($actual.Length -ne 6 -or (Compare-Object $expected $actual -CaseSensitive)){

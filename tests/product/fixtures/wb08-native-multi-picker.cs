@@ -151,6 +151,17 @@ public static class Wb08NativeMultiPickerProbe
                     }
                 }
                 finally { Marshal.FinalReleaseComObject(items); }
+                if (args.Length == 3 && args[2] == "wait-for-close-observation")
+                {
+                    // Keep the owner live until the harness has independently observed picker destruction.
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    while (!File.Exists(Path.Combine(root, "observed.txt")))
+                    {
+                        if (watch.ElapsedMilliseconds >= 8000) return 3;
+                        Application.DoEvents();
+                        System.Threading.Thread.Sleep(20);
+                    }
+                }
                 return 0;
             }
             finally { Marshal.FinalReleaseComObject(dialog); }

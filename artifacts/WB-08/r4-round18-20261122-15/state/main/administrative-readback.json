@@ -1,0 +1,111 @@
+{
+    "run":  "r4-round18-20261122-15",
+    "utc":  "2026-11-22T11:26:21.0681591Z",
+    "tasks":  [
+                  {
+                      "name":  "WB08-R4-ROUND18-20261122-15",
+                      "remaining":  true,
+                      "state":  "Ready",
+                      "lastRunUtc":  "2026-11-22T11:23:22.0000000Z",
+                      "lastTaskResult":  0
+                  },
+                  {
+                      "name":  "WB08-R4-ROUND18-NETWORK-20261122-15",
+                      "remaining":  false
+                  }
+              ],
+    "files":  {
+                  "result.json":  true,
+                  "before.json":  true,
+                  "after.json":  true,
+                  "ready.json":  true,
+                  "product-bound.json":  true,
+                  "positive-case.json":  true,
+                  "step02-activation-intent.json":  true,
+                  "step02-navigation.json":  true,
+                  "step02-settled-originals.json":  false
+              },
+    "beforeUtc":  "2026-11-22T11:23:51.3140905Z",
+    "outputRootPresent":  true,
+    "candidateProcesses":  [
+
+                           ],
+    "launchDirectories":  [
+                              "launch-start"
+                          ],
+    "workspaceRecovery":  {
+                              "value":  [
+                                            {
+                                                "phase":  "markitdown",
+                                                "elapsedMs":  2663,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "mineru",
+                                                "elapsedMs":  2807,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "workspace-scan",
+                                                "elapsedMs":  2079,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "route-records",
+                                                "elapsedMs":  6333,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "startup",
+                                                "elapsedMs":  11241,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            }
+                                        ],
+                              "Count":  5
+                          },
+    "markitdown":  [
+                       {
+                           "jobId":  "0c035c86-c6e2-4a86-b9c2-8f9577895198",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "final",
+                                            "elapsedMs":  3113,
+                                            "firstExpiredPhase":  null,
+                                            "code":  "ISOLATION_REQUIRED"
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "d913f363-88cd-449c-83af-89ff946d91b6",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "final",
+                                            "elapsedMs":  3129,
+                                            "firstExpiredPhase":  null,
+                                            "code":  "ISOLATION_REQUIRED"
+                                        }
+                                    ]
+                       }
+                   ]
+}

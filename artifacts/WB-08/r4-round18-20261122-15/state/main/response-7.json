@@ -1,0 +1,158 @@
+{
+    "run":  "r4-round18-20261122-15",
+    "report":  {
+                   "utc":  "2026-11-22T11:25:25.3346860Z",
+                   "workspaceId":  "2d735244-3f35-46d8-a9c9-b1c991c1e17e",
+                   "workspaceSeen":  true,
+                   "productPid":  7708,
+                   "page02":  true,
+                   "status":  [
+                                  "本批异常停止，请查看下方提示。"
+                              ],
+                   "errors":  [
+                                  "本批异常停止，请查看下方提示。"
+                              ],
+                   "cancelControl":  [
+
+                                     ],
+                   "fileCountWithRoute":  2,
+                   "routeCount":  2,
+                   "materials":  [
+                                     {
+                                         "name":  "01-同名甲-合成.txt",
+                                         "materialId":  "e3e0f612-c34d-4cd4-a0c1-4aa9ccb1c419",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+                                                        {
+                                                            "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2d735244-3f35-46d8-a9c9-b1c991c1e17e\\02_解析中间产物\\9b7db3b2-3b2c-40e5-94d4-c86264311f67\\route.json",
+                                                            "routeSha256":  "034136ed4d29fe52e26aae1a95564849af8d69778c0ed8c5664366de0982911f",
+                                                            "routeJobId":  "9b7db3b2-3b2c-40e5-94d4-c86264311f67",
+                                                            "sourceMatches":  true,
+                                                            "status":  "failed",
+                                                            "errorCode":  "ISOLATION_REQUIRED",
+                                                            "failureStage":  "engine",
+                                                            "finalEngine":  null,
+                                                            "completedAt":  "2026-11-22T11:25:15.587Z",
+                                                            "durationMs":  3281,
+                                                            "attempts":  [
+                                                                             {
+                                                                                 "engine":  "markitdown",
+                                                                                 "engineVersion":  "0.1.7",
+                                                                                 "durationMs":  3131,
+                                                                                 "status":  "failed",
+                                                                                 "jobId":  "d913f363-88cd-449c-83af-89ff946d91b6",
+                                                                                 "errorCode":  "ISOLATION_REQUIRED"
+                                                                             }
+                                                                         ],
+                                                            "artifact":  null,
+                                                            "resultPath":  null,
+                                                            "resultSha256":  null,
+                                                            "resultBytes":  null,
+                                                            "resultVerified":  false
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "02-同名乙-合成.txt",
+                                         "materialId":  "efd19e98-93a8-44f5-92f2-8ea38eb6df84",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+                                                        {
+                                                            "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\2d735244-3f35-46d8-a9c9-b1c991c1e17e\\02_解析中间产物\\9b5b41cb-b9e0-4562-a84f-d030f64cd975\\route.json",
+                                                            "routeSha256":  "e1717046317db7d9d4483e5cd089cba0803530515f6100dedb9aaf5b788881ec",
+                                                            "routeJobId":  "9b5b41cb-b9e0-4562-a84f-d030f64cd975",
+                                                            "sourceMatches":  true,
+                                                            "status":  "failed",
+                                                            "errorCode":  "ISOLATION_REQUIRED",
+                                                            "failureStage":  "engine",
+                                                            "finalEngine":  null,
+                                                            "completedAt":  "2026-11-22T11:25:15.587Z",
+                                                            "durationMs":  3281,
+                                                            "attempts":  [
+                                                                             {
+                                                                                 "engine":  "markitdown",
+                                                                                 "engineVersion":  "0.1.7",
+                                                                                 "durationMs":  3114,
+                                                                                 "status":  "failed",
+                                                                                 "jobId":  null,
+                                                                                 "errorCode":  "ISOLATION_REQUIRED"
+                                                                             }
+                                                                         ],
+                                                            "artifact":  null,
+                                                            "resultPath":  null,
+                                                            "resultSha256":  null,
+                                                            "resultBytes":  null,
+                                                            "resultVerified":  false
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "03-文书-合成.docx",
+                                         "materialId":  "a31ea7b9-321f-478b-9471-68f3324c9b4a",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "04-表格-合成.html",
+                                         "materialId":  "01592ecd-c1b3-48f9-afbb-886ca0b9cc43",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "05-文字-合成.pdf",
+                                         "materialId":  "89a14338-b00f-47d0-a10c-864ad00bb3b6",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "06-全新两页扫描-合成.pdf",
+                                         "materialId":  "24659b8f-f346-4e30-af8e-7d00fbe362aa",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     }
+                                 ],
+                   "navigation":  {
+                                      "activation":  {
+                                                         "utc":  "2026-11-22T11:24:59.1812305Z",
+                                                         "workspaceId":  "2d735244-3f35-46d8-a9c9-b1c991c1e17e",
+                                                         "button":  "解析全部待处理（6）",
+                                                         "materialIds":  [
+                                                                             "e3e0f612-c34d-4cd4-a0c1-4aa9ccb1c419",
+                                                                             "efd19e98-93a8-44f5-92f2-8ea38eb6df84",
+                                                                             "a31ea7b9-321f-478b-9471-68f3324c9b4a",
+                                                                             "01592ecd-c1b3-48f9-afbb-886ca0b9cc43",
+                                                                             "89a14338-b00f-47d0-a10c-864ad00bb3b6",
+                                                                             "24659b8f-f346-4e30-af8e-7d00fbe362aa"
+                                                                         ],
+                                                         "intendedActivations":  1
+                                                     },
+                                      "status":  "RETURNED_TO_02",
+                                      "liveUtc":  "2026-11-22T11:24:59.6120728Z",
+                                      "observedOn01":  "2026-11-22T11:25:00.8438222Z",
+                                      "returnedAt":  "2026-11-22T11:25:01.8437158Z",
+                                      "workspaceId":  "2d735244-3f35-46d8-a9c9-b1c991c1e17e"
+                                  }
+               },
+    "id":  "observe-parse",
+    "seq":  7
+}

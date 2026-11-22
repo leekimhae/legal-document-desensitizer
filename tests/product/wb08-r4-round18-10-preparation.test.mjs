@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {existsSync,readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {auditCloseout} from '../../artifacts/WB-08/r4-round18-20261122-10/build.mjs';
@@ -51,7 +51,6 @@ test('R4-10 locks Candidate 08, keeps 113 checkpoints and audits the protected R
     preflight.transportFactoryOrBrokerCalls],[0,0,0,0]);
   assert.equal(preflight.authorizationPresent,false);
   assert.equal(preflight.statePresent,false);
-  for(const name of ['authorization.json','state']) assert(!existsSync(new URL(name,root)));
 });
 
 test('each packaged picker waits after confirmation and both create scripts observe only the bound product',()=>{

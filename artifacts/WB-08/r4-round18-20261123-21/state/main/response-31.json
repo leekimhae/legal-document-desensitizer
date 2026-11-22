@@ -1,0 +1,36 @@
+{
+    "run":  "r4-round18-20261123-21",
+    "report":  {
+                   "status":  "SUBMITTED_REQUIRES_RESOLVE_AUDIT",
+                   "phase":  "group-submitted",
+                   "source":  "generate-groups-once.ps1",
+                   "workspaceId":  "42adad04-6977-44b8-91e2-36dad63c69f9",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step03-initial-groups",
+                                  "control":  "生成初始跨文件分组",
+                                  "workspaceId":  "42adad04-6977-44b8-91e2-36dad63c69f9",
+                                  "intent":  {
+                                                 "utc":  "2026-11-22T16:50:11.0470983Z",
+                                                 "actionId":  "step03-initial-groups",
+                                                 "control":  "生成初始跨文件分组",
+                                                 "workspaceId":  "42adad04-6977-44b8-91e2-36dad63c69f9"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261123-21\\step03-visibility-before-intent-20261122T1650110429912Z.json",
+                                  "value":  null
+                              },
+                   "evidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261123-21\\step03-before-groups-20261122T1650085414272Z.json",
+                   "rawDiagnostics":  [
+                                          "发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。（SENSITIVE_REVIEW_INPUT_INVALID）"
+                                      ],
+                   "submitted":  true,
+                   "step3Pass":  false,
+                   "snapshotValidated":  false,
+                   "requiresResolveAudit":  true
+               },
+    "id":  "group",
+    "seq":  31
+}

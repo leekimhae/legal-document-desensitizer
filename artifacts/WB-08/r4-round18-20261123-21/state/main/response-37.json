@@ -1,0 +1,47 @@
+{
+    "run":  "r4-round18-20261123-21",
+    "report":  {
+                   "status":  "SUBMITTED",
+                   "fields":  [
+                                  {
+                                      "mentionId":  "3b99e79c-65af-4ee6-a029-0512e86bbd88:27",
+                                      "control":  "3b99e79c-65af-4ee6-a029-0512e86bbd88:27 分组",
+                                      "value":  "name-1"
+                                  },
+                                  {
+                                      "mentionId":  "3b99e79c-65af-4ee6-a029-0512e86bbd88:66",
+                                      "control":  "3b99e79c-65af-4ee6-a029-0512e86bbd88:66 分组",
+                                      "value":  "王同名-采购方"
+                                  },
+                                  {
+                                      "mentionId":  "5512cc0a-3b60-4a5a-9062-998b2e8dd906:27",
+                                      "control":  "5512cc0a-3b60-4a5a-9062-998b2e8dd906:27 分组",
+                                      "value":  "王同名-供货方"
+                                  },
+                                  {
+                                      "mentionId":  "5512cc0a-3b60-4a5a-9062-998b2e8dd906:41",
+                                      "control":  "5512cc0a-3b60-4a5a-9062-998b2e8dd906:41 分组",
+                                      "value":  "王同名-采购方"
+                                  }
+                              ],
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step03-split-two-wang",
+                                  "control":  "确认并重新绑定分组",
+                                  "workspaceId":  "42adad04-6977-44b8-91e2-36dad63c69f9",
+                                  "intent":  {
+                                                 "utc":  "2026-11-22T16:51:34.3216240Z",
+                                                 "actionId":  "step03-split-two-wang",
+                                                 "control":  "确认并重新绑定分组",
+                                                 "workspaceId":  "42adad04-6977-44b8-91e2-36dad63c69f9"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261123-21\\step03-visibility-before-intent-20261122T1651343174111Z.json",
+                                  "value":  null
+                              }
+               },
+    "id":  "submit-name-split-once",
+    "seq":  37
+}

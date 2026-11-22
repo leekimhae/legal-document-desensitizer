@@ -1,0 +1,62 @@
+{
+  "run": "r4-round18-20261123-21",
+  "id": "parse-evidence",
+  "workspaceId": "42adad04-6977-44b8-91e2-36dad63c69f9",
+  "check": "six-source-hashes",
+  "result": "PASS",
+  "operatorConfirmation": {
+    "outcome": "PASS",
+    "messageId": "msg_cb927d1fd431"
+  },
+  "sources": [
+    {
+      "file": "state/main/step01-materials.json",
+      "bytes": 9460,
+      "sha256": "4311a0b7ce02cb728eaa2f1ae386339c672f19018c8c24b9efef80e3a37575ae"
+    }
+  ],
+  "materials": [
+    {
+      "name": "01-同名甲-合成.txt",
+      "materialId": "3b99e79c-65af-4ee6-a029-0512e86bbd88",
+      "sourceSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+      "storedSha256": "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+      "bytes": 212
+    },
+    {
+      "name": "02-同名乙-合成.txt",
+      "materialId": "5512cc0a-3b60-4a5a-9062-998b2e8dd906",
+      "sourceSha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+      "storedSha256": "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+      "bytes": 250
+    },
+    {
+      "name": "03-文书-合成.docx",
+      "materialId": "aecb3c29-2b7d-489d-a528-ce2673265a82",
+      "sourceSha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d",
+      "storedSha256": "7bbfd01f46fff43755a5fa0d2524fd40244972afeea8e2bd6680237921f1335d",
+      "bytes": 940
+    },
+    {
+      "name": "04-表格-合成.html",
+      "materialId": "8b9cbbcf-822d-4736-b14e-466425aacb82",
+      "sourceSha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5",
+      "storedSha256": "5bea7069fa032eb50be79a0c439896a5426c25886bdb5d7a720533c71d710ab5",
+      "bytes": 324
+    },
+    {
+      "name": "05-文字-合成.pdf",
+      "materialId": "e61b1bbe-4ef4-42c7-b0e3-550cc7aa8f26",
+      "sourceSha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "storedSha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "bytes": 2274
+    },
+    {
+      "name": "06-全新两页扫描-合成.pdf",
+      "materialId": "d59861da-9f31-4210-a728-1640bdfee858",
+      "sourceSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+      "storedSha256": "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba",
+      "bytes": 42675
+    }
+  ]
+}

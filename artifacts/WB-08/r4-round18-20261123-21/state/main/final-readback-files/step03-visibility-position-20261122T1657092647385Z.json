@@ -1,0 +1,340 @@
+{
+    "position":  {
+                     "status":  "READY",
+                     "targetPattern":  "^确认并写入批量决定$",
+                     "canInvoke":  true,
+                     "submitted":  false,
+                     "policyValidationPassed":  false,
+                     "reason":  "READY",
+                     "elapsedMs":  403,
+                     "reacquireCount":  3,
+                     "scrollAttempted":  true,
+                     "scrollReturned":  true,
+                     "focusReturned":  true,
+                     "readOnlyCheck":  false,
+                     "attempts":  [
+                                      {
+                                          "method":  "reacquire",
+                                          "attempt":  0,
+                                          "result":  "observed",
+                                          "count":  1,
+                                          "elapsedMs":  103,
+                                          "snapshot":  {
+                                                           "target":  {
+                                                                          "status":  "available",
+                                                                          "name":  "确认并写入批量决定",
+                                                                          "enabled":  true,
+                                                                          "offscreen":  true,
+                                                                          "focused":  false,
+                                                                          "processId":  11176,
+                                                                          "bounds":  {
+                                                                                         "status":  "available",
+                                                                                         "x":  320,
+                                                                                         "y":  944,
+                                                                                         "width":  147,
+                                                                                         "height":  38
+                                                                                     },
+                                                                          "runtimeId":  {
+                                                                                            "value":  [
+                                                                                                          42,
+                                                                                                          1704518,
+                                                                                                          4,
+                                                                                                          4,
+                                                                                                          1,
+                                                                                                          6946
+                                                                                                      ],
+                                                                                            "status":  "available"
+                                                                                        }
+                                                                      },
+                                                           "main":  {
+                                                                        "bounds":  {
+                                                                                       "status":  "available",
+                                                                                       "x":  0,
+                                                                                       "y":  150,
+                                                                                       "width":  1076,
+                                                                                       "height":  780
+                                                                                   },
+                                                                        "processId":  11176,
+                                                                        "handle":  1049544
+                                                                    },
+                                                           "viewport":  {
+                                                                            "status":  "available",
+                                                                            "containerObserved":  true,
+                                                                            "controlType":  "ControlType.Group",
+                                                                            "automationId":  "workspace-main",
+                                                                            "className":  "workspace",
+                                                                            "bounds":  {
+                                                                                           "status":  "available",
+                                                                                           "x":  278,
+                                                                                           "y":  355,
+                                                                                           "width":  664,
+                                                                                           "height":  460
+                                                                                       },
+                                                                            "horizontalPercent":  {
+                                                                                                      "status":  "available",
+                                                                                                      "value":  -1,
+                                                                                                      "reason":  null
+                                                                                                  },
+                                                                            "verticalPercent":  {
+                                                                                                    "status":  "available",
+                                                                                                    "value":  72.6999624483665,
+                                                                                                    "reason":  null
+                                                                                                }
+                                                                        },
+                                                           "clipSource":  "nearest-scroll-container",
+                                                           "intersectsMeasuredClip":  false,
+                                                           "foreground":  {
+                                                                              "status":  "available",
+                                                                              "handle":  1049544,
+                                                                              "matchesMain":  true
+                                                                          },
+                                                           "available":  false
+                                                       },
+                                          "candidates":  [
+
+                                                         ]
+                                      },
+                                      {
+                                          "method":  "ScrollItemPattern.ScrollIntoView",
+                                          "supported":  true,
+                                          "result":  "returned",
+                                          "elapsedMs":  103
+                                      },
+                                      {
+                                          "method":  "reacquire-after-scroll",
+                                          "count":  1,
+                                          "result":  "observed",
+                                          "elapsedMs":  209,
+                                          "snapshot":  {
+                                                           "target":  {
+                                                                          "status":  "available",
+                                                                          "name":  "确认并写入批量决定",
+                                                                          "enabled":  true,
+                                                                          "offscreen":  false,
+                                                                          "focused":  false,
+                                                                          "processId":  11176,
+                                                                          "bounds":  {
+                                                                                         "status":  "available",
+                                                                                         "x":  320,
+                                                                                         "y":  565,
+                                                                                         "width":  147,
+                                                                                         "height":  38
+                                                                                     },
+                                                                          "runtimeId":  {
+                                                                                            "value":  [
+                                                                                                          42,
+                                                                                                          1704518,
+                                                                                                          4,
+                                                                                                          4,
+                                                                                                          1,
+                                                                                                          6946
+                                                                                                      ],
+                                                                                            "status":  "available"
+                                                                                        }
+                                                                      },
+                                                           "main":  {
+                                                                        "bounds":  {
+                                                                                       "status":  "available",
+                                                                                       "x":  0,
+                                                                                       "y":  150,
+                                                                                       "width":  1076,
+                                                                                       "height":  780
+                                                                                   },
+                                                                        "processId":  11176,
+                                                                        "handle":  1049544
+                                                                    },
+                                                           "viewport":  {
+                                                                            "status":  "available",
+                                                                            "containerObserved":  true,
+                                                                            "controlType":  "ControlType.Group",
+                                                                            "automationId":  "workspace-main",
+                                                                            "className":  "workspace",
+                                                                            "bounds":  {
+                                                                                           "status":  "available",
+                                                                                           "x":  278,
+                                                                                           "y":  355,
+                                                                                           "width":  664,
+                                                                                           "height":  460
+                                                                                       },
+                                                                            "horizontalPercent":  {
+                                                                                                      "status":  "available",
+                                                                                                      "value":  -1,
+                                                                                                      "reason":  null
+                                                                                                  },
+                                                                            "verticalPercent":  {
+                                                                                                    "status":  "available",
+                                                                                                    "value":  86.932031543372133,
+                                                                                                    "reason":  null
+                                                                                                }
+                                                                        },
+                                                           "clipSource":  "nearest-scroll-container",
+                                                           "intersectsMeasuredClip":  true,
+                                                           "foreground":  {
+                                                                              "status":  "available",
+                                                                              "handle":  1049544,
+                                                                              "matchesMain":  true
+                                                                          },
+                                                           "available":  false
+                                                       }
+                                      },
+                                      {
+                                          "method":  "SetFocus",
+                                          "supported":  true,
+                                          "result":  "returned",
+                                          "elapsedMs":  209
+                                      },
+                                      {
+                                          "method":  "reacquire-after-focus",
+                                          "count":  1,
+                                          "result":  "observed",
+                                          "elapsedMs":  403,
+                                          "snapshot":  {
+                                                           "target":  {
+                                                                          "status":  "available",
+                                                                          "name":  "确认并写入批量决定",
+                                                                          "enabled":  true,
+                                                                          "offscreen":  false,
+                                                                          "focused":  true,
+                                                                          "processId":  11176,
+                                                                          "bounds":  {
+                                                                                         "status":  "available",
+                                                                                         "x":  320,
+                                                                                         "y":  565,
+                                                                                         "width":  147,
+                                                                                         "height":  38
+                                                                                     },
+                                                                          "runtimeId":  {
+                                                                                            "value":  [
+                                                                                                          42,
+                                                                                                          1704518,
+                                                                                                          4,
+                                                                                                          4,
+                                                                                                          1,
+                                                                                                          6946
+                                                                                                      ],
+                                                                                            "status":  "available"
+                                                                                        }
+                                                                      },
+                                                           "main":  {
+                                                                        "bounds":  {
+                                                                                       "status":  "available",
+                                                                                       "x":  0,
+                                                                                       "y":  150,
+                                                                                       "width":  1076,
+                                                                                       "height":  780
+                                                                                   },
+                                                                        "processId":  11176,
+                                                                        "handle":  1049544
+                                                                    },
+                                                           "viewport":  {
+                                                                            "status":  "available",
+                                                                            "containerObserved":  true,
+                                                                            "controlType":  "ControlType.Group",
+                                                                            "automationId":  "workspace-main",
+                                                                            "className":  "workspace",
+                                                                            "bounds":  {
+                                                                                           "status":  "available",
+                                                                                           "x":  278,
+                                                                                           "y":  355,
+                                                                                           "width":  664,
+                                                                                           "height":  460
+                                                                                       },
+                                                                            "horizontalPercent":  {
+                                                                                                      "status":  "available",
+                                                                                                      "value":  -1,
+                                                                                                      "reason":  null
+                                                                                                  },
+                                                                            "verticalPercent":  {
+                                                                                                    "status":  "available",
+                                                                                                    "value":  86.932031543372133,
+                                                                                                    "reason":  null
+                                                                                                }
+                                                                        },
+                                                           "clipSource":  "nearest-scroll-container",
+                                                           "intersectsMeasuredClip":  true,
+                                                           "foreground":  {
+                                                                              "status":  "available",
+                                                                              "handle":  1049544,
+                                                                              "matchesMain":  true
+                                                                          },
+                                                           "available":  true
+                                                       }
+                                      }
+                                  ],
+                     "snapshot":  {
+                                      "target":  {
+                                                     "status":  "available",
+                                                     "name":  "确认并写入批量决定",
+                                                     "enabled":  true,
+                                                     "offscreen":  false,
+                                                     "focused":  true,
+                                                     "processId":  11176,
+                                                     "bounds":  {
+                                                                    "status":  "available",
+                                                                    "x":  320,
+                                                                    "y":  565,
+                                                                    "width":  147,
+                                                                    "height":  38
+                                                                },
+                                                     "runtimeId":  {
+                                                                       "value":  [
+                                                                                     42,
+                                                                                     1704518,
+                                                                                     4,
+                                                                                     4,
+                                                                                     1,
+                                                                                     6946
+                                                                                 ],
+                                                                       "status":  "available"
+                                                                   }
+                                                 },
+                                      "main":  {
+                                                   "bounds":  {
+                                                                  "status":  "available",
+                                                                  "x":  0,
+                                                                  "y":  150,
+                                                                  "width":  1076,
+                                                                  "height":  780
+                                                              },
+                                                   "processId":  11176,
+                                                   "handle":  1049544
+                                               },
+                                      "viewport":  {
+                                                       "status":  "available",
+                                                       "containerObserved":  true,
+                                                       "controlType":  "ControlType.Group",
+                                                       "automationId":  "workspace-main",
+                                                       "className":  "workspace",
+                                                       "bounds":  {
+                                                                      "status":  "available",
+                                                                      "x":  278,
+                                                                      "y":  355,
+                                                                      "width":  664,
+                                                                      "height":  460
+                                                                  },
+                                                       "horizontalPercent":  {
+                                                                                 "status":  "available",
+                                                                                 "value":  -1,
+                                                                                 "reason":  null
+                                                                             },
+                                                       "verticalPercent":  {
+                                                                               "status":  "available",
+                                                                               "value":  86.932031543372133,
+                                                                               "reason":  null
+                                                                           }
+                                                   },
+                                      "clipSource":  "nearest-scroll-container",
+                                      "intersectsMeasuredClip":  true,
+                                      "foreground":  {
+                                                         "status":  "available",
+                                                         "handle":  1049544,
+                                                         "matchesMain":  true
+                                                     },
+                                      "available":  true
+                                  }
+                 },
+    "workspaceId":  "42adad04-6977-44b8-91e2-36dad63c69f9",
+    "target":  "^确认并写入批量决定$",
+    "navigationPerformed":  false,
+    "area":  "逐项核对替换建议"
+}

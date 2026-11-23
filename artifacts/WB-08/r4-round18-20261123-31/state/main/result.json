@@ -1,0 +1,40 @@
+{
+    "run":  "r4-round18-20261123-31",
+    "requests":  49,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  5044,
+                                         "startedUtc":  "2026-11-23T14:33:31.1259579Z",
+                                         "exitUtc":  "2026-11-23T15:01:44.6467314Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step04-name-confirm",
+                  "phase":  "ack",
+                  "code":  "R18_REQUEST_TIMEOUT",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "protection":  {
+                       "status":  "MATCH",
+                       "rawUnchanged":  true,
+                       "routeRecordsPassed":  true,
+                       "removedDirectories":  0,
+                       "removedFiles":  0
+                   },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

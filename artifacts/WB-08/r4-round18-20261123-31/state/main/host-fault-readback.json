@@ -1,0 +1,118 @@
+{
+  "run": "r4-round18-20261123-31",
+  "lastAccepted": {
+    "id": "snapshot",
+    "seq": 48
+  },
+  "completed": [
+    {
+      "id": "start",
+      "seq": 1
+    },
+    {
+      "id": "create",
+      "seq": 2
+    },
+    {
+      "id": "import",
+      "seq": 3
+    },
+    {
+      "id": "verify-import",
+      "seq": 4
+    },
+    {
+      "id": "parse",
+      "seq": 5
+    },
+    {
+      "id": "observe-parse",
+      "seq": 28
+    },
+    {
+      "id": "settled",
+      "seq": 29
+    },
+    {
+      "id": "categories",
+      "seq": 30
+    },
+    {
+      "id": "save-policy",
+      "seq": 31
+    },
+    {
+      "id": "detect",
+      "seq": 32
+    },
+    {
+      "id": "recognize",
+      "seq": 33
+    },
+    {
+      "id": "scan",
+      "seq": 34
+    },
+    {
+      "id": "review",
+      "seq": 35
+    },
+    {
+      "id": "group",
+      "seq": 36
+    },
+    {
+      "id": "initial-resolve",
+      "seq": 39
+    },
+    {
+      "id": "capture-initial",
+      "seq": 40
+    },
+    {
+      "id": "prepare-name-split",
+      "seq": 41
+    },
+    {
+      "id": "submit-name-split-once",
+      "seq": 42
+    },
+    {
+      "id": "split",
+      "seq": 45
+    },
+    {
+      "id": "capture-split",
+      "seq": 46
+    },
+    {
+      "id": "refresh",
+      "seq": 47
+    },
+    {
+      "id": "snapshot",
+      "seq": 48
+    }
+  ],
+  "offlineStatus": "R18_OFFLINE_CONTEXT_PASS",
+  "offlineRemaining": false,
+  "operatorPauses": 0,
+  "firstFailure": {
+    "file": "transport/0bb5642e-5711-4db3-b9a7-ffc8b834b996.json",
+    "sha256": "97e1a85c8debd0f9b5f118d031c4d2f656d1b8a2f608e517d2cb4758421e8296",
+    "action": "fetch-file",
+    "error": "VMWARE_COMMAND_FAILED",
+    "exitCode": -1,
+    "message": "Error: The virtual machine is not powered on: C:\\VMs\\WB08-Acceptance-20261113\\WB08-Acceptance.vmx",
+    "time": "2026-11-23T22:46:50.3414632+08:00"
+  },
+  "failedDriverStop": {
+    "file": "transport/f70df218-77fe-429e-aa69-d2982f094350.json",
+    "sha256": "60744e200e8d78aee8218664a0a4901c23aca96b823bbd7a7d41d9e489d8a83c",
+    "action": "stage-file",
+    "error": "VMWARE_COMMAND_FAILED",
+    "exitCode": -1,
+    "message": "Error: The virtual machine is not powered on: C:\\VMs\\WB08-Acceptance-20261113\\WB08-Acceptance.vmx",
+    "time": "2026-11-23T22:46:51.2366137+08:00"
+  }
+}

@@ -1,0 +1,19 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: R18_TRANSPORT_FAILED stage-file f70df218-77fe-429e-aa69-d2982f094350
+    at call (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261123-31/local-tools/common.mjs:90:5)
+    at stage (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261123-31/local-tools/common.mjs:100:5)
+    at Object.publish (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261123-31/local-tools/common.mjs:116:5)
+    at action (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261123-31/driver.mjs:129:57)
+    at async file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261123-31/driver.mjs:168:111 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

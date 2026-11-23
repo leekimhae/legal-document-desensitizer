@@ -1,0 +1,39 @@
+{
+  "run": "r4-round18-20261123-31",
+  "observedAt": "2026-11-23T22:50:20.5759918+08:00",
+  "lastAccepted": "snapshot",
+  "lastAcceptedSeq": 48,
+  "operatorPauses": 0,
+  "bridgeState": "READY",
+  "vmListedAsRunning": true,
+  "receipts": {
+    "firstReadFailure": {
+      "file": "transport/0bb5642e-5711-4db3-b9a7-ffc8b834b996.json",
+      "sha256": "97e1a85c8debd0f9b5f118d031c4d2f656d1b8a2f608e517d2cb4758421e8296",
+      "action": "fetch-file",
+      "error": "VMWARE_COMMAND_FAILED",
+      "exitCode": -1,
+      "message": "Error: The virtual machine is not powered on: C:\\VMs\\WB08-Acceptance-20261113\\WB08-Acceptance.vmx",
+      "time": "2026-11-23T22:46:50.3414632+08:00"
+    },
+    "driverStopFailure": {
+      "file": "transport/f70df218-77fe-429e-aa69-d2982f094350.json",
+      "sha256": "60744e200e8d78aee8218664a0a4901c23aca96b823bbd7a7d41d9e489d8a83c",
+      "action": "stage-file",
+      "error": "VMWARE_COMMAND_FAILED",
+      "exitCode": -1,
+      "message": "Error: The virtual machine is not powered on: C:\\VMs\\WB08-Acceptance-20261113\\WB08-Acceptance.vmx",
+      "time": "2026-11-23T22:46:51.2366137+08:00"
+    },
+    "cooperativeStopFailure": {
+      "file": "stop-recovery-transport/21992b77-f763-4f7a-8461-d1f38db00fbb.json",
+      "sha256": "6fb6aa19d2e27ab8f44f12480453c1619024838cb8ea09315e85d592c0ca019c",
+      "action": "run-guest",
+      "error": "VMWARE_COMMAND_FAILED",
+      "exitCode": -1,
+      "message": "Error: The virtual machine is not powered on: C:\\VMs\\WB08-Acceptance-20261113\\WB08-Acceptance.vmx",
+      "time": "2026-11-23T22:48:58.642499+08:00"
+    }
+  },
+  "forceUsed": false
+}

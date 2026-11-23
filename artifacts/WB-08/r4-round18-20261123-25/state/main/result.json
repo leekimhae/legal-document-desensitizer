@@ -1,0 +1,45 @@
+{
+    "run":  "r4-round18-20261123-25",
+    "requests":  58,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  5012,
+                                         "startedUtc":  "2026-11-23T05:52:09.9125749Z",
+                                         "exitUtc":  "2026-11-23T06:15:11.8045681Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step04-manual-apply",
+                  "phase":  "manual-readback",
+                  "code":  "R18_MANUAL_PLAN_NOT_ONE_OCCURRENCE",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "uiReadAttempts":  25,
+                                              "uiTransientReads":  0,
+                                              "headingCount":  0,
+                                              "summaryCount":  0,
+                                              "plannedMaterialCount":  0,
+                                              "plannedHitCount":  0,
+                                              "plannedCharacterCount":  0,
+                                              "enumeratedCharacterCount":  0,
+                                              "engineCharacterCount":  0,
+                                              "countsParsed":  false
+                                          }
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

@@ -1,0 +1,31 @@
+{
+  "run": "r4-round18-20261123-26",
+  "id": "review-evidence",
+  "seq": 63,
+  "workspaceId": "082d432b-2375-4bbe-a91d-a964d08382be",
+  "messageId": "msg_c157481f32d3",
+  "disposition": "RECEIVED_AFTER_DRIVER_TIMEOUT",
+  "driverFault": "R18_OPERATOR_EVIDENCE_TIMEOUT",
+  "witnessAccepted": false,
+  "receivedByWorkerAt": "2026-11-23T07:45:06.7807920+00:00",
+  "response": {
+    "file": "state/main/response-63.json",
+    "sha256": "965384f94886f1354e567d96a85fd2590464e474f941191fd4afefb8988c9d23"
+  },
+  "operatorConfirmed": {
+    "confirm": "PASS",
+    "edit": "PASS",
+    "revoke": "PASS",
+    "keep": "PASS",
+    "batch-organization": "PASS",
+    "batch-email": "PASS",
+    "manual-applied": "PASS",
+    "manual-undone": "PASS"
+  },
+  "manualApplication": {
+    "materials": 1,
+    "occurrences": 1,
+    "characters": 3
+  },
+  "withdrawalPreservedOtherConfirmedReplacements": true
+}

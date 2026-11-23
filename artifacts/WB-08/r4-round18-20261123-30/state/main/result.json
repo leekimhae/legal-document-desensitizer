@@ -1,0 +1,50 @@
+{
+    "run":  "r4-round18-20261123-30",
+    "requests":  74,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  1672,
+                                         "startedUtc":  "2026-11-23T12:42:17.3424700Z",
+                                         "exitUtc":  "2026-11-23T13:18:43.1599567Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step06-publish",
+                  "phase":  "release-ready",
+                  "code":  "R18_ENGINE_PRODUCT_ALERT",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "engineMatches":  1,
+                                              "engineEnabled":  0,
+                                              "engineOffscreen":  0,
+                                              "engineAlertCount":  1,
+                                              "enginePlanBlocked":  false,
+                                              "enginePlanReady":  false,
+                                              "enginePlanControlEnabled":  true,
+                                              "engineReviewerPresent":  true
+                                          }
+              },
+    "protection":  {
+                       "status":  "ATTRIBUTED_STARTUP_REGION_INPUT_CLEANUP",
+                       "rawUnchanged":  false,
+                       "routeRecordsPassed":  true,
+                       "removedDirectories":  1,
+                       "removedFiles":  3
+                   },
+    "protectionUnchanged":  false,
+    "status":  "STOPPED"
+}

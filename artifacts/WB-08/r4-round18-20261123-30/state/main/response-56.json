@@ -1,0 +1,35 @@
+{
+    "run":  "r4-round18-20261123-30",
+    "report":  {
+                   "status":  "SUBMITTED",
+                   "workspaceId":  "bd28f25d-04cc-4661-932a-867abe426225",
+                   "ruleId":  "rule-000001",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step04-manual-revoke",
+                                  "control":  "撤销规则 rule-000001",
+                                  "workspaceId":  "bd28f25d-04cc-4661-932a-867abe426225",
+                                  "intent":  {
+                                                 "utc":  "2026-11-23T13:02:23.7592045Z",
+                                                 "actionId":  "step04-manual-revoke",
+                                                 "control":  "撤销规则 rule-000001",
+                                                 "workspaceId":  "bd28f25d-04cc-4661-932a-867abe426225"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261123-30\\step03-visibility-before-intent-20261123T1302237544285Z.json",
+                                  "value":  null
+                              },
+                   "scope":  "Current bound case",
+                   "readback":  {
+                                    "ruleRowCount":  1,
+                                    "withdrawButtonCount":  0,
+                                    "ruleAlreadyWithdrawn":  true,
+                                    "withdrawEnabled":  false,
+                                    "manualAlertCount":  0
+                                }
+               },
+    "id":  "step04-manual-revoke",
+    "seq":  56
+}

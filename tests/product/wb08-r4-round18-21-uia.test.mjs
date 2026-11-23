@@ -201,7 +201,7 @@ test('real local Chromium UIA exercises B04 decisions and B05-B09 pattern famili
           $box=Find $name CheckBox
           Check (Has $box $toggle) $true
           $box.GetCurrentPattern($toggle).Toggle()
-          Check (Find $name CheckBox).GetCurrentPattern($toggle).Current.ToggleState.ToString() 'On'
+          WaitState (Find $name CheckBox) $toggle ToggleState On
         }
         foreach($name in @('查看第 1 页安全图片','撤销这一条','版本与发布','确认发布')){
           Check (Has (Find $name Button) $invoke) $true

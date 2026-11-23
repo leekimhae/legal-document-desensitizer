@@ -1,0 +1,45 @@
+{
+    "run":  "r4-round18-20261123-29",
+    "requests":  73,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  5140,
+                                         "startedUtc":  "2026-11-23T11:27:28.5843774Z",
+                                         "exitUtc":  "2026-11-23T11:59:31.3974680Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step06-publish",
+                  "phase":  "release-ready",
+                  "code":  "R18_ENGINE_CONTROL_TIMEOUT",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "uiReadAttempts":  1101,
+                                              "uiTransientReads":  0,
+                                              "engineMatches":  1,
+                                              "engineEnabled":  0,
+                                              "engineOffscreen":  0,
+                                              "engineAlertCount":  0,
+                                              "enginePlanBlocked":  false,
+                                              "enginePlanReady":  false,
+                                              "enginePlanControlEnabled":  false,
+                                              "engineReviewerPresent":  true
+                                          }
+              },
+    "protectionUnchanged":  false,
+    "status":  "STOPPED"
+}

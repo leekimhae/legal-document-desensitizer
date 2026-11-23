@@ -1,0 +1,170 @@
+{
+    "run":  "r4-round18-20261123-22",
+    "report":  {
+                   "utc":  "2026-11-23T02:13:00.5343582Z",
+                   "workspaceId":  "bdc54b5c-87f2-4e8d-ac22-9f6528833aab",
+                   "workspaceSeen":  true,
+                   "productPid":  1284,
+                   "page02":  true,
+                   "status":  [
+                                  "正在批量解析；切换页面后任务仍会继续。"
+                              ],
+                   "errors":  [
+
+                              ],
+                   "cancelControl":  [
+                                         {
+                                             "name":  "停止本批解析",
+                                             "enabled":  true,
+                                             "offscreen":  false
+                                         }
+                                     ],
+                   "fileCountWithRoute":  2,
+                   "routeCount":  2,
+                   "materials":  [
+                                     {
+                                         "name":  "01-同名甲-合成.txt",
+                                         "materialId":  "cc41e6ae-7d13-44fb-9bd1-e7225fe02722",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+                                                        {
+                                                            "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\bdc54b5c-87f2-4e8d-ac22-9f6528833aab\\02_解析中间产物\\10f79952-d537-4ec9-8204-e2c1b72c0dfb\\route.json",
+                                                            "routeSha256":  "b2579495f43b91a07bdb9d747f3eb1758ebde5f3b028c3f8a4d456d3b978130a",
+                                                            "routeJobId":  "10f79952-d537-4ec9-8204-e2c1b72c0dfb",
+                                                            "sourceMatches":  true,
+                                                            "status":  "succeeded",
+                                                            "errorCode":  null,
+                                                            "failureStage":  null,
+                                                            "finalEngine":  "markitdown",
+                                                            "completedAt":  "2026-11-23T02:12:40.599Z",
+                                                            "durationMs":  57281,
+                                                            "attempts":  [
+                                                                             {
+                                                                                 "engine":  "markitdown",
+                                                                                 "engineVersion":  "0.1.7",
+                                                                                 "durationMs":  57128,
+                                                                                 "status":  "succeeded",
+                                                                                 "jobId":  "4bdfb9ba-2aee-4938-8caa-ed553bdf12a5"
+                                                                             }
+                                                                         ],
+                                                            "artifact":  {
+                                                                             "jobId":  "4bdfb9ba-2aee-4938-8caa-ed553bdf12a5",
+                                                                             "output":  "document.md",
+                                                                             "sha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                                             "bytes":  212
+                                                                         },
+                                                            "resultPath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\bdc54b5c-87f2-4e8d-ac22-9f6528833aab\\02_解析中间产物\\4bdfb9ba-2aee-4938-8caa-ed553bdf12a5\\document.md",
+                                                            "resultSha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                            "resultBytes":  212,
+                                                            "resultVerified":  true
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "02-同名乙-合成.txt",
+                                         "materialId":  "37d0e452-987a-454e-8529-db68290f71d5",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+                                                        {
+                                                            "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\bdc54b5c-87f2-4e8d-ac22-9f6528833aab\\02_解析中间产物\\aa6fb816-113d-4895-9c24-e17f6088414c\\route.json",
+                                                            "routeSha256":  "e3472322f7eb5c57236d944389c9ad3bf72eaecddfd2a6919c72bd7ae44b4cb1",
+                                                            "routeJobId":  "aa6fb816-113d-4895-9c24-e17f6088414c",
+                                                            "sourceMatches":  true,
+                                                            "status":  "succeeded",
+                                                            "errorCode":  null,
+                                                            "failureStage":  null,
+                                                            "finalEngine":  "markitdown",
+                                                            "completedAt":  "2026-11-23T02:12:57.545Z",
+                                                            "durationMs":  74227,
+                                                            "attempts":  [
+                                                                             {
+                                                                                 "engine":  "markitdown",
+                                                                                 "engineVersion":  "0.1.7",
+                                                                                 "durationMs":  74062,
+                                                                                 "status":  "succeeded",
+                                                                                 "jobId":  "df7ff007-8dde-487d-8d7c-436d01197053"
+                                                                             }
+                                                                         ],
+                                                            "artifact":  {
+                                                                             "jobId":  "df7ff007-8dde-487d-8d7c-436d01197053",
+                                                                             "output":  "document.md",
+                                                                             "sha256":  "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+                                                                             "bytes":  250
+                                                                         },
+                                                            "resultPath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\bdc54b5c-87f2-4e8d-ac22-9f6528833aab\\02_解析中间产物\\df7ff007-8dde-487d-8d7c-436d01197053\\document.md",
+                                                            "resultSha256":  "f4ead3ba0e708c876cfdce4c86fbacc3e6d5aca961f33e02206a25d7e54a2650",
+                                                            "resultBytes":  250,
+                                                            "resultVerified":  true
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "03-文书-合成.docx",
+                                         "materialId":  "a0a761e3-ad0f-44e8-aa4e-ab21f2eee8b1",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "04-表格-合成.html",
+                                         "materialId":  "bab3abbe-201a-46ee-8ecb-53776e513087",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "05-文字-合成.pdf",
+                                         "materialId":  "2a93de58-edbc-43c8-aa40-495bcca25c9c",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "06-全新两页扫描-合成.pdf",
+                                         "materialId":  "99313401-9fc8-454c-94cc-7def84c937d3",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     }
+                                 ],
+                   "navigation":  {
+                                      "activation":  {
+                                                         "utc":  "2026-11-23T02:11:31.0469989Z",
+                                                         "workspaceId":  "bdc54b5c-87f2-4e8d-ac22-9f6528833aab",
+                                                         "button":  "解析全部待处理（6）",
+                                                         "materialIds":  [
+                                                                             "cc41e6ae-7d13-44fb-9bd1-e7225fe02722",
+                                                                             "37d0e452-987a-454e-8529-db68290f71d5",
+                                                                             "a0a761e3-ad0f-44e8-aa4e-ab21f2eee8b1",
+                                                                             "bab3abbe-201a-46ee-8ecb-53776e513087",
+                                                                             "2a93de58-edbc-43c8-aa40-495bcca25c9c",
+                                                                             "99313401-9fc8-454c-94cc-7def84c937d3"
+                                                                         ],
+                                                         "intendedActivations":  1
+                                                     },
+                                      "status":  "RETURNED_TO_02",
+                                      "liveUtc":  "2026-11-23T02:11:31.3388814Z",
+                                      "observedOn01":  "2026-11-23T02:11:32.2307186Z",
+                                      "returnedAt":  "2026-11-23T02:11:33.0200409Z",
+                                      "workspaceId":  "bdc54b5c-87f2-4e8d-ac22-9f6528833aab"
+                                  }
+               },
+    "id":  "observe-parse",
+    "seq":  12
+}

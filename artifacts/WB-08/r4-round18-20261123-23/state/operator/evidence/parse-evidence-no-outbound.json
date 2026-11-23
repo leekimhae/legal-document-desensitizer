@@ -1,0 +1,26 @@
+{
+  "run": "r4-round18-20261123-23",
+  "id": "parse-evidence",
+  "workspaceId": "059f21e0-26d6-44f4-8870-643a5b10fa96",
+  "check": "no-outbound",
+  "result": "PASS",
+  "operatorConfirmation": {
+    "outcome": "PASS",
+    "messageId": "msg_ac032c4b934a"
+  },
+  "sources": [
+    {
+      "file": "state/network/network-result.json",
+      "bytes": 5995,
+      "sha256": "9d8f2217c6f9dd5036f7b19e95af769afb4818dc7da35dcbdf05aa983b20fcd2"
+    }
+  ],
+  "networkPrecheck": "R18_OFFLINE_CONTEXT_PASS",
+  "network": [
+    {
+      "name": "Ethernet0",
+      "status": "Disconnected"
+    }
+  ],
+  "observation": "Operator confirmed that the same guest remained offline through parsing."
+}

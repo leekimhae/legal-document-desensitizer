@@ -1,0 +1,33 @@
+{
+    "run":  "r4-round18-20261123-23",
+    "requests":  52,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  5596,
+                                         "startedUtc":  "2026-11-23T03:20:49.0502778Z",
+                                         "exitUtc":  "2026-11-23T03:41:48.4564515Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step04-enterprise-apply",
+                  "phase":  "batch-readback",
+                  "code":  "R18_UI_SUBPHASE_EXCEPTION",
+                  "exceptionType":  "Other",
+                  "hresult":  -2146233087
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

@@ -1,0 +1,46 @@
+{
+    "run":  "r4-round18-20261123-32",
+    "requests":  59,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  1484,
+                                         "startedUtc":  "2026-11-23T15:34:42.7156178Z",
+                                         "exitUtc":  "2026-11-23T15:55:55.1140432Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step05-suggestion",
+                  "phase":  "preview-settle",
+                  "code":  "R18_UI_SUBPHASE_EXCEPTION",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "previewAlertCount":  0,
+                                              "previewBusy":  false,
+                                              "previewControlEnabled":  true,
+                                              "previewResultShown":  true
+                                          }
+              },
+    "protection":  {
+                       "status":  "MATCH",
+                       "rawUnchanged":  true,
+                       "routeRecordsPassed":  true,
+                       "removedDirectories":  0,
+                       "removedFiles":  0
+                   },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

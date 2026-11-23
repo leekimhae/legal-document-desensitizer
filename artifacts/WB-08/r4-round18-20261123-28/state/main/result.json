@@ -1,0 +1,33 @@
+{
+    "run":  "r4-round18-20261123-28",
+    "requests":  71,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  3024,
+                                         "startedUtc":  "2026-11-23T10:08:28.1348775Z",
+                                         "exitUtc":  "2026-11-23T10:36:21.3232428Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step06-reviewer",
+                  "phase":  "release-ready",
+                  "code":  "R18_ENGINE_WINDOW_CHANGED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

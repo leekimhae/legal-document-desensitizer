@@ -1,0 +1,500 @@
+{
+    "run":  "r4-round18-20261123-27",
+    "utc":  "2026-11-23T09:18:48.5921405Z",
+    "tasks":  [
+                  {
+                      "name":  "WB08-R4-ROUND18-20261123-27",
+                      "remaining":  true,
+                      "state":  "Ready",
+                      "lastRunUtc":  "2026-11-23T08:19:59.0000000Z",
+                      "lastTaskResult":  0
+                  },
+                  {
+                      "name":  "WB08-R4-ROUND18-NETWORK-20261123-27",
+                      "remaining":  false
+                  }
+              ],
+    "files":  {
+                  "result.json":  true,
+                  "before.json":  true,
+                  "after.json":  true,
+                  "ready.json":  true,
+                  "product-bound.json":  true,
+                  "positive-case.json":  true,
+                  "step02-activation-intent.json":  true,
+                  "step02-navigation.json":  true,
+                  "step02-settled-originals.json":  true
+              },
+    "beforeUtc":  "2026-11-23T08:20:46.7157493Z",
+    "outputRootPresent":  true,
+    "candidateProcesses":  [
+
+                           ],
+    "launchDirectories":  [
+                              "launch-start"
+                          ],
+    "workspaceRecovery":  {
+                              "value":  [
+                                            {
+                                                "phase":  "mineru",
+                                                "elapsedMs":  825,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "markitdown",
+                                                "elapsedMs":  836,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "workspace-scan",
+                                                "elapsedMs":  4359,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "route-records",
+                                                "elapsedMs":  10233,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            },
+                                            {
+                                                "phase":  "startup",
+                                                "elapsedMs":  15457,
+                                                "outcome":  "passed",
+                                                "code":  null
+                                            }
+                                        ],
+                              "Count":  5
+                          },
+    "markitdown":  [
+                       {
+                           "jobId":  "103b3c36-65af-4cf0-8195-9f5dcae98cca",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  45119,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  45287,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  45305,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  47972,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  47984,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  55998,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  56022,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "15042364-9296-4e3f-a71e-8e943cc50400",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  24963,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  25189,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  25210,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  27973,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  27983,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  36537,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  36567,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "1df0f49e-845c-4094-bc18-51a3e9671fdf",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  24368,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  24598,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  24619,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  26566,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  26575,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  34733,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  34792,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "200a6171-a137-4044-aa2e-9505efcadb61",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  26511,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  26718,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  26739,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  29234,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  29245,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  37542,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  37571,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "31da17dd-e83e-437b-9a77-df464ff56274",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  63524,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  63715,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  63731,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  66134,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  66143,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  73443,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  73469,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "50a10c8b-52de-4408-8c4a-205383562509",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  26092,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  26289,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  26308,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  28449,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  28457,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  35826,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  35849,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       },
+                       {
+                           "jobId":  "7f5a2bb5-1737-4d04-b50f-e7b267f77cec",
+                           "rows":  [
+                                        {
+                                            "phase":  "prepare",
+                                            "event":  "reached",
+                                            "elapsedMs":  0,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "prepared",
+                                            "event":  "reached",
+                                            "elapsedMs":  24935,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "grant-applied",
+                                            "event":  "reached",
+                                            "elapsedMs":  25114,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "started",
+                                            "event":  "reached",
+                                            "elapsedMs":  25131,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "worker-terminal",
+                                            "event":  "reached",
+                                            "elapsedMs":  27525,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "exited",
+                                            "event":  "reached",
+                                            "elapsedMs":  27533,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "reached",
+                                            "elapsedMs":  35046,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        },
+                                        {
+                                            "phase":  "cleaned",
+                                            "event":  "final",
+                                            "elapsedMs":  35071,
+                                            "firstExpiredPhase":  null,
+                                            "code":  null
+                                        }
+                                    ]
+                       }
+                   ]
+}

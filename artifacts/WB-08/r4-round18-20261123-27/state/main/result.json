@@ -1,0 +1,37 @@
+{
+    "run":  "r4-round18-20261123-27",
+    "requests":  94,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  9156,
+                                         "startedUtc":  "2026-11-23T08:20:58.1448712Z",
+                                         "exitUtc":  "2026-11-23T09:16:01.4464136Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step06-publish",
+                  "phase":  "release-ready",
+                  "code":  "R18_CONTROL_PENDING",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "uiReadAttempts":  136,
+                                              "uiTransientReads":  136
+                                          }
+              },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

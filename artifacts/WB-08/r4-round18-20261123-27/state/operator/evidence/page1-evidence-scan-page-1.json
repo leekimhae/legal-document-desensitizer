@@ -1,0 +1,37 @@
+{
+  "run": "r4-round18-20261123-27",
+  "id": "page1-evidence",
+  "workspaceId": "3f952a17-6ad7-440a-bd86-3d7400eb1672",
+  "page": 1,
+  "check": "scan-page-1",
+  "result": "PASS",
+  "operatorConfirmation": {
+    "outcome": "PASS",
+    "messageId": "msg_9ef6126d90f2"
+  },
+  "sources": [
+    {
+      "file": "state/main/response-79.json",
+      "bytes": 1167,
+      "sha256": "1c0825b7d380352fd533ddcbe1af5a18037859c9d0fc3f2c9d97e748f3181d7e"
+    },
+    {
+      "file": "state/main/response-80.json",
+      "bytes": 595,
+      "sha256": "ea7f87a3c0992f959d294c8faef25774e5508553f4558eee43df09fca5923ab1"
+    },
+    {
+      "file": "inputs/truth/scan.json",
+      "bytes": 1435,
+      "sha256": "4e37dc2dc1bbab535f9e8b122d5f4b5ab21c2fed92d85b998122cc3995b2cb82"
+    },
+    {
+      "file": "inputs/truth/page-1.png",
+      "bytes": 27506,
+      "sha256": "c069c7d2960ea6053741dd9d293d1139ca87ef957e06c62b6e7af425bfae3a1e"
+    }
+  ],
+  "observation": {
+    "sensitiveRedactedAndUnreadable": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "run": "r4-round18-20261123-27",
+  "id": "page2-evidence",
+  "workspaceId": "3f952a17-6ad7-440a-bd86-3d7400eb1672",
+  "page": 2,
+  "check": "orientation-and-boxes",
+  "result": "PASS",
+  "operatorConfirmation": {
+    "outcome": "PASS",
+    "messageId": "msg_1b0c2647838c"
+  },
+  "sources": [
+    {
+      "file": "state/main/response-82.json",
+      "bytes": 1167,
+      "sha256": "18eb97b08ca44ca6b874122f5516aa2a3d2fc2188675d152f2061eda5f158131"
+    },
+    {
+      "file": "state/main/response-83.json",
+      "bytes": 595,
+      "sha256": "b50bcfd18330e9889a04a7cbc68e22e0d7a59e1d538ec5d0bde4fe79ae300ed1"
+    },
+    {
+      "file": "inputs/truth/scan.json",
+      "bytes": 1435,
+      "sha256": "4e37dc2dc1bbab535f9e8b122d5f4b5ab21c2fed92d85b998122cc3995b2cb82"
+    },
+    {
+      "file": "inputs/truth/page-2.png",
+      "bytes": 28313,
+      "sha256": "b77bf07a90af8dbc4caeb2a3bc6bb63619116219ef7a25ce7a1694affa81230a"
+    }
+  ],
+  "observation": {
+    "pageNumberCorrect": true,
+    "orientationCorrect": true,
+    "redactionBoxesCorrect": true
+  }
+}

@@ -4,12 +4,15 @@ import {resolve} from 'node:path';
 import test from 'node:test';
 import {indexedZip} from '../../tools/paddle/zip-payload.mjs';
 import {digestFile} from '../../tools/portable/zip-write.mjs';
-import {validateSelfCheck, verifyCandidate} from '../../artifacts/WB-08/paddle-20261122-09/build-candidate.mjs';
+import {verifyPaddleCandidateZip} from '../../tools/wb08/verify-paddle-candidate-zip.mjs';
+import {validateSelfCheck} from '../../artifacts/WB-08/paddle-20261122-09/build-candidate.mjs';
 
 const data = name => JSON.parse(readFileSync(new URL('../../artifacts/WB-08/' + name,import.meta.url)));
 const receipt = name => data('paddle-20261122-09/' + name + '.json');
 const candidate = receipt('candidate'), previous = data('r18-step03-single-20261121-07/candidate.json');
-const zipPath = resolve(candidate.archive);
+const archiveRoot = process.env.WB08_PADDLE_ARCHIVE_ROOT;
+const zipPath = resolve(archiveRoot ?? '.', candidate.archive);
+const previousZipPath = resolve(archiveRoot ?? '.', previous.archive);
 const sha = '52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30';
 const manifestSha = '2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03';
 const phases = ['prepare','prepared','grant-applied','started','worker-terminal','exited','cleaned'];
@@ -32,8 +35,11 @@ test('09 standalone launcher verified every entry from the pinned candidate and 
 });
 
 test('09 ZIP verifies every CRC, length, SHA and ships the compiled preparation gate and bounded timer',
-  {skip:!existsSync(zipPath) && 'requires the local Candidate 09 ZIP'}, () => {
-    assert.deepEqual(verifyCandidate(zipPath),candidate);
+  {skip:!archiveRoot && !existsSync(zipPath) && 'requires the local Candidate 09 ZIP'}, async () => {
+    const checked = await verifyPaddleCandidateZip(zipPath, candidate);
+    assert.deepEqual([checked.archiveSha256, checked.manifestSha256, checked.members, checked.verifiedMembers, checked.unpackedBytes],
+      [sha, manifestSha, candidate.entries, candidate.verifiedMembers, candidate.unpackedBytes]);
+    console.log(`Candidate 09 streamed ${JSON.stringify(checked)}`);
     const chunk = candidate.pins.find(row => row.path.startsWith('out/main/chunks/'));
     const js = fromZip(zipPath,z => z.read('CaseRedactor-Paddle/' + chunk.path).data.toString('utf8'));
     assert.match(js,/function markitdownPrepareBudget\(requestMs\)\s*\{\s*return Math\.min\(18e4, requestMs\)/);
@@ -44,9 +50,9 @@ test('09 ZIP verifies every CRC, length, SHA and ships the compiled preparation 
   });
 
 test('09 reuses the complete offline 08 runtime byte for byte',
-  {skip:(!existsSync(zipPath) || !existsSync(previous.archive)) && 'requires both local candidate ZIPs'}, () => {
-    assert.equal(digestFile(previous.archive),previous.sha256);
-    assert.deepEqual(runtimeManifest(zipPath),runtimeManifest(previous.archive));
+  {skip:!archiveRoot && (!existsSync(zipPath) || !existsSync(previousZipPath)) && 'requires both local candidate ZIPs'}, () => {
+    assert.equal(digestFile(previousZipPath),previous.sha256);
+    assert.deepEqual(runtimeManifest(zipPath),runtimeManifest(previousZipPath));
   });
 
 function checkPair() {

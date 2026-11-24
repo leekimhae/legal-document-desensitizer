@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { crc32 } from 'node:zlib';
-import { readCentralDirectory, readEntry } from '../../tools/portable/zip-read.mjs';
+import * as zipReader from '../../tools/portable/zip-read.mjs';
+
+const { readCentralDirectory, readEntry } = zipReader;
 
 const writerUrl = new URL('../../tools/portable/stream-zip.mjs', import.meta.url);
 const loadWriter = async () => (await import(writerUrl.href)).writeStreamZip;
@@ -20,6 +22,120 @@ function fixture(t) {
   });
   return root;
 }
+
+const pin = path => { const raw = readFileSync(path); return { bytes: raw.length, sha256: sha(raw) }; };
+
+test('streams stored and deflated members and buffers only explicitly bounded metadata', async t => {
+  const output = join(fixture(t), 'stream.zip');
+  const expected = metadata('目录/清单.json', Buffer.from('{"sample":"多字节"}'.repeat(12000)));
+  await (await loadWriter())({ output, entries: [expected, metadata('empty', Buffer.alloc(0))] });
+  await zipReader.withPinnedZip(output, pin(output), async zip => {
+    assert.equal(zip.entries.length, 2);
+    const result = await zip.read(expected.name, expected);
+    assert.deepEqual([result.bytes, result.crc, result.sha256], [expected.bytes, expected.crc, expected.sha256]);
+    assert.equal(Object.hasOwn(result, 'data'), false);
+    await assert.rejects(zip.read(expected.name, { bufferLimit: 8 }), /buffer limit/u);
+    assert.deepEqual((await zip.read(expected.name, { bufferLimit: expected.bytes })).data, expected.data);
+    assert.equal((await zip.read('empty')).bytes, 0);
+    await assert.rejects(zip.read(expected.name, { sha256: 'a'.repeat(64) }), /member SHA-256/u);
+    await assert.rejects(zip.read(expected.name, { bytes: expected.bytes - 1 }), /member length/u);
+  });
+  const { writeArchive, measureBuffer } = await import('../../tools/portable/zip-write.mjs');
+  const stored = join(fixture(t), 'stored.zip');
+  await writeArchive(stored, [{ name: expected.name, ...measureBuffer(expected.data, 'store'), stored: expected.data }]);
+  await zipReader.withPinnedZip(stored, pin(stored), async zip => {
+    const result = await zip.read(expected.name, expected);
+    assert.deepEqual([result.method, result.bytes, result.crc, result.sha256], [0, expected.bytes, expected.crc, expected.sha256]);
+  });
+});
+
+test('streaming ZIP validation rejects overruns, truncation, header mismatches and CRC corruption', async t => {
+  const output = join(fixture(t), 'mutations.zip');
+  await (await loadWriter())({ output, entries: [metadata('payload', Buffer.from('synthetic payload'.repeat(12000)))] });
+  const original = readFileSync(output);
+  const central = original.readUInt32LE(original.length - 6);
+  for (const [modify, error] of [
+    [b => b.writeUInt32LE(1, central + 24), /output exceeds/u],
+    [b => b.writeUInt32LE(1, central + 16), /CRC-32/u],
+    [b => b.writeUInt32LE(b.readUInt32LE(central + 24) + 1, central + 24), /decoded length/u],
+    [b => b.writeUInt32LE(5, central + 20), /unexpected end/u],
+    [b => b.writeUInt32LE(0x7fffffff, central + 20), /truncated member/u],
+    [b => b.writeUInt16LE(0, 8), /local compression method/u],
+    [b => b.write('X', 30), /local member name/u],
+  ]) {
+    const bytes = Buffer.from(original);
+    modify(bytes);
+    writeFileSync(output, bytes);
+    await assert.rejects(zipReader.withPinnedZip(output, pin(output), zip => zip.read('payload')), error);
+  }
+});
+
+test('local and central ZIP names must match byte for byte even for legacy non-UTF8 archives', async t => {
+  const output = join(fixture(t), 'legacy.zip');
+  await (await loadWriter())({ output, entries: [metadata('name', Buffer.from('legacy payload'))] });
+  const bytes = readFileSync(output);
+  const central = bytes.readUInt32LE(bytes.length - 6);
+  bytes[30] = bytes[central + 46] = 0xa1;
+  writeFileSync(output, bytes);
+  assert.equal(readEntry(output, '\ufffdame').data.toString(), 'legacy payload');
+  bytes[30] = 0xa2;
+  writeFileSync(output, bytes);
+  assert.throws(() => readEntry(output, '\ufffdame'), /local member name/u);
+});
+
+test('pinned ZIP verification checks the archive SHA before and after member reads', async t => {
+  const output = join(fixture(t), 'archive.zip');
+  await (await loadWriter())({ output, entries: [metadata('file', Buffer.from('contents'))] });
+  const expected = pin(output);
+  await assert.rejects(zipReader.withPinnedZip(output, { ...expected, sha256: '0'.repeat(64) }, () => {
+    assert.fail('must not read members of an unpinned archive');
+  }), /archive SHA-256 mismatch before/u);
+  await assert.rejects(zipReader.withPinnedZip(output, expected, async zip => {
+    await zip.read('file');
+    const raw = readFileSync(output);
+    raw[10] ^= 1;
+    writeFileSync(output, raw);
+  }), /archive SHA-256 mismatch after/u);
+});
+
+test('streams a 192 MiB deflated member with bounded allocations and peak RSS', async t => {
+  const root = fixture(t), source = join(root, 'large.txt'), output = join(root, 'large.zip');
+  const block = Buffer.alloc(64 * 1024, 0x34);
+  const bytes = 192 * 1024 * 1024;
+  const hash = createHash('sha256');
+  let crc = 0;
+  const fd = openSync(source, 'wx');
+  try {
+    for (let offset = 0; offset < bytes; offset += block.length) {
+      writeSync(fd, block);
+      hash.update(block);
+      crc = crc32(block, crc);
+    }
+  } finally { closeSync(fd); }
+  const entry = { name: 'large.txt', source, bytes, crc, sha256: hash.digest('hex') };
+  await (await loadWriter())({ output, entries: [entry] });
+  const program = `
+    import { withPinnedZip } from ${JSON.stringify(new URL('../../tools/portable/zip-read.mjs', import.meta.url).href)};
+    const limit = 2 * 1024 * 1024;
+    for (const key of ['alloc', 'allocUnsafe', 'allocUnsafeSlow']) {
+      const original = Buffer[key];
+      Buffer[key] = function(size, ...args) {
+        if (size > limit) throw Error('UNBOUNDED_ALLOCATION ' + size);
+        return original.call(this, size, ...args);
+      };
+    }
+    const initialRss = process.resourceUsage().maxRSS;
+    const result = await withPinnedZip(${JSON.stringify(output)}, ${JSON.stringify(pin(output))}, zip =>
+      zip.read('large.txt', ${JSON.stringify({ bytes, sha256: entry.sha256 })}));
+    console.log(JSON.stringify({ result, peakGrowthKiB: process.resourceUsage().maxRSS - initialRss }));
+  `;
+  const child = spawnSync(process.execPath, ['--input-type=module', '-e', program], { encoding: 'utf8', timeout: 30000 });
+  assert.equal(child.status, 0, child.stderr || child.error?.message);
+  const measured = JSON.parse(child.stdout);
+  assert.deepEqual(measured.result, { name: entry.name, method: 8, bytes, crc, sha256: entry.sha256 });
+  assert.ok(measured.peakGrowthKiB < 96 * 1024, `peak RSS rose by ${measured.peakGrowthKiB} KiB`);
+  console.log(`ZIP reader verified ${bytes} bytes, peak RSS growth ${measured.peakGrowthKiB} KiB`);
+});
 
 test('writes sorted UTF8, empty and file entries readable by independent ZIP reader', async (t) => {
   const writeStreamZip = await loadWriter();

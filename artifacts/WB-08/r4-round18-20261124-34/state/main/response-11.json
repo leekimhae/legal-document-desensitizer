@@ -1,0 +1,140 @@
+{
+    "run":  "r4-round18-20261124-34",
+    "report":  {
+                   "utc":  "2026-11-24T02:15:22.3264252Z",
+                   "workspaceId":  "705b1446-04e2-491e-8486-cc6fb234e048",
+                   "workspaceSeen":  true,
+                   "productPid":  6820,
+                   "page02":  true,
+                   "status":  [
+                                  "正在批量解析；切换页面后任务仍会继续。"
+                              ],
+                   "errors":  [
+
+                              ],
+                   "cancelControl":  [
+                                         {
+                                             "name":  "停止本批解析",
+                                             "enabled":  true,
+                                             "offscreen":  false
+                                         }
+                                     ],
+                   "fileCountWithRoute":  1,
+                   "routeCount":  1,
+                   "materials":  [
+                                     {
+                                         "name":  "01-同名甲-合成.txt",
+                                         "materialId":  "ea400d72-d3eb-432f-bd5d-b6a400281289",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+                                                        {
+                                                            "routePath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\705b1446-04e2-491e-8486-cc6fb234e048\\02_解析中间产物\\418ca592-d972-4746-9d5a-361ee1f99c24\\route.json",
+                                                            "routeSha256":  "e9bce7923ebbcab5b1735c1e55907eef29ca272fbc2d86e4519243100356d42e",
+                                                            "routeJobId":  "418ca592-d972-4746-9d5a-361ee1f99c24",
+                                                            "sourceMatches":  true,
+                                                            "status":  "succeeded",
+                                                            "errorCode":  null,
+                                                            "failureStage":  null,
+                                                            "finalEngine":  "markitdown",
+                                                            "completedAt":  "2026-11-24T02:15:10.455Z",
+                                                            "durationMs":  49402,
+                                                            "attempts":  [
+                                                                             {
+                                                                                 "engine":  "markitdown",
+                                                                                 "engineVersion":  "0.1.7",
+                                                                                 "durationMs":  49263,
+                                                                                 "status":  "succeeded",
+                                                                                 "jobId":  "dd8f402b-e41f-48c8-9ba5-01f6a2f6dd99"
+                                                                             }
+                                                                         ],
+                                                            "artifact":  {
+                                                                             "jobId":  "dd8f402b-e41f-48c8-9ba5-01f6a2f6dd99",
+                                                                             "output":  "document.md",
+                                                                             "sha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                                             "bytes":  212
+                                                                         },
+                                                            "resultPath":  "C:\\Users\\小李\\AppData\\Local\\CaseRedactor\\workspaces\\705b1446-04e2-491e-8486-cc6fb234e048\\02_解析中间产物\\dd8f402b-e41f-48c8-9ba5-01f6a2f6dd99\\document.md",
+                                                            "resultSha256":  "2add9ce65f44b66be2245d8a9685d22379b7b0f45f87b1d41af138e24537a1a2",
+                                                            "resultBytes":  212,
+                                                            "resultVerified":  true
+                                                        }
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "02-同名乙-合成.txt",
+                                         "materialId":  "6691be47-55e8-4630-b3f8-f9c3c7aa48d0",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "03-文书-合成.docx",
+                                         "materialId":  "3384c619-7d84-48e2-afe0-8cd4e3c2a740",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "04-表格-合成.html",
+                                         "materialId":  "934f0bbf-54c5-4d6b-9a1d-916d153a936e",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "05-文字-合成.pdf",
+                                         "materialId":  "fdaec10c-14c5-44c1-a934-a4b22d415068",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     },
+                                     {
+                                         "name":  "06-全新两页扫描-合成.pdf",
+                                         "materialId":  "5d558211-c5e7-4524-bf7d-813a32c4f2af",
+                                         "ui":  [
+
+                                                ],
+                                         "routes":  [
+
+                                                    ]
+                                     }
+                                 ],
+                   "navigation":  {
+                                      "activation":  {
+                                                         "utc":  "2026-11-24T02:14:04.2669743Z",
+                                                         "workspaceId":  "705b1446-04e2-491e-8486-cc6fb234e048",
+                                                         "button":  "解析全部待处理（6）",
+                                                         "materialIds":  [
+                                                                             "ea400d72-d3eb-432f-bd5d-b6a400281289",
+                                                                             "6691be47-55e8-4630-b3f8-f9c3c7aa48d0",
+                                                                             "3384c619-7d84-48e2-afe0-8cd4e3c2a740",
+                                                                             "934f0bbf-54c5-4d6b-9a1d-916d153a936e",
+                                                                             "fdaec10c-14c5-44c1-a934-a4b22d415068",
+                                                                             "5d558211-c5e7-4524-bf7d-813a32c4f2af"
+                                                                         ],
+                                                         "intendedActivations":  1
+                                                     },
+                                      "status":  "RETURNED_TO_02",
+                                      "liveUtc":  "2026-11-24T02:14:04.5787874Z",
+                                      "observedOn01":  "2026-11-24T02:14:05.4864778Z",
+                                      "returnedAt":  "2026-11-24T02:14:06.2809469Z",
+                                      "workspaceId":  "705b1446-04e2-491e-8486-cc6fb234e048"
+                                  }
+               },
+    "id":  "observe-parse",
+    "seq":  11
+}

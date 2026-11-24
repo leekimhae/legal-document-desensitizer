@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_C04_READ_ONLY_PREREQUISITE_CATALOG",
+  "historicalRoot": "E:\\CodexData\\Home\\worktrees\\wb08-g04\\2026案件脱敏软件",
+  "historicalAudit": {
+    "path": "artifacts/WB-08/full-once-20261101/terminal-result-audit-addendum.json",
+    "bytes": 89134,
+    "sha256": "b16bafa960e0742a45edafc07f337deb2748aabd5763ea25a4d8d5db14a52d85"
+  },
+  "candidate": "artifacts/WB-08/paddle-20261122-09/candidate.json",
+  "generation": {
+    "id": "c04-candidate09-20261124-draft",
+    "root": "artifacts/WB-08/c04-formal-20261124-draft/generation",
+    "state": "DRAFT_NOT_CREATED"
+  },
+  "rows": [
+    {
+      "id": "C04-01",
+      "file": "tests/product/release-supplementary.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "contracts/release/portable-delivery-v1.json"
+      ],
+      "producers": [
+        "tools/portable/build-portable.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 188,
+        "endLine": 603
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-02",
+      "file": "tests/product/agent-access-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T07.5/agent-access-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-agent-access-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1200,
+        "endLine": 1414
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-03",
+      "file": "tests/product/agent-policy-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T02.4/policy-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-agent-policy.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1423,
+        "endLine": 1456
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-04",
+      "file": "tests/product/batch-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.4/batch-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-batch-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1463,
+        "endLine": 1587
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-05",
+      "file": "tests/product/decision-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.3/decision-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-decision-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1596,
+        "endLine": 1720
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-06",
+      "file": "tests/product/import-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T02.2/import-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-import-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1727,
+        "endLine": 1760
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-07",
+      "file": "tests/product/ipc-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T01.3/ipc-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-ipc-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1761,
+        "endLine": 1800
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-08",
+      "file": "tests/product/journey-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1803,
+        "endLine": 1882
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-09",
+      "file": "tests/product/manual-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.6/manual-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-manual-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1883,
+        "endLine": 1989
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-10",
+      "file": "tests/product/ocr-quality-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T04.5/ocr-quality-acceptance.json",
+        "artifacts/T04.5/output/route.json",
+        "artifacts/T04.5/output/ocr.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-mineru-quality.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1992,
+        "endLine": 2031
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-11",
+      "file": "tests/product/office-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T03.3/office-service-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-sidecar-service.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2032,
+        "endLine": 2065
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-12",
+      "file": "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2557,
+        "endLine": 2600
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-13",
+      "file": "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2601,
+        "endLine": 2650
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-14",
+      "file": "tests/product/path-grants-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T02.3/path-grants-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-path-grants.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2068,
+        "endLine": 2101
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-15",
+      "file": "tests/product/portable-package-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T09.3/portable-acceptance.json",
+        "artifacts/T09.3/portable-cleanup.json",
+        "artifacts/T09.3/portable-mutations.json"
+      ],
+      "producers": [
+        "tools/portable/run-portable-acceptance.mjs",
+        "tools/portable/run-portable-mutations.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2102,
+        "endLine": 2143
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-16",
+      "file": "tests/product/preview-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.2/preview-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-preview-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2144,
+        "endLine": 2268
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-17",
+      "file": "tests/product/recovery-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2275,
+        "endLine": 2318
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-18",
+      "file": "tests/product/region-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.5/region-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-region-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2319,
+        "endLine": 2425
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-19",
+      "file": "tests/product/release-discard-window-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2434,
+        "endLine": 2491
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-20",
+      "file": "tests/product/release-manifest-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T09.5/release-acceptance.json",
+        "contracts/release/portable-delivery-v1.json",
+        "artifacts/T09.5/release-mutations.json"
+      ],
+      "producers": [
+        "tools/release/run-release-acceptance.mjs",
+        "tools/release/run-release-mutations.mjs",
+        "tools/portable/build-portable.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2721,
+        "endLine": 2762
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-21",
+      "file": "tests/product/release-matrices-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2492,
+        "endLine": 2556
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-22",
+      "file": "tests/product/release-sign-recovery-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-05/packaged-acceptance.json",
+        "releases/portable/legal-redactor-portable-full-wb05-candidate.zip"
+      ],
+      "producers": [
+        "tools/wb05/run-packaged-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2651,
+        "endLine": 2714
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-23",
+      "file": "tests/product/review-list-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.1/findings-list-acceptance.json"
+      ],
+      "producers": [
+        "tools/review/run-findings-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2765,
+        "endLine": 2889
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-24",
+      "file": "tests/product/security-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T01.2/security-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-security-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2896,
+        "endLine": 2963
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-25",
+      "file": "tests/product/sensitive-audit-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T08.3/audit-log-acceptance.json"
+      ],
+      "producers": [
+        "tools/sensitive/run-audit-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 2966,
+        "endLine": 3162
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-26",
+      "file": "tests/product/sensitive-integrity-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T08.1/mapping-integrity-acceptance.json"
+      ],
+      "producers": [
+        "tools/sensitive/run-verify-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3169,
+        "endLine": 3347
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-27",
+      "file": "tests/product/sensitive-recovery-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T08.2/recovery-flow-acceptance.json"
+      ],
+      "producers": [
+        "tools/sensitive/run-recovery-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3350,
+        "endLine": 3528
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-28",
+      "file": "tests/product/sensitive-signature-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T08.4/release-signature-acceptance.json"
+      ],
+      "producers": [
+        "tools/sensitive/run-signature-acceptance.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3539,
+        "endLine": 3771
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-29",
+      "file": "tests/product/shell-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T01.4/shell-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-shell-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3780,
+        "endLine": 3813
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-30",
+      "file": "tests/product/sidecar-native-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T03.2/native-tree-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-sidecar-native-tree.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3816,
+        "endLine": 3852
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-31",
+      "file": "tests/product/sidecar-service-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T03.2/sidecar-service-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-sidecar-service.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3853,
+        "endLine": 3886
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-32",
+      "file": "tests/product/workspace-acceptance-contract.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T02.1/workspace-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-workspace-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 3887,
+        "endLine": 3920
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-33",
+      "file": "python-core/tests/test_markitdown_bundle.py",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "references/markitdown/offline-bundle.json",
+        "releases/markitdown/markitdown-0.1.7-cp312-win_amd64-offline.zip"
+      ],
+      "producers": [
+        "tools/markitdown/bundle.py"
+      ],
+      "historicalRawCause": "generated_paths.py -> current_generated_path references/markitdown/offline-bundle.json; current generation references ancestor absent.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4033,
+        "endLine": 4059
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-34",
+      "file": "tests/product/mineru-adapter.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T04.2/mineru-service.json",
+        "artifacts/T04.2/native-tree.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-mineru-service.mjs",
+        "tools/acceptance/run-mineru-native-tree.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4242,
+        "endLine": 4306
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-35",
+      "file": "tests/product/mineru-management.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "references/mineru/offline-bundle.json",
+        "artifacts/T04.1/runtime-probe.json",
+        "artifacts/T04.1/offline-deployment.json"
+      ],
+      "producers": [
+        "tools/mineru/bundle.py",
+        "tools/mineru/probe.py",
+        "tools/mineru/verify_deployment.py"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4307,
+        "endLine": 4381
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-36",
+      "file": "tests/product/mineru-ocr-evidence.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T04.3/ocr-acceptance.json",
+        "artifacts/T04.3/output/ocr.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-mineru-ocr.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4384,
+        "endLine": 4423
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-37",
+      "file": "tests/product/pdf-routing.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T03.4/pdf-routing-acceptance.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-sidecar-service.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4436,
+        "endLine": 4511
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-38",
+      "file": "tests/product/document-routing-acceptance.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T04.4/routing-acceptance.json",
+        "artifacts/T04.4/routing-window.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-document-routing.mjs",
+        "tools/acceptance/run-routing-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4707,
+        "endLine": 4780
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-39",
+      "file": "tests/product/findings-list-window.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.1/findings-window.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-findings-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4781,
+        "endLine": 4883
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-40",
+      "file": "tests/product/preview-window.test.mjs",
+      "family": "CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "artifacts/T06.2/preview-window.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-preview-window.mjs"
+      ],
+      "historicalRawCause": "Raw MEMBER_MISSING in current-generation resolver; exact missing logical differs by suite and is not globally assumed identical.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4890,
+        "endLine": 5009
+      },
+      "expansion": "Primary blockers listed individually; producer receipt references (screenshots, page outputs, phase logs, SHA tables) must be expanded and checked when genuine current receipts exist; no aggregate substitute."
+    },
+    {
+      "id": "C04-41",
+      "file": "tests/product/wb08-authorized-read-ui.test.mjs",
+      "family": "UI_CAPTURE_CHAIN_FAILED_AFTER_BROWSER_FIXTURE",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "tests/product/fixtures/wb08-authorized-read-browser.tsx"
+      ],
+      "producers": [
+        "tests/product/fixtures/wb08-authorized-read-electron.cjs"
+      ],
+      "historicalRawCause": "Actual copied result passed37 intermediate browser checks, followed by Electron UnknownVizError in screenshot chain; entire file remains0/1. Historical PNG is not this run screenshot.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 640,
+        "endLine": 675
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-42",
+      "file": "tests/product/wb08-repair-admission.test.mjs",
+      "family": "ZIP_REVALIDATION_MEMORY_ALLOCATION_FAILED",
+      "primaryDisposition": "CODEX_REPAIR",
+      "strictG": false,
+      "inputs": [
+        "tools/portable/zip-read.mjs"
+      ],
+      "producers": [
+        "tools/wb08/repair-admission.mjs"
+      ],
+      "historicalRawCause": "RangeError ERR_MEMORY_ALLOCATION_FAILED during inflateRawSync ZIP member revalidation; exact member and memory cause unknown.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 764,
+        "endLine": 1018
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-43",
+      "file": "tests/product/wb08-t-ui-observation.test.mjs",
+      "family": "HISTORICAL_ORIGIN_REPARSE_REFUSED",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": false,
+      "inputs": [
+        "artifacts/WB-08/t-ui-observation-20261016/preservation-baseline.json"
+      ],
+      "producers": [
+        "tools/wb08/historical-observation-evidence.mjs",
+        "tools/wb05/historical-origin-guard.mjs"
+      ],
+      "historicalRawCause": "Two raw failures from assertPlainHistoricalPath historical reparse/link refused. Guard rejects a symlink in the origin/member path before byte verification; exact path component is not named in the raw error.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 1051,
+        "endLine": 1169
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-44",
+      "file": "python-core/tests/test_markitdown_lock.py",
+      "family": "MARKITDOWN_OFFLINE_WHEELHOUSE_INPUT_MISSING",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": false,
+      "inputs": [
+        "references/markitdown/runtime-lock.json"
+      ],
+      "producers": [
+        "tools/markitdown/prepare.py",
+        "tools/markitdown/lock.py"
+      ],
+      "historicalRawCause": "FileNotFoundError for .runtime/markitdown-wheelhouse/mammoth-1.11.0-py2.py3-none-any.whl. Raw Ran2/errors1; runner promotes entire nonzero Python file to fail2.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4060,
+        "endLine": 4083
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-45",
+      "file": "python-core/tests/test_markitdown_runtime.py",
+      "family": "MARKITDOWN_OFFLINE_WHEELHOUSE_INPUT_MISSING",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": false,
+      "inputs": [
+        "references/markitdown/runtime-lock.json"
+      ],
+      "producers": [
+        "tools/markitdown/prepare.py",
+        "tools/markitdown/lock.py"
+      ],
+      "historicalRawCause": "FileNotFoundError for .runtime/markitdown-wheelhouse during real offline rebuild. Raw Ran10/errors1; runner promotes entire nonzero Python file to fail10.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4084,
+        "endLine": 4111
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-46",
+      "file": "tests/product/markitdown-adapter.test.mjs",
+      "family": "MARKITDOWN_OFFLINE_WHEELHOUSE_INPUT_MISSING",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": false,
+      "inputs": [
+        "references/markitdown/runtime-lock.json"
+      ],
+      "producers": [
+        "tools/markitdown/prepare.py",
+        "tools/markitdown/lock.py"
+      ],
+      "historicalRawCause": "Node integration asserts nonzero nested test_markitdown_runtime.py; nested raw error is the same missing offline wheelhouse. Second Node closure test passes.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4171,
+        "endLine": 4241
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-47",
+      "file": "python-core/tests/test_mineru_lock.py",
+      "family": "MINERU_IMMUTABLE_PACKAGING_WHEEL_MISSING",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": false,
+      "inputs": [
+        "references/mineru/runtime-lock.json"
+      ],
+      "producers": [
+        "tools/mineru/prepare.py",
+        "tools/mineru/lock.py"
+      ],
+      "historicalRawCause": "At module import, singleton packaging-*.whl unpack finds0. No unittest Ran line; original runner records command-failure sentinel tests0/fail1/crashtrue.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4120,
+        "endLine": 4130
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-48",
+      "file": "tests/product/release-sign-recovery-metadata-history.test.mjs",
+      "family": "HISTORICAL_RELEASE_ZIP_MISSING",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": false,
+      "inputs": [
+        "releases/.wb04b-history/metadata-before-case-lock-fix/full-ec52866f781e92deca30138a821d0970b82887dc452f08faed14e76734b41a94.zip"
+      ],
+      "producers": [
+        "tests/product/helpers/metadata-history-fixture.mjs"
+      ],
+      "historicalRawCause": "Pinned releases/.wb04b-history/metadata-before-case-lock-fix/full-ec52866f...b41a94.zip missing. First two cases fail fixture lstat; third expected-sentinel rejection assertion also receives same ENOENT before intended fixture callback.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4576,
+        "endLine": 4644
+      },
+      "expansion": null
+    },
+    {
+      "id": "C04-49",
+      "file": "tests/product/sidecar-host-contention.test.mjs",
+      "family": "STRICT_G_CURRENT_GENERATION_EVIDENCE_MISSING",
+      "primaryDisposition": "PHYSICAL_OR_DECISION",
+      "strictG": true,
+      "inputs": [
+        "artifacts/T04.2/sidecar-host-contention/receipt.json",
+        "artifacts/T04.2/sidecar-host-contention/events.jsonl",
+        "artifacts/T04.2/sidecar-host-contention/producer-terminal.json"
+      ],
+      "producers": [
+        "tools/acceptance/run-sidecar-contention.mjs",
+        "tools/acceptance/sidecar-contention-generation.mjs",
+        "tools/acceptance/sidecar-contention-proof.mjs"
+      ],
+      "historicalRawCause": "Exact strict G not-ok subtest fails current-generation producer-terminal read; original G red and all conditions retained.",
+      "rawLog": {
+        "path": "artifacts/WB-08/full-once-20261101/full.stdout.log",
+        "startLine": 4647,
+        "endLine": 4694
+      },
+      "expansion": null
+    }
+  ]
+}

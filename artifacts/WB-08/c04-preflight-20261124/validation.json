@@ -1,0 +1,46 @@
+[
+  {
+    "command": "node tools/wb08/c04-preflight/audit.mjs > artifacts/WB-08/c04-preflight-20261124/inventory.json",
+    "exitCode": 0
+  },
+  {
+    "command": "node tools/wb08/c04-preflight/render-checklist.mjs > artifacts/WB-08/c04-preflight-20261124/checklist.md",
+    "exitCode": 0
+  },
+  {
+    "command": "node --check tools/wb08/c04-preflight/audit.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "node --check tools/wb08/c04-preflight/render-checklist.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "node --check tests/product/wb08-c04-preflight.test.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "node --check tools/regression/categories.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "node --test tests/product/wb08-c04-preflight.test.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "node_modules/.bin/oxlint.cmd tools/wb08/c04-preflight/audit.mjs tools/wb08/c04-preflight/render-checklist.mjs tests/product/wb08-c04-preflight.test.mjs tools/regression/categories.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "git diff --exit-code 35d420c971d8abcc2ef9ee9efdf7cc2119b46d32 -- desktop python-core",
+    "exitCode": 0
+  },
+  {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  {
+    "command": "git diff --cached --check",
+    "exitCode": 0
+  }
+]

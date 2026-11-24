@@ -1,0 +1,520 @@
+{
+  "kind": "LOCAL_PREPARATION_ONLY",
+  "run": "r4-round18-20261124-36",
+  "manifestSha256": "97bd6f839fdbde9f1cd996c56296e04b7b6153557308e182f2d1a641af6c8283",
+  "network": {
+    "run": "r4-round18-20261124-36",
+    "task": "WB08-R4-ROUND18-NETWORK-20261124-36",
+    "guestRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-network-20261124-36",
+    "manifestSha256": "97bd6f839fdbde9f1cd996c56296e04b7b6153557308e182f2d1a641af6c8283",
+    "vmActions": 0
+  },
+  "main": {
+    "run": "r4-round18-20261124-36",
+    "task": "WB08-R4-ROUND18-20261124-36",
+    "manifestSha256": "97bd6f839fdbde9f1cd996c56296e04b7b6153557308e182f2d1a641af6c8283",
+    "vmActions": 0,
+    "steps": 108,
+    "timing": {
+      "operatorEvidenceMs": 1800000,
+      "guestRequestWaitMs": 360000,
+      "guestAckGraceMs": 900000,
+      "runnerReadyMs": 1800000,
+      "closeoutReserveMs": 1800000,
+      "guestEngineControlMs": 600000,
+      "engineResponseGraceMs": 120000,
+      "plannedMainMs": 230010000,
+      "mainExecutionLimitHours": 72
+    },
+    "protection": {
+      "host": {
+        "roots": 90,
+        "files": 36397,
+        "directories": 1591,
+        "flatEvidenceFiles": 109,
+        "sha256": "cb287fdce961447c3758397a212f5f0294a2c32869ff27bacdbff40444986d36"
+      },
+      "guest": {
+        "additionalRoots": 188,
+        "protectionPaths": 1298,
+        "flatEvidenceFiles": 10,
+        "absentPaths": 4
+      }
+    }
+  },
+  "closeout": {
+    "commit": "d999c2f0f6b3bb7afadd50787159d0123338c321",
+    "verifiedBindings": 96,
+    "remaining": false,
+    "verdict": "PASS",
+    "frozenR17": "6f4bae0eac034a58f786144d6554eca23f121880f6855500ffba0ce2e4938850",
+    "run01": {
+      "commit": "6a299cbfdf49a593eaec15761ed94317b64a80e0",
+      "networkRemaining": false,
+      "mainRemaining": false,
+      "mainDispatches": 0,
+      "evidenceBindings": 27
+    },
+    "run02": {
+      "commit": "6ece100df621810d215e59ba1b95dde079be5f2c",
+      "executionCommit": "3be08ecbe0e67a36427ac2d6d590d15cd3f184cd",
+      "remaining": false,
+      "starts": 0,
+      "closeStatus": "NOT_STARTED",
+      "xmlSha256": "c2ff8d60aba1f1040eff3c83cae49ea186c38b7c3a6537c00d14cb7538bcb5e7",
+      "evidenceBindings": 329
+    },
+    "run03": {
+      "commit": "5610d5436bc81bb86e7927d0b4dfea349b6b1f35",
+      "executionCommit": "168fef3b756e148abc4ebf87d45c19067cd3d3d4",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "a816ce34a3ffb4d73d6e96082a803e00406721043bcd1f80277d11b269f96947",
+      "evidenceBindings": 202
+    },
+    "run04": {
+      "commit": "a955fec61b1bd05668420586e6dddbdce65aefd1",
+      "executionCommit": "4e05c76fea82fc062774891e76ebc6add1413fb3",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "ff0ff0feef8eff1b347327816bc70972f7091fa43b5412aa7f1239d7d786c3d3",
+      "evidenceBindings": 204
+    },
+    "run05": {
+      "commit": "9f14ddc0375b5ca7529e8211524ba08fd9643212",
+      "executionCommit": "306f843e24435639a62f218e269de57c475a6296",
+      "remaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "manualCloseConfirmed": true,
+      "xmlSha256": "139f0c6644eef7d6597757eb1d8059f124e187f799ee2731156261f801f92d88",
+      "evidenceBindings": 205
+    },
+    "run06": {
+      "commit": "2ba46761824c4b7a26ae2c07f6b2544f2d786dd0",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "6f91cb1f8c2b8bd023196dd5eee1946aa033afb23628692d6dba2a62d12f4175",
+      "evidenceBindings": 211
+    },
+    "run07": {
+      "commit": "b9ee8c0e779ff9df086c09b8e30e0e260d2a3076",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "37baba2bbaecdaa53b99409004e7387c12cd8ad811b79516f30eb14071c3dc2a",
+      "evidenceBindings": 211
+    },
+    "run08": {
+      "commit": "fa0b2da2199ad8bfe208f4588d6fa7e166e20c91",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "ca778261a63058c89e18bfde0f0f203d9a7c394f017777289773fdf4941f8d49",
+      "evidenceBindings": 226
+    },
+    "run09": {
+      "commit": "7163c4014e93cf909829980f55fd3a063ac6c1d4",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "bc3bf31061bddad0d7360f7215065cc2f799268983a858551adf96b1ff2caeff",
+      "evidenceBindings": 215
+    },
+    "run10": {
+      "commit": "19c7dcae7bb948b2088d42fe9813d524a55810d7",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "ab35d9d92c0ebf2b5d614857f58d9bc2a0e8d71a594b13f9fc305b1048d354c0",
+      "evidenceBindings": 243
+    },
+    "run11": {
+      "commit": "92b8a5e5e5f3965c89c288d7ff2a797d4b00d1bf",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "de7c292e5593ae845ac6c8062490bfc2cce7161ae4696f30d5b95f8cee2e9898",
+      "evidenceBindings": 241
+    },
+    "run12": {
+      "commit": "59881d6795468663ce746b546c634c140b5b7b54",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "sameProcessExitVerified": true,
+      "xmlSha256": "2befe4d6020810f4253e78205b92c48c7dd043debe455009d0f92ffb27518620",
+      "networkXmlSha256": "11289c546bf5e9f90b56b143e39443eeddd79953d42c24ee620156657649f9ce",
+      "evidenceBindings": 242
+    },
+    "run13": {
+      "commit": "daff94c67391491fa828edb1ccaa6247e0c01f6a",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 0,
+      "closeStatus": "NOT_STARTED",
+      "xmlSha256": "c2a7a855871ce44e7eca312171f6be3a83b3dcf7e4ab6d979cb6ea9c503a33fe",
+      "networkXmlSha256": "3c89d50a88c3716189a78fb0299cd5c04a662a2c8c2bdd4140b45020725a0bdd",
+      "evidenceBindings": 195
+    },
+    "run14": {
+      "commit": "e9cca95488674714f963636bb31f3260735b9a20",
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "UNKNOWN",
+      "xmlSha256": "fc25b7589748a2a32fd2618dfcc2f34751693f6b362ffc40e19be8c0d4450a70",
+      "networkXmlSha256": "4d661c5895f58f3b9c0a0ccb1ce0103b6cf86a83b5ad5bc6538859becef33e4e",
+      "evidenceBindings": 315
+    },
+    "deployment09": {
+      "commit": "7c39a53b52871afbdb3faec0aba5d3a2724ac810",
+      "receipt": {
+        "bytes": 10245,
+        "sha256": "6d06e7f88bc8e5bf7ead1d1c4e9732957e439850131f0e009c776ce650ea9f90"
+      },
+      "portableManifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+      "boundFiles": 15
+    },
+    "run15": {
+      "commit": "48609603887643b2dc2e03f204ffeada71d3b86a",
+      "evidenceBindings": 256,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "583879d3455fbc57623df154f99f22ea92e3e0448811ef79012af410eb8673db",
+      "networkXmlSha256": "7193a13f4634b4da3f4f4e214f91a57938d854ca04c758647ce67cc6ad2bb09e"
+    },
+    "repair09": {
+      "owner": "DESKTOP-NTBK127\\小李",
+      "writeDacObjects": 16,
+      "recoveredJobs": 1,
+      "journalsRemaining": 0,
+      "receipts": {
+        "repair.json": {
+          "bytes": 10551,
+          "sha256": "ef6b55528b7e67899031a3f93b18249459c5211c37cdc2f6fc7204bbbb2f8cfa"
+        },
+        "recover.json": {
+          "bytes": 15342,
+          "sha256": "b2159e71ed0dd68a9f922ba4e2eebbabdc41ecf20c8311fd158c825babd604d6"
+        },
+        "cleanup.json": {
+          "bytes": 257,
+          "sha256": "a6059f51341be8b87b32ca282072af11c0aed2e62451a77779428d0127c48e0e"
+        },
+        "task.xml": {
+          "bytes": 2970,
+          "sha256": "c39cd22701a192562808d656209a651dbd3794a3bd9b462f437a28786706b3ec"
+        }
+      }
+    },
+    "run16": {
+      "commit": "7115911e434a3dbfcf0bfc5fd9c38b5f52fd6b79",
+      "evidenceBindings": 345,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "ef37510723b9223316c5d42b75d96c062af96cda75f1af97f700e259d8d5ff47",
+      "networkXmlSha256": "c4ad68311719a94b68af8c5b4b19bf8da96782b9554e6378ffb6b9ecd082c855"
+    },
+    "run17": {
+      "commit": "4035353f1588ced2e27ca1ad07336ca9d60c3354",
+      "evidenceBindings": 464,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "4307c114911a8a083291921a795b8a571fa951a4303c55677bdf4dbeb650b4ec",
+      "networkXmlSha256": "653ffc96d47513c4ec0e5bd8f33441ebd036a95810ee692f231f5b590bdc4e8e"
+    },
+    "run18": {
+      "commit": "a8d44a2e5c64f83e18a7677552029521c1e16a99",
+      "evidenceBindings": 515,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "d8dbea2e7b4483af3a9d592720bcb7884b6fe64a98fc87dfe40ab48d888b1cb9",
+      "networkXmlSha256": "dbaff8137fb3446cc8995df75c59a18a0e2eb3a3e9ccbd78ffa3bb2a215fb095"
+    },
+    "run19": {
+      "commit": "55e65c146cff352c7da2648b7a5f60305c0bccc2",
+      "evidenceBindings": 700,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "8b0853cb0a1399f9b21ad3b2ae023b386a93feb3c1494d23fe15ef2ac06f4bb3",
+      "networkXmlSha256": "bc9f528be6210624192ca9d1d5341e958023e9014b14028b0e0c2211e00b63d3"
+    },
+    "run20": {
+      "commit": "3fb6a62bf41c18a4875e610b4bc77d36e9a8fd61",
+      "evidenceBindings": 659,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "48290af8380c5712f0e820c4701966258985b840293cc2d13e3c19e316448dbd",
+      "networkXmlSha256": "425d672b4f4c942969af6931aab9da0c56991fdfe90d9afa23460b8e76639870"
+    },
+    "run21": {
+      "commit": "d3ef32f18c508a6bf10f444d674ac3c32a84b190",
+      "evidenceBindings": 706,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "4b60fb8742e9e8018f58ad8244f15c82f6e53233b09379bf5815f6dca7b3cfd8",
+      "networkXmlSha256": "e30eaf0eb69eb3e29aaac43fef7f0eac47c2abb4b141c5643d5007232d3874d3"
+    },
+    "run22": {
+      "commit": "d0e89b8a4c3605bc57a0f90eafb323b6628f6166",
+      "evidenceBindings": 772,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "b258644553c0cdd2ef81a8435ee018bd06d47f6717a4ddb70ec2a47ac07f793f",
+      "networkXmlSha256": "284fc4e71372c0f2b026f55a7cd0268252d7be27ac5339e7f3273e36899a3bbb"
+    },
+    "run23": {
+      "commit": "e9c90c3f13b05a759715e31ae050bd2a3fe0f13d",
+      "evidenceBindings": 729,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "00e22680f72e069e9c6c35758951d9986337ebdb83b5629c6ce1c54332945af1",
+      "networkXmlSha256": "b086c88a61ddbb4f61abd723a2901e88757371f699f004115318c4a0e0cab1c5"
+    },
+    "run24": {
+      "commit": "d9be89bfff559bbf2f77cef472d3830ba8c59af5",
+      "evidenceBindings": 783,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "99b37dbab8dc1898c5f20eed93467f6a9f57e48eef04931cc6cac93640949b63",
+      "networkXmlSha256": "e7ab8da2b016f322dc931e927cc4b7e2403557a673df99d640d1ab058812e37a"
+    },
+    "run25": {
+      "commit": "5384d32fa9179f1e792201022591777b3e6c29ce",
+      "evidenceBindings": 802,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "eb04b25a3005706e8c4d619ae5c66336f3ed1308039faf425de1607a55acb8b1",
+      "networkXmlSha256": "566ff5000e230deef3f07f0a14f6df2953859be96a6e7395dfffb28d9b822dc2"
+    },
+    "run26": {
+      "commit": "d5a9e3d9258d0aecd1ef4886bfa5d1c4cd747ce6",
+      "evidenceBindings": 856,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "73add98b6050d6530da59be2c4a7d28ec2880f42f9f94d13b5a8f40b5204d132",
+      "networkXmlSha256": "0c9f5382e266d00a287d318294e7645f9397983f25c00b46aae6d3fe88221d2f"
+    },
+    "run27": {
+      "commit": "791d2d3e7cd4f3c979b74bdcf6f0872d51c1af3a",
+      "evidenceBindings": 1186,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "dc9e8030faeffee4c1be4186c9b96ce976c728d65c0d7d1875c6a0e98b23d4de",
+      "networkXmlSha256": "35303e061135d9f352fa82b85514e980b191a15800b9289b87be56a3898d3b87",
+      "priorCoverage": {
+        "run": "r4-round18-20261123-27",
+        "workspaceId": "3f952a17-6ad7-440a-bd86-3d7400eb1672",
+        "verificationSha256": "a231c1391f7819200aa44b2b9bf04f4dab57c6cda14fc5c9e35b8c3afdbd6e40",
+        "b01ToB05Checkpoints": 57,
+        "totalCompleted": 61,
+        "operatorWitnesses": [
+          {
+            "id": "parse-evidence",
+            "file": "state/main/parse-evidence.json",
+            "sha256": "3f9c99fd3bf83be6fe17e3c94725c5e8289f9b6a8965fe7bf54435288323727c"
+          },
+          {
+            "id": "review-evidence",
+            "file": "state/main/review-evidence.json",
+            "sha256": "0eb5f37209a95bb7f5af9af624a5e53d84db034181d80716a1aa9a9c6ed3f1a8"
+          },
+          {
+            "id": "page1-evidence",
+            "file": "state/main/page1-evidence.json",
+            "sha256": "49092ab5e68247a83828ffe1639d21a5ca0d072dea9bb91996de4e476c5c501b"
+          },
+          {
+            "id": "page2-evidence",
+            "file": "state/main/page2-evidence.json",
+            "sha256": "c8a7b7f12401a2a5e063ed17dedc1dfcff650d8b8c5c8f61f7ef19bc409b051d"
+          },
+          {
+            "id": "unconfirmed-evidence",
+            "file": "state/main/unconfirmed-evidence.json",
+            "sha256": "dc39b3c6b44ae126dd08dd2ea80ddf2fef1ab09ce7cbe0cccc473e340978cd8c"
+          },
+          {
+            "id": "preview-evidence",
+            "file": "state/main/preview-evidence.json",
+            "sha256": "f262b9494d896a126adf7a6589da87ff1c09167924fabdc3b0c4781c0c2dbe90"
+          }
+        ]
+      }
+    },
+    "run28": {
+      "commit": "ef1351c0dd76a7a2d385b6a195ee6850e8f7ddd5",
+      "evidenceBindings": 948,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "0b902bcbbfd308bf6e5bb64d496ac7aa53ff695c225e70ddbaaa70b77731dce3",
+      "networkXmlSha256": "28551453a1a1fe3dd7df85bd3d8f34d624e9a76c4c157b60e2d25c8e464c5a9b",
+      "verificationSha256": "713a2e8d5bd1270b1d84ba5aa2c36579747e7e57d59e6822758b02f023e6dd99"
+    },
+    "run29": {
+      "commit": "e05310ea96dc89b373b7e8260564f1a34f4ef467",
+      "evidenceBindings": 980,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "b500db5dfc419dee931b655da8c2749e78f2ca81c6781dfd97ce721edbc7c906",
+      "networkXmlSha256": "530655eb89cdd04f883c2f315ee06a02a785c49c48e914b0a74f66097f5a119c",
+      "guestProtection": "MISMATCH",
+      "protectionComparisonSha256": "c63140b6b0c3492d34fbf080408e2fa980692dc378dc876c42a1ee691a8c836f",
+      "verificationSha256": "62c5bcf59b4dc2b30459df8cb023e1a91baa12017dbac15478032e87bc56f8f4"
+    },
+    "run30": {
+      "commit": "1d8c06bd73aa4990e95cb7fb0db74dfb77b2210f",
+      "evidenceBindings": 1002,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "d64028055d5f2dcc97e1eeb34e70e693ecc500280b58da9af5fd22394a0da27e",
+      "networkXmlSha256": "a4c6b3eb7867adb8bca40ba92562fd66c1a5d60a9cd688eabf46756df3cd4bf2",
+      "guestProtection": "ATTRIBUTED_STARTUP_REGION_INPUT_CLEANUP",
+      "protectionComparisonSha256": "32f05746f693468aaf3ea865397167fd85c4a4afc8b194e9b6de43f4eb95bd33",
+      "verificationSha256": "42b7e4cdef4ea4ed1c3faeae8b7499b427afbc02a81a74863e20dd5fb1261d73"
+    },
+    "run31": {
+      "commit": "5f5ecea0277391dfa50e0a819c30f3e233d9225c",
+      "evidenceBindings": 695,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "b55b3744e8f859881bee1a95a695f70045dfd33ed3946dfac5501c1d0bcc8e09",
+      "networkXmlSha256": "a48e96ed50e0ab4e98c098f46784f07344b0ab1aeb8f986d94ba32a9be6d6d8d",
+      "guestProtection": "MATCH",
+      "protectionComparisonSha256": "00ef09b500f6303b3941ea14103a61a3bb9a722da4ae639deb655d4a24414255",
+      "verificationSha256": "c9d98e744c0bf10da6ea5ab6ed7986dec75962a022ad0909aacb95bec20f98fe"
+    },
+    "run32": {
+      "commit": "482702c8c20449d4b3de70b4dc1f7fd2d75fe86d",
+      "evidenceBindings": 828,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "a46975f0edba37f56ebeab88270b4f55dea7d1a3a94ae7356783e616f19a266b",
+      "networkXmlSha256": "f6f194a35724148899fa79908eb44aece7fc60cd7d4793459c4cb6c619509ce8",
+      "guestProtection": "MATCH",
+      "protectionComparisonSha256": "2bd1f311b7b6448d1869faf5a50b7d01db1ed01fd7d02ee15b21aceae503fbe1",
+      "verificationSha256": "447446ee6f040b90a29a60dab6aa16f735add8d0b02d4adbc282ba1e71561dcc"
+    },
+    "run33": {
+      "commit": "6b06e81e70853794f5a4a943a419c2715bf9dad6",
+      "evidenceBindings": 1155,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "0c150989b2672bda5e6bbeec87dc2b6f0aa609b92e6b732825d85c51d297e648",
+      "networkXmlSha256": "d995dc013feb0b08e4194f08a7049064ab6d2360bf34ed2571c073770fe975f3",
+      "initialCloseStatus": "UNKNOWN",
+      "cooperativeCloseSha256": "f0c852a926fb2ecc79cea9d48c346218e2b8b53421c3da43b4492d524cd635f6",
+      "helperTasks": [
+        {
+          "task": "WB08-R4-ROUND18-CLOSE-20261124-33",
+          "remaining": false,
+          "forceUsed": false,
+          "xmlSha256": "d69f946239b2db9b69440a6b65c4427e0395b4d7b3b14e45a51ff7a4d285e1cf"
+        },
+        {
+          "task": "WB08-R4-ROUND18-DISMISS-20261124-33",
+          "remaining": false,
+          "forceUsed": false,
+          "xmlSha256": "ca8a2730a6a4307d9c382460ab3458740df9221d3233e467aebb4da4f090aae4"
+        }
+      ],
+      "guestProtection": "MATCH",
+      "protectionComparisonSha256": "855ec900d5fe62da4ce0c40314e202d9b1196775146bea6e020006e794b2c173",
+      "verificationSha256": "8a373c5c770e944d1c754df047e79cddfe9774c9dc4433979f85edb1cdb762de"
+    },
+    "run34": {
+      "commit": "1a1e4f4b8d28c465a1dbf1adbebdc2aed12003ad",
+      "evidenceBindings": 867,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "4c95e72a9e8f267182e3c75aebc8eb8e36db278e910b195542080dcee3ebad2f",
+      "networkXmlSha256": "9fc410cde4cbec131700e5157e486dfde9ca75a76bbe5e5ae2747905ed61bed7",
+      "guestProtection": "MATCH",
+      "protectionComparisonSha256": "0b3cfe7e37d327c6a61dd5be701dfb84c0d7ddbaa28a5705bd66ba79fb6c8019",
+      "verificationSha256": "1cc7f468b7a9f3df971d104bbdef8341ebe4e06baf59721b97c2a7f0795448b5"
+    },
+    "run35": {
+      "commit": "c0745096646952687cf991ab506012d0b5cdccb6",
+      "evidenceBindings": 1017,
+      "remaining": false,
+      "networkRemaining": false,
+      "starts": 1,
+      "closeStatus": "CLOSED",
+      "xmlSha256": "b6f670518c0e2be9af8cc4fe380d5bcdc1f5d085e99d2a0fc5f5df1c18de1e2e",
+      "networkXmlSha256": "5003bac570d1713a7253ead7bb64d2cbc9b4ee024b333595c72e1af3662834db",
+      "guestProtection": "MATCH",
+      "protectionComparisonSha256": "29ee6bc846a8d2e269f5a3b55f08d9588ef67bae7b42ebbd82bf4ee00821caa2",
+      "verificationSha256": "9d054989aa8f767f9af567fd40c45e56676d35b6de53dd1a0e795d807ded06b1"
+    }
+  },
+  "runnerEntry": {
+    "scriptsChecked": 135,
+    "runnerConfig": "PASS",
+    "wrongConfigSha": "CONFIG_SHA",
+    "wrongGuestRoot": "RUN_SCOPE",
+    "runConfig": "PASS"
+  },
+  "transportFactoryOrBrokerCalls": 0,
+  "vmActions": 0,
+  "authorizationPresent": false,
+  "statePresent": false
+}

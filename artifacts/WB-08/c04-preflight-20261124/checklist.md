@@ -1,8 +1,8 @@
 # C04-P1 可复验只读清单
 
-观测：2026-11-24T15:08:20.424Z。本文件由 inventory.json 渲染，不是正式 G/full 证据。
+观测：2026-11-24T15:14:46.264Z。本文件由 inventory.json 渲染，不是正式 G/full 证据。
 
-owning root 草案：`C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-c04-g-full-prep`；历史来源：`E:\CodexData\Home\worktrees\wb08-g04\2026案件脱敏软件`；安全原件镜像：`E:\Codex-CaseRedactor-Verification\origin11\2026案件脱敏软件`。
+owning root 草案：`C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124`；历史来源：`E:\CodexData\Home\worktrees\wb08-g04\2026案件脱敏软件`；安全原件镜像：`E:\Codex-CaseRedactor-Verification\origin11\2026案件脱敏软件`。
 
 非 G 48 项：物理输入就绪 5（未暂存/未测试），需 Codex 接线/真实 producer/修复 42，原件或用户决定阻塞 1；严格 G 1 项单列未通过。
 

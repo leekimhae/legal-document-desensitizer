@@ -1,0 +1,65 @@
+{
+  "workspaceId": "8619cc1a-9d37-4565-89a6-7f78a2f47356",
+  "utc": "2026-11-24T11:33:03Z",
+  "source": "HOST_READBACK_AND_OPERATOR_CONFIRMATION",
+  "postcheckSha256": "eb7535922b8a8a4bcc1ed16d891f7ee86f302218db2ce5cccd73eed7c38fb8b2",
+  "operatorResult": "PASS",
+  "closes": [
+    {
+      "checkpoint": "close-before-recovery",
+      "seq": 91,
+      "status": "CLOSED",
+      "forceUsed": false,
+      "exitProof": {
+        "checked": true,
+        "exited": true,
+        "pid": 2276,
+        "startedUtc": "2026-11-24T09:47:31.9325315Z",
+        "exitUtc": "2026-11-24T10:35:13.7885541Z",
+        "source": "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+      }
+    },
+    {
+      "checkpoint": "close-positive",
+      "seq": 106,
+      "status": "CLOSED",
+      "forceUsed": false,
+      "exitProof": {
+        "checked": true,
+        "exited": true,
+        "pid": 3800,
+        "startedUtc": "2026-11-24T10:35:24.9940786Z",
+        "exitUtc": "2026-11-24T10:58:08.4570451Z",
+        "source": "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+      }
+    },
+    {
+      "checkpoint": "close-reopened",
+      "seq": 116,
+      "status": "CLOSED",
+      "forceUsed": false,
+      "exitProof": {
+        "checked": true,
+        "exited": true,
+        "pid": 5044,
+        "startedUtc": "2026-11-24T10:58:20.6955497Z",
+        "exitUtc": "2026-11-24T11:06:00.0417595Z",
+        "source": "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+      }
+    },
+    {
+      "checkpoint": "close-negative",
+      "seq": 126,
+      "status": "CLOSED",
+      "forceUsed": false,
+      "exitProof": {
+        "checked": true,
+        "exited": true,
+        "pid": 3956,
+        "startedUtc": "2026-11-24T11:06:11.2655780Z",
+        "exitUtc": "2026-11-24T11:08:09.6106134Z",
+        "source": "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+      }
+    }
+  ]
+}

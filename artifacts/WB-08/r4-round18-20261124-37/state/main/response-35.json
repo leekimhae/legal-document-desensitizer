@@ -1,0 +1,92 @@
+{
+    "run":  "r4-round18-20261124-37",
+    "report":  {
+                   "status":  "SUBMITTED_ON02_ONCE",
+                   "workspaceId":  "8619cc1a-9d37-4565-89a6-7f78a2f47356",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step03-recognition",
+                                  "control":  "运行本案识别",
+                                  "workspaceId":  "8619cc1a-9d37-4565-89a6-7f78a2f47356",
+                                  "intent":  {
+                                                 "utc":  "2026-11-24T09:55:42.6940461Z",
+                                                 "actionId":  "step03-recognition",
+                                                 "control":  "运行本案识别",
+                                                 "workspaceId":  "8619cc1a-9d37-4565-89a6-7f78a2f47356"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261124-37\\step03-visibility-before-intent-20261124T0955426894624Z.json",
+                                  "value":  null
+                              },
+                   "choices":  [
+                                   {
+                                       "label":  "身份证号 居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "统一社会信用代码 18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "银行卡号 银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "车牌号 车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "电话 电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "电子邮箱 电子邮件地址，校验本地部分、域名与顶级域结构",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "姓名 自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "企业名称 企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "法院名称 人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "案号 法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "地址 住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   },
+                                   {
+                                       "label":  "银行账户 银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档",
+                                       "state":  "On",
+                                       "enabled":  true
+                                   }
+                               ],
+                   "evidence":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261124-37\\step03-scan-before-20261124T0955358693700Z.json",
+                   "policyValidationPassed":  true,
+                   "currentScanValidated":  false,
+                   "entered03":  false
+               },
+    "id":  "detect",
+    "seq":  35
+}

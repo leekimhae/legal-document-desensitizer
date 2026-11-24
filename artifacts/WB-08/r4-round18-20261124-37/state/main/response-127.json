@@ -1,0 +1,27 @@
+{
+    "run":  "r4-round18-20261124-37",
+    "report":  {
+                   "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261124-37\\postcheck-final.raw.json",
+                   "sha256":  "eb7535922b8a8a4bcc1ed16d891f7ee86f302218db2ce5cccd73eed7c38fb8b2",
+                   "status":  "UNKNOWN",
+                   "processStatus":  "PASS",
+                   "caseLeaseCount":  0,
+                   "nativeJournalCount":  0,
+                   "profileCandidates":  146,
+                   "aclStatus":  "PASS",
+                   "aclPaths":  23347,
+                   "oldFrozenDirectoriesStatus":  "UNKNOWN",
+                   "failures":  [
+
+                                ],
+                   "unknown":  [
+                                   "No complete transient signing/recovery job baseline; jobs without persistent directories may be absent",
+                                   "No before-ACL baseline for new install/case targets; absence of known SID ACEs does not prove full SDDL restoration",
+                                   "Initial frozen-directory baseline absent",
+                                   "A final static snapshot cannot establish all transient job IDs, exact exit times or parent/child continuity"
+                               ],
+                   "mutationsPerformed":  false
+               },
+    "id":  "postcheck",
+    "seq":  127
+}

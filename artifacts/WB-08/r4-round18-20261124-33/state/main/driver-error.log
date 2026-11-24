@@ -1,0 +1,23 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: R18_TERMINAL_STOP
+
+'STOPPED' !== 'WAIT'
+
+    at obtain (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261124-33/driver.mjs:47:43)
+    at async withinBudget.budgetMs (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261124-33/driver.mjs:58:14)
+    at async withinBudget (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261124-33/checks.mjs:272:16)
+    at async drive (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261124-33/driver.mjs:55:11)
+    at async action (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261124-33/driver.mjs:129:7)
+    at async file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/orca-wb08-smoke/artifacts/WB-08/r4-round18-20261124-33/driver.mjs:168:111 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'STOPPED',
+  expected: 'WAIT',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

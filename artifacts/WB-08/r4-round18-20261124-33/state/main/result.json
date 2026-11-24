@@ -1,0 +1,33 @@
+{
+    "run":  "r4-round18-20261124-33",
+    "requests":  88,
+    "closes":  [
+                   {
+                       "status":  "UNKNOWN",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  false,
+                       "forceUsed":  false,
+                       "exitProof":  null,
+                       "remainingChecked":  false,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step06-confirm-publication",
+                  "phase":  "publish-dialog",
+                  "code":  "R18_PUBLISH_DIALOG_NOT_READY",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087
+              },
+    "protection":  {
+                       "status":  "MATCH",
+                       "rawUnchanged":  true,
+                       "routeRecordsPassed":  false,
+                       "removedDirectories":  0,
+                       "removedFiles":  0
+                   },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

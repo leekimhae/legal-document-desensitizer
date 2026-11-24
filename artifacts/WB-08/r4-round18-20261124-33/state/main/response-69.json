@@ -1,0 +1,42 @@
+{
+    "run":  "r4-round18-20261124-33",
+    "report":  {
+                   "status":  "SUBMITTED",
+                   "workspaceId":  "4d17c580-26e5-417f-a8aa-948d0dec68a8",
+                   "ruleId":  "rule-000001",
+                   "intent":  {
+                                  "status":  "INVOKED",
+                                  "canInvoke":  true,
+                                  "submitted":  true,
+                                  "policyValidationPassed":  false,
+                                  "actionId":  "step04-manual-revoke",
+                                  "control":  "撤销规则 rule-000001",
+                                  "workspaceId":  "4d17c580-26e5-417f-a8aa-948d0dec68a8",
+                                  "intent":  {
+                                                 "utc":  "2026-11-24T00:54:34.0271802Z",
+                                                 "actionId":  "step04-manual-revoke",
+                                                 "control":  "撤销规则 rule-000001",
+                                                 "workspaceId":  "4d17c580-26e5-417f-a8aa-948d0dec68a8"
+                                             },
+                                  "diagnosticPath":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\r4-round18-20261124-33\\step03-visibility-before-intent-20261124T0054340271802Z.json",
+                                  "value":  null
+                              },
+                   "scope":  "Current bound case",
+                   "readback":  {
+                                    "ruleRowCount":  1,
+                                    "withdrawButtonCount":  0,
+                                    "ruleAlreadyWithdrawn":  true,
+                                    "withdrawEnabled":  false,
+                                    "manualAlertCount":  0
+                                },
+                   "settled":  {
+                                   "goal":  "review-idle",
+                                   "resultShown":  true,
+                                   "busy":  false,
+                                   "controlEnabled":  true,
+                                   "alertCount":  0
+                               }
+               },
+    "id":  "step04-manual-revoke",
+    "seq":  69
+}

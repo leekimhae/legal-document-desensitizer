@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validSddl } from './sddl.mjs';
+import { verifyRestart } from './restart-proof.mjs';
 
 const fail = code => { throw new Error(`B09_${code}`); };
 const need = (condition, code) => { if (!condition) fail(code); };
@@ -39,22 +41,22 @@ const sameSet = (a, b, code) => need(a.size === b.size && [...a.keys()].every(k 
 const identity = value => {
   obj(value, 'pid startedUtc');
   need(Number.isSafeInteger(value.pid) && value.pid > 0, 'PID'); utc(value.startedUtc);
-  return `${value.pid}@${value.startedUtc}`;
+  return `${value.pid}@${utc(value.startedUtc)}`;
 };
 const candidate = value => {
   obj(value, 'sourceCommit zipSha256');
   need(typeof value.sourceCommit === 'string' && /^[a-f0-9]{40}$/u.test(value.sourceCommit), 'SOURCE_COMMIT');
   sha(value.zipSha256); return value;
 };
-const pins = rows => indexed(nonempty(rows), row => {
-  obj(row, 'name bytes sha256'); text(row.name); sha(row.sha256);
-  need(Number.isSafeInteger(row.bytes) && row.bytes >= 0, 'FILE_BYTES'); return row.name;
-});
+export const processEventDigest = events => createHash('sha256').update(JSON.stringify(events)).digest('hex');
 
 export function verifyPostcheck(spec, evidence) {
-  obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc');
+  obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc accountSid processInventory processEvidence storage materials restartFiles accessPath');
+  need(typeof spec.run === 'string' && /^[a-z0-9][a-z0-9._-]{2,63}$/iu.test(spec.run), 'RUN_ID');
+  need(typeof spec.accountSid === 'string' && /^S-1-5-21(?:-\d+){4}$/u.test(spec.accountSid), 'ACCOUNT_SID');
+  for(const id of [spec.workspaceId,spec.releaseId])need(typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/iu.test(id),'CONTEXT_ID');
   obj(evidence, 'schemaVersion run scenario workspaceId releaseId candidate coverage sessions processEvents jobs before after remainingProcesses restart receipts scenarioCoverage productDeletion');
-  need(spec.schemaVersion === 1 && evidence.schemaVersion === 1, 'SCHEMA');
+  need(spec.schemaVersion === 2 && evidence.schemaVersion === 2, 'SCHEMA');
   need(spec.scenario === 'normal-exit' && evidence.scenario === spec.scenario, 'SCENARIO');
   for (const key of ['run', 'workspaceId', 'releaseId']) need(text(spec[key]) === evidence[key], 'RUN_BINDING');
   need(eq(candidate(spec.candidate), candidate(evidence.candidate)), 'CANDIDATE_BINDING');
@@ -65,7 +67,7 @@ export function verifyPostcheck(spec, evidence) {
     return p;
   };
   const start = utc(spec.frozenUtc);
-  const coverage = obj(evidence.coverage, 'source startedUtc endedUtc droppedEvents errors jobsComplete actualRecoveryRootsObserved');
+  const coverage = obj(evidence.coverage, 'source startedUtc endedUtc droppedEvents errors jobsComplete actualRecoveryRootsObserved rawEventCount rawEventSha256');
   need(coverage.source === 'PROCESS_EVENTS_AND_RETAINED_HANDLES' && coverage.droppedEvents === 0 && list(coverage.errors).length === 0 &&
     coverage.jobsComplete === true && coverage.actualRecoveryRootsObserved === true, 'CONTINUITY_UNPROVEN');
   const from = utc(coverage.startedUtc), until = utc(coverage.endedUtc);
@@ -124,7 +126,7 @@ export function verifyPostcheck(spec, evidence) {
     return [...sessions.values()].find(s => identity(s.root) === cursor).id;
   };
   const jobs = indexed(nonempty(spec.jobs), j => {
-    obj(j, 'jobId sessionId engine worker profileName sid profilePath leasePaths journalPaths aclPaths');
+    obj(j, 'jobId sessionId engine host worker profileName sid profilePath leasePaths journalPaths aclPaths');
     text(j.jobId); need(sessions.has(j.sessionId), 'JOB_SESSION');
     need(['markitdown', 'mineru'].includes(j.engine), 'UNKNOWN_JOB_ENGINE');
     const prefix = j.engine === 'mineru' ? 'CaseRedactor.Mineru.Job.' : 'CaseRedactor.Job.';
@@ -132,6 +134,10 @@ export function verifyPostcheck(spec, evidence) {
     scoped(j.profilePath);
     const worker = identity(j.worker);
     need(processes.has(worker) && sessionOf(worker) === j.sessionId && !rootIds.has(worker), 'WORKER_UNBOUND');
+    const host=identity(j.host);
+    need(processes.has(host) && sessionOf(host)===j.sessionId && !rootIds.has(host) && host!==worker &&
+      processes.get(worker).parent===host && processes.get(host).parent===identity(sessions.get(j.sessionId).root) &&
+      utc(j.host.startedUtc)<=utc(j.worker.startedUtc) && processes.get(worker).exit<=processes.get(host).exit,'HOST_LIFECYCLE');
     for (const paths of [j.leasePaths, j.journalPaths, j.aclPaths]) indexed(nonempty(paths), scoped);
     for (const p of j.journalPaths) need(path.win32.basename(p) === j.jobId + '.sidecar.json', 'JOURNAL_BINDING');
     for (const p of j.leasePaths) need(/^\.path-lease(?:-[a-f0-9-]+)?\.json$/u.test(path.win32.basename(p)), 'LEASE_BINDING');
@@ -160,10 +166,11 @@ export function verifyPostcheck(spec, evidence) {
     for (const p of j.journalPaths) journalPaths.set(scoped(p), true);
     for (const p of j.aclPaths) need(acls.has(scoped(p)), 'ACL_TARGET_MISSING');
   }
-  const before = obj(evidence.before, 'utc profiles acl residuals');
-  const after = obj(evidence.after, 'utc profiles acl residuals');
-  const beforeUtc = utc(before.utc), afterUtc = utc(after.utc);
-  need(from <= beforeUtc && beforeUtc < afterUtc && afterUtc <= until, 'SNAPSHOT_INTERVAL');
+  const before = obj(evidence.before, 'startedUtc endedUtc userSid profiles acl residuals');
+  const after = obj(evidence.after, 'startedUtc endedUtc userSid profiles acl residuals');
+  need(before.userSid===spec.accountSid && after.userSid===spec.accountSid,'SNAPSHOT_ACCOUNT');
+  const beforeStart=utc(before.startedUtc), beforeUtc=utc(before.endedUtc), afterUtc=utc(after.startedUtc), afterEnd=utc(after.endedUtc);
+  need(from<=beforeStart && beforeStart<=beforeUtc && beforeUtc<afterUtc && afterUtc<=afterEnd && afterEnd<=until,'SNAPSHOT_INTERVAL');
   for (const p of processes.values()) need(beforeUtc < utc(p.process.startedUtc) && p.exit < afterUtc, 'SNAPSHOT_NOT_BRACKETING_RUN');
   for (const [id, j] of jobs) {
     const e = jobEvidence.get(id), worker = processes.get(identity(j.worker));
@@ -175,6 +182,7 @@ export function verifyPostcheck(spec, evidence) {
       utc(e.createdUtc) <= utc(live.utc) && utc(live.utc) < utc(e.cleanedUtc), 'LIVE_PROFILE_TIMELINE');
     need(beforeUtc < utc(e.createdUtc) && utc(e.createdUtc) <= utc(e.preparedUtc) && utc(e.preparedUtc) <= utc(j.worker.startedUtc) &&
       worker.exit <= utc(e.exitedUtc) && utc(e.exitedUtc) <= utc(e.cleanedUtc) && utc(e.cleanedUtc) < afterUtc, 'JOB_TIMELINE');
+    need(utc(j.host.startedUtc)<=utc(e.createdUtc) && utc(e.cleanedUtc)<=processes.get(identity(j.host)).exit,'HOST_CLEANUP_TIME');
   }
   const profileRows = snapshot => indexed(snapshot.profiles, p => {
     obj(p, 'profileName sid path registered present status');
@@ -191,7 +199,7 @@ export function verifyPostcheck(spec, evidence) {
   for (const key of excluded.keys()) need(eq(bp.get(key), ap.get(key)), 'EXTERNAL_PROFILE_DRIFT');
   const aclRows = snapshot => indexed(snapshot.acl, row => {
     obj(row, 'path identity sddl'); scoped(row.path);
-    need(/^[a-f0-9]{8}:[a-f0-9]{16}$/u.test(row.identity) && /O:.+G:.+D:/u.test(text(row.sddl)), 'ACL_BASELINE');
+    need(/^[a-f0-9]{8}:[a-f0-9]{16}$/u.test(row.identity) && validSddl(row.sddl), 'ACL_BASELINE');
     return scoped(row.path);
   });
   const ba = aclRows(before), aa = aclRows(after);
@@ -211,49 +219,55 @@ export function verifyPostcheck(spec, evidence) {
   const expectedResiduals = new Map([...leasePaths.keys()].map(p => [`lease:${p}`, true]).concat([...journalPaths.keys()].map(p => [`journal:${p}`, true])));
   sameSet(expectedResiduals, residuals(before), 'RESIDUAL_COVERAGE'); sameSet(expectedResiduals, residuals(after), 'RESIDUAL_COVERAGE');
   const restart = obj(evidence.restart, 'fromSession toSession workspaceId releaseId filesBefore filesAfter access recovery');
-  need(restart.fromSession !== restart.toSession && sessions.has(restart.fromSession) && sessions.has(restart.toSession), 'RESTART_BINDING');
-  need(restart.workspaceId === spec.workspaceId && restart.releaseId === spec.releaseId, 'REOPEN_IDENTITY');
-  const old = sessions.get(restart.fromSession), fresh = sessions.get(restart.toSession);
-  const freshBirth = utc(fresh.root.startedUtc);
-  need(identity(old.root) !== identity(fresh.root), 'RESTART_PROCESS');
-  for (const [id, p] of processes) if (sessionOf(id) === old.id) need(p.exit < freshBirth, 'OLD_CHILD_AT_RESTART');
-  const fb = pins(restart.filesBefore), fa = pins(restart.filesAfter);
-  sameSet(fb, fa, 'REOPEN_FILES');
-  for (const [key, p] of fb) need(eq(p, fa.get(key)), 'REOPEN_FILE_DRIFT');
-  const refused = (proof, codes) => {
-    obj(proof, 'ok error'); obj(proof.error, 'code');
-    need(proof.ok === false && codes.includes(proof.error.code), 'OLD_GRANT_NOT_REFUSED');
-  };
-  const access = obj(restart.access, 'grantFingerprint issuedUtc positiveReadUtc positiveReleaseId positiveBodySha256 refusedUtc response');
-  sha(access.grantFingerprint); sha(access.positiveBodySha256);
-  need(access.positiveReleaseId === spec.releaseId && utc(access.issuedUtc) >= utc(old.root.startedUtc) && utc(access.issuedUtc) <= utc(access.positiveReadUtc) &&
-    utc(access.positiveReadUtc) < processes.get(identity(old.root)).exit && freshBirth <= utc(access.refusedUtc) && utc(access.refusedUtc) < processes.get(identity(fresh.root)).exit, 'ACCESS_RESTART_ORDER');
-  refused(access.response, ['PATH_REVOKED']);
-  const recovery = obj(restart.recovery, 'grantFingerprint oldClientTokenFingerprint newClientTokenFingerprint confirmedUtc refusedUtc response');
-  for (const key of ['grantFingerprint', 'oldClientTokenFingerprint', 'newClientTokenFingerprint']) sha(recovery[key]);
-  need(recovery.oldClientTokenFingerprint !== recovery.newClientTokenFingerprint, 'SAME_TOKEN_REPLAY_NOT_REFUSAL');
-  need(utc(recovery.confirmedUtc) >= utc(old.root.startedUtc) && utc(recovery.confirmedUtc) < processes.get(identity(old.root)).exit &&
-    utc(recovery.refusedUtc) >= freshBirth && utc(recovery.refusedUtc) < processes.get(identity(fresh.root)).exit, 'RECOVERY_RESTART_ORDER');
-  refused(recovery.response, ['SENSITIVE_RECOVERY_GRANT_UNKNOWN']);
+  verifyRestart(spec,restart,{need,obj,list,indexed,sameSet,text,sha,utc,identity,scoped,sessions,processes,sessionOf,eq,jobEvidence});
+  const inventory=indexed(nonempty(spec.processInventory),p=>{
+    obj(p,'sessionId process parent role');
+    need(sessions.has(p.sessionId) && ['main','native-host','worker','helper'].includes(p.role),'PROCESS_INVENTORY');
+    return identity(p.process);
+  });
+  sameSet(inventory,processes,'PROCESS_INVENTORY');
+  for(const [id,p] of inventory) need(sessionOf(id)===p.sessionId && processes.get(id).parent===(p.parent===null?null:identity(p.parent)) &&
+    (p.role==='main')===rootIds.has(id),'PROCESS_INVENTORY');
+  for(const j of jobs.values()) need(inventory.get(identity(j.host)).role==='native-host' && inventory.get(identity(j.worker)).role==='worker','PROCESS_INVENTORY');
+  sameSet(indexed([...jobs.values()],j=>identity(j.host)),new Map([...inventory].filter(([,p])=>p.role==='native-host')),'PROCESS_INVENTORY');
+  sameSet(indexed([...jobs.values()],j=>identity(j.worker)),new Map([...inventory].filter(([,p])=>p.role==='worker')),'PROCESS_INVENTORY');
+  obj(spec.processEvidence,'eventCount sha256');sha(spec.processEvidence.sha256);sha(coverage.rawEventSha256);
+  need(spec.processEvidence.eventCount===evidence.processEvents.length && coverage.rawEventCount===spec.processEvidence.eventCount &&
+    spec.processEvidence.sha256===coverage.rawEventSha256 && processEventDigest(evidence.processEvents)===coverage.rawEventSha256,'RAW_EVENT_INTEGRITY');
   obj(evidence.receipts, 'tasksAbsent windowClosed proves');
   need(evidence.receipts.proves === 'SCOPED_ONLY' && typeof evidence.receipts.tasksAbsent === 'boolean' && typeof evidence.receipts.windowClosed === 'boolean', 'RECEIPT_SCOPE');
   need(eq(evidence.scenarioCoverage, {normalExit:true,cancel:'NOT_COVERED',abnormalExit:'NOT_COVERED',powerLoss:'NOT_COVERED'}), 'SCENARIO_OVERCLAIM');
   need(eq(evidence.productDeletion, {status:'NOT_COVERED',source:'docs/项目进度看板.md#WB08-DELETE-HANDOFF'}), 'DELETION_OVERCLAIM');
-  return {schemaVersion:1,run:spec.run,status:'SCOPED_NORMAL_EXIT_VERIFIED',sessions:sessions.size,processes:processes.size,jobs:jobs.size,
+  return {schemaVersion:2,run:spec.run,status:'SCOPED_NORMAL_EXIT_VERIFIED',sessions:sessions.size,processes:processes.size,jobs:jobs.size,
     aclPaths:acls.size,excludedProfiles:excluded.size,formalAcceptance:false,productDeletion:'NOT_COVERED',abnormalExit:'NOT_COVERED',powerLoss:'NOT_COVERED'};
 }
 
 // Hash-bound, explicit local bundle only. Refuse traversal/reparse aliases and
 // never write reports over inputs or historic archives. stdout is metadata only.
 export function verifyBundle(bundlePath) {
-  const root = path.dirname(realpathSync(bundlePath));
+  const plain = filename => {
+    need(typeof filename==='string' && path.isAbsolute(filename) && !filename.split(/[\\/]/u).some(p=>p==='.'||p==='..'),'BUNDLE_PATH');
+    if(process.platform==='win32')boundPath(filename);
+    const absolute=path.normalize(filename), fold=p=>process.platform==='win32'?p.toLowerCase():p;
+    need(fold(absolute)===fold(filename),'BUNDLE_PATH');
+    let cursor=path.parse(absolute).root;
+    for(const component of absolute.slice(cursor.length).split(path.sep)) {
+      cursor=path.join(cursor,component);
+      const info=lstatSync(cursor);
+      need(!info.isSymbolicLink() && fold(realpathSync(cursor))===fold(cursor),'BUNDLE_REPARSE');
+      if(cursor===absolute)need(info.isFile() && info.nlink===1,'BUNDLE_REPARSE');
+      else need(info.isDirectory(),'BUNDLE_REPARSE');
+    }
+    return absolute;
+  };
+  bundlePath=plain(bundlePath);
+  const root = path.dirname(bundlePath);
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8').replace(/^\uFEFF/u, ''));
   obj(bundle, 'spec evidence');
   const load = ref => {
     obj(ref, 'file sha256'); sha(ref.sha256);
     need(/^[a-z0-9][a-z0-9._-]*\.json$/iu.test(ref.file), 'BUNDLE_PATH');
-    const target = path.join(root, ref.file);
-    need(lstatSync(target).isFile() && !lstatSync(target).isSymbolicLink() && realpathSync(target) === target, 'BUNDLE_REPARSE');
+    const target = plain(path.join(root, ref.file));
     const bytes = readFileSync(target);
     need(createHash('sha256').update(bytes).digest('hex') === ref.sha256, 'EVIDENCE_HASH');
     return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/u, ''));

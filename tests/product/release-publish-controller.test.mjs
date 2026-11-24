@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -46,14 +46,18 @@ async function publishFixture(t, { changedPreview = false, changedPlan = false,
     },
     async handle() { throw Error('unexpected'); },
   }, planJob });
-  const planned = await plan.plan({ protocolVersion: 1, requestId: RELEASE,
-    action: 'release.plan', workspaceId: CASE,
-    expectedPreviewDigest: DIGEST }, () => true);
-  assert.equal(planned.ok, true);
-  const request = { protocolVersion: 1, requestId: RELEASE,
-    action: 'release.publish', workspaceId: CASE,
-    releaseId: planned.result.releaseId, planDigest: planned.result.planDigest,
-    expectedPreviewDigest: DIGEST, reviewer: '律师', clientToken: RELEASE };
+  async function issue() {
+    const requestId = randomUUID();
+    const planned = await plan.plan({ protocolVersion: 1, requestId,
+      action: 'release.plan', workspaceId: CASE,
+      expectedPreviewDigest: readiness.previewDigest }, () => true);
+    assert.equal(planned.ok, true);
+    return { protocolVersion: 1, requestId,
+      action: 'release.publish', workspaceId: CASE,
+      releaseId: planned.result.releaseId, planDigest: planned.result.planDigest,
+      expectedPreviewDigest: readiness.previewDigest, reviewer: '律师', clientToken: requestId };
+  }
+  const request = await issue();
   const caseController = {
     async withReleasePointerScope(workspaceId, operation) {
       assert.equal(workspaceId, CASE);
@@ -83,12 +87,16 @@ async function publishFixture(t, { changedPreview = false, changedPlan = false,
     plan, planJob, publishJob: async (input) => {
       events.push('publish-job');
       if (failBeforeWriteOnce) { failBeforeWriteOnce = false; throw Error('not started'); }
+      const version = join(disk.publishRoot, 'versions', input.releaseId);
+      await mkdir(version);
+      await writeFile(join(version, 'synthetic.md'), readiness.previewDigest, { flag: 'wx' });
       await writeFile(join(disk.publishRoot, 'current.json'), pointerBytes({
         releaseId: input.releaseId, manifestSha256: DIGEST }));
       return { current: { releaseId: input.releaseId,
         manifestSha256: DIGEST }, reached: [] };
     } });
-  return { controller, request, events, plan };
+  return { controller, request, events, plan, issue, publishRoot: disk.publishRoot,
+    editReview: () => { readiness.previewDigest = C; } };
 }
 
 test('publish rederives and consumes an issued plan before starting the writer', async t => {
@@ -133,6 +141,31 @@ test('changed preview or provenance fails before the external writer', async t =
       ? { code: 'INVALID_RESPONSE' } : { code: 'SENSITIVE_RELEASE_PLAN_STALE' });
     assert.equal(f.events.includes('publish-job'), false);
   }
+});
+
+test('after V1, a review edit rejects the unused stale plan and fresh confirmation writes a separate V2', async t => {
+  const f = await publishFixture(t);
+  const signal = new AbortController().signal;
+  assert.equal((await f.controller.publish(f.request, signal)).ok, true);
+  const v1 = join(f.publishRoot, 'versions', f.request.releaseId, 'synthetic.md');
+  const firstBytes = await readFile(v1);
+  const pointer = join(f.publishRoot, 'current.json');
+  const firstPointer = await readFile(pointer);
+  const stale = await f.issue();
+  f.editReview();
+  await assert.rejects(() => f.controller.publish(stale, signal), { code: 'SENSITIVE_RELEASE_PLAN_STALE' });
+  assert.deepEqual(await readFile(pointer), firstPointer);
+  assert.equal(f.events.filter(event => event === 'publish-job').length, 1);
+
+  const fresh = await f.issue();
+  assert.notEqual(fresh.expectedPreviewDigest, stale.expectedPreviewDigest);
+  assert.notEqual(fresh.planDigest, stale.planDigest);
+  assert.notEqual(fresh.releaseId, f.request.releaseId);
+  assert.equal((await f.controller.publish(fresh, signal)).ok, true);
+  assert.equal(JSON.parse(await readFile(pointer, 'utf8')).releaseId, fresh.releaseId);
+  assert.equal(await readFile(join(f.publishRoot, 'versions', fresh.releaseId, 'synthetic.md'), 'utf8'), C);
+  assert.deepEqual(await readFile(v1), firstBytes);
+  assert.equal(f.events.filter(event => event === 'publish-job').length, 2);
 });
 
 test('a missing independently observed pointer remains indeterminate', async t => {

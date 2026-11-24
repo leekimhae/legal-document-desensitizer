@@ -100,9 +100,12 @@ app.whenReady().then(async () => {
     await measure(selector, 'selected after click');
     await run(`document.querySelector(${JSON.stringify(selector)}).blur()`);
     await measure(selector, 'selected after blur');
-    const other = `.release-tabs button:nth-child(${index === 1 ? 2 : 1})`;
-    const unselected = await measure(other, 'unselected', false);
-    if (unselected.color === 'rgb(255, 255, 255)') failures.push({ selector: other, reason: 'unselected button must retain readable default text' });
+    for (const otherIndex of [1, 2, 3, 4].filter(value => value !== index)) {
+      const other = `.release-tabs button:nth-child(${otherIndex})`;
+      const unselected = await measure(other, 'unselected', false);
+      if (unselected.color !== 'rgb(0, 80, 125)')
+        failures.push({ selector: other, reason: 'unselected button must retain the default blue text' });
+    }
   }
   for (const id of ['recognition', 'review', 'manual', 'region-action', 'pressed', 'document', 'offset', 'index']) {
     await measure(`#${id}`, 'dark action or persistent selection');

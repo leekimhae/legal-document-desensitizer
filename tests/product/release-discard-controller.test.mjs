@@ -34,7 +34,24 @@ test('explicit discard leaves current pointer and version set unchanged', async 
   const { controller, calls } = fixture();
   const answer = await controller.discard(request, new AbortController().signal);
   assert.equal(answer.ok, true);
+  assert.equal(answer.result.pointerRepaired, false);
+  assert.deepEqual(answer.result.actions, ['nothing-to-do']);
   assert.deepEqual(calls, [{ workspaceId: 'case-a', adopt: false }]);
+});
+
+test('discard acknowledges removal of named staging while preserving current and both formed versions', async () => {
+  const job = randomUUID();
+  const published = { releaseId, manifestSha256: 'a'.repeat(64) };
+  const { controller } = fixture({ recoverJob: async (input) => {
+    assert.deepEqual(input, { workspaceId: 'case-a', adopt: false });
+    return { pointerRepaired: false, current: published,
+      actions: [`removed-staging:${job}`], unreferenced: [candidate] };
+  } });
+  const answer = await controller.discard(request, new AbortController().signal);
+  assert.equal(answer.ok, true);
+  assert.equal(answer.result.pointerRepaired, false);
+  assert.deepEqual(answer.result.current, published);
+  assert.deepEqual(answer.result.unreferenced, [candidate]);
 });
 
 test('discard refuses an altered pointer and a missing version after recovery', async () => {

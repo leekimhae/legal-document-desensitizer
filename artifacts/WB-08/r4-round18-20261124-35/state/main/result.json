@@ -1,0 +1,46 @@
+{
+    "run":  "r4-round18-20261124-35",
+    "requests":  60,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  7216,
+                                         "startedUtc":  "2026-11-24T03:53:01.9583500Z",
+                                         "exitUtc":  "2026-11-24T04:17:24.6684018Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "step05-render",
+                  "phase":  "preview-settle",
+                  "code":  "R18_UI_SUBPHASE_EXCEPTION",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "previewAlertCount":  0,
+                                              "previewBusy":  true,
+                                              "previewControlEnabled":  false,
+                                              "previewResultShown":  false
+                                          }
+              },
+    "protection":  {
+                       "status":  "MATCH",
+                       "rawUnchanged":  true,
+                       "routeRecordsPassed":  true,
+                       "removedDirectories":  0,
+                       "removedFiles":  0
+                   },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

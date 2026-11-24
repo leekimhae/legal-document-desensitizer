@@ -1,5 +1,7 @@
 // Metadata projections of actual Main calls: raw secrets/body never belong here.
 import path from 'node:path';
+import { publishedMaterialPath } from './publication-path.mjs';
+import { mappingHeadFacts } from './mapping-head.mjs';
 export function verifyRestart(spec, restart, context) {
   const {need,obj,list,indexed,sameSet,text,sha,utc,identity,scoped,sessions,processes,sessionOf,eq} = context;
   obj(spec.storage, 'caseRoot publishRoot inputRoot');
@@ -13,17 +15,19 @@ export function verifyRestart(spec, restart, context) {
     const archived=path.win32.relative(spec.storage.caseRoot+'\\01_原始材料',m.archivedPath).split('\\');
     need(archived.length===2 && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/iu.test(archived[0]) &&
       archived[1].startsWith(m.materialId+'.') && /^\.(?:txt|docx|html?|pdf)$/iu.test(archived[1].slice(m.materialId.length)),'MATERIAL_PATH');
-    need(m.publishedPath === path.win32.join(spec.storage.publishRoot,'versions',spec.releaseId,'documents',m.materialId+'.md'), 'MATERIAL_PATH');
+    need(m.publishedPath === path.win32.join(spec.storage.publishRoot,publishedMaterialPath(spec.releaseId,m.materialId)), 'MATERIAL_PATH');
     return m.materialId;
   });
   need(materials.size === 6, 'MATERIAL_COVERAGE');
   const expected = new Map();
+  const mapping=mappingHeadFacts(spec.mappingActivation,spec.workspaceId,spec.storage.caseRoot);
+  for(const observed of [restart.mappingBefore,restart.mappingAfter]) need(eq(mapping,mappingHeadFacts(observed,spec.workspaceId,spec.storage.caseRoot)),'MAPPING_HEAD_DRIFT');
   const fixed = {
     activation:p=>p === path.win32.join(spec.storage.publishRoot,'current.json') ||
       p.startsWith(spec.storage.publishRoot+'\\activation-v2\\successors\\') && /^next-[a-f0-9]{64}\.json$/u.test(p.slice((spec.storage.publishRoot+'\\activation-v2\\successors\\').length)),
     'release-manifest':p=>p===path.win32.join(spec.storage.publishRoot,'versions',spec.releaseId,'manifest.json'),
     'signature-ledger':p=>p===path.win32.join(spec.storage.caseRoot,'04_审计与恢复','release-signatures.jsonl'),
-    mapping:p=>p===path.win32.join(spec.storage.caseRoot,'03_实体与映射','mapping.json'),
+    ...Object.fromEntries(Object.entries(mapping).map(([name,fact])=>[name,p=>p===fact.path])),
     'recovered-mapping':p=>p===path.win32.join(spec.storage.caseRoot,'04_审计与恢复','recovered-mapping.json'),
     'recovery-audit':p=>p===path.win32.join(spec.storage.caseRoot,'04_审计与恢复','audit-log.jsonl'),
   };
@@ -37,6 +41,7 @@ export function verifyRestart(spec, restart, context) {
   for (const [name, matches] of Object.entries(fixed)) {
     const p=frozen.get(name); need(p && p.materialId===null && matches(p.path), 'REQUIRED_RESTART_FILE');expected.set(name,p);
   }
+  for(const [name,fact] of Object.entries(mapping)) need(frozen.get(name).bytes===fact.bytes && frozen.get(name).sha256===fact.sha256,'MAPPING_PIN_BINDING');
   for (const m of materials.values()) for (const kind of ['source','archived','published']) {
     const name=kind+':'+m.materialId, p=frozen.get(name), published=kind==='published';
     need(p && p.materialId===m.materialId && p.path===m[kind==='source'?'sourcePath':kind==='archived'?'archivedPath':'publishedPath'] &&
@@ -80,7 +85,7 @@ export function verifyRestart(spec, restart, context) {
   need(positive.request.path===spec.accessPath && denied.request.path===spec.accessPath &&
     positive.request.grantFingerprint===grant.response.grantFingerprint && denied.request.grantFingerprint===grant.response.grantFingerprint,'ACCESS_REQUEST_BINDING');
   const material=[...frozen.values()].find(p=>p.name.startsWith('published:') &&
-    'versions/'+spec.releaseId+'/documents/'+p.materialId+'.md'===spec.accessPath);
+    publishedMaterialPath(spec.releaseId,p.materialId)===spec.accessPath);
   need(material,'ACCESS_PATH');
   obj(positive.response,'requestId ok releaseId bodyBytes bodySha256');
   need(positive.response.ok===true && positive.response.releaseId===spec.releaseId && positive.response.bodyBytes===material.bytes && positive.response.bodySha256===material.sha256,'POSITIVE_READ_BINDING');

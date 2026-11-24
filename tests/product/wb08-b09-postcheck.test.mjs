@@ -7,7 +7,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { boundPath, processEventDigest, verifyBundle, verifyPostcheck } from '../../tools/wb08/b09/verify-postcheck.mjs';
-import { validSddl } from '../../tools/wb08/b09/sddl.mjs';
+import { validSddl, parseSddlSids } from '../../tools/wb08/b09/sddl.mjs';
+import { publishedMaterialPath } from '../../tools/wb08/b09/publication-path.mjs';
+import { mappingHeadFacts } from '../../tools/wb08/b09/mapping-head.mjs';
+import { publishedMaterialPath as productMaterialPath } from '../../desktop/renderer/src/publication-view.ts';
+import { recordBytes, actionResource } from '../../desktop/shared/activation-contract.ts';
 
 const verifier = fileURLToPath(new URL('../../tools/wb08/b09/verify-postcheck.mjs', import.meta.url));
 const library = fileURLToPath(new URL('../../tools/wb08/b09/capture-state.ps1', import.meta.url));
@@ -20,7 +24,7 @@ const renumber = f => f.evidence.processEvents.forEach((e,i)=>{e.seq=i+1;});
 
 test('complete synthetic evidence proves only scoped normal exit and preserves historical profile',()=>{
   const result=verify(fixture());
-  assert.deepEqual(result,{schemaVersion:2,run:'b09-synthetic-only',status:'SCOPED_NORMAL_EXIT_VERIFIED',sessions:2,processes:5,jobs:1,
+  assert.deepEqual(result,{schemaVersion:2,runSha256:digest('b09-synthetic-only'),status:'SCOPED_NORMAL_EXIT_VERIFIED',sessions:2,processes:5,jobs:1,
     aclPaths:2,excludedProfiles:1,formalAcceptance:false,productDeletion:'NOT_COVERED',abnormalExit:'NOT_COVERED',powerLoss:'NOT_COVERED'});
 });
 
@@ -33,7 +37,67 @@ test('C02 report links real evidence and retains UNKNOWN and independent deletio
   assert.match(board,/WB08-DELETE-HANDOFF[^\n]+待补证/u);
 });
 
+test('synchronous publishedMaterialPath agrees with real renderer for Unicode byte lengths and release scoping',async()=>{
+  const f=fixture();for(const release of [f.spec.releaseId,'12345678-1234-4234-8234-123456789abc'])for(const id of [...f.spec.materials.map(m=>m.materialId),'合成-案卷-𠀀','']) {
+    assert.equal(publishedMaterialPath(release,id),await productMaterialPath(release,id));
+  }
+});
+test('R4-37 six archived publication paths match product derivation, never raw import UUID',async()=>{
+  const base=new URL('../../artifacts/WB-08/r4-round18-20261124-37/state/main/',import.meta.url);
+  const imported=JSON.parse(readFileSync(new URL('step01-materials.json',base),'utf8'));
+  const pinned=JSON.parse(readFileSync(new URL('publication-v1-verified-pins.json',base),'utf8'));
+  const bodies=new Set(pinned.body.map(p=>'versions/'+pinned.releaseId+'/'+p.path));assert.equal(bodies.size,6);
+  for(const m of imported.materials){const derived=publishedMaterialPath(pinned.releaseId,m.materialId);assert.equal(derived,await productMaterialPath(pinned.releaseId,m.materialId));assert.ok(bodies.has(derived));assert.equal(bodies.has('versions/'+pinned.releaseId+'/documents/'+m.materialId+'.md'),false);}
+});
+test('v2 mapping pins select the activated vault.seal object and real recovery-after-reopen paths',()=>{
+  const f=fixture(),chain=f.spec.mappingActivation.records,head=chain.at(-1),pins=new Map(f.spec.restartFiles.map(p=>[p.name,p]));
+  assert.equal(actionResource(head.object.containerAction),'mapping');
+  assert.equal(pins.get('mapping').path,path.win32.join(f.spec.storage.caseRoot,'04_审计与恢复','state-v2','mapping','objects',head.object.generationId,'container.json'));
+  assert.equal(pins.get('mapping').sha256,head.object.sha256);assert.equal(pins.get('mapping-activation').sha256,digest(recordBytes(head)));
+  const recovery=JSON.parse(readFileSync(new URL('../../artifacts/WB-08/r4-round18-20261124-37/state/main/recovery-after-reopen.json',import.meta.url),'utf8'));
+  assert.equal(pins.get('recovered-mapping').path,path.win32.join(f.spec.storage.caseRoot,recovery.restored.path));
+  assert.equal(pins.get('recovery-audit').path,path.win32.join(f.spec.storage.caseRoot,recovery.audit.path));
+});
+test('multi-generation mapping chain selects the final activated object, not the first surviving one',()=>{
+  const f=fixture(),previous=f.spec.mappingActivation.records[0];
+  const last={...structuredClone(previous),sequence:2,predecessorDigest:digest(recordBytes(previous)),operationId:'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    object:{...previous.object,generationId:'dddddddd-dddd-4ddd-8ddd-dddddddddddd',sha256:'f'.repeat(64)}};
+  f.spec.mappingActivation.records.push(last);
+  const facts=mappingHeadFacts(f.spec.mappingActivation,f.spec.workspaceId,f.spec.storage.caseRoot);
+  assert.ok(facts.mapping.path.endsWith('dddddddd-dddd-4ddd-8ddd-dddddddddddd\\container.json'));assert.equal(facts['mapping-activation'].sha256,digest(recordBytes(last)));
+  for(const p of f.spec.restartFiles)if(facts[p.name])Object.assign(p,facts[p.name]);
+  for(const key of ['mappingBefore','mappingAfter'])f.evidence.restart[key]=structuredClone(f.spec.mappingActivation);
+  for(const key of ['filesBefore','filesAfter'])f.evidence.restart[key]=structuredClone(f.spec.restartFiles);
+  assert.equal(verify(f).status,'SCOPED_NORMAL_EXIT_VERIFIED');
+});
+test('parsed canonical SID set is exact and expands supported well-known aliases',()=>{
+  assert.deepEqual(parseSddlSids('O:SYG:BAD:(A;;FA;;;'+sid+'0)'),new Set(['S-1-5-18','S-1-5-32-544',sid+'0']));
+  const f=fixture();for(const snap of [f.evidence.before,f.evidence.after])snap.acl[0].sddl+='(A;;FA;;;'+sid+'0)';
+  assert.equal(verify(f).status,'SCOPED_NORMAL_EXIT_VERIFIED');
+});
+test('stdoutRunField valid-character sentinel is represented only by runSha256 in result and CLI',t=>{
+  const sentinel='SYNTHETIC_PRIVACY_SENTINEL',f=fixture();f.spec.run=sentinel;f.evidence.run=sentinel;
+  const value=verify(f);assert.equal(value.runSha256,digest(sentinel));assert.equal(Object.hasOwn(value,'run'),false);assert.equal(JSON.stringify(value).includes(sentinel),false);
+  const {target}=bundle(temp(t),f),result=spawnSync(process.execPath,[verifier,'--bundle',target],{encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);assert.equal(result.stdout.includes(sentinel),false);assert.deepEqual(JSON.parse(result.stdout),value);
+});
 const reviewNegatives = [
+  ['raw import UUID cannot masquerade as published document ID',f=>{const m=f.spec.materials[0];m.publishedPath=path.win32.join(f.spec.storage.publishRoot,'versions',f.spec.releaseId,'documents',m.materialId+'.md');
+    for(const rows of [f.spec.restartFiles,f.evidence.restart.filesBefore,f.evidence.restart.filesAfter])rows.find(p=>p.name==='published:'+m.materialId).path=m.publishedPath;
+    f.spec.accessPath='versions/'+f.spec.releaseId+'/documents/'+m.materialId+'.md';f.evidence.restart.access.positiveRead.request.path=f.spec.accessPath;f.evidence.restart.access.refusedRead.request.path=f.spec.accessPath;
+  },'MATERIAL_PATH'],
+  ['legacy mapping.json cannot masquerade as active vault.seal generation',f=>{for(const rows of [f.spec.restartFiles,f.evidence.restart.filesBefore,f.evidence.restart.filesAfter])rows.find(p=>p.name==='mapping').path=path.win32.join(f.spec.storage.caseRoot,'03_实体与映射','mapping.json');},'REQUIRED_RESTART_FILE'],
+  ['mapping activation from another workspace',f=>{f.spec.mappingActivation.format.workspaceId='cccccccc-cccc-4ccc-8ccc-cccccccccccc';},'MAPPING_ACTIVATION'],
+  ['mapping genesis link omitted or forged',f=>{f.spec.mappingActivation.records[0].predecessorDigest='0'.repeat(64);},'MAPPING_ACTIVATION'],
+  ['mapping active generation drift cannot hide behind preserved old pin',f=>{f.evidence.restart.mappingAfter.records[0].object.generationId='cccccccc-cccc-4ccc-8ccc-cccccccccccc';},'MAPPING_HEAD_DRIFT'],
+  ['mapping container pin must match activated object digest',f=>{for(const rows of [f.spec.restartFiles,f.evidence.restart.filesBefore,f.evidence.restart.filesAfter])rows.find(p=>p.name==='mapping').sha256='0'.repeat(64);},'MAPPING_PIN_BINDING'],
+  ['mapping pin cannot select a different inactive surviving object',f=>{for(const rows of [f.spec.restartFiles,f.evidence.restart.filesBefore,f.evidence.restart.filesAfter]){const p=rows.find(p=>p.name==='mapping');p.path=p.path.replace('88888888-8888-4888-8888-888888888888','cccccccc-cccc-4ccc-8ccc-cccccccccccc');}},'REQUIRED_RESTART_FILE'],
+  ['recovery output must retain actual recovery-after-reopen relative path',f=>{f.spec.restartFiles.find(p=>p.name==='recovered-mapping').path=path.win32.join(f.spec.storage.caseRoot,'03_实体与映射','recovered-mapping.json');},'REQUIRED_RESTART_FILE'],
+  ['noncanonicalSid: ACE subauthority leading zero',f=>{for(const snap of [f.evidence.before,f.evidence.after])snap.acl[0].sddl+='(A;;FA;;;'+sid.slice(0,-1)+'07)';},'ACL_BASELINE'],
+  ['noncanonicalSid: owner leading zero',f=>{for(const snap of [f.evidence.before,f.evidence.after])snap.acl[0].sddl='O:'+sid.slice(0,-1)+'07G:SYD:';},'ACL_BASELINE'],
+  ['noncanonicalSid: group leading zero',f=>{for(const snap of [f.evidence.before,f.evidence.after])snap.acl[0].sddl='O:SYG:'+sid.slice(0,-1)+'07D:';},'ACL_BASELINE'],
+  ['owned SID in owner must be detected by parsed SID set',f=>{for(const snap of [f.evidence.before,f.evidence.after])snap.acl[0].sddl='O:'+sid+'G:SYD:';},'RESIDUAL_SID_ACE'],
+  ['owned SID in group must be detected by parsed SID set',f=>{for(const snap of [f.evidence.before,f.evidence.after])snap.acl[0].sddl='O:SYG:'+sid+'D:';},'RESIDUAL_SID_ACE'],
   ['release path context cannot be dot traversal',f=>{f.spec.releaseId='..';f.evidence.releaseId='..';},'CONTEXT_ID'],
   ['case root cannot name unrelated case',f=>{f.spec.storage.caseRoot=root+'\\unrelated';},'CASE_ROOT'],
   ['archive pin must use original-material layout',f=>{f.spec.materials[0].archivedPath=root+'\\unrelated.txt';},'MATERIAL_PATH'],
@@ -234,7 +298,7 @@ test('CLI missing evidence never passes',t=>{
   const result=spawnSync(process.execPath,[verifier,'--bundle',target],{encoding:'utf8'});
   assert.equal(result.status,1);assert.equal(JSON.parse(result.stdout).status,'POSTCHECK_UNVERIFIED');
 });
-for(const [mode,expected] of [['synthetic',0],['unknown',1],['denied',1],['unbound',1],['native',0],['sid-mismatch',1],['spoof-time',1],['native-wrong-sid',1],['native-final-mismatch',1],['native-junction',1],['native-probe-junction',1],['sid-drift',1]]) {
+for(const [mode,expected] of [['synthetic',0],['unknown',1],['denied',1],['unbound',1],['native',0],['sid-mismatch',1],['spoof-time',1],['native-wrong-sid',1],['native-final-mismatch',1],['native-junction',1],['native-probe-junction',1],['sid-drift',1],['native-missing-drive',1],['native-missing-root',1],['native-file-root',1],['native-reparse-root',1],['native-unbound-probe',1],['native-no-binding',1],['native-release',0],['native-fail-release',1]]) {
   test(`Windows snapshot ${mode} uses only synthetic paths and never turns unknown into absence`,{skip:process.platform!=='win32'},t=>{
     const directory=temp(t),f=fixture();
     // All filesystem paths point to this test's temporary synthetic directory.
@@ -244,10 +308,11 @@ for(const [mode,expected] of [['synthetic',0],['unknown',1],['denied',1],['unbou
     if(mode==='native'){
       const file=path.join(directory,'synthetic-code-file.txt');writeFileSync(file,'synthetic bytes only');spec.aclPaths.push(file);
     }
-    if(['native-junction','native-probe-junction'].includes(mode)){
+    if(['native-junction','native-probe-junction','native-reparse-root'].includes(mode)){
       const alias=path.join(directory,'junction');mkdirSync(path.join(directory,'runtime','child'));
       symlinkSync(path.join(directory,'runtime'),alias,'junction');
       if(mode==='native-junction')spec.aclPaths[0]=path.join(alias,'child');
+      else if(mode==='native-reparse-root')spec.roots.push(alias);
       else spec.jobs[0].profilePath=path.join(alias,'missing');
     }
     if(mode==='unbound')spec.jobs[0].profilePath='C:\\unbound-synthetic\\foreign';
@@ -257,12 +322,18 @@ for(const [mode,expected] of [['synthetic',0],['unknown',1],['denied',1],['unbou
     assert.equal(result.status,expected,result.stdout+'\n'+result.stderr);
     const output=JSON.parse(result.stdout);
     if(expected===0){
-      assert.equal(output.status,'OBSERVED');assert.equal(output.snapshot.profiles.length,2);assert.equal(output.snapshot.acl.length,mode==='native'?3:2);
+      assert.equal(output.status,'OBSERVED');assert.equal(output.rootsReleased,true);
+      if(mode.startsWith('native'))assert.equal(output.bindingClosed,true);
+      if(mode==='native-release')assert.equal(output.heldChecks,2);
+      assert.equal(output.snapshot.profiles.length,2);assert.equal(output.snapshot.acl.length,mode==='native'?3:2);
       const a=Date.parse(output.snapshot.startedUtc),b=Date.parse(output.snapshot.endedUtc);
       assert.ok(started<=a && a<=b && b<=Date.now());assert.match(output.snapshot.userSid,/^S-1-5-21(?:-\d+){4}$/u);
     } else {
       assert.equal(output.status,'FAILED');if(['unbound','sid-mismatch','native-wrong-sid'].includes(mode))assert.equal(output.queries,0);
       if(mode==='spoof-time'){assert.notEqual(output.code,'SPOOF_TIME_ACCEPTED');assert.match(output.code,/Utc/u);}
+      if(['native-missing-drive','native-missing-root','native-file-root','native-reparse-root'].includes(mode))assert.match(output.code,/B09_FROZEN_ROOT_UNAVAILABLE/u);
+      if(['native-no-binding','native-unbound-probe'].includes(mode))assert.match(output.code,/B09_ROOT_UNBOUND/u);
+      if(mode==='native-fail-release'){assert.match(output.code,/SYNTHETIC_NATIVE_PROFILE_FAILURE/u);assert.equal(output.rootsReleased,true);assert.equal(output.bindingClosed,true);}
       if(mode==='native-final-mismatch')assert.match(output.code,/B09_FINAL_PATH/u);
       if(['native-junction','native-probe-junction'].includes(mode))assert.match(output.code,/B09_REPARSE|B09_FINAL_PATH/u);
       if(['sid-mismatch','sid-drift','native-wrong-sid'].includes(mode))assert.match(output.code,/B09_SNAPSHOT_ACCOUNT/u);

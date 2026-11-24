@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validSddl } from './sddl.mjs';
+import { validSddl, validSid, parseSddlSids } from './sddl.mjs';
 import { verifyRestart } from './restart-proof.mjs';
 
 const fail = code => { throw new Error(`B09_${code}`); };
@@ -51,7 +51,7 @@ const candidate = value => {
 export const processEventDigest = events => createHash('sha256').update(JSON.stringify(events)).digest('hex');
 
 export function verifyPostcheck(spec, evidence) {
-  obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc accountSid processInventory processEvidence storage materials restartFiles accessPath');
+  obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc accountSid processInventory processEvidence storage materials restartFiles accessPath mappingActivation');
   need(typeof spec.run === 'string' && /^[a-z0-9][a-z0-9._-]{2,63}$/iu.test(spec.run), 'RUN_ID');
   need(typeof spec.accountSid === 'string' && /^S-1-5-21(?:-\d+){4}$/u.test(spec.accountSid), 'ACCOUNT_SID');
   for(const id of [spec.workspaceId,spec.releaseId])need(typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/iu.test(id),'CONTEXT_ID');
@@ -130,7 +130,7 @@ export function verifyPostcheck(spec, evidence) {
     text(j.jobId); need(sessions.has(j.sessionId), 'JOB_SESSION');
     need(['markitdown', 'mineru'].includes(j.engine), 'UNKNOWN_JOB_ENGINE');
     const prefix = j.engine === 'mineru' ? 'CaseRedactor.Mineru.Job.' : 'CaseRedactor.Job.';
-    need(j.profileName === prefix + j.jobId && /^S-1-15-2(?:-\d+){7}$/u.test(j.sid), 'PROFILE_BINDING');
+    need(j.profileName === prefix + j.jobId && /^S-1-15-2(?:-\d+){7}$/u.test(j.sid) && validSid(j.sid), 'PROFILE_BINDING');
     scoped(j.profilePath);
     const worker = identity(j.worker);
     need(processes.has(worker) && sessionOf(worker) === j.sessionId && !rootIds.has(worker), 'WORKER_UNBOUND');
@@ -154,7 +154,7 @@ export function verifyPostcheck(spec, evidence) {
   need(new Set([...jobs.values()].map(j => identity(j.worker))).size === jobs.size, 'WORKER_ALIAS');
   const excluded = indexed(list(spec.excludedProfiles), p => {
     obj(p, 'profileName sid path ownership'); text(p.profileName);
-    need(typeof p.sid === 'string' && /^S-1-15-2(?:-\d+){7}$/u.test(p.sid), 'PROFILE_BINDING');
+    need(typeof p.sid === 'string' && /^S-1-15-2(?:-\d+){7}$/u.test(p.sid) && validSid(p.sid), 'PROFILE_BINDING');
     need(![...jobs.values()].some(j => j.sid === p.sid || j.profileName === p.profileName), 'PROFILE_ALIAS');
     need(['historical', 'external'].includes(p.ownership), 'UNKNOWN_PROFILE_OWNERSHIP');
     const key = scoped(p.path); need(!expectedProfiles.has(key), 'PROFILE_ALIAS'); return key;
@@ -206,7 +206,8 @@ export function verifyPostcheck(spec, evidence) {
   sameSet(acls, ba, 'ACL_COVERAGE'); sameSet(acls, aa, 'ACL_COVERAGE');
   for (const key of acls.keys()) {
     need(ba.get(key).identity === aa.get(key).identity && ba.get(key).sddl === aa.get(key).sddl, 'ACL_DRIFT');
-    for (const j of jobs.values()) need(!aa.get(key).sddl.includes(j.sid), 'RESIDUAL_SID_ACE');
+    const sids=parseSddlSids(aa.get(key).sddl);
+    for (const j of jobs.values()) need(!sids.has(j.sid), 'RESIDUAL_SID_ACE');
   }
   const residuals = snapshot => indexed(snapshot.residuals, row => {
     obj(row, 'path kind present status');
@@ -218,7 +219,7 @@ export function verifyPostcheck(spec, evidence) {
   });
   const expectedResiduals = new Map([...leasePaths.keys()].map(p => [`lease:${p}`, true]).concat([...journalPaths.keys()].map(p => [`journal:${p}`, true])));
   sameSet(expectedResiduals, residuals(before), 'RESIDUAL_COVERAGE'); sameSet(expectedResiduals, residuals(after), 'RESIDUAL_COVERAGE');
-  const restart = obj(evidence.restart, 'fromSession toSession workspaceId releaseId filesBefore filesAfter access recovery');
+  const restart = obj(evidence.restart, 'fromSession toSession workspaceId releaseId filesBefore filesAfter access recovery mappingBefore mappingAfter');
   verifyRestart(spec,restart,{need,obj,list,indexed,sameSet,text,sha,utc,identity,scoped,sessions,processes,sessionOf,eq,jobEvidence});
   const inventory=indexed(nonempty(spec.processInventory),p=>{
     obj(p,'sessionId process parent role');
@@ -238,7 +239,7 @@ export function verifyPostcheck(spec, evidence) {
   need(evidence.receipts.proves === 'SCOPED_ONLY' && typeof evidence.receipts.tasksAbsent === 'boolean' && typeof evidence.receipts.windowClosed === 'boolean', 'RECEIPT_SCOPE');
   need(eq(evidence.scenarioCoverage, {normalExit:true,cancel:'NOT_COVERED',abnormalExit:'NOT_COVERED',powerLoss:'NOT_COVERED'}), 'SCENARIO_OVERCLAIM');
   need(eq(evidence.productDeletion, {status:'NOT_COVERED',source:'docs/项目进度看板.md#WB08-DELETE-HANDOFF'}), 'DELETION_OVERCLAIM');
-  return {schemaVersion:2,run:spec.run,status:'SCOPED_NORMAL_EXIT_VERIFIED',sessions:sessions.size,processes:processes.size,jobs:jobs.size,
+  return {schemaVersion:2,runSha256:createHash('sha256').update(spec.run,'utf8').digest('hex'),status:'SCOPED_NORMAL_EXIT_VERIFIED',sessions:sessions.size,processes:processes.size,jobs:jobs.size,
     aclPaths:acls.size,excludedProfiles:excluded.size,formalAcceptance:false,productDeletion:'NOT_COVERED',abnormalExit:'NOT_COVERED',powerLoss:'NOT_COVERED'};
 }
 

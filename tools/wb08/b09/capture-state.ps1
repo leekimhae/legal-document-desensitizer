@@ -11,11 +11,13 @@ function Get-B09BoundSnapshot {
  [CmdletBinding()]param([Parameter(Mandatory=$true)]$Spec,[Parameter(Mandatory=$true)]$Provider)
  $started=[DateTime]::UtcNow
  if($Spec.schemaVersion -ne 2 -or $Spec.run -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9._-]{2,63}$' -or $Spec.accountSid -cnotmatch '^S-1-5-21(?:-\d+){4}$' -or @($Spec.roots).Count -lt 1 -or @($Spec.jobs).Count -lt 1 -or @($Spec.aclPaths).Count -lt 1){throw 'B09_SNAPSHOT_SPEC'}
+ $seenRoots=@{}
+ foreach($root in $Spec.roots){Assert-B09Path $root @($root);if($seenRoots.ContainsKey($root)){throw 'B09_DUPLICATE_ROOT'};$seenRoots[$root]=$true}
  $profiles=@();$residuals=@();$acl=@();$seenProfiles=@{};$seenResiduals=@{};$seenAcl=@{}
  foreach($job in $Spec.jobs){
   if($job.engine -cnotin @('markitdown','mineru')){throw 'B09_UNKNOWN_JOB_ENGINE'}
   $prefix=if($job.engine -ceq 'mineru'){'CaseRedactor.Mineru.Job.'}else{'CaseRedactor.Job.'}
-  if($job.profileName -cne ($prefix+$job.jobId) -or $job.sid -cnotmatch '^S-1-15-2(?:-\d+){7}$'){throw 'B09_PROFILE_BINDING'}
+  if($job.profileName -cne ($prefix+$job.jobId) -or $job.sid -cnotmatch '^S-1-15-2(?:-(?:0|[1-9]\d*)){7}$'){throw 'B09_PROFILE_BINDING'}
   $profiles+=@([ordered]@{profileName=$job.profileName;sid=$job.sid;path=$job.profilePath})
   foreach($p in $job.leasePaths){$residuals+=@([ordered]@{path=$p;kind='lease'})}
   foreach($p in $job.journalPaths){$residuals+=@([ordered]@{path=$p;kind='journal'})}
@@ -24,18 +26,22 @@ function Get-B09BoundSnapshot {
  foreach($p in $profiles){Assert-B09Path $p.path $Spec.roots;if($seenProfiles.ContainsKey($p.path)){throw 'B09_DUPLICATE_PROFILE'};$seenProfiles[$p.path]=$true}
  foreach($p in $residuals){Assert-B09Path $p.path $Spec.roots;$key=$p.kind+':'+$p.path;if(!$seenResiduals.ContainsKey($key)){$seenResiduals[$key]=$p}}
  foreach($p in $Spec.aclPaths){Assert-B09Path $p $Spec.roots;if($seenAcl.ContainsKey($p)){throw 'B09_DUPLICATE_ACL'};$seenAcl[$p]=$true}
+ $binding=$null
+ try {
+ $binding=& $Provider.BindRoots @($Spec.roots)
+ if($null -eq $binding){throw 'B09_FROZEN_ROOT_UNAVAILABLE'}
  $userSid=& $Provider.GetUserSid
  if($userSid -isnot [string] -or $userSid -cne $Spec.accountSid){throw 'B09_SNAPSHOT_ACCOUNT'}
  $profileRows=@();$residualRows=@()
  foreach($p in $profiles){
   $registered=& $Provider.ProfileRegistered $p.sid $Spec.accountSid
-  $present=& $Provider.ProbePath $p.path
+  $present=& $Provider.ProbePath $p.path $binding
   if($registered -isnot [bool] -or $present -isnot [bool]){throw 'B09_UNKNOWN_PROFILE'}
   $profileRows+=@([ordered]@{profileName=$p.profileName;sid=$p.sid;path=$p.path;registered=$registered;present=$present;status='OBSERVED'})
  }
- foreach($p in $seenResiduals.Values){$present=& $Provider.ProbePath $p.path;if($present -isnot [bool]){throw 'B09_UNKNOWN_RESIDUAL'};$residualRows+=@([ordered]@{path=$p.path;kind=$p.kind;present=$present;status='OBSERVED'})}
+ foreach($p in $seenResiduals.Values){$present=& $Provider.ProbePath $p.path $binding;if($present -isnot [bool]){throw 'B09_UNKNOWN_RESIDUAL'};$residualRows+=@([ordered]@{path=$p.path;kind=$p.kind;present=$present;status='OBSERVED'})}
  foreach($p in $Spec.aclPaths){
-  $state=& $Provider.ReadAcl $p
+  $state=& $Provider.ReadAcl $p $binding
   if($state.identity -cnotmatch '^[a-f0-9]{8}:[a-f0-9]{16}$'){throw 'B09_ACL_BASELINE'}
   try{$sd=[Security.AccessControl.RawSecurityDescriptor]::new([string]$state.sddl)}catch{throw 'B09_ACL_BASELINE'}
   if($null -eq $sd.Owner -or $null -eq $sd.Group -or $null -eq $sd.DiscretionaryAcl){throw 'B09_ACL_BASELINE'}
@@ -44,11 +50,13 @@ function Get-B09BoundSnapshot {
  if((& $Provider.GetUserSid) -cne $userSid){throw 'B09_SNAPSHOT_ACCOUNT'}
  $ended=[DateTime]::UtcNow
  if($ended -lt $started){throw 'B09_SNAPSHOT_CLOCK'}
- [ordered]@{startedUtc=$started.ToString('o');endedUtc=$ended.ToString('o');userSid=$userSid;profiles=@($profileRows);acl=@($acl);residuals=@($residualRows|Sort-Object kind,path)}
+ $snapshot=[ordered]@{startedUtc=$started.ToString('o');endedUtc=$ended.ToString('o');userSid=$userSid;profiles=@($profileRows);acl=@($acl);residuals=@($residualRows|Sort-Object kind,path)}
+ } finally {if($null -ne $binding){& $Provider.ReleaseRoots $binding}}
+ $snapshot
 }
 function New-B09WindowsProvider {
  if([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT){throw 'B09_WINDOWS_REQUIRED'}
- if(-not ('B09PinnedStateV2' -as [type])){
+ if(-not ('B09PinnedStateV3' -as [type])){
  Add-Type -TypeDefinition @'
 using System;
 using System.IO;
@@ -57,7 +65,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using Microsoft.Win32.SafeHandles;
-public static class B09PinnedStateV2 {
+public static class B09PinnedStateV3 {
  [StructLayout(LayoutKind.Sequential)] struct Info { public uint Attributes; public System.Runtime.InteropServices.ComTypes.FILETIME Creation,Access,Write; public uint Volume,SizeHigh,SizeLow,Links,IndexHigh,IndexLow; }
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern SafeFileHandle CreateFile(string p,uint a,uint s,IntPtr x,uint c,uint f,IntPtr t);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetFileInformationByHandle(SafeFileHandle h,out Info i);
@@ -84,15 +92,40 @@ public static class B09PinnedStateV2 {
    for(int n=0;n<paths.Count;n++) {
     // No FILE_SHARE_DELETE: every checked ancestor remains fixed until final read completes.
     var h=CreateFile(paths[n],acl&&n==paths.Count-1?0x20000u:0u,3,IntPtr.Zero,3,0x02200000,IntPtr.Zero);
-    if(h.IsInvalid){int code=Marshal.GetLastWin32Error();h.Dispose();if(missing&&(code==2||code==3))return held;throw new System.ComponentModel.Win32Exception(code);}
+    if(h.IsInvalid){int code=Marshal.GetLastWin32Error();h.Dispose();if(missing&&held.Count>0&&(code==2||code==3))return held;throw new System.ComponentModel.Win32Exception(code);}
     held.Add(h);Verify(h,paths[n]);
    }
    present=true;return held;
   }catch{Close(held);throw;}
  }
  static void Close(List<SafeFileHandle> held){for(int n=held.Count-1;n>=0;n--)held[n].Dispose();}
- public static bool Probe(string p){bool present;var held=Open(p,false,true,out present);try{return present;}finally{Close(held);}}
- public static string[] Read(string p) {
+ public sealed class BoundRoots : IDisposable {
+  readonly List<SafeFileHandle> held=new List<SafeFileHandle>();
+  readonly Dictionary<string,SafeFileHandle> roots=new Dictionary<string,SafeFileHandle>(StringComparer.OrdinalIgnoreCase);
+  bool disposed;
+  public BoundRoots(string[] paths) {
+   try {
+    if(paths==null||paths.Length==0)throw new IOException("B09_ROOT_UNBOUND");
+    foreach(string p in paths) {
+     bool present;var chain=Open(p,false,false,out present);held.AddRange(chain);
+     var h=chain[chain.Count-1];Info i=Verify(h,p);
+     if(!present||(i.Attributes&0x10)==0)throw new IOException("B09_FROZEN_ROOT_NOT_DIRECTORY");
+     roots.Add(p,h);
+    }
+   }catch(Exception e){Dispose();throw new IOException("B09_FROZEN_ROOT_UNAVAILABLE",e);}
+  }
+  void Guard(string p) {
+   if(disposed||String.IsNullOrEmpty(p)||!String.Equals(Path.GetFullPath(p),p,StringComparison.OrdinalIgnoreCase))throw new IOException("B09_ROOT_UNBOUND");
+   foreach(var root in roots)if(String.Equals(p,root.Key,StringComparison.OrdinalIgnoreCase)||p.StartsWith(root.Key+@"\",StringComparison.OrdinalIgnoreCase)) {
+    Verify(root.Value,root.Key);return;
+   }
+   throw new IOException("B09_ROOT_UNBOUND");
+  }
+  public bool Probe(string p){Guard(p);bool present;var chain=Open(p,false,true,out present);try{return present;}finally{Close(chain);}}
+  public string[] Read(string p){Guard(p);return ReadAcl(p);}
+  public void Dispose(){if(disposed)return;disposed=true;Close(held);held.Clear();roots.Clear();}
+ }
+ static string[] ReadAcl(string p) {
   bool present;var held=Open(p,true,false,out present);
   try {
    var h=held[held.Count-1];Info before=Verify(h,p);
@@ -112,12 +145,14 @@ public static class B09PinnedStateV2 {
 '@
  }
  @{
+  BindRoots={param($Roots)[B09PinnedStateV3+BoundRoots]::new([string[]]$Roots)}
+  ReleaseRoots={param($Binding)$Binding.Dispose()}
   GetUserSid={$identity=[Security.Principal.WindowsIdentity]::GetCurrent();try{$identity.User.Value}finally{$identity.Dispose()}}
-  ProbePath={param($Path)[B09PinnedStateV2]::Probe($Path)}
+  ProbePath={param($Path,$Binding)if($null -eq $Binding){throw 'B09_ROOT_UNBOUND'};$Binding.Probe($Path)}
   ProfileRegistered={param($Sid,$ExpectedUserSid)
    $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
    try{if($identity.User.Value -cne $ExpectedUserSid){throw 'B09_SNAPSHOT_ACCOUNT'}}finally{$identity.Dispose()}
-   if($Sid -cnotmatch '^S-1-15-2(?:-\d+){7}$'){throw 'B09_SID'}
+   if($Sid -cnotmatch '^S-1-15-2(?:-(?:0|[1-9]\d*)){7}$'){throw 'B09_SID'}
    # Explicit HKU account SID, never an unbound Registry.CurrentUser handle.
    $hive=[Microsoft.Win32.Registry]::Users.OpenSubKey($ExpectedUserSid,$false)
    if($null -eq $hive){throw 'B09_ACCOUNT_HIVE_UNAVAILABLE'}
@@ -126,6 +161,6 @@ public static class B09PinnedStateV2 {
     if($null -eq $key){return $false};$key.Dispose();return $true
    }finally{$hive.Dispose()}
   }
-  ReadAcl={param($Path)$r=[B09PinnedStateV2]::Read($Path);@{identity=$r[0];sddl=$r[1]}}
+  ReadAcl={param($Path,$Binding)if($null -eq $Binding){throw 'B09_ROOT_UNBOUND'};$r=$Binding.Read($Path);@{identity=$r[0];sddl=$r[1]}}
  }
 }

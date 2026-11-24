@@ -1,3 +1,8 @@
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { formatBytes, CASE_RESOURCE_KEYS, ACTIVATION_PROTOCOL } from '../../../desktop/shared/activation-contract.ts';
+import { publishedMaterialPath } from '../../../tools/wb08/b09/publication-path.mjs';
+import { mappingHeadFacts } from '../../../tools/wb08/b09/mapping-head.mjs';
 import { processEventDigest } from '../../../tools/wb08/b09/verify-postcheck.mjs';
 export const time = n => `2026-11-24T12:00:${String(n).padStart(2,'0')}Z`;
 export const root = 'C:\\B09-Synthetic';
@@ -27,17 +32,23 @@ export function fixture() {
       leasePaths:[root+'\\case\\.path-lease.json'],journalPaths:[root+'\\runtime\\'+jobId+'.sidecar.json'],aclPaths:[root+'\\runtime',root+'\\case']}],
     aclPaths:[root+'\\runtime',root+'\\case'],excludedProfiles:[{profileName:'historical-only',sid:'S-1-15-2-2-2-3-4-5-6-7',path:root+'\\profiles\\history',ownership:'historical'}],
     storage:{caseRoot:root+'\\case\\aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',publishRoot:root+'\\publish',inputRoot:root+'\\input'},materials:[],restartFiles:[],accessPath:'',processInventory:[],processEvidence:{}};
+  const sha=b=>createHash('sha256').update(b).digest('hex');
+  const format={schemaVersion:2,protocol:ACTIVATION_PROTOCOL,workspaceId:spec.workspaceId,epochId:'66666666-6666-4666-8666-666666666666',rootRole:'case',resourceKeys:[...CASE_RESOURCE_KEYS]};
+  spec.mappingActivation={format,records:[{schemaVersion:2,protocol:ACTIVATION_PROTOCOL,workspaceId:spec.workspaceId,epochId:format.epochId,resourceKey:'mapping',sequence:1,
+    predecessorDigest:sha(`WB05-GENESIS\n${sha(formatBytes(format))}\nmapping`),operationId:'77777777-7777-4777-8777-777777777777',tokenDigest:'9'.repeat(64),requestDigest:'a'.repeat(64),
+    object:{kind:'container',generationId:'88888888-8888-4888-8888-888888888888',bytes:40,sha256:'8'.repeat(64),containerAction:'vault.seal'}}]};
   const pin=(name,path,materialId=null,bytes=10,sha256='c'.repeat(64))=>({name,path,workspaceId:spec.workspaceId,releaseId:spec.releaseId,materialId,bytes,sha256});
   spec.restartFiles=[pin('activation',spec.storage.publishRoot+'\\current.json'),pin('release-manifest',spec.storage.publishRoot+'\\versions\\'+spec.releaseId+'\\manifest.json'),
-    pin('signature-ledger',spec.storage.caseRoot+'\\04_审计与恢复\\release-signatures.jsonl'),pin('mapping',spec.storage.caseRoot+'\\03_实体与映射\\mapping.json'),
+    pin('signature-ledger',spec.storage.caseRoot+'\\04_审计与恢复\\release-signatures.jsonl'),
+    ...Object.entries(mappingHeadFacts(spec.mappingActivation,spec.workspaceId,spec.storage.caseRoot)).map(([name,f])=>pin(name,f.path,null,f.bytes,f.sha256)),
     pin('recovered-mapping',spec.storage.caseRoot+'\\04_审计与恢复\\recovered-mapping.json'),pin('recovery-audit',spec.storage.caseRoot+'\\04_审计与恢复\\audit-log.jsonl')];
   for(let i=1;i<=6;i++) {
     const id='22222222-2222-4222-8222-22222222222'+i;
     const m={materialId:id,sourcePath:spec.storage.inputRoot+'\\'+id+'.txt',archivedPath:spec.storage.caseRoot+'\\01_原始材料\\55555555-5555-4555-8555-555555555555\\'+id+'.txt',
-      publishedPath:spec.storage.publishRoot+'\\versions\\'+spec.releaseId+'\\documents\\'+id+'.md',bytes:20,sha256:'d'.repeat(64),publishedBytes:30,publishedSha256:'e'.repeat(64)};
+      publishedPath:path.win32.join(spec.storage.publishRoot,publishedMaterialPath(spec.releaseId,id)),bytes:20,sha256:'d'.repeat(64),publishedBytes:30,publishedSha256:'e'.repeat(64)};
     spec.materials.push(m);spec.restartFiles.push(pin('source:'+id,m.sourcePath,id,m.bytes,m.sha256),pin('archived:'+id,m.archivedPath,id,m.bytes,m.sha256),pin('published:'+id,m.publishedPath,id,m.publishedBytes,m.publishedSha256));
   }
-  spec.accessPath='versions/'+spec.releaseId+'/documents/'+spec.materials[0].materialId+'.md';
+  spec.accessPath=publishedMaterialPath(spec.releaseId,spec.materials[0].materialId);
   const profile=spec.jobs[0];
   const snapshot=n=>({startedUtc:time(n),endedUtc:time(n),userSid:spec.accountSid,
     profiles:[{profileName:profile.profileName,sid,path:profile.profilePath,registered:false,present:false,status:'OBSERVED'},
@@ -56,7 +67,7 @@ export function fixture() {
     jobs:[{jobId,binding:structuredClone(profile),liveProfile:{profileName:profile.profileName,sid,path:profile.profilePath,registered:true,present:true,status:'OBSERVED',utc:time(4)},
       createdUtc:time(4),preparedUtc:time(4),exitedUtc:time(9),cleanedUtc:time(10),treeReaped:true,runtimeAclRemoved:true,profileDeleted:true}],
     before:snapshot(2),after:snapshot(22),remainingProcesses:[],
-    restart:{fromSession:'original',toSession:'reopened',workspaceId:spec.workspaceId,releaseId:spec.releaseId,filesBefore:structuredClone(spec.restartFiles),filesAfter:structuredClone(spec.restartFiles),
+    restart:{fromSession:'original',toSession:'reopened',workspaceId:spec.workspaceId,releaseId:spec.releaseId,filesBefore:structuredClone(spec.restartFiles),filesAfter:structuredClone(spec.restartFiles),mappingBefore:structuredClone(spec.mappingActivation),mappingAfter:structuredClone(spec.mappingActivation),
       access:{grant:call(1,'original','access.grant',6,{ttlMs:300000,clientTokenFingerprint:'6'.repeat(64)},{ok:true,grantFingerprint:'1'.repeat(64),releaseId:spec.releaseId,manifestSha256:'c'.repeat(64),ttlMs:300000}),
         positiveRead:call(2,'original','access.read',7,{path:spec.accessPath,grantFingerprint:'1'.repeat(64)},{ok:true,releaseId:spec.releaseId,bodyBytes:30,bodySha256:'e'.repeat(64)}),
         refusedRead:call(3,'reopened','access.read',17,{path:spec.accessPath,grantFingerprint:'1'.repeat(64)},{ok:false,error:{code:'PATH_REVOKED'}})},

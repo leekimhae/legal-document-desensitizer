@@ -918,3 +918,18 @@ test('WB-08 reported UI follow-ups remain pending until repair and retest before
   assert.match(wb08, /functionalAcceptance=false/);
   assert.match(acceptance, /`functionalAcceptance=false`/);
 });
+
+test('WB08 closeout plan records five dependent Orca tasks and binds the candidate evidence', () => {
+  const planPath = 'docs/superpowers/plans/2026-11-24-wb08-wb09-closeout.md';
+  const plan = read(planPath);
+  const headings = [...plan.matchAll(/^## (C0[1-5]) · /gm)].map(match => match[1]);
+  assert.deepEqual(headings, ['C01', 'C02', 'C03', 'C04', 'C05']);
+  assert.match(plan, /C03 .*\| C01、C02 \|/);
+  assert.match(plan, /C04 .*\| C01、C02 \|/);
+  assert.match(plan, /C05 .*\| C03、C04 \|/);
+  for (const link of plan.matchAll(/\]\((\.\.\/[^)]+)\)/g))
+    assert.ok(existsSync(resolve(root, dirname(planPath), link[1])), link[1]);
+  const baseline = JSON.parse(read('artifacts/WB-08/r4-round18-20261124-37/state/main/acceptance.json'));
+  assert.ok(plan.includes(baseline.b07.status));
+  assert.ok(read('docs/操作日志.md').includes(planPath.replace('docs/', '')));
+});

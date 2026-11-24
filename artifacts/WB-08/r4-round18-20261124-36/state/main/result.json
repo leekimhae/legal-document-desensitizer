@@ -1,0 +1,62 @@
+{
+    "run":  "r4-round18-20261124-36",
+    "requests":  94,
+    "closes":  [
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  1176,
+                                         "startedUtc":  "2026-11-24T06:17:24.5904384Z",
+                                         "exitUtc":  "2026-11-24T08:47:45.7809540Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   },
+                   {
+                       "status":  "CLOSED",
+                       "closeCalls":  1,
+                       "normalCloseRequested":  true,
+                       "forceUsed":  false,
+                       "exitProof":  {
+                                         "checked":  true,
+                                         "exited":  true,
+                                         "pid":  932,
+                                         "startedUtc":  "2026-11-24T08:47:58.6001610Z",
+                                         "exitUtc":  "2026-11-24T08:48:17.1953523Z",
+                                         "source":  "GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE"
+                                     },
+                       "remainingChecked":  true,
+                       "remaining":  [
+
+                                     ]
+                   }
+               ],
+    "fault":  {
+                  "stage":  "open-recovery",
+                  "phase":  "open-picker",
+                  "code":  "R18_REOPEN_OPEN_PICKER_FAILED",
+                  "exceptionType":  "System.Management.Automation.RuntimeException",
+                  "hresult":  -2146233087,
+                  "readbackDiagnostics":  {
+                                              "uiReadAttempts":  36,
+                                              "uiTransientReads":  36
+                                          }
+              },
+    "protection":  {
+                       "status":  "MATCH",
+                       "rawUnchanged":  true,
+                       "routeRecordsPassed":  true,
+                       "removedDirectories":  0,
+                       "removedFiles":  0
+                   },
+    "protectionUnchanged":  true,
+    "status":  "STOPPED"
+}

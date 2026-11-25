@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB09_CANDIDATE_09_HANDOFF_DRAFT",
+  "snapshotDate": "2026-11-25",
+  "identity": {
+    "candidate": "paddle-20261122-09",
+    "productSourceCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+    "originalZipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30",
+    "originalZipBytes": 553912983,
+    "portableManifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03"
+  },
+  "wb09": {
+    "status": "DRAFT_PENDING_INDEPENDENT_REVIEW",
+    "wb09Signed": false,
+    "independentFinalReview": {
+      "status": "PENDING",
+      "reviewer": "INDEPENDENT_CODEX"
+    }
+  },
+  "baseline": {
+    "r4": "R4-37",
+    "completedCheckpoints": 96,
+    "plannedCheckpoints": 96,
+    "scope": "PLANNED_CHECKPOINTS_ONLY_NOT_FORMAL_ACCEPTANCE",
+    "b07Planned": 0,
+    "b09": "POSTCHECK_UNVERIFIED"
+  },
+  "tracks": {
+    "C01": {
+      "b07": "BACKEND_UNVERIFIED"
+    },
+    "C02": {
+      "b09": "POSTCHECK_UNVERIFIED",
+      "realEtw": "B09_ETW_START_5"
+    },
+    "C03": {
+      "network": "NETWORK_UNVERIFIED",
+      "realDpi": "INSUFFICIENT_EVIDENCE",
+      "chineseInstallation": "KNOWN_LIMITATION_ORIGINAL_REQUIREMENT_UNMET",
+      "originalRequirementMet": false,
+      "environment": {
+        "machine": "DESKTOP-NTBK127",
+        "pythonVersion": "3.10.11",
+        "status": "DEVELOPMENT_DEPENDENCIES_OBSERVED"
+      },
+      "auxiliaryOperations": "INSUFFICIENT_EVIDENCE"
+    },
+    "C04": {
+      "gAllowed": false,
+      "fullAllowed": false,
+      "starts": {
+        "init": 0,
+        "g": 0,
+        "full": 0
+      },
+      "owningGeneration": "UNBOUND",
+      "producerAndResources": "UNBOUND",
+      "c01c02Dependencies": "NOT_CLEARED",
+      "formalPermission": "UNVERIFIED",
+      "formalGAuthorization": "ABSENT",
+      "formalGResult": "NOT_RUN",
+      "formalFullAuthorization": "ABSENT"
+    },
+    "C05": {
+      "internalCandidateEvaluation": {
+        "eligible": true,
+        "status": "ELIGIBLE_FOR_INTERNAL_EVALUATION"
+      },
+      "externalDistribution": {
+        "distributionAllowed": false,
+        "status": "BLOCKED",
+        "unknownGroups": [
+          "PDFIUM_7999_COMPOSITION",
+          "PDFIUM_8149_COMPOSITION",
+          "COBBLE_MAIN_LICENSE",
+          "MARKITDOWN_NOTICE_DELIVERY",
+          "PADDLE_MODEL_LICENSE_BINDING",
+          "MAGIKA_MODEL_NOTICE_DELIVERY",
+          "RUNTIME_NATIVE_COMPOSITION",
+          "NATIVE_PREREQUISITES",
+          "FINAL_NOTICE_OBLIGATIONS"
+        ]
+      },
+      "productionCaseUse": {
+        "productionReady": false,
+        "status": "NOT_AUTHORIZED"
+      }
+    }
+  },
+  "knownLimitations": [
+    {
+      "id": "CHINESE_INSTALL",
+      "status": "KNOWN_LIMITATION_ORIGINAL_REQUIREMENT_UNMET",
+      "originalRequirementMet": false,
+      "requiredInstallPath": "ASCII"
+    },
+    {
+      "id": "GUEST_DEVELOPMENT_DEPENDENCIES",
+      "status": "DEVELOPMENT_DEPENDENCIES_OBSERVED",
+      "machine": "DESKTOP-NTBK127",
+      "pythonVersion": "3.10.11",
+      "cleanEnvironmentVerified": false
+    },
+    {
+      "id": "APPLICATION_NETWORK",
+      "status": "NETWORK_UNVERIFIED",
+      "nativeBoundary": "NATIVE_NO_DIRECT_SEND_TESTED"
+    },
+    {
+      "id": "REAL_DPI",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "scales": [
+        125,
+        150
+      ],
+      "sizes": [
+        "960x640",
+        "1366x768",
+        "1920x1080"
+      ]
+    },
+    {
+      "id": "AUXILIARY_OPERATIONS",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "POWER_LOSS",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "PADDLE_LOGPROBS",
+      "status": "LOGPROBS_UNAVAILABLE",
+      "scoredBlocks": 0
+    },
+    {
+      "id": "LICENSE_COMPOSITION",
+      "status": "UNKNOWN",
+      "groups": [
+        "PDFIUM_7999_COMPOSITION",
+        "PDFIUM_8149_COMPOSITION",
+        "COBBLE_MAIN_LICENSE",
+        "MARKITDOWN_NOTICE_DELIVERY",
+        "PADDLE_MODEL_LICENSE_BINDING",
+        "MAGIKA_MODEL_NOTICE_DELIVERY",
+        "RUNTIME_NATIVE_COMPOSITION",
+        "NATIVE_PREREQUISITES",
+        "FINAL_NOTICE_OBLIGATIONS"
+      ]
+    }
+  ],
+  "openGates": [
+    {
+      "id": "C01_B07_BACKEND",
+      "status": "OPEN"
+    },
+    {
+      "id": "C02_B09_POSTCHECK",
+      "status": "OPEN"
+    },
+    {
+      "id": "C02_REAL_ETW",
+      "status": "OPEN"
+    },
+    {
+      "id": "C03_APPLICATION_NETWORK",
+      "status": "OPEN"
+    },
+    {
+      "id": "C03_REAL_DPI",
+      "status": "OPEN"
+    },
+    {
+      "id": "C03_CHINESE_INSTALL",
+      "status": "OPEN"
+    },
+    {
+      "id": "C03_CLEAN_ENVIRONMENT",
+      "status": "OPEN"
+    },
+    {
+      "id": "C03_AUXILIARY_OPERATIONS",
+      "status": "OPEN"
+    },
+    {
+      "id": "C04_FORMAL_G",
+      "status": "OPEN"
+    },
+    {
+      "id": "C04_SAME_VERSION_FULL",
+      "status": "OPEN"
+    },
+    {
+      "id": "C05_DISTRIBUTION_LICENSE",
+      "status": "OPEN"
+    },
+    {
+      "id": "PRODUCTION_AUTHORIZATION",
+      "status": "OPEN"
+    },
+    {
+      "id": "WB09_INDEPENDENT_REVIEW",
+      "status": "OPEN"
+    }
+  ],
+  "inputs": {
+    "licenseAudit": "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json",
+    "formalPreflight": "contracts/acceptance/wb08-c04-formal-preflight.json",
+    "engineApplicability": "contracts/acceptance/wb08-c04-engine-applicability.json",
+    "candidateReceipt": "artifacts/WB-08/paddle-20261122-09/candidate.json"
+  },
+  "references": [
+    {
+      "path": "artifacts/WB-08/c01-b07-guest-result-20261125/evidence-manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/c01-b07-guest-v2-prep-20261125/evidence-manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/c03-c01-guest-s1-20261125/environment.json"
+    },
+    {
+      "path": "artifacts/WB-08/c03-c01-guest-s1-20261125/evidence-manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/c03-c01-guest-s1-20261125/firewall-inspect.json"
+    },
+    {
+      "path": "artifacts/WB-08/c04-preflight-20261124/inventory.json"
+    },
+    {
+      "path": "artifacts/WB-08/c04-preflight-20261124/validation.json"
+    },
+    {
+      "path": "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json"
+    },
+    {
+      "path": "artifacts/WB-08/final-closeout-20261112/business-remaining.md"
+    },
+    {
+      "path": "artifacts/WB-08/final-closeout-20261112/formal-prerequisites.md"
+    },
+    {
+      "path": "artifacts/WB-08/paddle-20261122-09/candidate.json"
+    },
+    {
+      "path": "artifacts/WB-08/r4-round18-20261124-37/assemble.mjs"
+    },
+    {
+      "path": "artifacts/WB-08/r4-round18-20261124-37/checks.mjs"
+    },
+    {
+      "path": "artifacts/WB-08/r4-round18-20261124-37/execution-verification.json"
+    },
+    {
+      "path": "artifacts/WB-08/r4-round18-20261124-37/manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/r4-round18-20261124-37/state/main/postcheck-final.raw.json"
+    },
+    {
+      "path": "contracts/acceptance/wb08-c04-engine-applicability.json"
+    },
+    {
+      "path": "contracts/acceptance/wb08-c04-formal-preflight.json"
+    },
+    {
+      "path": "docs/WorkBuddy交付收口任务书.md"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-24-wb08-wb09-closeout.md"
+    },
+    {
+      "path": "docs/verification/WB08-C01-B07-v2接力修复与客机部署-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C01-B07客机实测结果-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C02-B09-本机契约与采证设计-20261124.md"
+    },
+    {
+      "path": "docs/verification/WB08-C02-P2-全程事件适配器与分段ACL基线-20261124.md"
+    },
+    {
+      "path": "docs/verification/WB08-C03-P3-证据包校验-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C03-环境与界面本机准备-20261124.md"
+    },
+    {
+      "path": "docs/verification/WB08-C04-P3-严格G接线与准入工具-20261124.md"
+    },
+    {
+      "path": "docs/verification/WB08-C04-P4-PaddleOCR门禁落地与前置闭环-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C05-P2-候选09交付说明与运维回滚手册草案-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C05-WB07许可与组成核查-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-R4-候选09完整复测37-20261124.md"
+    },
+    {
+      "path": "docs/verification/WB08-候选09离线构建验证-20261122.md"
+    },
+    {
+      "path": "docs/verification/WB08-客机串行第1站-环境盘点与B07前置-20261125.md"
+    },
+    {
+      "path": "tests/product/wb08-b07-probe.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-b09-adapters.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-b09-postcheck.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c01-b07-v2-prep.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c03-environment-network.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c03-evidence-pack.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c03-ui-evidence.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c04-formal-harness.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c04-preflight.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c05-handoff-index.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c05-wb07-license.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-r4-round18-37-verify.test.mjs"
+    },
+    {
+      "path": "tools/wb08/b07-probe/evidence.mjs"
+    },
+    {
+      "path": "tools/wb08/b07-probe/run-b07-v2.ps1"
+    },
+    {
+      "path": "tools/wb08/b07-probe/run.mjs"
+    },
+    {
+      "path": "tools/wb08/b09/capture-state.ps1"
+    },
+    {
+      "path": "tools/wb08/b09/evidence-assembler.mjs"
+    },
+    {
+      "path": "tools/wb08/b09/process-recorder.ps1"
+    },
+    {
+      "path": "tools/wb08/b09/verify-postcheck.mjs"
+    },
+    {
+      "path": "tools/wb08/c03/app-network.ps1"
+    },
+    {
+      "path": "tools/wb08/c03/capture.mjs"
+    },
+    {
+      "path": "tools/wb08/c03/env-inventory.ps1"
+    },
+    {
+      "path": "tools/wb08/c03/verify-evidence-pack.mjs"
+    },
+    {
+      "path": "tools/wb08/c04-formal/formal-g.mjs"
+    },
+    {
+      "path": "tools/wb08/c04-formal/formal-reader.mjs"
+    },
+    {
+      "path": "tools/wb08/c04-formal/permission-preflight.ps1"
+    },
+    {
+      "path": "tools/wb08/c04-formal/preflight.mjs"
+    },
+    {
+      "path": "tools/wb08/c05-wb07/audit-license-composition.mjs"
+    },
+    {
+      "path": "tools/wb08/c05-wb07/verify-handoff-index.mjs"
+    }
+  ],
+  "referenceGroups": {
+    "baseline": {
+      "report": [
+        "docs/verification/WB08-R4-候选09完整复测37-20261124.md",
+        "docs/verification/WB08-候选09离线构建验证-20261122.md"
+      ],
+      "tool": [
+        "artifacts/WB-08/r4-round18-20261124-37/checks.mjs",
+        "artifacts/WB-08/r4-round18-20261124-37/assemble.mjs"
+      ],
+      "test": [
+        "tests/product/wb08-r4-round18-37-verify.test.mjs"
+      ],
+      "artifact": [
+        "artifacts/WB-08/r4-round18-20261124-37/execution-verification.json",
+        "artifacts/WB-08/r4-round18-20261124-37/manifest.json",
+        "artifacts/WB-08/paddle-20261122-09/candidate.json"
+      ]
+    },
+    "C01": {
+      "report": [
+        "docs/verification/WB08-C01-B07-v2接力修复与客机部署-20261125.md",
+        "docs/verification/WB08-C01-B07客机实测结果-20261125.md"
+      ],
+      "tool": [
+        "tools/wb08/b07-probe/run.mjs",
+        "tools/wb08/b07-probe/run-b07-v2.ps1",
+        "tools/wb08/b07-probe/evidence.mjs"
+      ],
+      "test": [
+        "tests/product/wb08-b07-probe.test.mjs",
+        "tests/product/wb08-c01-b07-v2-prep.test.mjs"
+      ],
+      "artifact": [
+        "artifacts/WB-08/c01-b07-guest-result-20261125/evidence-manifest.json",
+        "artifacts/WB-08/c01-b07-guest-v2-prep-20261125/evidence-manifest.json"
+      ]
+    },
+    "C02": {
+      "report": [
+        "docs/verification/WB08-C02-B09-本机契约与采证设计-20261124.md",
+        "docs/verification/WB08-C02-P2-全程事件适配器与分段ACL基线-20261124.md"
+      ],
+      "tool": [
+        "tools/wb08/b09/verify-postcheck.mjs",
+        "tools/wb08/b09/process-recorder.ps1",
+        "tools/wb08/b09/evidence-assembler.mjs",
+        "tools/wb08/b09/capture-state.ps1"
+      ],
+      "test": [
+        "tests/product/wb08-b09-postcheck.test.mjs",
+        "tests/product/wb08-b09-adapters.test.mjs"
+      ],
+      "artifact": [
+        "artifacts/WB-08/r4-round18-20261124-37/state/main/postcheck-final.raw.json"
+      ]
+    },
+    "C03": {
+      "report": [
+        "docs/verification/WB08-C03-环境与界面本机准备-20261124.md",
+        "docs/verification/WB08-C03-P3-证据包校验-20261125.md",
+        "docs/verification/WB08-客机串行第1站-环境盘点与B07前置-20261125.md"
+      ],
+      "tool": [
+        "tools/wb08/c03/verify-evidence-pack.mjs",
+        "tools/wb08/c03/env-inventory.ps1",
+        "tools/wb08/c03/app-network.ps1",
+        "tools/wb08/c03/capture.mjs"
+      ],
+      "test": [
+        "tests/product/wb08-c03-evidence-pack.test.mjs",
+        "tests/product/wb08-c03-environment-network.test.mjs",
+        "tests/product/wb08-c03-ui-evidence.test.mjs"
+      ],
+      "artifact": [
+        "artifacts/WB-08/c03-c01-guest-s1-20261125/evidence-manifest.json",
+        "artifacts/WB-08/c03-c01-guest-s1-20261125/environment.json",
+        "artifacts/WB-08/c03-c01-guest-s1-20261125/firewall-inspect.json"
+      ]
+    },
+    "C04": {
+      "report": [
+        "docs/verification/WB08-C04-P3-严格G接线与准入工具-20261124.md",
+        "docs/verification/WB08-C04-P4-PaddleOCR门禁落地与前置闭环-20261125.md"
+      ],
+      "tool": [
+        "tools/wb08/c04-formal/preflight.mjs",
+        "tools/wb08/c04-formal/formal-g.mjs",
+        "tools/wb08/c04-formal/formal-reader.mjs",
+        "tools/wb08/c04-formal/permission-preflight.ps1"
+      ],
+      "test": [
+        "tests/product/wb08-c04-formal-harness.test.mjs",
+        "tests/product/wb08-c04-preflight.test.mjs"
+      ],
+      "artifact": [
+        "contracts/acceptance/wb08-c04-formal-preflight.json",
+        "contracts/acceptance/wb08-c04-engine-applicability.json",
+        "artifacts/WB-08/c04-preflight-20261124/inventory.json",
+        "artifacts/WB-08/c04-preflight-20261124/validation.json"
+      ]
+    },
+    "C05": {
+      "report": [
+        "docs/verification/WB08-C05-WB07许可与组成核查-20261125.md",
+        "docs/verification/WB08-C05-P2-候选09交付说明与运维回滚手册草案-20261125.md"
+      ],
+      "tool": [
+        "tools/wb08/c05-wb07/audit-license-composition.mjs",
+        "tools/wb08/c05-wb07/verify-handoff-index.mjs"
+      ],
+      "test": [
+        "tests/product/wb08-c05-wb07-license.test.mjs",
+        "tests/product/wb08-c05-handoff-index.test.mjs"
+      ],
+      "artifact": [
+        "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json"
+      ]
+    },
+    "authority": {
+      "report": [
+        "docs/WorkBuddy交付收口任务书.md",
+        "docs/superpowers/plans/2026-11-24-wb08-wb09-closeout.md",
+        "artifacts/WB-08/final-closeout-20261112/formal-prerequisites.md",
+        "artifacts/WB-08/final-closeout-20261112/business-remaining.md"
+      ]
+    }
+  }
+}

@@ -3,6 +3,29 @@
   "baselineHostSha256": "e08063ecf295eb16c351f6b9733ed74b6f8e3bd68a2878c5a8581ab5d0b8267c",
   "observedHostSha256": "e08063ecf295eb16c351f6b9733ed74b6f8e3bd68a2878c5a8581ab5d0b8267c",
   "host": "MATCH",
-  "guest": "UNOBSERVED",
-  "guestReason": "VMWARE_BRIDGE_SESSION_EXPIRED"
+  "baselineGuestProtectionSha256": "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f",
+  "observedGuestProtectionSha256": "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f",
+  "guest": "MATCH",
+  "guestComparisonScope": "protection",
+  "priorStation": "MATCH",
+  "existingTasks": "MATCH",
+  "historicalReadyTaskCount": 19,
+  "remaining": false,
+  "candidateProcesses": 0,
+  "b07": "BACKEND_UNVERIFIED",
+  "network": "NETWORK_UNVERIFIED",
+  "networkReadback": {
+    "baseline": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Up"
+      }
+    ],
+    "observed": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected"
+      }
+    ]
+  }
 }

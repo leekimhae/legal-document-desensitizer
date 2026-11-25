@@ -1,0 +1,36 @@
+{
+  "machine": "DESKTOP-NTBK127",
+  "utc": "2026-11-25T05:52:35.5930053Z",
+  "root": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\b07-interactive",
+  "workspaceBase": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\b07-interactive\\local\\CaseRedactor\\workspaces",
+  "workspaceBaseExists": true,
+  "workspaces": [
+    {
+      "name": ".mineru-runtime",
+      "directory": true,
+      "reparse": false
+    },
+    {
+      "name": ".sidecar-runtime",
+      "directory": true,
+      "reparse": false
+    }
+  ],
+  "configs": [],
+  "caseRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\b07-interactive\\case",
+  "caseEntries": [],
+  "expectedPublishRoot": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\b07-interactive\\case\\02_Agent脱敏材料",
+  "expectedPublishRootExists": false,
+  "publicationEntries": [],
+  "diagnosis": {
+    "failedCheck": "RENDERER_WORKSPACE_UUID",
+    "basis": "EXPLICIT_FAILURE_AND_NO_PERSISTED_WORKSPACE",
+    "liveRendererTitle": "UNOBSERVED",
+    "alternatePublishParent": "UNPROVEN",
+    "pointerCheck": "NOT_REACHED",
+    "manifestCheck": "NOT_REACHED",
+    "publishRootCheck": "NOT_REACHED",
+    "realpathCheck": "NOT_REACHED",
+    "nextStep": "CLEAN_V3_HANDOFF"
+  }
+}

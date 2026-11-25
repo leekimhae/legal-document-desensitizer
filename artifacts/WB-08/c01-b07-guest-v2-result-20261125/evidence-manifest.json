@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "run": "c01-b07-guest-v2-result-20261125",
+  "sourceRun": "c01-b07-guest-v2-20261125",
+  "status": "BACKEND_UNVERIFIED",
+  "bridge": {
+    "utc": "2026-11-25T05:51:31.952Z",
+    "state": "READY",
+    "credentialSaved": false
+  },
+  "rawReceipts": {
+    "result.json": {
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\result.json",
+      "state": "MATCH",
+      "lastWriteUtc": "2026-11-25T05:35:52.5660689Z",
+      "guest": {
+        "bytes": 384,
+        "sha256": "7b84f8d29427ef8c9b6cf4bb961040898f6ef5111d404dec9e0f880db60ac087"
+      },
+      "host": {
+        "bytes": 384,
+        "sha256": "7b84f8d29427ef8c9b6cf4bb961040898f6ef5111d404dec9e0f880db60ac087"
+      }
+    },
+    "stderr.log": {
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\stderr.log",
+      "state": "MATCH",
+      "lastWriteUtc": "2026-11-25T05:35:52.5660689Z",
+      "guest": {
+        "bytes": 363,
+        "sha256": "010237e661ebf5e4551cd64d1bd6ba7c7ade6e0cf64267c98cf5a09e2e29d99c"
+      },
+      "host": {
+        "bytes": 363,
+        "sha256": "010237e661ebf5e4551cd64d1bd6ba7c7ade6e0cf64267c98cf5a09e2e29d99c"
+      }
+    },
+    "exit-code.txt": {
+      "guestPath": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\exit-code.txt",
+      "state": "MATCH",
+      "lastWriteUtc": "2026-11-25T05:35:52.5707354Z",
+      "guest": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "host": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    }
+  },
+  "diagnostic": {
+    "probeStatus": "UNVERIFIED",
+    "probeCode": "WORKSPACE_BINDING",
+    "appExit": "CLOSED",
+    "exitStatus": 1,
+    "independentEvidence": {
+      "status": "FAIL",
+      "code": "EVIDENCE_SHAPE"
+    },
+    "progress": {
+      "steps": {}
+    },
+    "scenarios": {
+      "a1": "NOT_REACHED",
+      "a2": "NOT_REACHED",
+      "a3": "NOT_REACHED"
+    }
+  },
+  "metadataOnlyWorkspaceReadback": "workspace-binding.json",
+  "hostReadbackCapturedAtUtc": "2026-11-25T05:50:09.588Z",
+  "readbackRuntime": {
+    "name": "node.exe",
+    "bytes": 100089160,
+    "sha256": "f5109dc868ec38703ad8f305e0aceece717cb60d4889873f434017af4e96cccb",
+    "version": "v26.13.1",
+    "publisher": "OpenJS Foundation",
+    "authenticode": "Valid"
+  },
+  "files": {
+    "result.json": {
+      "bytes": 384,
+      "sha256": "7b84f8d29427ef8c9b6cf4bb961040898f6ef5111d404dec9e0f880db60ac087"
+    },
+    "stderr.log": {
+      "bytes": 363,
+      "sha256": "010237e661ebf5e4551cd64d1bd6ba7c7ade6e0cf64267c98cf5a09e2e29d99c"
+    },
+    "exit-code.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "verify-evidence-result.json": {
+      "bytes": 51,
+      "sha256": "9d5d3b32995c3b633dbc4e12915caba9de442483db9f76252a61ea40f960dd54"
+    },
+    "guest-after.json": {
+      "bytes": 1571,
+      "sha256": "ce290ba9f8df04cafdbba70cc5e33e916a929c485d5f57501ff3cc006e9cdfa1"
+    },
+    "host-after.json": {
+      "bytes": 1571,
+      "sha256": "e08063ecf295eb16c351f6b9733ed74b6f8e3bd68a2878c5a8581ab5d0b8267c"
+    },
+    "protection-comparison.json": {
+      "bytes": 945,
+      "sha256": "0ecf83125cb915375feeecf979ab717ad93dce0097ac53373be5224f180f5683"
+    },
+    "final-readback.json": {
+      "bytes": 2434,
+      "sha256": "65d16f688a325a4c40470ef447c7331cfbb486bbc570aea72d908b8e354d5a73"
+    },
+    "workspace-binding.json": {
+      "bytes": 1371,
+      "sha256": "c5226676b5b1786c2f6329299b7cd58df8157e606223e13b8ff552c0f5344fc2"
+    }
+  }
+}

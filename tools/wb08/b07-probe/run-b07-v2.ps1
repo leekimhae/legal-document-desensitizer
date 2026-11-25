@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Root, [switch]$Smoke)
+param([Parameter(Mandatory)][string]$Root, [switch]$Smoke, [switch]$V3)
 
 $ErrorActionPreference = 'Stop'
 $utf8 = [Text.UTF8Encoding]::new($false)
@@ -22,6 +22,7 @@ $claim = [IO.File]::Open((Join-Path $root "$mode.dispatch"), 'CreateNew', 'Write
 $claim.Dispose()
 $output = $root
 $runRoot = Join-Path $root 'b07-interactive'
+$fixtureDir = if ($V3) { Join-Path $root 'fixture' } else { $root }
 if ($Smoke) {
     $output = Join-Path $root 'smoke'
     $null = New-Item -ItemType Directory -Path $output
@@ -55,8 +56,8 @@ try {
         if (Test-Path -LiteralPath $signals) { throw 'SIGNAL_DIR' }
         $null = New-Item -ItemType Directory -Path $signals
         $argsForProbe[1] = '--run'
-        $argsForProbe += @((Join-Path $root 'fixture.json'), '--signal-dir', $signals)
-        Write-Host ($runtime.messages.start + "`n" + (Join-Path $root 'single.txt') + "`n" + (Join-Path $root 'fixture.json'))
+        $argsForProbe += @((Join-Path $fixtureDir 'fixture.json'), '--signal-dir', $signals)
+        Write-Host ($runtime.messages.start + "`n" + (Join-Path $fixtureDir 'single.txt') + "`n" + (Join-Path $fixtureDir 'fixture.json'))
     }
 
     $info = [Diagnostics.ProcessStartInfo]::new()
@@ -82,7 +83,15 @@ try {
             while (!$process.HasExited -and !(Test-Path -LiteralPath $prompt -PathType Leaf)) { Start-Sleep -Milliseconds 100 }
             if ($process.HasExited) { break }
             while ([Console]::KeyAvailable) { $null = [Console]::ReadKey($true) }
-            Write-Host ([IO.File]::ReadAllText($prompt, $utf8))
+            if ($V3 -and $step -eq 'v1-ready') {
+                Write-Host $runtime.messages.v1
+                Write-Host ('Publish parent: ' + (Join-Path $runRoot 'case'))
+                Write-Host ('TXT: ' + (Join-Path $fixtureDir 'single.txt'))
+                Write-Host ('fixture.json: ' + (Join-Path $fixtureDir 'fixture.json'))
+                Write-Host $runtime.messages.firstEnter
+            } else {
+                Write-Host ([IO.File]::ReadAllText($prompt, $utf8))
+            }
             if ($step -eq 'v2-publish') { break }
             while (!$process.HasExited) {
                 if ([Console]::KeyAvailable -and [Console]::ReadKey($true).Key -eq [ConsoleKey]::Enter) {

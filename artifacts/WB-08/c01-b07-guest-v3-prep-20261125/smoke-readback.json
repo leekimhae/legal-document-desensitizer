@@ -1,0 +1,167 @@
+{
+  "run": "c01-b07-guest-v3-20261125",
+  "bridge": {
+    "state": "READY",
+    "utc": "2026-11-25T06:14:20.878Z"
+  },
+  "dispatches": 1,
+  "execution": {
+    "run": "c01-b07-guest-v3-20261125",
+    "task": "WB08-C01-B07-GUEST-V3-SMOKE-20261125",
+    "machine": "DESKTOP-NTBK127",
+    "status": "OBSERVED",
+    "startedUtc": "2026-11-25T06:26:52.2706221Z",
+    "formalStarts": 0,
+    "account": "DESKTOP-NTBK127\\小李",
+    "elevated": false,
+    "session": 1,
+    "integrityRid": 8192,
+    "fixtureFields": [
+      "original",
+      "safeV1",
+      "safeV2"
+    ],
+    "materialCount": 1,
+    "fixtureSha256": "d877800ccf6e69f19ebf9db21f1f998e036b0c9b207e0aa6a2a85d873018d9b5",
+    "materialSha256": "c86cba8941ae8f1513a139cedb0d0d81170ae2d5603b3dbe97a74557de38b37a",
+    "electronSha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f",
+    "zip": {
+      "bytes": 553912983,
+      "sha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+    },
+    "portableManifest": {
+      "bytes": 5079546,
+      "sha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03"
+    },
+    "keyFiles": [
+      {
+        "path": "out/main/chunks/parsing-batch-service-Dqk97Syu.js",
+        "bytes": 768210,
+        "sha256": "93b77e9863f3f03ab3f4754e128fd28b46cfcfcb279b86793a0e8bd810bf2e0f"
+      },
+      {
+        "path": "out/main/index.js",
+        "bytes": 601266,
+        "sha256": "383af27addd5b3213bff6dba6a75058fe5c023ea6a84a74775fe2c3df6e9f36a"
+      },
+      {
+        "path": "out/main/paddle-smoke.js",
+        "bytes": 11524,
+        "sha256": "058859cb1f5583ba4a39a3e2cbafeca790f084eca6a372f74325401aa2783be4"
+      },
+      {
+        "path": "out/native/MineruHost.exe",
+        "bytes": 66560,
+        "sha256": "8a4d0590f6ece24d3a913457a3f3c6bd00d7f714ba46ac8b7a87cb22087a9914"
+      },
+      {
+        "path": "out/native/PathBroker.exe",
+        "bytes": 41984,
+        "sha256": "610d07fd6e84dade70d7ce2ada96c76d4cab65ac26e59676980a9bcf46202962"
+      },
+      {
+        "path": "out/native/SecretPrompt.exe",
+        "bytes": 10752,
+        "sha256": "16bbcdfb1cf429fb50a5c84504dc9cffd296578199b07b21db5b1fd3cab4c1a6"
+      },
+      {
+        "path": "out/native/SidecarHost.exe",
+        "bytes": 78848,
+        "sha256": "462a298145965df6065f6c4f2969203c1f8a77f0fbcdab524f2dfc4025cd7a22"
+      },
+      {
+        "path": "out/preload/index.js",
+        "bytes": 548935,
+        "sha256": "b0d920529a89cf6675fe1a5a055327c9c8475198959e63eabe869f93e97840a1"
+      },
+      {
+        "path": "out/renderer/assets/index-9LSDjGGb.js",
+        "bytes": 1234343,
+        "sha256": "a68cc91a43bf0703b75649773a56f7511002303be23c890612767713ea688d33"
+      },
+      {
+        "path": "out/renderer/assets/index-CiDBeKvT.css",
+        "bytes": 57855,
+        "sha256": "0db94f6ee1b4ec5a744f81936810916dd884f2070c92ac2d3b8d56981d7c23da"
+      },
+      {
+        "path": "out/renderer/index.html",
+        "bytes": 518,
+        "sha256": "117755f802defe1da6bcd32f561ba7146ea611de98aec717751bdbb506f3cb25"
+      },
+      {
+        "path": "runtime/electron/electron.exe",
+        "bytes": 245289472,
+        "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+      },
+      {
+        "path": "package.json",
+        "bytes": 183,
+        "sha256": "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75"
+      },
+      {
+        "path": "start-portable.cmd",
+        "bytes": 304,
+        "sha256": "c95fd0d5ecd3c924b15db62906a34fa1f62778ba89b37113d4ea0b25924d09f1"
+      },
+      {
+        "path": "tools/portable-start.mjs",
+        "bytes": 14093,
+        "sha256": "93118a7335534005d33e4d75fdd25f70e1072cc255c297419cdfd97db484a766"
+      }
+    ],
+    "smokeCommand": "cmd.exe /d /c C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v3-20261125\\run-b07-v3.cmd --smoke",
+    "commandExitCode": 0,
+    "files": {
+      "result.json": {
+        "bytes": 500,
+        "sha256": "71874baf43bb34bc027f9470f0ff3bc4e714b3ed49b72659b80ecf7294cae572"
+      },
+      "stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit-code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "probeExitCode": 0,
+    "interactiveRunExists": false,
+    "signalDirectoryExists": false,
+    "finishedUtc": "2026-11-25T06:28:24.7916129Z"
+  },
+  "probe": {
+    "status": "MAIN_BRIDGE_ONLY",
+    "runId": "c3efa3bd-def4-41f7-a2bc-0b5153939d07",
+    "candidate": {
+      "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+      "payloadManifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+      "zipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+    },
+    "reply": {
+      "action": "release.status",
+      "requestId": "0cd45673-3ff0-47a5-8425-8dde5aab05a7",
+      "ok": false,
+      "code": "WORKSPACE_CONFLICT",
+      "uiObservation": "BEFORE_AND_AFTER"
+    },
+    "appExit": "CLOSED"
+  },
+  "outputBytes": {
+    "result.json": "{\"status\":\"MAIN_BRIDGE_ONLY\",\"runId\":\"c3efa3bd-def4-41f7-a2bc-0b5153939d07\",\"candidate\":{\"productCommit\":\"35d420c971d8abcc2ef9ee9efdf7cc2119b46d32\",\"payloadManifestSha256\":\"2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03\",\"zipSha256\":\"52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30\"},\"reply\":{\"action\":\"release.status\",\"requestId\":\"0cd45673-3ff0-47a5-8425-8dde5aab05a7\",\"ok\":false,\"code\":\"WORKSPACE_CONFLICT\",\"uiObservation\":\"BEFORE_AND_AFTER\"},\"appExit\":\"CLOSED\"}\n",
+    "stderr.log": "",
+    "exit-code.txt": "0\n"
+  },
+  "cleanup": {
+    "task": "WB08-C01-B07-GUEST-V3-SMOKE-20261125",
+    "stateBefore": "Ready",
+    "lastTaskResult": 0,
+    "lastRunUtc": "2026-11-25T06:26:51.0000000Z",
+    "argumentSha256": "f928cf4335d35d1fbccd8512322b63d9c46c833c8d24673b01c594e044abdb6f",
+    "logonType": "Interactive",
+    "runLevel": "Limited",
+    "remaining": false
+  },
+  "b07": "BACKEND_UNVERIFIED"
+}

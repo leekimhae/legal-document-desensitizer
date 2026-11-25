@@ -1,0 +1,32 @@
+{
+    "run":  "c03-c01-guest-s1-20261125",
+    "task":  "WB08-C03-C01-GUEST-S1-20261125",
+    "startedUtc":  "2026-11-25T02:33:42.5984630Z",
+    "status":  "OBSERVED",
+    "toolsSha256":  "db97cefe3179514007f7fd13d61ee7d0abe8155999c079fe218a8ac1d3ca6b37",
+    "inspectExitCode":  0,
+    "smokeExitCode":  0,
+    "main":  {
+                 "pid":  9540,
+                 "account":  "DESKTOP-NTBK127\\小李",
+                 "session":  1,
+                 "executable":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c03-c01-guest-s1-20261125\\b07-smoke\\package\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                 "profileArgument":  "--user-data-dir=C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c03-c01-guest-s1-20261125\\b07-smoke\\profile",
+                 "transport":  "INHERITED_PIPE"
+             },
+    "smokeIsolatedRootsPresent":  [
+                                      "profile",
+                                      "local",
+                                      "roaming",
+                                      "temp"
+                                  ],
+    "finishedUtc":  "2026-11-25T02:35:23.0114345Z",
+    "receipts":  [
+                     "ordinary-context.json",
+                     "candidate.json",
+                     "environment.json",
+                     "firewall-inspect.json",
+                     "smoke.json",
+                     "handoff.json"
+                 ]
+}

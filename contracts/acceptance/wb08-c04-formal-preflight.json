@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_C04_CANDIDATE_09_READ_ONLY_INPUTS",
+  "draft": {
+    "runId": "WB08-C04-G-C09-20261124-PENDING-01",
+    "generationId": "c04-candidate09-20261124-draft",
+    "generationRoot": "artifacts/WB-08/c04-formal-20261124-draft/generation",
+    "once": "artifacts/WB-08/c04-formal-20261124-draft/g.once.json",
+    "output": "artifacts/WB-08/c04-formal-20261124-draft/execution"
+  },
+  "originalLimits": {
+    "ordinaryConvertMs": 30000,
+    "mineruInitializeMs": 300000,
+    "cleanupMs": 120000,
+    "initStarts": 1,
+    "gStarts": 1,
+    "fullStarts": 1
+  },
+  "samples": [
+    {
+      "format": "txt",
+      "path": "tests/fixtures/T03.3/txt-utf16-le.txt",
+      "bytes": 134,
+      "sha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21"
+    },
+    {
+      "format": "docx",
+      "path": "tests/fixtures/T03.3/docx-structure.docx",
+      "bytes": 1994,
+      "sha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+    },
+    {
+      "format": "html",
+      "path": "tests/fixtures/T03.3/html-gb18030-structure.html",
+      "bytes": 433,
+      "sha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565"
+    },
+    {
+      "format": "pdf",
+      "originalPaths": [
+        "E:\\CodexData\\Home\\worktrees\\wb08-g04\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g05-20261031\\capsule\\residual\\fixtures\\source.pdf",
+        "E:\\CodexData\\Projects\\WB08G05-20261031\\.t04.2-contention-2kPc1b\\fixtures\\source.pdf"
+      ],
+      "sha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+    }
+  ],
+  "safeMirror": "E:\\Codex-CaseRedactor-Verification\\origin11\\2026案件脱敏软件",
+  "safeMirrorOwner": {
+    "path": "origin11-owner.json",
+    "bytes": 513,
+    "sha256": "8a15ce8fdf7c95d7b73e1f20c2efb9bd363f253e51fb010e30c300399a4ba0cc",
+    "sourceHead": "c7968df8fdbd1db3629f9017b04d46922d796bc7"
+  },
+  "locks": {
+    "markitdown": {
+      "path": "references/markitdown/runtime-lock.json",
+      "bytes": 771221,
+      "sha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a"
+    },
+    "mineru": {
+      "path": "references/mineru/runtime-lock.json",
+      "bytes": 5223939,
+      "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa"
+    }
+  },
+  "fixedZip": {
+    "path": "releases/.wb04b-history/metadata-before-case-lock-fix/full-ec52866f781e92deca30138a821d0970b82887dc452f08faed14e76734b41a94.zip",
+    "bytes": 2386200955,
+    "sha256": "ec52866f781e92deca30138a821d0970b82887dc452f08faed14e76734b41a94"
+  }
+}

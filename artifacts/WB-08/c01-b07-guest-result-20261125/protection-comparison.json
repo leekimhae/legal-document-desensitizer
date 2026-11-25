@@ -1,0 +1,43 @@
+{
+  "baselineRun": "c03-c01-guest-s1-20261125",
+  "baseline": {
+    "host-before.json": {
+      "bytes": 1571,
+      "sha256": "fea6f7af1e423defc16b12e2b2039aa5ef3cfc4559b6dc24074df0f78999901b"
+    },
+    "host-after.json": {
+      "bytes": 1571,
+      "sha256": "fea6f7af1e423defc16b12e2b2039aa5ef3cfc4559b6dc24074df0f78999901b"
+    },
+    "guest-before.json": {
+      "bytes": 1455,
+      "sha256": "dde34e3cc62bcd7edf67c6d90b55d65b42b1aa189a4ed9e4093fc4caa5965726"
+    },
+    "guest-after.json": {
+      "bytes": 1454,
+      "sha256": "52e93077a3f044a4cff471c2afddc914b47eac40120d5b99365d02c6852b7799"
+    }
+  },
+  "observed": {
+    "host": {
+      "bytes": 1571,
+      "sha256": "fea6f7af1e423defc16b12e2b2039aa5ef3cfc4559b6dc24074df0f78999901b"
+    },
+    "guest": {
+      "bytes": 1454,
+      "sha256": "8cd755cfbc80bebffa5c44784f6c815535dd8640b5684ae4c95a6ea1afa7ee3b"
+    }
+  },
+  "host": "MATCH",
+  "guest": "MATCH",
+  "hostComponents": {
+    "historical": "MATCH",
+    "previousRun": "MATCH",
+    "worktrees": "MATCH",
+    "packagePin": "MATCH"
+  },
+  "guestComponents": {
+    "protection": "MATCH",
+    "network": "MATCH"
+  }
+}

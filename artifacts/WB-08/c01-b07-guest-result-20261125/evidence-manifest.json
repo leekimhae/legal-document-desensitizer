@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "run": "c01-b07-guest-result-20261125",
+  "sourceRun": "c03-c01-guest-s1-20261125",
+  "status": "BACKEND_UNVERIFIED",
+  "sourceResult": {
+    "path": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c03-c01-guest-s1-20261125\\handoff\\result.json",
+    "state": "COLLECTED",
+    "bytes": 43,
+    "sha256": "e616d486ce910e65a9068e8a0ca434b72a94a2483c4f4435b0170273adde6f46",
+    "lastWriteUtc": "2026-11-25T03:08:56.8491307Z"
+  },
+  "diagnostic": {
+    "probeStatus": "UNVERIFIED",
+    "probeCode": "ARGUMENTS",
+    "candidateBinding": "NOT_REACHED",
+    "appExit": null,
+    "shellExitCode": null,
+    "independentEvidence": {
+      "status": "FAIL",
+      "code": "EVIDENCE_SHAPE"
+    },
+    "progress": null,
+    "a1": {
+      "status": "NOT_REACHED",
+      "denialCode": null
+    },
+    "a2": {
+      "status": "NOT_REACHED",
+      "denialCode": null,
+      "utcElapsedMs": null,
+      "monotonicElapsedMs": null
+    },
+    "a3": {
+      "status": "NOT_REACHED",
+      "denialCode": null,
+      "v1ReleaseId": null,
+      "v2ReleaseId": null
+    }
+  },
+  "files": {
+    "final-readback.json": {
+      "bytes": 1062,
+      "sha256": "c50071b3457e94eb3ade25d561976a6f074c0076cd071be39737ded1f9ac022c"
+    },
+    "guest-after.json": {
+      "bytes": 1454,
+      "sha256": "8cd755cfbc80bebffa5c44784f6c815535dd8640b5684ae4c95a6ea1afa7ee3b"
+    },
+    "host-after.json": {
+      "bytes": 1571,
+      "sha256": "fea6f7af1e423defc16b12e2b2039aa5ef3cfc4559b6dc24074df0f78999901b"
+    },
+    "protection-comparison.json": {
+      "bytes": 1139,
+      "sha256": "4fb12f986bb8901f26ed9e5aff75a4d03f7c637ca6b58f292c7b0d226c7178fa"
+    },
+    "result.json": {
+      "bytes": 43,
+      "sha256": "e616d486ce910e65a9068e8a0ca434b72a94a2483c4f4435b0170273adde6f46"
+    }
+  }
+}

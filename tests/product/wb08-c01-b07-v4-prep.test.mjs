@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -12,6 +12,7 @@ const wb08 = new URL('../../artifacts/WB-08/', import.meta.url);
 const archive = new URL('c01-b07-guest-v4-prep-20261125/', wb08);
 const previous = new URL('c01-b07-guest-v3-prep-20261125/', wb08);
 const run = 'c01-b07-guest-v4-20261125';
+const v4DeploymentCommit = '6837542d9bb66c03df710f0bd3c6c60c06d25aec';
 const guestRoot = `C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\${run}`;
 const command = `cmd.exe /d /c ${win32.join(guestRoot, 'run-b07-v4.cmd')}`;
 const readBytes = (name, dir = archive) => readFile(new URL(name, dir));
@@ -97,7 +98,10 @@ test('B07 v4 handoff pins Candidate 09, the guarded launcher, and fresh fixture 
     readJson('evidence-manifest.json'), readJson('handoff.json'), readJson('handoff.json', previous),
     readJson('c01-b07-guest-v2-prep-20261125/ordinary-result.json', wb08),
     readJson('paddle-20261122-09/candidate.json', wb08), readBytes('run-b07-v4.cmd', tool),
-    readBytes('run-b07-v2.ps1', tool), readJson('b07-v4-messages.json', tool),
+    execFileSync('git', ['show', `${v4DeploymentCommit}:tools/wb08/b07-probe/run-b07-v2.ps1`], {
+      cwd: new URL('../../', import.meta.url),
+    }),
+    readJson('b07-v4-messages.json', tool),
     readFile(new URL('../../docs/verification/WB08-C01-B07-v4客机接力部署-20261125.md', import.meta.url)),
   ]);
   const files = ['.gitattributes', 'handoff.json', 'smoke-readback.json', 'host-before.json', 'host-after.json',

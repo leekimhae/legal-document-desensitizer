@@ -1,0 +1,67 @@
+{
+  "baseline": "c01-b07-guest-v4-20261125",
+  "baselineHost": "MATCH",
+  "baselineGuest": "MATCH",
+  "host": "MATCH",
+  "guest": "MATCH",
+  "oldV1Handoff": "MATCH",
+  "oldV2Handoff": "MATCH",
+  "oldV3Handoff": "MATCH",
+  "oldV4Handoff": "MATCH",
+  "historicalTasks": "MATCH",
+  "historicalReadyTaskCount": 19,
+  "hostSha256": {
+    "baseline": "8347c27e90c77b8fa86c962aa753d4e041effce8bf021fdd2dfa3210058b96cd",
+    "before": "8347c27e90c77b8fa86c962aa753d4e041effce8bf021fdd2dfa3210058b96cd",
+    "after": "8347c27e90c77b8fa86c962aa753d4e041effce8bf021fdd2dfa3210058b96cd"
+  },
+  "guestProtectionSha256": {
+    "baseline": "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f",
+    "before": "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f",
+    "after": "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f"
+  },
+  "oldV2HandoffSha256": {
+    "before": "721eef3baa795beff96633e0ebd3acb9dd664314813f13906a3a1fd6227c83cc",
+    "after": "721eef3baa795beff96633e0ebd3acb9dd664314813f13906a3a1fd6227c83cc"
+  },
+  "oldV1HandoffSha256": {
+    "before": "fccf20cd35e146067648fe858a3bb47751dca9f9d9731fc8f02115fc743f25bb",
+    "after": "fccf20cd35e146067648fe858a3bb47751dca9f9d9731fc8f02115fc743f25bb"
+  },
+  "oldV3HandoffSha256": {
+    "before": "e5dc6a8c24af9db5654523af7678a6494946b41d7222ea0e4554f1bd78499a99",
+    "after": "e5dc6a8c24af9db5654523af7678a6494946b41d7222ea0e4554f1bd78499a99"
+  },
+  "oldV4HandoffSha256": {
+    "before": "616f09627c3d11631850cb40380533e15ea068e4dda0ec7e212e6c760ae09df8",
+    "after": "616f09627c3d11631850cb40380533e15ea068e4dda0ec7e212e6c760ae09df8"
+  },
+  "handoffAlgorithms": {
+    "v1": "WB08-FILE-CONTENT-TREE-V1",
+    "v2": "WB08-HANDOFF-METADATA-TREE-V1",
+    "v3": "WB08-HANDOFF-METADATA-TREE-V1",
+    "v4": "WB08-HANDOFF-METADATA-TREE-V1"
+  },
+  "network": "NETWORK_UNVERIFIED",
+  "networkReadback": {
+    "baseline": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected"
+      }
+    ],
+    "before": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected"
+      }
+    ],
+    "after": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected"
+      }
+    ]
+  },
+  "b07": "BACKEND_UNVERIFIED"
+}

@@ -20,8 +20,12 @@ export function verifyRestart(spec, restart, context) {
   });
   need(materials.size === 6, 'MATERIAL_COVERAGE');
   const expected = new Map();
-  const mapping=mappingHeadFacts(spec.mappingActivation,spec.workspaceId,spec.storage.caseRoot);
-  for(const observed of [restart.mappingBefore,restart.mappingAfter]) need(eq(mapping,mappingHeadFacts(observed,spec.workspaceId,spec.storage.caseRoot)),'MAPPING_HEAD_DRIFT');
+  const readHead = value => {
+    try { return mappingHeadFacts(value, spec.workspaceId, spec.storage.caseRoot); }
+    catch { need(false, 'MAPPING_ACTIVATION'); }
+  };
+  const mapping=readHead(spec.mappingActivation);
+  for(const observed of [restart.mappingBefore,restart.mappingAfter]) need(eq(mapping,readHead(observed)),'MAPPING_HEAD_DRIFT');
   const fixed = {
     activation:p=>p === path.win32.join(spec.storage.publishRoot,'current.json') ||
       p.startsWith(spec.storage.publishRoot+'\\activation-v2\\successors\\') && /^next-[a-f0-9]{64}\.json$/u.test(p.slice((spec.storage.publishRoot+'\\activation-v2\\successors\\').length)),

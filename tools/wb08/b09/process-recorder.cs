@@ -10,6 +10,7 @@ public sealed class B09RetainedProcessTree : IDisposable {
     const int MaxRows = 16384;
     readonly Dictionary<string, Birth> births = new Dictionary<string, Birth>();
     readonly Dictionary<string, Death> stops = new Dictionary<string, Death>();
+    readonly HashSet<ulong> birthSequences = new HashSet<ulong>();
     readonly HashSet<string> errors = new HashSet<string>();
     uint dropped;
 
@@ -75,15 +76,18 @@ public sealed class B09RetainedProcessTree : IDisposable {
     public void BirthEvent(uint pid, long born, uint parent, ulong sequence, ulong parentSequence) {
         if (births.Count >= MaxRows) { Loss("B09_ETW_BIRTH_LIMIT"); return; }
         var id = new Identity(pid, born);
-        if (pid == 0 || born <= 0 || births.ContainsKey(id.Key)) { Loss("B09_ETW_BIRTH_INVALID"); return; }
+        if (pid == 0 || born <= 0 || births.ContainsKey(id.Key) || (sequence != 0 && !birthSequences.Add(sequence))) {
+            Loss("B09_ETW_BIRTH_INVALID"); return;
+        }
         var row = new Birth { Id = id, ParentPid = parent, Sequence = sequence, ParentSequence = parentSequence };
         births.Add(id.Key, row);
         var handle = OpenProcess(QueryAndSynchronize, false, pid);
-        long actual, exit, kernel, user;
-        if (handle.IsInvalid) row.PinError = "B09_PROCESS_QUERY_HANDLE";
-        else if (!GetProcessTimes(handle, out actual, out exit, out kernel, out user) || actual != born) row.PinError = "B09_PROCESS_HANDLE_IDENTITY";
-        if (row.PinError == null) row.Handle = handle;
-        else handle.Dispose();
+        try {
+            long actual, exit, kernel, user;
+            if (handle.IsInvalid) row.PinError = "B09_PROCESS_QUERY_HANDLE";
+            else if (!GetProcessTimes(handle, out actual, out exit, out kernel, out user) || actual != born) row.PinError = "B09_PROCESS_HANDLE_IDENTITY";
+            else row.Handle = handle;
+        } finally { if (row.Handle == null) handle.Dispose(); }
     }
     public void StopEvent(uint pid, long born, ulong sequence, long exit, int code) {
         if (stops.Count >= MaxRows) { Loss("B09_ETW_STOP_LIMIT"); return; }
@@ -135,9 +139,13 @@ public sealed class B09RetainedProcessTree : IDisposable {
             foreach (var child in byParent[parent.Id.Pid]) {
                 if (child.Id.Key == parent.Id.Key || child.Id.FileTime > until) continue;
                 bool sequenceBound = child.ParentSequence != 0 && parent.Sequence != 0;
-                if (sequenceBound && child.ParentSequence != parent.Sequence) continue;
                 long parentExit = ObservedExit(parent);
-                if (child.Id.FileTime < parent.Id.FileTime || (parentExit != 0 && parentExit < child.Id.FileTime)) {
+                bool inLifetime = child.Id.FileTime >= parent.Id.FileTime && (parentExit == 0 || parentExit >= child.Id.FileTime);
+                if (sequenceBound && child.ParentSequence != parent.Sequence) {
+                    if (inLifetime) Loss("B09_ETW_PARENT_SEQUENCE");
+                    continue;
+                }
+                if (!inLifetime) {
                     if (sequenceBound) Loss("B09_ETW_PARENT_TIMELINE");
                     continue;
                 }

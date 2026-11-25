@@ -3,15 +3,15 @@
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { boundPath, plainBundlePath, verifyPostcheck } from './verify-postcheck.mjs';
+import { types } from 'node:util';
+import { B09ValidationError, boundPath, plainBundlePath, utc, verifyPostcheck } from './verify-postcheck.mjs';
 
-const need = (ok, code) => { if (!ok) throw new Error(`B09_${code}`); };
+const need = (ok, code) => { if (!ok) throw new B09ValidationError(code); };
 const fields = (value, names) => Object.fromEntries(names.split(' ').map(key => [key, value[key]]));
 const rows = (array, project) => array.map(project);
 const process = value => fields(value, 'pid startedUtc');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
-const timestampKey = value => value.replace(/(?:\.(\d+))?Z$/u, (_, fraction = '') => `.${fraction.padEnd(7, '0')}Z`);
-const keyOf = p => `${p.pid}@${timestampKey(p.startedUtc)}`;
+const keyOf = p => `${p.pid}@${utc(p.startedUtc)}`;
 const acl = value => fields(value, 'path identity sddl');
 const jobBinding = job => ({ ...fields(job, 'jobId sessionId engine'), host: process(job.host), worker: process(job.worker),
   ...fields(job, 'profileName sid profilePath leasePaths journalPaths aclPaths') });
@@ -23,23 +23,52 @@ function snapshot(value, includeAbsence = false) {
     ...(includeAbsence ? { dynamicAclAbsent: value.dynamicAclAbsent } : {}) };
 }
 
+// Validate and write the same plain data. Custom serialization, accessors and
+// non-JSON values cannot change the view between verification and disk output.
+function copyProjection(value, secrets, depth = 0) {
+  need(depth <= 32, 'PROJECTION_INPUT');
+  if (typeof value === 'string') {
+    for (const secret of secrets) need(value !== secret && (secret.length < 16 || !value.includes(secret)), 'SECRET_IN_PROJECTION');
+    return value;
+  }
+  if (value === null || typeof value === 'boolean' || Number.isFinite(value)) return value;
+  need(value && typeof value === 'object' && !types.isProxy(value), 'PROJECTION_INPUT');
+  const proto = Object.getPrototypeOf(value);
+  const read = key => {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    need(descriptor?.enumerable && Object.hasOwn(descriptor, 'value'), 'PROJECTION_INPUT');
+    return copyProjection(descriptor.value, secrets, depth + 1);
+  };
+  if (Array.isArray(value)) {
+    need(proto === Array.prototype && Reflect.ownKeys(value).length === value.length + 1, 'PROJECTION_INPUT');
+    return Array.from({ length: value.length }, (_, i) => read(i));
+  }
+  need(proto === Object.prototype || proto === null, 'PROJECTION_INPUT');
+  return Object.fromEntries(Reflect.ownKeys(value).map(key => {
+    need(typeof key === 'string', 'PROJECTION_INPUT');
+    return [key, read(key)];
+  }));
+}
+
 function nativeFacts(report, exits) {
   need(report.complete === true && Array.isArray(report.errors) && report.errors.length === 0, 'NATIVE_INVENTORY');
   return rows(report.jobs, job => {
     const { jobId, worker, sid } = job.binding;
     const request = job.prepareRequest;
     need(request.payload.protocolVersion === 1 && request.payload.type === 'host.prepare' && request.payload.jobId === jobId &&
-      job.binding.journalPaths.some(p => boundPath(path.win32.dirname(p)) === boundPath(request.payload.recoveryRoot)), 'NATIVE_PREPARE_REQUEST');
+      job.binding.journalPaths.length === 1 &&
+      boundPath(path.win32.dirname(job.binding.journalPaths[0])) === boundPath(request.payload.recoveryRoot), 'NATIVE_PREPARE_REQUEST');
     const stages = ['prepared', 'started', 'exited', 'cleaned'];
     need(Array.isArray(job.frames) && job.frames.length === stages.length, 'NATIVE_LIFECYCLE');
     for (const [i, frame] of job.frames.entries()) {
       const event = frame.payload;
+      const when = utc(frame.utc);
       need(event.protocolVersion === 1 && event.type === 'host' && event.jobId === jobId && event.event === stages[i] &&
-        (i === 0 || timestampKey(job.frames[i - 1].utc) <= timestampKey(frame.utc)), 'NATIVE_LIFECYCLE');
+        (i === 0 || utc(job.frames[i - 1].utc) <= when), 'NATIVE_LIFECYCLE');
     }
     const [prepared, started, exited, cleaned] = job.frames;
-    need(timestampKey(job.createdUtc) <= timestampKey(request.utc) && timestampKey(request.utc) <= timestampKey(prepared.utc), 'NATIVE_PREPARE_REQUEST');
-    need(prepared.payload.sid === sid && started.payload.pid === worker.pid && timestampKey(started.utc) >= timestampKey(worker.startedUtc) &&
+    need(utc(job.createdUtc) <= utc(request.utc) && utc(request.utc) <= utc(prepared.utc), 'NATIVE_PREPARE_REQUEST');
+    need(prepared.payload.sid === sid && started.payload.pid === worker.pid && utc(started.utc) >= utc(worker.startedUtc) &&
       exits.has(keyOf(worker)) && exits.get(keyOf(worker)) === exited.payload.exitCode, 'NATIVE_PROCESS_BINDING');
     return { jobId, binding: jobBinding(job.binding), createdUtc: job.createdUtc,
       liveProfile: fields(job.liveProfile, 'profileName sid path registered present status utc'),
@@ -54,19 +83,21 @@ function firstGrantUtc(spec, job) {
   const paths = new Set(observed.aclPaths.map(boundPath));
   need(observed.source === 'MAIN_NATIVE_FIRST_ACL_REQUEST' && observed.jobId === job.binding.jobId && main && keyOf(observed.process) === keyOf(main.root) &&
     paths.size === observed.aclPaths.length && paths.size === job.binding.aclPaths.length && job.binding.aclPaths.every(p => paths.has(boundPath(p))) &&
-    timestampKey(observed.utc) <= timestampKey(job.prepareRequest.utc), 'ACL_GRANT_BINDING');
+    utc(observed.utc) <= utc(job.prepareRequest.utc), 'ACL_GRANT_BINDING');
   return observed.utc;
 }
 
-function mainRestart(value, salt) {
+function mainRestart(value, salt, secrets) {
   const fingerprint = (domain, secret) => {
     need(typeof secret === 'string' && secret.length > 0, 'MAIN_CAPABILITY');
+    secrets.add(secret);
     return createHmac('sha256', salt).update(domain).update('\0').update(secret, 'utf8').digest('hex');
   };
   const call = (observation, action, refused = false) => {
     const { request, response, releaseId } = observation;
     need(request.protocolVersion === 1 && response.protocolVersion === 1 && request.action === action &&
       request.requestId === response.requestId && response.ok === !refused, 'MAIN_RESPONSE');
+    if (typeof request.passphrase === 'string' && request.passphrase.length) secrets.add(request.passphrase);
     const req = { ...fields(request, 'requestId action workspaceId'), releaseId };
     const res = fields(response, 'requestId ok');
     if (action === 'access.grant') req.ttlMs = request.ttlMs;
@@ -105,6 +136,7 @@ export function assembleB09Evidence(input) {
   const salt = randomBytes(32);
   try {
     const { spec, recorder, native, main } = input;
+    const secrets = new Set();
     const segmented = Object.hasOwn(spec, 'dynamicAclPaths');
     need(Object.hasOwn(spec, 'mainRecoveryRoot'), 'MAIN_RECOVERY_ROOT_BINDING');
     const coverage = fields(recorder.coverage, 'source startedUtc endedUtc droppedEvents errors rawEventCount rawEventSha256');
@@ -120,7 +152,7 @@ export function assembleB09Evidence(input) {
       coverage: { ...coverage, jobsComplete: native.complete, actualRecoveryRootsObserved: mainRecoveryRoots.length > 0 },
       sessions: rows(input.sessions, s => ({ ...fields(s, 'id closeRequestedUtc normalCloseRequested forceUsed'), root: process(s.root) })),
       processEvents, jobs, mainRecoveryRoots, before: snapshot(input.before, segmented && Object.hasOwn(input.before, 'dynamicAclAbsent')), after: snapshot(input.after),
-      remainingProcesses: rows(recorder.remainingProcesses, process), restart: mainRestart(main.restart, salt),
+      remainingProcesses: rows(recorder.remainingProcesses, process), restart: mainRestart(main.restart, salt, secrets),
       receipts: { ...fields(input.receipts, 'tasksAbsent windowClosed'), proves: 'SCOPED_ONLY' },
       scenarioCoverage: { normalExit: true, cancel: 'NOT_COVERED', abnormalExit: 'NOT_COVERED', powerLoss: 'NOT_COVERED' },
       productDeletion: { status: 'NOT_COVERED', source: 'docs/项目进度看板.md#WB08-DELETE-HANDOFF' } };
@@ -130,10 +162,11 @@ export function assembleB09Evidence(input) {
       evidence.aclCheckpoints = rows(input.aclCheckpoints, c => ({ ...fields(c, 'jobId userSid startedUtc endedUtc'),
         firstGrantRequestedUtc: grants.get(c.jobId), acl: rows(c.acl, acl) }));
     } else need(input.aclCheckpoints === undefined, 'ACL_CHECKPOINT_TARGET');
-    verifyPostcheck(spec, evidence);
-    return { spec: structuredClone(spec), evidence };
+    const result = copyProjection({ spec, evidence }, secrets);
+    verifyPostcheck(result.spec, result.evidence);
+    return result;
   } catch (error) {
-    throw new Error(/^B09_[A-Z_]+$/u.test(error.message) ? error.message : 'B09_PROJECTION_INPUT');
+    throw error instanceof B09ValidationError ? error : new B09ValidationError('PROJECTION_INPUT');
   } finally { salt.fill(0); }
 }
 

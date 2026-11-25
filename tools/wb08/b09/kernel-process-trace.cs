@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 
 // The x64 layout below is for EVENT_TRACE_LOGFILEW / EVENT_RECORD and
 // EVENT_TRACE_PROPERTIES from the Windows SDK. Only fields read or set here
@@ -13,15 +14,17 @@ public sealed class B09KernelProcessTrace : IDisposable {
     const int BufferBytes = PropertiesSize + 4096;
     const uint Stop = 1, Flush = 3;
     readonly B09RetainedProcessTree tree = new B09RetainedProcessTree();
+    readonly object eventGate = new object();
     readonly ManualResetEvent shuttingDown = new ManualResetEvent(false);
-    readonly List<string> errors = new List<string>();
+    readonly HashSet<string> errors = new HashSet<string>();
     readonly RecordCallback callback;
     ulong session, reader = ulong.MaxValue;
     IntPtr loggerName;
     Thread receiveThread, flushThread;
     volatile bool stopping;
     long sourceLoss;
-    bool disposed;
+    bool shutdownStarted;
+    volatile bool disposed;
     public long Started { get; private set; }
     public long Ended { get; private set; }
 
@@ -90,7 +93,12 @@ public sealed class B09KernelProcessTrace : IDisposable {
             receiveThread.Start();
             flushThread = new Thread(FlushLoop) { IsBackground = true, Name = "B09 ETW low-latency flush" };
             flushThread.Start();
-        } catch { Dispose(); throw; }
+        } catch {
+            try { Dispose(); }
+            catch { throw new InvalidOperationException("B09_ETW_CLEANUP"); }
+            lock (errors) if (errors.Count != 0) throw new InvalidOperationException("B09_ETW_CLEANUP");
+            throw;
+        }
     }
 
     void Receive() {
@@ -100,8 +108,9 @@ public sealed class B09KernelProcessTrace : IDisposable {
         } catch { Error("READER", 1); }
     }
     void FlushLoop() {
-        var props = Properties(false);
+        IntPtr props = IntPtr.Zero;
         try {
+            props = Properties(false);
             // Normal ETW timers flush at whole seconds. Flush early so short
             // children have a chance to be pinned while their PID still exists.
             while (!shuttingDown.WaitOne(15)) {
@@ -113,59 +122,167 @@ public sealed class B09KernelProcessTrace : IDisposable {
         finally { Marshal.FreeHGlobal(props); }
     }
 
+    internal struct Lifecycle {
+        public uint Pid, ParentPid;
+        public ulong Sequence, ParentSequence;
+        public long Born, Exit;
+        public int ExitCode;
+    }
+
+    internal static Lifecycle Decode(ushort eventId, byte version, IntPtr data, int length) {
+        // Manifest wire offsets, without native struct alignment. Stop v0
+        // has no sequence number despite its current event-message inserts.
+        bool start = eventId == 1;
+        if ((!start && eventId != 2) || version > (start ? 4 : 2) || data == IntPtr.Zero)
+            throw new InvalidOperationException("B09_ETW_EVENT_SCHEMA");
+        bool hasSequence = version >= (start ? 3 : 2);
+        int minimum = start ? (hasSequence ? 48 : version == 0 ? 20 : 24) : (version == 0 ? 48 : version == 1 ? 76 : 84);
+        if (length <= minimum) throw new InvalidOperationException("B09_ETW_EVENT_SCHEMA");
+        CheckPayloadTail(data, length, minimum, start, version, hasSequence);
+        int offset = hasSequence ? 12 : 4;
+        var item = new Lifecycle {
+            Pid = unchecked((uint)Marshal.ReadInt32(data)),
+            Sequence = hasSequence ? unchecked((ulong)Marshal.ReadInt64(data, 4)) : 0,
+            Born = Marshal.ReadInt64(data, offset)
+        };
+        if (start) {
+            item.ParentPid = unchecked((uint)Marshal.ReadInt32(data, offset + 8));
+            if (hasSequence) item.ParentSequence = unchecked((ulong)Marshal.ReadInt64(data, offset + 12));
+        } else {
+            item.Exit = Marshal.ReadInt64(data, offset + 8);
+            item.ExitCode = Marshal.ReadInt32(data, offset + 16);
+        }
+        if (item.Pid == 0 || (hasSequence && item.Sequence == 0) ||
+            (start && hasSequence && item.ParentPid != 0 && item.ParentSequence == 0) ||
+            item.Born <= 0 || item.Born > MaxFileTime || (!start && (item.Exit < item.Born || item.Exit > MaxFileTime)))
+            throw new InvalidOperationException("B09_ETW_EVENT_DECODE");
+        return item;
+    }
+
+    static int AfterString(IntPtr data, int length, int offset, int width) {
+        for (; offset <= length - width; offset += width) {
+            if ((width == 1 ? Marshal.ReadByte(data, offset) : Marshal.ReadInt16(data, offset)) == 0) return offset + width;
+        }
+        throw new InvalidOperationException("B09_ETW_EVENT_SCHEMA");
+    }
+
+    static void CheckPayloadTail(IntPtr data, int length, int offset, bool start, byte version, bool hasSequence) {
+        if (hasSequence && start) {
+            if (length - offset < 8 || Marshal.ReadByte(data, offset) != 1 || Marshal.ReadByte(data, offset + 1) > 15)
+                throw new InvalidOperationException("B09_ETW_EVENT_SCHEMA");
+            offset += 8 + 4 * Marshal.ReadByte(data, offset + 1); // MandatoryLabel SID
+        }
+        offset = AfterString(data, length, offset, start ? 2 : 1); // ImageName, never copied
+        if (start && version >= 2) {
+            offset = AfterString(data, length, offset + 8, 2); // checksum/timestamp then package name
+            offset = AfterString(data, length, offset, 2); // package-relative app ID
+            if (version == 4) offset += 4;
+        }
+        if (offset != length) throw new InvalidOperationException("B09_ETW_EVENT_SCHEMA");
+    }
+
+    static readonly long MaxFileTime = DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc).ToFileTimeUtc();
+
     void OnEvent(ref EventRecord record) {
         if (record.ProviderId != Provider || (record.Id != 1 && record.Id != 2)) return;
+        lock (eventGate) {
+            if (disposed) return;
+            try {
+                var item = Decode(record.Id, record.Version, record.UserData, record.UserDataLength);
+                if (record.Id == 1) tree.BirthEvent(item.Pid, item.Born, item.ParentPid, item.Sequence, item.ParentSequence);
+                else tree.StopEvent(item.Pid, item.Born, item.Sequence, item.Exit, item.ExitCode);
+            } catch (InvalidOperationException e) {
+                tree.Loss(e.Message == "B09_ETW_EVENT_SCHEMA" ? e.Message : "B09_ETW_EVENT_DECODE");
+            } catch { tree.Loss("B09_ETW_EVENT_DECODE"); }
+        }
+    }
+
+    bool StopSession() {
+        if (session == 0) return true;
+        IntPtr props = IntPtr.Zero;
         try {
-            var p = record.UserData;
-            // Kernel-Process manifest layouts: v0..2 start / v0..1 stop
-            // have no sequence number. Later layouts add process sequence and
-            // start also adds parent sequence. Unknown versions fail closed.
-            bool birth = record.Id == 1;
-            bool sequence = record.Version >= (birth ? 3 : 2);
-            if (p == IntPtr.Zero || record.Version > (birth ? 4 : 2) || record.UserDataLength < (birth ? (sequence ? 32 : 16) : (sequence ? 32 : 24))) {
-                tree.Loss("B09_ETW_EVENT_SCHEMA"); return;
-            }
-            uint pid = unchecked((uint)Marshal.ReadInt32(p));
-            ulong versionId = sequence ? unchecked((ulong)Marshal.ReadInt64(p, 4)) : 0;
-            int offset = sequence ? 12 : 4;
-            long born = Marshal.ReadInt64(p, offset);
-            if (birth) tree.BirthEvent(pid, born, unchecked((uint)Marshal.ReadInt32(p, offset + 8)), versionId,
-                sequence ? unchecked((ulong)Marshal.ReadInt64(p, offset + 12)) : 0);
-            else tree.StopEvent(pid, born, versionId, Marshal.ReadInt64(p, offset + 8), Marshal.ReadInt32(p, offset + 16));
-        } catch { tree.Loss("B09_ETW_EVENT_DECODE"); }
+            props = Properties(false);
+            uint code = ControlTraceW(session, null, props, Stop);
+            if (code == 4201) { Error("STOP", code); session = 0; return true; } // ERROR_WMI_INSTANCE_NOT_FOUND
+            if (code != 0) { Error("STOP", code); return false; }
+            session = 0;
+            sourceLoss = (long)unchecked((uint)Marshal.ReadInt32(props, 88)) +
+                unchecked((uint)Marshal.ReadInt32(props, 96)) + unchecked((uint)Marshal.ReadInt32(props, 100));
+            return true;
+        } catch { Error("STOP", 1); return false; }
+        finally { Marshal.FreeHGlobal(props); }
     }
 
     void StopAndDrain() {
-        if (stopping) return;
-        shuttingDown.Set();
-        if (flushThread != null && !flushThread.Join(5000)) Error("FLUSH_JOIN", 1);
+        if (shutdownStarted) return;
+        shutdownStarted = true;
         Ended = DateTime.UtcNow.ToFileTimeUtc();
-        stopping = true;
-        if (session != 0) {
-            var props = Properties(false);
+        shuttingDown.Set();
+        try {
+            if (flushThread != null && !flushThread.Join(5000)) Error("FLUSH_JOIN", 1);
+        } finally {
+            // Always stop the owned producer, even if Open/Enable, the flush
+            // thread or the join failed. Drain only after a successful stop.
+            stopping = true;
             try {
-                uint code = ControlTraceW(session, null, props, Stop);
-                if (code != 0) Error("STOP", code);
-                sourceLoss = (long)unchecked((uint)Marshal.ReadInt32(props, 88)) + unchecked((uint)Marshal.ReadInt32(props, 100));
-            } finally { Marshal.FreeHGlobal(props); }
+                if (StopSession() && receiveThread != null && !receiveThread.Join(10000)) Error("DRAIN_JOIN", 1);
+            } finally {
+                try {
+                    if (reader != ulong.MaxValue) {
+                        uint code = CloseTrace(reader);
+                        if (code != 0 && code != 7007) Error("CLOSE", code); // ERROR_CTX_CLOSE_PENDING
+                    }
+                } finally { if (session != 0) StopSession(); }
+            }
         }
-        if (receiveThread != null && !receiveThread.Join(10000)) Error("DRAIN_JOIN", 1);
-        if (reader != ulong.MaxValue) CloseTrace(reader);
-        if (receiveThread != null && !receiveThread.Join(5000)) throw new InvalidOperationException("B09_ETW_READER_NOT_DRAINED");
-        if (flushThread != null && !flushThread.Join(5000)) throw new InvalidOperationException("B09_ETW_FLUSH_NOT_STOPPED");
+        if (receiveThread != null && !receiveThread.Join(5000)) Error("READER_NOT_DRAINED", 1);
+        if (flushThread != null && !flushThread.Join(5000)) Error("FLUSH_NOT_STOPPED", 1);
     }
     public B09RetainedProcessTree.Result Finish(B09RetainedProcessTree.Identity[] roots) {
         StopAndDrain();
-        lock (errors) return tree.Complete(roots, Started, Ended, sourceLoss, errors.ToArray());
+        lock (eventGate) lock (errors) return tree.Complete(roots, Started, Ended, sourceLoss, new List<string>(errors).ToArray());
     }
+
+    public static string ReadControlLine(int timeoutSeconds) {
+        var response = new TaskCompletionSource<string>();
+        new Thread(() => {
+            try {
+                var text = new System.Text.StringBuilder();
+                for (int i = 0; i <= 16384; i++) {
+                    int next = Console.In.Read();
+                    if (next < 0) break;
+                    if (next == '\n') { response.SetResult(text.ToString().TrimEnd('\r')); return; }
+                    text.Append((char)next);
+                }
+            } catch { /* Report a fixed control error on the owner thread. */ }
+            response.SetResult(null);
+        }) { IsBackground = true }.Start();
+        if (!response.Task.Wait(TimeSpan.FromSeconds(timeoutSeconds))) throw new InvalidOperationException("B09_RECORDER_FINISH_TIMEOUT");
+        return response.Task.Result;
+    }
+
+    internal static bool SessionAbsent() {
+        var props = Properties(false);
+        try {
+            uint code = ControlTraceW(0, SessionName, props, 0); // EVENT_TRACE_CONTROL_QUERY
+            if (code == 4201) return true;
+            Check(code, "QUERY");
+            return false;
+        } finally { Marshal.FreeHGlobal(props); }
+    }
+
     public void Dispose() {
         if (disposed) return;
         disposed = true;
         try { StopAndDrain(); }
         finally {
-            tree.Dispose();
-            shuttingDown.Dispose();
-            Marshal.FreeHGlobal(loggerName);
+            try {
+                if (session != 0 && !StopSession()) throw new InvalidOperationException("B09_ETW_CLEANUP");
+            } finally {
+                lock (eventGate) tree.Dispose();
+                if (flushThread == null || !flushThread.IsAlive) shuttingDown.Dispose();
+                if (receiveThread == null || !receiveThread.IsAlive) Marshal.FreeHGlobal(loggerName);
+            }
             GC.KeepAlive(callback);
         }
     }

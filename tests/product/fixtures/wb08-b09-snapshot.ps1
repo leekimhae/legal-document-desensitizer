@@ -24,7 +24,7 @@ try{
   $provider.BindRoots={param($Roots)$script:rootBinding=& $script:nativeBind $Roots;$script:rootBinding}
   $provider.ReleaseRoots={param($Binding)& $script:nativeRelease $Binding;$script:rootsReleased=$true}
   if($Mode -eq 'native-wrong-sid'){$spec.accountSid='S-1-5-21-1-2-3-9999'}
-  if($Mode -eq 'native-final-mismatch'){[B09PinnedStateV3]::CheckFinalPath($spec.aclPaths[0],($spec.aclPaths[0]+'-foreign'),0)}
+  if($Mode -eq 'native-final-mismatch'){[B09PinnedStateV4]::CheckFinalPath($spec.aclPaths[0],($spec.aclPaths[0]+'-foreign'),0)}
   if($Mode -eq 'native-missing-root'){$spec.roots+=@($spec.roots[0]+'\missing-frozen-root')}
   if($Mode -eq 'native-file-root'){$spec.roots+=@($SpecPath)}
   if($Mode -in @('native-missing-drive','native-unbound-probe')){

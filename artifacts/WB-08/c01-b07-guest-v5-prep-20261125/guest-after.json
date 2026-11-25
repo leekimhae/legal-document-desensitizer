@@ -1,0 +1,170 @@
+{
+    "run":  "c01-b07-guest-v5-20261125",
+    "phase":  "after",
+    "machine":  "DESKTOP-NTBK127",
+    "utc":  "2026-11-25T09:45:22.2918128Z",
+    "status":  "OBSERVED",
+    "context":  {
+                    "identity":  "DESKTOP-NTBK127\\小李",
+                    "session":  0,
+                    "elevated":  true
+                },
+    "network":  [
+                    {
+                        "Name":  "Ethernet0",
+                        "Status":  "Disconnected"
+                    }
+                ],
+    "v2Handoff":  {
+                      "root":  {
+                                   "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125",
+                                   "id":  "0x0000000000000000001d000000043ecf",
+                                   "sddl":  "O:BAG:S-1-5-21-2495684262-3924623351-999977332-513D:AI(A;OICIID;FA;;;BA)(A;OICIIOID;FA;;;CO)(A;OICIID;FA;;;SY)(A;OICIID;0x1301ff;;;IU)(A;OICIID;0x1301ff;;;SU)(A;OICIID;0x1301ff;;;S-1-5-3)"
+                               },
+                      "algorithm":  "WB08-HANDOFF-METADATA-TREE-V1",
+                      "fileCount":  62352,
+                      "directoryCount":  8763,
+                      "byteLength":  4188120786,
+                      "linkCount":  0,
+                      "treeSha256":  "721eef3baa795beff96633e0ebd3acb9dd664314813f13906a3a1fd6227c83cc"
+                  },
+    "v3Handoff":  {
+                      "root":  {
+                                   "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v3-20261125",
+                                   "id":  "0x0000000000000000000d00000000045d",
+                                   "sddl":  "O:BAG:S-1-5-21-2495684262-3924623351-999977332-513D:AI(A;OICIID;FA;;;BA)(A;OICIIOID;FA;;;CO)(A;OICIID;FA;;;SY)(A;OICIID;0x1301ff;;;IU)(A;OICIID;0x1301ff;;;SU)(A;OICIID;0x1301ff;;;S-1-5-3)"
+                               },
+                      "algorithm":  "WB08-HANDOFF-METADATA-TREE-V1",
+                      "fileCount":  62348,
+                      "directoryCount":  8765,
+                      "byteLength":  4186169585,
+                      "linkCount":  0,
+                      "treeSha256":  "e5dc6a8c24af9db5654523af7678a6494946b41d7222ea0e4554f1bd78499a99"
+                  },
+    "v4Handoff":  {
+                      "root":  {
+                                   "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v4-20261125",
+                                   "id":  "0x0000000000000000002b000000009e95",
+                                   "sddl":  "O:BAG:S-1-5-21-2495684262-3924623351-999977332-513D:AI(A;OICIID;FA;;;BA)(A;OICIIOID;FA;;;CO)(A;OICIID;FA;;;SY)(A;OICIID;0x1301ff;;;IU)(A;OICIID;0x1301ff;;;SU)(A;OICIID;0x1301ff;;;S-1-5-3)"
+                               },
+                      "algorithm":  "WB08-HANDOFF-METADATA-TREE-V1",
+                      "fileCount":  62373,
+                      "directoryCount":  8814,
+                      "byteLength":  4186199377,
+                      "linkCount":  0,
+                      "treeSha256":  "616f09627c3d11631850cb40380533e15ea068e4dda0ec7e212e6c760ae09df8"
+                  },
+    "historicalTasks":  [
+                            {
+                                "TaskName":  "WB08-navfix-one-txt-20261114-copy-state",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-deploy-05c716c9ce78",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-Deploy-42e1e6eced0c",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-Deploy-42e1e6eced0c-02",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-Deploy-cb497133abba",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-DiagExtract-cb497-01",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-DiagExtract-cb497-02",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-exit-observation-05c716c9ce78",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-exit-order-05c716c9ce78",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-exit-redirect-05c716c9ce78",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-ModelDiag-02",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-ModelInit-01",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-ModelPrepare-01",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-single-05c716c9ce78",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-Single-42e1e6eced0c",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-Single-cb497133abba",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-Paddle-six-05c716c9ce78",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-single-scan-diag-20261114-01-copy-state",
+                                "state":  "Ready"
+                            },
+                            {
+                                "TaskName":  "WB08-VM-NativePreflight-R4-5e7918e9-7da9-4b65-bd87-2ef4bfa64aef",
+                                "state":  "Ready"
+                            }
+                        ],
+    "task":  "WB08-C01-B07-GUEST-V5-SMOKE-20261125",
+    "remaining":  false,
+    "relatedTasks":  [
+
+                     ],
+    "candidateProcesses":  [
+
+                           ],
+    "protection":  {
+                       "sha256":  "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f",
+                       "historicDirectories":  197,
+                       "historicFiles":  904,
+                       "historicTrees":  193,
+                       "flatEvidenceFiles":  10,
+                       "cases":  49,
+                       "releases":  7,
+                       "releaseAlgorithm":  "WB08-RELEASE-TREE-METADATA-V1",
+                       "oldStation":  {
+                                          "root":  {
+                                                       "path":  "C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c03-c01-guest-s1-20261125",
+                                                       "id":  "0x0000000000000000000400000008a5d1",
+                                                       "sddl":  "O:BAG:S-1-5-21-2495684262-3924623351-999977332-513D:AI(A;OICIID;FA;;;BA)(A;OICIIOID;FA;;;CO)(A;OICIID;FA;;;SY)(A;OICIID;0x1301ff;;;IU)(A;OICIID;0x1301ff;;;SU)(A;OICIID;0x1301ff;;;S-1-5-3)"
+                                                   },
+                                          "algorithm":  "WB08-FILE-CONTENT-TREE-V1",
+                                          "fileCount":  41571,
+                                          "directoryCount":  5839,
+                                          "byteLength":  2790798905,
+                                          "linkCount":  0,
+                                          "treeSha256":  "fccf20cd35e146067648fe858a3bb47751dca9f9d9731fc8f02115fc743f25bb"
+                                      },
+                       "zip":  {
+                                   "bytes":  553912983,
+                                   "sha256":  "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+                               }
+                   }
+}

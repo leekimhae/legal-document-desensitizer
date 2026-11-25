@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PADDLE_C09, PADDLE_OBSERVER_PATHS } from './applicability.mjs';
 import { currentRootPattern } from './current-generation.mjs';
 import { absent, keys, logicalName, metadataLimit, parseJson, plainPath, readPinned, sha256, under, validPin } from './pinned-files.mjs';
 import { readCandidate09 } from './repair-admission.mjs';
@@ -25,7 +26,7 @@ export async function inspectBudget(originRoot, scope) {
   const absentFlags = Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([key, path]) =>
     [key, await absent(under(originRoot, path))])));
   return { runId: scope.runId, job, fresh: Object.values(absentFlags).every(Boolean), absent: absentFlags,
-    onceState: absentFlags.once ? 'ABSENT' : 'PRESENT_NO_REUSE', gAllowed: false, fullAllowed: false };
+    onceState: absentFlags.once ? 'ABSENT' : 'PRESENT_NO_REUSE', maxStarts: 1, gAllowed: false, fullAllowed: false };
 }
 
 export function verifyPermissionPreflight(witness, expected) {
@@ -36,7 +37,9 @@ export function verifyPermissionPreflight(witness, expected) {
   assert.ok(witness.elevated === false && witness.tokenSid === expected.tokenSid && ordinarySid.test(expected.tokenSid),
     'ORDINARY_TOKEN_REQUIRED');
   assert.ok(keys(witness.roles, roles) && keys(expected.roots, roles) && keys(expected.jobSids, roles)
-    && new Set(Object.values(expected.jobSids)).size === 2, 'DUAL_PERMISSION_REQUIRED');
+    && new Set(Object.values(expected.jobSids)).size === 2 && Object.values(expected.roots).every(path => typeof path === 'string')
+    && new Set(Object.values(expected.roots).map(path => process.platform === 'win32' ? path.toLowerCase() : path)).size === 2,
+  'DUAL_PERMISSION_REQUIRED');
   for (const role of roles) {
     const row = witness.roles[role];
     assert.ok(keys(row, ['target', 'daclSha256', 'parentWatchOpened', 'readControl', 'jobSidAbsent', 'expectedSid'])
@@ -62,15 +65,24 @@ export async function auditCandidate09Preflight({ originRoot = repo, safeMirror,
   archiveRoot = resolve(originRoot, '../orca-wb08-smoke'), permissionEvidence } = {}) {
   const spec = parseJson((await readPinned(under(originRoot, specPath), undefined, { bufferLimit: 65536 })).data);
   assert.equal(spec.kind, 'WB08_C04_CANDIDATE_09_READ_ONLY_INPUTS');
+  const { admission, localPermissionObservation } = spec;
+  assert.deepEqual(admission.engine, { status: 'APPROVED', engineMode: PADDLE_C09.engineMode, approvedOn: PADDLE_C09.approvedOn },
+    'CANDIDATE_09_ENGINE_DECISION_REQUIRED');
   assert.ok(safeMirror === undefined || safeMirror === spec.safeMirror, 'UNREGISTERED_SAFE_MIRROR');
   safeMirror = spec.safeMirror;
   const budget = await inspectBudget(originRoot, spec.draft);
-  const samples = await Promise.all(spec.samples.map(async ({ format, path, originalPaths, ...pin }) => {
+  const samples = await Promise.all(spec.samples.map(async ({ format, path, originalPaths, generator, ...pin }) => {
     const paths = path ? [under(originRoot, path)] : originalPaths;
     const observations = await Promise.all(paths.map(path => inspectInput(path, pin)));
     const problem = observations.find(row => row.status === 'REFUSED' || row.status === 'UNREADABLE');
-    return { format, expectedSha256: pin.sha256, status: problem?.status ?? (observations.some(row => row.status === 'READY') ? 'READY' : 'MISSING'),
-      observations };
+    const result = { format, expectedSha256: pin.sha256,
+      status: problem?.status ?? (observations.some(row => row.status === 'READY') ? 'READY' : 'MISSING'), observations };
+    if (generator) {
+      const source = await inspectInput(under(originRoot, generator.path), { bytes: generator.sourceBytes, sha256: generator.sourceSha256 });
+      result.generator = { ...generator, bytes: pin.bytes, outputSha256: pin.sha256, sourceStatus: source.status };
+      if (result.status === 'MISSING' && source.status === 'READY') result.status = 'REPRODUCIBLE_NOT_STAGED';
+    }
+    return result;
   }));
   const lockEntries = await Promise.all(Object.entries(spec.locks).map(async ([engine, pin]) =>
     [engine, parseJson((await readPinned(under(originRoot, pin.path), pin, { bufferLimit: metadataLimit })).data)]));
@@ -95,23 +107,38 @@ export async function auditCandidate09Preflight({ originRoot = repo, safeMirror,
   const candidate = await readCandidate09(originRoot);
   const candidateZip = await inspectInput(under(archiveRoot, candidate.archive), candidate);
   const fixedZip = await inspectInput(under(safeMirror, spec.fixedZip.path), spec.fixedZip);
-  const dualPermission = { status: 'UNVERIFIED' };
+  const localProbe = await inspectInput(under(originRoot, PERMISSION_PROBE), { sha256: localPermissionObservation.scriptSha256 });
+  const dualPermission = { status: admission.formalPermission, localSynthetic: { ...localPermissionObservation, sourceStatus: localProbe.status } };
+  if (localProbe.status !== 'READY') dualPermission.localSynthetic.status = 'CURRENT_PROBE_PIN_UNVERIFIED';
   if (permissionEvidence !== undefined) {
     const { path, pin, expected } = permissionEvidence;
     assert.ok(validPin(pin) && expected.runId === spec.draft.runId && expected.originRoot === originRoot, 'PREFLIGHT_BINDING');
+    const formalTargets = Object.fromEntries(Object.entries(PADDLE_OBSERVER_PATHS).map(([role, target]) => [role, under(originRoot, target)]));
+    assert.deepEqual(expected.roots, formalTargets, 'PREFLIGHT_FORMAL_TARGETS_REQUIRED');
+    for (const target of Object.values(formalTargets)) assert.ok((await plainPath(target)).isDirectory(), 'PREFLIGHT_FORMAL_TARGETS_REQUIRED');
     await readPinned(under(originRoot, PERMISSION_PROBE), { sha256: expected.scriptSha256 });
     const witness = parseJson((await readPinned(under(originRoot, path), pin, { bufferLimit: 65536 })).data);
     verifyPermissionPreflight(witness, expected);
     dualPermission.status = 'READ_ONLY_WITNESS_VERIFIED';
   }
-  const blockers = ['NO_FORMAL_AUTHORIZATION', 'CANDIDATE_09_NO_COMPLETE_MINERU_RUNTIME', 'SAME_VERSION_FORMAL_G_NOT_PASSED'];
-  if (!budget.fresh) blockers.push('C04_SCOPE_ALREADY_PRESENT');
-  if (samples.some(row => row.status !== 'READY')) blockers.push('ORIGINAL_FOUR_FORMATS_INCOMPLETE');
+  const gBlockers = [];
+  if (admission.formalGAuthorization !== 'APPROVED') gBlockers.push('NO_FORMAL_G_AUTHORIZATION');
+  if (admission.owningGeneration !== 'BOUND') gBlockers.push('OWNING_GENERATION_NOT_BOUND');
+  if (admission.producerAndResources !== 'BOUND') gBlockers.push('PADDLE_C09_PRODUCER_AND_RESOURCES_NOT_BOUND');
+  if (admission.c01c02Dependencies !== 'CLEARED') gBlockers.push('C01_C02_DEPENDENCIES_NOT_CLEARED');
+  if (!budget.fresh) gBlockers.push('C04_SCOPE_ALREADY_PRESENT');
+  const missingSamples = samples.filter(row => row.status !== 'READY');
+  if (missingSamples.length === 1 && missingSamples[0].status === 'REPRODUCIBLE_NOT_STAGED') gBlockers.push('ORIGINAL_PDF_NOT_STAGED');
+  else if (missingSamples.length > 0) gBlockers.push('ORIGINAL_FOUR_FORMATS_INCOMPLETE');
   if (safeMirrorOwner.status !== 'READY' || wheels.some(row => row.status !== 'READY')
-    || fixedZip.status !== 'READY' || candidateZip.status !== 'READY') blockers.push('PINNED_OFFLINE_INPUTS_INCOMPLETE');
-  if (dualPermission.status === 'UNVERIFIED') blockers.push('DUAL_PERMISSION_UNVERIFIED');
+    || fixedZip.status !== 'READY' || candidateZip.status !== 'READY') gBlockers.push('PINNED_OFFLINE_INPUTS_INCOMPLETE');
+  if (dualPermission.status !== 'READ_ONLY_WITNESS_VERIFIED') gBlockers.push('DUAL_PERMISSION_UNVERIFIED');
+  const fullBlockers = [];
+  if (admission.formalGResult !== 'PASSED_SAME_VERSION') fullBlockers.push('SAME_VERSION_FORMAL_G_NOT_PASSED');
+  if (admission.formalFullAuthorization !== 'APPROVED') fullBlockers.push('NO_FORMAL_FULL_AUTHORIZATION');
   return { kind: spec.kind, originRoot, samples, safeMirrorOwner, wheels, fixedZip, candidateZip, dualPermission,
-    originalLimits: spec.originalLimits, budget, blockers, gAllowed: false, fullAllowed: false };
+    admission: { ...admission, formalPermission: dualPermission.status }, starts: admission.starts, originalLimits: spec.originalLimits, budget,
+    gBlockers, fullBlockers, blockers: [...gBlockers, ...fullBlockers], gAllowed: false, fullAllowed: false };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

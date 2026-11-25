@@ -1,6 +1,32 @@
 {
   "schemaVersion": 1,
   "kind": "WB08_C04_CANDIDATE_09_READ_ONLY_INPUTS",
+  "admission": {
+    "engine": {
+      "status": "APPROVED",
+      "engineMode": "paddleocr-c09",
+      "approvedOn": "2026-11-25"
+    },
+    "owningGeneration": "UNBOUND",
+    "producerAndResources": "UNBOUND",
+    "c01c02Dependencies": "NOT_CLEARED",
+    "formalPermission": "UNVERIFIED",
+    "formalGAuthorization": "ABSENT",
+    "formalGResult": "NOT_RUN",
+    "formalFullAuthorization": "ABSENT",
+    "starts": { "init": 0, "g": 0, "full": 0 }
+  },
+  "localPermissionObservation": {
+    "status": "PASSED",
+    "observedOn": "2026-11-25",
+    "scope": "temporary-synthetic-directories",
+    "scriptSha256": "d884986ce7c58f893662ec96dc03a06dd11df01f9af16bd45a1f36ed41876e3e",
+    "elevated": false,
+    "rolesWithReadControl": 2,
+    "rolesWithParentWatch": 2,
+    "rolesWithJobSidAbsent": 2,
+    "daclUnchanged": true
+  },
   "draft": {
     "runId": "WB08-C04-G-C09-20261124-PENDING-01",
     "generationId": "c04-candidate09-20261124-draft",
@@ -37,6 +63,14 @@
     },
     {
       "format": "pdf",
+      "bytes": 593,
+      "generator": {
+        "path": "python-core/tests/test_markitdown_adapter.py",
+        "function": "pdf",
+        "sourceBytes": 8485,
+        "sourceSha256": "5ace0acf9dc95c679f11c46c985c35b4f6f4927203e54beeaaa5f81b36b398a5",
+        "verifiedOn": "2026-11-25"
+      },
       "originalPaths": [
         "E:\\CodexData\\Home\\worktrees\\wb08-g04\\2026案件脱敏软件\\artifacts\\WB-08\\formal-g05-20261031\\capsule\\residual\\fixtures\\source.pdf",
         "E:\\CodexData\\Projects\\WB08G05-20261031\\.t04.2-contention-2kPc1b\\fixtures\\source.pdf"

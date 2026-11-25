@@ -6,18 +6,22 @@ import { pathToFileURL } from 'node:url';
 import { validSddl, validSid, parseSddlSids } from './sddl.mjs';
 import { verifyRestart } from './restart-proof.mjs';
 
-const fail = code => { throw new Error(`B09_${code}`); };
+export class B09ValidationError extends Error {
+  constructor(code) { super(`B09_${code}`); }
+}
+const fail = code => { throw new B09ValidationError(code); };
 const need = (condition, code) => { if (!condition) fail(code); };
 const obj = (value, keys) => {
   need(value && typeof value === 'object' && !Array.isArray(value), 'MISSING_OBJECT');
-  need(Object.keys(value).sort().join('|') === keys.split(' ').sort().join('|'), 'EVIDENCE_SHAPE');
+  const expected = keys.split(' ');
+  need(Object.keys(value).length === expected.length && expected.every(key => Object.hasOwn(value, key)), 'EVIDENCE_SHAPE');
   return value;
 };
 const list = value => { need(Array.isArray(value), 'MISSING_ARRAY'); return value; };
 const nonempty = value => { need(list(value).length > 0, 'EMPTY_COVERAGE'); return value; };
 const text = value => { need(typeof value === 'string' && value.length > 0, 'MISSING_TEXT'); return value; };
 const sha = value => { need(typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value), 'DIGEST'); return value; };
-const utc = value => {
+export const utc = value => {
   need(typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,7})?Z$/u.test(value) && Number.isFinite(Date.parse(value)), 'UTC');
   const seconds = value.slice(0, 19) + 'Z';
   need(new Date(Date.parse(seconds)).toISOString().slice(0, 19) === value.slice(0, 19), 'UTC');
@@ -28,7 +32,7 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function boundPath(value) {
   text(value);
   // Windows local absolute paths only; prohibit aliases, ADS, dot segments and device paths.
-  need(/^[a-z]:\\/iu.test(value) && !value.includes('/') && [...value].every(c => c.charCodeAt(0) > 31) && !value.slice(2).includes(':'), 'PATH');
+  need(/^[a-z]:\\/iu.test(value) && !/[/"<>|?*]/u.test(value) && [...value].every(c => c.charCodeAt(0) > 31) && !value.slice(2).includes(':'), 'PATH');
   need(value.slice(3).split('\\').every(p => p && p !== '.' && p !== '..' && !/[. ]$/u.test(p)), 'PATH');
   return value.toLowerCase();
 }
@@ -40,7 +44,7 @@ const indexed = (rows, key) => {
 const sameSet = (a, b, code) => need(a.size === b.size && [...a.keys()].every(k => b.has(k)), code);
 const identity = value => {
   obj(value, 'pid startedUtc');
-  need(Number.isSafeInteger(value.pid) && value.pid > 0, 'PID'); utc(value.startedUtc);
+  need(Number.isSafeInteger(value.pid) && value.pid > 0 && value.pid <= 0xffffffff, 'PID');
   return `${value.pid}@${utc(value.startedUtc)}`;
 };
 const candidate = value => {
@@ -55,7 +59,7 @@ export function verifyPostcheck(spec, evidence) {
   const mainProjection = Object.hasOwn(spec ?? {}, 'mainRecoveryRoot');
   obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc accountSid processInventory processEvidence storage materials restartFiles accessPath mappingActivation' + (segmented ? ' dynamicAclPaths' : '') + (mainProjection ? ' mainRecoveryRoot' : ''));
   need(typeof spec.run === 'string' && /^[a-z0-9][a-z0-9._-]{2,63}$/iu.test(spec.run), 'RUN_ID');
-  need(typeof spec.accountSid === 'string' && /^S-1-5-21(?:-\d+){4}$/u.test(spec.accountSid), 'ACCOUNT_SID');
+  need(typeof spec.accountSid === 'string' && /^S-1-5-21(?:-\d+){4}$/u.test(spec.accountSid) && validSid(spec.accountSid), 'ACCOUNT_SID');
   for(const id of [spec.workspaceId,spec.releaseId])need(typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/iu.test(id),'CONTEXT_ID');
   obj(evidence, 'schemaVersion run scenario workspaceId releaseId candidate coverage sessions processEvents jobs before after remainingProcesses restart receipts scenarioCoverage productDeletion' + (segmented ? ' aclCheckpoints' : '') + (mainProjection ? ' mainRecoveryRoots' : ''));
   need(spec.schemaVersion === 2 && evidence.schemaVersion === 2, 'SCHEMA');
@@ -75,7 +79,9 @@ export function verifyPostcheck(spec, evidence) {
   const from = utc(coverage.startedUtc), until = utc(coverage.endedUtc);
   need(start <= from && from < until, 'CAPTURE_INTERVAL');
   const sessions = indexed(nonempty(spec.sessions), s => {
-    obj(s, 'id root'); text(s.id); identity(s.root); return s.id;
+    obj(s, 'id root');
+    need(typeof s.id === 'string' && /^[a-z0-9][a-z0-9._-]{0,63}$/iu.test(s.id), 'SESSION_ID');
+    identity(s.root); return s.id;
   });
   need(sessions.size >= 2, 'RESTART_MISSING');
   const observed = indexed(nonempty(evidence.sessions), s => {
@@ -105,7 +111,8 @@ export function verifyPostcheck(spec, evidence) {
       processes.set(id, {process:e.process, parent, exit:null});
     } else {
       need(e.kind === 'exit' && e.source === 'GET_PROCESS_TIMES_RETAINED_QUERY_HANDLE', 'EXIT_SOURCE');
-      need(Number.isSafeInteger(e.exitCode) && (!rootIds.has(id) || e.exitCode === 0), 'EXIT_CODE');
+      need(Number.isInteger(e.exitCode) && e.exitCode >= -0x80000000 && e.exitCode <= 0x7fffffff &&
+        (!rootIds.has(id) || e.exitCode === 0), 'EXIT_CODE');
       const process = processes.get(id);
       need(e.parent === null && process && process.exit === null && when >= utc(e.process.startedUtc), 'EXIT_IDENTITY');
       process.exit = when;
@@ -140,7 +147,8 @@ export function verifyPostcheck(spec, evidence) {
   };
   const jobs = indexed(nonempty(spec.jobs), j => {
     obj(j, 'jobId sessionId engine host worker profileName sid profilePath leasePaths journalPaths aclPaths');
-    text(j.jobId); need(sessions.has(j.sessionId), 'JOB_SESSION');
+    need(typeof j.jobId === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(j.jobId), 'JOB_ID');
+    need(sessions.has(j.sessionId), 'JOB_SESSION');
     need(['markitdown', 'mineru'].includes(j.engine), 'UNKNOWN_JOB_ENGINE');
     const prefix = j.engine === 'mineru' ? 'CaseRedactor.Mineru.Job.' : 'CaseRedactor.Job.';
     need(j.profileName === prefix + j.jobId && /^S-1-15-2(?:-\d+){7}$/u.test(j.sid) && validSid(j.sid), 'PROFILE_BINDING');
@@ -153,6 +161,9 @@ export function verifyPostcheck(spec, evidence) {
       utc(j.host.startedUtc)<=utc(j.worker.startedUtc) && processes.get(worker).exit<=processes.get(host).exit,'HOST_LIFECYCLE');
     for (const paths of [j.leasePaths, j.journalPaths, j.aclPaths]) indexed(nonempty(paths), scoped);
     for (const p of j.journalPaths) need(path.win32.basename(p) === j.jobId + '.sidecar.json', 'JOURNAL_BINDING');
+    if (mainProjection) {
+      need(j.journalPaths.length === 1 && boundPath(path.win32.dirname(j.journalPaths[0])) === boundPath(spec.mainRecoveryRoot), 'JOURNAL_BINDING');
+    }
     for (const p of j.leasePaths) need(/^\.path-lease(?:-[a-f0-9-]+)?\.json$/u.test(path.win32.basename(p)), 'LEASE_BINDING');
     return j.jobId;
   });
@@ -227,7 +238,7 @@ export function verifyPostcheck(spec, evidence) {
   for (const key of excluded.keys()) need(eq(bp.get(key), ap.get(key)), 'EXTERNAL_PROFILE_DRIFT');
   const aclRows = snapshot => indexed(snapshot.acl, row => {
     obj(row, 'path identity sddl'); scoped(row.path);
-    need(/^[a-f0-9]{8}:[a-f0-9]{16}$/u.test(row.identity) && validSddl(row.sddl), 'ACL_BASELINE');
+    need(typeof row.identity === 'string' && /^[a-f0-9]{8}:[a-f0-9]{16}$/u.test(row.identity) && validSddl(row.sddl), 'ACL_BASELINE');
     return scoped(row.path);
   });
   const ba = aclRows(before), aa = aclRows(after);
@@ -246,13 +257,22 @@ export function verifyPostcheck(spec, evidence) {
       return c.jobId;
     });
     sameSet(jobDynamicPaths, checkpoints, 'ACL_CHECKPOINT_COVERAGE');
+    const byTarget = new Map();
     for (const [jobId, c] of checkpoints) {
       const job = jobEvidence.get(jobId), sampledStart = utc(c.startedUtc), sampledEnd = utc(c.endedUtc), grant = utc(c.firstGrantRequestedUtc);
       need(c.userSid === spec.accountSid, 'SNAPSHOT_ACCOUNT');
       need(utc(job.createdUtc)<=sampledStart && sampledStart<=sampledEnd && sampledEnd<grant && grant<=utc(job.preparedUtc), 'ACL_CHECKPOINT_TIME');
       const rows = aclRows(c);
       sameSet(jobDynamicPaths.get(jobId), rows, 'ACL_CHECKPOINT_COVERAGE');
-      for (const [key, row] of rows) compareAcl(row, key);
+      for (const [key, row] of rows) {
+        compareAcl(row, key);
+        if (!byTarget.has(key)) byTarget.set(key, []);
+        byTarget.get(key).push({ start: sampledStart, cleaned: utc(job.cleanedUtc) });
+      }
+    }
+    for (const spans of byTarget.values()) {
+      spans.sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
+      for (let i = 1; i < spans.length; i++) need(spans[i - 1].cleaned < spans[i].start, 'ACL_CHECKPOINT_OVERLAP');
     }
   }
   for (const key of acls.keys()) {

@@ -10,12 +10,14 @@ import { bindRunWorkspace, candidateSha256, denialMessages, digest, documentPath
   requireFact, ttlMs, uuid, verifyEvidence } from './evidence.mjs';
 import { closedDenial, createRendererProbe } from './renderer.mjs';
 import { bindRenderer, electronPipe } from './pipe.mjs';
+import { openSignals } from './signals.mjs';
 
 const extract = promisify(execFile);
 const bindingUrl = new URL('../../../artifacts/WB-08/paddle-20261122-09/candidate.json', import.meta.url);
 const rendererAsset = 'out/renderer/assets/index-9LSDjGGb.js';
 const stopCodes = new Set([
-  'ARGUMENTS', 'RUN_ROOT', 'FIXTURE', 'CANDIDATE_ZIP', 'CANDIDATE_BINDING', 'CANDIDATE_UNPACK',
+  'PLATFORM', 'MODE', 'SMOKE_ARGUMENTS', 'RUN_ARGUMENTS', 'SIGNAL_REQUIRED', 'SIGNAL_DIR',
+  'SIGNAL_EARLY', 'SIGNAL_INVALID', 'RUN_ROOT', 'FIXTURE', 'CANDIDATE_ZIP', 'CANDIDATE_BINDING', 'CANDIDATE_UNPACK',
   'CDP_ERROR', 'CDP_TIMEOUT', 'PIPE_CLOSED', 'RENDERER_AMBIGUOUS', 'RENDERER_UNBOUND', 'ASSET_UNBOUND',
   'PUBLICATION_TAP_UNBOUND', 'PUBLICATION_TAP_SOURCE', 'RENDERER_EVALUATION', 'MAIN_BRIDGE_UNVERIFIED',
   'OPERATOR_NOT_READY', 'APP_EXIT_UNVERIFIED', 'MAIN_START', 'PATH_RECOVERY', 'ISOLATION_REQUIRED',
@@ -29,6 +31,27 @@ const stopCodes = new Set([
 ]);
 
 const failureCode = error => stopCodes.has(error?.message) ? error.message : 'UNVERIFIED';
+const entryHints = {
+  PLATFORM: '此探针需要 Windows。',
+  MODE: '请选择 --smoke 或 --run。',
+  SMOKE_ARGUMENTS: '用法：--smoke <候选 ZIP> <新运行目录>。',
+  RUN_ARGUMENTS: '用法：--run <候选 ZIP> <新运行目录> <夹具 JSON> [--signal-dir <空信号目录>]。',
+  SIGNAL_REQUIRED: '当前入口没有 TTY，请使用接力启动器或显式提供 --signal-dir。',
+  SIGNAL_DIR: '信号目录必须是本次运行专用的空目录，并可写入提示文件。',
+  SIGNAL_EARLY: '在探针发出当前步骤提示前已发现信号，本次运行停止。',
+  SIGNAL_INVALID: '步骤信号必须是新建的空普通文件。',
+  RUN_ROOT: '运行目录必须尚不存在，父目录必须真实存在，路径使用 ASCII。',
+  FIXTURE: '合成夹具无法读取，或不符合原值和两个不同代称的约定。',
+  CANDIDATE_ZIP: '候选 ZIP 无法读取，或大小与 SHA-256 未通过绑定。',
+  CANDIDATE_BINDING: '候选绑定或解包后的文件核验未通过。',
+  CANDIDATE_UNPACK: '候选 ZIP 解包失败。',
+  OPERATOR_NOT_READY: '未在期限内收到当前步骤的 Enter 确认。',
+};
+
+async function checkFile(check, code) {
+  try { return await check(); } catch { throw new Error(code); }
+}
+
 async function hashFile(file) {
   const hash = createHash('sha256');
   for await (const part of createReadStream(file)) hash.update(part);
@@ -36,10 +59,15 @@ async function hashFile(file) {
 }
 
 async function unpackCandidate(archive, runRoot) {
-  const binding = JSON.parse(await readFile(bindingUrl, 'utf8'));
-  requireFact(binding.sha256 === candidateSha256 && binding.pins.length === 15
-    && binding.pins.some(pin => pin.path === rendererAsset), 'CANDIDATE_BINDING');
-  requireFact((await stat(archive)).size === binding.bytes && await hashFile(archive) === candidateSha256, 'CANDIDATE_ZIP');
+  const binding = await checkFile(async () => {
+    const value = JSON.parse(await readFile(bindingUrl, 'utf8'));
+    requireFact(value.sha256 === candidateSha256 && value.pins.length === 15
+      && value.pins.some(pin => pin.path === rendererAsset), 'CANDIDATE_BINDING');
+    return value;
+  }, 'CANDIDATE_BINDING');
+  await checkFile(async () => {
+    requireFact((await stat(archive)).size === binding.bytes && await hashFile(archive) === candidateSha256, 'CANDIDATE_ZIP');
+  }, 'CANDIDATE_ZIP');
   const unpack = join(runRoot, 'package');
   await mkdir(unpack);
   try {
@@ -47,11 +75,13 @@ async function unpackCandidate(archive, runRoot) {
       { windowsHide: true, timeout: 180_000 });
   } catch { throw new Error('CANDIDATE_UNPACK'); }
   const packageRoot = join(unpack, 'CaseRedactor-Paddle');
-  requireFact(await hashFile(join(packageRoot, '便携清单.json')) === binding.payloadManifestSha256, 'CANDIDATE_BINDING');
-  for (const pin of binding.pins) {
-    const file = join(packageRoot, pin.path);
-    requireFact((await stat(file)).size === pin.bytes && await hashFile(file) === pin.sha256, 'CANDIDATE_BINDING');
-  }
+  await checkFile(async () => {
+    requireFact(await hashFile(join(packageRoot, '便携清单.json')) === binding.payloadManifestSha256, 'CANDIDATE_BINDING');
+    for (const pin of binding.pins) {
+      const file = join(packageRoot, pin.path);
+      requireFact((await stat(file)).size === pin.bytes && await hashFile(file) === pin.sha256, 'CANDIDATE_BINDING');
+    }
+  }, 'CANDIDATE_BINDING');
   return { packageRoot, productCommit: binding.productCommit, payloadManifestSha256: binding.payloadManifestSha256 };
 }
 
@@ -97,7 +127,7 @@ async function runSmoke(renderer) {
     uiObservation: 'BEFORE_AND_AFTER' };
 }
 
-async function runScenarios(renderer, fixture, root, report) {
+async function runScenarios(renderer, fixture, root, report, signals) {
   const key = 'globalThis.' + renderer.key;
   const helpers = Object.entries({ documentPath, closedDenial, digest, exact, requireFact, uuid })
     .map(([name, fn]) => name + ':(' + fn.toString() + ')').join(',');
@@ -114,22 +144,25 @@ async function runScenarios(renderer, fixture, root, report) {
     requireFact(result.ok, result.code);
     return result.value;
   };
-  const input = createInterface({ input: process.stdin, output: process.stderr });
+  const input = signals ? null : createInterface({ input: process.stdin, output: process.stderr });
   const assertRunWorkspace = async () => bindRunWorkspace(root,
     await renderer.evaluate(`document.querySelector('.workspace-tools summary code')?.title ?? null`));
-  async function ready(prompt) {
+  async function ready(step, prompt) {
+    if (signals) return signals.ready(step, prompt);
     const abort = AbortSignal.timeout(2_700_000);
-    try { requireFact((await input.question(prompt, { signal: abort })) === '', 'OPERATOR_NOT_READY'); }
+    try { requireFact((await input.question(prompt + '\n', { signal: abort })) === '', 'OPERATOR_NOT_READY'); }
     catch { throw new Error('OPERATOR_NOT_READY'); }
   }
   try {
-    await ready('在刚启动的候选窗口，用 run 下的 case 目录新建单材料合成案，发布 V1。回到发布页后按 Enter。\n');
+    await ready('v1-ready', `请在候选窗口新建合成案，发布父目录选 ${join(root, 'case')}。只导入 single.txt，将唯一邮箱的代称设为 fixture.json 的 safeV1，确认安全预览并发布 V1。留在发布页，回终端按 Enter。`);
     const workspaceId = await assertRunWorkspace();
     await call('prepare', 900_000, workspaceId);
-    await ready('A1/A2 已收到 Main 拒绝。请完成 V2 合法复核、确认预览，在发布页生成 V2 计划。保持该页，按 Enter 后等待提示。\n');
+    await ready('v2-plan-ready', 'A1/A2 已收到 Main 拒绝。请将同案代称改为 fixture.json 的 safeV2，完成复核并确认安全预览，在发布页生成 V2 计划。保持该页，回终端按 Enter，等待 G3 提示。');
     requireFact(await assertRunWorkspace() === workspaceId, 'WORKSPACE_BINDING');
     await call('arm', 270_000);
-    process.stderr.write('G3 已正读 V1。请在候选窗口点击发布并确认 V2。探针会在旧授权到期前自动重读。\n');
+    const publish = 'G3 已正读 V1。请在候选窗口点击「发布当前计划」并确认 V2。探针会在旧授权到期前自动重读。';
+    if (signals) await signals.announce('v2-publish', publish);
+    else process.stderr.write(publish + '\n');
     const evidence = await call('finish', 580_000);
     await verifyEvidence(evidence);
     return evidence;
@@ -137,27 +170,39 @@ async function runScenarios(renderer, fixture, root, report) {
     // Keep only allowlisted progress even if a response, transition, or clock invalidates the run.
     try { report.progress = await call('snapshot', 2_000); } catch {}
     throw error;
-  } finally { input.close(); }
+  } finally { input?.close(); }
 }
 
-const [mode, archive, directory, fixturePath, ...extra] = process.argv.slice(2);
+const [mode, archive, directory, fixturePath, signalFlag, signalDir, ...extra] = process.argv.slice(2);
 const report = { status: 'UNVERIFIED' };
 let main;
 try {
-  requireFact(process.platform === 'win32' && archive && directory && !extra.length &&
-    (mode === '--smoke' && !fixturePath || mode === '--run' && fixturePath && process.stdin.isTTY), 'ARGUMENTS');
+  requireFact(process.platform === 'win32', 'PLATFORM');
+  requireFact(mode === '--smoke' || mode === '--run', 'MODE');
+  const count = process.argv.length - 2;
+  let signals;
+  if (mode === '--smoke') {
+    requireFact(count === 3 && archive && directory, 'SMOKE_ARGUMENTS');
+  } else {
+    requireFact(archive && directory && fixturePath && (count === 4
+      || (signalFlag === '--signal-dir' && signalDir && !extra.length)), 'RUN_ARGUMENTS');
+    requireFact(signalDir || process.stdin.isTTY === true, 'SIGNAL_REQUIRED');
+    if (signalDir) signals = await openSignals(signalDir);
+  }
   let fixture;
   if (fixturePath) {
-    fixture = JSON.parse(await readFile(fixturePath, 'utf8'));
+    fixture = await checkFile(async () => JSON.parse(await readFile(fixturePath, 'utf8')), 'FIXTURE');
     requireFact(exact(fixture, ['original', 'safeV1', 'safeV2']) &&
       Object.values(fixture).every(value => typeof value === 'string' && value.length >= 8 && value.length <= 200)
       && !fixture.safeV1.includes(fixture.original) && !fixture.safeV2.includes(fixture.original)
       && !fixture.safeV1.includes(fixture.safeV2) && !fixture.safeV2.includes(fixture.safeV1), 'FIXTURE');
   }
   const root = resolve(directory);
-  requireFact(/^[\x20-\x7e]+$/.test(root)
-    && (await realpath(dirname(root))).toLowerCase() === dirname(root).toLowerCase(), 'RUN_ROOT');
-  try { await mkdir(root); } catch { throw new Error('RUN_ROOT'); }
+  await checkFile(async () => {
+    requireFact(/^[\x20-\x7e]+$/.test(root)
+      && (await realpath(dirname(root))).toLowerCase() === dirname(root).toLowerCase(), 'RUN_ROOT');
+    await mkdir(root);
+  }, 'RUN_ROOT');
   const { packageRoot, ...binding } = await unpackCandidate(resolve(archive), root);
   report.runId = crypto.randomUUID();
   report.candidate = { ...binding, zipSha256: candidateSha256 };
@@ -169,7 +214,7 @@ try {
     report.reply = await runSmoke(renderer);
     report.status = 'MAIN_BRIDGE_ONLY';
   } else {
-    report.evidence = await runScenarios(renderer, fixture, root, report);
+    report.evidence = await runScenarios(renderer, fixture, root, report, signals);
     report.status = 'VERIFIED';
   }
 } catch (error) { report.code = failureCode(error); }
@@ -184,6 +229,9 @@ finally {
       if (exit === null) main.releaseHandles();
     }
   }
-  if (report.status === 'UNVERIFIED') process.exitCode = 1;
+  if (report.status === 'UNVERIFIED') {
+    process.exitCode = 1;
+    process.stderr.write(`[B07] ${report.code} ${entryHints[report.code] ?? '探针未能验证本轮。'}\n`);
+  }
   process.stdout.write(JSON.stringify(report) + '\n');
 }

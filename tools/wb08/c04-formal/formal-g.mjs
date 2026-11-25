@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { isAbsolute } from 'node:path';
+import { PADDLE_C09, PADDLE_MODE } from './applicability.mjs';
 import { digest, keys, metadataLimit, record, sha256 } from './pinned-files.mjs';
 
 export const PROFILE = 'ordinary-prepare-dispatch-immediate-v4';
@@ -29,7 +31,40 @@ const is = (kind, name) => row => row.kind === kind && (name === undefined || (r
 const ns = event => BigInt(event.monotonicNs);
 const sequence = (...rows) => rows.every((row, i) => i === 0 || row.sequence > rows[i - 1].sequence);
 
-function readEvents(raw, receipt) {
+const eventFields = ['kind', 'sequence', 'runId', 'generationId', 'bindingId', 'monotonicNs', 'utc'];
+const transportFields = ['role', 'transportId'];
+const jobFields = [...transportFields, 'jobId'];
+const jobCommandFields = {
+  'host.prepare': [], 'host.run': [], 'host.cleanup': [],
+  'request.document.convert': ['requestId', 'caseId'], 'request.mineru.initialize': ['requestId', 'caseId'],
+};
+const hostFields = {
+  prepared: ['sid'], started: ['pid'], exited: ['exitCode', 'treeReaped'], cleaned: ['runtimeAclRemoved', 'profileDeleted'],
+};
+const observerReasons = { ready: 'armed-baseline', 'first-ace': 'security-notification-reread', stopped: 'after-cleaned-stop' };
+
+function paddleEventFields(row) {
+  switch (row.kind) {
+    case 'run-start': return ['engineMode'];
+    case 'command': return row.command === 'host.recover' ? [...transportFields, 'command']
+      : [...jobFields, 'command', ...jobCommandFields[row.command]];
+    case 'host': return row.event === 'recovered' ? [...transportFields, 'event', 'jobs'] : [...jobFields, 'event', ...hostFields[row.event]];
+    case 'transport-close': return [...(Object.hasOwn(row, 'jobId') ? jobFields : transportFields), 'code'];
+    case 'worker-terminal': return [...jobFields, 'requestId', 'caseId', 'terminal', 'result'];
+    case 'prepare-dispatched':
+    case 'trigger': return [...jobFields, 'causeSequence'];
+    case 'prepared-delivery': return [...jobFields, 'reason', 'witnessSequence', 'causeSequence'];
+    case 'acl-observer': {
+      const common = [...jobFields, 'event', 'pid'];
+      if (row.event === 'spawn') return [...common, 'scriptSha256', 'target'];
+      if (row.event === 'close') return [...common, 'code', 'signal'];
+      return [...common, 'packet'];
+    }
+    default: return [];
+  }
+}
+
+function readEvents(raw, receipt, paddle) {
   require(Buffer.isBuffer(raw) && raw.length > 0 && raw.length <= metadataLimit, 'event log size');
   let events;
   try {
@@ -49,9 +84,11 @@ function readEvents(raw, receipt) {
       && ns(row) >= prior && typeof row.utc === 'string' && Number.isFinite(Date.parse(row.utc)), 'monotonic and UTC event clocks');
     require(kinds.has(row.kind) && (row.kind !== 'command' || commands.has(row.command))
       && (row.kind !== 'host' || hostEvents.has(row.event)), 'unknown event or native failure');
+    if (paddle) require(keys(row, [...eventFields, ...paddleEventFields(row)]), 'unexpected PaddleOCR event fields');
     prior = ns(row);
   }
   require(events[0]?.kind === 'run-start' && events.filter(is('run-start')).length === 1, 'one run start');
+  if (paddle) require(events[0].engineMode === PADDLE_MODE, 'PaddleOCR event engine mode');
   return events;
 }
 
@@ -92,7 +129,7 @@ function requireRecoveries(events, prepares) {
     .every(row => transports.has(row.transportId)), 'unbound native events');
 }
 
-function requireFormats(receipt, ordinary, mineru, inputHashes) {
+function requireFormats(receipt, ordinary, mineru, inputHashes, paddle) {
   require(keys(receipt.formats, formats), 'four original formats');
   for (const format of formats) {
     const row = receipt.formats[format];
@@ -104,11 +141,19 @@ function requireFormats(receipt, ordinary, mineru, inputHashes) {
       'caseJournalAbsent', 'nativeJournalAbsent']) && same(row.progress, ['starting', 'checking', 'converting']), 'unchanged format checks');
   }
   require(new Set(Object.values(receipt.formats).map(row => row.jobId)).size === 4, 'four distinct format jobs');
+  if (paddle) {
+    // Candidate 09 keeps the old native role, RPC and wire engine label.
+    // Its locked Paddle model revision is returned by the real CPU worker.
+    require(!Object.hasOwn(receipt, 'mineru'), 'mixed PaddleOCR receipt');
+    require(same(receipt.paddleocr, { engine: 'mineru', state: 'ready', device: 'cpu', productionReady: false,
+      modelRevision: PADDLE_C09.modelRevision }) && same(receipt.paddleocr, mineru.terminal.result), 'real PaddleOCR CPU initialization');
+    return;
+  }
   require(receipt.mineru?.engine === 'mineru' && receipt.mineru.state === 'ready' && receipt.mineru.device === 'cpu'
     && receipt.mineru.productionReady === false && same(receipt.mineru, mineru.terminal.result), 'real MinerU CPU initialization');
 }
 
-function readObserver(events, job, scriptSha256) {
+function readObserver(events, job, scriptSha256, target) {
   const role = job.command.role;
   const rows = events.filter(row => row.role === role);
   require(rows.length === 5, 'complete ' + role + ' observer');
@@ -118,11 +163,13 @@ function readObserver(events, job, scriptSha256) {
   require(positive(spawn.pid) && spawn.scriptSha256 === scriptSha256
     && rows.every(row => row.jobId === job.command.jobId && row.transportId === job.command.transportId && row.pid === spawn.pid),
   role + ' observer process and script binding');
+  if (target !== undefined) require(spawn.target === target, role + ' observer target binding');
   let ticks = -1;
   for (const row of [ready, ace, stopped]) {
     const packet = row.packet;
     require(packet?.kind === row.event && packet.jobId === job.command.jobId && packet.expectedSid === job.prepared.sid,
       role + ' observer matches actual prepared SID');
+    if (target !== undefined) require(packet.reason === observerReasons[row.event], role + ' observer packet reason');
     require(typeof packet.utc === 'string' && Number.isFinite(Date.parse(packet.utc)) && Date.parse(packet.utc) <= Date.parse(row.utc)
       && Number.isSafeInteger(packet.observerTicks) && packet.observerTicks >= 0 && packet.observerTicks >= ticks
       && positive(packet.frequency) && packet.frequency === ready.packet.frequency && sha256(packet.daclSha256),
@@ -132,16 +179,18 @@ function readObserver(events, job, scriptSha256) {
     const matches = present ? [{ rightsMask: 1179817, allow: true, inherited: false, inheritanceFlags: 0, propagationFlags: 0 }] : [];
     require(packet.present === present && same(packet.matches, matches), 'exact ' + role + ' ACE and baseline/stop absence');
   }
+  if (target !== undefined) require(ready.packet.daclSha256 === stopped.packet.daclSha256
+    && ready.packet.daclSha256 !== ace.packet.daclSha256, role + ' observer DACL restoration');
   require(sequence(spawn, ready, job.command, ace, stopped, close) && sequence(job.cleaned, stopped)
     && close.code === 0 && close.signal === null, role + ' observer lifecycle order and close');
   return { spawn, ready, ace };
 }
 
-function requireCoordination(events, ordinary, mineru, script) {
+function requireCoordination(events, ordinary, mineru, script, targets) {
   const all = events.filter(is('acl-observer'));
   require(all.length === 10, 'two complete observer lifecycles');
   require(ordinary.prepared.sid !== mineru.prepared.sid, 'distinct job SIDs');
-  const o = readObserver(all, ordinary, script), m = readObserver(all, mineru, script);
+  const o = readObserver(all, ordinary, script, targets?.ordinary), m = readObserver(all, mineru, script, targets?.mineru);
   require(o.spawn.pid !== m.spawn.pid, 'distinct observer processes');
   const dispatch = one(events, is('prepare-dispatched'), 'one ordinary prepare dispatch');
   const trigger = one(events, is('trigger'), 'one genuine MinerU trigger');
@@ -161,11 +210,22 @@ function requireCoordination(events, ordinary, mineru, script) {
 // Structural proof only. Use verifyFormalG for pinned, owning-generation evidence.
 export function assertFormalContention({ receipt, eventsRaw, expected }) {
   require(expected?.coordinationProfile === PROFILE && receipt?.coordinationProfile === PROFILE, 'V4 coordination profile required');
-  require(receipt.schemaVersion === 1 && receipt.kind === 'current-sidecar-mineru-contention' && receipt.status === 'passed',
+  const { engineMode } = expected;
+  const paddle = engineMode === PADDLE_MODE;
+  require((paddle || engineMode === undefined) && receipt.engineMode === engineMode, 'engine mode');
+  require(receipt.schemaVersion === 1 && receipt.kind === (paddle ? 'current-sidecar-paddleocr-contention'
+    : 'current-sidecar-mineru-contention') && receipt.status === 'passed',
     'formal receipt and passing status required');
   require(uuid(expected.runId) && typeof expected.generationId === 'string' && expected.generationId.length > 0, 'independent run identity');
   const { runId, generationId, sources, binaries, raw, inputs } = expected;
   const binding = { runId, generationId, sources, binaries, raw, inputs };
+  if (paddle) {
+    const { modelRevision, observerTargets } = expected;
+    require(modelRevision === PADDLE_C09.modelRevision && keys(observerTargets, ['ordinary', 'mineru'])
+      && Object.values(observerTargets).every(path => typeof path === 'string' && isAbsolute(path))
+      && observerTargets.ordinary !== observerTargets.mineru, 'independent PaddleOCR model and observer bindings');
+    Object.assign(binding, { engineMode, modelRevision, observerTargets });
+  }
   require([sources, binaries, raw].every(group => record(group) && Object.keys(group).length > 0 && Object.values(group).every(sha256))
     && sha256(raw[OBSERVER]) && keys(inputs, formats) && Object.values(inputs).every(sha256), 'independent source, binary, raw and input bindings');
   require(receipt.runId === runId && receipt.generationId === generationId && same(binding, receipt.bindingBefore)
@@ -175,9 +235,10 @@ export function assertFormalContention({ receipt, eventsRaw, expected }) {
     && same(receipt.nativeBuild.binaryMatches, binaries), 'original deadline and deterministic Native build');
   require(Buffer.isBuffer(eventsRaw) && receipt.log?.logical === G_MEMBERS.events
     && receipt.log.bytes === eventsRaw.length && receipt.log.sha256 === digest(eventsRaw), 'raw event log binding');
-  require(allTrue(receipt.cleanup, ['ordinaryJournalsAbsent', 'mineruJournalAbsent', 'caseJournalsAbsent', 'servicesClosed',
+  const engineCleanup = paddle ? ['paddleJournalAbsent', 'paddleRuntimeUnchanged', 'observerDaclsRestored'] : ['mineruJournalAbsent'];
+  require(allTrue(receipt.cleanup, ['ordinaryJournalsAbsent', ...engineCleanup, 'caseJournalsAbsent', 'servicesClosed',
     'ownedTemporaryRemoved']), 'complete aggregate cleanup');
-  const events = readEvents(eventsRaw, receipt);
+  const events = readEvents(eventsRaw, receipt, paddle);
   const prepares = events.filter(is('command', 'host.prepare'));
   require(same(prepares.map(row => row.role).sort(), ['mineru', ...Array(4).fill('ordinary')])
     && new Set(prepares.map(row => row.jobId)).size === 5, 'exact four ordinary jobs and one MinerU job');
@@ -185,23 +246,24 @@ export function assertFormalContention({ receipt, eventsRaw, expected }) {
   const jobs = prepares.map(command => readJob(events, command));
   const ordinary = jobs.filter(job => job.command.role === 'ordinary');
   const mineru = jobs.find(job => job.command.role === 'mineru');
-  requireFormats(receipt, ordinary, mineru, inputs);
-  const aces = requireCoordination(events, ordinary[0], mineru, raw[OBSERVER]);
+  requireFormats(receipt, ordinary, mineru, inputs, paddle);
+  const aces = requireCoordination(events, ordinary[0], mineru, raw[OBSERVER], binding.observerTargets);
   const waits = ordinary.map(job => {
     const exit = ns(job.cleaned) - ns(job.exited);
     const cleanup = ns(job.cleaned) - ns(job.cleanup);
     require(exit < deadline && cleanup < deadline, 'ordinary cleanup exceeds strict deadline');
-    const mineruPrepareOverlap = sequence(mineru.command, job.cleanup, mineru.prepared, job.cleaned)
+    const prepareOverlap = sequence(mineru.command, job.cleanup, mineru.prepared, job.cleaned)
       && ns(job.cleanup) < ns(mineru.prepared);
     const aceBeforeCleanup = job === ordinary[0] && aces.every(ace => sequence(ace, job.cleanup));
     return { jobId: job.command.jobId, exitToCleanedMs: Number(exit) / 1e6, nativeCleanupMs: Number(cleanup) / 1e6,
-      mineruPrepareOverlap, aceBeforeCleanup, inStrictWindow: exit > minimum && cleanup > minimum };
+      prepareOverlap, aceBeforeCleanup, inStrictWindow: exit > minimum && cleanup > minimum };
   });
-  require(waits.some(row => row.inStrictWindow && row.mineruPrepareOverlap && row.aceBeforeCleanup), 'same-job strict contention was not reproduced');
+  require(waits.some(row => row.inStrictWindow && row.prepareOverlap && row.aceBeforeCleanup), 'same-job strict contention was not reproduced');
   let minUtc = Infinity, maxUtc = -Infinity;
   for (const event of events) {
     minUtc = Math.min(minUtc, Date.parse(event.utc));
     maxUtc = Math.max(maxUtc, Date.parse(event.utc));
   }
-  return { reproduced: true, waits, minUtc, maxUtc };
+  return { reproduced: true, waits: waits.map(({ prepareOverlap, ...row }) => ({ ...row,
+    [paddle ? 'paddlePrepareOverlap' : 'mineruPrepareOverlap']: prepareOverlap })), minUtc, maxUtc, ...(paddle ? { engineMode } : {}) };
 }

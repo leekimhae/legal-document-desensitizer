@@ -1,4 +1,19 @@
 import assert from 'node:assert/strict';
+import { keys } from './pinned-files.mjs';
+
+export const PADDLE_MODE = 'paddleocr-c09';
+export const PADDLE_OBSERVER_PATHS = Object.freeze({ ordinary: '.runtime/markitdown-0.1.7', mineru: '.runtime/paddleocr-cpu' });
+export const PADDLE_C09 = Object.freeze({
+  approvedOn: '2026-11-25',
+  decision: 'C04 正式 G/full 门禁拍板：采用 09 的 PaddleOCR',
+  engineMode: PADDLE_MODE,
+  appliesTo: Object.freeze(['g', 'same-version-full']),
+  productCommit: '35d420c971d8abcc2ef9ee9efdf7cc2119b46d32',
+  archiveBytes: 553912983,
+  archiveSha256: '52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30',
+  manifestSha256: '2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03',
+  modelRevision: '56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7',
+});
 
 const decisions = {
   'C04-08': 'versioned-package-binding',
@@ -29,7 +44,8 @@ const preserved = {
 export function validateApplicability(matrix, catalog) {
   assert.ok(matrix?.schemaVersion === 1 && matrix.kind === 'WB08_C04_ENGINE_APPLICABILITY'
     && matrix.candidate === 'paddle-20261122-09' && matrix.candidateEngine === 'paddleocr'
-    && matrix.legacyRuntimeIncluded === false && matrix.approvalGranted === false, 'MATRIX_IDENTITY');
+    && matrix.legacyRuntimeIncluded === false && matrix.approvalGranted === true, 'MATRIX_IDENTITY');
+  assert.deepEqual(matrix.approval, PADDLE_C09, 'MATRIX_APPROVAL');
   const rows = matrix.rows, historical = catalog.rows;
   assert.ok(Array.isArray(rows) && Array.isArray(historical) && rows.length === 49 && historical.length === 49
     && new Set(rows.map(row => row.id)).size === 49 && new Set(rows.map(row => row.file)).size === 49
@@ -40,8 +56,11 @@ export function validateApplicability(matrix, catalog) {
     const scope = decisions[row.id];
     assert.ok(typeof row.basis === 'string' && row.basis.length > 0
       && row.scope === (scope ?? preserved[row.id] ?? 'engine-independent')
-      && row.disposition === (scope ? 'engine-change-approval-required' : 'retain-unchanged'), 'MATRIX_DECISION: ' + row.id);
+      && row.disposition === (scope ? 'approved-paddleocr-equivalent' : 'retain-unchanged'), 'MATRIX_DECISION: ' + row.id);
+    assert.ok(scope ? keys(row.paddleocr, ['current', 'retained'])
+      && Object.values(row.paddleocr).every(rule => typeof rule === 'string' && rule.trim().length > 0)
+      : !Object.hasOwn(row, 'paddleocr'), 'MATRIX_EQUIVALENCE: ' + row.id);
   }
-  const approvalRequired = Object.keys(decisions).length;
-  return { total: rows.length, nonG: 48, strictG: 1, approvalRequired, retainUnchanged: rows.length - approvalRequired };
+  const approvedPaddle = Object.keys(decisions).length;
+  return { total: rows.length, nonG: 48, strictG: 1, approvedPaddle, retainUnchanged: rows.length - approvedPaddle };
 }

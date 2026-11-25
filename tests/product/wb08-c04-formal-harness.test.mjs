@@ -19,6 +19,8 @@ const sha = c => c.repeat(64);
 const repo = resolve(import.meta.dirname, '../..');
 const manifestName = '便携清单.json';
 const rootName = 'CaseRedactor-Paddle';
+const paddleMode = 'paddleocr-c09';
+const paddleRevision = '56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7';
 
 async function temp(t) {
   const root = await mkdtemp(join(tmpdir(), 'c04-formal-'));
@@ -92,6 +94,23 @@ test('formal reader refuses a separately supplied binding with a foreign source 
   }), /CURRENT_GIT_HEAD_MISMATCH/u);
 });
 
+test('formal reader admits only the frozen candidate, package manifest and model revision in PaddleOCR mode', async () => {
+  const bytes = json({ syntheticFixture: true });
+  const approval = {
+    schemaVersion: 1, kind: 'C04_INDEPENDENT_FORMAL_G_BINDING', engineMode: paddleMode, modelRevision: paddleRevision,
+    generation: { originRoot: repo }, sourceHead: '1'.repeat(40), productCommit: '35d420c971d8abcc2ef9ee9efdf7cc2119b46d32',
+    terminal: pin(bytes), executable: { ...pin(bytes), path: process.execPath }, worker: 'tools/wb08/c04-formal/future-worker.mjs',
+    package: { bytes: 553912983, sha256: '52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30',
+      path: join(repo, 'synthetic.zip'), manifestSha256: '2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03', engine: 'paddleocr' },
+  };
+  await assert.rejects(verifyFormalG(approval), /CURRENT_GIT_HEAD_MISMATCH/u);
+  for (const replacement of [{ productCommit: '2'.repeat(40) }, { modelRevision: sha('1') },
+    { package: { ...approval.package, engine: 'mineru' } }, { package: { ...approval.package, manifestSha256: sha('f') } }]) {
+    await assert.rejects(verifyFormalG({ ...approval, ...replacement }), /PINNED_PADDLE_C09_PACKAGE_REQUIRED/u);
+  }
+  await assert.rejects(verifyFormalG({ ...approval, engineMode: undefined }), /PINNED_MINERU_PACKAGE_REQUIRED/u);
+});
+
 test('formal G refuses legacy log text and legacy receipt profile', () => {
   assert.throws(() => assertFormalContention({ receipt: {}, eventsRaw: Buffer.from('ordinary cleanup 50000ms'), expected: {} }),
     /FORMAL_G/u);
@@ -126,18 +145,69 @@ const mutate = [
   ['failed outer terminal', {}, /outer producer/u, f => { f.expected.terminal.exitCode = 2; }],
   ['malformed event clock', {}, /monotonic/u, f => { f.ace('ordinary').monotonicNs = 'corrupt'; }],
 ];
-for (const [label, options, error, change] of mutate) test(`formal G: ${label}`, () => {
-  const fixture = contention(options);
-  change?.(fixture);
-  if (error) assert.throws(() => assertFormalContention(fixture.seal()), error);
-  else assert.ok(assertFormalContention(fixture.seal()).reproduced);
+for (const mode of ['mineru-v4', paddleMode]) {
+  for (const [label, options, error, change] of mutate) test(`formal G ${mode}: ${label}`, () => {
+    const fixture = contention({ ...options, paddle: mode === paddleMode });
+    change?.(fixture);
+    if (error) assert.throws(() => assertFormalContention(fixture.seal()), error);
+    else assert.ok(assertFormalContention(fixture.seal()).reproduced);
+  });
+}
+
+test('PaddleOCR G accepts the actual legacy wire vocabulary only with the explicit Paddle engine proof', () => {
+  const result = assertFormalContention(contention({ paddle: true }).seal());
+  assert.equal(result.engineMode, paddleMode);
+  assert.equal(result.waits.filter(row => row.paddlePrepareOverlap && row.aceBeforeCleanup).length, 1);
 });
 
-function contention({ cleaned = 50001, prepared = 50000, secondCleaned = 65020, ordinaryAce = 5, sameSid = false } = {}) {
+const paddleFailures = [
+  ['exit at exactly 30000ms', { cleaned: 30011 }, /not reproduced/u],
+  ['cleanup at exactly 120000ms', { exited: 12, cleaned: 120012 }, /strict deadline/u],
+  ['OCR prepares before the ordinary dispatch', {}, /dispatch triggers/u, f => { f.event('trigger').causeSequence = -1; }],
+  ['native delivery waits for a witness', {}, /immediate ordinary/u, f => { f.event('prepared-delivery').witnessSequence = 1; }],
+  ['artificial pause marker', {}, /unexpected PaddleOCR event fields/u, f => { f.event('trigger').delayMs = 30000; }],
+  ['mixed event engine mode', {}, /PaddleOCR event engine mode/u, f => { f.event('run-start').engineMode = 'mineru-v4'; }],
+  ['mixed receipt engine mode', {}, /engine mode/u, f => { f.receipt.engineMode = 'mineru-v4'; }],
+  ['unlabelled Paddle receipt', {}, /engine mode/u, f => { delete f.receipt.engineMode; }],
+  ['legacy receipt presented as Paddle', {}, /formal receipt/u, f => { f.receipt.kind = 'current-sidecar-mineru-contention'; }],
+  ['old engine result alongside Paddle result', {}, /mixed PaddleOCR receipt/u, f => { f.receipt.mineru = f.receipt.paddleocr; }],
+  ['different model revision', {}, /real PaddleOCR CPU initialization/u, f => { f.receipt.paddleocr.modelRevision = sha('0'); }],
+  ['substituted observer target', {}, /observer target binding/u, f => { f.event('acl-observer').target = 'another-directory'; }],
+  ['ACE without a security notification', {}, /observer packet reason/u, f => { f.ace('mineru').packet.reason = 'manual-snapshot'; }],
+  ['DACL did not return to its baseline', {}, /observer DACL restoration/u, f => {
+    f.event('acl-observer', { role: 'ordinary', name: 'stopped' }).packet.daclSha256 = sha('0');
+  }],
+  ['source from a different input', {}, /original source/u, f => { f.receipt.formats.pdf.sourceSha256 = sha('a'); }],
+  ['missing postcheck', {}, /aggregate cleanup/u, f => { delete f.receipt.cleanup.paddleRuntimeUnchanged; }],
+  ['OCR ACE follows ordinary cleanup', { modelAce: 12.5 }, /not reproduced/u],
+  ['event from a different generation', {}, /event sequence and binding/u, f => { f.event('trigger').generationId = 'c04-other-run'; }],
+  ['child transport does not close naturally', {}, /natural native terminal/u, f => {
+    f.event('transport-close', { role: 'mineru', job: true }).code = 2;
+  }],
+];
+for (const [label, options, error, change] of paddleFailures) test(`formal G PaddleOCR refuses ${label}`, () => {
+  const fixture = contention({ ...options, paddle: true });
+  change?.(fixture);
+  assert.throws(() => assertFormalContention(fixture.seal()), error);
+});
+
+test('PaddleOCR G rejects legacy text and both directions of independent-evidence engine mixing', () => {
+  const paddle = contention({ paddle: true }).seal(), legacy = contention().seal();
+  const weakLog = Buffer.from('ordinary cleanup 50000ms');
+  const repinnedReceipt = { ...paddle.receipt, log: { ...paddle.receipt.log, ...pin(weakLog) } };
+  assert.throws(() => assertFormalContention({ ...paddle, receipt: repinnedReceipt, eventsRaw: weakLog }), /unreadable V4 event log/u);
+  assert.throws(() => assertFormalContention({ ...paddle, expected: legacy.expected }), /engine mode/u);
+  assert.throws(() => assertFormalContention({ ...legacy, expected: paddle.expected }), /engine mode/u);
+});
+
+function contention({ cleaned = 50001, prepared = 50000, secondCleaned = 65020, ordinaryAce = 5, modelAce = 7,
+  sameSid = false, paddle = false, exited = 11 } = {}) {
   const runId = randomUUID(), generationId = 'c04-fixture';
   const sources = { 'tools/worker.mjs': sha('1') }, binaries = { 'out/native/SidecarHost.exe': sha('2') };
   const raw = { [OBSERVER]: sha('d') }, inputs = { txt: sha('a'), docx: sha('b'), html: sha('c'), pdf: sha('e') };
   const binding = { runId, generationId, sources, binaries, raw, inputs };
+  if (paddle) Object.assign(binding, { engineMode: paddleMode, modelRevision: paddleRevision,
+    observerTargets: { ordinary: join(repo, '.runtime', 'markitdown-0.1.7'), mineru: join(repo, '.runtime', 'paddleocr-cpu') } });
   const terminal = { exitCode: 0, signal: null, timedOut: false };
   const expected = { ...binding, terminal: { ...terminal }, coordinationProfile: PROFILE, cleanupTimeoutMs: 120000 };
   const id = bindingId(binding), rows = [], refs = [];
@@ -148,14 +218,15 @@ function contention({ cleaned = 50001, prepared = 50000, secondCleaned = 65020, 
     return event;
   }
   function cause(target, source) { refs.push([target, source]); }
-  add(0, { kind: 'run-start' });
+  add(0, { kind: 'run-start', ...(paddle ? { engineMode: paddleMode } : {}) });
   for (const [i, role] of ['ordinary', 'mineru'].entries()) {
     const common = { role, transportId: randomUUID() };
     add(i * 0.3 + 0.1, { ...common, kind: 'command', command: 'host.recover' });
     add(i * 0.3 + 0.2, { ...common, kind: 'host', event: 'recovered', jobs: 0 });
     add(i * 0.3 + 0.3, { ...common, kind: 'transport-close', code: 0 });
   }
-  const mineru = { engine: 'mineru', state: 'ready', device: 'cpu', productionReady: false };
+  const mineru = { engine: 'mineru', state: 'ready', device: 'cpu', productionReady: false,
+    ...(paddle ? { modelRevision: paddleRevision } : {}) };
   const formats = {};
   function job(role, times, result, sid) {
     const [prepareMs, preparedMs, startMs, exitMs, cleanupMs, cleanedMs] = times;
@@ -179,7 +250,8 @@ function contention({ cleaned = 50001, prepared = 50000, secondCleaned = 65020, 
   let first;
   for (const [i, format] of Object.keys(inputs).entries()) {
     const start = starts[i];
-    const times = i === 0 ? [1, 2, 3, 11, 12, cleaned] : [start, start + 1, start + 2, start + 11, start + 12, i === 1 ? secondCleaned : start + 20];
+    const times = i === 0 ? [1, 2, 3, exited, 12, cleaned]
+      : [start, start + 1, start + 2, start + 11, start + 12, i === 1 ? secondCleaned : start + 20];
     const result = { output: 'document.md', bytes: 3, sha256: sha('f'), sourceSha256: inputs[format] };
     const item = job('ordinary', times, result, 'S-1-15-2-' + (10 + i) + '-2-3-4-5-6-7');
     first ??= item;
@@ -193,28 +265,41 @@ function contention({ cleaned = 50001, prepared = 50000, secondCleaned = 65020, 
   cause(add(2.01, { ...first.common, kind: 'prepared-delivery', reason: 'native-prepared', witnessSequence: null }), first.preparedEvent);
   const observe = (item, pid, [start, ready, ace, stop]) => {
     const common = { ...item.common, pid, kind: 'acl-observer' };
-    add(start, { ...common, event: 'spawn', scriptSha256: raw[OBSERVER] });
+    add(start, { ...common, event: 'spawn', scriptSha256: raw[OBSERVER],
+      ...(paddle ? { target: binding.observerTargets[item.common.role] } : {}) });
     for (const [event, ms] of [['ready', ready], ['first-ace', ace], ['stopped', stop]]) {
       const present = event === 'first-ace';
+      const reason = { ready: 'armed-baseline', 'first-ace': 'security-notification-reread', stopped: 'after-cleaned-stop' }[event];
       add(ms, { ...common, event, packet: { kind: event, jobId: item.common.jobId, expectedSid: item.sid,
-        utc: utc(ms), observerTicks: Math.round(ms * 1e4), frequency: 1e7, daclSha256: sha('f'), present,
+        utc: utc(ms), observerTicks: Math.round(ms * 1e4), frequency: 1e7, daclSha256: sha(paddle && present ? 'a' : 'f'), present,
+        ...(paddle ? { reason } : {}),
         matches: present ? [{ rightsMask: 1179817, allow: true, inherited: false, inheritanceFlags: 0, propagationFlags: 0 }] : [] } });
     }
     add(stop + 0.01, { ...common, event: 'close', code: 0, signal: null });
   };
   observe(first, 4400, [0.7, 0.8, ordinaryAce, cleaned + 0.03]);
-  observe(model, 4401, [1.3, 1.4, 7, 52002.03]);
+  observe(model, 4401, [1.3, 1.4, modelAce, 52002.03]);
   const receipt = { schemaVersion: 1, kind: 'current-sidecar-mineru-contention', runId, generationId, bindingBefore: binding,
     bindingAfter: structuredClone(binding), bindingId: id, coordinationProfile: PROFILE, status: 'passed',
     nativeBuild: { verified: true, binaryMatches: binaries }, terminal, formats, mineru,
     log: { logical: 'artifacts/T04.2/sidecar-host-contention/events.jsonl' },
     cleanup: { ordinaryJournalsAbsent: true, mineruJournalAbsent: true, caseJournalsAbsent: true, servicesClosed: true, ownedTemporaryRemoved: true } };
+  if (paddle) {
+    receipt.engineMode = paddleMode;
+    receipt.kind = 'current-sidecar-paddleocr-contention';
+    receipt.paddleocr = mineru;
+    delete receipt.mineru;
+    delete receipt.cleanup.mineruJournalAbsent;
+    Object.assign(receipt.cleanup, { paddleJournalAbsent: true, paddleRuntimeUnchanged: true, observerDaclsRestored: true });
+  }
   return { receipt, expected,
+    event: (kind, { role, job = false, name } = {}) => rows.find(({ event }) => event.kind === kind
+      && (role === undefined || event.role === role) && (!job || event.jobId) && (name === undefined || event.event === name)).event,
     ace: role => rows.find(x => x.event.role === role && x.event.event === 'first-ace').event,
     remove: event => rows.splice(rows.findIndex(x => x.event === event), 1),
     seal() {
       rows.sort((a, b) => a.ms - b.ms).forEach(({ event }, i) => { event.sequence = i + 1; });
-      for (const [target, source] of refs) target.causeSequence = source.sequence;
+      for (const [target, source] of refs) target.causeSequence ??= source.sequence;
       const eventsRaw = Buffer.from(rows.map(({ event }) => JSON.stringify(event)).join('\n') + '\n');
       Object.assign(receipt.log, pin(eventsRaw));
       return { receipt, expected, eventsRaw };
@@ -225,7 +310,9 @@ test('one-time budget inspection stays closed for absence, consumed markers and 
   const root = await temp(t);
   const scope = { runId: 'c04-fixture', once: 'artifacts/WB-08/c04-fixture/g.once.json',
     generationRoot: 'artifacts/WB-08/c04-fixture/generation', output: 'artifacts/WB-08/c04-fixture/execution' };
-  assert.equal((await inspectBudget(root, scope)).fresh, true);
+  const fresh = await inspectBudget(root, scope);
+  assert.equal(fresh.fresh, true);
+  assert.deepEqual([fresh.gAllowed, fresh.fullAllowed], [false, false]);
   await mkdir(dirname(join(root, scope.once)), { recursive: true });
   await writeFile(join(root, scope.once), 'preserved bytes');
   const status = await inspectBudget(root, { ...scope, approval: true, gAllowed: true, fullAllowed: true });
@@ -247,6 +334,8 @@ test('dual preflight requires both ordinary-token read-only witnesses with a can
   assert.throws(() => verifyPermissionPreflight({ ...witness, roles: { ordinary: witness.roles.ordinary } }, context), /DUAL_PERMISSION/u);
   assert.throws(() => verifyPermissionPreflight({ ...witness, elevated: true }, context), /ORDINARY_TOKEN/u);
   assert.throws(() => verifyPermissionPreflight({ ...witness, scriptSha256: sha('a') }, context), /PREFLIGHT_BINDING/u);
+  assert.throws(() => verifyPermissionPreflight(witness, { ...context,
+    roots: { ...context.roots, mineru: context.roots.ordinary } }), /DUAL_PERMISSION/u);
 });
 
 test('C04 actual preflight checks the four original hashes and the safe wheel and ZIP inputs, with both gates closed', async () => {
@@ -257,11 +346,22 @@ test('C04 actual preflight checks the four original hashes and the safe wheel an
   });
   assert.equal(result.samples.length, 4);
   assert.ok(result.samples.filter(row => row.format !== 'pdf').every(row => row.status === 'READY'));
-  assert.equal(result.samples.find(row => row.format === 'pdf').status, 'MISSING');
+  const pdf = result.samples.find(row => row.format === 'pdf');
+  assert.equal(pdf.status, 'REPRODUCIBLE_NOT_STAGED');
+  assert.equal(pdf.generator.function, 'pdf');
+  assert.equal(pdf.generator.bytes, 593);
+  assert.ok(pdf.observations.every(row => row.status === 'MISSING'));
   assert.equal(result.safeMirrorOwner.status, 'READY');
   assert.equal(result.wheels.filter(row => row.status === 'READY').length, 36);
   assert.deepEqual([result.fixedZip.status, result.candidateZip.status], ['READY', 'READY']);
   assert.deepEqual([result.dualPermission.status, result.gAllowed, result.fullAllowed], ['UNVERIFIED', false, false]);
+  assert.equal(result.dualPermission.localSynthetic.status, 'PASSED');
+  assert.equal(result.admission.engine.status, 'APPROVED');
+  assert.deepEqual(result.starts, { init: 0, g: 0, full: 0 });
+  assert.deepEqual(result.gBlockers, ['NO_FORMAL_G_AUTHORIZATION', 'OWNING_GENERATION_NOT_BOUND',
+    'PADDLE_C09_PRODUCER_AND_RESOURCES_NOT_BOUND', 'C01_C02_DEPENDENCIES_NOT_CLEARED',
+    'ORIGINAL_PDF_NOT_STAGED', 'DUAL_PERMISSION_UNVERIFIED']);
+  assert.deepEqual(result.fullBlockers, ['SAME_VERSION_FORMAL_G_NOT_PASSED', 'NO_FORMAL_FULL_AUTHORIZATION']);
 });
 
 test('repair admission verifies candidate 09 from the original ZIP using its frozen receipt', async () => {
@@ -310,7 +410,17 @@ test('PaddleOCR applicability preserves the exact 48+1 catalog and rejects a rem
   const load = async path => JSON.parse(await readFile(join(repo, path), 'utf8'));
   const matrix = await load('contracts/acceptance/wb08-c04-engine-applicability.json');
   const catalog = await load('tools/wb08/c04-preflight/catalog.json');
-  assert.equal(validateApplicability(matrix, catalog).total, 49);
+  assert.deepEqual(validateApplicability(matrix, catalog), { total: 49, nonG: 48, strictG: 1, approvedPaddle: 14, retainUnchanged: 35 });
+  assert.throws(() => validateApplicability({ ...matrix, approvalGranted: false }, catalog), /MATRIX_IDENTITY/u);
+  assert.throws(() => validateApplicability({ ...matrix, approval: { ...matrix.approval, approvedOn: '2026-11-24' } }, catalog), /MATRIX_APPROVAL/u);
+  const engineRows = matrix.rows.filter(row => row.disposition === 'approved-paddleocr-equivalent');
+  assert.deepEqual(engineRows.map(row => row.id), ['C04-08', 'C04-10', 'C04-12', 'C04-13', 'C04-17', 'C04-19', 'C04-21', 'C04-22',
+    'C04-34', 'C04-35', 'C04-36', 'C04-37', 'C04-38', 'C04-49']);
+  for (const approved of engineRows) {
+    const incomplete = structuredClone(matrix);
+    delete incomplete.rows.find(row => row.id === approved.id).paddleocr.retained;
+    assert.throws(() => validateApplicability(incomplete, catalog), /MATRIX_EQUIVALENCE/u);
+  }
   const missing = structuredClone(matrix);
   missing.rows.pop();
   assert.throws(() => validateApplicability(missing, catalog), /MATRIX_CLOSURE/u);

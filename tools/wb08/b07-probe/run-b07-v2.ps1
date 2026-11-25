@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$Root, [switch]$Smoke, [switch]$V3, [switch]$V4, [switch]$V5)
+﻿param([Parameter(Mandatory)][string]$Root, [switch]$Smoke, [switch]$V3, [switch]$V4, [switch]$V5, [switch]$V6)
 
 $ErrorActionPreference = 'Stop'
 $utf8 = [Text.UTF8Encoding]::new($false)
@@ -17,12 +17,19 @@ if (!$Smoke -and [Console]::IsInputRedirected) {
     exit 2
 }
 
+# Candidate 09's .NET native host cannot traverse deep Paddle runtime paths.
+# Keep even the longest pinned leaf below legacy MAX_PATH; do not consume dispatch on failure.
+if ($V6 -and ($root -cnotmatch '^[\x20-\x7e]+$' -or (Join-Path $root 'b07-interactive').Length -gt 40)) {
+    [Console]::Error.WriteLine('[B07] V6_PATH_LENGTH Please deploy v6 at a short ASCII path, e.g. C:\WB08B07v6 (root <= 24 characters).')
+    exit 2
+}
+
 $mode = if ($Smoke) { 'smoke' } else { 'interactive' }
 $claim = [IO.File]::Open((Join-Path $root "$mode.dispatch"), 'CreateNew', 'Write', 'None')
 $claim.Dispose()
 $output = $root
 $runRoot = Join-Path $root 'b07-interactive'
-$fixtureDir = if ($V3 -or $V4 -or $V5) { Join-Path $root 'fixture' } else { $root }
+$fixtureDir = if ($V3 -or $V4 -or $V5 -or $V6) { Join-Path $root 'fixture' } else { $root }
 $materialName = if ($V5) { 'single.png' } else { 'single.txt' }
 if ($Smoke) {
     $output = Join-Path $root 'smoke'
@@ -34,6 +41,23 @@ $stderrFile = Join-Path $output 'stderr.log'
 $exitFile = Join-Path $output 'exit-code.txt'
 foreach ($file in $resultFile, $stderrFile, $exitFile, $runRoot) {
     if (Test-Path -LiteralPath $file) { throw 'OUTPUT_COLLISION' }
+}
+
+function Test-B07V6Publication {
+    $checkInfo = [Diagnostics.ProcessStartInfo]::new()
+    $checkInfo.FileName = $runtime.electron
+    $checkInfo.Arguments = '"' + (Join-Path $PSScriptRoot 'v1-ready.mjs') + '" "' + $runRoot + '"'
+    $checkInfo.UseShellExecute = $false
+    $checkInfo.CreateNoWindow = $true
+    $checkInfo.EnvironmentVariables['ELECTRON_RUN_AS_NODE'] = '1'
+    $checkInfo.EnvironmentVariables.Remove('NODE_OPTIONS')
+    $checkProcess = $null
+    try {
+        $checkProcess = [Diagnostics.Process]::Start($checkInfo)
+        if (!$checkProcess.WaitForExit(10000)) { $checkProcess.Kill(); $checkProcess.WaitForExit(); return $false }
+        return $checkProcess.ExitCode -eq 0
+    } catch { return $false }
+    finally { if ($checkProcess) { $checkProcess.Dispose() } }
 }
 
 $process = $null
@@ -59,6 +83,7 @@ try {
         $argsForProbe[1] = '--run'
         $argsForProbe += @((Join-Path $fixtureDir 'fixture.json'), '--signal-dir', $signals)
         Write-Host ($runtime.messages.start + "`n" + (Join-Path $fixtureDir $materialName) + "`n" + (Join-Path $fixtureDir 'fixture.json'))
+        if ($V6) { Write-Host ('PDF: ' + (Join-Path $fixtureDir 'synthetic-small-scan.pdf')) }
     }
 
     $info = [Diagnostics.ProcessStartInfo]::new()
@@ -84,14 +109,15 @@ try {
             while (!$process.HasExited -and !(Test-Path -LiteralPath $prompt -PathType Leaf)) { Start-Sleep -Milliseconds 100 }
             if ($process.HasExited) { break }
             while ([Console]::KeyAvailable) { $null = [Console]::ReadKey($true) }
-            if (($V3 -or $V4 -or $V5) -and $step -eq 'v1-ready') {
+            if (($V3 -or $V4 -or $V5 -or $V6) -and $step -eq 'v1-ready') {
                 Write-Host $runtime.messages.v1
                 Write-Host ('Publish parent: ' + (Join-Path $runRoot 'case'))
                 $materialLabel = if ($V5) { 'PNG: ' } else { 'TXT: ' }
                 Write-Host ($materialLabel + (Join-Path $fixtureDir $materialName))
+                if ($V6) { Write-Host ('PDF: ' + (Join-Path $fixtureDir 'synthetic-small-scan.pdf')) }
                 Write-Host ('fixture.json: ' + (Join-Path $fixtureDir 'fixture.json'))
                 Write-Host $runtime.messages.firstEnter
-            } elseif ($V5 -and $step -eq 'v2-plan-ready') {
+            } elseif (($V5 -or $V6) -and $step -eq 'v2-plan-ready') {
                 Write-Host $runtime.messages.v2
             } else {
                 Write-Host ([IO.File]::ReadAllText($prompt, $utf8))
@@ -99,12 +125,15 @@ try {
             if ($step -eq 'v2-publish') { break }
             while (!$process.HasExited) {
                 if ([Console]::KeyAvailable -and [Console]::ReadKey($true).Key -eq [ConsoleKey]::Enter) {
-                    if (($V4 -or $V5) -and $step -eq 'v1-ready') {
+                    if (($V4 -or $V5 -or $V6) -and $step -eq 'v1-ready') {
                         $currentPath = Join-Path $runRoot 'case\02_Agent脱敏材料\current.json'
                         $current = Get-Item -LiteralPath $currentPath -Force -ErrorAction SilentlyContinue
-                        if ($current -isnot [IO.FileInfo] -or ($current.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                        $v1Published = $current -is [IO.FileInfo] -and !($current.Attributes -band [IO.FileAttributes]::ReparsePoint)
+                        # Frozen activation-v2 exposes current.json virtually, not as a disk file.
+                        if ($V6 -and !$v1Published) { $v1Published = Test-B07V6Publication }
+                        if (!$v1Published) {
                             $reminderMaterial = if ($V5) { 'single.png' } else { 'single.txt' }
-                            Write-Host ($runtime.messages.earlyEnter -f (Join-Path $runRoot 'case'), (Join-Path $fixtureDir $reminderMaterial))
+                            Write-Host ($runtime.messages.earlyEnter -f (Join-Path $runRoot 'case'), (Join-Path $fixtureDir $reminderMaterial), (Join-Path $fixtureDir 'synthetic-small-scan.pdf'))
                             continue
                         }
                     }

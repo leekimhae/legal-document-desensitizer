@@ -51,11 +51,13 @@ const candidate = value => {
 export const processEventDigest = events => createHash('sha256').update(JSON.stringify(events)).digest('hex');
 
 export function verifyPostcheck(spec, evidence) {
-  obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc accountSid processInventory processEvidence storage materials restartFiles accessPath mappingActivation');
+  const segmented = Object.hasOwn(spec ?? {}, 'dynamicAclPaths');
+  const mainProjection = Object.hasOwn(spec ?? {}, 'mainRecoveryRoot');
+  obj(spec, 'schemaVersion run scenario workspaceId releaseId candidate roots sessions jobs aclPaths excludedProfiles frozenUtc accountSid processInventory processEvidence storage materials restartFiles accessPath mappingActivation' + (segmented ? ' dynamicAclPaths' : '') + (mainProjection ? ' mainRecoveryRoot' : ''));
   need(typeof spec.run === 'string' && /^[a-z0-9][a-z0-9._-]{2,63}$/iu.test(spec.run), 'RUN_ID');
   need(typeof spec.accountSid === 'string' && /^S-1-5-21(?:-\d+){4}$/u.test(spec.accountSid), 'ACCOUNT_SID');
   for(const id of [spec.workspaceId,spec.releaseId])need(typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/iu.test(id),'CONTEXT_ID');
-  obj(evidence, 'schemaVersion run scenario workspaceId releaseId candidate coverage sessions processEvents jobs before after remainingProcesses restart receipts scenarioCoverage productDeletion');
+  obj(evidence, 'schemaVersion run scenario workspaceId releaseId candidate coverage sessions processEvents jobs before after remainingProcesses restart receipts scenarioCoverage productDeletion' + (segmented ? ' aclCheckpoints' : '') + (mainProjection ? ' mainRecoveryRoots' : ''));
   need(spec.schemaVersion === 2 && evidence.schemaVersion === 2, 'SCHEMA');
   need(spec.scenario === 'normal-exit' && evidence.scenario === spec.scenario, 'SCENARIO');
   for (const key of ['run', 'workspaceId', 'releaseId']) need(text(spec[key]) === evidence[key], 'RUN_BINDING');
@@ -117,6 +119,17 @@ export function verifyPostcheck(spec, evidence) {
     }
   }
   for (const id of rootIds.keys()) need(processes.has(id), 'ROOT_MISSING');
+  if (mainProjection) {
+    const expectedRoot = scoped(spec.mainRecoveryRoot);
+    const bindings = indexed(evidence.mainRecoveryRoots, r => {
+      obj(r, 'sessionId process utc recoveryRoot source');
+      const session = sessions.get(r.sessionId), id = identity(r.process), at = utc(r.utc);
+      need(r.source === 'MAIN_EFFECTIVE_RECOVERY_ROOT' && session && identity(session.root) === id && scoped(r.recoveryRoot) === expectedRoot &&
+        utc(r.process.startedUtc) <= at && at < processes.get(id).exit, 'MAIN_RECOVERY_ROOT_BINDING');
+      return r.sessionId;
+    });
+    sameSet(sessions, bindings, 'MAIN_RECOVERY_ROOT_COVERAGE');
+  }
   // A descendant may outlive its parent, but never the continuous recorder or
   // the next ordinary launch; follow stored identities rather than recycled PIDs.
   const sessionOf = id => {
@@ -159,14 +172,29 @@ export function verifyPostcheck(spec, evidence) {
     need(['historical', 'external'].includes(p.ownership), 'UNKNOWN_PROFILE_OWNERSHIP');
     const key = scoped(p.path); need(!expectedProfiles.has(key), 'PROFILE_ALIAS'); return key;
   });
-  const acls = indexed(nonempty(spec.aclPaths), scoped);
+  const staticAcls = indexed(nonempty(spec.aclPaths), scoped);
+  const dynamicAcls = indexed(segmented ? nonempty(spec.dynamicAclPaths) : [], p => {
+    const key = scoped(p);
+    need(!staticAcls.has(key) && !roots.has(key), 'ACL_CHECKPOINT_TARGET');
+    return key;
+  });
+  const acls = new Map([...staticAcls, ...dynamicAcls]);
+  const jobDynamicPaths = new Map(), referencedDynamic = new Map();
   const leasePaths = new Map(), journalPaths = new Map();
   for (const j of jobs.values()) {
     for (const p of j.leasePaths) leasePaths.set(scoped(p), true);
     for (const p of j.journalPaths) journalPaths.set(scoped(p), true);
-    for (const p of j.aclPaths) need(acls.has(scoped(p)), 'ACL_TARGET_MISSING');
+    const paths = new Map();
+    for (const p of j.aclPaths) {
+      const key = scoped(p);
+      need(acls.has(key), 'ACL_TARGET_MISSING');
+      if (dynamicAcls.has(key)) { paths.set(key, p); referencedDynamic.set(key, p); }
+    }
+    if (paths.size) jobDynamicPaths.set(j.jobId, paths);
   }
-  const before = obj(evidence.before, 'startedUtc endedUtc userSid profiles acl residuals');
+  sameSet(dynamicAcls, referencedDynamic, 'ACL_CHECKPOINT_TARGET');
+  const observedAbsence = segmented && Object.hasOwn(evidence.before ?? {}, 'dynamicAclAbsent');
+  const before = obj(evidence.before, 'startedUtc endedUtc userSid profiles acl residuals' + (observedAbsence ? ' dynamicAclAbsent' : ''));
   const after = obj(evidence.after, 'startedUtc endedUtc userSid profiles acl residuals');
   need(before.userSid===spec.accountSid && after.userSid===spec.accountSid,'SNAPSHOT_ACCOUNT');
   const beforeStart=utc(before.startedUtc), beforeUtc=utc(before.endedUtc), afterUtc=utc(after.startedUtc), afterEnd=utc(after.endedUtc);
@@ -203,9 +231,31 @@ export function verifyPostcheck(spec, evidence) {
     return scoped(row.path);
   });
   const ba = aclRows(before), aa = aclRows(after);
-  sameSet(acls, ba, 'ACL_COVERAGE'); sameSet(acls, aa, 'ACL_COVERAGE');
+  sameSet(staticAcls, ba, 'ACL_COVERAGE'); sameSet(acls, aa, 'ACL_COVERAGE');
+  const compareAcl = (baseline, key) => {
+    need(baseline.identity === aa.get(key).identity && baseline.sddl === aa.get(key).sddl, 'ACL_DRIFT');
+  };
+  for (const [key, row] of ba) compareAcl(row, key);
+  if (segmented) {
+    if (observedAbsence) {
+      const absent = indexed(before.dynamicAclAbsent, scoped);
+      need(absent.size > 0 && [...absent.keys()].every(p => dynamicAcls.has(p)), 'ACL_CHECKPOINT_ABSENCE');
+    }
+    const checkpoints = indexed(evidence.aclCheckpoints, c => {
+      obj(c, 'jobId userSid startedUtc endedUtc firstGrantRequestedUtc acl');
+      return c.jobId;
+    });
+    sameSet(jobDynamicPaths, checkpoints, 'ACL_CHECKPOINT_COVERAGE');
+    for (const [jobId, c] of checkpoints) {
+      const job = jobEvidence.get(jobId), sampledStart = utc(c.startedUtc), sampledEnd = utc(c.endedUtc), grant = utc(c.firstGrantRequestedUtc);
+      need(c.userSid === spec.accountSid, 'SNAPSHOT_ACCOUNT');
+      need(utc(job.createdUtc)<=sampledStart && sampledStart<=sampledEnd && sampledEnd<grant && grant<=utc(job.preparedUtc), 'ACL_CHECKPOINT_TIME');
+      const rows = aclRows(c);
+      sameSet(jobDynamicPaths.get(jobId), rows, 'ACL_CHECKPOINT_COVERAGE');
+      for (const [key, row] of rows) compareAcl(row, key);
+    }
+  }
   for (const key of acls.keys()) {
-    need(ba.get(key).identity === aa.get(key).identity && ba.get(key).sddl === aa.get(key).sddl, 'ACL_DRIFT');
     const sids=parseSddlSids(aa.get(key).sddl);
     for (const j of jobs.values()) need(!sids.has(j.sid), 'RESIDUAL_SID_ACE');
   }
@@ -245,8 +295,7 @@ export function verifyPostcheck(spec, evidence) {
 
 // Hash-bound, explicit local bundle only. Refuse traversal/reparse aliases and
 // never write reports over inputs or historic archives. stdout is metadata only.
-export function verifyBundle(bundlePath) {
-  const plain = filename => {
+export function plainBundlePath(filename, directory = false) {
     need(typeof filename==='string' && path.isAbsolute(filename) && !filename.split(/[\\/]/u).some(p=>p==='.'||p==='..'),'BUNDLE_PATH');
     if(process.platform==='win32')boundPath(filename);
     const absolute=path.normalize(filename), fold=p=>process.platform==='win32'?p.toLowerCase():p;
@@ -256,19 +305,20 @@ export function verifyBundle(bundlePath) {
       cursor=path.join(cursor,component);
       const info=lstatSync(cursor);
       need(!info.isSymbolicLink() && fold(realpathSync(cursor))===fold(cursor),'BUNDLE_REPARSE');
-      if(cursor===absolute)need(info.isFile() && info.nlink===1,'BUNDLE_REPARSE');
+      if(cursor===absolute && !directory)need(info.isFile() && info.nlink===1,'BUNDLE_REPARSE');
       else need(info.isDirectory(),'BUNDLE_REPARSE');
     }
     return absolute;
-  };
-  bundlePath=plain(bundlePath);
+}
+export function verifyBundle(bundlePath) {
+  bundlePath=plainBundlePath(bundlePath);
   const root = path.dirname(bundlePath);
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8').replace(/^\uFEFF/u, ''));
   obj(bundle, 'spec evidence');
   const load = ref => {
     obj(ref, 'file sha256'); sha(ref.sha256);
     need(/^[a-z0-9][a-z0-9._-]*\.json$/iu.test(ref.file), 'BUNDLE_PATH');
-    const target = plain(path.join(root, ref.file));
+    const target = plainBundlePath(path.join(root, ref.file));
     const bytes = readFileSync(target);
     need(createHash('sha256').update(bytes).digest('hex') === ref.sha256, 'EVIDENCE_HASH');
     return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/u, ''));

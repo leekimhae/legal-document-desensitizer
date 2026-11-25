@@ -7,12 +7,34 @@ function Assert-B09Path([string]$Path,$Roots) {
  foreach($root in $Roots){if($Path.Equals($root,[StringComparison]::OrdinalIgnoreCase) -or $Path.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase)){$bound=$true}}
  if(!$bound){throw 'B09_UNBOUND_PATH'}
 }
+function Assert-B09Roots($Roots) {
+ if(@($Roots).Count -lt 1){throw 'B09_SNAPSHOT_SPEC'}
+ $seen=@{}
+ foreach($root in $Roots){Assert-B09Path $root @($root);if($seen.ContainsKey($root)){throw 'B09_DUPLICATE_ROOT'};$seen[$root]=$true}
+}
+function Get-B09AclRow($Provider,$Binding,[string]$Path) {
+ $state=& $Provider.ReadAcl $Path $Binding
+ if($state.identity -cnotmatch '^[a-f0-9]{8}:[a-f0-9]{16}$'){throw 'B09_ACL_BASELINE'}
+ try{$sd=[Security.AccessControl.RawSecurityDescriptor]::new([string]$state.sddl)}catch{throw 'B09_ACL_BASELINE'}
+ if($null -eq $sd.Owner -or $null -eq $sd.Group -or $null -eq $sd.DiscretionaryAcl){throw 'B09_ACL_BASELINE'}
+ [ordered]@{path=$Path;identity=$state.identity;sddl=$state.sddl}
+}
+function Get-B09DynamicAclPaths($Spec) {
+ if($null -eq $Spec.dynamicAclPaths){return}
+ if(@($Spec.dynamicAclPaths).Count -eq 0){throw 'B09_ACL_CHECKPOINT_TARGET'}
+ $seen=@{}
+ foreach($p in $Spec.dynamicAclPaths){
+  Assert-B09Path $p $Spec.roots
+  if($seen.ContainsKey($p) -or $p -in $Spec.aclPaths -or $p -in $Spec.roots -or !($Spec.jobs.aclPaths -contains $p)){throw 'B09_ACL_CHECKPOINT_TARGET'}
+  $seen[$p]=$true
+  $p
+ }
+}
 function Get-B09BoundSnapshot {
- [CmdletBinding()]param([Parameter(Mandatory=$true)]$Spec,[Parameter(Mandatory=$true)]$Provider)
+ [CmdletBinding()]param([Parameter(Mandatory=$true)]$Spec,[Parameter(Mandatory=$true)]$Provider,[ValidateSet('before','after')][string]$Phase)
  $started=[DateTime]::UtcNow
  if($Spec.schemaVersion -ne 2 -or $Spec.run -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9._-]{2,63}$' -or $Spec.accountSid -cnotmatch '^S-1-5-21(?:-\d+){4}$' -or @($Spec.roots).Count -lt 1 -or @($Spec.jobs).Count -lt 1 -or @($Spec.aclPaths).Count -lt 1){throw 'B09_SNAPSHOT_SPEC'}
- $seenRoots=@{}
- foreach($root in $Spec.roots){Assert-B09Path $root @($root);if($seenRoots.ContainsKey($root)){throw 'B09_DUPLICATE_ROOT'};$seenRoots[$root]=$true}
+ Assert-B09Roots $Spec.roots
  $profiles=@();$residuals=@();$acl=@();$seenProfiles=@{};$seenResiduals=@{};$seenAcl=@{}
  foreach($job in $Spec.jobs){
   if($job.engine -cnotin @('markitdown','mineru')){throw 'B09_UNKNOWN_JOB_ENGINE'}
@@ -26,6 +48,8 @@ function Get-B09BoundSnapshot {
  foreach($p in $profiles){Assert-B09Path $p.path $Spec.roots;if($seenProfiles.ContainsKey($p.path)){throw 'B09_DUPLICATE_PROFILE'};$seenProfiles[$p.path]=$true}
  foreach($p in $residuals){Assert-B09Path $p.path $Spec.roots;$key=$p.kind+':'+$p.path;if(!$seenResiduals.ContainsKey($key)){$seenResiduals[$key]=$p}}
  foreach($p in $Spec.aclPaths){Assert-B09Path $p $Spec.roots;if($seenAcl.ContainsKey($p)){throw 'B09_DUPLICATE_ACL'};$seenAcl[$p]=$true}
+ $dynamic=@(Get-B09DynamicAclPaths $Spec)
+ if($dynamic.Count -and !$Phase){throw 'B09_SNAPSHOT_PHASE'}
  $binding=$null
  try {
  $binding=& $Provider.BindRoots @($Spec.roots)
@@ -40,19 +64,43 @@ function Get-B09BoundSnapshot {
   $profileRows+=@([ordered]@{profileName=$p.profileName;sid=$p.sid;path=$p.path;registered=$registered;present=$present;status='OBSERVED'})
  }
  foreach($p in $seenResiduals.Values){$present=& $Provider.ProbePath $p.path $binding;if($present -isnot [bool]){throw 'B09_UNKNOWN_RESIDUAL'};$residualRows+=@([ordered]@{path=$p.path;kind=$p.kind;present=$present;status='OBSERVED'})}
- foreach($p in $Spec.aclPaths){
-  $state=& $Provider.ReadAcl $p $binding
-  if($state.identity -cnotmatch '^[a-f0-9]{8}:[a-f0-9]{16}$'){throw 'B09_ACL_BASELINE'}
-  try{$sd=[Security.AccessControl.RawSecurityDescriptor]::new([string]$state.sddl)}catch{throw 'B09_ACL_BASELINE'}
-  if($null -eq $sd.Owner -or $null -eq $sd.Group -or $null -eq $sd.DiscretionaryAcl){throw 'B09_ACL_BASELINE'}
-  $acl+=@([ordered]@{path=$p;identity=$state.identity;sddl=$state.sddl})
+ foreach($p in $Spec.aclPaths){$acl+=@(Get-B09AclRow $Provider $binding $p)}
+ foreach($p in $dynamic){
+  if($Phase -eq 'after'){$acl+=@(Get-B09AclRow $Provider $binding $p)}
+  else{
+   $present=& $Provider.ProbePath $p $binding
+   if($present -isnot [bool] -or $present){throw 'B09_ACL_CHECKPOINT_ABSENCE'}
+  }
  }
  if((& $Provider.GetUserSid) -cne $userSid){throw 'B09_SNAPSHOT_ACCOUNT'}
  $ended=[DateTime]::UtcNow
  if($ended -lt $started){throw 'B09_SNAPSHOT_CLOCK'}
  $snapshot=[ordered]@{startedUtc=$started.ToString('o');endedUtc=$ended.ToString('o');userSid=$userSid;profiles=@($profileRows);acl=@($acl);residuals=@($residualRows|Sort-Object kind,path)}
+ if($dynamic.Count -and $Phase -eq 'before'){$snapshot.dynamicAclAbsent=$dynamic}
  } finally {if($null -ne $binding){& $Provider.ReleaseRoots $binding}}
  $snapshot
+}
+function Get-B09AclCheckpoint {
+ [CmdletBinding()]param([Parameter(Mandatory=$true)]$Spec,[Parameter(Mandatory=$true)][string]$JobId,[Parameter(Mandatory=$true)]$Provider)
+ $jobs=@($Spec.jobs | Where-Object { $_.jobId -ceq $JobId })
+ if($Spec.schemaVersion -ne 2 -or $Spec.accountSid -cnotmatch '^S-1-5-21(?:-\d+){4}$' -or $jobs.Count -ne 1){throw 'B09_ACL_CHECKPOINT_TARGET'}
+ Assert-B09Roots $Spec.roots
+ $paths=@(Get-B09DynamicAclPaths $Spec | Where-Object { $_ -in $jobs[0].aclPaths })
+ if(!$paths.Count){throw 'B09_ACL_CHECKPOINT_TARGET'}
+ $started=[DateTime]::UtcNow
+ $binding=$null
+ try {
+  $binding=& $Provider.BindRoots @($Spec.roots)
+  if($null -eq $binding){throw 'B09_FROZEN_ROOT_UNAVAILABLE'}
+  $userSid=& $Provider.GetUserSid
+  if($userSid -isnot [string] -or $userSid -cne $Spec.accountSid){throw 'B09_SNAPSHOT_ACCOUNT'}
+  $acl=@(foreach($p in $paths){Get-B09AclRow $Provider $binding $p})
+  if((& $Provider.GetUserSid) -cne $userSid){throw 'B09_SNAPSHOT_ACCOUNT'}
+  $ended=[DateTime]::UtcNow
+  if($ended -lt $started){throw 'B09_SNAPSHOT_CLOCK'}
+  $checkpoint=[ordered]@{jobId=$JobId;userSid=$userSid;startedUtc=$started.ToString('o');endedUtc=$ended.ToString('o');acl=$acl}
+ } finally {if($null -ne $binding){& $Provider.ReleaseRoots $binding}}
+ $checkpoint
 }
 function New-B09WindowsProvider {
  if([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT){throw 'B09_WINDOWS_REQUIRED'}

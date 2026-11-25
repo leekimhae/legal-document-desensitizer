@@ -1,0 +1,382 @@
+TAP version 13
+# Subtest: Candidate 09: full original ZIP re-audit equals every saved payload, model, binary and notice row
+ok 1 - Candidate 09: full original ZIP re-audit equals every saved payload, model, binary and notice row
+  ---
+  duration_ms: 8223.3541
+  type: 'test'
+  ...
+# Subtest: pinned candidate identity is independent of generated inventory claims
+ok 2 - pinned candidate identity is independent of generated inventory claims
+  ---
+  duration_ms: 0.6495
+  type: 'test'
+  ...
+# Subtest: PDFium versions, exact DLL bytes/SHA and distinct build origins are not inherited from old packages
+ok 3 - PDFium versions, exact DLL bytes/SHA and distinct build origins are not inherited from old packages
+  ---
+  duration_ms: 0.1323
+  type: 'test'
+  ...
+# Subtest: all three Paddle weight hashes and model license absence are explicit
+ok 4 - all three Paddle weight hashes and model license absence are explicit
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: embedded runtimes, native programs and lock-check counts stay distinct
+ok 5 - embedded runtimes, native programs and lock-check counts stay distinct
+  ---
+  duration_ms: 0.117
+  type: 'test'
+  ...
+# Subtest: Magika Apache declaration does not manufacture an accompanying license or model approval
+ok 6 - Magika Apache declaration does not manufacture an accompanying license or model approval
+  ---
+  duration_ms: 0.0558
+  type: 'test'
+  ...
+# Subtest: repository NOTICE, supplemental MarkItDown license and SBOM do not count as delivered
+ok 7 - repository NOTICE, supplemental MarkItDown license and SBOM do not count as delivered
+  ---
+  duration_ms: 2.1417
+  type: 'test'
+  ...
+# Subtest: classification avoids Python path hooks and license-plate source false positives
+ok 8 - classification avoids Python path hooks and license-plate source false positives
+  ---
+  duration_ms: 0.1505
+  type: 'test'
+  ...
+# Subtest: qualifications are three separate scopes, not a single allowed boolean
+ok 9 - qualifications are three separate scopes, not a single allowed boolean
+  ---
+  duration_ms: 0.088
+  type: 'test'
+  ...
+# Subtest: fail-closed: ZIP identity
+ok 10 - fail-closed: ZIP identity
+  ---
+  duration_ms: 13.3229
+  type: 'test'
+  ...
+# Subtest: fail-closed: manifest identity
+ok 11 - fail-closed: manifest identity
+  ---
+  duration_ms: 14.6922
+  type: 'test'
+  ...
+# Subtest: fail-closed: missing payload
+ok 12 - fail-closed: missing payload
+  ---
+  duration_ms: 12.4006
+  type: 'test'
+  ...
+# Subtest: fail-closed: duplicate payload
+ok 13 - fail-closed: duplicate payload
+  ---
+  duration_ms: 15.7545
+  type: 'test'
+  ...
+# Subtest: fail-closed: missing binary index
+ok 14 - fail-closed: missing binary index
+  ---
+  duration_ms: 62.6307
+  type: 'test'
+  ...
+# Subtest: fail-closed: missing model index
+ok 15 - fail-closed: missing model index
+  ---
+  duration_ms: 58.1987
+  type: 'test'
+  ...
+# Subtest: fail-closed: missing NOTICE index
+ok 16 - fail-closed: missing NOTICE index
+  ---
+  duration_ms: 59.8178
+  type: 'test'
+  ...
+# Subtest: fail-closed: unknown to VERIFIED
+ok 17 - fail-closed: unknown to VERIFIED
+  ---
+  duration_ms: 12.9197
+  type: 'test'
+  ...
+# Subtest: fail-closed: deleted unknown
+ok 18 - fail-closed: deleted unknown
+  ---
+  duration_ms: 12.294
+  type: 'test'
+  ...
+# Subtest: fail-closed: cleared unknowns
+ok 19 - fail-closed: cleared unknowns
+  ---
+  duration_ms: 12.3679
+  type: 'test'
+  ...
+# Subtest: fail-closed: PDFium certification
+ok 20 - fail-closed: PDFium certification
+  ---
+  duration_ms: 58.8669
+  type: 'test'
+  ...
+# Subtest: fail-closed: new PDFium origin borrowed from old evidence
+ok 21 - fail-closed: new PDFium origin borrowed from old evidence
+  ---
+  duration_ms: 58.4715
+  type: 'test'
+  ...
+# Subtest: fail-closed: PDFium evidence omitted
+ok 22 - fail-closed: PDFium evidence omitted
+  ---
+  duration_ms: 55.128
+  type: 'test'
+  ...
+# Subtest: fail-closed: Paddle engine terms applied to weight
+ok 23 - fail-closed: Paddle engine terms applied to weight
+  ---
+  duration_ms: 59.7794
+  type: 'test'
+  ...
+# Subtest: fail-closed: Paddle weight certified
+ok 24 - fail-closed: Paddle weight certified
+  ---
+  duration_ms: 57.2132
+  type: 'test'
+  ...
+# Subtest: fail-closed: Paddle model omitted
+ok 25 - fail-closed: Paddle model omitted
+  ---
+  duration_ms: 67.8269
+  type: 'test'
+  ...
+# Subtest: fail-closed: Magika model certified
+ok 26 - fail-closed: Magika model certified
+  ---
+  duration_ms: 56.9062
+  type: 'test'
+  ...
+# Subtest: fail-closed: Electron composition certified
+ok 27 - fail-closed: Electron composition certified
+  ---
+  duration_ms: 59.9349
+  type: 'test'
+  ...
+# Subtest: fail-closed: native prerequisites certified
+ok 28 - fail-closed: native prerequisites certified
+  ---
+  duration_ms: 60.4466
+  type: 'test'
+  ...
+# Subtest: fail-closed: distribution elevated
+ok 29 - fail-closed: distribution elevated
+  ---
+  duration_ms: 13.1891
+  type: 'test'
+  ...
+# Subtest: fail-closed: production elevated
+ok 30 - fail-closed: production elevated
+  ---
+  duration_ms: 15.2782
+  type: 'test'
+  ...
+# Subtest: fail-closed: distribution blockers hidden
+ok 31 - fail-closed: distribution blockers hidden
+  ---
+  duration_ms: 12.3828
+  type: 'test'
+  ...
+# Subtest: fail-closed: internal approval confused with distribution
+ok 32 - fail-closed: internal approval confused with distribution
+  ---
+  duration_ms: 11.8597
+  type: 'test'
+  ...
+# Subtest: required unknown retained: PDFIUM_7999_COMPOSITION
+ok 33 - required unknown retained: PDFIUM_7999_COMPOSITION
+  ---
+  duration_ms: 0.0737
+  type: 'test'
+  ...
+# Subtest: required unknown retained: PDFIUM_8149_COMPOSITION
+ok 34 - required unknown retained: PDFIUM_8149_COMPOSITION
+  ---
+  duration_ms: 0.0277
+  type: 'test'
+  ...
+# Subtest: required unknown retained: COBBLE_MAIN_LICENSE
+ok 35 - required unknown retained: COBBLE_MAIN_LICENSE
+  ---
+  duration_ms: 0.0156
+  type: 'test'
+  ...
+# Subtest: required unknown retained: MARKITDOWN_NOTICE_DELIVERY
+ok 36 - required unknown retained: MARKITDOWN_NOTICE_DELIVERY
+  ---
+  duration_ms: 0.0174
+  type: 'test'
+  ...
+# Subtest: required unknown retained: PADDLE_MODEL_LICENSE_BINDING
+ok 37 - required unknown retained: PADDLE_MODEL_LICENSE_BINDING
+  ---
+  duration_ms: 0.0161
+  type: 'test'
+  ...
+# Subtest: required unknown retained: MAGIKA_MODEL_NOTICE_DELIVERY
+ok 38 - required unknown retained: MAGIKA_MODEL_NOTICE_DELIVERY
+  ---
+  duration_ms: 0.0125
+  type: 'test'
+  ...
+# Subtest: required unknown retained: RUNTIME_NATIVE_COMPOSITION
+ok 39 - required unknown retained: RUNTIME_NATIVE_COMPOSITION
+  ---
+  duration_ms: 0.0126
+  type: 'test'
+  ...
+# Subtest: required unknown retained: NATIVE_PREREQUISITES
+ok 40 - required unknown retained: NATIVE_PREREQUISITES
+  ---
+  duration_ms: 0.0126
+  type: 'test'
+  ...
+# Subtest: required unknown retained: FINAL_NOTICE_OBLIGATIONS
+ok 41 - required unknown retained: FINAL_NOTICE_OBLIGATIONS
+  ---
+  duration_ms: 0.0147
+  type: 'test'
+  ...
+# Subtest: streamed ZIP payload size, SHA and CRC: method 0
+ok 42 - streamed ZIP payload size, SHA and CRC: method 0
+  ---
+  duration_ms: 11.2888
+  type: 'test'
+  ...
+# Subtest: streamed ZIP payload size, SHA and CRC: method 8
+ok 43 - streamed ZIP payload size, SHA and CRC: method 8
+  ---
+  duration_ms: 4.1375
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "../escape"
+ok 44 - reject unsafe ZIP member: "../escape"
+  ---
+  duration_ms: 0.2413
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "/absolute"
+ok 45 - reject unsafe ZIP member: "/absolute"
+  ---
+  duration_ms: 0.0692
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "root/../escape"
+ok 46 - reject unsafe ZIP member: "root/../escape"
+  ---
+  duration_ms: 0.0362
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "C:/drive"
+ok 47 - reject unsafe ZIP member: "C:/drive"
+  ---
+  duration_ms: 0.0267
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "root\\\\backslash"
+ok 48 - reject unsafe ZIP member: "root\\\\backslash"
+  ---
+  duration_ms: 0.0245
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "root//empty"
+ok 49 - reject unsafe ZIP member: "root//empty"
+  ---
+  duration_ms: 0.0426
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "root/./dot"
+ok 50 - reject unsafe ZIP member: "root/./dot"
+  ---
+  duration_ms: 0.0255
+  type: 'test'
+  ...
+# Subtest: reject unsafe ZIP member: "root/\\u0000nul"
+ok 51 - reject unsafe ZIP member: "root/\\u0000nul"
+  ---
+  duration_ms: 0.0238
+  type: 'test'
+  ...
+# Subtest: reject ZIP structure: case-insensitive duplicate
+ok 52 - reject ZIP structure: case-insensitive duplicate
+  ---
+  duration_ms: 2.672
+  type: 'test'
+  ...
+# Subtest: reject ZIP structure: encrypted flag
+ok 53 - reject ZIP structure: encrypted flag
+  ---
+  duration_ms: 2.0604
+  type: 'test'
+  ...
+# Subtest: reject ZIP structure: unknown compression
+ok 54 - reject ZIP structure: unknown compression
+  ---
+  duration_ms: 2.0393
+  type: 'test'
+  ...
+# Subtest: reject ZIP structure: symlink
+ok 55 - reject ZIP structure: symlink
+  ---
+  duration_ms: 2.3808
+  type: 'test'
+  ...
+# Subtest: reject ZIP structure: member budget
+ok 56 - reject ZIP structure: member budget
+  ---
+  duration_ms: 2.091
+  type: 'test'
+  ...
+# Subtest: reject streamed payload: CRC mismatch
+ok 57 - reject streamed payload: CRC mismatch
+  ---
+  duration_ms: 2.4154
+  type: 'test'
+  ...
+# Subtest: reject streamed payload: size overflow
+ok 58 - reject streamed payload: size overflow
+  ---
+  duration_ms: 3.0874
+  type: 'test'
+  ...
+# Subtest: reject streamed payload: size underflow
+ok 59 - reject streamed payload: size underflow
+  ---
+  duration_ms: 3.3518
+  type: 'test'
+  ...
+# Subtest: reject streamed payload: invalid deflate stream
+ok 60 - reject streamed payload: invalid deflate stream
+  ---
+  duration_ms: 3.9842
+  type: 'test'
+  ...
+# Subtest: reject archive truncation and bad candidate identity without extraction
+ok 61 - reject archive truncation and bad candidate identity without extraction
+  ---
+  duration_ms: 3.6941
+  type: 'test'
+  ...
+# Subtest: audit implementation imports only Node built-ins and has no write/network/process APIs
+ok 62 - audit implementation imports only Node built-ins and has no write/network/process APIs
+  ---
+  duration_ms: 0.8045
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9265.0703

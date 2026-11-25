@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-C05-P1-WB07-LOCAL-COMPOSITION-20261125",
+  "date": "2026-11-25",
+  "branch": "leekimhae/wb08-c03-env-ui",
+  "node": "v26.13.1",
+  "nodeDeclaredByProject": "24.19.0",
+  "scope": "Local read-only candidate audit and synthetic ZIP tests; no product build or functional acceptance",
+  "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+  "networkRequests": 0,
+  "githubRequests": 0,
+  "vmActions": 0,
+  "productExecutions": 0,
+  "archiveExtractionWrites": 0,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "qualificationsSource": "composition-license-audit.json#/qualifications",
+  "files": [
+    {
+      "path": "tools/wb08/c05-wb07/audit-license-composition.mjs",
+      "bytes": 27728,
+      "sha256": "883b78fd564361f47e298ba5d395c7c1c46fcfa4fe7f3729babc23b70c6db9a8"
+    },
+    {
+      "path": "tests/product/wb08-c05-wb07-license.test.mjs",
+      "bytes": 13986,
+      "sha256": "df0ee056222a4b5efc3d9d626dff0101258c4e65fe8234d156196558f6c56da9"
+    },
+    {
+      "path": "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json",
+      "bytes": 5241644,
+      "sha256": "5cee20cf9cc36643d82da2acae16a5113f81bf71ca64d691b1537f14c31eb28f"
+    }
+  ],
+  "inventoryCounts": {
+    "verifiedZipMembers": 20741,
+    "portableManifestRows": 20740,
+    "unpackedBytes": 1393752351,
+    "binaryLibraryObjectPaths": 423,
+    "modelPaths": 7,
+    "licenseNoticeAttachmentPaths": 279,
+    "packageMetadataPaths": 124,
+    "localEvidenceFiles": 102,
+    "unknownGroups": 9
+  },
+  "checks": [
+    {
+      "command": "node tools/wb08/c05-wb07/audit-license-composition.mjs > artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json",
+      "exitCode": 0,
+      "count": 20741,
+      "meaning": "Every original ZIP member rehashed with size/CRC32/SHA256 and exact portable-manifest agreement; entire ZIP identity fixed"
+    },
+    {
+      "command": "node --test --test-reporter=tap tests/product/wb08-c05-wb07-license.test.mjs",
+      "exitCode": 0,
+      "tests": 62,
+      "passed": 62,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": "tests-final.tap.log",
+      "meaning": "Includes one mandatory original-ZIP full integration audit and deep comparison with saved inventory; remaining assertions and mutation/synthetic ZIP tests are not product functional tests"
+    },
+    {
+      "command": "node --check tools/wb08/c05-wb07/audit-license-composition.mjs",
+      "exitCode": 0,
+      "files": 1,
+      "log": "syntax-audit.log"
+    },
+    {
+      "command": "node --check tests/product/wb08-c05-wb07-license.test.mjs",
+      "exitCode": 0,
+      "files": 1,
+      "log": "syntax-test.log"
+    },
+    {
+      "command": ".\\node_modules\\.bin\\oxlint.cmd --deny-warnings tools/wb08/c05-wb07/audit-license-composition.mjs tests/product/wb08-c05-wb07-license.test.mjs",
+      "exitCode": 0,
+      "files": 2,
+      "warnings": 0,
+      "errors": 0,
+      "log": "oxlint.log"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "log": "diff-check.log"
+    },
+    {
+      "command": "git diff --exit-code 35d420c971d8abcc2ef9ee9efdf7cc2119b46d32 -- desktop python-core",
+      "exitCode": 0,
+      "changedProductFiles": 0,
+      "log": "product-diff.log"
+    }
+  ],
+  "developmentChecks": [
+    {
+      "command": "node --test --test-reporter=tap tests/product/wb08-c05-wb07-license.test.mjs",
+      "exitCode": 0,
+      "tests": 62,
+      "passed": 62,
+      "log": "tests.tap.log",
+      "note": "Before lint-only corrections; not added to final unique test count"
+    },
+    {
+      "command": "node --check tools/wb08/c05-wb07/audit-license-composition.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check tests/product/wb08-c05-wb07-license.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": ".\\node_modules\\.bin\\oxlint.cmd --deny-warnings tools/wb08/c05-wb07/audit-license-composition.mjs tests/product/wb08-c05-wb07-license.test.mjs",
+      "exitCode": 1,
+      "warnings": 4,
+      "errors": 0,
+      "diagnostics": [
+        "tests/product/wb08-c05-wb07-license.test.mjs:69 unicorn/prefer-string-starts-ends-with",
+        "tools/wb08/c05-wb07/audit-license-composition.mjs:22 eslint/no-unused-vars",
+        "tools/wb08/c05-wb07/audit-license-composition.mjs:33 unicorn/prefer-string-starts-ends-with",
+        "tools/wb08/c05-wb07/audit-license-composition.mjs:37 eslint/no-control-regex"
+      ],
+      "resolution": "Removed unused helper, used endsWith and explicit control-code comparisons; final targeted syntax/lint/tests all exit 0",
+      "rawOutputLocation": "Session tool output only; not represented as a persisted raw lint log"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exitCode": 2,
+      "diagnostics": ["Preserving raw CRLF oxlint.log with -text exposed CR-at-EOL whitespace diagnostics on two lines"],
+      "resolution": "Scoped audit .gitattributes now preserves bytes with -text whitespace=cr-at-eol; no log normalization or warning suppression for real trailing spaces",
+      "rawOutputLocation": "Session tool output only"
+    }
+  ]
+}

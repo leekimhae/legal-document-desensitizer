@@ -1,15 +1,119 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import { publishedMaterialPath } from '../../desktop/renderer/src/publication-view.ts';
 import { releaseErrorMessages } from '../../desktop/shared/release-contract.ts';
 import { bindRunWorkspace, denialMessages, documentPath, exact, requireFact,
   ttlMs, verifyEvidence } from '../../tools/wb08/b07-probe/evidence.mjs';
 import { publicationProbeLines } from '../../tools/wb08/b07-probe/pipe.mjs';
 import { closedDenial } from '../../tools/wb08/b07-probe/renderer.mjs';
+import { openSignals } from '../../tools/wb08/b07-probe/signals.mjs';
+
+test('B07 signal mode passes the entry gate without a TTY and reports entry failures by code',
+  { skip: process.platform !== 'win32' }, async t => {
+    const root = await mkdtemp(join(tmpdir(), 'b07-args-'));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const signals = join(root, 'signals');
+    const fixturePath = join(root, 'fixture.json');
+    const archive = join(root, 'missing.zip');
+    await mkdir(signals);
+    await writeFile(fixturePath, JSON.stringify({ original: 'example@example.com', safeV1: 'synthetic-v1', safeV2: 'synthetic-v2' }));
+    const exe = process.env.WB08_B07_TEST_ELECTRON || process.execPath;
+    const invoke = (args, code) => {
+      const result = spawnSync(exe, [resolve('tools/wb08/b07-probe/run.mjs'), ...args], {
+        env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, encoding: 'utf8', stdio: 'pipe', timeout: 10_000,
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status, 1);
+      assert.deepEqual(JSON.parse(result.stdout), { status: 'UNVERIFIED', code });
+      assert.match(result.stderr, new RegExp(`\\[B07\\] ${code}\\b`));
+    };
+    const run = ['--run', archive, join(root, 'run'), fixturePath];
+    invoke(run, 'SIGNAL_REQUIRED');
+    invoke([...run, '--wrong', signals], 'RUN_ARGUMENTS');
+    invoke([...run, '--signal-dir', join(root, 'missing')], 'SIGNAL_DIR');
+    invoke([run[0], ...run.slice(1, 3), join(root, 'missing.json'), '--signal-dir', signals], 'FIXTURE');
+    invoke([...run, '--signal-dir', signals], 'CANDIDATE_ZIP');
+  });
+
+test('B07 readiness waits for the matching fresh signal and rejects early or malformed signals', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'b07-signals-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const signals = await openSignals(root, { timeoutMs: 5_000, pollMs: 10 });
+  for (const [step, prompt] of [['v1-ready', '发布 V1'], ['v2-plan-ready', '生成 V2 计划']]) {
+    let ready = false;
+    const waiting = signals.ready(step, prompt).then(() => { ready = true; });
+    for (let i = 0; i < 40; i++) {
+      try {
+        assert.equal(await readFile(join(root, step + '.prompt'), 'utf8'), prompt);
+        break;
+      } catch (error) { if (error.code !== 'ENOENT' || i === 39) throw error; }
+      await delay(10);
+    }
+    assert.equal(ready, false);
+    await writeFile(join(root, step + '.signal'), '', { flag: 'wx' });
+    await waiting;
+    assert.equal(ready, true);
+  }
+  await assert.rejects(openSignals(root), { message: 'SIGNAL_DIR' });
+  const early = join(root, 'early');
+  await mkdir(early);
+  const pending = await openSignals(early);
+  await writeFile(join(early, 'v2-plan-ready.signal'), '', { flag: 'wx' });
+  await assert.rejects(pending.ready('v2-plan-ready', '生成 V2 计划'), { message: 'SIGNAL_EARLY' });
+  const invalid = join(root, 'invalid');
+  await mkdir(invalid);
+  const next = await openSignals(invalid, { timeoutMs: 30, pollMs: 10 });
+  await assert.rejects(next.ready('v1-ready', '发布 V1'), { message: 'OPERATOR_NOT_READY' });
+  await writeFile(join(invalid, 'v2-plan-ready.signal'), 'unexpected');
+  await assert.rejects(next.ready('v2-plan-ready', '生成 V2 计划'), { message: 'SIGNAL_INVALID' });
+});
+
+test('B07 CMD saves the actual probe exit code and unmodified stdout and stderr',
+  { skip: process.platform !== 'win32' }, async t => {
+    const sys = join(process.env.SystemRoot, 'System32');
+    const options = { encoding: 'utf8', stdio: 'pipe', timeout: 20_000 };
+    const context = spawnSync(join(sys, 'WindowsPowerShell/v1.0/powershell.exe'), ['-NoProfile', '-Command',
+      '$u=[Security.Principal.WindowsIdentity]::GetCurrent();@{account=$u.Name;session=(Get-Process -Id $PID).SessionId;' +
+      'elevated=([Security.Principal.WindowsPrincipal]$u).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)}|ConvertTo-Json -Compress'], options);
+    assert.ifError(context.error);
+    assert.equal(context.status, 0, context.stderr);
+    const { account, session, elevated } = JSON.parse(context.stdout);
+    if (elevated) return t.skip('handoff requires an ordinary Windows session');
+
+    const root = await mkdtemp(join(tmpdir(), 'b07-launcher-'));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const directory = 'tools/wb08/b07-probe';
+    const candidate = 'artifacts/WB-08/paddle-20261122-09/candidate.json';
+    await mkdir(join(root, directory), { recursive: true });
+    await mkdir(join(root, dirname(candidate)), { recursive: true });
+    for (const file of ['run.mjs', 'signals.mjs', 'renderer.mjs', 'evidence.mjs', 'pipe.mjs', 'run-b07-v2.ps1']) {
+      await copyFile(join(directory, file), join(root, directory, file));
+    }
+    const cmd = join(root, 'run-b07-v2.cmd');
+    await writeFile(cmd, (await readFile(join(directory, 'run-b07-v2.cmd'), 'utf8')).replace(/\r?\n/gu, '\r\n'));
+    const electron = process.env.WB08_B07_TEST_ELECTRON || process.execPath;
+    const binding = JSON.parse(await readFile(candidate, 'utf8'));
+    if (!process.env.WB08_B07_TEST_ELECTRON) {
+      binding.pins.find(row => row.path === 'runtime/electron/electron.exe').sha256 =
+        createHash('sha256').update(await readFile(electron)).digest('hex');
+    }
+    await writeFile(join(root, candidate), JSON.stringify(binding));
+    await writeFile(join(root, 'runtime.json'), JSON.stringify({ account, session, machine: process.env.COMPUTERNAME,
+      archive: join(root, 'missing.zip'), electron }));
+    const result = spawnSync(join(sys, 'cmd.exe'), ['/d', '/c', 'run-b07-v2.cmd', '--smoke'], { ...options, cwd: root });
+    assert.ifError(result.error);
+    assert.equal(result.status, 1, result.stderr);
+    assert.deepEqual(JSON.parse(await readFile(join(root, 'smoke/result.json'), 'utf8')),
+      { status: 'UNVERIFIED', code: 'CANDIDATE_ZIP' });
+    assert.match(await readFile(join(root, 'smoke/stderr.log'), 'utf8'), /\[B07\] CANDIDATE_ZIP 候选 ZIP/u);
+    assert.equal(await readFile(join(root, 'smoke/exit-code.txt'), 'utf8'), '1\n');
+  });
 
 async function fixture() {
   const sourceId = randomUUID();

@@ -1,0 +1,133 @@
+param([Parameter(Mandatory)][string]$Root, [switch]$Smoke)
+
+$ErrorActionPreference = 'Stop'
+$utf8 = [Text.UTF8Encoding]::new($false)
+$root = (Get-Item -LiteralPath $Root).FullName
+$runtime = [IO.File]::ReadAllText((Join-Path $root 'runtime.json'), $utf8) | ConvertFrom-Json
+$user = [Security.Principal.WindowsIdentity]::GetCurrent()
+$principal = [Security.Principal.WindowsPrincipal]$user
+if ($env:COMPUTERNAME -cne $runtime.machine -or $user.Name -cne $runtime.account -or
+    (Get-Process -Id $PID).SessionId -ne $runtime.session -or
+    $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    [Console]::Error.WriteLine('[B07] ORDINARY_CONTEXT')
+    exit 2
+}
+if (!$Smoke -and [Console]::IsInputRedirected) {
+    [Console]::Error.WriteLine('[B07] CONSOLE_REQUIRED')
+    exit 2
+}
+
+$mode = if ($Smoke) { 'smoke' } else { 'interactive' }
+$claim = [IO.File]::Open((Join-Path $root "$mode.dispatch"), 'CreateNew', 'Write', 'None')
+$claim.Dispose()
+$output = $root
+$runRoot = Join-Path $root 'b07-interactive'
+if ($Smoke) {
+    $output = Join-Path $root 'smoke'
+    $null = New-Item -ItemType Directory -Path $output
+    $runRoot = Join-Path $output 'runtime'
+}
+$resultFile = Join-Path $output 'result.json'
+$stderrFile = Join-Path $output 'stderr.log'
+$exitFile = Join-Path $output 'exit-code.txt'
+foreach ($file in $resultFile, $stderrFile, $exitFile, $runRoot) {
+    if (Test-Path -LiteralPath $file) { throw 'OUTPUT_COLLISION' }
+}
+
+$process = $null
+$outStream = $null
+$errStream = $null
+$exitCode = 2
+$captureFailed = $false
+try {
+    $binding = [IO.File]::ReadAllText((Join-Path $root 'artifacts\WB-08\paddle-20261122-09\candidate.json'), $utf8) | ConvertFrom-Json
+    $pin = @($binding.pins | Where-Object path -ceq 'runtime/electron/electron.exe')
+    if ($pin.Count -ne 1) { throw 'ELECTRON_PIN' }
+    $binary = [IO.File]::OpenRead($runtime.electron)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try { $hash = [BitConverter]::ToString($sha256.ComputeHash($binary)).Replace('-', '') }
+    finally { $sha256.Dispose(); $binary.Dispose() }
+    if ($hash -ine $pin[0].sha256) { throw 'ELECTRON_PIN' }
+
+    $argsForProbe = @((Join-Path $PSScriptRoot 'run.mjs'), "--$mode", $runtime.archive, $runRoot)
+    if (!$Smoke) {
+        $signals = Join-Path $root 'signals'
+        if (Test-Path -LiteralPath $signals) { throw 'SIGNAL_DIR' }
+        $null = New-Item -ItemType Directory -Path $signals
+        $argsForProbe[1] = '--run'
+        $argsForProbe += @((Join-Path $root 'fixture.json'), '--signal-dir', $signals)
+        Write-Host ($runtime.messages.start + "`n" + (Join-Path $root 'single.txt') + "`n" + (Join-Path $root 'fixture.json'))
+    }
+
+    $info = [Diagnostics.ProcessStartInfo]::new()
+    $info.FileName = $runtime.electron
+    $info.Arguments = @($argsForProbe | ForEach-Object { '"' + $_ + '"' }) -join ' '
+    $info.WorkingDirectory = $root
+    $info.EnvironmentVariables['ELECTRON_RUN_AS_NODE'] = '1'
+    $info.EnvironmentVariables.Remove('NODE_OPTIONS')
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.WindowStyle = 'Hidden'
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $outStream = [IO.File]::Open($resultFile, 'CreateNew', 'Write', 'Read')
+    $errStream = [IO.File]::Open($stderrFile, 'CreateNew', 'Write', 'Read')
+    $process = [Diagnostics.Process]::Start($info)
+    $outCopy = $process.StandardOutput.BaseStream.CopyToAsync($outStream)
+    $errCopy = $process.StandardError.BaseStream.CopyToAsync($errStream)
+
+    if (!$Smoke) {
+        foreach ($step in 'v1-ready', 'v2-plan-ready', 'v2-publish') {
+            $prompt = Join-Path $signals "$step.prompt"
+            while (!$process.HasExited -and !(Test-Path -LiteralPath $prompt -PathType Leaf)) { Start-Sleep -Milliseconds 100 }
+            if ($process.HasExited) { break }
+            while ([Console]::KeyAvailable) { $null = [Console]::ReadKey($true) }
+            Write-Host ([IO.File]::ReadAllText($prompt, $utf8))
+            if ($step -eq 'v2-publish') { break }
+            while (!$process.HasExited) {
+                if ([Console]::KeyAvailable -and [Console]::ReadKey($true).Key -eq [ConsoleKey]::Enter) {
+                    $signal = [IO.File]::Open((Join-Path $signals "$step.signal"), 'CreateNew', 'Write', 'None')
+                    $signal.Dispose()
+                    Write-Host $runtime.messages.wait
+                    break
+                }
+                Start-Sleep -Milliseconds 100
+            }
+        }
+    }
+} catch {
+    $code = $_.Exception.Message
+    if ($code -cnotmatch '^[A-Z][A-Z0-9_]+$') { $code = 'LAUNCH_FAILED' }
+    if (!$process) {
+        if (!$outStream) { $outStream = [IO.File]::Open($resultFile, 'CreateNew', 'Write', 'Read') }
+        if (!$errStream) { $errStream = [IO.File]::Open($stderrFile, 'CreateNew', 'Write', 'Read') }
+        $outBytes = $utf8.GetBytes("{`"status`":`"UNVERIFIED`",`"code`":`"$code`"}`n")
+        $errBytes = $utf8.GetBytes("[B07] $code`n")
+        $outStream.Write($outBytes, 0, $outBytes.Length)
+        $errStream.Write($errBytes, 0, $errBytes.Length)
+    }
+    [Console]::Error.WriteLine("[B07] $code")
+} finally {
+    try {
+        if ($process) {
+            $process.WaitForExit()
+            $exitCode = $process.ExitCode
+            if ($outCopy) { $null = $outCopy.GetAwaiter().GetResult() }
+            if ($errCopy) { $null = $errCopy.GetAwaiter().GetResult() }
+        }
+    } catch {
+        $captureFailed = $true
+        [Console]::Error.WriteLine('[B07] OUTPUT_CAPTURE')
+    } finally {
+        if ($process) { $process.Dispose() }
+        if ($outStream) { $outStream.Dispose() }
+        if ($errStream) { $errStream.Dispose() }
+        [IO.File]::WriteAllText($exitFile, "$exitCode`n", $utf8)
+    }
+}
+if (!$Smoke) {
+    Write-Host ($runtime.messages.finish + " $exitCode`n$resultFile`n$stderrFile`n$exitFile")
+    if ($exitCode -ne 0) { [Console]::Error.Write([IO.File]::ReadAllText($stderrFile, $utf8)) }
+}
+if ($captureFailed) { exit 3 }
+exit $exitCode

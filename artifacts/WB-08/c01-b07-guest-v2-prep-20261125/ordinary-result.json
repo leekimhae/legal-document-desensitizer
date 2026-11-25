@@ -1,0 +1,39 @@
+{
+    "run":  "c01-b07-guest-v2-20261125",
+    "task":  "WB08-C01-B07-GUEST-V2-SMOKE-20261125",
+    "machine":  "DESKTOP-NTBK127",
+    "status":  "OBSERVED",
+    "startedUtc":  "2026-11-25T04:08:22.3872320Z",
+    "formalStarts":  0,
+    "account":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "integrityRid":  8192,
+    "fixtureFields":  [
+                          "original",
+                          "safeV1",
+                          "safeV2"
+                      ],
+    "materialCount":  1,
+    "fixtureSha256":  "aa5343f2da8997de683adf451ea54e626e352108dbc19620cc10aa5e3423fb82",
+    "materialSha256":  "2903140330ccd363083c1ef447cfe9655b383310f303a84cc881d7b9dece1240",
+    "electronSha256":  "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f",
+    "smokeCommand":  "cmd.exe /d /c C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\c01-b07-guest-v2-20261125\\run-b07-v2.cmd --smoke",
+    "commandExitCode":  0,
+    "files":  {
+                  "result.json":  {
+                                      "bytes":  500,
+                                      "sha256":  "2bf85aaf0778cf43dc2cd8ae9f4cff8ec5e6246299de049609868e48dd8eecce"
+                                  },
+                  "stderr.log":  {
+                                     "bytes":  0,
+                                     "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                 },
+                  "exit-code.txt":  {
+                                        "bytes":  2,
+                                        "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+                                    }
+              },
+    "probeExitCode":  0,
+    "finishedUtc":  "2026-11-25T04:09:58.6408644Z"
+}

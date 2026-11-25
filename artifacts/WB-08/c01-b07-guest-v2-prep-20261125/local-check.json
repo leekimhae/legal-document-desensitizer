@@ -1,0 +1,32 @@
+{
+  "stdinIsTTY": null,
+  "electron": "44.1.1",
+  "smokeExitCode": 0,
+  "smoke": {
+    "status": "MAIN_BRIDGE_ONLY",
+    "runId": "89b46242-2e09-4ee9-a477-9f3690421075",
+    "candidate": {
+      "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+      "payloadManifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+      "zipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+    },
+    "reply": {
+      "action": "release.status",
+      "requestId": "48d6142a-f038-41de-8e56-cc3601b04e6f",
+      "ok": false,
+      "code": "WORKSPACE_CONFLICT",
+      "uiObservation": "BEFORE_AND_AFTER"
+    },
+    "appExit": "CLOSED"
+  },
+  "signal": {
+    "waited": true,
+    "file": "v1-ready.signal",
+    "exitCode": 1,
+    "status": "UNVERIFIED",
+    "code": "WORKSPACE_BINDING",
+    "appExit": "CLOSED",
+    "v2Prompt": false
+  },
+  "fixturePublications": 0
+}

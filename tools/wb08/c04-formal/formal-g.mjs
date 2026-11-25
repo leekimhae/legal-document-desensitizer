@@ -42,6 +42,10 @@ const hostFields = {
   prepared: ['sid'], started: ['pid'], exited: ['exitCode', 'treeReaped'], cleaned: ['runtimeAclRemoved', 'profileDeleted'],
 };
 const observerReasons = { ready: 'armed-baseline', 'first-ace': 'security-notification-reread', stopped: 'after-cleaned-stop' };
+const kinds = new Set(['run-start', 'command', 'host', 'worker-terminal', 'transport-close', 'prepare-dispatched', 'trigger',
+  'prepared-delivery', 'acl-observer']);
+const commands = new Set(['host.recover', 'host.prepare', 'host.run', 'host.cleanup', 'request.document.convert', 'request.mineru.initialize']);
+const hostEvents = new Set(['recovered', 'prepared', 'started', 'exited', 'cleaned']);
 
 function paddleEventFields(row) {
   switch (row.kind) {
@@ -64,6 +68,17 @@ function paddleEventFields(row) {
   }
 }
 
+function requireEventType(row, paddle) {
+  require(kinds.has(row.kind) && (row.kind !== 'command' || commands.has(row.command))
+    && (row.kind !== 'host' || hostEvents.has(row.event)), 'unknown event or native failure');
+  if (paddle) require(keys(row, [...eventFields, ...paddleEventFields(row)]), 'unexpected PaddleOCR event fields');
+}
+
+export function assertPaddleEventShape(row) {
+  require(record(row), 'event record required');
+  requireEventType(row, true);
+}
+
 function readEvents(raw, receipt, paddle) {
   require(Buffer.isBuffer(raw) && raw.length > 0 && raw.length <= metadataLimit, 'event log size');
   let events;
@@ -72,19 +87,13 @@ function readEvents(raw, receipt, paddle) {
   } catch {
     throw Error('FORMAL_G: unreadable V4 event log');
   }
-  const kinds = new Set(['run-start', 'command', 'host', 'worker-terminal', 'transport-close', 'prepare-dispatched', 'trigger',
-    'prepared-delivery', 'acl-observer']);
-  const commands = new Set(['host.recover', 'host.prepare', 'host.run', 'host.cleanup', 'request.document.convert', 'request.mineru.initialize']);
-  const hostEvents = new Set(['recovered', 'prepared', 'started', 'exited', 'cleaned']);
   let prior = -1n;
   for (const [i, row] of events.entries()) {
     require(record(row) && row.sequence === i + 1 && row.runId === receipt.runId && row.generationId === receipt.generationId
       && row.bindingId === receipt.bindingId, 'event sequence and binding');
     require(typeof row.monotonicNs === 'string' && /^\d{1,22}$/u.test(row.monotonicNs)
       && ns(row) >= prior && typeof row.utc === 'string' && Number.isFinite(Date.parse(row.utc)), 'monotonic and UTC event clocks');
-    require(kinds.has(row.kind) && (row.kind !== 'command' || commands.has(row.command))
-      && (row.kind !== 'host' || hostEvents.has(row.event)), 'unknown event or native failure');
-    if (paddle) require(keys(row, [...eventFields, ...paddleEventFields(row)]), 'unexpected PaddleOCR event fields');
+    requireEventType(row, paddle);
     prior = ns(row);
   }
   require(events[0]?.kind === 'run-start' && events.filter(is('run-start')).length === 1, 'one run start');

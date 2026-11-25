@@ -29,7 +29,7 @@ const runFile = promisify(execFile);
 const sourceScopes = ['contracts', 'desktop', 'python-core', 'tests', 'tools', 'templates/agent', 'package.json', 'pnpm-lock.yaml'];
 const paddlePackagedSources = [...paddleWorkers, ...paddleLocks, ...ordinaryLocks];
 
-async function assertCurrentGit(approval) {
+async function assertCurrentGit(approval, rollbackRef) {
   const { originRoot } = approval.generation;
   assert.ok((await plainPath(originRoot)).isDirectory(), 'ORIGIN_ROOT_REQUIRED');
   async function git(...args) {
@@ -44,6 +44,10 @@ async function assertCurrentGit(approval) {
   assert.equal(await git('ls-files', '--others', '--exclude-standard', '--', ...scopes), '', 'UNCOMMITTED_SOURCE_REFUSED');
   await git('cat-file', '-e', approval.productCommit + '^{commit}');
   await git('diff', '--quiet', '--no-ext-diff', '--no-textconv', approval.productCommit, '--', 'desktop', 'python-core');
+  if (rollbackRef !== undefined) {
+    assert.ok(gitCommit.test(rollbackRef) && rollbackRef !== approval.sourceHead, 'INDEPENDENT_ROLLBACK_COMMIT_REQUIRED');
+    await git('merge-base', '--is-ancestor', rollbackRef, approval.sourceHead);
+  }
 }
 
 async function readPaddlePackagePins(packagePin) {
@@ -106,12 +110,10 @@ async function readBinding(approval, shippedPins) {
   return result;
 }
 
-// approval is supplied by the external reviewer, with pins from the admitted
-// owning root. Nothing in the producer receipt may choose its own expected pins.
-export async function verifyFormalG(approval) {
+function assertApproval(approval) {
   assert.ok(approval?.schemaVersion === 1 && approval.kind === 'C04_INDEPENDENT_FORMAL_G_BINDING'
     && gitCommit.test(approval.sourceHead) && gitCommit.test(approval.productCommit)
-    && validPin(approval.terminal) && validPin(approval.executable)
+    && validPin(approval.executable)
     && /^tools\/wb08\/c04-formal\/[a-z0-9-]+\.mjs$/u.test(approval.worker), 'INDEPENDENT_FORMAL_G_BINDING_REQUIRED');
   const paddle = approval.engineMode === PADDLE_MODE;
   assert.ok(paddle || approval.engineMode === undefined, 'FORMAL_G_ENGINE_MODE_REFUSED');
@@ -124,6 +126,29 @@ export async function verifyFormalG(approval) {
     assert.ok(validPin(approval.package) && sha256(approval.package.manifestSha256) && approval.package.engine === 'mineru'
       && approval.package.sha256 !== PADDLE_C09.archiveSha256, 'PINNED_MINERU_PACKAGE_REQUIRED');
   }
+  return paddle;
+}
+
+export async function admitPaddleGInputs(approval, rollbackRef) {
+  assert.ok(assertApproval(approval), 'PADDLE_C09_REQUIRED');
+  await assertCurrentGit(approval, rollbackRef);
+  await readPinned(approval.executable.path, approval.executable);
+  return readBinding(approval, await readPaddlePackagePins(approval.package));
+}
+
+export function paddleWorkerResult(stdoutRaw, actual, { runId, generationId }) {
+  const expected = { type: 'capture-result', coordinationProfile: PROFILE, runId, generationId, exitCode: 0, status: 'passed',
+    engineMode: PADDLE_MODE, modelRevision: PADDLE_C09.modelRevision };
+  assert.deepEqual(actual, expected, 'ACTUAL_WORKER_RESULT_REQUIRED');
+  const rows = new TextDecoder('utf-8', { fatal: true }).decode(stdoutRaw).trimEnd().split('\n').map(line => JSON.parse(line));
+  assert.ok(rows.every(record), 'PADDLE_C09_WORKER_STDOUT_REQUIRED');
+  assert.deepEqual(rows.filter(row => row.type === 'capture-result'), [expected], 'ACTUAL_WORKER_STDOUT_RESULT_REQUIRED');
+}
+
+// The external reviewer supplies the owning root and the expected pins.
+export async function verifyFormalG(approval) {
+  const paddle = assertApproval(approval);
+  assert.ok(validPin(approval.terminal), 'INDEPENDENT_FORMAL_G_BINDING_REQUIRED');
   await assertCurrentGit(approval);
   const { generation, runId, sourceHead } = approval;
   const sourceRoot = generation.originRoot;
@@ -162,11 +187,7 @@ export async function verifyFormalG(approval) {
   assert.ok(keys(terminal.members, outputs) && outputs.every(key => validPin(terminal.members[key])), 'EXACT_OUTER_MEMBER_PINS_REQUIRED');
   const members = Object.fromEntries(await Promise.all(outputs.map(async key => [key,
     await current.read(G_MEMBERS[key], terminal.members[key], key === 'receipt' ? 262144 : metadataLimit)])));
-  if (paddle) {
-    const stdout = new TextDecoder('utf-8', { fatal: true }).decode(members.stdout).trimEnd().split('\n').map(line => JSON.parse(line));
-    assert.ok(stdout.every(record), 'PADDLE_C09_WORKER_STDOUT_REQUIRED');
-    assert.deepEqual(stdout.filter(row => row.type === 'capture-result'), [workerResult], 'ACTUAL_WORKER_STDOUT_RESULT_REQUIRED');
-  }
+  if (paddle) paddleWorkerResult(members.stdout, terminal.workerResult, { runId, generationId: generation.generationId });
   const result = assertFormalContention({ receipt: parseJson(members.receipt), eventsRaw: members.events,
     expected: { ...binding, ...engineBinding, runId, generationId: current.generationId, coordinationProfile: PROFILE,
       terminal: { exitCode: terminal.exitCode, signal: terminal.signal, timedOut: terminal.timedOut }, cleanupTimeoutMs: 120000 } });

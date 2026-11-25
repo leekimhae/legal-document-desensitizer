@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Root, [switch]$Smoke, [switch]$V3)
+﻿param([Parameter(Mandatory)][string]$Root, [switch]$Smoke, [switch]$V3, [switch]$V4)
 
 $ErrorActionPreference = 'Stop'
 $utf8 = [Text.UTF8Encoding]::new($false)
@@ -22,7 +22,7 @@ $claim = [IO.File]::Open((Join-Path $root "$mode.dispatch"), 'CreateNew', 'Write
 $claim.Dispose()
 $output = $root
 $runRoot = Join-Path $root 'b07-interactive'
-$fixtureDir = if ($V3) { Join-Path $root 'fixture' } else { $root }
+$fixtureDir = if ($V3 -or $V4) { Join-Path $root 'fixture' } else { $root }
 if ($Smoke) {
     $output = Join-Path $root 'smoke'
     $null = New-Item -ItemType Directory -Path $output
@@ -83,7 +83,7 @@ try {
             while (!$process.HasExited -and !(Test-Path -LiteralPath $prompt -PathType Leaf)) { Start-Sleep -Milliseconds 100 }
             if ($process.HasExited) { break }
             while ([Console]::KeyAvailable) { $null = [Console]::ReadKey($true) }
-            if ($V3 -and $step -eq 'v1-ready') {
+            if (($V3 -or $V4) -and $step -eq 'v1-ready') {
                 Write-Host $runtime.messages.v1
                 Write-Host ('Publish parent: ' + (Join-Path $runRoot 'case'))
                 Write-Host ('TXT: ' + (Join-Path $fixtureDir 'single.txt'))
@@ -95,6 +95,14 @@ try {
             if ($step -eq 'v2-publish') { break }
             while (!$process.HasExited) {
                 if ([Console]::KeyAvailable -and [Console]::ReadKey($true).Key -eq [ConsoleKey]::Enter) {
+                    if ($V4 -and $step -eq 'v1-ready') {
+                        $currentPath = Join-Path $runRoot 'case\02_Agent脱敏材料\current.json'
+                        $current = Get-Item -LiteralPath $currentPath -Force -ErrorAction SilentlyContinue
+                        if ($current -isnot [IO.FileInfo] -or ($current.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                            Write-Host ($runtime.messages.earlyEnter -f (Join-Path $runRoot 'case'), (Join-Path $fixtureDir 'single.txt'))
+                            continue
+                        }
+                    }
                     $signal = [IO.File]::Open((Join-Path $signals "$step.signal"), 'CreateNew', 'Write', 'None')
                     $signal.Dispose()
                     Write-Host $runtime.messages.wait

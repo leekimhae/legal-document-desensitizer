@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { win32 } from 'node:path';
@@ -15,6 +16,7 @@ const sha256 = /^[a-f0-9]{64}$/u;
 const run = 'c01-b07-guest-v3-20261125';
 const root = `C:\\Users\\Public\\Documents\\WB08-Acceptance\\tool-checks\\${run}`;
 const command = `cmd.exe /d /c ${win32.join(root, 'run-b07-v3.cmd')}`;
+const v3DeploymentCommit = '45333f769cafa31558698121ce35a62f40ebe218';
 
 test('B07 v3 archives only byte-pinned receipts and binds the fresh handoff to Candidate 09', async () => {
   const [manifest, handoff, previous, binding] = await Promise.all([
@@ -58,7 +60,11 @@ test('B07 v3 archives only byte-pinned receipts and binds the fresh handoff to C
 
 test('B07 v3 puts the Chinese publication checklist and exact paths before the first Enter', async () => {
   const [cmd, script, messages, handoff, report] = await Promise.all([
-    bytesAt('run-b07-v3.cmd', tools), bytesAt('run-b07-v2.ps1', tools), jsonAt('b07-v3-messages.json', tools),
+    bytesAt('run-b07-v3.cmd', tools),
+    execFileSync('git', ['show', `${v3DeploymentCommit}:tools/wb08/b07-probe/run-b07-v2.ps1`], {
+      cwd: new URL('../../', import.meta.url),
+    }),
+    jsonAt('b07-v3-messages.json', tools),
     jsonAt('handoff.json'), bytesAt('WB08-C01-B07-v3客机接力部署-20261125.md', new URL('../../docs/verification/', import.meta.url)),
   ]);
   const cmdText = cmd.toString();

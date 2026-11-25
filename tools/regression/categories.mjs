@@ -143,6 +143,7 @@ export const MEMBERSHIP = {
     'tests/product/portable-capture-page.test.mjs',
     'tests/product/wb08-ui-candidate.test.mjs',
     'tests/product/wb08-c04-preflight.test.mjs',
+    'tests/product/wb08-c04-formal-harness.test.mjs',
     'tests/product/release-client.test.mjs',
     'tests/product/release-plan-controller.test.mjs',
     'tests/product/release-sign-controller.test.mjs',

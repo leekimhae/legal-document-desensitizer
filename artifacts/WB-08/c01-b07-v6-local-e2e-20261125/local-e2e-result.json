@@ -1,0 +1,520 @@
+{
+  "status": "VERIFIED",
+  "runId": "fb4fe668-c541-4477-8768-c35882406bed",
+  "candidate": {
+    "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+    "payloadManifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+    "zipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+  },
+  "evidence": {
+    "workspaceId": "0d100ae8-12ec-406b-b1e2-91c14cee5420",
+    "sourceId": "4a7bf650-89a6-4f9c-8972-7e8b5b492908",
+    "steps": {
+      "v1": {
+        "action": "release.status",
+        "requestId": "a26f6785-221e-4a70-9643-f84283327aba",
+        "sent": {
+          "utc": "2026-11-25T13:14:33.725Z",
+          "monoMs": 2044914.5
+        },
+        "received": {
+          "utc": "2026-11-25T13:14:34.519Z",
+          "monoMs": 2045708.1000000015
+        },
+        "ok": true,
+        "releaseId": "41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f",
+        "manifestSha256": "8864187ee9c2d35293cc1e100cc32f2df44df54188cffbdf5e744784a3c3f142"
+      },
+      "g1": {
+        "action": "access.grant",
+        "requestId": "4bafe446-bbcb-4345-9b2f-948075af0774",
+        "sent": {
+          "utc": "2026-11-25T13:14:34.519Z",
+          "monoMs": 2045708.299999997
+        },
+        "received": {
+          "utc": "2026-11-25T13:14:35.027Z",
+          "monoMs": 2046216.1000000015
+        },
+        "ok": true,
+        "releaseId": "41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f",
+        "manifestSha256": "8864187ee9c2d35293cc1e100cc32f2df44df54188cffbdf5e744784a3c3f142",
+        "ttlMs": 300000,
+        "grantSha256": "dd3d3cc09c34c7e2cc30457f45a24d71ee6662b9e3ec8d0f262f184bdb84a506"
+      },
+      "p1": {
+        "action": "access.read",
+        "requestId": "c41d78bd-a104-4878-8e72-1c2e1a06f0e4",
+        "sent": {
+          "utc": "2026-11-25T13:14:35.028Z",
+          "monoMs": 2046216.8999999985
+        },
+        "received": {
+          "utc": "2026-11-25T13:14:51.833Z",
+          "monoMs": 2063022.200000003
+        },
+        "ok": true,
+        "grantSha256": "dd3d3cc09c34c7e2cc30457f45a24d71ee6662b9e3ec8d0f262f184bdb84a506",
+        "path": "versions/41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f/documents/b19d638b-7674-408f-8b20-6d60ee93ee53.md",
+        "documentSha256": "264e97dfe032b15acd20ff0dbc9959d5a5a2c34035368c5d11e70ca0ec43a24d",
+        "bytes": 38
+      },
+      "revoke": {
+        "action": "access.revoke",
+        "requestId": "049e0ee6-0de8-454f-826d-98b5a8f7cb40",
+        "sent": {
+          "utc": "2026-11-25T13:14:51.833Z",
+          "monoMs": 2063022.299999997
+        },
+        "received": {
+          "utc": "2026-11-25T13:14:52.139Z",
+          "monoMs": 2063328.700000003
+        },
+        "ok": true,
+        "grantSha256": "dd3d3cc09c34c7e2cc30457f45a24d71ee6662b9e3ec8d0f262f184bdb84a506"
+      },
+      "d1": {
+        "action": "access.read",
+        "requestId": "8f026c48-b8e6-458c-b5a4-10c0f66e0351",
+        "sent": {
+          "utc": "2026-11-25T13:14:52.139Z",
+          "monoMs": 2063328.799999997
+        },
+        "received": {
+          "utc": "2026-11-25T13:14:52.344Z",
+          "monoMs": 2063533.3999999985
+        },
+        "ok": false,
+        "grantSha256": "dd3d3cc09c34c7e2cc30457f45a24d71ee6662b9e3ec8d0f262f184bdb84a506",
+        "path": "versions/41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f/documents/b19d638b-7674-408f-8b20-6d60ee93ee53.md",
+        "code": "PATH_REVOKED"
+      },
+      "g2": {
+        "action": "access.grant",
+        "requestId": "ab6cfd40-7ba8-48fa-826f-b2cdd167d01d",
+        "sent": {
+          "utc": "2026-11-25T13:14:52.344Z",
+          "monoMs": 2063533.5
+        },
+        "received": {
+          "utc": "2026-11-25T13:14:52.867Z",
+          "monoMs": 2064056.3999999985
+        },
+        "ok": true,
+        "releaseId": "41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f",
+        "manifestSha256": "8864187ee9c2d35293cc1e100cc32f2df44df54188cffbdf5e744784a3c3f142",
+        "ttlMs": 300000,
+        "grantSha256": "b5072bb14c07a83bccc4dbc1b3887e8640ef98a60808a340e85d76160c50356d"
+      },
+      "p2": {
+        "action": "access.read",
+        "requestId": "2be9df8c-471c-4ecc-9c98-f9fb92c67ed6",
+        "sent": {
+          "utc": "2026-11-25T13:14:52.867Z",
+          "monoMs": 2064056.5
+        },
+        "received": {
+          "utc": "2026-11-25T13:15:07.709Z",
+          "monoMs": 2078898
+        },
+        "ok": true,
+        "grantSha256": "b5072bb14c07a83bccc4dbc1b3887e8640ef98a60808a340e85d76160c50356d",
+        "path": "versions/41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f/documents/b19d638b-7674-408f-8b20-6d60ee93ee53.md",
+        "documentSha256": "264e97dfe032b15acd20ff0dbc9959d5a5a2c34035368c5d11e70ca0ec43a24d",
+        "bytes": 38
+      },
+      "d2": {
+        "action": "access.read",
+        "requestId": "e913918e-eda0-48d7-b7eb-742c3892edab",
+        "sent": {
+          "utc": "2026-11-25T13:19:54.879Z",
+          "monoMs": 2366068.799999997
+        },
+        "received": {
+          "utc": "2026-11-25T13:19:55.198Z",
+          "monoMs": 2366387.299999997
+        },
+        "ok": false,
+        "grantSha256": "b5072bb14c07a83bccc4dbc1b3887e8640ef98a60808a340e85d76160c50356d",
+        "path": "versions/41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f/documents/b19d638b-7674-408f-8b20-6d60ee93ee53.md",
+        "code": "PATH_REVOKED"
+      },
+      "g3": {
+        "action": "access.grant",
+        "requestId": "1b9cb296-8b64-4a19-80e0-375f3a569a35",
+        "sent": {
+          "utc": "2026-11-25T13:27:22.131Z",
+          "monoMs": 2813321
+        },
+        "received": {
+          "utc": "2026-11-25T13:27:22.735Z",
+          "monoMs": 2813925.5
+        },
+        "ok": true,
+        "releaseId": "41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f",
+        "manifestSha256": "8864187ee9c2d35293cc1e100cc32f2df44df54188cffbdf5e744784a3c3f142",
+        "ttlMs": 300000,
+        "grantSha256": "4ac347c6e1b43b05b1cef0c944ff4557f17fe48cba3f7f66516309905bf1ae4f"
+      },
+      "p3": {
+        "action": "access.read",
+        "requestId": "f5b70b37-370f-44bd-806d-f36f9b7e8c1c",
+        "sent": {
+          "utc": "2026-11-25T13:27:22.735Z",
+          "monoMs": 2813925.700000003
+        },
+        "received": {
+          "utc": "2026-11-25T13:27:37.460Z",
+          "monoMs": 2828650.3999999985
+        },
+        "ok": true,
+        "grantSha256": "4ac347c6e1b43b05b1cef0c944ff4557f17fe48cba3f7f66516309905bf1ae4f",
+        "path": "versions/41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f/documents/b19d638b-7674-408f-8b20-6d60ee93ee53.md",
+        "documentSha256": "264e97dfe032b15acd20ff0dbc9959d5a5a2c34035368c5d11e70ca0ec43a24d",
+        "bytes": 38
+      },
+      "before": {
+        "action": "access.read",
+        "requestId": "33e0ffdd-66a4-4f89-8a6e-8a9fef47c584",
+        "sent": {
+          "utc": "2026-11-25T13:27:37.460Z",
+          "monoMs": 2828650.5
+        },
+        "received": {
+          "utc": "2026-11-25T13:27:37.992Z",
+          "monoMs": 2829182.200000003
+        },
+        "ok": true,
+        "releaseId": "41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f",
+        "manifestSha256": "8864187ee9c2d35293cc1e100cc32f2df44df54188cffbdf5e744784a3c3f142",
+        "grantSha256": "4ac347c6e1b43b05b1cef0c944ff4557f17fe48cba3f7f66516309905bf1ae4f",
+        "path": "current.json",
+        "pointerSha256": "4ab9b5e3fcf73d90bbe25690515b755f806cd780d30adc01434f023922d6f81b"
+      },
+      "publish": {
+        "sent": {
+          "utc": "2026-11-25T13:27:38.064Z",
+          "monoMs": 2829253.8999999985
+        },
+        "action": "release.publish",
+        "requestId": "e6804623-3e9c-4208-ab83-dbbbbdada20f",
+        "requestedReleaseId": "abef036c-fac3-45c2-98b5-1d72237cfa98",
+        "planDigest": "1a7b360228da4907c1bde04bd085d99448b039ce431250b6915673510cd18e51",
+        "previewDigest": "a5cb0fac44caab2f89521b0cf6c48ce4cd7e61bbfc1f4dc0a96ecf9b7be50de1",
+        "releaseId": "abef036c-fac3-45c2-98b5-1d72237cfa98",
+        "manifestSha256": "3958f3f9121d8e7f23ff335a4c9e90966448e928796e4d2020d154f2053bcec6",
+        "received": {
+          "utc": "2026-11-25T13:31:05.373Z",
+          "monoMs": 3036564
+        },
+        "ok": true
+      },
+      "v2": {
+        "action": "release.status",
+        "requestId": "136b885c-233f-449d-b7a6-f259ccda254b",
+        "sent": {
+          "utc": "2026-11-25T13:31:06.293Z",
+          "monoMs": 3037483
+        },
+        "received": {
+          "utc": "2026-11-25T13:31:07.099Z",
+          "monoMs": 3038289.299999997
+        },
+        "ok": true,
+        "releaseId": "abef036c-fac3-45c2-98b5-1d72237cfa98",
+        "manifestSha256": "3958f3f9121d8e7f23ff335a4c9e90966448e928796e4d2020d154f2053bcec6"
+      },
+      "d3": {
+        "action": "access.read",
+        "requestId": "59359def-2e4d-44cb-8811-f19dc17bc62d",
+        "sent": {
+          "utc": "2026-11-25T13:31:07.099Z",
+          "monoMs": 3038289.299999997
+        },
+        "received": {
+          "utc": "2026-11-25T13:31:07.297Z",
+          "monoMs": 3038487.5
+        },
+        "ok": false,
+        "grantSha256": "4ac347c6e1b43b05b1cef0c944ff4557f17fe48cba3f7f66516309905bf1ae4f",
+        "path": "versions/41ffb2bb-5c8d-42dc-a1ae-7e8fdd88464f/documents/b19d638b-7674-408f-8b20-6d60ee93ee53.md",
+        "code": "PUBLICATION_CHANGED"
+      },
+      "g4": {
+        "action": "access.grant",
+        "requestId": "4e5d1a3c-6a32-4d88-b712-e63613ddd2fb",
+        "sent": {
+          "utc": "2026-11-25T13:31:07.297Z",
+          "monoMs": 3038487.6000000015
+        },
+        "received": {
+          "utc": "2026-11-25T13:31:07.812Z",
+          "monoMs": 3039002.700000003
+        },
+        "ok": true,
+        "releaseId": "abef036c-fac3-45c2-98b5-1d72237cfa98",
+        "manifestSha256": "3958f3f9121d8e7f23ff335a4c9e90966448e928796e4d2020d154f2053bcec6",
+        "ttlMs": 300000,
+        "grantSha256": "7879b7ea6df38b1a5f68605568f1a0bca74f3cb0df01059d3950cdfd8a676010"
+      },
+      "after": {
+        "action": "access.read",
+        "requestId": "d9568e81-92b8-41a6-bcbd-c869bf9a8949",
+        "sent": {
+          "utc": "2026-11-25T13:31:07.812Z",
+          "monoMs": 3039002.8999999985
+        },
+        "received": {
+          "utc": "2026-11-25T13:31:08.330Z",
+          "monoMs": 3039520.8999999985
+        },
+        "ok": true,
+        "releaseId": "abef036c-fac3-45c2-98b5-1d72237cfa98",
+        "manifestSha256": "3958f3f9121d8e7f23ff335a4c9e90966448e928796e4d2020d154f2053bcec6",
+        "grantSha256": "7879b7ea6df38b1a5f68605568f1a0bca74f3cb0df01059d3950cdfd8a676010",
+        "path": "current.json",
+        "pointerSha256": "2bdd92146d555d0c88442572c78abdf6145749e22a8b48d55bfcf1af46531f33"
+      },
+      "p4": {
+        "action": "access.read",
+        "requestId": "fae04743-e942-4f0a-b18d-a4ca112fa113",
+        "sent": {
+          "utc": "2026-11-25T13:31:08.331Z",
+          "monoMs": 3039521.1000000015
+        },
+        "received": {
+          "utc": "2026-11-25T13:31:23.931Z",
+          "monoMs": 3055121.700000003
+        },
+        "ok": true,
+        "grantSha256": "7879b7ea6df38b1a5f68605568f1a0bca74f3cb0df01059d3950cdfd8a676010",
+        "path": "versions/abef036c-fac3-45c2-98b5-1d72237cfa98/documents/c63c8347-a63a-4821-b511-226326b8d5cb.md",
+        "documentSha256": "0a7994ebc49a5d169684adec0ce0c035cbe1b12079937eb7ad5b537e69753875",
+        "bytes": 38
+      },
+      "cleanup": {
+        "action": "access.revoke",
+        "requestId": "69bff097-cb3c-434c-8530-f848fb91f690",
+        "sent": {
+          "utc": "2026-11-25T13:31:23.931Z",
+          "monoMs": 3055121.799999997
+        },
+        "received": {
+          "utc": "2026-11-25T13:31:24.225Z",
+          "monoMs": 3055415.3999999985
+        },
+        "ok": true,
+        "grantSha256": "7879b7ea6df38b1a5f68605568f1a0bca74f3cb0df01059d3950cdfd8a676010"
+      }
+    }
+  },
+  "appExit": "CLOSED",
+  "scope": "LOCAL_HOST_ONLY",
+  "guestB07": "BACKEND_UNVERIFIED",
+  "vmActions": 0,
+  "exitCode": 0,
+  "imports": [
+    {
+      "materialId": "dd5cb65c-c487-4d79-a38e-74c7323a1176",
+      "name": "synthetic-small-scan.pdf",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+      "extension": ".pdf",
+      "importedAt": "2026-11-25T12:41:03.952Z"
+    },
+    {
+      "materialId": "4a7bf650-89a6-4f9c-8972-7e8b5b492908",
+      "name": "single.txt",
+      "bytes": 50,
+      "sha256": "a98788f3ffad069087129d974c4c45fbaaebd6388b2702f021f490761cc54cfd",
+      "extension": ".txt",
+      "importedAt": "2026-11-25T12:41:03.952Z"
+    }
+  ],
+  "routes": [
+    {
+      "materialId": "dd5cb65c-c487-4d79-a38e-74c7323a1176",
+      "routeJobId": "1d364105-c90a-4556-ade3-f2ea3f4cdf3e",
+      "status": "succeeded",
+      "mode": "auto",
+      "finalEngine": "mineru",
+      "durationMs": 84676,
+      "attempts": [
+        {
+          "engine": "mineru",
+          "engineVersion": "paddleocr-3.7.0",
+          "durationMs": 65823,
+          "status": "succeeded",
+          "jobId": "d604ee9f-e145-4e2e-9e18-1b6bc32ce7e6"
+        }
+      ],
+      "sample": {
+        "policyVersion": "pdf-route-v1",
+        "pageCount": 2,
+        "samplePages": [
+          1,
+          2
+        ],
+        "reasons": [
+          "IMAGE_DOMINANT",
+          "NO_TEXT_LAYER"
+        ],
+        "preferredEngine": "mineru"
+      },
+      "quality": {
+        "policyVersion": "ocr-quality-v1",
+        "pageCount": 2,
+        "totalChars": 94,
+        "totalBadChars": 0,
+        "blankRatePermille": 0,
+        "garbledRatePermille": 0,
+        "blankPages": [],
+        "lowConfidencePages": [],
+        "confidence": {
+          "available": false,
+          "tokenCount": 0,
+          "meanLogprobMilli": null,
+          "minLogprobMilli": null,
+          "perplexityMilli": null,
+          "scoredBlocks": 0,
+          "totalBlocks": 12,
+          "reason": "LOGPROBS_UNAVAILABLE"
+        },
+        "pages": [
+          {
+            "page": 1,
+            "chars": 49,
+            "badChars": 0,
+            "blank": false,
+            "lowConfidence": false,
+            "confidence": {
+              "available": false,
+              "tokenCount": 0,
+              "meanLogprobMilli": null,
+              "minLogprobMilli": null,
+              "perplexityMilli": null,
+              "scoredBlocks": 0,
+              "totalBlocks": 6,
+              "reason": "LOGPROBS_UNAVAILABLE"
+            }
+          },
+          {
+            "page": 2,
+            "chars": 45,
+            "badChars": 0,
+            "blank": false,
+            "lowConfidence": false,
+            "confidence": {
+              "available": false,
+              "tokenCount": 0,
+              "meanLogprobMilli": null,
+              "minLogprobMilli": null,
+              "perplexityMilli": null,
+              "scoredBlocks": 0,
+              "totalBlocks": 6,
+              "reason": "LOGPROBS_UNAVAILABLE"
+            }
+          }
+        ],
+        "sampleComparison": [
+          {
+            "page": 1,
+            "sample": {
+              "chars": 0,
+              "badChars": 0,
+              "imageCoveragePermille": 1000,
+              "reasons": [
+                "IMAGE_DOMINANT",
+                "NO_TEXT_LAYER"
+              ]
+            },
+            "ocr": {
+              "chars": 49,
+              "badChars": 0,
+              "meanLogprobMilli": null
+            },
+            "verdict": "recovered"
+          },
+          {
+            "page": 2,
+            "sample": {
+              "chars": 0,
+              "badChars": 0,
+              "imageCoveragePermille": 1000,
+              "reasons": [
+                "IMAGE_DOMINANT",
+                "NO_TEXT_LAYER"
+              ]
+            },
+            "ocr": {
+              "chars": 45,
+              "badChars": 0,
+              "meanLogprobMilli": null
+            },
+            "verdict": "recovered"
+          }
+        ]
+      }
+    },
+    {
+      "materialId": "4a7bf650-89a6-4f9c-8972-7e8b5b492908",
+      "routeJobId": "eecf99cc-ccda-40ca-aaff-b472dd6cf393",
+      "status": "succeeded",
+      "mode": "auto",
+      "finalEngine": "markitdown",
+      "durationMs": 24162,
+      "attempts": [
+        {
+          "engine": "markitdown",
+          "engineVersion": "0.1.7",
+          "durationMs": 24146,
+          "status": "succeeded",
+          "jobId": "195be62d-fb47-464b-bb96-8c35fdf37e18"
+        }
+      ],
+      "sample": null,
+      "quality": null
+    }
+  ],
+  "categories": [
+    "email",
+    "organization"
+  ],
+  "driver": "TEMPORARY_REAL_UI_DOM_AND_NATIVE_DIALOG_SELECTION_ONLY",
+  "businessIpcMocked": false,
+  "ocrMocked": false,
+  "clockAdjusted": false,
+  "setupRuns": [
+    {
+      "status": "UNVERIFIED",
+      "code": "SCOPE_CHANGED",
+      "appExit": "CLOSED",
+      "reason": "DEEP_PATH_NATIVE_HOST_IO_ISOLATION_REQUIRED",
+      "longestPinnedRuntimePathChars": 269,
+      "nativeFramework4": "System.IO.PathTooLongException"
+    },
+    {
+      "status": "UNVERIFIED",
+      "code": "SCOPE_CHANGED",
+      "appExit": "CLOSED",
+      "reason": "PREPARATION_RESTART_FOR_VALID_EDIT_TOKEN",
+      "ocrSucceeded": true
+    }
+  ],
+  "enterGuard": {
+    "layout": "activation-v2",
+    "physicalCurrentJson": false,
+    "realGuardPass": true,
+    "packagedNodeHelperExitCode": 0
+  },
+  "review": {
+    "emailRows": 1,
+    "companyRows": 2,
+    "allThreeDecisionsSaved": true
+  },
+  "cleanup": {
+    "temporaryRootRemoved": true,
+    "remainingCandidateProcesses": 0,
+    "failedPreparationProfileRemoved": true
+  }
+}

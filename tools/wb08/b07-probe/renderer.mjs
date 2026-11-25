@@ -174,9 +174,16 @@ export function createRendererProbe(fixture, settings, helpers) {
     const listed = await window.caseWorkspace.request({ protocolVersion: 1, requestId, action: 'list-imports' });
     const documents = listed?.imports?.documents;
     requireFact(listed?.ok === true && listed.requestId === requestId && listed.workspace?.workspaceId === workspaceId
-      && listed.workspace.storageFormat === 'activation-v2' && documents?.length === 1
-      && uuid(documents[0].materialId), 'SYNTHETIC_CASE_BINDING');
-    sourceId = documents[0].materialId;
+      && listed.workspace.storageFormat === 'activation-v2' && Array.isArray(documents)
+      && [1, 2].includes(documents.length)
+      && documents.every(doc => uuid(doc.materialId))
+      && new Set(documents.map(doc => doc.materialId)).size === documents.length, 'SYNTHETIC_CASE_BINDING');
+    // Legacy single-TXT cases remain usable; v6 requires exactly the frozen scan + TXT.
+    const text = documents.filter(doc => doc.extension === '.txt' && doc.name === 'single.txt');
+    const scans = documents.filter(doc => doc.extension === '.pdf' && doc.name === 'synthetic-small-scan.pdf'
+      && doc.bytes === 46383 && doc.sha256 === '120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828');
+    requireFact(text.length === 1 && (documents.length === 1 || scans.length === 1), 'SYNTHETIC_CASE_BINDING');
+    sourceId = text[0].materialId;
     await status('v1');
     const v1 = version({ releaseId: steps.v1.releaseId, manifestSha256: steps.v1.manifestSha256 });
     const g1 = await grant('g1', v1);

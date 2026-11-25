@@ -11,7 +11,8 @@ import { releaseErrorMessages } from '../../desktop/shared/release-contract.ts';
 import { bindRunWorkspace, denialMessages, documentPath, exact, requireFact,
   ttlMs, verifyEvidence } from '../../tools/wb08/b07-probe/evidence.mjs';
 import { publicationProbeLines } from '../../tools/wb08/b07-probe/pipe.mjs';
-import { closedDenial } from '../../tools/wb08/b07-probe/renderer.mjs';
+import { closedDenial, createRendererProbe } from '../../tools/wb08/b07-probe/renderer.mjs';
+import { runInNewContext } from 'node:vm';
 import { openSignals } from '../../tools/wb08/b07-probe/signals.mjs';
 
 test('B07 signal mode passes the entry gate without a TTY and reports entry failures by code',
@@ -22,7 +23,7 @@ test('B07 signal mode passes the entry gate without a TTY and reports entry fail
     const fixturePath = join(root, 'fixture.json');
     const archive = join(root, 'missing.zip');
     await mkdir(signals);
-    await writeFile(fixturePath, JSON.stringify({ original: 'example@example.com', safeV1: 'synthetic-v1', safeV2: 'synthetic-v2' }));
+    await writeFile(fixturePath, JSON.stringify({ original: 'example@example.com', safeV1: '【邮箱900001】', safeV2: '【邮箱900002】' }));
     const exe = process.env.WB08_B07_TEST_ELECTRON || process.execPath;
     const invoke = (args, code) => {
       const result = spawnSync(exe, [resolve('tools/wb08/b07-probe/run.mjs'), ...args], {
@@ -38,6 +39,12 @@ test('B07 signal mode passes the entry gate without a TTY and reports entry fail
     invoke([...run, '--wrong', signals], 'RUN_ARGUMENTS');
     invoke([...run, '--signal-dir', join(root, 'missing')], 'SIGNAL_DIR');
     invoke([run[0], ...run.slice(1, 3), join(root, 'missing.json'), '--signal-dir', signals], 'FIXTURE');
+    const valid = await readFile(fixturePath, 'utf8');
+    for (const safeV1 of ['synthetic-v1', '【missing-number】', '【bad\n123456】']) {
+      await writeFile(fixturePath, JSON.stringify({ ...JSON.parse(valid), safeV1 }));
+      invoke([...run, '--signal-dir', signals], 'FIXTURE');
+    }
+    await writeFile(fixturePath, valid);
     invoke([...run, '--signal-dir', signals], 'CANDIDATE_ZIP');
   });
 
@@ -249,4 +256,31 @@ test('B07 binds the active v2 configuration to the fresh case root and manifest 
   await assert.rejects(bindRunWorkspace(root, workspaceId), { message: 'WORKSPACE_BINDING' });
   await writeFixture(join(root, 'other-case', '02_Agent脱敏材料'));
   await assert.rejects(bindRunWorkspace(root, workspaceId), { message: 'WORKSPACE_BINDING' });
+});
+
+test('v6 binds the TXT source independently of import order and rejects wrong scans or extra documents', async () => {
+  const workspaceId = randomUUID();
+  const text = { materialId: randomUUID(), name: 'single.txt', extension: '.txt' };
+  const scan = { materialId: randomUUID(), name: 'synthetic-small-scan.pdf', extension: '.pdf', bytes: 46383,
+    sha256: '120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828' };
+  async function bind(documents, expected) {
+    const workspaceCode = { title: workspaceId };
+    const probe = runInNewContext(`(${createRendererProbe.toString()})({}, {}, helpers)`, {
+      helpers: { exact, requireFact, uuid: value => /^[a-f0-9-]{36}$/u.test(value) },
+      crypto: { randomUUID }, performance, location: { hash: '#publish' },
+      document: { querySelector: selector => selector.includes('summary code') ? workspaceCode : {} },
+      MutationObserver: class { observe() {} disconnect() {} },
+      window: { addEventListener() {}, removeEventListener() {},
+        caseWorkspace: { request: async request => ({ ok: true, requestId: request.requestId,
+          workspace: { workspaceId, storageFormat: 'activation-v2' }, imports: { documents } }) },
+        caseRelease: { request: () => { throw new Error('BOUND_TO_STATUS'); } } },
+    });
+    await assert.rejects(probe.prepare(workspaceId), { message: expected ? 'BOUND_TO_STATUS' : 'SYNTHETIC_CASE_BINDING' });
+    assert.equal(probe.snapshot().sourceId, expected ? text.materialId : undefined);
+  }
+  for (const documents of [[text], [scan, text], [text, scan]]) await bind(documents, true);
+  for (const documents of [[], [scan], [text, text], [text, scan, { ...text, materialId: randomUUID() }],
+    [text, { ...scan, sha256: '0'.repeat(64) }], [text, { ...scan, bytes: 46384 }],
+    [text, { ...scan, name: 'other.pdf' }], [text, { ...scan, materialId: text.materialId }],
+    [{ ...text, name: 'other.txt' }, scan], [text, { ...scan, extension: '.png' }]]) await bind(documents, false);
 });

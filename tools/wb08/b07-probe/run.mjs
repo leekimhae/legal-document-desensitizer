@@ -41,7 +41,7 @@ const entryHints = {
   SIGNAL_EARLY: '在探针发出当前步骤提示前已发现信号，本次运行停止。',
   SIGNAL_INVALID: '步骤信号必须是新建的空普通文件。',
   RUN_ROOT: '运行目录必须尚不存在，父目录必须真实存在，路径使用 ASCII。',
-  FIXTURE: '合成夹具无法读取，或不符合原值和两个不同代称的约定。',
+  FIXTURE: '合成夹具无法读取；safeV1/safeV2 必须是不同的合法代称，例如【邮箱900001】和【邮箱900002】，不可使用任意英文标记。',
   CANDIDATE_ZIP: '候选 ZIP 无法读取，或大小与 SHA-256 未通过绑定。',
   CANDIDATE_BINDING: '候选绑定或解包后的文件核验未通过。',
   CANDIDATE_UNPACK: '候选 ZIP 解包失败。',
@@ -154,7 +154,7 @@ async function runScenarios(renderer, fixture, root, report, signals) {
     catch { throw new Error('OPERATOR_NOT_READY'); }
   }
   try {
-    await ready('v1-ready', `请在候选窗口新建合成案，发布父目录选 ${join(root, 'case')}。只导入 single.txt，将唯一邮箱的代称设为 fixture.json 的 safeV1，确认安全预览并发布 V1。留在发布页，回终端按 Enter。`);
+    await ready('v1-ready', `请在候选窗口新建合成案，发布父目录选 ${join(root, 'case')}。导入 synthetic-small-scan.pdf 和 single.txt（兼容旧单 TXT 案）。两份解析成功后勾选邮箱及企业识别，复核 PDF 中的星河公司及 TXT 邮箱，将 TXT 邮箱代称设为 fixture.json 的 safeV1。重算最终遮挡计划、生成安全图片、核对并确认当前文本预览，检查发布计划并发布 V1。留在发布页，回终端按 Enter。`);
     const workspaceId = await assertRunWorkspace();
     await call('prepare', 900_000, workspaceId);
     await ready('v2-plan-ready', 'A1/A2 已收到 Main 拒绝。请将同案代称改为 fixture.json 的 safeV2，完成复核并确认安全预览，在发布页生成 V2 计划。保持该页，回终端按 Enter，等待 G3 提示。');
@@ -194,6 +194,7 @@ try {
     fixture = await checkFile(async () => JSON.parse(await readFile(fixturePath, 'utf8')), 'FIXTURE');
     requireFact(exact(fixture, ['original', 'safeV1', 'safeV2']) &&
       Object.values(fixture).every(value => typeof value === 'string' && value.length >= 8 && value.length <= 200)
+      && [fixture.safeV1, fixture.safeV2].every(value => /^【[^【】\n\u2028\u2029]{1,20}\d{1,6}】$/u.test(value))
       && !fixture.safeV1.includes(fixture.original) && !fixture.safeV2.includes(fixture.original)
       && !fixture.safeV1.includes(fixture.safeV2) && !fixture.safeV2.includes(fixture.safeV1), 'FIXTURE');
   }

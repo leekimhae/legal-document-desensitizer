@@ -1,0 +1,105 @@
+{
+  "run": "c01-b07-guest-v10-20261126",
+  "guestB07": "VERIFIED",
+  "machine": "DESKTOP-NTBK127",
+  "root": "C:\\WB08B07v10",
+  "files": [
+    {
+      "name": "result.json",
+      "host": {
+        "bytes": 8760,
+        "sha256": "6f1ceff36d00f3aea557a4dcfb7d34cf11201f8981512ea626e702c4d5f40d94"
+      },
+      "guest": {
+        "bytes": 8760,
+        "sha256": "6f1ceff36d00f3aea557a4dcfb7d34cf11201f8981512ea626e702c4d5f40d94"
+      },
+      "match": true,
+      "fixtureHits": 0
+    },
+    {
+      "name": "stderr.log",
+      "host": {
+        "bytes": 805,
+        "sha256": "1b2065faaf5de5a3f4c74b3721b23c4f07b520616ab2addc2c1870b143ca1202"
+      },
+      "guest": {
+        "bytes": 805,
+        "sha256": "1b2065faaf5de5a3f4c74b3721b23c4f07b520616ab2addc2c1870b143ca1202"
+      },
+      "match": true,
+      "fixtureHits": 0
+    },
+    {
+      "name": "exit-code.txt",
+      "host": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "guest": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "match": true,
+      "fixtureHits": 0
+    },
+    {
+      "name": "ordinary-result.json",
+      "host": {
+        "bytes": 3374,
+        "sha256": "e201154cf6e9e6ea56c7961a8f2e559924868e58f5eddaf7346fe8b4940971f0"
+      },
+      "guest": {
+        "bytes": 3374,
+        "sha256": "e201154cf6e9e6ea56c7961a8f2e559924868e58f5eddaf7346fe8b4940971f0"
+      },
+      "match": true,
+      "fixtureHits": 0
+    },
+    {
+      "name": "ui-driver-result.json",
+      "host": {
+        "bytes": 1173,
+        "sha256": "f66d95990f1a05d0f941f4a43e7a4fe672c9a3b825790545d9361d18363c7f0e"
+      },
+      "guest": {
+        "bytes": 1173,
+        "sha256": "f66d95990f1a05d0f941f4a43e7a4fe672c9a3b825790545d9361d18363c7f0e"
+      },
+      "match": true,
+      "fixtureHits": 0
+    },
+    {
+      "name": "ui-progress.json",
+      "host": {
+        "bytes": 1090,
+        "sha256": "48a1b535094a3120a56e7e38560af5b2a469b173278c0806b753ce3a107d04d4"
+      },
+      "guest": {
+        "bytes": 1090,
+        "sha256": "48a1b535094a3120a56e7e38560af5b2a469b173278c0806b753ce3a107d04d4"
+      },
+      "match": true,
+      "fixtureHits": 0
+    }
+  ],
+  "privacy": "ZERO_FIXTURE_SECRET_BODY_LEAKAGE",
+  "formalStarts": 1,
+  "uiDriver": {
+    "asRun": "automation/ui-driver.mjs",
+    "sha256": "182876aec0e0078e04386516aede16813a710b8043fd7f1461af234596ce8df7",
+    "uiStepTimeoutMs": 900000,
+    "source": "c01-b07-guest-v9-result-20261126/automation/ui-driver.mjs"
+  },
+  "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+  "probeBaseline": "94044ba5",
+  "protection": true,
+  "cleaned": true,
+  "exitCode": 0,
+  "driverStatus": "OBSERVED",
+  "driverCode": null,
+  "probeStatus": "VERIFIED",
+  "probeCode": null,
+  "appExit": "CLOSED",
+  "independentVerification": "PASS"
+}

@@ -1,0 +1,164 @@
+{
+    "candidateProcesses":  [
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  8420,
+                                   "ParentProcessId":  1188,
+                                   "SessionId":  1,
+                                   "kind":  "BOOTSTRAP_NODE"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  9704,
+                                   "ParentProcessId":  8420,
+                                   "SessionId":  1,
+                                   "kind":  "BOOTSTRAP_NODE"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  5000,
+                                   "ParentProcessId":  9704,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  3728,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  3308,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  120,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "PathBroker.exe",
+                                   "ProcessId":  5544,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "PathBroker.exe",
+                                   "ProcessId":  6952,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "PathBroker.exe",
+                                   "ProcessId":  4520,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "PathBroker.exe",
+                                   "ProcessId":  4176,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               },
+                               {
+                                   "Name":  "SidecarHost.exe",
+                                   "ProcessId":  3316,
+                                   "ParentProcessId":  5000,
+                                   "SessionId":  1,
+                                   "kind":  "PACKAGED_RUNTIME"
+                               }
+                           ],
+    "utc":  "2026-11-26T13:30:36.1839581Z",
+    "task":  [
+                 {
+                     "TaskName":  "WB08-C01-B07-GUEST-V10-AUTO-20261126",
+                     "state":  "Running"
+                 }
+             ],
+    "files":  [
+                  {
+                      "Name":  "auto.ps1",
+                      "Length":  7267
+                  },
+                  {
+                      "Name":  "main-inspector.mjs",
+                      "Length":  1107
+                  },
+                  {
+                      "Name":  "publish-status.mjs",
+                      "Length":  1622
+                  },
+                  {
+                      "Name":  "result.json",
+                      "Length":  0
+                  },
+                  {
+                      "Name":  "run-b07-v6.cmd",
+                      "Length":  544
+                  },
+                  {
+                      "Name":  "runtime.json",
+                      "Length":  3284
+                  },
+                  {
+                      "Name":  "stderr.log",
+                      "Length":  0
+                  },
+                  {
+                      "Name":  "ui-controls.mjs",
+                      "Length":  1635
+                  },
+                  {
+                      "Name":  "ui-driver.mjs",
+                      "Length":  12806
+                  },
+                  {
+                      "Name":  "ui-progress.json",
+                      "Length":  248
+                  }
+              ],
+    "main":  [
+                 {
+                     "pid":  5000,
+                     "session":  1,
+                     "executable":  "C:\\WB08B07v10\\b07-interactive\\package\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+                     "packageName":  "legal-document-desensitizer",
+                     "productName":  "法律文书脱敏助手",
+                     "title":  null,
+                     "packageArgument":  true,
+                     "profileArgument":  true,
+                     "inspectorArgument":  true,
+                     "pipeArgument":  true
+                 }
+             ],
+    "ui-progress.json":  {
+                             "stages":  [
+                                            {
+                                                "name":  "WAIT_INSPECTOR",
+                                                "utc":  "2026-11-26T13:29:06.941Z"
+                                            },
+                                            {
+                                                "name":  "CREATE_WORKSPACE",
+                                                "utc":  "2026-11-26T13:29:44.439Z"
+                                            },
+                                            {
+                                                "name":  "IMPORT_TWO_FILES",
+                                                "utc":  "2026-11-26T13:29:50.293Z"
+                                            },
+                                            {
+                                                "name":  "REAL_PARSE",
+                                                "utc":  "2026-11-26T13:29:53.934Z"
+                                            }
+                                        ]
+                         }
+}

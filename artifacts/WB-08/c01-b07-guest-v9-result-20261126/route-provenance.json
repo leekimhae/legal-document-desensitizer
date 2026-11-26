@@ -1,0 +1,43 @@
+{
+    "machine":  "DESKTOP-NTBK127",
+    "utc":  "2026-11-26T11:49:33.4809826Z",
+    "workspaceCount":  1,
+    "flags":  {
+                  "publishedDirectory":  true,
+                  "v1Signal":  false,
+                  "v2PlanSignal":  false
+              },
+    "firstPromptUtc":  "2026-11-26T11:35:58.6707425Z",
+    "records":  [
+                    {
+                        "name":  "single.txt",
+                        "sourceSha256":  "966d96b83e454de2804075d6cea212ddc8c1b03676adaa458d3d12dbd0e2eb77",
+                        "status":  "succeeded",
+                        "finalEngine":  "markitdown",
+                        "attempts":  [
+                                         {
+                                             "engine":  "markitdown",
+                                             "engineVersion":  "0.1.7",
+                                             "status":  "succeeded",
+                                             "durationMs":  69334
+                                         }
+                                     ],
+                        "routeSha256":  "44a8f877d92aafeb5e1a8651db75854974ef215100bcd128980dff4a8b413698"
+                    },
+                    {
+                        "name":  "synthetic-small-scan.pdf",
+                        "sourceSha256":  "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+                        "status":  "succeeded",
+                        "finalEngine":  "mineru",
+                        "attempts":  [
+                                         {
+                                             "engine":  "mineru",
+                                             "engineVersion":  "paddleocr-3.7.0",
+                                             "status":  "succeeded",
+                                             "durationMs":  209617
+                                         }
+                                     ],
+                        "routeSha256":  "6b1f83664d8771eb35382013424c15887e27343caa26b79b44ce0d04d73226a1"
+                    }
+                ]
+}

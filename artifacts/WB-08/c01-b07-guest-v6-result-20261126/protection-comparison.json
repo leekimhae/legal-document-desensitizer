@@ -1,0 +1,40 @@
+{
+  "run": "c01-b07-guest-v6-20261126",
+  "host": "MATCH",
+  "guest": "MATCH",
+  "namedArchives": "MATCH",
+  "historicalTasks": "MATCH",
+  "guestFields": [
+    "protection",
+    "network",
+    "v2Handoff",
+    "v3Handoff",
+    "v4Handoff",
+    "v5Handoff",
+    "historicalTasks"
+  ],
+  "guestDifferences": [],
+  "guestProtectionSha256": "bedcdc2f311fc3607c5a946dd627d33b177161443453a3b1dfbff16730e6772f",
+  "snapshotSha256": {
+    "host-after.json": "7defdf310d8d5de66faf2882a8558b3b40c4dbb8bee68bb5fbe108025ce6ed6d",
+    "guest-after.json": "8d1fbe7ba6be1eb9e3f17af2f5cf27884a9e8e97971e6f63d170d3ed85be7ec0",
+    "named-archives-after.json": "e2b076f75d074d0f6c89d7ede66503ac8c7dd33670f0cfcdb5ee1153b6ca2a30",
+    "final-readback.json": "56b4252d27d23ed2229472ba67d5f2e495a86e7abf95e9ce1c9d220108c91b04"
+  },
+  "observedUtc": {
+    "hostAfter": "2026-11-26T03:46:04.827Z",
+    "guestAfter": "2026-11-26T03:53:03.9401329Z",
+    "finalReadback": "2026-11-26T04:09:48.8670703Z"
+  },
+  "candidateProcesses": 0,
+  "existingCases": 49,
+  "releaseRoots": 7,
+  "readyTasks": 19,
+  "network": [
+    {
+      "Name": "Ethernet0",
+      "Status": "Disconnected"
+    }
+  ],
+  "finalTransferRemoved": true
+}

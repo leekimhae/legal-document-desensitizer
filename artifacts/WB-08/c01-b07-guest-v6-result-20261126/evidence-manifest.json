@@ -1,0 +1,64 @@
+{
+  "machine": "DESKTOP-NTBK127",
+  "source": "C:\\WB08B07v6",
+  "observedGuestUtc": "2026-11-26T03:41:57.2753916Z",
+  "comparison": "MATCH",
+  "files": [
+    {
+      "name": "result.json",
+      "guest": {
+        "bytes": 5531,
+        "sha256": "e50ccbcd24d8ed3c602244221c2162cc583d2d6a94e64073819b652ad3085894"
+      },
+      "host": {
+        "bytes": 5531,
+        "sha256": "e50ccbcd24d8ed3c602244221c2162cc583d2d6a94e64073819b652ad3085894"
+      },
+      "privacy": {
+        "fixturePlaintextMatches": 0,
+        "documentParagraphMatches": 0,
+        "forbiddenPropertyMatches": 0
+      }
+    },
+    {
+      "name": "stderr.log",
+      "guest": {
+        "bytes": 853,
+        "sha256": "0b0a47d998607b3fd257702635c3b2406ce364ef0ba0e3488077b5ff82a2a2fb"
+      },
+      "host": {
+        "bytes": 853,
+        "sha256": "0b0a47d998607b3fd257702635c3b2406ce364ef0ba0e3488077b5ff82a2a2fb"
+      },
+      "privacy": {
+        "fixturePlaintextMatches": 0,
+        "documentParagraphMatches": 0,
+        "forbiddenPropertyMatches": 0
+      }
+    },
+    {
+      "name": "exit-code.txt",
+      "guest": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "host": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "privacy": {
+        "fixturePlaintextMatches": 0,
+        "documentParagraphMatches": 0,
+        "forbiddenPropertyMatches": 0
+      }
+    }
+  ],
+  "privacy": {
+    "status": "PASS",
+    "fixtureValuesCheckedOnGuest": 3,
+    "documentParagraphsCheckedOnGuest": 1,
+    "hostResultSchema": "ALLOWLIST_MATCH",
+    "hostStderr": "STATIC_PROBE_MESSAGES_ONLY",
+    "hostExit": "NUMERIC_ONLY"
+  }
+}

@@ -1,0 +1,43 @@
+{
+    "machine":  "DESKTOP-NTBK127",
+    "utc":  "2026-11-26T14:11:57.6166096Z",
+    "workspaceCount":  1,
+    "flags":  {
+                  "publishedDirectory":  true,
+                  "v1Signal":  true,
+                  "v2PlanSignal":  true
+              },
+    "firstPromptUtc":  "2026-11-26T13:29:44.4705665Z",
+    "records":  [
+                    {
+                        "name":  "single.txt",
+                        "sourceSha256":  "155f0725ababf9d92f227c688f74ca3dc8d96464173d2a75017975dd226d57f6",
+                        "status":  "succeeded",
+                        "finalEngine":  "markitdown",
+                        "attempts":  [
+                                         {
+                                             "engine":  "markitdown",
+                                             "engineVersion":  "0.1.7",
+                                             "status":  "succeeded",
+                                             "durationMs":  93503
+                                         }
+                                     ],
+                        "routeSha256":  "6ee9ac03814d13e8ffb65eafdceeee7e023d826f11af7749724b575c1aff4c58"
+                    },
+                    {
+                        "name":  "synthetic-small-scan.pdf",
+                        "sourceSha256":  "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+                        "status":  "succeeded",
+                        "finalEngine":  "mineru",
+                        "attempts":  [
+                                         {
+                                             "engine":  "mineru",
+                                             "engineVersion":  "paddleocr-3.7.0",
+                                             "status":  "succeeded",
+                                             "durationMs":  257702
+                                         }
+                                     ],
+                        "routeSha256":  "5091db5d97fafc0fe79bc1355b47e5fd7e86cf9078e9ddc32aa8c892dd5bdb17"
+                    }
+                ]
+}

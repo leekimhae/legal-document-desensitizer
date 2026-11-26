@@ -1,0 +1,295 @@
+{
+  "run": "c01-b07-guest-v6-20261126",
+  "bridge": {
+    "state": "READY",
+    "utc": "2026-11-26T01:34:50.736Z"
+  },
+  "preflight": {
+    "machine": "DESKTOP-NTBK127",
+    "utc": "2026-11-26T01:37:31.3237687Z",
+    "root": "C:\\WB08B07v6",
+    "rootExists": false,
+    "candidateProcessCount": 0,
+    "network": [
+      {
+        "Name": "Ethernet0",
+        "Status": "Disconnected"
+      }
+    ],
+    "preExistingTasks": [
+      {
+        "TaskName": "WB08-navfix-one-txt-20261114-copy-state",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-deploy-05c716c9ce78",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-Deploy-42e1e6eced0c",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-Deploy-42e1e6eced0c-02",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-Deploy-cb497133abba",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-DiagExtract-cb497-01",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-DiagExtract-cb497-02",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-exit-observation-05c716c9ce78",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-exit-order-05c716c9ce78",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-exit-redirect-05c716c9ce78",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-ModelDiag-02",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-ModelInit-01",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-ModelPrepare-01",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-single-05c716c9ce78",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-Single-42e1e6eced0c",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-Single-cb497133abba",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-Paddle-six-05c716c9ce78",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-single-scan-diag-20261114-01-copy-state",
+        "state": "Ready"
+      },
+      {
+        "TaskName": "WB08-VM-NativePreflight-R4-5e7918e9-7da9-4b65-bd87-2ef4bfa64aef",
+        "state": "Ready"
+      }
+    ],
+    "historicalTaskDefinitions": [
+      {
+        "task": "WB08-navfix-one-txt-20261114-copy-state",
+        "sha256": "561ebe8fd521e8e188f8c072a26dc667fc3ad34651970be3ca9c5b5cfbf30c23"
+      },
+      {
+        "task": "WB08-Paddle-deploy-05c716c9ce78",
+        "sha256": "cb2fdadc66c272227c2ea2af62cbb3df86f489bad27237e031f2687edb53bed4"
+      },
+      {
+        "task": "WB08-Paddle-Deploy-42e1e6eced0c",
+        "sha256": "ffe088b9faf5400f0d28d7bad6b8dcffa0d1ae2c53a2477fd37527841824290b"
+      },
+      {
+        "task": "WB08-Paddle-Deploy-42e1e6eced0c-02",
+        "sha256": "6746f014bb08244148c7d63c90569723f8303c2716fecccba39ccde9604ce6b3"
+      },
+      {
+        "task": "WB08-Paddle-Deploy-cb497133abba",
+        "sha256": "e1deba5870539aec55f9e89c9bd2f6b5d3a732fe5b7358be49fddbaa42f7c2df"
+      },
+      {
+        "task": "WB08-Paddle-DiagExtract-cb497-01",
+        "sha256": "c37a1c89219b1146e2ae433e439235c0b6a8943d9364e7c3abc7cb46aab4821c"
+      },
+      {
+        "task": "WB08-Paddle-DiagExtract-cb497-02",
+        "sha256": "c77220e5278e20746fcd536cc30f78259cb8931db8764de7e7ae6e1f2b83ac3f"
+      },
+      {
+        "task": "WB08-Paddle-exit-observation-05c716c9ce78",
+        "sha256": "ab949296b5c6092d4d1ab45f2a0621ba586c555f7f7710334608dc48d6ce22e9"
+      },
+      {
+        "task": "WB08-Paddle-exit-order-05c716c9ce78",
+        "sha256": "b8d62a164dbd18e167894a19fd63da45c89114566dfec4f8bd893a006b2f2b2c"
+      },
+      {
+        "task": "WB08-Paddle-exit-redirect-05c716c9ce78",
+        "sha256": "56da1f3ca4d955c0b69c32d3e2198ab5e70a0d8afe8906c1e9cc1635c0097d87"
+      },
+      {
+        "task": "WB08-Paddle-ModelDiag-02",
+        "sha256": "ff8d1c28fc3e8b4f5e224f9c009aa4423ce4cc59d40c9cfe07a68221f28c0526"
+      },
+      {
+        "task": "WB08-Paddle-ModelInit-01",
+        "sha256": "bfd103a2fd54cade8f5ecb05910c887295034a2302a3091fc71f4ab24494a8b1"
+      },
+      {
+        "task": "WB08-Paddle-ModelPrepare-01",
+        "sha256": "efa108842986f05615d9e28b4edc113bcd725f261fd3f835c68c460e022ee513"
+      },
+      {
+        "task": "WB08-Paddle-single-05c716c9ce78",
+        "sha256": "77bd89032dd9da791cd0b19f52af948917f68365708376eb72552146f3a1d8de"
+      },
+      {
+        "task": "WB08-Paddle-Single-42e1e6eced0c",
+        "sha256": "9fad24b43b5c1602095963c9acb4703feed4387c6c29ae605041ce1047a896ac"
+      },
+      {
+        "task": "WB08-Paddle-Single-cb497133abba",
+        "sha256": "e5b5e015dc41c0796dbd34b08d5c0ee54abae1742b7cd0941843fd05e4ab0133"
+      },
+      {
+        "task": "WB08-Paddle-six-05c716c9ce78",
+        "sha256": "02ebd9c03bd2c6e740e87782ba9ac8ab26bfd61d447f128a98ea6cdd24a61814"
+      },
+      {
+        "task": "WB08-single-scan-diag-20261114-01-copy-state",
+        "sha256": "d6521a337684f2b1b7d152f1206c4bff8ab14443a6e1f6475f7f2f461bd9a64c"
+      },
+      {
+        "task": "WB08-VM-NativePreflight-R4-5e7918e9-7da9-4b65-bd87-2ef4bfa64aef",
+        "sha256": "edd3a4d4dc4a0590679ec8ec99610d2607fd95788a48ffe628b2a7dbedfcb96a"
+      }
+    ]
+  },
+  "dispatches": {
+    "smoke": 1,
+    "formal": 0
+  },
+  "execution": {
+    "run": "c01-b07-guest-v6-20261126",
+    "task": "WB08-C01-B07-GUEST-V6-SMOKE-20261126",
+    "machine": "DESKTOP-NTBK127",
+    "status": "OBSERVED",
+    "startedUtc": "2026-11-26T02:05:39.5677317Z",
+    "formalStarts": 0,
+    "account": "DESKTOP-NTBK127\\小李",
+    "elevated": false,
+    "session": 1,
+    "integrityRid": 8192,
+    "fixture": {
+      "fields": [
+        "original",
+        "safeV1",
+        "safeV2"
+      ],
+      "encoding": "UTF-8",
+      "bom": false,
+      "importCount": 2,
+      "files": [
+        {
+          "name": "fixture.json",
+          "bytes": 146,
+          "sha256": "e77f3b9997992d33bc11f07a4adc1fb1fb556a4ce84183bd974f8e7386fbe3f6"
+        },
+        {
+          "name": "single.txt",
+          "bytes": 55,
+          "sha256": "c8158863044ba4f22552d76e324f237ca607d16d9cb37245a99fa0fe8f8be361"
+        },
+        {
+          "name": "synthetic-small-scan.pdf",
+          "bytes": 46383,
+          "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+        }
+      ]
+    },
+    "electronVersion": "44.1.1",
+    "electronSha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f",
+    "zip": {
+      "bytes": 553912983,
+      "sha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+    },
+    "electronBytes": 245289472,
+    "fixtureValidator": {
+      "status": "PASS",
+      "sha256": "c2fd3f889abd1379c8f8d909e2e3f7cea518fa11319c8824cc2b821506ca1726",
+      "exitCode": 0,
+      "checkedUtc": "2026-11-26T02:05:48.6413379Z"
+    },
+    "smokeCommand": "cmd.exe /d /c C:\\WB08B07v6\\run-b07-v6.cmd --smoke",
+    "smokeStartedUtc": "2026-11-26T02:05:48.6438377Z",
+    "commandExitCode": 0,
+    "files": {
+      "result.json": {
+        "bytes": 500,
+        "sha256": "0596d1573efbeb07860187f1ed58d8858ef72f1eafb1d7c382d53d220858e4c6"
+      },
+      "stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit-code.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "probeExitCode": 0,
+    "interactiveRunExists": false,
+    "signalDirectoryExists": false,
+    "finishedUtc": "2026-11-26T02:06:24.9118180Z"
+  },
+  "probe": {
+    "status": "MAIN_BRIDGE_ONLY",
+    "runId": "aa9ae925-f81a-478a-8d6f-07f33a7c4ba9",
+    "candidate": {
+      "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+      "payloadManifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+      "zipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+    },
+    "reply": {
+      "action": "release.status",
+      "requestId": "2f2e558e-cd63-461e-8a0b-40f61d7537eb",
+      "ok": false,
+      "code": "WORKSPACE_CONFLICT",
+      "uiObservation": "BEFORE_AND_AFTER"
+    },
+    "appExit": "CLOSED"
+  },
+  "cleanup": {
+    "task": "WB08-C01-B07-GUEST-V6-SMOKE-20261126",
+    "stateBefore": "Ready",
+    "lastTaskResult": 0,
+    "lastRunUtc": "2026-11-26T02:05:38.0000000Z",
+    "argumentSha256": "d1a6d9472276c9c76302ea9b94b52b903715bf2cef44afaf7ab721c3c32d9667",
+    "logonType": "Interactive",
+    "runLevel": "Limited",
+    "remaining": false
+  },
+  "outputBytes": {
+    "result.json": {
+      "bytes": 500,
+      "sha256": "0596d1573efbeb07860187f1ed58d8858ef72f1eafb1d7c382d53d220858e4c6"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exit-code.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "b07": "BACKEND_UNVERIFIED"
+}

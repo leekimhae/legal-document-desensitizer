@@ -1,0 +1,87 @@
+{
+  "run": "c01-b07-guest-v6-20261126",
+  "root": "C:\\WB08B07v6",
+  "rootLength": 12,
+  "runRoot": "C:\\WB08B07v6\\b07-interactive",
+  "runRootLength": 28,
+  "command": "cmd.exe /d /c C:\\WB08B07v6\\run-b07-v6.cmd",
+  "task": "WB08-C01-B07-GUEST-V6-SMOKE-20261126",
+  "b07": "BACKEND_UNVERIFIED",
+  "formalStarts": 0,
+  "publishParent": "C:\\WB08B07v6\\b07-interactive\\case",
+  "signalDirectory": "C:\\WB08B07v6\\signals",
+  "archive": "C:\\Users\\Public\\Documents\\WB08-Acceptance\\paddle-20261122-09-deployment\\PaddleOCR-offline-20261122-09.zip",
+  "zip": {
+    "bytes": 553912983,
+    "sha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+  },
+  "archiveAccess": "READ_ONLY",
+  "bootstrap": {
+    "path": "C:\\WB08B07v6\\bootstrap\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+    "version": "44.1.1",
+    "bytes": 245289472,
+    "sha256": "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+  },
+  "pins": [
+    {
+      "name": "tools/wb08/b07-probe/run.mjs",
+      "bytes": 13667,
+      "sha256": "0db95301855991baf63659abe1698ae806571644c4e104e0d6d2f3b24c09d725"
+    },
+    {
+      "name": "tools/wb08/b07-probe/pipe.mjs",
+      "bytes": 6132,
+      "sha256": "fa2b540780f4437fd5d7f5c10e70df7112c200d867f753a11cd1d031a520fb6f"
+    },
+    {
+      "name": "tools/wb08/b07-probe/evidence.mjs",
+      "bytes": 8235,
+      "sha256": "6510edc62359ccc3fb89fa89ae5e6031274a45ee1e9d0ca83d2e1e2118628405"
+    },
+    {
+      "name": "tools/wb08/b07-probe/renderer.mjs",
+      "bytes": 13258,
+      "sha256": "358e349e9a554bb75c419b5a5ff93902d028d88bbb2f180c663aab5ebc35f130"
+    },
+    {
+      "name": "tools/wb08/b07-probe/signals.mjs",
+      "bytes": 1537,
+      "sha256": "4922bf46ec2ac04dc9daa3a83eb5a438f8c9798195991c02eba0a231996f9782"
+    },
+    {
+      "name": "tools/wb08/b07-probe/run-b07-v2.ps1",
+      "bytes": 9380,
+      "sha256": "e406cb8e6e4cdd0a6c2b8618bed6bab8e00b10cc67023494bece478c8abaae75"
+    },
+    {
+      "name": "tools/wb08/b07-probe/v1-ready.mjs",
+      "bytes": 6280,
+      "sha256": "2a29c29f4c79f781cb2863fde009d93c5bd1ce98021d2e6cd39192f6184d0dc8"
+    },
+    {
+      "name": "tools/wb08/b07-probe/b07-v6-messages.json",
+      "bytes": 2705,
+      "sha256": "1310bbe582f010042e40d8346536e85db4cf1b3023d22e07c72df4fa9fe379d9"
+    },
+    {
+      "name": "run-b07-v6.cmd",
+      "bytes": 544,
+      "sha256": "d2f156ce8511e59c3b3aaf1c12a0d4bd49183cace11e19b54e00e0cc38565642"
+    },
+    {
+      "name": "artifacts/WB-08/paddle-20261122-09/candidate.json",
+      "bytes": 3255,
+      "sha256": "aa3655551b37b828f8e5af46137a2b7417f24a013ab8b739f780f7d3031eceb3"
+    },
+    {
+      "name": "runtime.json",
+      "bytes": 3287,
+      "sha256": "8dbefcc45c675d1d2f366394c87519aec4b3c7d1feebc6f305ab688b19bbafb4"
+    },
+    {
+      "name": "fixture/synthetic-small-scan.pdf",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+    }
+  ]
+}

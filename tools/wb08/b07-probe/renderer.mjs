@@ -11,7 +11,7 @@ export function closedDenial(response, requestId, allowed, messages, { exact, re
 // Serialized into the pinned packaged renderer. Only the projected rows cross the pipe.
 export function createRendererProbe(fixture, settings, helpers) {
   const { documentPath, closedDenial, digest, exact, requireFact, uuid } = helpers;
-  const { denialMessages, expiryMarginMs, ttlMs } = settings;
+  const { denialMessages, expiryMarginMs, ttlMs, g3TtlMs } = settings;
   const { original, safeV1, safeV2 } = fixture;
   const steps = {};
   const activeId = () => document.querySelector('.workspace-tools summary code')?.title;
@@ -31,7 +31,7 @@ export function createRendererProbe(fixture, settings, helpers) {
       && activeId() === workspaceId && document.querySelector('[data-release-panel]'), 'SCOPE_CHANGED');
   };
   const elapsed = (start, end) => [end.monoMs - start.monoMs, Date.parse(end.utc) - Date.parse(start.utc)];
-  const live = (grant, at) => requireFact(elapsed(grant.sent, at).every(ms => ms >= 0 && ms < ttlMs), 'GRANT_NOT_LIVE');
+  const live = (grant, at) => requireFact(elapsed(grant.sent, at).every(ms => ms >= 0 && ms < grant.ttlMs), 'GRANT_NOT_LIVE');
   function correlated(response, requestId) {
     requireFact(response?.protocolVersion === 1 && response.requestId === requestId, 'RESPONSE_CORRELATION');
     if (['PATH_RECOVERY', 'ISOLATION_REQUIRED'].includes(response.error?.code)) {
@@ -60,16 +60,16 @@ export function createRendererProbe(fixture, settings, helpers) {
     requireFact(response.ok === true, 'STATUS_RESPONSE');
     return version(response.result.current);
   });
-  async function grant(key, expected) {
+  async function grant(key, expected, grantTtlMs = ttlMs) {
     let grantId;
-    const row = await ask(key, 'access.grant', { ttlMs, clientToken: crypto.randomUUID() }, async response => {
+    const row = await ask(key, 'access.grant', { ttlMs: grantTtlMs, clientToken: crypto.randomUUID() }, async response => {
       const result = success(response, ['grantId', 'ttlMs', 'releaseId', 'manifestSha256']);
-      requireFact(uuid(result.grantId) && result.ttlMs === ttlMs && sameVersion(result, expected), 'GRANT_BINDING');
+      requireFact(uuid(result.grantId) && result.ttlMs === grantTtlMs && sameVersion(result, expected), 'GRANT_BINDING');
       grantId = result.grantId;
       const grantSha256 = await sha(grantId);
       requireFact(!byHash.has(grantSha256), 'INDEPENDENT_GRANTS');
       byHash.add(grantSha256);
-      return { ...version(expected), ttlMs, grantSha256 };
+      return { ...version(expected), ttlMs: grantTtlMs, grantSha256 };
     });
     return { ...row, grantId, path: await documentPath(row.releaseId, sourceId) };
   }
@@ -207,7 +207,7 @@ export function createRendererProbe(fixture, settings, helpers) {
     requireFact(mode === 'between', 'PROBE_REENTRY');
     watchScope();
     mode = 'checks';
-    g3 = await grant('g3', { releaseId: steps.v1.releaseId, manifestSha256: steps.v1.manifestSha256 });
+    g3 = await grant('g3', { releaseId: steps.v1.releaseId, manifestSha256: steps.v1.manifestSha256 }, g3TtlMs);
     await positive('p3', g3, safeV1);
     live(g3, (await pointer('before', g3)).received);
     mode = 'wait-publish';

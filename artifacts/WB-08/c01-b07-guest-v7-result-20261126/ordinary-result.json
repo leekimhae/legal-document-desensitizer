@@ -1,0 +1,70 @@
+{
+    "run":  "c01-b07-guest-v7-20261126",
+    "task":  "WB08-C01-B07-GUEST-V7-AUTO-20261126",
+    "machine":  "DESKTOP-NTBK127",
+    "status":  "OBSERVED",
+    "startedUtc":  "2026-11-26T05:01:31.0250750Z",
+    "formalStarts":  1,
+    "account":  "DESKTOP-NTBK127\\小李",
+    "elevated":  false,
+    "session":  1,
+    "integrityRid":  8192,
+    "fixture":  {
+                    "fields":  [
+                                   "original",
+                                   "safeV1",
+                                   "safeV2"
+                               ],
+                    "encoding":  "UTF-8",
+                    "bom":  false,
+                    "importCount":  2,
+                    "files":  [
+                                  {
+                                      "name":  "fixture.json",
+                                      "bytes":  146,
+                                      "sha256":  "5cdf9393f85f9e09edd5b3b7880ee96ac80d3c7cec71275bd55bef28fef1b47b"
+                                  },
+                                  {
+                                      "name":  "single.txt",
+                                      "bytes":  55,
+                                      "sha256":  "7d28a0e035885dc2099cd247b34c8b007107b2f7ab09fa6a2696069a7c44bc85"
+                                  },
+                                  {
+                                      "name":  "synthetic-small-scan.pdf",
+                                      "bytes":  46383,
+                                      "sha256":  "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+                                  }
+                              ]
+                },
+    "electronVersion":  "44.1.1",
+    "electronSha256":  "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f",
+    "zip":  {
+                "bytes":  553912983,
+                "sha256":  "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30"
+            },
+    "electronBytes":  245289472,
+    "fixtureValidator":  {
+                             "status":  "PASS",
+                             "sha256":  "274adb8cc60d359bb4819e5080079bba9111df273a8fd8b9d4e29342bfa2d9b3",
+                             "exitCode":  0,
+                             "checkedUtc":  "2026-11-26T05:01:43.1545804Z"
+                         },
+    "command":  "run.mjs --run (signal mode); non-invasive DOM UI driver; loopback Main inspector",
+    "driverExitCode":  1,
+    "files":  {
+                  "result.json":  {
+                                      "bytes":  361,
+                                      "sha256":  "6ba47140638095daf56557f63eee847534242700a73742cabbdf1c92af00517a"
+                                  },
+                  "stderr.log":  {
+                                     "bytes":  551,
+                                     "sha256":  "2231e4d05cd04a2d63459c80429d128c03d43772d220ed767b5778a9f1c76da9"
+                                 },
+                  "exit-code.txt":  {
+                                        "bytes":  2,
+                                        "sha256":  "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+                                    }
+              },
+    "probeExitCode":  1,
+    "finishedUtc":  "2026-11-26T05:47:21.5367043Z"
+}

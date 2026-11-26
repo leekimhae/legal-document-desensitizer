@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { bindRunWorkspace, candidateSha256, denialMessages, digest, documentPath, exact, expiryMarginMs,
-  requireFact, ttlMs, uuid, verifyEvidence } from './evidence.mjs';
+  requireFact, ttlMs, g3TtlMs, uuid, verifyEvidence } from './evidence.mjs';
 import { closedDenial, createRendererProbe } from './renderer.mjs';
 import { bindRenderer, electronPipe } from './pipe.mjs';
 import { openSignals } from './signals.mjs';
@@ -131,7 +131,7 @@ async function runScenarios(renderer, fixture, root, report, signals) {
   const key = 'globalThis.' + renderer.key;
   const helpers = Object.entries({ documentPath, closedDenial, digest, exact, requireFact, uuid })
     .map(([name, fn]) => name + ':(' + fn.toString() + ')').join(',');
-  const settings = JSON.stringify({ denialMessages, expiryMarginMs, ttlMs });
+  const settings = JSON.stringify({ denialMessages, expiryMarginMs, ttlMs, g3TtlMs });
   await renderer.evaluate(`Object.defineProperty(globalThis, ${JSON.stringify(renderer.key)}, {
     value: (${createRendererProbe.toString()})(${JSON.stringify(fixture)}, ${settings}, {${helpers}})
   }) && true`);
@@ -163,7 +163,7 @@ async function runScenarios(renderer, fixture, root, report, signals) {
     const publish = 'G3 已正读 V1。请在候选窗口点击「发布当前计划」并确认 V2。探针会在旧授权到期前自动重读。';
     if (signals) await signals.announce('v2-publish', publish);
     else process.stderr.write(publish + '\n');
-    const evidence = await call('finish', 580_000);
+    const evidence = await call('finish', 1_100_000);
     await verifyEvidence(evidence);
     return evidence;
   } catch (error) {

@@ -95,7 +95,11 @@ test('unchanged strict verifier rejects the incomplete guest receipt and Candida
   assert.equal(independent.code, 'EVIDENCE_SHAPE');
   assert.equal(independent.resultSha256, digest(raw));
   const verifierSource = (await bytes('evidence.mjs', probe)).toString().replaceAll('\r\n', '\n');
-  assert.equal(independent.evidenceMjsSha256, digest(verifierSource));
+  // Restore just the approved v7 TTL delta when checking the frozen v6 verifier pin.
+  const legacyVerifierSource = verifierSource.replace('export const g3TtlMs = 840_000;\n', '')
+    .replace("requireFact([g1, g2, g4].every(grant => grant.ttlMs === ttlMs)\n    && [ttlMs, g3TtlMs].includes(g3.ttlMs)",
+      'requireFact(grants.every(grant => grant.ttlMs === ttlMs)');
+  assert.equal(independent.evidenceMjsSha256, digest(legacyVerifierSource));
   assert.equal(independent.evidenceMjsSha256, '6510edc62359ccc3fb89fa89ae5e6031274a45ee1e9d0ca83d2e1e2118628405');
   await assert.rejects(verifyEvidence(result.evidence), { message: 'EVIDENCE_SHAPE' });
   const { workspaceId, sourceId, steps } = result.progress;

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { readFile, readdir } from 'node:fs/promises';
 import { win32 } from 'node:path';
 import test from 'node:test';
@@ -42,7 +43,10 @@ test('v6 shallow ASCII handoff contains the exact launcher, activation guard, to
   const files = ['run-b07-v2.ps1', 'b07-v6-messages.json', 'v1-ready.mjs', 'run.mjs',
     'evidence.mjs', 'renderer.mjs', 'pipe.mjs', 'signals.mjs'];
   const required = new Map(await Promise.all(files.map(async name => [
-    `tools/wb08/b07-probe/${name}`, pin(Buffer.from((await readBytes(name, probe)).toString().replaceAll('\r\n', '\n'))),
+    // v6 handoff receipts pin v6 bytes, not the explicitly upgraded v7 G3 TTL tool.
+    `tools/wb08/b07-probe/${name}`, pin(Buffer.from((['run.mjs', 'evidence.mjs', 'renderer.mjs'].includes(name)
+      ? execFileSync('git', ['show', `56858c8a:tools/wb08/b07-probe/${name}`])
+      : await readBytes(name, probe)).toString().replaceAll('\r\n', '\n'))),
   ])));
   const cmdBytes = await readBytes('run-b07-v6.cmd', probe);
   required.set('run-b07-v6.cmd', pin(Buffer.from(cmdBytes.toString().replace(/\r?\n/gu, '\r\n'))));

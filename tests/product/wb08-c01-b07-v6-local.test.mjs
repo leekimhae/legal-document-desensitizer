@@ -174,9 +174,14 @@ test('real local packaged rehearsal receipts independently pass the unchanged st
   assert.equal(verified.verifyEvidence, 'PASS');
   assert.equal(verified.localResultSha256, sha(bytes));
   const frozen = execFileSync('git', ['show', '7eeaa719:tools/wb08/b07-probe/evidence.mjs']);
-  const current = await readFile(new URL('evidence.mjs', probe));
-  assert.equal(sha(Buffer.from(frozen.toString().replace(/\r\n/gu, '\n'))), sha(Buffer.from(current.toString().replace(/\r\n/gu, '\n'))));
-  assert.equal(verified.verifierSha256, sha(Buffer.from(current.toString().replace(/\r\n/gu, '\n'))));
+  // Historical receipt pins its historical verifier; v7 explicitly permits only G3's native TTL.
+  const current = (await readFile(new URL('evidence.mjs', probe), 'utf8')).replaceAll('\r\n', '\n');
+  const legacy = current.replace('export const g3TtlMs = 840_000;\n', '')
+    .replace("requireFact([g1, g2, g4].every(grant => grant.ttlMs === ttlMs)\n    && [ttlMs, g3TtlMs].includes(g3.ttlMs)",
+      'requireFact(grants.every(grant => grant.ttlMs === ttlMs)');
+  const historical = Buffer.from(frozen.toString().replaceAll('\r\n', '\n'));
+  assert.equal(sha(Buffer.from(legacy)), sha(historical));
+  assert.equal(verified.verifierSha256, sha(historical));
   assert.equal(result.imports.length, 2);
   const pdf = result.imports.find(row => row.extension === '.pdf');
   const txt = result.imports.find(row => row.extension === '.txt');

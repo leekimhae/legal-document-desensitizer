@@ -9,7 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { publishedMaterialPath } from '../../desktop/renderer/src/publication-view.ts';
 import { releaseErrorMessages } from '../../desktop/shared/release-contract.ts';
 import { bindRunWorkspace, denialMessages, documentPath, exact, requireFact,
-  ttlMs, verifyEvidence } from '../../tools/wb08/b07-probe/evidence.mjs';
+  ttlMs, g3TtlMs, verifyEvidence } from '../../tools/wb08/b07-probe/evidence.mjs';
 import { publicationProbeLines } from '../../tools/wb08/b07-probe/pipe.mjs';
 import { closedDenial, createRendererProbe } from '../../tools/wb08/b07-probe/renderer.mjs';
 import { runInNewContext } from 'node:vm';
@@ -174,6 +174,72 @@ test('B07 understands both natural-expiry codes with independent grants and exac
   assert.equal(await verifyEvidence(evidence), true);
   assert.equal(evidence.steps.p1.path, await publishedMaterialPath(evidence.steps.v1.releaseId, evidence.sourceId));
   assert.equal(evidence.steps.p4.path, await publishedMaterialPath(evidence.steps.v2.releaseId, evidence.sourceId));
+});
+
+function delaySwitch(steps, ms) {
+  for (const key of ['publish', 'v2', 'd3', 'g4', 'after', 'p4', 'cleanup']) {
+    for (const moment of [steps[key].sent, steps[key].received]) {
+      moment.monoMs += ms;
+      moment.utc = new Date(Date.parse(moment.utc) + ms).toISOString();
+    }
+  }
+}
+
+test('v7 uses the native 840s TTL only for G3 and accepts a live slow switch', async () => {
+  assert.equal(ttlMs, 300_000);
+  assert.equal(g3TtlMs, 840_000);
+  const evidence = await fixture();
+  evidence.steps.g3.ttlMs = g3TtlMs;
+  delaySwitch(evidence.steps, 500_000);
+  assert.equal(await verifyEvidence(evidence), true);
+  for (const key of ['g1', 'g2', 'g4']) {
+    const changed = structuredClone(evidence);
+    changed.steps[key].ttlMs = g3TtlMs;
+    await assert.rejects(verifyEvidence(changed), { message: 'INDEPENDENT_GRANTS' });
+  }
+  for (const ttl of [300_001, 839_999, 840_001]) {
+    const changed = structuredClone(evidence);
+    changed.steps.g3.ttlMs = ttl;
+    await assert.rejects(verifyEvidence(changed), { message: 'INDEPENDENT_GRANTS' });
+  }
+  evidence.steps.d3.code = 'PATH_REVOKED';
+  await assert.rejects(verifyEvidence(evidence), { message: 'A3_SWITCH_PROOF' });
+});
+
+test('renderer live checks use each grant TTL on both clocks with strict boundaries', async () => {
+  const source = createRendererProbe.toString();
+  const liveSource = source.match(/const live = (.+);/u)?.[1];
+  assert.ok(liveSource);
+  const live = runInNewContext(`(${liveSource})`, { requireFact,
+    elapsed: (start, end) => [end.monoMs - start.monoMs, Date.parse(end.utc) - Date.parse(start.utc)] });
+  const sent = { monoMs: 0, utc: '2026-11-26T00:00:00.000Z' };
+  for (const ttl of [ttlMs, g3TtlMs]) {
+    const grant = { sent, ttlMs: ttl };
+    const at = ms => ({ monoMs: ms, utc: new Date(Date.parse(sent.utc) + ms).toISOString() });
+    live(grant, at(ttl - 1));
+    for (const moment of [at(ttl), at(ttl + 1), { ...at(ttl - 1), monoMs: ttl },
+      { ...at(ttl), monoMs: ttl - 1 }, at(-1)]) {
+      assert.throws(() => live(grant, moment), { message: 'GRANT_NOT_LIVE' });
+    }
+  }
+  assert.match(source, /grant\('g3', \{ releaseId: steps.v1.releaseId, manifestSha256: steps.v1.manifestSha256 \}, g3TtlMs\)/u);
+  for (const key of ['g1', 'g2']) assert.ok(source.includes(`grant('${key}', v1)`));
+  assert.ok(source.includes("grant('g4', { releaseId: current.releaseId, manifestSha256: current.manifestSha256 })"));
+  const runSource = await readFile(new URL('../../tools/wb08/b07-probe/run.mjs', import.meta.url), 'utf8');
+  assert.match(runSource, /JSON.stringify\(\{ denialMessages, expiryMarginMs, ttlMs, g3TtlMs \}\)/u);
+  assert.match(runSource, /call\('finish', 1_100_000\)/u);
+});
+
+test('v7 rejects G3 at or beyond its own 840s deadline in either clock', async () => {
+  for (const drift of [-1, 0, 1]) {
+    const evidence = await fixture();
+    const { steps } = evidence;
+    steps.g3.ttlMs = g3TtlMs;
+    delaySwitch(steps, g3TtlMs - (steps.d3.received.monoMs - steps.g3.sent.monoMs) + drift);
+    // A 1ms clock skew stays inside clock tolerance, but either strict TTL boundary still denies proof.
+    if (drift === -1) steps.d3.received.utc = new Date(Date.parse(steps.d3.received.utc) + 1).toISOString();
+    await assert.rejects(verifyEvidence(evidence), { message: 'A3_SWITCH_PROOF' });
+  }
 });
 
 const failures = [

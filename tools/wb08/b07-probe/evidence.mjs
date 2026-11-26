@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 
 export const candidateSha256 = '52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30';
 export const ttlMs = 300_000;
+export const g3TtlMs = 840_000;
 export const expiryMarginMs = 2_000;
 export const clockToleranceMs = 1_000;
 
@@ -110,7 +111,8 @@ export async function verifyEvidence(evidence) {
   }
   const { v1, g1, p1, revoke, d1, g2, p2, d2, g3, p3, before, publish, d3, v2, g4, after, p4, cleanup } = rows;
   const grants = [g1, g2, g3, g4];
-  requireFact(grants.every(grant => grant.ttlMs === ttlMs)
+  requireFact([g1, g2, g4].every(grant => grant.ttlMs === ttlMs)
+    && [ttlMs, g3TtlMs].includes(g3.ttlMs)
     && new Set(grants.map(grant => grant.grantSha256)).size === grants.length, 'INDEPENDENT_GRANTS');
   requireFact([g1, g2, g3, before].every(row => sameVersion(row, v1))
     && [publish, g4, after].every(row => sameVersion(row, v2))

@@ -1,0 +1,101 @@
+{
+    "candidateProcesses":  [
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  1132,
+                                   "ParentProcessId":  2064,
+                                   "SessionId":  1,
+                                   "kind":  "BOOTSTRAP_NODE"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  1968,
+                                   "ParentProcessId":  1132,
+                                   "SessionId":  1,
+                                   "kind":  "BOOTSTRAP_NODE"
+                               }
+                           ],
+    "utc":  "2026-11-26T09:15:16.6673043Z",
+    "task":  [
+                 {
+                     "TaskName":  "WB08-C01-B07-GUEST-V8-AUTO-20261126",
+                     "state":  "Running"
+                 }
+             ],
+    "files":  [
+                  {
+                      "Name":  "auto.ps1",
+                      "Length":  7267
+                  },
+                  {
+                      "Name":  "main-inspector.mjs",
+                      "Length":  1107
+                  },
+                  {
+                      "Name":  "publish-status.mjs",
+                      "Length":  1601
+                  },
+                  {
+                      "Name":  "result.json",
+                      "Length":  0
+                  },
+                  {
+                      "Name":  "run-b07-v6.cmd",
+                      "Length":  544
+                  },
+                  {
+                      "Name":  "runtime.json",
+                      "Length":  3282
+                  },
+                  {
+                      "Name":  "stderr.log",
+                      "Length":  0
+                  },
+                  {
+                      "Name":  "ui-driver-result.json",
+                      "Length":  244
+                  },
+                  {
+                      "Name":  "ui-driver.mjs",
+                      "Length":  12559
+                  },
+                  {
+                      "Name":  "ui-progress.json",
+                      "Length":  194
+                  }
+              ],
+    "ui-progress.json":  {
+                             "stages":  [
+                                            {
+                                                "name":  "WAIT_INSPECTOR",
+                                                "utc":  "2026-11-26T08:59:39.520Z"
+                                            },
+                                            {
+                                                "name":  "CREATE_WORKSPACE",
+                                                "utc":  "2026-11-26T09:00:14.844Z"
+                                            },
+                                            {
+                                                "name":  "UI_DRIVER_STOPPED",
+                                                "utc":  "2026-11-26T09:00:14.848Z"
+                                            }
+                                        ]
+                         },
+    "ui-driver-result.json":  {
+                                  "status":  "UNVERIFIED",
+                                  "code":  "MAIN_UI_EVALUATION",
+                                  "stages":  [
+                                                 {
+                                                     "name":  "WAIT_INSPECTOR",
+                                                     "utc":  "2026-11-26T08:59:39.520Z"
+                                                 },
+                                                 {
+                                                     "name":  "CREATE_WORKSPACE",
+                                                     "utc":  "2026-11-26T09:00:14.844Z"
+                                                 },
+                                                 {
+                                                     "name":  "UI_DRIVER_STOPPED",
+                                                     "utc":  "2026-11-26T09:00:14.848Z"
+                                                 }
+                                             ]
+                              }
+}

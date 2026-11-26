@@ -1,0 +1,148 @@
+{
+    "candidateProcesses":  [
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  5912,
+                                   "ParentProcessId":  3316,
+                                   "SessionId":  1,
+                                   "kind":  "BOOTSTRAP_NODE"
+                               },
+                               {
+                                   "Name":  "electron.exe",
+                                   "ProcessId":  2892,
+                                   "ParentProcessId":  5912,
+                                   "SessionId":  1,
+                                   "kind":  "BOOTSTRAP_NODE"
+                               }
+                           ],
+    "utc":  "2026-11-26T11:49:07.4025209Z",
+    "task":  [
+                 {
+                     "TaskName":  "WB08-C01-B07-GUEST-V9-AUTO-20261126",
+                     "state":  "Running"
+                 }
+             ],
+    "files":  [
+                  {
+                      "Name":  "auto.ps1",
+                      "Length":  7264
+                  },
+                  {
+                      "Name":  "main-inspector.mjs",
+                      "Length":  1107
+                  },
+                  {
+                      "Name":  "publish-status.mjs",
+                      "Length":  1622
+                  },
+                  {
+                      "Name":  "result.json",
+                      "Length":  0
+                  },
+                  {
+                      "Name":  "run-b07-v6.cmd",
+                      "Length":  544
+                  },
+                  {
+                      "Name":  "runtime.json",
+                      "Length":  3282
+                  },
+                  {
+                      "Name":  "stderr.log",
+                      "Length":  0
+                  },
+                  {
+                      "Name":  "ui-controls.mjs",
+                      "Length":  1634
+                  },
+                  {
+                      "Name":  "ui-driver-result.json",
+                      "Length":  521
+                  },
+                  {
+                      "Name":  "ui-driver.mjs",
+                      "Length":  12362
+                  },
+                  {
+                      "Name":  "ui-progress.json",
+                      "Length":  475
+                  }
+              ],
+    "main":  [
+
+             ],
+    "ui-progress.json":  {
+                             "stages":  [
+                                            {
+                                                "name":  "WAIT_INSPECTOR",
+                                                "utc":  "2026-11-26T11:35:27.232Z"
+                                            },
+                                            {
+                                                "name":  "CREATE_WORKSPACE",
+                                                "utc":  "2026-11-26T11:35:58.652Z"
+                                            },
+                                            {
+                                                "name":  "IMPORT_TWO_FILES",
+                                                "utc":  "2026-11-26T11:36:03.904Z"
+                                            },
+                                            {
+                                                "name":  "REAL_PARSE",
+                                                "utc":  "2026-11-26T11:36:06.797Z"
+                                            },
+                                            {
+                                                "name":  "RECOGNITION",
+                                                "utc":  "2026-11-26T11:40:38.438Z"
+                                            },
+                                            {
+                                                "name":  "REVIEW_V1",
+                                                "utc":  "2026-11-26T11:41:22.544Z"
+                                            },
+                                            {
+                                                "name":  "PREVIEW_V1",
+                                                "utc":  "2026-11-26T11:42:32.031Z"
+                                            },
+                                            {
+                                                "name":  "UI_DRIVER_STOPPED",
+                                                "utc":  "2026-11-26T11:48:43.896Z"
+                                            }
+                                        ]
+                         },
+    "ui-driver-result.json":  {
+                                  "status":  "UNVERIFIED",
+                                  "code":  "UI_PLAN_SETTLE",
+                                  "stages":  [
+                                                 {
+                                                     "name":  "WAIT_INSPECTOR",
+                                                     "utc":  "2026-11-26T11:35:27.232Z"
+                                                 },
+                                                 {
+                                                     "name":  "CREATE_WORKSPACE",
+                                                     "utc":  "2026-11-26T11:35:58.652Z"
+                                                 },
+                                                 {
+                                                     "name":  "IMPORT_TWO_FILES",
+                                                     "utc":  "2026-11-26T11:36:03.904Z"
+                                                 },
+                                                 {
+                                                     "name":  "REAL_PARSE",
+                                                     "utc":  "2026-11-26T11:36:06.797Z"
+                                                 },
+                                                 {
+                                                     "name":  "RECOGNITION",
+                                                     "utc":  "2026-11-26T11:40:38.438Z"
+                                                 },
+                                                 {
+                                                     "name":  "REVIEW_V1",
+                                                     "utc":  "2026-11-26T11:41:22.544Z"
+                                                 },
+                                                 {
+                                                     "name":  "PREVIEW_V1",
+                                                     "utc":  "2026-11-26T11:42:32.031Z"
+                                                 },
+                                                 {
+                                                     "name":  "UI_DRIVER_STOPPED",
+                                                     "utc":  "2026-11-26T11:48:43.896Z"
+                                                 }
+                                             ]
+                              }
+}

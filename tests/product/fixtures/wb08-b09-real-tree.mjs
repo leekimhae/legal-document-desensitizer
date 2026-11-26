@@ -17,7 +17,8 @@ let childSpawned = false;
 const tick = setInterval(() => {
   if (expectedChild && !childSpawned && existsSync(marker(`start-${expectedChild}`))) {
     childSpawned = true;
-    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), run, expectedChild], { cwd: outside, stdio: 'ignore', windowsHide: true });
+    // Share the cohort's console to avoid a separate conhost child for each Node process.
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), run, expectedChild], { cwd: outside, stdio: 'ignore', windowsHide: false });
     child.once('exit', code => {
       const reaped = marker(`reaped-${expectedChild}`);
       writeFileSync(`${reaped}.tmp`, JSON.stringify({ code }), { flag: 'wx' });

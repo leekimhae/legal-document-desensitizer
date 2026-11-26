@@ -293,6 +293,11 @@ test('B09 ETW and real local process handles and native ACL snapshots flow throu
   const sample = JSON.parse(capture.stdout);
   const { original, host, worker, reopened, helper } = sample.processes;
   const expected = [[original, null], [host, original], [worker, host], [reopened, null], [helper, reopened]];
+  const byPid = (a, b) => a.pid - b.pid;
+  const expectedLive = expected.map(([member, parent]) => ({
+    pid: member.pid, parentPid: parent?.pid ?? capture.pid, name: path.basename(process.execPath),
+  }));
+  assert.deepEqual(sample.liveProcesses.sort(byPid), expectedLive.sort(byPid));
   const evidence = f.evidence;
   f.spec.accountSid = sample.before.userSid;
   f.spec.frozenUtc = sample.frozenUtc;

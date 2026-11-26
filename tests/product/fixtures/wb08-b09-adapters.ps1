@@ -136,7 +136,8 @@ function Start-Cohort([string]$Role) {
  $script=Join-Path $PSScriptRoot 'wb08-b09-real-tree.mjs'
  $info=[Diagnostics.ProcessStartInfo]::new($NodeExe,('"'+$script+'" "'+$RunDirectory+'" '+$Role))
  $info.UseShellExecute=$false
- $info.CreateNoWindow=$true
+ # Share PowerShell's console so Windows does not add a conhost child to each root.
+ $info.CreateNoWindow=$false
  $info.WorkingDirectory=$install
  [Diagnostics.Process]::Start($info)
 }
@@ -151,6 +152,14 @@ function Receive-Birth([string]$Role,[uint32]$Parent,[string]$WorkingDirectory) 
   $exitWitnesses[$Role]=@{process=$witness;identity=$identity}
  }
  $identity
+}
+function Get-CohortProcesses([uint32[]]$MemberIds) {
+ # The root is first. Include every child of every member, even unmarked children.
+ $parents=foreach($id in $MemberIds){"ParentProcessId=$id"}
+ $filter="ProcessId=$($MemberIds[0]) OR "+($parents -join ' OR ')
+ foreach($row in (Get-CimInstance Win32_Process -Filter $filter -Property ProcessId,ParentProcessId,Name)){
+  [ordered]@{pid=$row.ProcessId;parentPid=$row.ParentProcessId;name=$row.Name}
+ }
 }
 function Wait-RootExit($Process) {
  if(!$Process.WaitForExit(5000) -or $Process.ExitCode -ne 0){throw 'B09_SYNTHETIC_ROOT_EXIT'}
@@ -210,6 +219,7 @@ try {
  $oldCall=Get-Now
  Set-Marker start-worker
  $worker=Receive-Birth worker $hostProcess.Pid $outside
+ $liveProcesses=@(Get-CohortProcesses @($original.Pid,$hostProcess.Pid,$worker.Pid))
  Assert-ChildExit worker 7
  Add-StopWitness worker
  $workerReceipt=Get-Now
@@ -229,6 +239,7 @@ try {
  if($reopened.Pid -ne $second.Id){throw 'B09_SYNTHETIC_ROOT_PID'}
  Set-Marker start-helper
  $helper=Receive-Birth helper $reopened.Pid $outside
+ $liveProcesses+=@(Get-CohortProcesses @($reopened.Pid,$helper.Pid))
  Assert-ChildExit helper 259
  Add-StopWitness helper
  $newCall=Get-Now
@@ -300,7 +311,7 @@ try {
  Write-B09RecorderMessage ([ordered]@{report=$report;unpinned=$badReport;missingStop=$missingReport;reuse=$reuseReport;before=$before;after=$after;drifted=$drifted;checkpoint=$checkpoint;
   frozenUtc=$frozen;created=$created;firstGrant=$firstGrant;prepared=$prepared;workerReceipt=$workerReceipt;cleaned=$cleaned;
   originalClose=$originalClose;reopenedClose=$reopenedClose;oldCall=$oldCall;newCall=$newCall;outsideVerified=$true;pinChecks=$true;
-  processes=[ordered]@{original=(ConvertTo-B09ProcessRef $original);host=(ConvertTo-B09ProcessRef $hostProcess);worker=(ConvertTo-B09ProcessRef $worker);
+  liveProcesses=$liveProcesses;processes=[ordered]@{original=(ConvertTo-B09ProcessRef $original);host=(ConvertTo-B09ProcessRef $hostProcess);worker=(ConvertTo-B09ProcessRef $worker);
    reopened=(ConvertTo-B09ProcessRef $reopened);helper=(ConvertTo-B09ProcessRef $helper)}})
 } finally {
  foreach($role in @('worker','host','original','helper','reopened')){Set-Marker ('exit-'+$role)}

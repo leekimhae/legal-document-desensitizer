@@ -71,13 +71,10 @@ export class DocumentRoutingService {
    const record:RouteRecord={schemaVersion:1,policyVersion:'pdf-route-v1',workspaceId:input.workspaceId,materialId:input.materialId,routeJobId:randomUUID(),completedAt:this.deps.wallNow().toISOString(),durationMs:0,sourceSha256:material.sha256,mode:input.mode,sample:null,attempts:[],status:'failed',finalEngine:null,productionReady:false};
    let stage:NonNullable<RouteRecord['failureStage']>='before-engine';
    try{
-    if(options.signal.aborted)throw new SidecarError('CANCELLED');let engine:'markitdown'|'mineru'=input.mode==='force-mineru'?'mineru':'markitdown';
-    if(pdf&&input.mode==='auto'){
-     stage='sampling';const raw=await this.deps.sidecar.samplePdf({workspaceId:input.workspaceId,materialId:input.materialId,timeoutMs:remaining()},options);
-     if(!raw||typeof raw!=='object')throw new SidecarError('INVALID_RESPONSE');
-     const {jobId,...sample}=raw as Record<string,unknown>;uuidSchema.parse(jobId);const validatedSample=pdfSampleResultSchema.parse(sample);
-     if(validatedSample.sourceSha256!==material.sha256)throw new SidecarError('INVALID_RESPONSE');record.sample=validatedSample;engine=record.sample.preferredEngine;
-    }
+    if(options.signal.aborted)throw new SidecarError('CANCELLED');
+    // Default PDF routing directly to local offline PaddleOCR (`mineru`), skipping MarkItDown sampling/conversion.
+    // Non-PDF formats (DOCX/TXT/HTML) continue using built-in local converters; `force-markitdown` remains available explicitly.
+    let engine:'markitdown'|'mineru'=pdf&&input.mode!=='force-markitdown'?'mineru':'markitdown';
     const attempted=new Set<string>();
     while(!attempted.has(engine)&&attempted.size<2){
      const timeoutMs=remaining();
@@ -113,7 +110,7 @@ export class DocumentRoutingService {
       catch{throw new SidecarError('ISOLATION_REQUIRED');}
       remaining();
      }
-     if(input.mode!=='auto'||!pdf||options.signal.aborted)break;
+     if(input.mode!=='auto'||!pdf||engine==='mineru'||options.signal.aborted)break;
      engine=engine==='markitdown'?'mineru':'markitdown';
     }
    }catch(error){record.errorCode=code(error)==='ISOLATION_REQUIRED'?'ISOLATION_REQUIRED':options.signal.aborted?(expired?'TIMEOUT':'CANCELLED'):code(error);}

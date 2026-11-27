@@ -55,6 +55,7 @@ export const PRODUCT_NAME = '法律文书脱敏助手';
 export const MANIFEST_NAME = '便携清单.json';
 export const README_NAME = '使用说明.txt';
 export const NOTICE_NAME = 'THIRD-PARTY-NOTICES.md';
+export const LAUNCHER_EXE_NAME = '法律文书脱敏助手.exe';
 export const LAUNCHER_NAME = 'start-portable.cmd';
 export const SELFCHECK_NAME = '自检.cmd';
 export const APP_MANIFEST_NAME = 'package.json';
@@ -168,6 +169,7 @@ const APP_ROOTS = [
   })),
   { role: 'license', from: 'references/licenses', to: 'references/licenses' },
   { role: 'license', from: 'references/licenses/THIRD-PARTY-NOTICES.md', to: NOTICE_NAME },
+  { role: 'launcher', from: 'out/native/PortableLauncher.exe', to: LAUNCHER_EXE_NAME },
 ];
 
 /**
@@ -476,6 +478,7 @@ export const REQUIRED_ENTRIES = [
   MANIFEST_NAME,
   README_NAME,
   NOTICE_NAME,
+  LAUNCHER_EXE_NAME,
   LAUNCHER_NAME,
   SELFCHECK_NAME,
   LAUNCHER_IN_ARCHIVE,

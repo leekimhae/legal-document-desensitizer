@@ -109,7 +109,7 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
       <span id={hidden ? undefined : 'stage-prerequisite'}>{workspace ? '支持 PDF、DOCX、TXT、HTML' : '请先创建或打开工作区'}</span>
     </div>
     <p className="workspace-help">单文件最多 {size(importLimits.fileBytes)}，每批最多 {importLimits.batchFiles} 份、{size(importLimits.batchBytes)}；案件累计最多 {importLimits.workspaceFiles} 份、{size(importLimits.workspaceBytes)}。超限时请缩小批次或拆分案件；链接及异常路径会被拒绝。</p>
-    <p className="workspace-help">识别与归并当前最多支持 64 份材料，超过时请拆分案件。扫描件 OCR 仍仅限合成测试材料，页数、输出及解压保护限额继续适用。</p>
+    <p className="workspace-help">识别与归并当前最多支持 64 份材料，超过时请拆分案件。PDF 材料默认使用本地离线 PaddleOCR 解析；DOCX/TXT/HTML 使用内置本地解析器，页数、输出及解压保护限额继续适用。</p>
     {busy ? <p role="status" className="workspace-help">正在选择或校验材料，请稍候；选择窗口可以取消。</p> : null}
     {notice ? <p role="status" className="workspace-help" data-import-notice>{notice}</p> : null}
     {error ? <p ref={errorRef} tabIndex={-1} role="alert" className="workspace-error" data-import-error>{error}</p> : null}

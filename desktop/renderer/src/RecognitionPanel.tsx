@@ -6,8 +6,9 @@ import type { ImportedDocument } from '../../shared/import-contract.ts';
 import { compareRouteSummaries, type RouteSummary } from '../../shared/routing-contract.ts';
 import { routeEngineLabel } from '../../shared/route-engine-label.ts';
 import { attemptErrorMessage, batchErrorMessage, routeErrorMessage } from './route-failure-message.ts';
+import { loadDismissedParsingMaterials, saveDismissedParsingMaterials } from './parsing-dismissed.ts';
 
-const modeLabels = { auto: '自动重试', 'force-markitdown': '强制 MarkItDown', 'force-mineru': '强制 PaddleOCR' } as const;
+const modeLabels = { auto: '默认解析（PDF 用 PaddleOCR）', 'force-markitdown': '强制 MarkItDown', 'force-mineru': '强制 PaddleOCR' } as const;
 const statusLabels = { succeeded: '解析完成', failed: '解析失败', cancelled: '已取消' };
 const verdictLabels = { recovered: 'OCR 取回文本层缺失的正文', 'ocr-thin': 'OCR 文本量明显少于文本层，需核对是否漏字',
  'ocr-empty': 'OCR 未取回文字而文本层有文字，必须复核', 'both-empty': '两侧都没有文字', consistent: '两侧文本量一致' } as const;
@@ -58,6 +59,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
 }):React.JSX.Element {
  const [documents,setDocuments]=useState<ImportedDocument[]>([]);
  const [routes,setRoutes]=useState<RouteSummary[]>([]);
+ const [dismissedIds,setDismissedIds]=useState<Set<string>>(()=>new Set());
  const [busy,setBusy]=useState(false);
  const [ready,setReady]=useState(false);
  const [error,setError]=useState('');
@@ -88,7 +90,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
  }
  useEffect(()=>{
   const token={live:true};lifecycle.current=token;pending.current=false;
-  setDocuments([]);setRoutes([]);setReady(false);setError('');setMaterialError(null);setBusy(false);
+  setDocuments([]);setRoutes([]);setDismissedIds(workspace?loadDismissedParsingMaterials(workspace.workspaceId):new Set());setReady(false);setError('');setMaterialError(null);setBusy(false);
   if(workspace){
    const cached=recognitionCache.get(workspace.workspaceId);
    if(monitor?.getSnapshot().busy&&cached){setDocuments(cached.documents);
@@ -125,9 +127,26 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
   }finally{noteWorkspaceRequestFinished(id);if(token.live){pending.current=false;setBusy(false);}}
  }
  const latest=(id:string)=>routes.find(route=>route.materialId===id);
- const pendingDocuments=documents.filter(material=>latest(material.materialId)?.status!=='succeeded');
  const currentBatchItem=(id:string)=>singleRetryBatchOverrides.get(`${workspace?.workspaceId}/${id}`)===batch?.batchId?undefined:batch?.items.find(entry=>entry.materialId===id);
- const failedDocuments=documents.filter(material=>['failed','cancelled'].includes(currentBatchItem(material.materialId)?.state??latest(material.materialId)?.status??''));
+ const visibleDocuments=documents.filter(material=>!dismissedIds.has(material.materialId));
+ const dismissedCount=documents.length-visibleDocuments.length;
+ const pendingDocuments=visibleDocuments.filter(material=>latest(material.materialId)?.status!=='succeeded');
+ const failedDocuments=visibleDocuments.filter(material=>['failed','cancelled'].includes(currentBatchItem(material.materialId)?.state??latest(material.materialId)?.status??''));
+ const dismissMaterials=(ids:string[])=>{
+  if(!workspace||!ids.length)return;
+  setDismissedIds(prev=>{
+   const next=new Set(prev);
+   for(const id of ids)next.add(id);
+   saveDismissedParsingMaterials(workspace.workspaceId,next);
+   return next;
+  });
+ };
+ const restoreDismissed=()=>{
+  if(!workspace)return;
+  const empty=new Set<string>();
+  saveDismissedParsingMaterials(workspace.workspaceId,empty);
+  setDismissedIds(empty);
+ };
  const startBatch=(selected:ImportedDocument[])=>{
   if(disabled||working||!ready||!selected.length)return;
   setMaterialError(null);void monitor?.start(selected.map(item=>item.materialId),'auto');
@@ -135,28 +154,33 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
  const completedCount=batch?.items.filter(item=>!['queued','running'].includes(item.state)).length??0;
  return <section className="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy={working}>
   <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">批量解析案件材料</h2>
-   <p>点击一次处理全部待解析材料。普通文档最多同时处理 2 份，扫描识别最多 1 份；完成的材料会保留。</p>
-   <p className="workspace-help">测试版：扫描件 OCR 目前仅支持受控合成 PDF；实际案件扫描件尚未开放。解析完成后，再选择下方的敏感信息类别。</p>
+   <p>点击一次处理全部待解析材料。PDF 默认直接使用本地离线 PaddleOCR 解析，DOCX/TXT/HTML 使用内置本地解析器；已完成的材料与既有版本会保留。</p>
+   <p className="workspace-help">解析失败的材料可直接点击“移出解析列表”，不影响其他已解析材料与既有版本。解析完成后，再选择下方的敏感信息类别。</p>
   </div>
   <div className="material-actions">
    <button type="button" className="primary-button" data-action="parse-pending" disabled={disabled||working||!ready||!pendingDocuments.length} onClick={()=>startBatch(pendingDocuments)}>解析全部待处理（{pendingDocuments.length}）</button>
    {failedDocuments.length?<button type="button" data-action="retry-failed" disabled={disabled||working||!ready} onClick={()=>startBatch(failedDocuments)}>仅重试失败或取消（{failedDocuments.length}）</button>:null}
+   {failedDocuments.length?<button type="button" className="secondary-button" data-action="remove-all-failed" disabled={disabled||working||!ready} onClick={()=>dismissMaterials(failedDocuments.map(item=>item.materialId))}>移除全部失败项（{failedDocuments.length}）</button>:null}
    {batchState.busy?<button type="button" data-action="cancel-batch" disabled={batch?.state==='cancelling'&&!batchState.error} onClick={()=>void monitor?.cancel()}>停止本批解析</button>:null}
    {batchState.error&&batchState.busy?<button type="button" data-action="refresh-batch" onClick={()=>void monitor?.refresh()}>重新核对进度</button>:null}
   </div>
+  {dismissedCount>0?<p role="status" className="workspace-help" data-dismissed-summary>已从解析列表移出 {dismissedCount} 份失败材料（其余材料与既有版本均保留）。 <button type="button" className="secondary-button" data-action="restore-dismissed" disabled={disabled||working} onClick={restoreDismissed}>恢复显示</button></p>:null}
   {batch?<p role="status" data-batch-status>{batch.state==='cancelling'?'正在停止并回收运行中的任务，请稍候。':batchState.busy?'正在批量解析；切换页面后任务仍会继续。':batch.state==='failed'?'本批异常停止，请查看下方提示。':batch.state==='cancelled'?'本批已停止，已完成结果保留。':'本批解析已结束，请查看每份结果。'} 已处理 {completedCount}/{batch.items.length} 份</p>:null}
   {batch?.errorCode?<p role="alert" className="workspace-error">{batchErrorMessage(batch)}</p>:null}
   {batchState.error?<p role="alert" className="workspace-error">{batchState.error}{batchState.busy?' 当前状态待核对，其他案件操作暂时锁定。':''}</p>:null}
   {busy?<p role="status">正在本机读取或处理，请稍候。</p>:null}
   {error?<p role="alert" className="workspace-error">{error}</p>:null}
   {!workspace?<p>请先创建或打开工作区。</p>:ready&&!documents.length?<p>请先导入材料。</p>:null}
-  <ul className="recognition-list" aria-label="待解析材料">{documents.map(material=>{
+  <ul className="recognition-list" aria-label="待解析材料">{visibleDocuments.map(material=>{
    const history=routes.filter(route=>route.materialId===material.materialId);
    const current=history[0],item=currentBatchItem(material.materialId);
+   const effectiveState=item?.state??current?.status??'';
+   const canRemoveFailed=effectiveState==='failed'||effectiveState==='cancelled';
    return <li key={material.materialId} data-material-id={material.materialId}>
     <h3>{material.name}</h3><p>{material.extension.slice(1).toUpperCase()} · {item?batchItemLabels[item.state]:current?statusLabels[current.status]:'等待解析'}{item?.state==='running'&&item.percent!==undefined?` · ${item.percent}%`:''}</p>
     <div className="material-actions">
      <button type="button" className="secondary-button" disabled={disabled||working||!ready} onClick={()=>void run(material,'auto')}>{current?.status==='succeeded'?'重新解析':current?'重试这份材料':'解析这份材料'}</button>
+     {canRemoveFailed?<button type="button" className="secondary-button" data-action="remove-failed-material" disabled={disabled||working||!ready} onClick={()=>dismissMaterials([material.materialId])}>移出解析列表</button>:null}
      <details data-advanced-parser><summary>高级解析选项</summary><div className="material-actions">
       {(Object.keys(modeLabels) as (keyof typeof modeLabels)[]).filter(mode=>mode!=='auto'&&(mode!=='force-mineru'||material.extension==='.pdf')).map(mode=>
        <button key={mode} type="button" disabled={disabled||working||!ready} onClick={()=>void run(material,mode)}>{modeLabels[mode]}</button>)}

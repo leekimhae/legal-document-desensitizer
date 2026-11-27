@@ -154,7 +154,7 @@ export function instructionsText(profile, facts, roles) {
     '完整档使用随包提供的 PaddleOCR CPU 运行时和固定本地模型，运行时不会联网下载模型。',
     '支持中文或 ASCII 目录解压（推荐简短路径，例如 C:\\CaseRedactor-Paddle）；',
     '四个自研原生宿主已启用 Windows 长路径支持（longPathAware）。',
-    `双击 ${P.LAUNCHER_NAME}。`,
+    `双击 ${P.LAUNCHER_EXE_NAME} 即可直接启动（无黑框）；亦保留 ${P.LAUNCHER_NAME} 供命令行调用。`,
     `若想先确认包是完整的，双击 ${P.SELFCHECK_NAME}（等价于带 --self-check 启动）。`,
     '它会逐个核对包内文件的字节数与摘要，打印包内运行时版本，并用包内解释器跑一次',
     '真实的脱敏扫描。自检输出以 PORTABLE-SELF-CHECK-OK 结尾即为通过。',

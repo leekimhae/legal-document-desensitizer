@@ -40,8 +40,8 @@ export const routeRecordSchema=z.strictObject({...common,sourceSha256:z.string()
  if(r.quality){
   const comparison=r.quality.sampleComparison;
   if(r.quality.pageCount!==(r.sample?r.sample.pageCount:r.quality.pageCount))invalid();
-  if(r.mode==='auto'){
-   if(!r.sample||!comparison||comparison.length!==r.sample.samplePages.length)invalid();
+  if(r.sample){
+   if(!comparison||comparison.length!==r.sample.samplePages.length)invalid();
    else if(comparison.some((item,index)=>item.page!==r.sample!.samplePages[index]))invalid();
   }else if(comparison!==null)invalid();
  }
@@ -61,8 +61,8 @@ export const routeSummarySchema=z.strictObject({...common,sample:publicSample.nu
  if(!validEmptyAttempts(r))invalid();
  if(r.mode!=='auto'&&(r.sample||r.attempts.length>1||r.attempts.some(a=>a.engine!==r.mode.slice(6))))invalid();
  if((r.status==='succeeded'&&r.finalEngine==='mineru')!==(r.quality!==null))invalid();
- if(r.quality&&r.mode==='auto'&&(!r.quality.sampleComparison||r.quality.sampleComparison.length!==(r.sample?.samplePages.length??0)))invalid();
- if(r.quality&&r.mode!=='auto'&&r.quality.sampleComparison!==null)invalid();
+ if(r.quality&&r.sample&&(!r.quality.sampleComparison||r.quality.sampleComparison.length!==r.sample.samplePages.length))invalid();
+ if(r.quality&&!r.sample&&r.quality.sampleComparison!==null)invalid();
 });
 export type RouteRecord=z.infer<typeof routeRecordSchema>;
 export type RouteSummary=z.infer<typeof routeSummarySchema>;

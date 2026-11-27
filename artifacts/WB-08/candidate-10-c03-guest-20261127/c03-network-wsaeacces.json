@@ -1,0 +1,93 @@
+{
+  "computer": "DESKTOP-NTBK127",
+  "endpoint": "192.168.80.1:48091",
+  "internetDefaultRoutesCount": 0,
+  "activeProfiles": [
+    {
+      "InterfaceAlias": "Ethernet0",
+      "NetworkCategory": 0
+    }
+  ],
+  "baselineBeforeRules": {
+    "electron": {
+      "connected": true
+    },
+    "pythonMain": {
+      "connected": true
+    }
+  },
+  "appliedRulesCount": 7,
+  "appliedRules": [
+    {
+      "DisplayName": "WB08C10-Block-electron",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    },
+    {
+      "DisplayName": "WB08C10-Block-python-main",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    },
+    {
+      "DisplayName": "WB08C10-Block-python-paddle",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    },
+    {
+      "DisplayName": "WB08C10-Block-native-mineru",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    },
+    {
+      "DisplayName": "WB08C10-Block-native-sidecar",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    },
+    {
+      "DisplayName": "WB08C10-Block-native-broker",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    },
+    {
+      "DisplayName": "WB08C10-Block-native-secret",
+      "Enabled": 1,
+      "Action": 4,
+      "Direction": 2,
+      "PrimaryStatus": 1
+    }
+  ],
+  "blockedAttempts": {
+    "pythonPaddle": {
+      "connected": false,
+      "winerror": 10013,
+      "errno": 13,
+      "type": "PermissionError"
+    },
+    "pythonMain": {
+      "connected": false,
+      "winerror": 10013,
+      "errno": 13,
+      "type": "PermissionError"
+    },
+    "electron": {
+      "connected": false,
+      "code": "EACCES",
+      "errno": -4092,
+      "syscall": "connect"
+    }
+  },
+  "remainingRulesAfterRestore": 0,
+  "hostEndpointConnectionsObserved": 0
+}

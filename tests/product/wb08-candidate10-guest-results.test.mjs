@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '../..');
 const C03_DIR = resolve(ROOT, 'artifacts/WB-08/candidate-10-c03-guest-20261127');
 const C02_DIR = resolve(ROOT, 'artifacts/WB-08/candidate-10-c02-b09-guest-20261127');
+const C01_DIR = resolve(ROOT, 'artifacts/WB-08/candidate-10-c01-b07-guest-20261127');
 
 test('Candidate 10 C03 guest receipt proves Host-Only WSAEACCES direct firewall rejection and clean restore', () => {
   const net = JSON.parse(readFileSync(resolve(C03_DIR, 'c03-network-wsaeacces.json'), 'utf8'));
@@ -50,4 +51,20 @@ test('Candidate 10 C02 B09 guest receipt proves two distinct Main PIDs, AppConta
   assert.deepEqual(b09.candidateProcsAfter, []);
   for (const v of Object.values(b09.preAclAppContainerCount)) assert.equal(v, 0);
   for (const v of Object.values(b09.postAclAppContainerCount)) assert.equal(v, 0);
+});
+
+test('Candidate 10 C01 B07 guest receipt is VERIFIED / CLOSED / exit 0 with independent verifyEvidence PASS and clean guest', async () => {
+  const result = JSON.parse(readFileSync(resolve(C01_DIR, 'result.json'), 'utf8'));
+  const verify = JSON.parse(readFileSync(resolve(C01_DIR, 'verify-evidence-result.json'), 'utf8'));
+  const cleanup = JSON.parse(readFileSync(resolve(C01_DIR, 'cleanup.json'), 'utf8'));
+  const exitText = readFileSync(resolve(C01_DIR, 'exit-code.txt'), 'utf8').trim();
+
+  assert.equal(exitText, '0');
+  assert.equal(result.status, 'VERIFIED');
+  assert.equal(result.appExit, 'CLOSED');
+  assert.equal(result.candidate.zipSha256, '5d13edfe9fc1789c9bc58056e2fa23a5e5d4ea429a954f49a9c4ab77f447b6d6');
+  assert.equal(result.candidate.payloadManifestSha256, '667e7b5eda1e122898a043eacd35c3c7e947fb4a40633fe527c2df577ba7134a');
+  assert.equal(verify.independentVerify, 'PASS');
+  assert.deepEqual(cleanup.candidateProcs, []);
+  assert.equal(cleanup.lingeringTasks, 0);
 });

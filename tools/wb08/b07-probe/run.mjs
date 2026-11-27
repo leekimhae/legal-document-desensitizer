@@ -13,8 +13,10 @@ import { bindRenderer, electronPipe } from './pipe.mjs';
 import { openSignals } from './signals.mjs';
 
 const extract = promisify(execFile);
-const bindingUrl = new URL('../../../artifacts/WB-08/paddle-20261122-09/candidate.json', import.meta.url);
-const rendererAsset = 'out/renderer/assets/index-9LSDjGGb.js';
+const bindingUrl = process.env.WB08_B07_CANDIDATE_JSON
+  ? resolve(process.env.WB08_B07_CANDIDATE_JSON)
+  : new URL('../../../artifacts/WB-08/paddle-20261122-09/candidate.json', import.meta.url);
+const rendererAsset = process.env.WB08_B07_RENDERER_ASSET || 'out/renderer/assets/index-9LSDjGGb.js';
 const stopCodes = new Set([
   'PLATFORM', 'MODE', 'SMOKE_ARGUMENTS', 'RUN_ARGUMENTS', 'SIGNAL_REQUIRED', 'SIGNAL_DIR',
   'SIGNAL_EARLY', 'SIGNAL_INVALID', 'RUN_ROOT', 'FIXTURE', 'CANDIDATE_ZIP', 'CANDIDATE_BINDING', 'CANDIDATE_UNPACK',

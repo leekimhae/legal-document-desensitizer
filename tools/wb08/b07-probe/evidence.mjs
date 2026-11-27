@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-export const candidateSha256 = '52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30';
+export const candidateSha256 = process.env.WB08_B07_CANDIDATE_SHA256 || '52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30';
 export const ttlMs = 300_000;
 export const g3TtlMs = 840_000;
 export const expiryMarginMs = 2_000;

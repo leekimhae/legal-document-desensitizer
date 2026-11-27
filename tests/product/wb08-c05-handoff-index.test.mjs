@@ -33,10 +33,16 @@ test('live Candidate 09 handoff index validates without product, archive, VM or 
   const result = await verifyRepositoryIndex();
   assert.deepEqual(result, {
     status: 'DRAFT_INDEX_CONSISTENT_NOT_SIGNED', referencesChecked: live.references.length,
-    openGates: 13, wb09Signed: false, independentFinalReview: 'PENDING', distributionAllowed: false,
+    openGates: 11, wb09Signed: false, independentFinalReview: 'PENDING', distributionAllowed: false,
     productionReady: false, gAllowed: false, fullAllowed: false,
   });
-  assert.ok(result.referencesChecked >= 50);
+  const receipt = JSON.parse(await readFile(join(repo, INPUTS.b07Verification), 'utf8'));
+  assert.equal(receipt.status, 'PASS');
+  assert.equal(live.tracks.C01.b07, receipt.probeStatus);
+  assert.equal(live.tracks.C02.realEtw.scope, 'HOST');
+  assert.equal(live.tracks.C02.b09, 'POSTCHECK_UNVERIFIED');
+  assert.equal(live.tracks.C03.optionA.evidencePack.exitCode, 1);
+  assert.deepEqual(live.tracks.C04.starts, { init: 0, g: 0, full: 0 });
 });
 
 const mutations = [
@@ -47,6 +53,7 @@ const mutations = [
   ['ZIP SHA drift', x => { x.identity.originalZipSha256 = 'a'.repeat(64); }, /CANDIDATE_09_IDENTITY_DRIFT/u],
   ['portable manifest SHA drift', x => { x.identity.portableManifestSha256 = 'b'.repeat(64); }, /CANDIDATE_09_IDENTITY_DRIFT/u],
   ['source commit drift', x => { x.identity.productSourceCommit = 'c'.repeat(40); }, /CANDIDATE_09_IDENTITY_DRIFT/u],
+  ['evidence snapshot commit drift', x => { x.evidenceThroughCommit = x.identity.productSourceCommit; }, /SNAPSHOT_COMMIT/u],
   ['ZIP size drift', x => { x.identity.originalZipBytes++; }, /CANDIDATE_09_IDENTITY_DRIFT/u],
   ['distribution contradicts C05-P1', x => { x.tracks.C05.externalDistribution.distributionAllowed = true; }, /LICENSE_CONTRADICTION/u],
   ['production contradicts C05-P1', x => { x.tracks.C05.productionCaseUse.productionReady = true; }, /LICENSE_CONTRADICTION/u],
@@ -57,9 +64,21 @@ const mutations = [
   ['Python 3.10.11 finding hidden', x => { delete x.tracks.C03.environment.pythonVersion; }, /TRACK_STATUS/u],
   ['guest registry Python confused with packaged runtime', x => { x.knownLimitations[1].pythonVersion = '3.12.10'; }, /KNOWN_LIMITATION/u],
   ['license UNKNOWN group omitted', x => { x.tracks.C05.externalDistribution.unknownGroups.pop(); }, /LICENSE_CONTRADICTION/u],
-  ['B07 falsely closed', x => { x.tracks.C01.b07 = 'VERIFIED'; }, /TRACK_STATUS/u],
+  ['B07 v10 receipt omitted', x => { x.referenceGroups.C01.artifact = x.referenceGroups.C01.artifact.filter(path => path !== INPUTS.b07Verification); }, /REQUIRED_REFERENCE/u],
+  ['B07 still reported as unverified', x => { x.tracks.C01.b07 = 'BACKEND_UNVERIFIED'; }, /TRACK_STATUS/u],
+  ['pure TXT final-plan failure hidden', x => { x.knownLimitations = x.knownLimitations.filter(row => row.id !== 'TXT_ONLY_FINAL_PLAN'); }, /KNOWN_LIMITATION/u],
+  ['PaddleOCR synthetic PDF allowlist widened', x => { x.knownLimitations.find(row => row.id === 'PADDLE_SYNTHETIC_SCAN_ALLOWLIST').allowlistedScanPdfs++; }, /KNOWN_LIMITATION/u],
   ['B09 falsely closed', x => { x.tracks.C02.b09 = 'VERIFIED'; }, /TRACK_STATUS/u],
+  ['host ETW attributed to guest', x => { x.tracks.C02.realEtw.scope = 'GUEST'; }, /TRACK_STATUS/u],
+  ['guest pre-write observation claimed', x => { x.tracks.C02.guest.preAclWriteObservation = 'VERIFIED'; }, /TRACK_STATUS/u],
   ['network falsely verified', x => { x.tracks.C03.network = 'VERIFIED'; }, /TRACK_STATUS/u],
+  ['unreachable endpoints counted as firewall denials', x => { x.tracks.C03.optionA.directDenied = 3; }, /TRACK_STATUS/u],
+  ['one of six unobserved DPI cells hidden', x => { x.tracks.C03.optionA.insufficientCells--; }, /TRACK_STATUS/u],
+  ['rejected C03 pack presented as sufficient', x => { x.tracks.C03.optionA.evidencePack.exitCode = 0; }, /TRACK_STATUS/u],
+  ['missing auxiliary receipt hidden', x => { x.tracks.C03.optionA.evidencePack.missingRoles.pop(); }, /TRACK_STATUS/u],
+  ['same-candidate C01 and C02 dependencies cleared by B07 alone', x => { x.tracks.C04.c01c02Dependencies = 'CLEARED'; }, /TRACK_STATUS/u],
+  ['one formal G blocker hidden', x => { x.tracks.C04.p5.gBlockers.pop(); }, /TRACK_STATUS/u],
+  ['separate full authorization hidden', x => { x.tracks.C04.p5.fullBlockers.pop(); }, /TRACK_STATUS/u],
   ['G enabled', x => { x.tracks.C04.gAllowed = true; }, /TRACK_STATUS/u],
   ['full enabled', x => { x.tracks.C04.fullAllowed = true; }, /TRACK_STATUS/u],
   ['start count changed', x => { x.tracks.C04.starts.g = 1; }, /TRACK_STATUS/u],
@@ -90,8 +109,7 @@ test('safe repository-relative Chinese report path is supported', () => {
 for (const ending of ['\n', '\r\n']) {
   test('explicit raw-byte input pins accept Git LF / Windows CRLF checkout: ' + JSON.stringify(ending), async t => {
     const { root } = await fixture(t);
-    for (const [role, path] of Object.entries(INPUTS)) {
-      if (role === 'licenseAudit') continue; // -text artifact stays byte-exact.
+    for (const path of [INPUTS.formalPreflight, INPUTS.engineApplicability, INPUTS.candidateReceipt]) {
       const target = join(root, path);
       await writeFile(target, (await readFile(target, 'utf8')).replaceAll('\r\n', '\n').replaceAll('\n', ending));
     }
@@ -110,9 +128,41 @@ for (const [role, path] of Object.entries(INPUTS)) {
     const target = join(root, path);
     // Test-owned copied evidence only, never the repository's historical artifact.
     await writeFile(target, (await readFile(target, 'utf8')) + '\n');
-    await assert.rejects(verifyHandoffIndex(clone(), { repoRoot: root }), /PRESERVED_INPUT_DIGEST_DRIFT/u);
+    await assert.rejects(verifyHandoffIndex(clone(), { repoRoot: root }),
+      role === 'b07Result' ? /B07_RESULT_DIGEST_DRIFT/u : /PRESERVED_INPUT_DIGEST_DRIFT/u);
   });
 }
+
+test('B07 VERIFIED requires its independent PASS receipt on disk', async t => {
+  const { root } = await fixture(t, INPUTS.b07Verification);
+  await assert.rejects(verifyHandoffIndex(clone(), { repoRoot: root }), { code: 'ENOENT' });
+});
+
+for (const change of [{ status: 'FAIL' }, { verifyEvidence: false }, { evidencePresent: false }]) {
+  test('B07 VERIFIED refuses a non-passing independent receipt: ' + JSON.stringify(change), async t => {
+    const { root } = await fixture(t);
+    const target = join(root, INPUTS.b07Verification);
+    const receipt = JSON.parse(await readFile(target, 'utf8'));
+    await writeFile(target, JSON.stringify({ ...receipt, ...change }));
+    await assert.rejects(verifyHandoffIndex(clone(), { repoRoot: root }), /B07_INDEPENDENT_PASS_REQUIRED/u);
+  });
+}
+
+test('B07 PASS receipt must name the archived result bytes', async t => {
+  const { root } = await fixture(t);
+  const target = join(root, INPUTS.b07Verification);
+  const receipt = JSON.parse(await readFile(target, 'utf8'));
+  await writeFile(target, JSON.stringify({ ...receipt, resultSha256: '0'.repeat(64) }));
+  await assert.rejects(verifyHandoffIndex(clone(), { repoRoot: root }), /B07_RESULT_DIGEST_DRIFT/u);
+});
+
+test('host ETW requires the preserved positive record inside the growing journal', async t => {
+  const { root } = await fixture(t);
+  const target = join(root, 'docs/操作日志.md');
+  const journal = await readFile(target, 'utf8');
+  await writeFile(target, journal.replace('7300.6 ms', '0 ms'));
+  await assert.rejects(verifyHandoffIndex(clone(), { repoRoot: root }), /C02_HOST_LOG_DIGEST_DRIFT/u);
+});
 
 test('directory reference is not accepted as a file', async t => {
   const omitted = live.referenceGroups.C01.report[0];

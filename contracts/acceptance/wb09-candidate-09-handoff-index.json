@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "WB09_CANDIDATE_09_HANDOFF_DRAFT",
-  "snapshotDate": "2026-11-25",
+  "snapshotDate": "2026-11-27",
+  "evidenceThroughCommit": "5a824914364c1c5aae645fc7e0e719fd9faa3ab0",
   "identity": {
     "candidate": "paddle-20261122-09",
     "productSourceCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
@@ -27,11 +28,35 @@
   },
   "tracks": {
     "C01": {
-      "b07": "BACKEND_UNVERIFIED"
+      "b07": "VERIFIED",
+      "machine": "DESKTOP-NTBK127",
+      "root": "C:\\WB08B07v10",
+      "localCommit": "42413b04",
+      "mergeCommit": "58492980",
+      "limitations": [
+        "TXT_ONLY_FINAL_PLAN",
+        "PADDLE_SYNTHETIC_SCAN_ALLOWLIST"
+      ]
     },
     "C02": {
       "b09": "POSTCHECK_UNVERIFIED",
-      "realEtw": "B09_ETW_START_5"
+      "adapterReview": "PASS_AFTER_FIXES",
+      "p4Commit": "e7592d72",
+      "realEtw": {
+        "scope": "HOST",
+        "platform": "Windows 11 x64",
+        "elevated": true,
+        "date": "2026-11-27",
+        "status": "PASS",
+        "passed": 4,
+        "total": 4,
+        "logCommit": "63383568"
+      },
+      "guest": {
+        "jobIds": "RANDOM_IN_FROZEN_MAIN",
+        "preAclWriteObservation": "MAIN_NATIVE_HOOK_MISSING",
+        "serialRun": "NOT_RUN"
+      }
     },
     "C03": {
       "network": "NETWORK_UNVERIFIED",
@@ -41,9 +66,33 @@
       "environment": {
         "machine": "DESKTOP-NTBK127",
         "pythonVersion": "3.10.11",
+        "pythonArchitecture": "x64",
         "status": "DEVELOPMENT_DEPENDENCIES_OBSERVED"
       },
-      "auxiliaryOperations": "INSUFFICIENT_EVIDENCE"
+      "auxiliaryOperations": "INSUFFICIENT_EVIDENCE",
+      "optionA": {
+        "ethernet0": "Disconnected",
+        "enforcement": "ProfileInactive Enforced",
+        "electronError": "EHOSTUNREACH",
+        "markItDownWinError": 10065,
+        "paddleWinError": 10065,
+        "directDenied": 0,
+        "restore": "RESTORED_BOTH_STORES",
+        "finalInspect": "RULES_ABSENT",
+        "physicalScreen": "1058x1192",
+        "insufficientCells": 6,
+        "dpiReason": "PHYSICAL_SCREEN_TOO_SMALL",
+        "restoredScalePercent": 100,
+        "evidencePack": {
+          "status": "REJECTED",
+          "reason": "MISSING_ROLE",
+          "exitCode": 1,
+          "missingRoles": [
+            "launch",
+            "auxiliary"
+          ]
+        }
+      }
     },
     "C04": {
       "gAllowed": false,
@@ -59,7 +108,23 @@
       "formalPermission": "UNVERIFIED",
       "formalGAuthorization": "ABSENT",
       "formalGResult": "NOT_RUN",
-      "formalFullAuthorization": "ABSENT"
+      "formalFullAuthorization": "ABSENT",
+      "p5": {
+        "controller": "SYNTHETICALLY_VERIFIED",
+        "dependencyReceiptsBound": false,
+        "gBlockers": [
+          "NO_FORMAL_G_AUTHORIZATION",
+          "OWNING_GENERATION_NOT_BOUND",
+          "PADDLE_C09_PRODUCER_AND_RESOURCES_NOT_BOUND",
+          "C01_C02_DEPENDENCIES_NOT_CLEARED",
+          "ORIGINAL_PDF_NOT_STAGED",
+          "DUAL_PERMISSION_UNVERIFIED"
+        ],
+        "fullBlockers": [
+          "SAME_VERSION_FORMAL_G_NOT_PASSED",
+          "NO_FORMAL_FULL_AUTHORIZATION"
+        ]
+      }
     },
     "C05": {
       "internalCandidateEvaluation": {
@@ -146,19 +211,24 @@
         "NATIVE_PREREQUISITES",
         "FINAL_NOTICE_OBLIGATIONS"
       ]
+    },
+    {
+      "id": "TXT_ONLY_FINAL_PLAN",
+      "observedInput": "single.txt",
+      "operation": "region.final-plan",
+      "error": "SENSITIVE_REGION_SOURCE_UNAVAILABLE"
+    },
+    {
+      "id": "PADDLE_SYNTHETIC_SCAN_ALLOWLIST",
+      "policy": "references/paddle/ocr-policy.json",
+      "scope": "synthetic-ocr-only",
+      "allowlistedScanPdfs": 4,
+      "productionReady": false
     }
   ],
   "openGates": [
     {
-      "id": "C01_B07_BACKEND",
-      "status": "OPEN"
-    },
-    {
       "id": "C02_B09_POSTCHECK",
-      "status": "OPEN"
-    },
-    {
-      "id": "C02_REAL_ETW",
       "status": "OPEN"
     },
     {
@@ -206,11 +276,27 @@
     "licenseAudit": "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json",
     "formalPreflight": "contracts/acceptance/wb08-c04-formal-preflight.json",
     "engineApplicability": "contracts/acceptance/wb08-c04-engine-applicability.json",
-    "candidateReceipt": "artifacts/WB-08/paddle-20261122-09/candidate.json"
+    "candidateReceipt": "artifacts/WB-08/paddle-20261122-09/candidate.json",
+    "b07Manifest": "artifacts/WB-08/c01-b07-guest-v10-result-20261126/evidence-manifest.json",
+    "b07Verification": "artifacts/WB-08/c01-b07-guest-v10-result-20261126/verify-evidence-result.json",
+    "b07Result": "artifacts/WB-08/c01-b07-guest-v10-result-20261126/result.json",
+    "paddlePolicy": "artifacts/WB-08/r4-round18-20261124-37/inputs/truth/ocr-policy.json",
+    "c03Manifest": "artifacts/WB-08/c03-guest-evidence-20261127/manifest.json",
+    "c03Summary": "artifacts/WB-08/c03-guest-evidence-20261127/verification/summary.json",
+    "c03Cli": "artifacts/WB-08/c03-guest-evidence-20261127/verification/cli.json"
   },
   "references": [
     {
       "path": "artifacts/WB-08/c01-b07-guest-result-20261125/evidence-manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/c01-b07-guest-v10-result-20261126/evidence-manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/c01-b07-guest-v10-result-20261126/result.json"
+    },
+    {
+      "path": "artifacts/WB-08/c01-b07-guest-v10-result-20261126/verify-evidence-result.json"
     },
     {
       "path": "artifacts/WB-08/c01-b07-guest-v2-prep-20261125/evidence-manifest.json"
@@ -223,6 +309,15 @@
     },
     {
       "path": "artifacts/WB-08/c03-c01-guest-s1-20261125/firewall-inspect.json"
+    },
+    {
+      "path": "artifacts/WB-08/c03-guest-evidence-20261127/manifest.json"
+    },
+    {
+      "path": "artifacts/WB-08/c03-guest-evidence-20261127/verification/cli.json"
+    },
+    {
+      "path": "artifacts/WB-08/c03-guest-evidence-20261127/verification/summary.json"
     },
     {
       "path": "artifacts/WB-08/c04-preflight-20261124/inventory.json"
@@ -252,6 +347,9 @@
       "path": "artifacts/WB-08/r4-round18-20261124-37/execution-verification.json"
     },
     {
+      "path": "artifacts/WB-08/r4-round18-20261124-37/inputs/truth/ocr-policy.json"
+    },
+    {
       "path": "artifacts/WB-08/r4-round18-20261124-37/manifest.json"
     },
     {
@@ -270,7 +368,13 @@
       "path": "docs/superpowers/plans/2026-11-24-wb08-wb09-closeout.md"
     },
     {
+      "path": "docs/verification/WB08-C01-B07-v10客机自动化实测结果-20261126.md"
+    },
+    {
       "path": "docs/verification/WB08-C01-B07-v2接力修复与客机部署-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C01-B07-v5客机接力部署-20261125.md"
     },
     {
       "path": "docs/verification/WB08-C01-B07客机实测结果-20261125.md"
@@ -282,7 +386,13 @@
       "path": "docs/verification/WB08-C02-P2-全程事件适配器与分段ACL基线-20261124.md"
     },
     {
+      "path": "docs/verification/WB08-C02-P3-适配器复审与客机B09执行手册-20261125.md"
+    },
+    {
       "path": "docs/verification/WB08-C03-P3-证据包校验-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C03-客机拒网与DPI实测结果-20261127.md"
     },
     {
       "path": "docs/verification/WB08-C03-环境与界面本机准备-20261124.md"
@@ -294,7 +404,13 @@
       "path": "docs/verification/WB08-C04-P4-PaddleOCR门禁落地与前置闭环-20261125.md"
     },
     {
+      "path": "docs/verification/WB08-C04-P5-PaddleOCR正式G控制器与归属接线-20261125.md"
+    },
+    {
       "path": "docs/verification/WB08-C05-P2-候选09交付说明与运维回滚手册草案-20261125.md"
+    },
+    {
+      "path": "docs/verification/WB08-C05-P3-候选09交付索引更新-20261127.md"
     },
     {
       "path": "docs/verification/WB08-C05-WB07许可与组成核查-20261125.md"
@@ -309,6 +425,12 @@
       "path": "docs/verification/WB08-客机串行第1站-环境盘点与B07前置-20261125.md"
     },
     {
+      "path": "docs/操作日志.md"
+    },
+    {
+      "path": "tests/product/fixtures/wb08-b09-real-tree.mjs"
+    },
+    {
       "path": "tests/product/wb08-b07-probe.test.mjs"
     },
     {
@@ -316,6 +438,9 @@
     },
     {
       "path": "tests/product/wb08-b09-postcheck.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c01-b07-v10-result.test.mjs"
     },
     {
       "path": "tests/product/wb08-c01-b07-v2-prep.test.mjs"
@@ -327,7 +452,13 @@
       "path": "tests/product/wb08-c03-evidence-pack.test.mjs"
     },
     {
+      "path": "tests/product/wb08-c03-guest-evidence.test.mjs"
+    },
+    {
       "path": "tests/product/wb08-c03-ui-evidence.test.mjs"
+    },
+    {
+      "path": "tests/product/wb08-c04-formal-controller.test.mjs"
     },
     {
       "path": "tests/product/wb08-c04-formal-harness.test.mjs"
@@ -384,6 +515,9 @@
       "path": "tools/wb08/c04-formal/formal-reader.mjs"
     },
     {
+      "path": "tools/wb08/c04-formal/paddle-g-controller.mjs"
+    },
+    {
       "path": "tools/wb08/c04-formal/permission-preflight.ps1"
     },
     {
@@ -418,7 +552,9 @@
     "C01": {
       "report": [
         "docs/verification/WB08-C01-B07-v2接力修复与客机部署-20261125.md",
-        "docs/verification/WB08-C01-B07客机实测结果-20261125.md"
+        "docs/verification/WB08-C01-B07客机实测结果-20261125.md",
+        "docs/verification/WB08-C01-B07-v5客机接力部署-20261125.md",
+        "docs/verification/WB08-C01-B07-v10客机自动化实测结果-20261126.md"
       ],
       "tool": [
         "tools/wb08/b07-probe/run.mjs",
@@ -427,17 +563,24 @@
       ],
       "test": [
         "tests/product/wb08-b07-probe.test.mjs",
-        "tests/product/wb08-c01-b07-v2-prep.test.mjs"
+        "tests/product/wb08-c01-b07-v2-prep.test.mjs",
+        "tests/product/wb08-c01-b07-v10-result.test.mjs"
       ],
       "artifact": [
         "artifacts/WB-08/c01-b07-guest-result-20261125/evidence-manifest.json",
-        "artifacts/WB-08/c01-b07-guest-v2-prep-20261125/evidence-manifest.json"
+        "artifacts/WB-08/c01-b07-guest-v2-prep-20261125/evidence-manifest.json",
+        "artifacts/WB-08/c01-b07-guest-v10-result-20261126/evidence-manifest.json",
+        "artifacts/WB-08/c01-b07-guest-v10-result-20261126/verify-evidence-result.json",
+        "artifacts/WB-08/c01-b07-guest-v10-result-20261126/result.json",
+        "artifacts/WB-08/r4-round18-20261124-37/inputs/truth/ocr-policy.json"
       ]
     },
     "C02": {
       "report": [
         "docs/verification/WB08-C02-B09-本机契约与采证设计-20261124.md",
-        "docs/verification/WB08-C02-P2-全程事件适配器与分段ACL基线-20261124.md"
+        "docs/verification/WB08-C02-P2-全程事件适配器与分段ACL基线-20261124.md",
+        "docs/verification/WB08-C02-P3-适配器复审与客机B09执行手册-20261125.md",
+        "docs/操作日志.md"
       ],
       "tool": [
         "tools/wb08/b09/verify-postcheck.mjs",
@@ -447,7 +590,8 @@
       ],
       "test": [
         "tests/product/wb08-b09-postcheck.test.mjs",
-        "tests/product/wb08-b09-adapters.test.mjs"
+        "tests/product/wb08-b09-adapters.test.mjs",
+        "tests/product/fixtures/wb08-b09-real-tree.mjs"
       ],
       "artifact": [
         "artifacts/WB-08/r4-round18-20261124-37/state/main/postcheck-final.raw.json"
@@ -457,7 +601,8 @@
       "report": [
         "docs/verification/WB08-C03-环境与界面本机准备-20261124.md",
         "docs/verification/WB08-C03-P3-证据包校验-20261125.md",
-        "docs/verification/WB08-客机串行第1站-环境盘点与B07前置-20261125.md"
+        "docs/verification/WB08-客机串行第1站-环境盘点与B07前置-20261125.md",
+        "docs/verification/WB08-C03-客机拒网与DPI实测结果-20261127.md"
       ],
       "tool": [
         "tools/wb08/c03/verify-evidence-pack.mjs",
@@ -468,28 +613,35 @@
       "test": [
         "tests/product/wb08-c03-evidence-pack.test.mjs",
         "tests/product/wb08-c03-environment-network.test.mjs",
-        "tests/product/wb08-c03-ui-evidence.test.mjs"
+        "tests/product/wb08-c03-ui-evidence.test.mjs",
+        "tests/product/wb08-c03-guest-evidence.test.mjs"
       ],
       "artifact": [
         "artifacts/WB-08/c03-c01-guest-s1-20261125/evidence-manifest.json",
         "artifacts/WB-08/c03-c01-guest-s1-20261125/environment.json",
-        "artifacts/WB-08/c03-c01-guest-s1-20261125/firewall-inspect.json"
+        "artifacts/WB-08/c03-c01-guest-s1-20261125/firewall-inspect.json",
+        "artifacts/WB-08/c03-guest-evidence-20261127/manifest.json",
+        "artifacts/WB-08/c03-guest-evidence-20261127/verification/summary.json",
+        "artifacts/WB-08/c03-guest-evidence-20261127/verification/cli.json"
       ]
     },
     "C04": {
       "report": [
         "docs/verification/WB08-C04-P3-严格G接线与准入工具-20261124.md",
-        "docs/verification/WB08-C04-P4-PaddleOCR门禁落地与前置闭环-20261125.md"
+        "docs/verification/WB08-C04-P4-PaddleOCR门禁落地与前置闭环-20261125.md",
+        "docs/verification/WB08-C04-P5-PaddleOCR正式G控制器与归属接线-20261125.md"
       ],
       "tool": [
         "tools/wb08/c04-formal/preflight.mjs",
         "tools/wb08/c04-formal/formal-g.mjs",
         "tools/wb08/c04-formal/formal-reader.mjs",
-        "tools/wb08/c04-formal/permission-preflight.ps1"
+        "tools/wb08/c04-formal/permission-preflight.ps1",
+        "tools/wb08/c04-formal/paddle-g-controller.mjs"
       ],
       "test": [
         "tests/product/wb08-c04-formal-harness.test.mjs",
-        "tests/product/wb08-c04-preflight.test.mjs"
+        "tests/product/wb08-c04-preflight.test.mjs",
+        "tests/product/wb08-c04-formal-controller.test.mjs"
       ],
       "artifact": [
         "contracts/acceptance/wb08-c04-formal-preflight.json",
@@ -501,7 +653,8 @@
     "C05": {
       "report": [
         "docs/verification/WB08-C05-WB07许可与组成核查-20261125.md",
-        "docs/verification/WB08-C05-P2-候选09交付说明与运维回滚手册草案-20261125.md"
+        "docs/verification/WB08-C05-P2-候选09交付说明与运维回滚手册草案-20261125.md",
+        "docs/verification/WB08-C05-P3-候选09交付索引更新-20261127.md"
       ],
       "tool": [
         "tools/wb08/c05-wb07/audit-license-composition.mjs",

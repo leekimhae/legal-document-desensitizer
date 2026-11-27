@@ -19,7 +19,11 @@ test('Candidate 10 direct WB07 ZIP audit is bound to 5d13edfe..., has 7/7 notice
     (e) => e.role === 'runtime' && !e.path.includes('cryptography/cobblestone') && !e.path.includes('bindings/_rust/cobblestone'),
   );
   assert.deepEqual(runtimeCobbleMammoth, []);
-  assert.equal(audit.legalCounselSignOff, 'PENDING_COUNSEL_SIGNOFF');
+  assert.equal(audit.legalCounselSignOff, 'APPROVED');
+  assert.equal(audit.signOff.signedBy, '李金海Kimhae');
+  assert.equal(audit.signOff.date, '2026-11-27');
+  assert.equal(audit.signOff.releaseDecision, 'APPROVED_FOR_EXTERNAL_RELEASE');
+  assert.equal(audit.signOff.holdLifted, true);
 });
 
 test('MarkItDown SBOM and vulnerability-review match D1 33-package runtime-lock with zero mammoth/cobble', () => {
@@ -41,7 +45,9 @@ test('WB09 Legal Counsel Sign-Off Packet exists and covers all 7 sign-off items 
   assert.ok(existsSync(packetPath), 'Legal counsel sign-off packet must exist');
   const text = readFileSync(packetPath, 'utf8');
   assert.match(text, /5d13edfe9fc1789c9bc58056e2fa23a5e5d4ea429a954f49a9c4ab77f447b6d6/);
-  assert.match(text, /READY FOR LEGAL COUNSEL SIGN-OFF/);
+  assert.match(text, /APPROVED FOR EXTERNAL RELEASE/);
+  assert.match(text, /李金海Kimhae/);
+  assert.match(text, /\[x\] 解除 HOLD，批准候选 10 对外发布/);
   assert.match(text, /PP-OCRv6_small_det/);
   assert.match(text, /msvcp140-\*\.dll/);
   assert.match(text, /OpenSSL 1\.1\.1/);

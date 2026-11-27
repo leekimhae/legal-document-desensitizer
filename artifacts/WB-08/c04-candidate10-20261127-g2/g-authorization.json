@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_C04_FORMAL_G_AUTHORIZATION",
+  "generationId": "c04-candidate10-20261127-g2",
+  "priorRunGeneration": "c04-candidate10-20261127-prep",
+  "repairReason": "Harness-only fix in run-candidate10-formal-g.mjs to match sidecar_worker.py fail-closed case directory layout (<caseId>/01_原始材料/<materialUuid>/<fileUuid>.<fmt> and <caseId>/02_解析中间产物/<jobId>/document.md) and measure prepare-dispatch contention overlap. Zero product code or Candidate 10 ZIP changes.",
+  "authorizedBy": "USER",
+  "authorizedAt": "2026-11-27T21:14:13+08:00",
+  "gAllowed": true,
+  "fullAllowed": false,
+  "candidate": {
+    "id": "paddle-20261127-10",
+    "productCommit": "a0ee8dde",
+    "zipSha256": "5d13edfe9fc1789c9bc58056e2fa23a5e5d4ea429a954f49a9c4ab77f447b6d6",
+    "manifestSha256": "667e7b5eda1e122898a043eacd35c3c7e947fb4a40633fe527c2df577ba7134a"
+  },
+  "limits": {
+    "ordinaryConvertMs": 30000,
+    "ocrInitializeMs": 300000,
+    "cleanupMs": 120000,
+    "outerTimeoutMs": 1020000,
+    "maxStarts": {
+      "init": 1,
+      "g": 1,
+      "full": 0
+    }
+  }
+}

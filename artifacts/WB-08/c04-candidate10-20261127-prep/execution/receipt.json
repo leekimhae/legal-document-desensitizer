@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_C04_FORMAL_G_RECEIPT",
+  "generationId": "c04-candidate10-20261127-prep",
+  "installRoot": "C:\\WB08C10\\中文安装\\CaseRedactor-Paddle",
+  "candidate": {
+    "id": "paddle-20261127-10",
+    "productCommit": "a0ee8dde",
+    "zipSha256": "5d13edfe9fc1789c9bc58056e2fa23a5e5d4ea429a954f49a9c4ab77f447b6d6",
+    "manifestSha256": "667e7b5eda1e122898a043eacd35c3c7e947fb4a40633fe527c2df577ba7134a"
+  },
+  "status": "FORMAL_G_FAILED",
+  "starts": {
+    "init": 1,
+    "g": 1,
+    "full": 0
+  },
+  "totalWallMs": 246138,
+  "limits": {
+    "ordinaryConvertMs": 30000,
+    "ocrInitializeMs": 300000,
+    "cleanupMs": 120000,
+    "outerTimeoutMs": 1020000,
+    "maxStarts": {
+      "init": 1,
+      "g": 1,
+      "full": 0
+    }
+  },
+  "preAcl": {
+    "markitdown": 0,
+    "paddle": 0
+  },
+  "postAcl": {
+    "markitdown": 0,
+    "paddle": 0
+  },
+  "mineru": {
+    "role": "mineru-init",
+    "jobId": "7905ec32-56d1-4fea-86d2-ac3125c8c706",
+    "sid": "S-1-15-2-1051042436-1234310822-2491802210-3573298178-618357423-391398511-563797066",
+    "pid": 6908,
+    "exitCode": 0,
+    "tPreparedNs": "42115870553400",
+    "tCleanedNs": "42160831385200",
+    "totalMs": 181097,
+    "workMs": 28605,
+    "cleanupMs": 15132,
+    "result": {
+      "engine": "mineru",
+      "state": "ready",
+      "device": "cpu",
+      "modelRevision": "56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7",
+      "productionReady": true
+    },
+    "error": null,
+    "cleanedFrame": {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "7905ec32-56d1-4fea-86d2-ac3125c8c706",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    "exitedFrame": {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "exited",
+      "jobId": "7905ec32-56d1-4fea-86d2-ac3125c8c706",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    "stderrTail": ""
+  },
+  "ordinary": [
+    {
+      "role": "ordinary-txt",
+      "jobId": "50c31a71-ed08-4b4a-92a3-c341287859e4",
+      "sid": "S-1-15-2-981526982-389111497-1677344844-2154129825-3869292401-4008560696-381245",
+      "pid": 2500,
+      "exitCode": 0,
+      "tPreparedNs": "42167118403800",
+      "tCleanedNs": "42174514627900",
+      "totalMs": 58081,
+      "workMs": 302,
+      "cleanupMs": 6941,
+      "result": null,
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "操作未能完成。"
+      },
+      "cleanedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "50c31a71-ed08-4b4a-92a3-c341287859e4",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      },
+      "exitedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "exited",
+        "jobId": "50c31a71-ed08-4b4a-92a3-c341287859e4",
+        "exitCode": 2,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "stderrTail": ""
+    },
+    {
+      "role": "ordinary-docx",
+      "jobId": "041981c4-026f-4221-a581-d24518dd7dec",
+      "sid": "S-1-15-2-3656559747-94825366-3792338161-533547636-2185697056-948340098-3580476451",
+      "pid": 1928,
+      "exitCode": 0,
+      "tPreparedNs": "42183533496100",
+      "tCleanedNs": "42191041117600",
+      "totalMs": 16224,
+      "workMs": 105,
+      "cleanupMs": 7325,
+      "result": null,
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "操作未能完成。"
+      },
+      "cleanedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "041981c4-026f-4221-a581-d24518dd7dec",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      },
+      "exitedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "exited",
+        "jobId": "041981c4-026f-4221-a581-d24518dd7dec",
+        "exitCode": 2,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "stderrTail": ""
+    },
+    {
+      "role": "ordinary-html",
+      "jobId": "d6bc4620-9ea9-486b-9255-21ae2d942494",
+      "sid": "S-1-15-2-218553916-1980257286-2283875761-3475645267-4224673950-819502563-3798668803",
+      "pid": 9344,
+      "exitCode": 0,
+      "tPreparedNs": "42200152481400",
+      "tCleanedNs": "42207688471900",
+      "totalMs": 16357,
+      "workMs": 134,
+      "cleanupMs": 7326,
+      "result": null,
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "操作未能完成。"
+      },
+      "cleanedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "d6bc4620-9ea9-486b-9255-21ae2d942494",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      },
+      "exitedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "exited",
+        "jobId": "d6bc4620-9ea9-486b-9255-21ae2d942494",
+        "exitCode": 2,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "stderrTail": ""
+    },
+    {
+      "role": "ordinary-pdf",
+      "jobId": "810fcc3e-0a4a-4906-ab8f-22f55b1d03c1",
+      "sid": "S-1-15-2-3256955341-4158964354-3739980195-3045938725-3225745200-1253206625-2684826746",
+      "pid": 7868,
+      "exitCode": 0,
+      "tPreparedNs": "42217283686800",
+      "tCleanedNs": "42224993740900",
+      "totalMs": 17015,
+      "workMs": 118,
+      "cleanupMs": 7509,
+      "result": null,
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "操作未能完成。"
+      },
+      "cleanedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "cleaned",
+        "jobId": "810fcc3e-0a4a-4906-ab8f-22f55b1d03c1",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      },
+      "exitedFrame": {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "exited",
+        "jobId": "810fcc3e-0a4a-4906-ab8f-22f55b1d03c1",
+        "exitCode": 2,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      "stderrTail": ""
+    }
+  ],
+  "overlaps": [
+    {
+      "role": "ordinary-txt",
+      "overlapMs": 0,
+      "distinctSid": true
+    },
+    {
+      "role": "ordinary-docx",
+      "overlapMs": 0,
+      "distinctSid": true
+    },
+    {
+      "role": "ordinary-html",
+      "overlapMs": 0,
+      "distinctSid": true
+    },
+    {
+      "role": "ordinary-pdf",
+      "overlapMs": 0,
+      "distinctSid": true
+    }
+  ],
+  "hasNaturalOverlapWithDistinctSids": false,
+  "recover": {
+    "sidecar": {
+      "exitCode": 0,
+      "frames": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    "mineru": {
+      "exitCode": 0,
+      "frames": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    }
+  },
+  "checks": {
+    "allOrdinaryPassed": false,
+    "mineruPassed": true,
+    "hasOverlap": false,
+    "cleanAfter": true,
+    "withinOuterTimeout": true
+  }
+}

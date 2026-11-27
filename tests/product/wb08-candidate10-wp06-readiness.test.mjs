@@ -33,13 +33,16 @@ test('WP-06 readiness: ordinary-token permission preflight passed for both MarkI
   }
 });
 
-test('WP-06 readiness: same-version Candidate 10 C01/C02/C03 receipts exist, Formal G passed, and Formal full remains closed', () => {
+test('WP-06 readiness: same-version Candidate 10 C01/C02/C03 receipts exist, Formal G passed, Formal full & WB09 review archived', () => {
   assert.equal(manifest.gates.gAllowed, false);
   assert.equal(manifest.gates.fullAllowed, false);
-  assert.deepEqual(manifest.gates.starts, { init: 1, g: 1, full: 0 });
+  assert.deepEqual(manifest.gates.starts, { init: 1, g: 1, full: 1 });
   assert.equal(manifest.gates.formalGAuthorization, 'COMPLETED_FORMAL_G_PASSED');
-  assert.equal(manifest.gates.formalFullAuthorization, 'PENDING_USER_SINGLE_RUN_APPROVAL');
+  assert.equal(manifest.gates.formalFullAuthorization, 'COMPLETED_WITH_ENGINEERING_GAPS');
+  assert.equal(manifest.gates.wb09IndependentVerdict, 'HOLD');
   assert.equal(existsSync(resolve(ROOT, manifest.gates.formalGReceiptPath)), true, 'Formal G receipt must exist');
+  assert.equal(existsSync(resolve(ROOT, manifest.gates.formalFullReceiptPath)), true, 'Formal full receipt must exist');
+  assert.equal(existsSync(resolve(ROOT, manifest.gates.wb09ReportPath)), true, 'WB09 report must exist');
 
   for (const rel of [
     manifest.sameVersionDependencies.C01.resultPath,

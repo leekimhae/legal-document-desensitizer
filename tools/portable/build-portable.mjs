@@ -162,9 +162,10 @@ export function instructionsText(profile, facts, roles) {
     `解压后整包 ${facts['unpacked-bytes']} 字节，共 ${facts.entries} 个文件。`,
     `按角色分：${breakdown}。`,
     '',
-    '四、硬件需求',
+    '四、硬件与系统运行前置',
     ...P.REQUIREMENTS.map((requirement) => `- ${requirementStatement(requirement, facts)}`
       + (requirement.kind === 'minimum' ? '' : '（此为实测环境，不构成下限）')),
+    '- 系统运行时前置：Windows 10/11 内置 .NET Framework 4.8（用于四个自研原生宿主，不重分发 .NET 运行时）与 Microsoft Visual C++ 2015-2022 Redistributable (x64)。',
     '',
     '五、本包不含什么',
     ...(profile.without.length
@@ -181,6 +182,7 @@ export function instructionsText(profile, facts, roles) {
     '  python-core/        脱敏引擎源码',
     '  out/                应用构建产物',
     '  references/         完整性清单与第三方许可',
+    `  ${P.NOTICE_NAME}  第三方开源软件、模型及运行库许可声明与归属清单`,
     `  tools/              ${P.LAUNCHER_IN_ARCHIVE}（启动脚本本体）`,
     `  ${P.MANIFEST_NAME}  包内每个文件的字节数与 SHA-256，以及整包合计`,
     '',

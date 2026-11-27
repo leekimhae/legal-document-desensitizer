@@ -54,6 +54,7 @@ export const PRODUCT_NAME = '法律文书脱敏助手';
 /** Generated files, all written by the packager at the archive root. */
 export const MANIFEST_NAME = '便携清单.json';
 export const README_NAME = '使用说明.txt';
+export const NOTICE_NAME = 'THIRD-PARTY-NOTICES.md';
 export const LAUNCHER_NAME = 'start-portable.cmd';
 export const SELFCHECK_NAME = '自检.cmd';
 export const APP_MANIFEST_NAME = 'package.json';
@@ -166,6 +167,7 @@ const APP_ROOTS = [
     to: `node_modules/${name}`,
   })),
   { role: 'license', from: 'references/licenses', to: 'references/licenses' },
+  { role: 'license', from: 'references/licenses/THIRD-PARTY-NOTICES.md', to: NOTICE_NAME },
 ];
 
 /**
@@ -176,6 +178,9 @@ const FULL_ONLY_ROOTS = [
   { role: 'runtime', from: '.runtime/markitdown-0.1.7', to: '.runtime/markitdown-0.1.7' },
   { role: 'runtime', from: '.runtime/paddleocr-cpu', to: '.runtime/paddleocr-cpu' },
   { role: 'basis', from: 'references/paddle', to: 'references/paddle' },
+  { role: 'license', from: 'references/markitdown/NOTICE.md', to: 'references/markitdown/NOTICE.md' },
+  { role: 'license', from: 'references/markitdown/sbom.cdx.json', to: 'references/markitdown/sbom.cdx.json' },
+  { role: 'license', from: 'references/markitdown/licenses', to: 'references/markitdown/licenses' },
 ];
 
 export const PROFILES = [
@@ -470,6 +475,7 @@ export const REQUIRED_ENTRIES = [
   APP_MANIFEST_NAME,
   MANIFEST_NAME,
   README_NAME,
+  NOTICE_NAME,
   LAUNCHER_NAME,
   SELFCHECK_NAME,
   LAUNCHER_IN_ARCHIVE,

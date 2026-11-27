@@ -1,0 +1,187 @@
+{
+    "schemaVersion":  1,
+    "plan":  {
+                 "runId":  "85949262-7566-4c6e-8416-e275bcdffc4f",
+                 "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                 "installRoot":  "C:\\WB08C03\\app",
+                 "manifestSha256":  "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03",
+                 "specs":  [
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-01",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\runtime\\electron\\electron.exe",
+                                   "relativePath":  "runtime/electron/electron.exe",
+                                   "bytes":  245289472,
+                                   "sha256":  "11246b242f4fb967283b6d50d5800fa30e7c3f43d47353a6d20fc8d6ac07b87f"
+                               },
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-02",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\.runtime\\python\\python.exe",
+                                   "relativePath":  ".runtime/python/python.exe",
+                                   "bytes":  104952,
+                                   "sha256":  "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+                               },
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-03",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\.runtime\\paddleocr-cpu\\python\\python.exe",
+                                   "relativePath":  ".runtime/paddleocr-cpu/python/python.exe",
+                                   "bytes":  103192,
+                                   "sha256":  "3cce33d75d6fdae4e004d0bdf149320b3147482a9caf370079dcb9c191a1b260"
+                               },
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-04",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\out\\native\\MineruHost.exe",
+                                   "relativePath":  "out/native/MineruHost.exe",
+                                   "bytes":  66560,
+                                   "sha256":  "8a4d0590f6ece24d3a913457a3f3c6bd00d7f714ba46ac8b7a87cb22087a9914"
+                               },
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-05",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\out\\native\\SidecarHost.exe",
+                                   "relativePath":  "out/native/SidecarHost.exe",
+                                   "bytes":  78848,
+                                   "sha256":  "462a298145965df6065f6c4f2969203c1f8a77f0fbcdab524f2dfc4025cd7a22"
+                               },
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-06",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\out\\native\\PathBroker.exe",
+                                   "relativePath":  "out/native/PathBroker.exe",
+                                   "bytes":  41984,
+                                   "sha256":  "610d07fd6e84dade70d7ce2ada96c76d4cab65ac26e59676980a9bcf46202962"
+                               },
+                               {
+                                   "name":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f-07",
+                                   "group":  "WB08-C03-C09-8594926275664c6e8416e275bcdffc4f",
+                                   "program":  "C:\\WB08C03\\app\\out\\native\\SecretPrompt.exe",
+                                   "relativePath":  "out/native/SecretPrompt.exe",
+                                   "bytes":  10752,
+                                   "sha256":  "16bbcdfb1cf429fb50a5c84504dc9cffd296578199b07b21db5b1fd3cab4c1a6"
+                               }
+                           ]
+             },
+    "observedAtUtc":  "2026-11-27T01:53:01.6261533Z",
+    "configuration":  {
+                          "status":  "RULES_ABSENT",
+                          "profiles":  [
+                                           {
+                                               "Name":  "Domain",
+                                               "Enabled":  "True",
+                                               "AllowLocalFirewallRules":  "True",
+                                               "DefaultOutboundAction":  "Allow"
+                                           },
+                                           {
+                                               "Name":  "Private",
+                                               "Enabled":  "True",
+                                               "AllowLocalFirewallRules":  "True",
+                                               "DefaultOutboundAction":  "Allow"
+                                           },
+                                           {
+                                               "Name":  "Public",
+                                               "Enabled":  "True",
+                                               "AllowLocalFirewallRules":  "True",
+                                               "DefaultOutboundAction":  "Allow"
+                                           }
+                                       ],
+                          "stores":  {
+                                         "PersistentStore":  [
+
+                                                             ],
+                                         "ActiveStore":  [
+
+                                                         ]
+                                     },
+                          "attempted":  [
+
+                                        ]
+                      },
+    "actualNetwork":  {
+                          "status":  "NETWORK_UNVERIFIED",
+                          "programs":  [
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\runtime\\electron\\electron.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "DIRECT_SEND_NOT_OBSERVED"
+                                           },
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\.runtime\\python\\python.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "DIRECT_SEND_NOT_OBSERVED"
+                                           },
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\.runtime\\paddleocr-cpu\\python\\python.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "DIRECT_SEND_NOT_OBSERVED"
+                                           },
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\out\\native\\MineruHost.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "NATIVE_NO_DIRECT_SEND_TESTED"
+                                           },
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\out\\native\\SidecarHost.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "NATIVE_NO_DIRECT_SEND_TESTED"
+                                           },
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\out\\native\\PathBroker.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "NATIVE_NO_DIRECT_SEND_TESTED"
+                                           },
+                                           {
+                                               "processPath":  "C:\\WB08C03\\app\\out\\native\\SecretPrompt.exe",
+                                               "processId":  null,
+                                               "endpoint":  null,
+                                               "observedAtUtc":  null,
+                                               "rawError":  null,
+                                               "wfpEvent":  null,
+                                               "ruleReadbackReference":  null,
+                                               "status":  "NETWORK_UNVERIFIED",
+                                               "boundary":  "NATIVE_NO_DIRECT_SEND_TESTED"
+                                           }
+                                       ]
+                      },
+    "operation":  "Inspect",
+    "machine":  "DESKTOP-NTBK127",
+    "exitCode":  0
+}

@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "runId": "85949262-7566-4c6e-8416-e275bcdffc4f",
+  "machine": "DESKTOP-NTBK127",
+  "plan": "A",
+  "startedAtUtc": "2026-11-27T01:29:55.106Z",
+  "endedAtUtc": "2026-11-27T02:08:28.111Z",
+  "installRoot": "C:\\WB08C03\\app",
+  "runRoot": "C:\\WB08C03\\中文合成案",
+  "chineseInstallation": "KNOWN_LIMITATION_ORIGINAL_REQUIREMENT_UNMET",
+  "originalRequirementMet": false,
+  "files": [
+    {
+      "id": "absence",
+      "role": "raw",
+      "path": "absence.json",
+      "bytes": 12471,
+      "sha256": "cb21865bae3d2b45f03317950f3202edb748254ab8e8a87f282b8629bb98b830"
+    },
+    {
+      "id": "after-state",
+      "role": "raw",
+      "path": "after-state.json",
+      "bytes": 7891,
+      "sha256": "ff9081f9c857d3ba42eec94d17dac7567b10cf81b77f739f393aa75b046cd939"
+    },
+    {
+      "id": "apply",
+      "role": "networkApply",
+      "path": "apply.json",
+      "bytes": 122942,
+      "sha256": "5b9a44ea53849f0ce5cd18ed7b130820e1d12b66ca7a6526a19a8c8dcc51844e"
+    },
+    {
+      "id": "before-state",
+      "role": "raw",
+      "path": "before-state.json",
+      "bytes": 7892,
+      "sha256": "d5ea16a5879f75b8f115c0b423d4585a9455a42994f68c13ec8bbc88973b3a5a"
+    },
+    {
+      "id": "before-wait",
+      "role": "raw",
+      "path": "before-wait.json",
+      "bytes": 440,
+      "sha256": "ce1cd13793cd2841b6ea43956f107985591d9d66d1edce812958ad06e671def0"
+    },
+    {
+      "id": "bridge",
+      "role": "raw",
+      "path": "bridge.json",
+      "bytes": 161,
+      "sha256": "af1f2adf3c2de71e58c4eb65f87fa6e952fc2102a85069f33f436d3e4cf26c79"
+    },
+    {
+      "id": "bridge-cleanup",
+      "role": "raw",
+      "path": "bridge-cleanup.json",
+      "bytes": 456,
+      "sha256": "f1957be8ba451b0b0edf178c971587098faccaf05648a5269c8ff941015ad170"
+    },
+    {
+      "id": "c03-firewall-receipt",
+      "role": "networkOwnership",
+      "path": "c03-firewall-receipt.json",
+      "bytes": 260,
+      "sha256": "ac25d82b1ebefd18859903f1fcb196f0a45f162ffa965202fab5668e0eb7e8ed"
+    },
+    {
+      "id": "candidate",
+      "role": "candidate",
+      "path": "candidate.json",
+      "bytes": 3930,
+      "sha256": "42909b7c42a21c7ff5db0612663f06cd7255e906b30964a2b6f5b5ca6c1ad49c"
+    },
+    {
+      "id": "display-final-display",
+      "role": "display",
+      "path": "display-final-display.json",
+      "bytes": 420,
+      "sha256": "05ca5db684d1c84d47e1dcb905588e8d9288ad2585e906e065b493a21fa15640"
+    },
+    {
+      "id": "display-final-result",
+      "role": "raw",
+      "path": "display-final-result.json",
+      "bytes": 238,
+      "sha256": "d738f284a7d89a12980360ee8dda54ce7e44e6b1fb1d206f708d8d45668209f3"
+    },
+    {
+      "id": "display-target-display",
+      "role": "raw",
+      "path": "display-target-display.json",
+      "bytes": 420,
+      "sha256": "fd225e2692954f1811897be0df2a630759e53b8c9339ad01396eac216cf972be"
+    },
+    {
+      "id": "display-target-result",
+      "role": "raw",
+      "path": "display-target-result.json",
+      "bytes": 239,
+      "sha256": "9a60e9f0577cf591dbe1d0bb65ddd6e6ec570d57ac218d393c302d3011df4b3f"
+    },
+    {
+      "id": "dpi-job",
+      "role": "raw",
+      "path": "dpi-job.json",
+      "bytes": 91,
+      "sha256": "717ebd62c01e92c7c327b282980ca418dbd2ea84869929b2ca56c0b33c22504a"
+    },
+    {
+      "id": "dpi-matrix",
+      "role": "raw",
+      "path": "dpi-matrix.json",
+      "bytes": 1860,
+      "sha256": "7fea4bd1751c73e1d3e09e7c463b29a23b9598fd1827ee2dd64f61b5fc076603"
+    },
+    {
+      "id": "dpi-setup",
+      "role": "raw",
+      "path": "dpi-setup.json",
+      "bytes": 258,
+      "sha256": "16bc29fd34521ba93998d1bf54b32eb6603ee6e110f9071ddc5824a77469bb72"
+    },
+    {
+      "id": "environment",
+      "role": "environment",
+      "path": "environment.json",
+      "bytes": 8976,
+      "sha256": "e6f2ff9901fa375cc95087fc0c3ffd67e7f09ac2aeef4ceeaadc7dfe1a038737"
+    },
+    {
+      "id": "execution-methods",
+      "role": "raw",
+      "path": "execution-methods.json",
+      "bytes": 14408,
+      "sha256": "23ecbae02539ab1e99b0c1173306d4bd024e6802b85e1f2eed7e2bc30f8e528e"
+    },
+    {
+      "id": "firewall-final",
+      "role": "raw",
+      "path": "firewall-final.json",
+      "bytes": 656,
+      "sha256": "dc06e2cf9b682960fb28d7efcda2ce1dcc8ae201080496615d4caa2df39e21d5"
+    },
+    {
+      "id": "firewall-job",
+      "role": "raw",
+      "path": "firewall-job.json",
+      "bytes": 280,
+      "sha256": "12c0eee295ab505f12e5a1a2e2a1e519ce11a9bc8d44b47ec09cf45fbcdb3a1d"
+    },
+    {
+      "id": "guest-after",
+      "role": "raw",
+      "path": "guest-after.json",
+      "bytes": 52993,
+      "sha256": "68685eca680259d8f9b0d5f4a330d9ed0c032c2af9f42782b6f9e923e4f7aa44"
+    },
+    {
+      "id": "guest-before",
+      "role": "raw",
+      "path": "guest-before.json",
+      "bytes": 52993,
+      "sha256": "aa7be1b334993e3fb3d6cc09ed143a49f3749d3740d91cecd6a4cca5bef4eb03"
+    },
+    {
+      "id": "host-after",
+      "role": "raw",
+      "path": "host-after.json",
+      "bytes": 1564,
+      "sha256": "bee14212ec62b7566a2e4b7b318d85de668ab6a32268f1a3a94665ad219493c4"
+    },
+    {
+      "id": "host-before",
+      "role": "raw",
+      "path": "host-before.json",
+      "bytes": 1564,
+      "sha256": "bee14212ec62b7566a2e4b7b318d85de668ab6a32268f1a3a94665ad219493c4"
+    },
+    {
+      "id": "inspect",
+      "role": "networkInspect",
+      "path": "inspect.json",
+      "bytes": 12471,
+      "sha256": "8e38ec1a9cd5a8f2614a47187aa320e2842b47d8bc042451fb1afa79dd36004e"
+    },
+    {
+      "id": "intermediate-index",
+      "role": "raw",
+      "path": "intermediate-index.json",
+      "bytes": 7733,
+      "sha256": "ab6c43199e3bb8013bedcb0e23f158213a56ee4f3002ef72cf28307d1f805bb2"
+    },
+    {
+      "id": "inventory-display",
+      "role": "display",
+      "path": "inventory-display.json",
+      "bytes": 420,
+      "sha256": "6c9b9f33d863754e07e4a2812a75f7056203bf6c3d314f1d5af7ecb564b00aa3"
+    },
+    {
+      "id": "inventory-result",
+      "role": "raw",
+      "path": "inventory-result.json",
+      "bytes": 234,
+      "sha256": "242655e6656c091b323bcf44e64d1173c43fd4247e479dbadfffe4f3173c64c0"
+    },
+    {
+      "id": "inventory-task",
+      "role": "raw",
+      "path": "inventory-task.json",
+      "bytes": 91,
+      "sha256": "7bf0a80e885f15ddc000bf58f74440cc23d217e0baf6b6cbf74985481c479d39"
+    },
+    {
+      "id": "measurement-index",
+      "role": "raw",
+      "path": "measurement-index.json",
+      "bytes": 11857,
+      "sha256": "f403be1793bab821f486f05a997ec383f75fed5f5ccc07b375d443e6598652e5"
+    },
+    {
+      "id": "ownership-readback",
+      "role": "raw",
+      "path": "ownership-readback.json",
+      "bytes": 4313,
+      "sha256": "16c3d6c71151b3077e10fea78eb5cd8198102f36e5b8784101e3dc79fab7db75"
+    },
+    {
+      "id": "preflight",
+      "role": "raw",
+      "path": "preflight.json",
+      "bytes": 381,
+      "sha256": "cfe29545c3c34da74f1a6f1e5b67271e2110aabe634c0642be5361079a68dc96"
+    },
+    {
+      "id": "prepare",
+      "role": "raw",
+      "path": "prepare.json",
+      "bytes": 285,
+      "sha256": "bb534b10b758734d00bdc2923a6100d3061728651c3f0aaed4f118b9e759a5b8"
+    },
+    {
+      "id": "probe-result",
+      "role": "raw",
+      "path": "probe-result.json",
+      "bytes": 230,
+      "sha256": "822d7eb5dd5ecc962ba2b6e201cb465b6ca58bcf381b9f46401becc2debad12c"
+    },
+    {
+      "id": "progress-before",
+      "role": "raw",
+      "path": "progress-before.json",
+      "bytes": 438,
+      "sha256": "5db0cfe22962608bc4d178dc70d8c529d67bf273895875a82e9d1147382fcd6d"
+    },
+    {
+      "id": "progress-before2",
+      "role": "raw",
+      "path": "progress-before2.json",
+      "bytes": 438,
+      "sha256": "5db0cfe22962608bc4d178dc70d8c529d67bf273895875a82e9d1147382fcd6d"
+    },
+    {
+      "id": "readback-after",
+      "role": "networkReadback",
+      "path": "readback-after.json",
+      "bytes": 121050,
+      "sha256": "f7d528ceec961bb2b3b1a18e4100b716190427ecfc63e7b217f77f387d583a5c"
+    },
+    {
+      "id": "readback-before",
+      "role": "networkReadback",
+      "path": "readback-before.json",
+      "bytes": 121050,
+      "sha256": "0c1e75524b3761eb75507314bbb579bb3e9ce94de26aeca3584fdacfe7c615f3"
+    },
+    {
+      "id": "restore",
+      "role": "networkRestore",
+      "path": "restore.json",
+      "bytes": 14394,
+      "sha256": "1e1c320e09b122514d4a681e0d78d4a9b0a952c93e3b399a34a38ba20f1d64ea"
+    },
+    {
+      "id": "run",
+      "role": "raw",
+      "path": "run.json",
+      "bytes": 80,
+      "sha256": "7a142bee26388c8045352d6379b58c622e7081cecbca0197bf3a290077c40e53"
+    },
+    {
+      "id": "snapshot-progress-3",
+      "role": "raw",
+      "path": "snapshot-progress-3.json",
+      "bytes": 435,
+      "sha256": "89154984369b3ac0b0fa80bf790039ea8e312bc8c4cfd1caa22b534f00013193"
+    },
+    {
+      "id": "snapshot-progress-4",
+      "role": "raw",
+      "path": "snapshot-progress-4.json",
+      "bytes": 431,
+      "sha256": "529b9d296339658e57b5d3af0bbd08a8d3ea2ac47e4a30177746511989ceef3c"
+    },
+    {
+      "id": "socket-electron",
+      "role": "raw",
+      "path": "socket-electron.json",
+      "bytes": 683,
+      "sha256": "aa837b54db018814b5ac242f18e523f1d4430ef597be2d472e73038172763d71"
+    },
+    {
+      "id": "socket-markitdown",
+      "role": "raw",
+      "path": "socket-markitdown.json",
+      "bytes": 801,
+      "sha256": "6236f44a1f3c74b0e88b29c38e290b6b35d0249beebc967452125f6b9975881a"
+    },
+    {
+      "id": "socket-paddleocr",
+      "role": "raw",
+      "path": "socket-paddleocr.json",
+      "bytes": 833,
+      "sha256": "99fc17f86801799abe8844697c9267de38407c3d45b48d661d5d1618978b10f5"
+    },
+    {
+      "id": "raw-electron",
+      "role": "raw",
+      "path": "raw-electron.json",
+      "bytes": 477,
+      "sha256": "7a36cb57792acef9656b92587ba14456c0c25afb6e1e1e1ee26e1650fdb36b3f"
+    },
+    {
+      "id": "raw-markitdown",
+      "role": "raw",
+      "path": "raw-markitdown.json",
+      "bytes": 508,
+      "sha256": "5961773eb8c32eaa1d6a9871e80f10e02e98084a3c156a2eb449ca76d4fd12c5"
+    },
+    {
+      "id": "raw-paddleocr",
+      "role": "raw",
+      "path": "raw-paddleocr.json",
+      "bytes": 523,
+      "sha256": "62d5018f6d2e0fa87a8901d25543090c2dccaa5b03de153bf36c4ad9be121926"
+    },
+    {
+      "id": "actual-network",
+      "role": "actualNetwork",
+      "path": "actual-network.json",
+      "bytes": 2295,
+      "sha256": "0f9be106c1ab85157022c511ba82d41c5853146fcca7f0d0450006d97ed72664"
+    },
+    {
+      "id": "display-125",
+      "role": "display",
+      "path": "display-125.json",
+      "bytes": 314,
+      "sha256": "dbb06a108bc2d9d48084b9f3c8afa5d4cc87f744a0048cb1e044116fde40daef"
+    },
+    {
+      "id": "display-150",
+      "role": "display",
+      "path": "display-150.json",
+      "bytes": 335,
+      "sha256": "ddfed8e3d1504a370b7048df27a583aba8a9dfd009633220a26ce65a7624fb8a"
+    },
+    {
+      "id": "protection-comparison",
+      "role": "raw",
+      "path": "protection-comparison.json",
+      "bytes": 269,
+      "sha256": "970dc0fccc711e330737bd5f90a1669c6f95a4ff6aff8257ffba3c0133bfebce"
+    }
+  ],
+  "matrix": [
+    {
+      "scale": 125,
+      "size": "960x640",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "PHYSICAL_SCREEN_TOO_SMALL",
+      "displayRef": "display-125",
+      "requiredPhysical": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "scale": 125,
+      "size": "1366x768",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "PHYSICAL_SCREEN_TOO_SMALL",
+      "displayRef": "display-125",
+      "requiredPhysical": {
+        "width": 1708,
+        "height": 960
+      }
+    },
+    {
+      "scale": 125,
+      "size": "1920x1080",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "PHYSICAL_SCREEN_TOO_SMALL",
+      "displayRef": "display-125",
+      "requiredPhysical": {
+        "width": 2400,
+        "height": 1350
+      }
+    },
+    {
+      "scale": 150,
+      "size": "960x640",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "PHYSICAL_SCREEN_TOO_SMALL",
+      "displayRef": "display-150",
+      "requiredPhysical": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "scale": 150,
+      "size": "1366x768",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "PHYSICAL_SCREEN_TOO_SMALL",
+      "displayRef": "display-150",
+      "requiredPhysical": {
+        "width": 2049,
+        "height": 1152
+      }
+    },
+    {
+      "scale": 150,
+      "size": "1920x1080",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "PHYSICAL_SCREEN_TOO_SMALL",
+      "displayRef": "display-150",
+      "requiredPhysical": {
+        "width": 2880,
+        "height": 1620
+      }
+    }
+  ]
+}

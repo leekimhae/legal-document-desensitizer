@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "paddle-20261127-10",
+  "branch": "codex/candidate-10-wb09-release",
+  "productCommit": "bac92d05",
+  "builtAt": "2026-11-27",
+  "zipPath": "releases/candidate-10/PaddleOCR-offline-candidate-10.zip",
+  "zipBytes": 554426991,
+  "zipSha256": "46ccff2ce3483c5361f9255c790ef7a7315a1cb667a47a7f5d15ace446ce73bd",
+  "manifestSha256": "a9a5786d4782e3a3f018054440aba65685859ca71e2913f168eae1dc8644d991",
+  "declaredEntries": 20798,
+  "declaredBytes": 1395164989,
+  "runtime": {
+    "electron": "44.1.1",
+    "python": "3.12.10",
+    "paddlePython": "3.10.11"
+  },
+  "closedInBuild": {
+    "wp01NoticesShipped": true,
+    "wp02B09PreAclHook": true,
+    "wp03LongPathAwareAndChineseRoot": true,
+    "wp04ProductionOfflineOcrPolicy": true,
+    "d1CobbleMammothRemoved": true,
+    "d1SingleDeduplicatedPdfiumSha256": "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29"
+  },
+  "pendingGuestAndFormalGates": [
+    "WP-05: Guest C01 B07 re-verification on Candidate 10",
+    "WP-05: Guest C02 B09 two-Main serial postcheck on Candidate 10",
+    "WP-05: Guest C03 Host-Only firewall rejection, 6-cell DPI (2880x1620), launch/auxiliary, clean user, and Chinese install root",
+    "WP-06: Formal G -> Formal full -> Independent WB09 final review & sign-off"
+  ]
+}

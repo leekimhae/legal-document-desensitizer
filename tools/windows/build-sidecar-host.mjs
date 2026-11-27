@@ -37,6 +37,7 @@ export function sidecarIntegrityInputs(rootDir = root) {
   // it is here and the rest of `python-core` is not: this is the reach WB-02 added,
   // not a general widening.
   const trusted = ['references/runtime/python-3.12.10-embed-amd64.files.json', 'references/markitdown/runtime-lock.json',
+    'python-core/desensitizer_core/docx_ooxml.py',
     'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/markitdown_adapter.py',
     'python-core/desensitizer_core/markitdown_runtime.py', 'python-core/desensitizer_core/stdio_runtime.py',
     ...pythonModules('python-core/desensitizer_core/sensitive', rootDir),

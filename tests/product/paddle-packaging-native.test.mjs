@@ -86,7 +86,7 @@ test('native builders derive the initialized model revision from the reviewed Pa
   for (const path of TRUSTED_OCR) put(root, path);
   put(root, 'references/paddle/runtime-lock.json', JSON.stringify({ modelRevision: REVISION }));
   for (const path of ['references/runtime/python-3.12.10-embed-amd64.files.json',
-    'references/markitdown/runtime-lock.json', `${CORE}/markitdown_adapter.py`, `${CORE}/markitdown_runtime.py`,
+    'references/markitdown/runtime-lock.json', `${CORE}/docx_ooxml.py`, `${CORE}/markitdown_adapter.py`, `${CORE}/markitdown_runtime.py`,
     `${CORE}/sensitive/example.py`, `${CORE}/publish/example.py`]) put(root, path);
   const ocr = mineruBuilder.mineruIntegrityInputs(root);
   const ordinary = sidecarBuilder.sidecarIntegrityInputs(root);

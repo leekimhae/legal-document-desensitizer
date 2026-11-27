@@ -52,11 +52,12 @@ This application incorporates third-party open-source software, pre-trained mode
   - `.runtime/markitdown-0.1.7/onnxruntime/LICENSE`
   - `.runtime/markitdown-0.1.7/onnxruntime/ThirdPartyNotices.txt`
 
-### 2.5 PDFium & pypdfium2
+### 2.5 PDFium & pypdfium2 (Single Deduplicated Version: 5.15.2 / PDFium 159.0.8149.0)
 - **License**: `pypdfium2` (BSD-3-Clause / Apache-2.0); PDFium (BSD-3-Clause) and bundled third-party dependency licenses (`BUILD_LICENSES/` including ICU, FreeType, libjpeg-turbo/IJG, OpenJPEG, LCMS, libpng, libtiff, zlib, abseil, agg23, fast_float, simdutf, llvm-libc, etc.).
 - **Shipped Notices**:
-  - `.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/` (when present)
-  - `.runtime/paddleocr-cpu/python/Lib/site-packages/pypdfium2-5.15.2.dist-info/licenses/` (when present)
+  - `.runtime/markitdown-0.1.7/pypdfium2-5.15.2.dist-info/licenses/` (37 files)
+  - `.runtime/paddleocr-cpu/python/Lib/site-packages/pypdfium2-5.15.2.dist-info/licenses/` (37 files)
+- **Note**: Both runtimes share the identical `pypdfium2 5.15.2 / PDFium 159.0.8149.0` binary (SHA-256 `42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29`); Python `mammoth` and `cobble` have been removed in favor of first-party pure-Python OOXML conversion (`docx_ooxml.py`).
 
 ---
 

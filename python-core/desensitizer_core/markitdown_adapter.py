@@ -21,6 +21,7 @@ import zipfile
 import unicodedata
 from urllib.parse import urlsplit
 
+from .docx_ooxml import docx_to_html
 from .markitdown_runtime import RUNTIME, RuntimeIntegrityError, activate_runtime, safe_relative
 
 MAX_INPUT_BYTES = 32 * 1024 * 1024
@@ -28,7 +29,7 @@ MAX_OUTPUT_BYTES = 32 * 1024 * 1024
 MAX_DOCX_MEMBERS = 2048
 MAX_DOCX_EXPANDED = 64 * 1024 * 1024
 MAX_DOCX_RATIO = 200
-ADAPTER_VERSION = "markitdown-0.1.7/t03.4-v1"
+ADAPTER_VERSION = "markitdown-0.1.7/c10-ooxml-v1"
 FORMATS = ("docx", "txt", "html", "pdf")
 _NAMESPACE = "_case_markitdown_017"
 
@@ -46,8 +47,7 @@ def _load_converters():
             sys.modules[name] = package
     stream_info = importlib.import_module(_NAMESPACE + "._stream_info").StreamInfo
     classes = {}
-    for kind, module, name in [("docx", "_docx_converter", "DocxConverter"),
-                              ("txt", "_plain_text_converter", "PlainTextConverter"),
+    for kind, module, name in [("txt", "_plain_text_converter", "PlainTextConverter"),
                               ("html", "_html_converter", "HtmlConverter"),
                               ("pdf", "_pdf_converter", "PdfConverter")]:
         classes[kind] = getattr(importlib.import_module(_NAMESPACE + ".converters." + module), name)
@@ -319,8 +319,13 @@ def convert_document(data: bytes, format: str) -> ConversionResult:
         charset = None
         quality = None
         conversion_data = data
+        converter_format = format
         if format == "docx":
             _preflight_docx(data)
+            html_text = docx_to_html(data)
+            conversion_data = html_text.encode('utf-8')
+            charset = 'utf-8'
+            converter_format = 'html'
         elif format == "pdf":
             if not data.startswith(b"%PDF-"):
                 raise AdapterError("INVALID_DOCUMENT")
@@ -334,8 +339,8 @@ def convert_document(data: bytes, format: str) -> ConversionResult:
             # Canonical bytes prevent BeautifulSoup from guessing/replacing characters.
             conversion_data = decoded.encode('utf-8')
             charset = 'utf-8'
-        converter = converters[format]()
-        info = StreamInfo(extension="." + format, charset=charset)
+        converter = converters[converter_format]()
+        info = StreamInfo(extension="." + converter_format, charset=charset)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             try:

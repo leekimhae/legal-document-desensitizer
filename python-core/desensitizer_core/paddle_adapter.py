@@ -353,13 +353,22 @@ def _load_client(lock):
     if (paddle.__version__ != '3.3.1' or paddle.is_compiled_with_cuda()
             or paddleocr.__version__ != '3.7.0' or version('paddlex') != '3.7.2'):
         raise PaddleError('RUNTIME_INTEGRITY')
-    return paddleocr.PaddleOCR(
-        text_detection_model_name=_MODELS['det'], text_detection_model_dir=paths['det'],
-        text_recognition_model_name=_MODELS['rec'], text_recognition_model_dir=paths['rec'],
-        textline_orientation_model_name=_MODELS['cls'], textline_orientation_model_dir=paths['cls'],
-        use_doc_orientation_classify=False, use_doc_unwarping=False,
-        use_textline_orientation=True, device='cpu', engine='paddle_static',
-        enable_mkldnn=False, cpu_threads=4)
+    previous_cwd = os.getcwd()
+    try:
+        if not all(v.isascii() for v in paths.values()):
+            os.chdir(str(RUNTIME / 'models'))
+            effective = {k: Path(v).name for k, v in paths.items()}
+        else:
+            effective = paths
+        return paddleocr.PaddleOCR(
+            text_detection_model_name=_MODELS['det'], text_detection_model_dir=effective['det'],
+            text_recognition_model_name=_MODELS['rec'], text_recognition_model_dir=effective['rec'],
+            textline_orientation_model_name=_MODELS['cls'], textline_orientation_model_dir=effective['cls'],
+            use_doc_orientation_classify=False, use_doc_unwarping=False,
+            use_textline_orientation=True, device='cpu', engine='paddle_static',
+            enable_mkldnn=False, cpu_threads=4)
+    finally:
+        os.chdir(previous_cwd)
 
 
 def initialize(progress):

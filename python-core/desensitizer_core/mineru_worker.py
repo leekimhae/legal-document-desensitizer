@@ -20,7 +20,7 @@ _IDENTITY = {'protocolVersion', 'requestId', 'caseId', 'jobId'}
 _ERRORS = {'PROTOCOL_ERROR': '通信协议校验失败。', 'INTERNAL_ERROR': '操作未能完成。',
     'CANCELLED': '操作已取消。', 'TIMEOUT': '操作已超时。', 'RUNTIME_INTEGRITY': '运行环境完整性校验失败。',
     'MODEL_LOAD_FAILED': '模型加载失败。', 'ISOLATION_REQUIRED': '缺少必要的进程隔离。', 'MEMORY_LIMIT': '运行内存不足。'}
-_READY = {'engine': 'mineru', 'state': 'ready', 'device': 'cpu', 'productionReady': False}
+_READY = {'engine': 'mineru', 'state': 'ready', 'device': 'cpu'}
 
 
 def initialize(progress):
@@ -217,9 +217,10 @@ def run_worker(input_stream, output_stream):
         value = initialize(progress)
         with lock:
             check()
-            if (type(value) is not dict or set(value) != set(_READY) | {'modelRevision'}
+            if (type(value) is not dict or set(value) != set(_READY) | {'modelRevision', 'productionReady'}
                     or any(type(value[key]) is not type(expected) or value[key] != expected
                         for key, expected in _READY.items())
+                    or type(value['productionReady']) is not bool
                     or type(value['modelRevision']) is not str
                     or not re.fullmatch(r'[a-f0-9]{64}', value['modelRevision'])):
                 raise WorkerError('INTERNAL_ERROR')
@@ -241,7 +242,7 @@ def run_worker(input_stream, output_stream):
                     or type(value.get('pageCount')) is not int or not 1 <= value['pageCount'] <= 20
                     or not quality_ok
                     or value['quality']['pageCount'] != value['pageCount']
-                    or value.get('productionReady') is not False):
+                    or type(value.get('productionReady')) is not bool):
                 raise WorkerError('INTERNAL_ERROR')
             final_stage = 'complete'
             result = value

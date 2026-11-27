@@ -166,7 +166,7 @@ public static class SidecarHost {
             security.AddAccessRule(new FileSystemAccessRule(Sid,FileSystemRights.ReadAndExecute|FileSystemRights.Synchronize,AccessControlType.Allow));}
         if(directory)Directory.SetAccessControl(path,(DirectorySecurity)security);else File.SetAccessControl(path,(FileSecurity)security);
     }
-    static void SetRoots(Dictionary<string,object> d) {Install=Canonical(Text(d,"installRoot"));Recovery=Canonical(Text(d,"recoveryRoot"));if(IsMineru&&!Regex.IsMatch(Install,@"^[\x20-\x7e]+$"))Fail("HOST_PATH");PinDirectories(Install);PinDirectories(Recovery);}
+    static void SetRoots(Dictionary<string,object> d) {Install=Canonical(Text(d,"installRoot"));Recovery=Canonical(Text(d,"recoveryRoot"));PinDirectories(Install);PinDirectories(Recovery);}
     static string InstallKey(){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(Install.ToUpperInvariant()))).Replace("-","");}
     static void RuntimeAcl(bool remove){using(var mutex=new Mutex(false,"Global\\CaseRedactor.SidecarAcl")){bool held=false;try{try{held=mutex.WaitOne(60000);}catch(AbandonedMutexException){held=true;}if(!held)Fail("HOST_BUSY");foreach(string target in Targets)Acl(target,remove);}finally{if(held)mutex.ReleaseMutex();}}}
     static void Prepare(Dictionary<string,object> d) {

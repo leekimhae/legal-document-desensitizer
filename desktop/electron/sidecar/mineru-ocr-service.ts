@@ -23,7 +23,10 @@ import {cleanDocumentFailures} from './document-failures.ts';
 function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
 
 const inputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,timeoutMs:z.number().int().min(1).max(840000).default(840000)});
-const policySchema=z.strictObject({schemaVersion:z.literal(1),scope:z.literal('synthetic-ocr-only'),productionReady:z.literal(false),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).min(1).max(100)});
+const policySchema=z.discriminatedUnion('scope',[
+ z.strictObject({schemaVersion:z.literal(1),scope:z.literal('synthetic-ocr-only'),productionReady:z.literal(false),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).min(1).max(100)}),
+ z.strictObject({schemaVersion:z.literal(1),scope:z.literal('production-offline-ocr'),productionReady:z.literal(true),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).max(0)}),
+]);
 type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onStarted?:(pid:number)=>void;expectedSource?:ParsingSource};
 type Result=z.infer<typeof ocrResultSchema>;
 type ReceiptBinding={workspaceId:string;materialId:string;jobId:string};
@@ -110,7 +113,7 @@ export class MineruOcrService {
    if(!material||!material.path.toLowerCase().endsWith('.pdf'))throw new SidecarError('FORBIDDEN');
    assertParsingSource(material,options.expectedSource);
    const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/paddle/ocr-policy.json'),'utf8')));
-   if(!policy.allowedSourceSha256.includes(material.sha256))throw new SidecarError('FORBIDDEN');
+   if(policy.scope==='synthetic-ocr-only'&&!policy.allowedSourceSha256.includes(material.sha256))throw new SidecarError('FORBIDDEN');
    if(options.signal.aborted)throw new SidecarError('CANCELLED');
    diagnosticPhase='main-grant';note('main-grant','started');
    const grant=await grants.grantModule(binding,[input.materialId],660000);grantId=grant.id;note('main-grant','passed');diagnosticPhase='main-bind-output';note('main-bind-output','started');

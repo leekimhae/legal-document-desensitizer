@@ -1,0 +1,90 @@
+{
+  "exitCode": 2,
+  "frames": [
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "prepared",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "sid": "S-1-15-2-1183750237-2032072964-3261722013-1601775343-1206827748-312592002-312875425"
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "started",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "pid": 4324
+    },
+    {
+      "protocolVersion": 1,
+      "requestId": "6a7da96d-09e8-4586-9c96-9e2579e2c187",
+      "caseId": "66c26fa1-23e2-462f-9f8c-3470338a6dad",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "protocolVersion": 1,
+      "requestId": "6a7da96d-09e8-4586-9c96-9e2579e2c187",
+      "caseId": "66c26fa1-23e2-462f-9f8c-3470338a6dad",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "protocolVersion": 1,
+      "requestId": "6a7da96d-09e8-4586-9c96-9e2579e2c187",
+      "caseId": "66c26fa1-23e2-462f-9f8c-3470338a6dad",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "protocolVersion": 1,
+      "requestId": "6a7da96d-09e8-4586-9c96-9e2579e2c187",
+      "caseId": "66c26fa1-23e2-462f-9f8c-3470338a6dad",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "type": "progress",
+      "sequence": 4,
+      "stage": "ready",
+      "percent": 100
+    },
+    {
+      "protocolVersion": 1,
+      "requestId": "6a7da96d-09e8-4586-9c96-9e2579e2c187",
+      "caseId": "66c26fa1-23e2-462f-9f8c-3470338a6dad",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "type": "result",
+      "sequence": 5,
+      "result": {
+        "engine": "mineru",
+        "state": "ready",
+        "device": "cpu",
+        "modelRevision": "56e749da3e646b7ab3bd0b337bda9393fbbac8aff7faa2974ca756c183e3faf7",
+        "productionReady": true
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "failed",
+      "code": "HOST_STATE"
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "exited",
+      "jobId": "5907f032-f080-4c0d-a385-1feff9b0040e",
+      "exitCode": 125,
+      "stderrBytes": 0,
+      "treeReaped": true
+    }
+  ],
+  "stderrTail": ""
+}

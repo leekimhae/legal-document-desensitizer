@@ -143,11 +143,11 @@ test('native OCR host uses only Paddle runtime and authenticates the initialized
   assert.equal(native('WorkerFrame', frame(ready)), 'OK');
   assert.equal(native('WorkerFrame', frame({ ...ready, modelRevision: 'bff20d4ae2bf202df9f45284b4d43681555a97ed' })), 'HOST_PROTOCOL');
 });
-test('native OCR rejects non-ASCII installation roots before reading or creating job state', () => {
+test('native OCR accepts non-ASCII Chinese installation roots cleanly', () => {
   const root = owned('paddle-ascii-');
   const install = join(root, '中文安装'), recovery = join(root, 'recovery');
   mkdirSync(install); mkdirSync(recovery);
-  assert.equal(native('SetRoots', { installRoot: install, recoveryRoot: recovery }), 'HOST_PATH');
+  assert.equal(native('SetRoots', { installRoot: install, recoveryRoot: recovery }), 'OK');
   assert.equal(existsSync(join(recovery, 'state.json')), false);
 });
 

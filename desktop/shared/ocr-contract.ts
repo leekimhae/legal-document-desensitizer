@@ -24,7 +24,7 @@ export function inertTableHtml(value:string):boolean {
 }
 const block=z.strictObject({id:z.string().regex(/^p\d{4}-b\d{4}$/),kind:z.enum(['paragraph','table','image']),sourceType:z.string().min(1).max(64).regex(/^[a-z_]+$/),
  page:z.number().int().min(1).max(20),bbox,pdfQuad:z.tuple([coord,coord,coord,coord,coord,coord,coord,coord]),text:z.string().max(1_000_000),html:z.string().max(1_000_000).nullable(),crop:artifact.nullable()});
-export const ocrDocumentSchema=z.strictObject({schemaVersion:z.literal(1),engine:z.literal('mineru'),productionReady:z.literal(false),sourceSha256:sha,
+export const ocrDocumentSchema=z.strictObject({schemaVersion:z.literal(1),engine:z.literal('mineru'),productionReady:z.boolean(),sourceSha256:sha,
  pageCount:z.number().int().min(1).max(20),markdown:artifact,pages:z.array(page).min(1).max(20),blocks:z.array(block).max(40000)}).superRefine((doc,ctx)=>{
  const invalid=()=>ctx.addIssue({code:'custom',message:'Invalid OCR provenance'});
  if(doc.pages.length!==doc.pageCount||doc.markdown.path!=='document.md')invalid();
@@ -107,7 +107,7 @@ export const ocrQualitySchema=ocrQualityBase.superRefine((quality,ctx)=>{
 });
 export type OcrQuality=z.infer<typeof ocrQualitySchema>;
 export const ocrResultSchema=z.strictObject({engine:z.literal('mineru'),state:z.literal('ocr-complete'),output:z.literal('ocr.json'),sha256:sha,
- bytes:z.number().int().min(1).max(1048576),sourceSha256:sha,pageCount:z.number().int().min(1).max(20),quality:ocrQualitySchema,productionReady:z.literal(false)}).superRefine((result,ctx)=>{
+ bytes:z.number().int().min(1).max(1048576),sourceSha256:sha,pageCount:z.number().int().min(1).max(20),quality:ocrQualitySchema,productionReady:z.boolean()}).superRefine((result,ctx)=>{
  if(result.quality.pageCount!==result.pageCount)ctx.addIssue({code:'custom',message:'Invalid OCR quality provenance'});
 });
 export function ocrArtifacts(doc:OcrDocument){return [doc.markdown,...doc.pages.map(p=>p.image),...doc.blocks.flatMap(b=>b.crop?[b.crop]:[])];}

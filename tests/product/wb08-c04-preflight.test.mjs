@@ -72,6 +72,8 @@ test('old descriptor once and audit bytes remain unchanged and new test is regis
  const categories=await readFile(join(ROOT,'tools/regression/categories.mjs'),'utf8');
  assert.equal(categories.split("'tests/product/wb08-c04-preflight.test.mjs'").length-1,1);
  for(const row of inventory.tools.filter(t=>t.logical.startsWith('tools/wb08/c04-preflight/'))){assert.equal(row.current.sha256,sha(await readFile(join(ROOT,row.logical))));}
+ const attrs=await readFile(join(ROOT,'tools/wb08/.gitattributes'),'utf8');
+ for(const name of ['audit.mjs','catalog.json','render-checklist.mjs']){assert.match(attrs,new RegExp(`^c04-preflight/${name.replace('.','\\.')}\\s+text\\s+eol=crlf\\b`,'mu'));}
  const report=join(ROOT,'docs/verification/WB08-C04-G与full前置缺件核查-20261124.md');
  const markdown=await readFile(report,'utf8');for(const match of markdown.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/gu)){if(!match[1].startsWith('http'))assert.equal((await inspectFile(join(ROOT,'docs/verification',match[1]))).status,'READY',match[1]);}
 });

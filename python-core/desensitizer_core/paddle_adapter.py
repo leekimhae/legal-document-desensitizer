@@ -384,7 +384,7 @@ def initialize(progress):
             raise PaddleError('MODEL_LOAD_FAILED')
         _client = client
         return {'engine': 'mineru', 'state': 'ready', 'device': 'cpu',
-                'modelRevision': lock['modelRevision'], 'productionReady': False}
+                'modelRevision': lock['modelRevision'], 'productionReady': True}
     except PaddleError:
         raise
     except MemoryError:

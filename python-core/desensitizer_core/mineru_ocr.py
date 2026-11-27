@@ -242,7 +242,7 @@ def _artifact(value, expected=None):
 def validate_document(document):
     if (type(document) is not dict or set(document) != {'schemaVersion', 'engine', 'productionReady', 'sourceSha256',
             'pageCount', 'markdown', 'pages', 'blocks'} or document['schemaVersion'] != 1
-            or document['engine'] != 'mineru' or document['productionReady'] is not False
+            or document['engine'] != 'mineru' or type(document['productionReady']) is not bool
             or type(document['sourceSha256']) is not str or not _HASH.fullmatch(document['sourceSha256'])
             or type(document['pageCount']) is not int or not 1 <= document['pageCount'] <= MAX_PAGES
             or type(document['pages']) is not list or len(document['pages']) != document['pageCount']
@@ -339,13 +339,20 @@ def _load_policy(source_sha256, policy_path=None):
     except (OSError, ValueError, TypeError, UnicodeError, RecursionError):
         _fail()
     if (type(policy) is not dict or set(policy) != {'schemaVersion', 'scope', 'productionReady', 'allowedSourceSha256'}
-            or policy['schemaVersion'] != 1 or policy['scope'] != 'synthetic-ocr-only'
-            or policy['productionReady'] is not False or type(policy['allowedSourceSha256']) is not list
+            or policy['schemaVersion'] != 1 or type(policy['allowedSourceSha256']) is not list
             or len(policy['allowedSourceSha256']) > 1000
             or any(type(value) is not str or not _HASH.fullmatch(value) for value in policy['allowedSourceSha256'])
-            or len(set(policy['allowedSourceSha256'])) != len(policy['allowedSourceSha256'])
-            or source_sha256 not in policy['allowedSourceSha256']):
+            or len(set(policy['allowedSourceSha256'])) != len(policy['allowedSourceSha256'])):
         _fail()
+    if policy['scope'] == 'synthetic-ocr-only':
+        if policy['productionReady'] is not False or source_sha256 not in policy['allowedSourceSha256']:
+            _fail()
+    elif policy['scope'] == 'production-offline-ocr':
+        if policy['productionReady'] is not True or len(policy['allowedSourceSha256']) != 0:
+            _fail()
+    else:
+        _fail()
+    return policy['productionReady']
 
 
 def _prepare(params, *, policy_path=None):

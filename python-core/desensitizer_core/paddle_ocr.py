@@ -81,6 +81,7 @@ def recognize_page(image):
 def ocr(params, progress):
     try:
         data, output, root = _artifacts._prepare(params, policy_path=POLICY)
+        production_ready = _artifacts._load_policy(params['sourceSha256'], policy_path=POLICY)
         budget = _artifacts.ArtifactBudget()
         progress('rendering', 50)
         rendered = _artifacts._render_pages(data, root, params['outputDirectoryIdentity'], budget, dpi=300)
@@ -93,14 +94,14 @@ def ocr(params, progress):
         progress('writing', 90)
         markdown = _artifacts._write_new(root / 'document.md', _artifacts._markdown(blocks, len(rendered)),
             root, params['outputDirectoryIdentity'], budget)
-        document = {'schemaVersion': 1, 'engine': 'mineru', 'productionReady': False,
+        document = {'schemaVersion': 1, 'engine': 'mineru', 'productionReady': production_ready,
             'sourceSha256': params['sourceSha256'], 'pageCount': len(rendered),
             'markdown': markdown, 'pages': [page for page, _ in rendered], 'blocks': blocks}
         manifest = _artifacts.encode_manifest(document)
         artifact = _artifacts._write_new(output, manifest, root, params['outputDirectoryIdentity'], budget)
         return {'engine': 'mineru', 'state': 'ocr-complete', 'output': 'ocr.json',
             'sha256': artifact['sha256'], 'bytes': artifact['bytes'], 'sourceSha256': params['sourceSha256'],
-            'pageCount': len(rendered), 'quality': quality, 'productionReady': False}
+            'pageCount': len(rendered), 'quality': quality, 'productionReady': production_ready}
     except (OcrError, paddle_adapter.PaddleError):
         raise
     except MemoryError:

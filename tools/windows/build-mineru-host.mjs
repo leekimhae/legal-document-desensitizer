@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +30,12 @@ export function buildMineruHost({ outDir = join(root, 'out/native'), rootDir = r
   writeFileSync(integrity, `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine = "mineru"; internal const string ModelRevision = "${modelRevision}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes = new System.Collections.Generic.Dictionary<string,string> {${entries.join(',')}}; } }\n`);
   const compiler = join(process.env.SystemRoot ?? 'C:\\Windows', 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   const source = join(rootDir, 'desktop/native/SidecarHost.cs');
+  const manifest = join(rootDir, 'desktop/native/longpath.manifest');
   const executable = join(outDir, 'MineruHost.exe');
-  const result = spawnSync(compiler, ['/nologo', '/optimize+', '/codepage:65001', '/target:exe', '/platform:x64', '/reference:System.Web.Extensions.dll', `/out:${executable}`, source, integrity], { windowsHide: true, encoding: 'utf8' });
+  const args = ['/nologo', '/optimize+', '/codepage:65001', '/target:exe', '/platform:x64', '/reference:System.Web.Extensions.dll'];
+  if (existsSync(manifest)) args.push(`/win32manifest:${manifest}`);
+  args.push(`/out:${executable}`, source, integrity);
+  const result = spawnSync(compiler, args, { windowsHide: true, encoding: 'utf8' });
   if (result.error || result.status !== 0) throw Error(`Native MinerU build failed: ${result.stdout} ${result.stderr}`);
   pinVolatilePeFields(executable, [source, integrity]);
 }

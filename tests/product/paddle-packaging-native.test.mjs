@@ -151,7 +151,7 @@ test('native OCR rejects non-ASCII installation roots before reading or creating
   assert.equal(existsSync(join(recovery, 'state.json')), false);
 });
 
-test('portable launcher refuses a non-ASCII Paddle root before any child is started', async () => {
+test('portable launcher allows a non-ASCII Paddle root and proceeds to normal completeness checks', async () => {
   const root = join(owned('paddle-launch-'), '中文安装');
   put(root, '.runtime/paddleocr-cpu/models/local.json');
   const source = readFileSync(resolve('tools/portable/portable-start.mjs'), 'utf8');
@@ -162,5 +162,5 @@ test('portable launcher refuses a non-ASCII Paddle root before any child is star
   const original = process.stdout.write;
   process.stdout.write = function (text) { output += text; return true; };
   try { assert.equal(module.main(), 2); } finally { process.stdout.write = original; }
-  assert.match(output, /ASCII/);
+  assert.match(output, /包不完整/);
 });

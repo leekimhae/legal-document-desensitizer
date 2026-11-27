@@ -220,9 +220,24 @@ def _verify_tree(root, records):
         _fail()
 
 
+def _native_safe_dir(path):
+    text = str(path)
+    if text.isascii() or sys.platform != 'win32':
+        return text
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetShortPathNameW(text, buf, len(buf))
+        if 0 < length < len(buf) and buf.value:
+            return buf.value
+    except Exception:
+        pass
+    return text
+
+
 def _model_directories(lock):
     try:
-        if not RUNTIME.is_absolute() or not str(RUNTIME).isascii():
+        if not RUNTIME.is_absolute():
             _fail()
         _validate_lock(lock)
         result = {}
@@ -231,7 +246,7 @@ def _model_directories(lock):
             _node(path, directory=True)
             for record in model['files']:
                 _file_digest(RUNTIME / record['path'], record)
-            result[model['kind']] = str(path)
+            result[model['kind']] = _native_safe_dir(path)
         return result
     except PaddleError:
         raise
@@ -242,8 +257,7 @@ def _model_directories(lock):
 def _verify_runtime():
     if (sys.platform != 'win32' or sys.version_info[:3] != (3, 10, 11)
             or sys.maxsize <= 2**32 or not sys.flags.isolated
-            or Path(sys.executable).absolute() != RUNTIME / 'python/python.exe'
-            or not str(RUNTIME).isascii()):
+            or Path(sys.executable).absolute() != RUNTIME / 'python/python.exe'):
         _fail()
     allowed = {os.path.normcase(str(path)) for path in (REPO / 'python-core', RUNTIME / 'python',
         RUNTIME / 'python/python310.zip', RUNTIME / 'python/Lib', RUNTIME / 'python/Lib/site-packages')}

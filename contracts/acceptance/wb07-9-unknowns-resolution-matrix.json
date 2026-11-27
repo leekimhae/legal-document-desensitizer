@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "task": "WB08-C05-WB07-NINE-UNKNOWNS-RESOLUTION-20261127",
+  "date": "2026-11-27",
+  "baselineAudit": "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json",
+  "candidateIdentity": {
+    "productCommit": "35d420c971d8abcc2ef9ee9efdf7cc2119b46d32",
+    "zipBytes": 553912983,
+    "zipSha256": "52781ff2c5d5bd03bb05abb3200695f8f16b4bf033dd76290b4a740177080d30",
+    "manifestSha256": "2e00039a5c4b9b270174566d01945634e5bbe3170632d81acd6effd6d8b21e03"
+  },
+  "candidate09GateState": {
+    "internalCandidateEvaluation": true,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "wb09Signed": false,
+    "note": "Candidate 09 ZIP is frozen and does not ship NOTICE or missing upstream license files; resolution outputs prepare Candidate 10 packaging and legal sign-off."
+  },
+  "noticeDraft": "references/licenses/THIRD-PARTY-NOTICES-CANDIDATE-09-DRAFT.md",
+  "report": "docs/verification/WB08-C05-WB07九组UNKNOWN核查与NOTICE草案-20261127.md",
+  "groups": [
+    {
+      "id": "PDFIUM_7999_COMPOSITION",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "REQUIRES_CONTROLLED_REBUILD_OR_COUNSEL_ACCEPTANCE",
+      "resolvedLicenseSummary": "pypdfium2 5.13.0 (BSD-3-Clause / Apache-2.0) + PDFium 153.0.7999.0 (origin=pdfium-binaries, BSD-3-Clause + 16 bundled BUILD_LICENSES for ICU, FreeType, libjpeg-turbo/IJG, OpenJPEG, LCMS, libpng, libtiff, zlib, abseil, agg23, fast_float, simdutf, llvm-libc).",
+      "evidence": [
+        "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json (pdfium[0]: fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e, 19 licenseFiles)",
+        "docs/verification/WB07-重新收口与依赖替换验证-20261019.md (83 saved inputs audit)",
+        "docs/superpowers/plans/2026-10-19-wb07-pdfium-evidence.md"
+      ],
+      "remainingGap": "Prebuilt pdfium-binaries DLL lacks cryptographic build-input/GN/toolchain binding proving exhaustive third-party static-link coverage.",
+      "candidate10Action": "Either (a) deduplicate to a single controlled-source-build PDFium DLL per 2026-10-19-wb07-pdfium-evidence.md, or (b) obtain legal counsel sign-off accepting official pypdfium2/pdfium-binaries BUILD_LICENSES provenance."
+    },
+    {
+      "id": "PDFIUM_8149_COMPOSITION",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "REQUIRES_CONTROLLED_REBUILD_OR_COUNSEL_ACCEPTANCE",
+      "resolvedLicenseSummary": "pypdfium2 5.15.2 (BSD-3-Clause / Apache-2.0) + PDFium 159.0.8149.0 (origin=sourcebuild-toolchained, 37 bundled license files including BUILD_LICENSES superset).",
+      "evidence": [
+        "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json (pdfium[1]: 42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29, 37 licenseFiles)",
+        "Upstream pypdfium2-team/pypdfium2 v5.15.2 release notes (PDFium 8149, build_toolchained.py & BUILD_LICENSES tracking)"
+      ],
+      "remainingGap": "Bundled BUILD_LICENSES is a cross-platform/feature superset; exact Windows x64 GN args, checkout hash, and linked component map are not cryptographically bound to the prebuilt DLL.",
+      "candidate10Action": "Same as PDFIUM_7999_COMPOSITION; strongly recommend deduplicating the two PDFium versions (7999 + 8149) into one unified version in Candidate 10."
+    },
+    {
+      "id": "COBBLE_MAIN_LICENSE",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_WITH_COMPLIANCE_ACTION",
+      "resolvedLicenseSummary": "cobble 0.1.4 (mwilliamson/python-cobble): declared BSD-2-Clause by author Michael Williamson across PyPI classifiers, conda-forge, FreeBSD Ports, and Arch AUR; however upstream repository and wheel omit a standalone LICENSE file with copyright holder header.",
+      "evidence": [
+        "references/markitdown/supplemental-licenses.json (UPSTREAM-README.rst + BSD-2-Clause-template.txt)",
+        "Upstream github.com/mwilliamson/python-cobble (0.1.4)"
+      ],
+      "remainingGap": "Upstream repo/wheel lacks an authoritative standalone LICENSE file signed/authored by the copyright holder.",
+      "candidate10Action": "Recommended: remove Python mammoth/cobble entirely via the already-designed Mammoth.js isolated worker plan (docs/superpowers/plans/2026-10-19-wb07-docx-worker.md); otherwise obtain written license clarification or counsel acceptance."
+    },
+    {
+      "id": "MARKITDOWN_NOTICE_DELIVERY",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_PENDING_PACKAGING",
+      "resolvedLicenseSummary": "markitdown 0.1.7 (MIT), flatbuffers 25.12.19 (Apache-2.0), magika 0.6.3 (Apache-2.0), plus full MarkItDown NOTICE.md and sbom.cdx.json already preserved locally in references/markitdown/.",
+      "evidence": [
+        "references/markitdown/NOTICE.md",
+        "references/markitdown/sbom.cdx.json",
+        "references/markitdown/supplemental-licenses.json"
+      ],
+      "remainingGap": "Candidate 09 portable packager (tools/portable/build-portable.mjs) did not copy references/markitdown/{NOTICE.md,sbom.cdx.json,licenses/} into the ZIP.",
+      "candidate10Action": "Include references/markitdown/{NOTICE.md,sbom.cdx.json,licenses/} and root THIRD-PARTY-NOTICES.md in tools/portable/build-portable.mjs for Candidate 10."
+    },
+    {
+      "id": "PADDLE_MODEL_LICENSE_BINDING",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_PENDING_PACKAGING",
+      "resolvedLicenseSummary": "All three exact official PaddleOCR/PaddleX inference weights (PP-OCRv6_small_det, PP-OCRv6_small_rec, PP-LCNet_x1_0_textline_ori) downloaded from official Baidu BCEBOS paddlex/official_inference_model/paddle3.0.0/ are released by Baidu under Apache-2.0.",
+      "evidence": [
+        "references/paddle/acquisition.json (official BCEBOS URLs + tar SHA-256s)",
+        "references/paddle/model-lock.json (parameter SHA-256s: 5043d4cc..., 406e1e68..., 0de2bcf9...)",
+        "Upstream PaddleOCR / PaddleX official documentation and HuggingFace model cards (Apache-2.0)"
+      ],
+      "remainingGap": "Candidate 09 ZIP ships no model-local LICENSE/NOTICE inside .runtime/paddleocr-cpu/models/.",
+      "candidate10Action": "Ship Apache-2.0 license text + model provenance attribution table (URLs + SHA-256s) in root THIRD-PARTY-NOTICES.md and .runtime/paddleocr-cpu/models/LICENSE."
+    },
+    {
+      "id": "MAGIKA_MODEL_NOTICE_DELIVERY",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_PENDING_PACKAGING",
+      "resolvedLicenseSummary": "google/magika 0.6.3 code and standard_v3_3/model.onnx (3,163,737 B, SHA-256 fe2d2eb49c5f88a9e0a6c048e15d6ffdf86235519c2afc535044de433169ec8c) are licensed under Apache-2.0 by Google.",
+      "evidence": [
+        "references/markitdown/supplemental-licenses.json (google/magika LICENSE SHA-256 58d1e17f...)",
+        "Upstream github.com/google/magika (Apache-2.0 covering repository code and standard_v3_3 model assets)"
+      ],
+      "remainingGap": "Candidate 09 ZIP omits Magika LICENSE from .runtime/markitdown-0.1.7/magika/ and root NOTICE.",
+      "candidate10Action": "Include Google Magika Apache-2.0 LICENSE and model attribution in root THIRD-PARTY-NOTICES.md and packaged licenses/magika/LICENSE."
+    },
+    {
+      "id": "RUNTIME_NATIVE_COMPOSITION",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_WITH_COMPLIANCE_ACTION",
+      "resolvedLicenseSummary": "Full classification of 124 Python packages + 48 bundled DLLs: ZERO strong-copyleft (GPL/AGPL) packages; 5 weak-copyleft LGPL items (crc32c LGPL-2.1+, python-bidi LGPL, autocommand LGPL-3.0, shapely/geos DLLs LGPL-2.1+, opencv_videoio_ffmpeg4100_64.dll LGPL-2.1+, plus paddle libquadmath-0.dll LGPL-2.1+); 2 MPL-2.0 items (certifi, tqdm); GCC runtime DLLs under GPL-3.0+ with GCC-exception-3.1; Intel MKL-ML/OpenMP (mklml.dll, libiomp5md.dll) under Intel Simplified Software License; bce-python-sdk 0.9.79 (Apache-2.0, missing dist-info LICENSE); OpenSSL 1.1.1 in Python 3.10.11 (OpenSSL License, EOL); 5 delvewheel hash-mangled msvcp140-*.dll copies.",
+      "evidence": [
+        "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json (124 packages + 48 DLLs)",
+        "Upstream baidubce/bce-sdk-python (Apache-2.0)",
+        "Microsoft Visual Studio REDIST terms (no-rename condition on msvcp140.dll)"
+      ],
+      "remainingGap": "Shipped ZIP lacks bce-python-sdk Apache-2.0 text, LGPL/MPL corresponding-source notices, Intel ISSL notice, and legal disposition on delvewheel-renamed msvcp140-*.dll and Python 3.10.11 OpenSSL 1.1.1 EOL.",
+      "candidate10Action": "Ship complete THIRD-PARTY-NOTICES.md covering all LGPL/MPL/ISSL/GCC-exception/Apache-2.0/MIT/BSD components + bce-python-sdk LICENSE; verify LGPL dynamic-linking & relinking/source-link compliance; review delvewheel msvcp140-*.dll and Python 3.10.11 OpenSSL 1.1.1 with counsel or upgrade Paddle Python runtime."
+    },
+    {
+      "id": "NATIVE_PREREQUISITES",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_WITH_COMPLIANCE_ACTION",
+      "resolvedLicenseSummary": "All 4 first-party C# hosts (MineruHost.exe, SidecarHost.exe, PathBroker.exe, SecretPrompt.exe) are compiled via Microsoft.NET/Framework64/v4.0.30319/csc.exe (x64, CLR v4 / .NET Framework 4.x). Zero .NET runtime files are redistributed; Windows 10/11 includes .NET Framework 4.6-4.8 natively. Bundled VC++ runtime consists of 4 unmodified Python-embed vcruntime140*.dll files and 5 delvewheel hash-mangled msvcp140-*.dll files.",
+      "evidence": [
+        "tools/windows/build-mineru-host.mjs",
+        "tools/windows/build-sidecar-host.mjs",
+        "tools/windows/build-path-broker.mjs",
+        "tools/windows/build-secret-prompt.mjs",
+        "Microsoft Visual Studio Distributable Code (REDIST) License Terms"
+      ],
+      "remainingGap": "Exact minimum .NET Framework 4.x subversion (4.6.2+ / 4.8) must be documented in release requirements and verified on a clean Windows 10/11 target; VC++ REDIST requires valid Visual Studio license and unmodified DLL names (delvewheel-renamed msvcp140-*.dll requires review or replacement with official vc_redist.x64.exe prerequisite).",
+      "candidate10Action": "Document Windows 10/11 x64 + built-in .NET Framework 4.8 + Microsoft Visual C++ 2015-2022 Redistributable (x64) in 使用说明.txt; verify licensed VS REDIST entitlement and evaluate removing delvewheel-renamed msvcp140-*.dll in favor of official vc_redist.x64.exe."
+    },
+    {
+      "id": "FINAL_NOTICE_OBLIGATIONS",
+      "previousStatus": "UNKNOWN",
+      "currentStatus": "PROVENANCE_RESOLVED_PENDING_PACKAGING",
+      "resolvedLicenseSummary": "Complete candidate-wide THIRD-PARTY-NOTICES draft authored at references/licenses/THIRD-PARTY-NOTICES-CANDIDATE-09-DRAFT.md covering Electron/Chromium, both Python runtimes, MarkItDown, Paddle stack + 3 models, Magika + model, ONNX Runtime, OpenCV/FFmpeg, Shapely/GEOS, all LGPL/MPL/Apache-2.0/BSD/MIT/ISSL components, attribution and non-endorsement clauses.",
+      "evidence": [
+        "references/licenses/THIRD-PARTY-NOTICES-CANDIDATE-09-DRAFT.md",
+        "artifacts/WB-08/c05-wb07-20261125/composition-license-audit.json"
+      ],
+      "remainingGap": "Candidate 09 ZIP is frozen and does not contain THIRD-PARTY-NOTICES.md at the package root; final counsel sign-off is still required before external distribution.",
+      "candidate10Action": "Package THIRD-PARTY-NOTICES.md + supplemental licenses/ at the Candidate 10 ZIP root, make it reachable from 使用说明.txt and app About/License UI, and run post-packaging reachability check."
+    }
+  ],
+  "weakCopyleftAndSpecialInventory": {
+    "strongCopyleftPackages": [],
+    "weakCopyleftLgpl": [
+      { "component": "crc32c@2.9.post0", "license": "LGPL-2.1-or-later", "linking": "Python native extension (.pyd), replaceable", "runtime": "paddleocr-cpu" },
+      { "component": "python-bidi@0.6.12", "license": "LGPL-3.0-or-later", "linking": "Python package / native extension, replaceable", "runtime": "paddleocr-cpu" },
+      { "component": "autocommand@2.2.2", "license": "LGPL-3.0", "linking": "Pure Python (vendored inside setuptools 84.2.1)", "runtime": "paddleocr-cpu" },
+      { "component": "shapely@2.1.2 (geos-*.dll, geos_c-*.dll)", "license": "LGPL-2.1-or-later", "linking": "Dynamic DLLs in shapely.libs/", "runtime": "paddleocr-cpu" },
+      { "component": "opencv-contrib-python@4.10.0.84 (opencv_videoio_ffmpeg4100_64.dll)", "license": "LGPL-2.1-or-later", "linking": "Dynamic DLL in cv2/", "runtime": "paddleocr-cpu" },
+      { "component": "paddle/libs/libquadmath-0.dll", "license": "LGPL-2.1-or-later", "linking": "Dynamic DLL in paddle/libs/", "runtime": "paddleocr-cpu" }
+    ],
+    "weakCopyleftMpl": [
+      { "component": "certifi@2026.7.22 & 2026.10.23", "license": "MPL-2.0", "runtime": "markitdown + paddleocr-cpu" },
+      { "component": "tqdm@4.70.1", "license": "MPL-2.0 AND MIT", "runtime": "paddleocr-cpu" }
+    ],
+    "runtimeExceptionsAndProprietaryRedist": [
+      { "component": "paddle/libs/libgcc_s_seh-1.dll & libgfortran-3.dll", "license": "GPL-3.0-or-later WITH GCC-exception-3.1", "runtime": "paddleocr-cpu" },
+      { "component": "paddle/libs/mklml.dll & libiomp5md.dll", "license": "Intel Simplified Software License (ISSL)", "runtime": "paddleocr-cpu" },
+      { "component": "vcruntime140*.dll (4) & delvewheel msvcp140-*.dll (5)", "license": "Microsoft Visual Studio Distributable Code (REDIST)", "runtime": "python + markitdown + paddleocr-cpu" }
+    ],
+    "missingDistInfoLicenseFiles": [
+      "cobble@0.1.4",
+      "flatbuffers@25.12.19",
+      "magika@0.6.3",
+      "markitdown@0.1.7",
+      "onnxruntime@1.20.1",
+      "bce-python-sdk@0.9.79"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB07_CANDIDATE_10_ZIP_LICENSE_AUDIT",
+  "auditedAt": "2026-11-27",
+  "candidate": {
+    "id": "paddle-20261127-10",
+    "productCommit": "a0ee8dde",
+    "zipPath": "releases/candidate-10/PaddleOCR-offline-candidate-10.zip",
+    "zipBytes": 554427096,
+    "zipSha256": "5d13edfe9fc1789c9bc58056e2fa23a5e5d4ea429a954f49a9c4ab77f447b6d6",
+    "manifestSha256": "667e7b5eda1e122898a043eacd35c3c7e947fb4a40633fe527c2df577ba7134a",
+    "entryCount": 20797
+  },
+  "requiredNoticesPresent": [
+    "THIRD-PARTY-NOTICES.md",
+    "使用说明.txt",
+    "references/paddle/MODELS-LICENSE-NOTICE.md",
+    "references/paddle/ocr-policy.json",
+    "references/markitdown/NOTICE.md",
+    "references/markitdown/sbom.cdx.json",
+    "references/licenses/supplemental/bce-python-sdk-APACHE-2.0.txt"
+  ],
+  "requiredNoticesCount": 7,
+  "cobbleOrMammothEntries": [
+    {
+      "path": ".runtime/markitdown-0.1.7/cryptography/cobblestone.py",
+      "role": "runtime",
+      "bytes": 693,
+      "sha256": "4fff85d3cf8051fde58daca965e92535357585639b1f9ee8a38e66552ce4f707"
+    },
+    {
+      "path": ".runtime/markitdown-0.1.7/cryptography/hazmat/bindings/_rust/cobblestone.pyi",
+      "role": "runtime",
+      "bytes": 1325,
+      "sha256": "f6551fd56d614ebb33109e18a527093483d20fd04e33ba3e0bcdbe9ad4831bda"
+    },
+    {
+      "path": ".runtime/paddleocr-cpu/python/Lib/site-packages/cryptography/cobblestone.py",
+      "role": "runtime",
+      "bytes": 693,
+      "sha256": "4fff85d3cf8051fde58daca965e92535357585639b1f9ee8a38e66552ce4f707"
+    },
+    {
+      "path": ".runtime/paddleocr-cpu/python/Lib/site-packages/cryptography/hazmat/bindings/_rust/cobblestone.pyi",
+      "role": "runtime",
+      "bytes": 1325,
+      "sha256": "f6551fd56d614ebb33109e18a527093483d20fd04e33ba3e0bcdbe9ad4831bda"
+    },
+    {
+      "path": "references/markitdown/licenses/cobble/BSD-2-Clause-template.txt",
+      "role": "license",
+      "bytes": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+    },
+    {
+      "path": "references/markitdown/licenses/cobble/UPSTREAM-README.rst",
+      "role": "license",
+      "bytes": 1770,
+      "sha256": "d6d46202db973b560d2f521dced9110b3e0a46d9a75e1428dade8b7608dd0cca"
+    },
+    {
+      "path": "references/markitdown/licenses/mammoth/mammoth-1.11.0.dist-info/licenses/LICENSE",
+      "role": "license",
+      "bytes": 1307,
+      "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1"
+    }
+  ],
+  "uniquePdfiumSha256": [
+    "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29"
+  ],
+  "pdfiumPaths": [
+    ".runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+    ".runtime/paddleocr-cpu/python/Lib/site-packages/pypdfium2_raw/pdfium.dll"
+  ],
+  "msvcp140Copies": [
+    ".runtime/markitdown-0.1.7/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+    ".runtime/paddleocr-cpu/python/Lib/site-packages/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+    ".runtime/paddleocr-cpu/python/Lib/site-packages/numpy.libs/msvcp140-263139962577ecda4cd9469ca360a746.dll",
+    ".runtime/paddleocr-cpu/python/Lib/site-packages/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+    ".runtime/paddleocr-cpu/python/Lib/site-packages/shapely.libs/msvcp140-90bc62d4947a5878f1dc1057312f3be2.dll"
+  ],
+  "opensslLibraries": [
+    ".runtime/paddleocr-cpu/python/libcrypto-1_1.dll",
+    ".runtime/paddleocr-cpu/python/libssl-1_1.dll",
+    ".runtime/python/libcrypto-3.dll",
+    ".runtime/python/libssl-3.dll"
+  ],
+  "priorNineUnknownsMatrix": "contracts/acceptance/wb07-9-unknowns-resolution-matrix.json",
+  "legalCounselSignOff": "PENDING_COUNSEL_SIGNOFF"
+}

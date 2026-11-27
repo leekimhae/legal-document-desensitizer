@@ -372,7 +372,7 @@ class PaddleAdapterTests(unittest.TestCase):
                     patch.object(a, '_load_client', return_value=client):
                 ready = a.initialize(lambda *stage: stages.append(stage))
         self.assertEqual(ready, {'engine': 'mineru', 'state': 'ready', 'device': 'cpu',
-                                'modelRevision': REVISION, 'productionReady': False})
+                                'modelRevision': REVISION, 'productionReady': True})
         self.assertEqual(stages, [('checking', 10), ('loading-model', 40)])
         self.assertIs(a._client, client)
 

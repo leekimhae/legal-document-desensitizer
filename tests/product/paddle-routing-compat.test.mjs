@@ -17,11 +17,9 @@ test('engine labels distinguish old MinerU history from current PaddleOCR',()=>{
  assert.equal(routeEngineLabel('mineru'),'PaddleOCR');
  assert.equal(routeEngineLabel('markitdown','0.1.7'),'MarkItDown');
 });
-test('Paddle source authorization preserves the synthetic-only allowlist and current two-page scan',()=>{
+test('Paddle source authorization uses production-offline-ocr policy with open customer PDFs',()=>{
  const policy=JSON.parse(readFileSync(new URL('../../references/paddle/ocr-policy.json',import.meta.url),'utf8'));
- const prior=JSON.parse(readFileSync(new URL('../../references/mineru/ocr-policy.json',import.meta.url),'utf8'));
- assert.deepEqual(policy.allowedSourceSha256,[...prior.allowedSourceSha256,'b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba']);
- assert.equal(policy.productionReady,false);
- assert.equal(policy.scope,'synthetic-ocr-only');
- assert.ok(policy.allowedSourceSha256.includes('b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba'));
+ assert.equal(policy.productionReady,true);
+ assert.equal(policy.scope,'production-offline-ocr');
+ assert.deepEqual(policy.allowedSourceSha256,[]);
 });

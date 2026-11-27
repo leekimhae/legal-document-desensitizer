@@ -82,7 +82,7 @@ class AdapterTests(unittest.TestCase):
                     self.assertIn(text, result.markdown)
                     self.assertEqual(result.source_sha256, hashlib.sha256(data).hexdigest())
                     self.assertEqual(result.format, kind)
-                    self.assertEqual(result.adapter_version, "markitdown-0.1.7/t03.4-v1")
+                    self.assertEqual(result.adapter_version, "markitdown-0.1.7/c10-ooxml-v1")
             self.assertEqual(attempts, [])
             self.assertEqual(stdout.getvalue(), "")
             self.assertEqual(stderr.getvalue(), "")
@@ -141,7 +141,7 @@ class AdapterTests(unittest.TestCase):
         convert_document(b"hello", "txt")
         loaded = {name.rsplit(".", 1)[-1] for name in sys.modules
                   if name.startswith("_case_markitdown_017.converters.")}
-        self.assertEqual(loaded, {"_docx_converter", "_html_converter", "_plain_text_converter", "_pdf_converter", "_markdownify"})
+        self.assertEqual(loaded, {"_html_converter", "_plain_text_converter", "_pdf_converter", "_markdownify"})
 
 
 if __name__ == "__main__":

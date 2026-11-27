@@ -12,8 +12,9 @@ import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts'
 import { qualityReport } from './fixtures/ocr-quality.mjs';
 const hash='a'.repeat(64);
 test('OCR Python normalization and real PDFium rotation/crop regressions',()=>{
+ const py=existsSync('.runtime/paddleocr-cpu/python/python.exe')?'.runtime/paddleocr-cpu/python/python.exe':'.runtime/mineru-3.4.5-cpu/python/python.exe';
  for(const file of ['test_mineru_ocr.py','test_mineru_geometry.py']){
-  const result=spawnSync('.runtime/mineru-3.4.5-cpu/python/python.exe',['-I','-B',`python-core/tests/${file}`],{windowsHide:true,encoding:'utf8',timeout:30000});
+  const result=spawnSync(py,['-I','-B',`python-core/tests/${file}`],{windowsHide:true,encoding:'utf8',timeout:30000});
   assert.equal(result.status,0,result.stderr);assert.match(result.stderr,/\bOK\b/);
  }
 });

@@ -57,7 +57,8 @@ const ready = { engine: 'mineru', state: 'ready', device: 'cpu', modelRevision: 
 const result = value => ({ ...identity, type: 'result', sequence: 1, result: value });
 test('compiled MinerU host accepts only its fixed initialized result', () => {
   assert.equal(invoke('mineru', 'WorkerFrame', result(ready)), 'OK');
-  for (const value of [{ core: 'ready' }, { ...ready, productionReady: true }, { ...ready, device: 'cuda' }, { ...ready, modelRevision: 'unreviewed' }, { ...ready, path: 'secret' }])
+  assert.equal(invoke('mineru', 'WorkerFrame', result({ ...ready, productionReady: true })), 'OK');
+  for (const value of [{ core: 'ready' }, { ...ready, productionReady: 'yes' }, { ...ready, device: 'cuda' }, { ...ready, modelRevision: 'unreviewed' }, { ...ready, path: 'secret' }])
     assert.equal(invoke('mineru', 'WorkerFrame', result(value)), 'HOST_PROTOCOL');
   assert.equal(invoke('markitdown', 'WorkerFrame', result(ready)), 'HOST_PROTOCOL');
   assert.equal(invoke('markitdown', 'WorkerFrame', result({ core: 'ready' })), 'OK');
@@ -82,10 +83,11 @@ test('native OCR accepts fixed PDF parameters and rejects output and format subs
     assert.equal(invoke('mineru','ValidateRequest',{...request,params:{...params,...patch}}),'HOST_PROTOCOL');
   assert.equal(invoke('markitdown','ValidateRequest',request),'HOST_PROTOCOL');
 });
-test('native OCR result limits metadata and never permits production approval',()=>{
+test('native OCR result limits metadata and validates boolean productionReady',()=>{
  const value={engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:'a'.repeat(64),sourceSha256:'b'.repeat(64),bytes:100,pageCount:2,quality:qualityReport(2),productionReady:false};
  assert.equal(invoke('mineru','ValidateOcrResult',value),'OK');
- for(const patch of [{productionReady:true},{output:'../ocr.json'},{bytes:1048577},{pageCount:21},{text:'private OCR content'}])
+ assert.equal(invoke('mineru','ValidateOcrResult',{...value,productionReady:true}),'OK');
+ for(const patch of [{productionReady:'yes'},{output:'../ocr.json'},{bytes:1048577},{pageCount:21},{text:'private OCR content'}])
   assert.equal(invoke('mineru','ValidateOcrResult',{...value,...patch}),'HOST_PROTOCOL');
 });
 test('native OCR result bounds the quality report it forwards to the parent',()=>{

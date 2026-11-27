@@ -18,7 +18,8 @@ test('MinerU initialization accepts no paths, models, URLs or case input',()=>{
   const terminal=message(r,1,'result',{result:ready});
   assert.deepEqual(new FrameDecoder().push(encodeFrame(terminal)),[terminal]);
   assert.deepEqual(new SidecarConversation(r).accept(terminal),terminal);
-  for(const result of [{core:'ready'},{...ready,productionReady:true},{...ready,modelRevision:'a'.repeat(40)},{...ready,path:'secret'}])
+  assert.deepEqual(new SidecarConversation(r).accept({...terminal,result:{...ready,productionReady:true}}),{...terminal,result:{...ready,productionReady:true}});
+  for(const result of [{core:'ready'},{...ready,productionReady:'yes'},{...ready,modelRevision:'a'.repeat(40)},{...ready,path:'secret'}])
     assert.throws(()=>new SidecarConversation(r).accept({...terminal,result}));
   assert.throws(()=>new SidecarConversation({...r,method:'core.status'}).accept(terminal));
 });

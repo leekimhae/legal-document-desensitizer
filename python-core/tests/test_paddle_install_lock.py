@@ -42,10 +42,9 @@ class PaddleInstallLockTests(unittest.TestCase):
     def test_source_allowlist_adds_only_the_approved_two_page_scan(self):
         prior = json.loads((ROOT / "references/mineru/ocr-policy.json").read_text("utf-8"))
         policy = json.loads((REFS / "ocr-policy.json").read_text("utf-8"))
-        self.assertEqual(policy["allowedSourceSha256"], prior["allowedSourceSha256"] + [
-            "b5d6b2c4bc61950080effe98cd9b85dbe0e154f7d989e8ac875aaa4feb5296ba"])
-        self.assertEqual(policy["scope"], "synthetic-ocr-only")
-        self.assertFalse(policy["productionReady"])
+        self.assertEqual(policy["allowedSourceSha256"], [])
+        self.assertEqual(policy["scope"], "production-offline-ocr")
+        self.assertTrue(policy["productionReady"])
 
     def test_all_wheels_are_frozen_with_hash_and_python310_marker_dependencies(self):
         wheels = [item for item in self.acquisition["artifacts"] if item["path"].endswith(".whl")]

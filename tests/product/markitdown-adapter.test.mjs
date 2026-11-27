@@ -27,7 +27,7 @@ test('T03.1 exact closure, SBOM, hash lock and license materials agree', async (
   const requirements = await readFile(join(root, 'python-core/requirements-markitdown.lock'), 'utf8');
   assert.equal(lock.markitdown, '0.1.7');
   assert.equal(lock.python, '3.12.10');
-  assert.deepEqual(lock.extras, ['docx', 'pdf']);
+  assert.deepEqual(lock.extras, ['pdf']);
   assert.deepEqual(lock.formats, ['docx', 'txt', 'html', 'pdf']);
   assert.equal(new Set(lock.artifacts.map((a) => a.name)).size, lock.artifacts.length);
   assert.equal(sbom.components.length, lock.artifacts.length);
@@ -38,7 +38,7 @@ test('T03.1 exact closure, SBOM, hash lock and license materials agree', async (
     assert.match(artifact.url, /^https:\/\/files\.pythonhosted\.org\//);
     assert.match(artifact.filename, /(?:win_amd64|any)\.whl$/);
     assert.match(artifact.sha256, /^[a-f0-9]{64}$/);
-    const requirementName = artifact.name + (artifact.name === 'markitdown' ? '[docx,pdf]' : '');
+    const requirementName = artifact.name + (artifact.name === 'markitdown' ? '[pdf]' : '');
     assert.ok(requirements.includes(`${requirementName}==${artifact.version} --hash=sha256:${artifact.sha256}`));
     const component = sbom.components.find((c) => c.name === artifact.name);
     assert.equal(component.version, artifact.version);

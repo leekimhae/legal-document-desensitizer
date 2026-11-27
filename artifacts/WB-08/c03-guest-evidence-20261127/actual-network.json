@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "runId": "85949262-7566-4c6e-8416-e275bcdffc4f",
+  "machine": "DESKTOP-NTBK127",
+  "programs": [
+    {
+      "processPath": "C:\\WB08C03\\app\\runtime\\electron\\electron.exe",
+      "processId": 7668,
+      "endpoint": {
+        "protocol": "TCP",
+        "host": "192.0.2.1",
+        "port": 443
+      },
+      "observedAtUtc": "2026-11-27T01:51:57.193Z",
+      "status": "NETWORK_UNVERIFIED",
+      "code": "EHOSTUNREACH",
+      "rawRef": "raw-electron",
+      "ruleReadbackReferences": [
+        "readback-before",
+        "readback-after"
+      ]
+    },
+    {
+      "processPath": "C:\\WB08C03\\app\\.runtime\\python\\python.exe",
+      "processId": 2984,
+      "endpoint": {
+        "protocol": "TCP",
+        "host": "192.0.2.1",
+        "port": 443
+      },
+      "observedAtUtc": "2026-11-27T01:51:57.699Z",
+      "status": "NETWORK_UNVERIFIED",
+      "code": "WSAEHOSTUNREACH",
+      "rawRef": "raw-markitdown",
+      "ruleReadbackReferences": [
+        "readback-before",
+        "readback-after"
+      ]
+    },
+    {
+      "processPath": "C:\\WB08C03\\app\\.runtime\\paddleocr-cpu\\python\\python.exe",
+      "processId": 8536,
+      "endpoint": {
+        "protocol": "TCP",
+        "host": "192.0.2.1",
+        "port": 443
+      },
+      "observedAtUtc": "2026-11-27T01:51:58.092Z",
+      "status": "NETWORK_UNVERIFIED",
+      "code": "WSAEHOSTUNREACH",
+      "rawRef": "raw-paddleocr",
+      "ruleReadbackReferences": [
+        "readback-before",
+        "readback-after"
+      ]
+    },
+    {
+      "processPath": "C:\\WB08C03\\app\\out\\native\\MineruHost.exe",
+      "status": "NETWORK_UNVERIFIED",
+      "boundary": "NATIVE_NO_DIRECT_SEND_TESTED"
+    },
+    {
+      "processPath": "C:\\WB08C03\\app\\out\\native\\SidecarHost.exe",
+      "status": "NETWORK_UNVERIFIED",
+      "boundary": "NATIVE_NO_DIRECT_SEND_TESTED"
+    },
+    {
+      "processPath": "C:\\WB08C03\\app\\out\\native\\PathBroker.exe",
+      "status": "NETWORK_UNVERIFIED",
+      "boundary": "NATIVE_NO_DIRECT_SEND_TESTED"
+    },
+    {
+      "processPath": "C:\\WB08C03\\app\\out\\native\\SecretPrompt.exe",
+      "status": "NETWORK_UNVERIFIED",
+      "boundary": "NATIVE_NO_DIRECT_SEND_TESTED"
+    }
+  ],
+  "directDenied": 0,
+  "nativeBoundaries": 4,
+  "status": "NETWORK_UNVERIFIED"
+}

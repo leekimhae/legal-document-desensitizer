@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "WB08_CANDIDATE_10_WP06_FORMAL_READINESS",
+  "date": "2026-11-27",
+  "generationId": "c04-candidate10-20261127-prep",
+  "candidate": {
+    "id": "paddle-20261127-10",
+    "branch": "codex/candidate-10-wb09-release",
+    "productCommit": "a0ee8dde",
+    "rollbackCommit": "d51c87ba",
+    "zipPath": "releases/candidate-10/PaddleOCR-offline-candidate-10.zip",
+    "zipBytes": 554427096,
+    "zipSha256": "5d13edfe9fc1789c9bc58056e2fa23a5e5d4ea429a954f49a9c4ab77f447b6d6",
+    "manifestSha256": "667e7b5eda1e122898a043eacd35c3c7e947fb4a40633fe527c2df577ba7134a"
+  },
+  "gates": {
+    "gAllowed": false,
+    "fullAllowed": false,
+    "starts": { "init": 0, "g": 0, "full": 0 },
+    "formalGAuthorization": "PENDING_USER_SINGLE_RUN_APPROVAL",
+    "formalFullAuthorization": "PENDING_FORMAL_G_PASS_AND_USER_APPROVAL",
+    "legalCounselSignOff": "PENDING_COUNSEL_SIGNOFF"
+  },
+  "limits": {
+    "ordinaryConvertMs": 30000,
+    "ocrInitializeMs": 300000,
+    "cleanupMs": 120000,
+    "outerTimeoutMs": 1020000,
+    "maxStarts": { "init": 1, "g": 1, "full": 0 }
+  },
+  "stagedFourFormats": [
+    {
+      "format": "txt",
+      "path": "artifacts/WB-08/c04-candidate10-20261127-prep/inputs/source.txt",
+      "bytes": 134,
+      "sha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21"
+    },
+    {
+      "format": "docx",
+      "path": "artifacts/WB-08/c04-candidate10-20261127-prep/inputs/source.docx",
+      "bytes": 1994,
+      "sha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+    },
+    {
+      "format": "html",
+      "path": "artifacts/WB-08/c04-candidate10-20261127-prep/inputs/source.html",
+      "bytes": 433,
+      "sha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565"
+    },
+    {
+      "format": "pdf",
+      "path": "artifacts/WB-08/c04-candidate10-20261127-prep/inputs/source.pdf",
+      "bytes": 593,
+      "sha256": "0d5448d358d5f66d132cb357beea56d22387ac3e43a4886eba57c62dcebb81a2"
+    }
+  ],
+  "permissionPreflight": {
+    "status": "PASSED",
+    "receiptPath": "artifacts/WB-08/c04-candidate10-20261127-prep/permission-preflight.json",
+    "scriptSha256": "d884986ce7c58f893662ec96dc03a06dd11df01f9af16bd45a1f36ed41876e3e",
+    "elevated": false
+  },
+  "sameVersionDependencies": {
+    "C01": {
+      "status": "VERIFIED",
+      "resultPath": "artifacts/WB-08/candidate-10-c01-b07-guest-20261127/result.json",
+      "verifyPath": "artifacts/WB-08/candidate-10-c01-b07-guest-20261127/verify-evidence-result.json"
+    },
+    "C02": {
+      "status": "VERIFIED",
+      "resultPath": "artifacts/WB-08/candidate-10-c02-b09-guest-20261127/c02-b09-two-main-result.json"
+    },
+    "C03": {
+      "status": "VERIFIED",
+      "networkPath": "artifacts/WB-08/candidate-10-c03-guest-20261127/c03-network-wsaeacces.json",
+      "dpiPath": "artifacts/WB-08/candidate-10-c03-guest-20261127/c03-dpi-6cells.json"
+    },
+    "WB07": {
+      "status": "TECHNICAL_PACKAGING_COMPLETE_PENDING_COUNSEL",
+      "noticePath": "references/licenses/THIRD-PARTY-NOTICES.md",
+      "matrixPath": "contracts/acceptance/wb07-9-unknowns-resolution-matrix.json"
+    }
+  },
+  "cleanRunScope": {
+    "oncePath": "artifacts/WB-08/c04-candidate10-20261127-prep/g.once.json",
+    "executionDir": "artifacts/WB-08/c04-candidate10-20261127-prep/execution",
+    "generationDir": "artifacts/WB-08/c04-candidate10-20261127-prep/generation"
+  }
+}

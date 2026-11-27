@@ -29,6 +29,12 @@ export async function runProtectedMaterialJob(deps:ReleaseAccessEngineDeps,input
    try{
     if(scope.signal.aborted)throw new SidecarError('CANCELLED');
     await mkdir(deps.recoveryRoot,{recursive:true});await broker.inspect(deps.recoveryRoot);
+    if(deps.onBeforeHostPrepare){
+     await deps.onBeforeHostPrepare({
+      jobId,workspaceId:input.workspaceId,releaseId:input.releaseId,filePath,
+      recoveryRoot:deps.recoveryRoot,installRoot:deps.installRoot,phase:'before-host-prepare'});
+     if(scope.signal.aborted)throw new SidecarError('CANCELLED');
+    }
     const frame=sidecarRequestSchema.parse({protocolVersion:1,type:'request',requestId:randomUUID(),jobId,
      caseId:input.workspaceId,method:'agent.read-material',params:reference,timeoutMs:deps.timeoutMs??60000});
     const host=new NativeHostTransport(deps.installRoot),answer=superviseConversation(host,frame,{

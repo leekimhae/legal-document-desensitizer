@@ -16,11 +16,23 @@ import {issueProtectedReleaseAccess,withProtectedReleaseAccess} from './protecte
 import {renderControlledAgentInstructions} from '../../shared/agent-instructions.ts';
 import {runProtectedMaterialJob} from './protected-material-job.ts';
 
+export interface ProtectedMaterialJobPreAclSnapshot {
+  jobId: string;
+  workspaceId: string;
+  releaseId: string;
+  filePath: string;
+  recoveryRoot: string;
+  installRoot: string;
+  phase: 'before-host-prepare';
+}
+
 export interface ReleaseAccessEngineDeps {
   store: WorkspaceStore;
   installRoot: string;
   recoveryRoot: string;
   timeoutMs?: number;
+  /** Optional acceptance/B09 observation hook invoked synchronously after dynamic job/lease creation and strictly before NativeHostTransport / host.prepare / ACL application. */
+  onBeforeHostPrepare?: (snapshot: ProtectedMaterialJobPreAclSnapshot) => void | Promise<void>;
 }
 
 export interface ReleaseAccessBinding {

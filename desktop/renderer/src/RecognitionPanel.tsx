@@ -196,5 +196,10 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
     {history.length?<details data-route-history><summary>解析历史（{history.length} 次）</summary><p>按完成时间从新到旧</p>{history.map(route=><div key={route.routeJobId}><RouteDetails route={route}/></div>)}</details>:null}
    </li>;
   })}</ul>
+  <div className="principle-grid">
+   <div><span>01</span><h3>离线 PaddleOCR 优先</h3><p>PDF 默认直接调用本地离线 PaddleOCR，跳过低准确率的文本层回退。</p></div>
+   <div><span>02</span><h3>律师保留决定权</h3><p>解析与识别结果不等于最终脱敏结论，仍需律师逐项确认替换或保留。</p></div>
+   <div><span>03</span><h3>失败项一键移出</h3><p>个别损坏或失败文件可直接移出解析列表，不影响其余材料与既有版本。</p></div>
+  </div>
  </section>;
 }

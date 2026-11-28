@@ -1052,6 +1052,68 @@ a:focus-visible {
   .soft-cards-shell .assurance-strip strong { font-size: 11px; }
   .soft-cards-shell .assurance-strip small { font-size: 10px; line-height: 1.35; }
 }
+
+/* Apple soft-cards showcase polish ported cleanly onto the real desktop shell */
+.soft-cards-shell { --showcase-text-size: 13px; }
+[data-font="large"].soft-cards-shell { --showcase-text-size: 16px; font-size: 15px; }
+[data-font="largest"].soft-cards-shell { --showcase-text-size: 19px; font-size: 17px; }
+.soft-cards-shell .global-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.soft-cards-shell .header-button, .soft-cards-shell .font-control {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+  border: 1px solid var(--soft-line); border-radius: 999px; background: #fff;
+  color: var(--soft-deep); font-size: 11px; cursor: pointer;
+}
+.soft-cards-shell .header-button[aria-pressed="true"] { background: #eaf3f8; border-color: #bcd3e0; }
+.soft-cards-shell .font-control select { min-width: 0; min-height: 0; padding: 0 2px; border: 0; color: inherit; background: transparent; font-size: 11px; cursor: pointer; }
+.soft-cards-shell .intro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.soft-cards-shell .soft-inner-card { padding: 20px; border: 1px solid var(--soft-line); border-radius: 16px; background: #fbfcfd; }
+.soft-cards-shell .case-intro h2 { margin: 8px 0 10px; font-size: 20px; color: var(--soft-deep); font-weight: 650; }
+.soft-cards-shell .case-intro > p { margin: 0; color: var(--soft-muted); font-size: 12px; line-height: 1.85; }
+.soft-cards-shell .case-facts { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 12px; padding: 12px 14px; border: 1px solid var(--soft-line); border-radius: 12px; background: #fff; }
+.soft-cards-shell .case-facts span { color: var(--soft-muted); font-size: 11px; }
+.soft-cards-shell .case-facts strong { display: block; margin-bottom: 2px; color: var(--soft-deep); font-size: 16px; font-weight: 650; }
+.soft-cards-shell .fine-print { margin: 0; color: #817c91; font-size: 11px; line-height: 1.75; }
+.soft-cards-shell .material-collector { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #f7fafc; }
+.soft-cards-shell .collector-top { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.soft-cards-shell .folder-icon { color: #33779c; font-size: 32px; line-height: 1; }
+.soft-cards-shell .material-collector h3 { margin: 10px 0 6px; color: var(--soft-deep); font-size: 17px; }
+.soft-cards-shell .material-collector > p { margin: 0 0 14px; color: var(--soft-muted); font-size: 12px; }
+.soft-cards-shell .collector-actions { justify-content: center; }
+.soft-cards-shell .soft-material-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.soft-cards-shell .soft-material-list > li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--soft-line); border-radius: 14px; background: #fbfcfd; }
+.soft-cards-shell .file-type { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 40px; border: 1px solid #d5e3ec; border-radius: 10px; background: #eff5f8; color: #33779c; font-size: 9px; font-weight: 700; }
+.soft-cards-shell .material-meta { flex: 1; min-width: 0; }
+.soft-cards-shell .file-description { display: block; margin-top: 2px; color: var(--soft-muted); font-size: 11px; }
+.soft-cards-shell .file-check { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: #e2f6f3; color: #14796d; font-size: 11px; white-space: nowrap; }
+.soft-cards-shell .principle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--soft-line); }
+.soft-cards-shell .principle-grid span { color: #33779c; font-size: 12px; font-weight: 700; }
+.soft-cards-shell .principle-grid h3 { margin: 4px 0; font-size: 13px; color: var(--soft-deep); }
+.soft-cards-shell .principle-grid p { margin: 0; color: var(--soft-muted); font-size: 11px; line-height: 1.75; }
+.soft-cards-shell .case-choice {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; margin: 4px 6px 4px 0;
+  border: 1px solid var(--soft-line); border-radius: 999px; background: #f7fafc;
+  color: var(--soft-muted); font-size: 12px; cursor: pointer;
+}
+.soft-cards-shell .case-choice:has(input:checked) { color: var(--soft-deep); background: #eaf3f8; border-color: #bcd3e0; }
+.soft-cards-shell .case-choice input { accent-color: var(--brand-blue); }
+.soft-cards-shell .case-choice small { color: var(--soft-muted); font-size: 10px; margin-left: 2px; }
+.soft-cards-shell .step-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 16px 0; padding: 14px 18px; border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow-sm);
+}
+.soft-cards-shell .step-footer > p { margin: 0; color: var(--soft-muted); font-size: 12px; }
+.soft-cards-shell .step-footer-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px;
+  padding: 8px 16px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 600;
+}
+.soft-cards-shell .step-footer-link.secondary-button { border: 1px solid var(--soft-line); background: #f7fafc; color: var(--soft-deep); }
+.soft-cards-shell .step-footer-link.secondary-button:hover { border-color: var(--brand-blue); background: #fff; }
+.soft-cards-shell .paper, .soft-cards-shell .preview-pane-body { font-size: var(--showcase-text-size); line-height: 1.95; }
+@media (max-width: 960px) {
+  .soft-cards-shell .intro-grid, .soft-cards-shell .principle-grid { grid-template-columns: 1fr; }
+  .soft-cards-shell .step-footer { flex-wrap: wrap; }
+}
 @media (max-width: 700px) {
   .soft-cards-shell .workspace .preview-grid[data-layout] { grid-template-columns: minmax(0, 1fr); }
   .soft-cards-shell .stage-navigation > span { max-width: 30%; }

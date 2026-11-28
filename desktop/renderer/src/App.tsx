@@ -42,6 +42,26 @@ export function App(): React.JSX.Element {
   const [manualBusy, setManualBusy] = useState(false);
   const [manualToolsOpen, setManualToolsOpen] = useState(false);
   useEffect(() => { if (manualBusy) setManualToolsOpen(true); }, [manualBusy]);
+  const [fontScale, setFontScale] = useState<'standard' | 'large' | 'largest'>(() => {
+    try {
+      const saved = globalThis.localStorage?.getItem('case-redactor:font-scale');
+      return saved === 'large' || saved === 'largest' ? saved : 'standard';
+    } catch { return 'standard'; }
+  });
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+  const updateFontScale = (next: 'standard' | 'large' | 'largest') => {
+    setFontScale(next);
+    try { globalThis.localStorage?.setItem('case-redactor:font-scale', next); } catch { /* ignore */ }
+  };
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => {});
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
   const [regionBusy, setRegionBusy] = useState(false);
   const [releaseBusy, setReleaseBusy] = useState(false);
   const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
@@ -73,7 +93,7 @@ export function App(): React.JSX.Element {
   }, [stage]);
 
   return (
-    <div className="app-shell soft-cards-shell">
+    <div className="app-shell soft-cards-shell" data-font={fontScale}>
       <a className="skip-link" href="#workspace-main" onClick={(event) => {
         event.preventDefault(); document.getElementById('workspace-main')?.focus();
       }}>跳到主要内容</a>
@@ -83,6 +103,14 @@ export function App(): React.JSX.Element {
           <div><strong>卷宗工作台</strong><span>案件材料脱敏工作区</span></div>
         </div>
         <div className="connection-state">
+          <div className="global-tools" aria-label="界面工具">
+            <label className="font-control">字号 <select aria-label="字号" data-action="font-scale" value={fontScale} onChange={(e) => updateFontScale(e.target.value as 'standard' | 'large' | 'largest')}>
+              <option value="standard">标准</option>
+              <option value="large">放大</option>
+              <option value="largest">特大</option>
+            </select></label>
+            <button type="button" className="header-button" data-action="toggle-fullscreen" aria-pressed={isFullscreen} onClick={toggleFullscreen}>{isFullscreen ? '退出全屏' : '全屏'}</button>
+          </div>
           {import.meta.env.DEV ? <small className="development-badge">开发模式</small> : null}
           <div className="offline-state"><span aria-hidden="true" />离线工作模式</div>
           <small className="network-signal" role="status" data-network={network}
@@ -169,6 +197,10 @@ export function App(): React.JSX.Element {
           {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
             onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
           </>:null}
+          <div className="step-footer" data-step-footer>
+            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link">← 返回{stages[index - 1].label}</a> : <p>保留案件事实，控制身份信息。</p>}
+            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="primary-button step-footer-link">下一步：{stages[index + 1].label} →</a> : <p>最终决定，始终由律师作出。</p>}
+          </div>
           <StatusPanel />
 
         </main>

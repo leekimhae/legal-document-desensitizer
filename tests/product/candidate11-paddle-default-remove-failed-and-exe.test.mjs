@@ -153,3 +153,18 @@ test('Native Win32 GUI EXE launcher PortableLauncher.exe is built and declared a
   assert.equal(P.LAUNCHER_EXE_NAME, '法律文书脱敏助手.exe');
   assert.ok(P.REQUIRED_ENTRIES.includes('法律文书脱敏助手.exe'));
 });
+
+test('Desktop UI aligns with Apple soft-cards showcase (topbar font/fullscreen tools, 2-col import grid, principle grid, step-footer)', () => {
+  const app = readFileSync(resolve(ROOT, 'desktop/renderer/src/App.tsx'), 'utf8');
+  const imp = readFileSync(resolve(ROOT, 'desktop/renderer/src/ImportPanel.tsx'), 'utf8');
+  const rec = readFileSync(resolve(ROOT, 'desktop/renderer/src/RecognitionPanel.tsx'), 'utf8');
+  const css = readFileSync(resolve(ROOT, 'desktop/renderer/src/styles.css'), 'utf8');
+  assert.match(app, /data-action="font-scale"/);
+  assert.match(app, /data-action="toggle-fullscreen"/);
+  assert.match(app, /data-step-footer/);
+  assert.match(imp, /className="intro-grid"/);
+  assert.match(imp, /className="file-type"/);
+  assert.match(rec, /className="principle-grid"/);
+  assert.match(css, /\.soft-cards-shell \.intro-grid/);
+  assert.match(css, /\.soft-cards-shell \.case-choice:has\(input:checked\)/);
+});

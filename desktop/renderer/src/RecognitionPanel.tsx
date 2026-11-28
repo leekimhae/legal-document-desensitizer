@@ -8,7 +8,7 @@ import { routeEngineLabel } from '../../shared/route-engine-label.ts';
 import { attemptErrorMessage, batchErrorMessage, routeErrorMessage } from './route-failure-message.ts';
 import { loadDismissedParsingMaterials, saveDismissedParsingMaterials } from './parsing-dismissed.ts';
 
-const modeLabels = { auto: '默认解析（PDF 用 PaddleOCR）', 'force-markitdown': '强制 MarkItDown', 'force-mineru': '强制 PaddleOCR' } as const;
+const modeLabels = { auto: '默认解析（PaddleOCR）', 'force-markitdown': '本地文档解析', 'force-mineru': 'PaddleOCR' } as const;
 const statusLabels = { succeeded: '解析完成', failed: '解析失败', cancelled: '已取消' };
 const verdictLabels = { recovered: 'OCR 取回文本层缺失的正文', 'ocr-thin': 'OCR 文本量明显少于文本层，需核对是否漏字',
  'ocr-empty': 'OCR 未取回文字而文本层有文字，必须复核', 'both-empty': '两侧都没有文字', consistent: '两侧文本量一致' } as const;
@@ -180,10 +180,6 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
     <div className="material-actions">
      <button type="button" className="secondary-button" disabled={disabled||working||!ready} onClick={()=>void run(material,'auto')}>{current?.status==='succeeded'?'重新解析':current?'重试':'解析'}</button>
      {canRemoveFailed?<button type="button" className="secondary-button" data-action="remove-failed-material" disabled={disabled||working||!ready} onClick={()=>dismissMaterials([material.materialId])}>移出解析列表</button>:null}
-     <details data-advanced-parser><summary>高级选项</summary><div className="material-actions">
-      {(Object.keys(modeLabels) as (keyof typeof modeLabels)[]).filter(mode=>mode!=='auto'&&(mode!=='force-mineru'||material.extension==='.pdf')).map(mode=>
-       <button key={mode} type="button" disabled={disabled||working||!ready} onClick={()=>void run(material,mode)}>{modeLabels[mode]}</button>)}
-     </div></details>
     </div>
     <div data-route-status role="status" tabIndex={-1} ref={element=>{if(element)statusElements.current.set(material.materialId,element);else statusElements.current.delete(material.materialId);}}>
      {materialError?.id===material.materialId?<p className="workspace-error">{materialError.message}</p>:null}

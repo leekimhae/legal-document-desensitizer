@@ -142,6 +142,8 @@ test('Dismissed failed parsing materials persist per workspace and RecognitionPa
   assert.match(ui, /data-action="remove-failed-material"/);
   assert.match(ui, /data-action="remove-all-failed"/);
   assert.match(ui, /data-action="restore-dismissed"/);
+  assert.doesNotMatch(ui, /强制 MarkItDown/);
+  assert.doesNotMatch(ui, /data-advanced-parser/);
 });
 
 test('Native Win32 GUI EXE launcher PortableLauncher.exe is built and declared as 法律文书脱敏助手.exe at archive root', () => {
@@ -198,8 +200,19 @@ test('Startup recovery skips quiescent workspaces whose external publishRoot was
   const second = await store.create(parent2, '新案件');
   assert.equal(second.caseLabel, '新案件');
 
+  // Recreate a brand-new folder at the EXACT SAME PATH as the deleted old case and create a new case there.
+  await mkdir(parent1);
+  const reusedPathCase = await store.create(parent1, '同名新案');
+  assert.equal(reusedPathCase.caseLabel, '同名新案');
+  // Recovery and maintenance must still succeed (old quiescent case skipped due to rootIdentity mismatch).
+  assert.equal((await store.recover()).recovered, 0);
+  const visited = [];
+  await store.forEachMaintenanceWorkspace(64, async (id) => { visited.push(id); });
+  assert.ok(visited.includes(reusedPathCase.workspaceId));
+  assert.ok(!visited.includes(first.workspaceId));
+
   // Explicitly opening the orphaned case must still strictly fail.
-  await assert.rejects(store.open(first.workspaceId), { code: 'ENOENT' });
+  await assert.rejects(store.open(first.workspaceId), { code: 'WORKSPACE_INVALID' });
 
   // If the orphaned case has an active crash journal, recovery must still fail strictly.
   await writeFile(join(internal, first.workspaceId, '04_审计与恢复', '.transaction.json'), '{"corrupt":true}');

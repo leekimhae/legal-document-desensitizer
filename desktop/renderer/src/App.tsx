@@ -112,9 +112,8 @@ export function App(): React.JSX.Element {
             <button type="button" className="header-button" data-action="toggle-fullscreen" aria-pressed={isFullscreen} onClick={toggleFullscreen}>{isFullscreen ? '退出全屏' : '全屏'}</button>
           </div>
           {import.meta.env.DEV ? <small className="development-badge">开发模式</small> : null}
-          <div className="offline-state"><span aria-hidden="true" />离线工作模式</div>
-          <small className="network-signal" role="status" data-network={network}
-            title="仅为系统连接信号，未探测互联网；不影响本机功能。">{networkLabels[network]} · 无需联网</small>
+          <div className="offline-state" role="status" data-network={network}
+            title={`${networkLabels[network]} · 无需联网`}><span aria-hidden="true" />离线工作模式</div>
         </div>
       </header>
       <aside className="workflow-rail" aria-label="案件处理流程">
@@ -131,13 +130,10 @@ export function App(): React.JSX.Element {
             ))}
           </ol>
         </nav>
-        <div className="rail-footnote">
-          <strong>隐私边界</strong><p>原始材料不会离开本机，发布前须经律师确认。</p>
-        </div>
       </aside>
       <div className="main-row">
         <aside className="task-board" aria-label="当前任务看板">
-          <div className="task-board-heading"><h2>任务看板</h2><span>当前案件</span></div>
+          <div className="task-board-heading"><h2>任务看板</h2></div>
           <div className="board-cards">
             <div className="stat-card">
               <span className="stat-icon" aria-hidden="true" />
@@ -152,17 +148,14 @@ export function App(): React.JSX.Element {
               <div><small>当前操作</small><strong data-board-state role="status">{operationBusy ? '处理中' : '等待操作'}</strong></div>
             </div>
           </div>
-          <p className="board-note">按上方步骤处理案件。材料数量、处理结果与错误详情可在右侧对应板块查看。</p>
-          <div className="board-principles"><strong>发布前请复核</strong><p>确认脱敏结果后，再进入导出与受控发布。</p></div>
         </aside>
         <main id="workspace-main" className="workspace" tabIndex={-1}>
           <div className="workspace-heading">
             <div>
-              <p className="eyebrow">案件材料 / {String(index + 1).padStart(2, '0')}</p>
+              <p className="eyebrow">步骤 {String(index + 1).padStart(2, '0')} / 04</p>
               <h1 ref={heading} tabIndex={-1}>{stage.heading}</h1>
               <p className="heading-copy">{stage.description}</p>
             </div>
-            <p className="runtime-status"><span aria-hidden="true" />核心运行时：可在状态检查中查看</p>
           </div>
           <details className="workspace-tools" open={workspaceToolsOpen || workspaceBusy || migrationBusy}
             onToggle={(event) => setWorkspaceToolsOpen(event.currentTarget.open)}>
@@ -197,28 +190,16 @@ export function App(): React.JSX.Element {
           {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
             onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
           </>:null}
-          <div className="step-footer" data-step-footer>
-            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link">← 返回{stages[index - 1].label}</a> : <p>保留案件事实，控制身份信息。</p>}
-            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="primary-button step-footer-link">下一步：{stages[index + 1].label} →</a> : <p>最终决定，始终由律师作出。</p>}
-          </div>
+          <nav className="stage-navigation step-footer" aria-label="步骤切换" data-step-footer>
+            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link" data-action="previous-stage">← {stages[index - 1].label}</a> : <span />}
+            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="primary-button step-footer-link" data-action="next-stage">下一步：{stages[index + 1].label} →</a> : <span />}
+          </nav>
           <StatusPanel />
 
         </main>
-        <nav className="stage-navigation" aria-label="步骤切换">
-          <span className="nav-hint">浏览步骤不会执行材料处理</span>
-          <div>
-            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="text-link" data-action="previous-stage">← 上一步</a> : null}
-            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="text-link" data-action="next-stage">查看下一步 →</a> : null}
-          </div>
-        </nav>
       </div>
       <footer className="app-statusbar">
-        <span className="local-mode">材料仅在本机处理</span>
-        <section className="assurance-strip" aria-label="处理原则">
-          <div><span>01</span><p><strong>本机处理</strong><small>材料不上传互联网</small></p></div>
-          <div><span>02</span><p><strong>律师复核</strong><small>替换结果逐项确认</small></p></div>
-          <div><span>03</span><p><strong>受控发布</strong><small>仅输出已确认材料</small></p></div>
-        </section>
+        <span className="local-mode">本机离线处理 · 律师逐项复核 · 受控发布</span>
       </footer>
     </div>
   );

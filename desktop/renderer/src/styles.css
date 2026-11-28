@@ -927,7 +927,7 @@ a:focus-visible {
 .soft-cards-shell .stage-copy { gap: 2px; }
 .soft-cards-shell .stage-copy strong { font-size: 14px; font-weight: 700; }
 .soft-cards-shell .stage-copy small { display: block; color: inherit; font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
-.soft-cards-shell .main-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 92px; gap: 14px; }
+.soft-cards-shell .main-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; }
 .soft-cards-shell .task-board { padding: 16px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow); overflow: auto; }
 .soft-cards-shell .task-board-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--soft-line); }
 .soft-cards-shell .task-board-heading h2 { margin: 0; color: var(--soft-deep); font-size: 13px; letter-spacing: 2px; }
@@ -977,15 +977,9 @@ a:focus-visible {
 .soft-cards-shell .workspace :is(.findings-filters, .preview-controls) fieldset, .soft-cards-shell .advanced-tools { border-color: var(--soft-line); border-radius: 14px; background: #f7fafc; }
 .soft-cards-shell .workspace .preview-grid[data-layout="full"] { grid-template-columns: minmax(0, .75fr) minmax(0, 1.15fr) minmax(0, 1.15fr); }
 .soft-cards-shell .workspace .preview-grid[data-layout="focused"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.soft-cards-shell .stage-navigation { grid-area: auto; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; min-height: 0; padding: 0; border: 0; background: transparent; gap: 10px; }
-.soft-cards-shell .stage-navigation > span { align-self: center; writing-mode: vertical-rl; font-size: 11px; letter-spacing: 2px; color: #625d76; }
-.soft-cards-shell .stage-navigation > div { flex: 1; min-height: 0; flex-direction: column; flex-wrap: nowrap; gap: 12px; }
-.soft-cards-shell .stage-navigation .text-link { display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 36px; padding: 14px 8px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 16px; color: var(--soft-deep); background: #fff; box-shadow: var(--soft-shadow-sm); writing-mode: vertical-rl; letter-spacing: 4px; font-size: 15px; text-decoration: none; }
-.soft-cards-shell .stage-navigation .text-link:hover { color: #fff; background: linear-gradient(180deg, #00507d, #33779c); }
-.soft-cards-shell .app-statusbar { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2fr); align-items: center; gap: 16px; padding: 10px 18px; }
-.soft-cards-shell .local-mode { min-width: 0; color: #625d76; font-size: 11px; overflow-wrap: anywhere; }
-.soft-cards-shell .local-mode strong { display: block; color: var(--soft-deep); font-size: 12px; }
-.soft-cards-shell .local-mode p { margin: 0; }
+.soft-cards-shell .stage-navigation.step-footer { grid-area: auto; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 0; margin: 16px 0; padding: 14px 18px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow-sm); gap: 12px; }
+.soft-cards-shell .app-statusbar { display: flex; justify-content: center; align-items: center; padding: 8px 18px; }
+.soft-cards-shell .local-mode { min-width: 0; color: #625d76; font-size: 11px; letter-spacing: 0.4px; }
 .soft-cards-shell .assurance-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: none; margin: 0; gap: 10px; border: 0; }
 .soft-cards-shell .assurance-strip > div { padding: 8px 12px; gap: 8px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #00507d, #33779c); }
 .soft-cards-shell .assurance-strip > div:nth-child(2) { color: #124a43; background: linear-gradient(135deg, #b7e8de, #dcf4ee); }

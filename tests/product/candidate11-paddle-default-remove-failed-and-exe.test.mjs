@@ -154,17 +154,54 @@ test('Native Win32 GUI EXE launcher PortableLauncher.exe is built and declared a
   assert.ok(P.REQUIRED_ENTRIES.includes('法律文书脱敏助手.exe'));
 });
 
-test('Desktop UI aligns with Apple soft-cards showcase (topbar font/fullscreen tools, 2-col import grid, principle grid, step-footer)', () => {
+test('Desktop UI aligns with Apple soft-cards showcase and removes verbose clutter', () => {
   const app = readFileSync(resolve(ROOT, 'desktop/renderer/src/App.tsx'), 'utf8');
   const imp = readFileSync(resolve(ROOT, 'desktop/renderer/src/ImportPanel.tsx'), 'utf8');
-  const rec = readFileSync(resolve(ROOT, 'desktop/renderer/src/RecognitionPanel.tsx'), 'utf8');
+  const ws = readFileSync(resolve(ROOT, 'desktop/renderer/src/WorkspacePanel.tsx'), 'utf8');
   const css = readFileSync(resolve(ROOT, 'desktop/renderer/src/styles.css'), 'utf8');
   assert.match(app, /data-action="font-scale"/);
   assert.match(app, /data-action="toggle-fullscreen"/);
   assert.match(app, /data-step-footer/);
+  assert.doesNotMatch(app, /浏览步骤不会执行材料处理/);
+  assert.doesNotMatch(ws, /创建时选择发布父目录/);
   assert.match(imp, /className="intro-grid"/);
   assert.match(imp, /className="file-type"/);
-  assert.match(rec, /className="principle-grid"/);
   assert.match(css, /\.soft-cards-shell \.intro-grid/);
   assert.match(css, /\.soft-cards-shell \.case-choice:has\(input:checked\)/);
+});
+
+test('Startup recovery skips quiescent workspaces whose external publishRoot was deleted without blocking new cases', async (t) => {
+  const { mkdtemp, mkdir, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { WorkspaceStore } = await import('../../desktop/electron/workspace/workspace-store.ts');
+
+  const root = await mkdtemp(join(tmpdir(), 'c11-missing-publish-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const internal = join(root, 'internal');
+  const parent1 = join(root, 'publish-1');
+  const parent2 = join(root, 'publish-2');
+  await mkdir(internal);
+  await mkdir(parent1);
+  await mkdir(parent2);
+
+  const store = new WorkspaceStore(internal, '0.1.0');
+  store.activateProductStoragePolicy();
+  const first = await store.create(parent1, '已删除旧案');
+
+  // Simulate user deleting the desktop publish folder after a finished test.
+  await rm(parent1, { recursive: true, force: true });
+
+  // Startup recovery must succeed and allow creating a brand-new case.
+  const recovered = await store.recover();
+  assert.equal(recovered.recovered, 0);
+  const second = await store.create(parent2, '新案件');
+  assert.equal(second.caseLabel, '新案件');
+
+  // Explicitly opening the orphaned case must still strictly fail.
+  await assert.rejects(store.open(first.workspaceId), { code: 'ENOENT' });
+
+  // If the orphaned case has an active crash journal, recovery must still fail strictly.
+  await writeFile(join(internal, first.workspaceId, '04_审计与恢复', '.transaction.json'), '{"corrupt":true}');
+  await assert.rejects(store.recover());
 });

@@ -75,23 +75,23 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
 
   return <section className="import-card" data-case-recognition aria-labelledby="case-recognition-title">
     <div className="import-card-copy"><p className="card-kicker">敏感信息识别</p>
-      <h2 id="case-recognition-title">选择类别并查看识别建议</h2>
-      <p>类别由律师选择。扫描只处理当前案件的内部材料；结果仍需逐项复核。</p></div>
+      <h2 id="case-recognition-title">选择识别类别</h2>
+      <p>勾选需识别的类别后运行本案扫描。</p></div>
     {error ? <p role="alert" className="workspace-error">{error}</p> : null}
     {!workspaceId ? <p role="status">请先打开案件。</p> : !catalog || !policy
-      ? <button type="button" disabled={locked} onClick={load} data-case-recognition-load>读取类别与本案识别状态</button>
+      ? <button type="button" className="secondary-button" disabled={locked} onClick={load} data-case-recognition-load>读取类别与识别状态</button>
       : <>
-        <fieldset disabled={locked}><legend>选择要识别的类别</legend>
-          {catalog.categories.map((item) => <label key={item.id} className="case-choice" data-category-id={item.id}>
+        <fieldset disabled={locked}><legend>敏感信息类别</legend>
+          {catalog.categories.map((item) => <label key={item.id} className="case-choice" data-category-id={item.id} title={item.description}>
             <input type="checkbox" checked={selected.includes(item.id)} onChange={() => setSelected((before) =>
               before.includes(item.id) ? before.filter((id) => id !== item.id)
                 : catalog.categories.map((entry) => entry.id).filter((id) => before.includes(id) || id === item.id))} />
-            {item.label}<small>{item.description}</small></label>)}</fieldset>
-        <div className="case-actions"><button type="button" disabled={locked || !policyChanged || selected.length === 0}
-          onClick={savePolicy} data-case-policy-save>保存类别选择</button>
-          <button type="button" disabled={locked || policyChanged} onClick={runScan}
-            data-case-scan-run>运行本案识别</button>
-          <button type="button" disabled={locked} onClick={load}>重新读取</button></div>
+            {item.label}</label>)}</fieldset>
+        <div className="case-actions"><button type="button" className="secondary-button" disabled={locked || !policyChanged || selected.length === 0}
+          onClick={savePolicy} data-case-policy-save>保存类别</button>
+          <button type="button" className="primary-button" disabled={locked || policyChanged} onClick={runScan}
+            data-case-scan-run>运行识别</button>
+          <button type="button" className="secondary-button" disabled={locked} onClick={load}>刷新</button></div>
         {policyChanged ? <p role="status">类别已改动，请先保存后再运行识别。</p> : null}
         {scan?.receipt ? <div data-scan-state={scan.stale ? 'stale' : 'current'}>
           <p role="status">{scan.stale ? '识别回执已失效，请重新运行识别。' :

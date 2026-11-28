@@ -86,11 +86,30 @@ export class WorkspaceStore {
       return true;
     },signal);
   }
+  private async isQuiescentMissingPublishRoot(broker: NativePathBroker, id: string): Promise<boolean> {
+    const root = join(this.internalRoot, id);
+    for (const marker of ['04_审计与恢复/.transaction.json', '04_审计与恢复/.path-lease.json', '00_任务配置/.write-lock']) {
+      if (await exists(join(root, ...marker.split('/')))) return false;
+    }
+    try {
+      const config = join(root, internalDirectories[0]);
+      const pointer = decode(await readPlainFile(join(config, 'current.json'), broker), configurationPointerSchema);
+      if (pointer.workspaceId !== id) return false;
+      const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)), broker);
+      if (hash(bytes) !== pointer.manifestSha256) return false;
+      const manifest = decodeManifest(bytes);
+      if (manifest.workspaceId !== id || manifest.revision !== pointer.revision) return false;
+      return !(await exists(manifest.publishRoot));
+    } catch {
+      return false;
+    }
+  }
   private async maintenanceIds(broker:NativePathBroker, signal?: AbortSignal):Promise<string[]>{
     const ids:string[]=[];
     for(const id of await readdir(this.internalRoot))if(uuidSchema.safeParse(id).success){
       signal?.throwIfAborted();
       if(await isPendingV2Migration(broker,this.internalRoot,id))continue;
+      if(await this.isQuiescentMissingPublishRoot(broker,id))continue;
       if(this.productStoragePolicy&&(await this.read(id,false,broker)).schemaVersion===1)continue;
       ids.push(id);
     }return ids;

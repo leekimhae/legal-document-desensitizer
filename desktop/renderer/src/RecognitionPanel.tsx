@@ -153,22 +153,21 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
  };
  const completedCount=batch?.items.filter(item=>!['queued','running'].includes(item.state)).length??0;
  return <section className="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy={working}>
-  <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">批量解析案件材料</h2>
-   <p>点击一次处理全部待解析材料。PDF 默认直接使用本地离线 PaddleOCR 解析，DOCX/TXT/HTML 使用内置本地解析器；已完成的材料与既有版本会保留。</p>
-   <p className="workspace-help">解析失败的材料可直接点击“移出解析列表”，不影响其他已解析材料与既有版本。解析完成后，再选择下方的敏感信息类别。</p>
+  <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">批量解析材料</h2>
+   <p>PDF 默认使用本地离线 PaddleOCR，失败项可直接移出列表。</p>
   </div>
   <div className="material-actions">
    <button type="button" className="primary-button" data-action="parse-pending" disabled={disabled||working||!ready||!pendingDocuments.length} onClick={()=>startBatch(pendingDocuments)}>解析全部待处理（{pendingDocuments.length}）</button>
-   {failedDocuments.length?<button type="button" data-action="retry-failed" disabled={disabled||working||!ready} onClick={()=>startBatch(failedDocuments)}>仅重试失败或取消（{failedDocuments.length}）</button>:null}
+   {failedDocuments.length?<button type="button" data-action="retry-failed" disabled={disabled||working||!ready} onClick={()=>startBatch(failedDocuments)}>重试失败项（{failedDocuments.length}）</button>:null}
    {failedDocuments.length?<button type="button" className="secondary-button" data-action="remove-all-failed" disabled={disabled||working||!ready} onClick={()=>dismissMaterials(failedDocuments.map(item=>item.materialId))}>移除全部失败项（{failedDocuments.length}）</button>:null}
-   {batchState.busy?<button type="button" data-action="cancel-batch" disabled={batch?.state==='cancelling'&&!batchState.error} onClick={()=>void monitor?.cancel()}>停止本批解析</button>:null}
-   {batchState.error&&batchState.busy?<button type="button" data-action="refresh-batch" onClick={()=>void monitor?.refresh()}>重新核对进度</button>:null}
+   {batchState.busy?<button type="button" data-action="cancel-batch" disabled={batch?.state==='cancelling'&&!batchState.error} onClick={()=>void monitor?.cancel()}>停止解析</button>:null}
+   {batchState.error&&batchState.busy?<button type="button" data-action="refresh-batch" onClick={()=>void monitor?.refresh()}>核对进度</button>:null}
   </div>
-  {dismissedCount>0?<p role="status" className="workspace-help" data-dismissed-summary>已从解析列表移出 {dismissedCount} 份失败材料（其余材料与既有版本均保留）。 <button type="button" className="secondary-button" data-action="restore-dismissed" disabled={disabled||working} onClick={restoreDismissed}>恢复显示</button></p>:null}
-  {batch?<p role="status" data-batch-status>{batch.state==='cancelling'?'正在停止并回收运行中的任务，请稍候。':batchState.busy?'正在批量解析；切换页面后任务仍会继续。':batch.state==='failed'?'本批异常停止，请查看下方提示。':batch.state==='cancelled'?'本批已停止，已完成结果保留。':'本批解析已结束，请查看每份结果。'} 已处理 {completedCount}/{batch.items.length} 份</p>:null}
+  {dismissedCount>0?<p role="status" className="workspace-help" data-dismissed-summary>已移出 {dismissedCount} 份失败材料。<button type="button" className="secondary-button" data-action="restore-dismissed" disabled={disabled||working} onClick={restoreDismissed}>恢复显示</button></p>:null}
+  {batch?<p role="status" data-batch-status>{batch.state==='cancelling'?'正在停止…':batchState.busy?'正在解析…':batch.state==='failed'?'本批异常停止':batch.state==='cancelled'?'本批已停止':'本批解析完成'}（{completedCount}/{batch.items.length}）</p>:null}
   {batch?.errorCode?<p role="alert" className="workspace-error">{batchErrorMessage(batch)}</p>:null}
-  {batchState.error?<p role="alert" className="workspace-error">{batchState.error}{batchState.busy?' 当前状态待核对，其他案件操作暂时锁定。':''}</p>:null}
-  {busy?<p role="status">正在本机读取或处理，请稍候。</p>:null}
+  {batchState.error?<p role="alert" className="workspace-error">{batchState.error}</p>:null}
+  {busy?<p role="status">处理中…</p>:null}
   {error?<p role="alert" className="workspace-error">{error}</p>:null}
   {!workspace?<p>请先创建或打开工作区。</p>:ready&&!documents.length?<p>请先导入材料。</p>:null}
   <ul className="recognition-list" aria-label="待解析材料">{visibleDocuments.map(material=>{
@@ -179,9 +178,9 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
    return <li key={material.materialId} data-material-id={material.materialId}>
     <h3>{material.name}</h3><p>{material.extension.slice(1).toUpperCase()} · {item?batchItemLabels[item.state]:current?statusLabels[current.status]:'等待解析'}{item?.state==='running'&&item.percent!==undefined?` · ${item.percent}%`:''}</p>
     <div className="material-actions">
-     <button type="button" className="secondary-button" disabled={disabled||working||!ready} onClick={()=>void run(material,'auto')}>{current?.status==='succeeded'?'重新解析':current?'重试这份材料':'解析这份材料'}</button>
+     <button type="button" className="secondary-button" disabled={disabled||working||!ready} onClick={()=>void run(material,'auto')}>{current?.status==='succeeded'?'重新解析':current?'重试':'解析'}</button>
      {canRemoveFailed?<button type="button" className="secondary-button" data-action="remove-failed-material" disabled={disabled||working||!ready} onClick={()=>dismissMaterials([material.materialId])}>移出解析列表</button>:null}
-     <details data-advanced-parser><summary>高级解析选项</summary><div className="material-actions">
+     <details data-advanced-parser><summary>高级选项</summary><div className="material-actions">
       {(Object.keys(modeLabels) as (keyof typeof modeLabels)[]).filter(mode=>mode!=='auto'&&(mode!=='force-mineru'||material.extension==='.pdf')).map(mode=>
        <button key={mode} type="button" disabled={disabled||working||!ready} onClick={()=>void run(material,mode)}>{modeLabels[mode]}</button>)}
      </div></details>
@@ -189,17 +188,12 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
     <div data-route-status role="status" tabIndex={-1} ref={element=>{if(element)statusElements.current.set(material.materialId,element);else statusElements.current.delete(material.materialId);}}>
      {materialError?.id===material.materialId?<p className="workspace-error">{materialError.message}</p>:null}
      {item?.errorCode&&!item.route?<p className="workspace-error">{workspaceMessages[item.errorCode]}（{item.errorCode}）</p>:null}
-     {current?<><p>{statusLabels[current.status]}{current.errorCode?`：${routeErrorMessage(current)}`:''}</p>
-      {current.quality?.lowConfidencePages.length?<p>需要重点核对：第 {current.quality.lowConfidencePages.join('、')} 页。</p>:null}
-      <details data-latest-details><summary>查看解析详情与质量报告</summary><RouteDetails route={current}/></details></>:<p>尚未执行解析</p>}
+     {current?<>{current.errorCode?<p className="workspace-error">{routeErrorMessage(current)}</p>:null}
+      {current.quality?.lowConfidencePages.length?<p>重点核对：第 {current.quality.lowConfidencePages.join('、')} 页</p>:null}
+      <details data-latest-details><summary>解析详情</summary><RouteDetails route={current}/></details></>:null}
     </div>
-    {history.length?<details data-route-history><summary>解析历史（{history.length} 次）</summary><p>按完成时间从新到旧</p>{history.map(route=><div key={route.routeJobId}><RouteDetails route={route}/></div>)}</details>:null}
+    {history.length>1?<details data-route-history><summary>历史记录（{history.length}）</summary>{history.map(route=><div key={route.routeJobId}><RouteDetails route={route}/></div>)}</details>:null}
    </li>;
   })}</ul>
-  <div className="principle-grid">
-   <div><span>01</span><h3>离线 PaddleOCR 优先</h3><p>PDF 默认直接调用本地离线 PaddleOCR，跳过低准确率的文本层回退。</p></div>
-   <div><span>02</span><h3>律师保留决定权</h3><p>解析与识别结果不等于最终脱敏结论，仍需律师逐项确认替换或保留。</p></div>
-   <div><span>03</span><h3>失败项一键移出</h3><p>个别损坏或失败文件可直接移出解析列表，不影响其余材料与既有版本。</p></div>
-  </div>
  </section>;
 }

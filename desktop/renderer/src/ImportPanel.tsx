@@ -103,26 +103,25 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
     data-stage={hidden ? undefined : 'import'} data-import-state={busy ? 'busy' : workspace ? 'ready' : 'empty'}>
     <div className="intro-grid">
       <div className="case-intro soft-inner-card">
-        <p className="card-kicker">步骤 01 · 案件材料</p>
+        <p className="card-kicker">步骤 01</p>
         <h2 id="import-title">导入案件材料</h2>
-        <p>创建只读工作副本并记录来源校验值，原件保持不变。材料仅保存在本机内部区，不会上传互联网。</p>
+        <p>原件保持不变，仅在本机创建只读工作副本。</p>
         <div className="case-facts material-summary" role="status">
           <span><strong data-material-count>已导入 {view.documents.length} 份</strong>案件材料</span>
           <span><strong>{size(totalBytes)}</strong>/ {size(importLimits.workspaceBytes)}</span>
-          <span><strong>{view.lastBatch ? `${view.lastBatch.accepted} 份成功` : '待导入'}</strong>{view.lastBatch ? `未导入 ${view.lastBatch.rejected.length} 项` : '尚未读取文件'}</span>
+          <span><strong>{view.lastBatch ? `${view.lastBatch.accepted} 份成功` : '待导入'}</strong>{view.lastBatch ? `未导入 ${view.lastBatch.rejected.length} 项` : '尚未导入'}</span>
         </div>
-        <p className="fine-print">单文件最多 {size(importLimits.fileBytes)}，每批最多 {importLimits.batchFiles} 份；识别与归并支持最多 64 份材料。PDF 默认使用本地离线 PaddleOCR 解析，DOCX/TXT/HTML 使用内置本地解析器。</p>
       </div>
       <div className="material-collector soft-inner-card">
-        <div className="collector-top"><span className="folder-icon" aria-hidden="true">▱</span><span className="card-kicker">案件材料集</span></div>
-        <h3>添加待处理文件</h3>
-        <p id={hidden ? undefined : 'stage-prerequisite'}>{workspace ? '支持 PDF、DOCX、TXT、HTML' : '请先在上方创建或打开本地工作区'}</p>
+        <div className="collector-top"><span className="folder-icon" aria-hidden="true">▱</span><span className="card-kicker">添加文件</span></div>
+        <h3>选择待处理材料</h3>
+        <p id={hidden ? undefined : 'stage-prerequisite'}>{workspace ? '支持 PDF / DOCX / TXT / HTML' : '请先在上方创建或打开工作区'}</p>
         <div className="material-actions collector-actions">
           <button className="primary-button" type="button" data-action="select-files" disabled={locked} onClick={() => void request('import-files')}>＋ 选择文件</button>
           <button className="secondary-button" type="button" data-action="select-folder" disabled={locked} onClick={() => void request('import-folder')}>选择文件夹</button>
-          {workspace && error ? <button className="secondary-button" type="button" data-action="refresh-imports" disabled={disabled || busy} onClick={() => void request('list-imports')}>重新校验材料</button> : null}
+          {workspace && error ? <button className="secondary-button" type="button" data-action="refresh-imports" disabled={disabled || busy} onClick={() => void request('list-imports')}>重新校验</button> : null}
         </div>
-        {busy ? <p role="status" className="workspace-help">正在选择或校验材料，请稍候；选择窗口可以取消。</p> : null}
+        {busy ? <p role="status" className="workspace-help">正在导入…</p> : null}
         {notice ? <p role="status" className="workspace-help" data-import-notice>{notice}</p> : null}
         {error ? <p ref={errorRef} tabIndex={-1} role="alert" className="workspace-error" data-import-error>{error}</p> : null}
       </div>
@@ -132,10 +131,10 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
     </ul></details> : null}
     {view.documents.length ? <ul className="material-list soft-material-list" aria-label="已导入材料">{view.documents.map((doc) => <li key={doc.materialId} data-material-id={doc.materialId}>
       <span className="file-type" aria-hidden="true">{doc.extension.slice(1).toUpperCase() || 'FILE'}</span>
-      <div className="material-meta"><strong>{doc.name}</strong><span className="file-description">{size(doc.bytes)} · 只读副本</span>
-        <details><summary>来源校验值 SHA-256</summary><code>{doc.sha256}</code><small>材料编号：{doc.materialId}</small></details>
+      <div className="material-meta"><strong>{doc.name}</strong><span className="file-description">{size(doc.bytes)}</span>
+        <details><summary>校验值</summary><code>{doc.sha256}</code><small>编号：{doc.materialId}</small></details>
       </div>
       <span className="file-check">已就绪</span>
-    </li>)}</ul> : <div className="material-empty"><strong>将材料放入安全工作区</strong><p>导入后可查看文件清单和来源校验值，并在下一步运行解析与识别。</p></div>}
+    </li>)}</ul> : <div className="material-empty"><strong>尚未导入材料</strong><p>选择案件文件后，将在此显示清单。</p></div>}
   </section>;
 }

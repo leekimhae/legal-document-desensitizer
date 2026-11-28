@@ -281,13 +281,9 @@ async function journey() {
     // Every imported material is routed, not just the first: the board's sentence
     // is one journey, and a journey that parsed one of three materials would leave
     // the other two in `01_原始材料` with nothing downstream able to name them.
-    // The mode is chosen per extension rather than passed in, because the two
-    // engines read different things - `force-markitdown` on a PDF would be a
-    // measurement of the wrong engine, and `auto` would make the engine a
-    // reading rather than a decision, which is the one thing a journey must fix.
     transcript.routes = [];
     for (const document of documents) {
-      const mode = document.extension === '.pdf' ? ROUTE_MODE : 'force-markitdown';
+      const mode = ROUTE_MODE;
       const routed = await bridge(window, 'route-material', {
         materialId: document.materialId, mode, timeoutMs: 840000,
       }, 900000);

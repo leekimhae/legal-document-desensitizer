@@ -4,7 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { extname, join } from 'node:path';
 import { extensionSchema, importLimits, type SourceRecord } from '../../shared/import-contract.ts';
 import { inspectSource, sameFile, refuse, displayName } from './source-path.ts';
-import { identifyFile, textEncoding } from './file-kind.ts';
+import { decodeTextChunk, identifyFile, textDecoders } from './file-kind.ts';
 import { withNativePaths, type NativePathBroker } from '../paths/native-broker.ts';
 
 export interface Candidate { path: string; selectionRoot: string; relativeSource: string }
@@ -43,18 +43,18 @@ export async function copySource(candidate: Candidate, destination: string, impo
     if (!sameFile(before, await source.stat({ bigint: true })) || !sameFile(before, await inspectSource(candidate.path))) refuse('IMPORT_CHANGED');
     const bytes = Number(before.size); const mime = await identifyFile(source, extension.data, bytes);
     const output = await open(temporary, 'wx', 0o600); ownTemporary = true;
-    let decoder: TextDecoder | undefined;
+    let decoders: TextDecoder[] | undefined;
     const checkText = mime.startsWith('text/');
     let sha256: string;
     try {
       sha256 = await hashHandle(source, bytes, alive, async (chunk) => {
         if (checkText) {
-          decoder ??= new TextDecoder(textEncoding(chunk, extension.data), { fatal: true });
-          try { if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(decoder.decode(chunk, { stream: true }))) refuse('IMPORT_TYPE'); } catch { refuse('IMPORT_TYPE'); }
+          decoders ??= textDecoders(chunk,extension.data);
+          decodeTextChunk(decoders,chunk,true);
         }
         await output.writeFile(chunk);
       });
-      try { decoder?.decode(); } catch { refuse('IMPORT_TYPE'); }
+      if(decoders)decodeTextChunk(decoders,undefined,false);
       await output.sync();
     } finally { await output.close(); }
     await checkpoint('import:copy:flushed');

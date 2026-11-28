@@ -672,192 +672,6 @@
             },
             "method": {
               "type": "string",
-              "const": "document.convert"
-            },
-            "params": {
-              "type": "object",
-              "properties": {
-                "inputPath": {
-                  "type": "string",
-                  "minLength": 4,
-                  "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
-                },
-                "outputPath": {
-                  "type": "string",
-                  "minLength": 4,
-                  "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
-                },
-                "inputIdentity": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
-                },
-                "outputDirectoryIdentity": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
-                },
-                "format": {
-                  "type": "string",
-                  "enum": [
-                    "docx",
-                    "txt",
-                    "html",
-                    "pdf"
-                  ]
-                },
-                "sourceSha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                }
-              },
-              "required": [
-                "inputPath",
-                "outputPath",
-                "inputIdentity",
-                "outputDirectoryIdentity",
-                "format",
-                "sourceSha256"
-              ],
-              "additionalProperties": false
-            },
-            "timeoutMs": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1800000
-            }
-          },
-          "required": [
-            "protocolVersion",
-            "requestId",
-            "jobId",
-            "caseId",
-            "type",
-            "method",
-            "params",
-            "timeoutMs"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "protocolVersion": {
-              "type": "number",
-              "const": 1
-            },
-            "requestId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-            },
-            "jobId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-            },
-            "caseId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-            },
-            "type": {
-              "type": "string",
-              "const": "request"
-            },
-            "method": {
-              "type": "string",
-              "const": "document.pdf-sample"
-            },
-            "params": {
-              "type": "object",
-              "properties": {
-                "inputPath": {
-                  "type": "string",
-                  "minLength": 4,
-                  "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
-                },
-                "outputPath": {
-                  "type": "string",
-                  "minLength": 4,
-                  "maxLength": 1024,
-                  "allOf": [
-                    {
-                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
-                    },
-                    {
-                      "pattern": "[\\\\/]pdf-sample\\.json$"
-                    }
-                  ]
-                },
-                "inputIdentity": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
-                },
-                "outputDirectoryIdentity": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
-                },
-                "format": {
-                  "type": "string",
-                  "const": "pdf"
-                },
-                "sourceSha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                }
-              },
-              "required": [
-                "inputPath",
-                "outputPath",
-                "inputIdentity",
-                "outputDirectoryIdentity",
-                "format",
-                "sourceSha256"
-              ],
-              "additionalProperties": false
-            },
-            "timeoutMs": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1800000
-            }
-          },
-          "required": [
-            "protocolVersion",
-            "requestId",
-            "jobId",
-            "caseId",
-            "type",
-            "method",
-            "params",
-            "timeoutMs"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "protocolVersion": {
-              "type": "number",
-              "const": 1
-            },
-            "requestId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-            },
-            "jobId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-            },
-            "caseId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-            },
-            "type": {
-              "type": "string",
-              "const": "request"
-            },
-            "method": {
-              "type": "string",
               "const": "mineru.initialize"
             },
             "params": {
@@ -935,7 +749,12 @@
                 },
                 "format": {
                   "type": "string",
-                  "const": "pdf"
+                  "enum": [
+                    "docx",
+                    "txt",
+                    "html",
+                    "pdf"
+                  ]
                 },
                 "sourceSha256": {
                   "type": "string",
@@ -3397,7 +3216,6 @@
             "starting",
             "checking",
             "converting",
-            "sampling",
             "loading-model",
             "ready",
             "rendering",
@@ -3479,67 +3297,6 @@
             {
               "type": "object",
               "properties": {
-                "output": {
-                  "type": "string",
-                  "enum": [
-                    "document.md",
-                    "mineru-request.json"
-                  ]
-                },
-                "sha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                },
-                "bytes": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 33554432
-                },
-                "sourceSha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                }
-              },
-              "required": [
-                "output",
-                "sha256",
-                "bytes",
-                "sourceSha256"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "properties": {
-                "output": {
-                  "type": "string",
-                  "const": "pdf-sample.json"
-                },
-                "sha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                },
-                "bytes": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 1048576
-                },
-                "sourceSha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                }
-              },
-              "required": [
-                "output",
-                "sha256",
-                "bytes",
-                "sourceSha256"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "properties": {
                 "engine": {
                   "type": "string",
                   "const": "mineru"
@@ -3591,7 +3348,7 @@
                 "bytes": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 1048576
+                  "maximum": 67108864
                 },
                 "sourceSha256": {
                   "type": "string",
@@ -3617,12 +3374,12 @@
                     "totalChars": {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 20000000
+                      "maximum": 33554432
                     },
                     "totalBadChars": {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 20000000
+                      "maximum": 33554432
                     },
                     "blankRatePermille": {
                       "type": "integer",
@@ -3753,12 +3510,12 @@
                           "chars": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1000000
+                            "maximum": 2000000
                           },
                           "badChars": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1000000
+                            "maximum": 2000000
                           },
                           "blank": {
                             "type": "boolean"
@@ -5025,11 +4782,47 @@
                   "properties": {
                     "code": {
                       "type": "string",
+                      "const": "DOCUMENT_CONVERSION_FAILED"
+                    },
+                    "message": {
+                      "type": "string",
+                      "const": "文档无效或无法解析。"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "const": "UNSUPPORTED_TEXT_ENCODING"
+                    },
+                    "message": {
+                      "type": "string",
+                      "const": "无法识别文本编码。"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
                       "const": "MARKITDOWN_RUNTIME_INTEGRITY"
                     },
                     "message": {
                       "type": "string",
-                      "const": "MarkItDown 运行环境完整性校验失败。"
+                      "const": "旧版解析运行环境完整性校验失败。"
                     }
                   },
                   "required": [

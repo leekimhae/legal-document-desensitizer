@@ -73,6 +73,7 @@ import {
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const python = join(root, '.runtime/python/python.exe');
+const paddlePython = join(root, '.runtime/paddleocr-cpu/python/python.exe');
 const node = process.execPath;
 const taskBookPath = 'docs/产品设计与分阶段任务书.md';
 const contractTestPath = 'tests/product/full-regression-acceptance-contract.test.mjs';
@@ -218,7 +219,7 @@ const measureFile = (file, timeoutMs) => {
     tests: 0, pass: 0, fail: 0, cancelled: 0, skipped: 0, durationMs: 0, red: [] };
 
   const run = rootKey === 'python'
-    ? runCommand(python, ['-B', file], root, timeoutMs)
+    ? runCommand(file === 'python-core/tests/test_pdf_quality.py' ? paddlePython : python, ['-B', file], root, timeoutMs)
     : runCommand(node, nodeTestArguments(rootKey === 'demo' ? [file.replace('demo/', '')] : [file]),
       ROOT_CWD[rootKey], timeoutMs);
 

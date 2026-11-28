@@ -3,7 +3,6 @@ import {randomUUID} from 'node:crypto';
 import {EventEmitter} from 'node:events';
 import test from 'node:test';
 import {SidecarError,superviseConversation} from '../../desktop/electron/sidecar/supervisor.ts';
-import {markitdownPrepareBudget} from '../../desktop/electron/sidecar/markitdown-prepare.ts';
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
 class Host extends EventEmitter {
@@ -25,9 +24,8 @@ function scenario(t,{cleanupTimeoutMs,prepareTimeoutMs,onLifecycle,onPrepared=as
  const noWork=()=>{assert.equal(host.sent.some(x=>x.type==='host.run'||x.type==='request'),false);};
  return {host,abort,input,result,advance,event,prepared,cleaned,noWork,get outcome(){return outcome;},get startedCalls(){return startedCalls;},get preparedCalls(){return preparedCalls;},get revokeCalls(){return revokeCalls;}};
 }
-test('ordinary prepare can pass 60s but is capped at three minutes and the request budget',async t=>{
- assert.equal(markitdownPrepareBudget(840000),180000);assert.equal(markitdownPrepareBudget(75000),75000);
- const events=[],s=scenario(t,{prepareTimeoutMs:markitdownPrepareBudget(75000),cleanupTimeoutMs:120000,onLifecycle:(...args)=>events.push(args)});
+test('host preparation honors an explicit deadline above 60s',async t=>{
+ const events=[],s=scenario(t,{prepareTimeoutMs:75000,cleanupTimeoutMs:120000,onLifecycle:(...args)=>events.push(args)});
  await s.advance(70000);await s.prepared();assert.equal(s.host.sent[0].type,'host.run');
  await s.advance(5000);assert.equal(events.find(e=>e[1]==='expired')[0],'started');
  assert.equal(s.host.sent.filter(m=>m.type==='host.terminate').length,1);

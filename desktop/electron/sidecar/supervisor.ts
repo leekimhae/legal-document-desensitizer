@@ -5,7 +5,7 @@ import { SidecarConversation } from '../ipc/sidecar-codec.ts';
 import { sidecarMessageSchema, type SidecarMessage, type SidecarRequest } from '../../shared/sidecar-contract.ts';
 import { ERROR_MESSAGES, type ErrorCode } from '../../shared/ipc-contract.ts';
 import { PathError } from '../paths/native-broker.ts';
-import type { MarkitdownObserver, MarkitdownPhase } from './markitdown-diagnostics.ts';
+type HostPhase = 'prepare' | 'prepared' | 'grant-applied' | 'started' | 'worker-terminal' | 'exited' | 'cleaned';
 
 function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
 
@@ -25,7 +25,7 @@ interface Hooks {
   onStarted?:(pid:number)=>void;
   workingDirectory?:string;signal:AbortSignal;onProgress?:(stage:string,percent:number)=>void;
   prepareTimeoutMs?:number;cleanupTimeoutMs?:number;
-  onLifecycle?:MarkitdownObserver;
+  onLifecycle?:(phase:HostPhase, event:'reached'|'expired', code?:string)=>void;
   onDiagnostic?:(source:'main'|'native'|'worker',payload:ReturnType<typeof diagnosticPayload>)=>void;
   onRecovery?:(message:Extract<SidecarMessage,{type:'recovery.state'}>)=>void;
 }
@@ -38,14 +38,14 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
     let finished=false,prepared=false,exited=false,cancelSent=false,terminated=false,caseCleaned=false,requestSent=false;
     let queue=Promise.resolve(),queued=0,diagnosticQueued=0;const prepareDeadline=performance.now()+(hooks.prepareTimeoutMs??60_000);let deadline=prepareDeadline;
     let preparationDrainDeadline:number|null=null,preparationDrainExpired=false;
-    const lifecycle = (milestone:MarkitdownPhase, event:'reached'|'expired', code?:string) => {
+    const lifecycle = (milestone:HostPhase, event:'reached'|'expired', code?:string) => {
       try { hooks.onLifecycle?.(milestone,event,code); } catch { /* Observation is independent of isolation. */ }
     };
     let firstDeadlineObserved=false;
     const expired = () => {
       if(firstDeadlineObserved || !hooks.onLifecycle)return;
       firstDeadlineObserved=true;
-      let waiting:MarkitdownPhase='cleaned';
+      let waiting:HostPhase='cleaned';
       if(phase==='preparing')waiting=prepared?'grant-applied':'prepare';
       if(phase==='starting')waiting='started';
       if(phase==='running')waiting=terminal?'exited':'worker-terminal';

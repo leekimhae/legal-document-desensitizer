@@ -15,8 +15,10 @@ import { selectRoots } from '../../tools/portable/walk.mjs';
 const REVISION = 'a'.repeat(64);
 const CORE = 'python-core/desensitizer_core';
 const TRUSTED_OCR = [
+  'references/runtime/python-3.12.10-embed-amd64.files.json',
   'references/paddle/runtime-lock.json', 'references/paddle/ocr-policy.json',
   `${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`, `${CORE}/mineru_worker.py`,
+  `${CORE}/paddle_documents.py`, `${CORE}/docx_ooxml.py`,
   `${CORE}/mineru_ocr.py`, `${CORE}/ocr_quality.py`, `${CORE}/stdio_runtime.py`, `${CORE}/sidecar_worker.py`,
 ];
 const scratch = [];
@@ -41,10 +43,10 @@ test('Paddle full profile selects only the local Paddle runtime and current OCR 
   const roots = P.profileById('full').roots;
   assert.ok(roots.some(row => row.from === '.runtime/paddleocr-cpu'));
   assert.ok(roots.some(row => row.from === 'references/paddle'));
-  assert.equal(roots.some(row => /^\.runtime\/mineru|^references\/mineru|^tools\/mineru/.test(row.from)), false);
+  assert.equal(roots.some(row => /^\.runtime\/mineru|^references\/mineru|^tools\/mineru|markitdown|mammoth/i.test(row.from)), false);
   const root = owned('paddle-profile-');
   for (const path of [`${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`, `${CORE}/mineru_ocr.py`,
-    `${CORE}/mineru_adapter.py`, `${CORE}/mineru_scored.py`]) put(root, path);
+    `${CORE}/mineru_adapter.py`, `${CORE}/mineru_scored.py`, `${CORE}/markitdown_adapter.py`, `${CORE}/markitdown_runtime.py`]) put(root, path);
   const selected = selectRoots(roots.filter(row => row.from === CORE), { rootDir: root, exclusions: P.EXCLUSIONS });
   assert.deepEqual(selected.selected.map(row => row.path),
     [`${CORE}/mineru_ocr.py`, `${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`]);
@@ -69,7 +71,11 @@ test('portable composition refuses legacy runtimes or Torch accidentally supplie
   put(root, 'references/runtime/python-3.12.10-embed-amd64.files.json', JSON.stringify({ version: '3.12.10', artifact: 'python.zip' }));
   put(root, 'out/main/index.js', 'import "zod";');
   put(root, P.LAUNCHER_SOURCE, '// synthetic fixture launcher');
-  for (const path of ['.runtime/mineru-3.4.5-cpu/python/python.exe', '.runtime/paddleocr-cpu/packages/torch/__init__.py',
+  for (const path of ['.runtime/markitdown-0.1.7/certifi/cacert.pem',
+    `${CORE}/markitdown_adapter.py`, 'references/markitdown/runtime-lock.json',
+    '.runtime/paddleocr-cpu/python/Lib/site-packages/mammoth/__init__.py',
+    '.runtime/paddleocr-cpu/python/Lib/site-packages/markitdown-0.1.7.dist-info/METADATA',
+    '.runtime/mineru-3.4.5-cpu/python/python.exe', '.runtime/paddleocr-cpu/packages/torch/__init__.py',
     '.runtime/paddleocr-cpu/python/Lib/site-packages/torch/__init__.py',
     '.runtime/paddleocr-cpu/python/Lib/site-packages/mineru_vl_utils/__init__.py']) {
     put(root, path);
@@ -86,12 +92,12 @@ test('native builders derive the initialized model revision from the reviewed Pa
   for (const path of TRUSTED_OCR) put(root, path);
   put(root, 'references/paddle/runtime-lock.json', JSON.stringify({ modelRevision: REVISION }));
   for (const path of ['references/runtime/python-3.12.10-embed-amd64.files.json',
-    'references/markitdown/runtime-lock.json', `${CORE}/docx_ooxml.py`, `${CORE}/markitdown_adapter.py`, `${CORE}/markitdown_runtime.py`,
     `${CORE}/sensitive/example.py`, `${CORE}/publish/example.py`]) put(root, path);
   const ocr = mineruBuilder.mineruIntegrityInputs(root);
   const ordinary = sidecarBuilder.sidecarIntegrityInputs(root);
   for (const input of [ocr, ordinary]) assert.equal(input.modelRevision, REVISION);
   assert.deepEqual([...ocr.trusted].sort(), [...TRUSTED_OCR].sort());
+  assert.equal(ordinary.trusted.some(path => /markitdown|paddle_documents|docx_ooxml/i.test(path)), false);
   assert.equal(ocr.trusted.some(path => /mineru_adapter|mineru_scored|tools\/mineru/.test(path)), false);
   put(root, 'desktop/native/SidecarHost.cs', readFileSync(resolve('desktop/native/SidecarHost.cs'), 'utf8'));
   for (const [builder, name, input] of [[mineruBuilder.buildMineruHost, 'Mineru', ocr],
@@ -118,7 +124,9 @@ internal const string Engine="mineru"; internal const string ModelRevision="${RE
 internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>(); } }`);
   put(nativeRoot, 'Harness.cs', `using System; using System.Reflection; using System.Collections.Generic; using System.Web.Script.Serialization;
 class Harness { static int Main(string[] a) { var t=Assembly.Load(System.IO.File.ReadAllBytes(a[0])).GetType("CaseRedactor.SidecarHost"); var f=BindingFlags.NonPublic|BindingFlags.Static;
-if(a[1]=="runtime"){Console.Write(String.Join(";",(string[])t.GetField("RuntimeRoots",f).GetValue(null)));return 0;}
+if(a[1]=="runtime"||a[1]=="structured-runtime"){
+t.GetField("StructuredText",f).SetValue(null,a[1]=="structured-runtime");
+Console.Write(t.GetProperty("RuntimeRoot",f).GetValue(null,null));return 0;}
 foreach(var k in new[]{"JobId","RequestId","CaseId"})t.GetField(k,f).SetValue(null,"11111111-1111-4111-8111-111111111111");
 var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]); try{t.GetMethod(a[1],f).Invoke(null,new object[]{v});Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
   const compiler = join(process.env.SystemRoot ?? 'C:\\Windows', 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
@@ -135,8 +143,9 @@ function native(method, input = {}) {
   assert.equal(result.status, 0, result.stderr);
   return result.stdout;
 }
-test('native OCR host uses only Paddle runtime and authenticates the initialized revision', () => {
+test('Paddle host selects the offline OCR or standard-library runtime for its job and authenticates the model revision', () => {
   assert.equal(native('runtime'), '.runtime/paddleocr-cpu');
+  assert.equal(native('structured-runtime'), '.runtime/python');
   const id = '11111111-1111-4111-8111-111111111111';
   const ready = { engine: 'mineru', state: 'ready', device: 'cpu', modelRevision: REVISION, productionReady: false };
   const frame = value => ({ protocolVersion: 1, jobId: id, requestId: id, caseId: id, type: 'result', sequence: 1, result: value });

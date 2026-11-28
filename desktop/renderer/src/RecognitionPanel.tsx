@@ -5,10 +5,10 @@ import { noteWorkspaceRequestStarted, noteWorkspaceRequestFinished } from './wor
 import type { ImportedDocument } from '../../shared/import-contract.ts';
 import { compareRouteSummaries, type RouteSummary } from '../../shared/routing-contract.ts';
 import { routeEngineLabel } from '../../shared/route-engine-label.ts';
-import { attemptErrorMessage, batchErrorMessage, routeErrorMessage } from './route-failure-message.ts';
+import { attemptErrorMessage, batchErrorMessage, displayPdfReason, parsingErrorMessage, routeErrorMessage } from './route-failure-message.ts';
 import { loadDismissedParsingMaterials, saveDismissedParsingMaterials } from './parsing-dismissed.ts';
 
-const modeLabels = { auto: '默认解析（PaddleOCR）', 'force-markitdown': '本地文档解析', 'force-mineru': 'PaddleOCR' } as const;
+const modeLabels = { auto: '自动解析', 'force-mineru': 'PaddleOCR' } as const;
 const statusLabels = { succeeded: '解析完成', failed: '解析失败', cancelled: '已取消' };
 const verdictLabels = { recovered: 'OCR 取回文本层缺失的正文', 'ocr-thin': 'OCR 文本量明显少于文本层，需核对是否漏字',
  'ocr-empty': 'OCR 未取回文字而文本层有文字，必须复核', 'both-empty': '两侧都没有文字', consistent: '两侧文本量一致' } as const;
@@ -28,15 +28,15 @@ function QualityDetails({ route }: { route: RouteSummary }): React.JSX.Element |
     <p>{quality.lowConfidencePages.length ? `低置信度页（需要重点复核）：第 ${quality.lowConfidencePages.join('、')} 页` : '低置信度页：无'}</p>
     {quality.sampleComparison ? <ul aria-label="抽样对照">{quality.sampleComparison.map(item => <li key={item.page}>
       第 {item.page} 页 · 文本层 {item.sample.chars} 字（异常 {item.sample.badChars}、图像占比 {percent(item.sample.imageCoveragePermille)}） · OCR {item.ocr.chars} 字（异常 {item.ocr.badChars}） · {verdictLabels[item.verdict]}</li>)}</ul>
-      : <p>抽样对照：强制模式没有抽样基线</p>}
+      : <p>抽样对照：本次没有抽样基线</p>}
     <p>质量指标只描述识别结果，不能替代律师复核；置信度受限时不会给出替代分数。</p>
   </section>;
 }
 function RouteDetails({ route }: { route: RouteSummary }): React.JSX.Element {
   return <div className="route-details">
-    <p>{statusLabels[route.status]} · {modeLabels[route.mode]} · 最终引擎：{route.finalEngine ? routeEngineLabel(route.finalEngine,route.attempts.at(-1)?.engineVersion) : '未完成'}</p>
+    <p>{statusLabels[route.status]} · {route.mode in modeLabels ? modeLabels[route.mode as keyof typeof modeLabels] : '旧版指定解析'} · 最终引擎：{route.finalEngine ? routeEngineLabel(route.finalEngine,route.attempts.at(-1)?.engineVersion) : '未完成'}</p>
     <p>完成时间：{route.completedAt} · 总耗时：{route.durationMs} 毫秒</p>
-    <p>抽样页：{route.sample ? route.sample.samplePages.join('、') : '未抽样'}；原因：{route.sample ? route.sample.reasons.join('、') || '抽样文字质量通过' : '指定引擎或尚未完成抽样'}</p>
+    <p>抽样页：{route.sample ? route.sample.samplePages.join('、') : '未抽样'}；原因：{route.sample ? route.sample.reasons.map(displayPdfReason).join('、') || '抽样文字质量通过' : '指定引擎或尚未完成抽样'}</p>
     <ol aria-label="尝试顺序">{route.attempts.map((attempt, index) => <li key={attempt.engine}>{routeEngineLabel(attempt.engine,attempt.engineVersion)} {attempt.engineVersion} · {attempt.durationMs} 毫秒 · {attempt.status === 'succeeded' ? '完成' : attempt.status === 'quality-rejected' ? '文字质量未通过' : '失败'}{attempt.errorCode ? ` · ${attemptErrorMessage(attempt, index > 0)}` : ''}</li>)}</ol>
     <QualityDetails route={route} />
     {route.errorCode ? <p className="workspace-error">{routeErrorMessage(route)}</p> : null}
@@ -111,7 +111,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
   return()=>{token.live=false;};
  },[workspace?.workspaceId]);
  async function run(material:ImportedDocument,mode:keyof typeof modeLabels):Promise<void>{
-  if(!workspace||disabled||pending.current||batchState.busy||!ready||mode==='force-mineru'&&material.extension!=='.pdf')return;
+  if(!workspace||disabled||pending.current||batchState.busy||!ready)return;
   const token=lifecycle.current,id=crypto.randomUUID();pending.current=true;setBusy(true);setMaterialError(null);
   noteWorkspaceRequestStarted(id);
   try{
@@ -154,7 +154,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
  const completedCount=batch?.items.filter(item=>!['queued','running'].includes(item.state)).length??0;
  return <section className="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy={working}>
   <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">批量解析材料</h2>
-   <p>PDF 默认使用本地离线 PaddleOCR，失败项可直接移出列表。</p>
+   <p>PDF、Word、文本和网页材料均由本地 Paddle 服务解析。</p>
   </div>
   <div className="material-actions">
    <button type="button" className="primary-button" data-action="parse-pending" disabled={disabled||working||!ready||!pendingDocuments.length} onClick={()=>startBatch(pendingDocuments)}>解析全部待处理（{pendingDocuments.length}）</button>
@@ -183,7 +183,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
     </div>
     <div data-route-status role="status" tabIndex={-1} ref={element=>{if(element)statusElements.current.set(material.materialId,element);else statusElements.current.delete(material.materialId);}}>
      {materialError?.id===material.materialId?<p className="workspace-error">{materialError.message}</p>:null}
-     {item?.errorCode&&!item.route?<p className="workspace-error">{workspaceMessages[item.errorCode]}（{item.errorCode}）</p>:null}
+     {item?.errorCode&&!item.route?<p className="workspace-error">{parsingErrorMessage(item.errorCode)}</p>:null}
      {current?<>{current.errorCode?<p className="workspace-error">{routeErrorMessage(current)}</p>:null}
       {current.quality?.lowConfidencePages.length?<p>重点核对：第 {current.quality.lowConfidencePages.join('、')} 页</p>:null}
       <details data-latest-details><summary>解析详情</summary><RouteDetails route={current}/></details></>:null}

@@ -19,7 +19,9 @@ _UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9
 _IDENTITY = {'protocolVersion', 'requestId', 'caseId', 'jobId'}
 _ERRORS = {'PROTOCOL_ERROR': '通信协议校验失败。', 'INTERNAL_ERROR': '操作未能完成。',
     'CANCELLED': '操作已取消。', 'TIMEOUT': '操作已超时。', 'RUNTIME_INTEGRITY': '运行环境完整性校验失败。',
-    'MODEL_LOAD_FAILED': '模型加载失败。', 'ISOLATION_REQUIRED': '缺少必要的进程隔离。', 'MEMORY_LIMIT': '运行内存不足。'}
+    'MODEL_LOAD_FAILED': '模型加载失败。', 'ISOLATION_REQUIRED': '缺少必要的进程隔离。', 'MEMORY_LIMIT': '运行内存不足。',
+    'DOCUMENT_CONVERSION_FAILED': '文档无效或无法解析。', 'DOCUMENT_LIMIT_EXCEEDED': '文档超出处理限制。',
+    'UNSUPPORTED_TEXT_ENCODING': '无法识别文本编码。'}
 _READY = {'engine': 'mineru', 'state': 'ready', 'device': 'cpu'}
 
 
@@ -27,6 +29,13 @@ def initialize(progress):
     # Import only once stdout/stderr have been redirected by main().
     from desensitizer_core.paddle_adapter import initialize as load
     return load(progress)
+
+
+def check_text_host(progress):
+    from desensitizer_core.paddle_adapter import PaddleError, is_confined_job
+    progress('checking', 10)
+    if not is_confined_job():
+        raise PaddleError('ISOLATION_REQUIRED')
 
 
 def ocr(params, progress):
@@ -86,7 +95,7 @@ def read_message(stream):
             elif value['method'] == 'mineru.ocr':
                 params = value['params']
                 if (set(params) != {'inputPath', 'outputPath', 'format', 'sourceSha256', 'inputIdentity', 'outputDirectoryIdentity'}
-                        or params['format'] != 'pdf' or type(params['sourceSha256']) is not str
+                        or params['format'] not in ('pdf', 'txt', 'html', 'docx') or type(params['sourceSha256']) is not str
                         or not re.fullmatch(r'[0-9a-f]{64}', params['sourceSha256'])
                         or any(type(params.get(key)) is not str or not re.fullmatch(r'[0-9a-f]{8}:[0-9a-f]{16}', params[key])
                                for key in ('inputIdentity', 'outputDirectoryIdentity'))
@@ -145,8 +154,9 @@ def run_worker(input_stream, output_stream):
     finished = threading.Event()
     terminal = False
     stage_index = 0
-    stages = [('checking', 10), ('loading-model', 40)]
-    if request['method'] == 'mineru.ocr':
+    text_job = request['method'] == 'mineru.ocr' and request['params']['format'] != 'pdf'
+    stages = [('checking', 10), ('converting', 50), ('writing', 90)] if text_job else [('checking', 10), ('loading-model', 40)]
+    if request['method'] == 'mineru.ocr' and not text_job:
         stages.extend([('rendering', 50), ('recognizing', 60), ('writing', 90)])
 
     def emit(kind, **payload):
@@ -214,30 +224,33 @@ def run_worker(input_stream, output_stream):
         # The stdio reader/watchdog are independent; no parsing runs in Main.
         if threading.current_thread() is not threading.main_thread():
             raise WorkerError('INTERNAL_ERROR')
-        value = initialize(progress)
-        with lock:
-            check()
-            if (type(value) is not dict or set(value) != set(_READY) | {'modelRevision', 'productionReady'}
-                    or any(type(value[key]) is not type(expected) or value[key] != expected
-                        for key, expected in _READY.items())
-                    or type(value['productionReady']) is not bool
-                    or type(value['modelRevision']) is not str
-                    or not re.fullmatch(r'[a-f0-9]{64}', value['modelRevision'])):
-                raise WorkerError('INTERNAL_ERROR')
+        if text_job:
+            check_text_host(progress)
+        else:
+            value = initialize(progress)
+            with lock:
+                check()
+                if (type(value) is not dict or set(value) != set(_READY) | {'modelRevision', 'productionReady'}
+                        or any(type(value[key]) is not type(expected) or value[key] != expected
+                            for key, expected in _READY.items())
+                        or type(value['productionReady']) is not bool
+                        or type(value['modelRevision']) is not str
+                        or not re.fullmatch(r'[a-f0-9]{64}', value['modelRevision'])):
+                    raise WorkerError('INTERNAL_ERROR')
         if request['method'] == 'mineru.ocr':
             value = ocr(request['params'], progress)
             expected = {'engine', 'state', 'output', 'sha256', 'bytes', 'sourceSha256', 'pageCount',
                         'quality', 'productionReady'}
             try:
                 from desensitizer_core.ocr_quality import validate_quality
-                validate_quality(value['quality'] if type(value) is dict else None)
+                validate_quality(value['quality'] if type(value) is dict else None, logical_pages=text_job)
                 quality_ok = True
             except BaseException:
                 quality_ok = False
             if (type(value) is not dict or set(value) != expected or value.get('engine') != 'mineru'
                     or value.get('state') != 'ocr-complete' or value.get('output') != 'ocr.json'
                     or type(value.get('sha256')) is not str or not re.fullmatch(r'[0-9a-f]{64}', value['sha256'])
-                    or type(value.get('bytes')) is not int or not 1 <= value['bytes'] <= 1048576
+                    or type(value.get('bytes')) is not int or not 1 <= value['bytes'] <= (64 * 1024**2 if text_job else 1048576)
                     or value.get('sourceSha256') != request['params']['sourceSha256']
                     or type(value.get('pageCount')) is not int or not 1 <= value['pageCount'] <= 20
                     or not quality_ok

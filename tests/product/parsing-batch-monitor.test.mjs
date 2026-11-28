@@ -3,6 +3,7 @@ import test from 'node:test';
 import {existsSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {workspaceRequestsInFlight} from '../../desktop/renderer/src/workspace-inflight.ts';
+import {workspaceFailure} from '../../desktop/shared/workspace-contract.ts';
 const wait=async(predicate)=>{const end=Date.now()+2000;while(!predicate()){if(Date.now()>end)throw Error('monitor did not settle');await new Promise(r=>setTimeout(r,5));}};
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return{promise,resolve};};
 async function setup(handler){
@@ -68,6 +69,12 @@ test('definitive rejected start releases busy without polling or starting a seco
  const before=workspaceRequestsInFlight();await f.monitor.start([f.materialId],'auto');
  assert.equal(f.monitor.getSnapshot().busy,false);assert.equal(workspaceRequestsInFlight(),before);
  assert.equal(f.calls.length,1);assert.match(f.monitor.getSnapshot().error,/BUSY/);
+});
+
+test('batch monitor displays a historical integrity error without exposing the retired engine',async()=>{
+ const f=await setup(input=>workspaceFailure(input.requestId,'MARKITDOWN_RUNTIME_INTEGRITY'));
+ await f.monitor.start([f.materialId],'auto');
+ assert.equal(f.monitor.getSnapshot().error,'旧版解析环境校验失败。');
 });
 
 for (const [lateAction,lateFailure] of ['route-batch', 'route-batch-status', 'route-batch-cancel'].flatMap(action=>[[action,false],[action,true]])) {

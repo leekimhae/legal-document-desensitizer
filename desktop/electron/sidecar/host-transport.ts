@@ -45,7 +45,7 @@ export interface HostTransport extends EventEmitter {send(message:unknown):void;
 export class NativeHostTransport extends EventEmitter implements HostTransport {
   private readonly child:ChildProcessWithoutNullStreams;private readonly decoder=new HostFrameDecoder();private failed=false;
   private readonly secretSalt=randomBytes(8);private secretSequence=0;
-  constructor(installRoot:string,engine:'markitdown'|'mineru'='markitdown') {
+  constructor(installRoot:string,engine:'stdio'|'mineru'='stdio') {
     super();
     this.child=spawn(join(installRoot,engine==='mineru'?'out/native/MineruHost.exe':'out/native/SidecarHost.exe'),[],{windowsHide:true,stdio:'pipe',
       env:{SystemRoot:process.env.SystemRoot,WINDIR:process.env.WINDIR}});

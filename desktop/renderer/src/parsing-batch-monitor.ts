@@ -1,7 +1,8 @@
-import {matchesWorkspaceResponse,workspaceFailure,workspaceMessages,workspaceResponseSchema,type WorkspaceRequest,type WorkspaceResponse} from '../../shared/workspace-contract.ts';
+import {matchesWorkspaceResponse,workspaceFailure,workspaceResponseSchema,type WorkspaceRequest,type WorkspaceResponse} from '../../shared/workspace-contract.ts';
+import {parsingErrorMessage} from './route-failure-message.ts';
 import type {ParsingBatchSnapshot} from '../../shared/parsing-batch-contract.ts';
 
-type RouteMode='auto'|'force-markitdown'|'force-mineru';
+type RouteMode='auto'|'force-mineru';
 import {noteWorkspaceRequestFinished,noteWorkspaceRequestStarted} from './workspace-inflight.ts';
 
 type Request=(input:WorkspaceRequest)=>Promise<unknown>;
@@ -30,7 +31,7 @@ export class ParsingBatchMonitor {
    return parsed.success&&matchesWorkspaceResponse(input,parsed.data)?parsed.data:workspaceFailure(input.requestId,'INVALID_RESPONSE');
   }catch{return workspaceFailure(input.requestId,'WORKSPACE_IO');}
  }
- private message(response:Extract<WorkspaceResponse,{ok:false}>){return `${workspaceMessages[response.error.code]}（${response.error.code}）`;}
+ private message(response:Extract<WorkspaceResponse,{ok:false}>){return parsingErrorMessage(response.error.code);}
  private finish(batchId:string,generation:number,update:Partial<ParsingMonitorState>){
   if(!this.current(batchId,generation)||!this.state.busy)return;
   if(this.timer)clearTimeout(this.timer);this.timer=null;

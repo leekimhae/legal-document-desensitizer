@@ -2,11 +2,10 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtemp,mkdir,readFile,writeFile,readdir,rm,lstat} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
-import {basename,join,resolve,relative} from 'node:path';
+import {join,resolve,relative} from 'node:path';
+import {tmpdir} from 'node:os';
 import {WorkspaceStore} from '../../desktop/electron/workspace/workspace-store.ts';
 import {importSelected} from '../../desktop/electron/import/import-store.ts';
-import {SidecarService} from '../../desktop/electron/sidecar/service.ts';
 import {MineruOcrService} from '../../desktop/electron/sidecar/mineru-ocr-service.ts';
 import {RouteRecordStore} from '../../desktop/electron/sidecar/route-record-store.ts';
 import {DocumentRoutingService} from '../../desktop/electron/sidecar/document-routing-service.ts';
@@ -19,8 +18,7 @@ if(process.argv.includes('--resume')){
  process.exit(2);
 }
 
-const root=resolve('.'),art=join(root,'artifacts/T04.4'),sha=value=>createHash('sha256').update(value).digest('hex');
-await mkdir(art,{recursive:true});
+const root=resolve('.'),art=await mkdtemp(join(tmpdir(),'paddle-routing-evidence-')),sha=value=>createHash('sha256').update(value).digest('hex');
 const temporary=await mkdtemp(join(root,'.t04.4-route-'));
 assert.match(relative(root,temporary),/^\.t04\.4-route-[A-Za-z0-9]+$/);
 const internal=join(temporary,'内部'),publication=join(temporary,'发布');await mkdir(internal);await mkdir(publication);
@@ -32,17 +30,18 @@ const sources=['desktop/shared/routing-contract.ts','desktop/shared/workspace-co
  'desktop/electron/sidecar/document-routing-service.ts','desktop/electron/sidecar/route-record-store.ts','desktop/electron/sidecar/service.ts',
  'desktop/electron/sidecar/mineru-ocr-service.ts','desktop/electron/sidecar/mineru-handoff.ts','desktop/electron/workspace/workspace-controller.ts',
  'desktop/electron/workspace/register.ts','desktop/renderer/src/RecognitionPanel.tsx','desktop/renderer/src/shell-model.ts','desktop/electron/preload.ts',
- 'desktop/native/SidecarHost.cs','python-core/desensitizer_core/markitdown_adapter.py','python-core/desensitizer_core/sidecar_worker.py',
- 'references/mineru/ocr-policy.json','tools/acceptance/run-document-routing.mjs'];
+ 'desktop/native/SidecarHost.cs','python-core/desensitizer_core/paddle_documents.py','python-core/desensitizer_core/docx_ooxml.py','python-core/desensitizer_core/paddle_ocr.py','python-core/desensitizer_core/mineru_worker.py','python-core/desensitizer_core/sidecar_worker.py',
+ 'references/paddle/ocr-policy.json','tools/acceptance/run-document-routing.mjs'];
 const binaries=['out/native/SidecarHost.exe','out/native/PathBroker.exe','out/native/MineruHost.exe'];
-const runtimeFiles=['.runtime/python/python.exe','references/mineru/runtime-lock.json'];
+const runtimeFiles=['.runtime/python/python.exe','references/paddle/runtime-lock.json'];
 const fileHash=async path=>sha(await readFile(path));
 async function hashes(){return Object.fromEntries(await Promise.all(sources.map(async path=>[path,sha((await readFile(path,'utf8')).replace(/\r\n/g,'\n'))])));}
 async function runtimeHashes(){return Object.fromEntries(await Promise.all(runtimeFiles.map(async path=>[path,await fileHash(path)])));}
 
-const evidence={task:'T04.4',status:'running',syntheticOnly:true,productionReady:false,policyVersion:'pdf-route-v1',capturedAt:new Date().toISOString(),
+const evidence={task:'Candidate 11 Paddle routing',status:'running',syntheticOnly:true,productionReady:false,policyVersion:'pdf-route-v1',capturedAt:new Date().toISOString(),
  sourceSha256:await hashes(),nativeBinarySha256:Object.fromEntries(await Promise.all(binaries.map(async path=>[path,await fileHash(path)]))),
  runtimeSha256:await runtimeHashes(),jobs:{}};
+console.log('Synthetic evidence:',relative(root,art));
 const save=()=>writeFile(join(art,'routing-acceptance.json'),JSON.stringify(evidence,null,2)+'\n');
 
 let events=[],workerMessages=[];
@@ -136,51 +135,37 @@ async function osClean(){
  // runtimeAclRemoved and profileDeleted for every child, and that receipt is used instead.
  return {workerExited:true,profileMappingAbsent:true,processLeakAbsent:survivors.length===0,cleanupEvidence:{nativeCleanedReceipts:receipts.length,preExistingNativeHelpers:helperBaseline.length,registryProbe:'unavailable:reg.exe-blocked-by-local-policy'}};
 }
-async function removeOwnedTree(path,{strict=true}={}){
- const normalized=resolve(path).split('\\').join('/');
- assert.match(normalized,new RegExp(`^${root.split('\\').join('/')}/\\.t04\\.4-route-[A-Za-z0-9]+$`),`refusing to remove ${normalized}`);
- try{await rm(path,{recursive:true,force:true});}
- catch(error){
-  // The managed bulk-delete guard can refuse this owned synthetic root; the exact,
-  // regex-verified path is then removed through the native provider instead.
-  console.log('Managed delete refused, falling back:',error?.code??error?.message);
-  const fallback=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',`if(Test-Path -LiteralPath '${path}'){Remove-Item -LiteralPath '${path}' -Recurse -Force}`],{windowsHide:true,stdio:'ignore'});
-  assert.equal(fallback.error,undefined,`removal fallback unavailable: ${fallback.error?.code??''}`);
-  if(fallback.status!==0)console.log('Native removal reported a non-zero status for an owned synthetic root');
- }
- if(existsSync(path)&&strict)assert.equal(existsSync(path),false,'owned synthetic root must be gone');
- return !existsSync(path);
+async function removeOwnedTree(path){
+ assert.equal(path,temporary);
+ assert.match(relative(root,resolve(path)),/^\.t04\.4-route-[A-Za-z0-9]+$/);
+ await rm(path,{recursive:true,force:true,maxRetries:5});
 }
 async function noLinks(path){const info=await lstat(path);assert.ok(!info.isSymbolicLink());if(info.isDirectory())for(const name of await readdir(path))await noLinks(join(path,name));}
 
 let routing;
 try{
- // Only roots created by this runner are swept, and only under the strict name pattern.
- // The root of this run is excluded because mkdtemp already created it above.
- const current=basename(temporary),staleRoots=[];
- for(const name of await readdir(root))if(name!==current&&/^\.t04\.4-route-[A-Za-z0-9]+$/.test(name))
-  if(!await removeOwnedTree(join(root,name),{strict:false}))staleRoots.push(name);
- // A root or helper that survived an earlier run still holds workspace locks. Refusing here keeps
- // the cause attached to the run that carries it, instead of surfacing mid-chain as a bare BUSY
- // commit that the routing service reports as an unrelated transport failure.
- assert.deepEqual(staleRoots,[],`stale acceptance roots could not be removed: ${staleRoots.join(', ')}`);
- assert.deepEqual(helperBaseline,[],`native helpers from an earlier run still hold workspace locks: ${helperBaseline.join(', ')}`);
  const store=new WorkspaceStore(internal,'0.1.0'),workspace=await store.create(publication,'T04.4 合成路由验收'),caseRoot=join(internal,workspace.workspaceId);
  const routeParent=join(caseRoot,'02_解析中间产物');
- const imported=await importSelected(store,workspace.workspaceId,[join(root,'tests/fixtures/T03.4/text-short.pdf'),join(root,'tests/fixtures/T04.3/synthetic-scan.pdf')]);
- assert.equal(imported.documents.length,2);assert.deepEqual(imported.lastBatch.rejected,[]);
- const allowed=JSON.parse(await readFile('references/mineru/ocr-policy.json','utf8')).allowedSourceSha256;
- const scan=imported.documents.find(document=>allowed.includes(document.sha256));assert.ok(scan,'allowlisted synthetic scan must be imported');
- const text=imported.documents.find(document=>document.materialId!==scan.materialId);assert.ok(text);
+ const inputs = [
+  ['txt','T03.3/txt-utf8.txt'], ['docx','T03.3/docx-structure.docx'],
+  ['html','T03.3/html-utf8-fragment.html'], ['pdf','T04.3/synthetic-scan.pdf'],
+ ].map(([format,path])=>[format,join(root,'tests/fixtures',path)]);
+ const htm = join(temporary,'合成材料.htm');
+ await writeFile(htm,'<h1>合成标题</h1><p>合成段落</p>');
+ inputs.push(['htm',htm]);
+ const imported=await importSelected(store,workspace.workspaceId,inputs.map(([,path])=>path));
+ assert.equal(imported.documents.length,inputs.length);assert.deepEqual(imported.lastBatch.rejected,[]);
+ const materials=Object.fromEntries(imported.documents.map(doc=>[doc.extension.slice(1),doc]));
+ const text=materials.txt,scan=materials.pdf;
  const request=(materialId,mode)=>({workspaceId:workspace.workspaceId,materialId,mode,timeoutMs:840000});
  const entries=async()=>(await readdir(routeParent,{withFileTypes:true})).filter(item=>item.isDirectory()).map(item=>item.name);
  const childDirectories=async()=>{const names=await entries(),found=[];for(const name of names)if(!(await readdir(join(routeParent,name))).includes('route.json'))found.push(name);return found;};
  const readRecord=async routeJobId=>JSON.parse(await readFile(join(routeParent,routeJobId,'route.json'),'utf8'));
 
- const sidecar=new SidecarService(store),mineru=new MineruOcrService(store);
+ const mineru=new MineruOcrService(store);
  let faultArmed=false;
  const mineruDependency={convert:(input,options)=>{if(faultArmed){faultArmed=false;throw Object.assign(new Error('controlled recoverable routing fault'),{code:'INTERNAL_ERROR'});}return mineru.convert(input,options);},recover:()=>mineru.recover(),close:()=>mineru.close()};
- routing=new DocumentRoutingService(store,{sidecar,mineru:mineruDependency,records:new RouteRecordStore(store)});
+ routing=new DocumentRoutingService(store,{mineru:mineruDependency,records:new RouteRecordStore(store)});
  await routing.recover();await routing.recover();
  evidence.startupRecoveryIdempotent=true;
 
@@ -206,15 +191,27 @@ async function run(name,payload,{childDirectoryDelta=false,extra={}}={}){
   return result;
  }
 
- const textAuto=await run('textAuto',request(text.materialId,'auto'));
- assert.equal(textAuto.status,'succeeded');assert.equal(textAuto.finalEngine,'markitdown');assert.deepEqual(textAuto.attempts.map(attempt=>attempt.engine),['markitdown']);
- const scanAuto=await run('scanAuto',request(scan.materialId,'auto'));
- assert.equal(scanAuto.status,'succeeded');assert.equal(scanAuto.finalEngine,'mineru');assert.deepEqual(scanAuto.attempts.map(attempt=>attempt.engine),['mineru']);
- assert.ok(scanAuto.sample&&scanAuto.sample.reasons.length>0);
- const forced=await run('forceMarkitdown',request(text.materialId,'force-markitdown'));
- assert.equal(forced.status,'succeeded');assert.equal(forced.finalEngine,'markitdown');assert.equal(forced.sample,null);
- const forcedMineru=await run('forceMineru',request(scan.materialId,'force-mineru'));
- assert.equal(forcedMineru.status,'succeeded');assert.equal(forcedMineru.finalEngine,'mineru');assert.equal(forcedMineru.sample,null);
+ const results={};
+ for(const [format] of inputs){
+  const material=materials[format], result=await run(format,request(material.materialId,'auto'));
+  assert.equal(result.status,'succeeded',format);
+  assert.equal(result.finalEngine,'mineru');
+  assert.deepEqual(result.attempts.map(attempt=>attempt.engine),['mineru']);
+  assert.equal(result.sample,null);
+  const record=await readRecord(result.routeJobId);
+  const job=join(routeParent,record.artifact.jobId);
+  const document=JSON.parse(await readFile(join(job,'ocr.json'),'utf8'));
+  const markdown=await readFile(join(job,'document.md'));
+  assert.equal(document.sourceSha256,material.sha256);
+  assert.equal(sha(markdown),document.markdown.sha256);
+  assert.ok(document.blocks.length && result.quality.totalChars>0);
+  assert.ok(document.pages.length && (format==='pdf' ? document.pages[0].image : !document.pages[0].image));
+  if(format==='docx')assert.ok(markdown.toString('utf8').includes('Local document evidence'));
+  results[format]=result;
+ }
+ const textAuto=results.txt;
+ const forced=await run('forcePaddle',request(text.materialId,'force-mineru'));
+ assert.equal(forced.status,'succeeded');assert.equal(forced.finalEngine,'mineru');assert.equal(forced.sample,null);
 
  const previousRoutePath=join(routeParent,textAuto.routeJobId,'route.json');
  const previousBytes=await readFile(previousRoutePath),previousSha=sha(previousBytes);
@@ -232,17 +229,12 @@ async function run(name,payload,{childDirectoryDelta=false,extra={}}={}){
  assert.ok(listed.some(summary=>summary.routeJobId===retry.routeJobId));
 
  faultArmed=true;
- const fallback=await run('fallback',request(scan.materialId,'auto'),{childDirectoryDelta:true,extra:{injectedRecoverableFault:'mineru:INTERNAL_ERROR'}});
- assert.equal(fallback.attempts.length,2);assert.equal(new Set(fallback.attempts.map(attempt=>attempt.engine)).size,2);
- assert.equal(fallback.attempts[0].engine,scanAuto.attempts[0].engine);
- assert.equal(fallback.attempts[0].status,'failed');assert.equal(fallback.attempts[0].errorCode,'INTERNAL_ERROR');
+ const failed=await run('fault',request(scan.materialId,'auto'),{childDirectoryDelta:true,extra:{injectedRecoverableFault:'mineru:INTERNAL_ERROR'}});
+ assert.equal(failed.status,'failed');
+ assert.equal(failed.attempts.length,1);
+ assert.equal(failed.attempts[0].engine,'mineru');
+ assert.equal(failed.attempts[0].errorCode,'INTERNAL_ERROR');
  assert.equal(faultArmed,false);
- evidence.jobs.fallback.fallbackCode=fallback.attempts[0].errorCode;
- evidence.jobs.fallback.samplePreferredEngine=fallback.attempts[0].engine;
- evidence.jobs.fallback.thirdAttemptAbsent=evidence.jobs.fallback.attempts.length===2
-  &&evidence.jobs.fallback.childDirectoriesCreated===(evidence.jobs.fallback.samplePages?1:0)
-  +evidence.jobs.fallback.attemptJobIds.filter(Boolean).length;
- assert.equal(evidence.jobs.fallback.thirdAttemptAbsent,true);
 
  const before=await childDirectories();
  await routing.recover();await routing.recover();

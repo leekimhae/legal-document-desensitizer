@@ -202,6 +202,7 @@ class OcrTests(unittest.TestCase):
         o = self.module()
         self.assertEqual(o.pixel_to_pdf(_Bitmap(1, []), object()), [1, 0, 0, -1, 10, 210])
 
+    @unittest.skipUnless((REPO / '.runtime/mineru-3.4.5-cpu/packages').is_dir(), 'Legacy MinerU runtime only')
     def test_generation_budget_preserves_real_pinned_layout_and_crop_quality_defaults_without_model(self):
         o = self.module()
         packages = str(REPO / '.runtime/mineru-3.4.5-cpu/packages')
@@ -228,6 +229,7 @@ class OcrTests(unittest.TestCase):
         with self.assertRaises(o.OcrError):
             o._cap_generation(object())
 
+    @unittest.skipUnless((REPO / '.runtime/mineru-3.4.5-cpu/packages').is_dir(), 'Legacy MinerU runtime only')
     def test_cpu_sdpa_switches_real_minimal_qwen_vision_and_text_and_matches_eager_vision_tokens(self):
         o = self.module()
         packages = str(REPO / '.runtime/mineru-3.4.5-cpu/packages')

@@ -27,7 +27,7 @@ function fixture(t, options = {}) {
   const store = { recover: async signal => { calls.push('workspace-scan'); await options.workspace?.(signal); } };
   const router = new DocumentRoutingService(store, {
     now: () => time,
-    sidecar: child('markitdown'), mineru: child('mineru'),
+    mineru: child('mineru'),
     records: { recover: async () => { calls.push('route-records'); await options.records?.(); } },
     onStartupRecovery: rows => { reports.push(rows); },
   });
@@ -55,7 +55,7 @@ test('mount status shares a bounded startup attempt and timeout never admits lat
     assert.equal(reply.error.code, 'WORKSPACE_RECOVERY');
   }
   assert.equal(recoverySignal.aborted, true);
-  assert.deepEqual(f.calls, ['markitdown', 'mineru']);
+  assert.deepEqual(f.calls, ['mineru']);
   assert.deepEqual(f.reports.flat().filter(row => row.outcome === 'failed'), [
     { phase: 'mineru', elapsedMs: 25_000, outcome: 'failed', code: 'TIMEOUT' },
     { phase: 'startup', elapsedMs: 25_000, outcome: 'failed', code: 'TIMEOUT' },
@@ -66,7 +66,7 @@ test('mount status shares a bounded startup attempt and timeout never admits lat
   await assert.rejects(f.router.list(randomUUID()), { code: 'TRANSPORT_ERROR' });
   assert.equal(f.handled(), 0);
   assert.equal(f.reports.length, 1);
-  assert.deepEqual(f.calls, ['markitdown', 'mineru']);
+  assert.deepEqual(f.calls, ['mineru']);
 });
 
 test('the monotonic deadline also rejects a result that arrives before the timer callback', async t => {
@@ -84,19 +84,19 @@ test('the monotonic deadline also rejects a result that arrives before the timer
 test('startup publishes only closed timing fields and preserves one retry and one shared workspace scan', async t => {
   const secret = 'C:\\Users\\私人姓名\\private material.txt';
   let attempts = 0;
-  const f = fixture(t, { markitdown: ({ recoverWorkspaces }) => {
+  const f = fixture(t, { mineru: ({ recoverWorkspaces }) => {
     assert.equal(recoverWorkspaces, false);
     if (++attempts === 1) throw Object.assign(Error(secret), { code: secret, path: secret });
   } });
   assert.equal(await f.controller.handle(request('status')), 'handled');
-  assert.deepEqual(f.calls, ['markitdown', 'mineru', 'markitdown', 'workspace-scan', 'route-records']);
+  assert.deepEqual(f.calls, ['mineru', 'mineru', 'workspace-scan', 'route-records']);
   const [rows] = f.reports;
   for (const row of rows) {
     assert.deepEqual(Object.keys(row).sort(), ['code', 'elapsedMs', 'outcome', 'phase']);
     assert(Number.isSafeInteger(row.elapsedMs) && row.elapsedMs >= 0);
   }
-  assert(rows.some(row => row.phase === 'markitdown' && row.code === 'TRANSPORT_ERROR'));
-  assert(rows.some(row => row.phase === 'markitdown-retry' && row.outcome === 'passed'));
+  assert(rows.some(row => row.phase === 'mineru' && row.code === 'TRANSPORT_ERROR'));
+  assert(rows.some(row => row.phase === 'mineru-retry' && row.outcome === 'passed'));
   assert(!JSON.stringify(rows).includes('私人姓名'));
 });
 
@@ -123,9 +123,9 @@ test('normal window close cancels hung recovery and waits at most two seconds fo
   await tick();
   assert.equal(quits, 1);
   assert.equal(prevented, 2);
-  assert.equal(closeCalls, 2);
+  assert.equal(closeCalls, 1);
   assert.equal(f.reports[0].at(-1).code, 'CANCELLED');
-  assert.deepEqual(f.calls, ['markitdown', 'mineru']);
+  assert.deepEqual(f.calls, ['mineru']);
 });
 
 test('timeout during the workspace scan prevents route-record recovery and keeps startup blocked', async t => {
@@ -139,7 +139,7 @@ test('timeout during the workspace scan prevents route-record recovery and keeps
   assert.equal(signal.aborted, true);
   scan.resolve();
   await tick();
-  assert.deepEqual(f.calls, ['markitdown', 'mineru', 'workspace-scan']);
+  assert.deepEqual(f.calls, ['mineru', 'workspace-scan']);
   assert.equal((await f.controller.handle(request('status'))).error.code, 'WORKSPACE_RECOVERY');
 });
 

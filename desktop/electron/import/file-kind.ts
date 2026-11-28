@@ -38,14 +38,28 @@ async function docx(handle: FileHandle, size: number): Promise<void> {
   }
   if (cursor !== cdSize || !['[content_types].xml', '_rels/.rels', 'word/document.xml'].every((name) => names.has(name))) refuse('IMPORT_TYPE');
 }
-export function textEncoding(head: Buffer, extension: z.infer<typeof extensionSchema>): string {
+export function textDecoders(head: Buffer, extension: z.infer<typeof extensionSchema>): TextDecoder[] {
   // Bounded format sniff only. The confined adapter validates all declarations,
   // BOM consistency and the complete byte stream before producing any Markdown.
   const legacyHtml = (extension === '.html' || extension === '.htm') && /<meta\b[^>]*\bcharset\s*=\s*["']?(?:gb18030|gbk|gb2312)(?=[\s;"'/>])/i
     .test(head.toString('latin1').replace(/<!--[\s\S]*?-->/g, ''));
   const utf8Bom = head[0] === 0xef && head[1] === 0xbb && head[2] === 0xbf;
-  return head[0] === 0xff && head[1] === 0xfe ? 'utf-16le' : head[0] === 0xfe && head[1] === 0xff ? 'utf-16be' :
-    legacyHtml && !utf8Bom ? 'gb18030' : 'utf-8';
+  const encodings = head[0] === 0xff && head[1] === 0xfe ? ['utf-16le'] : head[0] === 0xfe && head[1] === 0xff ? ['utf-16be'] :
+    utf8Bom ? ['utf-8'] : legacyHtml ? ['gb18030'] : ['utf-8','gb18030'];
+  return encodings.map(name => new TextDecoder(name,{fatal:true}));
+}
+
+export function decodeTextChunk(decoders:TextDecoder[], chunk:Buffer|undefined, stream:boolean):string {
+  let first:string|undefined;
+  for(const decoder of [...decoders]){
+    try {
+      const text=decoder.decode(chunk,{stream});
+      if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text))throw Error();
+      first??=text;
+    }catch{decoders.splice(decoders.indexOf(decoder),1);}
+  }
+  if(first===undefined)refuse('IMPORT_TYPE');
+  return first;
 }
 export async function identifyFile(handle: FileHandle, extension: z.infer<typeof extensionSchema>, size: number): Promise<SourceRecord['mime']> {
   const head = await slice(handle, 0, Math.min(size, 65536));
@@ -55,12 +69,7 @@ export async function identifyFile(handle: FileHandle, extension: z.infer<typeof
     return 'application/pdf';
   }
   if (extension === '.docx') { await docx(handle, size); return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'; }
-  let text: string;
-  try {
-    const decoder = new TextDecoder(textEncoding(head, extension), { fatal: true });
-    text = decoder.decode(head, { stream: head.length < size });
-  } catch { refuse('IMPORT_TYPE'); }
-  if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)) refuse('IMPORT_TYPE');
+  const text=decodeTextChunk(textDecoders(head,extension),head,head.length<size);
   if (extension === '.txt') return 'text/plain';
   if (!/<(?:!doctype\s+html|html)(?:\s|>)/i.test(text)) refuse('IMPORT_TYPE');
   return 'text/html';

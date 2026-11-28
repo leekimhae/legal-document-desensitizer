@@ -62,15 +62,22 @@ export class ParsingBatchService{
    await this.deps.session(input.workspaceId,async scoped=>{
     const sources=await this.deps.inputs(scoped,input.workspaceId,new Set(input.materialIds));
     if(input.materialIds.some(id=>!sources.some(source=>source.materialId===id)))throw new SidecarError('FORBIDDEN');
-    const ocr=this.deps.ocr(scoped);let ocrTail:Promise<unknown>=Promise.resolve();
-    const sharedOcr={convert:(raw:unknown,options:Parameters<MineruOcrService['convert']>[1])=>{
-     const task=ocrTail.then(async()=>{if(signal.aborted)throw new SidecarError('CANCELLED');
-      try{return await ocr.convert(raw,options);}catch(error){if(!signal.aborted&&recoverable.has(errorCode(error)))await ocr.recover({signal});throw error;}
-     });ocrTail=task.catch(()=>undefined);return task;
-    // Each failed call has already performed its safe local reset while owning
-    // the OCR permit. Never recover the service while a sibling is using it.
-    },recover:async()=>{},close:async()=>{}};
-    const workers=[this.deps.worker(scoped,sharedOcr),this.deps.worker(scoped,sharedOcr)];
+    // Both document slots use the same Paddle service implementation. Only PDF
+    // loads the large OCR model, so serialize those jobs across the two slots.
+    let ocrTail:Promise<unknown>=Promise.resolve();
+    const services=[this.deps.ocr(scoped),this.deps.ocr(scoped)];
+    const workers=services.map(service=>this.deps.worker(scoped,{
+     convert:(raw:unknown,options:Parameters<MineruOcrService['convert']>[1])=>{
+      const run=async()=>{
+       if(signal.aborted||options?.signal?.aborted)throw new SidecarError('CANCELLED');
+       try{return await service.convert(raw,options);}
+       catch(error){if(!signal.aborted&&recoverable.has(errorCode(error)))await service.recover({signal});throw error;}
+      };
+      if(options?.expectedSource?.path&&/\.(?:docx|txt|html?)$/i.test(options.expectedSource.path))return run();
+      const task=ocrTail.then(run);ocrTail=task.catch(()=>undefined);return task;
+     },
+     recover:async()=>{},close:async()=>{},
+    }));
     let cursor=0;
     const work=async(worker:Worker)=>{
      while(!signal.aborted&&cursor<this.snapshot!.items.length){
@@ -90,7 +97,7 @@ export class ParsingBatchService{
     };
     try{await Promise.all(workers.map(work));}
     finally{await ocrTail;const results=await Promise.allSettled(workers.map(worker=>worker.close()));
-     const ocrResult=await Promise.allSettled([ocr.close()]);
+     const ocrResult=await Promise.allSettled(services.map(service=>service.close()));
      // oxlint-disable-next-line no-unsafe-finally -- Cleanup uncertainty overrides any processing result.
      if([...results,...ocrResult].some(result=>result.status==='rejected'))throw new SidecarError('ISOLATION_REQUIRED');}
    });

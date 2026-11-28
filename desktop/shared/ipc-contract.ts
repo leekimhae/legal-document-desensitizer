@@ -29,7 +29,9 @@ export const ERROR_MESSAGES = Object.freeze({
   PDF_ENCRYPTED: 'PDF 已加密，无法读取。',
   INVALID_PDF: 'PDF 文件无效或已损坏。',
   DOCUMENT_LIMIT_EXCEEDED: '文档超出处理限制。',
-  MARKITDOWN_RUNTIME_INTEGRITY: 'MarkItDown 运行环境完整性校验失败。',
+  DOCUMENT_CONVERSION_FAILED: '文档无效或无法解析。',
+  UNSUPPORTED_TEXT_ENCODING: '无法识别文本编码。',
+  MARKITDOWN_RUNTIME_INTEGRITY: '旧版解析运行环境完整性校验失败。',
 });
 export type ErrorCode = keyof typeof ERROR_MESSAGES;
 export const errorCodeSchema = z.enum(Object.keys(ERROR_MESSAGES) as [ErrorCode, ...ErrorCode[]]);

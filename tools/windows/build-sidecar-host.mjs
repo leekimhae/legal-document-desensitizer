@@ -36,10 +36,8 @@ export function sidecarIntegrityInputs(rootDir = root) {
   // sensitive package is the code the case actions actually execute, which is why
   // it is here and the rest of `python-core` is not: this is the reach WB-02 added,
   // not a general widening.
-  const trusted = ['references/runtime/python-3.12.10-embed-amd64.files.json', 'references/markitdown/runtime-lock.json',
-    'python-core/desensitizer_core/docx_ooxml.py',
-    'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/markitdown_adapter.py',
-    'python-core/desensitizer_core/markitdown_runtime.py', 'python-core/desensitizer_core/stdio_runtime.py',
+  const trusted = ['references/runtime/python-3.12.10-embed-amd64.files.json',
+    'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/stdio_runtime.py',
     ...pythonModules('python-core/desensitizer_core/sensitive', rootDir),
     ...pythonModules('python-core/desensitizer_core/publish', rootDir)].sort();
   return { modelRevision, trusted };
@@ -50,7 +48,7 @@ export function buildSidecarHost({ outDir = join(root, 'out/native'), rootDir = 
   mkdirSync(outDir, { recursive: true });
   const entries = trusted.map(path => `{"${path}","${createHash('sha256').update(readFileSync(join(rootDir, path))).digest('hex')}"}`);
   const integrity = join(outDir, 'SidecarIntegrity.cs');
-  writeFileSync(integrity, `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine = "markitdown"; internal const string ModelRevision = "${modelRevision}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes = new System.Collections.Generic.Dictionary<string,string> {${entries.join(',')}}; } }\n`);
+  writeFileSync(integrity, `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine = "stdio"; internal const string ModelRevision = "${modelRevision}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes = new System.Collections.Generic.Dictionary<string,string> {${entries.join(',')}}; } }\n`);
   const compiler = join(process.env.SystemRoot ?? 'C:\\Windows', 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   const source = join(rootDir, 'desktop/native/SidecarHost.cs');
   const manifest = join(rootDir, 'desktop/native/longpath.manifest');

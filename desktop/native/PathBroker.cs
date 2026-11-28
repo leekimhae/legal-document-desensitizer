@@ -564,7 +564,8 @@ public static partial class Broker {
                 using (FileStream stream = new FileStream(lease.Handle, FileAccess.Write)) { stream.Write(writeBytes,0,writeBytes.Length); stream.Flush(true); }
                 return new Dictionary<string, object> {{"bytes", writeBytes.Length}};
             }
-            int maximum = Number(input,"maxBytes", 33554432); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
+            bool manifestRead=(op=="read-chunk"||op=="hash")&&Path.GetFileName(path)=="ocr.json";
+            int maximum = Number(input,"maxBytes", manifestRead ? 67108864 : 33554432); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
             using (FileStream stream = new FileStream(lease.Handle, FileAccess.Read)) {
                 if (op == "hash") { using (SHA256 hash = SHA256.Create()) return new Dictionary<string, object> {{"sha256", BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()}}; }
                 if (op == "read-chunk") {

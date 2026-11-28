@@ -3,10 +3,10 @@ import {createHash} from 'node:crypto';
 import {access,readFile,stat} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import test from 'node:test';
+import {shaFrozenSource} from './fixtures/historical-parsing-source.mjs';
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const sha=value=>createHash('sha256').update(value).digest('hex');
-const text=async path=>sha((await readFile(path,'utf8')).replace(/\r\n/g,'\n'));
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 
 test('routing acceptance refuses to relabel previous passes through resume', () => {
@@ -15,7 +15,7 @@ test('routing acceptance refuses to relabel previous passes through resume', () 
   assert.match(result.stderr,/Resume is disabled/);
 });
 
-test('real routing evidence proves text, scan, forced modes, one fallback and bound source hashes', async () => {
+test('archived two-engine routing evidence binds its original sources and native binary identities', async () => {
   const evidence=await read('artifacts/T04.4/routing-acceptance.json');
   assert.equal(evidence.task,'T04.4');
   assert.equal(evidence.status,'passed');
@@ -25,8 +25,13 @@ test('real routing evidence proves text, scan, forced modes, one fallback and bo
   assert.equal(evidence.runtimeUnchanged,true);
   assert.equal(evidence.temporaryRemoved,true);
   assert.ok(!/:\/|[A-Za-z]:\\\\/.test(JSON.stringify(evidence)),'evidence must not contain absolute paths');
-  for (const [path,hash] of Object.entries(evidence.sourceSha256)) assert.equal(await text(path),hash,path);
-  for (const [path,hash] of Object.entries(evidence.nativeBinarySha256)) assert.equal(sha(await readFile(path)),hash,path);
+  for (const [path,hash] of Object.entries(evidence.sourceSha256)) assert.equal(shaFrozenSource(path),hash,path);
+  // The binaries in out/native belong to the current build. Bind the archived
+  // measurements to their frozen Git receipt, which includes the binary hashes.
+  const receipt = 'artifacts/T04.4/routing-acceptance.json';
+  assert.equal(sha((await readFile(receipt,'utf8')).replaceAll('\r\n','\n')),shaFrozenSource(receipt));
+  assert.deepEqual(Object.keys(evidence.nativeBinarySha256).sort(),
+    ['out/native/MineruHost.exe','out/native/PathBroker.exe','out/native/SidecarHost.exe']);
 
   const {jobs}=evidence;
   assert.equal(jobs.textAuto.mode,'auto');
@@ -90,12 +95,13 @@ test('retry, immutability, recovery and cleanup are proven by the same real run'
   assert.equal(cleanup.processLeakAbsent,true);
 });
 
-test('window evidence and screenshot bind the current renderer and main sources', async () => {
+test('archived window evidence and screenshot bind their captured renderer and main sources', async () => {
   const window=await read('artifacts/T04.4/routing-window.json');
   assert.equal(window.task,'T04.4');
   assert.equal(window.status,'passed');
   assert.equal(window.productionReady,false);
-  for (const [path,hash] of Object.entries(window.sourceSha256)) assert.equal(await text(path),hash,path);
+  for (const [path,hash] of Object.entries(window.sourceSha256))
+    assert.equal(shaFrozenSource(path,'880a2dd554ae065d1414b02fbae119da9b6e6c25'),hash,path);
   for (const key of ['renderer','main']) assert.ok(window.sourceSha256[key]||Object.keys(window.sourceSha256).some(path=>path.includes(key)),`missing ${key} source binding`);
   assert.equal(window.viewport.width,1366);
   assert.equal(window.viewport.height,768);

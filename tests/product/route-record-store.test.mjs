@@ -8,16 +8,43 @@ import { randomUUID,createHash } from 'node:crypto';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected } from '../../desktop/electron/import/import-store.ts';
 import { qualityReport } from './fixtures/ocr-quality.mjs';
+import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('empty before-engine timeout is durable and its router remains available',async t=>{
  const f=await setup(t),{DocumentRoutingService}=await import('../../desktop/electron/sidecar/document-routing-service.ts');let clock=0,first=true,conversions=0;
- const child={convert:async()=>{conversions++;return {...f.record.artifact,sourceSha256:f.record.sourceSha256};},recover:async()=>{},close:async()=>{}};
+ const jobId=randomUUID(),dir=join(f.directory,jobId);await mkdir(dir);
+ const markdown=Buffer.from('文书正文');
+ const doc={schemaVersion:1,engine:'mineru',productionReady:false,format:'txt',sourceSha256:f.record.sourceSha256,pageCount:1,
+  markdown:{path:'document.md',bytes:markdown.length,sha256:digest(markdown)},pages:[{page:1}],blocks:[{page:1,kind:'paragraph',text:'文书正文'}]};
+ const raw=Buffer.from(JSON.stringify(doc));
+ const result={engine:'mineru',state:'ocr-complete',output:'ocr.json',sourceSha256:doc.sourceSha256,sha256:digest(raw),bytes:raw.length,pageCount:1,quality:qualityReport(1),productionReady:false};
+ await writeFile(join(dir,'document.md'),markdown);await writeFile(join(dir,'ocr.json'),raw);
+ await writeFile(join(dir,'ocr-complete.json'),JSON.stringify({schemaVersion:1,workspaceId:f.record.workspaceId,materialId:f.record.materialId,jobId,result}));
+ const child={convert:async()=>{conversions++;return {...result,jobId};},recover:async()=>{},close:async()=>{}};
  const records={inputs:async id=>{const inputs=await f.records.inputs(id);if(first){clock+=1000;first=false;}return inputs;},commit:r=>f.records.commit(r),list:id=>f.records.list(id),recover:()=>f.records.recover()};
- const router=new DocumentRoutingService({}, {records,sidecar:{...child,samplePdf:async()=>{throw Error('No sampling for TXT');}},mineru:child,now:()=>clock,wallNow:()=>new Date('2026-09-10T12:00:00.000Z')});
+ const router=new DocumentRoutingService({}, {records,sidecar:{...child,samplePdf:async()=>{throw Error('No sampling for TXT');}},mineru:child,now:()=>clock,wallNow:()=>new Date(Date.UTC(2026,8,10,12,0,conversions))});
  const input={workspaceId:f.record.workspaceId,materialId:f.record.materialId,mode:'auto',timeoutMs:1000};
- const result=await router.route(input);assert.equal(result.errorCode,'TIMEOUT');assert.equal(result.failureStage,'before-engine');assert.equal(conversions,0);assert.deepEqual(result.attempts,[]);
- assert.deepEqual(await f.records.list(input.workspaceId),[result]);
+ const timeout=await router.route(input);assert.equal(timeout.errorCode,'TIMEOUT');assert.equal(timeout.failureStage,'before-engine');assert.equal(conversions,0);assert.deepEqual(timeout.attempts,[]);
+ assert.deepEqual(await f.records.list(input.workspaceId),[timeout]);
  assert.equal((await router.route(input)).status,'succeeded');assert.equal(conversions,1);assert.equal((await f.records.list(input.workspaceId)).length,2);
+ const reads={manifest:0,receipt:0,manifestHashes:0};
+ const originalRead=NativePathBroker.prototype.read,originalHash=NativePathBroker.prototype.hash;
+ const read=t.mock.method(NativePathBroker.prototype,'read',function(path,...args){
+  if(path===join(dir,'ocr.json'))reads.manifest++;
+  if(path===join(dir,'ocr-complete.json'))reads.receipt++;
+  return originalRead.call(this,path,...args);
+ });
+ const hash=t.mock.method(NativePathBroker.prototype,'hash',function(path,...args){
+  if(path===join(dir,'ocr.json'))reads.manifestHashes++;
+  return originalHash.call(this,path,...args);
+ });
+ const parsed=await f.records.parsedTextSource(input.workspaceId,input.materialId);
+ read.mock.restore();hash.mock.restore();
+ assert.deepEqual(reads,{manifest:1,receipt:1,manifestHashes:0},'each scan must use exactly the manifest bytes verified against the current route');
+ assert.equal(parsed.sourceKind,'verified-text');assert.equal(parsed.material.text,'文书正文');assert.equal(parsed.jobId,jobId);
+ assert.equal(await f.records.ocrSource(input.workspaceId,input.materialId),null);
+ await writeFile(join(dir,'ocr-complete.json'),JSON.stringify({schemaVersion:1,workspaceId:input.workspaceId,materialId:randomUUID(),jobId,result}));
+ await assert.rejects(f.records.parsedTextSource(input.workspaceId,input.materialId),{code:'INVALID_RESPONSE'});
 });
 test('record and public summary admit only cancelled or timed-out empty before-engine routes',async()=>{
  const {routeRecordSchema,routeSummarySchema}=await import('../../desktop/shared/routing-contract.ts');

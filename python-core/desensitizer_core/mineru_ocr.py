@@ -35,7 +35,8 @@ _DANGEROUS_HTML = {'script', 'style', 'iframe', 'object', 'embed', 'svg', 'math'
 class OcrError(Exception):
     def __init__(self, code='INTERNAL_ERROR'):
         self.code = code if code in {'INTERNAL_ERROR', 'RUNTIME_INTEGRITY', 'MODEL_LOAD_FAILED',
-                                     'ISOLATION_REQUIRED', 'MEMORY_LIMIT'} else 'INTERNAL_ERROR'
+                                     'ISOLATION_REQUIRED', 'MEMORY_LIMIT', 'DOCUMENT_CONVERSION_FAILED',
+                                     'DOCUMENT_LIMIT_EXCEEDED', 'UNSUPPORTED_TEXT_ENCODING'} else 'INTERNAL_ERROR'
         super().__init__(self.code)
 
 
@@ -355,15 +356,17 @@ def _load_policy(source_sha256, policy_path=None):
     return policy['productionReady']
 
 
-def _prepare(params, *, policy_path=None):
+def _prepare(params, *, policy_path=None, formats=('pdf',)):
     try:
         if (type(params) is not dict or set(params) != {'inputPath', 'outputPath', 'format', 'sourceSha256',
-                'inputIdentity', 'outputDirectoryIdentity'} or params['format'] != 'pdf'
+                'inputIdentity', 'outputDirectoryIdentity'} or params['format'] not in formats
                 or type(params['sourceSha256']) is not str or not _HASH.fullmatch(params['sourceSha256'])):
             _fail()
         source, output = _safe_io._path(params['inputPath']), _safe_io._path(params['outputPath'])
         work = output.parent
-        if (output.name != 'ocr.json' or source.suffix != '.pdf' or not _UUID.fullmatch(source.stem)
+        suffix = source.suffix.lower()
+        source_format = 'html' if suffix == '.htm' else suffix[1:]
+        if (output.name != 'ocr.json' or source_format != params['format'] or not _UUID.fullmatch(source.stem)
                 or not _UUID.fullmatch(source.parent.name) or source.parent.parent.name != '01_原始材料'
                 or work.parent.name != '02_解析中间产物' or not _UUID.fullmatch(work.name)
                 or not _safe_io._same_path(source.parent.parent.parent, work.parent.parent)
@@ -403,8 +406,8 @@ def _make_directory(path):
         _fail()
 
 
-def _write_new(path, data, root, identity, budget=None):
-    if type(data) is not bytes or not 0 < len(data) <= MAX_ARTIFACT_BYTES:
+def _write_new(path, data, root, identity, budget=None, *, max_bytes=MAX_ARTIFACT_BYTES):
+    if type(data) is not bytes or not 0 < len(data) <= max_bytes:
         _fail()
     if budget is not None:
         budget.ensure(len(data))

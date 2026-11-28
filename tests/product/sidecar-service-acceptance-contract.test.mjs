@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import {shaFrozenSource} from './fixtures/historical-parsing-source.mjs';
 
-test('T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to current sources', async () => {
+test('T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to its frozen sources', async () => {
   const root = new URL('../..', import.meta.url);
   const artifact = new URL('artifacts/T03.2/sidecar-service-acceptance.json', root);
   assert.equal(existsSync(artifact), true, 'real Main sidecar acceptance evidence has not been captured');
@@ -40,8 +40,7 @@ test('T03.2 real Main service evidence binds conversion, cancellation and resour
     'tools/acceptance/run-sidecar-service.mjs'];
   for (const path of required) assert.ok(evidence.sourceSha256[path], path);
   for (const [path, expected] of Object.entries(evidence.sourceSha256)) {
-    const source = (await readFile(new URL(path, root), 'utf8')).replace(/\r\n/g, '\n');
-    assert.equal(createHash('sha256').update(source).digest('hex'), expected, `${path}: stale acceptance`);
+    assert.equal(shaFrozenSource(path), expected, path);
   }
   for (const binary of ['SidecarHost.exe', 'PathBroker.exe']) assert.match(evidence.nativeBinarySha256[binary], /^[a-f0-9]{64}$/);
 });

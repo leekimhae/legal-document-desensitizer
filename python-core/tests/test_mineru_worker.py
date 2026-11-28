@@ -1,4 +1,4 @@
-"""Synthetic adapters exercise framing; one pinned Torch import guards Windows pipe/DLL startup."""
+"""Synthetic adapters exercise framing; one pinned Paddle import guards Windows pipe/DLL startup."""
 import importlib
 import io
 import json
@@ -63,14 +63,16 @@ class WorkerTests(unittest.TestCase):
                 w.read_message(io.BytesIO(frame(value)))
         self.assertEqual(w.read_message(io.BytesIO(frame(self.request))), self.request)
 
-    def test_ocr_schema_accepts_only_pdf_conversion_params(self):
+    def test_ocr_schema_accepts_all_importable_document_formats(self):
         w = self.worker()
         params = dict(inputPath='C:\\case\\source.pdf', outputPath='C:\\case\\ocr.json', format='pdf',
                       sourceSha256='a' * 64, inputIdentity='00000000:0000000000000001',
                       outputDirectoryIdentity='00000000:0000000000000002')
         request = {**self.request, 'method': 'mineru.ocr', 'params': params}
-        self.assertEqual(w.read_message(io.BytesIO(frame(request))), request)
-        for changed in [dict(format='txt'), dict(outputPath='C:\\case\\document.md'), dict(extra='x')]:
+        for fmt in ('pdf', 'txt', 'docx', 'html'):
+            typed = {**request, 'params': {**params, 'format': fmt}}
+            self.assertEqual(w.read_message(io.BytesIO(frame(typed))), typed)
+        for changed in [dict(format='exe'), dict(outputPath='C:\\case\\document.md'), dict(extra='x')]:
             with self.subTest(changed=changed), self.assertRaises(w.ProtocolError):
                 w.read_message(io.BytesIO(frame({**request, 'params': params | changed})))
 
@@ -164,7 +166,7 @@ initialize = w.initialize
         self.assertEqual(self.complete(p)[-1]['error']['code'], 'INTERNAL_ERROR')
 
     def test_native_model_initialization_runs_on_the_interpreter_main_thread(self):
-        p = self.start("def initialize(progress):\n import threading\n assert threading.current_thread() is threading.main_thread()\n progress('checking',10);progress('loading-model',40)\n return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')")
+        p = self.start("def initialize(progress):\n import threading\n assert threading.current_thread() is threading.main_thread()\n progress('checking',10);progress('loading-model',40)\n return dict(w._READY, productionReady=False, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')")
         self.send(p, self.request)
         output = self.complete(p)
         self.assertEqual(p.returncode, 0)
@@ -172,7 +174,7 @@ initialize = w.initialize
 
     def test_ocr_preserves_initialization_then_emits_fixed_progress_and_result(self):
         body = '''def initialize(progress):
- progress('checking',10);progress('loading-model',40);return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+ progress('checking',10);progress('loading-model',40);return dict(w._READY, productionReady=False, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
 def ocr(params,progress):
  assert params['format']=='pdf'
  progress('rendering',50);progress('recognizing',60);progress('writing',90)
@@ -195,7 +197,7 @@ w.ocr=ocr
 
     def test_ocr_untrusted_result_cannot_cross_wire(self):
         body = '''def initialize(progress):
- progress('checking',10);progress('loading-model',40);return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+ progress('checking',10);progress('loading-model',40);return dict(w._READY, productionReady=False, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
 def ocr(params,progress):
  progress('rendering',50);progress('recognizing',60);progress('writing',90)
  return {'engine':'mineru','state':'ocr-complete','output':'ocr.json','sha256':'a'*64,'bytes':1048577,
@@ -218,7 +220,7 @@ w.ocr=ocr
         for name, value in broken.items():
             with self.subTest(case=name):
                 body = ('def initialize(progress):\n progress("checking",10);progress("loading-model",40)\n'
-                        ' return dict(w._READY, modelRevision="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")\n'
+                        ' return dict(w._READY, productionReady=False, modelRevision="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")\n'
                         'def ocr(params,progress):\n progress("rendering",50)\n'
                         ' return {"engine":"mineru","state":"ocr-complete","output":"ocr.json","sha256":"a"*64,'
                         '"bytes":123,"sourceSha256":params["sourceSha256"],"pageCount":2,'
@@ -231,9 +233,10 @@ w.ocr=ocr
                 self.assertEqual(self.complete(p)[-1]['error']['code'], 'INTERNAL_ERROR')
 
     @unittest.skipUnless(os.name == 'nt', 'Windows DLL/pipe regression')
-    def test_torch_import_with_open_control_pipe_does_not_deadlock(self):
-        packages = REPO / '.runtime/mineru-3.4.5-cpu/packages'
-        p = self.start("def initialize(progress):\n sys.path.insert(0," + repr(str(packages)) + ")\n progress('checking',10);progress('loading-model',40)\n time.sleep(.1)\n import torch\n assert torch.__version__ == '2.10.0+cpu'\n return dict(w._READY, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')")
+    def test_paddle_import_with_open_control_pipe_does_not_deadlock(self):
+        if Path(sys.executable).resolve() != (REPO / '.runtime/paddleocr-cpu/python/python.exe').resolve():
+            self.skipTest('Requires pinned Paddle interpreter')
+        p = self.start("def initialize(progress):\n progress('checking',10);progress('loading-model',40)\n import paddle\n assert paddle.__version__ == '3.3.1'\n return dict(w._READY, productionReady=False, modelRevision='a'*64)")
         self.send(p, self.request)
         output = self.complete(p)
         self.assertEqual(p.returncode, 0)

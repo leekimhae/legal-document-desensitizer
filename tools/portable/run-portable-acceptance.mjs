@@ -830,38 +830,32 @@ async function run() {
   const allowedPrefixes = P.ALLOWED_ENTRY_PREFIXES.map((prefix) => P.archiveNameFor(prefix));
   const allowedEntries = listingNames.filter((name) => allowedPrefixes.some((prefix) => name.startsWith(prefix)));
   const allowance = new Set(allowedEntries);
-  const pinnedRuntimeResources = [];
+  let pinnedPaddleResources;
   if (manifest.profile === 'full') {
-   for (const runtime of [
-    {id:'paddle', label:'Paddle', prefix:'.runtime/paddleocr-cpu/', lockPath:'references/paddle/runtime-lock.json', create:P.createPaddleRuntimeAllowance},
-    {id:'markitdown', label:'MarkItDown', prefix:'.runtime/markitdown-0.1.7/', lockPath:'references/markitdown/runtime-lock.json', create:P.createMarkitdownRuntimeAllowance},
-   ]) {
-    let resources, inventoryError = null;
+    let inventoryError = null;
     try {
-      const lockPath = runtime.lockPath;
+      const lockPath = 'references/paddle/runtime-lock.json';
       const lock = readEntry(built.archive, P.archiveNameFor(lockPath));
-      if (!lock.sizeAgrees || !lock.crcAgrees) throw Error(`PORTABLE_${runtime.id.toUpperCase()}_RUNTIME_LOCK`);
-      const runtimePrefix = P.archiveNameFor(runtime.prefix);
+      if (!lock.sizeAgrees || !lock.crcAgrees) throw Error('PORTABLE_PADDLE_RUNTIME_LOCK');
+      const runtimePrefix = P.archiveNameFor('.runtime/paddleocr-cpu/');
       const runtimeEntries = listingNames.filter(name => name.startsWith(runtimePrefix)).map(name => {
         if (measuredPayloadEntries.has(name)) return measuredPayloadEntries.get(name);
         const read = readEntry(built.archive, name);
         return {path: name.slice(P.ARCHIVE_ROOT.length + 1),
           bytes: read.sizeAgrees && read.crcAgrees ? read.data.length : -1, sha256: read.sha256};
       });
-      resources = runtime.create({profileId: manifest.profile,
+      pinnedPaddleResources = P.createPaddleRuntimeAllowance({profileId: manifest.profile,
         lockBytes: lock.data, expectedLockSha256: sha256File(join(ROOT, lockPath)), entries: runtimeEntries});
     } catch (error) { inventoryError = failureCode(error); }
-    check(`${runtime.id}-runtime-matches-the-reviewed-lock`, inventoryError === null,
+    check('paddle-runtime-matches-the-reviewed-lock', inventoryError === null,
       inventoryError === null
-        ? `完整 ${runtime.label} 运行时逐文件匹配审核锁；${resources.size} 个 wheel 资源按精确摘要限定`
-        : `${runtime.label} 运行时清单无法匹配审核锁：${inventoryError}`);
-    if (inventoryError === null) pinnedRuntimeResources.push(resources);
-   }
+        ? `完整 Paddle 运行时逐文件匹配审核锁，${pinnedPaddleResources.size} 个 wheel 资源按精确摘要限定`
+        : `Paddle 运行时清单无法匹配审核锁：${inventoryError}`);
   }
   const forbiddenHits = [];
   for (const name of listingNames) {
     if (allowance.has(name)) continue;
-    for (const id of P.forbiddenEntryHits(name, ...pinnedRuntimeResources)) forbiddenHits.push(`${name}（${id}）`);
+    for (const id of P.forbiddenEntryHits(name, pinnedPaddleResources)) forbiddenHits.push(`${name}（${id}）`);
   }
   check('no-archive-entry-matches-a-forbidden-pattern',
     forbiddenHits.length === 0 && allowedEntries.length > 0,
@@ -869,7 +863,7 @@ async function run() {
       ? `${listingNames.length - allowedEntries.length} 个条目逐条过了 ${P.FORBIDDEN_ENTRY_PATTERNS.length} 类禁忌形状`
         + `（解释器缓存、测试语料、密钥、工作区残留、系统残留），一个都没命中；`
         + `另有 ${allowedEntries.length} 个条目属于声明允许的依赖目录 ${P.ALLOWED_ENTRY_PREFIXES.join('、')}，按名字放行`
-        + (pinnedRuntimeResources.length ? '；仅通过完整审核锁匹配的 Paddle/MarkItDown wheel 测试/证书资源获限定豁免' : '')
+        + (pinnedPaddleResources ? '；仅通过完整审核锁匹配的 Paddle wheel 测试/证书资源获限定豁免' : '')
       : `压缩包里有禁忌条目：${forbiddenHits.slice(0, 6).join('、') || `没有命中，但允许清单放行了 ${allowedEntries.length} 个条目，`
         + '于是这条规则的放行是空的、不构成测量'}`);
 
@@ -878,7 +872,7 @@ async function run() {
     .map((name) => name);
   check('every-required-seam-is-present-in-the-archive', absentSeams.length === 0,
     absentSeams.length === 0
-      ? `清单、说明、两个启动脚本、应用入口、包内 Electron 与 Python、引擎与两份完整性清单共 ${P.REQUIRED_ENTRIES.length} 处接缝都在`
+      ? `清单、说明、启动脚本、应用入口、包内 Electron 与 Python、引擎与完整性清单共 ${P.REQUIRED_ENTRIES.length} 处接缝都在`
       : `有 ${absentSeams.length} 处接缝缺失：${absentSeams.join('、')}`);
 
   const countAgrees = manifest.declaredEntries === expectedNames.length
@@ -1141,7 +1135,7 @@ async function run() {
   check('the-document-states-every-requirement-and-marks-the-unvalidated-ones', documentAgrees,
     documentAgrees
       ? `四条硬件需求与一条系统需求都逐字出现在说明里，两条从未校验下限的（内存、核数）都写着「不构成下限」，`
-        + `没有留下未被填写的空位，并写明精简档不含解析依赖树与 MinerU 运行时`
+        + `没有留下未被填写的空位，并写明精简档的 Paddle 运行时限制`
       : `说明里的需求不成形：缺 ${missingRequirements.length} 条（${missingRequirements.join('、')}），`
         + `${advisoryWithoutCaveat.length} 条实测环境说成下限、${minimumClaimedAsAdvisory.length} 条下限说成实测环境，`
         + `${survivingHoles.length} 条还留着占位符`);
@@ -1335,7 +1329,7 @@ const BOUND_SOURCES = [
  */
 const LIMITATIONS = [
   '内存与处理器核数只在本机实测通过，没有在少核／小内存机器上校验下限，因此说明里把它们标为一句话而不是数字',
-  '只构建了精简档；完整档加入 MarkItDown 依赖树与 MinerU 运行时的体积由本验收台实测量出并记在 profiles 里，但完整档本身没有被打包、解压或启动过',
+  '本次验收只构建了精简档；完整档加入 Paddle 运行时的体积由本验收台实测并记在 profiles 里',
   '解压只在本机 Windows 自带的 tar.exe 与 PowerShell Expand-Archive 上验证，没有在 7-Zip、WinRAR 或资源管理器右键解压上验证',
   '没有在磁盘不足、只读介质、杀毒软件拦截或中文长路径下解压过——这些条件属 T09.2 的范围，本板块不重测',
   '便携包不做安装、不写注册表，也没有做代码签名，因此首次运行时可能被 SmartScreen 提示',

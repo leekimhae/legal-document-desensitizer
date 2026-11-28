@@ -14,7 +14,6 @@ import {NativePathBroker} from '../../desktop/electron/paths/native-broker.ts';
 import {recoverPathLease} from '../../desktop/electron/paths/path-recovery.ts';
 import {snapshotParsingInputs} from '../../desktop/electron/sidecar/parsing-source.ts';
 import {DocumentRoutingService} from '../../desktop/electron/sidecar/document-routing-service.ts';
-import {SidecarService} from '../../desktop/electron/sidecar/service.ts';
 import {MineruOcrService} from '../../desktop/electron/sidecar/mineru-ocr-service.ts';
 
 async function fixture(t){
@@ -71,7 +70,8 @@ test('pre-grant scope rejection closes its lifecycle lock and clean scoped reset
  await assert.rejects(withParsingSession(f.store,f.id,async()=>{throw {code:'FORBIDDEN'};}),{code:'FORBIDDEN'});
  await f.store.open(f.id);
  await withParsingSession(f.store,f.id,async scoped=>{
-  for(const service of [new SidecarService(scoped),new MineruOcrService(scoped)]){
+  {
+   const service=new MineruOcrService(scoped);
    service.blocked=true;await service.recover();assert.equal(service.blocked,false);
    service.isolationFailed=true;await assert.rejects(service.recover(),{code:'ISOLATION_REQUIRED'});await assert.rejects(service.close(),{code:'ISOLATION_REQUIRED'});
   }

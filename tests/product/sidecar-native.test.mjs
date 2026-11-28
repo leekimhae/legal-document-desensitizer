@@ -10,7 +10,7 @@ const exe = resolve('out/native/SidecarHost.exe');
 let validator;
 before(()=>{
   validator=mkdtempSync(join(tmpdir(),'sidecar-validator-'));
-  writeFileSync(join(validator,'Integrity.cs'),'namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine="markitdown"; internal const string ModelRevision="'+'a'.repeat(64)+'"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>(); } }');
+  writeFileSync(join(validator,'Integrity.cs'),'namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine="stdio"; internal const string ModelRevision="'+'a'.repeat(64)+'"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>(); } }');
   writeFileSync(join(validator,'Harness.cs'),`using System; using System.Reflection; using System.Collections.Generic; using System.Web.Script.Serialization;
 class Harness { static int Main(string[] a) { var t=Assembly.Load(System.IO.File.ReadAllBytes(a[0])).GetType("CaseRedactor.SidecarHost"); var f=BindingFlags.NonPublic|BindingFlags.Static;
 foreach(var k in new[]{"JobId","RequestId","CaseId"})t.GetField(k,f).SetValue(null,"11111111-1111-4111-8111-111111111111");
@@ -59,16 +59,16 @@ test('native host rejects duplicate control keys', { skip: !existsSync(exe) }, a
   assert.deepEqual(await run(Buffer.concat([h,b])), [{protocolVersion:1,type:'host',event:'failed',code:'HOST_PROTOCOL'}]);
 });
 
-test('native host validates PDF sample requests and result envelopes independently',()=>{
+test('non-parser native host rejects retired document requests and result envelopes',()=>{
   const id='11111111-1111-4111-8111-111111111111';
   const params={inputPath:'C:\\private\\input.pdf',outputPath:'C:\\private\\pdf-sample.json',inputIdentity:'00000001:0000000000000001',outputDirectoryIdentity:'00000001:0000000000000002',format:'pdf',sourceSha256:'a'.repeat(64)};
   const request={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,method:'document.pdf-sample',params,timeoutMs:30000};
-  assert.equal(validate('ValidateRequest',request),'OK');
+  assert.equal(validate('ValidateRequest',request),'HOST_PROTOCOL');
   for(const patch of [{format:'txt'},{outputPath:'C:\\private\\document.md'},{content:'private'},{sourceSha256:'bad'}])
     assert.equal(validate('ValidateRequest',{...request,params:{...params,...patch}}),'HOST_PROTOCOL');
   const frame={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
     result:{output:'pdf-sample.json',sha256:'b'.repeat(64),bytes:200,sourceSha256:'a'.repeat(64)}};
-  assert.equal(validate('WorkerFrame',frame,'document.pdf-sample'),'OK');
+  assert.equal(validate('WorkerFrame',frame,'document.pdf-sample'),'HOST_PROTOCOL');
   for(const patch of [{output:'document.md'},{bytes:0},{text:'private'}])
     assert.equal(validate('WorkerFrame',{...frame,result:{...frame.result,...patch}},'document.pdf-sample'),'HOST_PROTOCOL');
 });
@@ -284,13 +284,13 @@ test('native host binds safe-text result to its request and fixed case-relative 
     'HOST_PROTOCOL');
 });
 
-test('native host accepts only fixed safe PDF sample error frames',()=>{
+test('non-parser native host rejects retired PDF sample errors',()=>{
   const id='11111111-1111-4111-8111-111111111111';
   const messages={PDF_ENCRYPTED:'PDF 已加密，无法读取。',INVALID_PDF:'PDF 文件无效或已损坏。',
     DOCUMENT_LIMIT_EXCEEDED:'文档超出处理限制。',MARKITDOWN_RUNTIME_INTEGRITY:'MarkItDown 运行环境完整性校验失败。'};
   for(const [code,message] of Object.entries(messages)) {
     const frame={protocolVersion:1,type:'error',jobId:id,requestId:id,caseId:id,sequence:1,error:{code,message}};
-    assert.equal(validate('WorkerFrame',frame,'document.pdf-sample'),'OK');
+    assert.equal(validate('WorkerFrame',frame,'document.pdf-sample'),'HOST_PROTOCOL');
     assert.equal(validate('WorkerFrame',{...frame,error:{code,message:message+'secret'}},'document.pdf-sample'),'HOST_PROTOCOL');
   }
   const frame={protocolVersion:1,type:'error',jobId:id,requestId:id,caseId:id,sequence:1,

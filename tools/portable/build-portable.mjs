@@ -151,7 +151,7 @@ export function instructionsText(profile, facts, roles) {
     '这一个目录里。',
     '',
     '二、怎么启动',
-    '完整档使用随包提供的 PaddleOCR CPU 运行时和固定本地模型，运行时不会联网下载模型。',
+    '完整档由 Paddle 文档服务读取 DOCX、TXT 和 HTML，并使用随包提供的 PaddleOCR CPU 模型识别 PDF。运行时不会联网下载模型。',
     '支持中文或 ASCII 目录解压（推荐简短路径，例如 C:\\CaseRedactor-Paddle）；',
     '四个自研原生宿主已启用 Windows 长路径支持（longPathAware）。',
     `双击 ${P.LAUNCHER_EXE_NAME} 即可直接启动（无黑框）；亦保留 ${P.LAUNCHER_NAME} 供命令行调用。`,

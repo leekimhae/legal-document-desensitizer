@@ -19,7 +19,8 @@ sealed class HostFailure : Exception { internal HostFailure(string code) : base(
 public static class SidecarHost {
     const int Maximum = 1048576;
     static readonly bool IsMineru = SidecarIntegrity.Engine == "mineru";
-    static readonly string[] RuntimeRoots = IsMineru ? new[]{".runtime/paddleocr-cpu"} : new[]{".runtime/python",".runtime/markitdown-0.1.7"};
+    static bool StructuredText, LegacyStdio;
+    static string RuntimeRoot { get { return IsMineru&&!StructuredText?".runtime/paddleocr-cpu":".runtime/python"; } }
     // The worker is one file, but it imports its own package: `desensitizer_core`
     // has no `__init__.py`, so the interpreter has to *enumerate* the package
     // directory to find `sensitive/`, and `sensitive/__init__.py` then pulls in
@@ -156,10 +157,10 @@ public static class SidecarHost {
     }
     static void VerifyRuntime() {
         foreach(var pair in SidecarIntegrity.Hashes)VerifyFile(Path.Combine(Install,pair.Key.Replace('/','\\')),pair.Value,-1);
-        if(IsMineru){var locked=RuntimeLock(Path.Combine(Install,"references/paddle/runtime-lock.json"));VerifyTree(Path.Combine(Install,RuntimeRoots[0]),locked["files"]);return;}
-        string baseLock=Path.Combine(Install,"references/runtime/python-3.12.10-embed-amd64.files.json");string depLock=Path.Combine(Install,"references/markitdown/runtime-lock.json");
-        var a=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(baseLock,Utf8));var b=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(depLock,Utf8));
-        VerifyTree(Path.Combine(Install,".runtime/python"),a["entries"]);VerifyTree(Path.Combine(Install,".runtime/markitdown-0.1.7"),b["files"]);
+        if(IsMineru&&!StructuredText){var locked=RuntimeLock(Path.Combine(Install,"references/paddle/runtime-lock.json"));VerifyTree(Path.Combine(Install,RuntimeRoot),locked["files"]);return;}
+        string baseLock=Path.Combine(Install,"references/runtime/python-3.12.10-embed-amd64.files.json");
+        var lockedPython=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(baseLock,Utf8));
+        VerifyTree(Path.Combine(Install,RuntimeRoot),lockedPython["entries"]);
     }
     static void Acl(string path,bool remove) {bool directory=Directory.Exists(path);FileSystemSecurity security=directory?(FileSystemSecurity)Directory.GetAccessControl(path,AccessControlSections.Access):File.GetAccessControl(path,AccessControlSections.Access);
         if(remove){bool present=false;foreach(FileSystemAccessRule rule in security.GetAccessRules(true,true,typeof(SecurityIdentifier)))if(rule.IdentityReference.Equals(Sid)){present=true;break;}if(!present)return;security.PurgeAccessRules(Sid);}else {foreach(FileSystemAccessRule rule in security.GetAccessRules(true,true,typeof(SecurityIdentifier)))if(rule.IdentityReference.Equals(Sid))Fail("HOST_COLLISION");
@@ -170,11 +171,16 @@ public static class SidecarHost {
     static string InstallKey(){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(Install.ToUpperInvariant()))).Replace("-","");}
     static void RuntimeAcl(bool remove){using(var mutex=new Mutex(false,"Global\\CaseRedactor.SidecarAcl")){bool held=false;try{try{held=mutex.WaitOne(60000);}catch(AbandonedMutexException){held=true;}if(!held)Fail("HOST_BUSY");foreach(string target in Targets)Acl(target,remove);}finally{if(held)mutex.ReleaseMutex();}}}
     static void Prepare(Dictionary<string,object> d) {
-        if(Prepared||JobId!=null)Fail("HOST_STATE");Keys(d,"protocolVersion","type","jobId","installRoot","recoveryRoot");SetRoots(d);JobId=Uuid(Text(d,"jobId"));Profile=ProfileName(JobId);Record=Path.Combine(Recovery,JobId+".sidecar.json");
+        if(Prepared||JobId!=null)Fail("HOST_STATE");
+        if(IsMineru&&d.ContainsKey("structuredText")){
+            Keys(d,"protocolVersion","type","jobId","installRoot","recoveryRoot","structuredText");
+            StructuredText=Flag(d,"structuredText");
+        }else Keys(d,"protocolVersion","type","jobId","installRoot","recoveryRoot");
+        SetRoots(d);JobId=Uuid(Text(d,"jobId"));Profile=ProfileName(JobId);Record=Path.Combine(Recovery,JobId+".sidecar.json");
         // This write-ahead record contains no recoverable arbitrary path. It is flushed
         // before profile creation or the first runtime ACE is installed.
         Journal=new FileStream(Record,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.Read,4096,FileOptions.WriteThrough);
-        byte[] intent=Utf8.GetBytes(Json().Serialize(new Dictionary<string,object>{{"version",2},{"engine",SidecarIntegrity.Engine},{"jobId",JobId},{"installKey",InstallKey()}}));Journal.Write(intent,0,intent.Length);Journal.Flush(true);
+        byte[] intent=Utf8.GetBytes(Json().Serialize(new Dictionary<string,object>{{"version",2},{"engine",StructuredText?"paddle-structured":SidecarIntegrity.Engine},{"jobId",JobId},{"installKey",InstallKey()}}));Journal.Write(intent,0,intent.Length);Journal.Flush(true);
         IntPtr sid=IntPtr.Zero;try{if(CreateAppContainerProfile(Profile,Profile,"Isolated document conversion",IntPtr.Zero,0,out sid)<0)Fail("HOST_PROFILE");Sid=new SecurityIdentifier(sid);}finally{if(sid!=IntPtr.Zero)FreeSid(sid);}
         IntPtr folder=IntPtr.Zero;try{if(GetAppContainerFolderPath(Sid.Value,out folder)<0)Fail("HOST_PROFILE");ProfileDirectory=Canonical(Marshal.PtrToStringUni(folder));}finally{if(folder!=IntPtr.Zero)Marshal.FreeCoTaskMem(folder);}
         try{PinDirectories(ProfileDirectory);Directory.CreateDirectory(Path.Combine(ProfileDirectory,"Temp"));}catch{Fail("HOST_PROFILE_PATH");}
@@ -213,7 +219,7 @@ public static class SidecarHost {
             handles=Marshal.AllocHGlobal(IntPtr.Size*5);Marshal.WriteIntPtr(handles,0,ir);Marshal.WriteIntPtr(handles,IntPtr.Size,ow);Marshal.WriteIntPtr(handles,2*IntPtr.Size,ew);Marshal.WriteIntPtr(handles,3*IntPtr.Size,stdoutLog.DangerousGetHandle());Marshal.WriteIntPtr(handles,4*IntPtr.Size,stderrLog.DangerousGetHandle());Check(UpdateProcThreadAttribute(list,0,new IntPtr(0x20002),handles,new IntPtr(IntPtr.Size*5),IntPtr.Zero,IntPtr.Zero));
             string windows=Environment.GetFolderPath(Environment.SpecialFolder.Windows),temp=Path.Combine(ProfileDirectory,"Temp");
             env=Marshal.StringToHGlobalUni(BuildWorkerEnvironment(windows,temp,ProfileDirectory,stdoutLog.DangerousGetHandle().ToInt64(),stderrLog.DangerousGetHandle().ToInt64()));
-            string python=Path.Combine(Install,IsMineru?".runtime/paddleocr-cpu/python/python.exe":".runtime/python/python.exe"),worker=Path.Combine(Install,IsMineru?"python-core/desensitizer_core/mineru_worker.py":"python-core/desensitizer_core/sidecar_worker.py");var startup=new SIX();startup.info.cb=Marshal.SizeOf(startup);startup.info.flags=0x100;startup.info.input=ir;startup.info.output=ow;startup.info.error=ew;startup.attributes=list;
+            string python=Path.Combine(Install,IsMineru&&!StructuredText?".runtime/paddleocr-cpu/python/python.exe":".runtime/python/python.exe"),worker=Path.Combine(Install,IsMineru?"python-core/desensitizer_core/mineru_worker.py":"python-core/desensitizer_core/sidecar_worker.py");var startup=new SIX();startup.info.cb=Marshal.SizeOf(startup);startup.info.flags=0x100;startup.info.input=ir;startup.info.output=ow;startup.info.error=ew;startup.attributes=list;
             Check(CreateProcessW(python,new StringBuilder(Quote(python)+" -I -B -u "+Quote(worker)),IntPtr.Zero,IntPtr.Zero,true,0x80000|0x400|0x08000000|0x4,env,cwd,ref startup,out pi));
             Check(AssignProcessToJobObject(Job,pi.process));assigned=true;Process=pi.process;pi.process=IntPtr.Zero;
             WorkerInput=Pipe(ref iw,FileAccess.Write);WorkerOutput=Pipe(ref orr,FileAccess.Read);WorkerError=Pipe(ref er,FileAccess.Read);Close(ref ir);Close(ref ow);Close(ref ew);
@@ -225,10 +231,15 @@ public static class SidecarHost {
     static int Integer(Dictionary<string,object>d,string key,int min,int max){object v;if(!d.TryGetValue(key,out v)||!(v is int)||(int)v<min||(int)v>max)Fail("HOST_PROTOCOL");return(int)v;}
     static void ValidateOcrParams(Dictionary<string,object> p){
         Keys(p,"inputPath","outputPath","inputIdentity","outputDirectoryIdentity","format","sourceSha256");
-        if(Text(p,"format")!="pdf"||!Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        string format=Text(p,"format");
+        if(Array.IndexOf(new[]{"pdf","docx","txt","html"},format)<0||!Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         foreach(string key in new[]{"inputIdentity","outputDirectoryIdentity"})if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{8}:[a-f0-9]{16}$"))Fail("HOST_PROTOCOL");
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
-        if(Path.GetFileName(Text(p,"outputPath"))!="ocr.json"||!Text(p,"inputPath").EndsWith(".pdf",StringComparison.OrdinalIgnoreCase))Fail("HOST_PROTOCOL");
+        if(Path.GetFileName(Text(p,"outputPath"))!="ocr.json"||!FormatMatches(Text(p,"inputPath"),format))Fail("HOST_PROTOCOL");
+    }
+    static bool FormatMatches(string path,string format){
+        string extension=Path.GetExtension(path).ToLowerInvariant();
+        return extension=="."+format||(extension==".htm"&&format=="html");
     }
     // `ocr-quality-v1` crosses the same boundary as the OCR result it describes.
     // The host pins the key sets, types and bounds; cross-field semantics stay with
@@ -251,7 +262,8 @@ public static class SidecarHost {
     static void ValidateOcrQuality(Dictionary<string,object> q,int pageCount){
         Keys(q,"policyVersion","pageCount","totalChars","totalBadChars","blankRatePermille","garbledRatePermille","blankPages","lowConfidencePages","confidence","pages");
         if(Text(q,"policyVersion")!="ocr-quality-v1"||Integer(q,"pageCount",1,20)!=pageCount)Fail("HOST_PROTOCOL");
-        int totalChars=Integer(q,"totalChars",0,20000000),totalBad=Integer(q,"totalBadChars",0,20000000);
+        int maxChars=StructuredText?33554432:20000000;
+        int totalChars=Integer(q,"totalChars",0,maxChars),totalBad=Integer(q,"totalBadChars",0,maxChars);
         if(totalBad>totalChars)Fail("HOST_PROTOCOL");
         Integer(q,"blankRatePermille",0,1000);Integer(q,"garbledRatePermille",0,1000);
         foreach(string key in new[]{"blankPages","lowConfidencePages"}){foreach(object number in List(q,key,0,20))if(!(number is int)||(int)number<1||(int)number>pageCount)Fail("HOST_PROTOCOL");}
@@ -261,7 +273,8 @@ public static class SidecarHost {
             var page=pages[index] as Dictionary<string,object>;if(page==null)Fail("HOST_PROTOCOL");
             Keys(page,"page","chars","badChars","blank","lowConfidence","confidence");
             if(Integer(page,"page",1,20)!=index+1)Fail("HOST_PROTOCOL");
-            int pageChars=Integer(page,"chars",0,1000000),pageBad=Integer(page,"badChars",0,1000000);
+            int pageLimit=StructuredText?2000000:1000000;
+            int pageChars=Integer(page,"chars",0,pageLimit),pageBad=Integer(page,"badChars",0,pageLimit);
             var confidence=Child(page,"confidence");ValidateConfidence(confidence);
             if(pageBad>pageChars||Flag(page,"blank")!=(pageChars==0)||(Flag(page,"lowConfidence")&&!Flag(confidence,"available")))Fail("HOST_PROTOCOL");
             chars+=pageChars;bad+=pageBad;blocks+=Integer(confidence,"totalBlocks",0,40000);scored+=Integer(confidence,"scoredBlocks",0,40000);
@@ -274,21 +287,9 @@ public static class SidecarHost {
         Keys(r,"engine","state","output","sha256","bytes","sourceSha256","pageCount","quality","productionReady");object approved;
         if(Text(r,"engine")!="mineru"||Text(r,"state")!="ocr-complete"||Text(r,"output")!="ocr.json"||!r.TryGetValue("productionReady",out approved)||!(approved is bool))Fail("HOST_PROTOCOL");
         foreach(string key in new[]{"sha256","sourceSha256"})if(!Regex.IsMatch(Text(r,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
-        ValidateOcrQuality(Child(r,"quality"),Integer(r,"pageCount",1,20));Integer(r,"bytes",1,1048576);
+        ValidateOcrQuality(Child(r,"quality"),Integer(r,"pageCount",1,20));Integer(r,"bytes",1,StructuredText?67108864:1048576);
     }
-    static void ValidateDocumentParams(Dictionary<string,object> p,bool sample){
-        Keys(p,"inputPath","outputPath","inputIdentity","outputDirectoryIdentity","format","sourceSha256");
-        string format=Text(p,"format");if(sample?format!="pdf":Array.IndexOf(new[]{"txt","html","docx","pdf"},format)<0)Fail("HOST_PROTOCOL");
-        if(!Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
-        foreach(string key in new[]{"inputIdentity","outputDirectoryIdentity"})if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{8}:[a-f0-9]{16}$"))Fail("HOST_PROTOCOL");
-        foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
-        if(sample&&(Path.GetFileName(Text(p,"outputPath"))!="pdf-sample.json"||!Text(p,"inputPath").EndsWith(".pdf",StringComparison.OrdinalIgnoreCase)))Fail("HOST_PROTOCOL");
-    }
-    static void ValidateSampleResult(Dictionary<string,object> r){
-        Keys(r,"output","sha256","sourceSha256","bytes");
-        if(Text(r,"output")!="pdf-sample.json"||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
-        Integer(r,"bytes",1,1048576);
-    }
+
     // The case-channel engine methods share one param shape: a case root to
     // read from, a job output directory to write to, both pinned by file identity,
     // and an opaque `input` carrying the stage's own vocabulary.  The host checks
@@ -545,10 +546,13 @@ public static class SidecarHost {
         Keys(d,"protocolVersion","type","jobId","requestId","caseId","method","params","timeoutMs");
         string method=Text(d,"method");Integer(d,"timeoutMs",1,IsMineru?840000:1800000);
         var p=d.ContainsKey("params")?d["params"]as Dictionary<string,object>:null;if(p==null)Fail("HOST_PROTOCOL");
-        if(IsMineru){if(method=="mineru.ocr")ValidateOcrParams(p);else if(method!="mineru.initialize"||p.Count!=0)Fail("HOST_PROTOCOL");}
+        if(IsMineru){
+            if(method=="mineru.ocr"){
+                ValidateOcrParams(p);
+                if(StructuredText!=(Text(p,"format")!="pdf"))Fail("HOST_PROTOCOL");
+            }else if(StructuredText||method!="mineru.initialize"||p.Count!=0)Fail("HOST_PROTOCOL");
+        }
         else if(method=="core.status"){if(p.Count!=0)Fail("HOST_PROTOCOL");}
-        else if(method=="document.convert")ValidateDocumentParams(p,false);
-        else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
         else if(method=="sensitive.audit-read"||method=="sensitive.audit-verify"){Integer(d,"timeoutMs",1,60000);ValidateAuditParams(p,method=="sensitive.audit-verify");}
         else if(method=="sensitive.signature")ValidateSignatureParams(p,Text(d,"caseId"));
         else if(method=="sensitive.migrate-vault"){Integer(d,"timeoutMs",1,600000);ValidateMigrationParams(p,Text(d,"caseId"));}
@@ -776,7 +780,8 @@ public static class SidecarHost {
         if(type=="progress"){
             Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","percent");
             string stage=Text(d,"stage");string[] stages;
-            if(IsMineru)stages=Method=="mineru.ocr"
+            if(IsMineru&&StructuredText)stages=new[]{"starting","checking","converting","writing","complete"};
+            else if(IsMineru)stages=Method=="mineru.ocr"
                 ?new[]{"starting","checking","loading-model","rendering","recognizing","writing","complete"}
                 :new[]{"starting","checking","loading-model","ready"};
             else if(IsCaseMethod(Method))stages=CaseStages;
@@ -784,8 +789,6 @@ public static class SidecarHost {
                 :Method=="publish.rollback"?PublishRollbackStages
                 :Method=="publish.publish"?PublishPublishStages:PublishInspectStages;
             else if(IsAgentMethod(Method))stages=new[]{"starting","checking","complete"};
-            else if(Method=="document.pdf-sample")stages=new[]{"starting","checking","sampling","writing"};
-            else if(Method=="document.convert")stages=new[]{"starting","checking","converting"};
             else stages=new[]{"starting","checking"};
             int index=Array.IndexOf(stages,stage);
             if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");
@@ -798,8 +801,8 @@ public static class SidecarHost {
             else if(IsPublishMethod(Method)){ValidatePublishResult(r);}
             else if(IsAgentMethod(Method)){ValidateAgentResult(r);}
             else if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!=SidecarIntegrity.ModelRevision||!r.TryGetValue("productionReady",out approved)||!(approved is bool))Fail("HOST_PROTOCOL");}
-            else if(r.ContainsKey("core")){Keys(r,"core");if(Method=="document.convert"||Method=="document.pdf-sample"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}else if(Method=="document.pdf-sample")ValidateSampleResult(r);else{Keys(r,"output","sha256","sourceSha256","bytes");if(Method=="core.status"||(Text(r,"output")!="document.md"&&Text(r,"output")!="mineru-request.json")||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");Integer(r,"bytes",0,33554432);}}
-        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"MARKITDOWN_RUNTIME_INTEGRITY","MarkItDown 运行环境完整性校验失败。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="document.pdf-sample"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","MARKITDOWN_RUNTIME_INTEGRITY"},code)>=0)Fail("HOST_PROTOCOL");
+            else{Keys(r,"core");if(Method!="core.status"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}}
+        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"DOCUMENT_CONVERSION_FAILED","文档无效或无法解析。"},{"UNSUPPORTED_TEXT_ENCODING","无法识别文本编码。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="mineru.ocr"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","DOCUMENT_CONVERSION_FAILED","UNSUPPORTED_TEXT_ENCODING"},code)>=0)Fail("HOST_PROTOCOL");
             // The case methods answer with the *engine's* codes, not this layer's
             // (§4.3.1): `SENSITIVE_VAULT_*` and its siblings are named by the
             // layer that raised them, and Main passes them through unchanged.  A
@@ -964,6 +967,8 @@ public static class SidecarHost {
     }
     static void Cleanup() {if(JobId==null||Started&&!Exited)Fail("HOST_STATE");RemoveRuntime();ReleasePins();DeleteProfile();if(Journal!=null){Journal.Dispose();Journal=null;}File.Delete(Record);Event("cleaned","jobId",JobId,"runtimeAclRemoved",true,"profileDeleted",true);}
     static void GrantCodeRoots() {
+        // VerifyFile pins the text worker and each of its imported modules and grants their parent directories.
+        if(StructuredText)return;
         foreach(string name in CodeRoots){string root=Path.Combine(Install,name.Replace('/','\\'));
             if(!Directory.Exists(root))continue;
             PinDirectories(root);Target(root);var todo=new Stack<string>();todo.Push(root);int count=0;
@@ -976,7 +981,7 @@ public static class SidecarHost {
         foreach(string relative in SidecarIntegrity.Hashes.Keys){string p=Path.Combine(Install,relative.Replace('/','\\'));if(File.Exists(p)){PinFile(p);Target(p);}}
         // Recovery removes only this engine's fixed ACLs, even if a runtime file
         // was corrupted or deleted. It must not require hash verification first.
-        foreach(string name in RuntimeRoots){string root=Path.Combine(Install,name.Replace('/','\\'));
+        foreach(string name in LegacyStdio?new[]{RuntimeRoot,".runtime/markitdown-0.1.7"}:new[]{RuntimeRoot}){string root=Path.Combine(Install,name.Replace('/','\\'));
             if(!Directory.Exists(root)){string parent=Path.GetDirectoryName(root);while(parent!=null&&parent.StartsWith(Install+"\\",StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(parent))parent=Path.GetDirectoryName(parent);if(parent!=null&&Directory.Exists(parent)){PinDirectories(parent);Target(parent);}continue;}
             PinDirectories(root);Target(root);var todo=new Stack<string>();todo.Push(root);int count=0;while(todo.Count>0){foreach(string p in Directory.EnumerateFileSystemEntries(todo.Pop())){if(++count>(IsMineru?200000:20000))Fail("HOST_CLEANUP");if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)Fail("HOST_PATH");if(Directory.Exists(p)){PinDirectories(p);todo.Push(p);}else PinFile(p);Target(p);}}}
         // The code roots carry an ACL from `GrantCodeRoots`, so a recovery pass
@@ -985,10 +990,13 @@ public static class SidecarHost {
     }
     static string ProfileName(string id){return (IsMineru?"CaseRedactor.Mineru.Job.":"CaseRedactor.Job.")+id;}
     static bool RecoveryEngine(Dictionary<string,object> data){
+        StructuredText=false; LegacyStdio=false;
         object version;if(!data.TryGetValue("version",out version)||!(version is int))Fail("HOST_CLEANUP");
-        if((int)version==1){Keys(data,"version","jobId","installKey");return !IsMineru;}
+        if((int)version==1){Keys(data,"version","jobId","installKey");LegacyStdio=true;return !IsMineru;}
         if((int)version!=2)Fail("HOST_CLEANUP");Keys(data,"version","jobId","installKey","engine");string engine=Text(data,"engine");
-        if(engine!="mineru"&&engine!="markitdown")Fail("HOST_CLEANUP");return engine==SidecarIntegrity.Engine;
+        if(engine=="markitdown"){LegacyStdio=true;return !IsMineru;}
+        if(engine=="paddle-structured"){StructuredText=true;return IsMineru;}
+        if(engine!="mineru"&&engine!="stdio")Fail("HOST_CLEANUP");return engine==SidecarIntegrity.Engine;
     }
     static void Recover(Dictionary<string,object> d) {
         if(JobId!=null)Fail("HOST_STATE");Keys(d,"protocolVersion","type","installRoot","recoveryRoot");SetRoots(d);int jobs=0;

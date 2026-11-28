@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+import { execFile } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { DocumentRoutingService } from '../../desktop/electron/sidecar/document-routing-service.ts';
@@ -97,20 +101,59 @@ test('PDF default auto routing goes directly to PaddleOCR without MarkItDown sam
   assert.equal(fail.calls.mineruConvert, 1);
 });
 
-test('DOCX default auto routing still uses built-in local converter and force-markitdown remains available for PDF', async () => {
-  const docx = makeRouter({ extension: '.docx' });
-  const docxRes = await docx.router.route({ workspaceId: docx.workspaceId, materialId: docx.materialId, mode: 'auto', timeoutMs: 30000 });
-  assert.equal(docxRes.status, 'succeeded');
-  assert.equal(docxRes.finalEngine, 'markitdown');
-  assert.equal(docx.calls.mineruConvert, 0);
-  assert.equal(docx.calls.sidecarConvert, 1);
+for (const extension of ['.docx', '.txt', '.html', '.htm']) {
+  test(extension + ' is converted by the Paddle service and never enters the retired converter', async () => {
+    const job = makeRouter({ extension });
+    const summary = await job.router.route({ workspaceId: job.workspaceId, materialId: job.materialId, mode: 'auto', timeoutMs: 30000 });
+    assert.equal(summary.status, 'succeeded');
+    assert.equal(summary.finalEngine, 'mineru');
+    assert.equal(job.calls.mineruConvert, 1);
+    assert.equal(job.calls.sidecarConvert, 0);
+    assert.equal(job.calls.samplePdf, 0);
+  });
+}
 
-  const forced = makeRouter({ extension: '.pdf' });
-  const forcedRes = await forced.router.route({ workspaceId: forced.workspaceId, materialId: forced.materialId, mode: 'force-markitdown', timeoutMs: 30000 });
-  assert.equal(forcedRes.status, 'succeeded');
-  assert.equal(forcedRes.finalEngine, 'markitdown');
-  assert.equal(forced.calls.sidecarConvert, 1);
-  assert.equal(forced.calls.mineruConvert, 0);
+test('new requests reject retired modes and the private case worker has no document conversion method', async () => {
+  const job = makeRouter({ extension: '.docx' });
+  await assert.rejects(job.router.route({ workspaceId: job.workspaceId, materialId: job.materialId, mode: 'force-markitdown' }), { code: 'INVALID_REQUEST' });
+  const { sidecarRequestSchema } = await import('../../desktop/shared/sidecar-contract.ts');
+  const frame = { protocolVersion: 1, type: 'request', caseId: job.workspaceId, jobId: randomUUID(), requestId: randomUUID(),
+    timeoutMs: 3000, params: { inputPath: 'C:/case/src.pdf', outputPath: 'C:/case/pdf-sample.json', format: 'pdf',
+      inputIdentity: '00000001:0000000000000001', outputDirectoryIdentity: '00000001:0000000000000002', sourceSha256: 'a'.repeat(64) } };
+  for (const method of ['document.convert', 'document.pdf-sample'])
+    assert.equal(sidecarRequestSchema.safeParse({ ...frame, method }).success, false);
+});
+
+test('full package selects Paddle and excludes the retired runtime and converter', () => {
+  const roots = JSON.stringify(P.profileById('full').roots);
+  assert.match(roots, /paddleocr-cpu/i);
+  assert.doesNotMatch(roots, /markitdown|mammoth/i);
+});
+
+test('workspace cards and step footer share the same centered responsive width', () => {
+  const css = readFileSync(resolve(ROOT, 'desktop/renderer/src/styles.css'), 'utf8');
+  const match = css.match(/\.workspace\s*>\s*:is\(([^)]+)\)\s*\{([^}]+)\}/);
+  assert.ok(match);
+  for (const selector of ['.workspace-heading', '.workspace-tools', '.import-card', '.advanced-tools', '.stage-navigation.step-footer'])
+    assert.ok(match[1].includes(selector), selector);
+  assert.match(match[2], /max-width:\s*1080px/);
+  assert.match(match[2], /margin-inline:\s*auto/);
+});
+
+test('Electron measures matching card and footer edges at wide and narrow widths', { timeout: 60_000 }, async t => {
+  const { build } = await import('vite');
+  const { default: electron } = await import('electron');
+  const directory = await mkdtemp(resolve(tmpdir(), 'candidate11-footer-'));
+  t.after(() => rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+  await build({ configFile: false, logLevel: 'error', esbuild: { jsx: 'automatic' },
+    define: { 'process.env.NODE_ENV': '"production"' }, build: { outDir: directory, emptyOutDir: false,
+      lib: { entry: resolve(ROOT, 'tests/product/fixtures/wb08-layout-browser.tsx'), name: 'Layout',
+        formats: ['iife'], fileName: () => 'layout.js', cssFileName: 'layout' } } });
+  await writeFile(resolve(directory, 'index.html'), '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="layout.css"><div id="root"></div><script src="layout.js"></script>');
+  const env = { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  await promisify(execFile)(electron, [resolve(ROOT, 'tests/product/fixtures/candidate11-footer.cjs'), directory],
+    { env, windowsHide: true, timeout: 30_000 });
 });
 
 test('Dismissed failed parsing materials persist per workspace and RecognitionPanel exposes one-click removal & restore', () => {

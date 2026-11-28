@@ -147,18 +147,11 @@ const APP_ROOTS = [
   // never consulted.  It is the largest part of the archive by bytes and one of
   // the smallest by file count.
   { role: 'runtime', from: 'node_modules/electron/dist', to: 'runtime/electron' },
-  // Integrity inputs the product reads before it imports anything.  These are the
-  // two locks the native host verifies the runtime trees against; without them the
-  // host refuses to prepare a job, so they are payload and not documentation.
+  // The ordinary sidecar verifies its embedded Python against this lock.
   {
     role: 'basis',
     from: 'references/runtime/python-3.12.10-embed-amd64.files.json',
     to: 'references/runtime/python-3.12.10-embed-amd64.files.json',
-  },
-  {
-    role: 'basis',
-    from: 'references/markitdown/runtime-lock.json',
-    to: 'references/markitdown/runtime-lock.json',
   },
   // The application's external dependencies, dereferenced out of pnpm's store by
   // walking the symlink rather than by copying the link.
@@ -167,42 +160,37 @@ const APP_ROOTS = [
     from: `node_modules/${name}`,
     to: `node_modules/${name}`,
   })),
-  { role: 'license', from: 'references/licenses', to: 'references/licenses' },
+  { role: 'license', from: 'references/licenses/THIRD-PARTY-NOTICES.md', to: 'references/licenses/THIRD-PARTY-NOTICES.md' },
   { role: 'license', from: 'references/licenses/THIRD-PARTY-NOTICES.md', to: NOTICE_NAME },
   { role: 'launcher', from: 'out/native/PortableLauncher.exe', to: LAUNCHER_EXE_NAME },
 ];
 
 /**
- * What the `full` profile adds: the MarkItDown dependency tree (the import
- * channel's parser dependencies) and the offline PaddleOCR CPU runtime/models.
+ * The full profile adds one offline document-processing runtime and its inventory.
  */
 const FULL_ONLY_ROOTS = [
-  { role: 'runtime', from: '.runtime/markitdown-0.1.7', to: '.runtime/markitdown-0.1.7' },
   { role: 'runtime', from: '.runtime/paddleocr-cpu', to: '.runtime/paddleocr-cpu' },
   { role: 'basis', from: 'references/paddle', to: 'references/paddle' },
-  { role: 'license', from: 'references/markitdown/NOTICE.md', to: 'references/markitdown/NOTICE.md' },
-  { role: 'license', from: 'references/markitdown/sbom.cdx.json', to: 'references/markitdown/sbom.cdx.json' },
-  { role: 'license', from: 'references/markitdown/licenses', to: 'references/markitdown/licenses' },
+  { role: 'license', from: 'references/licenses/supplemental', to: 'references/licenses/supplemental' },
 ];
 
 export const PROFILES = [
   {
     id: 'core',
     label: '精简档',
-    summary: '应用与它自己的运行时；起得来、扫得动，不含解析器依赖树与 OCR 运行时',
+    summary: '应用与脱敏运行时，可启动应用和执行脱敏扫描',
     built: true,
     roots: APP_ROOTS,
     // Named here so the document cannot silently become a promise that the light
     // archive carries the longer channels.
     without: [
-      { path: '.runtime/markitdown-0.1.7', why: 'MarkItDown 依赖树（导入通道的解析依赖）' },
-      { path: '.runtime/paddleocr-cpu', why: 'PaddleOCR CPU 运行时与离线模型（OCR 通道）' },
+      { path: '.runtime/paddleocr-cpu', why: 'Paddle 文档解析服务与离线 OCR 模型' },
     ],
   },
   {
     id: 'full',
     label: '完整档',
-    summary: '精简档加解析器依赖树与 PaddleOCR CPU 运行时及离线模型，用于完整用户旅程',
+    summary: '完整档另含 Paddle 文档解析服务与离线 OCR 模型',
     built: false,
     roots: [...APP_ROOTS, ...FULL_ONLY_ROOTS],
     without: [],
@@ -219,7 +207,7 @@ export const PROFILES = [
 export const EXCLUSIONS = [
   {
     id: 'legacy-ocr-backend',
-    pattern: /(^|\/)(mineru_adapter|mineru_scored)\.py$/,
+    pattern: /(^|\/)(mineru_adapter|mineru_scored|markitdown_adapter|markitdown_runtime)\.py$/,
     why: '历史后端源码保留在仓库用于追溯；离线产品仅加载 PaddleOCR',
   },
   {
@@ -277,7 +265,7 @@ export const EXPECTED_BITING_EXCLUSIONS = [
 export const FORBIDDEN_ENTRY_PATTERNS = [
   {
     id: 'legacy-ocr-payload',
-    pattern: /(^|\/)\.runtime\/(mineru[^/]*(\/|$)|paddleocr-cpu\/(?:packages|python\/Lib\/site-packages)\/(torch(vision|audio|gen)?|functorch|mineru(_vl_utils)?)([./-]|$))/i,
+    pattern: /(^|\/)(markitdown|mammoth|cobble)([/._-]|$)|(^|\/)\.runtime\/(mineru[^/]*(\/|$)|paddleocr-cpu\/(?:packages|python\/Lib\/site-packages)\/(torch(vision|audio|gen)?|functorch|mineru(_vl_utils)?)([./-]|$))/i,
   },
   { id: 'python-cache', pattern: /(^|\/)__pycache__(\/|$)|\.py[co]$/ },
   { id: 'test-corpus', pattern: /(^|\/)(tests?|fixtures?|__fixtures__)(\/|$)/i },
@@ -291,7 +279,6 @@ export const FORBIDDEN_ENTRY_PATTERNS = [
 
 const PADDLE_RUNTIME_PREFIX = '.runtime/paddleocr-cpu/';
 const PADDLE_WHEEL_PREFIX = `${PADDLE_RUNTIME_PREFIX}python/Lib/site-packages/`;
-const MARKITDOWN_RUNTIME_PREFIX = '.runtime/markitdown-0.1.7/';
 const VERIFIED_RUNTIME_ALLOWANCES = new WeakMap();
 
 /**
@@ -299,10 +286,9 @@ const VERIFIED_RUNTIME_ALLOWANCES = new WeakMap();
  * only for a complete full-profile runtime measured against the reviewed lock's
  * exact bytes. Callers supply archive-measured entry digests, not just names.
  */
-function createLockedRuntimeAllowance(runtimePrefix, resourcePrefix, engine,
-  {profileId, lockBytes, expectedLockSha256, entries}) {
+export function createPaddleRuntimeAllowance({profileId, lockBytes, expectedLockSha256, entries}) {
   if (profileId !== 'full') return new Set();
-  const fail = () => { throw Error(`PORTABLE_${engine}_RUNTIME_INVENTORY`); };
+  const fail = () => { throw Error('PORTABLE_PADDLE_RUNTIME_INVENTORY'); };
   if (!Buffer.isBuffer(lockBytes) || lockBytes.length > 16 * 1024**2
       || !/^[a-f0-9]{64}$/.test(expectedLockSha256)
       || createHash('sha256').update(lockBytes).digest('hex') !== expectedLockSha256) fail();
@@ -325,25 +311,17 @@ function createLockedRuntimeAllowance(runtimePrefix, resourcePrefix, engine,
     }
     return result;
   };
-  const expected = index(lock.files, runtimePrefix);
-  const actual = index(entries.filter(record => record?.path?.startsWith(runtimePrefix)));
+  const expected = index(lock.files, PADDLE_RUNTIME_PREFIX);
+  const actual = index(entries.filter(record => record?.path?.startsWith(PADDLE_RUNTIME_PREFIX)));
   if (actual.size !== expected.size) fail();
   for (const [path, record] of expected) {
     const measured = actual.get(path);
     if (!measured || measured.bytes !== record.bytes || measured.sha256 !== record.sha256) fail();
   }
-  const files = new Set([...expected.keys()].filter(path => path.startsWith(resourcePrefix)));
+  const files = new Set([...expected.keys()].filter(path => path.startsWith(PADDLE_WHEEL_PREFIX)));
   const allowance = Object.freeze({size: files.size});
   VERIFIED_RUNTIME_ALLOWANCES.set(allowance, files);
   return allowance;
-}
-
-export function createPaddleRuntimeAllowance(input) {
-  return createLockedRuntimeAllowance(PADDLE_RUNTIME_PREFIX, PADDLE_WHEEL_PREFIX, 'PADDLE', input);
-}
-
-export function createMarkitdownRuntimeAllowance(input) {
-  return createLockedRuntimeAllowance(MARKITDOWN_RUNTIME_PREFIX, MARKITDOWN_RUNTIME_PREFIX, 'MARKITDOWN', input);
 }
 
 /** Only reviewed wheel test/certificate resources receive the narrow waiver. */
@@ -499,7 +477,6 @@ export const REQUIRED_ENTRIES = [
   'python-core/desensitizer_core/sensitive/scan.py',
   'python-core/desensitizer_core/sensitive/categories.py',
   'references/runtime/python-3.12.10-embed-amd64.files.json',
-  'references/markitdown/runtime-lock.json',
 ];
 
 /**

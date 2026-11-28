@@ -35,7 +35,6 @@ if _CORE_ROOT not in sys.path:
     sys.path.insert(0, _CORE_ROOT)
 from desensitizer_core.stdio_runtime import redirect_standard_output
 MAX_INPUT_BYTES = 32 * 1024 * 1024
-MAX_OUTPUT_BYTES = 32 * 1024 * 1024
 MAX_FRAME_BYTES = 1048576
 MAX_SECRET_BYTES = 4096
 _UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
@@ -44,12 +43,7 @@ _NATIVE_ID = re.compile(r"[0-9a-f]{8}:[0-9a-f]{16}\Z")
 _IDENTITY = {"protocolVersion", "requestId", "caseId", "jobId"}
 _ERRORS = {"PROTOCOL_ERROR": "通信协议校验失败。", "INTERNAL_ERROR": "操作未能完成。",
            "CANCELLED": "操作已取消。", "TIMEOUT": "操作已超时。",
-           "RESOURCE_LIMIT": "请求数量已达上限。",
-           "PDF_ENCRYPTED": "PDF 已加密，无法读取。", "INVALID_PDF": "PDF 文件无效或已损坏。",
-           "DOCUMENT_LIMIT_EXCEEDED": "文档超出处理限制。",
-           "MARKITDOWN_RUNTIME_INTEGRITY": "MarkItDown 运行环境完整性校验失败。"}
-_SAMPLE_ERRORS = frozenset(("PDF_ENCRYPTED", "INVALID_PDF", "DOCUMENT_LIMIT_EXCEEDED",
-                            "MARKITDOWN_RUNTIME_INTEGRITY"))
+           "RESOURCE_LIMIT": "请求数量已达上限。"}
 # An engine code travels with its own name and no catalogue entry of ours: the
 # message a user sees for `SENSITIVE_VAULT_*` belongs to the layer that raised
 # it (§4.3.1), and inventing a second message here would be a second reading of
@@ -79,24 +73,6 @@ _SECRET_LABEL = b"SEN1"
 # retyped from the policy, so "which rules produced these findings" is evidence
 # the scanner produced and not a second opinion this module holds.
 _CASE_SCAN_PROVENANCE = ("ruleSetVersion", "policyVersion", "foldingVersion", "enabled", "disabled")
-
-
-def convert_document(data, format):
-    # Import third-party integration only after main has protected all output
-    # handles. Import-time logs and failures must be just as private as parsing.
-    from desensitizer_core.markitdown_runtime import REPO, activate_runtime, is_confined_job
-    if is_confined_job():
-        activate_runtime(ancestry_boundary=REPO)
-    from desensitizer_core.markitdown_adapter import convert_document as convert
-    return convert(data, format)
-
-
-def sample_pdf_document(data):
-    from desensitizer_core.markitdown_runtime import REPO, activate_runtime, is_confined_job
-    if is_confined_job():
-        activate_runtime(ancestry_boundary=REPO)
-    from desensitizer_core.markitdown_adapter import sample_pdf
-    return sample_pdf(data)
 
 
 class ProtocolError(Exception):
@@ -385,18 +361,6 @@ def _validate(value):
                     or not 0 <= params["sourceBytes"] <= _PUBLISH_FILE_BUDGET
                     or not _uuid(params["releaseId"])):
                 raise ProtocolError()
-        elif value["method"] in ("document.convert", "document.pdf-sample"):
-            if (set(params) != {"inputPath", "outputPath", "format", "sourceSha256", "inputIdentity", "outputDirectoryIdentity"}
-                    or params["format"] not in ("txt", "html", "docx", "pdf")
-                    or type(params["sourceSha256"]) is not str or not _HASH.fullmatch(params["sourceSha256"])
-                    or any(type(params[key]) is not str or not _NATIVE_ID.fullmatch(params[key])
-                           for key in ("inputIdentity", "outputDirectoryIdentity"))
-                    or any(type(params[key]) is not str or not 1 <= len(params[key]) <= 32767
-                           or "\0" in params[key] for key in ("inputPath", "outputPath"))):
-                raise ProtocolError()
-            if (value["method"] == "document.pdf-sample"
-                    and (params["format"] != "pdf" or Path(params["outputPath"]).name != "pdf-sample.json")):
-                raise ProtocolError()
         else:
             raise ProtocolError()
     else:
@@ -578,42 +542,6 @@ def _open_verified(path, expected_identity, directory=False):
     except BaseException:
         os.close(descriptor)
         raise
-
-
-def prepare_conversion(request, cwd):
-    """Return bounded verified bytes; callers never receive original exceptions."""
-    try:
-        params = request["params"]
-        work = _path(str(cwd))
-        source, output = _path(params["inputPath"]), _path(params["outputPath"])
-        sample = request["method"] == "document.pdf-sample"
-        extensions = (".html", ".htm") if params["format"] == "html" else ("." + params["format"],)
-        expected_output = work / ('pdf-sample.json' if sample else 'document.md')
-        if (work.name != request["jobId"] or work.parent.name != "02_解析中间产物"
-                or work.parent.parent.name != request["caseId"] or not _same_path(output, expected_output)
-                or source.parent.parent.name != "01_原始材料"
-                or not _same_path(source.parent.parent.parent, work.parent.parent)
-                or not _uuid(source.parent.name) or not _uuid(source.stem)
-                or source.suffix not in extensions or os.path.lexists(output)
-                or os.path.lexists(work / 'mineru-request.json') or os.path.lexists(work / 'pdf-sample.json')):
-            raise WorkerError()
-        directory = _open_verified(work, params["outputDirectoryIdentity"], True)
-        os.close(directory)
-        descriptor = _open_verified(source, params["inputIdentity"])
-        with os.fdopen(descriptor, "rb") as stream:
-            before = os.fstat(stream.fileno())
-            if not 0 < before.st_size <= MAX_INPUT_BYTES:
-                raise WorkerError()
-            data = stream.read(MAX_INPUT_BYTES + 1)
-            after = os.fstat(stream.fileno())
-            if (len(data) != before.st_size or len(data) > MAX_INPUT_BYTES
-                    or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
-                    != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-                    or hashlib.sha256(data).hexdigest() != params["sourceSha256"]):
-                raise WorkerError()
-        return data
-    except (OSError, ValueError, KeyError, TypeError):
-        raise WorkerError() from None
 
 
 # --------------------------------------------------------------------------
@@ -2221,38 +2149,6 @@ class _Control:
             self.closed.set()
 
 
-def _commit(data, cwd, control, filename='document.md'):
-    if filename not in ('document.md', 'mineru-request.json', 'pdf-sample.json'):
-        raise WorkerError()
-    directory = _open_verified(cwd, control.request["params"]["outputDirectoryIdentity"], True)
-    temporary = cwd / ("." + control.request["requestId"] + ".tmp")
-    created = False
-    try:
-        with temporary.open("xb") as stream:
-            created = True
-            for offset in range(0, len(data), 65536):
-                control.check()
-                stream.write(data[offset:offset + 65536])
-            stream.flush()
-            os.fsync(stream.fileno())
-        with control.lock:
-            control.check()
-            output = cwd / filename
-            if os.name == "nt":
-                os.rename(temporary, output)  # Windows rename fails if destination exists.
-            else:
-                os.link(temporary, output)  # Atomic no-replace publication on POSIX.
-                temporary.unlink()
-            control.terminal = True
-    finally:
-        if created:
-            try:
-                temporary.unlink(missing_ok=True)
-            except OSError:
-                pass
-        os.close(directory)
-
-
 def run_worker(input_stream, output_stream, cwd):
     # The request opens the job, but it is not guaranteed to be the first frame
     # on the wire.  The passphrase travels on this same stream and its sender is
@@ -2330,59 +2226,7 @@ def run_worker(input_stream, output_stream, cwd):
                 control.terminal = True
             emit("result", result={"core": "ready"})
             return 0
-        completed = queue.Queue(maxsize=1)
-        def convert():
-            try:
-                data = prepare_conversion(request, cwd)
-                control.check()
-                completed.put(("prepared", None))
-                if request['method'] == 'document.pdf-sample':
-                    filename = 'pdf-sample.json'
-                    sampled = sample_pdf_document(data)
-                    markdown = (json.dumps(sampled, ensure_ascii=True, separators=(',', ':')) + '\n').encode('utf-8')
-                else:
-                    result = convert_document(data, request["params"]["format"])
-                    handoff = getattr(result, 'mineru_request', None)
-                    filename = 'mineru-request.json' if handoff else 'document.md'
-                    if handoff:
-                        if request['params']['format'] != 'pdf':
-                            raise WorkerError()
-                        handoff = {**handoff, 'workspaceId': request['caseId'], 'jobId': request['jobId'],
-                                   'materialId': Path(request['params']['inputPath']).stem}
-                        markdown = (json.dumps(handoff, ensure_ascii=True, separators=(',', ':')) + '\n').encode('utf-8')
-                    else:
-                        markdown = result.markdown.encode("utf-8")
-                if len(markdown) > MAX_OUTPUT_BYTES:
-                    raise WorkerError()
-                completed.put(("result", (filename, markdown)))
-            except BaseException as error:
-                try:
-                    candidate = getattr(error, "code", None)
-                    allowed = type(candidate) is str and candidate in _SAMPLE_ERRORS
-                except BaseException:
-                    candidate, allowed = None, False
-                code = candidate if request['method'] == 'document.pdf-sample' and allowed else "INTERNAL_ERROR"
-                completed.put(("error", code))
-        threading.Thread(target=convert, daemon=True).start()
-        while True:
-            control.check()
-            try:
-                kind, value = completed.get(timeout=0.01)
-            except queue.Empty:
-                continue
-            control.check()
-            if kind == "prepared":
-                emit("progress", stage="sampling" if request['method'] == 'document.pdf-sample' else "converting", percent=20)
-            elif kind == "error":
-                raise WorkerError(value)
-            else:
-                filename, content = value
-                if request['method'] == 'document.pdf-sample':
-                    emit("progress", stage="writing", percent=90)
-                _commit(content, Path(cwd), control, filename)
-                emit("result", result={"output": filename, "sha256": hashlib.sha256(content).hexdigest(),
-                                       "bytes": len(content), "sourceSha256": request["params"]["sourceSha256"]})
-                return 0
+        raise ProtocolError()
     except BaseException as error:
         with control.lock:
             control.terminal = True

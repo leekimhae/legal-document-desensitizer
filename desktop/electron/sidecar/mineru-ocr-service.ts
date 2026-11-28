@@ -1,9 +1,9 @@
-import { randomUUID } from 'node:crypto';
-import { join } from 'node:path';
+import { createHash,randomUUID } from 'node:crypto';
+import { extname,join } from 'node:path';
 import { open,readFile,readdir } from 'node:fs/promises';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
-import { ocrArtifacts,ocrDocumentSchema,ocrResultSchema } from '../../shared/ocr-contract.ts';
+import { ocrArtifacts,paddleDocumentSchema,ocrResultSchema } from '../../shared/ocr-contract.ts';
 import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
@@ -17,7 +17,7 @@ import {isParsingSession} from '../workspace/parsing-session.ts';
 import {WorkspaceError} from '../workspace/layout.ts';
 import {assertParsingSource,type ParsingSource} from './parsing-source.ts';
 import {createMineruDiagnosticTrace,diagnosticPayload,mineruDiagnosticPayloadSchema} from './mineru-diagnostics.ts';
-import type { RecoveryOptions } from './recovery.ts';
+import { recoverNativeHost,type RecoveryOptions } from './recovery.ts';
 import {cleanDocumentFailures} from './document-failures.ts';
 
 function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
@@ -31,19 +31,39 @@ type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>voi
 type Result=z.infer<typeof ocrResultSchema>;
 type ReceiptBinding={workspaceId:string;materialId:string;jobId:string};
 
-export async function validateOcrArtifacts(broker:NativePathBroker,directory:string,identity:string,raw:unknown,options:{includeCompletionReceipt?:boolean}={}){
+function materialFormat(path:string){
+ const extension=extname(path).toLowerCase().slice(1);
+ return extension==='htm'?'html':extension;
+}
+
+export async function validateOcrArtifacts(broker:NativePathBroker,directory:string,identity:string,raw:unknown,options:{includeCompletionReceipt?:boolean;sourcePath?:string}={}){
  const result=ocrResultSchema.parse(raw),check={anchor:directory,anchorIdentity:identity};
- if(result.bytes>1048576)throw new SidecarError('INVALID_RESPONSE');
+ const format=options.sourcePath?materialFormat(options.sourcePath):undefined;
+ const maxBytes=format==='pdf'?1048576:64*1024*1024;
  const path=join(directory,'ocr.json'),info=await broker.inspect(path,check);
- if(info.directory||info.bytes!==result.bytes||await broker.hash(path,{...check,identity:info.identity,maxBytes:1048576})!==result.sha256)throw new SidecarError('INVALID_RESPONSE');
- const doc=ocrDocumentSchema.parse(JSON.parse((await broker.read(path,{...check,identity:info.identity})).toString('utf8')));
- if(doc.sourceSha256!==result.sourceSha256||doc.pageCount!==result.pageCount)throw new SidecarError('INVALID_RESPONSE');
- if(ocrArtifacts(doc).reduce((total,asset)=>total+asset.bytes,result.bytes)>256*1024**2)throw new SidecarError('INVALID_RESPONSE');
+ if(info.directory||info.bytes!==result.bytes||result.bytes>maxBytes)throw new SidecarError('INVALID_RESPONSE');
+ const pinned={...check,identity:info.identity};
+ let bytes:Buffer;
+ if(info.bytes<=1048576)bytes=await broker.read(path,pinned);
+ else{
+  const chunks=[];
+  for(let offset=0;offset<info.bytes;offset+=1048576)
+   chunks.push(await broker.readChunk(path,offset,Math.min(1048576,info.bytes-offset),{...pinned,maxBytes}));
+  bytes=Buffer.concat(chunks);
+ }
+ if(bytes.length!==result.bytes||createHash('sha256').update(bytes).digest('hex')!==result.sha256)throw new SidecarError('INVALID_RESPONSE');
+ const doc=paddleDocumentSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+ if(doc.sourceSha256!==result.sourceSha256||doc.pageCount!==result.pageCount||
+    (format!==undefined&&format!==('format' in doc?doc.format:'pdf'))||(!('format' in doc)&&result.bytes>1048576))
+  throw new SidecarError('INVALID_RESPONSE');
+ if(!('format' in doc)&&(result.quality.totalChars>20_000_000||result.quality.pages.some(page=>page.chars>1_000_000)))throw new SidecarError('INVALID_RESPONSE');
+ const assets='format' in doc?[doc.markdown]:ocrArtifacts(doc);
+ if(assets.reduce((total,asset)=>total+asset.bytes,result.bytes)>256*1024**2)throw new SidecarError('INVALID_RESPONSE');
  const expected=options.includeCompletionReceipt?['ocr.json','ocr-complete.json']:['ocr.json'];
- for(const asset of ocrArtifacts(doc)){
+ for(const asset of assets){
   const file=join(directory,asset.path),item=await broker.inspect(file,check);
   if(item.directory||item.bytes!==asset.bytes||await broker.hash(file,{...check,identity:item.identity})!==asset.sha256)throw new SidecarError('INVALID_RESPONSE');
-  if(asset.path.endsWith('.png')){
+  if(!('format' in doc)&&asset.path.endsWith('.png')){
    const handle=await open(file,'r'),header=Buffer.alloc(24);
    try{if((await handle.read(header,0,24,0)).bytesRead!==24)throw new SidecarError('INVALID_RESPONSE');}finally{await handle.close();}
    if(header.subarray(0,16).toString('hex')!=='89504e470d0a1a0a0000000d49484452')throw new SidecarError('INVALID_RESPONSE');
@@ -56,7 +76,7 @@ export async function validateOcrArtifacts(broker:NativePathBroker,directory:str
  const actual:string[]=[];
  for(const name of await readdir(directory)){
   const item=await broker.inspect(join(directory,name),check);
-  if(item.directory){if(name!=='pages'&&name!=='crops')throw new SidecarError('INVALID_RESPONSE');
+  if(item.directory){if('format' in doc||name!=='pages'&&name!=='crops')throw new SidecarError('INVALID_RESPONSE');
    for(const child of await readdir(join(directory,name)))actual.push(`${name}/${child}`);
   }else actual.push(name);
  }
@@ -75,16 +95,29 @@ export async function completeOcrConversation(conversation:Promise<unknown>,sign
 
 // Main-only, hash-allowlisted synthetic OCR. No Renderer/Agent path API.
 export class MineruOcrService {
- private readonly owner=randomUUID();private readonly store:WorkspaceStore;private readonly install=installationRoot();
+ private readonly owner=randomUUID();private readonly store:WorkspaceStore;private readonly install:string;
  private readonly runtime:MineruService;private readonly recoveryRoot:string;
  private active:AbortController|null=null;private pending:Promise<unknown>|null=null;private closed=false;private blocked=false;private isolationFailed=false;
  private readonly dirtyGrants=new Set<PathGrantService>();
- constructor(store:WorkspaceStore){this.store=store;this.recoveryRoot=join(store.internalRoot,'.mineru-runtime');this.runtime=new MineruService(this.install,this.recoveryRoot);}
+ constructor(store:WorkspaceStore,install=installationRoot()){this.store=store;this.install=install;this.recoveryRoot=join(store.internalRoot,'.mineru-runtime');this.runtime=new MineruService(this.install,this.recoveryRoot);}
  async recover({ signal, recoverWorkspaces = true }: RecoveryOptions = {}){
   if(this.active||this.closed)throw new SidecarError('RESOURCE_LIMIT');
   if(isParsingSession(this.store)){if(this.dirtyGrants.size||this.isolationFailed)throw new SidecarError('ISOLATION_REQUIRED');this.blocked=false;return;}
   try{
    for(const grant of this.dirtyGrants){signal?.throwIfAborted();await grant.close();this.dirtyGrants.delete(grant);}
+   // Previous versions recorded their ordinary document leases here. The
+   // stdio host only removes existing journals; a clean installation skips it.
+   const previous=join(this.store.internalRoot,'.sidecar-runtime');
+   const entries=await readdir(previous).catch((error:NodeJS.ErrnoException)=>{
+    if(error.code==='ENOENT')return [];
+    throw error;
+   });
+   if(entries.some(name=>name.endsWith('.sidecar.json'))){
+    const checker=new NativePathBroker(signal);
+    try{await checker.inspect(previous);}finally{await checker.close();}
+    signal?.throwIfAborted();
+    await recoverNativeHost(new NativeHostTransport(this.install,'stdio'),this.install,previous,60000,signal);
+   }
    await this.runtime.recover(signal);
    if (recoverWorkspaces) await this.store.recover(signal);
    signal?.throwIfAborted();this.blocked=false;this.isolationFailed=false;
@@ -110,7 +143,9 @@ export class MineruOcrService {
   try{
    if(!isParsingSession(this.store))await this.runtime.recover();
    const material=(await importedInputs(this.store,input.workspaceId,new Set([input.materialId]))).find(m=>m.materialId===input.materialId);
-   if(!material||!material.path.toLowerCase().endsWith('.pdf'))throw new SidecarError('FORBIDDEN');
+   if(!material)throw new SidecarError('FORBIDDEN');
+   const format=materialFormat(material.path);
+   if(!['pdf','docx','txt','html'].includes(format))throw new SidecarError('FORBIDDEN');
    assertParsingSource(material,options.expectedSource);
    const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/paddle/ocr-policy.json'),'utf8')));
    if(policy.scope==='synthetic-ocr-only'&&!policy.allowedSourceSha256.includes(material.sha256))throw new SidecarError('FORBIDDEN');
@@ -121,7 +156,7 @@ export class MineruOcrService {
    const source=await broker.inspect(material.path);
    if(options.expectedSource&&source.identity!==options.expectedSource.identity)throw new SidecarError('INVALID_RESPONSE');
    const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',method:'mineru.ocr',requestId:randomUUID(),jobId,caseId:input.workspaceId,timeoutMs:input.timeoutMs,
-    params:{inputPath:material.path,outputPath:join(directory,'ocr.json'),inputIdentity:source.identity,outputDirectoryIdentity:out.identity,format:'pdf',sourceSha256:material.sha256}});
+    params:{inputPath:material.path,outputPath:join(directory,'ocr.json'),inputIdentity:source.identity,outputDirectoryIdentity:out.identity,format,sourceSha256:material.sha256}});
    const host=new NativeHostTransport(this.install,'mineru');
    const conversation=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,onStarted:options.onStarted,prepareTimeoutMs:600000,cleanupTimeoutMs:180000,
     onDiagnostic:(source,payload)=>{diagnosticPhase=payload.phase;trace.note(source,payload);},
@@ -129,7 +164,7 @@ export class MineruOcrService {
     onExited:async terminal=>{
      try{if(terminal?.type==='result'){
       const result=ocrResultSchema.parse(terminal.result);if(result.sourceSha256!==material.sha256)throw new SidecarError('INVALID_RESPONSE');
-      await validateOcrArtifacts(broker,directory,out.identity,result);
+      await validateOcrArtifacts(broker,directory,out.identity,result,{sourcePath:material.path});
      }}finally{
       note('revoke','started');
       try{await grants.revoke(grant.id,binding);note('revoke','passed');}
@@ -142,7 +177,8 @@ export class MineruOcrService {
      }
     }});
    diagnosticPhase='prepare-sent';note('prepare-sent','started');
-   try{host.send({protocolVersion:1,type:'host.prepare',jobId,installRoot:this.install,recoveryRoot:this.recoveryRoot});}catch{host.terminate();}
+   try{host.send({protocolVersion:1,type:'host.prepare',jobId,installRoot:this.install,recoveryRoot:this.recoveryRoot,
+    ...(format==='pdf'?{}:{structuredText:true})});}catch{host.terminate();}
    // This Main-owned receipt is written only after child exit, validation and ACL/profile cleanup.
    const result=await completeOcrConversation(conversation,options.signal,broker,directory,out.identity,{workspaceId:input.workspaceId,materialId:input.materialId,jobId});
    return {...result,jobId,materialId:input.materialId};

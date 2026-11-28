@@ -100,10 +100,10 @@ test('the manifest binds every module of the engine sensitive package', async ()
     'the sensitive package and the manifest do not name the same files');
 
   // The entries this step added must not have displaced the ones already there.
-  for (const path of ['python-core/desensitizer_core/sidecar_worker.py',
-    'python-core/desensitizer_core/markitdown_adapter.py', 'python-core/desensitizer_core/markitdown_runtime.py',
-    'references/runtime/python-3.12.10-embed-amd64.files.json', 'references/markitdown/runtime-lock.json'])
+  for (const path of ['python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/stdio_runtime.py',
+    'references/runtime/python-3.12.10-embed-amd64.files.json'])
     assert.ok(pinned.has(path), `${path} is no longer bound`);
+  assert.ok([...pinned.keys()].every(path => !path.includes('markitdown')));
 
   // A digest taken at build time and never compared is worth nothing, so each pin
   // is recomputed against the file on disk here.

@@ -1,4 +1,5 @@
 """Paddle text/boxes mapped into the unchanged bounded OCR artifact contract."""
+import json
 import math
 from numbers import Real
 import sys
@@ -80,28 +81,43 @@ def recognize_page(image):
 
 def ocr(params, progress):
     try:
-        data, output, root = _artifacts._prepare(params, policy_path=POLICY)
+        data, output, root = _artifacts._prepare(params, policy_path=POLICY, formats=('pdf', 'docx', 'txt', 'html'))
         production_ready = _artifacts._load_policy(params['sourceSha256'], policy_path=POLICY)
         budget = _artifacts.ArtifactBudget()
-        progress('rendering', 50)
-        rendered = _artifacts._render_pages(data, root, params['outputDirectoryIdentity'], budget, dpi=300)
-        progress('recognizing', 60)
-        blocks = []
-        for page, image in rendered:
-            blocks.extend(_artifacts.normalize_blocks(recognize_page(image), page, image, None))
-        quality = _quality.validate_quality(_quality.build_quality(
-            [page for page, _ in rendered], blocks, [None] * len(blocks), 'LOGPROBS_UNAVAILABLE'))
+        if params['format'] == 'pdf':
+            progress('rendering', 50)
+            rendered = _artifacts._render_pages(data, root, params['outputDirectoryIdentity'], budget, dpi=300)
+            progress('recognizing', 60)
+            pages = [page for page, _ in rendered]
+            blocks = []
+            for page, image in rendered:
+                blocks.extend(_artifacts.normalize_blocks(recognize_page(image), page, image, None))
+            content = _artifacts._markdown(blocks, len(pages))
+        else:
+            from desensitizer_core.paddle_documents import MAX_TEXT_MANIFEST, structured_text
+            progress('converting', 50)
+            text, pages, blocks = structured_text(data, params['format'])
+            content = text.encode('utf-8')
+        quality = _quality.validate_quality(_quality.build_quality(pages, blocks, [None] * len(blocks), 'LOGPROBS_UNAVAILABLE'),
+                                            logical_pages=params['format'] != 'pdf')
         progress('writing', 90)
-        markdown = _artifacts._write_new(root / 'document.md', _artifacts._markdown(blocks, len(rendered)),
-            root, params['outputDirectoryIdentity'], budget)
+        markdown = _artifacts._write_new(root / 'document.md', content, root, params['outputDirectoryIdentity'], budget)
         document = {'schemaVersion': 1, 'engine': 'mineru', 'productionReady': production_ready,
-            'sourceSha256': params['sourceSha256'], 'pageCount': len(rendered),
-            'markdown': markdown, 'pages': [page for page, _ in rendered], 'blocks': blocks}
-        manifest = _artifacts.encode_manifest(document)
-        artifact = _artifacts._write_new(output, manifest, root, params['outputDirectoryIdentity'], budget)
+            'sourceSha256': params['sourceSha256'], 'pageCount': len(pages),
+            'markdown': markdown, 'pages': pages, 'blocks': blocks}
+        if params['format'] == 'pdf':
+            manifest = _artifacts.encode_manifest(document)
+            limit = _artifacts.MAX_MANIFEST_BYTES
+        else:
+            document['format'] = params['format']
+            manifest = json.dumps(document, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+            limit = MAX_TEXT_MANIFEST
+            if len(manifest) > limit:
+                raise OcrError('DOCUMENT_LIMIT_EXCEEDED')
+        artifact = _artifacts._write_new(output, manifest, root, params['outputDirectoryIdentity'], budget, max_bytes=limit)
         return {'engine': 'mineru', 'state': 'ocr-complete', 'output': 'ocr.json',
             'sha256': artifact['sha256'], 'bytes': artifact['bytes'], 'sourceSha256': params['sourceSha256'],
-            'pageCount': len(rendered), 'quality': quality, 'productionReady': production_ready}
+            'pageCount': len(pages), 'quality': quality, 'productionReady': production_ready}
     except (OcrError, paddle_adapter.PaddleError):
         raise
     except MemoryError:

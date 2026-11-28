@@ -304,6 +304,8 @@
                         "PDF_ENCRYPTED",
                         "INVALID_PDF",
                         "DOCUMENT_LIMIT_EXCEEDED",
+                        "DOCUMENT_CONVERSION_FAILED",
+                        "UNSUPPORTED_TEXT_ENCODING",
                         "MARKITDOWN_RUNTIME_INTEGRITY"
                       ]
                     },
@@ -379,6 +381,8 @@
                   "PDF_ENCRYPTED",
                   "INVALID_PDF",
                   "DOCUMENT_LIMIT_EXCEEDED",
+                  "DOCUMENT_CONVERSION_FAILED",
+                  "UNSUPPORTED_TEXT_ENCODING",
                   "MARKITDOWN_RUNTIME_INTEGRITY"
                 ]
               },
@@ -473,12 +477,12 @@
                       "totalChars": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 20000000
+                        "maximum": 33554432
                       },
                       "totalBadChars": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 20000000
+                        "maximum": 33554432
                       },
                       "blankRatePermille": {
                         "type": "integer",
@@ -609,12 +613,12 @@
                             "chars": {
                               "type": "integer",
                               "minimum": 0,
-                              "maximum": 1000000
+                              "maximum": 2000000
                             },
                             "badChars": {
                               "type": "integer",
                               "minimum": 0,
-                              "maximum": 1000000
+                              "maximum": 2000000
                             },
                             "blank": {
                               "type": "boolean"
@@ -984,6 +988,8 @@
                       "PDF_ENCRYPTED",
                       "INVALID_PDF",
                       "DOCUMENT_LIMIT_EXCEEDED",
+                      "DOCUMENT_CONVERSION_FAILED",
+                      "UNSUPPORTED_TEXT_ENCODING",
                       "MARKITDOWN_RUNTIME_INTEGRITY"
                     ]
                   },
@@ -1059,6 +1065,8 @@
                 "PDF_ENCRYPTED",
                 "INVALID_PDF",
                 "DOCUMENT_LIMIT_EXCEEDED",
+                "DOCUMENT_CONVERSION_FAILED",
+                "UNSUPPORTED_TEXT_ENCODING",
                 "MARKITDOWN_RUNTIME_INTEGRITY"
               ]
             },
@@ -1153,12 +1161,12 @@
                     "totalChars": {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 20000000
+                      "maximum": 33554432
                     },
                     "totalBadChars": {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 20000000
+                      "maximum": 33554432
                     },
                     "blankRatePermille": {
                       "type": "integer",
@@ -1289,12 +1297,12 @@
                           "chars": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1000000
+                            "maximum": 2000000
                           },
                           "badChars": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1000000
+                            "maximum": 2000000
                           },
                           "blank": {
                             "type": "boolean"
@@ -1960,6 +1968,8 @@
                 "PDF_ENCRYPTED",
                 "INVALID_PDF",
                 "DOCUMENT_LIMIT_EXCEEDED",
+                "DOCUMENT_CONVERSION_FAILED",
+                "UNSUPPORTED_TEXT_ENCODING",
                 "MARKITDOWN_RUNTIME_INTEGRITY"
               ]
             },
@@ -2101,6 +2111,8 @@
                                 "PDF_ENCRYPTED",
                                 "INVALID_PDF",
                                 "DOCUMENT_LIMIT_EXCEEDED",
+                                "DOCUMENT_CONVERSION_FAILED",
+                                "UNSUPPORTED_TEXT_ENCODING",
                                 "MARKITDOWN_RUNTIME_INTEGRITY"
                               ]
                             },
@@ -2176,6 +2188,8 @@
                           "PDF_ENCRYPTED",
                           "INVALID_PDF",
                           "DOCUMENT_LIMIT_EXCEEDED",
+                          "DOCUMENT_CONVERSION_FAILED",
+                          "UNSUPPORTED_TEXT_ENCODING",
                           "MARKITDOWN_RUNTIME_INTEGRITY"
                         ]
                       },
@@ -2270,12 +2284,12 @@
                               "totalChars": {
                                 "type": "integer",
                                 "minimum": 0,
-                                "maximum": 20000000
+                                "maximum": 33554432
                               },
                               "totalBadChars": {
                                 "type": "integer",
                                 "minimum": 0,
-                                "maximum": 20000000
+                                "maximum": 33554432
                               },
                               "blankRatePermille": {
                                 "type": "integer",
@@ -2406,12 +2420,12 @@
                                     "chars": {
                                       "type": "integer",
                                       "minimum": 0,
-                                      "maximum": 1000000
+                                      "maximum": 2000000
                                     },
                                     "badChars": {
                                       "type": "integer",
                                       "minimum": 0,
-                                      "maximum": 1000000
+                                      "maximum": 2000000
                                     },
                                     "blank": {
                                       "type": "boolean"
@@ -2694,6 +2708,8 @@
                       "PDF_ENCRYPTED",
                       "INVALID_PDF",
                       "DOCUMENT_LIMIT_EXCEEDED",
+                      "DOCUMENT_CONVERSION_FAILED",
+                      "UNSUPPORTED_TEXT_ENCODING",
                       "MARKITDOWN_RUNTIME_INTEGRITY"
                     ]
                   }
@@ -3095,11 +3111,47 @@
               "properties": {
                 "code": {
                   "type": "string",
+                  "const": "DOCUMENT_CONVERSION_FAILED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "文档无效或无法解析。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "UNSUPPORTED_TEXT_ENCODING"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "无法识别文本编码。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
                   "const": "MARKITDOWN_RUNTIME_INTEGRITY"
                 },
                 "message": {
                   "type": "string",
-                  "const": "MarkItDown 运行环境完整性校验失败。"
+                  "const": "旧版解析运行环境完整性校验失败。"
                 }
               },
               "required": [

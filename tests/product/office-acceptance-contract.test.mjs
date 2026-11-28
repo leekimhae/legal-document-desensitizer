@@ -3,10 +3,12 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
+import {shaFrozenSource} from './fixtures/historical-parsing-source.mjs';
+
 const root = new URL('../..', import.meta.url);
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
-test('T03.3 real confined service evidence binds the current source and complete corpus', async () => {
+test('T03.3 real confined service evidence binds its frozen source and complete corpus', async () => {
   const evidence = JSON.parse(await readFile(new URL('artifacts/T03.3/office-service-acceptance.json', root), 'utf8'));
   assert.equal(evidence.task, 'T03.3');
   assert.equal(evidence.status, 'passed');
@@ -15,7 +17,7 @@ test('T03.3 real confined service evidence binds the current source and complete
   for (const file of ['python-core/desensitizer_core/markitdown_adapter.py', 'desktop/native/SidecarHost.cs',
     'tools/acceptance/run-sidecar-service.mjs']) assert.ok(evidence.sourceSha256[file]);
   for (const [file, expected] of Object.entries(evidence.sourceSha256)) {
-    assert.equal(hash((await readFile(new URL(file, root), 'utf8')).replace(/\r\n/g, '\n')), expected, file);
+    assert.equal(shaFrozenSource(file), expected, file);
   }
   const corpusRoot = new URL('tests/fixtures/T03.3/', root);
   const corpus = JSON.parse(await readFile(new URL('cases.json', corpusRoot), 'utf8'));

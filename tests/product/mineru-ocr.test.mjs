@@ -13,8 +13,9 @@ import { qualityReport } from './fixtures/ocr-quality.mjs';
 const hash='a'.repeat(64);
 test('OCR Python normalization and real PDFium rotation/crop regressions',()=>{
  const py=existsSync('.runtime/paddleocr-cpu/python/python.exe')?'.runtime/paddleocr-cpu/python/python.exe':'.runtime/mineru-3.4.5-cpu/python/python.exe';
- for(const file of ['test_mineru_ocr.py','test_mineru_geometry.py']){
-  const result=spawnSync(py,['-I','-B',`python-core/tests/${file}`],{windowsHide:true,encoding:'utf8',timeout:30000});
+ const normalization=py.includes('paddleocr-cpu')?'test_paddle_ocr.py':'test_mineru_ocr.py';
+ for(const file of [normalization,'test_mineru_geometry.py']){
+  const result=spawnSync(py,['-I','-B','-m','unittest','discover','-s','python-core/tests','-p',file],{windowsHide:true,encoding:'utf8',timeout:30000});
   assert.equal(result.status,0,result.stderr);assert.match(result.stderr,/\bOK\b/);
  }
 });

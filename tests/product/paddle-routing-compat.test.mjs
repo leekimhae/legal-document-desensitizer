@@ -15,7 +15,7 @@ test('engine labels distinguish old MinerU history from current PaddleOCR',()=>{
  assert.equal(routeEngineLabel('mineru','3.4.5'),'MinerU');
  assert.equal(routeEngineLabel('mineru','paddleocr-3.7.0'),'PaddleOCR');
  assert.equal(routeEngineLabel('mineru'),'PaddleOCR');
- assert.equal(routeEngineLabel('markitdown','0.1.7'),'MarkItDown');
+ assert.equal(routeEngineLabel('markitdown','0.1.7'),'旧版文档解析器');
 });
 test('Paddle source authorization uses production-offline-ocr policy with open customer PDFs',()=>{
  const policy=JSON.parse(readFileSync(new URL('../../references/paddle/ocr-policy.json',import.meta.url),'utf8'));

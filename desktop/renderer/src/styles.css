@@ -1091,10 +1091,9 @@ a:focus-visible {
 .soft-cards-shell .case-choice:has(input:checked) { color: var(--soft-deep); background: #eaf3f8; border-color: #bcd3e0; }
 .soft-cards-shell .case-choice input { accent-color: var(--brand-blue); }
 .soft-cards-shell .case-choice small { color: var(--soft-muted); font-size: 10px; margin-left: 2px; }
-.soft-cards-shell .step-footer {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  margin: 16px 0; padding: 14px 18px; border: 1px solid rgb(255 255 255 / 80%);
-  border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow-sm);
+.soft-cards-shell .workspace > :is(.workspace-heading, .workspace-tools, .import-card, .advanced-tools, .stage-navigation.step-footer) {
+  max-width: 1080px;
+  margin-inline: auto;
 }
 .soft-cards-shell .step-footer > p { margin: 0; color: var(--soft-muted); font-size: 12px; }
 .soft-cards-shell .step-footer-link {

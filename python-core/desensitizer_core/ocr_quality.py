@@ -1,10 +1,7 @@
 """Bounded OCR quality metrics (`ocr-quality-v1`).
 
-Pure measurement: no file or process access, no torch import.  The blank and
-garbled rules are deliberately the *same* definitions the MarkItDown
-text-layer path already uses (`markitdown_adapter._text_quality`), so one
-channel can never claim "clean" while the other reports garbling for the same
-page.
+The same blank and garbled-text definitions apply to recognized and
+directly extracted text.
 
 Confidence is the model's own token log-probabilities (the upstream
 `ScoredOutput` "generation PPL" semantics).  When the fixed runtime cannot
@@ -25,6 +22,7 @@ MAX_PERPLEXITY_MILLI = 1_000_000_000
 MAX_PAGES = 20
 MAX_BLOCKS_PER_PAGE = 2000
 MAX_TEXT_CHARS = 1_000_000
+MAX_LOGICAL_PAGE_CHARS = 2_000_000
 _CID = re.compile(r'\(cid:\d+\)')
 _BAD_CATEGORIES = ('Cc', 'Cf', 'Cs', 'Co', 'Cn')
 _CONFIDENCE_REASONS = ('LOGPROBS_UNAVAILABLE', 'MODEL_GENERATE_UNAVAILABLE', 'SCORED_OUTPUT_UNAVAILABLE',
@@ -167,7 +165,7 @@ def build_quality(pages, blocks, confidences, reason=None):
             'confidence': document_confidence, 'pages': metrics}
 
 
-def validate_quality(quality):
+def validate_quality(quality, *, logical_pages=False):
     """Strict structural re-validation before this report leaves the worker."""
     if (type(quality) is not dict or set(quality) != {'policyVersion', 'pageCount', 'totalChars', 'totalBadChars',
             'blankRatePermille', 'garbledRatePermille', 'blankPages', 'lowConfidencePages', 'confidence', 'pages'}
@@ -181,7 +179,7 @@ def validate_quality(quality):
     for index, page in enumerate(pages, 1):
         if (type(page) is not dict or set(page) != {'page', 'chars', 'badChars', 'blank', 'lowConfidence', 'confidence'}
                 or page['page'] != index or type(page['chars']) is not int or type(page['badChars']) is not int
-                or not 0 <= page['badChars'] <= page['chars'] <= MAX_TEXT_CHARS
+                or not 0 <= page['badChars'] <= page['chars'] <= (MAX_LOGICAL_PAGE_CHARS if logical_pages else MAX_TEXT_CHARS)
                 or page['blank'] is not (page['chars'] == 0) or type(page['lowConfidence']) is not bool):
             _fail()
         _validate_confidence(page['confidence'])

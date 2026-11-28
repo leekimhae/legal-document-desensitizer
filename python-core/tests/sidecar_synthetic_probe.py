@@ -1,4 +1,4 @@
-"""Test-only noisy/stalled converter; never a production sidecar entrypoint."""
+"""Test-only noisy/stalled case job; never a production sidecar entrypoint."""
 import os
 from pathlib import Path
 import sys
@@ -12,7 +12,7 @@ mode = sys.argv[1]
 sentinel = "SYNTHETIC_PRIVATE_SENTINEL_不要公开"
 
 
-def synthetic_converter(data, format):
+def synthetic_case(request, cwd, control):
     if mode == "noise":
         import logging
         import warnings
@@ -37,9 +37,9 @@ def synthetic_converter(data, format):
         raise RuntimeError(sentinel)
     if mode == "slow":
         time.sleep(20)
-    return type("Result", (), {"markdown": sentinel})()
+    return {}
 
 
-worker.convert_document = synthetic_converter
+worker._dispatch_case = synthetic_case
 sys.argv = [str(Path(worker.__file__))]
 os._exit(worker.main())

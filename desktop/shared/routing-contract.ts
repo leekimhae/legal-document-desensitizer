@@ -3,7 +3,9 @@ import { ocrQualityReportSchema } from './ocr-contract.ts';
 import { errorCodeSchema, uuidSchema } from './ipc-contract.ts';
 import { pdfReasonSchema, pdfSampleResultSchema } from './pdf-routing-contract.ts';
 
-export const routeModeSchema=z.enum(['auto','force-markitdown','force-mineru']);
+export const routeModeSchema=z.enum(['auto','force-mineru']);
+// Closed cases retain their original wire provenance.
+const recordedModeSchema=z.enum(['auto','force-markitdown','force-mineru']);
 export const routeEngineSchema=z.enum(['markitdown','mineru']);
 export const routeEngineVersions=Object.freeze({markitdown:'0.1.7',mineru:'paddleocr-3.7.0'} as const);
 export const routeInputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,mode:routeModeSchema,
@@ -15,9 +17,9 @@ const attemptSchema=z.strictObject({engine:routeEngineSchema,engineVersion:z.enu
   ctx.addIssue({code:'custom',message:'Invalid attempt'});
 });
 const common={schemaVersion:z.literal(1),policyVersion:z.literal('pdf-route-v1'),workspaceId:uuidSchema,materialId:uuidSchema,routeJobId:uuidSchema,completedAt:z.iso.datetime(),durationMs:z.number().int().nonnegative(),
- mode:routeModeSchema,attempts:z.array(attemptSchema).max(2),status:z.enum(['succeeded','failed','cancelled']),finalEngine:routeEngineSchema.nullable(),
+ mode:recordedModeSchema,attempts:z.array(attemptSchema).max(2),status:z.enum(['succeeded','failed','cancelled']),finalEngine:routeEngineSchema.nullable(),
  errorCode:errorCodeSchema.optional(),failureStage:z.enum(['sampling','before-engine','engine']).optional(),productionReady:z.literal(false)};
-const artifactSchema=z.strictObject({jobId:uuidSchema,output:z.enum(['document.md','ocr.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),bytes:z.number().int().min(0).max(32*1024*1024)});
+const artifactSchema=z.strictObject({jobId:uuidSchema,output:z.enum(['document.md','ocr.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),bytes:z.number().int().min(0).max(64*1024*1024)});
 const fallbackCodes=new Set(['INTERNAL_ERROR','TRANSPORT_ERROR','TIMEOUT','MODEL_LOAD_FAILED','MEMORY_LIMIT']);
 function validEmptyAttempts(route:{attempts:unknown[];status:string;failureStage?:string;errorCode?:string}):boolean {
  return route.attempts.length>0||route.status!=='succeeded'&&(route.failureStage==='sampling'||route.failureStage==='before-engine'&&

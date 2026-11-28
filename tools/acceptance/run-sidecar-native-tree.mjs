@@ -10,10 +10,11 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 const sources=['desktop/native/SidecarHost.cs','tools/acceptance/run-sidecar-native-tree.mjs','tests/product/sidecar-native-acceptance-contract.test.mjs'];
 const sourceSha256=Object.fromEntries(sources.map(p=>[p,hash(readFileSync(join(repo,p),'utf8').replace(/\r\n/g,'\n'))]));
 mkdirSync(root,{recursive:true});
-for(const tree of ['.runtime/python','.runtime/markitdown-0.1.7'])if(!existsSync(join(root,tree)))cpSync(join(repo,tree),join(root,tree),{recursive:true});
-const files=['references/runtime/python-3.12.10-embed-amd64.files.json','references/markitdown/runtime-lock.json','python-core/desensitizer_core/markitdown_runtime.py','python-core/desensitizer_core/markitdown_adapter.py'];
+for(const tree of ['.runtime/python'])if(!existsSync(join(root,tree)))cpSync(join(repo,tree),join(root,tree),{recursive:true});
+const files=['references/runtime/python-3.12.10-embed-amd64.files.json'];
 for(const file of files){mkdirSync(join(root,file,'..'),{recursive:true});cpSync(join(repo,file),join(root,file));}
 const worker='python-core/desensitizer_core/sidecar_worker.py';
+mkdirSync(join(root,worker,'..'),{recursive:true});
 writeFileSync(join(root,worker),String.raw`import os,sys,json,subprocess,time,struct,ctypes,socket
 from pathlib import Path
 mode=Path('mode').read_text()
@@ -37,7 +38,7 @@ else:
 time.sleep(120)
 `);
 files.push(worker);const hashes=files.map(p=>`{"${p}","${createHash('sha256').update(readFileSync(join(root,p))).digest('hex')}"}`);
-writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="markitdown";internal const string ModelRevision="${'a'.repeat(64)}";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${hashes.join(',')}};}}`);
+writeFileSync(join(root,'Integrity.cs'),`namespace CaseRedactor{static class SidecarIntegrity{internal const string Engine="stdio";internal const string ModelRevision="${'a'.repeat(64)}";internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes=new System.Collections.Generic.Dictionary<string,string>{${hashes.join(',')}};}}`);
 const compiler=join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
 const build=spawnSync(compiler,['/nologo','/optimize+','/codepage:65001','/platform:x64','/reference:System.Web.Extensions.dll',`/out:${join(root,'SidecarHost.exe')}`,join(repo,'desktop/native/SidecarHost.cs'),join(root,'Integrity.cs')],{encoding:'utf8',windowsHide:true});assert.equal(build.status,0,build.stdout);
 const generatedSha256={probe:hash(readFileSync(join(root,worker))),integrity:hash(readFileSync(join(root,'Integrity.cs'))),binary:hash(readFileSync(join(root,'SidecarHost.exe')))};

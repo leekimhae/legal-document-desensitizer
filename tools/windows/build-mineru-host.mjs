@@ -12,8 +12,10 @@ export function mineruIntegrityInputs(rootDir = root) {
   const { modelRevision } = JSON.parse(readFileSync(join(rootDir, 'references/paddle/runtime-lock.json'), 'utf8'));
   if (typeof modelRevision !== 'string' || !/^[0-9a-f]{64}$/.test(modelRevision)) throw Error('PADDLE_MODEL_REVISION');
   const trusted = [
+    'references/runtime/python-3.12.10-embed-amd64.files.json',
     'references/paddle/runtime-lock.json', 'references/paddle/ocr-policy.json',
     'python-core/desensitizer_core/paddle_adapter.py', 'python-core/desensitizer_core/paddle_ocr.py',
+    'python-core/desensitizer_core/paddle_documents.py', 'python-core/desensitizer_core/docx_ooxml.py',
     'python-core/desensitizer_core/mineru_worker.py',
     'python-core/desensitizer_core/mineru_ocr.py', 'python-core/desensitizer_core/sidecar_worker.py',
     'python-core/desensitizer_core/stdio_runtime.py',

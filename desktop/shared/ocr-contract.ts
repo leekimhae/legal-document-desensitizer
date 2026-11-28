@@ -51,6 +51,28 @@ export const ocrDocumentSchema=z.strictObject({schemaVersion:z.literal(1),engine
  }
  if(total>256*1024*1024)invalid();
 });
+// A structured text page has no pixels or PDF coordinates. Image-region
+// redaction remains reserved for the original, raster-backed PDF schema.
+export const structuredTextDocumentSchema=z.strictObject({
+ schemaVersion:z.literal(1),engine:z.literal('mineru'),format:z.enum(['docx','html','txt']),
+ productionReady:z.boolean(),sourceSha256:sha,pageCount:z.number().int().min(1).max(20),
+ markdown:z.strictObject({path:z.literal('document.md'),sha256:sha,bytes:z.number().int().min(0).max(32*1024*1024)}),
+ pages:z.array(z.strictObject({page:z.number().int().min(1).max(20)})).min(1).max(20),
+ blocks:z.array(z.strictObject({page:z.number().int().min(1).max(20),
+  kind:z.enum(['paragraph','heading','table','list-item']),text:z.string().max(32*1024*1024)})).max(40000),
+}).superRefine((doc,ctx)=>{
+ const counts=new Map<number,number>();let last=0;
+ if(doc.pages.length!==doc.pageCount||doc.pages.some((page,index)=>page.page!==index+1))
+  ctx.addIssue({code:'custom',message:'Invalid logical pages'});
+ for(const block of doc.blocks){
+  const count=(counts.get(block.page)??0)+1;
+  if(block.page<last||block.page>doc.pageCount||count>2000){
+   ctx.addIssue({code:'custom',message:'Invalid logical block order'});break;
+  }
+  last=block.page;counts.set(last,count);
+ }
+});
+export const paddleDocumentSchema=z.union([ocrDocumentSchema,structuredTextDocumentSchema]);
 export type OcrDocument=z.infer<typeof ocrDocumentSchema>;
 // `ocr-quality-v1`: measured, never inferred.  Every number is an integer so the
 // report cannot drift between the Python worker and this validator.
@@ -75,10 +97,10 @@ function validConfidence(value:z.infer<typeof confidenceSchema>):boolean {
   value.minLogprobMilli!==null&&value.perplexityMilli!==null&&value.minLogprobMilli<=value.meanLogprobMilli&&value.minLogprobMilli<=0;
  return value.reason!==null&&value.tokenCount===0&&value.meanLogprobMilli===null&&value.minLogprobMilli===null&&value.perplexityMilli===null;
 }
-const pageQualitySchema=z.strictObject({page:z.number().int().min(1).max(20),chars:z.number().int().min(0).max(1_000_000),
- badChars:z.number().int().min(0).max(1_000_000),blank:z.boolean(),lowConfidence:z.boolean(),confidence:confidenceSchema});
+const pageQualitySchema=z.strictObject({page:z.number().int().min(1).max(20),chars:z.number().int().min(0).max(2_000_000),
+ badChars:z.number().int().min(0).max(2_000_000),blank:z.boolean(),lowConfidence:z.boolean(),confidence:confidenceSchema});
 export const ocrQualityBase=z.strictObject({policyVersion:z.literal('ocr-quality-v1'),pageCount:z.number().int().min(1).max(20),
- totalChars:z.number().int().min(0).max(20_000_000),totalBadChars:z.number().int().min(0).max(20_000_000),
+ totalChars:z.number().int().min(0).max(32*1024*1024),totalBadChars:z.number().int().min(0).max(32*1024*1024),
  blankRatePermille:z.number().int().min(0).max(1000),garbledRatePermille:z.number().int().min(0).max(1000),
  blankPages:z.array(z.number().int().min(1).max(20)).max(20),lowConfidencePages:z.array(z.number().int().min(1).max(20)).max(20),
  confidence:confidenceSchema,pages:z.array(pageQualitySchema).min(1).max(20)});
@@ -107,7 +129,7 @@ export const ocrQualitySchema=ocrQualityBase.superRefine((quality,ctx)=>{
 });
 export type OcrQuality=z.infer<typeof ocrQualitySchema>;
 export const ocrResultSchema=z.strictObject({engine:z.literal('mineru'),state:z.literal('ocr-complete'),output:z.literal('ocr.json'),sha256:sha,
- bytes:z.number().int().min(1).max(1048576),sourceSha256:sha,pageCount:z.number().int().min(1).max(20),quality:ocrQualitySchema,productionReady:z.boolean()}).superRefine((result,ctx)=>{
+ bytes:z.number().int().min(1).max(64*1024*1024),sourceSha256:sha,pageCount:z.number().int().min(1).max(20),quality:ocrQualitySchema,productionReady:z.boolean()}).superRefine((result,ctx)=>{
  if(result.quality.pageCount!==result.pageCount)ctx.addIssue({code:'custom',message:'Invalid OCR quality provenance'});
 });
 export function ocrArtifacts(doc:OcrDocument){return [doc.markdown,...doc.pages.map(p=>p.image),...doc.blocks.flatMap(b=>b.crop?[b.crop]:[])];}

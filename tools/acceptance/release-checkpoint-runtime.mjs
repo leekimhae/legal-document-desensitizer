@@ -41,8 +41,7 @@ async function createPrivateRuntime(repo, destination, name, transform, pauseSec
   await mkdir(destination); const info = await lstat(destination);
   assert.ok(info.isDirectory() && !info.isSymbolicLink());
   const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
-  for (const tree of ['.runtime/python', '.runtime/markitdown-0.1.7',
-    'python-core/desensitizer_core']) {
+  for (const tree of ['.runtime/python', 'python-core/desensitizer_core']) {
     await cp(join(repo, tree), join(destination, tree), { recursive: true, dereference: false,
       filter: (path) => tree !== 'python-core/desensitizer_core' || !path.split(/[\\/]/u).includes('__pycache__') });
   }
@@ -65,7 +64,7 @@ async function createPrivateRuntime(repo, destination, name, transform, pauseSec
   await cp(join(repo, 'out/native/PathBroker.exe'), join(native, 'PathBroker.exe'));
   const generated = join(native, 'SidecarIntegrity.cs');
   await writeFile(generated, 'namespace CaseRedactor { static class SidecarIntegrity { '
-    + `internal const string Engine = "markitdown"; internal const string ModelRevision = "${modelRevision}"; internal static readonly `
+    + `internal const string Engine = "stdio"; internal const string ModelRevision = "${modelRevision}"; internal static readonly `
     + 'System.Collections.Generic.Dictionary<string,string> Hashes = '
     + `new System.Collections.Generic.Dictionary<string,string> {${declarations.join(',')}}; } }\n`);
   const compiler = join(process.env.SystemRoot, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');

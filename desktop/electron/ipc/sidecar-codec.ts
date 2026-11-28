@@ -6,7 +6,7 @@ import { ERROR_MESSAGES } from '../../shared/ipc-contract.ts';
 import { PUBLISH_CHECKPOINTS } from '../../shared/atomic-release-contract.ts';
 import { strictJson } from './strict-json.ts';
 
-const pdfSampleErrorCodes=new Set(['PDF_ENCRYPTED','INVALID_PDF','DOCUMENT_LIMIT_EXCEEDED','MARKITDOWN_RUNTIME_INTEGRITY']);
+const documentErrorCodes = new Set(['PDF_ENCRYPTED', 'INVALID_PDF', 'DOCUMENT_LIMIT_EXCEEDED', 'DOCUMENT_CONVERSION_FAILED', 'UNSUPPORTED_TEXT_ENCODING']);
 
 export function encodeFrame(raw: unknown): Buffer {
   const parsed = sidecarMessageSchema.safeParse(raw);
@@ -106,21 +106,15 @@ export class SidecarConversation {
     if (message.type==='result' && ((this.request.method==='core.status') !== ('core' in message.result))) return this.fail();
     if (message.type==='result' && ((this.request.method==='mineru.initialize') !== ('state' in message.result && message.result.state==='ready'))) return this.fail();
     if (message.type==='result' && ((this.request.method==='mineru.ocr') !== ('state' in message.result && message.result.state==='ocr-complete'))) return this.fail();
-    if (message.type==='result' && ((this.request.method==='document.pdf-sample') !== ('output' in message.result && message.result.output==='pdf-sample.json'))) return this.fail();
     if (message.type==='result' && this.request.method==='mineru.ocr' && 'sourceSha256' in message.result && message.result.sourceSha256!==this.request.params.sourceSha256) return this.fail();
-    if (message.type==='result' && (this.request.method==='document.convert'||this.request.method==='document.pdf-sample') &&
-        'sourceSha256' in message.result && message.result.sourceSha256!==this.request.params.sourceSha256) return this.fail();
-    if (message.type==='result' && this.request.method==='document.convert' && 'output' in message.result &&
-        message.result.output==='mineru-request.json' && this.request.params.format!=='pdf') return this.fail();
-    if (message.type==='error' && pdfSampleErrorCodes.has(message.error.code) && this.request.method!=='document.pdf-sample') return this.fail();
+    if (message.type==='error' && documentErrorCodes.has(message.error.code) && this.request.method!=='mineru.ocr') return this.fail();
     if (!this.cancellation && this.clock() >= this.deadline) return this.fail();
     if (this.cancellation && (this.clock() >= this.cancellation.deadline || message.type === 'result')) return this.fail();
     if (message.type === 'progress') {
       if (message.percent < this.percent) return this.fail();
       const stages=this.request.method==='mineru.initialize'?['starting','checking','loading-model','ready']
+        :this.request.method==='mineru.ocr' && this.request.params.format!=='pdf'?['starting','checking','converting','writing','complete']
         :this.request.method==='mineru.ocr'?['starting','checking','loading-model','rendering','recognizing','writing','complete']
-        :this.request.method==='document.pdf-sample'?['starting','checking','sampling','writing']
-        :this.request.method==='document.convert'?['starting','checking','converting']
         :this.request.method==='publish.inspect'||this.request.method==='publish.plan'||this.request.method==='publish.prepare'?['starting','checking','complete']
         :this.request.method==='publish.recover'?['starting','checking','recovered','complete']
         :this.request.method==='publish.rollback'?['starting','checking','pointer-written','pointer-switched','complete']

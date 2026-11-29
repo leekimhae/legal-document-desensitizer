@@ -80,33 +80,96 @@ async function checkRestoreNavigation(empty) {
       if (predicate()) return;
       await new Promise(done => setTimeout(done, 20));
     }
-    throw Error('Timed out waiting for restore navigation');
+    throw Error('Timed out waiting for ' + predicate + ' on ' + location.hash + ', initially empty=' + empty
+      + ', restore error=' + (find('[data-restore-error]')?.textContent ?? 'none'));
   };
   location.hash = 'publish';
   await wait(() => find('[data-release-panel]'));
   const next = action('next-stage');
   if (next?.hash !== '#restore' || !next.textContent.includes('05 产物复敏')) throw Error('Missing step 05 footer link');
   next.click();
-  await wait(() => find('[data-restore-input]'));
+  await wait(() => find('[data-restore-case]'));
   if (action('next-stage') || find('[data-release-panel]')) throw Error('Unexpected terminal step content');
+  const historyId = '00000000-0000-4000-8000-000000000002';
+  const safeCalls = [];
+  const originalBridge = window.caseRestore;
+  window.caseRestore = { request: async request => {
+    if (request.action === 'list-cases') return originalBridge.request(request);
+    safeCalls.push(request);
+    if (empty && ['batch-files', 'batch-folder'].includes(request.action)) {
+      return { protocolVersion: 1, requestId: request.requestId, ok: true, result: { files: [
+        { sourceName: request.action + '.docx', outputName: '一-复敏.md', count: 3, ambiguousCount: 1, unmatchedCount: 2, status: 'success', code: null },
+        { sourceName: '二.md', outputName: null, count: 0, ambiguousCount: 0, unmatchedCount: 5, status: 'skipped', code: null },
+      ] } };
+    }
+    return { protocolVersion: 1, requestId: request.requestId, ok: false,
+      error: { code: 'UNLOCK_REQUIRED', message: '请先解锁映射' } };
+  } };
   if (empty) {
-    if (!find('[data-restore-input]').disabled || !action('restore-text').disabled) throw Error('Empty case accepts restore text');
+    if (find('[data-restore-case]:checked') || !find('[data-restore-input]').disabled) throw Error('No project selected at startup');
+    const history = find('[data-restore-case="' + historyId + '"]');
+    history.click();
+    await wait(() => !find('[data-restore-input]').disabled && find('[data-board-case]').textContent === '合成历史项目');
     action('restore-file-mode').click();
-    await wait(() => action('restore-file'));
-    if (!action('restore-file').disabled) throw Error('Empty case accepts restore file');
+    for (const chooser of ['restore-file', 'restore-folder']) {
+      await wait(() => action(chooser)?.disabled === false);
+      action(chooser).click();
+      const name = chooser === 'restore-file' ? 'batch-files.docx' : 'batch-folder.docx';
+      await wait(() => find('[data-restore-report] tbody tr')?.dataset.sourceName === name
+        && find('[data-restore-report] tbody tr:nth-child(2)')?.dataset.status === 'skipped');
+      const first = find('[data-restore-report] tbody tr');
+      if ([...first.cells].map(cell => cell.textContent).join('|') !== name + '|一-复敏.md|3|1|2|成功')
+        throw Error('Incorrect per-file report');
+    }
+    if (safeCalls.map(request => request.action).join(',') !== 'batch-files,batch-folder'
+        || safeCalls.some(request => request.workspaceId !== historyId)) throw Error('History selection lost during batch restore');
+    const lockedId = '00000000-0000-4000-8000-000000000003', oldId = '00000000-0000-4000-8000-000000000004';
+    find('[data-restore-case="' + lockedId + '"]').click();
+    await wait(() => action('restore-file').disabled && !find('[data-restore-report]'));
+    if (!action('open-restore-unlock') || !find('.restore-unlock').textContent.includes('合成加密案'))
+      throw Error('Locked historical project points to another case');
     action('restore-text-mode').click();
     await wait(() => find('[data-restore-input]')?.disabled);
     const back = action('previous-stage');
     if (back?.hash !== '#publish' || !back.textContent.includes('04 导出材料')) throw Error('Missing step 04 footer link');
-    back.click();
-    await wait(() => find('[data-release-panel]'));
-  } else {
-    const safeCalls = [];
-    window.caseRestore = { request: async request => {
-      safeCalls.push(request.action);
-      return { protocolVersion: 1, requestId: request.requestId, ok: false,
-        error: { code: 'UNLOCK_REQUIRED', message: '请先解锁映射' } };
+    const workspaceBridge = window.caseWorkspace;
+    let attempts = 0;
+    window.caseWorkspace = { request: async request => {
+      if (request.action !== 'open-registered') return workspaceBridge.request(request);
+      attempts++;
+      await new Promise(done => setTimeout(done, 60));
+      const expectedId = attempts <= 3 ? lockedId : oldId;
+      if (request.workspaceId !== expectedId) throw Error('Unexpected workspace switch');
+      if (attempts === 1) return { protocolVersion: 1, requestId: request.requestId, ok: false,
+        error: { code: 'INVALID_REQUEST', message: '工作区请求格式不符合约定。' } };
+      return { protocolVersion: 1, requestId: request.requestId, ok: true, cancelled: false, workspace: {
+        workspaceId: attempts === 2 ? historyId : expectedId,
+        caseLabel: expectedId === lockedId ? '合成加密案' : '合成旧格式案', revision: 1, publication: 'unpublished',
+        storageFormat: expectedId === lockedId ? 'activation-v2' : 'legacy-v1',
+      } };
     } };
+    for (const attempt of [1, 2]) {
+      action('open-restore-unlock').click();
+      await wait(() => action('open-restore-unlock')?.disabled);
+      await wait(() => attempts === attempt && !action('open-restore-unlock')?.disabled && find('[data-restore-error]'));
+      if (location.hash !== '#restore' || find('[data-release-panel]')) throw Error('Switched to an unverified recovery target');
+    }
+    action('open-restore-unlock').click();
+    await wait(() => location.hash === '#publish/recover' && find('[data-release-tab="recover"]')?.checkVisibility());
+    if (find('[data-board-case]').textContent !== '合成加密案') throw Error('Wrong case in recovery');
+    action('next-stage').click();
+    await wait(() => find('[data-restore-case]:checked')?.value === lockedId);
+    find('[data-restore-case="' + oldId + '"]').click();
+    await wait(() => action('open-restore-migration') && action('restore-text').disabled);
+    action('open-restore-migration').click();
+    await wait(() => location.hash === '#import' && find('.workspace-tools').open && find('.migration-panel')?.checkVisibility());
+    if (attempts !== 4 || find('[data-board-case]').textContent !== '合成旧格式案' || find('.migration-panel').dataset.storageFormat !== 'legacy-v1')
+      throw Error('Wrong migration target');
+    window.caseWorkspace = workspaceBridge;
+  } else {
+    const selected = find('[data-restore-case]:checked');
+    if (selected?.value !== '00000000-0000-4000-8000-000000000001')
+      throw Error('Active workspace is not preselected');
     const input = find('[data-restore-input]');
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(input, '【人名1】');
     input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -123,8 +186,10 @@ async function checkRestoreNavigation(empty) {
     await wait(() => find('[data-restore-input]')?.value === '');
     action('previous-stage').click();
     await wait(() => find('[data-release-panel]'));
-    if (safeCalls.join(',') !== 'text') throw Error('Unexpected restore calls');
+    if (safeCalls.length !== 1 || safeCalls[0].action !== 'text' || safeCalls[0].workspaceId !== selected.value)
+      throw Error('Unexpected restore calls');
   }
+  window.caseRestore = originalBridge;
   return { restoreMounted: !!find('[data-artifact-restore]'), writes: window.layoutProbe.writes };
 }
 
@@ -162,6 +227,9 @@ app.whenReady().then(async () => {
           assert.match(result.basic, /还原|复敏/u, details);
           assert.match(result.basic + result.advanced, /粘贴/u, details);
           assert.match(result.basic + result.advanced, /私有/u, details);
+          assert.match(result.basic, /选中.*案件代号/u, details);
+          assert.match(result.basic, /多选文件.*产物文件夹/u, details);
+          assert.match(result.basic + result.advanced, /匹配提醒/u, details);
         }
         assert.ok(result.basicCount >= 3 && result.basicCount <= 4 && result.advancedCount >= 2 && result.advancedCount <= 3, details);
         assert.ok(result.fits && result.guideFits && result.responsive && result.aligned, details);

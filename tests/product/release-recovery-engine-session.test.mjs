@@ -81,6 +81,13 @@ test('WB05 v2 live recovery authenticates activated ciphertext and replays priva
   const cases = createCaseController({ ...f.deps, session });
   const restore = () => cases.withReleasePointerScope(f.workspaceId, async scope =>
     restoreArtifactText('经办：【姓名1】', await cases.artifactRestorePairs(scope)));
+  const unopened = new CaseSessionRegistry(), initial = unopened.snapshot();
+  assert.equal(initial.workspaceId, null);
+  const history = createCaseController({ ...f.deps, session: unopened });
+  const historyRestore = () => history.withArtifactRestoreMapping(f.workspaceId, async pairs =>
+    restoreArtifactText('经办：【姓名1】', pairs));
+  assert.deepEqual(await history.readArtifactRestoreState(f.workspaceId), { status: 'needs-unlock', tokenCount: 0 });
+  await assert.rejects(historyRestore(), { code: 'UNLOCK_REQUIRED' });
   await assert.rejects(restore(), { code: 'UNLOCK_REQUIRED' });
   await assert.rejects(readFile(join(f.caseRoot,'03_实体与映射/mapping.json')),{code:'ENOENT'});
   const engine=await f.openReleaseRecoveryEngineSession(f.deps,f.workspaceId,signal);
@@ -91,6 +98,9 @@ test('WB05 v2 live recovery authenticates activated ciphertext and replays priva
   assert.deepEqual(await f.replayReleaseRecovery(f.deps,{...input,requestId:randomUUID()}),result);
   const raw=await readFile(join(f.directory,'recovered-mapping.json'));assert.equal(JSON.parse(raw).payload.records[0].values[0],'合成恢复甲');
   assert.deepEqual(await restore(), { restoredText:'经办：合成恢复甲', count:1, unmatched:[], ambiguous:[] });
+  assert.deepEqual(await history.readArtifactRestoreState(f.workspaceId), { status: 'ready', tokenCount: 1 });
+  assert.deepEqual(await historyRestore(), { restoredText: '经办：合成恢复甲', count: 1, unmatched: [], ambiguous: [] });
+  assert.deepEqual(unopened.snapshot(), initial);
   assert.equal(f.prompts(),1);
   await f.checkPrivacy();
 });

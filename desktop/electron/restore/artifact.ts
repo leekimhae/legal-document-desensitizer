@@ -28,6 +28,10 @@ export type MappingPair = readonly [token: string, original: string];
  * inside a token. Greedy maximal matching thus selects the longest whole token
  * in a single pass, regardless of how many entries share a prefix. */
 export function restoreArtifactText(source: string, pairs: readonly MappingPair[]) {
+  return preflightArtifactText(source, pairs).result;
+}
+
+export function preflightArtifactText(source: string, pairs: readonly MappingPair[]) {
   if (Buffer.byteLength(source) > artifactTextLimit) throw new ArtifactRestoreError('FILE_LIMIT');
   const originals = new Map<string, string | null>();
   for (const [token, original] of pairs) {
@@ -36,12 +40,13 @@ export function restoreArtifactText(source: string, pairs: readonly MappingPair[
     if (!originals.has(token)) originals.set(token, original);
     else if (originals.get(token) !== original) originals.set(token, null);
   }
-  const unmatched = new Set<string>(), ambiguous = new Set<string>();
+  const matched = new Set<string>(), unmatched = new Set<string>(), ambiguous = new Set<string>();
   let count = 0, outputBytes = Buffer.byteLength(source);
   const restoredText = source.replace(/【[^【】\n\u2028\u2029]{1,26}】/gu, token => {
     const original = originals.get(token);
     if (original === null) ambiguous.add(token);
     else if (original !== undefined) {
+      matched.add(token);
       outputBytes += Buffer.byteLength(original) - Buffer.byteLength(token);
       if (outputBytes > artifactTextLimit) throw new ArtifactRestoreError('FILE_LIMIT');
       count++;
@@ -49,7 +54,11 @@ export function restoreArtifactText(source: string, pairs: readonly MappingPair[
     } else if (sensitiveDecisionTokenSchema.safeParse(token).success) unmatched.add(token);
     return token;
   });
-  return { restoredText, count, unmatched: [...unmatched], ambiguous: [...ambiguous] };
+  const total = matched.size + ambiguous.size + unmatched.size;
+  const warning = unmatched.size === 0 || unmatched.size * 5 < total * 4 ? null :
+    unmatched.size === total ? `检测到 ${total} 种代称，在当前所选项目中均未命中。可能选错了项目，请核对案件代号。` :
+      `检测到 ${total} 种代称，其中 ${unmatched.size} 种未在当前项目中匹配。可能选错了项目，请核对案件代号。`;
+  return { result: { restoredText, count, unmatched: [...unmatched], ambiguous: [...ambiguous] }, warning };
 }
 
 /** Bind the passphrase recovery product to this case's *current* ciphertext,
@@ -93,14 +102,15 @@ export function defaultRestorePath(publishRoot: string, name: string, documents:
   return preferred;
 }
 
-export async function saveRestoredText(publishRoot: string, destination: string, text: string, check: () => void) {
+export async function saveRestoredText(publishRoot: string, destination: string, text: string, check: () => void,
+  expectedDirectoryIdentity?: string) {
   assertRestoreDestination(publishRoot, destination);
   if (!['.txt', '.md'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('OUTPUT_WRITE');
   await withNativePaths(async broker => {
     const parent = await plainDirectory(dirname(destination), false, undefined, broker);
     const target = join(parent, basename(destination));
     assertRestoreDestination(publishRoot, target);
-    const info = await broker.inspect(parent);
+    const info = await broker.inspect(parent, { identity: expectedDirectoryIdentity });
     check();
     // Atomic create binds the complete directory chain and never overwrites a source file.
     await broker.atomicWrite(target, Buffer.from(text, 'utf8'), { mode: 'create', anchor: parent, anchorIdentity: info.identity });

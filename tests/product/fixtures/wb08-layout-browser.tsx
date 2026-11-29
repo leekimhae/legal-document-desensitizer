@@ -29,6 +29,7 @@ const readOnlyActions: Record<string, ReadonlySet<string>> = {
     'batch.plan', 'manual.plan', 'manual.state', 'region.plan', 'region.final-plan',
     'region.page', 'review.readiness']),
   release: new Set(['release.plan', 'release.status', 'recovery.warning', 'audit.read', 'audit.verify']),
+  restore: new Set(['list-cases']),
   runtime: new Set(['status']),
 };
 const record = (channel: string, input: { action?: string }) => {
@@ -55,6 +56,19 @@ window.caseActions = { request: async (input: { requestId: string; action: strin
 window.caseRelease = { request: async (input: { action: string }) => {
   record('release', input); return { ok: false };
 } } as typeof window.caseRelease;
+const historicalId = '00000000-0000-4000-8000-000000000002';
+const restoreCases = [
+  { workspaceId: workspace.workspaceId, caseLabel: workspace.caseLabel, status: 'ready' as const, tokenCount: 4 },
+  { workspaceId: historicalId, caseLabel: '合成历史项目', status: 'ready' as const, tokenCount: 2 },
+  { workspaceId: '00000000-0000-4000-8000-000000000003', caseLabel: '合成加密案', status: 'needs-unlock' as const, tokenCount: 0 },
+  { workspaceId: '00000000-0000-4000-8000-000000000004', caseLabel: '合成旧格式案', status: 'needs-migration' as const, tokenCount: 0 },
+].map(item => ({ ...item, createdAt: '2026-11-27T01:00:00.000Z', updatedAt: '2026-11-28T01:00:00.000Z' }));
+window.caseRestore = { request: async input => {
+  record('restore', input);
+  if (input.action === 'list-cases')
+    return { protocolVersion: 1, requestId: input.requestId, ok: true, result: { cases: restoreCases } };
+  return { protocolVersion: 1, requestId: input.requestId, ok: false, error: { code: 'INVALID_REQUEST', message: '测试请求无效。' } };
+} };
 window.caseRedactor = {
   getStatus: async () => { record('runtime', { action: 'status' }); return { ok: false }; },
   cancel: async () => { record('runtime', { action: 'cancel' }); return { ok: false }; },

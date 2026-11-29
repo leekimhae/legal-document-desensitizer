@@ -14,7 +14,7 @@ import { canonicalDecision, appendDecision, newDecisionJournal, parseDecisionJou
 import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
 import { confirmBatch, newBatchJournal, planBatch, replayBatches } from '../review/batch-journal.ts';
-import { MANUAL_TRAIL, ManualJournalStore, manualOwnsReviewValue, manualTrailFiles } from '../review/manual-journal-store.ts';
+import { MANUAL_TRAIL, ManualJournalStore, activeManualTokens, manualOwnsReviewValue, manualTrailFiles } from '../review/manual-journal-store.ts';
 import { commitAppendFiles as commitAppendFilesInStorage, readTree, type AppendRequest } from './append-store.ts';
 import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
 import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
@@ -844,14 +844,14 @@ export function createCaseController(deps: CaseControllerDeps) {
    *  自己给自己加锁也不争用：两把锁的**键不同**（案件根 vs 仓库根），只是 scope 同名。
    */
   async function reviewStateInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string,
-    knownListing?: ReturnType<typeof buildSensitiveReviewList>) {
+    knownListing?: ReturnType<typeof buildSensitiveReviewList>, trailStore = journals) {
     // 内部清单给 `replayDecisions` 用（它要 `documents` 与 `rows`），回报的形状是
     // **筛选后的视图**——`review.list` 交出去的也是这个，快照不得交另一种东西。
     // 这里不传选择器：快照要的是全案读数。
     const listing = knownListing ?? await reviewListInLock(broker, caseRoot);
     const listingView = applySensitiveReviewFilter(listing, undefined);
     const saltRead = await readReviewSalt(caseRoot);
-    const trail = await loadTrail(workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const trail = await loadTrail(workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED', trailStore);
     await verifyReviewAuditInLock(broker, caseRoot);
     let salt: string;
     let journal: unknown;
@@ -918,8 +918,8 @@ export function createCaseController(deps: CaseControllerDeps) {
     });
   }
 
-  async function loadTrail(workspaceId: string, code: CaseErrorCode): Promise<unknown> {
-    try { return await journals.load(workspaceId); }
+  async function loadTrail(workspaceId: string, code: CaseErrorCode, store = journals): Promise<unknown> {
+    try { return await store.load(workspaceId); }
     catch (error) { if (error instanceof SidecarError) throw new CaseRefusal(code); throw error; }
   }
 
@@ -1644,52 +1644,102 @@ export function createCaseController(deps: CaseControllerDeps) {
     });
   }
 
-  return {
-    /** Main only. All rows are derived from the same verified case snapshot.
-     * Encrypted-only archives use the existing native passphrase recovery flow. */
-    async artifactRestorePairs(scope: ReleasePointerScope): Promise<MappingPair[]> {
-      const { workspaceId, broker } = scope;
-      if (!publicationScopes.has(scope) || scope.signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED');
-      const caseRoot = await caseRootOf(workspaceId);
-      const resolution = await readCommitted(broker, caseRoot, 'resolve.run');
-      if (resolution.kind === 'refused') throw new ArtifactRestoreError('MAPPING_INVALID');
-      if (resolution.kind === 'ok') {
-        const listing = await reviewListInLock(broker, caseRoot);
-        const { decision } = await reviewStateInLock(broker, caseRoot, workspaceId, listing);
-        const raw = new Map(listing.rows.map(row => [row.rowId, row.text]));
-        const pairs: MappingPair[] = [];
-        for (const entry of decision.entries) {
-          if (entry.token !== null) {
-            const original = raw.get(entry.rowId);
-            if (!original) throw new ArtifactRestoreError('MAPPING_INVALID');
-            pairs.push([entry.token, original]);
-          }
+  async function readArtifactMapping(broker: NativePathBroker, caseRoot: string, workspaceId: string, summaryOnly: boolean) {
+    const reader = { transaction: deps.store.inspectTransaction.bind(deps.store) };
+    const resolution = await readCommitted(broker, caseRoot, 'resolve.run');
+    if (resolution.kind === 'refused') throw new ArtifactRestoreError('MAPPING_INVALID');
+    if (resolution.kind === 'ok') {
+      const listing = await reviewListInLock(broker, caseRoot);
+      const { decision } = await reviewStateInLock(broker, caseRoot, workspaceId, listing, new DecisionJournalStore(reader));
+      const raw = new Map(listing.rows.map(row => [row.rowId, row.text]));
+      const pairs: MappingPair[] = [];
+      for (const entry of decision.entries) {
+        if (entry.token !== null) {
+          const original = raw.get(entry.rowId);
+          if (!original) throw new ArtifactRestoreError('MAPPING_INVALID');
+          pairs.push([entry.token, original]);
         }
-        await verifyManualAuditInLock(broker, caseRoot);
-        const journal = await loadManual(workspaceId);
-        if (journal !== null) {
-          const documents = await caseDocuments(deps.store, workspaceId);
-          const salt = await manualSaltFor(caseRoot, journal);
-          const result = await runManual('manual.state', caseRoot, workspaceId,
-            { operation: 'state', documents, listing, journal, salt, request: null, actor: null, at: null });
-          const draft = sensitiveManualDraftSchema.parse(result.draft);
-          const rules = new Map(draft.rules.filter(rule => rule.inForce).map(rule => [rule.ruleId, rule.token]));
-          for (const hit of draft.hits) {
-            const token = rules.get(hit.ruleId);
-            if (!token) throw new ArtifactRestoreError('MAPPING_INVALID');
-            pairs.push([token, hit.text]);
-          }
-        }
-        // A revoked/kept decision takes precedence over any older sealed mapping.
-        if (decision.stats.recordCount || journal !== null) return pairs;
       }
-      const vault = await readVaultStatusInLock(broker, caseRoot, workspaceId, null);
-      if (vault.state === 'missing') throw new ArtifactRestoreError('REVIEW_REQUIRED');
-      if (vault.state !== 'ready') throw new ArtifactRestoreError('MAPPING_INVALID');
-      const facts = await encryptedFacts(broker, caseRoot, workspaceId);
-      const ledger = await readCaseLedger(broker, caseRoot);
-      if (!ledger.ok) throw new ArtifactRestoreError('MAPPING_INVALID');
-      return await verifiedRecoveredPairs(broker, caseRoot, workspaceId, facts.inputDigest, ledger.rows);
+      await verifyManualAuditInLock(broker, caseRoot);
+      const journal = await new ManualJournalStore(reader).load(workspaceId);
+      const tokens = new Set(pairs.map(([token]) => token));
+      if (journal !== null && summaryOnly) {
+        // Only the selected case runs the worker to replay manual occurrences.
+        const salt = await manualSaltFor(caseRoot, journal);
+        for (const token of activeManualTokens(journal, listing.reviewVersion, salt)) tokens.add(token);
+      } else if (journal !== null) {
+        const documents = await caseDocuments(deps.store, workspaceId);
+        const salt = await manualSaltFor(caseRoot, journal);
+        const result = await runManual('manual.state', caseRoot, workspaceId,
+          { operation: 'state', documents, listing, journal, salt, request: null, actor: null, at: null });
+        const draft = sensitiveManualDraftSchema.parse(result.draft);
+        const rules = new Map(draft.rules.filter(rule => rule.inForce).map(rule => [rule.ruleId, rule.token]));
+        for (const hit of draft.hits) {
+          const token = rules.get(hit.ruleId);
+          if (!token) throw new ArtifactRestoreError('MAPPING_INVALID');
+          pairs.push([token, hit.text]);
+        }
+      }
+      // A revoked/kept decision takes precedence over any older sealed mapping.
+      if (decision.stats.recordCount || journal !== null) return { pairs, tokenCount: tokens.size };
+    }
+    const vault = await readVaultStatusInLock(broker, caseRoot, workspaceId, null);
+    if (vault.state === 'missing') throw new ArtifactRestoreError('REVIEW_REQUIRED');
+    if (vault.state !== 'ready') throw new ArtifactRestoreError('MAPPING_INVALID');
+    const facts = await encryptedFacts(broker, caseRoot, workspaceId);
+    const ledger = await readCaseLedger(broker, caseRoot);
+    if (!ledger.ok) throw new ArtifactRestoreError('MAPPING_INVALID');
+    const pairs = await verifiedRecoveredPairs(broker, caseRoot, workspaceId, facts.inputDigest, ledger.rows);
+    return { pairs, tokenCount: new Set(pairs.map(([token]) => token)).size };
+  }
+
+  // This capability is restricted to restoration. It never issues a publication
+  // scope or changes the active workspace of the other IPC channels.
+  async function withRestoreSnapshot<T>(workspaceId: string,
+    operation: (broker: NativePathBroker, root: string, signal: AbortSignal) => Promise<T>) {
+    const start = deps.session.snapshot();
+    if (!deps.session.permits({ writes: true, startsWork: true })) throw new ArtifactRestoreError('BUSY');
+    const controller = new AbortController();
+    running.add(controller);
+    try {
+      const context = await deps.store.restoreContext(workspaceId);
+      if (context.legacy) throw new ArtifactRestoreError('MIGRATION_REQUIRED');
+      const root = context.storage.caseRoot;
+      return await withStorageLock(root, async broker => {
+        if (controller.signal.aborted || !deps.session.sameEpoch(start)) throw new ArtifactRestoreError('CASE_CHANGED');
+        return operation(broker, root, controller.signal);
+      }, context.storage).catch(storageFailure);
+    } finally { running.delete(controller); }
+  }
+
+  return {
+    async readArtifactRestoreState(workspaceId: string) {
+      try {
+        return await withRestoreSnapshot(workspaceId, async (broker, root) => {
+          const { tokenCount } = await readArtifactMapping(broker, root, workspaceId, true);
+          return { tokenCount, status: tokenCount ? 'ready' as const : 'empty' as const };
+        });
+      } catch (error) {
+        if (error instanceof ArtifactRestoreError) {
+          if (error.code === 'MIGRATION_REQUIRED') return { tokenCount: 0, status: 'needs-migration' as const };
+          if (error.code === 'UNLOCK_REQUIRED') return { tokenCount: 0, status: 'needs-unlock' as const };
+          if (error.code === 'REVIEW_REQUIRED') return { tokenCount: 0, status: 'empty' as const };
+        }
+        throw error;
+      }
+    },
+    async withArtifactRestoreMapping<T>(workspaceId: string, use: (pairs: MappingPair[], signal: AbortSignal) => Promise<T>) {
+      return withRestoreSnapshot(workspaceId, async (broker, root, signal) => {
+        const { pairs } = await readArtifactMapping(broker, root, workspaceId, false);
+        if (!pairs.length) throw new ArtifactRestoreError('REVIEW_REQUIRED');
+        if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED');
+        return use(pairs, signal);
+      });
+    },
+    async artifactRestorePairs(scope: ReleasePointerScope): Promise<MappingPair[]> {
+      if (!publicationScopes.has(scope) || scope.signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED');
+      const root = await caseRootOf(scope.workspaceId);
+      return (await readArtifactMapping(scope.broker, root, scope.workspaceId, false)).pairs;
     },
     /** Trusted Main-only lock reuse. Scope ownership expires when this callback
      * returns; no IPC branch accepts a broker, a scope or a lock bypass. */

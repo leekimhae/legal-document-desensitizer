@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { canonicalDecision, decisionValueDigest } from '../../desktop/electron/review/decision-journal.ts';
-import { ManualJournalStore, manualOwnsReviewValue } from '../../desktop/electron/review/manual-journal-store.ts';
+import { ManualJournalStore, activeManualTokens, manualOwnsReviewValue } from '../../desktop/electron/review/manual-journal-store.ts';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { SENSITIVE_MANUAL_VERSION } from '../../desktop/shared/manual-contract.ts';
 import { SENSITIVE_REVIEW_VERSION } from '../../desktop/shared/review-contract.ts';
@@ -46,6 +46,23 @@ function journal() {
     resolutionVersion: SENSITIVE_RESOLUTION_VERSION, saltFingerprint: hash('salt'),
     records: [{ ...unsigned, digest: hash(canonical(unsigned)) }] };
 }
+
+test('restore catalog counts only standing manual tokens in the bound review', () => {
+  const state = journal();
+  const read = () => activeManualTokens(state, state.reviewVersion, 'salt');
+  const change = kind => state.records.push({ ...state.records[0], seq: state.records.length + 1,
+    kind, token: null, revokes: 1 });
+  assert.deepEqual(read(), ['【姓名1】']);
+  change('keep');
+  assert.deepEqual(read(), []);
+  change('restore');
+  assert.deepEqual(read(), ['【姓名1】']);
+  change('revoke');
+  assert.deepEqual(read(), []);
+  change('restore');
+  assert.throws(read);
+  assert.throws(() => activeManualTokens(journal(), state.reviewVersion, 'another salt'));
+});
 
 test('manual trail survives restart as a header and immutable record', async (t) => {
   const { id, store, journalStore, audit } = await workspace(t);

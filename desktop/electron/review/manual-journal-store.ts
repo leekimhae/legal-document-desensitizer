@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { sensitiveManualJournalSchema, type SensitiveManualJournal } from '../../shared/manual-contract.ts';
-import { canonicalDecision, decisionValueDigest } from './decision-journal.ts';
+import { canonicalDecision, decisionSaltFingerprint, decisionValueDigest } from './decision-journal.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -30,6 +30,25 @@ export function manualOwnsReviewValue(rule: { categoryId: string; valueDigest: s
   for (const character of rest)
     spellings = spellings.flatMap(prefix => ['', '\n', '\r\n'].map(wrap => prefix + wrap + character));
   return spellings.some(matches);
+}
+
+/** Count confirmed tokens without running a worker or writing intermediate files.
+ * The actual restore replays each active rule against the verified documents. */
+export function activeManualTokens(journal: SensitiveManualJournal, reviewVersion: string, salt: string): string[] {
+  if (decisionSaltFingerprint(salt) !== journal.saltFingerprint || journal.reviewVersion !== reviewVersion) return invalid();
+  const rules = new Map<string, { token: string; seq: number; valueDigest: string; kept: boolean }>();
+  for (const row of journal.records) {
+    if (row.kind === 'add' && row.token) {
+      rules.set(row.ruleId, { token: row.token, seq: row.seq, valueDigest: row.valueDigest, kept: false });
+      continue;
+    }
+    const rule = rules.get(row.ruleId);
+    if (!rule || rule.seq !== row.revokes || rule.valueDigest !== row.valueDigest ||
+      (row.kind === 'keep' && rule.kept) || (row.kind === 'restore' && !rule.kept)) return invalid();
+    if (row.kind === 'revoke') rules.delete(row.ruleId);
+    else rule.kept = row.kind === 'keep';
+  }
+  return [...rules.values()].filter(rule => !rule.kept).map(rule => rule.token);
 }
 
 export function manualTrailFiles(input: unknown): { name: string; text: string }[] {

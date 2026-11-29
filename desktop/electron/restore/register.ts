@@ -1,14 +1,15 @@
 import { app, dialog, type BrowserWindow } from 'electron';
-import { basename, extname } from 'node:path';
+import { basename, dirname, extname } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
-import { artifactRestoreChannel, artifactRestoreRequestSchema, restoreFailure,
+import { artifactBatchLimit, artifactRestoreChannel, artifactRestoreRequestSchema, restoreFailure,
   type ArtifactRestoreResponse } from '../../shared/artifact-restore-contract.ts';
 import type { CaseChannel } from '../case/register.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { isTrustedSender } from '../ipc/sender.ts';
 import { installationRoot } from '../sidecar/service.ts';
-import { ArtifactRestoreError, assertRestoreDestination, defaultRestorePath, readArtifact, restoreArtifactText,
+import { ArtifactRestoreError, assertRestoreDestination, defaultRestorePath, preflightArtifactText, readArtifact,
   restoreErrorCode, saveRestoredText } from './artifact.ts';
+import { collectArtifactFolder, listRestoreCases, restoreArtifactBatch, restoredFileName } from './batch.ts';
 
 export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: string, channel: CaseChannel, store: WorkspaceStore) {
   const contents = window.webContents;
@@ -25,27 +26,59 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
     if (busy) return restoreFailure(id, 'BUSY');
     const input = request.data, start = channel.session.snapshot(), navigation = generation;
     const check = () => {
-      if (start.workspaceId !== input.workspaceId || !channel.session.sameEpoch(start)
-        || !channel.session.permits({ writes: true, startsWork: true }) || navigation !== generation || contents.isDestroyed())
-        throw new ArtifactRestoreError('CASE_CHANGED');
+      if (!channel.session.sameEpoch(start) || !channel.session.permits({ writes: true, startsWork: true })
+        || navigation !== generation || contents.isDestroyed()) throw new ArtifactRestoreError('CASE_CHANGED');
     };
+    const confirmMismatch = async (sourceName: string, warning: string) => {
+      check();
+      const answer = await dialog.showMessageBox(window, { type: 'warning', title: '请核对复敏项目',
+        message: warning, detail: sourceName, buttons: ['跳过，核对项目', '确认使用当前项目'],
+        defaultId: 0, cancelId: 0, noLink: true });
+      check();
+      return answer.response === 1;
+    };
+    const ok = (result: Extract<ArtifactRestoreResponse, { ok: true }>['result']): ArtifactRestoreResponse =>
+      ({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
     busy = true;
     try {
       check();
-      let source: string, defaultName = '复敏正文.txt';
-      if (input.action === 'file') {
-        const selected = await dialog.showOpenDialog(window, { title: '选择 Agent 生成的文件',
-          properties: ['openFile', 'dontAddToRecent'], filters: [{ name: '文书文件', extensions: ['md', 'txt', 'docx'] }] });
-        check();
-        if (selected.canceled || !selected.filePaths[0]) throw new ArtifactRestoreError('CANCELLED');
-        const file = selected.filePaths[0], extension = extname(file);
-        defaultName = basename(file, extension) + '-复敏' + (extension.toLowerCase() === '.docx' ? '.md' : extension.toLowerCase());
-        source = await readArtifact(file, installationRoot());
-      } else source = input.text;
-      let destination: string | null = null;
-      const { publishRoot } = await store.businessContext(input.workspaceId);
+      if (input.action === 'list-cases') return ok({ cases: await listRestoreCases(store, channel.controller, check) });
+      const { workspaceId } = input;
+      const context = await store.restoreContext(workspaceId);
+      if (context.legacy) throw new ArtifactRestoreError('MIGRATION_REQUIRED');
+      const { publishRoot } = context.storage;
       check();
+      let files: string[] = [];
+      if (input.action === 'file' || input.action === 'batch-files' || input.action === 'batch-folder') {
+        const folder = input.action === 'batch-folder';
+        const selected = await dialog.showOpenDialog(window, {
+          title: folder ? '选择产物文件夹' : '选择 Agent 产物文件',
+          properties: folder ? ['openDirectory', 'dontAddToRecent'] : input.action === 'batch-files'
+            ? ['openFile', 'multiSelections', 'dontAddToRecent'] : ['openFile', 'dontAddToRecent'],
+          ...(folder ? {} : { filters: [{ name: 'Agent 文书', extensions: ['md', 'txt', 'docx'] }] }) });
+        check();
+        if (selected.canceled || !selected.filePaths.length) throw new ArtifactRestoreError('CANCELLED');
+        files = folder ? await collectArtifactFolder(selected.filePaths[0]) : selected.filePaths;
+        if (files.length > artifactBatchLimit) throw new ArtifactRestoreError('BATCH_LIMIT');
+      }
+      if (input.action === 'batch-files' || input.action === 'batch-folder') {
+        check();
+        const output = await dialog.showOpenDialog(window, { title: '选择复敏结果的私有输出目录',
+          defaultPath: dirname(defaultRestorePath(publishRoot, '复敏正文.txt', app.getPath('documents'))),
+          properties: ['openDirectory', 'dontAddToRecent'] });
+        check();
+        if (output.canceled || !output.filePaths[0]) throw new ArtifactRestoreError('CANCELLED');
+        const reports = await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) =>
+          restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoot, pairs, installRoot: installationRoot(),
+            check: () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); }, confirmMismatch }));
+        check();
+        return ok({ files: reports });
+      }
+      const source = input.action === 'file' ? await readArtifact(files[0], installationRoot()) : input.text;
+      let destination: string | null = null;
       if (input.action !== 'text') {
+        check();
+        const defaultName = input.action === 'file' ? restoredFileName(files[0]) : '复敏正文.txt';
         const extension = extname(defaultName).slice(1);
         const chosen = await dialog.showSaveDialog(window, { title: '另存复敏文件（请选择新文件名）',
           defaultPath: defaultRestorePath(publishRoot, defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
@@ -55,18 +88,17 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
         assertRestoreDestination(publishRoot, chosen.filePath);
         destination = chosen.filePath;
       }
-      // Await native dialogs before taking the lock. Derive the mapping and write
-      // under the same case scope, so no lawyer decision can change in between.
-      return await channel.controller.withReleasePointerScope(input.workspaceId, async scope => {
-        const stillOpen = () => { check(); if (scope.signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); };
+      return await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) => {
+        const stillOpen = () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); };
         stillOpen();
-        const pairs = await channel.controller.artifactRestorePairs(scope);
+        const { result, warning } = preflightArtifactText(source, pairs);
+        if (warning && !await confirmMismatch(input.action === 'file' ? basename(files[0]) : '粘贴文本', warning))
+          throw new ArtifactRestoreError('MATCH_WARNING');
         stillOpen();
-        const result = restoreArtifactText(source, pairs);
         if (destination !== null) await saveRestoredText(publishRoot, destination, result.restoredText, stillOpen);
         stillOpen();
-        return { protocolVersion: 1, requestId: input.requestId, ok: true, result: {
-          ...result, restoredText: destination === null ? result.restoredText : null, savedPath: destination } };
+        return ok({ ...result, restoredText: destination === null ? result.restoredText : null,
+          savedPath: destination === null ? null : basename(destination) });
       });
     } catch (error) {
       return restoreFailure(id, restoreErrorCode(error));

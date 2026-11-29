@@ -6,12 +6,21 @@ if __name__ == '__main__':
     # The bundled interpreter runs in isolated mode, without the caller's cwd.
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from desensitizer_core.mineru_ocr import OcrError
 from desensitizer_core.paddle_documents import structured_text
+
+
+class ArtifactDocumentLimit(ValueError):
+    """The source or its extracted contents exceed the file reader's budget."""
 
 
 def artifact_markdown(data):
     try:
         markdown, _, _ = structured_text(data, 'docx')
+    except OcrError as error:
+        if error.code == 'DOCUMENT_LIMIT_EXCEEDED':
+            raise ArtifactDocumentLimit('FILE_LIMIT') from None
+        raise ValueError('FILE_ERROR') from None
     except Exception:
         raise ValueError('FILE_ERROR') from None
     return markdown
@@ -26,5 +35,7 @@ if __name__ == '__main__':
         if len(result) > 1024**2:
             sys.exit(2)
         sys.stdout.buffer.write(result)
+    except ArtifactDocumentLimit:
+        sys.exit(2)
     except Exception:
         sys.exit(1)

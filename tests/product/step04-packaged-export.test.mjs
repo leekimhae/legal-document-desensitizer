@@ -42,8 +42,14 @@ for (const mode of ['text', 'mixed', 'manual', 'aliases']) {
     await copyFile(new URL('./fixtures/step04-text-proof.cjs', import.meta.url), join(harness, 'step04-text-proof.cjs'));
     if (mode === 'manual') await copyFile(new URL('./fixtures/step03-manual-journey.cjs', import.meta.url),
       join(harness, 'step03-manual-journey.cjs'));
-    if (mode === 'aliases') await copyFile(new URL('./fixtures/aliases-restore-journey.cjs', import.meta.url),
-      join(harness, 'aliases-restore-journey.cjs'));
+    if (mode === 'aliases') {
+      for (const file of ['aliases-restore-journey.cjs', 'step05-history.cjs', 'step05-native-dialog.cjs', 'step05-native-dialog.ps1']) {
+        await copyFile(new URL('./fixtures/' + file, import.meta.url), join(harness, file));
+      }
+      await mkdir(join(base, 'other-output'));
+      await mkdir(join(base, 'other-input'));
+      await writeFile(join(base, 'other-input', '合成联络.txt'), '联系电话 13800138000。');
+    }
     const fixtures = resolve('tests/fixtures');
     if (mode === 'text') {
       await copyFile(process.env.STEP04_TEST_DOCX || join(fixtures, 'T03.3/docx-structure.docx'), join(input, '材料.docx'));
@@ -107,8 +113,10 @@ for (const mode of ['text', 'mixed', 'manual', 'aliases']) {
     assert.equal(result.safePages > 0, mode === 'mixed');
     if (mode === 'aliases') {
       assert.deepEqual(result.guides, ['import', 'recognize', 'review', 'publish', 'restore']);
-      assert.deepEqual(result.restoredFileTypes, ['md', 'txt', 'docx']);
       assert.ok(result.restarted && result.blockedAgentDescendant && result.returnedToExport);
+      assert.equal((await runWindow('foreign')).stage, 'verified');
+      result.historicalBatch = await runWindow('history');
+      assert.equal(result.historicalBatch.stage, 'verified');
     }
     if (process.env.STEP04_EVIDENCE_DIR) {
       await writeFile(join(process.env.STEP04_EVIDENCE_DIR, mode + '.json'), JSON.stringify(result, null, 2));

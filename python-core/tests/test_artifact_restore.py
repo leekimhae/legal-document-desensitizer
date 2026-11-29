@@ -1,8 +1,12 @@
 import io
+from pathlib import Path
 import stat
+import subprocess
+import sys
 import unittest
 import zipfile
 
+from desensitizer_core import artifact_document
 from desensitizer_core.artifact_document import artifact_markdown
 
 
@@ -57,3 +61,33 @@ class ArtifactDocumentTests(unittest.TestCase):
     def test_invalid_package_refused(self):
         with self.assertRaises(ValueError):
             artifact_markdown(b'not a document')
+
+    def run_reader(self, source):
+        return subprocess.run([sys.executable, '-I', '-B', str(Path(artifact_document.__file__).resolve())],
+                              input=source, capture_output=True, timeout=30, check=False)
+
+    def test_isolated_reader_keeps_metadata_out_of_preflight_text(self):
+        source = self.word_with_members([
+            ('docProps/core.xml', stat.S_IFREG, '<metadata>【其他案99】</metadata>'.encode('utf-8')),
+            ('word/comments.xml', stat.S_IFREG, '<comments>【批注77】</comments>'.encode('utf-8')),
+        ])
+        result = self.run_reader(source)
+        self.assertEqual((result.returncode, result.stdout.decode('utf-8'), result.stderr),
+                         (0, '签字：【人名1】', b''))
+
+    def test_bounded_reader_reports_a_file_limit_without_partial_text(self):
+        # This document fits the input byte limit but exceeds the XML parser's depth limit.
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            archive.writestr('[Content_Types].xml', '<Types/>')
+            archive.writestr('_rels/.rels', '<Relationships/>')
+            archive.writestr('word/document.xml',
+                             '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                             '<w:body><w:p><w:r><w:t>【人名1】</w:t></w:r></w:p>'
+                             + '<w:sdt>' * 128 + '</w:sdt>' * 128 + '</w:body></w:document>')
+        result = self.run_reader(buffer.getvalue())
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b'', b''))
+
+    def test_bad_input_reports_only_a_format_error(self):
+        result = self.run_reader(b'private sample from an invalid document')
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (1, b'', b''))

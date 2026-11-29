@@ -22,10 +22,10 @@ export const stages = [
     empty: '等待律师复核', hint: '没有可发布版本。', action: '发布材料',
     prerequisite: '须先完成复核并通过安全检查', available: true },
   { id: 'restore', label: '产物复敏', note: '还原真实信息', heading: '在本机还原 Agent 产物',
-    title: '产物复敏', description: '打开产物对应的案件，用本案已确认的代称还原正文。',
+    title: '产物复敏', description: '选择产物对应的脱敏项目，用该案已确认的代称还原正文。',
     detail: '含真实信息的结果仅供律师在本机使用。',
-    empty: '等待本案的 Agent 产物', hint: '可粘贴正文或选择文件。', action: '本机还原真实信息',
-    prerequisite: '须先打开对应案件并确认复核结果', available: true },
+    empty: '等待本案的 Agent 产物', hint: '可粘贴正文，或批量选择文件和文件夹。', action: '本机还原真实信息',
+    prerequisite: '选择已有已确认代称的项目', available: true },
 ] as const;
 
 export const recoveryHash = '#publish/recover';

@@ -1,0 +1,107 @@
+{
+  "package": {
+    "profile": "full",
+    "archiveBytes": 481521119,
+    "sha256": "8C1EB32C84187DDBDD8C8247BD8A87453F68580FCB068562F161633CF9F9EB07",
+    "buildFilesVerified": {
+      "out/main": 4,
+      "out/native": 5,
+      "out/preload": 1,
+      "out/renderer": 5,
+      "python-core/desensitizer_core": 63
+    }
+  },
+  "selfCheck": {
+    "declaredEntries": 16539,
+    "declaredBytes": 1202941575,
+    "countedEntries": 16539,
+    "countedBytes": 1202941575,
+    "verifiedEntries": 16538,
+    "missingEntries": 0,
+    "mismatchedEntries": 0,
+    "manifestBytes": 4150773
+  },
+  "runtime": {
+    "python": "Python 3.12.10",
+    "electron": "v44.1.1"
+  },
+  "desktop": {
+    "session": 1,
+    "elevated": false
+  },
+  "inputs": "两个合成案件，均从成品窗口导入、复核和发布。",
+  "activeCase": {
+    "stage": "verified",
+    "restarted": true,
+    "guides": [
+      "import",
+      "recognize",
+      "review",
+      "publish",
+      "restore"
+    ],
+    "safePages": 0,
+    "exportedDocuments": 2,
+    "verifiedFiles": 5,
+    "replacements": 5,
+    "originalTerms": 4,
+    "remainingOriginalTerms": 0,
+    "exportMatchesReviewedBytes": true,
+    "mergedExportHits": 3,
+    "activeCasePreselected": true,
+    "pasteReplacements": 3,
+    "clipboardVerified": true,
+    "ambiguousPreserved": true,
+    "unknownPreserved": true,
+    "blockedAgentDescendant": true,
+    "returnedToExport": true
+  },
+  "otherCase": {
+    "stage": "verified",
+    "safePages": 0,
+    "exportedDocuments": 1,
+    "verifiedFiles": 4,
+    "replacements": 1,
+    "originalTerms": 1,
+    "remainingOriginalTerms": 0,
+    "exportMatchesReviewedBytes": true
+  },
+  "historicalBatch": {
+    "stage": "verified",
+    "historyProjects": 2,
+    "pasteWithoutOpeningWorkspace": true,
+    "dialogStage": "output",
+    "multiSelect": {
+      "files": 3,
+      "privateDirectorySelections": 1,
+      "matchedOccurrences": 6,
+      "ambiguousTypes": 1,
+      "unmatchedTypes": 1,
+      "exactBodies": 3,
+      "unchangedOriginals": 3
+    },
+    "blockedWrites": 0,
+    "crossCaseWarning": {
+      "title": "请核对复敏项目",
+      "message": "检测到 1 种代称，在当前所选项目中均未命中。可能选错了项目，请核对案件代号。",
+      "choice": "跳过，核对项目",
+      "skipped": 1,
+      "matches": 0,
+      "unmatchedTypes": 1,
+      "writes": 0,
+      "leakedOriginals": 0
+    },
+    "folder": {
+      "supportedFiles": 2,
+      "exactBodies": 2,
+      "unsupportedOmitted": 1
+    },
+    "nativeChoosers": 8
+  },
+  "firstHistoryAttempt": "默认输出目录的原生对话框代选超时，尚未写入。修正测试驱动后，同一份 ZIP 和两案复跑历史批量阶段通过。",
+  "historyTest": {
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0
+  }
+}

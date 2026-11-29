@@ -12,6 +12,10 @@ T02.2 导入动作仅处理当前活动工作区，返回材料 UUID、名称、
 
 ## 前端调用
 
+步骤 05 使用 `window.caseRestore.request`。只读动作 `list-cases` 返回本机合法工作区的 ID、案件代号、创建及更新时间、复敏状态和已确认代称种数。选案只影响步骤 05。每次复敏均由主进程按所选 ID 重新核验案件存储与映射。需要解锁映射或迁移旧案时，用户可显式打开该项目。工作区桥的 `open-registered` 动作只接受项目 ID，复用打开工作区的会话切换和任务回收流程。
+
+文件输入动作 `batch-files` 与 `batch-folder` 通过原生选择器取文件和私有输出目录。每份报告只返回源文件名、输出文件名、成功还原处数、歧义和未匹配种数、处理状态与安全错误码。粘贴模式的 `text` 返回用户主动要求在本机查看的还原正文，`save-text` 返回新文件名。字段与长度约束见[复敏契约](../desktop/shared/artifact-restore-contract.ts)。
+
 推荐使用 `desktop/renderer/src/ipc.ts` 的客户端；AbortSignal 留在 Renderer 内，转换为普通取消消息，不跨 contextBridge 传递。
 
 ```ts

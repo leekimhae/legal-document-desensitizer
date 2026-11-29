@@ -17,61 +17,237 @@
           "const": true
         },
         "result": {
-          "type": "object",
-          "properties": {
-            "restoredText": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 1048576
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "restoredText": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1048576
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "count": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991
-            },
-            "unmatched": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 3,
-                "maxLength": 40
-              }
-            },
-            "ambiguous": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 3,
-                "maxLength": 40
-              }
-            },
-            "savedPath": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 },
-                {
-                  "type": "null"
+                "unmatched": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 40
+                  }
+                },
+                "ambiguous": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 40
+                  }
+                },
+                "savedPath": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255,
+                      "pattern": "^[^\\\\/:]+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
-              ]
+              },
+              "required": [
+                "restoredText",
+                "count",
+                "unmatched",
+                "ambiguous",
+                "savedPath"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "cases": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "workspaceId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      },
+                      "caseLabel": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "allOf": [
+                          {
+                            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+                          },
+                          {
+                            "pattern": "^(?!.*(?:[a-z]:[\\\\/]|\\\\\\\\|^\\/)).+$"
+                          }
+                        ]
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "ready",
+                          "empty",
+                          "needs-unlock",
+                          "needs-migration"
+                        ]
+                      },
+                      "tokenCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "workspaceId",
+                      "caseLabel",
+                      "updatedAt",
+                      "createdAt",
+                      "status",
+                      "tokenCount"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "cases"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "files": {
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255,
+                        "pattern": "^[^\\\\/:]+$"
+                      },
+                      "outputName": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 255,
+                            "pattern": "^[^\\\\/:]+$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "ambiguousCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "unmatchedCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "success",
+                          "skipped",
+                          "failed"
+                        ]
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "INVALID_REQUEST",
+                              "INVALID_RESPONSE",
+                              "CASE_CHANGED",
+                              "CANCELLED",
+                              "BUSY",
+                              "REVIEW_REQUIRED",
+                              "UNLOCK_REQUIRED",
+                              "MIGRATION_REQUIRED",
+                              "MAPPING_INVALID",
+                              "AGENT_DIRECTORY",
+                              "INPUT_READ",
+                              "INPUT_FORMAT",
+                              "OUTPUT_EXISTS",
+                              "OUTPUT_WRITE",
+                              "CASE_UNAVAILABLE",
+                              "FILE_ERROR",
+                              "FILE_LIMIT",
+                              "BATCH_LIMIT",
+                              "NO_FILES",
+                              "MATCH_WARNING"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "sourceName",
+                      "outputName",
+                      "count",
+                      "ambiguousCount",
+                      "unmatchedCount",
+                      "status",
+                      "code"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false
             }
-          },
-          "required": [
-            "restoredText",
-            "count",
-            "unmatched",
-            "ambiguous",
-            "savedPath"
-          ],
-          "additionalProperties": false
+          ]
         }
       },
       "required": [
@@ -117,6 +293,7 @@
                 "BUSY",
                 "REVIEW_REQUIRED",
                 "UNLOCK_REQUIRED",
+                "MIGRATION_REQUIRED",
                 "MAPPING_INVALID",
                 "AGENT_DIRECTORY",
                 "INPUT_READ",
@@ -125,7 +302,10 @@
                 "OUTPUT_WRITE",
                 "CASE_UNAVAILABLE",
                 "FILE_ERROR",
-                "FILE_LIMIT"
+                "FILE_LIMIT",
+                "BATCH_LIMIT",
+                "NO_FILES",
+                "MATCH_WARNING"
               ]
             },
             "message": {

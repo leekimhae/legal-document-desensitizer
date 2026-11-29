@@ -130,6 +130,14 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
           if (!paths?.length) { cancelled = true; imports = await listImports(store, active.workspaceId, alive); }
           else imports = await importSelected(store, active.workspaceId, paths, alive);
         }
+      } else if (input.action === 'open-registered') {
+        // A user explicitly enters recovery or migration for a listed case.
+        // Validate its registered storage before the normal open/recovery path.
+        await store.restoreContext(input.workspaceId);
+        if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
+        const opened = await store.open(input.workspaceId);
+        if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
+        active = opened;
       } else {
         const selected = await choose(input.action);
         if (!alive()) return workspaceFailure(id, 'FORBIDDEN');

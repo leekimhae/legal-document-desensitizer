@@ -32,15 +32,29 @@ window.caseWorkspace={request:async(input:any)=>{
 }};
 (window as any).caseActions={request:()=>{throw Error('legacy business channel reached');}};
 (window as any).caseRelease={request:()=>{throw Error('legacy release channel reached');}};
+const restoreCalls: string[]=[];
+window.caseRestore={request:async input=>{
+  restoreCalls.push(input.action);
+  if(input.action!=='list-cases')throw Error('Unexpected legacy restore action');
+  return {protocolVersion:1,requestId:input.requestId,ok:true,result:{cases:[{workspaceId:old.workspaceId,caseLabel:old.caseLabel,
+    createdAt:'2026-11-27T01:00:00.000Z',updatedAt:'2026-11-28T01:00:00.000Z',status:'needs-migration',tokenCount:0}]}};
+}};
 const root=createRoot(document.getElementById('root')!);
 function render(){root.render(mode==='app'?<App/>:<MigrationPanel workspace={current} disabled={false} onBusyChange={()=>{}} onWorkspaceChange={value=>{current=value as typeof next;render();}}/>);}
 async function run(){
   render();await wait(()=>document.body.textContent?.includes('旧格式工作区 · 只读'));
   for(const hash of ['#import','#recognize','#review','#publish','#restore','#publish/recover']){
     location.hash=hash;await wait(()=>document.querySelector('main')?.dataset.stage===hash.slice(1).split('/')[0]);
-    check(!document.querySelector('[data-release-panel], [data-artifact-restore]'),'legacy release or restore panel is mounted');
+    check(!document.querySelector('[data-release-panel]'),'legacy release panel is mounted');
+    if(hash==='#restore'){
+      await wait(()=>document.querySelector('[data-restore-case]:checked'));
+      check((document.querySelector('[data-restore-case]:checked') as HTMLInputElement)?.value===old.workspaceId,'legacy case is not preselected');
+      check(!!document.querySelector('[data-action="open-restore-migration"]'),'legacy case cannot reach migration');
+      check((document.querySelector('[data-action="restore-text"]') as HTMLButtonElement)?.disabled,'legacy restore is actionable');
+    }
   }
   check(calls.every(call=>call.action==='status'),'legacy stage navigation sent business work');
+  check(restoreCalls.every(action=>action==='list-cases'),'legacy stage navigation ran a restore');
   phase='standalone-panel';mode='panel';render();await wait(()=>!document.querySelector('main')&&button('校验旧工作区与历史'));
   const migrate=()=>button('选择目标并创建迁移副本');check(migrate().disabled,'migration must require preview and confirmation');
   phase='inspect';button('校验旧工作区与历史').click();await wait(()=>document.body.textContent?.includes(view.sourceDigest));

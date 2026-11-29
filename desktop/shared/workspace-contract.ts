@@ -42,6 +42,7 @@ const errorSchema = z.union((Object.keys(workspaceMessages) as WorkspaceErrorCod
 const base = { protocolVersion: z.literal(1), requestId: uuidSchema };
 export const workspaceRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...base, action: z.literal('create'), caseLabel: caseLabelSchema }),
+  z.strictObject({ ...base, action: z.literal('open-registered'), workspaceId: uuidSchema }),
   z.strictObject({ ...base, action: z.enum(['open', 'status', 'import-files', 'import-folder', 'list-imports', 'list-routes']) }),
   z.strictObject({ ...base, action: z.literal('route-material'), materialId: uuidSchema, mode: routeModeSchema, timeoutMs: z.number().int().min(1).max(840000) }),
   z.strictObject({...base,action:z.literal('route-batch'),...parsingBatchInputSchema.shape}),
@@ -81,6 +82,8 @@ export function matchesWorkspaceResponse(input: WorkspaceRequest, response: Work
     (response.cancelled?!response.migrationReceipt:!!response.migrationReceipt&&response.migrationReceipt.sourceWorkspaceId===input.workspaceId&&
       response.migrationReceipt.targetWorkspaceId===response.workspace.workspaceId);
   if(response.migrationView!==undefined||response.migrationReceipt)return false;
+  if (input.action === 'open-registered') return !response.cancelled && !response.imports && !response.route &&
+    !response.routes && response.workspace?.workspaceId === input.workspaceId;
   if (input.action === 'route-material') return !!response.workspace && !response.cancelled && !response.routes && !response.imports &&
     !!response.route && response.route.workspaceId === response.workspace.workspaceId && response.route.materialId === input.materialId && response.route.mode === input.mode;
   if (input.action === 'list-routes') return !!response.workspace && !response.cancelled && !response.route && !response.imports &&

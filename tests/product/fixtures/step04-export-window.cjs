@@ -9,7 +9,9 @@ const { app, dialog, nativeImage } = require('electron');
 const { publicDocumentPath, verifyReviewedBytes } = require('./step04-text-proof.cjs');
 
 const [base, install, mode, phase] = process.argv.slice(2);
-const aliases = mode === 'aliases' ? require('./aliases-restore-journey.cjs') : null;
+const aliases = mode === 'aliases' && phase !== 'foreign' ? require('./aliases-restore-journey.cjs') : null;
+const history = phase === 'history' ? require('./step05-history.cjs') : null;
+const publishParent = join(base, phase === 'foreign' ? 'other-output' : 'output');
 const result = {};
 const mark = stage => {
   result.stage = stage;
@@ -33,13 +35,15 @@ app.on('browser-window-created', (_, created) => {
   else created.hide();
   created.webContents.setBackgroundThrottling(false);
 });
-dialog.showOpenDialog = async (_, options) => {
-  if (options.title.includes('发布父目录')) return { canceled: false, filePaths: [join(base, 'output')] };
+const openDialog = dialog.showOpenDialog.bind(dialog);
+const messageBox = dialog.showMessageBox.bind(dialog);
+dialog.showOpenDialog = async (owner, options) => {
+  if (history) return history.choose(() => openDialog(owner, options), options);
+  if (options.title.includes('发布父目录')) return { canceled: false, filePaths: [publishParent] };
   if (options.buttonLabel === '打开工作区' && phase === 'reopen') return {
     canceled: false, filePaths: [join(base, 'local', 'CaseRedactor', 'workspaces', workspaceId)],
   };
   if (options.title.includes('安全导入的案件材料')) return { canceled: false, filePaths: files };
-  if (aliases) return aliases.selectInput();
   throw new Error('UNEXPECTED_DIALOG');
 };
 if (aliases) dialog.showSaveDialog = async (_, options) => aliases.selectOutput(options);
@@ -47,15 +51,18 @@ dialog.showMessageBoxSync = () => {
   assert.equal(result.stage, 'export');
   return 0;
 };
-dialog.showMessageBox = async () => ({ response: dialog.showMessageBoxSync(), checkboxChecked: false });
+dialog.showMessageBox = async (owner, options) => history
+  ? history.warn(() => messageBox(owner, options), options)
+  : ({ response: dialog.showMessageBoxSync(), checkboxChecked: false });
 const js = expression => window.webContents.executeJavaScript(expression, true);
 async function wait(expression) {
-  const deadline = Date.now() + 900_000;
+  const began = Date.now();
+  const deadline = began + (history ? 90_000 : 900_000);
   while (Date.now() < deadline) {
     if (await js(expression)) return;
     const alertCode = await js("(()=>{const el=document.querySelector('.workspace [role=alert]');" +
       "return el && (el.textContent.match(/\\b[A-Z][A-Z_]{2,}\\b/u)?.[0] || 'UI_REFUSAL');})()");
-    if (alertCode) throw new Error(alertCode);
+    if (alertCode && Date.now() - began > 1000) throw new Error(alertCode);
     await delay(150);
   }
   throw new Error('UI_TIMEOUT');
@@ -123,7 +130,7 @@ async function verifyScanPixels(version, entries) {
 
 async function verifyFiles(preview) {
   const pointer = (await ask('caseRelease', 'release.status')).current;
-  const version = join(base, 'output', '02_Agent脱敏材料', 'versions', pointer.releaseId);
+  const version = join(publishParent, '02_Agent脱敏材料', 'versions', pointer.releaseId);
   const manifestBytes = await readFile(join(version, 'manifest.json'));
   assert.equal(hash(manifestBytes), pointer.manifestSha256);
   const entries = JSON.parse(manifestBytes).entries;
@@ -201,17 +208,28 @@ async function verifyFiles(preview) {
   result.remainingOriginalTerms = residual;
   result.exportMatchesReviewedBytes = true;
   if (mode === 'mixed') await verifyScanPixels(version, entries);
+  if (phase === 'foreign') {
+    const [token] = publishedTexts[0].match(/【[^】]+】/gu) ?? [];
+    assert.ok(token && replacements === 1);
+    writeFileSync(join(base, 'foreign.json'), JSON.stringify({ workspaceId, token }));
+  }
   if (aliases) await aliases.verifyRestore({ js, click, wait, mark, window, base, install, result }, publishedTexts);
 }
 
 async function run() {
-  files = (await readdir(join(base, 'input'))).map(file => join(base, 'input', file));
+  const input = join(base, phase === 'foreign' ? 'other-input' : 'input');
+  files = (await readdir(input)).map(file => join(input, file));
   mark('create');
   await import(pathToFileURL(join(install, 'out/main/index.js')).href);
   const deadline = Date.now() + 60_000;
   while (Date.now() < deadline && (!window || !window.webContents.getURL().includes('index.html') || window.webContents.isLoading())) await delay(100);
   assert.ok(window && window.webContents.getURL().includes('index.html'));
   await wait("!!document.querySelector('#case-label')");
+  if (history) {
+    await history.verify({ js, click, wait, mark, window, base, install, result });
+    mark('verified');
+    return;
+  }
   if (phase === 'reopen') {
     const saved = JSON.parse(await readFile(join(base, 'saved.json'), 'utf8'));
     workspaceId = saved.workspaceId;
@@ -225,7 +243,8 @@ async function run() {
     else await require('./step03-manual-journey.cjs').verifyRestored({ js, click, wait, mark }, saved.alias);
     result.restarted = true;
   } else {
-    await js("(()=>{const i=document.querySelector('#case-label');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'步骤四验证');i.dispatchEvent(new Event('input',{bubbles:true}));})()");
+    const label = phase === 'foreign' ? '复敏对照乙案' : '步骤四验证';
+    await js("(()=>{const i=document.querySelector('#case-label');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i," + JSON.stringify(label) + ");i.dispatchEvent(new Event('input',{bubbles:true}));})()");
     await click('[data-action=create-workspace]');
     await wait("!!document.querySelector('.workspace-summary small[title]')");
     workspaceId = await js("document.querySelector('.workspace-summary small').title");
@@ -291,11 +310,16 @@ async function run() {
   mark('verified');
 }
 
-run().then(() => app.quit()).catch(error => {
+run().then(() => app.quit()).catch(async error => {
   // Only the stage and a short code may leave a private case.
   result.error = /^[A-Z_]+$/u.test(error.message) ? error.message : 'ASSERTION_FAILED';
-  result.location = error.stack?.split('\n').filter(line => /(?:^|[/\\])(?:journey|aliases-restore-journey|step03-manual-journey)\.cjs:/u.test(line))
+  result.location = error.stack?.split('\n').filter(line => /(?:^|[/\\])(?:journey|aliases-restore-journey|step05-history|step03-manual-journey)\.cjs:/u.test(line))
     .slice(0, 2).map(line => line.match(/:(\d+):(\d+)\)?$/u)?.[1]);
+  if (history) {
+    // The synthetic history scenario displays the contract's fixed Chinese errors.
+    const message = await js("document.querySelector('[data-restore-error]')?.textContent").catch(() => null);
+    if (message && /^[\p{Script=Han}A-Za-z0-9 _.,。；，（）及、-]{1,180}$/u.test(message)) result.restoreError = message;
+  }
   mark(result.stage);
   app.exit(1);
 });

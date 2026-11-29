@@ -1,7 +1,7 @@
 import { app, dialog, type BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
-import { workspaceChannel, workspaceFailure } from '../../shared/workspace-contract.ts';
+import { workspaceChannel, workspaceFailure, workspaceRequestSchema } from '../../shared/workspace-contract.ts';
 import { isTrustedDocumentUrl, isTrustedSender } from '../ipc/sender.ts';
 import { WorkspaceStore } from './workspace-store.ts';
 import { createWorkspaceController, withStartupRecovery, type WorkspaceController } from './workspace-controller.ts';
@@ -74,7 +74,10 @@ export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, s
     const start = generation;
     const alive = () => !contents.isDestroyed() && generation === start;
     const action = (raw as { action?: unknown } | null)?.action;
-    if (!session || (action !== 'create' && action !== 'open'&&action!=='migration.run')) return await controller.handle(raw, alive);
+    if (!session || (action !== 'create' && action !== 'open' && action !== 'open-registered' && action !== 'migration.run'))
+      return await controller.handle(raw, alive);
+    if (action === 'open-registered' && !workspaceRequestSchema.safeParse(raw).success)
+      return workspaceFailure(correlationId(raw), 'INVALID_REQUEST');
     if(action==='migration.run'&&(raw as {workspaceId?:unknown}).workspaceId!==session.snapshot().workspaceId)
       return workspaceFailure(correlationId(raw),'WORKSPACE_CONFLICT');
     // Step 0 before anything else: refuse new writes while the old case is being

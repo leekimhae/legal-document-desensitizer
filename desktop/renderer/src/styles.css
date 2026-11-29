@@ -1162,7 +1162,35 @@ a:focus-visible {
 .artifact-restore .restore-modes { padding: 3px; border-radius: 15px; background: #eef3f5; }
 .artifact-restore button { font: inherit; line-height: 1.4; padding: .45em .95em; }
 .artifact-restore .restore-modes button { border: 1px solid transparent; background: transparent; color: var(--soft-deep); }
+.artifact-restore .restore-modes button[aria-pressed="true"] { background: #fff; border-color: var(--soft-line); }
+.artifact-restore .restore-case-heading { display: flex; width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5em; }
+.artifact-restore :is(h2, h3) { margin: 0; }
+.artifact-restore .restore-case-list {
+  display: grid; align-content: start; width: 100%; max-height: 16em; overflow-y: auto;
+  border: 1px solid var(--soft-line); border-radius: 10px;
+}
+.artifact-restore .restore-case {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4em .7em; padding: .6em .75em;
+  font-weight: normal; cursor: pointer;
+}
+.artifact-restore .restore-case + .restore-case { border-top: 1px solid var(--soft-line); }
+.artifact-restore .restore-case:has(input:checked) { background: #e9f3f4; box-shadow: inset 3px 0 #287078; }
+.artifact-restore .restore-case input { width: 1.1em; height: 1.1em; margin: 0; accent-color: #25636c; }
+.artifact-restore .restore-case-copy { flex: 1 1 10em; min-width: 0; display: grid; }
+.artifact-restore .restore-case-copy small { color: var(--soft-muted); }
+.artifact-restore .restore-case-state { color: var(--soft-muted); font-size: .88em; }
+.artifact-restore .restore-case-state[data-state="ready"] { color: #215d45; }
+.artifact-restore .restore-case-state[data-state="needs-unlock"] { color: #805211; }
 .artifact-restore .restore-result { display: grid; gap: .65em; width: 100%; padding-top: .9em; border-top: 1px solid var(--soft-line); }
+.artifact-restore { grid-template-columns: minmax(0, 1fr); }
+.artifact-restore .restore-result { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.artifact-restore .restore-report-scroll { overflow-x: auto; }
+.artifact-restore table { width: 100%; min-width: 34em; border-collapse: collapse; text-align: left; font-size: .9em; }
+.artifact-restore :is(th, td) { padding: .45em .6em; border-bottom: 1px solid var(--soft-line); }
+.artifact-restore thead { background: #eef3f5; }
+.artifact-restore tbody small { display: block; max-width: 18em; }
+.artifact-restore [data-status="skipped"] td:last-child { color: #805211; }
+.artifact-restore [data-status="failed"] td:last-child { color: #79252f; }
 .artifact-restore .restore-result [data-restore-count] { color: var(--soft-deep); font-weight: 600; }
 .artifact-restore .restore-result :is([data-restore-unmatched], [data-restore-ambiguous]) { color: #86531a; }
 .review-workbench {

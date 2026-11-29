@@ -76,10 +76,10 @@ export function App(): React.JSX.Element {
   const [regionBusy, setRegionBusy] = useState(false);
   const [releaseBusy, setReleaseBusy] = useState(false);
   const [restoreBusy, setRestoreBusy] = useState(false);
+  const [restoreCaseLabel, setRestoreCaseLabel] = useState<string | null>(null);
   const unlockDraft = useRef<{ workspaceId: string; text: string; mode: 'file' | 'text' } | null>(null);
   const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
   const workspaceId = workspace?.workspaceId;
-  useEffect(() => { setWorkspaceToolsOpen(!workspaceId); }, [workspaceId]);
   useEffect(() => {
     // Keep failures and cancellation feedback visible after an operation finishes.
     if (workspaceBusy || migrationBusy) setWorkspaceToolsOpen(true);
@@ -93,8 +93,10 @@ export function App(): React.JSX.Element {
   const workspaceChannelBusy = useSyncExternalStore(subscribeWorkspaceRequests, workspaceRequestsInFlight) > 0;
   const hash = useSyncExternalStore(subscribeRoute, routeSnapshot);
   const stage = stageFromHash(hash);
+  const showWorkspaceSetup = (!workspaceId && stage.id !== 'restore') || (stage.id === 'import' && workspace?.storageFormat === 'legacy-v1');
+  useEffect(() => { setWorkspaceToolsOpen(showWorkspaceSetup); }, [workspaceId, showWorkspaceSetup]);
   useEffect(() => {
-    if (hash !== recoveryHash || unlockDraft.current?.workspaceId !== workspaceId) unlockDraft.current = null;
+    if ((hash !== recoveryHash && hash !== '#restore') || unlockDraft.current?.workspaceId !== workspaceId) unlockDraft.current = null;
   }, [hash, workspaceId]);
   const wideGuide = useSyncExternalStore(subscribeGuideLayout, wideGuideSnapshot);
   const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);
@@ -102,7 +104,7 @@ export function App(): React.JSX.Element {
   const operationBusy = workspaceBusy || migrationBusy || importBusy || recognitionBusy ||
     caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy ||
     releaseBusy || restoreBusy || workspaceChannelBusy;
-  const caseLabel = workspace?.caseLabel ?? '未打开案件';
+  const caseLabel = stage.id === 'restore' ? restoreCaseLabel ?? '尚未选择' : workspace?.caseLabel ?? '未打开案件';
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStage = useRef(stage);
   useEffect(() => {
@@ -155,7 +157,7 @@ export function App(): React.JSX.Element {
           <div className="board-cards">
             <div className="stat-card">
               <span className="stat-icon" aria-hidden="true" />
-              <div><small>当前案件</small><strong data-board-case title={caseLabel}>{caseLabel}</strong></div>
+              <div><small>{stage.id === 'restore' ? '复敏项目' : '当前案件'}</small><strong data-board-case title={caseLabel}>{caseLabel}</strong></div>
             </div>
             <div className="stat-card">
               <span className="stat-icon" aria-hidden="true" />
@@ -215,13 +217,21 @@ export function App(): React.JSX.Element {
             </>} /> : null}
           {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel key={workspaceId} workspace={workspace}
             openRecovery={hash === recoveryHash} onBusyChange={setReleaseBusy} disabled={operationBusy} /> : null}
-          {stage.id === 'restore' && !workspaceBusy ? <ArtifactRestorePanel key={workspaceId} workspaceId={workspaceId}
-            initialDraft={workspaceId && unlockDraft.current?.workspaceId === workspaceId ? unlockDraft.current : null}
-            onBusyChange={setRestoreBusy} disabled={operationBusy} onOpenRecovery={(text, mode) => {
-              if (workspaceId) unlockDraft.current = { workspaceId, text, mode };
-              window.location.hash = recoveryHash;
-            }} /> : null}
           </>:null}
+          {stage.id === 'restore' && !workspaceBusy && !migrationBusy ? <ArtifactRestorePanel key={workspaceId}
+            workspace={workspace} onSelectedCaseChange={setRestoreCaseLabel}
+            initialDraft={workspaceId && unlockDraft.current?.workspaceId === workspaceId ? unlockDraft.current : null}
+            onBusyChange={setRestoreBusy} disabled={operationBusy} onOpenProject={(opened, target, text, mode) => {
+              setWorkspace(opened);
+              if (window.location.hash !== '#restore') return;
+              if (target === 'unlock') {
+                unlockDraft.current = { workspaceId: opened.workspaceId, text, mode };
+                window.location.hash = recoveryHash;
+              } else {
+                setWorkspaceToolsOpen(true);
+                window.location.hash = '#import';
+              }
+            }} /> : null}
           <nav className="stage-navigation step-footer" aria-label="步骤切换" data-step-footer>
             {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link" data-action="previous-stage">← {stepNumber(index)} {stages[index - 1].label}</a> : <span />}
             {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="primary-button step-footer-link" data-action="next-stage">下一步：{stepNumber(index + 2)} {stages[index + 1].label} →</a> : <span />}

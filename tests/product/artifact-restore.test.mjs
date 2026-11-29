@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, mkdir, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { assertRestoreDestination, defaultRestorePath, readArtifact, restoreArtifactText, restoreErrorCode,
+import { basename, join } from 'node:path';
+import { collectArtifactFolder, restoreArtifactBatch } from '../../desktop/electron/restore/batch.ts';
+import { assertRestoreDestination, defaultRestorePath, preflightArtifactText, readArtifact, restoreArtifactText, restoreErrorCode,
   saveRestoredText, verifiedRecoveredPairs } from '../../desktop/electron/restore/artifact.ts';
 import { artifactRestoreChannel, artifactRestoreMessages, artifactRestoreRequestSchema, createArtifactRestoreBridge } from '../../desktop/shared/artifact-restore-contract.ts';
 
@@ -117,4 +119,149 @@ test('encrypted-only case needs existing passphrase recovery and cannot use a lo
     await writeFile(join(parent,'04_审计与恢复','recovered-mapping.json'),JSON.stringify({caseId:workspaceId,records:[]}));
     await assert.rejects(verifiedRecoveredPairs(broker,parent,workspaceId,'a'.repeat(64),[]));
   } finally { await broker.close(); }
+});
+
+test('the wrong-case threshold uses token kinds and never includes the originals in warnings', () => {
+  const pairs = [['【人名1】', '样例已匹配姓名'], ['【企业1】', '样例企业甲'], ['【企业1】', '样例企业乙']];
+  function warning(text) { return preflightArtifactText(text, pairs).warning; }
+  assert.match(warning('【人名2】【人名2】'), /1 种.*均未命中.*选错/u);
+  const highMiss = warning('【人名1】'.repeat(16) + '【人名2】【人名3】【人名4】【人名5】');
+  assert.match(highMiss, /5 种.*4 种.*选错/u);
+  assert.doesNotMatch(highMiss, /样例|【/u);
+  assert.equal(warning('【人名1】【人名2】【人名3】【人名4】'), null);
+  assert.equal(warning('【企业1】【人名1】'), null);
+  assert.equal(warning('普通正文【标题】'), null);
+});
+
+async function batchFixture(t) {
+  const root = await mkdtemp(join(tmpdir(), 'step05-batch-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const publishRoot = join(root, '02_Agent脱敏材料'), input = join(publishRoot, 'output', 'stage3');
+  const outputDirectory = join(root, '律师私存');
+  await mkdir(input, { recursive: true });
+  await mkdir(outputDirectory);
+  const pairs = [['【人名1】', '合成姓名甲'], ['【客户1】', '合成客户一'], ['【客户1】', '合成客户二']];
+  const options = { files: [], publishRoot, outputDirectory, installRoot: process.cwd(), pairs, check() {},
+    async confirmMismatch() { throw new Error('Unexpected mismatch prompt'); } };
+  return { root, input, options };
+}
+
+function writeWordFixture(path) {
+  const script = [
+    'import sys, zipfile',
+    'with zipfile.ZipFile(sys.argv[1], "w") as archive:',
+    '    archive.writestr("[Content_Types].xml", "<Types/>")',
+    '    archive.writestr("_rels/.rels", "<Relationships/>")',
+    '    archive.writestr("word/document.xml", \'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Word：【人</w:t></w:r><w:r><w:t>名1】、【客户1】</w:t></w:r></w:p></w:body></w:document>\')',
+  ].join('\n');
+  execFileSync(join(process.cwd(), '.runtime', 'python', 'python.exe'), ['-I', '-B', '-c', script, path], { windowsHide: true });
+}
+
+test('batch reads three formats, continues past bad files, and only writes private new files', async t => {
+  const { root, input, options } = await batchFixture(t);
+  const files = [join(input, '建议.md'), join(root, '记录.txt'), join(input, '表单.docx'),
+    join(input, '坏文件.docx'), join(root, '已有.txt'), join(input, '别案.txt')];
+  await writeFile(files[0], '# 【人名1】\r\n【客户1】【客户1】【人名77】\r\n');
+  await writeFile(files[1], 'TXT：【人名1】/【人名1】');
+  writeWordFixture(files[2]);
+  await writeFile(files[3], 'bad docx');
+  await writeFile(files[4], '保持【人名1】');
+  await writeFile(files[5], '这是另一起案件的【异名99】和【案件88】。');
+  const existing = join(options.outputDirectory, '已有-复敏.txt');
+  await writeFile(existing, '保留已有文件');
+  const before = await Promise.all(files.map(file => readFile(file)));
+  const warnings = [];
+  const rows = await restoreArtifactBatch({ ...options, files, async confirmMismatch(name, message) {
+    warnings.push({ name, message }); return false;
+  } });
+  assert.deepEqual(rows.map(row => row.sourceName), files.map(file => basename(file)));
+  assert.deepEqual(rows.map(row => [row.status, row.code, row.count, row.ambiguousCount, row.unmatchedCount]), [
+    ['success', null, 1, 1, 1], ['success', null, 2, 0, 0], ['success', null, 1, 1, 0],
+    ['failed', 'INPUT_FORMAT', 0, 0, 0], ['skipped', 'OUTPUT_EXISTS', 0, 0, 0], ['skipped', 'MATCH_WARNING', 0, 0, 2],
+  ]);
+  const expected = ['# 合成姓名甲\r\n【客户1】【客户1】【人名77】\r\n', 'TXT：合成姓名甲/合成姓名甲', 'Word：合成姓名甲、【客户1】'];
+  for (const [index, row] of rows.slice(0, 3).entries()) {
+    assert.ok(row.outputName);
+    assert.equal(await readFile(join(options.outputDirectory, row.outputName), 'utf8'), expected[index]);
+  }
+  assert.equal(rows[2].outputName, '表单-复敏.md');
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0].name, '别案.txt');
+  assert.match(warnings[0].message, /2 种.*均未命中.*选错/u);
+  assert.doesNotMatch(JSON.stringify([rows, warnings]), /合成姓名甲|合成客户|另一起案件|【异名/u);
+  assert.deepEqual(await Promise.all(files.map(file => readFile(file))), before);
+  assert.equal(await readFile(existing, 'utf8'), '保留已有文件');
+  assert.equal((await readdir(options.outputDirectory)).length, 4);
+  let confirmations = 0;
+  const [confirmed] = await restoreArtifactBatch({ ...options, files: [files[5]], async confirmMismatch(name) {
+    assert.equal(name, basename(files[5])); confirmations++; return true;
+  } });
+  assert.equal(confirmations, 1);
+  assert.equal(confirmed.status, 'success');
+  assert.equal(confirmed.count, 0);
+  assert.equal(confirmed.unmatchedCount, 2);
+  assert.deepEqual(await readFile(join(options.outputDirectory, confirmed.outputName)), before[5]);
+});
+
+test('folder collection refuses linked roots and omits unsupported or linked descendants', async t => {
+  const { input, root, options } = await batchFixture(t);
+  const nested = join(input, '深一层'), outside = join(root, '独立目录'), link = join(input, '链接');
+  await mkdir(nested); await mkdir(outside);
+  await writeFile(join(nested, '可选.MD'), '【人名1】');
+  await writeFile(join(input, '可选.txt'), '【人名1】');
+  await writeFile(join(input, '档案.pdf'), '忽略');
+  await writeFile(join(outside, '链接目标.txt'), '外部内容');
+  await symlink(outside, link, 'junction');
+  assert.deepEqual(await collectArtifactFolder(input), [join(nested, '可选.MD'), join(input, '可选.txt')].sort());
+  await assert.rejects(collectArtifactFolder(link));
+  const rows = await restoreArtifactBatch({ ...options, files: [join(link, '链接目标.txt')] });
+  assert.equal(rows[0].status, 'failed');
+  assert.deepEqual(await readdir(options.outputDirectory), []);
+  await symlink(options.outputDirectory, join(root, '链接输出'), 'junction');
+  await assert.rejects(restoreArtifactBatch({ ...options, outputDirectory: join(root, '链接输出'), files: [join(input, '可选.txt')] }));
+  assert.deepEqual(await readdir(options.outputDirectory), []);
+});
+
+test('forbidden output at the root or below another case writes zero files', async t => {
+  const { input, root, options } = await batchFixture(t);
+  const files = [join(root, '合成.txt')];
+  await writeFile(files[0], '【人名1】');
+  const other = join(root, '另案', '02_Agent脱敏材料', 'output');
+  await mkdir(other, { recursive: true });
+  for (const destination of [options.publishRoot, input, other]) {
+    const before = await readdir(destination);
+    await assert.rejects(restoreArtifactBatch({ ...options, files, outputDirectory: destination }), { code: 'AGENT_DIRECTORY' });
+    assert.deepEqual(await readdir(destination), before);
+  }
+  await assert.rejects(restoreArtifactBatch({ ...options, files: Array(65).fill(files[0]) }), { code: 'BATCH_LIMIT' });
+  assert.deepEqual(await readdir(options.outputDirectory), []);
+});
+
+test('case-list and batch IPC accept only safe metadata and do not accept paths from the renderer', async () => {
+  const envelope = { protocolVersion: 1, requestId: crypto.randomUUID() }, workspaceId = crypto.randomUUID();
+  const list = { ...envelope, action: 'list-cases' }, batch = { ...envelope, workspaceId, action: 'batch-folder' };
+  const now = new Date().toISOString();
+  const summary = { workspaceId, caseLabel: '甲案', updatedAt: now, createdAt: now, status: 'ready', tokenCount: 3 };
+  const report = { sourceName: '合成.txt', outputName: '合成-复敏.txt', count: 2, ambiguousCount: 0, unmatchedCount: 1,
+    status: 'success', code: null };
+  let result = { cases: [summary] };
+  const bridge = createArtifactRestoreBridge(async () => ({ ...envelope, ok: true, result }));
+  assert.deepEqual((await bridge.request(list)).result, result);
+  for (const invalid of [{ ...summary, caseRoot: 'C:/private/case' }, { ...summary, caseLabel: 'C:/private' },
+    { ...summary, original: 'synthetic-private-source' }]) {
+    result = { cases: [invalid] };
+    assert.equal((await bridge.request(list)).error.code, 'INVALID_RESPONSE');
+  }
+  result = { files: [report] };
+  assert.deepEqual((await bridge.request(batch)).result, result);
+  assert.equal((await bridge.request(list)).error.code, 'INVALID_RESPONSE');
+  for (const invalid of [{ ...report, outputName: 'C:/private/file.txt' }, { ...report, sourceName: '/source/file.md' },
+    { ...report, restoredText: 'synthetic-private-source' }]) {
+    result = { files: [invalid] };
+    assert.equal((await bridge.request(batch)).error.code, 'INVALID_RESPONSE');
+  }
+  for (const action of ['batch-files', 'batch-folder']) {
+    for (const extra of [{ files: ['C:/private'] }, { outputDirectory: 'C:/private' }, { pairs: [] }])
+      assert.equal(artifactRestoreRequestSchema.safeParse({ ...batch, action, ...extra }).success, false);
+  }
 });

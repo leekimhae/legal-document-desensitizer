@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { caseLabelSchema, workspaceSummarySchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { restoreCaseLabelSchema } from '../../shared/artifact-restore-contract.ts';
 import { atomicWrite } from './atomic-file.ts';
 import {
   PUBLISH_POINTER_NAME, PUBLISH_ROOT_INSTRUCTIONS_NAME, PUBLISH_ROOT_STRAYS,
@@ -11,7 +12,7 @@ import {
 } from '../../shared/atomic-release-contract.ts';
 import { assertDisjoint, internalDirectories, invalid, plainDirectory, readPlainFile, WorkspaceError } from './layout.ts';
 import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, removeOwned, writeRecord } from './recovery-io.ts';
-import { NativePathBroker, PathError } from '../paths/native-broker.ts';
+import { NativePathBroker, PathError, withNativePaths } from '../paths/native-broker.ts';
 import { recoverImport } from '../import/import-recovery.ts';
 import { recoverPathLease } from '../paths/path-recovery.ts';
 import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema, isPendingV2Migration,
@@ -124,6 +125,48 @@ export class WorkspaceStore {
   readonly checkpoint: (point:string)=>Promise<void>;
   constructor(internalRoot: string, appVersion: string, options: {checkpoint?:(point:string)=>Promise<void>} = {}) {
     this.internalRoot = internalRoot; this.appVersion = appVersion; this.checkpoint=options.checkpoint??(async()=>{});
+  }
+
+  /** Read registrations without opening a workspace or replaying its recovery journal. */
+  async listRestoreRegistrations() {
+    if (!await exists(this.internalRoot)) return [];
+    const broker = new NativePathBroker();
+    try {
+      const root = await plainDirectory(this.internalRoot, false, undefined, broker);
+      const ids = await readdir(root);
+      const registrations = [];
+      for (const id of ids) {
+        if (!uuidSchema.safeParse(id).success) continue;
+        try {
+          const { caseLabel, createdAt, updatedAt } = await this.restoreManifest(id, broker);
+          registrations.push({ workspaceId: id, caseLabel: restoreCaseLabelSchema.safeParse(caseLabel).success
+            ? caseLabel : `案件 ${id.slice(0, 8)}`, createdAt, updatedAt });
+        } catch { /* An unreadable registration does not hide other cases. */ }
+      }
+      return registrations.sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) ||
+        left.workspaceId.localeCompare(right.workspaceId));
+    } finally { await broker.close(); }
+  }
+
+  private async restoreManifest(id: string, broker: NativePathBroker) {
+    await this.assertLegacyQuiescent(id);
+    if (await isPendingV2Migration(broker, this.internalRoot, id)) throw new WorkspaceError('WORKSPACE_RECOVERY');
+    return this.read(id, false, broker);
+  }
+
+  async restoreContext(id: string) {
+    return withNativePaths(async broker => {
+      const manifest = await this.restoreManifest(id, broker);
+      if (manifest.schemaVersion === 1) return { legacy: true as const };
+      return { legacy: false as const, storage: await this.v2Context(id, manifest, broker) };
+    });
+  }
+
+  async inspectTransaction<T>(id: string, operation: (context: {caseRoot: string; publishRoot: string}) => Promise<T>) {
+    return exclusively(this.internalRoot, async broker => {
+      await this.assertLegacyQuiescent(id);
+      return operation(await this.businessContext(id, broker));
+    });
   }
 
   async create(publishParent: string, label: string): Promise<WorkspaceSummary> {

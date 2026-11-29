@@ -1,21 +1,15 @@
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
-const { access, mkdir, readFile, writeFile } = require('node:fs/promises');
-const { join } = require('node:path');
+const { access, readFile, writeFile } = require('node:fs/promises');
+const { basename, join } = require('node:path');
 const { clipboard } = require('electron');
 
 const first = '云桥刑事业务中心', second = '云桥全国刑事业务中心';
 const custom = '【企业77】', third = '清原科技有限公司', person = '王五';
 const get = selector => 'document.querySelector(' + JSON.stringify(selector) + ')';
 const action = name => '[data-action="' + name + '"]';
-let inputPath, outputPath;
-function selectInput() {
-  assert.ok(inputPath);
-  const path = inputPath;
-  inputPath = undefined;
-  return { canceled: false, filePaths: [path] };
-}
+let outputPath;
 function selectOutput(options) {
   assert.notEqual(outputPath, undefined);
   const path = outputPath ?? options.defaultPath;
@@ -131,7 +125,7 @@ function makeDocx(install, path, nameToken, companyToken) {
 }
 
 async function verifyRestore(io, documents) {
-  const { js, click, wait, mark, base, install, result } = io;
+  const { js, click, wait, mark, base, result } = io;
   const sample = documents.find(doc => doc.includes('被告人'));
   const tokens = sample.match(/^【企业77】。被告人(【[^】]+】)。(【[^】]+】)。$/u);
   assert.ok(tokens && tokens[1] !== tokens[2]);
@@ -142,6 +136,9 @@ async function verifyRestore(io, documents) {
   assert.equal(await js(get(action('next-stage')) + '.hash'), '#restore');
   await click(action('next-stage'));
   await wait('!!' + get('[data-artifact-restore]'));
+  const active = JSON.parse(await readFile(join(base, 'saved.json'), 'utf8')).workspaceId;
+  await wait(get('[data-restore-case="' + active + '"]') + '?.checked');
+  result.activeCasePreselected = true;
   assert.ok(!await js('!!' + get('[data-release-panel]')));
   assert.ok(!await js('!!' + get(action('next-stage'))));
   await guide(io, 'restore');
@@ -180,7 +177,8 @@ async function verifyRestore(io, documents) {
   const saved = join(base, '另存正文.txt');
   outputPath = saved;
   await click(action('save-restored-text'));
-  await wait(get('[data-restore-saved]') + '?.textContent.includes(' + JSON.stringify(saved) + ')');
+  await wait(get('[data-restore-saved]') + '?.textContent.includes(' + JSON.stringify(basename(saved)) + ')');
+  assert.ok(!(await js(get('[data-restore-saved]') + '.textContent')).includes(base));
   assert.ok((await readFile(saved, 'utf8')) === expected);
 
   mark('refuse Agent directory');
@@ -190,41 +188,7 @@ async function verifyRestore(io, documents) {
   await wait(get('[data-restore-error]') + "?.textContent.includes('02_Agent脱敏材料')");
   await assert.rejects(access(blocked), { code: 'ENOENT' });
   result.blockedAgentDescendant = true;
-  // Reading and writing via the file chooser must work with the same current case.
-  await js(get(action('restore-file-mode')) + '.click()');
-  const privateParent = join(base, 'output');
-  const publishRoot = join(privateParent, '02_Agent脱敏材料');
-  const stage = join(publishRoot, 'output', 'run-01', 'stage3');
-  await mkdir(stage, { recursive: true });
-  await mkdir(join(publishRoot, '.workbuddy'));
-  for (const ext of ['md', 'txt', 'docx']) {
-    mark('restore ' + ext);
-    const sourcePath = join(stage, 'Agent草拟-' + ext + '.' + ext);
-    if (ext === 'docx') makeDocx(install, sourcePath, tokens[1], tokens[2]);
-    else await writeFile(sourcePath, input);
-    const out = join(privateParent, 'Agent草拟-' + ext + '-复敏' + (ext === 'txt' ? '.txt' : '.md'));
-    const originalBytes = await readFile(sourcePath);
-    if (ext === 'docx') {
-      const unsafe = join(stage, '已复敏.md');
-      inputPath = sourcePath;
-      outputPath = unsafe;
-      await click(action('restore-file'));
-      await wait(get('[data-restore-error]') + "?.textContent.includes('02_Agent脱敏材料')");
-      assert.match(await js(get('[data-restore-error]') + '.textContent'), /真实信息.*私有目录/u);
-      await assert.rejects(access(unsafe), { code: 'ENOENT' });
-    }
-    inputPath = sourcePath;
-    outputPath = null; // Accept the actual default offered by the save dialog.
-    await click(action('restore-file'));
-    await wait(get('[data-restore-saved]') + '?.textContent.includes(' + JSON.stringify(out) + ')');
-    const restored = await readFile(out, 'utf8');
-    if (ext === 'docx') {
-      assert.ok(restored.includes('签字：' + person) && restored.includes('单位') && restored.includes(third));
-      assert.ok(!restored.includes('【'));
-    } else assert.ok(restored === expected);
-    assert.ok(originalBytes.equals(await readFile(sourcePath)));
-    (result.restoredFileTypes ??= []).push(ext);
-  }
+  await writeFile(join(base, 'batch-tokens.json'), JSON.stringify({ name: tokens[1], company: tokens[2] }));
   mark('return to step 04');
   assert.equal(await js(get(action('previous-stage')) + '.hash'), '#publish');
   await click(action('previous-stage'));
@@ -233,4 +197,4 @@ async function verifyRestore(io, documents) {
   result.returnedToExport = true;
 }
 
-module.exports = { guide, merge, verifyMerge, verifyRestore, selectInput, selectOutput };
+module.exports = { guide, merge, verifyMerge, verifyRestore, makeDocx, selectOutput, fill, shot };

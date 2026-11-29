@@ -144,6 +144,7 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   // refusal with no message would reach the lawyer as a bare identifier.
   ...sensitivePassphraseMessages,
   ...CASE_NEW_ERROR_MESSAGES,
+  SENSITIVE_RESCAN_REVIEW_HISTORY: '新识别结果与本案已有复核记录不同。原记录已保留。要使用新结果，请新建案件，重新导入原材料并运行识别。',
   // WB-03's three domains.  The codes are in `casePassthroughCodeSchema`
   // (they are not new), but this table is what turns a code into the sentence a
   // lawyer reads, and a refusal with no message reaches them as a bare
@@ -296,6 +297,7 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //     the clock that stamps the record.
   z.strictObject({ ...base, action: z.literal('review.decide'), workspaceId: caseWorkspaceIdSchema,
     kind: z.enum(SENSITIVE_DECISION_KINDS), rowId: sensitiveDecisionRowIdSchema,
+    scope: z.enum(['single', 'matching']).optional(),
     token: sensitiveDecisionTokenSchema.nullable().optional(),
     revokes: z.number().int().min(1).max(20_000).nullable().optional(),
     actor: sensitiveDecisionActorSchema, expectedDecisionDigest: digestSchema,

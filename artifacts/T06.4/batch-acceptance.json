@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.4",
-  "generatedAt": "2026-09-23T08:56:10.452Z",
+  "generatedAt": "2026-11-29T03:08:49.876Z",
   "batchVersion": "sensitive-batch-v1",
   "decisionsVersion": "sensitive-decisions-v2",
   "resolutionVersion": "sensitive-resolution-v1",
@@ -22,7 +22,7 @@
     {
       "id": "the-same-request-plans-the-same-scope-twice",
       "ok": true,
-      "detail": "scope 31e1dfc51a78�� planned twice"
+      "detail": "scope 31e1dfc51a78… planned twice"
     },
     {
       "id": "the-scope-names-every-occurrence-it-will-change",
@@ -72,7 +72,7 @@
     {
       "id": "the-merge-leaves-every-row-of-both-entities-with-one-token",
       "ok": true,
-      "detail": "2 occurrences of two entities carry ['������1��']"
+      "detail": "2 occurrences of two entities carry ['【姓名1】']"
     },
     {
       "id": "the-draft-shows-one-token-where-two-entities-used-to-be",
@@ -512,15 +512,16 @@
   "sourceSha256": {
     "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
     "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
-    "python-core/desensitizer_core/sensitive/batch.py": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
-    "python-core/desensitizer_core/sensitive/decisions.py": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+    "python-core/desensitizer_core/sensitive/batch.py": "0d05c25aa211b24847c1f08f8a154afe321a27bf1b22561018a04f2d07463fdc",
+    "python-core/desensitizer_core/sensitive/decisions.py": "6777cbf067f39826580309be6cd020c53f9072a236caed4977994bde896d1911",
     "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
     "python-core/tests/test_sensitive_batch.py": "196770048e47ebd228f27e2c22fd9cdb88fa2e5833c2da0bc5e23cd0c5c51453",
     "desktop/shared/batch-contract.ts": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
-    "desktop/electron/review/batch-journal.ts": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
-    "desktop/electron/review/decision-journal.ts": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
+    "desktop/shared/review-matching.ts": "b018e582bed58feac8cc5eeba170ffcbc909e908cfd0a78c82e67e938deabbc8",
+    "desktop/electron/review/batch-journal.ts": "04fa39ee2bbe057dba8054026c20d961222ec7b0bd612ea53e92bdc0ab28ec38",
+    "desktop/electron/review/decision-journal.ts": "3c5d9665eaf19af48a52197f2703b4f409e813f5eb790785124049787f42b63f",
     "tools/review/batch_harness.py": "6351e0231f422626bb7bca4a7dec9016c4ab7e0f1b815c2a27bf66d486b95d2a",
-    "tools/review/run-batch-acceptance.mjs": "47bd50f998d16048a9ee4a1079dcdaa30c8a9934d12cce7ba578e1326c593a75",
+    "tools/review/run-batch-acceptance.mjs": "a357bcd83520f57ea39e25378159b390601dd94fb7679bc4ca5f30146952ab34",
     "tools/review/export-batch-contracts.mjs": "c9ed40a9bc784995c92bc9580dc34169356f0c7f91e399ae8ea4a9246cd50166",
     "contracts/review/batch-v1.json": "bd18b49b138188f350680a35cf5e7934f8447f4334c3e4bcc8cb5ff386c6368b",
     "contracts/review/batch-journal-v1.json": "ffba27621f413406bc88394580adf5f86a709ac29ab92be211252706494c0d6f",

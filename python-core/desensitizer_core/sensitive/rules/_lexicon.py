@@ -27,10 +27,8 @@ Four kinds of evidence, matching `_evidence.py`:
     characters that cannot carry a name.  Immediately after a surname they mean
     the run is not a name at all (`向法院`, a preposition plus a common noun, is
     not the surname `向`); further right they end the name, so a name followed by
-    prose is reported at its own length.  It contains `某`, which is a special
-    case worth naming: `张某某` has *already* been anonymised by whoever wrote the
-    document, so redacting it again protects nothing and edits the text - that
-    would be a false positive, not a miss.
+    prose is reported at its own length. The legal forms 姓＋某 and 姓＋某某
+    are recognised separately from ordinary given names.
 
 The set is deliberately small and made of characters that are *not* plausible
 given-name characters.  A character that is both a common function word and a
@@ -55,8 +53,7 @@ SURNAMES = frozenset(
 COMPOUND_SURNAMES = frozenset(
     '欧阳 太史 端木 上官 司马 东方 独孤 南宫 万俟 闻人 夏侯 诸葛 尉迟 公羊 赫连 澹台 皇甫 宗政 濮阳 公冶 太叔 申屠 公孙 慕容 仲孙 钟离 长孙 宇文 司徒 鲜于 司空 闾丘 子车 亓官 司寇 巫马 公西 颛孙 壤驷 公良 漆雕 乐正 宰父 谷梁 拓跋 夹谷 轩辕 令狐 段干 百里 呼延 东郭 南门 羊舌 微生 公户 公玉 公仪 梁丘 公仲 公上 公门 公山 公坚 左丘 公伯 西门 公祖 第五 公乘 贯丘 公皙 南荣 东里 东宫 仲长 子书 子桑 即墨 达奚 褚师'.split())
 # 姓氏之后紧跟这些字，就不是姓名：法律与机关用语、单位通名、常见虚词与动词，
-# 以及「某」——写字的人已经用「张某某」把姓名匿名了，再脱敏一次既不增加保护又
-# 改动原文，属误报（幂等性）。
+# 「某」仅由姓名掩码的专门分支读取。
 #
 # 刻意**不含**「和」「为」「在」「有」「明」等既常作虚词、又是常见名用字的字：把
 # 它们当边界会把真实姓名截断，留下一个字在明文里——那是漏检，比多脱一个字严重。
@@ -85,7 +82,7 @@ ORG_SUFFIXES = (
     '出版社', '报社', '杂志社', '电视台', '广播电台', '通讯社',
     '基金会', '社会团体', '协会', '商会', '联合会', '促进会', '学会', '研究会',
     '银行', '分行', '支行', '信用社', '合作社', '分公司', '子公司', '办事处', '代表处',
-    '营业部', '中心', '集团', '公司', '企业',
+    '营业部', '中心', '集团', '公司', '企业', '事务所', '律所',
     '工厂', '商店', '商行', '酒店', '宾馆', '饭店', '超市', '商场', '市场',
     '门市部', '经营部', '服务部', '工作室', '厂',
 )

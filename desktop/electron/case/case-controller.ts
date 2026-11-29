@@ -8,9 +8,9 @@ import {
 import {
   caseScanReceiptSchema, decideSensitiveDecisions, decideSensitivePolicy, sensitiveCategoryCatalog,
   sensitivePolicySchema, sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema,
-  type SensitiveCategoryCatalog,
+  type CaseScanReceipt, type SensitiveCategoryCatalog, type SensitiveResolutionReceipt,
 } from '../../shared/sensitive-contract.ts';
-import { canonicalDecision, appendDecision, newDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
+import { canonicalDecision, appendDecision, newDecisionJournal, parseDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
 import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
 import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
@@ -355,6 +355,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         // §5.3.2 defect, and it is not a looser check that replaced it: the
         // case-level schema carries the same per-text checks for every entry.
         const receipt = caseScanReceiptSchema.parse(engine.receipt);
+        await protectReviewedGrouping(broker, caseRoot, receipt);
         // §666: `resultPayload` is the first response's closed set *verbatim* and
         // `stableDigest` is its canonical digest, so the two are computed from one
         // object.  The digest used to be taken over `receipt` while the reply was
@@ -394,9 +395,9 @@ export function createCaseController(deps: CaseControllerDeps) {
         // `caseScanReceiptSchema` carries no `scanReceiptDigest` of its own,
         // so the staleness comparison is made here, on the request side, against
         // the digest of the receipt the scan actually produced.
-        const onDisk = scanned.kind === 'none' ? null
-          : sha256(canonical(caseScanReceiptSchema.parse(scanned.container.payload)));
-        if (onDisk !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
+        const scan = scanned.kind === 'none' ? null : caseScanReceiptSchema.parse(scanned.container.payload);
+        if (!scan || sha256(canonical(scan)) !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
+        await protectReviewedGrouping(broker, caseRoot, scan);
         const policy = await readPolicyInLock(broker, caseRoot, null);
         const payload = { policy, documents, decisions: [] };
         const inputDigest = intentDigest('resolve.run', { payload, scanReceiptDigest: input.scanReceiptDigest });
@@ -406,6 +407,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           sourceSha256, secret: null,
         });
         const receipt = sensitiveResolutionReceiptSchema.parse(engine.receipt);
+        if (!regionSourceMatchesScan(policy, scan, receipt)) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
         // §666/§667: `resultPayload` is the first response's closed set verbatim
         // and `stableDigest` is *its* digest, so the two must be one object.  The
         // request's `scanReceiptDigest` used to be copied in here, which put the
@@ -432,6 +434,38 @@ export function createCaseController(deps: CaseControllerDeps) {
     return await withCaseLock(caseRoot, broker => readFreshResolutionInLock(broker, caseRoot, workspaceId));
   }
 
+  // A new detector can change the findings while all document hashes and
+  // selected categories stay the same. Historical decisions bind to those
+  // exact rows. Keep both committed receipts intact when they are in use.
+  async function groupingMismatch(broker: NativePathBroker, caseRoot: string,
+    scan: CaseScanReceipt, resolution: SensitiveResolutionReceipt) {
+    if (regionSourceMatchesScan(scan, scan, resolution)) return null;
+    const ledger = await readCaseLedger(broker, caseRoot);
+    if (!ledger.ok) throw new CaseRefusal(ledger.code);
+    const reviewActions = ['resolve.decide', 'review.decide', 'batch.apply', 'manual.apply',
+      'manual.revoke', 'review.confirm-preview', 'vault.seal'];
+    const reviewed = resolution.decisions.length > 0 || ledger.rows.some(row =>
+      row.state === 'committed' && reviewActions.includes(row.action)) ||
+      foldLedger(ledger.rows).pending.some(row => reviewActions.includes(row.action));
+    return reviewed ? 'SENSITIVE_RESCAN_REVIEW_HISTORY' : 'SENSITIVE_RESOLUTION_STALE';
+  }
+
+  async function protectReviewedGrouping(broker: NativePathBroker, caseRoot: string, scan: CaseScanReceipt) {
+    const stored = await readCommitted(broker, caseRoot, 'resolve.run');
+    if (stored.kind === 'refused') throw new CaseRefusal(stored.code);
+    if (stored.kind === 'none') return;
+    const mismatch = await groupingMismatch(broker, caseRoot, scan, sensitiveResolutionReceiptSchema.parse(stored.container.payload));
+    if (mismatch === 'SENSITIVE_RESCAN_REVIEW_HISTORY') throw new CaseRefusal(mismatch);
+  }
+
+  async function checkStoredScan(broker: NativePathBroker, caseRoot: string, resolution: SensitiveResolutionReceipt) {
+    const stored = await readCommitted(broker, caseRoot, 'scan.run');
+    if (stored.kind === 'refused') throw new CaseRefusal(stored.code);
+    if (stored.kind === 'none') return;
+    const mismatch = await groupingMismatch(broker, caseRoot, caseScanReceiptSchema.parse(stored.container.payload), resolution);
+    if (mismatch) throw new CaseRefusal(mismatch);
+  }
+
   async function readFreshResolutionInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string) {
       const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
       if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
@@ -441,6 +475,8 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
       if (scanned.kind === 'none') throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
       const scan = caseScanReceiptSchema.parse(scanned.container.payload);
+      const mismatch = await groupingMismatch(broker, caseRoot, scan, receipt);
+      if (mismatch) throw new CaseRefusal(mismatch);
       const policy = await readPolicyInLock(broker, caseRoot, null);
       const current = await caseDocuments(deps.store, workspaceId);
       const bound = new Map(receipt.documents.map((document) => [document.documentId, document.textSha256]));
@@ -491,6 +527,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         const current = sensitiveResolutionReceiptSchema.parse(committed.container.payload);
         if (sha256(canonical(current)) !== input.expectedResolutionDigest)
           throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+        await checkStoredScan(broker, caseRoot, current);
         const mentions = current.documents.flatMap((document) => document.findings)
           .map((finding) => ({ mentionId: finding.mentionId, categoryId: finding.categoryId }));
         const decided = decideSensitiveDecisions(input.decisions, mentions);
@@ -505,6 +542,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           sourceSha256, secret: null,
         });
         const receipt = sensitiveResolutionReceiptSchema.parse(engine.receipt);
+        await checkStoredScan(broker, caseRoot, receipt);
         return { inputDigest, stableDigest: sha256(canonical(receipt)), resultPayload: receipt,
           payload: receipt as unknown as Record<string, unknown> };
       },
@@ -704,7 +742,9 @@ export function createCaseController(deps: CaseControllerDeps) {
     if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
     if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REVIEW_INPUT_INVALID');
     try {
-      return buildSensitiveReviewList(sensitiveResolutionReceiptSchema.parse(resolved.container.payload));
+      const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+      await checkStoredScan(broker, caseRoot, receipt);
+      return buildSensitiveReviewList(receipt);
     } catch (error) {
       // The review contract's own code, not a wrapper: `buildSensitiveReviewList`
       // names which of its conditions failed and that name is the one the
@@ -719,6 +759,8 @@ export function createCaseController(deps: CaseControllerDeps) {
   async function verifyReviewAuditInLock(broker: NativePathBroker, caseRoot: string): Promise<void> {
     const ledger = await readLedger(broker, caseRoot);
     if (!ledger.ok) throw new CaseRefusal(ledger.code);
+    if (foldLedger(ledger.rows).pending.some(row => row.action === 'review.decide' || row.action === 'batch.apply'))
+      throw new CaseRefusal('IDEMPOTENCY_INDETERMINATE');
     const latest = [...ledger.rows].reverse().find((row) => row.state === 'committed'
       && (row.action === 'review.decide' || row.action === 'batch.apply'));
     if (!latest) return;
@@ -760,7 +802,9 @@ export function createCaseController(deps: CaseControllerDeps) {
       const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
       if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
       if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REVIEW_INPUT_INVALID');
-      return sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+      const current = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+      await checkStoredScan(broker, caseRoot, current);
+      return current;
     });
     // The text comes from the case's own imported copies, exactly as the scan's
     // input did, because `buildSensitivePreview` re-derives every occurrence's
@@ -892,14 +936,13 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function handleReviewDecide(input: Extract<CaseRequest, { action: 'review.decide' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
-    const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
+    const scopeFields = input.scope ? { scope: input.scope } : {};
     let journal: unknown = null;
     const outcome = await commitAppendFiles({
       caseRoot, action: 'review.decide', trail: DECISION_TRAIL, workspaceId: input.workspaceId,
       completableFromPartial: true,
       token: input.clientToken, requestId: input.requestId,
-      requestDigest: requestDigest('review.decide', { kind: input.kind, rowId: input.rowId,
+      requestDigest: requestDigest('review.decide', { kind: input.kind, rowId: input.rowId, ...scopeFields,
         token: input.token ?? null, revokes: input.revokes ?? null,
         expectedDecisionDigest: input.expectedDecisionDigest,
         reviewContextDigest: input.reviewContextDigest, actor: input.actor },
@@ -910,9 +953,20 @@ export function createCaseController(deps: CaseControllerDeps) {
         await journals.commit(input.workspaceId, journal);
       },
       body: async (broker, act) => {
-        await verifyReviewAuditInLock(broker, caseRoot);
+        const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+        const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
+        if (!act.reconciling) await verifyReviewAuditInLock(broker, caseRoot);
         const listing = await reviewListInLock(broker, caseRoot);
-        const base = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
+        let base = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
+        if (act.reconciling && input.scope === 'matching' && trail) {
+          // Some peer records may already be on disk. Rebuild from the head
+          // the click named; append-store independently requires the complete
+          // recomputation and every surviving byte to match the accepted intent.
+          const stored = parseDecisionJournal(trail);
+          const count = input.expectedDecisionDigest === decisionTrailDigest({ records: [] })
+            ? 0 : stored.records.findIndex(record => record.digest === input.expectedDecisionDigest) + 1;
+          base = { ...stored, records: stored.records.slice(0, count) };
+        }
         try {
           // Read-before-write, in the order the design fixes: the state the caller
           // says it read is compared against the state that is there *now*, and
@@ -930,13 +984,13 @@ export function createCaseController(deps: CaseControllerDeps) {
           journal = appendDecision(base, listing, salt, {
             rowId: input.rowId, kind: input.kind, actor: input.actor, at: act.startedAt,
             token: input.token ?? null, revokes: input.revokes ?? null,
-          });
+          }, undefined, input.scope);
           const view = replayDecisions(journal, listing, salt);
           return {
             // `inputDigest` is what this act actually read, so the listing travels in
             // it: a moved resolution must disqualify a later recomputation from
             // standing in for this act (see `provesOriginalIntent`).
-            inputDigest: intentDigest('review.decide', { rowId: input.rowId, kind: input.kind,
+            inputDigest: intentDigest('review.decide', { rowId: input.rowId, kind: input.kind, ...scopeFields,
               token: input.token ?? null, revokes: input.revokes ?? null,
               expectedDecisionDigest: input.expectedDecisionDigest,
               reviewContextDigest: input.reviewContextDigest,
@@ -979,9 +1033,6 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function handleBatchApply(input: Extract<CaseRequest, { action: 'batch.apply' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
-    const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
-    const batches = await loadBatches(input.workspaceId, 'SENSITIVE_BATCH_JOURNAL_TAMPERED');
     let nextDecisions: unknown = null;
     let nextBatches: unknown = null;
     const outcome = await commitAppendFiles({
@@ -1006,6 +1057,9 @@ export function createCaseController(deps: CaseControllerDeps) {
       body: async (broker, act) => {
         await verifyReviewAuditInLock(broker, caseRoot);
         const listing = await reviewListInLock(broker, caseRoot);
+        const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+        const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
+        const batches = await loadBatches(input.workspaceId, 'SENSITIVE_BATCH_JOURNAL_TAMPERED');
         const decisions = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
         const ledger = batches ?? newBatchJournal(listing.resolutionVersion, salt);
         try {

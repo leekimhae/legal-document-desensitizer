@@ -8,13 +8,8 @@ so each rule is built on a *definitional field* and this file pins the field
 rather than a form:
 
 ``name`` / ``account``
-    the label in front.  `张三` is a name only where the text introduces it as
-    one, because every surname character is also an ordinary word; `12345678`
-    is an account only because the text calls it one.  Both modules therefore
-    drop the candidate before the scanner sees it, and the consequence is
-    asserted here: a labelled run that the field disqualifies is **absent**, not
-    demoted - these two categories have no `-unverified` variant and no vetoed
-    candidates, because there was never a candidate to veto.
+    the role or other personal-name evidence for a person, and an account
+    label for an account number.
 ``organization`` / ``court``
     the legal-form or court suffix, plus a trade name / qualifier of a minimum
     length.
@@ -28,9 +23,7 @@ The boundary cases are the point.  A rule for an open set cannot be proven
 correct by its hits alone, so the file asserts what must *not* be claimed just as
 thoroughly: `深圳市人民政府` is not an organisation (no trade name, no legal
 form), `人民法院` on its own is not a court (that is how a judgment refers to
-itself), `深圳市` is not an address (one level), and `张某某` is not a name
-(whoever wrote the document already anonymised it, so redacting it again would
-change the text without protecting anything).
+itself), and `深圳市` is not an address (one level).
 
 Three of these assertions exist because T05.3's own self-check found the rules
 failing them: `计算机系统有限公司` was cut at `系` down to a one-character trade
@@ -49,7 +42,6 @@ sys.path.insert(0, str(REPO / 'python-core'))
 BASE = REPO / 'python-core/desensitizer_core/sensitive/rules'
 
 ENTITY_RULES = ('name', 'organization', 'court', 'case_number', 'address', 'account')
-LABEL_GATED = ('name', 'account')
 ENTITY_EVIDENCE = {'checksum': 'not-applicable', 'date': 'not-applicable', 'plan': 'not-applicable',
                    'lexicon': 'valid', 'structure': 'valid'}
 
@@ -71,9 +63,9 @@ class EntityTests(unittest.TestCase):
             self.assertEqual(module.find(text), (), text)
 
     # ------------------------------------------------------------------
-    # 姓名：标签是定义性条件
+    # 姓名：称谓、姓氏和具体上下文
     # ------------------------------------------------------------------
-    def test_name_requires_the_role_word_in_front_of_it(self):
+    def test_names_in_role_fields_and_ordinary_unlabelled_prose(self):
         m = self.rule('name')
         self.assertEqual(m.CATEGORY, 'name')
         self.assertEqual(dict(m.VARIANTS), {'name-role': 880})
@@ -112,14 +104,10 @@ class EntityTests(unittest.TestCase):
         self.assertHits(m, '被告人李四男。', [('李四', 'name-role')])
         self.assertHits(m, '被告人王五系深圳市腾讯计算机系统有限公司员工。', [('王五', 'name-role')])
 
-    def test_an_already_anonymised_name_is_left_alone(self):
+    def test_partially_masked_names_still_refer_to_people(self):
         m = self.rule('name')
-        # `张某某` has already been anonymised by whoever wrote the document, so
-        # reporting it again protects nothing and edits the text.  `向法院` is
-        # not the surname `向` either: the character after a surname decides
-        # whether the run opened a name at all.
-        self.assertNone(m, '被告人张某某。', '被告人向法院提起诉讼。', '受害人为和平。',
-                        '被告人某某。')
+        self.assertHits(m, '被告人张某某。', [('张某某', 'name-role')])
+        self.assertNone(m, '被告人向法院提起诉讼。', '受害人为和平。', '被告人某某。')
 
     # ------------------------------------------------------------------
     # 企业：组织形式后缀是定义性字段
@@ -344,14 +332,8 @@ class EntityTests(unittest.TestCase):
                 expected['lexicon'] = 'not-applicable'
             self.assertEqual(record, expected, category_id)
 
-    def test_the_label_gated_categories_have_no_candidates_to_veto(self):
-        # For `name` and `account` the label is a definitional condition, not
-        # weak evidence, so the candidate search cannot be pattern-driven and
-        # the module drops what the field disqualifies before the scanner sees
-        # it.  The consequence is asserted rather than left implicit: there is
-        # no doubtful variant to report and nothing for the veto to remove -
-        # which is why the scanner's veto counter stays at zero for these two.
-        for category_id in LABEL_GATED:
+    def test_contextual_rules_filter_candidates_before_the_scanner(self):
+        for category_id in ('name', 'account'):
             module = self.rule(category_id)
             self.assertEqual(module.PATTERNS, (), category_id)
             self.assertTrue(all(not variant.endswith('-unverified')

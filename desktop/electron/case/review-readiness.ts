@@ -22,6 +22,7 @@ export function bindCommittedPreview(reading: ReviewReadiness,
 export function readinessSourceProblem(code: string | null): ReadinessFacts['sourceProblem'] {
   switch (code) {
     case 'SENSITIVE_POLICY_STALE': return 'POLICY_SCAN_STALE';
+    case 'SENSITIVE_RESCAN_REVIEW_HISTORY':
     case 'SENSITIVE_RESOLUTION_STALE':
     case 'SENSITIVE_REGION_REGION_STALE': return 'SCAN_RESOLUTION_STALE';
     case 'SENSITIVE_REGION_SOURCE_UNAVAILABLE':

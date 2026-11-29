@@ -452,14 +452,23 @@ def plan_batch(listing, decision_journal, batch_journal, request, salt):
     # it happens to touch.  A batch that renamed one phone to another person's
     # token would publish two people as one, and it is refused here even though
     # it changes only rows the lawyer selected.
+    def owner_key(row):
+        entity = row['entityId']
+        return ('row:' + row['rowId']) if entity is None else ('entity:' + canonical_entity(merges, entity))
+
+    changed_rows = [row for row in selected if next_of[row['rowId']] != entry_of[row['rowId']]['token']]
+    changed_owners = {owner_key(row) for row in changed_rows}
+    changed_tokens = {next_of[row['rowId']] for row in changed_rows}
     owner, token_of = {}, {}
     for row in rows:
         token = next_of.get(row['rowId'], entry_of[row['rowId']]['token'])
         if token is None:
             continue
-        entity = row['entityId']
-        key = ('row:' + row['rowId']) if entity is None else ('entity:' + canonical_entity(merges, entity))
-        if owner.setdefault(token, key) != key or token_of.setdefault(key, token) != token:
+        key = owner_key(row)
+        existing_owner = owner.setdefault(token, key)
+        existing_token = token_of.setdefault(key, token)
+        if ((request['kind'] == MERGE_KIND or token in changed_tokens) and existing_owner != key
+                or (request['kind'] == MERGE_KIND or key in changed_owners) and existing_token != token):
             raise BatchError('SENSITIVE_BATCH_CONFLICT')
 
     undecided_after = 0

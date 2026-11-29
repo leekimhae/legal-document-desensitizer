@@ -116,7 +116,7 @@ export async function makeReviewCase(label, { resolution = true, materials = tru
 export async function makeReviewController(info, options = {}) {
   const session = new CaseSessionRegistry();
   const outcome = await session.switchTo(info.workspaceId, {
-    prepare: async (next) => { await info.store.importContext(next); },
+    prepare: async (next) => { await info.store.businessContext(next); },
   });
   if (!outcome.ok) throw new Error(`the session refused to open the case: ${JSON.stringify(outcome)}`);
   return createCaseController({ store: info.store, session, installRoot: repoRoot,

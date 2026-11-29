@@ -1,5 +1,6 @@
 import type { caseReviewSnapshotSchema } from '../../shared/case-contract.ts';
-import type { SensitiveDecisionEntry, SensitiveDecisionRecord, SensitiveDecisionView } from '../../shared/decision-contract.ts';
+import type { SensitiveDecisionEntry, SensitiveDecisionView } from '../../shared/decision-contract.ts';
+import type { DecisionChange } from '../../shared/review-matching.ts';
 import type { SensitiveManualDraft } from '../../shared/manual-contract.ts';
 import type { SensitivePreview } from '../../shared/preview-contract.ts';
 import { unicodeCodePoints } from '../../shared/unicode-text.ts';
@@ -11,7 +12,6 @@ export type ComparisonItem = {
 };
 type Run = { text: string; id?: string };
 export type ComparisonDocument = { documentId: string; items: ComparisonItem[]; source: Run[]; draft: Run[]; overlap: boolean };
-export type DecisionChange = Pick<SensitiveDecisionRecord, 'rowId' | 'kind' | 'token' | 'revokes'>;
 
 // Both decision writes compare the original listing and trail in Main. The
 // receipt is the full new decision view. manual.state reads the independent

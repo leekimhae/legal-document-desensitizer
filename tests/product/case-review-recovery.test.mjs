@@ -220,7 +220,7 @@ test('a batch interrupted between its two ledgers blocks the same way', async ()
   assert.deepEqual(await ownedNames(info, BATCH_TRAIL.prefixes), files);
 });
 
-test('a fresh read then a write is refused by the gate, not by a stale digest', async () => {
+test('an unsettled batch blocks fresh review reads and writes even with the actual decision digest', async () => {
   const { info, controller, view } = await prepared('先读后写');
   const documents = [...new Set(view.rows.map((row) => row.documentId))].sort();
   const plan = await call(info, controller, 'batch.plan', { kind: 'replace', method: 'confirm',
@@ -233,17 +233,19 @@ test('a fresh read then a write is refused by the gate, not by a stale digest', 
     if (name.startsWith('batch-')) await rm(join(info.caseRoot, AUDIT, name));
   await dropLastLine(info);
 
-  // The honest next move: read the state again, and write from what was read.  The
-  // value is genuinely fresh, so a *staleness* refusal here would be a lie about the
-  // case - the refusal has to name the unsettled act.
-  const reread = await call(info, controller, 'decisions.state');
-  assert.equal(reread.ok, true, JSON.stringify(reread));
+  // All decision records are still present. Their head matches the actual
+  // result above, but the batch itself has no terminal ledger line.
+  const before = await assertLedgerMatchesTrail(info);
+  assert.ok(before.pending);
+  for (const action of ['decisions.state', 'review.snapshot'])
+    assert.equal(refusal(await call(info, controller, action)), 'IDEMPOTENCY_INDETERMINATE');
   const write = await call(info, controller, 'batch.apply', { kind: 'replace', method: 'confirm',
     axis: 'document', values: [documents[0]], token: null, scopeDigest: plan.result.scopeDigest,
-    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(reread.result), clientToken: randomUUID() });
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(applied.result), clientToken: randomUUID() });
   assert.equal(refusal(write), 'IDEMPOTENCY_INDETERMINATE',
     'the gate must answer, not the digest comparison');
   assert.notEqual(refusal(write), 'SENSITIVE_DECISION_STALE');
+  assert.deepEqual(await assertLedgerMatchesTrail(info), before);
 });
 
 test('records without a seal are damaged, and the refusal does not wait on a digest', async () => {

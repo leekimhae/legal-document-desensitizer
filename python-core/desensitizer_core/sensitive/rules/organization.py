@@ -44,13 +44,44 @@ _CONFIDENCE = dict(VARIANTS)
 _SUFFIX = re.compile('|'.join(sorted(ORG_SUFFIXES, key=len, reverse=True)))
 PATTERNS = (('org-legal-form', _CONFIDENCE['org-legal-form'], _SUFFIX))
 
+# A clause can introduce a real institution ("帮助成立星河公司") or just
+# mention its legal form ("帮助成立公司"). In either case the wording through
+# the last verb is outside the name. Prefer whole words: 为 occurs in 华为,
+# and 经营 is a legitimate part of an industry description.
+_CLAUSE_END = re.compile(
+    '帮助|成立|设立|新设|创办|开办|创立|要求|强化|加强|保护|支持|属于|通过|期间|出差|'
+    '涉及|委托|任职|就职|受聘|入职|加入|离开|担任|代表了|转让给?|受让自|授意|指示|结合|'
+    '(?:合作|发展|管理|经营|交流)(?:和|或)|'
+    '联系|通知|起诉|指控|针对|依托|协助|来自|隶属|名为|作为|遭|赴')
+_GENERIC_TRADE = re.compile(
+    '(?:全国|当地|本地|境内|境外|跨境|跨国|旗下|下属|所属|关联|相关|'
+    '其他|其它|一家|多家|部分|各类|民营|国有|外资|中外|控股|独资|上市|'
+    '大型|中型|小型|中小微|中小|小微|科技|高新技术|生产|制造|经营|'
+    '项目|建筑|工程|施工|劳务|咨询|物流|贸易|投资|管理|业务|刑事|服务)+')
+_GENERIC_FORMS = {'企业', '公司', '集团', '中心', '律所', '事务所', '银行'}
+_FOCUS_PHRASE = re.compile(r'以[\u4e00-\u9fa5]+为$')
+
 
 def _span(text, suffix_start, suffix_end):
     """Left edge of the name ending at `suffix_end`, or None if there is none."""
+    form = text[suffix_start:suffix_end]
+    window = max(0, suffix_start - ORG_NAME_MAX)
+    if form == '中心' and _FOCUS_PHRASE.search(text, window, suffix_start):
+        return None
     index, balanced = walk_left(text, suffix_start, CLAUSE_BOUNDARY_CHARS, ORG_NAME_MAX,
                                 BOUNDARY_WORD_EXCEPTIONS)
     if not balanced:
         return None
+    # Check one character before the walk as well: a pre-existing single-char
+    # boundary can be the first character of a two-character verb.
+    for marker in _CLAUSE_END.finditer(text, max(0, index - 1), suffix_start):
+        index = max(index, marker.end())
+    if index < suffix_start and text[index] in '为对在从':
+        index += 1
+    if text.startswith(('一家', '这家', '那家'), index):
+        index += 2
+    if suffix_start - index == ORG_NAME_MAX and index > 0 and is_word_char(text[index - 1]):
+        return None  # a length limit alone is not a name boundary
     # `某某科技有限公司` is an organisation whose name the writer has *already*
     # masked.  Requiring the trade name not to consist of `某` is not enough on
     # its own: the walk may stop inside the masked part, and the fragment that
@@ -62,6 +93,8 @@ def _span(text, suffix_start, suffix_end):
     # `某` anywhere in a trade name is a mask, never a character of a real name,
     # so a trade name that contains one has already been anonymised.
     if len(trade) < ORG_TRADE_NAME_MIN or '某' in trade:
+        return None
+    if form in _GENERIC_FORMS and _GENERIC_TRADE.fullmatch(trade):
         return None
     return index, suffix_end
 

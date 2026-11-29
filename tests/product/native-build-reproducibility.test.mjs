@@ -9,13 +9,14 @@ import { buildPathBroker } from '../../tools/windows/build-path-broker.mjs';
 import { buildSidecarHost } from '../../tools/windows/build-sidecar-host.mjs';
 import { buildMineruHost } from '../../tools/windows/build-mineru-host.mjs';
 import { buildSecretPrompt } from '../../tools/windows/build-secret-prompt.mjs';
+import { buildPortableLauncher } from '../../tools/windows/build-portable-launcher.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const windowsTools = join(root, 'tools/windows');
 
 const digest = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 
-// The four builders, named on both sides: the file the build path must mention, and the
+// The builders, named on both sides: the file the build path must mention, and the
 // function that compiles it.  Written out rather than discovered, so a walk that silently
 // matches nothing cannot make the checks below pass for the wrong reason.
 const BUILDERS = [
@@ -23,6 +24,7 @@ const BUILDERS = [
   ['SidecarHost', 'build-sidecar-host.mjs', buildSidecarHost],
   ['MineruHost', 'build-mineru-host.mjs', buildMineruHost],
   ['SecretPrompt', 'build-secret-prompt.mjs', buildSecretPrompt],
+  ['PortableLauncher', 'build-portable-launcher.mjs', buildPortableLauncher],
 ];
 
 /** The builders a build path does not mention.  Extracted so the check can be pointed at
@@ -68,8 +70,8 @@ test('every native builder on disk is compiled here and named by the build path'
   // The walk has to find something, or "nothing is missing" would hold vacuously.
   assert.ok(onDisk.length > 0, 'no native builders found on disk: the walk itself is broken');
   assert.deepEqual(declared,
-    ['build-mineru-host.mjs', 'build-path-broker.mjs', 'build-secret-prompt.mjs', 'build-sidecar-host.mjs'],
-    'the builders compiled by this file are not the four the repository ships');
+    ['build-mineru-host.mjs', 'build-path-broker.mjs', 'build-portable-launcher.mjs', 'build-secret-prompt.mjs', 'build-sidecar-host.mjs'],
+    'the build test must cover every shipped native executable');
   assert.deepEqual(onDisk, declared,
     'a builder exists on disk that this file does not compile: add it here, or delete it');
 

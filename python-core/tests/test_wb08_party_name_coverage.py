@@ -67,6 +67,7 @@ class PartyNameCoverage(unittest.TestCase):
             ('与供货方李四不是同一人', ['李四']),
             ('与供货方任不群不是同一人', ['任不群']),
             ('采购方：欧阳修文；供货方：赵明。', ['欧阳修文', '赵明']),
+            ('采购方张某某。', ['张某某']),
         ]:
             self.assertEqual([text[a:b] for a, b, *_ in name.find(text)], expected)
 
@@ -74,7 +75,7 @@ class PartyNameCoverage(unittest.TestCase):
         for text in ['王同名（采购方代表）', '张三(供货方代表)']:
             self.assertEqual(len(name.find(text)), 1, text)
         for text in ['王同名（采购方代表等人）', '采购方依法收货，供货方单位交付。',
-                     '采购方张某某。', '王同名在场。']:
+                     '采购方某某。', '王同名在场。']:
             self.assertEqual(name.find(text), (), text)
 
     def test_all_six_final_texts_have_no_confirmed_name_or_company_residue(self):

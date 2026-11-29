@@ -267,15 +267,21 @@ export function planBatch(listing: unknown, decisionJournal: unknown, batchJourn
     else affected.push(item);
   }
 
-  // One entity, one token; one token, one entity - over the whole case and over
-  // the state the act would leave behind.
+  // An explicit occurrence override may already exist elsewhere. Check every
+  // case row for collisions involving the entities or aliases this act changes.
+  const ownerKey = (row: DecisionRow) => row.entityId === null
+    ? `row:${row.rowId}` : `entity:${canonicalEntity(merges, row.entityId)}`;
+  const changedRows = selected.filter(row => nextOf.get(row.rowId) !== entryOf.get(row.rowId)!.token);
+  const changedOwners = new Set(changedRows.map(ownerKey));
+  const changedTokens = new Set(changedRows.map(row => nextOf.get(row.rowId)));
   const owner = new Map<string, string>();
   const tokenOf = new Map<string, string>();
   for (const row of rows) {
     const token = nextOf.get(row.rowId) ?? entryOf.get(row.rowId)!.token;
     if (token === null) continue;
-    const key = row.entityId === null ? `row:${row.rowId}` : `entity:${canonicalEntity(merges, row.entityId)}`;
-    if ((owner.get(token) ?? key) !== key || (tokenOf.get(key) ?? token) !== token)
+    const key = ownerKey(row);
+    if (((request.kind === 'merge' || changedTokens.has(token)) && (owner.get(token) ?? key) !== key)
+      || ((request.kind === 'merge' || changedOwners.has(key)) && (tokenOf.get(key) ?? token) !== token))
       throw new SensitiveBatchError('SENSITIVE_BATCH_CONFLICT');
     owner.set(token, key);
     tokenOf.set(key, token);

@@ -140,7 +140,7 @@ def initialize(progress):
         raise RuntimeError("PRIVATE_STDIO_SENTINEL")
     progress("checking", 10)
     progress("loading-model", 40)
-    return dict(w._READY, modelRevision="a" * 64)
+    return dict(w._READY, modelRevision="a" * 64, productionReady=False)
 w.initialize = initialize
 '''
         elif worker == "mineru_worker":
@@ -148,7 +148,7 @@ w.initialize = initialize
 def initialize(progress):
     progress("checking", 10)
     progress("loading-model", 40)
-    return dict(w._READY, modelRevision="a" * 64)
+    return dict(w._READY, modelRevision="a" * 64, productionReady=False)
 w.initialize = initialize
 '''
         script += '''

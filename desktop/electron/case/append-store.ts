@@ -134,7 +134,7 @@ export async function readTree(broker: NativePathBroker, caseRoot: string, trail
  *  completed rather than blocked.  The value is the act's **own** acceptance time,
  *  taken from the ledger row that accepted it (the earliest one for this token), so a
  *  retry hours later rebuilds the same bytes. */
-export interface AppendAct { startedAt: string }
+export interface AppendAct { startedAt: string; reconciling?: true }
 
 export interface AppendBody {
   inputDigest: string;
@@ -212,7 +212,7 @@ async function provesOriginalIntent(broker: NativePathBroker, request: AppendReq
   observed: TreeReading & { kind: 'tree' }, row: LedgerRow): Promise<boolean> {
   if (observed.files.length === 0 || observed.digest === row.intendedWriteDigest) return false;
   let body: AppendBody;
-  try { body = await request.body(broker, { startedAt: row.startedAt }); } catch { return false; }
+  try { body = await request.body(broker, { startedAt: row.startedAt, reconciling: true }); } catch { return false; }
   if (body.inputDigest !== row.inputDigest) return false;
   if (treeOf(body.files).digest !== row.intendedWriteDigest) return false;
   const intended = new Map(body.files.map((file) => [file.name, file.text]));

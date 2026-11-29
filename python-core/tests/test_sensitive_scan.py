@@ -55,6 +55,43 @@ class ScanTests(unittest.TestCase):
         return self.s.scan(text, {'policyVersion': self.categories.POLICY_VERSION,
                                   'enabled': list(enabled)})
 
+    def test_meeting_notes_find_people_and_institutions_at_exact_offsets(self):
+        cases = [
+            ('⑤强化企业廉洁合规：要求跨境经营企业建立合规制度。', []),
+            ('对方帮助其女儿成立公司并违规给予钢材供应资格。', []),
+            ('该公司、下属公司、某建筑工程公司、为某建筑工程公司、通过跨境经营企业。', []),
+            ('1. 崔丽丽职场性侵工伤认定及劳动争议案', [('name', '崔丽丽')]),
+            ('2023年9月，崔丽丽赴杭州出差期间遭公司实际控制人实施性侵。', [('name', '崔丽丽')]),
+            ('此后，崔丽丽被诊断为工伤。', [('name', '崔丽丽')]),
+            ('被判赔偿崔丽丽137万元。', [('name', '崔丽丽')]),
+            ('张伟、刘晓敏和李娜分别出庭。', [('name', '张伟'), ('name', '刘晓敏'), ('name', '李娜')]),
+            ('王某向陈某某支付费用。', [('name', '王某'), ('name', '陈某某')]),
+            ('随后发现王某已离开，通知陈明到庭。', [('name', '王某'), ('name', '陈明')]),
+            ('联系人高明，李娜在北京向某地寄送材料。', [('name', '高明'), ('name', '李娜')]),
+            ('原告赵明被诊断受伤。', [('name', '赵明')]),
+            ('法律、规定、公司、期间、实施、责任、北京、天津、杭州。', []),
+            ('通过金桥百信刑事业务中心联系律师。', [('organization', '金桥百信刑事业务中心')]),
+            ('委托金桥律所、启明事务所及远航银行。', [
+                ('organization', '金桥律所'), ('organization', '启明事务所'), ('organization', '远航银行')]),
+            ('帮助新设星河建筑工程有限责任公司。', [('organization', '星河建筑工程有限责任公司')]),
+            ('属于华为技术有限公司的分支。', [('organization', '华为技术有限公司')]),
+            ('要求远航集团通过星河科技股份有限公司采购。', [
+                ('organization', '远航集团'), ('organization', '星河科技股份有限公司')]),
+            ('向某公司询价，申请人依据规定向某建筑工程公司付款。', []),
+            ('支持企业发展，保护企业权益；申请成立一家有限责任公司。', []),
+            ('审理工作坚持以证据为中心，改革强调以审判为中心。', []),
+            ('本次讨论国际合作和企业发展。', []),
+            ('项目公司付款，并授意关联公司借款。', []),
+            ('虚假转让关联公司资产，结合关联公司交易记录核对。', []),
+            ('蓝海规划中心及华为中心。', [('organization', '蓝海规划中心'), ('organization', '华为中心')]),
+        ]
+        for text, expected in cases:
+            with self.subTest(text=text):
+                findings = self.scan(text, ['name', 'organization'])['findings']
+                self.assertEqual([(f['categoryId'], f['text']) for f in findings], expected)
+                for f in findings:
+                    self.assertEqual(text[f['start']:f['end']], f['text'])
+
     def test_only_enabled_categories_are_reported_and_the_rest_keep_their_text(self):
         receipt = self.scan(DOCUMENT, ['email'])
         self.assertEqual([f['text'] for f in receipt['findings']], ['zhang.san@example.com'])

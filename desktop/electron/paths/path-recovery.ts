@@ -1,5 +1,5 @@
 import { basename, dirname, join } from 'node:path';
-import { opendir, readdir } from 'node:fs/promises';
+import { lstat, opendir, readdir } from 'node:fs/promises';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { PUBLISH_MAX_ENTRIES, PUBLISH_STAGING_PREFIX, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
@@ -174,7 +174,14 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
   // elapsed time are never evidence that permissions can be revoked.
   await broker.lock(root,'acl');
   try {
-    const directory=join(root,'04_审计与恢复');await broker.inspect(directory);
+    const directory=join(root,'04_审计与恢复');
+    try { await broker.inspect(directory); }
+    catch (error) {
+      // The broker reports missing paths as PATH_IO. Preserve ENOENT for
+      // journal readers that distinguish a deleted audit tree from other I/O failures.
+      if (error instanceof PathError && error.code === 'PATH_IO') await lstat(directory);
+      throw error;
+    }
     const entries=await readdir(directory);
     const names=entries.filter(name=>name.startsWith('.path-lease-'));
     if(names.length>256||names.some(name=>!name.endsWith('.json')||!uuidSchema.safeParse(name.slice(12,-5)).success))recoveryFailed();

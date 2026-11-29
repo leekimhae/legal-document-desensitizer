@@ -39,6 +39,9 @@ app.whenReady().then(async () => {
     await wait(`document.querySelector(${JSON.stringify(selector)})?.disabled === false`);
     await read(`document.querySelector(${JSON.stringify(selector)}).click()`);
   };
+  const papers = (side, state) => `[data-review-paper=${side}] button[data-state=${state}]`;
+  const selectPhone = value => read(`[...document.querySelectorAll('[data-review-paper=source] button')].find(b => b.textContent === ${JSON.stringify(value)}).click()`);
+  const count = (side, state, value) => `[...document.querySelectorAll(${JSON.stringify(papers(side, state))})].filter(b => b.textContent === ${JSON.stringify(value)}).length`;
   await click('[data-resolve-run]');
   await wait("document.querySelectorAll('.comparison-documents button').length === 4");
   assert.equal(await read("document.querySelector('[data-advanced-review]').open"), false);
@@ -49,12 +52,29 @@ app.whenReady().then(async () => {
   const columns = await read("[...document.querySelectorAll('[data-review-paper]')].map(x => ({ left: x.getBoundingClientRect().left, top: x.getBoundingClientRect().top, width: x.clientWidth }))");
   assert.equal(columns[0].top, columns[1].top);
   assert.ok(columns[0].left < columns[1].left && columns.every(box => box.width > 320));
-  await click('[data-review-paper=source] button[data-state=undecided]');
+  await selectPhone('13900139000');
   await click('.comparison-decisions button:nth-child(2)');
   await wait("document.querySelector('[data-review-paper=draft] button[data-state=keep]')?.textContent === '13900139000'");
+  await selectPhone('13600136000');
+  await wait("document.querySelector('[data-review-choice]')?.textContent.includes('全案共 3 处，将同步处理')", 5_000);
+  const scope = '[data-review-choice] input[data-review-sync]';
+  assert.equal(await read(`document.querySelector(${JSON.stringify(scope)}).checked`), true);
+  await click('.comparison-decisions button:nth-child(1)');
+  await wait(count('source', 'confirm', '13600136000') + ' === 2');
+  await wait("document.querySelector('[data-case-review-actions]')?.textContent.includes('已同步处理全案 3 处，本次更新 3 处。')");
+  await click(scope);
+  await click('.comparison-decisions button:nth-child(2)');
+  await wait(count('draft', 'keep', '13600136000') + ' === 1');
+  assert.equal(await read(count('source', 'confirm', '13600136000')), 1);
+  await click(scope);
+  // Re-applying keep on an already kept occurrence also updates its siblings.
+  await click('.comparison-decisions button:nth-child(2)');
+  await wait(count('draft', 'keep', '13600136000') + ' === 2');
+  await wait("document.querySelector('[data-case-review-actions]')?.textContent.includes('已同步处理全案 3 处，本次更新 2 处。')");
   await read("[...document.querySelectorAll('.comparison-documents button')].find(x => x.textContent === 'PDF保留段.pdf').click()");
   await wait("document.querySelector('[data-review-paper=source]')?.textContent.includes('PDF保留段')");
-  await click('[data-review-paper=source] button[data-state=undecided]');
+  await wait(count('draft', 'keep', '13600136000') + ' === 1');
+  await selectPhone('13600136000');
   // Give Chromium keyboard focus without activating a window on the user's desktop.
   const keyboard = view.webContents.debugger;
   keyboard.attach('1.3');
@@ -77,6 +97,10 @@ app.whenReady().then(async () => {
   await wait("document.querySelector('[data-review-paper=draft] button[data-state=edit]')?.textContent === '【联系电话99】'");
   await read("[...document.querySelectorAll('.comparison-documents button')].find(x => x.textContent === 'TXT保留段.txt').click()");
   await wait("document.querySelector('[data-review-paper=source]')?.textContent.includes('TXT保留段')");
+  await wait(count('draft', 'edit', '【联系电话99】') + ' === 2');
+  await click('[data-review-actions-load]');
+  await wait("document.querySelector('[data-case-review-actions]')?.dataset.busy === 'false'");
+  assert.equal(await read(count('draft', 'edit', '【联系电话99】')), 2);
   await click('[data-review-accept-all]');
   await wait("document.querySelector('[data-review-accept-all]')?.disabled && document.querySelector('.review-progress')?.textContent.includes('待复核 0 处')");
   assert.equal(await read("document.querySelector('[data-review-paper=draft] button[data-state=keep]').textContent"), '13900139000');

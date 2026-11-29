@@ -287,8 +287,8 @@ const MUTATIONS = [
       'the-measurement-is-not-vacuous'] },
   { id: 'the-conflict-check-is-dropped',
     file: 'python-core/desensitizer_core/sensitive/batch.py',
-    find: "        if owner.setdefault(token, key) != key or token_of.setdefault(key, token) != token:\n            raise BatchError('SENSITIVE_BATCH_CONFLICT')",
-    replace: "        if False:\n            raise BatchError('SENSITIVE_BATCH_CONFLICT')",
+    find: "            raise BatchError('SENSITIVE_BATCH_CONFLICT')",
+    replace: '            pass  # mutation: accept a conflicting batch',
     expect: ['a-replace-cannot-merge-two-entities', 'every-refusal-code-is-producible'] },
   { id: 'a-batch-does-not-check-the-scope-it-was-shown',
     file: 'python-core/desensitizer_core/sensitive/batch.py',
@@ -342,7 +342,7 @@ const mutations = [];
 for (const mutation of MUTATIONS) {
   const path = join(REPO, mutation.file);
   const before = await readFile(path);
-  const text = before.toString('utf8');
+  const text = before.toString('utf8').replaceAll('\r\n', '\n');
   const occurrences = text.split(mutation.find).length - 1;
   if (occurrences !== 1) {
     mutations.push({ id: mutation.id, intent: MUTATION_INTENTS[mutation.id], file: mutation.file,
@@ -404,6 +404,7 @@ const BOUND = [
   'python-core/desensitizer_core/sensitive/review.py',
   'python-core/tests/test_sensitive_batch.py',
   'desktop/shared/batch-contract.ts',
+  'desktop/shared/review-matching.ts',
   'desktop/electron/review/batch-journal.ts',
   'desktop/electron/review/decision-journal.ts',
   'tools/review/batch_harness.py',

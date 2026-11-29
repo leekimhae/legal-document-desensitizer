@@ -91,7 +91,7 @@ if (process.argv.includes('--write')) {
 } else if (process.argv.includes('--check')) {
   let current;
   try { current = readFileSync(target, 'utf8'); } catch { console.error(`missing ${target}`); process.exit(1); }
-  if (current === text) {
+  if (current.replaceAll('\r\n', '\n') === text) {
     console.log(`vault crypto vectors verified: ${document.aesGcm.length} GCM + 1 block + ${document.hkdf.length} HKDF, produced by ${document.producedBy}`);
   } else {
     console.error('vault crypto vectors are stale: the fixture is not what OpenSSL produces now');

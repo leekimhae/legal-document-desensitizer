@@ -1,39 +1,10 @@
-"""Natural-person names.
+"""Recognise Chinese personal names in role fields and in narrative prose.
 
-The hardest of the twelve categories, and the one where the T05.2 asymmetry had
-to be extended rather than reused.
-
-A name has no check character and no closed form: nothing in the string `张三`
-says it is a person, and the set of Chinese names is not enumerable.  Two things
-are therefore substituted for the shape evidence the other categories have:
-
-* **the label is definitional, not weak evidence.**  A run of two to four
-  characters beginning with a surname is only a name when the text introduces it
-  as one (`被告人张三`, `原告：李四`, `采购方王同名`), or immediately
-  follows it with an exact bracketed `采购方代表` / `供货方代表` role. Without a label a
-  surname-initial run is prose - `行为`, `单位`, `南方`, `千万` all begin with a
-  surname character - and reporting those would bury the real findings.  So the
-  module consults the label itself and drops the candidate before the scanner
-  ever sees it.  This inverts the scanner's rule on purpose, and the consequence
-  is recorded in the acceptance notes: for the two label-gated categories
-  (`name`, `account`) there is no such thing as a *vetoed* candidate, because
-  there is no candidate to veto.  The scanner's `vetoed` counter therefore never
-  moves for them, which is the honest reading rather than a gap.
-* **the surname list is a definitional field.**  Being outside it means "this
-  run is not a name as far as this rule is concerned" - the same standing an
-  impossible administrative division code has for a resident ID - so the
-  candidate is dropped instead of being reported at a low confidence.  The list
-  is broad (百家姓 plus common modern and minority surnames) and its
-  incompleteness is a known miss, not a silent one: it is written into the
-  acceptance notes for T05.6 to attack with red-team text.
-
-The candidate's right-hand end is decided by `NAME_NON_NAME_CHARS`, which is
-also where the second trade-off lives.  Characters that are both common function
-words and plausible name characters are deliberately absent from that set, so a
-name is never cut short in the middle - the failure direction is one extra
-redacted character, which a lawyer can undo, never a character left in the
-clear.
+Role fields admit uncommon given names. Without a role we require evidence from
+both the given name and the surrounding text. Surname plus 某 or 某某 has its
+own distinctive legal-document form.
 """
+import re
 import sys
 sys.dont_write_bytecode = True
 
@@ -45,10 +16,39 @@ from ._lexicon import COMPOUND_SURNAMES, NAME_GIVEN_MAX, NAME_MIN_CHARS, NAME_NO
 CATEGORY = 'name'
 VARIANTS = (('name-role', 880),)
 _CONFIDENCE = dict(VARIANTS)
-# Declared for the scanner's uniform contract; the candidate search is driven by
-# the labels instead, because a pattern alone cannot find a name.
+# Clues below are combined by find; shape alone does not decide a person.
 PATTERNS = ()
 LABEL_SKIP_MAX = 3
+
+# Given-name evidence for unlabelled prose only. Names after an explicit role
+# keep the existing open vocabulary. Put compounds first to keep 欧阳 together.
+_GIVEN = ('一二三四五子小晓大文章文学德志国建军伟强勇刚华明亮辉光磊雷海涛鹏飞宇航'
+          '博俊杰豪超峰锋凯瑞安宁平远宏斌彬健立新春秋冬阳洋浩然泽铭睿琪清心怡'
+          '丽莉娜敏静晶欣馨婷芳芬萍英红霞燕艳娟玲琳玉兰梅秀珍慧倩妍莹雪蕾丹佳'
+          '晨辰旭曦玮薇婧颖捷荣庆振林松柏云逸帆楠翔皓昊耀扬卓政宗毅信诚')
+_SURNAME = '|'.join(sorted(COMPOUND_SURNAMES)) + '|[' + ''.join(sorted(SURNAMES)) + ']'
+_CANDIDATE = re.compile('(?=(?P<surname>' + _SURNAME + ')(?P<given>某某?|[' + _GIVEN + ']{1,2}))')
+_PERSON_PREFIXES = ('与', '向', '和', '及', '由', '对', '称', '据', '帮助', '通知', '联系',
+                    '委托', '起诉', '传唤', '指控', '赔偿', '支付给', '采访')
+_PERSON_PREDICATES = ('赴', '在', '曾', '被', '已', '向', '出差', '出庭',
+                      '职场', '表示', '认为', '指出', '辩称', '提出', '起诉', '申请', '主张',
+                      '到庭', '签字', '签署', '涉嫌', '承认', '拒绝', '说', '称', '分别', '等人')
+_FIELD_NON_NAMES = frozenset('法律 规定 公司 企业 期间 实施 责任 北京 天津 杭州 上海 重庆 广州 深圳 '
+                             '单位 行为 公安 居民 公民 国有'.split())
+_NON_NAMES = _FIELD_NON_NAMES | frozenset(
+    '平安 长安 延安 江南 华南 华北 山东 山西 云南 海南 河南 河北 湖南 四川 江苏 东北 东南 '
+    '南方 东方 国立 马路 高明 安宁 安全 国民 明天 未来 光明 春秋 高新 海洋 文明 单一 '
+    '桂林 安庆 金华 玉林 信阳 长春 南宁 贵阳 洛阳'.split())
+
+
+def _masked_end(text, start):
+    end = start + (2 if text.startswith('某某', start) else 1)
+    if text.startswith(('某', '公司', '企业', '单位', '机构', '建筑', '科技', '银行',
+                        '中心', '项目', '部门', '地区', '地方', '事务所'), end):
+        return None
+    if text[start - 1] in '向于从经' and text.startswith(('年', '月', '日', '时', '地', '处', '事'), end):
+        return None
+    return end
 
 
 def _is_name_char(char):
@@ -75,16 +75,18 @@ def _span(text, start):
     cursor = index + surname
     if cursor >= len(text) or not _is_name_char(text[cursor]):
         return None
-    # A character that cannot carry a name directly after the surname means the
-    # run is not a name at all.  `某` lands here, so an already-anonymised
-    # `张某某` is left alone instead of being redacted a second time.
+    if text[cursor] == '某':
+        end = _masked_end(text, cursor)
+        return (index, end) if end is not None else None
+    if text[index:index + 2] in _FIELD_NON_NAMES:
+        return None
     if text[cursor] in NAME_NON_NAME_CHARS:
         return None
     taken = 0
     while taken < NAME_GIVEN_MAX and cursor + taken < len(text):
         # The comparison phrase follows the name. Do not consume its first
         # character as a third name character; names such as 任不群 stay valid.
-        if text.startswith(('不是同一人', '不是同一个人'), cursor + taken):
+        if text.startswith(('不是同一人', '不是同一个人', '被', '赴', '职场'), cursor + taken):
             break
         char = text[cursor + taken]
         if not _is_name_char(char) or char in NAME_NON_NAME_CHARS:
@@ -114,6 +116,29 @@ def _postfix_spans(text):
                     yield start, end
 
 
+def _narrative_spans(text):
+    for match in _CANDIDATE.finditer(text):
+        start = match.start()
+        given = match.start('given')
+        masked = text[given] == '某'
+        if not masked or match.group('surname') in ('向', '于', '从', '经', '查', '方', '对'):
+            if start and _is_name_char(text[start - 1]) and not text.endswith(_PERSON_PREFIXES, 0, start):
+                continue
+        if masked:
+            end = _masked_end(text, given)
+            if end is not None:
+                yield start, end
+            continue
+        for end in range(match.end('given'), given, -1):
+            if text[start:end] in _NON_NAMES:
+                continue
+            if (end == len(text) or not _is_name_char(text[end])
+                    or text.startswith(_PERSON_PREDICATES, end)
+                    or text.startswith(('和', '与', '及'), end) and _CANDIDATE.match(text, end + 1)):
+                yield start, end
+                break
+
+
 def find(text):
     hits = []
     for label in context.PII_LABELS[CATEGORY]:
@@ -128,6 +153,9 @@ def find(text):
                 hits.append((span[0], span[1], 'name-role',
                              evidence(lexicon='valid', structure='valid')))
     for start, end in _postfix_spans(text):
+        hits.append((start, end, 'name-role',
+                     evidence(lexicon='valid', structure='valid')))
+    for start, end in _narrative_spans(text):
         hits.append((start, end, 'name-role',
                      evidence(lexicon='valid', structure='valid')))
     return claim(hits)

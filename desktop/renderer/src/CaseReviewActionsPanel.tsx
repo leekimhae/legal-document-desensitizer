@@ -5,6 +5,7 @@ import { sensitiveResolutionReceiptSchema, sensitiveCategoryCatalog, SENSITIVE_A
   type SensitiveResolutionReceipt } from '../../shared/sensitive-contract.ts';
 import { decisionTrailDigest, sensitiveDecisionViewSchema, type SensitiveDecisionView } from '../../shared/decision-contract.ts';
 import { reviewContextDigest } from '../../shared/review-context.ts';
+import { matchingDecisionChanges, matchingReviewRows, type DecisionChange } from '../../shared/review-matching.ts';
 import { casePayloadDigest } from '../../shared/case-digest.ts';
 import { sensitiveBatchPlanSchema, sensitiveBatchRequestSchema,
   type SensitiveBatchRequest } from '../../shared/batch-contract.ts';
@@ -13,10 +14,11 @@ import type { SensitivePreview } from '../../shared/preview-contract.ts';
 import type { SensitiveManualDraft } from '../../shared/manual-contract.ts';
 import { resolutionRestatement } from './review-grouping.ts';
 import { loadReviewCase } from './load-review-case.ts';
+import { saveReviewDecision } from './save-review-decision.ts';
 import { materialLabel } from './shell-model.ts';
 import { ReviewHistory, ReviewView } from './ReviewPanel';
-import { ReviewComparison } from './ReviewComparison.tsx';
-import { applyDecisionReceipt, type ComparisonDocument, type DecisionChange } from './review-comparison-model.ts';
+import { ReviewComparison, ReviewScopeControl } from './ReviewComparison.tsx';
+import { applyDecisionReceipt, type ComparisonDocument } from './review-comparison-model.ts';
 import { acceptSuggestions, suggestedRows } from './review-suggestions.ts';
 
 const categoryLabel = (id: string) => sensitiveCategoryCatalog.categories.find((item) => item.id === id)?.label ?? id;
@@ -59,6 +61,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
   const [comparison, setComparison] = useState<(ReviewComparisonData & {documents: ComparisonDocument[]}) | null>(null);
   const [names, setNames] = useState<Record<string, string>>({});
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [sync, setSync] = useState(true);
   const [categoryId, setCategoryId] = useState<string>(SENSITIVE_AMBIGUOUS_CATEGORY_IDS[0]);
   const [assigned, setAssigned] = useState<Record<string, string>>({});
   const [rowId, setRowId] = useState('');
@@ -154,6 +157,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
   }, true);
   const row = snapshot?.listing.rows.find((item) => item.rowId === rowId);
   const entry = snapshot?.decision.entries.find((item) => item.rowId === rowId);
+  const matchingCount = (target: string) => snapshot ? matchingReviewRows(snapshot.listing.rows, target).length : 0;
   async function showDecision(id: string, decision: SensitiveDecisionView, expected: DecisionChange[]) {
     ensureCurrent(id);
     const next = comparison && applyDecisionReceipt(comparison, decision, expected, actor.trim());
@@ -168,15 +172,24 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
   const decide = (target: string, choice: typeof kind, alias?: string) => perform(async (id) => {
     const targetEntry = snapshot?.decision.entries.find((item) => item.rowId === target);
     if (!snapshot || !targetEntry || !actor.trim()) return;
-    const context = await reviewContextDigest(snapshot.listing);
-    ensureCurrent(id);
     const change = { rowId: target, kind: choice, token: choice === 'edit' ? alias?.trim() ?? null : null,
       revokes: choice === 'revoke' ? targetEntry.seq : null };
-    const decision = await ask({ ...envelope(id), action: 'review.decide', ...change, actor: actor.trim(),
+    const peers = matchingCount(target);
+    const matching = sync && peers > 1;
+    const expected = matching
+      ? matchingDecisionChanges(snapshot.listing.rows, snapshot.decision.entries, target, choice, change.token)
+      : [change];
+    const context = await reviewContextDigest(snapshot.listing);
+    ensureCurrent(id);
+    const decision = await saveReviewDecision({ ...envelope(id), action: 'review.decide', ...change, scope: matching ? 'matching' : 'single', actor: actor.trim(),
       expectedDecisionDigest: decisionTrailDigest(snapshot.decision),
       reviewContextDigest: context,
-      clientToken: crypto.randomUUID() }, sensitiveDecisionViewSchema);
-    await showDecision(id, decision, [change]);
+      clientToken: crypto.randomUUID() }, input => window.caseActions.request(input), () => currentId.current === id);
+    if (expected.length) await showDecision(id, decision, expected);
+    else if (decisionTrailDigest(decision) !== decisionTrailDigest(snapshot.decision)) showCase(id, await fetchCase(id));
+    if (currentId.current === id) setMessage(matching
+      ? (expected.length ? `已同步处理全案 ${peers} 处，本次更新 ${expected.length} 处。` : `全案 ${peers} 处已全部一致。`)
+      : '已保存这处决定。');
   }, true);
   const decideRow = () => decide(rowId, kind, token);
   const suggestions = useMemo(() => snapshot ? suggestedRows(snapshot.listing, snapshot.decision) : [], [snapshot]);
@@ -237,7 +250,6 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
       {comparison ? <button type="button" className="review-refresh" data-review-actions-load disabled={locked} onClick={load}>刷新对照</button> : null}
     </div>
     {error ? <p role="alert" className="workspace-error">{error}</p> : null}
-    {message ? <p role="status">{message}</p> : null}
     {busy || (workspaceId && waitingForRefresh) ? <p role="status">{snapshot ? '正在更新复核结果…' : '正在读取复核结果…'}</p> : null}
     {!workspaceId ? <p role="status">请先打开案件。</p> : <>
       {scan?.receipt && !scan.stale && !resolution ? <div className="review-empty"><p>材料已识别，生成替换建议后即可查看对照。</p>
@@ -246,7 +258,9 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
       {error && !comparison ? <button type="button" data-review-actions-load disabled={locked} onClick={load}>重新读取对照</button> : null}
       {resolution && !resolution.resolved ? <p className="review-attention">有同名内容需要区分。<button type="button" disabled={locked}
         onClick={() => setAdvancedOpen(true)}>核对分组</button></p> : null}
-      {comparison ? <ReviewComparison {...comparison} documentLabels={names} disabled={locked || waitingForRefresh || !actor.trim()} onDecide={decide} /> : null}
+      {comparison ? <ReviewComparison {...comparison} documentLabels={names} disabled={locked || waitingForRefresh || !actor.trim()}
+        onDecide={decide} scope={{ matchingCount, sync, setSync }} /> : null}
+      {message ? <p role="status">{message}</p> : null}
       <div className="review-main-actions">
         {comparison ? <button type="button" className="secondary-button" data-review-accept-all
           disabled={locked || waitingForRefresh || !actor.trim() || !suggestions.length} onClick={replaceAll}>全部采用建议替换{suggestions.length ? `（${suggestions.length} 处）` : ''}</button> : null}
@@ -308,6 +322,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
               onChange={(event) => setToken(event.target.value)} /></label> : null}
             </details>
             <p>本次选择：{kind === 'confirm' ? '确认建议替换' : kind === 'keep' ? '保留原文' : kind === 'edit' ? '指定代称' : '撤销当前决定'}；点击下方按钮后保存。</p>
+            <ReviewScopeControl count={matchingCount(rowId)} sync={sync} setSync={setSync} disabled={locked} />
             <button type="button" disabled={locked || !row || !entry || !actor.trim()
               || (kind === 'confirm' && !row.suggestedToken) || (kind === 'revoke' && entry.seq === null)
               || (kind === 'edit' && !token.trim())} onClick={decideRow} data-review-decide>确认并写入这处决定</button>

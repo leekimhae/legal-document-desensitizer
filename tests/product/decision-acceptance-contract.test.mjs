@@ -167,7 +167,7 @@ test('the evidence is bound to the current engine, mirror, pins and fixture', as
   // The pin and both implementations are bound, so a hand-edit of the checked-in
   // vocabulary cannot pass unnoticed either.
   for (const required of ['contracts/review/decision-v1.json', 'contracts/review/decision-journal-v1.json',
-    'desktop/shared/decision-contract.ts', 'desktop/electron/review/decision-journal.ts',
+    'desktop/shared/decision-contract.ts', 'desktop/shared/review-matching.ts', 'desktop/electron/review/decision-journal.ts',
     'desktop/electron/review/decision-journal-store.ts',
     'python-core/desensitizer_core/sensitive/decisions.py', 'tools/review/decision_harness.py',
     'tests/product/fixtures/decision-documents.json'])

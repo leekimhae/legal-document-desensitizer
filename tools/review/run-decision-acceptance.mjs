@@ -335,7 +335,7 @@ const mutations = [];
 for (const mutation of MUTATIONS) {
   const path = join(REPO, mutation.file);
   const before = await readFile(path);
-  const text = before.toString('utf8');
+  const text = before.toString('utf8').replaceAll('\r\n', '\n');
   const occurrences = text.split(mutation.find).length - 1;
   if (occurrences !== 1) {
     mutations.push({ id: mutation.id, intent: MUTATION_INTENTS[mutation.id], file: mutation.file,
@@ -395,6 +395,7 @@ const BOUND = [
   'python-core/desensitizer_core/sensitive/decisions.py',
   'python-core/tests/test_sensitive_decisions.py',
   'desktop/shared/decision-contract.ts',
+  'desktop/shared/review-matching.ts',
   'desktop/electron/review/decision-journal.ts',
   'desktop/electron/review/decision-journal-store.ts',
   'tools/review/decision_harness.py',

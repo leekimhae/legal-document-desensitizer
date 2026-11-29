@@ -264,7 +264,11 @@ export const sensitiveDecisionViewSchema = z.strictObject({
     invalid('The revised row count disagrees with the entries');
   const counted: Record<string, number> = {};
   for (const record of view.records) counted[record.kind] = (counted[record.kind] ?? 0) + 1;
-  if (JSON.stringify(counted) !== JSON.stringify(stats.byKind)) invalid('The kind tally disagrees with the trail');
+  // The durable ledger serializes keys in canonical order. A tally is a map,
+  // so a retry must validate the same counts regardless of insertion order.
+  if (Object.keys(counted).length !== Object.keys(stats.byKind).length
+    || Object.entries(counted).some(([kind, count]) => stats.byKind[kind] !== count))
+    invalid('The kind tally disagrees with the trail');
 });
 export type SensitiveDecisionView = z.infer<typeof sensitiveDecisionViewSchema>;
 

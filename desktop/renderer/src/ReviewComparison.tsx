@@ -4,6 +4,7 @@ import type { ComparisonDocument, ComparisonItem } from './review-comparison-mod
 import './review-comparison.css';
 
 type Decide = (rowId: string, kind: 'confirm' | 'keep' | 'edit', token?: string) => void;
+type ScopeOptions = { matchingCount: (rowId: string) => number; sync: boolean; setSync: (value: boolean) => void };
 const labels: Record<ComparisonItem['state'], string> = {
   undecided: '待复核', keep: '保留原文', confirm: '已替换', edit: '已替换', manual: '人工替换',
 };
@@ -21,11 +22,26 @@ function AliasEditor({ item, disabled, onDecide }: { item: ComparisonItem; disab
   </details>;
 }
 
-function DocumentPapers({ doc, disabled, onDecide }: { doc: ComparisonDocument; disabled: boolean; onDecide: Decide }) {
+export function ReviewScopeControl({ count, sync, setSync, disabled }: {
+  count: number; disabled: boolean; sync: boolean; setSync: (value: boolean) => void;
+}) {
+  if (count <= 1) return null;
+  return <label className="review-sync-choice">
+    <input type="checkbox" data-review-sync checked={sync} disabled={disabled}
+      onChange={event => setSync(event.target.checked)} />
+    全案共 {count} 处，{sync ? '将同步处理' : '仅处理这处'}
+  </label>;
+}
+
+function DocumentPapers({ doc, disabled, onDecide, scope }: {
+  doc: ComparisonDocument; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
+}) {
   const [choice, setChoice] = useState<string | null>(null);
   const byId = useMemo(() => new Map(doc.items.map(item => [item.id, item])), [doc]);
   const current = (choice && byId.get(choice)) || doc.items[0];
   const activeIndex = current ? doc.items.indexOf(current) : -1;
+  const count = current && current.state !== 'manual' ? scope.matchingCount(current.id) : 0;
+  const synchronize = scope.sync && count > 1;
   const papers = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!choice || !papers.current) return;
@@ -74,20 +90,21 @@ function DocumentPapers({ doc, disabled, onDecide }: { doc: ComparisonDocument; 
       {current.state === 'manual' ? <small>可在高级工具中撤销这条人工规则。</small> : <>
         <div className="comparison-decisions" role="group" aria-label="这处如何处理">
           <button type="button" aria-pressed={current.state === 'confirm' || current.state === 'edit'}
-            disabled={disabled || !current.suggestedToken || current.state === 'confirm' || current.state === 'edit'} onClick={() => onDecide(current.id, 'confirm')}>替换</button>
-          <button type="button" aria-pressed={current.state === 'keep'} disabled={disabled || current.state === 'keep'}
+            disabled={disabled || !current.suggestedToken || (!synchronize && current.state === 'confirm')} onClick={() => onDecide(current.id, 'confirm')}>替换</button>
+          <button type="button" aria-pressed={current.state === 'keep'} disabled={disabled || (!synchronize && current.state === 'keep')}
             onClick={() => onDecide(current.id, 'keep')}>保留原文</button>
         </div>
         <AliasEditor key={`${current.id}-${current.token ?? ''}`} item={current} disabled={disabled} onDecide={onDecide} />
+        <ReviewScopeControl {...scope} count={count} disabled={disabled} />
         {!current.suggestedToken ? <small>此处尚无建议代称，可保留原文或填写代称。</small> : null}
       </>}
     </div> : <p className="comparison-empty">本份材料没有识别到敏感信息。</p>}
   </>;
 }
 
-export function ReviewComparison({ documents, documentLabels, disabled, onDecide }: {
+export function ReviewComparison({ documents, documentLabels, disabled, onDecide, scope }: {
   documents: ComparisonDocument[];
-  documentLabels: Readonly<Record<string, string>>; disabled: boolean; onDecide: Decide;
+  documentLabels: Readonly<Record<string, string>>; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
 }): React.JSX.Element {
   const [selectedDocument, setSelectedDocument] = useState<string | null>(null);
   const current = documents.find(doc => doc.documentId === selectedDocument) ?? documents[0];
@@ -98,6 +115,6 @@ export function ReviewComparison({ documents, documentLabels, disabled, onDecide
         aria-pressed={current.documentId === doc.documentId} onClick={() => setSelectedDocument(doc.documentId)}>
         {documentLabels[doc.documentId] || `第 ${index + 1} 份材料`}</button>)}
     </div>
-    <DocumentPapers key={current.documentId} doc={current} disabled={disabled} onDecide={onDecide} />
+    <DocumentPapers key={current.documentId} doc={current} disabled={disabled} onDecide={onDecide} scope={scope} />
   </section>;
 }

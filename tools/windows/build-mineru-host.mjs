@@ -29,7 +29,9 @@ export function buildMineruHost({ outDir = join(root, 'out/native'), rootDir = r
   mkdirSync(outDir, { recursive: true });
   const entries = trusted.map(path => `{"${path}","${createHash('sha256').update(readFileSync(join(rootDir, path))).digest('hex')}"}`);
   const integrity = join(outDir, 'MineruIntegrity.cs');
-  writeFileSync(integrity, `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine = "mineru"; internal const string ModelRevision = "${modelRevision}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes = new System.Collections.Generic.Dictionary<string,string> {${entries.join(',')}}; } }\n`);
+  // The CLR also needs a long-path-aware target when verifying the packaged runtime with System.IO.
+  writeFileSync(integrity, `[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.6.2")]
+namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine = "mineru"; internal const string ModelRevision = "${modelRevision}"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes = new System.Collections.Generic.Dictionary<string,string> {${entries.join(',')}}; } }\n`);
   const compiler = join(process.env.SystemRoot ?? 'C:\\Windows', 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   const source = join(rootDir, 'desktop/native/SidecarHost.cs');
   const manifest = join(rootDir, 'desktop/native/longpath.manifest');

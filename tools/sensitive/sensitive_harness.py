@@ -57,9 +57,8 @@ Three expectation styles beyond the T05.1 labels:
   that suppresses it.  The check strips that label and requires the candidate
   to appear as unverified, so the acceptance proves the context rule is what
   decided the outcome instead of assuming it.
-* ``neverMatch`` - bait, including the forms that must *not* be reported because
-  the writer already anonymised them (`张某某`) or because they are common nouns
-  that merely start with a surname character (`行为`, `南方`).
+* ``neverMatch`` - bait, including generic organisations and common nouns that merely
+  start with a surname character (`行为`, `南方`).
 
 T05.3 adds two whole-report checks that the corpus alone cannot express: the
 unified Finding model (every category reports the same record shape with the
@@ -268,7 +267,7 @@ def report():
         {'id': 'no-unexpected-findings', 'ok': unexpected == 0,
          'detail': '全部命中都属于标注、必须命中候选或已登记误报（未登记 %d 条）' % unexpected},
         {'id': 'decoys-never-match', 'ok': not any(document['neverMatched'] for document in documents),
-         'detail': '诱饵零命中（含「张某某」这类已由书写者匿名、不得重复脱敏的形态）'},
+         'detail': '各材料的泛称及其他诱饵均应零命中'},
         {'id': 'variants-are-as-labelled', 'ok': not any(document['wrongVariant'] for document in documents),
          'detail': '命中变体与标注一致'},
         {'id': 'must-match-candidates-are-reported', 'ok': must_matched == must,

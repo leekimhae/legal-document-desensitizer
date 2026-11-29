@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T05.2",
-  "generatedAt": "2026-09-16T13:42:20.739Z",
+  "generatedAt": "2026-11-29T03:05:02.530Z",
   "ruleSetVersion": "sensitive-rules-v4",
   "policyVersion": "sensitive-policy-v2",
   "productionReady": false,
@@ -14,10 +14,10 @@
     "corpus": "sensitive-corpus-v3",
     "corpusPath": "python-core/tests/fixtures/sensitive-corpus-v3.json",
     "documents": 9,
-    "precisionPermille": 979,
+    "precisionPermille": 981,
     "recallPermille": 1000,
-    "findingCount": 48,
-    "verifiedCount": 47,
+    "findingCount": 53,
+    "verifiedCount": 52,
     "unverifiedCount": 1,
     "shapeOnlyFalsePositiveCount": 0,
     "integrityOnlyFalsePositiveCount": 1,
@@ -111,7 +111,7 @@
   "sourceSha256": {
     "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
-    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/context.py": "89ade4c0f5c4b92fb0f1627cf45d6b0c3bd9ba1800a00bda42bcf25ad6f87412",
     "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
     "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
     "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
@@ -127,7 +127,7 @@
   "corpusSha256": {
     "python-core/tests/fixtures/sensitive-corpus-v1.json": "f369e9ac69ee5bb1f666e85ae7fcb615deca61bbf766c7009ddd24926419b07c",
     "python-core/tests/fixtures/sensitive-corpus-v2.json": "9a0a729345639da52815b5372b4f4d0be505b2bb7af146b0a29db77b851ab323",
-    "python-core/tests/fixtures/sensitive-corpus-v3.json": "3ed85259735dfb25557714b402a519c06e4b9d75b3eee70c2268b33157882181"
+    "python-core/tests/fixtures/sensitive-corpus-v3.json": "66c803fd4d84f05a0efcccd3f691c5bab7053131e6f7c452dbbec6ba3779a05a"
   },
   "checks": [
     {
@@ -168,12 +168,12 @@
     {
       "id": "precision-improves-on-the-t05.1-baseline",
       "ok": true,
-      "detail": "精确率 979‰（T05.1 基线 875‰），形状级误报 0 条"
+      "detail": "精确率 981‰（T05.1 基线 875‰），形状级误报 0 条"
     },
     {
       "id": "the-demotion-path-is-exercised",
       "ok": true,
-      "detail": "已核实 47 条、降级 1 条"
+      "detail": "已核实 52 条、降级 1 条"
     },
     {
       "id": "surviving-false-positives-are-integrity-only",

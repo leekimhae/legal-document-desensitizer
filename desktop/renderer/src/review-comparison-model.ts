@@ -9,6 +9,7 @@ type ReviewSnapshot = ReturnType<typeof caseReviewSnapshotSchema.parse>;
 export type ComparisonItem = {
   id: string; start: number; end: number; original: string; token: string | null;
   suggestedToken: string | null; state: SensitiveDecisionEntry['state'] | 'manual';
+  ruleId?: string; ruleHitCount?: number;
 };
 type Run = { text: string; id?: string };
 export type ComparisonDocument = { documentId: string; items: ComparisonItem[]; source: Run[]; draft: Run[]; overlap: boolean };
@@ -48,15 +49,17 @@ export function buildComparison(preview: SensitivePreview, snapshot: ReviewSnaps
   const rows = new Map(snapshot.listing.rows.map(row => [row.rowId, row]));
   const entries = new Map(snapshot.decision.entries.map(entry => [entry.rowId, entry]));
   const manualDocs = new Map(manual.documents.map(doc => [doc.documentId, doc]));
-  const activeRules = new Map(manual.rules.filter(rule => rule.inForce).map(rule => [rule.ruleId, rule]));
+  const rules = new Map(manual.rules.map(rule => [rule.ruleId, rule]));
   if (entries.size !== rows.size || manualDocs.size !== preview.documents.length) return null;
 
   const hitsByDocument = new Map<string, SensitiveManualDraft['hits']>();
-  for (const hit of manual.hits) {
-    if (!manualDocs.has(hit.documentId)) return null;
-    const hits = hitsByDocument.get(hit.documentId) ?? [];
-    hits.push(hit);
-    hitsByDocument.set(hit.documentId, hits);
+  for (const [active, list] of [[true, manual.hits], [false, manual.keptHits ?? []]] as const) {
+    for (const hit of list) {
+      if (!manualDocs.has(hit.documentId) || rules.get(hit.ruleId)?.inForce !== active) return null;
+      const hits = hitsByDocument.get(hit.documentId) ?? [];
+      hits.push(hit);
+      hitsByDocument.set(hit.documentId, hits);
+    }
   }
   const documents: ComparisonDocument[] = [];
   for (const { documentId, source } of preview.documents) {
@@ -86,12 +89,14 @@ export function buildComparison(preview: SensitivePreview, snapshot: ReviewSnaps
     let previousEnd = 0;
     const manualMarks: ComparisonItem[] = [];
     for (const hit of hits) {
-      const rule = activeRules.get(hit.ruleId);
-      if (!rule || hit.start < previousEnd || slice(hit.start, hit.end) !== hit.text) return null;
-      manualOnly.push(slice(previousEnd, hit.start), rule.token);
+      const rule = rules.get(hit.ruleId)!;
+      if (hit.start < previousEnd || slice(hit.start, hit.end) !== hit.text) return null;
+      manualOnly.push(slice(previousEnd, hit.start), rule.inForce ? rule.token : hit.text);
       previousEnd = hit.end;
       manualMarks.push({ id: `${hit.ruleId}@${hit.start}`, start: hit.start, end: hit.end,
-        original: hit.text, token: rule.token, suggestedToken: null, state: 'manual' });
+        original: hit.text, token: rule.inForce ? rule.token : null, suggestedToken: null,
+        state: rule.inForce ? 'manual' : 'keep',
+        ruleId: rule.ruleId, ruleHitCount: rule.hitCount });
     }
     // manual.state carries its own source-derived draft. Check untouched text as
     // well as hits so a document edited outside the selected spans cannot pass.
@@ -112,7 +117,10 @@ export function buildComparison(preview: SensitivePreview, snapshot: ReviewSnaps
         if (!overlap) doc.draft.push(plain);
       }
       doc.source.push({ id: item.id, text: item.original });
-      if (!overlap) doc.draft.push({ id: item.id, text: item.token ?? item.original });
+      if (!overlap) {
+        const token = item.state === 'undecided' ? item.suggestedToken : item.token;
+        doc.draft.push({ id: item.id, text: token ?? item.original });
+      }
       cursor = item.end;
     }
     if (cursor < points.length) {

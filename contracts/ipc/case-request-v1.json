@@ -930,7 +930,8 @@
           "enum": [
             "this-occurrence",
             "from-here-on",
-            "every-material"
+            "every-material",
+            "every-unmarked"
           ]
         },
         "token": {
@@ -1019,7 +1020,8 @@
           "enum": [
             "this-occurrence",
             "from-here-on",
-            "every-material"
+            "every-material",
+            "every-unmarked"
           ]
         },
         "token": {
@@ -1097,6 +1099,13 @@
           "minLength": 1,
           "maxLength": 64,
           "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "keep",
+            "restore"
+          ]
         },
         "clientToken": {
           "type": "string",

@@ -164,7 +164,8 @@
             "enum": [
               "this-occurrence",
               "from-here-on",
-              "every-material"
+              "every-material",
+              "every-unmarked"
             ]
           },
           "token": {
@@ -213,6 +214,48 @@
       }
     },
     "hits": {
+      "maxItems": 4000000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "pattern": "^rule-\\d{6}$"
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000000
+          }
+        },
+        "required": [
+          "ruleId",
+          "documentId",
+          "start",
+          "end",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "keptHits": {
+      "minItems": 1,
       "maxItems": 4000000,
       "type": "array",
       "items": {

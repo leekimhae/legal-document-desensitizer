@@ -73,18 +73,22 @@ MANUAL_VERSION = 'sensitive-manual-v1'
 # Three scopes, and the label each carries on screen.  A scope is not a
 # preference: it decides which occurrences are enumerated, and the three
 # enumerations differ in ways the lawyer can see.
-SCOPES = ('this-occurrence', 'from-here-on', 'every-material')
+SCOPES = ('this-occurrence', 'from-here-on', 'every-material', 'every-unmarked')
 SCOPE_THIS = 'this-occurrence'
 SCOPE_AFTER = 'from-here-on'
 SCOPE_ALL = 'every-material'
-SCOPE_LABELS = {SCOPE_THIS: '仅本处', SCOPE_AFTER: '当前位置及后文', SCOPE_ALL: '全部材料'}
+SCOPE_UNMARKED = 'every-unmarked'
+SCOPE_LABELS = {SCOPE_THIS: '仅本处', SCOPE_AFTER: '当前位置及后文', SCOPE_ALL: '全部材料',
+                SCOPE_UNMARKED: '全案未识别处'}
 
 # Two kinds of record.  A rule is added; a revoke is a separate record saying an
 # added rule no longer stands - so the trail grows, and the audit question "who
 # withdrew this, and when" has an answer.
 ADD_KIND = 'add'
 REVOKE_KIND = 'revoke'
-RECORD_KINDS = (ADD_KIND, REVOKE_KIND)
+KEEP_KIND = 'keep'
+RESTORE_KIND = 'restore'
+RECORD_KINDS = (ADD_KIND, REVOKE_KIND, KEEP_KIND, RESTORE_KIND)
 
 # The whole rule request, and nothing beyond it.  The selection's *text* is not
 # here: it is whatever those coordinates hold, and the engine reads it from the
@@ -118,7 +122,7 @@ DRAFT_RULE_KEYS = ('ruleId', 'seq', 'inForce', 'documentId', 'start', 'end', 'ca
                    'scope', 'token', 'hitCount', 'valueDigest', 'revokedBy')
 DRAFT_HIT_KEYS = ('ruleId', 'documentId', 'start', 'end', 'text')
 DRAFT_KEYS = ('manualVersion', 'reviewVersion', 'resolutionVersion', 'documents', 'rules',
-              'hits', 'byMaterial', 'stats')
+              'hits', 'keptHits', 'byMaterial', 'stats')
 DRAFT_STATS_KEYS = ('ruleCount', 'inForceCount', 'revokedCount', 'hitCount', 'replacedHitCount',
                     'replacedRuleCount', 'tokenCount', 'redactedCharacterCount',
                     'plainCharacterCount', 'draftLength', 'sourceLength', 'unplacedRowCount',
@@ -362,12 +366,15 @@ def _listing(raw):
         # requires: a half-filled pair is a row a rule could not be checked against.
         if (row.get('entityId') is None) != (row.get('suggestedToken') is None):
             raise ManualError()
+        if row.get('reviewToken') is not None and (not isinstance(row['reviewToken'], str)
+                                                   or not _TOKEN.fullmatch(row['reviewToken'])):
+            raise ManualError()
         seen.add(row['rowId'])
         prepared.append({'rowId': row['rowId'], 'documentId': row['documentId'],
                          'categoryId': row['categoryId'], 'start': row['start'],
                          'end': row['end'], 'text': row['text'],
                          'entityId': row.get('entityId'),
-                         'suggestedToken': row.get('suggestedToken')})
+                         'suggestedToken': row.get('suggestedToken'), 'reviewToken': row.get('reviewToken')})
     return prepared
 
 
@@ -389,7 +396,46 @@ def _occurrences(text, needle):
     return found
 
 
-def _enumerate(documents, request):
+_HAN = r'[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002fa1f]'
+_WRAPPED_NAME = re.compile(_HAN + '(?:(?:\r?\n)?' + _HAN + '){1,3}')
+
+
+def _unmarked_hits(documents, request, needle, rows, prior_hits):
+    # Only a short name explicitly selected by the lawyer can span a layout break.
+    # Whitespace, blank lines, and all other categories keep their literal meaning.
+    pattern = None
+    if request['categoryId'] == 'name' and _WRAPPED_NAME.fullmatch(needle):
+        name = re.sub(r'\r?\n', '', needle)
+        pattern = re.compile('(?=(' + r'(?:\r?\n)?'.join(name) + '))')
+    hits = []
+    for doc in documents:
+        text, doc_id = doc['text'], doc['documentId']
+        ranges = (m.span(1) for m in pattern.finditer(text)) if pattern else (
+            (i, i + len(needle)) for i in _occurrences(text, needle))
+        existing = sorted((span for span in (*rows, *prior_hits) if span['documentId'] == doc_id),
+                          key=lambda span: span['start'])
+        index, covered_until = 0, 0
+        for start, end in ranges:
+            while index < len(existing) and existing[index]['start'] <= start:
+                covered_until = max(covered_until, existing[index]['end'])
+                index += 1
+            if end <= covered_until:
+                continue
+            if start < covered_until or (index < len(existing) and existing[index]['start'] < end):
+                raise ManualError('SENSITIVE_MANUAL_ENTITY_PARTIAL')
+            hits.append({'ruleId': None, 'documentId': doc_id, 'start': start,
+                         'end': end, 'text': text[start:end]})
+            if len(hits) > MAX_HITS_PER_RULE:
+                raise ManualError()
+    if not any(hit['documentId'] == request['documentId'] and hit['start'] == request['start']
+               and hit['end'] == request['end'] for hit in hits):
+        if any(_overlaps(request, hit) for hit in prior_hits):
+            raise ManualError('SENSITIVE_MANUAL_RULE_OVERLAP')
+        raise ManualError('SENSITIVE_MANUAL_SELECTION_INVALID')
+    return hits
+
+
+def _enumerate(documents, request, rows, prior_hits=()):
     """The occurrences a request names, in document order then by offset.
 
     `from-here-on` is a statement about an anchor, so it can only reach forward:
@@ -399,7 +445,9 @@ def _enumerate(documents, request):
     """
     anchor = next(document for document in documents if document['documentId'] == request['documentId'])
     needle = anchor['text'][request['start']:request['end']]
-    if request['scope'] == SCOPE_THIS:
+    if request['scope'] == SCOPE_UNMARKED:
+        hits = _unmarked_hits(documents, request, needle, rows, prior_hits)
+    elif request['scope'] == SCOPE_THIS:
         targets = [(anchor, request['start'])]
     elif request['scope'] == SCOPE_AFTER:
         targets = [(anchor, at) for at in _occurrences(anchor['text'], needle)
@@ -407,17 +455,17 @@ def _enumerate(documents, request):
     else:
         targets = [(document, at) for document in documents
                    for at in _occurrences(document['text'], needle)]
-    hits = [{'ruleId': None, 'documentId': document['documentId'], 'start': at,
-             'end': at + len(needle), 'text': needle} for document, at in targets]
+    if request['scope'] != SCOPE_UNMARKED:
+        hits = [{'ruleId': None, 'documentId': document['documentId'], 'start': at,
+                 'end': at + len(needle), 'text': needle} for document, at in targets]
     hits.sort(key=lambda hit: (hit['documentId'], hit['start'], hit['end']))
     # Two hits of one rule that overlap cannot both be applied: the draft would
     # depend on which was spliced first, and a rule with two readings is not a
     # rule.  A needle that can occur inside itself reaches this - "aa" in "aaa" -
     # and refusing is the only answer that does not invent an order.
-    for index, first in enumerate(hits):
-        for second in hits[index + 1:]:
-            if first['documentId'] == second['documentId'] and second['start'] < first['end']:
-                raise ManualError('SENSITIVE_MANUAL_HITS_OVERLAP')
+    for first, second in zip(hits, hits[1:]):
+        if _overlaps(first, second):
+            raise ManualError('SENSITIVE_MANUAL_HITS_OVERLAP')
     return hits
 
 
@@ -471,7 +519,7 @@ def _record_of(raw, expected_seq, previous, code):
     # its sequence number) have to agree or the record names nothing.
     if (type(raw.get('ruleId')) is not str or not _RULE_ID.match(raw['ruleId'])
             or (kind == ADD_KIND and raw['ruleId'] != _rule_id(expected_seq))
-            or (kind == REVOKE_KIND and raw['ruleId'] != _rule_id(raw.get('revokes')
+            or (kind != ADD_KIND and raw['ruleId'] != _rule_id(raw.get('revokes')
                                                                  if type(raw.get('revokes')) is int
                                                                  and not isinstance(raw.get('revokes'), bool)
                                                                  else 0))):
@@ -571,17 +619,24 @@ def _fold(records, code):
     rule is its own record - so a revocation cannot resurrect an earlier reading
     of the same words, which is why `add` is not an edit.
     """
-    in_force, withdrawn = {}, {}
+    standing, last_change = {}, {}
     for record in records:
+        rule_id = record['ruleId']
         if record['kind'] == ADD_KIND:
-            in_force[record['ruleId']] = record
+            standing[rule_id] = record
             continue
-        standing = in_force.get(record['ruleId'])
-        if standing is None or standing['seq'] != record['revokes']:
+        added = standing.get(rule_id)
+        previous = last_change.get(rule_id)
+        kept = previous is not None and previous['kind'] == KEEP_KIND
+        kind = record['kind']
+        if (added is None or added['seq'] != record['revokes']
+                or added['valueDigest'] != record['valueDigest']
+                or (kind == KEEP_KIND and kept) or (kind == RESTORE_KIND and not kept)):
             raise ManualError(code)
-        in_force.pop(record['ruleId'])
-        withdrawn.setdefault(record['ruleId'], []).append(record['seq'])
-    return in_force, withdrawn
+        if kind == REVOKE_KIND:
+            del standing[rule_id]
+        last_change[rule_id] = record
+    return standing, last_change
 
 
 def replay(journal, documents, listing, salt):
@@ -604,14 +659,21 @@ def replay(journal, documents, listing, salt):
     if salt_fingerprint(salt) != current['saltFingerprint']:
         raise ManualError()
     texts = {document['documentId']: document['text'] for document in prepared}
-    in_force, withdrawn = _fold(current['records'], 'SENSITIVE_MANUAL_JOURNAL_TAMPERED')
+    standing, last_change = _fold(current['records'], 'SENSITIVE_MANUAL_JOURNAL_TAMPERED')
 
-    rules, hits = [], []
+    rules, hits, kept_hits = [], [], []
+    # Each supplement enumerates against the decisions in force at the time of
+    # its addition. Revoking an earlier rule must never enlarge a later rule.
+    prior_rules = {}
     for record in current['records']:
         if record['kind'] != ADD_KIND:
+            if record['kind'] == REVOKE_KIND:
+                prior_rules.pop(record['ruleId'])
             continue
         rule_id, document_id = record['ruleId'], record['documentId']
-        live = rule_id in in_force
+        change = last_change.get(rule_id)
+        kept = change is not None and change['kind'] == KEEP_KIND
+        live = rule_id in standing and not kept
         text = texts.get(document_id)
         if text is None:
             raise ManualError('SENSITIVE_MANUAL_RULE_UNKNOWN')
@@ -623,30 +685,41 @@ def replay(journal, documents, listing, salt):
         if value_digest(salt, record['categoryId'],
                         text[record['start']:record['end']]) != record['valueDigest']:
             raise ManualError('SENSITIVE_MANUAL_RULE_STALE')
-        found = _enumerate(prepared, request)
+        prior_hits = [hit for ranges in prior_rules.values() for hit in ranges] if request['scope'] == SCOPE_UNMARKED else ()
+        found = _enumerate(prepared, request, rows, prior_hits)
         # A rule always reaches at least its own selection, so an enumeration that
         # came back empty is a rule whose words are no longer there.
-        if not found or len(found) != record['hitCount'] or _hit_digest(found) != record['hitDigest']:
+        if not found or len(found) != record['hitCount']:
             raise ManualError('SENSITIVE_MANUAL_RULE_STALE')
+        if _hit_digest(found) != record['hitDigest']:
+            # Older writers serialized the same hits in import order. Both
+            # orders bind every coordinate, including the complete hit count.
+            document_order = {doc['documentId']: i for i, doc in enumerate(prepared)}
+            old_order = sorted(found, key=lambda h: (document_order[h['documentId']], h['start']))
+            if _hit_digest(old_order) != record['hitDigest']:
+                raise ManualError('SENSITIVE_MANUAL_RULE_STALE')
         for hit in found:
             hit['ruleId'] = rule_id
+        prior_rules[rule_id] = found
         if live:
             hits.extend(found)
+        elif kept:
+            kept_hits.extend(found)
         rules.append({'ruleId': rule_id, 'seq': record['seq'], 'inForce': live,
                       'documentId': document_id, 'start': record['start'],
                       'end': record['end'], 'categoryId': record['categoryId'],
                       'scope': record['scope'], 'token': record['token'],
                       'hitCount': len(found), 'valueDigest': record['valueDigest'],
-                      'revokedBy': (withdrawn[rule_id][-1] if rule_id in withdrawn else None)})
+                      'revokedBy': None if live else change['seq']})
     # Two rules may not cover the same words, whether the same range or a partial
     # overlap.  The draft would otherwise depend on which rule a reader spliced
     # first, and no revocation order could be shown to be right.
     hits.sort(key=lambda hit: (hit['documentId'], hit['start'], hit['end'], hit['ruleId']))
-    for index, first in enumerate(hits):
-        for second in hits[index + 1:]:
-            if _overlaps(first, second):
-                raise ManualError('SENSITIVE_MANUAL_HITS_OVERLAP' if first['ruleId'] == second['ruleId']
-                                  else 'SENSITIVE_MANUAL_RULE_OVERLAP')
+    reserved = sorted(hits + kept_hits, key=lambda hit: (hit['documentId'], hit['start']))
+    for first, second in zip(reserved, reserved[1:]):
+        if _overlaps(first, second):
+            raise ManualError('SENSITIVE_MANUAL_HITS_OVERLAP' if first['ruleId'] == second['ruleId']
+                              else 'SENSITIVE_MANUAL_RULE_OVERLAP')
 
     by_material = {}
     for hit in hits:
@@ -667,10 +740,11 @@ def replay(journal, documents, listing, salt):
         # same answer, and two enumerations would be two answers.
         'hits': [{'ruleId': hit['ruleId'], 'documentId': hit['documentId'], 'start': hit['start'],
                   'end': hit['end'], 'text': hit['text']} for hit in hits],
+        'keptHits': kept_hits,
         'byMaterial': [by_material[key] for key in sorted(by_material)],
         'stats': {
-            'ruleCount': len(rules), 'inForceCount': len(in_force),
-            'revokedCount': len(rules) - len(in_force), 'hitCount': len(hits),
+            'ruleCount': len(rules), 'inForceCount': sum(rule['inForce'] for rule in rules),
+            'revokedCount': sum(not rule['inForce'] for rule in rules), 'hitCount': len(hits),
             'affectedMaterialCount': len(by_material),
             'redactedCharacterCount': sum(hit['end'] - hit['start'] for hit in hits),
         },
@@ -680,6 +754,14 @@ def replay(journal, documents, listing, salt):
 # ---------------------------------------------------------------------------
 # The token
 # ---------------------------------------------------------------------------
+def _same_value(row, category_id, text):
+    if row['categoryId'] != category_id:
+        return False
+    if category_id == 'name' and _WRAPPED_NAME.fullmatch(row['text']) and _WRAPPED_NAME.fullmatch(text):
+        return re.sub(r'\r?\n', '', row['text']) == re.sub(r'\r?\n', '', text)
+    return row['text'] == text
+
+
 def _suggest(rows, rules, category_id, text):
     """What this selection should be called, and where that name came from.
 
@@ -689,10 +771,14 @@ def _suggest(rows, rules, category_id, text):
     layer spent T05.4 preventing.  Otherwise a token is minted from the category's
     own label and the lowest ordinal nobody has taken.
     """
-    for row in rows:
-        if row['text'] == text and row['suggestedToken'] is not None:
-            return row['suggestedToken'], 'existing'
-    taken = {row['suggestedToken'] for row in rows if row['suggestedToken'] is not None}
+    for field in ('reviewToken', 'suggestedToken'):
+        for row in rows:
+            if row[field] is not None and _same_value(row, category_id, text):
+                return row[field], 'existing'
+    for rule in rules:
+        if 'text' in rule and _same_value(rule, category_id, text):
+            return rule['token'], 'existing'
+    taken = {token for row in rows for token in (row['suggestedToken'], row['reviewToken']) if token}
     taken.update(rule['token'] for rule in rules)
     label = categories.token_label(category_id)
     ordinal = 1
@@ -711,11 +797,12 @@ def _check_token(rows, rules, salt, category_id, text, token):
     kinds of thing is two values, and one token cannot name both.
     """
     for row in rows:
-        if row['suggestedToken'] == token and row['text'] != text:
+        if token in (row['suggestedToken'], row['reviewToken']) and not _same_value(row, category_id, text):
             raise ManualError('SENSITIVE_MANUAL_TOKEN_TAKEN')
     wanted = value_digest(salt, category_id, text)
     for rule in rules:
-        if rule['token'] == token and rule['valueDigest'] != wanted:
+        if rule['token'] == token and rule['valueDigest'] != wanted and (
+                'text' not in rule or not _same_value(rule, category_id, text)):
             raise ManualError('SENSITIVE_MANUAL_TOKEN_TAKEN')
 
 
@@ -771,9 +858,13 @@ def plan_manual(documents, listing, journal, request, salt):
     rows = _listing(listing)
     selection = _selection(prepared, request)
     view = replay(journal, prepared, listing, salt)
-    live = [rule for rule in view['rules'] if rule['inForce']]
-
-    hits = _enumerate(prepared, request)
+    kept = {hit['ruleId'] for hit in view['keptHits']}
+    live = [rule for rule in view['rules'] if rule['inForce'] or rule['ruleId'] in kept]
+    reserved_hits = view['hits'] + view['keptHits']
+    if request['scope'] == SCOPE_UNMARKED:
+        texts = {document['documentId']: document['text'] for document in prepared}
+        live = [{**rule, 'text': texts[rule['documentId']][rule['start']:rule['end']]} for rule in live]
+    hits = _enumerate(prepared, request, rows, reserved_hits)
     # The leak this layer is written to refuse: a hit covering *part* of an
     # occurrence the engine already found leaves the rest of it legible, and a
     # fragment of a resident ID or a name is still the value.  A hit that contains
@@ -797,7 +888,7 @@ def plan_manual(documents, listing, journal, request, salt):
     # are the ones the replay just re-derived, so this compares enumerations
     # rather than re-deriving them a third time.
     for hit in hits:
-        for other in view['hits']:
+        for other in reserved_hits:
             if _overlaps(hit, other):
                 raise ManualError('SENSITIVE_MANUAL_RULE_OVERLAP')
 
@@ -898,7 +989,9 @@ def add_rule(journal, documents, listing, request, actor, at, salt):
               'actor': actor, 'at': at,
               'valueDigest': value_digest(salt, plan['token']['categoryId'],
                                           plan['selection']['text']),
-              'hitCount': plan['hitCount'], 'hitDigest': _hit_digest(hits), 'revokes': None,
+              'hitCount': plan['hitCount'],
+              'hitDigest': _hit_digest(sorted(hits, key=lambda h: (h['documentId'], h['start']))),
+              'revokes': None,
               'previousDigest': current['records'][-1]['digest'] if current['records'] else None,
               'digest': None}
     record['digest'] = _record_digest(record)
@@ -906,7 +999,7 @@ def add_rule(journal, documents, listing, request, actor, at, salt):
     return {'journal': _journal_with(current, record), 'plan': plan}
 
 
-def revoke_rule(journal, documents, listing, rule_id, actor, at, salt):
+def revoke_rule(journal, documents, listing, rule_id, actor, at, salt, mode=REVOKE_KIND):
     """Withdraw one rule, as a new record - never by removing the old one.
 
     The record names the rule and the digest of the words that rule stood for, so
@@ -918,7 +1011,7 @@ def revoke_rule(journal, documents, listing, rule_id, actor, at, salt):
         raise ManualError()
     if type(actor) is not str or not _ACTOR.match(actor) or type(at) is not str or not _AT.match(at):
         raise ManualError()
-    if type(rule_id) is not str or not _RULE_ID.match(rule_id):
+    if type(rule_id) is not str or not _RULE_ID.match(rule_id) or mode not in (KEEP_KIND, RESTORE_KIND, REVOKE_KIND):
         raise ManualError()
     # The case bindings are checked here too: withdrawing a rule from a case whose
     # text has moved would record a withdrawal of something nobody read.
@@ -926,8 +1019,9 @@ def revoke_rule(journal, documents, listing, rule_id, actor, at, salt):
     standing = next((record for record in current['records'] if record['ruleId'] == rule_id), None)
     if standing is None:
         raise ManualError('SENSITIVE_MANUAL_RULE_UNKNOWN')
-    in_force, _withdrawn = _fold(current['records'], 'SENSITIVE_MANUAL_JOURNAL_TAMPERED')
-    if rule_id not in in_force:
+    active, last_change = _fold(current['records'], 'SENSITIVE_MANUAL_JOURNAL_TAMPERED')
+    kept = last_change.get(rule_id, {}).get('kind') == KEEP_KIND
+    if rule_id not in active or (mode == KEEP_KIND and kept) or (mode == RESTORE_KIND and not kept):
         # Withdrawing something already withdrawn is a stale click or a doctored
         # trail; either way the draft would change without the record saying what
         # it changed from.
@@ -935,7 +1029,7 @@ def revoke_rule(journal, documents, listing, rule_id, actor, at, salt):
     seq = len(current['records']) + 1
     if seq > MAX_RULES:
         raise ManualError()
-    record = {'seq': seq, 'ruleId': rule_id, 'kind': REVOKE_KIND,
+    record = {'seq': seq, 'ruleId': rule_id, 'kind': mode,
               'documentId': None, 'start': None, 'end': None, 'categoryId': None,
               'scope': None, 'token': None, 'actor': actor, 'at': at,
               'valueDigest': standing['valueDigest'], 'hitCount': None, 'hitDigest': None,
@@ -1019,6 +1113,7 @@ def compose(documents, listing, journal, salt):
         'documents': documents_out,
         'rules': view['rules'],
         'hits': view['hits'],
+        **({'keptHits': view['keptHits']} if view['keptHits'] else {}),
         'byMaterial': by_material,
         'stats': {
             'ruleCount': view['stats']['ruleCount'],

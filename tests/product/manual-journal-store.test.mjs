@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { canonicalDecision } from '../../desktop/electron/review/decision-journal.ts';
-import { ManualJournalStore } from '../../desktop/electron/review/manual-journal-store.ts';
+import { canonicalDecision, decisionValueDigest } from '../../desktop/electron/review/decision-journal.ts';
+import { ManualJournalStore, manualOwnsReviewValue } from '../../desktop/electron/review/manual-journal-store.ts';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { SENSITIVE_MANUAL_VERSION } from '../../desktop/shared/manual-contract.ts';
 import { SENSITIVE_REVIEW_VERSION } from '../../desktop/shared/review-contract.ts';
@@ -13,6 +13,17 @@ import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema } from '../../d
 
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const canonical = (value) => canonicalDecision(value);
+
+test('a reserved token recognizes the same short name across line wraps only', () => {
+  const salt = 'manual-test-salt';
+  const rule = { categoryId: 'name', valueDigest: decisionValueDigest(salt, 'name', '卢愿\r\n光') };
+  const owns = (text, categoryId = 'name') => manualOwnsReviewValue(rule, { text, categoryId }, salt);
+  assert.ok(owns('卢愿光'));
+  assert.ok(owns('卢\n愿光'));
+  assert.ok(!owns('卢\n\n愿光'));
+  assert.ok(!owns('卢愿明'));
+  assert.ok(!owns('卢愿光', 'organization'));
+});
 
 async function workspace(t) {
   const root = await mkdtemp(join(tmpdir(), 'wb03-manual-store-'));

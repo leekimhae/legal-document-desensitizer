@@ -40,6 +40,27 @@ def empty_draft(materials, receipt):
 
 
 class FinalReleaseText(unittest.TestCase):
+    def test_manual_keep_and_restore_use_bound_coordinates_in_the_export(self):
+        materials, receipt, decision, _ = case()
+        documents = [{'documentId': 'm1', 'text': materials[0]['text']}]
+        listing = review.findings_list(receipt)
+        start = documents[0]['text'].index('到庭')
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT), documents, listing,
+            {'documentId': 'm1', 'start': start, 'end': start + 2, 'scope': 'every-unmarked',
+             'categoryId': 'name', 'token': '【到场人2】'}, ACTOR, AT, SALT)
+        kept = manual.revoke_rule(added['journal'], documents, listing, 'rule-000001', ACTOR, AT, SALT, mode='keep')
+        draft = manual.compose(documents, listing, kept, SALT)
+        self.assertIn('到庭', derive_final_text(materials, receipt, decision, draft)[0]['markdown'])
+        stale = copy.deepcopy(draft)
+        stale['keptHits'][0]['start'] += 1
+        with self.assertRaises(safe_markdown.PublishError):
+            derive_final_text(materials, receipt, decision, stale)
+        restored = manual.revoke_rule(kept, documents, listing, 'rule-000001', ACTOR, AT, SALT, mode='restore')
+        markdown = derive_final_text(materials, receipt, decision,
+                                     manual.compose(documents, listing, restored, SALT))[0]['markdown']
+        self.assertIn('【到场人2】', markdown)
+        self.assertNotIn('到庭', markdown)
+
     def test_decision_and_manual_tokens_are_both_applied_from_original_offsets(self):
         materials, receipt, decision, _ = case()
         manual_draft = with_rule(materials, receipt, '到庭')

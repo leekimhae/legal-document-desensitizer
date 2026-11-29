@@ -142,7 +142,7 @@ test('the checked-in pin is what both implementations print', async () => {
     assert.ok(Array.isArray(pin[key]) && pin[key].length > 0, `${key} must list real keys`);
   // The three scopes are three enumerations, and their order is the order the panel
   // shows them in - pinned as a literal rather than derived from the module.
-  assert.deepEqual(pin.scopes, ['this-occurrence', 'from-here-on', 'every-material']);
+  assert.deepEqual(pin.scopes, ['this-occurrence', 'from-here-on', 'every-material', 'every-unmarked']);
   assert.deepEqual(pin.scopes, [...SENSITIVE_MANUAL_SCOPES]);
   assert.deepEqual(pin.scopeLabels, SENSITIVE_MANUAL_SCOPES.map((scope) => SENSITIVE_MANUAL_SCOPE_LABELS[scope]));
   assert.notEqual(pin.thisScope, pin.afterScope);
@@ -452,7 +452,8 @@ test('the shape pins require the keys the schemas read', async () => {
   sets(hit.properties.segments.items, SENSITIVE_MANUAL_SEGMENT_KEYS, 'a segment');
   sets(plans.properties.byMaterial.items, SENSITIVE_MANUAL_BY_MATERIAL_KEYS, 'a per-material row');
   sets(plans.properties.subsumed.items, SENSITIVE_MANUAL_SUBSUMED_KEYS, 'a subsumed row');
-  sets(drafts, SENSITIVE_MANUAL_DRAFT_KEYS, 'the draft');
+  sets(drafts, SENSITIVE_MANUAL_DRAFT_KEYS.filter(key => key !== 'keptHits'), 'the draft');
+  assert.deepEqual(drafts.properties.keptHits.items, drafts.properties.hits.items);
   sets(drafts.properties.documents.items, SENSITIVE_MANUAL_DRAFT_DOCUMENT_KEYS, 'a draft document');
   sets(drafts.properties.documents.items.properties.pieces.items, SENSITIVE_MANUAL_PIECE_KEYS, 'a piece');
   sets(drafts.properties.rules.items, SENSITIVE_MANUAL_DRAFT_RULE_KEYS, 'a draft rule');

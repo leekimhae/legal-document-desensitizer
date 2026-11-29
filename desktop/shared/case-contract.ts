@@ -319,6 +319,7 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
     actor: sensitiveDecisionActorSchema, clientToken: clientTokenSchema }),
   z.strictObject({ ...base, action: z.literal('manual.revoke'), workspaceId: caseWorkspaceIdSchema,
     ruleId: z.string().regex(/^rule-\d{6}$/), actor: sensitiveDecisionActorSchema,
+    mode: z.enum(['keep', 'restore']).optional(),
     clientToken: clientTokenSchema }),
   z.strictObject({ ...base, action: z.literal('manual.state'), workspaceId: caseWorkspaceIdSchema }),
   z.strictObject({ ...base, action: z.literal('region.plan'), workspaceId: caseWorkspaceIdSchema }),

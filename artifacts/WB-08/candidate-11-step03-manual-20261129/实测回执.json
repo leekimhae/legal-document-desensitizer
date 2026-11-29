@@ -1,0 +1,49 @@
+{
+  "testedOn": "2026-11-29",
+  "environment": "本机 Windows，解压 full ZIP，合成案件",
+  "suite": "tests/product/step04-packaged-export.test.mjs",
+  "archive": "PaddleOCR-offline-candidate-11.zip",
+  "archiveBytes": 481498682,
+  "archiveSha256": "7B79B1DFC5186728490FF84DFFD8FFC4868A07365CDDD9DEB319D0EE2CA7099A",
+  "packageSelfCheck": "PORTABLE-SELF-CHECK-OK",
+  "verifiedPayloadFiles": 16537,
+  "screenshot": "步骤03-双栏实窗.png",
+  "screenshotSha256": "91B8C7F34E4908F5E8BACE04B2EA8CBB9D9AC6D2D88A118487DC04D4226ED368",
+  "scenarios": {
+    "text": {
+      "stage": "verified",
+      "safePages": 0,
+      "exportedDocuments": 2,
+      "verifiedFiles": 5,
+      "replacements": 1,
+      "originalTerms": 1,
+      "remainingOriginalTerms": 0,
+      "exportMatchesReviewedBytes": true
+    },
+    "mixed": {
+      "stage": "verified",
+      "safePages": 2,
+      "exportedDocuments": 3,
+      "verifiedFiles": 8,
+      "replacements": 4,
+      "originalTerms": 3,
+      "remainingOriginalTerms": 0,
+      "exportMatchesReviewedBytes": true,
+      "maskedPixels": 25432,
+      "changedPixels": 25290,
+      "outsideChangedPixels": 0
+    },
+    "manual": {
+      "stage": "verified",
+      "restarted": true,
+      "safePages": 0,
+      "exportedDocuments": 2,
+      "verifiedFiles": 5,
+      "manualExportHits": 4,
+      "replacements": 6,
+      "originalTerms": 5,
+      "remainingOriginalTerms": 0,
+      "exportMatchesReviewedBytes": true
+    }
+  }
+}

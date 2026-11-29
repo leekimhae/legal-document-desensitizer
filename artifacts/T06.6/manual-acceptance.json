@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.6",
-  "generatedAt": "2026-11-29T03:03:40.106Z",
+  "generatedAt": "2026-11-29T08:12:38.703Z",
   "manualVersion": "sensitive-manual-v1",
   "resolutionVersion": "sensitive-resolution-v1",
   "reviewVersion": "sensitive-review-v1",
@@ -131,7 +131,7 @@
     {
       "id": "the-contract-is-derivable-from-the-module",
       "ok": true,
-      "detail": "契约由模块自身导出：16 类拒绝码（其中 2 类守卫）、3 种范围、2 种记录、选区上限 200 字、20 个键元组"
+      "detail": "契约由模块自身导出：16 类拒绝码（其中 2 类守卫）、4 种范围、4 种记录、选区上限 200 字、20 个键元组"
     },
     {
       "id": "the-measurement-is-not-vacuous",
@@ -151,12 +151,12 @@
     {
       "id": "every-plan-and-draft-the-engine-produced-satisfies-the-shared-contract",
       "ok": true,
-      "detail": "14 份计划与 7 份草稿逐份通过共享契约；2 个请求具名拒绝：a-phrase-inside-itself→SENSITIVE_MANUAL_HITS_OVERLAP、half-a-value→SENSITIVE_MANUAL_ENTITY_PARTIAL"
+      "detail": "15 份计划与 7 份草稿逐份通过共享契约；2 个请求具名拒绝：a-phrase-inside-itself→SENSITIVE_MANUAL_HITS_OVERLAP、half-a-value→SENSITIVE_MANUAL_ENTITY_PARTIAL"
     },
     {
       "id": "the-paragraphs-the-segments-and-the-pages-are-the-same-arithmetic-in-both-languages",
       "ok": true,
-      "detail": "62 个段落、32 个分段、0 个跨页选区在两种语言里算出同一组数（段落的拼接还原全文、分段拼回命中、页由映射推出、影响字数由枚举自身求和）"
+      "detail": "67 个段落、36 个分段、0 个跨页选区在两种语言里算出同一组数（段落的拼接还原全文、分段拼回命中、页由映射推出、影响字数由枚举自身求和）"
     },
     {
       "id": "a-selection-across-a-paragraph-break-is-one-hit-in-several-pieces",
@@ -167,6 +167,11 @@
       "id": "the-three-scopes-are-three-different-reaches-of-the-same-words",
       "ok": true,
       "detail": "同一段电话在三种范围下分别命中 1／2／5 处（仅本处、当前位置及后文、全部材料）"
+    },
+    {
+      "id": "an-unmarked-supplement-reaches-other-materials",
+      "ok": true,
+      "detail": "全案未识别处：2 份材料，4 处"
     },
     {
       "id": "a-rule-that-reaches-other-materials-says-so-and-counts-each",
@@ -281,7 +286,7 @@
     {
       "id": "every-check-explains-itself-in-one-line",
       "ok": true,
-      "detail": "54 条检查逐条自述：一行、非空、不超过 400 字"
+      "detail": "55 条检查逐条自述：一行、非空、不超过 400 字"
     }
   ],
   "measurements": {
@@ -339,7 +344,7 @@
       "twoSegmentHit": 2,
       "unplacedRows": 0
     },
-    "plansParsed": 14,
+    "plansParsed": 15,
     "draftsParsed": 7,
     "journalBytes": 3,
     "refusedByInput": {
@@ -580,26 +585,26 @@
       "restored": true
     }
   ],
-  "contractSha256": "a209261d308a1e95be2d6315973c3aed298bd45a29ffce1df70b0fb148a79f33",
+  "contractSha256": "cac825f4ad3abb31bc5b3d2da0695c204801f7bdde2ee73a3bd4b7fd18222e0d",
   "sourceSha256": {
-    "python-core/desensitizer_core/sensitive/manual.py": "8d892e709e7b2bb27a2f05f5c5c3a6860575983ca3741c07b779aeff3f462728",
-    "python-core/tests/test_sensitive_manual.py": "8bb1943fff623d68b22d335a3ef5a843f261bde6ebc68b7f11e2147288fa2188",
-    "desktop/shared/manual-contract.ts": "ffd002da8eb5ec57f566329ae4cd8ec5810339a7d521793ee39440cb109d9610",
+    "python-core/desensitizer_core/sensitive/manual.py": "94565fd4a02f98fcea0dd61c3585f78a836b0a89cf9f0c0a26a72ed4577edfa0",
+    "python-core/tests/test_sensitive_manual.py": "7e38378803d57ee8dc135b5b71ed71f022519dfd1cf9cc6d0e5f14017bc4ea8a",
+    "desktop/shared/manual-contract.ts": "9c78567f61233edf2699c9f12dcdedc836acdc61e2b3b7dfd9c127bb6cc2d2b5",
     "tools/review/manual_harness.py": "453e0f0a003ed3ba6ae9948325797157fc8c184d9515406a585376d8f846cb9a",
     "tools/review/export-manual-contracts.mjs": "01136629847cc2a725a553e356ee4104d10400ecee8f0b27a63b9dc3c33d2c36",
     "tools/review/make-manual-fixtures.mjs": "4ca4d2105fd51ec8df9e647828086834544d2afa91bf20188f35bc0d8a2e69b7",
-    "contracts/review/manual-v1.json": "ac15fce8d47e70382189ba709f1f67032884f31e84cbe4e66092858a48780bdc",
-    "contracts/review/manual-plan-v1.json": "a240925cccf3829a2edd7bbb9b11ddc89baa4e41f609faeeee47baa2faae7137",
-    "contracts/review/manual-draft-v1.json": "e83866a0b61b5eee6ee1f244f604493ba749c914aafce1ccdabafd16b9674102",
+    "contracts/review/manual-v1.json": "a14b5fba4c41579ce10671b17a5bad8ba6475ef00b923e1120e1d556b9f0f6fd",
+    "contracts/review/manual-plan-v1.json": "1c0281c363a825b615d5c68c096b7d0e0f38b73a35285c63cbd950a32dd33164",
+    "contracts/review/manual-draft-v1.json": "eaba0b9b20209262bd94cfd6760eceecf0e07eabc5489c63aaa47cab9a9c9cf7",
     "tests/product/fixtures/manual-materials.json": "c155feb2a7e2ba059c22f5a1db2b1af1804026e47112711009467acb4c900f82",
-    "desktop/renderer/src/ManualRulePanel.tsx": "9dc4c8e888bd89362c199b05c11e9a6d30b405f5d32891f0ea80547daf7f6c5f",
+    "desktop/renderer/src/ManualRulePanel.tsx": "6940449da739acfcffdd8c2b1b536a0786438825cba852b13cd92892bfbd30e0",
     "desktop/renderer/src/manual.css": "c6911837e23980a75035de16bec8ffa6f9508efd198a13e1e2a565ef10564bdf"
   },
   "knownLimitations": [
     "本产物是 T06.6 的交付证据：手工规则版本 sensitive-manual-v1。坐标、命中与草稿由 Python 引擎算出，渲染进程只做词汇、形状与算术校验；它不写任何规则。",
-    "本层尚未接入 IPC，也还没有人工选词的面板接进工作台：引擎是 main 进程调用的库，`plan_manual`／`add_rule`／`revoke_rule`／`compose` 是给界面用的接口。通道与入口属 P06 后续任务。",
+    "本验收台直接调用 Python 引擎。P06 后的步骤 03 通过 IPC 把人工计划、应用和撤销交给主进程写入案件。入口、重启后回读和最终导出另由产品窗口回归验证。",
     "规则记录的是坐标与摘要，**不是字**：日记里只有 `documentId`／`start`／`end`、每案盐下的 `valueDigest` 与命中集的 `hitDigest`，所以「这条规则当时选的是哪几个字」要拿原文去比对摘要才能回答。命中项（计划与草稿里的 `hits`）带着它盖住的那段字，好让读者把坐标和字对上——两者的取舍不同，凡是把命中项也当作\"不含正文的产物\"往外带的用法，都会把原文一起带出去。",
-    "「仅本处」以外的两个范围是**枚举**而不是设置：作用多远由\"同文出现几次\"决定，所以面板给出的是逐条命中与逐材料计数，而不是一个\"影响行数\"。",
+    "「当前位置及后文」「全部材料」按原文同词计数。「全案未识别处」排除已有标记，对律师指定的短中文姓名也匹配字间换行。每次计划列出实际命中和逐材料计数。",
     "跨材料命中按材料 ID 与原文坐标记录。`crossMaterialHitCount` 在只有一份材料的案子里等于命中数而不是零——它说的是\"这些命中都是跨材料范围枚举出来的\"，不是\"它们跨了几份材料\"；要读跨没跨，看 `stats.crossMaterial`（受影响材料数是否大于一）。",
     "重叠有两层：与既有实体部分重叠一律具名拒绝 `ENTITY_PARTIAL`（只遮一半，剩下的仍是那个值），整段包住则允许并记在 `subsumed` 里；同一条规则的命中互相重叠（短语出现在它自己里面）拒绝 `HITS_OVERLAP`，因为先拼接哪一处不可发明。两条规则覆盖同一段文字拒绝 `RULE_OVERLAP`。",
     "草稿是从原文与在效规则**重算**出来的，不是上一份草稿改出来的：所以撤销一条规则时，别条规则已经盖住的字不会\"复活\"。代价是每次拼接都要重扫全部命中，好处是\"撤销不恢复后来被覆盖的内容\"这条性质由构造保证，而不是靠拼接顺序正确。",

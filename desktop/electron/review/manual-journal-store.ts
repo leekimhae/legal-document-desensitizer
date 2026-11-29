@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { sensitiveManualJournalSchema, type SensitiveManualJournal } from '../../shared/manual-contract.ts';
-import { canonicalDecision } from './decision-journal.ts';
+import { canonicalDecision, decisionValueDigest } from './decision-journal.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -15,6 +15,22 @@ export const MANUAL_TRAIL = Object.freeze({ directory: DIRECTORY, prefixes: Obje
 const canonical = (value: unknown): string => canonicalDecision(value as never);
 const digest = (value: unknown): string => createHash('sha256').update(canonical(value)).digest('hex');
 const invalid = (): never => { throw new SidecarError('INVALID_RESPONSE'); };
+
+/** A rule stores the digest of its actual anchor spelling, which may contain
+ * layout breaks. There are at most 27 spellings of a four-character name. */
+export function manualOwnsReviewValue(rule: { categoryId: string; valueDigest: string },
+  row: { categoryId: string; text: string }, salt: string): boolean {
+  if (rule.categoryId !== row.categoryId) return false;
+  const matches = (text: string) => decisionValueDigest(salt, row.categoryId, text) === rule.valueDigest;
+  if (matches(row.text)) return true;
+  if (row.categoryId !== 'name'
+    || !/^\p{Script=Han}(?:(?:\r?\n)?\p{Script=Han}){1,3}$/u.test(row.text)) return false;
+  const [first, ...rest] = Array.from(row.text.replace(/\r?\n/g, ''));
+  let spellings = [first];
+  for (const character of rest)
+    spellings = spellings.flatMap(prefix => ['', '\n', '\r\n'].map(wrap => prefix + wrap + character));
+  return spellings.some(matches);
+}
 
 export function manualTrailFiles(input: unknown): { name: string; text: string }[] {
   const journal = sensitiveManualJournalSchema.parse(input);

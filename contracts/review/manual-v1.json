@@ -6,19 +6,23 @@
   "scopes": [
     "this-occurrence",
     "from-here-on",
-    "every-material"
+    "every-material",
+    "every-unmarked"
   ],
   "scopeLabels": [
     "仅本处",
     "当前位置及后文",
-    "全部材料"
+    "全部材料",
+    "全案未识别处"
   ],
   "thisScope": "this-occurrence",
   "afterScope": "from-here-on",
   "allScope": "every-material",
   "recordKinds": [
     "add",
-    "revoke"
+    "revoke",
+    "keep",
+    "restore"
   ],
   "addKind": "add",
   "revokeKind": "revoke",
@@ -150,6 +154,7 @@
     "documents",
     "rules",
     "hits",
+    "keptHits",
     "byMaterial",
     "stats"
   ],

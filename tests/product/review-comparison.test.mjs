@@ -67,11 +67,38 @@ test('左右正文使用同一原文及码点坐标，保留、待定、修改�
   assert.equal(documents.length, 2);
   const [first, second] = documents;
   assert.equal(first.source.map(run => run.text).join(''), preview.documents[0].source.text);
-  assert.equal(first.draft.map(run => run.text).join(''), '🙂【甲方8】、张三、张三与【企业2】。');
+  assert.equal(first.draft.map(run => run.text).join(''), '🙂【甲方8】、张三、【人名1】与【企业2】。');
+  assert.equal(snapshot.decision.entries[2].state, 'undecided');
+  assert.equal(snapshot.decision.entries[2].token, null);
+  assert.equal(first.items.at(-1).ruleId, 'rule-1');
   assert.deepEqual(first.items.map(item => item.state), ['edit', 'keep', 'undecided', 'manual']);
   assert.deepEqual(first.source.filter(run => run.id).map(run => run.id), first.draft.filter(run => run.id).map(run => run.id));
   assert.equal(second.draft[0].text, '第二份材料');
   assert.ok(documents.every(doc => !doc.overlap));
+});
+
+test('待复核且尚无建议代称时，草稿仍保留原文', () => {
+  const { preview, snapshot, manual } = reviewCase();
+  Object.assign(preview.documents[0].source.occurrences[2], { token: null });
+  Object.assign(snapshot.listing.rows[2], { suggestedToken: null });
+  Object.assign(snapshot.decision.entries[2], { placed: false });
+  const [doc] = buildComparison(preview, snapshot, manual);
+  assert.equal(doc.draft.find(run => run.id === doc.items[2].id).text, '张三');
+  assert.equal(doc.items[2].state, 'undecided');
+});
+
+test('人工保留的整词仍可点选，两栏均为原文，历史代称仅用于恢复', () => {
+  const { preview, snapshot, manual } = reviewCase();
+  manual.keptHits = manual.hits;
+  manual.hits = [];
+  manual.rules[0].inForce = false;
+  manual.documents[0].text = preview.documents[0].source.text;
+  const [doc] = buildComparison(preview, snapshot, manual);
+  const kept = doc.items.at(-1);
+  assert.equal(kept.ruleId, 'rule-1');
+  assert.equal(kept.state, 'keep');
+  assert.equal(kept.token, null);
+  assert.equal(doc.draft.find(run => run.id === kept.id).text, '甲方');
 });
 
 test('发布引擎拒绝人工规则包含已识别项，保留可读原文并拦住脱敏稿和确认', () => {

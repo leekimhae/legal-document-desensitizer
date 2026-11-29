@@ -680,8 +680,15 @@ def case_manual(request, cwd):
             result = {"journal": added["journal"], "plan": added["plan"],
                       "draft": module.compose(documents, listing, added["journal"], salt)}
         elif operation == "revoke":
-            changed = module.revoke_rule(journal, documents, listing, payload["request"],
-                                         payload["actor"], payload["at"], salt)
+            change = payload["request"]
+            if isinstance(change, dict):
+                if set(change) != {"ruleId", "mode"} or change["mode"] not in ("keep", "restore"):
+                    raise WorkerError()
+                rule_id, mode = change["ruleId"], change["mode"]
+            else:
+                rule_id, mode = change, module.REVOKE_KIND
+            changed = module.revoke_rule(journal, documents, listing, rule_id,
+                                         payload["actor"], payload["at"], salt, mode)
             result = {"journal": changed, "draft": module.compose(documents, listing, changed, salt)}
         else:
             result = {"journal": journal, "draft": module.compose(documents, listing, journal, salt)}

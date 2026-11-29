@@ -119,6 +119,91 @@ TOKEN_OF_NAME = next((row['suggestedToken'] for row in M1_ROWS
 # ---------------------------------------------------------------------------
 # The paragraphs, and where a selection sits in them
 # ---------------------------------------------------------------------------
+class CaseSupplement(unittest.TestCase):
+    def setUp(self):
+        self.materials = [{'documentId': 'b', 'text': '🙂卢愿光。卢\n愿光。'},
+                          {'documentId': 'a', 'text': '卢愿\r\n光。卢\n\n愿光。原告：张三。'}]
+        self.listing = listing_of(self.materials)
+        self.req = request('b', 1, 4, 'name', 'every-unmarked')
+
+    def test_cross_material_line_wraps_keep_exact_real_offsets_and_replay(self):
+        added = manual.add_rule(journal0(), self.materials, self.listing, self.req, ACTOR, AT, SALT)
+        plan = added['plan']
+        self.assertEqual(3, plan['hitCount'])
+        self.assertEqual(2, plan['affectedMaterialCount'])
+        draft = manual.compose(self.materials, self.listing, manual.decode(manual.encode(added['journal'])), SALT)
+        self.assertEqual({'卢愿光', '卢\n愿光', '卢愿\r\n光'}, {hit['text'] for hit in draft['hits']})
+        self.assertIn('卢\n\n愿光', draft['documents'][1]['text'])
+        self.assertEqual(1, plan_of(self.materials, {**self.req, 'scope': manual.SCOPE_ALL})['hitCount'])
+
+    def test_exact_detected_occurrences_stay_in_the_review_queue(self):
+        materials = [{'documentId': 'm', 'text': '原告：梁汉。代办—梁汉。'}]
+        listing = listing_of(materials)
+        self.assertEqual(1, len(listing['rows']))
+        req = request('m', *hit_at(materials[0]['text'], '梁汉', 1), 'name', 'every-unmarked')
+        plan = manual.plan_manual(materials, listing, journal0(), req, SALT)
+        self.assertEqual([req['start']], [hit['start'] for hit in plan['materials'][0]['hits']])
+        self.assertEqual([], plan['subsumed'])
+        self.assertEqual(listing['rows'][0]['suggestedToken'], plan['token']['effective'])
+
+    def test_keep_restore_revoke_are_distinct_and_reserved_ranges_survive_restart(self):
+        journal = manual.add_rule(journal0(), self.materials, self.listing, self.req, ACTOR, AT, SALT)['journal']
+        rule_id = journal['records'][0]['ruleId']
+        kept = manual.revoke_rule(journal, self.materials, self.listing, rule_id, ACTOR, AT2, SALT, 'keep')
+        draft = manual.compose(self.materials, self.listing, manual.decode(manual.encode(kept)), SALT)
+        self.assertEqual(3, len(draft['keptHits']))
+        self.assertFalse(draft['hits'])
+        self.assertEqual([d['text'] for d in self.materials], [d['text'] for d in draft['documents']])
+        self.assertEqual('SENSITIVE_MANUAL_RULE_OVERLAP', refusal(lambda: manual.plan_manual(
+            self.materials, self.listing, kept, self.req, SALT)))
+        restored = manual.revoke_rule(kept, self.materials, self.listing, rule_id, ACTOR, AT2, SALT, 'restore')
+        self.assertEqual(3, len(manual.compose(self.materials, self.listing, restored, SALT)['hits']))
+        for source in (kept, restored):
+            revoked = manual.revoke_rule(source, self.materials, self.listing, rule_id, ACTOR, AT2, SALT)
+            self.assertFalse(manual.compose(self.materials, self.listing, revoked, SALT).get('keptHits'))
+            self.assertTrue(manual.plan_manual(self.materials, self.listing, revoked, self.req, SALT))
+
+    def test_review_edits_reserve_their_tokens_before_a_supplement(self):
+        listing = listing_of(self.materials)
+        self.assertTrue(listing['rows'])
+        listing['rows'][0]['reviewToken'] = '【人名2】'
+        plan = manual.plan_manual(self.materials, listing, journal0(), self.req, SALT)
+        self.assertNotIn(plan['token']['effective'], {listing['rows'][0]['suggestedToken'], '【人名2】'})
+        self.assertEqual('SENSITIVE_MANUAL_TOKEN_TAKEN', refusal(lambda: manual.plan_manual(
+            self.materials, listing, journal0(), {**self.req, 'token': '【人名2】'}, SALT)))
+
+    def test_legacy_exact_hit_set_replays_in_canonical_or_original_material_order(self):
+        materials = [{'documentId': 'b', 'text': '复核—梁汉。'}, {'documentId': 'a', 'text': '复核—梁汉。'}]
+        listing = listing_of(materials)
+        req = request('b', 3, 5, 'name', manual.SCOPE_ALL)
+        journal = manual.add_rule(journal0(), materials, listing, req, ACTOR, AT, SALT)['journal']
+        before = manual.compose(materials, listing, journal, SALT)
+        record = journal['records'][0]
+        reverse = list(reversed(before['hits']))
+        record['hitDigest'] = manual._hit_digest(reverse)
+        record['digest'] = manual._record_digest(record)
+        self.assertEqual(before, manual.compose(materials, listing, journal, SALT))
+        record['hitDigest'] = manual._hit_digest(reverse[:1])
+        record['digest'] = manual._record_digest(record)
+        self.assertEqual('SENSITIVE_MANUAL_RULE_STALE', refusal(lambda: manual.compose(materials, listing, journal, SALT)))
+
+    def test_supplement_keeps_prior_local_decisions_and_binds_only_the_new_hits(self):
+        local = {**self.req, 'scope': manual.SCOPE_THIS, 'token': '【人名99】'}
+        added = manual.add_rule(journal0(), self.materials, self.listing, local, ACTOR, AT, SALT)['journal']
+        first_id = added['records'][0]['ruleId']
+        later = {**self.req, 'start': 5, 'end': 9}
+        for keep_first in (False, True):
+            journal = manual.revoke_rule(added, self.materials, self.listing, first_id, ACTOR, AT, SALT,
+                                         'keep') if keep_first else added
+            second = manual.add_rule(journal, self.materials, self.listing, later, ACTOR, AT, SALT)
+            self.assertEqual(2, second['plan']['hitCount'])
+            self.assertEqual('【人名99】', second['plan']['token']['effective'])
+            withdrawn = manual.revoke_rule(second['journal'], self.materials, self.listing, first_id, ACTOR, AT, SALT)
+            draft = manual.compose(self.materials, self.listing, withdrawn, SALT)
+            self.assertEqual(2, len(draft['hits']))
+            self.assertIn('🙂卢愿光。', draft['documents'][0]['text'])
+
+
 class Paragraphs(unittest.TestCase):
     def test_the_paragraphs_split_on_newlines_and_the_join_restores_the_text(self):
         for text in (text_of('m1', 'm1'), 'a\n', '\n', 'a\nb\n', text_of('crossing', 'c1')):
@@ -742,11 +827,11 @@ class Vocabulary(unittest.TestCase):
         self.assertTrue(contract['requestKeys'])
         self.assertTrue(contract['recordKeys'])
 
-    def test_the_three_scope_names_and_their_labels_are_three_enumerations(self):
-        self.assertEqual(('this-occurrence', 'from-here-on', 'every-material'), manual.SCOPES)
-        self.assertEqual({'仅本处', '当前位置及后文', '全部材料'},
+    def test_scope_names_and_journal_operations(self):
+        self.assertEqual(('this-occurrence', 'from-here-on', 'every-material', 'every-unmarked'), manual.SCOPES)
+        self.assertEqual({'仅本处', '当前位置及后文', '全部材料', '全案未识别处'},
                          set(manual.SCOPE_LABELS.values()))
-        self.assertEqual(('add', 'revoke'), manual.RECORD_KINDS)
+        self.assertEqual(('add', 'revoke', 'keep', 'restore'), manual.RECORD_KINDS)
 
     def test_the_kinds_of_material_this_layer_refuses(self):
         self.assertEqual('SENSITIVE_MANUAL_INPUT_INVALID',

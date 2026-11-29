@@ -147,6 +147,8 @@ const REQUESTS = [
   { id: 'every-material', case: 'm1',
     steps: [{ op: 'plan', request: ask('m1', PHONE_FIRST, 'phone', ALL) },
       { op: 'add', request: ask('m1', PHONE_FIRST, 'phone', ALL) }, { op: 'draft' }] },
+  { id: 'every-unmarked', case: 'm1',
+    steps: [{ op: 'plan', request: ask('m1', span(M1, '电话'), 'phone', 'every-unmarked') }] },
   // A selection that begins in one paragraph and ends in the next, and a selection
   // that already carries a token in this case.
   { id: 'across-paragraphs', case: 'crossing',
@@ -306,8 +308,13 @@ record('the-three-scopes-are-three-different-reaches-of-the-same-words',
   && scopeCounts[ALL] > scopeCounts[AFTER]
   && scopes.every(([, entry]) => entry.plan.scopeLabel === SENSITIVE_MANUAL_SCOPE_LABELS[entry.plan.scope]),
   `同一段电话在三种范围下分别命中 ${scopeCounts[THIS]}／${scopeCounts[AFTER]}／${scopeCounts[ALL]} 处`
-  + `（${SENSITIVE_MANUAL_SCOPES.map((scope) => SENSITIVE_MANUAL_SCOPE_LABELS[scope]).join('、')}）`);
+  + `（${scopes.map(([scope]) => SENSITIVE_MANUAL_SCOPE_LABELS[scope]).join('、')}）`);
 Object.assign(MEASUREMENTS, { scopeHitCounts: scopeCounts });
+const unmarked = stepOf('every-unmarked', 'plan')?.plan;
+record('an-unmarked-supplement-reaches-other-materials', unmarked?.scope === 'every-unmarked'
+  && unmarked.scopeLabel === SENSITIVE_MANUAL_SCOPE_LABELS['every-unmarked']
+  && unmarked.hitCount === 4 && unmarked.affectedMaterialCount === 2,
+  `${unmarked?.scopeLabel}：${unmarked?.affectedMaterialCount} 份材料，${unmarked?.hitCount} 处`);
 
 // --- the impact across materials -------------------------------------------
 const all = scoped[ALL].plan;
@@ -562,8 +569,8 @@ const MUTATIONS = [
       'the-empty-paragraph-is-a-paragraph-and-contributes-no-segment',
       'the-measurement-is-not-vacuous'] },
   { id: 'a-withdrawn-rule-keeps-working',
-    find: "        in_force.pop(record['ruleId'])",
-    replace: "        pass",
+    find: "            del standing[rule_id]",
+    replace: "            pass",
     expect: ['two-rules-may-not-cover-the-same-words-and-a-revoke-releases-them',
       'a-revoke-is-a-new-record-and-withdrawing-twice-is-refused',
       'revoking-one-rule-does-not-restore-what-another-has-since-covered',
@@ -574,8 +581,8 @@ const MUTATIONS = [
     expect: ['a-moved-rule-a-missing-material-and-a-gap-in-the-trail-are-refused-by-name',
       'every-input-refusal-is-producible'] },
   { id: 'the-existing-token-is-not-reused',
-    find: "        if row['text'] == text and row['suggestedToken'] is not None:",
-    replace: "        if False:",
+    find: "            if row[field] is not None and _same_value(row, category_id, text):",
+    replace: "            if False:",
     expect: ['the-token-is-the-existing-name-or-minted-from-the-categorys-label'] },
   { id: 'a-sentence-of-a-docstring-is-rewritten-and-nothing-else',
     find: 'measured, not promised.',
@@ -703,14 +710,14 @@ for (const path of BOUND) sourceSha256[path] = await digestOf(path);
 const knownLimitations = [
   '本产物是 T06.6 的交付证据：手工规则版本 ' + SENSITIVE_MANUAL_VERSION
   + '。坐标、命中与草稿由 Python 引擎算出，渲染进程只做词汇、形状与算术校验；它不写任何规则。',
-  '本层尚未接入 IPC，也还没有人工选词的面板接进工作台：引擎是 main 进程调用的库，'
-  + '`plan_manual`／`add_rule`／`revoke_rule`／`compose` 是给界面用的接口。通道与入口属 P06 后续任务。',
+  '本验收台直接调用 Python 引擎。P06 后的步骤 03 通过 IPC 把人工计划、应用和撤销交给主进程写入案件。'
+  + '入口、重启后回读和最终导出另由产品窗口回归验证。',
   '规则记录的是坐标与摘要，**不是字**：日记里只有 `documentId`／`start`／`end`、每案盐下的 `valueDigest` '
   + '与命中集的 `hitDigest`，所以「这条规则当时选的是哪几个字」要拿原文去比对摘要才能回答。'
   + '命中项（计划与草稿里的 `hits`）带着它盖住的那段字，好让读者把坐标和字对上——两者的取舍不同，'
   + '凡是把命中项也当作"不含正文的产物"往外带的用法，都会把原文一起带出去。',
-  '「仅本处」以外的两个范围是**枚举**而不是设置：作用多远由"同文出现几次"决定，'
-  + '所以面板给出的是逐条命中与逐材料计数，而不是一个"影响行数"。',
+  '「当前位置及后文」「全部材料」按原文同词计数。「全案未识别处」排除已有标记，'
+  + '对律师指定的短中文姓名也匹配字间换行。每次计划列出实际命中和逐材料计数。',
   '跨材料命中按材料 ID 与原文坐标记录。`crossMaterialHitCount` 在只有一份材料的案子里等于命中数而不是零'
   + '——它说的是"这些命中都是跨材料范围枚举出来的"，不是"它们跨了几份材料"；'
   + '要读跨没跨，看 `stats.crossMaterial`（受影响材料数是否大于一）。',

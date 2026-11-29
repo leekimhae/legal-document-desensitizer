@@ -14,7 +14,7 @@ import { canonicalDecision, appendDecision, newDecisionJournal, parseDecisionJou
 import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
 import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
-import { MANUAL_TRAIL, ManualJournalStore, manualTrailFiles } from '../review/manual-journal-store.ts';
+import { MANUAL_TRAIL, ManualJournalStore, manualOwnsReviewValue, manualTrailFiles } from '../review/manual-journal-store.ts';
 import { commitAppendFiles as commitAppendFilesInStorage, readTree, type AppendRequest } from './append-store.ts';
 import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
 import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
@@ -841,11 +841,12 @@ export function createCaseController(deps: CaseControllerDeps) {
    *  没有任何路径先取仓库锁再取案件锁，所以这条顺序不会反转。
    *  自己给自己加锁也不争用：两把锁的**键不同**（案件根 vs 仓库根），只是 scope 同名。
    */
-  async function reviewStateInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string) {
+  async function reviewStateInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string,
+    knownListing?: ReturnType<typeof buildSensitiveReviewList>) {
     // 内部清单给 `replayDecisions` 用（它要 `documents` 与 `rows`），回报的形状是
     // **筛选后的视图**——`review.list` 交出去的也是这个，快照不得交另一种东西。
     // 这里不传选择器：快照要的是全案读数。
-    const listing = await reviewListInLock(broker, caseRoot);
+    const listing = knownListing ?? await reviewListInLock(broker, caseRoot);
     const listingView = applySensitiveReviewFilter(listing, undefined);
     const saltRead = await readReviewSalt(caseRoot);
     const trail = await loadTrail(workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
@@ -986,6 +987,7 @@ export function createCaseController(deps: CaseControllerDeps) {
             token: input.token ?? null, revokes: input.revokes ?? null,
           }, undefined, input.scope);
           const view = replayDecisions(journal, listing, salt);
+          await checkManualTokenUse(broker, caseRoot, input.workspaceId, salt, listing, current, view);
           return {
             // `inputDigest` is what this act actually read, so the listing travels in
             // it: a moved resolution must disqualify a later recomputation from
@@ -1078,6 +1080,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           nextDecisions = applied.decisions;
           nextBatches = applied.batches;
           const view = replayDecisions(applied.decisions, listing, salt);
+          await checkManualTokenUse(broker, caseRoot, input.workspaceId, salt, listing, current, view);
           return {
             inputDigest: intentDigest('batch.apply', { kind: input.kind, method: input.method,
               axis: input.axis, values: input.values, token: input.token ?? null,
@@ -1103,6 +1106,39 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (error instanceof SidecarError) throw new CaseRefusal('SENSITIVE_MANUAL_JOURNAL_TAMPERED');
       throw error;
     }
+  }
+
+  async function checkManualTokenUse(broker: NativePathBroker, caseRoot: string, workspaceId: string,
+    salt: string, listing: ReturnType<typeof buildSensitiveReviewList>,
+    before: ReturnType<typeof replayDecisions>, after: ReturnType<typeof replayDecisions>) {
+    const prior = new Map(before.entries.map(entry => [entry.rowId, entry.token]));
+    const changed = after.entries.filter(entry => entry.token && entry.token !== prior.get(entry.rowId));
+    if (!changed.length) return;
+    await verifyManualAuditInLock(broker, caseRoot);
+    const journal = await loadManual(workspaceId);
+    if (!journal) return;
+    // A kept rule still owns its token: restoring it must remain unambiguous.
+    const reserved = new Map<string, { token: string; categoryId: string; valueDigest: string }>();
+    for (const record of sensitiveManualJournalSchema.parse(journal).records) {
+      if (record.kind === 'add' && record.token && record.categoryId)
+        reserved.set(record.ruleId, { token: record.token, categoryId: record.categoryId,
+          valueDigest: record.valueDigest });
+      if (record.kind === 'revoke') reserved.delete(record.ruleId);
+    }
+    const values = new Map(listing.rows.map(row => [row.rowId, row]));
+    const rules = [...reserved.values()];
+    for (const entry of changed) {
+      const row = values.get(entry.rowId)!;
+      if (rules.some(rule => rule.token === entry.token && !manualOwnsReviewValue(rule, row, salt)))
+        throw new CaseRefusal('SENSITIVE_MANUAL_TOKEN_TAKEN');
+    }
+  }
+
+  async function listingForManualPlan(broker: NativePathBroker, caseRoot: string, workspaceId: string,
+    listing: ReturnType<typeof buildSensitiveReviewList>) {
+    const { decision } = await reviewStateInLock(broker, caseRoot, workspaceId, listing);
+    const tokens = new Map(decision.entries.map(entry => [entry.rowId, entry.token]));
+    return { ...listing, rows: listing.rows.map(row => ({ ...row, reviewToken: tokens.get(row.rowId) ?? null })) };
   }
 
   async function manualSaltFor(caseRoot: string, journal: unknown): Promise<string> {
@@ -1149,7 +1185,8 @@ export function createCaseController(deps: CaseControllerDeps) {
       const request = { documentId: input.documentId, start: input.start, end: input.end,
         categoryId: input.categoryId, scope: input.scope, token: input.token };
       const receipt = await runManual('manual.plan', caseRoot, input.workspaceId, {
-        operation: 'plan', documents, listing, journal, salt, request, actor: null, at: null,
+        operation: 'plan', documents, listing: await listingForManualPlan(broker, caseRoot, input.workspaceId, listing),
+        journal, salt, request, actor: null, at: null,
       });
       return sensitiveManualPlanSchema.parse(receipt.plan);
     });
@@ -1177,7 +1214,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     const request = input.action === 'manual.apply'
       ? { documentId: input.documentId, start: input.start, end: input.end,
         categoryId: input.categoryId, scope: input.scope, token: input.token }
-      : input.ruleId;
+      : input.mode ? { ruleId: input.ruleId, mode: input.mode } : input.ruleId;
     const outcome = await commitAppendFiles({
       caseRoot, action: input.action, trail: MANUAL_TRAIL, workspaceId: input.workspaceId,
       completableFromPartial: false, token: input.clientToken, requestId: input.requestId,
@@ -1195,7 +1232,9 @@ export function createCaseController(deps: CaseControllerDeps) {
         const journal = await loadManual(input.workspaceId);
         const receipt = await runManual(input.action, caseRoot, input.workspaceId, {
           operation: input.action === 'manual.apply' ? 'apply' : 'revoke',
-          documents, listing, journal, salt, request, actor: input.actor, at: act.startedAt,
+          documents, listing: input.action === 'manual.apply'
+            ? await listingForManualPlan(broker, caseRoot, input.workspaceId, listing) : listing,
+          journal, salt, request, actor: input.actor, at: act.startedAt,
         });
         if (input.action === 'manual.apply'
           && sensitiveManualPlanSchema.parse(receipt.plan).planDigest !== input.scopeDigest)

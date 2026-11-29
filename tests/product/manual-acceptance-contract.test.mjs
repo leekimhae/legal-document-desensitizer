@@ -26,7 +26,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  SENSITIVE_MANUAL_GUARD_CODES, SENSITIVE_MANUAL_SCOPES, SENSITIVE_MANUAL_SCOPE_LABELS,
+  SENSITIVE_MANUAL_GUARD_CODES, SENSITIVE_MANUAL_SCOPE_LABELS,
   SENSITIVE_MANUAL_VERSION, sensitiveManualContract,
 } from '../../desktop/shared/manual-contract.ts';
 import { SENSITIVE_RESOLUTION_VERSION } from '../../desktop/shared/sensitive-contract.ts';
@@ -115,8 +115,10 @@ test('every clause of the task has a check that can fail, and all of them are gr
   assert.equal(scopes.ok, true, scopes.detail);
   // The three scopes really are three different numbers of hits, and the labels are
   // this layer's own words rather than three settings that happen to be distinct.
-  for (const label of SENSITIVE_MANUAL_SCOPES.map((scope) => SENSITIVE_MANUAL_SCOPE_LABELS[scope]))
+  for (const label of ['this-occurrence', 'from-here-on', 'every-material'].map(scope => SENSITIVE_MANUAL_SCOPE_LABELS[scope]))
     assert.ok(scopes.detail.includes(label), `${label} must be named in the measurement`);
+  const unmarked = checkOf(artifact, 'an-unmarked-supplement-reaches-other-materials');
+  assert.ok(unmarked.ok && unmarked.detail.includes(SENSITIVE_MANUAL_SCOPE_LABELS['every-unmarked']));
   assert.deepEqual(artifact.measurements.scopeHitCounts,
     { 'this-occurrence': 1, 'from-here-on': 2, 'every-material': 5 });
   // The impact across materials, and the draft that may be longer than its source.

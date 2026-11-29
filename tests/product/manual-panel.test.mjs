@@ -278,7 +278,7 @@ test('the selection is drawn in the material\'s coordinates, paragraph by paragr
   }
 });
 
-test('the token, the three scopes and the reach are printed before the rule is made', () => {
+test('the token, the scope choices and the reach are printed before the rule is made', () => {
   const markup = draw({ plan: planOf('existing'), draft: draftOf('existing') });
   const plan = planOf('existing');
   // The words already carry a token in this case, so the suggestion is that token
@@ -301,15 +301,15 @@ test('the token, the three scopes and the reach are printed before the rule is m
   const mintedMarkup = draw({ plan: minted, draft: draftOf('withdrawn') });
   assert.equal(attributes(mintedMarkup, 'data-token-from').join(), 'minted');
   assert.match(mintedMarkup, /按类别标签铸造了最低未占用的序号/);
-  // All three scopes are named, and exactly the one in force is marked.
+  // Every scope is named, and exactly the one in force is marked.
   const options = elementsWith(markup, 'data-scope-option');
-  assert.equal(options.length, 3);
+  assert.equal(options.length, 4);
   assert.equal(attributes(markup, 'data-scope-option').join(),
-    'this-occurrence,from-here-on,every-material');
-  const scopes = ['this-occurrence', 'from-here-on', 'every-material'];
+    'this-occurrence,from-here-on,every-material,every-unmarked');
+  const scopes = ['this-occurrence', 'from-here-on', 'every-material', 'every-unmarked'];
   assert.equal(attributes(markup, 'data-scope-active').join(),
     scopes.map((scope) => (scope === plan.scope ? 'true' : 'false')).join());
-  for (const label of ['仅本处', '当前位置及后文', '全部材料'])
+  for (const label of ['仅本处', '当前位置及后文', '全部材料', '全案未识别处'])
     assert.match(markup, new RegExp(label));
   assert.equal(attributes(markup, 'data-plan-scope').join(), plan.scope);
   // The reach, counted from the enumeration, next to the engine's own statistic.
@@ -509,16 +509,26 @@ test('a plan or a draft the panel cannot vouch for is refused by name, never hal
   assert.equal(attributes(empty, 'data-manual-rules').join(), String(draft.rules.length));
 });
 
-test('the screen says what it is and what it is not', async () => {
+test('the manual rule list distinguishes kept originals from a withdrawn rule', () => {
+  const draft = structuredClone(draftOf('withdrawn'));
+  const active = engine([{ id: 'active', case: 'm1', steps: [
+    { op: 'add', request: request('m1', ZHANG, 'name', ALL) }, { op: 'draft' },
+  ] }]).active.results.find(step => step.op === 'draft').draft;
+  draft.keptHits = active.hits;
+  const markup = draw({ plan: null, draft });
+  assert.match(markup, /保留原文 1、已撤销 0/);
+  assert.ok(markup.includes(`data-rule-kept="${draft.rules[0].ruleId}"`));
+});
+
+test('the screen explains review and scope choices', async () => {
   const draft = draftOf('phones');
   const markup = draw({ plan: planOf('phones'), draft, onRevoke: undefined });
-  // All three scopes are named in the legend whether or not a plan is on screen, so
+  // All scopes are named in the legend whether or not a plan is on screen, so
   // the vocabulary is on the screen and not only in the plan's own block.
-  assert.equal(elementsWith(markup, 'data-legend-scope=').length, 3);
+  assert.equal(elementsWith(markup, 'data-legend-scope=').length, 4);
   // The two facts a reader must not have to infer from a missing button.
   assert.match(markup, /撤销是追加一条记录/);
-  assert.match(markup, /本层未接工作台入口/);
-  assert.match(markup, /本面板只把这条意图交给调用者/);
+  assert.match(markup, /在原文与脱敏件对照中点选/);
   // The draft's own account of itself, rather than the panel's arithmetic.
   assert.equal(attributes(markup, 'data-manual-hits').join(), String(draft.stats.hitCount));
   assert.equal(attributes(markup, 'data-manual-tokens').join(), String(draft.stats.tokenCount));

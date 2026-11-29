@@ -39,6 +39,7 @@ export function App(): React.JSX.Element {
   const [reviewActionsBusy, setReviewActionsBusy] = useState(false);
   const [manualBusy, setManualBusy] = useState(false);
   const [reviewVersion, setReviewVersion] = useState(0);
+  const [manualVersion, setManualVersion] = useState(0);
   const [advancedHost, setAdvancedHost] = useState<HTMLDivElement | null>(null);
   const [manualToolsOpen, setManualToolsOpen] = useState(false);
   useEffect(() => { if (manualBusy) setManualToolsOpen(true); }, [manualBusy]);
@@ -174,6 +175,7 @@ export function App(): React.JSX.Element {
           {stage.id === 'recognize' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}
             onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy || workspaceChannelBusy} /> : null}
           {stage.id === 'review' && !workspaceBusy ? <CaseReviewActionsPanel key={workspaceId} workspace={workspace}
+            onManualChanged={() => setManualVersion(version => version + 1)}
             onBusyChange={setReviewActionsBusy} refreshVersion={reviewVersion}
             disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || manualBusy || regionBusy}
             renderConfirmation={displayedReview => <RegionPlanPanel workspace={workspace}
@@ -186,7 +188,7 @@ export function App(): React.JSX.Element {
                   setManualToolsOpen(event.currentTarget.open);
                 }}>
                 <summary>补充遗漏内容（人工选词与规则）</summary>
-                <ManualWorkbenchPanel workspace={workspace}
+                <ManualWorkbenchPanel key={manualVersion} workspace={workspace}
                   onChanged={() => setReviewVersion(version => version + 1)}
                   onBusyChange={setManualBusy}
                   disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || regionBusy} />

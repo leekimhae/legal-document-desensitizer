@@ -300,7 +300,7 @@ const MUTATIONS = [
     replace: '            if False:',
     expect: ['an-unfinished-case-produces-no-output-image'] },
   { id: 'a-value-may-span-two-blocks',
-    find: '        if start < block_start or end > block_end:',
+    find: "        if start < block_start or (end > block_end and row['rowId'] not in wrapped_rules):",
     replace: '        if start < block_start:',
     expect: ['the-value-stays-inside-one-block', 'every-input-refusal-is-producible'] },
   { id: 'a-kept-word-may-be-masked-in-its-own-block',
@@ -437,14 +437,14 @@ for (const path of BOUND) sourceSha256[path] = await digestOf(path);
 const knownLimitations = [
   '本产物是 T06.5 的交付证据：区域版本 ' + SENSITIVE_REGIONS_VERSION
   + '。坐标与遮框由 Python 引擎算出，渲染进程只做词汇、形状与算术校验；它不解码任何图片，也不重算任何摘要。',
-  '本层尚未接入 IPC，也还没有图片区域复核的面板接进工作台：引擎是 main 进程调用的库，'
-  + '`build_region_preview` 是给界面用的接口。人工选词规则属 T06.6，通道与界面属 P06 后续任务。',
+  'T06.5 验收台在引擎层验证识别区域的计划与绘制。T06.6 引入人工选词，P06 后的工作台通过 IPC 调用。'
+  + '主界面确认及导出安全图片另有产品窗口回归。',
   'PNG 编解码是本层自持的最小实现（8bit RGB/RGBA、非隔行、filter 0-4、逐块 CRC、拒绝未知关键块），'
   + '不是通用解码器：调色板、灰度、16bit 与隔行一律具名拒绝，而不是转换后继续。',
   '「图片真的改了」判据是解码后像素矩阵的摘要，文件摘要是审计记录。重编码会改文件而不动一个像素，'
   + '所以任何用文件摘要代替像素摘要的说法都会把"只重排了字节"读成"擦掉了值"。',
   '框的粒度是一个识别区块：一个区块里有两个值时它们共用一个矩形（因此宁可多遮），'
-  + '而一个值跨两个区块时本层给不出盖得住的矩形，只能具名拒绝 `SPAN_SPLIT`。这是取舍，不是缺陷。',
+  + '识别建议跨区块时报 `SPAN_SPLIT`。最终计划按区块遮挡律师全案补录的跨行词，遇到同框保留决定时报冲突。',
   '识别文本里有两套坐标：命中的偏移索引的是**材料**的全文（所以两页文书的第二页起点是任何区块都解释不了的数），'
   + '而每个区块声明自己的起点 `textStart`，两者相减才是值在该区块内的位置——界面高亮用的是后者。'
   + '契约要求区块逐块首尾相接铺满全文，因此这两套坐标不是两张表，而是同一段文字量了两遍。',

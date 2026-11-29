@@ -106,11 +106,15 @@ def _manual_of(listing, draft, documents):
         rules[rule['ruleId']] = rule
     events = {}
     counts = {rule_id: 0 for rule_id in rules}
-    for hit in draft['hits']:
+    kept_hits = draft.get('keptHits', [])
+    if type(kept_hits) is not list:
+        _refuse()
+    for hit, replace in ([(hit, True) for hit in draft['hits']] +
+                         [(hit, False) for hit in kept_hits]):
         if type(hit) is not dict or set(hit) != set(manual.DRAFT_HIT_KEYS):
             _refuse()
         rule = rules.get(hit['ruleId'])
-        if rule is None or not rule['inForce']:
+        if rule is None or rule['inForce'] != replace:
             _refuse()
         if type(hit.get('documentId')) is not str \
                 or hit['documentId'] not in known_documents \
@@ -120,8 +124,9 @@ def _manual_of(listing, draft, documents):
             _refuse()
         counts[hit['ruleId']] += 1
         events.setdefault(hit['documentId'], []).append(
-            (hit['start'], hit['end'], hit['text'], rule['token'], 'manual'))
-    if any(counts[rule_id] != rule['hitCount'] for rule_id, rule in rules.items() if rule['inForce']):
+            (hit['start'], hit['end'], hit['text'], rule['token'] if replace else hit['text'], 'manual'))
+    if any(counts[rule_id] != rule['hitCount'] for rule_id, rule in rules.items()
+           if rule['inForce'] or counts[rule_id]):
         _refuse('SENSITIVE_RELEASE_PLAN_STALE')
     # The manual draft is independently computed from the same original text.
     # Refuse if its text disagrees with the active hit list handed to this step.

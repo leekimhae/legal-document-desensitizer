@@ -172,6 +172,48 @@ class MixedCaseScope(unittest.TestCase):
 
 
 class FinalMask(unittest.TestCase):
+    def test_manual_wrapped_name_masks_both_lines_and_each_rule_occurs_once_per_box(self):
+        lines = ['签收：卢愿', '光，抄送卢愿光。', '其他说明。']
+        blocks = [{'blockId': f'p0001-b{i:04d}', 'text': line,
+                   'bbox': [4, 20 * i - 18, 90, 20 * i - 3]}
+                  for i, line in enumerate(lines, 1)]
+        text = '\n'.join(lines)
+        materials = [{'documentId': 'm1', 'text': text,
+                      'pages': [page(1, 96, 64, picture(96, 64, 3), blocks)]}]
+        receipt = receipt_of(materials)
+        listing = review.findings_list(receipt)
+        decisions_journal = decisions.new_journal(listing['resolutionVersion'], SALT)
+        decision = decisions.replay(decisions_journal, listing, SALT)
+        documents = [{'documentId': 'm1', 'text': text}]
+        start = text.index('卢愿光')
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT), documents, listing,
+            {'documentId': 'm1', 'start': start, 'end': start + 3, 'scope': 'every-unmarked',
+             'categoryId': 'name', 'token': None}, ACTOR, AT, SALT)
+        draft = manual.compose(documents, listing, added['journal'], SALT)
+        self.assertEqual([hit['text'] for hit in draft['hits']], ['卢愿\n光', '卢愿光'])
+        plan = regions.plan_final_regions(materials, receipt, decision, draft)
+        self.assertTrue(plan['publishable'])
+        boxes = plan['materials'][0]['pages'][0]['boxes']
+        self.assertEqual([(box['blockId'], box['ruleIds']) for box in boxes],
+                         [(block['blockId'], ['rule-000001']) for block in blocks[:2]])
+
+    def test_manually_kept_text_protects_its_ocr_block_until_the_rule_is_revoked(self):
+        materials, receipt, decision, _ = case()
+        text = materials[0]['text']
+        listing = review.findings_list(receipt)
+        documents = [{'documentId': 'm1', 'text': text}]
+        start = text.index('身份证号')
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT), documents, listing,
+            {'documentId': 'm1', 'start': start, 'end': start + 4, 'scope': manual.SCOPE_THIS,
+             'categoryId': 'name', 'token': None}, ACTOR, AT, SALT)
+        kept = manual.revoke_rule(added['journal'], documents, listing, 'rule-000001', ACTOR, AT, SALT, mode='keep')
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.plan_final_regions(materials, receipt, decision, manual.compose(documents, listing, kept, SALT))
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_KEEP_MASK_CONFLICT')
+        revoked = manual.revoke_rule(kept, documents, listing, 'rule-000001', ACTOR, AT, SALT)
+        plan = regions.plan_final_regions(materials, receipt, decision, manual.compose(documents, listing, revoked, SALT))
+        self.assertTrue(plan['publishable'])
+
     def test_all_kept_page_is_byte_identical_after_painter(self):
         materials, receipt, decision, manual_draft = case(all_keep=True)
         plan = regions.plan_final_regions(materials, receipt, decision, manual_draft)

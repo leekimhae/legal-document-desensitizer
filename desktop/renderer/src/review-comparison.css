@@ -1,8 +1,8 @@
 .review-comparison {
   --review-pending: #fff0bf;
   --review-replaced: #ccece2;
-  --review-kept: #e1e9f5;
-  --review-manual: #ebe2f4;
+  --review-kept: #e5e7e8;
+  --review-manual: #ccece2;
   color: var(--soft-deep, #163b4c);
 }
 .review-workbench-heading .review-progress { margin-inline-start: auto; }
@@ -28,6 +28,10 @@
   color: #26353e; background: var(--item-color); font: inherit; line-height: inherit; white-space: inherit; text-align: inherit;
   box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .workspace .comparison-mark[aria-pressed="true"] { outline: 1px solid #396a77; outline-offset: 1px; }
+.workspace .review-comparison [data-review-paper="draft"] .comparison-mark[data-state="undecided"] {
+  border-bottom: 1px dashed #896519;
+}
+.review-comparison [data-review-paper="source"], .review-comparison [data-review-paper="source"] button { user-select: text; }
 .soft-cards-shell .workspace .review-comparison .comparison-mark:enabled:is([aria-pressed="true"], :active, :focus) {
   color: #26353e; background: var(--item-color);
 }
@@ -52,6 +56,17 @@
 .workspace .review-sync-choice { display: inline-flex; align-items: center; gap: 6px; color: #50616a; font-size: 12px; }
 .workspace .review-sync-choice input { width: 14px; height: 14px; margin: 0; }
 .comparison-empty { margin: 0; }
+.review-manual-supplement { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.workspace .review-manual-supplement > button { min-height: 32px; padding: 5px 12px; color: #175468; background: #eff8f6; border-color: #81a9aa; }
+.review-manual-supplement small { color: #50616a; font-size: 12px; }
+.review-manual-form { width: 100%; padding: 12px; border: 1px solid #c4dcd6; border-radius: 9px; background: #f5faf8;
+  display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+.workspace .review-manual-form label { display: grid; gap: 3px; flex: 1 1 126px; min-width: 0; }
+.workspace .review-manual-form :is(textarea, input, select) { width: 100%; min-height: 34px; box-sizing: border-box; margin: 0; }
+.review-manual-form textarea { resize: vertical; }
+.review-manual-form > :is(small, p) { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
+.review-manual-form p[role="alert"] { color: #9b3829; }
+.review-manual-form p[role="status"] { color: #255f4e; }
 @media (max-width: 900px) {
   .comparison-papers { gap: 6px; }
   .workspace .comparison-column h3 { flex-wrap: wrap; gap: 3px 6px; padding: 8px 10px; }

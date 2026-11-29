@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { sensitiveDecisionTokenSchema } from '../../shared/decision-contract.ts';
 import type { ComparisonDocument, ComparisonItem } from './review-comparison-model.ts';
+import { readPaperSelection, type ManualAnchor } from './manual-selection.ts';
+import { ReviewManualSupplement, type AddManualWord } from './ReviewManualSupplement.tsx';
 import './review-comparison.css';
 
 type Decide = (rowId: string, kind: 'confirm' | 'keep' | 'edit', token?: string) => void;
 type ScopeOptions = { matchingCount: (rowId: string) => number; sync: boolean; setSync: (value: boolean) => void };
+type ManualActions = { onAdd: AddManualWord; onRule: (ruleId: string, mode?: 'keep' | 'restore') => void };
 const labels: Record<ComparisonItem['state'], string> = {
   undecided: '待复核', keep: '保留原文', confirm: '已替换', edit: '已替换', manual: '人工替换',
 };
@@ -33,16 +36,18 @@ export function ReviewScopeControl({ count, sync, setSync, disabled }: {
   </label>;
 }
 
-function DocumentPapers({ doc, disabled, onDecide, scope }: {
-  doc: ComparisonDocument; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
-}) {
+function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, onAdd, onRule }: {
+  doc: ComparisonDocument; documents: ComparisonDocument[]; focusId?: string; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
+} & ManualActions) {
   const [choice, setChoice] = useState<string | null>(null);
+  const [selection, setSelection] = useState<ManualAnchor | null>(null);
   const byId = useMemo(() => new Map(doc.items.map(item => [item.id, item])), [doc]);
   const current = (choice && byId.get(choice)) || doc.items[0];
   const activeIndex = current ? doc.items.indexOf(current) : -1;
-  const count = current && current.state !== 'manual' ? scope.matchingCount(current.id) : 0;
+  const count = current && !current.ruleId ? scope.matchingCount(current.id) : 0;
   const synchronize = scope.sync && count > 1;
   const papers = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (focusId) setChoice(focusId); }, [focusId]);
   useEffect(() => {
     if (!choice || !papers.current) return;
     for (const paper of papers.current.querySelectorAll<HTMLElement>('[data-review-paper]')) {
@@ -54,11 +59,18 @@ function DocumentPapers({ doc, disabled, onDecide, scope }: {
     }
   }, [choice, doc]);
 
+  function selectText(element: HTMLElement) {
+    if (disabled) return;
+    const anchor = readPaperSelection(element, doc.documentId);
+    if (anchor?.text.trim()) setSelection(anchor);
+  }
   const paper = (side: 'source' | 'draft') => <section className="comparison-column">
     <h3>{side === 'source' ? '原始材料' : '脱敏后效果'}
       {side === 'draft' ? <small>复核草稿</small> : null}
     </h3>
     <div className="comparison-paper" tabIndex={0} role="region" data-review-paper={side}
+      onMouseUp={side === 'source' ? event => selectText(event.currentTarget) : undefined}
+      onKeyUp={side === 'source' ? event => { if (event.shiftKey) selectText(event.currentTarget); } : undefined}
       aria-label={side === 'source' ? '当前材料原文' : '当前材料脱敏草稿'}>
       {side === 'draft' && doc.overlap ? <span role="alert">人工选词与已识别的内容重叠，暂时无法生成脱敏稿。请在高级工具中撤销重叠的人工规则。</span> : null}
       {doc[side].map((run, index) => {
@@ -66,8 +78,9 @@ function DocumentPapers({ doc, disabled, onDecide, scope }: {
         const item = byId.get(run.id)!;
         const selected = current?.id === item.id;
         return <button key={index} type="button" className="comparison-mark" data-state={item.state}
-          aria-pressed={selected} tabIndex={selected ? 0 : -1} title={labels[item.state]}
-          onClick={() => setChoice(item.id)}>{run.text}</button>;
+          aria-pressed={selected} tabIndex={selected ? 0 : -1}
+          title={side === 'draft' && item.state === 'undecided' ? `原文：${item.original}（待确认）` : labels[item.state]}
+          onClick={() => { if (side !== 'source' || window.getSelection()?.isCollapsed !== false) setChoice(item.id); }}>{run.text}</button>;
       })}
     </div>
   </section>;
@@ -75,9 +88,10 @@ function DocumentPapers({ doc, disabled, onDecide, scope }: {
   return <>
     <div className="comparison-papers" ref={papers}>{paper('source')}{paper('draft')}</div>
     <div className="comparison-legend" aria-label="高亮说明">
-      <span data-state="undecided">待复核</span><span data-state="confirm">已替换</span><span data-state="keep">保留原文</span>
+      <span data-state="undecided">待复核（预览代称）</span><span data-state="confirm">已替换</span><span data-state="keep">保留原文</span>
       {doc.items.some(item => item.state === 'manual') ? <span data-state="manual">人工替换</span> : null}
     </div>
+    <ReviewManualSupplement document={doc} documents={documents} selection={selection} disabled={disabled} onAdd={onAdd} />
     {current ? <div className="comparison-item" data-review-choice>
       <div className="comparison-choice-nav">
         <button type="button" aria-label="上一处" disabled={activeIndex === 0} onClick={() => setChoice(doc.items[activeIndex - 1].id)}>‹</button>
@@ -87,7 +101,15 @@ function DocumentPapers({ doc, disabled, onDecide, scope }: {
       <div className="comparison-value" aria-live="polite"><strong>{current.original}</strong><span data-state={current.state}>{labels[current.state]}</span>
         {current.token || current.suggestedToken ? <small>{current.token ? '代称' : '建议'} {current.token ?? current.suggestedToken}</small> : null}
       </div>
-      {current.state === 'manual' ? <small>可在高级工具中撤销这条人工规则。</small> : <>
+      {current.ruleId ? <div className="comparison-decisions" role="group" aria-label="手动补充的处理方式">
+        <small>此规则共 {current.ruleHitCount} 处</small>
+        {current.state === 'keep' ? <button type="button" disabled={disabled} data-review-manual-restore
+          onClick={() => onRule(current.ruleId!, 'restore')}>恢复替换（整条规则）</button>
+          : <button type="button" disabled={disabled} data-review-manual-keep
+            onClick={() => onRule(current.ruleId!, 'keep')}>保留原文（整条规则）</button>}
+        <button type="button" disabled={disabled} data-review-manual-revoke
+          onClick={() => onRule(current.ruleId!)}>撤销补充（整条规则）</button>
+      </div> : <>
         <div className="comparison-decisions" role="group" aria-label="这处如何处理">
           <button type="button" aria-pressed={current.state === 'confirm' || current.state === 'edit'}
             disabled={disabled || !current.suggestedToken || (!synchronize && current.state === 'confirm')} onClick={() => onDecide(current.id, 'confirm')}>替换</button>
@@ -102,19 +124,28 @@ function DocumentPapers({ doc, disabled, onDecide, scope }: {
   </>;
 }
 
-export function ReviewComparison({ documents, documentLabels, disabled, onDecide, scope }: {
+export function ReviewComparison({ documents, documentLabels, disabled, onDecide, scope, onAdd, onRule }: {
   documents: ComparisonDocument[];
   documentLabels: Readonly<Record<string, string>>; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
-}): React.JSX.Element {
+} & ManualActions): React.JSX.Element {
   const [selectedDocument, setSelectedDocument] = useState<string | null>(null);
+  const [lastAdded, setLastAdded] = useState<ManualAnchor | null>(null);
   const current = documents.find(doc => doc.documentId === selectedDocument) ?? documents[0];
   if (!current) return <p className="workspace-error" role="alert">材料或复核记录已更新，请刷新后再对照。</p>;
+  const focusId = lastAdded?.documentId === current.documentId
+    ? current.items.find(item => item.ruleId && item.start === lastAdded.start && item.end === lastAdded.end)?.id : undefined;
+  const addAndSelect: AddManualWord = async (anchor, category, token) => {
+    const saved = await onAdd(anchor, category, token);
+    if (saved) { setSelectedDocument(anchor.documentId); setLastAdded(anchor); }
+    return saved;
+  };
   return <section className="review-comparison" aria-label="原文与脱敏件对照" data-review-comparison>
     <div className="comparison-documents" role="group" aria-label="切换材料">
       {documents.map((doc, index) => <button type="button" key={doc.documentId}
-        aria-pressed={current.documentId === doc.documentId} onClick={() => setSelectedDocument(doc.documentId)}>
+        aria-pressed={current.documentId === doc.documentId} disabled={disabled} onClick={() => setSelectedDocument(doc.documentId)}>
         {documentLabels[doc.documentId] || `第 ${index + 1} 份材料`}</button>)}
     </div>
-    <DocumentPapers key={current.documentId} doc={current} disabled={disabled} onDecide={onDecide} scope={scope} />
+    <DocumentPapers key={current.documentId} doc={current} documents={documents} focusId={focusId} disabled={disabled}
+      onDecide={onDecide} scope={scope} onAdd={addAndSelect} onRule={onRule} />
   </section>;
 }

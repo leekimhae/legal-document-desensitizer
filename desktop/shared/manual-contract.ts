@@ -42,10 +42,11 @@ export const SENSITIVE_MANUAL_VERSION = 'sensitive-manual-v1';
 // Three scopes, and the label each carries on screen.  A scope is not a
 // preference: it decides which occurrences are enumerated, and the three
 // enumerations differ in ways the lawyer can see.
-export const SENSITIVE_MANUAL_SCOPES = ['this-occurrence', 'from-here-on', 'every-material'] as const;
+export const SENSITIVE_MANUAL_SCOPES = ['this-occurrence', 'from-here-on', 'every-material', 'every-unmarked'] as const;
 export type SensitiveManualScope = (typeof SENSITIVE_MANUAL_SCOPES)[number];
 export const SENSITIVE_MANUAL_SCOPE_LABELS: Readonly<Record<SensitiveManualScope, string>> =
-  Object.freeze({ 'this-occurrence': '仅本处', 'from-here-on': '当前位置及后文', 'every-material': '全部材料' });
+  Object.freeze({ 'this-occurrence': '仅本处', 'from-here-on': '当前位置及后文', 'every-material': '全部材料',
+    'every-unmarked': '全案未识别处' });
 export const SENSITIVE_MANUAL_THIS_SCOPE = 'this-occurrence';
 export const SENSITIVE_MANUAL_AFTER_SCOPE = 'from-here-on';
 export const SENSITIVE_MANUAL_ALL_SCOPE = 'every-material';
@@ -53,7 +54,7 @@ export const SENSITIVE_MANUAL_ALL_SCOPE = 'every-material';
 // Two kinds of record.  A rule is added; a revoke is a *new* record saying an
 // added rule no longer stands, so the trail grows and "who withdrew this, and
 // when" has an answer.
-export const SENSITIVE_MANUAL_RECORD_KINDS = ['add', 'revoke'] as const;
+export const SENSITIVE_MANUAL_RECORD_KINDS = ['add', 'revoke', 'keep', 'restore'] as const;
 export type SensitiveManualRecordKind = (typeof SENSITIVE_MANUAL_RECORD_KINDS)[number];
 export const SENSITIVE_MANUAL_ADD_KIND = 'add';
 export const SENSITIVE_MANUAL_REVOKE_KIND = 'revoke';
@@ -580,6 +581,8 @@ const draftShape = {
   documents: z.array(sensitiveManualDraftDocumentSchema).min(1).max(SENSITIVE_MANUAL_MAX_DOCUMENTS),
   rules: z.array(sensitiveManualDraftRuleSchema).max(SENSITIVE_MANUAL_MAX_RULES),
   hits: z.array(sensitiveManualDraftHitSchema).max(SENSITIVE_MANUAL_MAX_RULES * SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
+  keptHits: z.array(sensitiveManualDraftHitSchema).min(1)
+    .max(SENSITIVE_MANUAL_MAX_RULES * SENSITIVE_MANUAL_MAX_HITS_PER_RULE).optional(),
   byMaterial: z.array(sensitiveManualByMaterialSchema).max(SENSITIVE_MANUAL_MAX_DOCUMENTS),
   stats: sensitiveManualDraftStatsSchema,
 };
@@ -634,6 +637,16 @@ export const sensitiveManualDraftSchema = z.strictObject(draftShape).superRefine
   for (const hit of draft.hits) {
     if (!documents.has(hit.documentId)) invalid('A hit is filed under a document the draft does not carry');
     if (!inForce.has(hit.ruleId)) invalid('A draft carries a hit of a rule that is not in force');
+  }
+  const keptByRule = new Map<string, number>();
+  for (const hit of draft.keptHits ?? []) {
+    const rule = rules.get(hit.ruleId);
+    if (!rule || rule.inForce || !documents.has(hit.documentId) || hit.start >= hit.end
+      || unicodeCodePointLength(hit.text) !== hit.end - hit.start) invalid('Invalid kept manual occurrence');
+    keptByRule.set(hit.ruleId, (keptByRule.get(hit.ruleId) ?? 0) + 1);
+  }
+  for (const [ruleId, count] of keptByRule) {
+    if (rules.get(ruleId)?.hitCount !== count) invalid('A kept rule must retain all its occurrences');
   }
   // The draft's per-material account has to be the draft's own materials, one row
   // each, carrying that material's hits and nobody else's.  Its zeros matter: a

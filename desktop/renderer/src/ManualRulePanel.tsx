@@ -64,6 +64,7 @@ const scopeHints: Record<string, string> = {
   'this-occurrence': '只改选中的这一处。',
   'from-here-on': '这份材料里，从选区起点起的每一处同文都改；选区之前的同文不动。',
   'every-material': '每一份材料里的全部同文都改，包括选区之前的。',
+  'every-unmarked': '替换全案材料中漏识的同词，已识别处沿用复核决定。',
 };
 // A run of the material's text that something claims: the selection itself, or one
 // of a hit's pieces.  `start`/`end` are the material's own coordinates - the same
@@ -331,8 +332,8 @@ function PlanBlock({ plan, labels }: { plan: SensitiveManualPlan; labels?: Recor
 // ---------------------------------------------------------------------------
 // The rules, and the draft they compose
 // ---------------------------------------------------------------------------
-function RulesBlock({ draft, onRevoke, disabled }: {
-  draft: SensitiveManualDraft; onRevoke?: (ruleId: string) => void; disabled?: boolean;
+function RulesBlock({ draft, keptRules, onRevoke, disabled }: {
+  draft: SensitiveManualDraft; keptRules: Set<string>; onRevoke?: (ruleId: string) => void; disabled?: boolean;
 }) {
   const ordered = [...draft.rules].sort((left, right) => left.seq - right.seq);
   return (
@@ -364,6 +365,8 @@ function RulesBlock({ draft, onRevoke, disabled }: {
                 onClick={() => onRevoke?.(rule.ruleId)}>
                 撤销这一条
               </button>
+            ) : keptRules.has(rule.ruleId) ? (
+              <span data-rule-kept={rule.ruleId}>保留原文</span>
             ) : (
               <span className="manual-revoked" data-rule-withdrawn={rule.ruleId}>
                 {`已撤销（第 ${rule.revokedBy} 条记录）`}
@@ -464,11 +467,13 @@ export function ManualRulePanel({ plan, draft, documentLabels, state, onRevoke, 
   }
 
   const stats = document.stats;
+  const keptRules = new Set(document.keptHits?.map(hit => hit.ruleId));
+  const withdrawn = stats.revokedCount - keptRules.size;
   return (
     <div className="manual-panel" data-manual-panel="draft"
       data-manual-version={document.manualVersion}
       data-manual-rule-count={stats.ruleCount} data-manual-in-force={stats.inForceCount}
-      data-manual-revoked={stats.revokedCount} data-manual-hits={stats.hitCount}
+      data-manual-revoked={withdrawn} data-manual-kept={keptRules.size} data-manual-hits={stats.hitCount}
       data-manual-tokens={stats.tokenCount}
       data-manual-draft-length={stats.draftLength} data-manual-source-length={stats.sourceLength}
       data-manual-affected-materials={stats.affectedMaterialCount}>
@@ -476,7 +481,7 @@ export function ManualRulePanel({ plan, draft, documentLabels, state, onRevoke, 
         <h2>人工选词规则</h2>
         <p className="manual-summary" data-manual-summary>
           {`${document.documents.length} 份材料 · ${stats.ruleCount} 条规则`
-            + `（在效 ${stats.inForceCount}、已撤销 ${stats.revokedCount}）· `
+            + `（在效 ${stats.inForceCount}、保留原文 ${keptRules.size}、已撤销 ${withdrawn}）· `
             + `${stats.hitCount} 处命中 · 替换掉 ${stats.redactedCharacterCount} 字 · `
             + `草稿 ${stats.draftLength} 字（原文 ${stats.sourceLength} 字）`}
         </p>
@@ -518,7 +523,7 @@ export function ManualRulePanel({ plan, draft, documentLabels, state, onRevoke, 
       ) : (
         <PlanBlock plan={planValue} labels={documentLabels} />
       )}
-      <RulesBlock draft={document} onRevoke={onRevoke} disabled={disabled} />
+      <RulesBlock draft={document} keptRules={keptRules} onRevoke={onRevoke} disabled={disabled} />
       <section className="manual-draft" data-manual-draft>
         <h3>组合后的草稿</h3>
         <p className="manual-draft-note" data-manual-draft-note>
@@ -530,14 +535,7 @@ export function ManualRulePanel({ plan, draft, documentLabels, state, onRevoke, 
         ))}
       </section>
       <footer className="manual-footer">
-        <p>
-          撤销是追加一条记录：被撤销的规则不再参与拼接，但它在日记里仍然可查，
-          「谁在什么时候撤掉了哪一条」有答案。本面板只把这条意图交给调用者。
-        </p>
-        <p>
-          这一层不做决定：某一处保不保留属于逐条复核，批量范围属于批量复核。
-          本层未接工作台入口，也不改动任何原文。
-        </p>
+        <p>在原文与脱敏件对照中点选人工标记，可以保留原文、恢复替换或撤销整条规则。</p>
       </footer>
     </div>
   );

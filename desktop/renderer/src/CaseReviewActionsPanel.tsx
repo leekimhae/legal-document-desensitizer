@@ -11,14 +11,15 @@ import { sensitiveBatchPlanSchema, sensitiveBatchRequestSchema,
   type SensitiveBatchRequest } from '../../shared/batch-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import type { SensitivePreview } from '../../shared/preview-contract.ts';
-import type { SensitiveManualDraft } from '../../shared/manual-contract.ts';
+import { sensitiveManualDraftSchema, sensitiveManualPlanSchema, type SensitiveManualDraft } from '../../shared/manual-contract.ts';
 import { resolutionRestatement } from './review-grouping.ts';
 import { loadReviewCase } from './load-review-case.ts';
 import { saveReviewDecision } from './save-review-decision.ts';
 import { materialLabel } from './shell-model.ts';
 import { ReviewHistory, ReviewView } from './ReviewPanel';
 import { ReviewComparison, ReviewScopeControl } from './ReviewComparison.tsx';
-import { applyDecisionReceipt, type ComparisonDocument } from './review-comparison-model.ts';
+import type { AddManualWord } from './ReviewManualSupplement.tsx';
+import { applyDecisionReceipt, buildComparison, type ComparisonDocument } from './review-comparison-model.ts';
 import { acceptSuggestions, suggestedRows } from './review-suggestions.ts';
 
 const categoryLabel = (id: string) => sensitiveCategoryCatalog.categories.find((item) => item.id === id)?.label ?? id;
@@ -35,7 +36,7 @@ export type ReviewComparisonData = { preview: SensitivePreview; snapshot: Snapsh
 type ReviewProps = {
   workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
   renderConfirmation?: (data: ReviewComparisonData | null) => ReactNode;
-  advancedTools?: ReactNode; refreshVersion?: number;
+  advancedTools?: ReactNode; refreshVersion?: number; onManualChanged?: () => void;
 };
 const envelope = (workspaceId: string) => ({ protocolVersion: 1 as const,
   requestId: crypto.randomUUID(), workspaceId });
@@ -50,7 +51,7 @@ export function CaseReviewActionsPanel(props: ReviewProps): React.JSX.Element {
   return <CaseReviewSession key={props.workspace?.workspaceId ?? ''} {...props} />;
 }
 
-function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmation, advancedTools, refreshVersion = 0 }: ReviewProps): React.JSX.Element {
+function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmation, advancedTools, refreshVersion = 0, onManualChanged }: ReviewProps): React.JSX.Element {
   const workspaceId = workspace?.workspaceId;
   const currentId = useRef(workspaceId);
   const running = useRef(false);
@@ -106,21 +107,25 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
     } else setAssigned({});
   }
   async function perform(work: (id: string) => Promise<void>, recoverAfterWrite = false) {
-    if (locked || !workspaceId || running.current) return;
+    if (locked || !workspaceId || running.current) return false;
     running.current = true;
     setBusy(true); setError(''); setMessage('');
-    try { await work(workspaceId); }
+    try { await work(workspaceId); return true; }
     catch (cause) {
-      if (currentId.current !== workspaceId) return;
-      setScan(null); setResolution(null); setSnapshot(null); setComparison(null); setPendingBatch(null);
+      if (currentId.current !== workspaceId) return false;
       const reason = cause instanceof Error ? cause.message : '操作失败，请刷新后再试。';
       // A write may already be durable even when its reply was lost. Only read
       // here. The next user action starts from the state returned by Main.
-      if (recoverAfterWrite) {
-        try { showCase(workspaceId, await fetchCase(workspaceId)); }
-        catch { /* Leave stale controls empty until a successful refresh. */ }
+      // Controls stay locked during readback. Keep the form mounted so a
+      // rejected token can be corrected without losing the selected words.
+      try {
+        if (!recoverAfterWrite) throw cause;
+        showCase(workspaceId, await fetchCase(workspaceId));
+      } catch {
+        setScan(null); setResolution(null); setSnapshot(null); setComparison(null); setPendingBatch(null);
       }
       if (currentId.current === workspaceId) setError(reason);
+      return false;
     }
     finally { running.current = false; if (currentId.current === workspaceId) setBusy(false); }
   }
@@ -192,6 +197,39 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
       : '已保存这处决定。');
   }, true);
   const decideRow = () => decide(rowId, kind, token);
+  async function showManual(id: string, manual: SensitiveManualDraft) {
+    ensureCurrent(id);
+    const documents = comparison && buildComparison(comparison.preview, comparison.snapshot, manual);
+    if (comparison && documents) setComparison({ ...comparison, manual, documents });
+    else showCase(id, await fetchCase(id));
+    setPendingBatch(null);
+  }
+  const addManual: AddManualWord = (anchor, categoryId, token) => perform(async id => {
+    const fields = { documentId: anchor.documentId, start: anchor.start, end: anchor.end,
+      categoryId, token, scope: 'every-unmarked' as const };
+    const plan = await ask({ ...envelope(id), action: 'manual.plan', ...fields }, sensitiveManualPlanSchema);
+    ensureCurrent(id);
+    if (plan.selection.documentId !== anchor.documentId || plan.selection.start !== anchor.start ||
+        plan.selection.end !== anchor.end || plan.selection.text !== anchor.text || plan.scope !== fields.scope ||
+        plan.token.categoryId !== categoryId || (token !== null && token !== plan.token.effective) || plan.subsumed.length) {
+      throw new Error('材料或选区已变化，请刷新后重新选择。');
+    }
+    try {
+      const manual = await ask({ ...envelope(id), action: 'manual.apply', ...fields, scopeDigest: plan.planDigest,
+        actor: actor.trim(), clientToken: crypto.randomUUID() }, sensitiveManualDraftSchema);
+      await showManual(id, manual);
+      setMessage(`已添加到脱敏，${plan.affectedMaterialCount} 份材料共 ${plan.hitCount} 处使用 ${plan.token.effective}。`);
+    } finally { if (currentId.current === id) onManualChanged?.(); }
+  }, true);
+  const changeManual = (ruleId: string, mode?: 'keep' | 'restore') => perform(async id => {
+    try {
+      const manual = await ask({ ...envelope(id), action: 'manual.revoke', ruleId, ...(mode ? { mode } : {}),
+        actor: actor.trim(), clientToken: crypto.randomUUID() }, sensitiveManualDraftSchema);
+      await showManual(id, manual);
+      setMessage(mode === 'keep' ? '这条规则的所有位置已保留原文。' :
+        mode === 'restore' ? '这条规则的所有位置已恢复替换。' : '已撤销这条人工规则。');
+    } finally { if (currentId.current === id) onManualChanged?.(); }
+  }, true);
   const suggestions = useMemo(() => snapshot ? suggestedRows(snapshot.listing, snapshot.decision) : [], [snapshot]);
   const replaceAll = () => perform(async (id) => {
     if (!snapshot || !comparison || !actor.trim() || !suggestions.length) return;
@@ -259,7 +297,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
       {resolution && !resolution.resolved ? <p className="review-attention">有同名内容需要区分。<button type="button" disabled={locked}
         onClick={() => setAdvancedOpen(true)}>核对分组</button></p> : null}
       {comparison ? <ReviewComparison {...comparison} documentLabels={names} disabled={locked || waitingForRefresh || !actor.trim()}
-        onDecide={decide} scope={{ matchingCount, sync, setSync }} /> : null}
+        onDecide={decide} scope={{ matchingCount, sync, setSync }} onAdd={addManual} onRule={changeManual} /> : null}
       {message ? <p role="status">{message}</p> : null}
       <div className="review-main-actions">
         {comparison ? <button type="button" className="secondary-button" data-review-accept-all

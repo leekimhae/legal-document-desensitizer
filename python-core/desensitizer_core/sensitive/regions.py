@@ -102,6 +102,7 @@ import zlib
 
 from . import categories
 from . import review
+from .manual import SCOPE_UNMARKED
 from .unicode_text import is_scalar_text
 # Borrowed, not restated: a material whose document id the resolution layer would
 # refuse could describe a case the engine has never seen.
@@ -537,8 +538,8 @@ def _spans_of(pages, text):
     return spans
 
 
-def _place(spans, rows, text):
-    """Each row's span against the block that holds it, in one running pass."""
+def _place(spans, rows, text, *, wrapped_rules=()):
+    """Bind spans to their source blocks. A manual word can wrap across OCR lines."""
     placed, cursor, index = [], 0, 0
     for row in rows:
         start, end = row['start'], row['end']
@@ -551,11 +552,20 @@ def _place(spans, rows, text):
         page, block, block_start, block_end = spans[index]
         # `start >= block_start` matters as much as the upper bound: a span that
         # begins in the newline between two blocks is inside neither of them.
-        if start < block_start or end > block_end:
+        if start < block_start or (end > block_end and row['rowId'] not in wrapped_rules):
             raise RegionError('SENSITIVE_REGION_SPAN_SPLIT')
         if text[start:end] != row['text']:
             raise RegionError('SENSITIVE_REGION_TEXT_MISMATCH')
-        placed.append({'row': row, 'start': start, 'end': end, 'page': page, 'block': block})
+        while True:
+            if block_start < end and start < block_end and block_start < block_end:
+                placed.append({'row': row, 'start': max(start, block_start), 'end': min(end, block_end),
+                               'page': page, 'block': block})
+            if end <= block_end:
+                break
+            index += 1
+            if index >= len(spans) or spans[index][2] >= end:
+                raise RegionError('SENSITIVE_REGION_SPAN_SPLIT')
+            page, block, block_start, block_end = spans[index]
         cursor = end
     return placed
 
@@ -850,10 +860,14 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
                    for entry in entries)
             or {entry['rowId'] for entry in entries} != set(rows)):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    kept_hits = manual_draft.get('keptHits', [])
+    if type(kept_hits) is not list:
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    all_hits = manual_draft['hits'] + kept_hits
     if (any(type(rule) is not dict or type(rule.get('ruleId')) is not str
             for rule in manual_draft['rules'])
             or any(type(hit) is not dict or type(hit.get('ruleId')) is not str
-                   for hit in manual_draft['hits'])):
+                   for hit in all_hits)):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
     active_rules = {rule['ruleId']: rule for rule in manual_draft['rules']
                     if rule.get('inForce') is True}
@@ -863,11 +877,12 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
             raise RegionError('SENSITIVE_REGION_REGION_STALE')
     if any(hit.get('ruleId') not in active_rules for hit in manual_draft['hits']):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
-    if any(hit.get('documentId') not in bound_documents
-           for hit in manual_draft['hits']):
+    inactive = {rule['ruleId']: rule for rule in manual_draft['rules'] if rule.get('inForce') is False}
+    if any(hit['ruleId'] not in inactive for hit in kept_hits):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
-    if case_texts is not None:
-        _check_case_spans(manual_draft['hits'], case_texts)
+    _check_case_spans(all_hits, case_texts if case_texts is not None else
+                      {material['documentId']: material['text'] for material in prepared})
+    wrapped_rules = {rule_id for rule_id, rule in active_rules.items() if rule.get('scope') == SCOPE_UNMARKED}
     blockers = []
     if any(row['entityId'] is None for row in rows.values()):
         blockers.append('UNRESOLVED_CONFLICT')
@@ -889,6 +904,7 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
         placed = _place(spans, selected, material['text'])
         kept = [rows[entry['rowId']] for entry in entries
                 if entry['documentId'] == document_id and entry['state'] == 'keep']
+        kept.extend(hit for hit in kept_hits if hit['documentId'] == document_id)
         # OCR gives one rectangle per block, not per word. A mask on any part of
         # a block containing a kept span would erase pixels the lawyer kept.
         kept_ranges = sorted((row['start'], row['end']) for row in kept)
@@ -907,7 +923,7 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
             manual_rows.append({'rowId': hit['ruleId'], 'start': hit['start'],
                                 'end': hit['end'], 'text': hit['text']})
         manual_rows.sort(key=lambda row: (row['start'], row['end']))
-        placed_manual = _place(spans, manual_rows, material['text'])
+        placed_manual = _place(spans, manual_rows, material['text'], wrapped_rules=wrapped_rules)
         by_page = {}
         for item, origin in [(item, 'decision') for item in placed] + \
                             [(item, 'manual') for item in placed_manual]:
@@ -920,7 +936,9 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
                                            'bbox': list(block['bbox']),
                                            'fill': list(OCCLUSION_FILL),
                                            'rowIds': [], 'ruleIds': []})
-            box['rowIds' if origin == 'decision' else 'ruleIds'].append(item['row']['rowId'])
+            origins = box['rowIds' if origin == 'decision' else 'ruleIds']
+            if item['row']['rowId'] not in origins:
+                origins.append(item['row']['rowId'])
         pages = []
         for page in material['pages']:
             boxes = [box for (number, _), box in by_page.items() if number == page['page']]

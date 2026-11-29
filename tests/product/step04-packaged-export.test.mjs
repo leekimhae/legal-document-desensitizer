@@ -19,11 +19,13 @@ test('the published byte check uses reviewed character offsets and rejects even 
 // installation. STEP04_TEST_DOCX may point to a private DOCX to test a copy.
 // Each scenario owns its case and export root. The native hosts share one ACL
 // mutex, so run this file separately from other AppContainer tests.
+// STEP04_EVIDENCE_DIR retains the verified counts and the synthetic manual screenshot.
 const install = process.env.STEP04_PACKAGE_ROOT;
-for (const mode of ['text', 'mixed']) {
+for (const mode of ['text', 'mixed', 'manual']) {
   test(`full package exports the confirmed ${mode} case from steps 01–04`, {
     skip: process.platform !== 'win32' || !install, timeout: 3_600_000,
   }, async t => {
+    if (process.env.STEP04_EVIDENCE_DIR) await mkdir(process.env.STEP04_EVIDENCE_DIR, { recursive: true });
     const base = await mkdtemp(join(tmpdir(), 'step04-export-'));
     const harness = join(base, 'harness');
     const input = join(base, 'input');
@@ -36,10 +38,15 @@ for (const mode of ['text', 'mixed']) {
     }));
     await copyFile(new URL('./fixtures/step04-export-window.cjs', import.meta.url), join(harness, 'journey.cjs'));
     await copyFile(new URL('./fixtures/step04-text-proof.cjs', import.meta.url), join(harness, 'step04-text-proof.cjs'));
+    if (mode === 'manual') await copyFile(new URL('./fixtures/step03-manual-journey.cjs', import.meta.url),
+      join(harness, 'step03-manual-journey.cjs'));
     const fixtures = resolve('tests/fixtures');
     if (mode === 'text') {
       await copyFile(process.env.STEP04_TEST_DOCX || join(fixtures, 'T03.3/docx-structure.docx'), join(input, '材料.docx'));
       if (!process.env.STEP04_TEST_DOCX) await writeFile(join(input, '文本.txt'), '联系电话 13800138000。');
+    } else if (mode === 'manual') {
+      await writeFile(join(input, '材料甲.txt'), '联系电话 13800138000。深圳办公室刑委会副主任—梁汉。刑事业务中心副主任—卢愿光。');
+      await writeFile(join(input, '材料乙.txt'), '联系电话 13900139000。列席人员—梁汉、卢愿\n光。');
     } else {
       await writeFile(join(input, '文本.txt'), '联系电话 13800138000。');
       await writeFile(join(input, '网页.html'), '<html><body>联系电话 13700137000。</body></html>');
@@ -48,43 +55,51 @@ for (const mode of ['text', 'mixed']) {
     const env = { ...process.env, LOCALAPPDATA: join(base, 'local') };
     delete env.ELECTRON_RUN_AS_NODE;
     delete env.ELECTRON_RENDERER_URL;
-    const child = spawn(join(install, 'runtime/electron/electron.exe'), [harness, base, install, mode], {
-      env, stdio: 'ignore', windowsHide: true,
-    });
-    const closed = new Promise((done, reject) => { child.once('error', reject); child.once('close', done); });
-    const running = () => child.pid && child.exitCode === null && child.signalCode === null;
-    async function stopWindow() {
-      if (!running()) return;
-      // Give the normal Electron shutdown handlers time to release their jobs.
-      await writeFile(join(base, 'cancel-window'), JSON.stringify({ requestedAt: new Date().toISOString() }));
-      let grace;
-      try {
-        await Promise.race([closed, new Promise(done => { grace = setTimeout(done, 15_000); })]);
-      } finally {
-        clearTimeout(grace);
-      }
-      if (!running()) return;
-      // Node retains a handle to this exact live child. Limit the fallback to
-      // its descendants; unrelated product windows and native hosts stay out.
-      const killer = spawn(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/taskkill.exe'), ['/PID', String(child.pid), '/T', '/F'], {
-        stdio: 'ignore', windowsHide: true,
+    async function runWindow(phase) {
+      const child = spawn(join(install, 'runtime/electron/electron.exe'), [harness, base, install, mode, phase], {
+        env, stdio: 'ignore', windowsHide: mode !== 'manual',
       });
-      const code = await new Promise((done, reject) => { killer.once('error', reject); killer.once('close', done); });
-      assert.ok(code === 0 || !running(), 'Could not stop the owned test window');
-      await closed;
+      const closed = new Promise((done, reject) => { child.once('error', reject); child.once('close', done); });
+      const running = () => child.pid && child.exitCode === null && child.signalCode === null;
+      async function stopWindow() {
+        if (!running()) return;
+        // Give the normal Electron shutdown handlers time to release their jobs.
+        await writeFile(join(base, 'cancel-window'), JSON.stringify({ requestedAt: new Date().toISOString() }));
+        let grace;
+        try {
+          await Promise.race([closed, new Promise(done => { grace = setTimeout(done, 15_000); })]);
+        } finally {
+          clearTimeout(grace);
+        }
+        if (!running()) return;
+        // Node retains a handle to this exact live child. Limit the fallback to
+        // its descendants; unrelated product windows and native hosts stay out.
+        const killer = spawn(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/taskkill.exe'), ['/PID', String(child.pid), '/T', '/F'], {
+          stdio: 'ignore', windowsHide: true,
+        });
+        const code = await new Promise((done, reject) => { killer.once('error', reject); killer.once('close', done); });
+        assert.ok(code === 0 || !running(), 'Could not stop the owned test window');
+        await closed;
+      }
+      let stopping;
+      const cancel = () => { stopping ??= stopWindow(); return stopping; };
+      const deadline = setTimeout(() => { void cancel().catch(() => {}); }, 3_480_000);
+      t.after(async () => { clearTimeout(deadline); await cancel(); });
+      const code = await closed;
+      clearTimeout(deadline);
+      const result = JSON.parse(await readFile(join(base, 'result.json'), 'utf8'));
+      t.diagnostic(JSON.stringify(result));
+      assert.equal(code, 0, JSON.stringify(result));
+      return result;
     }
-    let stopping;
-    const cancel = () => { stopping ??= stopWindow(); return stopping; };
-    const deadline = setTimeout(() => { void cancel().catch(() => {}); }, 3_480_000);
-    t.after(async () => { clearTimeout(deadline); await cancel(); });
-    const code = await closed;
-    clearTimeout(deadline);
-    const result = JSON.parse(await readFile(join(base, 'result.json'), 'utf8'));
-    t.diagnostic(JSON.stringify(result));
-    assert.equal(code, 0, JSON.stringify(result));
+    if (mode === 'manual') assert.equal((await runWindow('add')).stage, 'saved');
+    const result = await runWindow(mode === 'manual' ? 'reopen' : 'ordinary');
     assert.equal(result.stage, 'verified');
     assert.ok(result.replacements > 0);
     assert.equal(result.safePages > 0, mode === 'mixed');
+    if (process.env.STEP04_EVIDENCE_DIR) {
+      await writeFile(join(process.env.STEP04_EVIDENCE_DIR, mode + '.json'), JSON.stringify(result, null, 2));
+    }
     // Preserve failures in their isolated case for diagnosis. A successful
     // run can discard precisely the temporary directory it created.
     await rm(base, { recursive: true, force: true });

@@ -1,5 +1,5 @@
 import { app, dialog, type BrowserWindow } from 'electron';
-import { basename, extname, join } from 'node:path';
+import { basename, extname } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
 import { artifactRestoreChannel, artifactRestoreRequestSchema, restoreFailure,
   type ArtifactRestoreResponse } from '../../shared/artifact-restore-contract.ts';
@@ -7,7 +7,8 @@ import type { CaseChannel } from '../case/register.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { isTrustedSender } from '../ipc/sender.ts';
 import { installationRoot } from '../sidecar/service.ts';
-import { ArtifactRestoreError, assertRestoreDestination, readArtifact, restoreArtifactText, saveRestoredText } from './artifact.ts';
+import { ArtifactRestoreError, assertRestoreDestination, defaultRestorePath, readArtifact, restoreArtifactText,
+  restoreErrorCode, saveRestoredText } from './artifact.ts';
 
 export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: string, channel: CaseChannel, store: WorkspaceStore) {
   const contents = window.webContents;
@@ -47,7 +48,7 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
       if (input.action !== 'text') {
         const extension = extname(defaultName).slice(1);
         const chosen = await dialog.showSaveDialog(window, { title: '另存复敏文件（请选择新文件名）',
-          defaultPath: join(app.getPath('documents'), defaultName), properties: ['dontAddToRecent'],
+          defaultPath: defaultRestorePath(publishRoot, defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
           filters: [{ name: extension === 'md' ? 'Markdown 正文' : '纯文本正文', extensions: [extension] }] });
         check();
         if (chosen.canceled || !chosen.filePath) throw new ArtifactRestoreError('CANCELLED');
@@ -68,13 +69,7 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
           ...result, restoredText: destination === null ? result.restoredText : null, savedPath: destination } };
       });
     } catch (error) {
-      if (error instanceof ArtifactRestoreError) return restoreFailure(id, error.code);
-      const code = (error as { code?: unknown } | null)?.code;
-      if (code === 'BUSY' || code === 'PATH_BUSY') return restoreFailure(id, 'BUSY');
-      if (code === 'WORKSPACE_CONFLICT' || code === 'CANCELLED' || code === 'WORKSPACE_DRAINING')
-        return restoreFailure(id, 'CASE_CHANGED');
-      if (typeof code === 'string' && /^(?:SENSITIVE_|IDEMPOTENCY_)/u.test(code)) return restoreFailure(id, 'MAPPING_INVALID');
-      return restoreFailure(id, 'FILE_ERROR');
+      return restoreFailure(id, restoreErrorCode(error));
     } finally { busy = false; }
   });
 }

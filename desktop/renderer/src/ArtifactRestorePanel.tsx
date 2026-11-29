@@ -87,7 +87,7 @@ export function ArtifactRestorePanel({ workspaceId, initialDraft, disabled, onBu
       <button type="button" className="primary-button" disabled={locked || !text.trim()}
         data-action="restore-text" onClick={() => void restore('text')}>本机还原真实信息</button>
     </> : <>
-      <p>支持 .md、.txt 和 .docx。Word 正文段落和表格内容将另存为 Markdown。请选择私有目录保存复敏文件。</p>
+      <p>可从 02_Agent脱敏材料 选择 .md、.txt 或 .docx 文件。Word 正文和表格将另存为 Markdown。复敏结果含真实信息，请保存在 Agent 目录外的私有目录。</p>
       <button type="button" className="primary-button" disabled={locked} data-action="restore-file"
         onClick={() => void restore('file')}>选择文件并本机还原</button>
     </>}

@@ -11,7 +11,7 @@ import {
 } from '../../shared/atomic-release-contract.ts';
 import { assertDisjoint, internalDirectories, invalid, plainDirectory, readPlainFile, WorkspaceError } from './layout.ts';
 import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, removeOwned, writeRecord } from './recovery-io.ts';
-import { NativePathBroker } from '../paths/native-broker.ts';
+import { NativePathBroker, PathError } from '../paths/native-broker.ts';
 import { recoverImport } from '../import/import-recovery.ts';
 import { recoverPathLease } from '../paths/path-recovery.ts';
 import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema, isPendingV2Migration,
@@ -387,11 +387,25 @@ export class WorkspaceStore {
     const publish = await plainDirectory(manifest.publishRoot,false,undefined,broker); assertDisjoint(internal, publish);
     if (manifest.schemaVersion === 2) {
       const verifier = broker ?? new NativePathBroker();
-      try { await verifyV2Registration(verifier, root, manifest); } finally { if(!broker)await verifier.close(); }
-      const allowedV2 = new Set(['publication-format.v2.json', 'activation-v2', 'versions', PUBLISH_ROOT_INSTRUCTIONS_NAME]);
-      for (const name of await readdir(publish)) if (!allowedV2.has(name)) invalid();
-      await plainDirectory(join(publish,'versions'),false,undefined,broker);
-      await plainDirectory(join(publish,'activation-v2'),false,undefined,broker);
+      try {
+        await verifyV2Registration(verifier, root, manifest);
+        const anchorIdentity = manifest.storage.publication.rootIdentity;
+        const names = await verifier.listNames(publish, { identity: anchorIdentity });
+        if (!names.includes('activation-v2') || !names.includes(PUBLISH_VERSIONS_DIRECTORY)) invalid();
+        // WorkBuddy keeps its own state and drafts beside the release. Never traverse
+        // these directories or treat their contents as published materials.
+        const directories = new Set(['activation-v2', PUBLISH_VERSIONS_DIRECTORY, 'output', '.workbuddy']);
+        for (const name of names) {
+          if (name === 'publication-format.v2.json') continue; // already authenticated
+          const directory = directories.has(name);
+          if (!directory && name !== PUBLISH_ROOT_INSTRUCTIONS_NAME) invalid();
+          const info = await verifier.inspect(join(publish, name), { anchor: publish, anchorIdentity });
+          if (info.directory !== directory) invalid();
+        }
+      } catch (error) {
+        if (error instanceof PathError && error.code === 'PATH_LINK') invalid();
+        throw error;
+      } finally { if (!broker) await verifier.close(); }
       return manifest;
     }
     if (await exists(join(root, 'storage-format.v2.json')) || await exists(join(internal, `.v2-creation-${id}`)) ||

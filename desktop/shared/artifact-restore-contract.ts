@@ -22,7 +22,12 @@ export const artifactRestoreMessages = {
   REVIEW_REQUIRED: '请先到步骤 03 确认本案的复核结果。',
   UNLOCK_REQUIRED: '请先到步骤 04 的「恢复内部映射」按提示输入口令，完成后返回步骤 05 重试。',
   MAPPING_INVALID: '无法验证本案的映射或复核记录，请检查案件完整性。',
-  AGENT_DIRECTORY: '复敏文件含真实信息，禁止保存到 02_Agent脱敏材料 及其子目录。请选择其他本机文件夹。',
+  AGENT_DIRECTORY: '复敏文件含真实信息，不能保存到 02_Agent脱敏材料 目录及其子目录。请换一个私有目录保存。',
+  INPUT_READ: '无法读取所选文件。请确认文件仍在本机，关闭正在编辑它的程序后重新选择。',
+  INPUT_FORMAT: '无法从文件中读取正文。请选择含正文的 .md、.txt 或 .docx 文件。Word 文件应能正常打开且未设置打开密码。',
+  OUTPUT_EXISTS: '该文件名已存在。请换一个新文件名保存复敏结果。',
+  OUTPUT_WRITE: '无法保存复敏文件。请在有写入权限的本机私有目录中新建 .md 或 .txt 文件。',
+  CASE_UNAVAILABLE: '当前案件目录或发布记录未通过校验。请保留案件目录，重新打开本案后重试。',
   FILE_ERROR: '文件无法安全读取或写入。请确认格式受支持，并选择本机普通目录和一个尚不存在的新文件名。',
   FILE_LIMIT: '文件超出本机处理范围。输入文件最多 32 MiB，复敏正文最多 1 MiB（UTF-8）。',
 } as const;
@@ -50,11 +55,10 @@ export function createArtifactRestoreBridge(invoke: (channel: string, input: unk
     try {
       const response = artifactRestoreResponseSchema.safeParse(await invoke(artifactRestoreChannel, request.data));
       if (!response.success || response.data.requestId !== id) return restoreFailure(id, 'INVALID_RESPONSE');
-      if (response.data.ok) {
-        const { savedPath, restoredText } = response.data.result;
-        if ((raw.action === 'text') !== (savedPath === null) || (raw.action === 'text') !== (restoredText !== null))
-          return restoreFailure(id, 'INVALID_RESPONSE');
-      }
+      if (!response.data.ok) return restoreFailure(id, response.data.error.code);
+      const { savedPath, restoredText } = response.data.result;
+      if ((raw.action === 'text') !== (savedPath === null) || (raw.action === 'text') !== (restoredText !== null))
+        return restoreFailure(id, 'INVALID_RESPONSE');
       return response.data;
     } catch { return restoreFailure(id, 'INVALID_RESPONSE'); }
   } });

@@ -43,7 +43,7 @@ const canonical = (value) => {
   return JSON.stringify(value);
 };
 const harness = (command, input) => {
-  const result = spawnSync(python, ['-B', 'tools/review/safe_markdown_harness.py', command],
+  const result = spawnSync(python, ['-X', 'utf8', '-B', 'tools/review/safe_markdown_harness.py', command],
     { cwd: root, encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 });
   assert.equal(result.status, 0, `${command} must run: ${result.stderr}`);
   return JSON.parse(result.stdout);

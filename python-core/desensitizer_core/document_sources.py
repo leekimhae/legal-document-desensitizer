@@ -40,19 +40,28 @@ def _validate_archive(archive):
     if len(infos) > 2048 or sum(info.file_size for info in infos) > 64 * 1024**2:
         raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
     names = set()
+    required_parts = {'[content_types].xml', '_rels/.rels', 'word/document.xml'}
     for info in infos:
-        name = info.orig_filename.rstrip('/')
-        key = name.casefold()
+        raw = info.orig_filename
+        name = raw.removesuffix('/')
         mode = stat.S_IFMT(info.external_attr >> 16)
+        # Some Word writers mix separators in empty ZIP directory markers.
+        # Normalize only their validation key. File lookups keep their literal names.
+        if (raw.endswith('/') and mode == stat.S_IFDIR
+                and info.file_size == info.compress_size == info.CRC == 0):
+            name = name.replace('\\', '/')
+        key = name.casefold()
         if (key in names or info.flag_bits & 1 or mode not in (0, stat.S_IFREG, stat.S_IFDIR)
                 or any(c in name for c in ('\\', ':', '\0'))
                 or any(part in ('', '.', '..') for part in name.split('/'))
                 or key.endswith(('vbaproject.bin', '.exe', '.dll'))):
             raise ValueError('UNSAFE_DOCX_CONTAINER')
         names.add(key)
+        if not raw.endswith('/') and mode != stat.S_IFDIR:
+            required_parts.discard(key)
         if info.file_size > 16 * 1024**2 or info.file_size > max(info.compress_size, 1) * 200:
             raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
-    if not {'[content_types].xml', '_rels/.rels', 'word/document.xml'} <= names:
+    if required_parts:
         raise ValueError('INVALID_DOCUMENT')
 
 

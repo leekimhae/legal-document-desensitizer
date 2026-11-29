@@ -42,7 +42,7 @@ dialog.showOpenDialog = async (_, options) => {
   if (aliases) return aliases.selectInput();
   throw new Error('UNEXPECTED_DIALOG');
 };
-if (aliases) dialog.showSaveDialog = async () => aliases.selectOutput();
+if (aliases) dialog.showSaveDialog = async (_, options) => aliases.selectOutput(options);
 dialog.showMessageBoxSync = () => {
   assert.equal(result.stage, 'export');
   return 0;

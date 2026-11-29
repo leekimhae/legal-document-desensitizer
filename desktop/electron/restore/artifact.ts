@@ -5,13 +5,22 @@ import { sensitiveDecisionTokenSchema } from '../../shared/decision-contract.ts'
 import { bytesDigest } from '../case/commit-container.ts';
 import { foldLedger, type LedgerRow } from '../case/idempotency-ledger.ts';
 import { recoveryArtifactNames } from '../paths/contained-recovery-lease.ts';
-import { withNativePaths, type NativePathBroker } from '../paths/native-broker.ts';
+import { PathError, withNativePaths, type NativePathBroker } from '../paths/native-broker.ts';
 import { verifyRecoveryContainer } from '../release/release-recovery-intent.ts';
 import { assertDisjoint, plainDirectory } from '../workspace/layout.ts';
 
 export class ArtifactRestoreError extends Error {
   readonly code: ArtifactRestoreCode;
   constructor(code: ArtifactRestoreCode) { super(code); this.code = code; }
+}
+export function restoreErrorCode(error: unknown): ArtifactRestoreCode {
+  if (error instanceof ArtifactRestoreError) return error.code;
+  const code = (error as { code?: unknown } | null)?.code;
+  if (code === 'BUSY' || code === 'PATH_BUSY') return 'BUSY';
+  if (code === 'WORKSPACE_CONFLICT' || code === 'CANCELLED' || code === 'WORKSPACE_DRAINING') return 'CASE_CHANGED';
+  if (code === 'WORKSPACE_INVALID' || code === 'WORKSPACE_RECOVERY') return 'CASE_UNAVAILABLE';
+  if (typeof code === 'string' && /^(?:SENSITIVE_|IDEMPOTENCY_)/u.test(code)) return 'MAPPING_INVALID';
+  return 'FILE_ERROR';
 }
 export type MappingPair = readonly [token: string, original: string];
 
@@ -66,16 +75,27 @@ export async function verifiedRecoveredPairs(broker: NativePathBroker, caseRoot:
 }
 
 export function assertRestoreDestination(publishRoot: string, destination: string): void {
-  if (!isAbsolute(destination)) throw new ArtifactRestoreError('FILE_ERROR');
+  if (!isAbsolute(destination)) throw new ArtifactRestoreError('OUTPUT_WRITE');
   try { assertDisjoint(publishRoot, destination); }
   catch { throw new ArtifactRestoreError('AGENT_DIRECTORY'); }
   if (destination.split(/[\\/]/u).some(part => part.toLowerCase() === '02_agent脱敏材料'))
     throw new ArtifactRestoreError('AGENT_DIRECTORY');
 }
 
+export function defaultRestorePath(publishRoot: string, name: string, documents: string): string {
+  const preferred = join(dirname(publishRoot), name);
+  try { assertRestoreDestination(publishRoot, preferred); }
+  catch {
+    const fallback = join(documents, name);
+    assertRestoreDestination(publishRoot, fallback);
+    return fallback;
+  }
+  return preferred;
+}
+
 export async function saveRestoredText(publishRoot: string, destination: string, text: string, check: () => void) {
   assertRestoreDestination(publishRoot, destination);
-  if (!['.txt', '.md'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('FILE_ERROR');
+  if (!['.txt', '.md'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('OUTPUT_WRITE');
   await withNativePaths(async broker => {
     const parent = await plainDirectory(dirname(destination), false, undefined, broker);
     const target = join(parent, basename(destination));
@@ -84,6 +104,9 @@ export async function saveRestoredText(publishRoot: string, destination: string,
     check();
     // Atomic create binds the complete directory chain and never overwrites a source file.
     await broker.atomicWrite(target, Buffer.from(text, 'utf8'), { mode: 'create', anchor: parent, anchorIdentity: info.identity });
+  }).catch(error => {
+    if (error instanceof ArtifactRestoreError) throw error;
+    throw new ArtifactRestoreError(error instanceof PathError && error.code === 'PATH_COLLISION' ? 'OUTPUT_EXISTS' : 'OUTPUT_WRITE');
   });
 }
 
@@ -93,10 +116,18 @@ function docxMarkdown(bytes: Buffer, installRoot: string): Promise<string> {
       ['-I', '-B', join(installRoot, 'python-core/desensitizer_core/artifact_document.py')],
       { cwd: installRoot, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 30_000 },
       (error, stdout) => {
-        if (error) reject(new ArtifactRestoreError(error.code === 2 ? 'FILE_LIMIT' : 'FILE_ERROR'));
-        else resolve(new TextDecoder('utf-8', { fatal: true }).decode(stdout));
+        if (error) {
+          const tooLarge = error.code === 2 || error.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER';
+          reject(new ArtifactRestoreError(tooLarge ? 'FILE_LIMIT' : 'INPUT_FORMAT'));
+          return;
+        }
+        try {
+          const text = new TextDecoder('utf-8', { fatal: true }).decode(stdout);
+          if (!text.trim()) throw new ArtifactRestoreError('INPUT_FORMAT');
+          resolve(text);
+        } catch { reject(new ArtifactRestoreError('INPUT_FORMAT')); }
       });
-    child.stdin?.on('error', () => reject(new ArtifactRestoreError('FILE_ERROR')));
+    child.stdin?.on('error', () => reject(new ArtifactRestoreError('INPUT_READ')));
     child.stdin?.end(bytes);
   });
 }
@@ -107,19 +138,21 @@ function decodeArtifact(bytes: Buffer) {
   let result: string;
   try { result = new TextDecoder(encoding, { fatal: true }).decode(bytes); }
   catch {
-    if (encoding !== 'utf-8') throw new ArtifactRestoreError('FILE_ERROR');
-    result = new TextDecoder('gb18030', { fatal: true }).decode(bytes);
+    if (encoding !== 'utf-8') throw new ArtifactRestoreError('INPUT_FORMAT');
+    try { result = new TextDecoder('gb18030', { fatal: true }).decode(bytes); }
+    catch { throw new ArtifactRestoreError('INPUT_FORMAT'); }
   }
-  if (!result.length || result.includes('\0')) throw new ArtifactRestoreError('FILE_ERROR');
+  if (!result.length || result.includes('\0')) throw new ArtifactRestoreError('INPUT_FORMAT');
   return result;
 }
 
 export async function readArtifact(file: string, installRoot: string) {
   const extension = extname(file).toLowerCase();
-  if (!['.docx', '.txt', '.md'].includes(extension)) throw new ArtifactRestoreError('FILE_ERROR');
+  if (!['.docx', '.txt', '.md'].includes(extension)) throw new ArtifactRestoreError('INPUT_FORMAT');
   const bytes = await withNativePaths(async broker => {
     const info = await broker.inspect(file);
-    if (info.directory || !info.bytes) throw new ArtifactRestoreError('FILE_ERROR');
+    if (info.directory) throw new ArtifactRestoreError('INPUT_READ');
+    if (!info.bytes) throw new ArtifactRestoreError('INPUT_FORMAT');
     const maxBytes = 32 * 1024 ** 2;
     if (info.bytes > maxBytes) throw new ArtifactRestoreError('FILE_LIMIT');
     const anchor = dirname(file), parent = await broker.inspect(anchor);
@@ -132,6 +165,9 @@ export async function readArtifact(file: string, installRoot: string) {
         chunks.push(await broker.readChunk(file, offset, Math.min(1_048_576, info.bytes - offset), check));
       return Buffer.concat(chunks);
     } finally { await broker.releaseHeld(held.leaseId); }
+  }).catch(error => {
+    if (error instanceof ArtifactRestoreError) throw error;
+    throw new ArtifactRestoreError('INPUT_READ');
   });
   return extension === '.docx' ? await docxMarkdown(bytes, installRoot) : decodeArtifact(bytes);
 }

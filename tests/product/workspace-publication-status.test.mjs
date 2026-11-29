@@ -37,14 +37,15 @@ test('opened creation summary does not claim an existing release is unpublished'
   const workspaceId = 'c3334558-1cb0-4b2b-87c1-a46d34dc5839';
   const html = render({ workspaceId, caseLabel: '已发布案件的工作区', revision: 1, publication: 'unpublished' });
   assert.doesNotMatch(html, /尚未发布/, 'creation metadata must not be shown as current publication state');
-  assert.match(html, /工作区已创建/);
-  assert.match(html, /发布状态：请在“发布给 Agent”查看/);
+  assert.match(html, />已打开</);
+  assert.match(html, /第 1 版/);
+  assert.match(html, /编号：c3334558/);
   assert.match(html, /已发布案件的工作区/);
   assert.ok(html.includes(workspaceId), 'the actual workspace summary remains visible');
 });
 
 test('an unopened workspace still displays its empty state', () => {
   const html = render(null);
-  assert.match(html, /尚未打开/);
-  assert.doesNotMatch(html, /工作区已创建|workspace-summary|发布状态：请在“发布给 Agent”查看/);
+  assert.match(html, />未打开</);
+  assert.doesNotMatch(html, /workspace-summary|编号：/);
 });

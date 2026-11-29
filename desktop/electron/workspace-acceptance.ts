@@ -86,8 +86,9 @@ async function run(): Promise<void> {
     assert.equal(denied.ok, false); assert.equal(denied.error.code, 'INVALID_REQUEST'); checks.narrowBridge = true;
     assert.doesNotMatch(await execute(window, 'document.body.innerText'), /合成内部|PRIVATE_PATH|publishRoot/);
     await until(window, `!document.querySelector('[data-action="select-files"]').disabled`);
-    assert.equal(await execute(window, `document.querySelector('.workspace-summary')?.innerText.includes('发布状态：请在“发布给 Agent”查看')`), true);
-    assert.equal(await execute(window, `document.body.innerText.includes('工作区已创建')`), true);
+    assert.equal(await execute(window, `document.querySelector('.workspace-summary strong')?.textContent`), summary.caseLabel);
+    assert.equal(await execute(window, `document.querySelector('.workspace-summary span')?.textContent`), `第 ${summary.revision} 版`);
+    assert.equal(await execute(window, `document.querySelector('.workspace-summary small')?.title`), id);
     assert.equal(await execute(window, `document.querySelector('.workspace-summary')?.innerText.includes('尚未发布')`), false);
     checks.honestBoundaryAndNoInternalPaths = true;
     await capture(window, 'workspace-1366x768.png', 1366, 768);
@@ -102,6 +103,10 @@ async function run(): Promise<void> {
     assert.deepEqual((await readdir(internal)).filter(name=>uuidSchema.safeParse(name).success), [id]); checks.collisionPreservesCase = true;
     await capture(window, 'collision-960x640.png', 960, 640);
     window.destroy();
+    const publishRoot = join(parent, '02_Agent脱敏材料');
+    await mkdir(join(publishRoot, 'output'));
+    await writeFile(join(publishRoot, 'output', 'draft.md'), 'synthetic draft');
+    await mkdir(join(publishRoot, '.workbuddy'));
     selection = join(internal, id);
     const reopened = makeWindow(); await ready(reopened);
     await click(reopened, 'open-workspace');

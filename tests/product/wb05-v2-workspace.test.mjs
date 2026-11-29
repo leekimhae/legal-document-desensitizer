@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, readdir, writeFile, rm, rename, cp, symlink } from 'node:fs/promises';
-import { join, relative, isAbsolute } from 'node:path';
+import { dirname, join, relative, isAbsolute } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
@@ -12,6 +12,7 @@ import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts'
 import { CaseGenerationStore } from '../../desktop/electron/case/generation-store.ts';
 import { buildContainer, containerBytes } from '../../desktop/electron/case/commit-container.ts';
 import { formatBytes } from '../../desktop/shared/activation-contract.ts';
+import { activatedPublicationV2Fixture } from './fixtures/activated-publication-v2-fixture.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const api = () => import('../../desktop/electron/workspace/v2-workspace.ts');
@@ -74,6 +75,53 @@ test('WB05 v2 format replacement and changed root identities refuse without adop
   await rename(context.caseRoot, context.caseRoot + '-original');
   await cp(context.caseRoot + '-original', context.caseRoot, { recursive: true });
   await assert.rejects(f.store.open(created.workspaceId), { code: 'WORKSPACE_INVALID' });
+});
+
+test('a v2 workspace can reopen and obtain restore context with WorkBuddy output present', async t => {
+  const f = await activatedPublicationV2Fixture(t);
+  const workspaceId = f.context.workspaceId;
+  const before = await f.store.businessContext(workspaceId);
+  const original = await f.store.open(workspaceId);
+  const output = join(before.publishRoot, 'output'), workbuddy = join(before.publishRoot, '.workbuddy');
+  await mkdir(output);
+  await mkdir(workbuddy);
+  await writeFile(join(output, 'draft.md'), 'synthetic output');
+  await writeFile(join(workbuddy, 'session.json'), '{}');
+
+  const fresh = new WorkspaceStore(dirname(before.caseRoot), '0.1.0');
+  assert.deepEqual(await fresh.businessContext(workspaceId), before);
+  assert.deepEqual(await fresh.open(workspaceId), original);
+  const head = await f.publication.resolveHead();
+  try {
+    assert.deepEqual(head.manifest, f.manifest);
+    assert.equal(sha(await f.publication.read(head.leaseId, f.documentPath)),
+      f.manifest.entries.find(entry => entry.path === f.documentPath).digest);
+    for (const path of ['output/draft.md', '.workbuddy/session.json'])
+      await assert.rejects(f.publication.read(head.leaseId, path), { code: 'OBJECT_INCOMPLETE' });
+  } finally { await f.publication.releaseHead(head.leaseId); }
+  assert.equal(await readFile(join(output, 'draft.md'), 'utf8'), 'synthetic output');
+  assert.equal(await readFile(join(workbuddy, 'session.json'), 'utf8'), '{}');
+});
+
+test('a v2 workspace refuses unexpected root entries, files and junctions posing as WorkBuddy directories', async t => {
+  const f = await fixture(t), created = await f.store.createV2(f.parent, 'synthetic');
+  const { publishRoot } = await f.store.businessContext(created.workspaceId);
+  const outside = join(f.root, 'outside');
+  await mkdir(outside);
+  const read = () => f.store.businessContext(created.workspaceId);
+  const unexpected = join(publishRoot, 'unexpected');
+  await mkdir(unexpected);
+  await assert.rejects(read, { code: 'WORKSPACE_INVALID' });
+  await rm(unexpected, { recursive: true });
+  for (const name of ['output', '.workbuddy']) {
+    const path = join(publishRoot, name);
+    await writeFile(path, 'synthetic');
+    await assert.rejects(read, { code: 'WORKSPACE_INVALID' });
+    await rm(path);
+    await symlink(outside, path, 'junction');
+    await assert.rejects(read, { code: 'WORKSPACE_INVALID' });
+    await rm(path);
+  }
 });
 
 test('WB05 strict v2 registration rejects mixed versions and unknown fields', async t => {

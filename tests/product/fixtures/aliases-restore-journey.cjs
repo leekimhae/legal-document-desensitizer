@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
-const { access, readFile, writeFile } = require('node:fs/promises');
+const { access, mkdir, readFile, writeFile } = require('node:fs/promises');
 const { join } = require('node:path');
 const { clipboard } = require('electron');
 
@@ -16,9 +16,9 @@ function selectInput() {
   inputPath = undefined;
   return { canceled: false, filePaths: [path] };
 }
-function selectOutput() {
-  assert.ok(outputPath);
-  const path = outputPath;
+function selectOutput(options) {
+  assert.notEqual(outputPath, undefined);
+  const path = outputPath ?? options.defaultPath;
   outputPath = undefined;
   return { canceled: false, filePath: path };
 }
@@ -111,12 +111,17 @@ async function merge(io) {
 // The two aliases are read from the product's published Markdown.
 function makeDocx(install, path, nameToken, companyToken) {
   const script = [
-    'import sys, zipfile',
+    'import stat, sys, zipfile',
     'from xml.sax.saxutils import escape',
     'path, a, b = sys.argv[1:]',
     'def run(s): return "<w:r><w:t>" + escape(s) + "</w:t></w:r>"',
     'body = "<w:p>" + run("签字：" + a[:2]) + run(a[2:]) + "</w:p><w:tbl><w:tr><w:tc><w:p>" + run("单位") + "</w:p></w:tc><w:tc><w:p>" + run(b) + "</w:p></w:tc></w:tr></w:tbl>"',
     'with zipfile.ZipFile(path,"x",zipfile.ZIP_DEFLATED) as z:',
+    ' for raw in (r"word\\theme/", r"word\\_rels/"):',
+    '  marker = zipfile.ZipInfo()',
+    '  marker.filename = raw',
+    '  marker.external_attr = stat.S_IFDIR << 16',
+    '  z.writestr(marker, b"")',
     ' z.writestr("[Content_Types].xml", \'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>\')',
     ' z.writestr("_rels/.rels", \'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>\')',
     ' z.writestr("word/document.xml", \'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>\'+body+"</w:body></w:document>")',
@@ -187,15 +192,29 @@ async function verifyRestore(io, documents) {
   result.blockedAgentDescendant = true;
   // Reading and writing via the file chooser must work with the same current case.
   await js(get(action('restore-file-mode')) + '.click()');
+  const privateParent = join(base, 'output');
+  const publishRoot = join(privateParent, '02_Agent脱敏材料');
+  const stage = join(publishRoot, 'output', 'run-01', 'stage3');
+  await mkdir(stage, { recursive: true });
+  await mkdir(join(publishRoot, '.workbuddy'));
   for (const ext of ['md', 'txt', 'docx']) {
     mark('restore ' + ext);
-    const sourcePath = join(base, 'Agent草拟.' + ext);
+    const sourcePath = join(stage, 'Agent草拟-' + ext + '.' + ext);
     if (ext === 'docx') makeDocx(install, sourcePath, tokens[1], tokens[2]);
     else await writeFile(sourcePath, input);
-    const out = join(base, '已复敏-' + ext + (ext === 'txt' ? '.txt' : '.md'));
+    const out = join(privateParent, 'Agent草拟-' + ext + '-复敏' + (ext === 'txt' ? '.txt' : '.md'));
     const originalBytes = await readFile(sourcePath);
+    if (ext === 'docx') {
+      const unsafe = join(stage, '已复敏.md');
+      inputPath = sourcePath;
+      outputPath = unsafe;
+      await click(action('restore-file'));
+      await wait(get('[data-restore-error]') + "?.textContent.includes('02_Agent脱敏材料')");
+      assert.match(await js(get('[data-restore-error]') + '.textContent'), /真实信息.*私有目录/u);
+      await assert.rejects(access(unsafe), { code: 'ENOENT' });
+    }
     inputPath = sourcePath;
-    outputPath = out;
+    outputPath = null; // Accept the actual default offered by the save dialog.
     await click(action('restore-file'));
     await wait(get('[data-restore-saved]') + '?.textContent.includes(' + JSON.stringify(out) + ')');
     const restored = await readFile(out, 'utf8');

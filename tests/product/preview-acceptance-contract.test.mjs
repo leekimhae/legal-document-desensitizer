@@ -81,7 +81,8 @@ test('the deliverable is re-derived from the corpus rather than read back', asyn
   assert.ok(measurements.substitutedCharacters > 0);
   // The two implementations were compared on every enumerated preview, in both
   // directions, and the enumeration itself was required to agree.
-  assert.equal(measurements.comparedPreviews, measurements.previews);
+  assert.equal(measurements.comparedPreviews, measurements.previews + 1, 'the re-bound supplementary-character case also ran');
+  assert.equal(artifact.checks.find(check => check.id === 'a-bound-supplementary-character-is-previewed-in-both-languages')?.ok, true);
   assert.equal(measurements.publishableCompared, measurements.publishablePreviews);
   assert.equal(measurements.previewMismatchCount, 0);
   assert.equal(measurements.refusalMismatchCount, 0);
@@ -98,7 +99,7 @@ test('the refusal vocabulary is producible in both languages and is exactly the 
   assert.equal(refusals['unknown-layout'], 'SENSITIVE_PREVIEW_LAYOUT_INVALID');
   assert.equal(refusals['missing-file'], 'SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN');
   assert.equal(refusals['unpublishable-pane'], 'SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE');
-  for (const label of ['unreadable-receipt', 'offset-mismatch', 'outside-the-basic-plane'])
+  for (const label of ['unreadable-receipt', 'offset-mismatch', 'stale-source-after-supplementary-character', 'lone-surrogate'])
     assert.equal(refusals[label], 'SENSITIVE_PREVIEW_INPUT_INVALID', label);
   // The vocabulary in the checked-in document must be exactly the codes the
   // artefact proved producible, so the pin cannot outlive the implementation.

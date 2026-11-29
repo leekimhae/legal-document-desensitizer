@@ -1,17 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { caseReviewSnapshotSchema, caseScanReceiptViewSchema, matchesCaseResponse,
   type CaseRequest } from '../../shared/case-contract.ts';
 import { sensitiveResolutionReceiptSchema, sensitiveCategoryCatalog, SENSITIVE_AMBIGUOUS_CATEGORY_IDS,
   type SensitiveResolutionReceipt } from '../../shared/sensitive-contract.ts';
-import { decisionTrailDigest } from '../../shared/decision-contract.ts';
+import { decisionTrailDigest, sensitiveDecisionViewSchema, type SensitiveDecisionView } from '../../shared/decision-contract.ts';
 import { reviewContextDigest } from '../../shared/review-context.ts';
 import { casePayloadDigest } from '../../shared/case-digest.ts';
 import { sensitiveBatchPlanSchema, sensitiveBatchRequestSchema,
   type SensitiveBatchRequest } from '../../shared/batch-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import type { SensitivePreview } from '../../shared/preview-contract.ts';
+import type { SensitiveManualDraft } from '../../shared/manual-contract.ts';
 import { resolutionRestatement } from './review-grouping.ts';
-import { readCaseAction } from './case-read-retry.ts';
+import { loadReviewCase } from './load-review-case.ts';
 import { materialLabel } from './shell-model.ts';
+import { ReviewHistory, ReviewView } from './ReviewPanel';
+import { ReviewComparison } from './ReviewComparison.tsx';
+import { applyDecisionReceipt, type ComparisonDocument, type DecisionChange } from './review-comparison-model.ts';
+import { acceptSuggestions, suggestedRows } from './review-suggestions.ts';
 
 const categoryLabel = (id: string) => sensitiveCategoryCatalog.categories.find((item) => item.id === id)?.label ?? id;
 const riskLabel = (risk: string) => ({ 'pending-decision': '待确定归属', unverified: '待人工核验', verified: '规则校验通过' })[risk] ?? risk;
@@ -22,6 +28,13 @@ type ScanView = ReturnType<typeof caseScanReceiptViewSchema.parse>;
 type BatchPlan = ReturnType<typeof sensitiveBatchPlanSchema.parse>;
 type PendingBatch = { request: SensitiveBatchRequest; plan: BatchPlan;
   expectedDecisionDigest: string; reviewContextDigest: string };
+export type ReviewComparisonData = { preview: SensitivePreview; snapshot: Snapshot;
+  manual: SensitiveManualDraft; resolution: SensitiveResolutionReceipt };
+type ReviewProps = {
+  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
+  renderConfirmation?: (data: ReviewComparisonData | null) => ReactNode;
+  advancedTools?: ReactNode; refreshVersion?: number;
+};
 const envelope = (workspaceId: string) => ({ protocolVersion: 1 as const,
   requestId: crypto.randomUUID(), workspaceId });
 async function ask<T>(request: CaseRequest, schema: { parse(value: unknown): T }): Promise<T> {
@@ -31,21 +44,27 @@ async function ask<T>(request: CaseRequest, schema: { parse(value: unknown): T }
   return schema.parse(answer.result);
 }
 
-export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
-  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
-}): React.JSX.Element {
+export function CaseReviewActionsPanel(props: ReviewProps): React.JSX.Element {
+  return <CaseReviewSession key={props.workspace?.workspaceId ?? ''} {...props} />;
+}
+
+function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmation, advancedTools, refreshVersion = 0 }: ReviewProps): React.JSX.Element {
   const workspaceId = workspace?.workspaceId;
   const currentId = useRef(workspaceId);
-  currentId.current = workspaceId;
+  const running = useRef(false);
+  const requestedVersion = useRef<number | null>(null);
   const [scan, setScan] = useState<ScanView | null>(null);
   const [resolution, setResolution] = useState<SensitiveResolutionReceipt | null>(null);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [comparison, setComparison] = useState<(ReviewComparisonData & {documents: ComparisonDocument[]}) | null>(null);
+  const [names, setNames] = useState<Record<string, string>>({});
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [categoryId, setCategoryId] = useState<string>(SENSITIVE_AMBIGUOUS_CATEGORY_IDS[0]);
   const [assigned, setAssigned] = useState<Record<string, string>>({});
   const [rowId, setRowId] = useState('');
   const [kind, setKind] = useState<'confirm' | 'keep' | 'edit' | 'revoke'>('confirm');
   const [token, setToken] = useState('');
-  const [actor, setActor] = useState('');
+  const [actor, setActor] = useState('律师');
   const [batchKind, setBatchKind] = useState<'replace' | 'merge'>('replace');
   const [batchMethod, setBatchMethod] = useState<'confirm' | 'token'>('confirm');
   const [axis, setAxis] = useState<'category' | 'document' | 'entity' | 'row' | 'risk'>('category');
@@ -61,34 +80,20 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
   useEffect(() => () => onBusyChange(false), [onBusyChange]);
   useEffect(() => {
-    setScan(null); setResolution(null); setSnapshot(null); setAssigned({});
-    setRowId(''); setPendingBatch(null); setError(''); setMessage('');
+    currentId.current = workspaceId;
+    return () => { currentId.current = undefined; };
   }, [workspaceId]);
 
-  async function fetchCase(id: string) {
-    const read = async <T,>(request: CaseRequest, schema: { parse(value: unknown): T }): Promise<T> => {
-      const answer = await readCaseAction(request, (input) => window.caseActions.request(input),
-        { isCurrent: () => currentId.current === id });
-      if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);
-      return schema.parse(answer.result);
-    };
-    const currentScan = await read({ ...envelope(id), action: 'scan.receipt' }, caseScanReceiptViewSchema);
-    if (currentScan.stale || !currentScan.receipt) return { scan: currentScan, resolution: null, snapshot: null };
-    const request: CaseRequest = { ...envelope(id), action: 'resolve.receipt' };
-    const response = await readCaseAction(request, (input) => window.caseActions.request(input),
-      { isCurrent: () => currentId.current === id });
-    if (!response.ok && response.error.code === 'SENSITIVE_RESOLUTION_STALE')
-      return { scan: currentScan, resolution: null, snapshot: null };
-    if (!response.ok) throw new Error(`${response.error.message}（${response.error.code}）`);
-    if (!matchesCaseResponse(request, response)) throw new Error('应答与请求不一致（INVALID_RESPONSE）');
-    const currentResolution = sensitiveResolutionReceiptSchema.parse(response.result);
-    const currentSnapshot = await read({ ...envelope(id), action: 'review.snapshot' }, caseReviewSnapshotSchema);
-    return { scan: currentScan, resolution: currentResolution, snapshot: currentSnapshot };
+  function ensureCurrent(id: string) {
+    if (currentId.current !== id) throw new Error('案件已切换，请重新读取。');
   }
+
+  const fetchCase = (id: string) => loadReviewCase(id, () => currentId.current === id);
   function showCase(id: string, data: Awaited<ReturnType<typeof fetchCase>>) {
     if (currentId.current !== id) return;
     setScan(data.scan); setResolution(data.resolution); setSnapshot(data.snapshot); setPendingBatch(null);
-    setRowId(data.snapshot?.listing.rows[0]?.rowId ?? '');
+    setComparison(data.comparison); setNames(data.names); setError(data.warning);
+    setRowId((before) => data.snapshot?.listing.rows.some((item) => item.rowId === before) ? before : data.snapshot?.listing.rows[0]?.rowId ?? '');
     if (data.resolution) {
       const initial: Record<string, string> = {};
       for (const finding of data.resolution.documents.flatMap((document) => document.findings)
@@ -97,42 +102,101 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
       setAssigned(initial);
     } else setAssigned({});
   }
-  async function perform(work: (id: string) => Promise<void>) {
-    if (locked || !workspaceId) return;
+  async function perform(work: (id: string) => Promise<void>, recoverAfterWrite = false) {
+    if (locked || !workspaceId || running.current) return;
+    running.current = true;
     setBusy(true); setError(''); setMessage('');
     try { await work(workspaceId); }
-    catch (cause) { if (currentId.current === workspaceId)
-      setError(cause instanceof Error ? cause.message : '操作失败'); }
-    finally { setBusy(false); }
+    catch (cause) {
+      if (currentId.current !== workspaceId) return;
+      setScan(null); setResolution(null); setSnapshot(null); setComparison(null); setPendingBatch(null);
+      const reason = cause instanceof Error ? cause.message : '操作失败，请刷新后再试。';
+      // A write may already be durable even when its reply was lost. Only read
+      // here. The next user action starts from the state returned by Main.
+      if (recoverAfterWrite) {
+        try { showCase(workspaceId, await fetchCase(workspaceId)); }
+        catch { /* Leave stale controls empty until a successful refresh. */ }
+      }
+      if (currentId.current === workspaceId) setError(reason);
+    }
+    finally { running.current = false; if (currentId.current === workspaceId) setBusy(false); }
   }
   const load = () => perform(async (id) => showCase(id, await fetchCase(id)));
+  useEffect(() => {
+    if (!workspaceId || locked || running.current || requestedVersion.current === refreshVersion) return;
+    let active = true;
+    // A cancelled mount (including StrictMode's probe) sends no request.
+    queueMicrotask(() => {
+      if (!active || currentId.current !== workspaceId || running.current) return;
+      requestedVersion.current = refreshVersion;
+      void load();
+    });
+    return () => { active = false; };
+  }, [workspaceId, locked, refreshVersion]);
   const runResolve = () => perform(async (id) => {
     if (!scan?.receipt || scan.stale || resolution) return;
+    const digest = await casePayloadDigest(scan.receipt);
+    ensureCurrent(id);
     await ask({ ...envelope(id), action: 'resolve.run',
-      scanReceiptDigest: await casePayloadDigest(scan.receipt), clientToken: crypto.randomUUID() },
+      scanReceiptDigest: digest, clientToken: crypto.randomUUID() },
     sensitiveResolutionReceiptSchema);
     showCase(id, await fetchCase(id));
-  });
+  }, true);
   const decideGrouping = () => perform(async (id) => {
     if (!resolution) return;
     const decisions = resolutionRestatement(resolution, categoryId, assigned);
+    const expectedResolutionDigest = await casePayloadDigest(resolution);
+    ensureCurrent(id);
     await ask({ ...envelope(id), action: 'resolve.decide', decisions,
-      expectedResolutionDigest: await casePayloadDigest(resolution),
+      expectedResolutionDigest,
       clientToken: crypto.randomUUID() }, sensitiveResolutionReceiptSchema);
     showCase(id, await fetchCase(id));
-  });
+  }, true);
   const row = snapshot?.listing.rows.find((item) => item.rowId === rowId);
   const entry = snapshot?.decision.entries.find((item) => item.rowId === rowId);
-  const decideRow = () => perform(async (id) => {
-    if (!snapshot || !entry || !actor.trim()) return;
-    await ask({ ...envelope(id), action: 'review.decide', rowId,
-      kind, token: kind === 'edit' ? token.trim() : null,
-      revokes: kind === 'revoke' ? entry.seq : null, actor: actor.trim(),
+  async function showDecision(id: string, decision: SensitiveDecisionView, expected: DecisionChange[]) {
+    ensureCurrent(id);
+    const next = comparison && applyDecisionReceipt(comparison, decision, expected, actor.trim());
+    if (!comparison || !next) {
+      showCase(id, await fetchCase(id));
+      return;
+    }
+    setSnapshot(next.snapshot);
+    setComparison({ ...comparison, ...next });
+    setPendingBatch(null);
+  }
+  const decide = (target: string, choice: typeof kind, alias?: string) => perform(async (id) => {
+    const targetEntry = snapshot?.decision.entries.find((item) => item.rowId === target);
+    if (!snapshot || !targetEntry || !actor.trim()) return;
+    const context = await reviewContextDigest(snapshot.listing);
+    ensureCurrent(id);
+    const change = { rowId: target, kind: choice, token: choice === 'edit' ? alias?.trim() ?? null : null,
+      revokes: choice === 'revoke' ? targetEntry.seq : null };
+    const decision = await ask({ ...envelope(id), action: 'review.decide', ...change, actor: actor.trim(),
       expectedDecisionDigest: decisionTrailDigest(snapshot.decision),
-      reviewContextDigest: await reviewContextDigest(snapshot.listing),
-      clientToken: crypto.randomUUID() }, { parse: (value: unknown) => value });
-    showCase(id, await fetchCase(id));
-  });
+      reviewContextDigest: context,
+      clientToken: crypto.randomUUID() }, sensitiveDecisionViewSchema);
+    await showDecision(id, decision, [change]);
+  }, true);
+  const decideRow = () => decide(rowId, kind, token);
+  const suggestions = useMemo(() => snapshot ? suggestedRows(snapshot.listing, snapshot.decision) : [], [snapshot]);
+  const replaceAll = () => perform(async (id) => {
+    if (!snapshot || !comparison || !actor.trim() || !suggestions.length) return;
+    const context = await reviewContextDigest(snapshot.listing);
+    const decision = await acceptSuggestions(suggestions, snapshot.decision, {
+      plan: (selection) => {
+        ensureCurrent(id);
+        return ask({ ...envelope(id), action: 'batch.plan', ...selection }, sensitiveBatchPlanSchema);
+      },
+      apply: (selection, scopeDigest, expectedDecisionDigest) => {
+        ensureCurrent(id);
+        return ask({ ...envelope(id), action: 'batch.apply', ...selection, scopeDigest, expectedDecisionDigest,
+          reviewContextDigest: context, actor: actor.trim(), clientToken: crypto.randomUUID() }, sensitiveDecisionViewSchema);
+      },
+    });
+    await showDecision(id, decision, suggestions.map(item => ({ rowId: item.rowId, kind: 'confirm', token: null, revokes: null })));
+    if (currentId.current === id) setMessage(`已采用 ${suggestions.length} 处建议替换。`);
+  }, true);
   const batchOptions = !snapshot ? [] : [...new Set(snapshot.listing.rows.map((item) =>
     axis === 'category' ? item.categoryId : axis === 'document' ? item.documentId
       : axis === 'entity' ? item.entityId : axis === 'row' ? item.rowId : item.risk)
@@ -148,33 +212,52 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
   });
   const applyBatch = () => perform(async (id) => {
     if (!pendingBatch || !actor.trim()) return;
-    await ask({ ...envelope(id), action: 'batch.apply', ...pendingBatch.request,
+    const decision = await ask({ ...envelope(id), action: 'batch.apply', ...pendingBatch.request,
       scopeDigest: pendingBatch.plan.scopeDigest, actor: actor.trim(),
       expectedDecisionDigest: pendingBatch.expectedDecisionDigest,
       reviewContextDigest: pendingBatch.reviewContextDigest,
-      clientToken: crypto.randomUUID() }, { parse: (value: unknown) => value });
-    showCase(id, await fetchCase(id));
-  });
+      clientToken: crypto.randomUUID() }, sensitiveDecisionViewSchema);
+    await showDecision(id, decision, pendingBatch.plan.affected.map(item => ({ rowId: item.rowId, kind: item.nextKind,
+      token: item.nextKind === 'edit' ? item.nextToken : null, revokes: null })));
+  }, true);
   const grouped = resolution?.documents.flatMap((document) => document.findings.map((finding) =>
     ({ ...finding, documentId: document.documentId })))
     .filter((finding) => finding.categoryId === categoryId) ?? [];
   const changeBatch = () => setPendingBatch(null);
 
-  return <section className="import-card" data-case-review-actions
+  const waitingForRefresh = requestedVersion.current !== refreshVersion;
+  return <section className="review-workbench" data-case-review-actions data-panel="review"
+    data-busy={busy || Boolean(workspaceId && waitingForRefresh)} aria-busy={busy}
     data-decision-record-count={snapshot?.decision.stats.recordCount ?? -1}
     data-scan-read={scan ? 'true' : 'false'}
     aria-labelledby="case-review-actions-title">
-    <div className="import-card-copy"><p className="card-kicker">律师决定</p>
-      <h2 id="case-review-actions-title">逐项核对替换建议</h2>
-      <p>选择一处建议，确认替换或保留原文。完成后继续核对下方最终预览。</p></div>
+    <div className="review-workbench-heading">
+      <h2 id="case-review-actions-title">原文与脱敏件对照</h2>
+      {snapshot ? <ReviewView summaryOnly blocked="" read={{ kind: 'read', view: snapshot.decision, listing: snapshot.listing }} /> : null}
+      {comparison ? <button type="button" className="review-refresh" data-review-actions-load disabled={locked} onClick={load}>刷新对照</button> : null}
+    </div>
     {error ? <p role="alert" className="workspace-error">{error}</p> : null}
     {message ? <p role="status">{message}</p> : null}
-    {busy ? <p role="status">正在处理复核操作，请稍候…</p> : null}
+    {busy || (workspaceId && waitingForRefresh) ? <p role="status">{snapshot ? '正在更新复核结果…' : '正在读取复核结果…'}</p> : null}
     {!workspaceId ? <p role="status">请先打开案件。</p> : <>
-      <button type="button" data-review-actions-load disabled={locked} onClick={load}>读取本案复核数据</button>
-      {scan?.receipt && !scan.stale && !resolution ? <div><p>识别已有结果，尚无可读取的分组回执。</p>
-        <button type="button" disabled={locked} onClick={runResolve} data-resolve-run>生成初始跨文件分组</button></div> : null}
-      {scan?.stale ? <p role="alert">识别回执已失效，请返回解析与识别重新运行。</p> : null}
+      {scan?.receipt && !scan.stale && !resolution ? <div className="review-empty"><p>材料已识别，生成替换建议后即可查看对照。</p>
+        <button type="button" disabled={locked} onClick={runResolve} data-resolve-run>生成替换建议</button></div> : null}
+      {scan?.stale || (scan && !scan.receipt) ? <p role="status"><a href="#recognize">返回自动解析</a>，{scan.stale ? '重新识别本案材料。' : '先识别本案材料。'}</p> : null}
+      {error && !comparison ? <button type="button" data-review-actions-load disabled={locked} onClick={load}>重新读取对照</button> : null}
+      {resolution && !resolution.resolved ? <p className="review-attention">有同名内容需要区分。<button type="button" disabled={locked}
+        onClick={() => setAdvancedOpen(true)}>核对分组</button></p> : null}
+      {comparison ? <ReviewComparison {...comparison} documentLabels={names} disabled={locked || waitingForRefresh || !actor.trim()} onDecide={decide} /> : null}
+      <div className="review-main-actions">
+        {comparison ? <button type="button" className="secondary-button" data-review-accept-all
+          disabled={locked || waitingForRefresh || !actor.trim() || !suggestions.length} onClick={replaceAll}>全部采用建议替换{suggestions.length ? `（${suggestions.length} 处）` : ''}</button> : null}
+        {renderConfirmation?.(busy || waitingForRefresh || comparison?.documents.some(doc => doc.overlap) ? null : comparison)}
+      </div>
+      <details className="advanced-tools" data-advanced-review open={advancedOpen}
+        onToggle={(event) => setAdvancedOpen(event.currentTarget.open)}>
+      <summary>高级复核与补充工具</summary>
+      {!error && !comparison ? <button type="button" data-review-actions-load disabled={locked} onClick={load}>刷新本案复核数据</button> : null}
+      <label>操作人标识 <input value={actor} disabled={locked} maxLength={64} onChange={(event) => setActor(event.target.value)}
+        onBlur={() => { if (!actor.trim()) setActor('律师'); }} /></label>
       {resolution ? <>
         <div data-resolution-state={resolution.resolved ? 'resolved' : 'conflict'}>
           <h3>跨文件分组与冲突</h3><p>{resolution.stats.entityCount} 个实体，
@@ -193,7 +276,7 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
             setAssigned(initial);
           }}>{SENSITIVE_AMBIGUOUS_CATEGORY_IDS.map((id) => <option key={id} value={id}>{categoryLabel(id)}</option>)}</select></label>
           <table aria-label="跨文件实体分组"><thead><tr><th>材料</th><th>原文</th><th>当前实体</th><th>指定分组</th></tr></thead>
-            <tbody>{grouped.map((finding) => <tr key={finding.mentionId}><td title={finding.documentId}>{materialLabel(finding.documentId)}</td>
+            <tbody>{grouped.map((finding) => <tr key={finding.mentionId}><td title={finding.documentId}>{names[finding.documentId] ?? materialLabel(finding.documentId)}</td>
               <td>{finding.text}</td><td>{finding.entityId ?? '待定'}</td>
               <td><input aria-label={`${finding.mentionId} 分组`} value={assigned[finding.mentionId] ?? ''}
                 disabled={locked} onChange={(event) => setAssigned((before) =>
@@ -207,7 +290,7 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
           <div><h3>确认替换或保留原文</h3>
             <label>复核行 <select data-review-row-select value={rowId} disabled={locked} onChange={(event) => setRowId(event.target.value)}>
               {snapshot.listing.rows.map((item) => <option key={item.rowId} value={item.rowId}>
-                {materialLabel(item.documentId)} · {categoryLabel(item.categoryId)} · {item.text} · {riskLabel(item.risk)}</option>)}</select></label>
+                {names[item.documentId] ?? materialLabel(item.documentId)} · {categoryLabel(item.categoryId)} · {item.text} · {riskLabel(item.risk)}</option>)}</select></label>
             {row && entry ? <p>原文：{row.contextBefore}<strong>{row.text}</strong>{row.contextAfter}；
               建议：{row.suggestedToken ?? '无'}；当前决定：{decisionLabel(entry.state)}</p> : null}
             <div className="review-quick-actions" role="group" aria-label="选择复核决定">
@@ -225,8 +308,6 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
               onChange={(event) => setToken(event.target.value)} /></label> : null}
             </details>
             <p>本次选择：{kind === 'confirm' ? '确认建议替换' : kind === 'keep' ? '保留原文' : kind === 'edit' ? '指定代称' : '撤销当前决定'}；点击下方按钮后保存。</p>
-            <label>操作人标识 <input value={actor} disabled={locked}
-              onChange={(event) => setActor(event.target.value)} /></label>
             <button type="button" disabled={locked || !row || !entry || !actor.trim()
               || (kind === 'confirm' && !row.suggestedToken) || (kind === 'revoke' && entry.seq === null)
               || (kind === 'edit' && !token.trim())} onClick={decideRow} data-review-decide>确认并写入这处决定</button>
@@ -249,7 +330,7 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
             <fieldset disabled={locked}><legend>选择影响范围</legend>{batchOptions.map((value) =>
               <label key={value} className="case-choice"><input type="checkbox" checked={values.includes(value)}
                 onChange={() => { setValues((before) => before.includes(value)
-                  ? before.filter((item) => item !== value) : [...before, value]); changeBatch(); }} />{axis === 'category' ? categoryLabel(value) : axis === 'risk' ? riskLabel(value) : axis === 'document' ? materialLabel(value) : value}</label>)}</fieldset>
+                  ? before.filter((item) => item !== value) : [...before, value]); changeBatch(); }} />{axis === 'category' ? categoryLabel(value) : axis === 'risk' ? riskLabel(value) : axis === 'document' ? names[value] ?? materialLabel(value) : value}</label>)}</fieldset>
             {batchMethod === 'token' ? <label>指定代称 <input value={batchToken} disabled={locked}
               onChange={(event) => { setBatchToken(event.target.value); changeBatch(); }} /></label> : null}
             <button type="button" disabled={locked || values.length === 0} onClick={planBatch}
@@ -261,8 +342,11 @@ export function CaseReviewActionsPanel({ workspace, disabled, onBusyChange }: {
               <button type="button" disabled={locked || !actor.trim()} onClick={applyBatch}
                 data-batch-apply>确认并写入批量决定</button></div> : null}
           </details>
+          <ReviewHistory view={snapshot.decision} />
         </> : null}
       </> : null}
+      {advancedTools}
+      </details>
     </>}
   </section>;
 }

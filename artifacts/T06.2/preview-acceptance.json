@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.2",
-  "generatedAt": "2026-09-20T02:12:44.871Z",
+  "generatedAt": "2026-11-29T01:56:08.940Z",
   "previewVersion": "sensitive-preview-v1",
   "reviewVersion": "sensitive-review-v1",
   "resolutionVersion": "sensitive-resolution-v1",
@@ -24,7 +24,7 @@
       2,
       3
     ],
-    "comparedPreviews": 14,
+    "comparedPreviews": 15,
     "publishableCompared": 10,
     "refusedPreviews": 6,
     "previewMismatchCount": 0,
@@ -37,7 +37,8 @@
     "unreadable-receipt": "SENSITIVE_PREVIEW_INPUT_INVALID",
     "missing-file": "SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN",
     "offset-mismatch": "SENSITIVE_PREVIEW_INPUT_INVALID",
-    "outside-the-basic-plane": "SENSITIVE_PREVIEW_INPUT_INVALID",
+    "stale-source-after-supplementary-character": "SENSITIVE_PREVIEW_INPUT_INVALID",
+    "lone-surrogate": "SENSITIVE_PREVIEW_INPUT_INVALID",
     "unpublishable-pane": "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
   },
   "mutations": [
@@ -158,8 +159,8 @@
       "ok": true
     },
     {
-      "id": "the-basic-plane-guard-is-removed",
-      "intent": "去掉基本平面守卫：码位偏移与 JS 码元偏移的分歧不再被拒绝",
+      "id": "valid-supplementary-text-is-refused",
+      "intent": "恢复过时的基本平面限制，观察已绑定的有效增补字符能否继续预览",
       "control": false,
       "anchorsUnique": true,
       "expectedChecks": [
@@ -185,21 +186,21 @@
     "python-core/tests/test_sensitive_source_binding.py": "7332c0a4ea889569f8f46b0ab57a785758fd6b54be5160aa9a9736065a9be723",
     "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
     "tests/product/source-binding.test.mjs": "00e3fe56b2f0cf21acb6a4dedf8548deda9bb5080acf68c25d994cadd4073c08",
-    "python-core/desensitizer_core/sensitive/preview.py": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+    "python-core/desensitizer_core/sensitive/preview.py": "722bbcd44a9214b88b1d7d7f483db1ea42efd226873238942360122557ff2fcc",
     "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
     "python-core/desensitizer_core/sensitive/resolution.py": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
     "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
     "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
-    "desktop/shared/preview-contract.ts": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
-    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
-    "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b",
+    "desktop/shared/preview-contract.ts": "06efcb4cb4a68c8928883a1783594057f95bd0df94f19dd386e26f8227ce84d7",
+    "desktop/shared/review-contract.ts": "537b289a7881e56d85fd67fa066d401669ef2c2ca859dc70c9a160ff832eabca",
+    "desktop/shared/sensitive-contract.ts": "8ca09b0300b01e6fd99a9e24530d801ba5386b4a161cde7819525f058ab147d6",
     "contracts/review/preview-v1.json": "81cc3f44459fbda3d37a7b3bcde631bb38e0fe7eb2920758036b3a2d46bc70be",
     "contracts/review/preview-document-v1.json": "8fc0e1f392b542a908d34c891b21783ebade2826634cd097c1bd0e01bd2b3e4a",
-    "tools/review/preview_harness.py": "64bb1e709958bcdc711073779c432f250455f6be811d3d8571d0d8e0abacc5e5",
+    "tools/review/preview_harness.py": "db32eca2ad37353bb5c917247f26d0d0a44523333b4b8950b66f206f0e6b5cbc",
     "tools/review/export-preview-contracts.mjs": "ae42855b60c80be6e35fc72aff486094a1cee24ba5f9edfb5fdbfa4d8f4a8c93",
-    "tools/review/run-preview-acceptance.mjs": "24cb9715f57173151d79812aae1b85d568f5f81693554da3dff2c9b71b257233",
-    "python-core/tests/test_sensitive_preview.py": "fc2cba382613444e77f78d228d5110529ea96c4c1d83ba1f73ad33034da96bfe"
+    "tools/review/run-preview-acceptance.mjs": "ad0a98860a2911b52b3338982acbf24b2adbddb1dfbd74fb23962080a87ae4de",
+    "python-core/tests/test_sensitive_preview.py": "7e4ffde7117ca87eb124ce6842a89544741a8610804099b577d66bd1c7abdd20"
   },
   "checks": [
     {
@@ -305,7 +306,7 @@
     {
       "id": "sweep-every-refusal-is-producible",
       "ok": true,
-      "detail": "四类拒绝码由 8 组输入逐条触发：none→None、drop-a-document→SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN、tamper-an-offset→SENSITIVE_PREVIEW_INPUT_INVALID、claim-the-case-is-resolved→SENSITIVE_PREVIEW_INPUT_INVALID、relabel-the-receipt→SENSITIVE_PREVIEW_INPUT_INVALID、use-a-character-outside-the-basic-plane→SENSITIVE_PREVIEW_INPUT_INVALID、unknown-layout→SENSITIVE_PREVIEW_LAYOUT_INVALID、unfinished-case→SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
+      "detail": "四类拒绝码由 9 组输入逐条触发：none→None、drop-a-document→SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN、tamper-an-offset→SENSITIVE_PREVIEW_INPUT_INVALID、claim-the-case-is-resolved→SENSITIVE_PREVIEW_INPUT_INVALID、relabel-the-receipt→SENSITIVE_PREVIEW_INPUT_INVALID、use-a-character-outside-the-basic-plane→None、use-a-lone-surrogate→SENSITIVE_PREVIEW_INPUT_INVALID、unknown-layout→SENSITIVE_PREVIEW_LAYOUT_INVALID、unfinished-case→SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
     },
     {
       "id": "the-sweep-checks-are-actually-present",
@@ -340,22 +341,27 @@
     {
       "id": "the-two-implementations-agree-on-every-preview",
       "ok": true,
-      "detail": "14 份预览在两侧逐字节一致（其中 10 份可发布、4 份的 Agent 栏具名拒绝）"
+      "detail": "15 份预览在两侧逐字节一致（其中 10 份可发布、5 份的 Agent 栏具名拒绝）"
     },
     {
       "id": "the-two-implementations-refuse-the-same-inputs",
       "ok": true,
-      "detail": "20 组输入在两侧得到相同的预览或相同的拒绝码（拒绝 6 组）"
+      "detail": "21 组输入在两侧得到相同的预览或相同的拒绝码（拒绝 6 组）"
     },
     {
       "id": "both-branches-of-the-comparison-were-really-taken",
       "ok": true,
-      "detail": "两类结果都真的出现过：10 份可发布、4 份未完成案件（外加 6 组具名拒绝）"
+      "detail": "两类结果都真的出现过：10 份可发布、5 份未完成案件（外加 6 组具名拒绝）"
     },
     {
       "id": "the-request-enumeration-agrees-with-the-sweeps-own-count",
       "ok": true,
       "detail": "本文件按 7 案 × 2 版式枚举出 14 份预览，引擎侧扫描报出 14 份"
+    },
+    {
+      "id": "a-bound-supplementary-character-is-previewed-in-both-languages",
+      "ok": true,
+      "detail": "已重新绑定的增补平面字符在两侧预览中均保留。"
     },
     {
       "id": "this-language-can-produce-its-own-refusals",
@@ -408,7 +414,7 @@
       "detail": "按预期被抓住：失败在 sweep-the-agent-record-carries-nothing-else"
     },
     {
-      "id": "mutation-the-basic-plane-guard-is-removed",
+      "id": "mutation-valid-supplementary-text-is-refused",
       "ok": true,
       "detail": "按预期被抓住：失败在 sweep-every-refusal-is-producible"
     },
@@ -442,9 +448,9 @@
     "本产物是 T06.2 的交付证据：预览版本 sensitive-preview-v1、清单版本 sensitive-review-v1、解析版本 sensitive-resolution-v1。两个面板坐标由单遍行程算出而不是用 find 搜索——重复值上的搜索会定位到第一处副本，比不定位更危险；本层因此不能对每一处发现都给出「位置正确」的独立证明，只能证明两侧偏移互相一致、且各自跨度持其自身文本。",
     "未完成案件不产出「有洞的草稿」：任一发现没有实体时该发现没有代称，草稿会留着原值，于是 Agent 栏具名拒绝（SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE）并列出阻塞行，原文栏照常渲染。代价是律师在未定论期间看不到 Agent 会收到什么；这是刻意的——一块标着「Agent」却显示着原值的面板，正是本任务要消除的混淆。",
     "「区分内部与 Agent」被实现为形状不可表达：Agent 侧记录恰为 text/length/spans，跨度恰为 rowId/start/end，没有任何字段能装下原值、类别或置信度。扫描同时读形状与文本，因为把原值放进文本之外的字段会通过文本检查。",
-    "偏移以码位计（引擎口径），渲染层以 UTF-16 码元切片，两者只在基本平面内一致；含空天字符的文本在两侧同样被具名拒绝，而不是在一侧静默错位。因此本层拒绝一切含空天字符的案件，代价是这类案件暂时无法预览。",
+    "引擎和渲染端均按 Unicode 码位计算偏移，支持基本平面和增补平面字符。孤立代理项无法绑定到 UTF-8 原文，两侧均拒绝。",
     "本层只做预览与定位，不做决定：确认、保留、修改与撤销属 T06.3，批量复核与影响范围预览属 T06.4。清单栏在预览里只是定位索引，可筛选的清单属 T06.1。",
-    "引擎尚未接入 IPC 与渲染进程的真实数据通道：本轮的界面验收以脚本化桥接驱动真实渲染包，工作区动作、请求/响应契约与 preload 通道留待 P06 后续任务与 T06.3，以免改动 T01-T02 已固定的共享 IPC 契约而使既有验收证据失效。",
+    "本轮 T06.2 使用合成材料核对两种语言的文本投影。P06 的 IPC 接线、案件授权和正式发布由各自的集成验证覆盖。",
     "文档正文会出现在界面上（律师必须看得见原文），而本产物只记录计数、指纹与检查项：产物中不出现任何一份合成文档的正文，也不出现绝对路径。"
   ],
   "status": "passed"

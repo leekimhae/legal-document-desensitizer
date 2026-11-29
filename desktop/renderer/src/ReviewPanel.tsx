@@ -96,41 +96,17 @@ const stateLabels: Record<string, string> = {
   undecided: '待复核', confirm: '已确认', keep: '保留原文', edit: '改为指定代称', revoke: '已撤销',
 };
 
-export function ReviewView({ read, blocked, notice = VIEW_ONLY_NOTICE }: {
-  read: ReviewRead | null;
-  /** 读取被挡下时的说明；非空即表示"这一轮没有发起读取"。 */
-  blocked: string;
-  notice?: string;
+export function ReviewHistory({ view, notice = VIEW_ONLY_NOTICE }: {
+  view: SensitiveDecisionView; notice?: string;
 }): React.JSX.Element {
-  const frame = (heading: string, body: React.JSX.Element) => <section className="import-card" aria-labelledby="review-title">
-    <div className="import-card-copy">
-      <p className="card-kicker">律师复核</p>
-      <h2 id="review-title">{heading}</h2>
-      {body}
-    </div>
-    <p className="review-note">{notice}</p>
-  </section>;
-
-  if (blocked) return frame('本页暂停读取', <p role="status">{blocked}</p>);
-  if (!read) return frame('正在读取本案件的复核状态', <p>读取不会改动任何内容。</p>);
-  if (read.kind === 'abandoned') return frame('本页暂停读取', <p role="status">{READ_BLOCKED_BY_BUSY}</p>);
-  if (read.kind === 'refused') {
-    // 读不出来就报出来，**不显示成"还没有内容"**：两者要律师做的事不同。
-    return frame('这一步读不出结果', <p className="workspace-error" role="alert">{read.message}</p>);
-  }
-
-  return frame('复核进度', <>
-    <p>
-      共 {read.view.stats.rowCount} 处发现、已作决定 {read.view.stats.recordCount} 条、仍未决 {read.view.stats.undecidedCount} 处。
-      本页只呈现当前记录的内容，不判断这些记录是否仍然适用。
-    </p>
-    <details className="advanced-tools" data-review-history>
-      <summary>查看逐项记录（只读）</summary>
+  return <details className="advanced-tools" data-review-history data-read-only="true">
+    <summary>查看逐项记录（只读）</summary>
+    <p>{notice}</p>
     <table aria-label="逐行复核状态">
-      <caption>每一行是一处发现。"{DECISION_COLUMN_LABEL}"是该处目前记着的决定，是否仍然适用尚未校验。</caption>
+      <caption>记录的决定是否仍然适用尚未校验。</caption>
       <thead><tr><th scope="col">行</th><th scope="col">类别</th><th scope="col">{DECISION_COLUMN_LABEL}</th><th scope="col">记录的代称</th></tr></thead>
       <tbody>
-        {read.view.entries.map((entry, index) => <tr key={entry.rowId} data-row={entry.rowId} data-state={entry.state}>
+        {view.entries.map((entry, index) => <tr key={entry.rowId} data-row={entry.rowId} data-state={entry.state}>
           <td title={entry.rowId}>第 {index + 1} 处</td>
           <td>{sensitiveCategoryCatalog.categories.find((category) => category.id === entry.categoryId)?.label ?? entry.categoryId}</td>
           <td>{stateLabels[entry.state] ?? entry.state}</td>
@@ -138,8 +114,34 @@ export function ReviewView({ read, blocked, notice = VIEW_ONLY_NOTICE }: {
         </tr>)}
       </tbody>
     </table>
-    </details>
-  </>);
+  </details>;
+}
+
+export function ReviewView({ read, blocked, notice = VIEW_ONLY_NOTICE, summaryOnly = false }: {
+  read: ReviewRead | null;
+  /** 读取被挡下时的说明；非空即表示"这一轮没有发起读取"。 */
+  blocked: string;
+  notice?: string;
+  summaryOnly?: boolean;
+}): React.JSX.Element {
+  const frame = (heading: string, body: React.ReactNode) => <div className="review-progress"
+    aria-labelledby="review-title" data-panel={summaryOnly ? undefined : 'review'} data-read-only="true" data-busy={!blocked && !read}>
+    <strong id="review-title">{heading}</strong>{body}
+  </div>;
+
+  if (blocked) return frame('本页暂停读取', <p role="status">{blocked}</p>);
+  if (!read) return frame('正在读取复核结果…', null);
+  if (read.kind === 'abandoned') return frame('本页暂停读取', <p role="status">{READ_BLOCKED_BY_BUSY}</p>);
+  if (read.kind === 'refused') {
+    // 读不出来就报出来，**不显示成"还没有内容"**：两者要律师做的事不同。
+    return frame('这一步读不出结果', <p className="workspace-error" role="alert">{read.message}</p>);
+  }
+
+  const { rowCount, undecidedCount } = read.view.stats;
+  return <>
+    {frame('复核进度', <span role="status">共 {rowCount} 处 · 已复核 {rowCount - undecidedCount} 处 · 待复核 {undecidedCount} 处</span>)}
+    {!summaryOnly && <ReviewHistory view={read.view} notice={notice} />}
+  </>;
 }
 
 export function ReviewPanel({ workspace, disabled, onBusyChange }: {
@@ -176,7 +178,5 @@ export function ReviewPanel({ workspace, disabled, onBusyChange }: {
     return () => { token.live = false; };
   }, [workspace?.workspaceId, disabled]);
 
-  return <div data-panel="review" data-read-only="true" data-busy={busy ? 'true' : 'false'}>
-    <ReviewView read={read} blocked={gate.read ? '' : gate.reason} />
-  </div>;
+  return <ReviewView read={read} blocked={gate.read ? '' : gate.reason} />;
 }

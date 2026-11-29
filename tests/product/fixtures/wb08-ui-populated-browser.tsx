@@ -7,6 +7,8 @@ import { finalRegionPlanSchema } from '../../../desktop/shared/final-region-cont
 import { regionRenderResultSchema, regionPageResultSchema } from '../../../desktop/shared/region-render-contract.ts';
 import { readinessPreviewDigest } from '../../../desktop/shared/review-readiness-contract.ts';
 import { casePayloadDigest } from '../../../desktop/shared/case-digest.ts';
+import { caseScanReceiptSchema, sensitiveCategoryIdSchema, SENSITIVE_FOLDING_VERSION } from '../../../desktop/shared/sensitive-contract.ts';
+import { sensitiveManualDraftSchema, SENSITIVE_MANUAL_VERSION } from '../../../desktop/shared/manual-contract.ts';
 import { previewClearedDocuments } from './preview-case.mjs';
 import clearedReceipt from './preview-cleared-receipt.json';
 import '../../../desktop/renderer/src/styles.css';
@@ -36,6 +38,32 @@ const expectedPreview = previewClearedDocuments.map(document => {
   return pieces.join('');
 });
 const listing = applySensitiveReviewFilter(buildSensitiveReviewList(clearedReceipt));
+const scan = caseScanReceiptSchema.parse({
+  ruleSetVersion: clearedReceipt.ruleSetVersion, policyVersion: clearedReceipt.policyVersion,
+  foldingVersion: SENSITIVE_FOLDING_VERSION, enabled: clearedReceipt.enabled,
+  disabled: sensitiveCategoryIdSchema.options.filter(id => !clearedReceipt.enabled.includes(id)),
+  documents: clearedReceipt.documents.map(document => {
+    const findings = document.findings.map(({ entityId, mentionId, ...finding }) => finding);
+    const byCategory: Record<string, number> = {};
+    for (const finding of findings) byCategory[finding.categoryId] = (byCategory[finding.categoryId] ?? 0) + 1;
+    const verifiedCount = findings.filter(finding => finding.verified).length;
+    return { ...document, findings, stats: { findingCount: findings.length, verifiedCount,
+      unverifiedCount: findings.length - verifiedCount, supersededCount: 0, supersededByCategory: {},
+      vetoedCount: 0, vetoedByCategory: {}, nestedCount: 0, nestedTruncated: false, overlapCount: 0,
+      nestedCandidates: [], byCategory } };
+  }),
+});
+const totalText = previewClearedDocuments.reduce((total, doc) => total + doc.text.length, 0);
+const manual = sensitiveManualDraftSchema.parse({
+  manualVersion: SENSITIVE_MANUAL_VERSION, reviewVersion: listing.reviewVersion, resolutionVersion: listing.resolutionVersion,
+  rules: [], hits: [], byMaterial: previewClearedDocuments.map(({ documentId }) => ({ documentId, hitCount: 0, redactedCharacterCount: 0 })),
+  documents: previewClearedDocuments.map(({ documentId, text }) => ({
+    documentId, text, length: text.length, pieces: [{ kind: 'plain', ruleId: null, text }],
+    replacedHitCount: 0, redactedCharacterCount: 0, plainCharacterCount: text.length, tokenCharacterCount: 0 })),
+  stats: { ruleCount: 0, inForceCount: 0, revokedCount: 0, hitCount: 0, replacedHitCount: 0, replacedRuleCount: 0,
+    tokenCount: 0, redactedCharacterCount: 0, plainCharacterCount: totalText, draftLength: totalText,
+    sourceLength: totalText, unplacedRowCount: 0, affectedMaterialCount: previewClearedDocuments.length },
+});
 const records = listing.rows.map((row, index) => ({ seq: index + 1, rowId: row.rowId,
   kind: 'confirm', actor: 'synthetic-reviewer', at: stamp, token: null, revokes: null,
   valueDigest: sha('a'), previousDigest: index ? sha('b') : null, digest: sha('b'),
@@ -82,8 +110,8 @@ async function mount() {
   const outputBytes = pngBytes(outputPng);
   const outputSha256 = await digestBytes(outputBytes);
   const outputPixelSha256 = await digestBytes(new Uint8Array(context.getImageData(0, 0, 800, 1000).data.buffer));
-  const contextFields = { sourceDigest: sha('1'), resolutionDigest: sha('2'),
-    decisionDigest: sha('3'), manualDigest: sha('4') };
+  const contextFields = { sourceDigest: sha('1'), resolutionDigest: await casePayloadDigest(clearedReceipt),
+    decisionDigest: await casePayloadDigest(snapshot.decision), manualDigest: await casePayloadDigest(manual) };
   const contextDigest = await casePayloadDigest(contextFields);
   const planPayload = { finalRegionVersion: 'sensitive-final-regions-v1',
     resolutionVersion: clearedReceipt.resolutionVersion, ...contextFields, contextDigest,
@@ -115,6 +143,9 @@ async function mount() {
     record('case', input.action);
     const result = (value: unknown) => ok(input.requestId, value) as Awaited<ReturnType<typeof window.caseActions.request>>;
     if (input.action === 'review.snapshot') return result(snapshot);
+    if (input.action === 'scan.receipt') return result({ stale: false, receipt: scan });
+    if (input.action === 'resolve.receipt') return result(clearedReceipt);
+    if (input.action === 'manual.state') return result(manual);
     if (input.action === 'region.final-plan') return result(finalPlan);
     if (input.action === 'region.render' && input.planDigest === finalPlan.planDigest) return result(render);
     if (input.action === 'region.page' && input.renderDigest === render.renderDigest
@@ -124,9 +155,12 @@ async function mount() {
       confirmed = true; probe.confirmationDigest = input.expectedPreviewDigest;
       return result({ previewDigest, contextDigest, renderDigest: render.renderDigest });
     }
-    if (input.action === 'review.readiness') return result({
-      ready: confirmed, contextDigest, previewDigest, renderDigest: render.renderDigest,
-      blockers: confirmed ? [] : ['PREVIEW_NOT_CONFIRMED'] });
+    if (input.action === 'review.readiness') {
+      // With no screen digest, Main may return an already committed witness.
+      const ready = input.expectedPreviewDigest === null || confirmed;
+      return result({ ready, contextDigest, previewDigest, renderDigest: render.renderDigest,
+        blockers: ready ? [] : ['PREVIEW_NOT_CONFIRMED'] });
+    }
     probe.unexpected.push('case:' + input.action);
     return caseFailure(input.requestId, 'INVALID_REQUEST');
   } };

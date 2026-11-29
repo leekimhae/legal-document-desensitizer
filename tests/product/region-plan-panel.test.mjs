@@ -31,6 +31,10 @@ test('mounted lawyer panel offers final plan, safe page and read-only readiness'
     `'${url('desktop/renderer/src/case-read-retry.ts')}'`);
   prepared = prepared.replace("'./shell-model.ts'",
     `'${url('desktop/renderer/src/shell-model.ts')}'`);
+  prepared = prepared.replace("'./confirm-displayed-review.ts'",
+    `'${url('desktop/renderer/src/confirm-displayed-review.ts')}'`);
+  prepared = prepared.replace("'./review-comparison-model.ts'",
+    `'${url('desktop/renderer/src/review-comparison-model.ts')}'`);
   const panel = await transformWithEsbuild(prepared, source,
     { loader: 'tsx', jsx: 'automatic', format: 'esm', target: 'esnext' });
   const compiled = join(out, 'RegionPlanPanel.mjs');
@@ -48,4 +52,8 @@ test('mounted lawyer panel offers final plan, safe page and read-only readiness'
   assert.match(markup, /再明确确认当前预览。发布前还会重新检查/);
   assert.doesNotMatch(markup, /图片材料目前不能生成/);
   assert.equal((markup.match(/disabled=""/g) ?? []).length, 6);
+  const integrated = renderToStaticMarkup(createElement(RegionPlanPanel,
+    { displayedReview: null, workspace: null, disabled: false, onBusyChange: () => {} }));
+  assert.match(integrated, /data-review-confirmation[^]*?disabled=""[^]*?确认脱敏结果/);
+  assert.match(integrated, /<details[^>]*>[^]*?重算最终遮挡计划[^]*?<\/details>/);
 });

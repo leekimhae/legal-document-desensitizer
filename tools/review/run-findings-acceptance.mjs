@@ -337,20 +337,22 @@ const MUTATIONS = [
     expected: [], edits: [[`REVIEW_VERSION = '${SENSITIVE_REVIEW_VERSION}'`, `REVIEW_VERSION = '${SENSITIVE_REVIEW_VERSION}'`]] },
 ];
 
-const originalEngine = await readFile(enginePath, 'utf8');
-const originalDigest = sha256(originalEngine);
+const originalBytes = await readFile(enginePath);
+const originalEngine = originalBytes.toString('utf8');
 const mutationResults = [];
 let restored = false;
 try {
   for (const mutation of MUTATIONS) {
-    const anchorsOk = mutation.edits.every(([from]) => originalEngine.split(from).length - 1 === 1);
+    const ending = originalEngine.includes('\r\n') ? '\r\n' : '\n';
+    const edits = mutation.edits.map(pair => pair.map(text => text.replaceAll('\n', ending)));
+    const anchorsOk = edits.every(([from]) => originalEngine.split(from).length - 1 === 1);
     if (!anchorsOk) {
       mutationResults.push({ id: mutation.id, intent: mutation.intent, anchorsUnique: false, caughtBy: [], ok: false });
       record(`mutation-${mutation.id}`, false, `${mutation.id} 的变异锚点在引擎源码中不唯一，探针会改到别处`);
       continue;
     }
     let mutated = originalEngine;
-    for (const [from, to] of mutation.edits) mutated = mutated.replace(from, to);
+    for (const [from, to] of edits) mutated = mutated.replace(from, to);
     await writeFile(enginePath, mutated, 'utf8');
     const tampered = sweepOf();
     const failed = tampered.report === null ? ['harness-crash']
@@ -368,8 +370,8 @@ try {
     record(`mutation-${mutation.id}`, ok, `${verdict}：失败在 ${failed.join('、') || '无检查'}`);
   }
 } finally {
-  await writeFile(enginePath, originalEngine, 'utf8');
-  restored = sha256(await readFile(enginePath, 'utf8')) === originalDigest;
+  await writeFile(enginePath, originalBytes);
+  restored = originalBytes.equals(await readFile(enginePath));
 }
 record('the-tampered-engine-is-restored-byte-for-byte', restored,
   restored ? '变异探针结束后引擎源码按字节恢复' : '引擎源码未恢复，仓库里会留下被篡改的红产物');

@@ -192,7 +192,7 @@ const REQUESTS = [
   // One per damage, so every refusal code travels between the two languages
   // rather than being a vocabulary both files merely name.
   ...['drop-a-document', 'tamper-an-offset', 'claim-the-case-is-resolved',
-    'relabel-the-receipt', 'use-a-character-outside-the-basic-plane']
+    'relabel-the-receipt', 'use-a-character-outside-the-basic-plane', 'use-a-lone-surrogate']
     .map((damage) => ({ case: 'unplaced-name', layout: SENSITIVE_PREVIEW_DEFAULT_LAYOUT, damage, id: `damage/${damage}` })),
   { case: 'cleared-name', layout: 'sideways', id: 'damage/unknown-layout' },
 ];
@@ -263,11 +263,18 @@ attempt('missing-file', () => buildSensitivePreview(blockedAnswer.documents.slic
 const shifted = structuredClone(clearedAnswer.documents);
 shifted[0].text = `\u3000${shifted[0].text}`;
 attempt('offset-mismatch', () => buildSensitivePreview(shifted, clearedAnswer.receipt, SENSITIVE_PREVIEW_DEFAULT_LAYOUT));
-// A character outside the basic plane: the engine counts code points, the
-// renderer slices UTF-16 code units, and the two agree only inside the plane.
+// Reusing an old receipt after a valid supplementary character was appended
+// fails source binding. Re-scanning this text must succeed in both languages.
 const outside = structuredClone(clearedAnswer.documents);
 outside[0].text = `${outside[0].text}\u{1f600}`;
-attempt('outside-the-basic-plane', () => buildSensitivePreview(outside, clearedAnswer.receipt, SENSITIVE_PREVIEW_DEFAULT_LAYOUT));
+attempt('stale-source-after-supplementary-character', () => buildSensitivePreview(outside, clearedAnswer.receipt, SENSITIVE_PREVIEW_DEFAULT_LAYOUT));
+const surrogate = byId['damage/use-a-lone-surrogate'];
+attempt('lone-surrogate', () => buildSensitivePreview(surrogate.documents, surrogate.receipt, SENSITIVE_PREVIEW_DEFAULT_LAYOUT));
+const supplementary = byId['damage/use-a-character-outside-the-basic-plane'];
+record('a-bound-supplementary-character-is-previewed-in-both-languages',
+  supplementary?.error === null && supplementary.preview.documents.some(doc => doc.source.text.includes('😀'))
+    && canonical(buildSensitivePreview(supplementary.documents, supplementary.receipt, SENSITIVE_PREVIEW_DEFAULT_LAYOUT))
+      === canonical(supplementary.preview), '已重新绑定的增补平面字符在两侧预览中均保留。');
 // The fourth code is an answer, not an exception: the preview is produced and the
 // Agent pane refuses inside it, naming exactly the rows that block it.
 refusals['unpublishable-pane'] = buildSensitivePreview(blockedAnswer.documents, blockedAnswer.receipt,
@@ -276,7 +283,7 @@ record('this-language-can-produce-its-own-refusals',
   refusals['unknown-layout'] === 'SENSITIVE_PREVIEW_LAYOUT_INVALID'
   && refusals['missing-file'] === 'SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN'
   && refusals['unpublishable-pane'] === 'SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE'
-  && ['unreadable-receipt', 'offset-mismatch', 'outside-the-basic-plane']
+  && ['unreadable-receipt', 'offset-mismatch', 'stale-source-after-supplementary-character', 'lone-surrogate']
     .every((label) => refusals[label] === 'SENSITIVE_PREVIEW_INPUT_INVALID'),
   `渲染侧逐条产出 ${new Set(Object.values(refusals)).size} 类拒绝码（第 4 类以「产出预览＋栏位拒绝」的形态出现），而不是只知道它们的名字`);
 // Every code the pin names must have been produced here, so the vocabulary
@@ -335,17 +342,18 @@ const MUTATIONS = [
     expected: ['sweep-the-agent-record-carries-nothing-else'],
     edits: [["            agent = {'text': agent_text, 'length': len(agent_text),",
       "            agent = {'text': agent_text, 'length': len(agent_text), 'mentionIds': [occurrence['mentionId'] for occurrence in occurrences],"]] },
-  { id: 'the-basic-plane-guard-is-removed',
-    intent: '去掉基本平面守卫：码位偏移与 JS 码元偏移的分歧不再被拒绝',
+  { id: 'valid-supplementary-text-is-refused',
+    intent: '恢复过时的基本平面限制，观察已绑定的有效增补字符能否继续预览',
     expected: ['sweep-every-refusal-is-producible'],
-    edits: [["        if len(text.encode('utf-16-le')) != 2 * len(text):", '        if False:']] },
+    edits: [['        if not is_scalar_text(text):',
+      '        if not is_scalar_text(text) or any(ord(char) > 0xFFFF for char in text):']] },
   { id: 'control-no-op', intent: '对照组：把一处文本替换成它自己，任何检查都不应因此失败',
     expected: [], edits: [[`PREVIEW_VERSION = '${SENSITIVE_PREVIEW_VERSION}'`,
       `PREVIEW_VERSION = '${SENSITIVE_PREVIEW_VERSION}'`]] },
 ];
 
-const originalEngine = await readFile(enginePath, 'utf8');
-const originalDigest = sha256(originalEngine);
+const originalBytes = await readFile(enginePath);
+const originalEngine = originalBytes.toString('utf8');
 const mutationResults = [];
 let restored = false;
 try {
@@ -376,8 +384,8 @@ try {
     record(`mutation-${mutation.id}`, ok, `${verdict}：失败在 ${failed.join('、') || '无检查'}`);
   }
 } finally {
-  await writeFile(enginePath, originalEngine, 'utf8');
-  restored = sha256(await readFile(enginePath, 'utf8')) === originalDigest;
+  await writeFile(enginePath, originalBytes);
+  restored = originalBytes.equals(await readFile(enginePath));
 }
 record('the-tampered-engine-is-restored-byte-for-byte', restored,
   restored ? '变异探针结束后引擎源码按字节恢复' : '引擎源码未恢复，仓库里会留下被篡改的红产物');
@@ -429,9 +437,9 @@ const artifact = {
     `本产物是 T06.2 的交付证据：预览版本 ${SENSITIVE_PREVIEW_VERSION}、清单版本 ${SENSITIVE_REVIEW_VERSION}、解析版本 ${SENSITIVE_RESOLUTION_VERSION}。两个面板坐标由单遍行程算出而不是用 find 搜索——重复值上的搜索会定位到第一处副本，比不定位更危险；本层因此不能对每一处发现都给出「位置正确」的独立证明，只能证明两侧偏移互相一致、且各自跨度持其自身文本。`,
     '未完成案件不产出「有洞的草稿」：任一发现没有实体时该发现没有代称，草稿会留着原值，于是 Agent 栏具名拒绝（SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE）并列出阻塞行，原文栏照常渲染。代价是律师在未定论期间看不到 Agent 会收到什么；这是刻意的——一块标着「Agent」却显示着原值的面板，正是本任务要消除的混淆。',
     '「区分内部与 Agent」被实现为形状不可表达：Agent 侧记录恰为 text/length/spans，跨度恰为 rowId/start/end，没有任何字段能装下原值、类别或置信度。扫描同时读形状与文本，因为把原值放进文本之外的字段会通过文本检查。',
-    '偏移以码位计（引擎口径），渲染层以 UTF-16 码元切片，两者只在基本平面内一致；含空天字符的文本在两侧同样被具名拒绝，而不是在一侧静默错位。因此本层拒绝一切含空天字符的案件，代价是这类案件暂时无法预览。',
+    '引擎和渲染端均按 Unicode 码位计算偏移，支持基本平面和增补平面字符。孤立代理项无法绑定到 UTF-8 原文，两侧均拒绝。',
     '本层只做预览与定位，不做决定：确认、保留、修改与撤销属 T06.3，批量复核与影响范围预览属 T06.4。清单栏在预览里只是定位索引，可筛选的清单属 T06.1。',
-    '引擎尚未接入 IPC 与渲染进程的真实数据通道：本轮的界面验收以脚本化桥接驱动真实渲染包，工作区动作、请求/响应契约与 preload 通道留待 P06 后续任务与 T06.3，以免改动 T01-T02 已固定的共享 IPC 契约而使既有验收证据失效。',
+    '本轮 T06.2 使用合成材料核对两种语言的文本投影。P06 的 IPC 接线、案件授权和正式发布由各自的集成验证覆盖。',
     '文档正文会出现在界面上（律师必须看得见原文），而本产物只记录计数、指纹与检查项：产物中不出现任何一份合成文档的正文，也不出现绝对路径。',
   ],
 };

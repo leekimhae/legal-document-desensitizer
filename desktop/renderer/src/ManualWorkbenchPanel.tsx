@@ -21,8 +21,9 @@ async function ask<T>(request: CaseRequest, parse: { parse(value: unknown): T })
   return parse.parse(answer.result);
 }
 
-export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
+export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange, onChanged }: {
   workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
+  onChanged?: () => void;
 }): React.JSX.Element {
   const [preview, setPreview] = useState<SensitivePreview | null>(null);
   const [draft, setDraft] = useState<SensitiveManualDraft | null>(null);
@@ -32,7 +33,7 @@ export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
   const [categoryId, setCategoryId] = useState<string>(sensitiveCategoryIdSchema.options[0]);
   const [scope, setScope] = useState<SensitiveManualScope>(SENSITIVE_MANUAL_SCOPES[0]);
   const [token, setToken] = useState('');
-  const [actor, setActor] = useState('');
+  const [actor, setActor] = useState('律师');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
@@ -51,12 +52,19 @@ export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
   const requestFields = () => ({ documentId, start: selection!.start, end: selection!.end,
     categoryId: categoryId as typeof sensitiveCategoryIdSchema.options[number], scope, token: token || null });
 
-  async function perform(work: () => Promise<void>) {
+  async function perform(work: () => Promise<void>, changesRules = false) {
     if (locked) return;
     setBusy(true); setError('');
     try { await work(); }
-    catch (failure) { setError(failure instanceof Error ? failure.message : '操作失败'); }
-    finally { setBusy(false); }
+    catch (failure) {
+      setError(failure instanceof Error ? failure.message : '操作失败');
+      if (changesRules) { setPlan(null); setSelection(null); setDraft(null); }
+    } finally {
+      // A lost write reply can follow a committed change. Re-read before the
+      // comparison can be confirmed, without repeating the write.
+      if (changesRules) onChanged?.();
+      setBusy(false);
+    }
   }
 
   const load = () => perform(async () => {
@@ -81,13 +89,13 @@ export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
       scopeDigest: plan.planDigest, actor: actor.trim(), clientToken: crypto.randomUUID() },
     sensitiveManualDraftSchema));
     setPlan(null); setSelection(null);
-  });
+  }, true);
   const revoke = (ruleId: string) => perform(async () => {
     if (!workspaceId || !actor.trim()) return;
     setDraft(await ask({ ...envelope(workspaceId), action: 'manual.revoke', ruleId,
       actor: actor.trim(), clientToken: crypto.randomUUID() }, sensitiveManualDraftSchema));
     setPlan(null);
-  });
+  }, true);
 
   return <section className="import-card" aria-labelledby="manual-workbench-title" data-manual-workbench>
     <div className="import-card-copy">

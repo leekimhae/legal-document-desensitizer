@@ -6,7 +6,6 @@ import { MigrationPanel } from './MigrationPanel';
 import { ImportPanel } from './ImportPanel';
 import { RecognitionPanel } from './RecognitionPanel';
 import { CaseRecognitionPanel } from './CaseRecognitionPanel';
-import { ReviewPanel } from './ReviewPanel';
 import { CaseReviewActionsPanel } from './CaseReviewActionsPanel';
 import { ManualWorkbenchPanel } from './ManualWorkbenchPanel';
 import { RegionPlanPanel } from './RegionPlanPanel';
@@ -37,9 +36,10 @@ export function App(): React.JSX.Element {
   const [importBusy, setImportBusy] = useState(false);
   const [recognitionBusy, setRecognitionBusy] = useState(false);
   const [caseRecognitionBusy, setCaseRecognitionBusy] = useState(false);
-  const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewActionsBusy, setReviewActionsBusy] = useState(false);
   const [manualBusy, setManualBusy] = useState(false);
+  const [reviewVersion, setReviewVersion] = useState(0);
+  const [advancedHost, setAdvancedHost] = useState<HTMLDivElement | null>(null);
   const [manualToolsOpen, setManualToolsOpen] = useState(false);
   useEffect(() => { if (manualBusy) setManualToolsOpen(true); }, [manualBusy]);
   const [fontScale, setFontScale] = useState<'standard' | 'large' | 'largest'>(() => {
@@ -82,7 +82,7 @@ export function App(): React.JSX.Element {
   const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);
   const index = stages.indexOf(stage);
   const operationBusy = workspaceBusy || migrationBusy || importBusy || recognitionBusy ||
-    caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy ||
+    caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy ||
     releaseBusy || workspaceChannelBusy;
   const caseLabel = workspace?.caseLabel ?? '未打开案件';
   const heading = useRef<HTMLHeadingElement>(null);
@@ -149,7 +149,7 @@ export function App(): React.JSX.Element {
             </div>
           </div>
         </aside>
-        <main id="workspace-main" className="workspace" tabIndex={-1}>
+        <main id="workspace-main" className="workspace" data-stage={stage.id} tabIndex={-1}>
           <div className="workspace-heading">
             <div>
               <p className="eyebrow">步骤 {String(index + 1).padStart(2, '0')} / 04</p>
@@ -164,31 +164,37 @@ export function App(): React.JSX.Element {
               {workspaceId ? <code title={workspaceId} aria-label={`工作区编号：${workspaceId}`}>{workspaceId.slice(0, 8)}</code> : null}
               {workspaceBusy || migrationBusy ? <small role="status">正在处理工作区操作…</small> : null}
             </summary>
-            <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
+            <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
             <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}
-              disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
+              disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
           </details>
           {workspace?.storageFormat!=='legacy-v1'&&!migrationBusy?<>
           {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy || workspaceChannelBusy} hidden={false} /> : null}
           {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}
           {stage.id === 'recognize' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}
             onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy || workspaceChannelBusy} /> : null}
-          {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy} /> : null}
-          {stage.id === 'review' && !workspaceBusy ? <CaseReviewActionsPanel workspace={workspace}
-            onBusyChange={setReviewActionsBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || manualBusy || regionBusy} /> : null}
-          {stage.id === 'review' && !workspaceBusy ? <details className="advanced-tools" data-manual-tools
-            open={manualToolsOpen || manualBusy} onToggle={(event) => {
-              if (manualBusy && !event.currentTarget.open) event.currentTarget.open = true;
-              setManualToolsOpen(event.currentTarget.open);
-            }}>
-            <summary>补充遗漏内容（人工选词与规则）</summary>
-            <ManualWorkbenchPanel workspace={workspace}
-            onBusyChange={setManualBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || regionBusy} />
-            </details> : null}
-          {stage.id === 'review' && !workspaceBusy ? <RegionPlanPanel workspace={workspace}
-            onBusyChange={setRegionBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}
+          {stage.id === 'review' && !workspaceBusy ? <CaseReviewActionsPanel key={workspaceId} workspace={workspace}
+            onBusyChange={setReviewActionsBusy} refreshVersion={reviewVersion}
+            disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || manualBusy || regionBusy}
+            renderConfirmation={displayedReview => <RegionPlanPanel workspace={workspace}
+              displayedReview={displayedReview} advancedHost={advancedHost} onBusyChange={setRegionBusy}
+              disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy} />}
+            advancedTools={<>
+              <details className="advanced-tools" data-manual-tools open={manualToolsOpen || manualBusy}
+                onToggle={(event) => {
+                  if (manualBusy && !event.currentTarget.open) event.currentTarget.open = true;
+                  setManualToolsOpen(event.currentTarget.open);
+                }}>
+                <summary>补充遗漏内容（人工选词与规则）</summary>
+                <ManualWorkbenchPanel workspace={workspace}
+                  onChanged={() => setReviewVersion(version => version + 1)}
+                  onBusyChange={setManualBusy}
+                  disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || regionBusy} />
+              </details>
+              <div ref={setAdvancedHost} />
+            </>} /> : null}
           {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
-            onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
+            onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
           </>:null}
           <nav className="stage-navigation step-footer" aria-label="步骤切换" data-step-footer>
             {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link" data-action="previous-stage">← {stages[index - 1].label}</a> : <span />}

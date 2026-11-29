@@ -21,11 +21,13 @@ app.whenReady().then(async () => {
   await until(`!!document.querySelector('[data-region-plan]') && !document.querySelector('[data-manual-workbench] button')?.disabled`);
   assert.equal(await evaluate(`document.querySelector('[data-manual-tools]').open`), false);
   assert.equal(await evaluate(`document.querySelector('[data-manual-workbench]') !== null`), true, 'manual controller remains mounted');
-  assert.equal(await evaluate(`['重算最终遮挡计划', '核对当前文本预览', '确认当前文本预览', '复核就绪检查'].every(text => [...document.querySelectorAll('[data-region-plan] button')].find(button => button.textContent === text)?.checkVisibility())`), true, 'final preview path remains visible');
+  assert.equal(await evaluate(`[...document.querySelectorAll('button')].some(b => b.textContent === '确认脱敏结果' && b.checkVisibility())`), true);
+  assert.equal(await evaluate(`['重算最终遮挡计划', '核对当前文本预览', '确认当前文本预览', '复核就绪检查'].every(text => [...document.querySelectorAll('[data-advanced-review] button')].find(button => button.textContent === text)?.checkVisibility() === false)`), true);
   assert.equal(await evaluate(`document.querySelector('[data-coordinate-tools]').open`), false);
   await evaluate(`(() => {
     const original = window.caseActions.request;
     window.caseActions.request = async input => { await new Promise(resolve => setTimeout(resolve, 250)); return original(input); };
+    document.querySelector('[data-advanced-review]').open = true;
     document.querySelector('[data-manual-tools]').open = true;
     document.querySelector('[data-manual-workbench] button').click();
     return true;

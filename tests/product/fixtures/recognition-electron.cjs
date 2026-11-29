@@ -9,8 +9,8 @@ app.whenReady().then(async()=>{
   const result=await window.webContents.executeJavaScript('window.recognitionResult');
   if(result){
    if(result!=='passed')throw new Error(result);
-   await window.webContents.executeJavaScript('document.querySelector("[data-material-id] [data-advanced-parser]").open=true; document.querySelector("[data-material-id] [data-advanced-parser] summary").focus()');
-   for(const label of ['强制 MarkItDown','强制 MinerU']) {
+   await window.webContents.executeJavaScript('document.querySelector("[data-material-id] .material-actions button").focus()');
+   for(const label of ['解析详情','历史记录（5）']) {
     window.webContents.sendInputEvent({type:'keyDown',keyCode:'Tab'});window.webContents.sendInputEvent({type:'keyUp',keyCode:'Tab'});
     await new Promise(resolve=>setTimeout(resolve,50));
     if(await window.webContents.executeJavaScript('document.activeElement.textContent')!==label)throw Error('Native Tab order');

@@ -5,7 +5,7 @@ import { stages } from '../../desktop/renderer/src/shell-model.ts';
 const source = name => readFile(`desktop/renderer/src/${name}`, 'utf8');
 test('novice navigation names the four user actions without executing them', () => {
   assert.deepEqual(stages.map(stage => stage.label), ['添加材料', '自动解析', '复核结果', '导出材料']);
-  assert.match(stages[1].description, /测试版.*合成材料/);
+  assert.match(stages[1].description, /本地离线 PaddleOCR/);
 });
 test('review keeps the final preview path visible while manual additions are optional and mounted', async () => {
   const app = await source('App.tsx');
@@ -13,7 +13,7 @@ test('review keeps the final preview path visible while manual additions are opt
   assert.match(app, /manualBusy\) setManualToolsOpen\(true\)/);
   assert.doesNotMatch(app, /manualToolsOpen\s*\?\s*<ManualWorkbenchPanel/);
   const region = await source('RegionPlanPanel.tsx');
-  assert.match(region, /<h2[^>]*>核对最终结果与预览<\/h2>/);
+  assert.match(region, /确认脱敏结果/);
   assert.match(region, /<details[^>]*data-coordinate-tools[\s\S]*?onClick=\{inspect\}[\s\S]*?<\/details>/);
   for (const action of ['planFinal', 'inspectPreview', 'confirmPreview', 'checkReadiness']) assert.match(region, new RegExp(`onClick=\\{${action}\\}`));
 });
@@ -57,7 +57,7 @@ test('readonly review keeps counts and failures visible with optional Chinese hi
     stats: { rowCount: 1, recordCount: 0, undecidedCount: 1 },
     entries: [{ rowId: 'technical-row-id', categoryId: 'organization', state: 'undecided', token: null }],
   } } }));
-  assert.match(markup, /仍未决 1 处/);
+  assert.match(markup, /已复核 0 处 · 待复核 1 处/);
   assert.match(markup, /<details[^>]*data-review-history/);
   assert.doesNotMatch(markup, /<details[^>]*open/);
   assert.match(markup, /企业名称/);

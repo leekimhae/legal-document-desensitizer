@@ -16,7 +16,7 @@ app.whenReady().then(async () => {
         await new Promise(resolve => setTimeout(resolve, 10));
       await new Promise(requestAnimationFrame);
       const main = document.querySelector('.workspace');
-      const boxes = ['.workspace-heading', '.workspace-tools', '.import-card', '.advanced-tools', '.step-footer']
+      const boxes = ['.workspace-heading', '.workspace-tools', '.review-workbench', '.step-footer']
         .map(selector => {
           const { left, right, width } = main.querySelector(':scope > ' + selector).getBoundingClientRect();
           return { left, right, width };
@@ -28,7 +28,7 @@ app.whenReady().then(async () => {
       assert.ok(Math.abs(box.left - result.boxes[0].left) <= 1, JSON.stringify({ width, box, result }));
       assert.ok(Math.abs(box.right - result.boxes[0].right) <= 1, JSON.stringify({ width, box, result }));
     }
-    if (width === 1920) assert.equal(result.boxes[0].width, 1080);
+    if (width === 1920) assert.equal(result.boxes[0].width, 1280);
   }
   window.destroy();
   app.exit(0);

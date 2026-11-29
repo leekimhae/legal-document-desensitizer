@@ -44,10 +44,13 @@ const inspectLayout = () => {
     return { top: r.top, bottom: r.bottom, left: r.left, right: r.right,
       width: r.width, height: r.height };
   };
-  const chrome = ['.titlebar', '.workflow-rail', '.task-board', '.stage-navigation', '.app-statusbar'];
+  const chrome = ['.titlebar', '.workflow-rail', '.task-board', '.app-statusbar'];
   const before = chrome.map(selector => bounds(document.querySelector(selector)));
   main.scrollTop = main.scrollHeight;
   const after = chrome.map(selector => bounds(document.querySelector(selector)));
+  const footer = main.querySelector(':scope > .stage-navigation.step-footer');
+  footer.scrollIntoView({ block: 'center' });
+  const footerBounds = bounds(footer), mainBounds = bounds(main);
   return { viewport: { width: innerWidth, height: innerHeight }, main: bounds(main),
     mainOverflow: getComputedStyle(main).overflowY, mainScrollable: main.scrollHeight > main.clientHeight,
     mainScrollTop: main.scrollTop, horizontalOverflow: main.scrollWidth - main.clientWidth,
@@ -55,6 +58,7 @@ const inspectLayout = () => {
     pageScrollTop: document.scrollingElement.scrollTop,
     chromeStable: before.every((item, index) => Math.abs(item.top - after[index].top) <= 1),
     chromeInside: after.every(item => item.top >= -1 && item.bottom <= innerHeight + 1 && item.height > 0),
+    footerReachable: footerBounds.top >= mainBounds.top - 1 && footerBounds.bottom <= mainBounds.bottom + 1,
   };
 };
 function checkLayout(value, name) {
@@ -66,6 +70,7 @@ function checkLayout(value, name) {
   assert.equal(value.pageScrollTop, 0, name + ': page does not escape its shell');
   assert.equal(value.chromeStable, true, name + ': navigation remains stable');
   assert.equal(value.chromeInside, true, name + ': navigation remains within viewport');
+  assert.equal(value.footerReachable, true, name + ': the in-content step footer is reachable');
 }
 app.whenReady().then(async () => {
   const { capturePagePng } = await import('../../../tools/portable/journey/capture-page.mjs');
@@ -81,7 +86,7 @@ app.whenReady().then(async () => {
   };
   const report = { scope: 'real-app-populated-mock-ipc-layout-only', scenarios: [], failures: [],
     limitations: ['Synthetic successful IPC, no engine/native acceptance',
-      'Actual App final-text/safe-image/access paths; no unmounted side-by-side preview',
+      'Actual App advanced final-text, safe-image and authorized access paths',
       'Electron zoom is not Windows system DPI', 'No clean-machine, persistence or publication acceptance'] };
   try {
     for (const [width, height] of [[1366, 768], [960, 640]]) {
@@ -91,7 +96,15 @@ app.whenReady().then(async () => {
         await view.loadFile(join(directory, 'index.html'), { hash: 'review' });
         await until(view, () => !!document.querySelector('[data-region-plan]')
           && document.querySelector('[data-board-state]')?.textContent === '等待操作', 'review ready');
+        await read(view, () => document.querySelector('[data-advanced-review] > summary').click());
+        await until(view, () => document.querySelector('[data-advanced-review]')?.open, 'advanced review tools');
         const controls = [];
+        controls.push(await click(view, '复核就绪检查'));
+        await until(view, () => !!document.querySelector('[data-review-readiness][data-ready=true]'), 'saved witness read');
+        assert.equal(await read(view, () => !!document.querySelector('[data-review-confirmation] [data-ready=true]')),
+          false, 'reading a saved witness cannot confirm the review now displayed');
+        assert.equal(await read(view, () => !!document.querySelector('[data-region-plan] [data-review-readiness][data-ready=true]')),
+          true, 'the advanced status remains available');
         controls.push(await click(view, '重算最终遮挡计划'));
         await until(view, () => !!document.querySelector('[data-final-region-plan]'), 'final plan');
         controls.push(await click(view, '生成安全图片'));
@@ -141,6 +154,8 @@ app.whenReady().then(async () => {
         controls.push(await click(view, '确认当前文本预览'));
         await until(view, () => document.querySelector('[data-review-preview] [role=status]')
           ?.textContent.includes('已记录'), 'preview confirmation');
+        assert.equal(await read(view, () => !!document.querySelector('[data-review-confirmation] [data-ready=true]')),
+          true, 'the explicit confirmation is bound to the review now displayed');
         const reviewLayout = await read(view, inspectLayout);
         checkLayout(reviewLayout, name + ' review');
         await read(view, () => document.querySelector('[data-review-preview] pre').scrollIntoView({ block: 'start' }));

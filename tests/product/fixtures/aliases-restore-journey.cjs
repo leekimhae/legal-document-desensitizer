@@ -182,10 +182,10 @@ async function verifyRestore(io, documents) {
   assert.ok((await readFile(saved, 'utf8')) === expected);
 
   mark('refuse Agent directory');
-  const blocked = join(base, 'output', '02_Agent脱敏材料', 'versions', '禁止写入.txt');
+  const blocked = join(io.publishRoot, 'versions', '禁止写入.txt');
   outputPath = blocked;
   await click(action('save-restored-text'));
-  await wait(get('[data-restore-error]') + "?.textContent.includes('02_Agent脱敏材料')");
+  await wait(get('[data-restore-error]') + "?.textContent.includes('发布目录')");
   await assert.rejects(access(blocked), { code: 'ENOENT' });
   result.blockedAgentDescendant = true;
   await writeFile(join(base, 'batch-tokens.json'), JSON.stringify({ name: tokens[1], company: tokens[2] }));

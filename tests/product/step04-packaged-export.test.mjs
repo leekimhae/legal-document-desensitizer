@@ -19,9 +19,12 @@ test('the published byte check uses reviewed character offsets and rejects even 
 // installation. STEP04_TEST_DOCX may point to a private DOCX to test a copy.
 // Each scenario owns its case and export root. The native hosts share one ACL
 // mutex, so run this file separately from other AppContainer tests.
+// STEP04_LEGACY_PACKAGE_ROOT may be the previous full installation. It creates
+// the first case. The candidate then reopens, exports and restores that case.
 // STEP04_EVIDENCE_DIR retains the verified counts and the synthetic manual screenshot.
 const install = process.env.STEP04_PACKAGE_ROOT;
-for (const mode of ['text', 'mixed', 'manual', 'aliases']) {
+const legacyInstall = process.env.STEP04_LEGACY_PACKAGE_ROOT;
+for (const mode of ['aliases', 'text', 'mixed', 'manual']) {
   const title = mode === 'aliases' ? 'full package exports merged aliases in step 04 and restores Agent output in step 05'
     : `full package exports the confirmed ${mode} case from steps 01–04`;
   test(title, {
@@ -69,8 +72,9 @@ for (const mode of ['text', 'mixed', 'manual', 'aliases']) {
     delete env.ELECTRON_RUN_AS_NODE;
     delete env.ELECTRON_RENDERER_URL;
     async function runWindow(phase) {
-      const child = spawn(join(install, 'runtime/electron/electron.exe'), [harness, base, install, mode, phase], {
-        env, stdio: 'ignore', windowsHide: !['manual', 'aliases'].includes(mode),
+      const selectedInstall = mode === 'aliases' && phase === 'add' && legacyInstall ? legacyInstall : install;
+      const child = spawn(join(selectedInstall, 'runtime/electron/electron.exe'), [harness, base, selectedInstall, mode, phase], {
+        env, stdio: 'ignore', windowsHide: false,
       });
       const closed = new Promise((done, reject) => { child.once('error', reject); child.once('close', done); });
       const running = () => child.pid && child.exitCode === null && child.signalCode === null;
@@ -109,14 +113,22 @@ for (const mode of ['text', 'mixed', 'manual', 'aliases']) {
     if (reopen) assert.equal((await runWindow('add')).stage, 'saved');
     const result = await runWindow(reopen ? 'reopen' : 'ordinary');
     assert.equal(result.stage, 'verified');
+    assert.ok(result.publishPathCopied && result.pathFreeCopyResponse);
     assert.ok(result.replacements > 0);
     assert.equal(result.safePages > 0, mode === 'mixed');
     if (mode === 'aliases') {
       assert.deepEqual(result.guides, ['import', 'recognize', 'review', 'publish', 'restore']);
       assert.ok(result.restarted && result.blockedAgentDescendant && result.returnedToExport);
-      assert.equal((await runWindow('foreign')).stage, 'verified');
+      const foreign = await runWindow('foreign');
+      assert.equal(foreign.stage, 'verified');
+      assert.match(foreign.publishRootName, /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}$/u);
+      assert.ok(foreign.publishPathCopied && foreign.pathFreeCopyResponse);
+      if (legacyInstall) assert.equal(result.publishRootName, '02_Agent脱敏材料');
+      result.secondCase = foreign;
       result.historicalBatch = await runWindow('history');
       assert.equal(result.historicalBatch.stage, 'verified');
+      assert.deepEqual(result.historicalBatch.blockedOtherCases, [foreign.publishRootName, result.publishRootName]);
+      assert.equal(result.historicalBatch.blockedDestinations, 4);
     }
     if (process.env.STEP04_EVIDENCE_DIR) {
       await writeFile(join(process.env.STEP04_EVIDENCE_DIR, mode + '.json'), JSON.stringify(result, null, 2));

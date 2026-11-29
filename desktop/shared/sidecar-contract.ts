@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {signaturePublicationBindingSchema} from './signature-v2-contract.ts';
 import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
+import { isPublishRootName, PUBLISH_ROOT_NAME_SOURCE } from './publish-root.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewSchema,
   recoveryGrantViewSchema, recoveryGrantIdSchema, releaseReviewerSchema,
@@ -76,8 +77,10 @@ const safeTextRequest=z.strictObject({...identity,type:z.literal('request'),
 // native broker, and independently checked by the worker. A frame cannot choose
 // an ACL principal: secure writes use the worker's own AppContainer token SID.
 const publishRoot = z.strictObject({
-  rootPath: absolutePath.regex(/[\\/]02_Agent脱敏材料$/u).refine(
-    (path) => path.split(/[\\/]/u).every((part) => part !== '.' && part !== '..' && !/[. ]$/u.test(part))),
+  rootPath: absolutePath.regex(new RegExp('[\\\\/]' + PUBLISH_ROOT_NAME_SOURCE + '$', 'u')).refine(path => {
+    const parts = path.split(/[\\/]/u);
+    return isPublishRootName(parts.at(-1) ?? '') && parts.every(part => !/[. ]$/u.test(part));
+  }),
   rootIdentity: fileIdentity,
   rootKey: z.string().regex(/^[a-f0-9]{64}$/),
 });
@@ -137,8 +140,11 @@ const agentMaterialRelativePath=z.string().regex(/^documents\/[a-f0-9]{8}-[a-f0-
 export const agentMaterialParamsSchema=z.strictObject({
   filePath:absolutePath,fileIdentity,relativePath:agentMaterialRelativePath,
   sourceSha256:digest,sourceBytes:z.number().int().min(0).max(1_048_576),releaseId:uuidSchema,
-}).refine((params)=>params.filePath.replace(/\//g,'\\').toLowerCase().endsWith(
-  `\\versions\\${params.releaseId}\\${params.relativePath.replace(/\//g,'\\')}`),
+}).refine((params)=>{
+  const parts = params.filePath.split(/[\\/]/u);
+  return isPublishRootName(parts.at(-5) ?? '') && parts.every(part => !/[. ]$/u.test(part))
+    && parts.slice(-4).join('/').toLowerCase() === `versions/${params.releaseId}/${params.relativePath}`;
+},
   'A bound material must be below its fixed release version');
 const agentMaterialRequest=z.strictObject({...identity,type:z.literal('request'),
   method:z.literal('agent.read-material'),params:agentMaterialParamsSchema,

@@ -11,7 +11,9 @@ import { WorkspaceStore, configurationManifestSchema } from '../../desktop/elect
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 import { CaseGenerationStore } from '../../desktop/electron/case/generation-store.ts';
 import { buildContainer, containerBytes } from '../../desktop/electron/case/commit-container.ts';
-import { formatBytes } from '../../desktop/shared/activation-contract.ts';
+import { canonicalBytes, formatBytes } from '../../desktop/shared/activation-contract.ts';
+import { isPublishRootName, localPublishMinute } from '../../desktop/shared/publish-root.ts';
+import { workspaceSummarySchema } from '../../desktop/shared/workspace-contract.ts';
 import { activatedPublicationV2Fixture } from './fixtures/activated-publication-v2-fixture.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -31,11 +33,86 @@ async function initialManifest(internal, id) {
   return JSON.parse(await readFile(join(internal, id, '00_任务配置/versions/00000001.json')));
 }
 
+test('publication names use a single bounded leaf and the local calendar minute', () => {
+  assert.equal(localPublishMinute(new Date(2025, 0, 2, 0, 1, 59)), '2025-01-02_00-01');
+  const schema = workspaceSummarySchema.shape.publishRootName;
+  for (const name of ['2026-11-29_23-06', '2000-02-29_23-59', '0004-02-29_00-00',
+    '2024-02-29', '2026-11-29', '02_Agent脱敏材料', '02_aGeNt脱敏材料']) {
+    assert.equal(isPublishRootName(name), true, name);
+    assert.equal(schema.safeParse(name).success, true, name);
+  }
+  for (const name of ['2026-1-2', ' 2026-11-29', '/2026-11-29', 'C:\\cases\\2026-11-29', '2026-11-29/versions',
+    '../02_Agent脱敏材料', '2026-11-29\n', '2026-02-29_00-00', '1900-02-29', '0000-01-01', '2026-00-01',
+    '2026-13-01', '2026-11-00', '2026-11-31', '2026-11-29_24-00', '2026-11-29_23-60', '2026-11-29_23:06',
+    '2026-11-29_9-06', '2026-11-29_23-6', '2026-11-29_23-06-01']) {
+    assert.equal(isPublishRootName(name), false, name);
+    assert.equal(schema.safeParse(name).success, false, name);
+  }
+});
+
+test('ordinary date parents are selectable while actual publication ancestors are reserved', async t => {
+  const f = await fixture(t), outer = join(f.parent, '2026-03-04');
+  await mkdir(outer);
+  const created = await f.store.createV2(outer, '普通日期父目录');
+  const { publishRoot } = await f.store.storageContext(created.workspaceId);
+  assert.equal(publishRoot, join(outer, created.publishRootName));
+  for (const parent of [publishRoot, join(publishRoot, 'versions')]) {
+    await assert.rejects(f.store.createV2(parent, 'nested V2'), { code: 'WORKSPACE_INVALID' });
+    await assert.rejects(f.store.create(parent, 'nested V1'), { code: 'WORKSPACE_INVALID' });
+  }
+  const legacy = join(f.parent, '02_AGeNt脱敏材料', 'output');
+  const marked = join(f.parent, 'renamed'), descendant = join(marked, 'subdir');
+  await mkdir(legacy, { recursive: true }); await mkdir(descendant, { recursive: true });
+  await writeFile(join(marked, 'publication-format.v2.json'), 'damaged marker');
+  for (const parent of [legacy, descendant])
+    await assert.rejects(f.store.createV2(parent, 'nested'), { code: 'WORKSPACE_INVALID' });
+});
+
+for (const historicalName of ['02_Agent脱敏材料', '2026-11-29']) {
+  test(`a historical V2 creation journal retains ${historicalName} on recovery and reopen`, async t => {
+    const f = await fixture(t, async point => { if (point === 'v2:intent') throw Error('stop before binding'); });
+    await assert.rejects(f.store.createV2(f.parent, '历史 V2'), /stop before binding/);
+    const [journal] = await readdir(f.internal), path = join(f.internal, journal, 'intent.json');
+    const intent = JSON.parse(await readFile(path));
+    intent.publishRoot = join(f.parent, historicalName);
+    await writeFile(path, canonicalBytes(intent));
+    const reopened = new WorkspaceStore(f.internal, '0.1.0');
+    assert.deepEqual(await reopened.registeredPublishRoots(), [intent.publishRoot], 'reserve the target of an incomplete creation');
+    assert.equal((await reopened.recover()).recovered, 1);
+    assert.equal((await reopened.open(intent.workspaceId)).publishRootName, historicalName);
+    assert.equal((await reopened.storageContext(intent.workspaceId)).publishRoot, intent.publishRoot);
+    assert.deepEqual(await reopened.registeredPublishRoots(), [intent.publishRoot]);
+    // A second workspace can coexist in the same parent using the new name.
+    const second = await reopened.createV2(f.parent, '日期 V2');
+    assert.deepEqual(new Set(await readdir(f.parent)), new Set([historicalName, second.publishRootName]));
+  });
+}
+
+test('restore exclusions refuse conflicting V2 origin records or a different sealed manifest', async t => {
+  const f = await fixture(t), created = await f.store.createV2(f.parent, 'bound exclusion');
+  const journal = join(f.internal, `.v2-creation-${created.workspaceId}`);
+  const intent = JSON.parse(await readFile(join(journal, 'intent.json')));
+  intent.publishRoot = join(f.parent, '2025-02-18');
+  let previous = canonicalBytes(intent);
+  await writeFile(join(journal, 'intent.json'), previous);
+  for (const name of ['root.json', 'publication.json', 'complete.json']) {
+    const path = join(journal, name), link = JSON.parse(await readFile(path));
+    link.predecessorDigest = sha(previous);
+    previous = canonicalBytes(link);
+    await writeFile(path, previous);
+    // Even if every predecessor digest is recomputed, the immutable first
+    // manifest still names the original root.
+    await assert.rejects(f.store.registeredPublishRoots(), { code: 'WORKSPACE_INVALID' });
+  }
+});
+
 test('WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage', async t => {
   assert.equal(typeof WorkspaceStore.prototype.createV2, 'function');
   const f = await fixture(t), created = await f.store.createV2(f.parent, '合成 v2');
-  assert.deepEqual(Object.keys(created).sort(), ['caseLabel', 'publication', 'revision', 'storageFormat', 'workspaceId']);
+  assert.deepEqual(Object.keys(created).sort(), ['caseLabel', 'publication', 'publishRootName', 'revision', 'storageFormat', 'workspaceId']);
   const context = await f.store.storageContext(created.workspaceId), manifest = await initialManifest(f.internal, created.workspaceId);
+  assert.equal(created.publishRootName, localPublishMinute(new Date(manifest.createdAt)));
+  assert.equal(context.publishRoot, join(f.parent, created.publishRootName));
   assert.equal(manifest.schemaVersion, 2); assert.equal(manifest.dataVersion, 2); assert.equal(manifest.layoutVersion, 2);
   assert.equal(configurationManifestSchema.safeParse(manifest).success, false, 'the old app rejects this manifest');
   assert.notEqual(context.case.epochId, context.publication.epochId);
@@ -167,10 +244,15 @@ test('WB05 default v1 creation remains separate and old contexts refuse v2 until
 });
 
 test('WB05 v2 creation collision never changes existing publication or creates registration', async t => {
-  const f = await fixture(t), publish = join(f.parent, '02_Agent脱敏材料'); await mkdir(publish);
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 10, 29, 23, 6, 59) });
+  const f = await fixture(t), publish = join(f.parent, '2026-11-29_23-06'); await mkdir(publish);
   const path = join(publish, 'sentinel'); await writeFile(path, 'existing bytes');
   await assert.rejects(f.store.createV2(f.parent, 'collision'), { code: 'WORKSPACE_COLLISION' });
   assert.equal(await readFile(path, 'utf8'), 'existing bytes'); assert.deepEqual(await readdir(f.internal), []);
+  t.mock.timers.tick(1000);
+  const next = await f.store.createV2(f.parent, 'next minute');
+  assert.equal(next.publishRootName, '2026-11-29_23-07');
+  assert.equal(await readFile(path, 'utf8'), 'existing bytes');
 });
 
 test('WB05 damaged completed registration cannot block opening or creating unrelated workspaces', async t => {
@@ -179,20 +261,23 @@ test('WB05 damaged completed registration cannot block opening or creating unrel
   const v2 = await f.store.createV2(v2Parent, 'healthy-v2');
   const damagedParent = join(f.root, 'damaged'); await mkdir(damagedParent);
   const damaged = await f.store.createV2(damagedParent, 'damaged');
-  const originalFormat = await readFile(join(damagedParent, '02_Agent脱敏材料/publication-format.v2.json'));
+  const originalFormat = await readFile(join(damagedParent, damaged.publishRootName, 'publication-format.v2.json'));
   const originalManifest = await readFile(join(f.internal, damaged.workspaceId, '00_任务配置/versions/00000001.json'));
   await rename(damagedParent, damagedParent + '-moved');
   const fresh = new WorkspaceStore(f.internal, '0.1.0');
   assert.deepEqual(await fresh.open(legacy.workspaceId), legacy);
   assert.deepEqual(await fresh.open(v2.workspaceId), v2);
   await assert.rejects(fresh.open(damaged.workspaceId));
+  assert.deepEqual(new Set(await fresh.registeredPublishRoots()), new Set([
+    join(f.parent, legacy.publishRootName), join(v2Parent, v2.publishRootName), join(damagedParent, damaged.publishRootName),
+  ]), 'restore must protect even a detached publication');
   for (const [name, method] of [['another-v1', 'create'], ['another-v2', 'createV2']]) {
     const parent = join(f.root, name); await mkdir(parent);
     assert.equal((await fresh[method](parent, name)).revision, 1);
   }
   assert.equal((await fresh.recover()).recovered, 0, 'no incomplete creation is left to recover');
-  assert.deepEqual(await readdir(damagedParent + '-moved'), ['02_Agent脱敏材料']);
-  assert.deepEqual(await readFile(join(damagedParent + '-moved', '02_Agent脱敏材料/publication-format.v2.json')), originalFormat);
+  assert.deepEqual(await readdir(damagedParent + '-moved'), [damaged.publishRootName]);
+  assert.deepEqual(await readFile(join(damagedParent + '-moved', damaged.publishRootName, 'publication-format.v2.json')), originalFormat);
   assert.deepEqual(await readFile(join(f.internal, damaged.workspaceId, '00_任务配置/versions/00000001.json')), originalManifest);
 });
 

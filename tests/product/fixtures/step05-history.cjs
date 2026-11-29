@@ -75,7 +75,7 @@ async function clickVisible(io, selector) {
 async function verify(io) {
   const { js, click, wait, base, install, mark, result } = io;
   resultRecord = result;
-  const { workspaceId } = JSON.parse(await readFile(join(base, 'saved.json'), 'utf8'));
+  const { workspaceId, publishRootName } = JSON.parse(await readFile(join(base, 'saved.json'), 'utf8'));
   const foreign = JSON.parse(await readFile(join(base, 'foreign.json'), 'utf8'));
   const { name, company } = JSON.parse(await readFile(join(base, 'batch-tokens.json'), 'utf8'));
   assert.notEqual(foreign.workspaceId, workspaceId);
@@ -103,7 +103,7 @@ async function verify(io) {
   result.pasteWithoutOpeningWorkspace = true;
 
   privateParent = join(base, 'output');
-  const run = join(privateParent, '02_Agent脱敏材料', 'output', 'run-01');
+  const run = join(privateParent, publishRootName, 'output', 'run-01');
   await mkdir(run, { recursive: true });
   const stage = await mkdtemp(join(run, 'stage3-'));
   const md = join(stage, '答复.md'), txt = join(stage, '摘要.txt'), docx = join(stage, '意见.docx');
@@ -146,12 +146,18 @@ async function verify(io) {
   await visiblePoint(io, '[data-restore-report]');
   await shot(io, '05-批量复敏结果.png');
 
-  mark('block another Agent root');
-  const blocked = join(base, 'other-output', '02_Agent脱敏材料', 'output', 'test');
-  await mkdir(blocked, { recursive: true });
-  await batch('files', sources, blocked);
-  await wait(get('[data-restore-error]') + "?.textContent.includes('02_Agent脱敏材料')");
-  assert.deepEqual(await readdir(blocked), []);
+  const refusePublication = async (files, root) => {
+    for (const destination of [root, join(root, 'versions')]) {
+      const originalEntries = (await readdir(destination)).sort();
+      const expectedChoosers = chooserCount + 2;
+      await batch('files', files, destination);
+      await wait(get('[data-restore-error]') + "?.textContent.includes('发布目录') && !" + get(action('restore-file')) + '.disabled');
+      assert.equal(chooserCount, expectedChoosers);
+      assert.deepEqual((await readdir(destination)).sort(), originalEntries);
+    }
+  };
+  mark('block another Agent root and child');
+  await refusePublication(sources, join(base, 'other-output', foreign.publishRootName));
   result.blockedWrites = 0;
 
   mark('wrong project warning');
@@ -182,6 +188,10 @@ async function verify(io) {
   assert.equal((await readReports()).length, 2);
   assert.equal(await readFile(join(privateParent, '根稿-复敏.md'), 'utf8'), '13800138000');
   assert.equal(await readFile(join(privateParent, '子稿-复敏.txt'), 'utf8'), '13800138000。');
+  mark('block first case publication and child');
+  await refusePublication([foreignInput], join(base, 'output', publishRootName));
+  result.blockedOtherCases = [foreign.publishRootName, publishRootName];
+  result.blockedDestinations = 4;
   assert.equal(warningCount, 1);
   assert.equal(queue.length, 0);
   assert.equal(await activeWorkspace(), null);

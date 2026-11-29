@@ -8,6 +8,8 @@ import { caseLabelSchema } from '../../shared/workspace-contract.ts';
 import { ACTIVATION_PROTOCOL, CASE_RESOURCE_KEYS, canonicalBytes, formatBytes, parseFormat } from '../../shared/activation-contract.ts';
 import { assertDisjoint, internalDirectories, plainDirectory, WorkspaceError } from './layout.ts';
 import { exists } from './recovery-io.ts';
+import { localPublishMinute } from '../../shared/publish-root.ts';
+import { isCanonicalPublishRoot, isInsidePublishRoot } from './publish-root.ts';
 
 const id = z.uuid().refine(value => value === value.toLowerCase());
 const identity = z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
@@ -116,8 +118,7 @@ async function finish(broker: NativePathBroker, internal: string, journal: strin
     const intent = parse(intentBytes, intentSchema), workspaceId = intent.workspaceId;
     if (journal !== journalPath(internal, workspaceId) || intent.internalIdentity !== internalInfo.identity) recovery();
     const parent = dirname(intent.publishRoot), root = join(internal, workspaceId);
-    if (join(parent, '02_Agent脱敏材料') !== intent.publishRoot ||
-        parent.split(/[\\/]/).some(part => part.toLowerCase() === '02_agent脱敏材料')) recovery();
+    if (!isCanonicalPublishRoot(intent.publishRoot) || await isInsidePublishRoot(parent)) recovery();
     assertDisjoint(internal, parent);
     await broker.inspect(parent, { identity: intent.parentIdentity });
     const completeBytes = await files.read(join(journal, 'complete.json'), internal, internalInfo.identity);
@@ -211,14 +212,15 @@ export async function createV2Workspace(broker: NativePathBroker, internal: stri
   label: string, appVersion: string, checkpoint: Checkpoint,migrationOperationId?:string,migrationWorkspaceId?:string): Promise<V2Manifest> {
   if(migrationWorkspaceId&&(!migrationOperationId||!id.safeParse(migrationWorkspaceId).success))invalid();
   const caseLabel = caseLabelSchema.parse(label), parent = await plainDirectory(publishParent);
-  if (parent.split(/[\\/]/).some(part => part.toLowerCase() === '02_agent脱敏材料')) invalid();
+  if (await isInsidePublishRoot(parent)) invalid();
   assertDisjoint(internal, parent);
   const internalInfo = await broker.inspect(internal), parentInfo = await broker.inspect(parent);
-  const publishRoot = join(parent, '02_Agent脱敏材料');
+  const createdAt = new Date();
+  const publishRoot = join(parent, localPublishMinute(createdAt));
   if (await exists(publishRoot)) throw new WorkspaceError('WORKSPACE_COLLISION');
   const workspaceId = migrationWorkspaceId??randomUUID(), journal = journalPath(internal, workspaceId);
   const intent = intentSchema.parse({ schemaVersion: 2, protocol: ACTIVATION_PROTOCOL, workspaceId, caseLabel, appVersion,
-    createdAt: new Date().toISOString(), publishRoot, internalIdentity: internalInfo.identity,
+    createdAt: createdAt.toISOString(), publishRoot, internalIdentity: internalInfo.identity,
     parentIdentity: parentInfo.identity, caseEpochId: randomUUID(), publicationEpochId: randomUUID(),
     ...(migrationOperationId?{migrationOperationId}:{} ) });
   const info = await broker.mkdir(journal, { anchor: internal, anchorIdentity: internalInfo.identity });
@@ -253,6 +255,40 @@ export async function createV2MigrationCandidate(broker:NativePathBroker,interna
 export async function verifyV2Registration(broker: NativePathBroker, caseRoot: string, supplied: V2Manifest): Promise<V2StorageContext> {
   return verifyRegistration(broker,caseRoot,supplied,false);
 }
+
+/** Read the original binding without requiring the external volume or its format marker. */
+export async function registeredV2PublishRoot(broker: NativePathBroker, internal: string, workspaceId: string): Promise<string> {
+  const anchor = await broker.inspect(internal), journal = journalPath(internal, workspaceId);
+  const files = new CreationFiles(broker);
+  try {
+    const records = [];
+    for (const name of journalNames) records.push(await files.read(join(journal, name), internal, anchor.identity));
+    const [intentBytes, rootBytes, publicationBytes, completeBytes] = records;
+    if (!intentBytes) invalid();
+    const intent = parse(intentBytes, intentSchema);
+    if (intent.workspaceId !== workspaceId || intent.internalIdentity !== anchor.identity || !isCanonicalPublishRoot(intent.publishRoot)) invalid();
+    const root = rootBytes && parse(rootBytes, rootRecordSchema);
+    const publication = publicationBytes && parse(publicationBytes, rootRecordSchema);
+    const complete = completeBytes && parse(completeBytes, completeSchema);
+    for (const [link, previous] of [[root, intentBytes], [publication, rootBytes], [complete, publicationBytes]] as const) {
+      if (link && (!previous || link.workspaceId !== workspaceId || link.predecessorDigest !== sha(previous))) invalid();
+    }
+    // Before completion, also reserve the intended path. Once the initial manifest
+    // exists, it must agree with the journal even if an interrupted run has no seal yet.
+    const firstPath = join(internal, workspaceId, '00_任务配置/versions/00000001.json');
+    if (complete || await exists(firstPath)) {
+      if (!root || !publication) invalid();
+      const bytes = await files.read(firstPath, internal, anchor.identity);
+      if (!bytes || (complete && complete.manifestSha256 !== sha(bytes))) invalid();
+      const first = v2ManifestSchema.parse(JSON.parse(bytes.toString('utf8')));
+      if (first.revision !== 1 || first.workspaceId !== workspaceId || first.publishRoot !== intent.publishRoot ||
+          first.storage.case.rootIdentity !== root.rootIdentity || first.storage.publication.rootIdentity !== publication.rootIdentity ||
+          first.storage.publication.parentIdentity !== intent.parentIdentity || first.storage.case.epochId !== intent.caseEpochId ||
+          first.storage.publication.epochId !== intent.publicationEpochId) invalid();
+    }
+    return intent.publishRoot;
+  } finally { await files.close(); }
+}
 export async function isPendingV2Migration(broker:NativePathBroker,internal:string,workspaceId:string):Promise<boolean>{
   const journal=journalPath(internal,workspaceId);
   if(!await exists(join(journal,'intent.json')))return false;
@@ -265,7 +301,7 @@ async function verifyRegistration(broker: NativePathBroker, caseRoot: string, su
   const files = new CreationFiles(broker);
   try {
     const manifest = v2ManifestSchema.parse(supplied), internal = dirname(caseRoot);
-    if (join(internal, manifest.workspaceId) !== caseRoot) invalid();
+    if (join(internal, manifest.workspaceId) !== caseRoot || !isCanonicalPublishRoot(manifest.publishRoot)) invalid();
     const internalInfo = await broker.inspect(internal), journal = journalPath(internal, manifest.workspaceId);
     await broker.inspect(journal, { anchor: internal, anchorIdentity: internalInfo.identity }); await allowedNames(journal, [...journalNames,'migration-complete.json','migration-ready.json']);
     const data: Buffer[] = [];

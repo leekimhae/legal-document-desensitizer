@@ -1,16 +1,18 @@
 const assert = require('node:assert/strict');
 const { createHash, randomUUID } = require('node:crypto');
-const { readFile, readdir } = require('node:fs/promises');
+const { readFile, readdir, realpath } = require('node:fs/promises');
 const { existsSync, writeFileSync } = require('node:fs');
 const { join, relative } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { setTimeout: delay } = require('node:timers/promises');
-const { app, dialog, nativeImage } = require('electron');
+const { app, clipboard, dialog, nativeImage } = require('electron');
 const { publicDocumentPath, verifyReviewedBytes } = require('./step04-text-proof.cjs');
 
 const [base, install, mode, phase] = process.argv.slice(2);
 const aliases = mode === 'aliases' && phase !== 'foreign' ? require('./aliases-restore-journey.cjs') : null;
 const history = phase === 'history' ? require('./step05-history.cjs') : null;
+const legacyCreation = !!(aliases && phase === 'add' && process.env.STEP04_LEGACY_PACKAGE_ROOT);
+const reopening = phase === 'reopen' || phase === 'resume-export';
 const publishParent = join(base, phase === 'foreign' ? 'other-output' : 'output');
 const result = {};
 const mark = stage => {
@@ -20,7 +22,7 @@ const mark = stage => {
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 app.setPath('userData', join(base, 'profile'));
 app.disableHardwareAcceleration();
-let window, files, workspaceId;
+let window, files, workspaceId, publishRootName, copyExchange;
 const cancelled = setInterval(() => {
   if (existsSync(join(base, 'cancel-window'))) {
     clearInterval(cancelled);
@@ -31,16 +33,30 @@ const cancelled = setInterval(() => {
 cancelled.unref();
 app.on('browser-window-created', (_, created) => {
   window = created;
-  if (mode === 'manual' || aliases) created.show();
-  else created.hide();
+  created.show();
   created.webContents.setBackgroundThrottling(false);
+  // Observe the actual click's request and reply at the IPC boundary, while
+  // leaving sender checks, the production handler and the system clipboard live.
+  const ipc = created.webContents.ipc;
+  const handle = ipc.handle.bind(ipc);
+  ipc.handle = (channel, listener) => {
+    if (channel !== 'case-redactor:release:v1') return handle(channel, listener);
+    return handle(channel, async (event, request) => {
+      const reply = await listener(event, request);
+      if (request?.action === 'release.copy-publish-root') copyExchange = { request, reply };
+      return reply;
+    });
+  };
 });
 const openDialog = dialog.showOpenDialog.bind(dialog);
 const messageBox = dialog.showMessageBox.bind(dialog);
 dialog.showOpenDialog = async (owner, options) => {
   if (history) return history.choose(() => openDialog(owner, options), options);
-  if (options.title.includes('发布父目录')) return { canceled: false, filePaths: [publishParent] };
-  if (options.buttonLabel === '打开工作区' && phase === 'reopen') return {
+  if (options.title.includes('发布父目录')) {
+    if (!legacyCreation) assert.equal(options.title, '选择发布父目录（将新建精确到分钟的时间文件夹，如 2026-11-29_23-06）');
+    return { canceled: false, filePaths: [publishParent] };
+  }
+  if (options.buttonLabel === '打开工作区' && reopening) return {
     canceled: false, filePaths: [join(base, 'local', 'CaseRedactor', 'workspaces', workspaceId)],
   };
   if (options.title.includes('安全导入的案件材料')) return { canceled: false, filePaths: files };
@@ -130,7 +146,32 @@ async function verifyScanPixels(version, entries) {
 
 async function verifyFiles(preview) {
   const pointer = (await ask('caseRelease', 'release.status')).current;
-  const version = join(publishParent, '02_Agent脱敏材料', 'versions', pointer.releaseId);
+  const { publishRoot } = await readConfiguration();
+  assert.equal(await realpath(publishRoot), await realpath(join(publishParent, publishRootName)));
+  const version = join(publishRoot, 'versions', pointer.releaseId);
+  mark('copy publish root');
+  assert.ok(window.isVisible());
+  assert.equal(await js("document.querySelector('.export-success .export-path').textContent"),
+    publishRootName + '/versions/' + pointer.releaseId + '/');
+  assert.ok(!await js("document.querySelector('.export-success').textContent.includes(" + JSON.stringify(base) + ")"));
+  await wait("!!document.querySelector('[data-action=copy-publish-root]')");
+  assert.equal(await js("document.querySelector('[data-action=copy-publish-root]').textContent.trim()"), '一键复制发布目录');
+  await clipboard.writeText('step04-' + randomUUID());
+  await click('[data-action=copy-publish-root]');
+  await wait("document.querySelector('.copy-publish-root [role=status]')?.textContent.includes('已复制发布目录路径')");
+  assert.ok(await clipboard.readText() === publishRoot, 'PUBLISH_ROOT_CLIPBOARD_MISMATCH');
+  assert.ok(copyExchange);
+  assert.deepEqual(copyExchange.request, { protocolVersion: 1, requestId: copyExchange.request.requestId,
+    workspaceId, action: 'release.copy-publish-root' });
+  assert.deepEqual(copyExchange.reply, { protocolVersion: 1, requestId: copyExchange.request.requestId,
+    ok: true, result: { copied: true } });
+  Object.assign(result, { publishRootName, publishPathCopied: true, pathFreeCopyResponse: true });
+  if (mode === 'aliases' && process.env.STEP04_EVIDENCE_DIR) {
+    await js("document.querySelector('.export-success').scrollIntoView({block:'center'})");
+    await js('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
+    await require('./aliases-restore-journey.cjs').shot({ window }, '04-复制发布目录-' + publishRootName + '.png');
+  }
+  mark('verify exported bytes');
   const manifestBytes = await readFile(join(version, 'manifest.json'));
   assert.equal(hash(manifestBytes), pointer.manifestSha256);
   const entries = JSON.parse(manifestBytes).entries;
@@ -211,9 +252,20 @@ async function verifyFiles(preview) {
   if (phase === 'foreign') {
     const [token] = publishedTexts[0].match(/【[^】]+】/gu) ?? [];
     assert.ok(token && replacements === 1);
-    writeFileSync(join(base, 'foreign.json'), JSON.stringify({ workspaceId, token }));
+    writeFileSync(join(base, 'foreign.json'), JSON.stringify({ workspaceId, token, publishRootName }));
   }
-  if (aliases) await aliases.verifyRestore({ js, click, wait, mark, window, base, install, result }, publishedTexts);
+  if (aliases) await aliases.verifyRestore({ js, click, wait, mark, window, base, install, result, publishRoot }, publishedTexts);
+}
+
+function localMinute(instant) {
+  const two = value => String(value).padStart(2, '0');
+  return [instant.getFullYear(), two(instant.getMonth() + 1), two(instant.getDate())].join('-') +
+    '_' + two(instant.getHours()) + '-' + two(instant.getMinutes());
+}
+
+async function readConfiguration() {
+  const config = join(base, 'local', 'CaseRedactor', 'workspaces', workspaceId, '00_任务配置', 'versions', '00000001.json');
+  return JSON.parse(await readFile(config, 'utf8'));
 }
 
 async function run() {
@@ -230,9 +282,10 @@ async function run() {
     mark('verified');
     return;
   }
-  if (phase === 'reopen') {
+  if (reopening) {
     const saved = JSON.parse(await readFile(join(base, 'saved.json'), 'utf8'));
     workspaceId = saved.workspaceId;
+    publishRootName = saved.publishRootName;
     assert.notEqual(saved.pid, process.pid);
     assert.ok(window.isVisible());
     mark('reopen case');
@@ -245,9 +298,22 @@ async function run() {
   } else {
     const label = phase === 'foreign' ? '复敏对照乙案' : '步骤四验证';
     await js("(()=>{const i=document.querySelector('#case-label');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i," + JSON.stringify(label) + ");i.dispatchEvent(new Event('input',{bubbles:true}));})()");
+    const beforeCreation = Date.now();
     await click('[data-action=create-workspace]');
     await wait("!!document.querySelector('.workspace-summary small[title]')");
     workspaceId = await js("document.querySelector('.workspace-summary small').title");
+    const children = await readdir(publishParent, { withFileTypes: true });
+    assert.equal(children.length, 1);
+    assert.ok(children[0].isDirectory());
+    publishRootName = children[0].name;
+    if (legacyCreation) {
+      assert.equal(publishRootName, '02_Agent脱敏材料');
+    } else {
+      const createdAt = new Date((await readConfiguration()).createdAt);
+      assert.ok(createdAt.getTime() >= beforeCreation && createdAt.getTime() <= Date.now(), 'EXPECTED_CREATION_TIME');
+      assert.equal(publishRootName, localMinute(createdAt), 'EXPECTED_LOCAL_MINUTE');
+    }
+    assert.ok(existsSync(join(publishParent, publishRootName, 'publication-format.v2.json')));
     if (aliases) await aliases.guide({ js, window, result }, 'import');
     mark('import');
     await click('[data-action=select-files]');
@@ -269,29 +335,34 @@ async function run() {
       await wait("!!document.querySelector('[data-review-merge-toggle]')");
       await aliases.guide({ js, window, result }, 'review');
       const alias = await aliases.merge({ js, click, wait, mark, window });
-      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, alias, pid: process.pid, guides: result.guides }));
+      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, alias, publishRootName, pid: process.pid, guides: result.guides }));
       mark('saved');
       return;
     }
     if (mode === 'manual') {
       assert.ok(window.isVisible());
       const alias = await require('./step03-manual-journey.cjs').exercise({ js, click, wait, mark, window, ask });
-      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, alias, pid: process.pid }));
+      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, alias, publishRootName, pid: process.pid }));
       mark('saved');
       return;
     }
   }
-  await click('[data-review-accept-all]');
-  await wait("document.querySelector('[data-review-confirmation] button')?.disabled === false");
-  const before = await ask('caseActions', 'review.readiness', { expectedPreviewDigest: null });
-  const blocked = await ask('caseRelease', 'release.plan', { expectedPreviewDigest: before.previewDigest });
-  assert.equal(blocked.publishable, false);
-  assert.ok(blocked.blockers.includes('PREVIEW_NOT_CONFIRMED'));
-  assert.equal(blocked.blockers.includes('IMAGE_NOT_RENDERED'), mode === 'mixed');
-  assert.ok(!blocked.blockers.includes('OCR_SOURCE_CHANGED'));
-  mark('confirm');
-  await click('[data-review-confirmation] button');
-  await wait("document.querySelector('[data-review-confirmation] [data-review-readiness]')?.dataset.ready === 'true'");
+  // A retained case can resume the export checks after a failed test on a published version.
+  if (phase === 'resume-export') {
+    assert.ok((await ask('caseRelease', 'release.status')).current?.releaseId);
+  } else {
+    await click('[data-review-accept-all]');
+    await wait("document.querySelector('[data-review-confirmation] button')?.disabled === false");
+    const before = await ask('caseActions', 'review.readiness', { expectedPreviewDigest: null });
+    const blocked = await ask('caseRelease', 'release.plan', { expectedPreviewDigest: before.previewDigest });
+    assert.equal(blocked.publishable, false);
+    assert.ok(blocked.blockers.includes('PREVIEW_NOT_CONFIRMED'));
+    assert.equal(blocked.blockers.includes('IMAGE_NOT_RENDERED'), mode === 'mixed');
+    assert.ok(!blocked.blockers.includes('OCR_SOURCE_CHANGED'));
+    mark('confirm');
+    await click('[data-review-confirmation] button');
+    await wait("document.querySelector('[data-review-confirmation] [data-review-readiness]')?.dataset.ready === 'true'");
+  }
   const preview = await ask('caseActions', 'review.preview');
   await click('[data-action=next-stage]');
   mark('automatic plan');
@@ -305,7 +376,7 @@ async function run() {
   assert.equal(await js("document.querySelector('[data-release-advanced]').open"), false);
   mark('export');
   await js(exportButton + '.click()');
-  await wait("!!document.querySelector('.export-success')");
+  await wait("document.querySelector('.export-success strong')?.textContent === '导出成功'");
   await verifyFiles(preview);
   mark('verified');
 }

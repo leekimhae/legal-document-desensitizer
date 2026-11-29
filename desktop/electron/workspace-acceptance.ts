@@ -9,6 +9,7 @@ import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import {uuidSchema} from '../shared/ipc-contract.ts';
 import {internalDirectories} from './workspace/layout.ts';
+import { localPublishMinute } from '../shared/publish-root.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/T02.1');
@@ -18,7 +19,8 @@ const sources = ['desktop/electron/workspace/atomic-file.ts', 'desktop/electron/
   'desktop/renderer/src/WorkspacePanel.tsx', 'desktop/renderer/src/App.tsx', 'desktop/renderer/src/styles.css',
   'desktop/electron/window.ts', 'desktop/electron/preload.ts', 'desktop/electron/workspace-acceptance.ts',
   'desktop/electron.vite.config.ts', 'tools/acceptance/run-workspace-window.mjs', 'tools/acceptance/workspace-index.js',
-  'desktop/electron/workspace/v2-workspace.ts','desktop/shared/activation-contract.ts','desktop/shared/ipc-contract.ts'];
+  'desktop/electron/workspace/v2-workspace.ts','desktop/shared/publish-root.ts','desktop/electron/workspace/publish-root.ts',
+  'desktop/shared/activation-contract.ts','desktop/shared/ipc-contract.ts'];
 const execute = (window: BrowserWindow, code: string) => window.webContents.executeJavaScript(code, true);
 async function until(window: BrowserWindow, code: string): Promise<void> {
   const deadline = Date.now() + 6000;
@@ -79,7 +81,10 @@ async function run(): Promise<void> {
     assert.equal(summary.caseLabel, '合成案件 A');
     assert.equal(summary.storageFormat,'activation-v2');
     assert.deepEqual((await readdir(join(internal,id))).sort(),[...internalDirectories,'storage-format.v2.json'].sort());
-    assert.deepEqual((await readdir(join(parent, '02_Agent脱敏材料'))).sort(), ['activation-v2','publication-format.v2.json','versions']);
+    const publishRoot = (await store.storageContext(id)).publishRoot;
+    assert.match(summary.publishRootName ?? '', /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}$/u);
+    assert.equal(publishRoot, join(parent, summary.publishRootName!));
+    assert.deepEqual((await readdir(publishRoot)).sort(), ['activation-v2','publication-format.v2.json','versions']);
     checks.createWritesRealTrees = true;
     assert.equal(await execute(window, `Object.keys(window.caseWorkspace).join(',') === 'request' && typeof require === 'undefined' && typeof process === 'undefined'`), true);
     const denied = await execute(window, `window.caseWorkspace.request({protocolVersion:1, requestId:crypto.randomUUID(), action:'create', caseLabel:'B', path:'PRIVATE_PATH'})`);
@@ -98,12 +103,16 @@ async function run(): Promise<void> {
     const loaded = ready(window); window.webContents.reload(); await loaded;
     await until(window, `document.querySelector('[data-workspace-state]').dataset.workspaceState === 'ready'`);
     checks.navigationAndReload = true;
+    // Keep the collision deterministic even when the UI crosses a minute boundary.
+    const now = Date.now();
+    for (const time of [now, now + 60_000]) {
+      await mkdir(join(parent, localPublishMinute(new Date(time))), { recursive: true });
+    }
     await click(window, 'create-workspace');
     await until(window, `document.querySelector('[data-workspace-error]')?.textContent.includes('WORKSPACE_COLLISION')`);
     assert.deepEqual((await readdir(internal)).filter(name=>uuidSchema.safeParse(name).success), [id]); checks.collisionPreservesCase = true;
     await capture(window, 'collision-960x640.png', 960, 640);
     window.destroy();
-    const publishRoot = join(parent, '02_Agent脱敏材料');
     await mkdir(join(publishRoot, 'output'));
     await writeFile(join(publishRoot, 'output', 'draft.md'), 'synthetic draft');
     await mkdir(join(publishRoot, '.workbuddy'));

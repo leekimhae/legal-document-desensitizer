@@ -34,7 +34,7 @@ export const artifactRestoreMessages = {
   UNLOCK_REQUIRED: '请先到步骤 04 的「恢复内部映射」按提示输入口令，完成后返回步骤 05 重试。',
   MIGRATION_REQUIRED: '这是旧格式案件。请先打开该案件，按提示创建新版迁移副本，再选择新版项目复敏。',
   MAPPING_INVALID: '无法验证本案的映射或复核记录，请检查案件完整性。',
-  AGENT_DIRECTORY: '复敏文件含真实信息，不能保存到 02_Agent脱敏材料 目录及其子目录。请换一个私有目录保存。',
+  AGENT_DIRECTORY: '复敏文件含真实信息，不能保存到发布目录及其子目录。请换一个私有目录保存。',
   INPUT_READ: '无法读取所选文件。请确认文件仍在本机，关闭正在编辑它的程序后重新选择。',
   INPUT_FORMAT: '无法从文件中读取正文。请选择含正文的 .md、.txt 或 .docx 文件。Word 文件应能正常打开且未设置打开密码。',
   OUTPUT_EXISTS: '该文件名已存在。请换一个新文件名保存复敏结果。',

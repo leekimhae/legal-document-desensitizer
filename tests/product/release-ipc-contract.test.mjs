@@ -94,6 +94,7 @@ const requests = {
   'recovery.run': { action: 'recovery.run', workspaceId: CASE, grantId: 'd'.repeat(32), clientToken: UUID },
   'audit.read': { action: 'audit.read', workspaceId: CASE },
   'audit.verify': { action: 'audit.verify', workspaceId: CASE },
+  'release.copy-publish-root': { action: 'release.copy-publish-root', workspaceId: CASE },
 };
 const envelope = (action) => ({ protocolVersion: 1, requestId: UUID, ...requests[action] });
 const parses = (value) => releaseRequestSchema.safeParse(value).success;
@@ -146,12 +147,13 @@ const results = {
     containerSha256: DIGEST, operationId: UUID2 }),
   'audit.read': ok({ entries: [], total: 0, truncated: false }),
   'audit.verify': ok({ ok: true, claims: { tokens: null, envelope: true, binding: true }, issues: [] }),
+  'release.copy-publish-root': ok({ copied: true }),
 };
 const UNWIRED = [];
 
-test('the wired set is exactly fourteen implemented release actions', () => {
-  assert.equal(RELEASE_CHANNEL_ACTIONS.length, 14);
-  assert.equal(new Set(RELEASE_CHANNEL_ACTIONS).size, 14, 'the action table repeats a name');
+test('the wired set is exactly fifteen implemented release actions', () => {
+  assert.equal(RELEASE_CHANNEL_ACTIONS.length, 15);
+  assert.equal(new Set(RELEASE_CHANNEL_ACTIONS).size, 15, 'the action table repeats a name');
   assert.deepEqual([...RELEASE_WIRED_ACTIONS], Object.keys(requests));
   const unwired = RELEASE_CHANNEL_ACTIONS.filter(
     (name) => !RELEASE_WIRED_ACTIONS.includes(name));
@@ -160,10 +162,10 @@ test('the wired set is exactly fourteen implemented release actions', () => {
 });
 
 test('every wired action parses its own request and nothing else', () => {
-  // Preview confirmation is now a mandatory plan input, so all eight request
-  // branches have distinct field sets and their discriminators remain pinned.
   const ambiguous = ['access.revoke|recovery.run', 'audit.read|audit.verify', 'audit.read|recovery.warning',
-    'audit.read|release.status', 'audit.verify|recovery.warning', 'audit.verify|release.status', 'recovery.warning|release.status'];
+    'audit.read|release.copy-publish-root', 'audit.read|release.status', 'audit.verify|recovery.warning',
+    'audit.verify|release.copy-publish-root', 'audit.verify|release.status', 'recovery.warning|release.copy-publish-root',
+    'recovery.warning|release.status', 'release.copy-publish-root|release.status'];
   const fields = Object.fromEntries(RELEASE_WIRED_ACTIONS.map((action) =>
     [action, Object.keys(requests[action]).sort().join(',')]));
   const collisions = [];
@@ -336,6 +338,19 @@ test('a response belonging to another action is refused', () => {
   assert.notDeepEqual(Object.keys(results['release.rollback'].result).sort(),
     Object.keys(results['release.publish'].result).sort(),
     'rollback does not invent publish checkpoints');
+});
+
+test('copy publish root exchanges only a workspace identifier and a literal success flag', () => {
+  const request = envelope('release.copy-publish-root');
+  const publishRoot = 'C:\\example\\02_Agent脱敏材料';
+  assert.ok(answers(ok({ copied: true })));
+  assert.equal(parses({ ...request, publishRoot }), false);
+  assert.equal(parses({ ...request, workspaceId: publishRoot }), false);
+  for (const invalid of [{ copied: true, publishRoot }, { copied: publishRoot }, { copied: false }, publishRoot]) {
+    const response = ok(invalid);
+    assert.equal(answers(response), false);
+    assert.equal(matchesReleaseResponse(request, response), false);
+  }
 });
 
 test('rollback reports the version it replaced without invented publish checkpoints', () => {

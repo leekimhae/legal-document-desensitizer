@@ -17,7 +17,9 @@ test('WB05 product creation defaults to v2 and reports the storage format withou
  const f=await fixture(t),controller=createWorkspaceController(f.store,async()=>f.parent);
  const result=await controller.handle(request('create',{caseLabel:'新格式'}));assert.equal(result.ok,true);
  assert.equal((await f.store.read(result.workspace.workspaceId)).schemaVersion,2);
- assert.equal(result.workspace.storageFormat,'activation-v2');assert.doesNotMatch(JSON.stringify(result),/publishRoot|caseRoot/u);
+ assert.equal(result.workspace.storageFormat,'activation-v2');assert.doesNotMatch(JSON.stringify(result),/"publishRoot"|caseRoot/u);
+ assert.match(result.workspace.publishRootName, /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}$/u);
+ assert.doesNotMatch(JSON.stringify(result), /[A-Za-z]:|\\\\/u);
 });
 test('WB05 legacy workspace import and route writes refuse before opening material selectors',async t=>{
  const f=await fixture(t),legacy=await f.store.create(f.parent,'旧格式'),context=await f.store.importContext(legacy.workspaceId);

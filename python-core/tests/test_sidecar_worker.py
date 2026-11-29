@@ -142,7 +142,7 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(result['material']['paragraphs'], ['第一段\n第二行'])
         self.assertNotIn(str(document), json.dumps(result, ensure_ascii=False))
         selected = (Path(self.temp.name) / 'lawyer-selected-root' /
-                    '02_Agent脱敏材料' / 'versions' / release_id /
+                    '2026-11-29_23-06' / 'versions' / release_id /
                     'documents' / (document_id + '.md'))
         selected.parent.mkdir(parents=True)
         selected.write_bytes(raw)
@@ -534,6 +534,22 @@ class WorkerTests(unittest.TestCase):
         self.assertIsNone(receipt['current'])
         self.assertNotIn(str(root), json.dumps(events, ensure_ascii=False))
         self.assertEqual(list(root.iterdir()), [])
+
+    def test_publish_root_name_is_checked_alongside_the_granted_identity(self):
+        worker = self.worker()
+        for name in ('2026-11-29_23-06', '2024-02-29_23-59', '0001-01-01_00-00',
+                     '2026-11-29', '02_AGENT脱敏材料'):
+            with self.subTest(name=name):
+                root, request = self.publish_request('publish.inspect', self.case / name)
+                self.assertEqual(worker._publish_root(request, root), root)
+                with self.assertRaises(worker.EngineError):
+                    worker._publish_root(request, root.parent)
+        for name in ('2026-1-29', '2026-11-29-copy', '２０２６-１１-２９',
+                     '0000-01-01', '2026-13-01', '2026-04-31', '1900-02-29_00-00',
+                     '2026-11-29_24-00', '2026-11-29_00-60', '2026-11-29_0-00'):
+            root, request = self.publish_request('publish.inspect', self.case / name)
+            with self.subTest(name=name), self.assertRaises(worker.EngineError):
+                worker._publish_root(request, root)
 
     def test_publish_inspect_projects_only_version_membership_not_ledger_records(self):
         from desensitizer_core.publish import atomic_release

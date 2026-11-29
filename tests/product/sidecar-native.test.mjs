@@ -84,6 +84,13 @@ test('native host confines Agent material frames to one bound document',()=>{
   const request={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,
     method:'agent.read-material',params,timeoutMs:30000};
   assert.equal(validate('ValidateRequest',request),'OK');
+  for (const [name, status] of [['2026-11-29_23-06','OK'], ['2000-02-29_23-59','OK'],
+    ['2026-11-29','OK'], ['02_aGeNt脱敏材料','OK'], ['1900-02-29','HOST_PROTOCOL'],
+    ['2026-04-31_00-00','HOST_PROTOCOL'], ['2026-11-29_24-00','HOST_PROTOCOL'],
+    ['2026-11-29_23-60','HOST_PROTOCOL'], ['2026-1-29','HOST_PROTOCOL'], ['private','HOST_PROTOCOL']]) {
+    const filePath = params.filePath.replace('02_Agent脱敏材料', name);
+    assert.equal(validate('ValidateRequest', {...request, params: {...params, filePath}}), status);
+  }
   assert.equal(validate('ValidateRequest',{...request,params:{...params,
     filePath:`C:\\lawyer-selected-root\\02_Agent脱敏材料\\versions\\${releaseId}\\documents\\${documentId}.md`,
   }}),'OK');
@@ -128,7 +135,10 @@ test('native host closes publisher request and result shapes and checkpoint stag
     const request={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,method,
       params:{...common,...extra},timeoutMs:30000};
     assert.equal(validate('ValidateRequest',request),'OK');
-    for(const patch of [{secureSid:'S-1-15-2-1'},{rootIdentity:'bad'},{rootKey:'bad'}])
+    for (const rootPath of ['C:\\case\\2026-11-29_23-06', 'C:\\case\\2026-11-29', 'C:\\case\\02_aGeNt脱敏材料'])
+      assert.equal(validate('ValidateRequest', {...request, params: {...request.params, rootPath}}), 'OK');
+    for(const patch of [{secureSid:'S-1-15-2-1'},{rootIdentity:'bad'},{rootKey:'bad'},
+      {rootPath:'C:\\case\\2026-1-29'},{rootPath:'C:\\case\\0000-01-01_00-00'},{rootPath:'C:\\case\\2026-02-29_23-06'}])
       assert.equal(validate('ValidateRequest',{...request,params:{...request.params,...patch}}),'HOST_PROTOCOL');
     const operation=method.split('.')[1];
     const receipt=operation==='inspect'?{current:null,versions:[],unclaimed:[],issues:[]}:

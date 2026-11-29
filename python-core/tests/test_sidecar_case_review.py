@@ -15,7 +15,7 @@ class ReviewCaseMethods(unittest.TestCase):
         request = {'method': 'sensitive.region-plan',
                    'params': {'input': {'materials': [], 'receipt': {},
                                         'sourceKind': 'ocr-verified'}}}
-        with patch.object(sidecar_worker, '_case_inputs'):
+        with patch.object(sidecar_worker, '_case_inputs', return_value=(REPO, REPO)):
             with self.assertRaises(sidecar_worker.EngineError) as caught:
                 sidecar_worker.case_region_plan(request, REPO)
         self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_INPUT_INVALID')
@@ -23,9 +23,10 @@ class ReviewCaseMethods(unittest.TestCase):
     def test_region_plan_rejects_extra_business_fields(self):
         request = {'method': 'sensitive.region-plan',
                    'params': {'input': {'materials': [], 'receipt': {}, 'path': 'outside'}}}
-        with patch.object(sidecar_worker, '_case_inputs'):
-            with self.assertRaises(sidecar_worker.EngineError):
+        with patch.object(sidecar_worker, '_case_inputs', return_value=(REPO, REPO)):
+            with self.assertRaises(sidecar_worker.EngineError) as caught:
                 sidecar_worker.case_region_plan(request, REPO)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_INPUT_INVALID')
 
     def test_manual_route_does_not_take_a_secret(self):
         request = {'method': 'sensitive.manual', 'params': {'input': {}}}

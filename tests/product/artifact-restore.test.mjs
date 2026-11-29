@@ -22,12 +22,12 @@ test('trusted writer creates a new file and rejects agent roots, including a dif
   const nested = join(scope,'versions');
   await mkdir(nested,{recursive:true});
   for (const target of [join(scope,'bad.txt'),join(nested,'bad.md'),join(parent,'other','02_Agent脱敏材料','bad.txt')])
-    assert.throws(() => assertRestoreDestination(scope,target), /AGENT_DIRECTORY/);
+    await assert.rejects(assertRestoreDestination([scope],target), /AGENT_DIRECTORY/);
   const out = join(parent,'结果.txt');
-  await saveRestoredText(scope,out,'一\r\n二', () => {});
+  await saveRestoredText([scope],out,'一\r\n二', () => {});
   assert.equal(await readFile(out,'utf8'),'一\r\n二');
-  await assert.rejects(saveRestoredText(scope,out,'覆盖', () => {}), { code: 'OUTPUT_EXISTS' });
-  await assert.rejects(saveRestoredText(scope,join(nested,'秘密.txt'),'禁止', () => {}), /AGENT_DIRECTORY/);
+  await assert.rejects(saveRestoredText([scope],out,'覆盖', () => {}), { code: 'OUTPUT_EXISTS' });
+  await assert.rejects(saveRestoredText([scope],join(nested,'秘密.txt'),'禁止', () => {}), /AGENT_DIRECTORY/);
   await assert.rejects(readFile(join(nested,'秘密.txt')),{code:'ENOENT'});
   assert.equal(await readFile(out,'utf8'),'一\r\n二');
 });
@@ -43,7 +43,7 @@ test('a file selected from the Agent publication root is readable and stays byte
   assert.equal(text, bytes.toString('utf8'));
   const result = restoreArtifactText(text, [['【企业1】', '测试公司']]);
   const output = join(parent, '已复敏.md');
-  await saveRestoredText(publishRoot, output, result.restoredText, () => {});
+  await saveRestoredText([publishRoot], output, result.restoredText, () => {});
   assert.equal(await readFile(output, 'utf8'), 'Agent 草拟的测试公司。\r\n');
   assert.deepEqual(await readFile(source), bytes);
 });
@@ -53,10 +53,10 @@ test('the save suggestion is in the private parent, with a safe fallback for a n
   const publishRoot = join(parent, '02_Agent脱敏材料');
   const documents = join(parent, '我的文档');
   const name = '草稿-复敏.md';
-  assert.equal(defaultRestorePath(publishRoot, name, documents), join(parent, name));
+  assert.equal(await defaultRestorePath([publishRoot], name, documents), join(parent, name));
   const nested = join(publishRoot, '其他案件', '02_Agent脱敏材料');
-  assert.equal(defaultRestorePath(nested, name, documents), join(documents, name));
-  assert.throws(() => defaultRestorePath(nested, name, publishRoot), { code: 'AGENT_DIRECTORY' });
+  assert.equal(await defaultRestorePath([nested], name, documents), join(documents, name));
+  await assert.rejects(defaultRestorePath([nested], name, publishRoot), { code: 'AGENT_DIRECTORY' });
 });
 
 test('file and workspace failures give distinct guidance without echoing selected paths or text', async () => {
@@ -68,8 +68,8 @@ test('file and workspace failures give distinct guidance without echoing selecte
   await writeFile(source, Buffer.from([0, 1]));
   await assert.rejects(readArtifact(source, process.cwd()), { code: 'INPUT_FORMAT' });
   await assert.rejects(readArtifact(join(publishRoot, '保密草稿.pdf'), process.cwd()), { code: 'INPUT_FORMAT' });
-  await assert.rejects(saveRestoredText(publishRoot, join(parent, '缺少的目录', '输出.txt'), '测试', () => {}), { code: 'OUTPUT_WRITE' });
-  assert.match(artifactRestoreMessages.AGENT_DIRECTORY, /真实信息.*02_Agent脱敏材料.*私有目录/u);
+  await assert.rejects(saveRestoredText([publishRoot], join(parent, '缺少的目录', '输出.txt'), '测试', () => {}), { code: 'OUTPUT_WRITE' });
+  assert.match(artifactRestoreMessages.AGENT_DIRECTORY, /真实信息.*发布目录.*私有目录/u);
   assert.equal(restoreErrorCode({ code: 'WORKSPACE_RECOVERY' }), 'CASE_UNAVAILABLE');
   assert.equal(restoreErrorCode({ code: 'WORKSPACE_INVALID' }), 'CASE_UNAVAILABLE');
   const request = { protocolVersion: 1, requestId: crypto.randomUUID(), workspaceId: crypto.randomUUID(), action: 'file' };
@@ -141,7 +141,7 @@ async function batchFixture(t) {
   await mkdir(input, { recursive: true });
   await mkdir(outputDirectory);
   const pairs = [['【人名1】', '合成姓名甲'], ['【客户1】', '合成客户一'], ['【客户1】', '合成客户二']];
-  const options = { files: [], publishRoot, outputDirectory, installRoot: process.cwd(), pairs, check() {},
+  const options = { files: [], publishRoots: [publishRoot], outputDirectory, installRoot: process.cwd(), pairs, check() {},
     async confirmMismatch() { throw new Error('Unexpected mismatch prompt'); } };
   return { root, input, options };
 }
@@ -226,13 +226,24 @@ test('forbidden output at the root or below another case writes zero files', asy
   const { input, root, options } = await batchFixture(t);
   const files = [join(root, '合成.txt')];
   await writeFile(files[0], '【人名1】');
-  const other = join(root, '另案', '02_Agent脱敏材料', 'output');
-  await mkdir(other, { recursive: true });
-  for (const destination of [options.publishRoot, input, other]) {
+  const legacy = join(root, '旧案', '02_aGeNt脱敏材料');
+  const detached = join(root, '已注册但缺标记', '2026-05-01_08-05');
+  const marked = join(root, '未注册但有标记', '2026-05-02');
+  for (const dir of [legacy, detached, marked]) await mkdir(join(dir, 'output'), { recursive: true });
+  await writeFile(join(marked, 'publication-format.v2.json'), 'damaged marker');
+  const publishRoots = [...options.publishRoots, detached];
+  for (const destination of [options.publishRoots[0], input, legacy, detached, marked,
+    ...[legacy, detached, marked].map(dir => join(dir, 'output'))]) {
     const before = await readdir(destination);
-    await assert.rejects(restoreArtifactBatch({ ...options, files, outputDirectory: destination }), { code: 'AGENT_DIRECTORY' });
+    await assert.rejects(restoreArtifactBatch({ ...options, publishRoots, files, outputDirectory: destination }), { code: 'AGENT_DIRECTORY' });
+    await assert.rejects(saveRestoredText(publishRoots, join(destination, '复敏.txt'), '秘密', () => {}), { code: 'AGENT_DIRECTORY' });
     assert.deepEqual(await readdir(destination), before);
   }
+  const privateDate = join(root, '2026-05-03');
+  await mkdir(privateDate);
+  const [safe] = await restoreArtifactBatch({ ...options, publishRoots, files, outputDirectory: privateDate });
+  assert.equal(safe.status, 'success');
+  assert.deepEqual(await readdir(privateDate), [safe.outputName]);
   await assert.rejects(restoreArtifactBatch({ ...options, files: Array(65).fill(files[0]) }), { code: 'BATCH_LIMIT' });
   assert.deepEqual(await readdir(options.outputDirectory), []);
 });

@@ -109,9 +109,15 @@ test('entering export checks once, explains blockers and refreshes before publis
       renderDigest: blockers.length ? null : digestA, blockers });
   } }, caseRelease: { request: async input => {
     calls.push(input.action);
+    if (input.action === 'release.copy-publish-root') {
+      assert.deepEqual(Object.keys(input).sort(), ['action', 'protocolVersion', 'requestId', 'workspaceId']);
+      return success(input, { copied: true });
+    }
     const current = { releaseId, manifestSha256: digestA };
-    if (input.action === 'release.status') return success(input, { current: published ? current : null,
-      versions: published ? [releaseId] : [], unclaimed: [], issues: [] });
+    if (input.action === 'release.status') {
+      if (published) throw new Error('Status refresh unavailable after confirmed export');
+      return success(input, { current: null, versions: [], unclaimed: [], issues: [] });
+    }
     if (input.action === 'release.plan') {
       assert.equal(input.expectedPreviewDigest, digestB);
       return success(input, { publishable: !blockers.length, releaseId: blockers.length ? null : releaseId,
@@ -123,7 +129,7 @@ test('entering export checks once, explains blockers and refreshes before publis
     return success(input, { current });
   } } };
   t.after(() => { globalThis.window = previous; });
-  const props = { workspace: { workspaceId: 'case-one' }, disabled: true, onBusyChange() {} };
+  const props = { workspace: { workspaceId: 'case-one', publishRootName: '2026-11-29_23-06' }, disabled: true, onBusyChange() {} };
   const panel = mount(ReleasePanel, props);
   panel.render(); await new Promise(done => setImmediate(done));
   assert.deepEqual(calls, []);
@@ -141,7 +147,9 @@ test('entering export checks once, explains blockers and refreshes before publis
   await button(tree, '导出已确认材料').props.onClick();
   tree = panel.render();
   assert.ok(words(tree).includes('导出成功')); assert.ok(words(tree).includes(file));
-  assert.ok(words(tree).includes('02_Agent脱敏材料/versions/' + releaseId));
+  assert.ok(words(tree).includes('2026-11-29_23-06/versions/' + releaseId));
+  await button(tree, '一键复制发布目录').props.onClick();
+  assert.match(words(panel.render()), /已复制发布目录路径，可直接粘贴到 Agent 作为工作空间/u);
   assert.equal(button(tree, '导出已确认材料').props.disabled, true);
 });
 

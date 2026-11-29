@@ -106,8 +106,9 @@ async function run(): Promise<void> {
     materials = [source + '/sub/../合成合同.txt']; await click(window, 'select-files');
     await until(window, `document.querySelector('.import-rejections')?.textContent.includes('IMPORT_PATH')`); await count(window, 2);
     checks.traversalRejected = true;
-    assert.deepEqual((await readdir(join(parent, '02_Agent脱敏材料'))).sort(), ['activation-v2','publication-format.v2.json','versions']);
-    assert.deepEqual(await readdir(join(parent, '02_Agent脱敏材料/versions')), []); checks.publishAreaEmpty = true;
+    const { publishRoot } = await store.storageContext(id);
+    assert.deepEqual((await readdir(publishRoot)).sort(), ['activation-v2','publication-format.v2.json','versions']);
+    assert.deepEqual(await readdir(join(publishRoot, 'versions')), []); checks.publishAreaEmpty = true;
     window.destroy(); selection = caseRoot;
     const reopened = makeWindow(); await loaded(reopened); await click(reopened, 'open-workspace'); await count(reopened, 2);
     checks.reopenRestoresVerifiedRecords = true;

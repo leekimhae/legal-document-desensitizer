@@ -40,13 +40,13 @@ class RecordingBroker {
   async close() {}
 }
 
-async function fixture(t, withLogs = true) {
+async function fixture(t, withLogs = true, publishName = '02_Agent脱敏材料') {
   const base = await mkdtemp(join(tmpdir(), 'inspector-grant-'));
   const workspaceId = randomUUID();
   const internal = join(base, 'internal');
   const caseRoot = join(internal, workspaceId);
   const parent = join(base, 'publish');
-  const publishRoot = join(parent, '02_Agent脱敏材料');
+  const publishRoot = join(parent, publishName);
   await mkdir(join(caseRoot, '04_审计与恢复'), { recursive: true });
   await mkdir(join(publishRoot, 'versions'), { recursive: true });
   const binding = { owner: randomUUID(), workspaceId, jobId: randomUUID() };
@@ -94,7 +94,7 @@ test('inspector grant captures only fixed read-only release status resources', a
 });
 
 test('inspector grant does not invent absent journal or ledger ACL targets', async t => {
-  const f = await fixture(t, false);
+  const f = await fixture(t, false, '2026-11-29');
   await assert.rejects(f.service.grantInspector({ ...f.binding, jobId: undefined }),
     { code: 'PATH_INVALID' });
   const lease = await f.service.grantInspector(f.binding);

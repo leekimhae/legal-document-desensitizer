@@ -22,6 +22,10 @@
 .release-panel .export-heading h2, .release-panel .export-files h3, .release-panel .export-success p { margin: 0; }
 .export-success, .export-blockers { display: grid; gap: 8px; justify-items: start; padding: 14px 16px; border-radius: 12px; }
 .export-success { color: #13594f; background: #e8f6f1; }
+.copy-publish-root { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.copy-publish-root button { padding: 7px 16px; border: 1px solid #196658; border-radius: 999px; color: #fff; background: #196658; cursor: pointer; }
+.copy-publish-root button:hover:enabled { background: #104f44; }
+.copy-publish-root button:disabled { opacity: .65; cursor: default; }
 .export-blockers { color: #664b2b; background: #fff6e9; }
 .export-blockers ul { margin: 0; padding-left: 20px; }
 .export-files ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; max-height: 14rem; overflow: auto; }

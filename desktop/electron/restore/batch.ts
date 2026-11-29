@@ -5,7 +5,7 @@ import { PathError, withNativePaths } from '../paths/native-broker.ts';
 import { plainDirectory } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { ArtifactRestoreError, assertRestoreDestination, preflightArtifactText, readArtifact, restoreErrorCode,
-  saveRestoredText, type MappingPair } from './artifact.ts';
+  saveRestoredText, type MappingPair, type RestorePublishRoots } from './artifact.ts';
 
 export async function listRestoreCases(store: WorkspaceStore, controller: CaseController, check: () => void) {
   const cases: ArtifactCaseSummary[] = [];
@@ -65,21 +65,21 @@ export function restoredFileName(source: string) {
 interface BatchOptions {
   files: string[];
   outputDirectory: string;
-  publishRoot: string;
+  publishRoots: RestorePublishRoots;
   installRoot: string;
   pairs: readonly MappingPair[];
   check: () => void;
   confirmMismatch: (sourceName: string, warning: string) => Promise<boolean>;
 }
 export async function restoreArtifactBatch(options: BatchOptions): Promise<ArtifactFileReport[]> {
-  const { files, publishRoot, outputDirectory, pairs, check } = options;
+  const { files, publishRoots, outputDirectory, pairs, check } = options;
   if (!files.length) throw new ArtifactRestoreError('NO_FILES');
   if (files.length > artifactBatchLimit) throw new ArtifactRestoreError('BATCH_LIMIT');
   // Test a child so the private parent of a publication remains a valid choice.
-  assertRestoreDestination(publishRoot, join(outputDirectory, '复敏正文.txt'));
+  await assertRestoreDestination(publishRoots, join(outputDirectory, '复敏正文.txt'));
   const directory = await withNativePaths(async broker => {
     const path = await plainDirectory(outputDirectory, false, undefined, broker);
-    assertRestoreDestination(publishRoot, join(path, '复敏正文.txt'));
+    await assertRestoreDestination(publishRoots, join(path, '复敏正文.txt'));
     return { path, identity: (await broker.inspect(path)).identity };
   }).catch(error => {
     if (error instanceof ArtifactRestoreError) throw error;
@@ -99,7 +99,7 @@ export async function restoreArtifactBatch(options: BatchOptions): Promise<Artif
       if (warning && !await options.confirmMismatch(row.sourceName, warning)) throw new ArtifactRestoreError('MATCH_WARNING');
       check();
       const name = restoredFileName(file);
-      await saveRestoredText(publishRoot, join(directory.path, name), result.restoredText, check, directory.identity);
+      await saveRestoredText(publishRoots, join(directory.path, name), result.restoredText, check, directory.identity);
       row.count = result.count;
       row.outputName = name;
       row.status = 'success';

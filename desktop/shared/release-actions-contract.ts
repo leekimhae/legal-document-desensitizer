@@ -425,7 +425,9 @@ export const recoveryRunViewSchema = z.strictObject({
   containerSha256: digestSchema, operationId: uuidSchema,
 });
 
-export const releaseResultSchema = z.union([auditReadViewSchema, auditVerifyViewSchema, recoveryWarningViewSchema, recoveryGrantViewSchema,
+export const copyPublishRootResultSchema = z.strictObject({ copied: z.literal(true) });
+
+export const releaseResultSchema = z.union([copyPublishRootResultSchema, auditReadViewSchema, auditVerifyViewSchema, recoveryWarningViewSchema, recoveryGrantViewSchema,
   recoveryRunViewSchema, releaseSignedSchema, releasePlanViewSchema, releasePublishedSchema,
   releaseRollbackViewSchema,
   releaseStatusViewSchema, releaseRecoverViewSchema, accessGrantViewSchema,

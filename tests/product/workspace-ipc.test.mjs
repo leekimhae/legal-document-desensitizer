@@ -59,9 +59,11 @@ test('real store/controller supports cancel, create, reload status, reopen, coll
   assert.equal((await controller.handle(request('create', { caseLabel: 'A' }))).cancelled, true);
   assert.deepEqual(await readdir(internal), []);
   selected = parent;
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 10, 29, 23, 6) });
   const input = request('create', { caseLabel: '合成案件' });
   const result = await controller.handle(input); assert.equal(result.ok, true);
-  assert.doesNotMatch(JSON.stringify(result), /internal|parent|publishRoot/);
+  assert.equal(result.workspace.publishRootName, '2026-11-29_23-06');
+  assert.doesNotMatch(JSON.stringify(result), /internal|parent|"publishRoot"/);
   assert.equal((await controller.handle(input)).ok, false);
   assert.deepEqual((await controller.handle(request('status'))).workspace, result.workspace);
   assert.equal((await controller.handle(request('create', { caseLabel: 'B' }))).error.code, 'WORKSPACE_COLLISION');

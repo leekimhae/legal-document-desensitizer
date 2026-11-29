@@ -1,5 +1,5 @@
 import { mkdir, readdir, rmdir } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
@@ -15,9 +15,11 @@ import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, remo
 import { NativePathBroker, PathError, withNativePaths } from '../paths/native-broker.ts';
 import { recoverImport } from '../import/import-recovery.ts';
 import { recoverPathLease } from '../paths/path-recovery.ts';
-import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema, isPendingV2Migration,
+import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema, isPendingV2Migration, registeredV2PublishRoot,
   type V2StorageContext } from './v2-workspace.ts';
 import { isDeepStrictEqual } from 'node:util';
+import { LEGACY_PUBLISH_ROOT_NAME } from '../../shared/publish-root.ts';
+import { isCanonicalPublishRoot, isInsidePublishRoot } from './publish-root.ts';
 
 const revisionSchema = z.number().int().min(1).max(99999999);
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
@@ -53,7 +55,7 @@ function decode<T>(bytes: Buffer, schema: z.ZodType<T>): T {
 }
 function summary(manifest: Manifest): WorkspaceSummary {
   return workspaceSummarySchema.parse({ workspaceId: manifest.workspaceId, caseLabel: manifest.caseLabel, revision: manifest.revision, publication: 'unpublished',
-    storageFormat:manifest.schemaVersion===2?'activation-v2':'legacy-v1' });
+    publishRootName: basename(manifest.publishRoot), storageFormat:manifest.schemaVersion===2?'activation-v2':'legacy-v1' });
 }
 function decodeManifest(bytes: Buffer): Manifest {
   const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -154,6 +156,30 @@ export class WorkspaceStore {
     return this.read(id, false, broker);
   }
 
+  /** Main-only restore exclusions, including detached or damaged publication trees. */
+  async registeredPublishRoots(): Promise<string[]> {
+    return withNativePaths(async broker => {
+      const root = await plainDirectory(this.internalRoot, false, undefined, broker);
+      const entries = new Set(await readdir(root));
+      const roots: string[] = [];
+      for (const name of entries) {
+        const prefix = '.v2-creation-';
+        if (name.startsWith(prefix) && uuidSchema.safeParse(name.slice(prefix.length)).success) {
+          roots.push(await registeredV2PublishRoot(broker, root, name.slice(prefix.length)));
+        } else if (uuidSchema.safeParse(name).success && !entries.has(prefix + name)) {
+          const config = join(root, name, internalDirectories[0]);
+          const pointer = decode(await readPlainFile(join(config, 'current.json'), broker), configurationPointerSchema);
+          const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)), broker);
+          const manifest = decode(bytes, configurationManifestSchema);
+          if (hash(bytes) !== pointer.manifestSha256 || pointer.workspaceId !== name || manifest.workspaceId !== name ||
+              manifest.revision !== pointer.revision || !isCanonicalPublishRoot(manifest.publishRoot)) invalid();
+          roots.push(manifest.publishRoot);
+        }
+      }
+      return roots;
+    });
+  }
+
   async restoreContext(id: string) {
     return withNativePaths(async broker => {
       const manifest = await this.restoreManifest(id, broker);
@@ -174,14 +200,14 @@ export class WorkspaceStore {
     const caseLabel = caseLabelSchema.parse(label);
     const parent = await plainDirectory(publishParent);
     // This reserved tree belongs to a single case, including all descendants.
-    if (parent.split(/[\\/]/).some((part) => part.toLowerCase() === '02_agent脱敏材料')) invalid();
+    if (await isInsidePublishRoot(parent)) invalid();
     // Check before creating either tree, including the chosen parent's ancestry.
     assertDisjoint(this.internalRoot, parent);
     const internal = await plainDirectory(this.internalRoot, true);
     assertDisjoint(internal, parent);
     return exclusively(internal,async(broker)=>{
       await this.recoverCreations(broker);
-      const publishRoot = join(parent, '02_Agent脱敏材料');
+      const publishRoot = join(parent, LEGACY_PUBLISH_ROOT_NAME);
       if (await exists(publishRoot)) throw new WorkspaceError('WORKSPACE_COLLISION');
       const workspaceId=randomUUID(),timestamp=new Date().toISOString();
       const manifest=configurationManifestSchema.parse({schemaVersion:1,dataVersion:1,layoutVersion:1,workspaceId,revision:1,caseLabel,appVersion:this.appVersion,createdAt:timestamp,updatedAt:timestamp,publishRoot});
@@ -343,7 +369,7 @@ export class WorkspaceStore {
   }
   private async finishCreation(broker:NativePathBroker,record:z.infer<typeof creationSchema>):Promise<void> {
     const {manifest}=record,id=manifest.workspaceId,parent=dirname(manifest.publishRoot);
-    if(manifest.revision!==1 || join(parent,'02_Agent脱敏材料')!==manifest.publishRoot || parent.split(/[\\/]/).some(part=>part.toLowerCase()==='02_agent脱敏材料'))recoveryFailed();
+    if (manifest.revision !== 1 || !isCanonicalPublishRoot(manifest.publishRoot) || await isInsidePublishRoot(parent)) recoveryFailed();
     assertDisjoint(this.internalRoot,parent);await broker.inspect(parent,{identity:record.parentIdentity});
     const root=join(this.internalRoot,id),stage=join(parent,`.CaseRedactor.publish-staging-${id}`);
     const ensureDirectory=async(path:string)=>{if(!await exists(path))await mkdir(path,{mode:0o700});await plainDirectory(path);};

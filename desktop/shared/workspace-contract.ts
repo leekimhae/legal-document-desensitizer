@@ -5,6 +5,7 @@ import { importMessages, importViewSchema } from './import-contract.ts';
 import { migrationViewSchema, migrationReceiptSchema, legacyExportReceiptSchema } from './migration-contract.ts';
 import { sensitiveVaultMessages, sensitivePassphraseMessages } from './sensitive-contract.ts';
 import {parsingBatchInputSchema,parsingBatchSnapshotSchema} from './parsing-batch-contract.ts';
+import { isPublishRootName, publishRootNamePattern } from './publish-root.ts';
 
 export const workspaceChannel = 'case-redactor:workspace:v1';
 // eslint-disable-next-line no-control-regex -- Persisted case labels must exclude control characters.
@@ -12,6 +13,7 @@ export const caseLabelSchema = z.string().trim().min(1).max(80).regex(/^[^\u0000
 export const workspaceSummarySchema = z.strictObject({
   workspaceId: uuidSchema, caseLabel: caseLabelSchema, revision: z.number().int().min(1).max(99999999),
   publication: z.literal('unpublished'),
+  publishRootName: z.string().regex(publishRootNamePattern).refine(isPublishRootName).optional(),
   storageFormat:z.enum(['legacy-v1','activation-v2']).optional(),
 });
 export type WorkspaceSummary = z.infer<typeof workspaceSummarySchema>;

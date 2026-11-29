@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 
 import base64
 from contextlib import ExitStack
+from datetime import datetime
 import hashlib
 import hmac
 import importlib
@@ -1436,6 +1437,19 @@ def _dispatch_case(request, cwd, control):
             secret[index] = 0
 
 
+def _is_publish_root_name(name):
+    if name.lower() == "02_agent脱敏材料":
+        return True
+    parts = re.fullmatch(r"([0-9]{4})-([0-9]{2})-([0-9]{2})(?:_([0-9]{2})-([0-9]{2}))?", name)
+    if parts is None:
+        return False
+    try:
+        datetime(*map(int, parts.groups(default="0")))
+    except ValueError:
+        return False
+    return True
+
+
 def _bound_agent_material(request):
     """Read exactly one Main-bound safe document; the mutable pointer stays Main-only."""
     from desensitizer_core.publish import agent_access
@@ -1450,7 +1464,7 @@ def _bound_agent_material(request):
         if (path.name != relative.split('/')[-1] or path.parent.name != "documents"
                 or path.parents[1].name != params["releaseId"]
                 or path.parents[2].name != "versions"
-                or path.parents[3].name != "02_Agent脱敏材料"):
+                or not _is_publish_root_name(path.parents[3].name)):
             raise EngineError(agent_access.CODE_REQUEST_INVALID)
     except (WorkerError, IndexError, ValueError, TypeError):
         raise EngineError(agent_access.CODE_REQUEST_INVALID) from None
@@ -1486,7 +1500,7 @@ def _publish_root(request, cwd):
 
     params = request["params"]
     root = _path(params["rootPath"])
-    if root.name != "02_Agent脱敏材料" or not _same_path(root, _path(str(cwd))):
+    if not _is_publish_root_name(root.name) or not _same_path(root, _path(str(cwd))):
         raise EngineError("SENSITIVE_PUBLISH_ROOT_INVALID")
     descriptor = _open_verified(root, params["rootIdentity"], True)
     os.close(descriptor)

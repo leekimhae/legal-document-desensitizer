@@ -64,12 +64,13 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
       if (input.action === 'batch-files' || input.action === 'batch-folder') {
         check();
         const output = await dialog.showOpenDialog(window, { title: '选择复敏结果的私有输出目录',
-          defaultPath: dirname(defaultRestorePath(publishRoot, '复敏正文.txt', app.getPath('documents'))),
+          defaultPath: dirname(await defaultRestorePath([publishRoot], '复敏正文.txt', app.getPath('documents'))),
           properties: ['openDirectory', 'dontAddToRecent'] });
         check();
         if (output.canceled || !output.filePaths[0]) throw new ArtifactRestoreError('CANCELLED');
+        const registered = await store.registeredPublishRoots();
         const reports = await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) =>
-          restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoot, pairs, installRoot: installationRoot(),
+          restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoots: [publishRoot, ...registered], pairs, installRoot: installationRoot(),
             check: () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); }, confirmMismatch }));
         check();
         return ok({ files: reports });
@@ -81,13 +82,14 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
         const defaultName = input.action === 'file' ? restoredFileName(files[0]) : '复敏正文.txt';
         const extension = extname(defaultName).slice(1);
         const chosen = await dialog.showSaveDialog(window, { title: '另存复敏文件（请选择新文件名）',
-          defaultPath: defaultRestorePath(publishRoot, defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
+          defaultPath: await defaultRestorePath([publishRoot], defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
           filters: [{ name: extension === 'md' ? 'Markdown 正文' : '纯文本正文', extensions: [extension] }] });
         check();
         if (chosen.canceled || !chosen.filePath) throw new ArtifactRestoreError('CANCELLED');
-        assertRestoreDestination(publishRoot, chosen.filePath);
         destination = chosen.filePath;
       }
+      const protectedRoots = [publishRoot, ...(destination === null ? [] : await store.registeredPublishRoots())] as const;
+      if (destination !== null) await assertRestoreDestination(protectedRoots, destination);
       return await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) => {
         const stillOpen = () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); };
         stillOpen();
@@ -95,7 +97,7 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
         if (warning && !await confirmMismatch(input.action === 'file' ? basename(files[0]) : '粘贴文本', warning))
           throw new ArtifactRestoreError('MATCH_WARNING');
         stillOpen();
-        if (destination !== null) await saveRestoredText(publishRoot, destination, result.restoredText, stillOpen);
+        if (destination !== null) await saveRestoredText(protectedRoots, destination, result.restoredText, stillOpen);
         stillOpen();
         return ok({ ...result, restoredText: destination === null ? result.restoredText : null,
           savedPath: destination === null ? null : basename(destination) });

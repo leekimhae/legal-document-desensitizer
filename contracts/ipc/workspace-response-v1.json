@@ -40,6 +40,10 @@
                   "type": "string",
                   "const": "unpublished"
                 },
+                "publishRootName": {
+                  "type": "string",
+                  "pattern": "^(?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
+                },
                 "storageFormat": {
                   "type": "string",
                   "enum": [

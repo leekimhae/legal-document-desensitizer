@@ -42,6 +42,7 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
   const markup = renderToStaticMarkup(createElement(ReleasePanel,
     { workspace: null, disabled: false, onBusyChange: () => {} }));
   assert.match(markup, /data-release-panel/);
+  assert.doesNotMatch(markup, /data-action="copy-publish-root"/);
   assert.match(markup, /导出已确认材料<\/button>/);
   assert.match(markup, /value="lawyer-001"/);
   assert.match(markup, /<details[^>]*data-release-advanced[^>]*><summary>高级发布与审计工具/);
@@ -68,7 +69,7 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
     assert.equal(calls.length, 2);
     assert.notEqual(calls[0].requestId, calls[1].requestId);
     calls.length = 0;
-    for (const action of ['release.publish', 'release.sign', 'recovery.confirm', 'recovery.run', 'audit.verify']) {
+    for (const action of ['release.copy-publish-root', 'release.publish', 'release.sign', 'recovery.confirm', 'recovery.run', 'audit.verify']) {
       calls.length = 0;
       await assert.rejects(ask({ action, requestId: randomUUID() },
         { parse: (value) => value }), /BUSY/);

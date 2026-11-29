@@ -27,6 +27,8 @@ test('historical case discovery reads registered V1 and V2 cases without opening
   const first = await store.create(join(base, 'first'), '旧案甲');
   const second = await store.createV2(join(base, 'second'), '新案乙');
   const pending = await store.createV2(join(base, 'interrupted'), '中断案');
+  const marker = join((await store.restoreContext(second.workspaceId)).storage.publishRoot, 'publication-format.v2.json');
+  const otherMarker = join((await store.restoreContext(pending.workspaceId)).storage.publishRoot, 'publication-format.v2.json');
   store.activateProductStoragePolicy();
   const pendingJournal = join(internal, pending.workspaceId, '04_审计与恢复', '.transaction.json');
   await writeFile(pendingJournal, 'interrupted');
@@ -60,8 +62,6 @@ test('historical case discovery reads registered V1 and V2 cases without opening
   assert.equal(used, false);
   await writeFile(pointer, realPointer);
 
-  const marker = join(base, 'second', '02_Agent脱敏材料', 'publication-format.v2.json');
-  const otherMarker = join(base, 'interrupted', '02_Agent脱敏材料', 'publication-format.v2.json');
   await writeFile(marker, await readFile(otherMarker));
   assert.deepEqual((await list()).map(row => row.workspaceId), [first.workspaceId]);
   assert.equal((await open({ workspaceId: second.workspaceId })).ok, false);

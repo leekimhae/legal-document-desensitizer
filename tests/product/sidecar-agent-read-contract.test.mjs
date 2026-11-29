@@ -17,6 +17,13 @@ const request = { protocolVersion:1, type:'request', requestId:id, jobId:id, cas
 
 test('agent worker request only admits one Main-bound version document', () => {
   assert.deepEqual(sidecarRequestSchema.parse(request),request);
+  for (const [name, valid] of [['2026-11-29_23-06', true], ['2000-02-29_00-00', true],
+    ['2026-11-29', true], ['02_aGeNT脱敏材料', true], ['2026-1-29', false],
+    ['1900-02-29_00-00', false], ['2026-11-29_24-00', false], ['2026-11-29_23-60', false],
+    ['2026-11-29.txt', false], ['private', false]]) {
+    const filePath = params.filePath.replace('02_Agent脱敏材料', name);
+    assert.equal(sidecarRequestSchema.safeParse({ ...request, params: { ...params, filePath } }).success, valid, name);
+  }
   for (const patch of [{ relativePath:'current.json' },
     { relativePath:'../current.json' }, { relativePath:`documents/${doc}.png` },
     { fileIdentity:'bad' }, { sourceSha256:'bad' }, { sourceBytes:-1 },

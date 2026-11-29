@@ -13,6 +13,7 @@ import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { atomicWrite } from '../workspace/atomic-file.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { assertDisjoint } from '../workspace/layout.ts';
+import { isCanonicalPublishRoot } from '../workspace/publish-root.ts';
 import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
 import { publicationLogPaths, publisherPaths, type PublisherPaths } from './publisher-paths.ts';
 import { serializePathLease } from './path-recovery.ts';
@@ -153,6 +154,7 @@ export class PathGrantService {
   private async context(id: string, role?: GrantSummary['role']): Promise<{ caseRoot: string; publishRoot: string; caseIdentity: string; publishIdentity: string }> {
     const business=role==='module'||role==='recovery'||role==='planner'||role==='preparer'?await this.store.businessContext(id):undefined;
     const roots = business??await this.store.importContext(id);
+    if (!isCanonicalPublishRoot(roots.publishRoot)) deny('PATH_INVALID');
     assertDisjoint(this.store.internalRoot, roots.publishRoot);
     const internal = await this.broker.inspect(roots.caseRoot); const publication = await this.broker.inspect(roots.publishRoot);
     if (!internal.directory || !publication.directory) deny('PATH_INVALID');
@@ -230,7 +232,6 @@ export class PathGrantService {
         if (role === 'publisher') {
           const names = await publisherPaths(context.publishRoot, binding.jobId!, releaseId!);
           assertDisjoint(context.caseRoot, names.parent);
-          if (join(names.parent, '02_Agent脱敏材料') !== context.publishRoot) deny('PATH_INVALID');
           let pinned: {parentIdentity:string;rootIdentity:string};
           try { pinned = await this.store.publicationBinding(binding.workspaceId); }
           catch { deny('PATH_RECOVERY'); }
@@ -398,7 +399,6 @@ export class PathGrantService {
       } else if (role === 'inspector') {
         const names = await publicationLogPaths(context.publishRoot);
         assertDisjoint(context.caseRoot, names.parent);
-        if (join(names.parent, '02_Agent脱敏材料') !== context.publishRoot) deny('PATH_INVALID');
         const parentInfo = await this.broker.inspect(names.parent);
         if (!parentInfo.directory) deny('PATH_INVALID');
         const parent: Resource = { path: names.parent, identity: parentInfo.identity,

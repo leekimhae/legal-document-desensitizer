@@ -24,6 +24,7 @@ const statusView = z.object({ current: pointer.nullable(), versions: z.array(z.s
 const signedView = z.object({ releaseId: z.string().uuid(), manifestSha256: z.string(),
   safetyReportDigest: z.string(), reviewer: z.string(), signedAt: z.string(), recordDigest: z.string() });
 const publishedView = z.object({ current: pointer });
+const copiedView = z.strictObject({ copied: z.literal(true) });
 const rollbackView = z.object({ current: pointer, previousReleaseId: z.string().uuid().nullable() });
 const recoverView = z.object({ pointerRepaired: z.boolean() });
 const grantView = z.object({ grantId: z.string().uuid(), releaseId: z.string().uuid(),
@@ -130,6 +131,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
   const [reviewer, setReviewer] = useState('lawyer-001');
   const validReviewer = /^[a-zA-Z0-9._-]{1,64}$/u.test(reviewer.trim());
   const [exported, setExported] = useState<{ releaseId: string; files: string[] } | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<'copied' | 'failed' | null>(null);
   const signIntent = useRef<{ key: string; token: string } | null>(null);
   const [recoveryWarning, setRecoveryWarning] = useState<z.infer<typeof recoveryWarningView> | null>(null);
   const [recoveryGrant, setRecoveryGrant] = useState<z.infer<typeof recoveryGrantView> | null>(null);
@@ -174,7 +176,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
     setWarningChecks([false, false, false, false, false]);
     setStatus(null); setObservation('unread'); setReadiness(null); setPlan(null); setGrant(null);
     setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');
-    setExported(null); setReviewer('lawyer-001'); setTab('publish');
+    setExported(null); setCopyFeedback(null); setReviewer('lawyer-001'); setTab('publish');
   }, [workspaceId]);
 
   useEffect(() => {
@@ -188,6 +190,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
   async function perform(work: (id: string) => Promise<void>) {
     if (locked || !workspaceId || running.current) return;
     running.current = true; setBusy(true); onBusyChange(true); setError(''); setMessage('');
+    setCopyFeedback(null);
     try { await work(workspaceId); }
     catch (cause) { if (current.current === workspaceId)
       setError(actionMessage(cause)); }
@@ -208,6 +211,14 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
     }
   }
   const refresh = () => perform(loadStatus);
+  const copyPublishRoot = () => perform(async id => {
+    try {
+      await ask({ ...envelope(id), action: 'release.copy-publish-root' }, copiedView);
+      if (current.current === id) setCopyFeedback('copied');
+    } catch {
+      if (current.current === id) setCopyFeedback('failed');
+    }
+  });
   async function loadPlan(id: string) {
     const fresh = await readReadiness(id);
     if (current.current !== id) return;
@@ -393,6 +404,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
     if (current.current === id) setAuditVerification(result);
   });
   const exportFiles = exported?.files ?? plan?.materialFiles ?? [];
+  const displayedReleaseId = status?.current?.releaseId ?? exported?.releaseId;
   return <section className="import-card release-panel" data-release-panel aria-label="导出材料">
     <div className="release-workspace" data-release-tab={tab === 'publish' ? 'publish' : undefined}>
       <div className="export-heading">
@@ -403,17 +415,23 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
       {busy && !plan && !exported ? <p role="status">正在核对案件状态…</p> : null}
       {error ? <p className="release-error" role="alert">{error}</p> : null}
       {message ? <p role="status">{message}</p> : null}
-      {status?.current && !exported ? <p>此案已有导出版本。再次导出会单独保存一版。</p> : null}
       {plan?.blockers.length ? <div className="export-blockers">
         <ul>{plan.blockers.map(item => <li key={item} data-blocker={item}>{reviewBlockerLabels[item]}</li>)}</ul>
         {plan.blockers.some(item => item === 'OCR_SOURCE_CHANGED' || item === 'POLICY_SCAN_STALE')
           ? <a href="#recognize" className="secondary-button step-footer-link">返回自动解析</a> : null}
         <a href="#review" className="secondary-button step-footer-link">返回复核结果</a>
       </div> : null}
-      {exported ? <div className="export-success" role="status">
-        <strong>导出成功</strong>
+      {displayedReleaseId ? <div className="export-success">
+        <strong role="status">{exported ? '导出成功' : '此案已有导出版本'}</strong>
+        {!exported ? <p>再次导出会单独保存一版。</p> : null}
         <p>请在案件的发布目录中打开「案件材料索引.md」查看脱敏材料。</p>
-        <p className="export-path">02_Agent脱敏材料/versions/{exported.releaseId}/</p>
+        {workspace?.publishRootName ? <p className="export-path">{workspace.publishRootName}/versions/{displayedReleaseId}/</p> : null}
+        <div className="copy-publish-root">
+          <button type="button" data-action="copy-publish-root" disabled={locked}
+            onClick={copyPublishRoot}>一键复制发布目录</button>
+          <span role="status">{copyFeedback === 'copied' ? '已复制发布目录路径，可直接粘贴到 Agent 作为工作空间。' : ''}</span>
+          {copyFeedback === 'failed' ? <span className="release-error" role="alert">复制失败，请刷新发布状态后再试。</span> : null}
+        </div>
       </div> : null}
       {exportFiles.length > 0 ? <div className="export-files">
         <h3>{exported ? '已导出的文件' : '将导出的文件'}</h3>

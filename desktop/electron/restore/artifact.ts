@@ -8,6 +8,7 @@ import { recoveryArtifactNames } from '../paths/contained-recovery-lease.ts';
 import { PathError, withNativePaths, type NativePathBroker } from '../paths/native-broker.ts';
 import { verifyRecoveryContainer } from '../release/release-recovery-intent.ts';
 import { assertDisjoint, plainDirectory } from '../workspace/layout.ts';
+import { isInsidePublishRoot } from '../workspace/publish-root.ts';
 
 export class ArtifactRestoreError extends Error {
   readonly code: ArtifactRestoreCode;
@@ -83,34 +84,36 @@ export async function verifiedRecoveredPairs(broker: NativePathBroker, caseRoot:
   } finally { await broker.releaseHeld(raw.file.leaseId); }
 }
 
-export function assertRestoreDestination(publishRoot: string, destination: string): void {
+export type RestorePublishRoots = readonly [current: string, ...registered: string[]];
+
+export async function assertRestoreDestination(publishRoots: RestorePublishRoots, destination: string): Promise<void> {
   if (!isAbsolute(destination)) throw new ArtifactRestoreError('OUTPUT_WRITE');
-  try { assertDisjoint(publishRoot, destination); }
+  try { for (const root of publishRoots) assertDisjoint(root, destination); }
   catch { throw new ArtifactRestoreError('AGENT_DIRECTORY'); }
-  if (destination.split(/[\\/]/u).some(part => part.toLowerCase() === '02_agent脱敏材料'))
+  if (await isInsidePublishRoot(dirname(destination)))
     throw new ArtifactRestoreError('AGENT_DIRECTORY');
 }
 
-export function defaultRestorePath(publishRoot: string, name: string, documents: string): string {
-  const preferred = join(dirname(publishRoot), name);
-  try { assertRestoreDestination(publishRoot, preferred); }
+export async function defaultRestorePath(publishRoots: RestorePublishRoots, name: string, documents: string) {
+  const preferred = join(dirname(publishRoots[0]), name);
+  try { await assertRestoreDestination(publishRoots, preferred); }
   catch {
     const fallback = join(documents, name);
-    assertRestoreDestination(publishRoot, fallback);
+    await assertRestoreDestination(publishRoots, fallback);
     return fallback;
   }
   return preferred;
 }
 
-export async function saveRestoredText(publishRoot: string, destination: string, text: string, check: () => void,
+export async function saveRestoredText(publishRoots: RestorePublishRoots, destination: string, text: string, check: () => void,
   expectedDirectoryIdentity?: string) {
-  assertRestoreDestination(publishRoot, destination);
+  await assertRestoreDestination(publishRoots, destination);
   if (!['.txt', '.md'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('OUTPUT_WRITE');
   await withNativePaths(async broker => {
     const parent = await plainDirectory(dirname(destination), false, undefined, broker);
     const target = join(parent, basename(destination));
-    assertRestoreDestination(publishRoot, target);
     const info = await broker.inspect(parent, { identity: expectedDirectoryIdentity });
+    await assertRestoreDestination(publishRoots, target);
     check();
     // Atomic create binds the complete directory chain and never overwrites a source file.
     await broker.atomicWrite(target, Buffer.from(text, 'utf8'), { mode: 'create', anchor: parent, anchorIdentity: info.identity });

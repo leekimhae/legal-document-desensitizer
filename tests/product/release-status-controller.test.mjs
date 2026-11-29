@@ -4,6 +4,7 @@ import test, { after } from 'node:test';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { releaseIntentFixture } from './helpers/release-intent-fixture.mjs';
+import { activatedPublicationV2Fixture } from './fixtures/activated-publication-v2-fixture.mjs';
 import { pointerBytes } from '../../desktop/electron/release/release-pointer-intent.ts';
 import { CaseRefusal } from '../../desktop/electron/case/case-controller.ts';
 import { EngineRefusal } from '../../desktop/electron/case/engine-session.ts';
@@ -13,6 +14,7 @@ import { createReleaseController } from '../../desktop/electron/release/release-
 import { PublicationLockError } from '../../desktop/electron/release/publication-lock.ts';
 import { ReleasePlanCredentialError } from '../../desktop/electron/release/release-plan-controller.ts';
 import { SENSITIVE_RECOVERY_WARNING_FACTS, renderRecoveryWarning } from '../../desktop/shared/sensitive-contract.ts';
+import { releaseErrorMessages } from '../../desktop/shared/release-contract.ts';
 
 const CASE = 'case-a';
 const RELEASE = randomUUID();
@@ -78,6 +80,38 @@ publishJob = async () => { throw Error('publish only'); }, accessJobs = {}) {
     statusJob, planJob, publishJob, ...accessJobs });
   return { session, controller };
 }
+
+test('copy publish root waits for the clipboard and keeps both success and failure replies path-free', async t => {
+  const { context, deps } = await activatedPublicationV2Fixture(t);
+  const session = new CaseSessionRegistry();
+  await session.settle(context.workspaceId);
+
+  for (const succeeds of [true, false]) {
+    const started = Promise.withResolvers();
+    const write = Promise.withResolvers();
+    const controller = createReleaseController({ ...deps, session, caseController: {},
+      writeClipboardText(path) {
+        started.resolve(path);
+        return write.promise;
+      } });
+    const input = request('release.copy-publish-root', context.workspaceId);
+    const reply = controller.handle(input, () => true);
+    assert.equal(await Promise.race([started.promise, reply]), context.publishRoot);
+    const pending = Symbol('clipboard pending');
+    const nextTurn = new Promise(resolve => setImmediate(resolve, pending));
+    assert.equal(await Promise.race([reply, nextTurn]), pending);
+
+    if (succeeds) {
+      write.resolve();
+      assert.deepEqual(await reply, { protocolVersion: 1, requestId: input.requestId,
+        ok: true, result: { copied: true } });
+    } else {
+      write.reject(new Error('Cannot write ' + context.publishRoot));
+      assert.deepEqual(await reply, { protocolVersion: 1, requestId: input.requestId,
+        ok: false, error: { code: 'INTERNAL_ERROR', message: releaseErrorMessages.INTERNAL_ERROR } });
+    }
+  }
+});
 
 test('release.status reads the current and unclaimed version facts through one read-only job', async () => {
   const called = [];

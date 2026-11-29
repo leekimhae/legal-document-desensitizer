@@ -32,7 +32,7 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
   bindSidecarLifetime(app,window,batch);
   const controller=createWorkspaceController(store, async (kind) => {
     const result = await dialog.showOpenDialog(window, {
-      title:kind==='export-history'?'选择历史发布导出父目录（将创建独立文件夹）':kind === 'migrate'?'为迁移副本选择新的发布父目录':kind === 'create' ? '选择发布父目录（将新建 02_Agent脱敏材料）' : '选择已有的内部工作区（UUID 文件夹）',
+      title:kind==='export-history'?'选择历史发布导出父目录（将创建独立文件夹）':kind === 'migrate'?'为迁移副本选择新的发布父目录':kind === 'create' ? '选择发布父目录（将新建精确到分钟的时间文件夹，如 2026-11-29_23-06）' : '选择已有的内部工作区（UUID 文件夹）',
       buttonLabel:kind==='export-history'?'导出旧格式历史发布':kind === 'migrate'?'在此创建迁移副本':kind === 'create' ? '在此创建发布区' : '打开工作区',
       ...(kind === 'open' ? { defaultPath: store.internalRoot } : {}),
       properties: ['openDirectory', 'dontAddToRecent'],

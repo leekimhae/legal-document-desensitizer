@@ -1,3 +1,4 @@
+import * as electron from 'electron';
 import type { BrowserWindow } from 'electron';
 import { correlationId } from '../../shared/ipc-contract.ts';
 import { releaseChannel, releaseFailure } from '../../shared/release-contract.ts';
@@ -17,7 +18,8 @@ export interface ReleaseChannel {
 export function nativeReleaseChannel(store: WorkspaceStore, caseChannel: CaseChannel,
   roots: { installRoot: string; recoveryRoot: string }): ReleaseChannel {
   const controller = createReleaseController({ store, session: caseChannel.session,
-    caseController: caseChannel.controller, ...roots,enforceLegacyReadOnly:true });
+    caseController: caseChannel.controller, ...roots, enforceLegacyReadOnly: true,
+    writeClipboardText: publishRoot => electron.clipboard.writeText(publishRoot) });
   caseChannel.session.join(() => controller.cancelActive(), () => controller.reclaim());
   return { session: caseChannel.session, controller };
 }

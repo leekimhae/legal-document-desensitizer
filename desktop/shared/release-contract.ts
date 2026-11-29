@@ -3,7 +3,7 @@ import { uuidSchema } from './ipc-contract.ts';
 import { CASE_NEW_ERROR_CODES, caseErrorMessages, caseOwnedCodeSchema,
   casePassthroughCodeSchema, caseWorkspaceIdSchema, clientTokenSchema, digestSchema }
   from './case-contract.ts';
-import { RELEASE_04A_ACTIONS, RELEASE_PATH_CODES, RELEASE_TTL_MAX_MS, accessGrantViewSchema,
+import { RELEASE_04A_ACTIONS, RELEASE_PATH_CODES, RELEASE_TTL_MAX_MS, accessGrantViewSchema, copyPublishRootResultSchema,
   accessReadResultSchema, accessRevokeViewSchema, releasePathCodeSchema, releasePlanViewSchema,
   releasePublishedSchema, releaseRollbackViewSchema, releasePublishCodeSchema, releasePublishMessages, releaseReadPathSchema,
   releaseRecoverViewSchema, releaseResultSchema, releaseReviewerSchema, releaseStatusViewSchema }
@@ -22,30 +22,20 @@ import { REVIEW_READINESS_BLOCKERS, reviewReadinessBlockerSchema }
 // audit reads.  They share one version identity and one fail-closed gate, which
 // is why they are one channel and why they are not merged into `case:v1`.
 //
-// WB-04a wires eight names; WB-04b now adds controlled signing. What WB-02 pinned and this step does
-// not touch: the channel name, the fourteen-name action table, and the fact that
-// the vocabulary of a refusal is the case channel's (one table, one owner).  What
-// this step adds: a request branch with a validated shape per wired action, a
-// response union that can answer, and the `PATH_*` family - the codes every
-// `access.*` refusal travels in, which until now no shared contract admitted.
-//
-// The comment that used to stand here said the channel was "deliberately thin in
-// this step ... nothing on this channel is answerable yet".  That was true of
-// WB-02 and is not true of this one, so it is replaced rather than extended.
 export const releaseChannel = 'case-redactor:release:v1';
 
 export const RELEASE_CHANNEL_ACTIONS = ['release.plan', 'release.publish', 'release.status',
   'release.rollback', 'release.sign', 'release.recover', 'access.grant', 'access.read', 'access.revoke',
-  'recovery.warning', 'recovery.confirm', 'recovery.run', 'audit.read', 'audit.verify'] as const;
+  'recovery.warning', 'recovery.confirm', 'recovery.run', 'audit.read', 'audit.verify', 'release.copy-publish-root'] as const;
 export type ReleaseChannelAction = typeof RELEASE_CHANNEL_ACTIONS[number];
 export const releaseChannelActionSchema = z.enum(RELEASE_CHANNEL_ACTIONS);
 
 /** The actions this step answers.  `releaseRequestSchema` is the union *over
  *  these*, so a declared-but-unwired name is refused as `INVALID_REQUEST` before
  *  a handler is looked for - the same shape `case-contract.ts` uses for the names
- *  it does not carry yet. All fourteen declared names now have handlers. */
+ *  it does not carry yet. */
 export const RELEASE_WIRED_ACTIONS = [...RELEASE_04A_ACTIONS, 'release.sign',
-  'recovery.warning', 'recovery.confirm', 'recovery.run', 'audit.read', 'audit.verify'] as const;
+  'recovery.warning', 'recovery.confirm', 'recovery.run', 'audit.read', 'audit.verify', 'release.copy-publish-root'] as const;
 export type ReleaseWiredAction = typeof RELEASE_WIRED_ACTIONS[number];
 
 /** The sentences for the path family.  They are written here because this is the
@@ -148,6 +138,7 @@ export const releaseRequestSchema = z.discriminatedUnion('action', [
   // 3. release.status - read-only, and the action that must be able to say
   //    "there is a candidate nobody has claimed" after a restart (§3.7).
   z.strictObject({ ...base, action: z.literal('release.status'), workspaceId: caseWorkspaceIdSchema }),
+  z.strictObject({ ...base, action: z.literal('release.copy-publish-root'), workspaceId: caseWorkspaceIdSchema }),
   // 4. release.rollback - names the version to go back to.  Which versions are
   //    eligible ("the one the pointer names was preceded by") is Main's rule and
   //    not a shape.
@@ -223,6 +214,7 @@ export function matchesReleaseResponse(input: ReleaseRequest, response: ReleaseR
       return published.success && published.data.current.releaseId === input.releaseId;
     }
     case 'release.status': return releaseStatusViewSchema.safeParse(result).success;
+    case 'release.copy-publish-root': return copyPublishRootResultSchema.safeParse(result).success;
     case 'release.rollback': return releaseRollbackViewSchema.safeParse(result).success;
     case 'release.recover': return releaseRecoverViewSchema.safeParse(result).success;
     case 'access.grant': return accessGrantViewSchema.safeParse(result).success;

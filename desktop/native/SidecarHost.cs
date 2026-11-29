@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -421,6 +422,13 @@ public static class SidecarHost {
     }
     static bool IsPublishMethod(string method){return method=="publish.inspect"||method=="publish.recover"||method=="publish.rollback"||method=="publish.publish"||method=="publish.plan"||method=="publish.prepare";}
     static bool IsAgentMethod(string method){return method=="agent.read-material";}
+    static bool IsPublishRootName(string name){
+        if(String.Equals(name,"02_Agent脱敏材料",StringComparison.OrdinalIgnoreCase))return true;
+        DateTime parsed;
+        string format=name.Length==10?"yyyy-MM-dd":"yyyy-MM-dd_HH-mm";
+        return DateTime.TryParseExact(name,format,CultureInfo.InvariantCulture,DateTimeStyles.None,out parsed)
+            && String.Equals(parsed.ToString(format,CultureInfo.InvariantCulture),name,StringComparison.Ordinal);
+    }
     static void ValidateAgentParams(Dictionary<string,object> p){
         if(p.Count!=6)Fail("HOST_PROTOCOL");
         Keys(p,"filePath","fileIdentity","relativePath","sourceSha256","sourceBytes","releaseId");
@@ -432,9 +440,10 @@ public static class SidecarHost {
            !Regex.IsMatch(relative,@"^documents/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md$")||
            Integer(p,"sourceBytes",0,1048576)<0)Fail("HOST_PROTOCOL");
         string normal=path.Replace('/','\\');
-        if(normal.Split('\\').Any(part=>part=="."||part==".."||part.EndsWith(".")||part.EndsWith(" "))||
-            !normal.EndsWith("\\02_Agent脱敏材料\\versions\\"+releaseId+"\\"+
-                             relative.Replace('/','\\'),StringComparison.OrdinalIgnoreCase))Fail("HOST_PROTOCOL");
+        string[] parts=normal.Split('\\');
+        if(parts.Length<6||!IsPublishRootName(parts[parts.Length-5])||
+           parts.Any(part=>part=="."||part==".."||part.EndsWith(".")||part.EndsWith(" "))||
+           !normal.EndsWith("\\versions\\"+releaseId+"\\"+relative.Replace('/','\\'),StringComparison.OrdinalIgnoreCase))Fail("HOST_PROTOCOL");
     }
     static void ValidateSealedPublishParams(Dictionary<string,object> p,bool planned){
         foreach(string key in new[]{"releaseId","safeText","safePages"})
@@ -510,8 +519,8 @@ public static class SidecarHost {
             witnessed?"publishedWitness":"");
         string root=Text(p,"rootPath");
         if(root.Length<4||root.Length>1024||!Regex.IsMatch(root,@"^[A-Za-z]:[\\/]")||
-           !(root.EndsWith(@"\02_Agent脱敏材料",StringComparison.Ordinal)||root.EndsWith("/02_Agent脱敏材料",StringComparison.Ordinal)))Fail("HOST_PROTOCOL");
-        foreach(string part in root.Split(new[]{'\\','/'}))if(part=="."||part==".."||part.EndsWith(" ",StringComparison.Ordinal))Fail("HOST_PROTOCOL");
+           !IsPublishRootName(root.Split(new[]{'\\','/'}).Last()))Fail("HOST_PROTOCOL");
+        foreach(string part in root.Split(new[]{'\\','/'}))if(part.EndsWith(".",StringComparison.Ordinal)||part.EndsWith(" ",StringComparison.Ordinal))Fail("HOST_PROTOCOL");
         if(!Regex.IsMatch(Text(p,"rootIdentity"),"^[a-f0-9]{8}:[a-f0-9]{16}$")||
            !Regex.IsMatch(Text(p,"rootKey"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         if(method=="publish.recover")Flag(p,"adopt");

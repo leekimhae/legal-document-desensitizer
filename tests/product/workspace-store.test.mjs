@@ -26,7 +26,8 @@ test('creates the fixed separate trees, hashed manifest and honest empty publica
   assert.match(result.workspaceId, /^[0-9a-f-]{36}$/);
   assert.equal(result.revision, 1);
   assert.equal(result.publication, 'unpublished');
-  assert.doesNotMatch(JSON.stringify(result), /内部|成果|publishRoot/);
+  assert.equal(result.publishRootName, '02_Agent脱敏材料');
+  assert.doesNotMatch(JSON.stringify(result), /内部|成果|"publishRoot"/);
   const root = join(internal, result.workspaceId);
   assert.deepEqual((await readdir(root)).sort(), ['00_任务配置', '01_原始材料', '02_解析中间产物', '03_实体与映射', '04_审计与恢复', '05_发布暂存']);
   const publish = join(parent, '02_Agent脱敏材料');

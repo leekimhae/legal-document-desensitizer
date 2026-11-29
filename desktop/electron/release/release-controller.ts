@@ -39,7 +39,7 @@ import { signRequestDigest } from './release-sign-intent.ts';
 import { createReleaseRecoveryController, type ReleaseRecoveryDeps } from './release-recovery-controller.ts';
 import { openReleaseRecoveryEngineSession, replayReleaseRecovery } from './release-recovery-engine-session.ts';
 import { recoveryRequestDigest } from './release-recovery-intent.ts';
-import {releaseBusinessContext} from './publication-context.ts';
+import { releaseBusinessContext, withPublicationSnapshot } from './publication-context.ts';
 import { createReleaseAuditController, type ReleaseAuditDeps } from './release-audit-controller.ts';
 import { runReleaseAuditRead, runReleaseAuditVerify } from './release-audit-engine-session.ts';
 
@@ -49,6 +49,7 @@ export interface ReleaseControllerOptions {
   session: CaseSessionRegistry;
   installRoot: string;
   recoveryRoot: string;
+  writeClipboardText?: (text: string) => Promise<void>;
   caseController: Pick<CaseController, 'handle' | 'withReleasePlanSnapshot' |
     'withPublicationLock' | 'withReleasePointerScope'>;
   /** Pure controller tests replace jobs; production uses narrow native grants
@@ -253,6 +254,16 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
           result = await audit.read(input, alive, controller.signal);
         else if (input.action === 'audit.verify')
           result = await audit.verify(input, alive, controller.signal);
+        else if (input.action === 'release.copy-publish-root') {
+          const publishRoot = await withPublicationSnapshot(deps.store, input.workspaceId, async scope =>
+            scope?.head.manifest ? scope.context.publishRoot : null);
+          if (!publishRoot) return releaseFailure(id, 'SENSITIVE_ACCESS_POINTER_ABSENT');
+          if (!alive() || controller.signal.aborted || !deps.session.sameEpoch(start) ||
+              deps.session.snapshot().state !== 'open') return releaseFailure(id, 'FORBIDDEN');
+          if (!deps.writeClipboardText) return releaseFailure(id, 'INTERNAL_ERROR');
+          await deps.writeClipboardText(publishRoot);
+          result = { protocolVersion: 1, requestId: input.requestId, ok: true, result: { copied: true } };
+        }
         else if (input.action === 'release.status') {
           const reading = releaseStatusViewSchema.safeParse(
             await statusViewJob(input.workspaceId, controller.signal));

@@ -216,7 +216,7 @@ test('the case and release contracts are pinned, and the pin set is closed in bo
     return actions[0];
   }),
     ['audit.read', 'audit.verify', 'recovery.warning', 'recovery.confirm', 'recovery.run', 'release.sign',
-      'release.plan', 'release.publish', 'release.status', 'release.rollback', 'release.recover',
+      'release.plan', 'release.publish', 'release.status', 'release.copy-publish-root', 'release.rollback', 'release.recover',
       'access.grant', 'access.read', 'access.revoke'],
-    'the request pin carries the fourteen approved wired actions and no others');
+    'the request pin carries the fifteen approved wired actions and no others');
 });

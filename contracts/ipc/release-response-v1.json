@@ -21,6 +21,19 @@
             {
               "type": "object",
               "properties": {
+                "copied": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "copied"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
                 "entries": {
                   "maxItems": 100,
                   "type": "array",

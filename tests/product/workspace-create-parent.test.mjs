@@ -38,11 +38,11 @@ async function fixture(t) {
   const store = new WorkspaceStore(internal, '0.1.0');
 
   // An existing case, created the way the product creates one: from a publish parent of
-  // its own.  Afterwards that parent holds `02_Agent脱敏材料`, so it is also the
+  // its own. Afterwards that parent holds this minute's publication tree, so it is also the
   // "already occupied" input.
   const occupied = join(root, '成果');
   await mkdir(occupied);
-  const existing = await store.create(occupied, '既有案件');
+  const existing = await store.createV2(occupied, '既有案件');
   const caseRoot = join(internal, existing.workspaceId);
   // Both are empty and fresh; they differ only in whether they sit inside the internal root.
   const freshOutside = join(root, '新的成果');
@@ -74,6 +74,7 @@ test('what makes it illegal is being inside the internal root, not being a case 
 });
 
 test('an occupied parent is a different branch, with its own code', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 10, 29, 23, 6) });
   const { store, createWorkspaceController, occupied } = await fixture(t);
   const controller = createWorkspaceController(store, async () => occupied);
   const { response } = await create(controller, occupied);
@@ -91,7 +92,8 @@ test('a fresh parent outside the internal root creates the case, with the fixed 
   assert.equal(response.workspace.storageFormat, 'activation-v2');
   assert.deepEqual((await readdir(join(internal, response.workspace.workspaceId))).sort(),
     ['00_任务配置', '01_原始材料', '02_解析中间产物', '03_实体与映射', '04_审计与恢复', '05_发布暂存', 'storage-format.v2.json']);
-  assert.deepEqual((await readdir(join(freshOutside, '02_Agent脱敏材料'))).sort(),
+  assert.match(response.workspace.publishRootName, /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}$/u);
+  assert.deepEqual((await readdir(join(freshOutside, response.workspace.publishRootName))).sort(),
     ['activation-v2', 'publication-format.v2.json', 'versions']);
   // The two trees are disjoint: neither one is inside the other.
   const inside = (a, b) => { const rel = relative(a, b); return rel === '' || (!isAbsolute(rel) && !rel.startsWith('..')); };

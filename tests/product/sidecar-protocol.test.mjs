@@ -109,8 +109,13 @@ test('publish sidecar methods require pinned root, a closed operation and no fra
     ['publish.rollback', { releaseId: randomUUID() }],
   ]) {
     const input = { ...request(), method, params: { ...common, ...extra } };
-    assert.deepEqual(new module.FrameDecoder().push(rawFrame(input)), [input]);
-    for (const bad of [{ secureSid: 'S-1-15-2-1' }, { rootIdentity: 'bad' }, { rootKey: 'bad' }])
+    for (const rootPath of [common.rootPath, 'C:\\case\\2026-11-29_23-06', 'C:\\case\\2026-11-29', 'C:\\case\\02_aGeNt脱敏材料']) {
+      const expected = { ...input, params: { ...input.params, rootPath } };
+      assert.deepEqual(new module.FrameDecoder().push(rawFrame(expected)), [expected]);
+    }
+    for (const bad of [{ secureSid: 'S-1-15-2-1' }, { rootIdentity: 'bad' }, { rootKey: 'bad' },
+      { rootPath: 'C:\\case\\2026-1-29' }, { rootPath: 'C:\\case\\2026-04-31_23-59' },
+      { rootPath: 'C:\\case\\2026-11-29_24-00' }, { rootPath: 'C:\\case\\2026-11-29.private' }])
       assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...input, params: { ...input.params, ...bad } })),
         { message: 'PROTOCOL_ERROR' });
   }

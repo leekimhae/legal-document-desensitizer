@@ -101,6 +101,32 @@ class SafeTextPackage(unittest.TestCase):
         self.assertIn('【地址1】', text)
         self.assertIn('普通说明材料', text)
 
+    def test_text_only_package_binds_the_whole_cohort_without_a_render(self):
+        index = self.index
+        index['materials'] = []
+        index['pages'] = []
+        # A missing OCR material must never silently take the no-image path.
+        with self.assertRaises(regions.RegionError):
+            regions.plan_final_regions([], index['receipt'], index['decision'],
+                index['manualDraft'], verified_images=True, case_documents=index['caseDocuments'])
+        index['caseDocuments'][0]['sourceKind'] = 'verified-text'
+        body = json.dumps(index, ensure_ascii=False).encode('utf8')
+        (self.job / 'region-input' / 'index.json').write_bytes(body)
+        params = self.request['params']
+        params['input'].update(indexSha256=hashlib.sha256(body).hexdigest(), indexBytes=len(body))
+        params['sourceSha256'] = params['input']['indexSha256']
+        plan = regions.plan_final_regions([], index['receipt'], index['decision'],
+            index['manualDraft'], verified_images=True, case_documents=index['caseDocuments'])
+        self.assertTrue(plan['publishable'])
+        self.assertEqual(plan['materials'], [])
+        params['input']['expectedContextDigest'] = plan['contextDigest']
+        result = worker.case_publish_safe_text(self.request, self.job)['receipt']
+        self.assertEqual(len(result['files']), 2)
+        safe = (self.job / 'publish-safe-text' / result['files'][0]['name']).read_text(encoding='utf8')
+        self.assertIn('【身份证', safe)
+        self.assertNotIn('110101198503050039', safe)
+        self.assertFalse((self.job / 'region-output').exists())
+
     @staticmethod
     def _windows_rename_error(winerror):
         error = PermissionError(13, 'transient Windows directory rename failure')

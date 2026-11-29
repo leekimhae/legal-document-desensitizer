@@ -5,6 +5,7 @@ import { mkdir, readFile, readdir, rmdir, unlink, writeFile } from 'node:fs/prom
 import { dirname, join, resolve, sep } from 'node:path';
 import test from 'node:test';
 import { readCommitted, withCaseLock } from '../../desktop/electron/case/commit-store.ts';
+import { readCaseFailureDiagnostics } from '../../desktop/electron/case/case-controller.ts';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 import { RouteRecordStore } from '../../desktop/electron/sidecar/route-record-store.ts';
 import { caseRequestSchema, caseResponseSchema, matchesCaseResponse } from '../../desktop/shared/case-contract.ts';
@@ -24,7 +25,8 @@ async function send(controller, input) {
   console.log(JSON.stringify({ phase: 'mixed-region-action-start', action: input.action }));
   const answer = await sendCase(controller, parsed);
   console.log(JSON.stringify({ phase: 'mixed-region-action-complete', action: input.action,
-    elapsedMs: Date.now() - started, ok: answer.ok, code: answer.error?.code }));
+    elapsedMs: Date.now() - started, ok: answer.ok, code: answer.error?.code,
+    ...(answer.ok ? {} : { diagnostic: readCaseFailureDiagnostics().findLast(item => item.requestId === input.requestId) }) }));
   assert.equal(caseResponseSchema.safeParse(answer).success, true, `${input.action}: public response envelope`);
   assert.equal(matchesCaseResponse(parsed, answer), true, `${input.action}: response must match its action contract`);
   return answer;
@@ -150,19 +152,20 @@ test('v2 mixed OCR and three verified-text routes retain the whole case through 
   assert.deepEqual([...stagedSources].sort(), info.ocr.pagePaths.map(normalizedPath).sort());
   const unconfirmed = await successful(reopened, request(info, 'review.readiness', { expectedPreviewDigest: null }));
   assert.deepEqual(unconfirmed.blockers, ['PREVIEW_NOT_CONFIRMED']);
-  const ready = await successful(reopened, request(info, 'review.readiness', { expectedPreviewDigest: unconfirmed.previewDigest }));
-  assert.equal(ready.ready, true);
-  assert.deepEqual(ready.blockers, []);
+  const before = await successful(reopened, request(info, 'review.readiness', { expectedPreviewDigest: unconfirmed.previewDigest }));
+  assert.equal(before.ready, false);
+  assert.deepEqual(before.blockers, ['PREVIEW_NOT_CONFIRMED']);
   const previewDigest = await readinessPreviewDigest(preview, final.contextDigest);
   const readinessFacts = { policyDigest: digestOf(defaultPolicy()), scanDigest: digestOf(scan),
     resolutionDigest: digestOf(resolution), finalContextDigest: final.contextDigest,
     previewDigest, renderDigest: render.renderDigest, imageState: 'current', sourceProblem: null,
     planBlockers: final.blockers };
   assert.deepEqual(unconfirmed, await deriveReadiness({ ...readinessFacts, expectedPreviewDigest: null }));
-  assert.deepEqual(ready, await deriveReadiness({ ...readinessFacts, expectedPreviewDigest: previewDigest }));
   const confirmed = await successful(reopened, request(info, 'review.confirm-preview', {
-    expectedPreviewDigest: ready.previewDigest, clientToken: randomUUID(),
+    expectedPreviewDigest: previewDigest, clientToken: randomUUID(),
   }));
+  const ready = await successful(reopened, request(info, 'review.readiness', { expectedPreviewDigest: previewDigest }));
+  assert.deepEqual(ready, await deriveReadiness({ ...readinessFacts, expectedPreviewDigest: previewDigest }));
   assert.deepEqual(confirmed, { previewDigest: ready.previewDigest,
     contextDigest: ready.contextDigest, renderDigest: render.renderDigest });
   assert.deepEqual(await (await makeController(info)).readPublicationPreviewWitness(info.workspaceId),
@@ -237,9 +240,14 @@ test('v2 mixed OCR and three verified-text routes retain the whole case through 
   // its refusal must not be caused by the preceding corruption/failure probes.
   const restored = await successful(reopened, request(info, 'region.final-plan'));
   assert.equal(restored.contextDigest, final.contextDigest);
-  const [extra] = await addMixedImports(info, [{ extension: '.txt', label: '新增待识别材料',
-    phone: '13700137000', text: '新增待识别材料。联系电话 13700137000。\n' }], 3);
+  const [extra] = await addMixedImports(info, [{ extension: '.pdf', label: '旧版文字路线',
+    phone: '13700137000', text: '新增待识别材料。联系电话 13700137000。\n',
+    fixture: 'tests/fixtures/T03.4/text-chinese.pdf' }], 3);
   await seedMarkdownRoute(info, extra);
-  assert.equal((await new RouteRecordStore(info.store).inputs(info.workspaceId)).length, 5);
+  const routes = new RouteRecordStore(info.store);
+  assert.equal((await routes.inputs(info.workspaceId)).length, 5);
+  assert.equal((await routes.parsedTextSource(info.workspaceId, extra.materialId)).sourceKind, 'verified-text');
+  await assert.rejects(routes.parsedTextSource(info.workspaceId, extra.materialId, { forRegion: true }),
+    { code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE' }, 'legacy PDF Markdown does not prove the page pixels are safe');
   await refusesCurrentSources('a fifth current material cannot be omitted from the old four-document receipt');
 });

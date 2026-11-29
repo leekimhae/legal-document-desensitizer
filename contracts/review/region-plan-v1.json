@@ -59,7 +59,6 @@
       }
     },
     "materials": {
-      "minItems": 1,
       "maxItems": 64,
       "type": "array",
       "items": {
@@ -420,17 +419,17 @@
       "properties": {
         "materialCount": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 64
         },
         "pageCount": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 1280
         },
         "blockCount": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 2560000
         },
         "occurrenceCount": {

@@ -168,6 +168,8 @@ async function mount() {
     record('release', input.action);
     if (input.action === 'release.status') return ok(input.requestId, {
       current: { releaseId, manifestSha256: sha('a') }, versions: [releaseId], unclaimed: [], issues: [] });
+    if (input.action === 'release.plan') return ok(input.requestId, {
+      publishable: true, releaseId, planDigest: sha('a'), blockers: [] });
     if (input.action === 'access.grant') return ok(input.requestId, { grantId, releaseId, ttlMs: 300000 });
     if (input.action === 'access.revoke') return ok(input.requestId, { revoked: true });
     if (input.action === 'access.read' && input.path?.startsWith('versions/' + releaseId + '/documents/')) {

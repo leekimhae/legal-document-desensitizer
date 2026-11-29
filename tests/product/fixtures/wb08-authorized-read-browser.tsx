@@ -46,7 +46,9 @@ const material = (heading: string | null, paragraphs: string[], headingOrigin: s
 const root = createRoot(document.getElementById('root')!);
 const render = (value = workspace) => root.render(<ReleasePanel workspace={value} disabled={false} onBusyChange={() => {}} />);
 async function run() {
-  render(); await click('读取发布状态'); await click('授权读取'); await click('授权读取当前版本');
+  render(); await wait(() => document.querySelector('[data-release-advanced] > summary'));
+  document.querySelector<HTMLElement>('[data-release-advanced] > summary')!.click();
+  await click('读取发布状态'); await click('授权读取'); await click('授权读取当前版本');
   check(calls.find(item => item.action === 'access.grant').ttlMs === 300000, 'five minute grant unchanged; no sign prerequisite');
   await click('列出已导入材料'); await wait(() => document.querySelector('option[value*="/documents/"]'));
   materialPath = document.querySelector<HTMLOptionElement>('option[value*="/documents/"]')!.value;

@@ -3,9 +3,8 @@ from html import escape
 import io
 import posixpath
 import re
-import stat
 import zipfile
-from xml.etree import ElementTree as ET
+from .document_sources import _load_xml, _validate_archive
 
 W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 R_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
@@ -16,62 +15,12 @@ _HEADING_RE = re.compile(r'^(?:(?:heading|标题)\s*([1-6])|h([1-6])|title|标�
 _WRAPPERS = {W + tag for tag in ('ins', 'moveTo', 'smartTag', 'sdt', 'sdtContent', 'customXml', 'fldSimple')}
 
 
-class _BoundedTree(ET.TreeBuilder):
-    def __init__(self):
-        super().__init__()
-        self.depth = 0
-        self.count = 0
-
-    def start(self, tag, attrs):
-        self.depth += 1
-        self.count += 1
-        if self.depth > 128 or self.count > 500_000:
-            raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
-        return super().start(tag, attrs)
-
-    def end(self, tag):
-        self.depth -= 1
-        return super().end(tag)
-
-    def doctype(self, name, pubid, system):
-        raise ValueError('UNSAFE_DOCX_CONTAINER')
-
-
-def _validate_archive(archive):
-    infos = archive.infolist()
-    if len(infos) > 2048 or sum(info.file_size for info in infos) > 64 * 1024**2:
-        raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
-    names = set()
-    for info in infos:
-        name = info.orig_filename.rstrip('/')
-        key = name.casefold()
-        mode = stat.S_IFMT(info.external_attr >> 16)
-        if (key in names or info.flag_bits & 1 or mode not in (0, stat.S_IFREG, stat.S_IFDIR)
-                or any(c in name for c in ('\\', ':', '\0'))
-                or any(part in ('', '.', '..') for part in name.split('/'))
-                or key.endswith(('vbaproject.bin', '.exe', '.dll'))):
-            raise ValueError('UNSAFE_DOCX_CONTAINER')
-        names.add(key)
-        if info.file_size > 16 * 1024**2 or info.file_size > max(info.compress_size, 1) * 200:
-            raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
-    if not {'[content_types].xml', '_rels/.rels', 'word/document.xml'} <= names:
-        raise ValueError('INVALID_DOCUMENT')
-
-
 def _bool_prop(parent, tag):
     elem = parent.find(W + tag)
     if elem is None:
         return False
     val = elem.get(W + 'val')
     return val is None or val.lower() not in ('0', 'false', 'off')
-
-
-def _load_xml(archive, name):
-    try:
-        raw = archive.read(name)
-    except KeyError:
-        return None
-    return ET.fromstring(raw, parser=ET.XMLParser(target=_BoundedTree()))
 
 
 def _parse_rels(archive, part):

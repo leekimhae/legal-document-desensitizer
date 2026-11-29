@@ -30,7 +30,7 @@ export type PreviewConfirmation = z.infer<typeof previewConfirmationSchema>;
 export type ReadinessFacts = {
   policyDigest: string; scanDigest: string | null; resolutionDigest: string | null;
   finalContextDigest: string | null; previewDigest: string; renderDigest: string | null;
-  expectedPreviewDigest: string | null; imageState: 'current' | 'missing' | 'stale';
+  expectedPreviewDigest: string | null; imageState: 'current' | 'missing' | 'stale' | 'not-required';
   sourceProblem: Extract<Blocker, 'POLICY_SCAN_STALE' | 'SCAN_RESOLUTION_STALE'
     | 'OCR_SOURCE_CHANGED' | 'MANUAL_SPAN_SPLIT'> | null;
   planBlockers: readonly ('UNRESOLVED_CONFLICT' | 'UNDECIDED')[];

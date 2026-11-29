@@ -26,13 +26,16 @@ const doc = (documentId, sourceKind) => ({ sourceKind, sourceSha256: sha256(docu
   jobId: 'd89c11eb-1300-4e66-b379-c9ed42907f0e', routeJobId: '727c969d-7b50-407c-967c-37b92b523467',
   material: { documentId, text: `text ${documentId}`, ...(sourceKind === 'ocr' ? { pages: [{ page: 1 }] } : {}) },
   ...(sourceKind === 'ocr' ? { imageFiles: [{ page: 1 }] } : {}) });
-const all = [doc('scan', 'ocr'), doc('docx', 'verified-text'), doc('txt', 'verified-text'), doc('pdf', 'verified-text')];
+const all = [doc('scan', 'ocr'), doc('docx', 'verified-text'), doc('txt', 'verified-text'), doc('html', 'verified-text')];
 async function run({ documents = all, imported = documents.map(d => ({ materialId: d.material.documentId })), mutate = d => d,
   receiptLength = text => [...text].length } = {}) {
   let staged;
   const routes = {
     inputs: async () => imported,
-    parsedTextSource: async (_, id) => mutate(structuredClone(documents.find(d => d.material.documentId === id))),
+    parsedTextSource: async (_, id, options) => {
+      assert.deepEqual(options, { forRegion: true });
+      return mutate(structuredClone(documents.find(d => d.material.documentId === id)));
+    },
     ocrSource: async (_, id) => id === 'scan' ? all[0] : null,
   };
   const receipt = { documents: documents.map(d => ({ documentId: d.material.documentId,
@@ -45,10 +48,27 @@ async function run({ documents = all, imported = documents.map(d => ({ materialI
 }
 test('mixed Main region input retains four sources while projecting only the OCR page', async () => {
   const { staged } = await run();
-  assert.deepEqual(staged.payload.caseDocuments.map(d => d.documentId), ['scan', 'docx', 'txt', 'pdf']);
+  assert.deepEqual(staged.payload.caseDocuments.map(d => d.documentId), ['scan', 'docx', 'txt', 'html']);
   assert.deepEqual(staged.payload.caseDocuments.map(d => d.sourceKind), ['ocr', 'verified-text', 'verified-text', 'verified-text']);
   assert.deepEqual(staged.payload.materials.map(d => d.documentId), ['scan']);
   assert.deepEqual(staged.sources.map(d => d.documentId), ['scan']);
+});
+
+test('a complete verified text cohort needs no OCR pages and an empty case still refuses', async () => {
+  const documents = all.slice(1);
+  const { staged } = await run({ documents });
+  assert.deepEqual(staged.payload.caseDocuments.map(item => item.documentId), ['docx', 'txt', 'html']);
+  assert.deepEqual(staged.payload.materials, []);
+  assert.deepEqual(staged.sources, []);
+  await assert.rejects(run({ documents: [] }), { code: 'SENSITIVE_REGION_SOURCE_UNAVAILABLE' });
+});
+
+test('the case job receives source inspection references alongside the sealed text cohort', async () => {
+  const inspection = { documentId: 'docx', batchId: 'batch', extension: '.docx',
+    sha256: sha256('docx'), bytes: 1, identity: 'file-identity' };
+  const { staged } = await run({ mutate: doc => doc.material.documentId === 'docx' ? { ...doc, textInspection: inspection } : doc });
+  assert.deepEqual(staged.textInspections, [inspection]);
+  assert.equal(staged.payload.caseDocuments.some(doc => 'textInspection' in doc), false);
 });
 
 test('Main accepts the actual T supplementary-character TXT bound by Python code-point length', async () => {

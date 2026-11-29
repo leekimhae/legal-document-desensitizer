@@ -16,6 +16,12 @@ export interface RegionSourceFile {
   documentId: string; page: number; path: string; anchor: string;
   anchorIdentity: string; identity: string; bytes: number; sha256: string;
 }
+/** No caller-supplied paths. The isolated worker reconstructs this already
+ * granted original from the batch and material IDs, then checks its handle and SHA. */
+export interface RegionTextInspection {
+  documentId: string; batchId: string; extension: string;
+  identity: string; bytes: number; sha256: string;
+}
 export interface RegionStagePayload {
   sourceKind: 'ocr-verified';
   caseDocuments: Array<{ documentId: string; text: string; sourceKind: 'ocr' | 'verified-text';
@@ -103,9 +109,9 @@ export async function recoverRegionInputs(broker: NativePathBroker,
 
 export async function stageRegionInput(broker: NativePathBroker, outputDirectory: string,
   outputIdentity: string, payload: RegionStagePayload,
-  sources: readonly RegionSourceFile[]): Promise<RegionIndexReference> {
+  sources: readonly RegionSourceFile[], textInspections: readonly RegionTextInspection[] = []): Promise<RegionIndexReference> {
   if (payload.sourceKind !== 'ocr-verified' || !Array.isArray(payload.materials)
-      || payload.materials.length < 1 || payload.materials.length > SENSITIVE_REGION_MAX_DOCUMENTS)
+      || payload.materials.length > SENSITIVE_REGION_MAX_DOCUMENTS)
     throw new RegionStageError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
   const documents = payload.caseDocuments;
   if (!Array.isArray(documents) || documents.length < 1 || documents.length > SENSITIVE_REGION_MAX_DOCUMENTS)
@@ -166,7 +172,8 @@ export async function stageRegionInput(broker: NativePathBroker, outputDirectory
     }
     const index = { version: 'region-input-v2', sourceKind: 'ocr-verified-files', caseDocuments: documents,
       materials: payload.materials, receipt: payload.receipt, decision: payload.decision,
-      manualDraft: payload.manualDraft, pages: files };
+      manualDraft: payload.manualDraft, pages: files,
+      ...(textInspections.length ? {textInspections} : {}) };
     const body = Buffer.from(JSON.stringify(index), 'utf8');
     if (body.length < 1 || body.length > SENSITIVE_REGION_MAX_INDEX_BYTES
         || total + body.length > SENSITIVE_REGION_MAX_JOB_INPUT_BYTES)

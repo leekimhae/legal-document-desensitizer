@@ -95,6 +95,10 @@ test('a verified witness and bound safe inputs issue a plan from the engine dige
   assert.deepEqual(response.result.provenance,
     { sourcePlanDigest: B, indexDigest: C, reportDigest: D });
   assert.deepEqual(response.result.blockers, []);
+  assert.deepEqual(response.result.materialFiles, [packageRef.files[0].name, `assets/${B}.png`]);
+  for (const path of ['documents/原案名称.md', 'assets/原图.png', '../内部映射.json']) {
+    assert.equal(releasePlanViewSchema.safeParse({ ...response.result, materialFiles: [path] }).success, false);
+  }
   assert.equal(calls.length, 2);
   assert.equal(calls[0][1].workspaceId, CASE);
   assert.equal(calls[0][1].releaseId, response.result.releaseId);

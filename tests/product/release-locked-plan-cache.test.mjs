@@ -8,6 +8,7 @@ import { uuidSchema } from '../../desktop/shared/ipc-contract.ts';
 import { canonicalDecision } from '../../desktop/electron/review/decision-journal.ts';
 import { EngineRefusal } from '../../desktop/electron/case/engine-session.ts';
 import { registeredCaseStorage } from '../../desktop/electron/case/case-storage.ts';
+import { textOnlyPageBinding } from '../../desktop/electron/case/region-artifact-store.ts';
 import { finalRegionPlanSchema, verifyFinalRegionPlanDigests } from '../../desktop/shared/final-region-contract.ts';
 import { buildSensitivePreview } from '../../desktop/shared/preview-contract.ts';
 import { deriveReadiness, readinessPreviewDigest, REVIEW_READINESS_BLOCKERS } from '../../desktop/shared/review-readiness-contract.ts';
@@ -53,28 +54,29 @@ const caseDocuments = documents.map((document, index) => ({ ...document,
   jobId: `30000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}` }));
 const materials = [{ ...documents[0], pages: [{ page: 1, width: 1, height: 1,
   channels: 4, imageSha256: '5'.repeat(64), blocks: [] }] }];
-function workerPlan(revision = 'initial') {
+function workerPlan(revision = 'initial', textOnly = false) {
   const plan = { finalRegionVersion: 'sensitive-final-regions-v1', resolutionVersion: 'sensitive-resolution-v1',
     sourceDigest: '1'.repeat(64), resolutionDigest: '2'.repeat(64),
     decisionDigest: sha256(revision), manualDigest: '4'.repeat(64),
     fill: [0, 0, 0, 255], publishable: true, blockers: [],
-    materials: [{ documentId: documents[0].documentId, pages: [{ page: 1, width: 1, height: 1,
+    materials: textOnly ? [] : [{ documentId: documents[0].documentId, pages: [{ page: 1, width: 1, height: 1,
       imageSha256: '5'.repeat(64), boxes: [] }] }] };
   plan.contextDigest = digest({ sourceDigest: plan.sourceDigest, resolutionDigest: plan.resolutionDigest,
     decisionDigest: plan.decisionDigest, manualDigest: plan.manualDigest });
   return { ...plan, planDigest: digest(plan) };
 }
 
-async function fixture() {
+async function fixture({ textOnly = false } = {}) {
   const workspaceId = randomUUID(), releaseId = randomUUID();
   const caseRoot = join(process.cwd(), '.workbuddy', 'memory-cache-case');
   const jobRoot = join(caseRoot, '02_解析中间产物', randomUUID());
   const identity = 'memory-job-identity';
   const state = { revision: 'initial', jobs: [], manualReads: 0, cleaned: 0, published: 0,
     poison: null, duringSafeText: null, duringBind: null, witnessReads: 0, omitTextDocument: false };
-  const region = () => ({ payload: { sourceKind: 'ocr-verified', materials, caseDocuments, receipt,
+  const region = () => ({ payload: { sourceKind: 'ocr-verified', materials: textOnly ? [] : materials,
+    caseDocuments: textOnly ? caseDocuments.map(doc => ({ ...doc, sourceKind: 'verified-text' })) : caseDocuments, receipt,
     decision: { revision: state.revision }, manualDraft: { rules: [] } }, sources: [] });
-  const plan = workerPlan();
+  const plan = workerPlan('initial', textOnly);
   const manifest = { workspaceId, contextDigest: plan.contextDigest, planDigest: plan.planDigest,
     renderDigest: '6'.repeat(64), pages: [] };
   const preview = buildSensitivePreview(documents, receipt);
@@ -87,7 +89,8 @@ async function fixture() {
   const policy = { enabled: [] }, scan = { fixture: 'scan' }, resolution = { fixture: 'resolution' };
   const reading = await deriveReadiness({ policyDigest: digest(policy), scanDigest: digest(scan),
     resolutionDigest: digest(resolution), finalContextDigest: plan.contextDigest,
-    previewDigest, renderDigest: manifest.renderDigest, imageState: 'current', sourceProblem: null,
+    previewDigest, renderDigest: (textOnlyPageBinding(plan) ?? manifest).renderDigest,
+    imageState: textOnly ? 'not-required' : 'current', sourceProblem: null,
     planBlockers: [], expectedPreviewDigest: previewDigest });
   const witness = { ...reading };
   const broker = {
@@ -95,7 +98,7 @@ async function fixture() {
     async remove(path) { assert.equal(path, jobRoot); state.cleaned++; },
   };
   const bindings = {
-    sha256, canonical: canonicalDecision, finalRegionPlanSchema, verifyFinalRegionPlanDigests,
+    sha256, canonical: canonicalDecision, finalRegionPlanSchema, verifyFinalRegionPlanDigests, textOnlyPageBinding,
     CaseRefusal, EngineRefusal, PublicationLockError, REVIEW_READINESS_BLOCKERS, uuidSchema,
     regionFinalInputInLock: async () => { state.manualReads++; return region(); },
     engineDeps: () => ({}),
@@ -103,7 +106,7 @@ async function fixture() {
       state.jobs.push(input.action);
       if (input.action === 'region.final-plan') {
         if (state.poison === 'throw') throw new EngineRefusal('SENSITIVE_REGION_OUTPUT_INVALID');
-        const value = workerPlan(input.regionStage.payload.decision.revision);
+        const value = workerPlan(input.regionStage.payload.decision.revision, textOnly || state.poison === 'omit-pages');
         if (state.poison === 'digest') value.planDigest = '0'.repeat(64);
         if (state.poison === 'schema') value.extra = true;
         return { receipt: value };
@@ -113,7 +116,7 @@ async function fixture() {
       return { outputDirectory: jobRoot, outputIdentity: identity, raw: {} };
     },
     readPolicyInLock: async () => policy,
-    readCommitted: async (_broker, _root, action) => ({ kind: 'ok', container: {
+    readCommitted: async (_broker, _root, action) => textOnly && action === 'region.render' ? { kind: 'none' } : ({ kind: 'ok', container: {
       payload: action === 'region.render' ? manifest : action === 'scan.run' ? scan : resolution,
     } }),
     readCaseLedger: async () => ({ ok: true, rows: [] }),
@@ -149,6 +152,14 @@ async function fixture() {
 }
 
 for (const mode of ['plan', 'publish']) {
+  test(`${mode} accepts the confirmed verified-text-only case with no region.render job or manifest`, async () => {
+    const f = await fixture({ textOnly: true });
+    await f.run(mode);
+    assert.equal(f.state.published, 1);
+    assert.ok(f.state.jobs.includes('publish.safe-text'));
+    assert.equal(f.state.jobs.includes('region.render'), false);
+    assert.match(f.witness.renderDigest, /^[a-f0-9]{64}$/u);
+  });
   test(`${mode} deduplicates only final-plan jobs and discards the cache after each lock`, async () => {
     const f = await fixture();
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -200,6 +211,7 @@ test('cache keys cover canonical payloads and still read fresh inputs on every u
     changed.payload[field] = { changed: field };
     // The worker boundary needs a revision only; changes to decision use another valid value.
     if (field === 'decision') changed.payload.decision.revision = 'changed';
+    if (field === 'materials') changed.payload.materials = materials.map(material => ({ ...material, text: 'changed text' }));
     if (field === 'caseDocuments') changed.payload.caseDocuments = caseDocuments.map((document, index) =>
       index === 1 ? { ...document, routeJobId: '40000000-0000-4000-8000-000000000002' } : document);
     await invoke(changed);
@@ -210,7 +222,7 @@ test('cache keys cover canonical payloads and still read fresh inputs on every u
   assert.equal(f.state.jobs.length, 8);
 });
 
-for (const poison of ['throw', 'schema', 'digest']) {
+for (const poison of ['throw', 'schema', 'digest', 'omit-pages']) {
   test(`a ${poison} failure is never cached`, async () => {
     const f = await fixture(), cache = new Map();
     f.state.poison = poison;

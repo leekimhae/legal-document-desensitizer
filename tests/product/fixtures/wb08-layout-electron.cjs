@@ -25,10 +25,10 @@ const probeLayout = stage => {
   const separate = (first, second) => !!first && !!second
     && (first.right <= second.x + 1 || second.right <= first.x + 1
       || first.bottom <= second.y + 1 || second.bottom <= first.y + 1);
-  const initial = { header: bounds(header), rail: bounds(rail), navigation: bounds(navigation), statusbar: bounds(statusbar) };
+  const initial = { header: bounds(header), rail: bounds(rail), statusbar: bounds(statusbar) };
   check(shell?.classList.contains('soft-cards-shell'), 'formal App uses the soft cards shell');
-  check(!!row && main?.parentElement === row && navigation?.parentElement === row && board?.parentElement === row,
-    'main row contains the task board, real workspace and navigation');
+  check(!!row && main?.parentElement === row && navigation?.parentElement === main && board?.parentElement === row,
+    'main row contains the task board and real workspace with its step footer');
   check(visible(board), 'real case task board is visible');
   check(visible(statusbar), 'bottom application statusbar is visible');
   const links = [...rail.querySelectorAll('a[href^="#"]')];
@@ -63,7 +63,7 @@ const probeLayout = stage => {
   const actualPanelSelectors = { import: '.materials-panel', recognize: '#recognition-title',
     review: '[data-case-review-actions]', publish: '[data-release-panel]' };
   check(!!main.querySelector(actualPanelSelectors[stage]), 'current case mounts the actual business component');
-  const panel = main.querySelector('.import-card');
+  const panel = main.querySelector(':scope > .import-card, :scope > .review-workbench');
   check([...main.querySelectorAll('.import-card')].every(item => item.clientWidth <= main.clientWidth),
     'all formal modules fit the main area');
   const stress = document.createElement('div'); stress.dataset.layoutStress = '';
@@ -72,16 +72,17 @@ const probeLayout = stage => {
       '<td>合成字段' + i + '-' + j + '-' + 'abcdef'.repeat(14) + '</td>').join('') + '</tr>').join('')
     + '</tbody></table>';
   panel.append(stress);
-  const heading = panel.querySelector('.import-card-copy');
-  check(bounds(heading).width >= bounds(panel).width - 70, 'module uses available width');
+  const heading = panel.querySelector('.intro-grid, .import-card-copy, .review-workbench-heading, .export-heading');
+  check(!!heading && bounds(heading).width >= panel.clientWidth - 70, 'module uses available width');
   check(getComputedStyle(main).overflowY === 'auto' && main.clientHeight > 0, 'main owns a nonzero scroll area');
   check(main.clientHeight >= 120, 'main keeps at least 120 CSS pixels of usable scroll height');
   check(main.scrollHeight > main.clientHeight, 'long material remains scrollable');
   main.scrollTop = main.scrollHeight;
-  for (const [name, element] of Object.entries({ header, rail, navigation, statusbar })) {
+  for (const [name, element] of Object.entries({ header, rail, statusbar })) {
     const before = initial[name], after = bounds(element);
     check(!!before && !!after && Math.abs(after.y - before.y) <= 1, name + ' stays stable while content scrolls');
   }
+  navigation.scrollIntoView({ block: 'center' });
   const rectangles = { header: bounds(header), rail: bounds(rail), row: bounds(row), board: bounds(board),
     main: bounds(main), navigation: bounds(navigation), statusbar: bounds(statusbar) };
   for (const [name, item] of Object.entries(rectangles)) {
@@ -90,15 +91,14 @@ const probeLayout = stage => {
   }
   check(separate(rectangles.header, rectangles.rail) && separate(rectangles.rail, rectangles.row)
     && separate(rectangles.row, rectangles.statusbar), 'header, steps, main row and statusbar do not overlap');
-  check(separate(rectangles.board, rectangles.main) && separate(rectangles.main, rectangles.navigation)
-    && separate(rectangles.board, rectangles.navigation), 'task board, content and navigation do not overlap');
+  check(separate(rectangles.board, rectangles.main) && separate(rectangles.board, rectangles.navigation)
+    && rectangles.navigation.y >= rectangles.main.y - 1 && rectangles.navigation.bottom <= rectangles.main.bottom + 1,
+    'task board remains separate and the footer can be reached in the workspace');
   if (rectangles.board && rectangles.navigation) {
     if (innerWidth > 960) {
-      check(rectangles.board.right <= rectangles.main.x + 1 && rectangles.main.right <= rectangles.navigation.x + 1,
-        'wide viewport has task board, content and navigation columns');
+      check(rectangles.board.right <= rectangles.main.x + 1, 'wide viewport places task board alongside content');
     } else {
-      check(rectangles.board.bottom <= rectangles.main.y + 1 && rectangles.main.bottom <= rectangles.navigation.y + 1,
-        'narrow viewport places task board above content and navigation below');
+      check(rectangles.board.bottom <= rectangles.main.y + 1, 'narrow viewport places task board above content');
       check(rectangles.board.width > rectangles.board.height, 'narrow task board uses a horizontal summary');
     }
   }

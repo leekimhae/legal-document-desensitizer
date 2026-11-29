@@ -221,7 +221,8 @@ export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
               return { kind: 'refused' as const, code: 'CANCELLED' as const };
             finalContextDigest = snapshot.finalContextDigest;
             return { kind: 'view' as const, value: releasePlanViewSchema.parse({
-              publishable: true, releaseId,
+              publishable: true, releaseId, materialFiles: [...files.slice(0, -1).map(file => file.name),
+                ...snapshot.safePages.map(page => `assets/${page.sha256}.png`)],
               planDigest: deriveReleasePlanDigest({ workspaceId: input.workspaceId,
                 releaseId, readiness, provenance,publication,caseHeadsDigest:snapshot.caseHeadsDigest }), provenance, blockers: [] }) };
             });

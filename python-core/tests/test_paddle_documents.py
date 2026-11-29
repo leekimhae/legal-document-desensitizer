@@ -15,6 +15,8 @@ import zipfile
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
 from desensitizer_core import paddle_ocr
+from desensitizer_core import sidecar_worker
+from desensitizer_core.document_sources import requires_image_review
 from test_mineru_ocr import native_identity
 from test_mineru_worker import frame, messages
 
@@ -49,6 +51,45 @@ def docx(overrides=None):
 
 
 class PaddleDocumentsTests(unittest.TestCase):
+    def test_text_pages_exclude_actual_word_images_but_allow_an_empty_textbox_fallback(self):
+        empty_shape = '<ftr><drawing><txbxContent>页码</txbxContent></drawing><imagedata title=""/></ftr>'
+        self.assertFalse(requires_image_review(docx({'word/footer3.xml': empty_shape}), 'docx'))
+        for parts in (
+            {'word/media/scan.png': b'pixels'},
+            {'word/footer3.xml': '<ftr><imagedata src="external-scan"/></ftr>'},
+            {'word/_rels/header2.xml.rels': '<Relationships><Relationship Type="a/image" TargetMode="External" Target="scan"/></Relationships>'},
+        ):
+            self.assertTrue(requires_image_review(docx(parts), 'docx'))
+
+    def test_html_image_and_background_require_pixels_across_supported_encodings(self):
+        for encoding in ('utf-8', 'gb18030', 'utf-16'):
+            self.assertFalse(requires_image_review('<p style="color:red">正文</p>'.encode(encoding), 'html'))
+            for visual in ('<IMG src="scan">', '<svg><image href="scan"/></svg>', '<object data="page.pdf"></object>',
+                           '<style>.p {background:url(scan)}</style>', '<div background="scan"></div>'):
+                self.assertTrue(requires_image_review(('<p>正文</p>' + visual).encode(encoding), 'html'))
+
+    def test_region_worker_verifies_original_handle_digest_and_image_requirement(self):
+        digest = lambda data: hashlib.sha256(data).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            batch, material = str(uuid.uuid4()), str(uuid.uuid4())
+            path = root / '01_原始材料' / batch / (material + '.html')
+            path.parent.mkdir(parents=True)
+            for body, blocked in ((b'<p>text</p>', False), (b'<p>text</p><img src="scan.png">', True)):
+                path.write_bytes(body)
+                inspection = dict(documentId=material, batchId=batch, extension='.html', bytes=len(body),
+                                  identity=native_identity(path), sha256=digest(body))
+                index = dict(textInspections=[inspection], caseDocuments=[
+                    dict(documentId=material, sourceKind='verified-text', sourceSha256=digest(body))])
+                if blocked:
+                    with self.assertRaisesRegex(sidecar_worker.EngineError, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE'):
+                        sidecar_worker._verify_text_originals(root, index)
+                else:
+                    sidecar_worker._verify_text_originals(root, index)
+                path.write_bytes(body + b'x')
+                with self.assertRaisesRegex(sidecar_worker.EngineError, 'SENSITIVE_REGION_REGION_STALE'):
+                    sidecar_worker._verify_text_originals(root, index)
+
     def convert(self, data, suffix, *, digest=None):
         with tempfile.TemporaryDirectory(prefix='中文例会-') as directory:
             root = Path(directory)

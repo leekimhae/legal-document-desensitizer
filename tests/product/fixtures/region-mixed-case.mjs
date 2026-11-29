@@ -19,7 +19,8 @@ export async function addMixedImports(info, descriptions, sequence) {
   const files = [];
   for (const description of descriptions) {
     const materialId = randomUUID();
-    const bytes = description.fixture ? await readFile(description.fixture) : Buffer.from(description.text, 'utf8');
+    const bytes = description.fixture ? await readFile(description.fixture) :
+      Buffer.from(description.extension === '.html' ? `<html><body><p>${description.text}</p></body></html>` : description.text, 'utf8');
     const path = join(directory, `${materialId}${description.extension}`);
     await writeFile(path, bytes);
     await chmod(path, 0o444);
@@ -29,7 +30,8 @@ export async function addMixedImports(info, descriptions, sequence) {
       extension: description.extension, importedAt, sourcePath: `C:\\mixed-source\\${name}`,
       selectionRoot: 'C:\\mixed-source', relativeSource: name, sourceSha256,
       mime: description.extension === '.pdf' ? 'application/pdf' : description.extension === '.docx'
-        ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'text/plain',
+        ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        : description.extension === '.html' ? 'text/html' : 'text/plain',
       sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' } });
     materials.push({ ...description, materialId, path, sourceSha256 });
   }
@@ -104,7 +106,7 @@ export async function makeMixedRegionCase({ unicodeText } = {}) {
     const descriptions = [
       { extension: '.docx', label: 'DOCX保留段', phone: '13800138000', fixture: 'tests/fixtures/T03.3/docx-structure.docx' },
       { extension: '.txt', label: 'TXT保留段', phone: '13900139000' },
-      { extension: '.pdf', label: 'PDF保留段', phone: '13600136000', fixture: 'tests/fixtures/T03.4/text-chinese.pdf' },
+      { extension: '.html', label: 'HTML保留段', phone: '13600136000' },
     ].map(item => ({ ...item, text: item.extension === '.txt' && unicodeText !== undefined ? unicodeText
       : `${item.label}。联系电话 ${item.phone}。${MANUAL_VALUE}需要另行处理。\n` }));
     const imported = await addMixedImports(info, descriptions, 2);

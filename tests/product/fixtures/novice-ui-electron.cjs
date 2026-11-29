@@ -51,6 +51,10 @@ app.whenReady().then(async () => {
   await evaluate(`location.hash = 'publish'; true`);
   await until(`document.querySelector('[data-release-version-tools]') !== null`);
   assert.equal(await evaluate(`document.querySelector('[data-release-version-tools]').open`), false);
+  assert.equal(await evaluate(`document.querySelector('[data-release-advanced]').open`), false);
+  assert.equal(await evaluate(`[...document.querySelectorAll('[data-release-panel] button')].some(
+    button => button.textContent === '导出已确认材料' && button.checkVisibility())`), true);
+  await evaluate(`document.querySelector('[data-release-advanced] > summary').click(); true`);
   await evaluate(`[...document.querySelectorAll('.release-tabs button')].find(button => button.textContent === '签署').click(); true`);
   await until(`document.querySelector('[data-signature-details]') !== null`);
   assert.equal(await evaluate(`document.querySelector('[data-signature-details]').open`), false);

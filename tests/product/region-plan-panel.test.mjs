@@ -31,6 +31,8 @@ test('mounted lawyer panel offers final plan, safe page and read-only readiness'
     `'${url('desktop/renderer/src/case-read-retry.ts')}'`);
   prepared = prepared.replace("'./shell-model.ts'",
     `'${url('desktop/renderer/src/shell-model.ts')}'`);
+  prepared = prepared.replace("'./publication-view.ts'",
+    `'${url('desktop/renderer/src/publication-view.ts')}'`);
   prepared = prepared.replace("'./confirm-displayed-review.ts'",
     `'${url('desktop/renderer/src/confirm-displayed-review.ts')}'`);
   prepared = prepared.replace("'./review-comparison-model.ts'",

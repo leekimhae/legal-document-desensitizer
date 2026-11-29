@@ -32,7 +32,8 @@ import { NativeHostTransport } from '../sidecar/host-transport.ts';
 import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
 import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
 import { RegionStageError, removeRegionInput, stageRegionInput,
-  type RegionSourceFile, type RegionStagePayload, type RegionIndexReference } from './region-input-stage.ts';
+  type RegionSourceFile, type RegionStagePayload, type RegionIndexReference,
+  type RegionTextInspection } from './region-input-stage.ts';
 
 /** The engine methods this phase calls.  Each one is a `sidecar_worker` op that
  *  already existed; none was added for WB-02, and `resolve.decide` adds none
@@ -181,6 +182,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
    *  then ignores, which is worse than not sending it. */
   sourceSha256: string;
   regionStage?: { payload: RegionStagePayload; sources: readonly RegionSourceFile[];
+    textInspections?: readonly RegionTextInspection[];
     planDigest?: string; releaseId?: string; expectedContextDigest?: string };
   /** The passphrase, already collected natively (C3) and already validated for
    *  shape by the caller.  `null` for actions that need no secret. */
@@ -232,7 +234,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     outputIdentityForCleanup = outputInfo.identity;
     if (request.regionStage) {
       regionReference = await stageRegionInput(broker, outputDirectory, outputInfo.identity,
-        request.regionStage.payload, request.regionStage.sources);
+        request.regionStage.payload, request.regionStage.sources, request.regionStage.textInspections);
     }
     const frameInput = regionReference
       ? { ...regionReference, ...(request.regionStage?.planDigest

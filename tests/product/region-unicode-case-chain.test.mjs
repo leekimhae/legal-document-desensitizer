@@ -194,10 +194,12 @@ test('v2 non-BMP TXT and seeded OCR complete a signed four-material publication'
   assert.ok(txtPreview.agent.text.includes('𠮷'));
   assert.equal(txtPreview.agent.text.includes(BEFORE_PHONE), false); assert.equal(txtPreview.agent.text.includes(txt.phone), false);
   const previewDigest = await readinessPreviewDigest(preview, final.contextDigest);
+  const beforeConfirmation = await caseOk('review.readiness', { expectedPreviewDigest: previewDigest });
+  assert.equal(beforeConfirmation.ready, false); assert.deepEqual(beforeConfirmation.blockers, ['PREVIEW_NOT_CONFIRMED']);
+  const confirmed = await caseOk('review.confirm-preview', { expectedPreviewDigest: previewDigest, clientToken: randomUUID() });
   const ready = await caseOk('review.readiness', { expectedPreviewDigest: previewDigest });
   assert.equal(ready.ready, true); assert.deepEqual(ready.blockers, []);
   assert.equal(ready.previewDigest, previewDigest); assert.equal(ready.renderDigest, render.renderDigest);
-  const confirmed = await caseOk('review.confirm-preview', { expectedPreviewDigest: ready.previewDigest, clientToken: randomUUID() });
   // Readiness binds policy/scan/resolution, final context, preview and render;
   // its combined context is distinct from the final region context alone.
   assert.deepEqual(confirmed, { previewDigest: ready.previewDigest,

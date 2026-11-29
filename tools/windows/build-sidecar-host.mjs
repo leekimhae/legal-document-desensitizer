@@ -38,6 +38,8 @@ export function sidecarIntegrityInputs(rootDir = root) {
   // not a general widening.
   const trusted = ['references/runtime/python-3.12.10-embed-amd64.files.json',
     'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/stdio_runtime.py',
+    // Region jobs inspect original DOCX/HTML with the bounded offline parser.
+    'python-core/desensitizer_core/document_sources.py',
     ...pythonModules('python-core/desensitizer_core/sensitive', rootDir),
     ...pythonModules('python-core/desensitizer_core/publish', rootDir)].sort();
   return { modelRevision, trusted };

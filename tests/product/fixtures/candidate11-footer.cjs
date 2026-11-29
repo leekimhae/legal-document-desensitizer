@@ -29,6 +29,35 @@ app.whenReady().then(async () => {
       assert.ok(Math.abs(box.right - result.boxes[0].right) <= 1, JSON.stringify({ width, box, result }));
     }
     if (width === 1920) assert.equal(result.boxes[0].width, 1280);
+    for (const scale of ['standard', 'large', 'largest']) {
+      const layout = await window.webContents.executeJavaScript(`(async () => {
+        const select = document.querySelector('[data-action="font-scale"]');
+        select.value = ${JSON.stringify(scale)};
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        await new Promise(requestAnimationFrame);
+        const header = document.querySelector('.titlebar');
+        const status = header.querySelector('.offline-state');
+        const text = document.createRange();
+        text.selectNodeContents(status);
+        const outer = header.getBoundingClientRect(), capsule = status.getBoundingClientRect();
+        const ink = text.getBoundingClientRect();
+        const controls = [select, header.querySelector('[data-action="toggle-fullscreen"]'), status];
+        return {
+          scale: document.querySelector('.app-shell').dataset.font,
+          label: status.textContent.trim(),
+          visible: controls.every(control => {
+            const box = control.getBoundingClientRect();
+            return box.width > 0 && box.height > 0 && box.left >= outer.left &&
+              box.right <= Math.min(outer.right, innerWidth) - 1 &&
+              box.top >= outer.top - 1 && box.bottom <= outer.bottom + 1;
+          }),
+          fullText: ink.left >= capsule.left - 1 && ink.right <= capsule.right + 1
+            && ink.top >= capsule.top - 1 && ink.bottom <= capsule.bottom + 1
+        };
+      })()`);
+      assert.deepEqual(layout, { scale, label: '离线工作模式', visible: true, fullText: true },
+        `title bar at ${width}px / ${scale}: ${JSON.stringify(layout)}`);
+    }
   }
   window.destroy();
   app.exit(0);

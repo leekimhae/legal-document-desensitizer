@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { lstat, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { finalRegionPlanSchema, verifyFinalRegionPlanDigests } from '../../shared/final-region-contract.ts';
+import { finalRegionPlanSchema, verifyFinalRegionPlanDigests, type FinalRegionPlan } from '../../shared/final-region-contract.ts';
 import { SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES,
   SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.ts';
 import { regionManifestSchema, regionWorkerReceiptSchema,
@@ -85,6 +85,14 @@ async function pageInfo(broker: NativePathBroker, path: string, parent: string,
 
 function manifestDigest(manifest: Omit<RegionManifest, 'renderDigest'>): string {
   return digest(manifest);
+}
+
+/** For a verified case with no raster sources, the witness binds that fact
+ * to this exact final plan. No image job or empty on-disk manifest is needed. */
+export function textOnlyPageBinding(plan: FinalRegionPlan) {
+  if (plan.materials.length !== 0) return null;
+  return { planDigest: plan.planDigest, contextDigest: plan.contextDigest, pages: [],
+    renderDigest: digest({ kind: 'verified-text-only', planDigest: plan.planDigest }) };
 }
 
 export function parseRegionManifest(raw: unknown): RegionManifest {

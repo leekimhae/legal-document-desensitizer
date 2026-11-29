@@ -48,6 +48,7 @@ export async function bindSafePages(
   // The safe-text count includes safety-report.json; index.json is one more.
   if (unique.size + safeTextFileCount + 1 > PUBLISH_MAX_ENTRIES)
     refuse(PUBLISH_STAGE_TOO_MANY_ENTRIES);
+  if (unique.size === 0) return [];
   try {
     const root = await broker.inspect(caseRoot);
     if (!root.directory) refuse('SENSITIVE_PUBLISH_CANDIDATE_DRIFT');

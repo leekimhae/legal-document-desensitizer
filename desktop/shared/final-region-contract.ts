@@ -43,7 +43,7 @@ export const finalRegionPlanSchema = z.strictObject({
   contextDigest: sha, planDigest: sha,
   fill, publishable: z.boolean(),
   blockers: z.array(z.enum(['UNRESOLVED_CONFLICT', 'UNDECIDED'])).max(2),
-  materials: z.array(material).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS),
+  materials: z.array(material).max(SENSITIVE_REGION_MAX_DOCUMENTS),
 }).superRefine((value, ctx) => {
   const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
   if (value.publishable !== (value.blockers.length === 0)

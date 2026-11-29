@@ -733,10 +733,38 @@ def _region_bytes(path, identity, size, digest, limit):
     return body
 
 
+def _verify_text_originals(case_root, index):
+    """Read only imported files already granted to this job. Bind old and new
+    logical text receipts to the original before treating their pages as text."""
+    from desensitizer_core.document_sources import requires_image_review
+    from xml.etree.ElementTree import ParseError
+    from zipfile import BadZipFile
+    inspections = index['textInspections']
+    if type(inspections) is not list or len(inspections) > len(index['caseDocuments']):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    documents = {d['documentId']: d.get('sourceSha256') for d in index['caseDocuments']
+                 if type(d) is dict and d.get('sourceKind') == 'verified-text'
+                 and type(d.get('documentId')) is str}
+    for item in inspections:
+        if (type(item) is not dict or set(item) != {'batchId', 'documentId', 'identity', 'extension', 'bytes', 'sha256'}
+                or not _uuid(item['batchId']) or not _uuid(item['documentId'])
+                or item['documentId'] not in documents or documents.pop(item['documentId']) != item['sha256']
+                or item['extension'] not in ('.docx', '.html', '.htm')):
+            raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+        source = case_root / '01_原始材料' / item['batchId'] / (item['documentId'] + item['extension'])
+        data = _region_bytes(source, item['identity'], item['bytes'], item['sha256'], MAX_INPUT_BYTES)
+        try:
+            requires_pixels = requires_image_review(data, 'docx' if item['extension'] == '.docx' else 'html')
+        except (BadZipFile, ParseError, ValueError, RuntimeError, NotImplementedError, OSError):
+            raise EngineError('SENSITIVE_REGION_SOURCE_UNAVAILABLE') from None
+        if requires_pixels:
+            raise EngineError('SENSITIVE_REGION_SOURCE_UNAVAILABLE')
+
+
 def _region_index(request, cwd, *, render=False, extra_keys=()):
-    """Only the fixed job-owned index may name fixed job-owned PNG pages."""
+    """Verify the fixed staging index, imported text sources and OCR page pixels."""
     module = importlib.import_module('desensitizer_core.sensitive.regions')
-    _case_inputs(request, cwd)
+    case_root, _ = _case_inputs(request, cwd)
     params = request['params']['input']
     required = {'indexSha256', 'indexBytes', 'indexIdentity'}
     if set(params) != required | ({'planDigest'} if render else set()) | set(extra_keys):
@@ -752,14 +780,17 @@ def _region_index(request, cwd, *, render=False, extra_keys=()):
         index = json.loads(body.decode('utf-8'))
     except (UnicodeError, ValueError):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID') from None
-    if (type(index) is not dict or set(index) != {'version', 'sourceKind', 'materials', 'caseDocuments',
+    if (type(index) is not dict or set(index) - {'textInspections'} != {'version', 'sourceKind', 'materials', 'caseDocuments',
             'receipt', 'decision', 'manualDraft', 'pages'}
             or index['version'] != 'region-input-v2'
             or index['sourceKind'] != 'ocr-verified-files'
             or type(index['materials']) is not list or type(index['caseDocuments']) is not list
             or type(index['pages']) is not list
-            or not 1 <= len(index['materials']) <= module.MAX_DOCUMENTS):
+            or not 1 <= len(index['caseDocuments']) <= module.MAX_DOCUMENTS
+            or len(index['materials']) > module.MAX_DOCUMENTS):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    if 'textInspections' in index:
+        _verify_text_originals(case_root, index)
     if any(type(material) is not dict or type(material.get('documentId')) is not str
            or type(material.get('pages')) is not list
            or not 1 <= len(material['pages']) <= module.MAX_PAGES
@@ -772,7 +803,7 @@ def _region_index(request, cwd, *, render=False, extra_keys=()):
     expected = [(material_index, page_index, material['documentId'], page)
                 for material_index, material in enumerate(index['materials'], 1)
                 for page_index, page in enumerate(material['pages'], 1)]
-    if not expected or len(expected) > module.MAX_DOCUMENTS * module.MAX_PAGES \
+    if len(expected) > module.MAX_DOCUMENTS * module.MAX_PAGES \
             or len(expected) != len(index['pages']):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
     total = len(body)

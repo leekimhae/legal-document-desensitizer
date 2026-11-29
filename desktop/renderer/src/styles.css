@@ -892,12 +892,19 @@ a:focus-visible {
   box-shadow: var(--soft-shadow-sm);
   backdrop-filter: blur(12px);
 }
-.soft-cards-shell .titlebar { grid-area: auto; padding: 10px 20px; color: var(--soft-ink); gap: 16px; }
+.soft-cards-shell .titlebar {
+  grid-area: auto; padding: 10px clamp(12px, 2vw, 24px); color: var(--soft-ink);
+  gap: 6px 16px; flex-wrap: wrap; max-width: 100%;
+}
 .soft-cards-shell .brand-mark { border: 0; border-radius: 12px; background: linear-gradient(135deg, #00507d, #33779c); box-shadow: 0 4px 12px rgb(0 51 82 / 25%); font-weight: 700; }
 .soft-cards-shell .brand-lockup strong { font-size: 15px; letter-spacing: 0; }
 .soft-cards-shell .brand-lockup div > span { font-size: 11px; color: var(--soft-muted); letter-spacing: 0; }
-.soft-cards-shell .connection-state { min-width: 0; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-.soft-cards-shell .offline-state { color: #14796d; padding: 4px 8px; border-color: #ccebe4; background: #e2f6f3; }
+.soft-cards-shell .connection-state {
+  margin-inline-start: auto; max-width: 100%; min-width: 0; gap: 6px 10px;
+  flex-flow: row wrap; align-items: center; justify-content: flex-end;
+}
+.soft-cards-shell .connection-state > * { flex: 0 0 auto; }
+.soft-cards-shell .offline-state { white-space: nowrap; color: #14796d; padding: 4px 8px; border-color: #ccebe4; background: #e2f6f3; }
 .soft-cards-shell .offline-state > span { background: #2bb3a3; box-shadow: none; flex: 0 0 7px; }
 .soft-cards-shell .network-signal { color: #625d76; font-size: 11px; }
 .soft-cards-shell .network-signal[data-network="offline"] { color: #92590a; }

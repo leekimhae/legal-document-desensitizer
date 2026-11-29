@@ -42,6 +42,9 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
   const markup = renderToStaticMarkup(createElement(ReleasePanel,
     { workspace: null, disabled: false, onBusyChange: () => {} }));
   assert.match(markup, /data-release-panel/);
+  assert.match(markup, /导出已确认材料<\/button>/);
+  assert.match(markup, /value="lawyer-001"/);
+  assert.match(markup, /<details[^>]*data-release-advanced[^>]*><summary>高级发布与审计工具/);
   for (const label of ['发布', '签署', '授权读取', '恢复', '检查发布计划',
     '发布当前计划']) assert.match(markup, new RegExp(label));
   assert.match(markup, /disabled=""/);

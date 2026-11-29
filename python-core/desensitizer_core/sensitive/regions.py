@@ -390,7 +390,7 @@ def _blocks(raw, width, height, number):
     return blocks
 
 
-def _materials(raw, *, verified_images=False):
+def _materials(raw, *, verified_images=False, allow_empty=False):
     """Validated materials, rebuilt so the caller's objects are never retained.
 
     The declared page size must equal the picture's own header, and the material's
@@ -398,7 +398,7 @@ def _materials(raw, *, verified_images=False):
     and the pixels they will be covered with have to be the same page, and these
     two equalities are the only way to check it.
     """
-    if type(raw) not in (list, tuple) or not raw or len(raw) > MAX_DOCUMENTS:
+    if type(raw) not in (list, tuple) or (not raw and not allow_empty) or len(raw) > MAX_DOCUMENTS:
         raise RegionError()
     prepared, seen = [], set()
     for entry in raw:
@@ -602,7 +602,8 @@ def _digest(fill, materials):
 
 def plan_regions(materials, receipt, *, verified_images=False, case_documents=None):
     """Where the boxes go, and what the lawyer is being shown."""
-    prepared = _materials(materials, verified_images=verified_images)
+    prepared = _materials(materials, verified_images=verified_images,
+                          allow_empty=verified_images and case_documents is not None)
     listing = _listing(receipt)
     case_texts = _case_sources(prepared, listing, case_documents)
     by_document = {material['documentId'] for material in prepared}
@@ -822,7 +823,8 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
     recognition suggestions, while a final mask must respect keep decisions and
     in-force manual rules. No caller-supplied rectangle is accepted.
     """
-    prepared = _materials(materials, verified_images=verified_images)
+    prepared = _materials(materials, verified_images=verified_images,
+                          allow_empty=verified_images and case_documents is not None)
     listing = _listing(receipt)
     case_texts = _case_sources(prepared, listing, case_documents)
     bound_documents = {item['documentId']: item for item in listing['documents']}

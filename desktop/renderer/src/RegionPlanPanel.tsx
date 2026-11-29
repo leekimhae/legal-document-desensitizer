@@ -14,16 +14,9 @@ import { VerifiedSafePage } from './ImageRegionPanel';
 import { readCaseAction } from './case-read-retry.ts';
 import { materialLabel } from './shell-model.ts';
 import { confirmDisplayedReview } from './confirm-displayed-review.ts';
+import { reviewBlockerLabels } from './publication-view.ts';
 import { buildComparison } from './review-comparison-model.ts';
 import type { ReviewComparisonData } from './CaseReviewActionsPanel';
-
-const blockerLabels: Record<string, string> = {
-  POLICY_SCAN_STALE: '识别范围已变，请重新识别材料', SCAN_RESOLUTION_STALE: '识别结果已变，请更新分组',
-  OCR_SOURCE_CHANGED: '缺少可核对的扫描页，请检查材料的解析结果', MANUAL_SPAN_SPLIT: '请在补充工具中重新选择跨段的文字',
-  UNRESOLVED_CONFLICT: '请在高级工具中确认同名项的归属', UNDECIDED: '请先处理待复核项',
-  PREVIEW_NOT_CONFIRMED: '还需确认当前对照', PREVIEW_STALE: '结果已变化，请刷新对照后再确认',
-  IMAGE_NOT_RENDERED: '扫描页还需生成脱敏图片', IMAGE_STALE: '扫描页需要按当前决定重新生成',
-};
 
 export function RegionPlanPanel({ workspace, disabled, onBusyChange, displayedReview, advancedHost }: {
   workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
@@ -205,7 +198,7 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange, displayedRe
     </div>
     <div className="region-actions">
       <button type="button" onClick={planFinal} disabled={disabled || busy || !workspaceId}>重算最终遮挡计划</button>
-      <button type="button" onClick={renderFinal} disabled={disabled || busy || !finalPlan?.publishable}>生成安全图片</button>
+      <button type="button" onClick={renderFinal} disabled={disabled || busy || !finalPlan?.publishable || !finalPlan.materials.length}>生成安全图片</button>
       <button type="button" onClick={inspectPreview} disabled={disabled || busy || !finalPlan}>核对当前文本预览</button>
       <button type="button" onClick={confirmPreview}
         disabled={disabled || busy || !preview || !previewDigest || displayedReview === null
@@ -237,7 +230,8 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange, displayedRe
     </details>
     {finalPlan ? <div data-final-region-plan>
       <p role="status">{`最终计划：${finalPlan.materials.length} 份材料，${finalPlan.materials.flatMap((m) => m.pages).length} 页；`
-        + (finalPlan.publishable ? '可生成安全衍生页。' : `仍阻断：${finalPlan.blockers.join('、')}。`)}</p>
+        + (finalPlan.publishable ? finalPlan.materials.length ? '可生成安全衍生页。' : '此案无需生成图片。'
+          : finalPlan.blockers.map(blocker => reviewBlockerLabels[blocker]).join(' '))}</p>
       <details className="advanced-tools"><summary>查看最终遮挡坐标明细</summary>
       {finalPlan.materials.map((material) => <section key={material.documentId}>
         <h3 title={material.documentId}>{materialLabel(material.documentId)}</h3>
@@ -256,7 +250,7 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange, displayedRe
         disabled={disabled || busy} onClick={() => showPage(item.documentId, item.page)}>
         {`查看 ${materialLabel(item.documentId)} 第 ${item.page} 页安全图片`}</button>)}
     </div> : null}
-    {!render && readiness?.renderDigest && finalPlan ? <div data-safe-render>
+    {!render && readiness?.renderDigest && finalPlan && finalPlan.materials.length > 0 ? <div data-safe-render>
       <p>{`当前安全图片清单 ${readiness.renderDigest.slice(0, 16)}…；重启后每次展示仍重新核验。`}</p>
       {finalPlan.materials.flatMap((material) => material.pages.map((page) =>
         <button type="button" key={`${material.documentId}-${page.page}`} disabled={disabled || busy}
@@ -279,7 +273,7 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange, displayedRe
       <h3>{readiness.ready ? '当前案件复核检查通过' : '仍有复核阻断'}</h3>
       <p>该结果只说明当前案件条件；发布前仍会重新校验。</p>
       <ul>{readiness.blockers.map((blocker) => <li key={blocker} data-blocker={blocker}>
-        {`${blocker}：${blockerLabels[blocker]}`}</li>)}</ul>
+        {reviewBlockerLabels[blocker]}</li>)}</ul>
     </div> : null}
   </section>;
   if (displayedReview === undefined) return tools;
@@ -291,10 +285,10 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange, displayedRe
       </button>
       {busy ? <p role="status">正在核对文字和扫描页…</p> : null}
       {error ? <p role="alert" className="workspace-error">{error.includes('SENSITIVE_REGION_SOURCE_UNAVAILABLE')
-        ? '当前案件缺少可核对的扫描页，暂时无法完成确认。' : error.replace(/（[A-Z_]+）$/u, '')}</p> : null}
+        ? reviewBlockerLabels.OCR_SOURCE_CHANGED : error.replace(/（[A-Z_]+）$/u, '')}</p> : null}
       {reading?.source === 'displayed-review' && readiness ? <div data-review-readiness data-ready={String(readiness.ready)} role="status">
         {readiness.ready ? '已确认脱敏结果，可以继续导出。' : <ul>{readiness.blockers.map(blocker =>
-          <li key={blocker} data-blocker={blocker}>{blockerLabels[blocker]}</li>)}</ul>}
+          <li key={blocker} data-blocker={blocker}>{reviewBlockerLabels[blocker]}</li>)}</ul>}
       </div> : null}
     </div>
     {advancedHost ? createPortal(tools, advancedHost) : <details className="advanced-tools">

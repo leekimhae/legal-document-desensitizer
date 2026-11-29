@@ -193,7 +193,7 @@ export function App(): React.JSX.Element {
               </details>
               <div ref={setAdvancedHost} />
             </>} /> : null}
-          {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
+          {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel key={workspaceId} workspace={workspace}
             onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
           </>:null}
           <nav className="stage-navigation step-footer" aria-label="步骤切换" data-step-footer>

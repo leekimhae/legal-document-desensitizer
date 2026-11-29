@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import type { CaseRequest } from '../../shared/case-contract.ts';
-import { reviewReadinessSchema } from '../../shared/review-readiness-contract.ts';
+import { reviewReadinessBlockerSchema, reviewReadinessSchema } from '../../shared/review-readiness-contract.ts';
 import { workspaceResponseSchema, type WorkspaceSummary }
   from '../../shared/workspace-contract.ts';
 import { readCaseAction } from './case-read-retry.ts';
-import { publishedMaterialPath, publicationStatusLabel,
+import { publishedMaterialPath, publicationStatusLabel, reviewBlockerLabels,
   type PublicationObservation } from './publication-view.ts';
 import { MappingVaultPanel } from './MappingVaultPanel.tsx';
 import './release.css';
@@ -15,7 +15,8 @@ import './release.css';
 // publish contracts (which use Buffer and process) never enter the web bundle.
 const pointer = z.object({ releaseId: z.string().uuid(), manifestSha256: z.string() });
 const planView = z.object({ publishable: z.boolean(), releaseId: z.string().uuid().nullable(),
-  planDigest: z.string().nullable(), blockers: z.array(z.string()) });
+  planDigest: z.string().nullable(), blockers: z.array(reviewReadinessBlockerSchema),
+  materialFiles: z.array(z.string()).optional() });
 const statusView = z.object({ current: pointer.nullable(), versions: z.array(z.string().uuid()),
   signing: z.object({ releaseId: z.string().uuid(), manifestSha256: z.string(),
     safetyReportDigest: z.string() }).nullable().optional(),
@@ -73,7 +74,8 @@ export async function ask<T>(request: { requestId: string; action: string; [key:
     if (answer.ok) return schema.parse(answer.result);
     if (!retryable || answer.error.code !== 'BUSY' || attempt === 3)
       throw Object.assign(new Error(`${answer.error.message}（${answer.error.code}）${answer.error.blockers?.length
-        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}${answer.operationId?`；操作编号：${answer.operationId}`:''}`), { code: answer.error.code });
+        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}${answer.operationId?`；操作编号：${answer.operationId}`:''}`),
+      { code: answer.error.code, blockers: answer.error.blockers, userMessage: answer.error.message, operationId: answer.operationId });
     await new Promise((done) => setTimeout(done, 500 * (attempt + 1)));
   }
   throw new Error('不可达的发布读取状态');
@@ -83,8 +85,21 @@ async function readReadiness(workspaceId: string): Promise<Readiness> {
   const request: CaseRequest = { ...envelope(workspaceId), action: 'review.readiness',
     expectedPreviewDigest: null };
   const answer = await readCaseAction(request, (input) => window.caseActions.request(input));
-  if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);
+  if (!answer.ok) throw Object.assign(new Error(answer.error.message), { code: answer.error.code, userMessage: answer.error.message });
   return reviewReadinessSchema.parse(answer.result);
+}
+
+function actionMessage(cause: unknown): string {
+  const problem = z.object({ code: z.string(), userMessage: z.string().optional(),
+    blockers: z.array(reviewReadinessBlockerSchema).optional(), operationId: z.string().uuid().optional() }).safeParse(cause);
+  if (!problem.success) return '未能完成操作，请刷新状态后重试。';
+  const { code, userMessage, blockers, operationId } = problem.data;
+  if (blockers?.length) return blockers.map(blocker => reviewBlockerLabels[blocker]).join(' ');
+  if (code === 'SENSITIVE_REGION_SOURCE_UNAVAILABLE') return reviewBlockerLabels.OCR_SOURCE_CHANGED;
+  if (code === 'SENSITIVE_RELEASE_PLAN_STALE') return '材料或复核结果已更新，请刷新状态并核对后导出。';
+  if (code === 'IDEMPOTENCY_INDETERMINATE') return `导出结果需要核对，请先刷新状态。${operationId ? ` 操作编号 ${operationId}` : ''}`;
+  if (code === 'BUSY') return '案件正在处理，请稍后刷新状态。';
+  return userMessage && !/[A-Z_]{3,}/u.test(userMessage) ? userMessage : '未能完成操作，请刷新状态后重试。';
 }
 
 export function ReleasePanel({ workspace, disabled, onBusyChange }: {
@@ -94,6 +109,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const current = useRef(workspaceId);
   current.current = workspaceId;
   const running = useRef(false);
+  const autoChecked = useRef<string | undefined>(undefined);
   const readEpoch = useRef(0);
   const [busy, setBusy] = useState(false);
   const [mappingBusy, setMappingBusy] = useState(false);
@@ -109,7 +125,9 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [readPath, setReadPath] = useState('AGENTS.md');
   const [readResult, setReadResult] = useState<ReadResult | null>(null);
   const [selectedVersion, setSelectedVersion] = useState('');
-  const [reviewer, setReviewer] = useState('');
+  const [reviewer, setReviewer] = useState('lawyer-001');
+  const validReviewer = /^[a-zA-Z0-9._-]{1,64}$/u.test(reviewer.trim());
+  const [exported, setExported] = useState<{ releaseId: string; files: string[] } | null>(null);
   const signIntent = useRef<{ key: string; token: string } | null>(null);
   const [recoveryWarning, setRecoveryWarning] = useState<z.infer<typeof recoveryWarningView> | null>(null);
   const [recoveryGrant, setRecoveryGrant] = useState<z.infer<typeof recoveryGrantView> | null>(null);
@@ -145,6 +163,8 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   }, [grant]);
 
   useEffect(() => {
+    current.current = workspaceId;
+    autoChecked.current = undefined;
     readEpoch.current += 1;
     signIntent.current = null;
     recoveryIntent.current = null; setRecoveryWarning(null); setRecoveryGrant(null);
@@ -152,6 +172,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
     setWarningChecks([false, false, false, false, false]);
     setStatus(null); setObservation('unread'); setReadiness(null); setPlan(null); setGrant(null);
     setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');
+    setExported(null); setReviewer('lawyer-001'); setTab('publish');
   }, [workspaceId]);
 
   async function perform(work: (id: string) => Promise<void>) {
@@ -159,47 +180,66 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
     running.current = true; setBusy(true); onBusyChange(true); setError(''); setMessage('');
     try { await work(workspaceId); }
     catch (cause) { if (current.current === workspaceId)
-      setError(cause instanceof Error ? cause.message : '操作失败'); }
+      setError(actionMessage(cause)); }
     finally { running.current = false; setBusy(false); onBusyChange(false); }
   }
 
   function beginPointerWrite() {
     setStatus(null); setObservation('uncertain'); setGrant(null);
-    setReadResult(null); setMaterials([]);
+    setReadResult(null); setMaterials([]); setPlan(null); setReadiness(null); setExported(null);
   }
 
-  const refresh = () => perform(async (id) => {
+  async function loadStatus(id: string) {
     const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);
     if (current.current === id) {
       if (grant && grant.releaseId !== next.current?.releaseId) clearAccess();
       setStatus(next); setObservation('observed'); setSelectedVersion(next.unclaimed[0] ?? '');
-      setMessage('已读取当前发布状态。');
+      setExported(previous => previous?.releaseId === next.current?.releaseId ? previous : null);
     }
-  });
-  const inspectPlan = () => perform(async (id) => {
-    setPlan(null);
+  }
+  const refresh = () => perform(loadStatus);
+  async function loadPlan(id: string) {
     const fresh = await readReadiness(id);
+    if (current.current !== id) return;
     const next = await ask({ ...envelope(id), action: 'release.plan',
       expectedPreviewDigest: fresh.previewDigest }, planView);
     if (current.current === id) {
       setReadiness(fresh); setPlan(next);
-      setMessage(next.publishable ? '计划已生成。发布时会重新核验全部输入。' :
-        '当前有阻断项，请回到律师复核步骤处理。');
     }
+  }
+  const inspectPlan = () => perform(async id => {
+    setPlan(null); setReadiness(null); setExported(null); await loadPlan(id);
   });
+  const checkExport = () => perform(async id => {
+    setPlan(null); setReadiness(null); setExported(null);
+    await loadStatus(id);
+    if (current.current === id) await loadPlan(id);
+  });
+  useEffect(() => {
+    if (!workspaceId || disabled || autoChecked.current === workspaceId) return;
+    // Defer until React has completed its mount/cleanup replay. A temporarily
+    // busy workspace will start its check when its existing operation finishes.
+    let active = true;
+    queueMicrotask(() => {
+      if (!active || current.current !== workspaceId || running.current) return;
+      autoChecked.current = workspaceId;
+      void checkExport();
+    });
+    return () => { active = false; };
+  }, [workspaceId, disabled, busy]);
   const publish = () => perform(async (id) => {
     if (!plan?.publishable || !plan.releaseId || !plan.planDigest || !readiness ||
-        !reviewer.trim()) return;
+        !validReviewer) return;
     if (!window.confirm('确认发布当前已复核的安全材料？发布后 Agent 可按授权读取。')) return;
     beginPointerWrite();
     const result = await ask({ ...envelope(id), action: 'release.publish',
       releaseId: plan.releaseId, planDigest: plan.planDigest,
       expectedPreviewDigest: readiness.previewDigest, reviewer: reviewer.trim(),
       clientToken: crypto.randomUUID() }, publishedView);
-    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);
+    if (result.current.releaseId !== plan.releaseId) throw new Error('导出应答的版本不一致');
     if (current.current === id) {
-      setStatus(next); setObservation('observed'); setPlan(null); setGrant(null); setReadResult(null); setMaterials([]);
-      setMessage(`已发布版本 ${result.current.releaseId}。`);
+      setExported({ releaseId: result.current.releaseId, files: plan.materialFiles ?? [] });
+      await loadStatus(id);
     }
   });
   const signRelease = () => perform(async (id) => {
@@ -342,36 +382,59 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
     const result = await ask({ ...envelope(id), action: 'audit.verify' }, auditVerifyView);
     if (current.current === id) setAuditVerification(result);
   });
-  return <section className="import-card release-panel" data-release-panel aria-label="受控发布">
-    <div className="import-card-copy">
-      <p className="card-kicker">步骤 04</p><h2>受控发布给 Agent</h2>
-      <p>只使用已确认的安全材料。切换标签页不会执行发布或恢复。</p>
-    </div>
-    <div className="release-workspace">
+  const exportFiles = exported?.files ?? plan?.materialFiles ?? [];
+  return <section className="import-card release-panel" data-release-panel aria-label="导出材料">
+    <div className="release-workspace" data-release-tab={tab === 'publish' ? 'publish' : undefined}>
+      <div className="export-heading">
+        <h2>{exported ? '材料已导出' : plan?.publishable ? '材料已就绪' : plan ? '导出前还需处理' : '导出检查'}</h2>
+        <button type="button" disabled={locked} onClick={checkExport}>刷新状态</button>
+      </div>
+      {!workspaceId ? <p role="status">请先创建或打开工作区。</p> : null}
+      {busy && !plan && !exported ? <p role="status">正在核对案件状态…</p> : null}
+      {error ? <p className="release-error" role="alert">{error}</p> : null}
+      {message ? <p role="status">{message}</p> : null}
+      {status?.current && !exported ? <p>此案已有导出版本。再次导出会单独保存一版。</p> : null}
+      {plan?.blockers.length ? <div className="export-blockers">
+        <ul>{plan.blockers.map(item => <li key={item} data-blocker={item}>{reviewBlockerLabels[item]}</li>)}</ul>
+        {plan.blockers.some(item => item === 'OCR_SOURCE_CHANGED' || item === 'POLICY_SCAN_STALE')
+          ? <a href="#recognize" className="secondary-button step-footer-link">返回自动解析</a> : null}
+        <a href="#review" className="secondary-button step-footer-link">返回复核结果</a>
+      </div> : null}
+      {exported ? <div className="export-success" role="status">
+        <strong>导出成功</strong>
+        <p>请在案件的发布目录中打开「案件材料索引.md」查看脱敏材料。</p>
+        <p className="export-path">02_Agent脱敏材料/versions/{exported.releaseId}/</p>
+      </div> : null}
+      {exportFiles.length > 0 ? <div className="export-files">
+        <h3>{exported ? '已导出的文件' : '将导出的文件'}</h3>
+        <ul>{exportFiles.map((path, index) => <li key={path}>
+          <span>{path.startsWith('documents/') ? '脱敏文本' : '安全图片'} {index + 1}</span> <code>{path}</code>
+        </li>)}</ul>
+        <p>随附文件：案件材料索引.md、safety-report.json、manifest.json。</p>
+      </div> : null}
+      <div className="export-controls">
+        <label>复核人标识 <input value={reviewer} maxLength={64} placeholder="lawyer-001" pattern="[A-Za-z0-9._-]{1,64}"
+          onChange={event => setReviewer(event.target.value)} disabled={locked} aria-invalid={!validReviewer} /></label>
+        <button type="button" className="primary-button" disabled={locked || !plan?.publishable || !validReviewer}
+          onClick={publish}>导出已确认材料</button>
+      </div>
+      {!validReviewer ? <p className="release-error">请填写英文或数字标识，例如 lawyer-001。也可使用点、下划线和连字符。</p> : null}
+      <details className="advanced-tools" data-release-advanced><summary>高级发布与审计工具</summary>
       <nav className="release-tabs" aria-label="发布操作">
         {([['publish', '发布'], ['sign', '签署'], ['access', '授权读取'],
           ['recover', '恢复']] as const).map(([id, label]) =>
           <button key={id} type="button" aria-current={tab === id ? 'page' : undefined}
             onClick={() => { if (tab !== id) { clearRead(); setMessage(''); } setTab(id); }}>{label}</button>)}
       </nav>
-      {!workspaceId ? <p role="status">请先创建或打开工作区。</p> : null}
-      {error ? <p className="release-error" role="alert">{error}</p> : null}
-      {message ? <p role="status">{message}</p> : null}
-      {tab === 'publish' ? <div className="release-tab-panel" data-release-tab="publish">
+      {tab === 'publish' ? <div className="release-tab-panel">
         <div className="release-actions">
           <button type="button" disabled={locked} onClick={refresh}>读取发布状态</button>
-          <button type="button" className={!plan?.publishable ? 'primary-button' : undefined} disabled={locked} onClick={inspectPlan}>检查发布计划</button>
+          <button type="button" disabled={locked} onClick={inspectPlan}>检查发布计划</button>
         </div>
-        <p>当前版本：{publicationStatusLabel(status, observation)}</p>
         <p>安全检查：{plan ? plan.publishable ? '可发布' : '有阻断项' : '尚未运行'}</p>
-        {plan?.blockers.length ? <ul>{plan.blockers.map((item) =>
-          <li key={item}>{item}</li>)}</ul> : null}
         {plan?.publishable ? <details className="advanced-tools"><summary>查看待发布版本与计划摘要</summary>
           <p>待发布版本 {plan.releaseId}；计划摘要 {plan.planDigest?.slice(0, 16)}…</p></details> : null}
-        <label>复核人标识 <input value={reviewer} maxLength={64} placeholder="lawyer-001" pattern="[A-Za-z0-9._-]{1,64}"
-          onChange={(event) => setReviewer(event.target.value)} disabled={locked} /></label>
-        <small>仅限 1–64 位英文字母、数字、点、下划线或连字符；请填写实际复核人标识。</small>
-        <button type="button" className={plan?.publishable ? 'primary-button' : undefined} disabled={locked || !plan?.publishable || !reviewer.trim()}
+        <button type="button" disabled={locked || !plan?.publishable || !validReviewer}
           onClick={publish}>发布当前计划</button>
         <details className="release-rollback advanced-tools" data-release-version-tools>
           <summary>版本管理与回退（按需操作）</summary>
@@ -471,6 +534,9 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         <p>清理暂存不会删除已形成的版本目录。认领前会重新检查复核状态和候选内容。</p>
       </div>
       <p className="release-footnote">版本内容不可变；current.json 是唯一当前指针。</p>
+      </details>
+      {tab === 'publish' ? <p className="release-advanced-meta">当前版本：{publicationStatusLabel(status, observation)}</p> : null}
+      {exported ? <p className="release-advanced-meta" role="status">{`已发布版本 ${exported.releaseId}。`}</p> : null}
     </div>
   </section>;
 }

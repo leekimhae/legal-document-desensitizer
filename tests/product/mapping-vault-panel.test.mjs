@@ -93,6 +93,58 @@ const receipt = caseId => ({ schemaVersion: 1, vaultVersion: 'sensitive-vault-v1
 const success = (input, result) => ({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
 const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; };
 
+test('entering export checks once, explains blockers and refreshes before publishing the displayed safe files', async t => {
+  const { compile, mount } = await prepare(t);
+  await compile('MappingVaultPanel');
+  const { ReleasePanel } = await compile('ReleasePanel');
+  const previous = globalThis.window;
+  const releaseId = '11111111-2222-4333-8444-555555555555';
+  const file = 'documents/33333333-2222-4333-8444-555555555555.md';
+  const calls = [];
+  let blockers = ['OCR_SOURCE_CHANGED', 'PREVIEW_NOT_CONFIRMED', 'IMAGE_NOT_RENDERED'];
+  let published = false;
+  globalThis.window = { confirm: () => true, caseActions: { request: async input => {
+    calls.push(input.action);
+    return success(input, { ready: !blockers.length, contextDigest: digestA, previewDigest: digestB,
+      renderDigest: blockers.length ? null : digestA, blockers });
+  } }, caseRelease: { request: async input => {
+    calls.push(input.action);
+    const current = { releaseId, manifestSha256: digestA };
+    if (input.action === 'release.status') return success(input, { current: published ? current : null,
+      versions: published ? [releaseId] : [], unclaimed: [], issues: [] });
+    if (input.action === 'release.plan') {
+      assert.equal(input.expectedPreviewDigest, digestB);
+      return success(input, { publishable: !blockers.length, releaseId: blockers.length ? null : releaseId,
+        planDigest: blockers.length ? null : digestA, blockers, materialFiles: blockers.length ? undefined : [file] });
+    }
+    assert.equal(input.action, 'release.publish');
+    assert.equal(input.expectedPreviewDigest, digestB); assert.equal(input.planDigest, digestA);
+    assert.equal(input.reviewer, 'lawyer-001'); published = true;
+    return success(input, { current });
+  } } };
+  t.after(() => { globalThis.window = previous; });
+  const props = { workspace: { workspaceId: 'case-one' }, disabled: true, onBusyChange() {} };
+  const panel = mount(ReleasePanel, props);
+  panel.render(); await new Promise(done => setImmediate(done));
+  assert.deepEqual(calls, []);
+  panel.render({ ...props, disabled: false }); await new Promise(done => setImmediate(done));
+  let tree = panel.render();
+  assert.deepEqual(calls, ['release.status', 'review.readiness', 'release.plan']);
+  for (const code of blockers) assert.doesNotMatch(words(tree), new RegExp(code));
+  assert.match(words(tree), /返回复核结果/);
+  assert.equal(button(tree, '导出已确认材料').props.disabled, true);
+  blockers = [];
+  await button(tree, '刷新状态').props.onClick();
+  tree = panel.render();
+  assert.equal(button(tree, '导出已确认材料').props.disabled, false);
+  assert.ok(words(tree).includes(file));
+  await button(tree, '导出已确认材料').props.onClick();
+  tree = panel.render();
+  assert.ok(words(tree).includes('导出成功')); assert.ok(words(tree).includes(file));
+  assert.ok(words(tree).includes('02_Agent脱敏材料/versions/' + releaseId));
+  assert.equal(button(tree, '导出已确认材料').props.disabled, true);
+});
+
 async function drive(t, request) {
   const { compile, mount } = await prepare(t);
   const { MappingVaultPanel } = await compile('MappingVaultPanel');

@@ -45,10 +45,10 @@ import { ActivationError } from '../../shared/activation-contract.ts';
 import { foldLedger, type LedgerRow } from './idempotency-ledger.ts';
 import { PublicationLockError } from '../release/publication-lock.ts';
 import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
-import { parseRegionManifest, readRegionPage, RegionArtifactError, stageRegionProduct,
+import { parseRegionManifest, readRegionPage, RegionArtifactError, stageRegionProduct, textOnlyPageBinding,
   verifyRegionManifest } from './region-artifact-store.ts';
 import { bindCommittedPreview, readinessSourceProblem } from './review-readiness.ts';
-import type { RegionSourceFile, RegionStagePayload } from './region-input-stage.ts';
+import type { RegionSourceFile, RegionStagePayload, RegionTextInspection } from './region-input-stage.ts';
 import { recheckSafeTextPackage, verifySafeTextPackage } from '../release/safe-text-package.ts';
 import type { SafeTextPackageReference } from '../release/safe-text-package.ts';
 import { bindSafePages, type BoundSafePage } from '../release/safe-page-package.ts';
@@ -1218,18 +1218,19 @@ export function createCaseController(deps: CaseControllerDeps) {
     receipt: ReturnType<typeof sensitiveResolutionReceiptSchema.parse>) {
     const imported = await routes.inputs(workspaceId);
     const boundIds = new Set(receipt.documents.map(item => item.documentId));
-    if (boundIds.size !== receipt.documents.length || imported.length !== boundIds.size
+    if (boundIds.size === 0 || boundIds.size !== receipt.documents.length || imported.length !== boundIds.size
         || new Set(imported.map(item => item.materialId)).size !== imported.length
         || imported.some(item => !boundIds.has(item.materialId)))
       throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
     const materials: RegionStagePayload['materials'] = [];
     const caseDocuments: RegionStagePayload['caseDocuments'] = [];
     const sources: RegionSourceFile[] = [];
+    const textInspections: RegionTextInspection[] = [];
     for (const bound of receipt.documents) {
       let source: Awaited<ReturnType<RouteRecordStore['parsedTextSource']>>;
       let textLength: number | undefined;
       try {
-        source = await routes.parsedTextSource(workspaceId, bound.documentId);
+        source = await routes.parsedTextSource(workspaceId, bound.documentId, { forRegion: true });
         if (source) textLength = unicodeCodePointLength(source.material.text);
       }
       catch (error) {
@@ -1248,10 +1249,11 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (source.sourceKind === 'ocr') {
         materials.push(source.material);
         sources.push(...source.imageFiles.map(file => ({ documentId: bound.documentId, ...file })));
+      } else if ('textInspection' in source && source.textInspection) {
+        textInspections.push(source.textInspection);
       }
     }
-    if (materials.length === 0) throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
-    return { caseDocuments, materials, sources };
+    return { caseDocuments, materials, sources, textInspections };
   }
 
   async function handleRegionPlan(input: Extract<CaseRequest, { action: 'region.plan' }>) {
@@ -1261,12 +1263,12 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
       if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
       const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
-      const { materials, caseDocuments, sources } = await regionSourceInput(input.workspaceId, receipt);
+      const { materials, caseDocuments, sources, textInspections } = await regionSourceInput(input.workspaceId, receipt);
       const payload = { materials, caseDocuments, receipt, sourceKind: 'ocr-verified' as const };
       const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
         action: 'region.plan', caseRoot, caseId: input.workspaceId, input: payload,
         regionStage: { payload: { ...payload, decision: null, manualDraft: null },
-          sources },
+          sources, textInspections },
         sourceSha256: sha256(canonical({ payload })), secret: null,
       });
       return sensitiveRegionPlanSchema.parse(engine.receipt);
@@ -1275,7 +1277,7 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function regionFinalInputInLock(broker: NativePathBroker, caseRoot: string,
     workspaceId: string): Promise<{ payload: RegionStagePayload;
-      sources: RegionSourceFile[] }> {
+      sources: RegionSourceFile[]; textInspections: RegionTextInspection[] }> {
     const policy = await readPolicyInLock(broker, caseRoot, null);
     const currentPolicyDigest = sha256(canonical(policy));
     const scanned = await readCommitted(broker, caseRoot, 'scan.run');
@@ -1289,7 +1291,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
     const scan = caseScanReceiptSchema.parse(scanned.container.payload);
     const { decision } = await reviewStateInLock(broker, caseRoot, workspaceId);
-    const { materials, caseDocuments, sources } = await regionSourceInput(workspaceId, receipt);
+    const { materials, caseDocuments, sources, textInspections } = await regionSourceInput(workspaceId, receipt);
     if (!regionSourceMatchesScan(policy, scan, receipt))
       throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
     const { listing, journal, salt } = await manualSnapshotInLock(broker, caseRoot,
@@ -1304,7 +1306,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         request: null, actor: null, at: null });
     const manualDraft = sensitiveManualDraftSchema.parse(manual.draft);
     return { payload: { sourceKind: 'ocr-verified', materials, caseDocuments, receipt, decision,
-      manualDraft }, sources };
+      manualDraft }, sources, textInspections };
   }
 
   type LockedPlanCache = Map<string, FinalRegionPlan>;
@@ -1321,7 +1323,16 @@ export function createCaseController(deps: CaseControllerDeps) {
       regionStage: region, sourceSha256, secret: null,
     });
     const plan = finalRegionPlanSchema.parse(engine.receipt);
-    if (!await verifyFinalRegionPlanDigests(plan))
+    // A worker cannot turn an OCR source into a text-only plan by omitting
+    // its pages. Compare the verified projection as well as the plan hashes.
+    if (!await verifyFinalRegionPlanDigests(plan)
+        || plan.materials.length !== region.payload.materials.length
+        || plan.materials.some((material, index) => {
+          const source = region.payload.materials[index];
+          return material.documentId !== source.documentId || material.pages.length !== source.pages.length
+            || material.pages.some((page, i) => page.imageSha256 !== source.pages[i].imageSha256
+              || page.width !== source.pages[i].width || page.height !== source.pages[i].height);
+        }))
       throw new CaseRefusal('SENSITIVE_REGION_OUTPUT_INVALID');
     planCache?.set(sourceSha256, plan);
     return plan;
@@ -1454,13 +1465,15 @@ export function createCaseController(deps: CaseControllerDeps) {
         previewDigest = sha256(canonical({ unavailable: sourceProblem,
           policyDigest, scanDigest, resolutionDigest }));
       }
+      const textOnly = plan && textOnlyPageBinding(plan);
       const imageState: ReadinessFacts['imageState'] = imageArtifactInvalid ? 'stale'
+        : textOnly ? 'not-required'
         : manifest === null ? 'missing'
         : plan !== null && plan.planDigest === manifest.planDigest
           && plan.contextDigest === manifest.contextDigest ? 'current' : 'stale';
       return await deriveReadiness({ policyDigest, scanDigest, resolutionDigest,
         finalContextDigest: plan?.contextDigest ?? null, previewDigest,
-        renderDigest: manifest?.renderDigest ?? null,
+        renderDigest: imageArtifactInvalid ? null : (textOnly ?? manifest)?.renderDigest ?? null,
         expectedPreviewDigest,
         imageState, sourceProblem, planBlockers: plan?.blockers ?? [] });
   }
@@ -1558,11 +1571,11 @@ export function createCaseController(deps: CaseControllerDeps) {
       throw new EngineRefusal('SENSITIVE_RELEASE_PLAN_STALE');
     const current = await readCommitted(broker, caseRoot, 'region.render');
     if (current.kind === 'refused') throw new CaseRefusal(current.code);
-    if (current.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_OUTPUT_INVALID');
-    const manifest = await verifyRegionManifest(broker, caseRoot, current.container.payload);
-    if (manifest.workspaceId !== input.workspaceId ||
-        manifest.contextDigest !== plan.contextDigest ||
-        manifest.planDigest !== plan.planDigest)
+    const stored = current.kind === 'ok' ? await verifyRegionManifest(broker, caseRoot, current.container.payload) : null;
+    const manifest = textOnlyPageBinding(plan) ?? stored;
+    if (!manifest) throw new CaseRefusal('SENSITIVE_REGION_OUTPUT_INVALID');
+    if ((stored && stored.workspaceId !== input.workspaceId) ||
+        manifest.contextDigest !== plan.contextDigest || manifest.planDigest !== plan.planDigest)
       throw new EngineRefusal('SENSITIVE_RELEASE_PLAN_STALE');
     const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
       action: 'publish.safe-text', caseRoot, caseId: input.workspaceId,
@@ -1582,7 +1595,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (!after.publishable || after.planDigest !== plan.planDigest ||
           after.contextDigest !== plan.contextDigest)
         throw new EngineRefusal('SENSITIVE_RELEASE_PLAN_STALE');
-      await verifyRegionManifest(broker, caseRoot, current.container.payload);
+      if (current.kind === 'ok') await verifyRegionManifest(broker, caseRoot, current.container.payload);
       await recheckSafeTextPackage(broker, safeText);
       return { safeText, manifest };
     });

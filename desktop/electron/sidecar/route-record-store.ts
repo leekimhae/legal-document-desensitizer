@@ -1,6 +1,6 @@
 import { opendir,readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { ocrResultSchema } from '../../shared/ocr-contract.ts';
@@ -125,7 +125,7 @@ export class RouteRecordStore {
   }
  }
  /** Main-only scan input. A failed latest route must never revive older text. */
- async parsedTextSource(workspaceId:string,materialId:string){
+ async parsedTextSource(workspaceId:string,materialId:string,options:{forRegion?:boolean}={}){
   try{
    const inputs=await this.inputs(workspaceId),source=inputs.find(item=>item.materialId===materialId);
    if(!source)throw new SidecarError('INVALID_RESPONSE');
@@ -151,10 +151,25 @@ export class RouteRecordStore {
      }
      const markdown=byRoute.get(latest.routeJobId);
      if(!markdown)throw new SidecarError('INVALID_RESPONSE');
+     const extension=extname(source.path).toLowerCase();
+     if(options.forRegion && extension==='.pdf')
+      throw new SidecarError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+     // A logical page in a text-parser receipt says nothing about images in
+     // the original Word document or web page (including pre-Paddle cases).
+     let textInspection;
+     if(options.forRegion && extension!=='.txt'){
+      if(extension!=='.docx' && extension!=='.html' && extension!=='.htm')
+       throw new SidecarError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+      const batchId=uuidSchema.parse(basename(dirname(source.path)));
+      const file=await broker.inspect(source.path);
+      if(file.directory||file.bytes!==source.bytes)throw new SidecarError('INVALID_RESPONSE');
+      textInspection={documentId:materialId,batchId,extension,identity:file.identity,
+       bytes:source.bytes,sha256:source.sha256};
+     }
      const text=await this.readVerifiedText(broker,join(markdown.directory,'document.md'),
       {anchor:markdown.directory,anchorIdentity:markdown.directoryIdentity},markdown.bytes,markdown.sha256);
      return {sourceKind:'verified-text' as const,sourceSha256:source.sha256,jobId:markdown.jobId,routeJobId:latest.routeJobId,
-      material:{documentId:materialId,text}};
+      material:{documentId:materialId,text},...(textInspection?{textInspection}:{})};
     }finally{await broker.close();}
    });
   }catch(error){

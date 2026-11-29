@@ -238,10 +238,15 @@ export const sensitiveRegionMaterialSchema = z.strictObject({
 });
 export type SensitiveRegionMaterial = z.infer<typeof sensitiveRegionMaterialSchema>;
 
+function regionCounts(minimum: number) {
+  return {
+    materialCount: z.number().int().min(minimum).max(SENSITIVE_REGION_MAX_DOCUMENTS),
+    pageCount: z.number().int().min(minimum).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
+    blockCount: z.number().int().min(minimum).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES * SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  };
+}
 export const sensitiveRegionStatsSchema = z.strictObject({
-  materialCount: z.number().int().min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS),
-  pageCount: z.number().int().min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
-  blockCount: z.number().int().min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES * SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  ...regionCounts(1),
   occurrenceCount: z.number().int().min(0).max(20_000),
   placedOccurrenceCount: z.number().int().min(0).max(20_000),
   blockingCount: z.number().int().min(0).max(20_000),
@@ -270,7 +275,7 @@ const regionPlanStatsSchema = sensitiveRegionStatsSchema.pick({
   materialCount: true, pageCount: true, blockCount: true, occurrenceCount: true,
   placedOccurrenceCount: true, blockingCount: true, boxCount: true,
   coveredOccurrenceCount: true, plannedBoxPixelCount: true,
-});
+}).extend(regionCounts(0));
 export const sensitiveRegionPlanSchema = z.strictObject({
   regionVersion: z.literal(SENSITIVE_REGIONS_VERSION),
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
@@ -279,7 +284,7 @@ export const sensitiveRegionPlanSchema = z.strictObject({
   publishable: z.boolean(),
   refusalCode: sensitiveRegionCodeSchema.nullable(),
   blockingRowIds: z.array(sensitiveRegionRowIdSchema).max(20_000),
-  materials: z.array(regionPlanMaterialSchema).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS),
+  materials: z.array(regionPlanMaterialSchema).max(SENSITIVE_REGION_MAX_DOCUMENTS),
   regionDigest: sha,
   stats: regionPlanStatsSchema,
 }).superRefine((plan, ctx) => {

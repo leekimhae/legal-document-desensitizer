@@ -164,6 +164,7 @@ app.whenReady().then(async () => {
         await read(view, () => document.querySelector('.workflow-rail a[href="#publish"]').click());
         await until(view, () => !!document.querySelector('[data-release-panel]')
           && document.querySelector('[data-board-state]')?.textContent === '等待操作', 'publish stage');
+        await read(view, () => document.querySelector('[data-release-advanced] > summary').click());
         controls.push(await click(view, '读取发布状态'));
         controls.push(await click(view, '授权读取'));
         controls.push(await click(view, '授权读取当前版本'));

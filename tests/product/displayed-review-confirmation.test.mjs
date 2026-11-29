@@ -69,6 +69,12 @@ test('the current verified image is reused and a blocked final reading stays blo
   assert.ok(!calls.includes('region.render'));
 });
 
+test('text materials confirm the displayed digest in one click without generating a page image', async () => {
+  const { run, calls } = simulate({ plan: { ...basePlan, materials: [] }, imageExists: true });
+  assert.equal((await run()).readiness.ready, true);
+  assert.deepEqual(calls, ['region.final-plan', 'review.readiness', 'review.confirm-preview', 'review.readiness']);
+});
+
 test('a change in any displayed input stops before writing or silently approving a new version', async () => {
   for (const field of ['decisionDigest', 'resolutionDigest', 'manualDigest']) {
     const { run, calls } = simulate({ plan: { ...basePlan, [field]: sha('0') } });

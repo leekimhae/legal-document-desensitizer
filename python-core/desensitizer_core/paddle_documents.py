@@ -1,17 +1,16 @@
 """Standard-library conversion for native-text formats in the Paddle worker."""
-import codecs
 from html.parser import HTMLParser
 import re
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
 from .docx_ooxml import docx_to_html
+from .document_sources import DocumentSourceError, decode_text
 from .mineru_ocr import OcrError, MAX_ARTIFACT_BYTES
 from .ocr_quality import MAX_BLOCKS_PER_PAGE, MAX_LOGICAL_PAGE_CHARS, MAX_PAGES, MAX_TEXT_CHARS
 
 MAX_TEXT_MANIFEST = 64 * 1024**2
 _SPACE = re.compile(r'[ \r\n\t\f]+')
-_CONTROL = re.compile(r'[\x00-\x08\x0b\x0e-\x1f]')
 _HEADINGS = {f'h{i}' for i in range(1, 7)}
 _BLOCK = {'address','article','aside','blockquote','caption','dd','div','dl','dt','fieldset','figcaption',
           'figure','footer','form','header','hr','main','nav','p','pre','section','ul','ol','li'} | _HEADINGS
@@ -19,69 +18,11 @@ _HIDDEN = {'head','script','style','template','noscript','iframe','object','svg'
 _VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 
 
-class _MetaCharset(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.encodings = set()
-
-    def handle_starttag(self, tag, attrs):
-        if tag != 'meta':
-            return
-        attrs = dict(attrs)
-        name = attrs.get('charset')
-        if not name and (attrs.get('http-equiv') or '').lower() == 'content-type':
-            match = re.search(r'charset\s*=\s*["\']?([^\s;"\']+)', attrs.get('content') or '', re.I)
-            name = match.group(1) if match else None
-        if name:
-            try:
-                encoding = codecs.lookup(name.strip()).name
-            except LookupError:
-                raise OcrError('UNSUPPORTED_TEXT_ENCODING') from None
-            if encoding == 'gb2312':
-                encoding = 'gbk'
-            if encoding not in ('utf-8', 'utf-16', 'utf-16-le', 'utf-16-be', 'gb18030', 'gbk'):
-                raise OcrError('UNSUPPORTED_TEXT_ENCODING')
-            self.encodings.add(encoding)
-
-
 def _decode(data, fmt):
-    if data.startswith((b'PK\x03\x04', b'%PDF-', b'\xd0\xcf\x11\xe0')):
-        raise OcrError('DOCUMENT_CONVERSION_FAILED')
-    if data.startswith((codecs.BOM_UTF32_BE, codecs.BOM_UTF32_LE)):
-        raise OcrError('UNSUPPORTED_TEXT_ENCODING')
-    bom = None
-    for mark, name in [(codecs.BOM_UTF8,'utf-8'), (codecs.BOM_UTF16_LE,'utf-16-le'), (codecs.BOM_UTF16_BE,'utf-16-be')]:
-        if data.startswith(mark):
-            bom = name
-            data = data[len(mark):]
-            break
     try:
-        codec = bom
-        if fmt == 'html':
-            probe = _MetaCharset()
-            # The HTML encoding declaration belongs in the document preamble.
-            sample = data[:8192]
-            probe.feed(sample.decode(bom or 'latin-1', errors='ignore'))
-            declared = probe.encodings
-            if len(declared) > 1:
-                raise OcrError('UNSUPPORTED_TEXT_ENCODING')
-            if declared:
-                name = declared.pop()
-                if name.startswith('utf-16') and not bom or bom and name not in (bom, 'utf-16' if bom.startswith('utf-16') else bom):
-                    raise OcrError('UNSUPPORTED_TEXT_ENCODING')
-                codec = bom or name
-        if codec:
-            text = data.decode(codec)
-        else:
-            try:
-                text = data.decode('utf-8')
-            except UnicodeDecodeError:
-                text = data.decode('gb18030')  # GBK is a subset.
-    except UnicodeError:
-        raise OcrError('UNSUPPORTED_TEXT_ENCODING') from None
-    if _CONTROL.search(text):
-        raise OcrError('DOCUMENT_CONVERSION_FAILED')
-    return text.replace('\r\n', '\n').replace('\r', '\n')
+        return decode_text(data, fmt)
+    except DocumentSourceError as error:
+        raise OcrError(str(error)) from None
 
 
 class _Blocks(HTMLParser):

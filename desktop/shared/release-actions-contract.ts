@@ -230,6 +230,10 @@ export const releasePlanViewSchema = z.strictObject({
   provenance: z.strictObject({ sourcePlanDigest: digestSchema, indexDigest: digestSchema,
     reportDigest: digestSchema }).nullable(),
   blockers: z.array(reviewReadinessBlockerSchema).max(REVIEW_READINESS_BLOCKERS.length),
+  // Only version-scoped output names may be shown in the UI. Older clients
+  // omit this display projection; it is never a publication credential.
+  materialFiles: z.array(z.string().regex(/^(?:documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md|assets\/[a-f0-9]{64}\.png)$/u))
+    .min(1).max(PUBLISH_MAX_ENTRIES).optional(),
 }).superRefine((view, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   // "Not ready" is reported, not raised: an incomplete review is a state the
@@ -238,6 +242,8 @@ export const releasePlanViewSchema = z.strictObject({
     invalid('Publishability and blockers disagree');
   if (!blockersAreOrdered(view.blockers))
     invalid('Blockers are not in the readiness contract\u2019s order');
+  if (view.materialFiles && (!view.publishable || new Set(view.materialFiles).size !== view.materialFiles.length))
+    invalid('Only a publishable plan can list unique safe material files');
   // A plan that cannot go out has no digest to name: `planDigest` is the approval
   // handshake, and handing one out beside a blocker would be an approval with a
   // hole in it (the same reason §4.9.3 gives for recomputing at the entry).

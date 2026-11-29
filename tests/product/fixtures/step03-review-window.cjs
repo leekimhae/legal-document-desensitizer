@@ -71,8 +71,8 @@ app.whenReady().then(async () => {
   await click('.comparison-decisions button:nth-child(2)');
   await wait(count('draft', 'keep', '13600136000') + ' === 2');
   await wait("document.querySelector('[data-case-review-actions]')?.textContent.includes('已同步处理全案 3 处，本次更新 2 处。')");
-  await read("[...document.querySelectorAll('.comparison-documents button')].find(x => x.textContent === 'PDF保留段.pdf').click()");
-  await wait("document.querySelector('[data-review-paper=source]')?.textContent.includes('PDF保留段')");
+  await read("[...document.querySelectorAll('.comparison-documents button')].find(x => x.textContent === 'HTML保留段.html').click()");
+  await wait("document.querySelector('[data-review-paper=source]')?.textContent.includes('HTML保留段')");
   await wait(count('draft', 'keep', '13600136000') + ' === 1');
   await selectPhone('13600136000');
   // Give Chromium keyboard focus without activating a window on the user's desktop.

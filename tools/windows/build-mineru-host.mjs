@@ -16,6 +16,7 @@ export function mineruIntegrityInputs(rootDir = root) {
     'references/paddle/runtime-lock.json', 'references/paddle/ocr-policy.json',
     'python-core/desensitizer_core/paddle_adapter.py', 'python-core/desensitizer_core/paddle_ocr.py',
     'python-core/desensitizer_core/paddle_documents.py', 'python-core/desensitizer_core/docx_ooxml.py',
+    'python-core/desensitizer_core/document_sources.py',
     'python-core/desensitizer_core/mineru_worker.py',
     'python-core/desensitizer_core/mineru_ocr.py', 'python-core/desensitizer_core/sidecar_worker.py',
     'python-core/desensitizer_core/stdio_runtime.py',

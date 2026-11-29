@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { deflateSync } from 'node:zlib';
 import ts from 'typescript';
-import { RegionArtifactError, parseRegionManifest,
+import { RegionArtifactError, parseRegionManifest, textOnlyPageBinding,
   verifyRegionManifest } from '../../desktop/electron/case/region-artifact-store.ts';
 import { EngineRefusal } from '../../desktop/electron/case/engine-session.ts';
 import { PathError } from '../../desktop/electron/paths/native-broker.ts';
@@ -40,7 +40,7 @@ const CaseRefusal = new Function(executable('CaseRefusal') + '\nreturn CaseRefus
 const dependencyNames = ['readPolicyInLock', 'readCommitted', 'verifyRegionManifest', 'parseRegionManifest',
   'CaseRefusal', 'RegionArtifactError', 'sha256', 'canonical', 'regionFinalInputInLock',
   'finalPlanInLock', 'buildSensitivePreview', 'readinessPreviewDigest', 'EngineRefusal',
-  'readinessSourceProblem', 'deriveReadiness'];
+  'readinessSourceProblem', 'deriveReadiness', 'textOnlyPageBinding'];
 const createReadiness = new Function(...dependencyNames,
   executable('reviewReadinessInLock') + '\nreturn reviewReadinessInLock;');
 const receipt = JSON.parse(await readFile(new URL('./fixtures/preview-cleared-receipt.json', import.meta.url), 'utf8'));
@@ -69,7 +69,7 @@ const png = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), pngChunk('IHD
 
 async function fixture({ render = true, image = 'valid', workspaceId = WORKSPACE,
   inputError = null, caseRoot = CASE_ROOT } = {}) {
-  const plan = { planDigest: 'a'.repeat(64), contextDigest: 'b'.repeat(64), blockers: [] };
+  const plan = { planDigest: 'a'.repeat(64), contextDigest: 'b'.repeat(64), blockers: [], materials: [{documentId:'p1'}] };
   const caseDocuments = previewClearedDocuments.map((document, index) => ({ ...document,
     sourceKind: index === 0 ? 'ocr' : 'verified-text', sourceSha256: sha(document.text),
     routeJobId: `550e8400-e29b-41d4-a716-44665544${String(10 + index).padStart(4, '0')}`,
@@ -122,7 +122,7 @@ async function fixture({ render = true, image = 'valid', workspaceId = WORKSPACE
       previewInputs.push(documents);
       return buildSensitivePreview(documents, resolution);
     },
-    readinessPreviewDigest, EngineRefusal, readinessSourceProblem, deriveReadiness,
+    readinessPreviewDigest, EngineRefusal, readinessSourceProblem, deriveReadiness, textOnlyPageBinding,
   };
   const readiness = createReadiness(...dependencyNames.map(name => inputs[name]));
   const expected = await readinessPreviewDigest(buildSensitivePreview(previewClearedDocuments, receipt), plan.contextDigest);

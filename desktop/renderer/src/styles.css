@@ -738,7 +738,7 @@ a:focus-visible {
   }
 
   .workflow-rail ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     margin: 0;
     gap: 6px;
   }
@@ -910,10 +910,10 @@ a:focus-visible {
 .soft-cards-shell .network-signal[data-network="offline"] { color: #92590a; }
 .soft-cards-shell .workflow-rail { grid-area: auto; display: block; overflow: visible; padding: 0; color: var(--soft-ink); background: transparent; }
 .soft-cards-shell .rail-heading, .soft-cards-shell .rail-footnote { display: none; }
-.soft-cards-shell .workflow-rail ol { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; gap: 12px; }
+.soft-cards-shell .workflow-rail ol { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; gap: clamp(6px, .8vw, 12px); }
 .soft-cards-shell .workflow-rail li { min-width: 0; }
 .soft-cards-shell .workflow-rail li > a {
-  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   min-height: 64px;
   height: 100%;
@@ -926,11 +926,16 @@ a:focus-visible {
 }
 .soft-cards-shell .workflow-rail a:hover { color: var(--soft-deep); background: #fff; border-color: var(--brand-blue); }
 .soft-cards-shell .workflow-rail a[aria-current="step"] { color: #fff; background: linear-gradient(135deg, #00507d, #33779c); border-color: transparent; box-shadow: 0 4px 14px rgb(0 51 82 / 25%); }
-.soft-cards-shell .stage-index, .soft-cards-shell .workflow-rail a[aria-current="step"] .stage-index { display: block; padding: 0; color: inherit; font-size: 11px; }
-.soft-cards-shell .stage-copy { gap: 2px; }
-.soft-cards-shell .stage-copy strong { font-size: 14px; font-weight: 700; }
-.soft-cards-shell .stage-copy small { display: block; color: inherit; font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
+.soft-cards-shell .stage-index, .soft-cards-shell .workflow-rail a[aria-current="step"] .stage-index { display: block; padding: 0; color: inherit; font-size: .85em; }
+.soft-cards-shell .stage-copy { gap: 2px; white-space: nowrap; }
+.soft-cards-shell .stage-copy strong { font-size: var(--showcase-text-size); font-weight: 700; }
+.soft-cards-shell .stage-copy small { display: block; color: inherit; font-size: .85em; overflow: visible; }
 .soft-cards-shell .main-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1200px) {
+  .soft-cards-shell .main-row {
+    grid-template-columns: clamp(168px, 12vw, 220px) minmax(0, 1fr) clamp(235px, 18vw, 320px);
+  }
+}
 .soft-cards-shell .task-board { padding: 16px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow); overflow: auto; }
 .soft-cards-shell .task-board-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--soft-line); }
 .soft-cards-shell .task-board-heading h2 { margin: 0; color: var(--soft-deep); font-size: 13px; letter-spacing: 2px; }
@@ -997,9 +1002,8 @@ a:focus-visible {
 }
 @media (max-width: 960px) {
   .app-shell.soft-cards-shell { padding: 10px 12px; gap: 8px; }
-  .soft-cards-shell .workflow-rail ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .soft-cards-shell .workflow-rail ol { gap: 6px; }
   .soft-cards-shell .workflow-rail li > a { min-height: 40px; padding: 6px 12px; }
-  .soft-cards-shell .stage-copy small { display: none; }
   .soft-cards-shell .main-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; }
   .soft-cards-shell .task-board { padding: 8px 10px; }
   .soft-cards-shell .task-board-heading { margin-bottom: 6px; padding-bottom: 4px; }
@@ -1027,8 +1031,6 @@ a:focus-visible {
   .soft-cards-shell .network-signal { font-size: 10px; }
   .soft-cards-shell .workflow-rail ol { gap: 6px; }
   .soft-cards-shell .workflow-rail li > a { min-height: 36px; padding: 4px 10px; gap: 6px; }
-  .soft-cards-shell .stage-copy strong { font-size: 12px; }
-  .soft-cards-shell .stage-copy small { display: none; }
   .soft-cards-shell .main-row { gap: 6px; }
   .soft-cards-shell .task-board { padding: 6px 8px; }
   .soft-cards-shell .task-board-heading { padding-bottom: 2px; margin-bottom: 4px; }
@@ -1051,6 +1053,10 @@ a:focus-visible {
 }
 
 /* Apple soft-cards showcase polish ported cleanly onto the real desktop shell */
+@media (max-width: 760px) {
+  .soft-cards-shell .workflow-rail li > a { grid-template-columns: 1fr; justify-items: center; gap: 0; padding-inline: 2px; }
+  .soft-cards-shell .stage-copy small { display: none; }
+}
 .soft-cards-shell { --showcase-text-size: 13px; }
 [data-font="large"].soft-cards-shell { --showcase-text-size: 16px; font-size: 15px; }
 [data-font="largest"].soft-cards-shell { --showcase-text-size: 19px; font-size: 17px; }
@@ -1094,15 +1100,71 @@ a:focus-visible {
 .soft-cards-shell .case-choice:has(input:checked) { color: var(--soft-deep); background: #eaf3f8; border-color: #bcd3e0; }
 .soft-cards-shell .case-choice input { accent-color: var(--brand-blue); }
 .soft-cards-shell .case-choice small { color: var(--soft-muted); font-size: 10px; margin-left: 2px; }
-.soft-cards-shell .workspace > :is(.workspace-heading, .workspace-tools, .import-card, .advanced-tools, .stage-navigation.step-footer) {
-  max-width: 1080px;
-  margin-inline: auto;
-}
-.soft-cards-shell .workspace[data-stage="review"] > :is(.workspace-heading, .workspace-tools, .review-workbench, .stage-navigation.step-footer) {
+.soft-cards-shell .workspace > :is(.workspace-heading, .workspace-tools, .import-card, .advanced-tools, .review-workbench, .stage-navigation.step-footer) {
   width: 100%;
-  max-width: 1280px;
-  margin-inline: auto;
+  max-width: none;
+  margin-inline: 0;
 }
+.soft-cards-shell .workspace-tools .workspace-panel { max-width: none; }
+.step-guide {
+  align-self: start;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: clamp(14px, 1.25vw, 22px);
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--soft-shadow-sm);
+  font-size: var(--showcase-text-size);
+  line-height: 1.65;
+}
+.step-guide h2, .step-guide summary {
+  margin: 0;
+  font-size: 1.14em;
+  font-weight: 700;
+  color: var(--soft-deep);
+}
+.step-guide .step-guide-title { margin: 4px 0 0; color: var(--soft-muted); }
+.step-guide section { border-top: 1px solid var(--soft-line); margin-top: 1em; padding-top: .9em; }
+.step-guide h3 { margin: 0 0 .5em; font-size: 1em; font-weight: 650; }
+.step-guide :is(ol, ul) { margin: 0; padding-inline-start: 1.7em; }
+.step-guide li + li { margin-top: .45em; }
+.step-guide li::marker { color: var(--brand-blue); font-weight: 600; }
+.workspace > .step-guide { max-height: none; margin-bottom: 16px; padding: 0 16px; }
+.step-guide summary { padding-block: 10px; cursor: pointer; }
+.step-guide details[open] { padding-bottom: 16px; }
+.soft-cards-shell .artifact-restore {
+  display: grid;
+  justify-items: start;
+  gap: .85em;
+  font-size: var(--showcase-text-size);
+  overflow-wrap: anywhere;
+}
+.soft-cards-shell .artifact-restore h2 { font-size: 1.2em; }
+.artifact-restore p { margin: 0; color: var(--soft-muted); }
+.artifact-restore p[role="alert"] { color: #79252f; }
+.artifact-restore label { display: grid; width: 100%; gap: .35em; font-weight: 600; }
+.artifact-restore textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .7em .9em;
+  resize: vertical;
+  border: 1px solid var(--soft-line);
+  color: var(--soft-ink);
+  background: #fbfcfd;
+  font: inherit;
+  font-weight: 400;
+}
+.artifact-restore .restore-modes, .artifact-restore .restore-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.artifact-restore .restore-modes { padding: 3px; border-radius: 15px; background: #eef3f5; }
+.artifact-restore button { font: inherit; line-height: 1.4; padding: .45em .95em; }
+.artifact-restore .restore-modes button { border: 1px solid transparent; background: transparent; color: var(--soft-deep); }
+.artifact-restore .restore-result { display: grid; gap: .65em; width: 100%; padding-top: .9em; border-top: 1px solid var(--soft-line); }
+.artifact-restore .restore-result [data-restore-count] { color: var(--soft-deep); font-weight: 600; }
+.artifact-restore .restore-result :is([data-restore-unmatched], [data-restore-ambiguous]) { color: #86531a; }
 .review-workbench {
   padding: clamp(12px, 1.4vw, 22px);
   border: 1px solid var(--soft-line); border-radius: 18px; background: white; box-shadow: var(--soft-shadow);

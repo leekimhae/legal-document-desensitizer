@@ -27,35 +27,63 @@ async function typeValue({ js, wait }, selector, value) {
   await wait(node(selector) + '?.value === ' + JSON.stringify(value));
 }
 
-async function dragWord({ window, js }, value) {
-  // Locate the edges of the actual glyphs. Only real Chromium pointer events
-  // change the selection, which also exercises the product's mouse-up handler.
-  const point = await js('(' + function (side, phrase) {
+async function dragWord({ window, js, wait, mark }, value) {
+  mark('wait for manual selection');
+  await wait(node(toggle) + '?.disabled === false');
+  mark('locate manual glyphs');
+  const points = await js('(' + (async function (side, phrase) {
     const pane = document.querySelector(side);
-    pane.scrollIntoView({ block: 'center' });
+    const frame = () => new Promise(done => requestAnimationFrame(done));
+    pane.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    await frame();
     const walker = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT);
     for (let fragment; (fragment = walker.nextNode());) {
       const offset = fragment.textContent.indexOf(phrase);
       if (offset < 0) continue;
-      const range = document.createRange();
-      range.setStart(fragment, offset);
-      range.setEnd(fragment, offset + phrase.length);
-      const rect = range.getBoundingClientRect();
-      return [rect.left + 1, rect.right - 1, rect.top + rect.height / 2];
+      const chars = Array.from(phrase);
+      const glyph = (start, end) => {
+        const range = document.createRange();
+        range.setStart(fragment, start);
+        range.setEnd(fragment, end);
+        return range.getBoundingClientRect();
+      };
+      const first = () => glyph(offset, offset + chars[0].length);
+      const end = offset + phrase.length;
+      const last = () => glyph(end - chars.at(-1).length, end);
+      const bounds = pane.getBoundingClientRect();
+      if (first().top < bounds.top || last().bottom > bounds.bottom) {
+        pane.scrollTop += (first().top + last().bottom - bounds.top - bounds.bottom) / 2;
+      }
+      await frame();
+      // First and last glyphs can sit at opposite ends of different lines.
+      const a = first(), b = last();
+      const points = [[a.left + 1, a.top + a.height / 2], [a.right - 1, a.top + a.height / 2],
+        [b.right - 1, b.top + b.height / 2]];
+      return points.every(([x, y]) => pane.contains(document.elementFromPoint(x, y))) ? points : null;
     }
-  }.toString() + ')(' + JSON.stringify(source) + ',' + JSON.stringify(value) + ')');
-  assert.ok(point);
-  const [left, right, y] = point;
+  }).toString() + ')(' + JSON.stringify(source) + ',' + JSON.stringify(value) + ')');
+  if (!points) throw Error('MANUAL_DRAG_TARGET_UNREACHABLE');
+  const [start, middle, finish] = points;
+  mark('drag manual glyphs');
   const input = window.webContents.debugger;
   input.attach('1.3');
   try {
-    const mouse = (type, x, buttons) => input.sendCommand('Input.dispatchMouseEvent',
-      { type, x, y, buttons, button: 'left', clickCount: 1 });
-    await mouse('mousePressed', left, 1);
-    await mouse('mouseMoved', (left + right) / 2, 1);
-    await mouse('mouseMoved', right, 1);
-    await mouse('mouseReleased', right, 0);
+    const mouse = (type, [x, y], buttons, button = 'left') => input.sendCommand('Input.dispatchMouseEvent',
+      { type, x, y, buttons, button, clickCount: 1 });
+    await mouse('mouseMoved', start, 0, 'none');
+    await mouse('mousePressed', start, 1);
+    await mouse('mouseMoved', middle, 1);
+    await mouse('mouseMoved', finish, 1);
+    await mouse('mouseReleased', finish, 0);
   } finally { input.detach(); }
+  mark('check manual selection');
+  const expected = JSON.stringify(value);
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (await js(node(word) + '?.value === ' + expected)) return;
+    await new Promise(done => setTimeout(done, 25));
+  }
+  if (!await js('document.getSelection()?.toString() === ' + expected)) throw Error('MANUAL_DRAG_SELECTION_MISMATCH');
+  throw Error('MANUAL_DRAG_FORM_UNAVAILABLE');
 }
 
 
@@ -107,12 +135,12 @@ async function exercise(io) {
   await typeValue(io, '.comparison-alias input', edited);
   await click('.comparison-alias button');
   await wait(text(draft + ' button[data-state=edit]') + ' === ' + JSON.stringify(edited));
-  mark('drag name');
   await dragWord(io, '梁汉');
-  await wait(node(word) + "?.value === '梁汉'");
   assert.equal(await js(node('[data-review-manual-category]') + '.value'), 'name');
+  mark('apply selected manual rule');
   await click(add);
   await wait(text(draft) + " && !" + text(draft) + ".includes('梁汉')");
+  mark('verify selected rule across materials');
   const firstRule = await ask('caseActions', 'manual.state');
   assert.equal(firstRule.stats.hitCount, 2);
   const alias = firstRule.rules.find(rule => rule.inForce).token;

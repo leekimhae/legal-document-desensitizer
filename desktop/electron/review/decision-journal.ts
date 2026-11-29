@@ -25,7 +25,7 @@ import {
   type SensitiveDecisionJournal, type SensitiveDecisionView, type SensitiveDecisionKind,
 } from '../../shared/decision-contract.ts';
 import { SENSITIVE_REVIEW_RISKS, SENSITIVE_REVIEW_VERSION } from '../../shared/review-contract.ts';
-import { matchingReviewRows, matchingDecisionChanges } from '../../shared/review-matching.ts';
+import { matchingReviewRows, matchingDecisionChanges, type DecisionChange } from '../../shared/review-matching.ts';
 
 export interface DecisionRow {
   rowId: string; documentId: string; categoryId: string; text: string; risk: string;
@@ -232,14 +232,7 @@ function mergesOf(raw: Record<string, string> | null | undefined): Record<string
 // indistinguishable from "the write failed".
 export function appendDecision(journal: unknown, listing: unknown, salt: unknown, input: DecisionInput,
   declaredMerges?: Record<string, string> | null, scope?: 'single' | 'matching'): SensitiveDecisionJournal {
-  const parsed = parseDecisionJournal(journal);
-  // A v1 trail is verified, preserved, and frozen. Its next act begins v2.
-  const current = parsed.decisionsVersion === SENSITIVE_DECISIONS_V1
-    ? parseDecisionJournal({ decisionsVersion: SENSITIVE_DECISIONS_VERSION,
-      resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint,
-      legacyHeaderPresent: true, legacyRecordCount: parsed.records.length, records: parsed.records })
-    : parsed;
-  if (current.decisionsVersion !== SENSITIVE_DECISIONS_VERSION) throw new SensitiveDecisionError();
+  const current = parseDecisionJournal(journal);
   if (decisionSaltFingerprint(salt) !== current.saltFingerprint) throw new SensitiveDecisionError();
   const { rowId, actor, at } = input;
   const kind = input.kind;
@@ -276,7 +269,7 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
   const related = new Set(scope ? matchingReviewRows(rows, rowId).map(member => member.rowId) : [rowId]);
   const changes = scope === 'matching'
     ? matchingDecisionChanges(rows, view.entries, rowId, kind as SensitiveDecisionKind, token)
-    : [{ rowId, kind, token, revokes }];
+    : [{ rowId, kind: kind as SensitiveDecisionKind, token, revokes }];
   if (!changes.length) return current;
   if (kind === 'confirm' || kind === 'edit') {
     const proposed = kind === 'confirm' ? row.suggestedToken : token;
@@ -290,6 +283,13 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
         throw new SensitiveDecisionError('SENSITIVE_DECISION_TOKEN_CONFLICT');
     }
   }
+  return appendValidatedDecisionChanges(current, listing, salt, rows, changes, actor, at);
+}
+
+/** Encode the changes already authorized by a single decision or a complete
+ * batch plan. Neither caller mutates the journal until the entire act agrees. */
+export function appendValidatedDecisionChanges(current: SensitiveDecisionJournal, listing: unknown, salt: unknown,
+  rows: DecisionRow[], changes: DecisionChange[], actor: string, at: string): SensitiveDecisionJournal {
   if (current.records.length + changes.length > SENSITIVE_DECISION_MAX_RECORDS) throw new SensitiveDecisionError();
   const byId = new Map(rows.map(member => [member.rowId, member]));
   const contextDigest = contextDigestsFor(rows);
@@ -305,7 +305,10 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
     record.digest = decisionRecordDigest(record);
     records.push(record);
   }
-  return parseDecisionJournal({ ...current, records });
+  const header = current.decisionsVersion === SENSITIVE_DECISIONS_V1
+    ? { ...current, decisionsVersion: SENSITIVE_DECISIONS_VERSION, legacyHeaderPresent: true,
+      legacyRecordCount: current.records.length } : current;
+  return parseDecisionJournal({ ...header, records });
 }
 
 // The trail as a state a reader can act on, with every binding checked: every

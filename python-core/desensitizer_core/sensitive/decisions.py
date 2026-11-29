@@ -506,18 +506,26 @@ def decide(journal, listing, salt, row_id, kind, actor, at, token=None, revokes=
             if (same_entity and other_token != proposed) or (not same_entity and other_token == proposed):
                 raise DecisionError('SENSITIVE_DECISION_TOKEN_CONFLICT')
 
-    seq = len(current['records']) + 1
-    if seq > MAX_RECORDS:
+    return _append_validated_changes(current, listing, salt, rows, [(row_id, kind, token, revokes)], actor, at)
+
+
+def _append_validated_changes(current, listing, salt, rows, changes, actor, at):
+    """Encode the final changes validated by decide or by a complete batch plan."""
+    records = list(current['records'])
+    if len(records) + len(changes) > MAX_RECORDS:
         raise DecisionError()
-    record = {'seq': seq, 'rowId': row_id, 'kind': kind, 'actor': actor, 'at': at,
-              'token': token if kind == 'edit' else None,
-              'revokes': revokes if kind == REVOKE_KIND else None,
-              'valueDigest': _bound_value_digest(salt, row, listing),
-              'contextDigest': context_digest(rows, row, kind, token),
-              'previousDigest': current['records'][-1]['digest'] if current['records'] else None,
-              'digest': None}
-    record['digest'] = _record_digest(record)
-    _record_of(record, seq, record['previousDigest'], 'SENSITIVE_DECISION_INPUT_INVALID')
+    by_id = {row['rowId']: row for row in rows}
+    for row_id, kind, token, revokes in changes:
+        row = by_id[row_id]
+        seq = len(records) + 1
+        record = {'seq': seq, 'rowId': row_id, 'kind': kind, 'actor': actor, 'at': at,
+                  'token': token, 'revokes': revokes,
+                  'valueDigest': _bound_value_digest(salt, row, listing),
+                  'contextDigest': context_digest(rows, row, kind, token),
+                  'previousDigest': records[-1]['digest'] if records else None, 'digest': None}
+        record['digest'] = _record_digest(record)
+        _record_of(record, seq, record['previousDigest'], 'SENSITIVE_DECISION_INPUT_INVALID')
+        records.append(record)
     legacy_count = (len(current['records']) if current['decisionsVersion'] == LEGACY_DECISIONS_VERSION
                     else current['legacyRecordCount'])
     return {'decisionsVersion': DECISIONS_VERSION, 'resolutionVersion': current['resolutionVersion'],
@@ -525,7 +533,7 @@ def decide(journal, listing, salt, row_id, kind, actor, at, token=None, revokes=
             'legacyHeaderPresent': (current['decisionsVersion'] == LEGACY_DECISIONS_VERSION or
                                     current['legacyHeaderPresent']),
             'legacyRecordCount': legacy_count,
-            'records': list(current['records']) + [record]}
+            'records': records}
 
 
 def replay(journal, listing, salt):

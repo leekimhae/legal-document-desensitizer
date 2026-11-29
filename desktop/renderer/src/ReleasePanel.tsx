@@ -102,8 +102,8 @@ function actionMessage(cause: unknown): string {
   return userMessage && !/[A-Z_]{3,}/u.test(userMessage) ? userMessage : '未能完成操作，请刷新状态后重试。';
 }
 
-export function ReleasePanel({ workspace, disabled, onBusyChange }: {
-  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
+export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery = false }: {
+  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void; openRecovery?: boolean;
 }): React.JSX.Element {
   const workspaceId = workspace?.workspaceId;
   const current = useRef(workspaceId);
@@ -114,6 +114,8 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [busy, setBusy] = useState(false);
   const [mappingBusy, setMappingBusy] = useState(false);
   const [tab, setTab] = useState<Tab>('publish');
+  const advancedTools = useRef<HTMLDetailsElement>(null);
+  const recoveryHeading = useRef<HTMLHeadingElement>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [observation, setObservation] = useState<PublicationObservation>('unread');
   const [readiness, setReadiness] = useState<Readiness | null>(null);
@@ -174,6 +176,14 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
     setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');
     setExported(null); setReviewer('lawyer-001'); setTab('publish');
   }, [workspaceId]);
+
+  useEffect(() => {
+    if (!openRecovery) return;
+    setTab('recover');
+    if (advancedTools.current) advancedTools.current.open = true;
+    const frame = requestAnimationFrame(() => recoveryHeading.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [openRecovery, workspaceId]);
 
   async function perform(work: (id: string) => Promise<void>) {
     if (locked || !workspaceId || running.current) return;
@@ -419,7 +429,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
           onClick={publish}>导出已确认材料</button>
       </div>
       {!validReviewer ? <p className="release-error">请填写英文或数字标识，例如 lawyer-001。也可使用点、下划线和连字符。</p> : null}
-      <details className="advanced-tools" data-release-advanced><summary>高级发布与审计工具</summary>
+      <details className="advanced-tools" data-release-advanced ref={advancedTools}><summary>高级发布与审计工具</summary>
       <nav className="release-tabs" aria-label="发布操作">
         {([['publish', '发布'], ['sign', '签署'], ['access', '授权读取'],
           ['recover', '恢复']] as const).map(([id, label]) =>
@@ -502,7 +512,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
           <div key={claim}><dt>{label}</dt><dd>{auditVerification.claims[claim] === null ? '未检查' : auditVerification.claims[claim] ? '通过' : '拒绝'}</dd></div>)}</dl>
           {auditVerification.issues.length ? <ul>{auditVerification.issues.map(issue => <li key={issue}>{issue}</li>)}</ul> : null}
         </> : null}
-        <h3>恢复内部映射</h3>
+        <h3 ref={recoveryHeading} tabIndex={-1}>恢复内部映射</h3>
         <p>恢复文件含明文，仅供律师在案件内部使用。</p>
         <button type="button" disabled={locked || !!recoveryGrant} onClick={warnRecovery}>读取恢复警示</button>
         {recoveryWarning ? <>

@@ -101,7 +101,7 @@ export const sensitiveBatchRequestSchema = z.strictObject({
   if ((request.method === 'token') !== (request.token !== null))
     invalid('A named token is carried exactly by the method that names one');
   if (request.kind === SENSITIVE_BATCH_MERGE_KIND
-    && (request.axis !== 'entity' || request.values.length !== 2 || request.method !== 'token'))
+    && (request.axis !== 'entity' || request.values.length < 2 || request.method !== 'token'))
     invalid('A merge needs two distinct entities and one shared token');
 });
 export type SensitiveBatchRequest = z.infer<typeof sensitiveBatchRequestSchema>;
@@ -133,7 +133,7 @@ export const sensitiveBatchRecordSchema = z.strictObject({
   if (new Set(record.values).size !== record.values.length)
     invalid('A repeated value is not a way of saying it once');
   if (record.kind === SENSITIVE_BATCH_MERGE_KIND
-    && (record.axis !== 'entity' || record.values.length !== 2 || record.method !== 'token'))
+    && (record.axis !== 'entity' || record.values.length < 2 || record.method !== 'token'))
     invalid('A merge needs two distinct entities and one shared token');
   if (record.batchId !== `batch-${String(record.seq).padStart(6, '0')}`)
     invalid('A batch is named by its place in the ledger');

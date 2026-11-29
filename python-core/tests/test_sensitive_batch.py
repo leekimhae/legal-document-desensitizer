@@ -140,6 +140,24 @@ class RequestTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
+    def test_three_confirmed_aliases_and_later_merge_of_an_existing_group(self):
+        case = Fixture()
+        ordinals = [1, 2, 3, 1, 2, 4, 4]
+        for row, ordinal in zip(case.rows, ordinals):
+            row.update(categoryId='organization', entityId=f'organization-{ordinal}',
+                       suggestedToken=f'【企业{ordinal}】', text=f'合成企业{ordinal}')
+        case.apply(request(axis='category', values=['organization']))
+        def combine(ids, token):
+            return case.apply(request(kind='merge', method='token', axis='entity',
+                                      values=[f'organization-{i}' for i in ids], token=token))
+        self.assertEqual(combine([2, 1, 3], '【客户88】')['selectedCount'], 5)
+        self.assertEqual(len(case.ledger['records']), 2)
+        self.assertEqual(combine([4, 1], '【企业4】')['selectedCount'], 7)
+        self.assertEqual(len(set(e['token'] for e in decisions.replay(
+            case.trail, case.listing, SALT)['entries'])), 1)
+        self.assertEqual(batch.replay_batches(case.ledger, case.trail)['mergedGroups'],
+                         [{'into': 'organization-4', 'from': [f'organization-{i}' for i in range(1, 5)]}])
+
     def setUp(self):
         self.case = Fixture()
 

@@ -8,6 +8,7 @@ import { installWorkspaceIpc, nativeWorkspaceController } from './workspace/regi
 import type { WorkspaceController } from './workspace/workspace-controller.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { installCaseIpc, nativeCaseChannel, type CaseChannel } from './case/register.ts';
+import { installArtifactRestoreIpc } from './restore/register.ts';
 import type { CaseChannelOptions } from './case/case-controller.ts';
 import { installReleaseIpc, nativeReleaseChannel, type ReleaseChannel } from './release/register.ts';
 
@@ -77,6 +78,7 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
   installWindowIpc(window.webContents, trustedUrl, options.statusProvider);
   installWorkspaceIpc(window, trustedUrl, workspace, channel.session);
   installCaseIpc(window, trustedUrl, channel);
+  installArtifactRestoreIpc(window, trustedUrl, channel, store);
   installReleaseIpc(window, trustedUrl, release);
   if (developmentUrl) {
     void window.loadURL(developmentUrl);

@@ -1,24 +1,21 @@
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import electronPath from 'electron';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const artifacts = join(root, 'artifacts/T01.4');
-const evidence = join(artifacts, 'shell-acceptance.json');
-const filenames = ['workbench-1366x768.png', 'task-running-1366x768.png', 'error-1366x768.png',
-  'error-960x640.png', 'publish-1920x1080.png', 'render-error-1366x768.png', 'shell-acceptance.json', 'shell-acceptance.json.tmp'];
+const artifacts = resolve(process.env.SHELL_EVIDENCE_DIR ?? join(root, 'artifacts/T01.4-five-step'));
 
 async function run() {
   const smoke = await mkdtemp(join(root, '.t01.4-smoke-'));
   const relativeSmoke = relative(root, resolve(smoke));
   if (isAbsolute(relativeSmoke) || !/^\.t01\.4-smoke-[a-zA-Z0-9]+$/.test(relativeSmoke)) throw new Error('Unexpected acceptance temporary directory');
-  let passed = false;
+  const runArtifacts = join(smoke, 'evidence');
   try {
-    for (const name of filenames) await rm(join(artifacts, name), { force: true });
     await new Promise((resolveRun, rejectRun) => {
       const env = { ...process.env };
+      env.SHELL_EVIDENCE_DIR = runArtifacts;
       env.LOCALAPPDATA = join(smoke,'local-app-data');
       delete env.ELECTRON_RENDERER_URL;
       delete env.ELECTRON_RUN_AS_NODE;
@@ -37,14 +34,16 @@ async function run() {
         else resolveRun();
       });
     });
-    const result = JSON.parse(await readFile(evidence, 'utf8'));
-    if (result.task !== 'T01.4' || result.status !== 'passed' || Object.values(result.checks).some((value) => value !== true)) throw new Error('Incomplete shell acceptance');
-    passed = true;
+    const receipt = 'shell-acceptance.json';
+    const result = JSON.parse(await readFile(join(runArtifacts, receipt), 'utf8'));
+    if (result.task !== 'T01.4' || result.status !== 'passed' || !result.checks.fiveStagesAndPrerequisites
+      || Object.values(result.checks).some((value) => value !== true)) throw new Error('Incomplete shell acceptance');
+    await mkdir(artifacts, { recursive: true });
+    for (const { file } of result.screenshots) await copyFile(join(runArtifacts, file), join(artifacts, file));
+    await copyFile(join(runArtifacts, receipt), join(artifacts, receipt));
     console.log(JSON.stringify(result));
   } finally {
     await rm(smoke, { recursive: true, force: true });
-    await rm(`${evidence}.tmp`, { force: true });
-    if (!passed) for (const name of filenames) await rm(join(artifacts, name), { force: true });
   }
 }
 run().catch((error) => { console.error(error); process.exitCode = 1; });

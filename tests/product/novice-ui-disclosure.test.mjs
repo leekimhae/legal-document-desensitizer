@@ -3,8 +3,11 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { stages } from '../../desktop/renderer/src/shell-model.ts';
 const source = name => readFile(`desktop/renderer/src/${name}`, 'utf8');
-test('novice navigation names the four user actions without executing them', () => {
-  assert.deepEqual(stages.map(stage => stage.label), ['添加材料', '自动解析', '复核结果', '导出材料']);
+test('novice navigation names all five actions and distinguishes export from local restoration', () => {
+  assert.deepEqual(stages.map(stage => [stage.label, stage.note]), [
+    ['添加材料', '导入案件文件'], ['自动解析', '本机离线解析'], ['复核结果', '逐项确认替换'],
+    ['导出材料', '受控发布成果'], ['产物复敏', '还原真实信息'],
+  ]);
   assert.match(stages[1].description, /本地离线 PaddleOCR/);
 });
 test('review keeps the final preview path visible while manual additions are optional and mounted', async () => {

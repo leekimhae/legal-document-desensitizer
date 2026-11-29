@@ -10,10 +10,12 @@ import type { StatusHandler } from './ipc/dispatcher.ts';
 import { IPC_CHANNELS } from '../shared/ipc-contract.ts';
 
 const root = resolve(__dirname, '../..');
-const artifacts = join(root, 'artifacts/T01.4');
+const artifacts = process.env.SHELL_EVIDENCE_DIR ?? join(root, 'artifacts/T01.4-five-step');
 const sources = [
   'desktop/renderer/src/App.tsx', 'desktop/renderer/src/main.tsx', 'desktop/renderer/src/styles.css',
   'desktop/renderer/src/shell-model.ts', 'desktop/renderer/src/status-task.ts',
+  'desktop/renderer/src/StepGuide.tsx', 'desktop/renderer/src/ReleasePanel.tsx',
+  'desktop/renderer/src/ArtifactRestorePanel.tsx',
   'desktop/renderer/src/StatusPanel.tsx', 'desktop/renderer/src/ErrorNotice.tsx', 'desktop/renderer/src/ipc.ts',
   'desktop/shared/ipc-client.ts', 'desktop/shared/ipc-contract.ts', 'desktop/electron/window.ts',
   'desktop/electron/shell-acceptance.ts', 'desktop/renderer/src/acceptance/error-boundary.tsx',
@@ -41,11 +43,18 @@ async function loaded(window: BrowserWindow, label = 'workbench'): Promise<void>
 }
 const click = (window: BrowserWindow, selector: string) => execute(window, `document.querySelector(${JSON.stringify(selector)}).click(); true`);
 const phase = (window: BrowserWindow, value: string, timeout = 3000) => until(window, `document.querySelector('[data-task-phase]')?.dataset.taskPhase === ${JSON.stringify(value)}`, timeout);
-const route = (window: BrowserWindow, id: string) => until(window, id === 'review'
-  ? `!!document.querySelector('[data-panel="review"]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href') === '#review'`
-  : id === 'publish'
-    ? `!!document.querySelector('[data-release-panel]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href') === '#publish'`
-  : `document.querySelector('[data-stage]')?.dataset.stage === ${JSON.stringify(id)}`);
+const stages = [
+  { id: 'import', panel: '[data-import-state]', actions: '[data-import-state] button', prerequisite: '请先在上方创建或打开工作区' },
+  { id: 'recognize', panel: '.recognition-panel', actions: '.recognition-panel button, [data-case-recognition] button', prerequisite: '请先创建或打开工作区' },
+  { id: 'review', panel: '[data-panel="review"]', actions: '[data-panel="review"] button, [data-manual-workbench] button, [data-region-plan] button', prerequisite: '请先打开案件' },
+  { id: 'publish', panel: '[data-release-panel]', actions: '.release-tab-panel button, .export-heading button, .export-controls button', prerequisite: '请先创建或打开工作区' },
+  { id: 'restore', panel: '[data-artifact-restore]', actions: '[data-restore-input], [data-action="restore-text"]', prerequisite: '请先打开这份产物对应的案件' },
+] as const;
+type StageId = typeof stages[number]['id'];
+const route = (window: BrowserWindow, id: StageId) => until(window, `
+  document.querySelector('main[data-stage]')?.dataset.stage === ${JSON.stringify(id)} &&
+  document.querySelector('.workflow-rail [aria-current="step"]')?.getAttribute('href') === '#${id}' &&
+  !!document.querySelector(${JSON.stringify(stages.find(stage => stage.id === id)?.panel)})`);
 async function paint(window: BrowserWindow): Promise<void> {
   await execute(window, 'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
 }
@@ -107,7 +116,9 @@ async function run(): Promise<void> {
     assert.equal(await execute(window, `document.activeElement?.id === 'workspace-main' && location.hash === ''`), true);
     const reload = loaded(window); window.reload(); await reload; await phase(window, 'idle');
     window.webContents.focus();
-    await key('Tab'); await key('Tab'); await key('Tab'); await key('Enter');
+    for (let tabs = 0; tabs < 10 && !(await execute(window, `document.activeElement?.matches('.workflow-rail a[href="#recognize"]')`)); tabs++) await key('Tab');
+    assert.equal(await execute(window, `document.activeElement?.matches('.workflow-rail a[href="#recognize"]')`), true);
+    await key('Enter');
     await route(window, 'recognize');
     // The stage DOM commits before App's focus effect. Observe that effect
     // within the existing bounded wait rather than racing it from Main.
@@ -122,33 +133,28 @@ async function run(): Promise<void> {
     assert.equal(await execute(window, `document.activeElement?.tagName === 'H1'`), true);
     checks.keyboardSkipAndNavigation = true;
 
-    // Recognition and review render their own panels. Check the prerequisite
-    // stated by each real panel and all review actions while no case is open.
-    const prerequisites: Record<string, string> = {
-      import: '请先创建或打开工作区', recognize: '请先创建或打开工作区',
-      review: '尚未打开案件，本页没有可读取的内容', publish: '请先创建或打开工作区',
-    };
-    for (const id of ['import', 'recognize', 'review', 'publish']) {
-      await click(window, `nav a[href="#${id}"]`);
+    assert.deepEqual(await execute(window, `[...document.querySelectorAll('.workflow-rail nav a')].map(link => link.hash.slice(1))`),
+      stages.map(stage => stage.id));
+    for (const { id, panel, actions, prerequisite } of stages) {
+      await click(window, `.workflow-rail a[href="#${id}"]`);
       await route(window, id);
-      const stage = await execute(window, `(() => {
-        const current = document.querySelectorAll('nav a[aria-current="step"]');
-        if (current.length !== 1 || current[0].getAttribute('href') !== '#${id}') return 'navigation';
-        const card = document.querySelector('${id}' === 'review' ? '[data-panel="review"]'
-          : '${id}' === 'publish' ? '[data-release-panel]' : '[data-stage="${id}"]');
-        if (!card) return 'stage-card';
-        const actions = '${id}' === 'review'
-          ? document.querySelectorAll('[data-panel="review"] button, [data-manual-workbench] button, [data-region-plan] button')
-          : '${id}' === 'publish' ? card.querySelectorAll('.release-tab-panel button')
-          : card.querySelectorAll('button');
-        if ([...actions].some((button) => !button.disabled)) return 'unlocked-action';
-        const tagged = document.querySelector('#stage-prerequisite');
-        const statement = ['recognize', 'review', 'publish'].includes('${id}') ? card.textContent ?? '' : tagged?.textContent ?? '';
-        return statement.includes('${prerequisites[id]}') ? 'ok' : 'prerequisite';
-      })()`);
-      assert.equal(stage, 'ok', `stage ${id} must be current, state its unmet prerequisite and expose no unlocked action`);
+      assert.equal(await execute(window, `document.querySelectorAll('.workflow-rail [aria-current="step"]').length`), 1);
+      assert.ok(await execute(window, `document.querySelector(${JSON.stringify(panel)}).innerText.includes(${JSON.stringify(prerequisite)})`), `${id}: missing prerequisite`);
+      const locked = await execute(window, `[...document.querySelectorAll(${JSON.stringify(actions)})].map(action => action.disabled)`);
+      if (id !== 'review') assert.ok(locked.length, `${id}: missing action`);
+      assert.ok(locked.every((disabled: boolean) => disabled), `${id}: an action was enabled with no open case`);
     }
-    checks.fourStagesAndPrerequisites = true;
+    assert.equal(await execute(window, `!!document.querySelector('[data-release-panel], [data-action="next-stage"]')`), false);
+    await click(window, '[data-action="restore-file-mode"]');
+    await until(window, `document.querySelector('[data-action="restore-file"]')?.disabled === true`);
+    await click(window, '[data-action="restore-text-mode"]');
+    await until(window, `document.querySelector('[data-restore-input]')?.disabled === true`);
+    await capture(window, 'restore-1366x768.png', 1366, 768);
+    await click(window, '[data-action="previous-stage"]'); await route(window, 'publish');
+    assert.equal(await execute(window, `!!document.querySelector('[data-artifact-restore]')`), false);
+    await click(window, '[data-action="next-stage"]'); await route(window, 'restore');
+    await click(window, '[data-action="previous-stage"]'); await route(window, 'publish');
+    checks.fiveStagesAndPrerequisites = true;
     await click(window, '[data-action="previous-stage"]'); await route(window, 'review');
     await execute(window, 'history.back(); true'); await route(window, 'publish');
     await execute(window, 'history.forward(); true'); await route(window, 'review');
@@ -162,9 +168,10 @@ async function run(): Promise<void> {
     await execute(window, 'document.activeElement?.blur(); true');
     await capture(window, 'workbench-1366x768.png', 1366, 768);
 
+    await click(window, '[data-status-tools] > summary');
     await click(window, '[data-action="check-status"]'); await phase(window, 'succeeded');
     assert.equal(calls, 1);
-    assert.equal(await execute(window, `document.body.innerText.includes('桌面 IPC 连接正常') && document.body.innerText.includes('核心运行时：尚未连接')`), true);
+    assert.equal(await execute(window, `document.querySelector('[data-task-phase]').innerText.includes('桌面 IPC 连接正常；未执行材料处理。')`), true);
     checks.realStatusSuccess = true;
     behavior = 'slow';
     await click(window, '[data-action="check-status"]'); await phase(window, 'running');
@@ -223,7 +230,7 @@ async function run(): Promise<void> {
     await until(window, `document.querySelector('[data-network]')?.dataset.network === 'offline'`);
     await click(window, '[data-action="check-status"]'); await phase(window, 'succeeded');
     await click(window, 'nav a[href="#publish"]'); await route(window, 'publish');
-    assert.equal(await execute(window, `document.body.innerText.includes('离线工作模式') && document.body.innerText.includes('系统网络已断开')`), true);
+    assert.equal(await execute(window, `document.querySelector('[data-network]').innerText.includes('离线工作模式') && document.querySelector('[data-network]').title.includes('系统网络已断开')`), true);
     await execute(window, `Object.defineProperty(navigator, 'onLine', {value:true, configurable:true}); dispatchEvent(new Event('online')); true`);
     await until(window, `document.querySelector('[data-network]')?.dataset.network === 'online'`);
     await execute(window, `delete navigator.onLine; dispatchEvent(new Event('online')); true`);

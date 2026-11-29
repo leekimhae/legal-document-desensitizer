@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "task": "T01.4",
+  "status": "passed",
+  "capturedAt": "2026-11-29T09:55:12.977Z",
+  "runtime": {
+    "electron": "44.1.1",
+    "node": "24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "checks": {
+    "keyboardSkipAndNavigation": true,
+    "fiveStagesAndPrerequisites": true,
+    "historyAndReload": true,
+    "unknownRouteSafe": true,
+    "realStatusSuccess": true,
+    "runningPersistsAcrossNavigation": true,
+    "cancelReachesMain": true,
+    "timeoutReachesMain": true,
+    "dismissRestoresFocus": true,
+    "safeErrorAndRetry": true,
+    "offlineSignalAndLocalOperation": true,
+    "responsiveWindows": true,
+    "transportError": true,
+    "noUnexpectedRendererErrors": true,
+    "renderBoundaryAndRecovery": true
+  },
+  "sourceSha256": {
+    "desktop/renderer/src/App.tsx": "f31a2854d77206be55d6ecf7bf635283a8be6cfa17b2c1e4b5410e97df7d0088",
+    "desktop/renderer/src/main.tsx": "fb37dfa2a3b88feffa4dd3d412502aed9f34e873897f8377c211dfa8012d1844",
+    "desktop/renderer/src/styles.css": "339253da01fb7d5589f3c2350d8211f5e2f4d0dd3dad8d099db867d8c40db98a",
+    "desktop/renderer/src/shell-model.ts": "afd8818cca4ba161d7ff069f1c26b9b42172e6af54b97ba8db447a13e9bf073d",
+    "desktop/renderer/src/status-task.ts": "74d3063d86f4c50d4a9057da9b9c35fb7df8e0e8da8d823f550b56a426736e1a",
+    "desktop/renderer/src/StepGuide.tsx": "ec08b7363000f0a3d6c501af268f2c99499e0fae3091a2413d03dbf01cd9fb1c",
+    "desktop/renderer/src/ReleasePanel.tsx": "9646411d63e2b00ada60bd4ece6b9349bb4ee22f06f174acccfdefaa89fb5207",
+    "desktop/renderer/src/ArtifactRestorePanel.tsx": "45cd145bd94fc3eb1076a55a27256bff117e97f33164f8ace20713767f74d163",
+    "desktop/renderer/src/StatusPanel.tsx": "d2cb117fafe526fdc7b410de07b428891e1008521f493c55b1210200047fe889",
+    "desktop/renderer/src/ErrorNotice.tsx": "b906713a198d90771890f6f205b05d46b6c89096c395a701a2719ea53db5e3d7",
+    "desktop/renderer/src/ipc.ts": "30fe5264c78084dcc2c134de7d6c99242ad2c13e051412eeb1e52f3ebf058e08",
+    "desktop/shared/ipc-client.ts": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+    "desktop/shared/ipc-contract.ts": "378bb10ab78cc2b664949207c418e958cd851ce9a58ee8b6cd37ffe589d2764b",
+    "desktop/electron/window.ts": "34bf3a54ba348c04d9a6202dd01038fcc1f659a2b8122f15821645738d704cd4",
+    "desktop/electron/shell-acceptance.ts": "f069947d394323a8eb98a04abd16e1992f4e6fa6908091811604f85fd2cb22b7",
+    "desktop/renderer/src/acceptance/error-boundary.tsx": "5641da0e6628916fc5df2a06b05abb23da5f1aa1268e3726e6589247cca392fd",
+    "desktop/renderer/error-boundary-acceptance.html": "1418af2b702f7606e27a202c1d4728510e575d9a63108c7a2f0ed997eb773fda",
+    "desktop/electron.vite.config.ts": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+    "tools/acceptance/run-shell-window.mjs": "7b17bfb0740fcadc418ac65c9667cf44e63ea501c559014de83016ef9fd8a75d",
+    "tools/acceptance/shell-index.js": "8795759b5138b91df99d6004f769097ed1481806afc2acdad4a5b4258e5dea94",
+    "package.json": "f392786004ae92e6ca010bb419987000d01246d58549322c614bd5d49c85c2eb",
+    "pnpm-lock.yaml": "a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7"
+  },
+  "screenshots": [
+    {
+      "file": "restore-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 202975,
+      "sha256": "7ddf31c4498250ec799a8663c02d505a359c1b250f5b1d15c9edfca8b64b75d6"
+    },
+    {
+      "file": "workbench-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 205883,
+      "sha256": "01884834c615a7013b1e0d89a7f2d25fcf042c7eaa11aefaa8b0540c11f155c6"
+    },
+    {
+      "file": "task-running-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 206709,
+      "sha256": "7c4ae9aef9dde949c81b036eb7805dcd90524625c55f9748abb68cd19125852b"
+    },
+    {
+      "file": "error-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 191398,
+      "sha256": "f012bb82823f8ab5b881f9fcffa79277179e9c20b0d3f8950bb82e7a02d20d6b"
+    },
+    {
+      "file": "error-960x640.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 103999,
+      "sha256": "f98319bcccbce1edd4904465de2826ba44441bdb54632204eb5f8a5463d6b50b"
+    },
+    {
+      "file": "publish-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 306685,
+      "sha256": "c8073b82ba65779d1e9b4a1b460fb874e2790abc10af4b94bad49c05f47e6243"
+    },
+    {
+      "file": "render-error-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 15874,
+      "sha256": "62c84f5db53f0e9debcd036febbd1644840bc3ab521cc59c514d33a20de1cac5"
+    }
+  ],
+  "networkTest": "Renderer navigator.onLine and online/offline events simulated; no OS disconnection or Internet probe.",
+  "renderBoundaryTest": "Separate acceptance renderer imports the production ErrorBoundary; no product debug hooks."
+}

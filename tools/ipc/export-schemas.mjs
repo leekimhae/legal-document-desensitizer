@@ -8,6 +8,7 @@ import { configurationManifestSchema, configurationPointerSchema, unpublishedPoi
 import { importReceiptSchema } from '../../desktop/shared/import-contract.ts';
 import { caseRequestSchema, caseResponseSchema } from '../../desktop/shared/case-contract.ts';
 import { releaseRequestSchema, releaseResponseSchema } from '../../desktop/shared/release-contract.ts';
+import { artifactRestoreRequestSchema, artifactRestoreResponseSchema } from '../../desktop/shared/artifact-restore-contract.ts';
 
 const output = new URL('../../contracts/ipc/', import.meta.url);
 const schemas = {
@@ -26,6 +27,8 @@ const schemas = {
   'case-response-v1': caseResponseSchema,
   'release-request-v1': releaseRequestSchema,
   'release-response-v1': releaseResponseSchema,
+  'artifact-restore-request-v1': artifactRestoreRequestSchema,
+  'artifact-restore-response-v1': artifactRestoreResponseSchema,
 };
 const check = process.argv.includes('--check');
 if (!check) await mkdir(output, { recursive: true });

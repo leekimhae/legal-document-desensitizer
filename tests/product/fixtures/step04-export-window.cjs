@@ -9,6 +9,7 @@ const { app, dialog, nativeImage } = require('electron');
 const { publicDocumentPath, verifyReviewedBytes } = require('./step04-text-proof.cjs');
 
 const [base, install, mode, phase] = process.argv.slice(2);
+const aliases = mode === 'aliases' ? require('./aliases-restore-journey.cjs') : null;
 const result = {};
 const mark = stage => {
   result.stage = stage;
@@ -28,7 +29,7 @@ const cancelled = setInterval(() => {
 cancelled.unref();
 app.on('browser-window-created', (_, created) => {
   window = created;
-  if (mode === 'manual') created.show();
+  if (mode === 'manual' || aliases) created.show();
   else created.hide();
   created.webContents.setBackgroundThrottling(false);
 });
@@ -38,8 +39,10 @@ dialog.showOpenDialog = async (_, options) => {
     canceled: false, filePaths: [join(base, 'local', 'CaseRedactor', 'workspaces', workspaceId)],
   };
   if (options.title.includes('安全导入的案件材料')) return { canceled: false, filePaths: files };
+  if (aliases) return aliases.selectInput();
   throw new Error('UNEXPECTED_DIALOG');
 };
+if (aliases) dialog.showSaveDialog = async () => aliases.selectOutput();
 dialog.showMessageBoxSync = () => {
   assert.equal(result.stage, 'export');
   return 0;
@@ -129,7 +132,7 @@ async function verifyFiles(preview) {
   assert.deepEqual(filesOnDisk.sort(), ['manifest.json', ...entries.map(entry => entry.path)].sort());
   const originals = await Promise.all(files.map(async path => hash(await readFile(path))));
   const manual = mode === 'manual' ? await ask('caseActions', 'manual.state') : null;
-  const decisions = manual ? (await ask('caseActions', 'review.snapshot')).decision.entries : [];
+  const decisions = manual || aliases ? (await ask('caseActions', 'review.snapshot')).decision.entries : [];
   const report = JSON.parse(await readFile(join(version, 'safety-report.json'), 'utf8'));
   const privateFields = ['surfaceForms', 'valueDigest', 'previousDigest', 'contextBefore', 'contextAfter'];
   const sourceTerms = new Set(), publishedTexts = [];
@@ -155,7 +158,7 @@ async function verifyFiles(preview) {
     assert.ok(document?.agent);
     const text = bytes.toString('utf8');
     const occurrences = document.source.occurrences.map(item => {
-      if (!manual) return item;
+      if (!manual && !aliases) return item;
       const decision = decisions.find(row => row.rowId === item.rowId);
       assert.ok(decision?.state === 'confirm' || decision?.state === 'edit');
       return { ...item, token: decision.token };
@@ -169,13 +172,13 @@ async function verifyFiles(preview) {
     const summary = report.documents.find(item => item.path === 'versions/' + pointer.releaseId + '/' + entry.path);
     assert.ok(summary?.sourceDigest === reviewedDigest && summary.safeDigest === hash(bytes));
     publishedTexts.push(text);
-    const aliases = new Map();
+    const tokenCounts = new Map();
     for (const occurrence of occurrences) {
       sourceTerms.add(occurrence.text);
-      aliases.set(occurrence.token, (aliases.get(occurrence.token) ?? 0) + 1);
+      tokenCounts.set(occurrence.token, (tokenCounts.get(occurrence.token) ?? 0) + 1);
       replacements++;
     }
-    for (const [token, count] of aliases) assert.equal(text.split(token).length - 1, count);
+    for (const [token, count] of tokenCounts) assert.equal(text.split(token).length - 1, count);
   }
   const materialFiles = entries.filter(entry => /^(?:assets|documents)\//u.test(entry.path));
   const residual = [...sourceTerms].filter(term => publishedTexts.some(text => text.includes(term))).length;
@@ -198,6 +201,7 @@ async function verifyFiles(preview) {
   result.remainingOriginalTerms = residual;
   result.exportMatchesReviewedBytes = true;
   if (mode === 'mixed') await verifyScanPixels(version, entries);
+  if (aliases) await aliases.verifyRestore({ js, click, wait, mark, window, base, install, result }, publishedTexts);
 }
 
 async function run() {
@@ -217,18 +221,21 @@ async function run() {
     await click('[data-action=open-workspace]');
     await wait("document.querySelector('.workspace-summary small')?.title === "+JSON.stringify(workspaceId));
     await click('a[href="#review"]');
-    await require('./step03-manual-journey.cjs').verifyRestored({ js, click, wait, mark }, saved.alias);
+    if (aliases) await aliases.verifyMerge({ js, click, wait, mark }, saved.alias);
+    else await require('./step03-manual-journey.cjs').verifyRestored({ js, click, wait, mark }, saved.alias);
     result.restarted = true;
   } else {
     await js("(()=>{const i=document.querySelector('#case-label');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'步骤四验证');i.dispatchEvent(new Event('input',{bubbles:true}));})()");
     await click('[data-action=create-workspace]');
     await wait("!!document.querySelector('.workspace-summary small[title]')");
     workspaceId = await js("document.querySelector('.workspace-summary small').title");
+    if (aliases) await aliases.guide({ js, window, result }, 'import');
     mark('import');
     await click('[data-action=select-files]');
     await wait("document.querySelectorAll('.material-list li').length===" + files.length);
     await click('[data-action=next-stage]');
     mark('parse');
+    if (aliases) await aliases.guide({ js, window, result }, 'recognize');
     await click('[data-action=parse-pending]');
     await wait("document.querySelector('[data-batch-status]')?.textContent.includes('本批解析完成')");
     assert.ok(!await js("!!document.querySelector('[data-action=retry-failed]')"));
@@ -239,6 +246,14 @@ async function run() {
     await click('[data-action=next-stage]');
     mark('review');
     await click('[data-resolve-run]');
+    if (aliases) {
+      await wait("!!document.querySelector('[data-review-merge-toggle]')");
+      await aliases.guide({ js, window, result }, 'review');
+      const alias = await aliases.merge({ js, click, wait, mark, window });
+      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, alias, pid: process.pid, guides: result.guides }));
+      mark('saved');
+      return;
+    }
     if (mode === 'manual') {
       assert.ok(window.isVisible());
       const alias = await require('./step03-manual-journey.cjs').exercise({ js, click, wait, mark, window, ask });
@@ -263,6 +278,10 @@ async function run() {
   mark('automatic plan');
   const exportButton = "[...document.querySelectorAll('[data-release-panel] button')].find(b=>b.textContent.trim()==='导出已确认材料')";
   await wait(exportButton + '?.disabled === false');
+  if (aliases) {
+    result.guides = JSON.parse(await readFile(join(base, 'saved.json'), 'utf8')).guides;
+    await aliases.guide({ js, window, result }, 'publish');
+  }
   assert.equal(await js("document.querySelector('.export-controls input').value"), 'lawyer-001');
   assert.equal(await js("document.querySelector('[data-release-advanced]').open"), false);
   mark('export');
@@ -275,8 +294,8 @@ async function run() {
 run().then(() => app.quit()).catch(error => {
   // Only the stage and a short code may leave a private case.
   result.error = /^[A-Z_]+$/u.test(error.message) ? error.message : 'ASSERTION_FAILED';
-  if (mode === 'manual') result.location = error.stack?.split('\n')
-    .filter(line => line.includes('journey.cjs')).slice(0, 2).map(line => line.match(/:(\d+):(\d+)\)?$/u)?.[1]);
+  result.location = error.stack?.split('\n').filter(line => /(?:^|[/\\])(?:journey|aliases-restore-journey|step03-manual-journey)\.cjs:/u.test(line))
+    .slice(0, 2).map(line => line.match(/:(\d+):(\d+)\)?$/u)?.[1]);
   mark(result.stage);
   app.exit(1);
 });

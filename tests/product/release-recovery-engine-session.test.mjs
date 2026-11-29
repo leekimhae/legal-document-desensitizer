@@ -73,6 +73,15 @@ test('WB05 v2 recovery cannot reuse a token owned by an activated container',asy
 
 test('WB05 v2 live recovery authenticates activated ciphertext and replays private output', {timeout:240000},async t=>{
   const f=await recoveryFixture(t,undefined,2),signal=new AbortController().signal;
+  const { createCaseController } = await import('../../desktop/electron/case/case-controller.ts');
+  const { CaseSessionRegistry } = await import('../../desktop/electron/case/session-registry.ts');
+  const { restoreArtifactText } = await import('../../desktop/electron/restore/artifact.ts');
+  const session = new CaseSessionRegistry();
+  await session.switchTo(f.workspaceId, { prepare: async () => {} });
+  const cases = createCaseController({ ...f.deps, session });
+  const restore = () => cases.withReleasePointerScope(f.workspaceId, async scope =>
+    restoreArtifactText('经办：【姓名1】', await cases.artifactRestorePairs(scope)));
+  await assert.rejects(restore(), { code: 'UNLOCK_REQUIRED' });
   await assert.rejects(readFile(join(f.caseRoot,'03_实体与映射/mapping.json')),{code:'ENOENT'});
   const engine=await f.openReleaseRecoveryEngineSession(f.deps,f.workspaceId,signal);
   const confirmed=await engine.confirm({protocolVersion:1,action:'recovery.confirm',workspaceId:f.workspaceId,requestId:randomUUID(),
@@ -81,6 +90,8 @@ test('WB05 v2 live recovery authenticates activated ciphertext and replays priva
   const result=await engine.run(input,signal);assert.equal(result.recordCount,1);assert.equal(await engine.reclaim(),true);
   assert.deepEqual(await f.replayReleaseRecovery(f.deps,{...input,requestId:randomUUID()}),result);
   const raw=await readFile(join(f.directory,'recovered-mapping.json'));assert.equal(JSON.parse(raw).payload.records[0].values[0],'合成恢复甲');
+  assert.deepEqual(await restore(), { restoredText:'经办：合成恢复甲', count:1, unmatched:[], ambiguous:[] });
+  assert.equal(f.prompts(),1);
   await f.checkPrivacy();
 });
 

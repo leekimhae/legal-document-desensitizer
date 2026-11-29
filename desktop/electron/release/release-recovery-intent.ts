@@ -48,7 +48,7 @@ export function verifyRecoveryContainer(raw: Buffer, workspaceId?: string) {
       metadata.data.valueCount !== payload.data.records.reduce((sum, row) => sum + row.values.length, 0) ||
       canonicalJson(metadata.data.categories) !== canonicalJson([...new Set(payload.data.records.map(row => row.categoryId))].sort()) ||
       container.stableDigest !== hashObject(metadata.data)) fail('SENSITIVE_RECOVERY_INPUT_INVALID');
-  return { container, metadata: metadata.data };
+  return { container, metadata: metadata.data, records: payload.data.records };
 }
 async function artifact(broker: NativePathBroker, root: string, path: string): Promise<ArtifactObservation> {
   if (!await exists(path)) return { kind: 'absent' };

@@ -67,6 +67,16 @@
 .review-manual-form > :is(small, p) { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
 .review-manual-form p[role="alert"] { color: #9b3829; }
 .review-manual-form p[role="status"] { color: #255f4e; }
+.review-merge-form { flex: 1 0 100%; min-width: 0; box-sizing: border-box; padding: 14px;
+  border: 1px solid #c4dcd6; border-radius: 10px; background: #f5faf8; order: 2;
+  display: grid; gap: 10px; }
+.review-merge-form :is(h3, p, fieldset) { margin: 0; min-width: 0; }
+.review-merge-form fieldset { padding: 8px 12px; border: 1px solid #d3e1dd; border-radius: 8px; }
+.workspace .review-merge-form fieldset label { display: flex; align-items: baseline; gap: 8px; margin: 4px 0; overflow-wrap: anywhere; }
+.workspace .review-merge-form input[type=checkbox] { flex: 0 0 auto; width: 1em; min-height: 0; margin: 0; }
+.review-merge-controls { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: end; }
+.workspace .review-merge-controls label { display: grid; flex: 1 1 9em; gap: 4px; min-width: 0; }
+.workspace .review-merge-controls :is(input, select) { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; }
 @media (max-width: 900px) {
   .comparison-papers { gap: 6px; }
   .workspace .comparison-column h3 { flex-wrap: wrap; gap: 3px 6px; padding: 8px 10px; }

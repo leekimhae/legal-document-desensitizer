@@ -21,6 +21,8 @@ import { ReviewComparison, ReviewScopeControl } from './ReviewComparison.tsx';
 import type { AddManualWord } from './ReviewManualSupplement.tsx';
 import { applyDecisionReceipt, buildComparison, type ComparisonDocument } from './review-comparison-model.ts';
 import { acceptSuggestions, suggestedRows } from './review-suggestions.ts';
+import { ReviewEntityMerge, type MergeEntities } from './ReviewEntityMerge.tsx';
+import { reviewMergeChoices } from './review-merge-choices.ts';
 
 const categoryLabel = (id: string) => sensitiveCategoryCatalog.categories.find((item) => item.id === id)?.label ?? id;
 const riskLabel = (risk: string) => ({ 'pending-decision': '待确定归属', unverified: '待人工核验', verified: '规则校验通过' })[risk] ?? risk;
@@ -231,6 +233,24 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
     } finally { if (currentId.current === id) onManualChanged?.(); }
   }, true);
   const suggestions = useMemo(() => snapshot ? suggestedRows(snapshot.listing, snapshot.decision) : [], [snapshot]);
+  const mergeChoices = useMemo(() => snapshot ? reviewMergeChoices(snapshot.listing, snapshot.decision) : [], [snapshot]);
+  const mergeEntities: MergeEntities = (values, token) => perform(async id => {
+    if (!snapshot) throw new Error('请先刷新本案复核数据。');
+    const request = sensitiveBatchRequestSchema.parse({ kind: 'merge', method: 'token', axis: 'entity', values, token });
+    const context = await reviewContextDigest(snapshot.listing);
+    ensureCurrent(id);
+    const plan = await ask({ ...envelope(id), action: 'batch.plan', ...request }, sensitiveBatchPlanSchema);
+    ensureCurrent(id);
+    if (plan.affectedCount) {
+      const decision = await ask({ ...envelope(id), action: 'batch.apply', ...request, scopeDigest: plan.scopeDigest,
+        expectedDecisionDigest: decisionTrailDigest(snapshot.decision), reviewContextDigest: context,
+        actor: actor.trim(), clientToken: crypto.randomUUID() }, sensitiveDecisionViewSchema);
+      await showDecision(id, decision, plan.affected.map(item => ({ rowId: item.rowId, kind: 'edit',
+        token: item.nextToken, revokes: null })));
+    }
+    ensureCurrent(id);
+    setMessage(`全案 ${plan.selectedCount} 处已统一为 ${token}。`);
+  }, true);
   const replaceAll = () => perform(async (id) => {
     if (!snapshot || !comparison || !actor.trim() || !suggestions.length) return;
     const context = await reviewContextDigest(snapshot.listing);
@@ -297,6 +317,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
       {resolution && !resolution.resolved ? <p className="review-attention">有同名内容需要区分。<button type="button" disabled={locked}
         onClick={() => setAdvancedOpen(true)}>核对分组</button></p> : null}
       {comparison ? <ReviewComparison {...comparison} documentLabels={names} disabled={locked || waitingForRefresh || !actor.trim()}
+        entityMerge={<ReviewEntityMerge choices={mergeChoices} onMerge={mergeEntities} disabled={locked || waitingForRefresh || !actor.trim()} />}
         onDecide={decide} scope={{ matchingCount, sync, setSync }} onAdd={addManual} onRule={changeManual} /> : null}
       {message ? <p role="status">{message}</p> : null}
       <div className="review-main-actions">
@@ -371,7 +392,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
           }}><summary>批量复核（可选，先查看影响范围）</summary>
             <label>操作 <select value={batchKind} disabled={locked} onChange={(event) => {
               setBatchKind(event.target.value as typeof batchKind); changeBatch(); }}>
-              <option value="replace">批量替换</option><option value="merge">合并两个实体</option></select></label>
+              <option value="replace">批量替换</option><option value="merge">合并同名实体</option></select></label>
             <label>方式 <select value={batchMethod} disabled={locked} onChange={(event) => {
               setBatchMethod(event.target.value as typeof batchMethod); changeBatch(); }}>
               <option value="confirm">接受建议代称</option><option value="token">使用指定代称</option></select></label>

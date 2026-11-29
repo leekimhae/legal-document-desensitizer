@@ -1,0 +1,44 @@
+import type { stages } from './shell-model.ts';
+
+type StageId = typeof stages[number]['id'];
+
+const guides = {
+  import: {
+    title: '01 添加材料',
+    basic: ['创建工作区，或打开已有案件。', '点「选择文件」，选中要处理的材料。', '核对文件清单，再进入「自动解析」。'],
+    advanced: ['一批材料在同一目录时，可以点「选择文件夹」。', '有文件未导入时，展开「查看未导入原因」逐项检查。']
+  },
+  recognize: {
+    title: '02 自动解析',
+    basic: ['点「解析全部待处理」，等材料解析完成。', '读取类别与识别状态，勾选要查找的信息。', '改过类别就先保存，再点「运行识别」。', '看到识别结果后，进入「复核结果」。'],
+    advanced: ['解析失败时，可点「重试失败项」。', '暂时跳过失败材料，可点「移除全部失败项」，稍后可恢复显示。']
+  },
+  review: {
+    title: '03 复核结果',
+    basic: ['如有提示，先点「生成替换建议」。', '逐份对照原文与脱敏稿，检查高亮处。', '为每处选择替换或保留原文。', '核对完成后，点「确认脱敏结果」。'],
+    advanced: ['遇到漏项，在原文划词后手动补充脱敏。', '企业全称和简称指向同一家时，可用「合并同名实体」统一代称。']
+  },
+  publish: {
+    title: '04 导出材料',
+    basic: ['核对导出检查和文件清单。', '填写复核人标识，点「导出已确认材料」。', '从发布目录取出脱敏材料，交给 Agent。'],
+    advanced: ['导出检查列出阻断项时，按提示返回相应步骤处理，再刷新检查。', '展开「高级发布与审计工具」，可以签署当前版本、授权读取或查看审计记录。']
+  },
+  restore: {
+    title: '05 产物复敏',
+    basic: ['打开这份 Agent 产物对应的案件。', '在「粘贴文本」中放入含代称的正文，点「本机还原真实信息」。', '核对结果和仍保留的代称，再复制正文或另存到私有目录。'],
+    advanced: ['用「导入文件」处理 Markdown、TXT 或 DOCX。Word 的段落和表格会另存为 Markdown。', '代称对应多个原文时，请人工核对。遇到映射解锁提示，可前往步骤 04 恢复内部映射，再回到本步重试。']
+  }
+} satisfies Record<StageId, { title: string; basic: string[]; advanced: string[] }>;
+
+export function StepGuide({ stage, compact }: { stage: StageId; compact?: boolean }) {
+  const guide = guides[stage];
+  const content = <>
+    <p className="step-guide-title" data-guide-title>{guide.title}</p>
+    <section><h3>基础步骤</h3><ol>{guide.basic.map(line => <li key={line}>{line}</li>)}</ol></section>
+    <section><h3>高级操作</h3><ul>{guide.advanced.map(line => <li key={line}>{line}</li>)}</ul></section>
+  </>;
+  return <aside className="step-guide" data-step-guide data-stage={stage} aria-label="步骤操作指南">
+    {compact ? <details><summary data-guide-toggle>步骤操作指南</summary>{content}</details>
+      : <><h2>步骤操作指南</h2>{content}</>}
+  </aside>;
+}

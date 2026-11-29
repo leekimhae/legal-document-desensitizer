@@ -21,10 +21,18 @@ export const stages = [
     detail: '原始材料与映射表保留在本机内部区。',
     empty: '等待律师复核', hint: '没有可发布版本。', action: '发布材料',
     prerequisite: '须先完成复核并通过安全检查', available: true },
+  { id: 'restore', label: '产物复敏', note: '还原真实信息', heading: '在本机还原 Agent 产物',
+    title: '产物复敏', description: '打开产物对应的案件，用本案已确认的代称还原正文。',
+    detail: '含真实信息的结果仅供律师在本机使用。',
+    empty: '等待本案的 Agent 产物', hint: '可粘贴正文或选择文件。', action: '本机还原真实信息',
+    prerequisite: '须先打开对应案件并确认复核结果', available: true },
 ] as const;
 
+export const recoveryHash = '#publish/recover';
+
 export function stageFromHash(hash: string): (typeof stages)[number] {
-  return stages.find((stage) => `#${stage.id}` === hash) ?? stages[0];
+  const route = hash === recoveryHash ? '#publish' : hash;
+  return stages.find((stage) => `#${stage.id}` === route) ?? stages[0];
 }
 
 export function networkSignal(value: unknown): 'online' | 'offline' | 'unknown' {

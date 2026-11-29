@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { SENSITIVE_MANUAL_MAX_SELECTION_LENGTH, SENSITIVE_MANUAL_TOKEN_PATTERN } from '../../shared/manual-contract.ts';
 import { sensitiveCategoryCatalog, type SensitiveCategoryId } from '../../shared/sensitive-contract.ts';
 import { findManualAnchor, type ManualAnchor } from './manual-selection.ts';
@@ -13,9 +13,9 @@ const categories = [...sensitiveCategoryCatalog.categories].sort((a, b) => {
   return rank(a.id) - rank(b.id);
 });
 
-export function ReviewManualSupplement({ document, documents, selection, disabled, onAdd }: {
+export function ReviewManualSupplement({ document, documents, selection, disabled, onAdd, entityMerge }: {
   document: ComparisonDocument; documents: ComparisonDocument[]; selection: ManualAnchor | null;
-  disabled: boolean; onAdd: AddManualWord;
+  disabled: boolean; onAdd: AddManualWord; entityMerge?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [word, setWord] = useState('');
@@ -51,6 +51,7 @@ export function ReviewManualSupplement({ document, documents, selection, disable
       onClick={() => { setOpen(!open); setError(''); if (!open) requestAnimationFrame(() => input.current?.focus()); }}>
       ＋ 手动补充脱敏
     </button>
+    {entityMerge}
     <small>可在左栏划选漏识的文字，也可直接输入。</small>
     {open ? <form className="review-manual-form" onSubmit={submit}>
       {selected ? <p role="status" data-review-manual-selection>已选中「{selected.text}」</p> : null}

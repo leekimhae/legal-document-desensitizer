@@ -32,19 +32,21 @@ function deferred() {
   return { promise, resolve };
 }
 
-test('four allowlisted routes resolve on entry, reload and history; unknown input defaults safely', () => {
-  assert.deepEqual(stages.map((stage) => stage.id), ['import', 'recognize', 'review', 'publish']);
+test('five step routes and the explicit recovery link resolve while unknown input defaults safely', () => {
+  assert.deepEqual(stages.map((stage) => stage.id), ['import', 'recognize', 'review', 'publish', 'restore']);
   for (const stage of stages) assert.equal(stageFromHash(`#${stage.id}`), stage);
-  for (const hash of ['', '#unknown', '#REVIEW', '#%72eview', '#review?path=secret', '#__proto__', '#workspace-main']) {
+  assert.equal(stageFromHash('#publish/recover').id, 'publish');
+  for (const hash of ['', '#unknown', '#REVIEW', '#%72eview', '#review?path=secret', '#__proto__',
+    '#workspace-main', '#restore/path', '#publish/recover?path=secret', '#publish/recover/extra']) {
     assert.equal(stageFromHash(hash).id, 'import');
   }
 });
 
-test('four stages keep honest prerequisites while the release stage is available', () => {
+test('five stages retain prerequisites and expose the export and restore actions', () => {
   for (const stage of stages) {
     assert.ok(stage.prerequisite.length > 5);
     assert.ok(stage.action.length > 1);
-    assert.equal(stage.available, stage.id === 'publish');
+    assert.equal(stage.available, ['publish', 'restore'].includes(stage.id));
   }
 });
 

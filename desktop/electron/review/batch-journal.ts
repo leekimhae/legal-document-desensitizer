@@ -28,7 +28,7 @@ import {
 import { SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISION_UNDECIDED } from '../../shared/decision-contract.ts';
 import { SENSITIVE_REVIEW_RISKS } from '../../shared/review-contract.ts';
 import {
-  appendDecision, canonicalDecision, decisionContextDigest, decisionRows, decisionSaltFingerprint, decisionValueDigest,
+  appendValidatedDecisionChanges, canonicalDecision, decisionContextDigest, decisionRows, decisionSaltFingerprint, decisionValueDigest,
   parseDecisionJournal, replayDecisions, type DecisionRow,
 } from './decision-journal.ts';
 
@@ -116,7 +116,7 @@ function requestOf(raw: unknown): SensitiveBatchRequest {
   // and the second would leave two entities with two tokens while calling them
   // one person.
   if (kind === SENSITIVE_BATCH_MERGE_KIND
-    && (axis !== 'entity' || values.length !== 2 || method !== 'token'))
+    && (axis !== 'entity' || values.length < 2 || method !== 'token'))
     throw new SensitiveBatchError('SENSITIVE_BATCH_MERGE_INCOMPLETE');
   if (method === 'token') {
     if (typeof token !== 'string' || !TOKEN.test(token))
@@ -167,6 +167,15 @@ export interface BatchState {
   stats: { batchCount: number; byKind: Record<string, number>; mergedEntityCount: number; affectedCount: number };
 }
 
+function mergeEntities(merges: Record<string, string>, values: string[]) {
+  const root = canonicalEntity(merges, values[0])!;
+  for (const value of values.slice(1)) {
+    const other = canonicalEntity(merges, value)!;
+    if (other !== root) merges[other] = root;
+  }
+  return root;
+}
+
 // The ledger as a state: the merges it declares, and its own account of what it
 // did.  A batch's decision window must name records the trail really holds, and
 // the last of them must digest to what the batch recorded - without which a
@@ -181,16 +190,17 @@ export function replayBatches(batchJournal: unknown, decisionJournal: unknown): 
     if (window.length !== record.affectedCount || window[window.length - 1].digest !== record.decisionDigest)
       throw new SensitiveBatchError('SENSITIVE_BATCH_JOURNAL_TAMPERED');
     if (record.kind === SENSITIVE_BATCH_MERGE_KIND) {
-      const left = canonicalEntity(merges, record.values[0]) as string;
-      const right = canonicalEntity(merges, record.values[1]) as string;
-      if (left !== right) merges[right] = left;
+      mergeEntities(merges, record.values);
     }
   }
   const byKind: Record<string, number> = {};
   for (const record of current.records as unknown as BatchRecord[])
     byKind[record.kind] = (byKind[record.kind] ?? 0) + 1;
   const groups = new Map<string, string[]>();
-  for (const [alias, root] of Object.entries(merges)) groups.set(root, [...(groups.get(root) ?? []), alias]);
+  for (const alias of Object.keys(merges)) {
+    const root = canonicalEntity(merges, alias)!;
+    groups.set(root, [...(groups.get(root) ?? []), alias]);
+  }
   return {
     merges,
     mergedGroups: [...groups.entries()].sort(([left], [right]) => (left < right ? -1 : 1))
@@ -226,13 +236,14 @@ export function planBatch(listing: unknown, decisionJournal: unknown, batchJourn
   if (decisionSaltFingerprint(salt) !== journal.saltFingerprint) throw new SensitiveBatchError();
   const view = replayDecisions(decisionJournal, listing, salt);
   const entryOf = new Map(view.entries.map((entry) => [entry.rowId, entry]));
-  const selected = selectedRows(rows, request);
+  let selected = selectedRows(rows, request);
   if (selected.length === 0) throw new SensitiveBatchError('SENSITIVE_BATCH_SELECTION_EMPTY');
-  const merges = { ...replayBatches(batchJournal, decisionJournal).merges };
+  const previousMerges = replayBatches(batchJournal, decisionJournal).merges;
+  const merges = { ...previousMerges };
+  let mergeRoot: string | null = null;
   if (request.kind === SENSITIVE_BATCH_MERGE_KIND) {
-    const left = canonicalEntity(merges, request.values[0]) as string;
-    const right = canonicalEntity(merges, request.values[1]) as string;
-    if (left !== right) merges[right] = left;
+    mergeRoot = mergeEntities(merges, request.values);
+    selected = rows.filter(row => canonicalEntity(merges, row.entityId) === mergeRoot);
   }
 
   const affected: Record<string, unknown>[] = [];
@@ -263,7 +274,10 @@ export function planBatch(listing: unknown, decisionJournal: unknown, batchJourn
     // A row already carrying the token that is about to be applied is selected
     // but not changed, and the two are counted apart: "twenty matched, nineteen
     // changed" and "twenty changed" are different statements to sign.
-    if (entry.token === nextToken) unchanged.push({ ...item, reason: 'already-in-force' });
+    // Matching-word edits may have produced the same printed token with no
+    // declaration of identity. The merge still changes these rows' owner.
+    const ownerChanged = mergeRoot !== null && canonicalEntity(previousMerges, row.entityId) !== mergeRoot;
+    if (entry.token === nextToken && !ownerChanged) unchanged.push({ ...item, reason: 'already-in-force' });
     else affected.push(item);
   }
 
@@ -337,14 +351,11 @@ export function confirmBatch(listing: unknown, decisionJournal: unknown, batchJo
   if (plan.affectedCount === 0) throw new SensitiveBatchError('SENSITIVE_BATCH_NO_EFFECT');
 
   const first = trail.records.length + 1;
-  let next = decisionJournal;
-  for (const item of plan.affected) {
-    next = appendDecision(next, listing, salt, {
-      rowId: item.rowId, kind: item.nextKind, actor: input.actor, at: input.at,
-      token: item.nextKind === 'edit' ? item.nextToken : null,
-    }, plan.merges);
-  }
-  const applied = parseDecisionJournal(next);
+  // planBatch validated the final state of every affected row together. Applying
+  // per-row collision checks here would inspect a half-renamed entity.
+  const applied = appendValidatedDecisionChanges(trail, listing, salt, decisionRows(listing),
+    plan.affected.map(item => ({ rowId: item.rowId, kind: item.nextKind,
+      token: item.nextKind === 'edit' ? item.nextToken : null, revokes: null })), input.actor, input.at);
   const seq = current.records.length + 1;
   if (seq > 20000) throw new SensitiveBatchError();
   const record: Record<string, unknown> = {

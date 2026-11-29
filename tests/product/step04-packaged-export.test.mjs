@@ -21,8 +21,10 @@ test('the published byte check uses reviewed character offsets and rejects even 
 // mutex, so run this file separately from other AppContainer tests.
 // STEP04_EVIDENCE_DIR retains the verified counts and the synthetic manual screenshot.
 const install = process.env.STEP04_PACKAGE_ROOT;
-for (const mode of ['text', 'mixed', 'manual']) {
-  test(`full package exports the confirmed ${mode} case from steps 01–04`, {
+for (const mode of ['text', 'mixed', 'manual', 'aliases']) {
+  const title = mode === 'aliases' ? 'full package exports merged aliases in step 04 and restores Agent output in step 05'
+    : `full package exports the confirmed ${mode} case from steps 01–04`;
+  test(title, {
     skip: process.platform !== 'win32' || !install, timeout: 3_600_000,
   }, async t => {
     if (process.env.STEP04_EVIDENCE_DIR) await mkdir(process.env.STEP04_EVIDENCE_DIR, { recursive: true });
@@ -40,10 +42,15 @@ for (const mode of ['text', 'mixed', 'manual']) {
     await copyFile(new URL('./fixtures/step04-text-proof.cjs', import.meta.url), join(harness, 'step04-text-proof.cjs'));
     if (mode === 'manual') await copyFile(new URL('./fixtures/step03-manual-journey.cjs', import.meta.url),
       join(harness, 'step03-manual-journey.cjs'));
+    if (mode === 'aliases') await copyFile(new URL('./fixtures/aliases-restore-journey.cjs', import.meta.url),
+      join(harness, 'aliases-restore-journey.cjs'));
     const fixtures = resolve('tests/fixtures');
     if (mode === 'text') {
       await copyFile(process.env.STEP04_TEST_DOCX || join(fixtures, 'T03.3/docx-structure.docx'), join(input, '材料.docx'));
       if (!process.env.STEP04_TEST_DOCX) await writeFile(join(input, '文本.txt'), '联系电话 13800138000。');
+    } else if (mode === 'aliases') {
+      await writeFile(join(input, '材料甲.txt'), '云桥刑事业务中心。被告人王五。清原科技有限公司。');
+      await writeFile(join(input, '材料乙.txt'), '云桥全国刑事业务中心。云桥刑事业务中心。');
     } else if (mode === 'manual') {
       await writeFile(join(input, '材料甲.txt'), '联系电话 13800138000。深圳办公室刑委会副主任—梁汉。刑事业务中心副主任—卢愿光。');
       await writeFile(join(input, '材料乙.txt'), '联系电话 13900139000。列席人员—梁汉、卢愿\n光。');
@@ -57,7 +64,7 @@ for (const mode of ['text', 'mixed', 'manual']) {
     delete env.ELECTRON_RENDERER_URL;
     async function runWindow(phase) {
       const child = spawn(join(install, 'runtime/electron/electron.exe'), [harness, base, install, mode, phase], {
-        env, stdio: 'ignore', windowsHide: mode !== 'manual',
+        env, stdio: 'ignore', windowsHide: !['manual', 'aliases'].includes(mode),
       });
       const closed = new Promise((done, reject) => { child.once('error', reject); child.once('close', done); });
       const running = () => child.pid && child.exitCode === null && child.signalCode === null;
@@ -92,11 +99,17 @@ for (const mode of ['text', 'mixed', 'manual']) {
       assert.equal(code, 0, JSON.stringify(result));
       return result;
     }
-    if (mode === 'manual') assert.equal((await runWindow('add')).stage, 'saved');
-    const result = await runWindow(mode === 'manual' ? 'reopen' : 'ordinary');
+    const reopen = ['manual', 'aliases'].includes(mode);
+    if (reopen) assert.equal((await runWindow('add')).stage, 'saved');
+    const result = await runWindow(reopen ? 'reopen' : 'ordinary');
     assert.equal(result.stage, 'verified');
     assert.ok(result.replacements > 0);
     assert.equal(result.safePages > 0, mode === 'mixed');
+    if (mode === 'aliases') {
+      assert.deepEqual(result.guides, ['import', 'recognize', 'review', 'publish', 'restore']);
+      assert.deepEqual(result.restoredFileTypes, ['md', 'txt', 'docx']);
+      assert.ok(result.restarted && result.blockedAgentDescendant && result.returnedToExport);
+    }
     if (process.env.STEP04_EVIDENCE_DIR) {
       await writeFile(join(process.env.STEP04_EVIDENCE_DIR, mode + '.json'), JSON.stringify(result, null, 2));
     }

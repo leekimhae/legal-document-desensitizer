@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { networkSignal, stageFromHash, stages } from './shell-model.ts';
+import { networkSignal, recoveryHash, stageFromHash, stages } from './shell-model.ts';
 import { StatusPanel } from './StatusPanel';
 import { WorkspacePanel } from './WorkspacePanel';
 import { MigrationPanel } from './MigrationPanel';
@@ -10,6 +10,8 @@ import { CaseReviewActionsPanel } from './CaseReviewActionsPanel';
 import { ManualWorkbenchPanel } from './ManualWorkbenchPanel';
 import { RegionPlanPanel } from './RegionPlanPanel';
 import { ReleasePanel } from './ReleasePanel';
+import { ArtifactRestorePanel } from './ArtifactRestorePanel';
+import { StepGuide } from './StepGuide';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { subscribeWorkspaceRequests, workspaceRequestsInFlight } from './workspace-inflight.ts';
 
@@ -17,7 +19,15 @@ function subscribeRoute(listener: () => void): () => void {
   window.addEventListener('hashchange', listener);
   return () => window.removeEventListener('hashchange', listener);
 }
-const routeSnapshot = () => stageFromHash(window.location.hash);
+const routeSnapshot = () => window.location.hash;
+const stepNumber = (number: number) => String(number).padStart(2, '0');
+const wideGuideQuery = '(min-width: 1200px)';
+const wideGuideSnapshot = () => window.matchMedia(wideGuideQuery).matches;
+function subscribeGuideLayout(listener: () => void): () => void {
+  const media = window.matchMedia(wideGuideQuery);
+  media.addEventListener('change', listener);
+  return () => media.removeEventListener('change', listener);
+}
 function subscribeNetwork(listener: () => void): () => void {
   window.addEventListener('online', listener);
   window.addEventListener('offline', listener);
@@ -65,6 +75,8 @@ export function App(): React.JSX.Element {
   };
   const [regionBusy, setRegionBusy] = useState(false);
   const [releaseBusy, setReleaseBusy] = useState(false);
+  const [restoreBusy, setRestoreBusy] = useState(false);
+  const unlockDraft = useRef<{ workspaceId: string; text: string; mode: 'file' | 'text' } | null>(null);
   const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
   const workspaceId = workspace?.workspaceId;
   useEffect(() => { setWorkspaceToolsOpen(!workspaceId); }, [workspaceId]);
@@ -79,12 +91,17 @@ export function App(): React.JSX.Element {
   // false, refused `BUSY` by a `list-imports` the page itself had left in flight).  See
   // `workspace-inflight.ts`.
   const workspaceChannelBusy = useSyncExternalStore(subscribeWorkspaceRequests, workspaceRequestsInFlight) > 0;
-  const stage = useSyncExternalStore(subscribeRoute, routeSnapshot);
+  const hash = useSyncExternalStore(subscribeRoute, routeSnapshot);
+  const stage = stageFromHash(hash);
+  useEffect(() => {
+    if (hash !== recoveryHash || unlockDraft.current?.workspaceId !== workspaceId) unlockDraft.current = null;
+  }, [hash, workspaceId]);
+  const wideGuide = useSyncExternalStore(subscribeGuideLayout, wideGuideSnapshot);
   const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);
   const index = stages.indexOf(stage);
   const operationBusy = workspaceBusy || migrationBusy || importBusy || recognitionBusy ||
     caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy ||
-    releaseBusy || workspaceChannelBusy;
+    releaseBusy || restoreBusy || workspaceChannelBusy;
   const caseLabel = workspace?.caseLabel ?? '未打开案件';
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStage = useRef(stage);
@@ -118,13 +135,13 @@ export function App(): React.JSX.Element {
         </div>
       </header>
       <aside className="workflow-rail" aria-label="案件处理流程">
-        <div className="rail-heading"><p>处理流程</p><span>4 个步骤</span></div>
-        <nav aria-label="四步导航">
+        <div className="rail-heading"><p>处理流程</p><span>{stages.length} 个步骤</span></div>
+        <nav aria-label="五步导航">
           <ol>
             {stages.map((item, itemIndex) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} aria-current={item === stage ? 'step' : undefined}>
-                  <span className="stage-index" aria-hidden="true">{String(itemIndex + 1).padStart(2, '0')}</span>
+                  <span className="stage-index" aria-hidden="true">{stepNumber(itemIndex + 1)}</span>
                   <span className="stage-copy"><strong>{item.label}</strong><small>{item.note}</small></span>
                 </a>
               </li>
@@ -153,11 +170,12 @@ export function App(): React.JSX.Element {
         <main id="workspace-main" className="workspace" data-stage={stage.id} tabIndex={-1}>
           <div className="workspace-heading">
             <div>
-              <p className="eyebrow">步骤 {String(index + 1).padStart(2, '0')} / 04</p>
+              <p className="eyebrow">步骤 {stepNumber(index + 1)} / {stepNumber(stages.length)}</p>
               <h1 ref={heading} tabIndex={-1}>{stage.heading}</h1>
               <p className="heading-copy">{stage.description}</p>
             </div>
           </div>
+          {!wideGuide && <StepGuide stage={stage.id} compact />}
           <details className="workspace-tools" open={workspaceToolsOpen || workspaceBusy || migrationBusy}
             onToggle={(event) => setWorkspaceToolsOpen(event.currentTarget.open)}>
             <summary><strong>案件与工作区</strong>
@@ -165,9 +183,9 @@ export function App(): React.JSX.Element {
               {workspaceId ? <code title={workspaceId} aria-label={`工作区编号：${workspaceId}`}>{workspaceId.slice(0, 8)}</code> : null}
               {workspaceBusy || migrationBusy ? <small role="status">正在处理工作区操作…</small> : null}
             </summary>
-            <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
+            <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || restoreBusy || workspaceChannelBusy} />
             <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}
-              disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
+              disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||restoreBusy||workspaceChannelBusy}/>
           </details>
           {workspace?.storageFormat!=='legacy-v1'&&!migrationBusy?<>
           {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy || workspaceChannelBusy} hidden={false} /> : null}
@@ -196,15 +214,22 @@ export function App(): React.JSX.Element {
               <div ref={setAdvancedHost} />
             </>} /> : null}
           {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel key={workspaceId} workspace={workspace}
-            onBusyChange={setReleaseBusy} disabled={workspaceChannelBusy || importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
+            openRecovery={hash === recoveryHash} onBusyChange={setReleaseBusy} disabled={operationBusy} /> : null}
+          {stage.id === 'restore' && !workspaceBusy ? <ArtifactRestorePanel key={workspaceId} workspaceId={workspaceId}
+            initialDraft={workspaceId && unlockDraft.current?.workspaceId === workspaceId ? unlockDraft.current : null}
+            onBusyChange={setRestoreBusy} disabled={operationBusy} onOpenRecovery={(text, mode) => {
+              if (workspaceId) unlockDraft.current = { workspaceId, text, mode };
+              window.location.hash = recoveryHash;
+            }} /> : null}
           </>:null}
           <nav className="stage-navigation step-footer" aria-label="步骤切换" data-step-footer>
-            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link" data-action="previous-stage">← {stages[index - 1].label}</a> : <span />}
-            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="primary-button step-footer-link" data-action="next-stage">下一步：{stages[index + 1].label} →</a> : <span />}
+            {index > 0 ? <a href={`#${stages[index - 1].id}`} className="secondary-button step-footer-link" data-action="previous-stage">← {stepNumber(index)} {stages[index - 1].label}</a> : <span />}
+            {index < stages.length - 1 ? <a href={`#${stages[index + 1].id}`} className="primary-button step-footer-link" data-action="next-stage">下一步：{stepNumber(index + 2)} {stages[index + 1].label} →</a> : <span />}
           </nav>
           <StatusPanel />
 
         </main>
+        {wideGuide && <StepGuide stage={stage.id} />}
       </div>
       <footer className="app-statusbar">
         <span className="local-mode">本机离线处理 · 律师逐项复核 · 受控发布</span>

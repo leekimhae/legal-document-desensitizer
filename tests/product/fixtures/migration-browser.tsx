@@ -36,9 +36,9 @@ const root=createRoot(document.getElementById('root')!);
 function render(){root.render(mode==='app'?<App/>:<MigrationPanel workspace={current} disabled={false} onBusyChange={()=>{}} onWorkspaceChange={value=>{current=value as typeof next;render();}}/>);}
 async function run(){
   render();await wait(()=>document.body.textContent?.includes('旧格式工作区 · 只读'));
-  for(const hash of ['#import','#recognize','#review','#publish']){
-    location.hash=hash;await new Promise(resolve=>setTimeout(resolve,100));
-    check(!document.querySelector('[data-release-panel]'),'legacy release panel is mounted');
+  for(const hash of ['#import','#recognize','#review','#publish','#restore','#publish/recover']){
+    location.hash=hash;await wait(()=>document.querySelector('main')?.dataset.stage===hash.slice(1).split('/')[0]);
+    check(!document.querySelector('[data-release-panel], [data-artifact-restore]'),'legacy release or restore panel is mounted');
   }
   check(calls.every(call=>call.action==='status'),'legacy stage navigation sent business work');
   phase='standalone-panel';mode='panel';render();await wait(()=>!document.querySelector('main')&&button('校验旧工作区与历史'));

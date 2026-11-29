@@ -13,7 +13,7 @@ import {
 import { canonicalDecision, appendDecision, newDecisionJournal, parseDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
 import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
-import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
+import { confirmBatch, newBatchJournal, planBatch, replayBatches } from '../review/batch-journal.ts';
 import { MANUAL_TRAIL, ManualJournalStore, manualOwnsReviewValue, manualTrailFiles } from '../review/manual-journal-store.ts';
 import { commitAppendFiles as commitAppendFilesInStorage, readTree, type AppendRequest } from './append-store.ts';
 import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
@@ -60,6 +60,8 @@ import type { ReviewReadiness } from '../../shared/review-readiness-contract.ts'
 import { ensureSaltRecord } from './passphrase-record.ts';
 import { hasUnsettledVaultAttemptInLock, readVaultStatusInLock } from './vault-status.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
+import { verifiedRecoveredPairs, ArtifactRestoreError, type MappingPair } from '../restore/artifact.ts';
+import { encryptedFacts } from '../release/release-recovery-engine-session.ts';
 
 const sha256 = (text: string): string => createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex');
 /** The same digest over bytes that already *are* the bytes.  The engine's
@@ -982,10 +984,12 @@ export function createCaseController(deps: CaseControllerDeps) {
           // clock: the record's digest covers it, so a wall-clock reading would make
           // the same act produce different bytes on every retry - and then a
           // half-written act could never be proved to be this act's.
+          const batches = await loadBatches(input.workspaceId, 'SENSITIVE_BATCH_JOURNAL_TAMPERED');
+          const merges = batches ? replayBatches(batches, base).merges : undefined;
           journal = appendDecision(base, listing, salt, {
             rowId: input.rowId, kind: input.kind, actor: input.actor, at: act.startedAt,
             token: input.token ?? null, revokes: input.revokes ?? null,
-          }, undefined, input.scope);
+          }, merges, input.scope);
           const view = replayDecisions(journal, listing, salt);
           await checkManualTokenUse(broker, caseRoot, input.workspaceId, salt, listing, current, view);
           return {
@@ -1641,6 +1645,52 @@ export function createCaseController(deps: CaseControllerDeps) {
   }
 
   return {
+    /** Main only. All rows are derived from the same verified case snapshot.
+     * Encrypted-only archives use the existing native passphrase recovery flow. */
+    async artifactRestorePairs(scope: ReleasePointerScope): Promise<MappingPair[]> {
+      const { workspaceId, broker } = scope;
+      if (!publicationScopes.has(scope) || scope.signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED');
+      const caseRoot = await caseRootOf(workspaceId);
+      const resolution = await readCommitted(broker, caseRoot, 'resolve.run');
+      if (resolution.kind === 'refused') throw new ArtifactRestoreError('MAPPING_INVALID');
+      if (resolution.kind === 'ok') {
+        const listing = await reviewListInLock(broker, caseRoot);
+        const { decision } = await reviewStateInLock(broker, caseRoot, workspaceId, listing);
+        const raw = new Map(listing.rows.map(row => [row.rowId, row.text]));
+        const pairs: MappingPair[] = [];
+        for (const entry of decision.entries) {
+          if (entry.token !== null) {
+            const original = raw.get(entry.rowId);
+            if (!original) throw new ArtifactRestoreError('MAPPING_INVALID');
+            pairs.push([entry.token, original]);
+          }
+        }
+        await verifyManualAuditInLock(broker, caseRoot);
+        const journal = await loadManual(workspaceId);
+        if (journal !== null) {
+          const documents = await caseDocuments(deps.store, workspaceId);
+          const salt = await manualSaltFor(caseRoot, journal);
+          const result = await runManual('manual.state', caseRoot, workspaceId,
+            { operation: 'state', documents, listing, journal, salt, request: null, actor: null, at: null });
+          const draft = sensitiveManualDraftSchema.parse(result.draft);
+          const rules = new Map(draft.rules.filter(rule => rule.inForce).map(rule => [rule.ruleId, rule.token]));
+          for (const hit of draft.hits) {
+            const token = rules.get(hit.ruleId);
+            if (!token) throw new ArtifactRestoreError('MAPPING_INVALID');
+            pairs.push([token, hit.text]);
+          }
+        }
+        // A revoked/kept decision takes precedence over any older sealed mapping.
+        if (decision.stats.recordCount || journal !== null) return pairs;
+      }
+      const vault = await readVaultStatusInLock(broker, caseRoot, workspaceId, null);
+      if (vault.state === 'missing') throw new ArtifactRestoreError('REVIEW_REQUIRED');
+      if (vault.state !== 'ready') throw new ArtifactRestoreError('MAPPING_INVALID');
+      const facts = await encryptedFacts(broker, caseRoot, workspaceId);
+      const ledger = await readCaseLedger(broker, caseRoot);
+      if (!ledger.ok) throw new ArtifactRestoreError('MAPPING_INVALID');
+      return await verifiedRecoveredPairs(broker, caseRoot, workspaceId, facts.inputDigest, ledger.rows);
+    },
     /** Trusted Main-only lock reuse. Scope ownership expires when this callback
      * returns; no IPC branch accepts a broker, a scope or a lock bypass. */
     async withReleasePointerScope<T>(workspaceId: string,

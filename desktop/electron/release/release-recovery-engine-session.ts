@@ -32,7 +32,7 @@ function deferred<T>() {
   void promise.catch(() => {});
   return { promise, resolve, reject };
 }
-async function encryptedFacts(broker: NativePathBroker, root: string, workspaceId: string) {
+export async function encryptedFacts(broker: NativePathBroker, root: string, workspaceId: string) {
   const anchor = await broker.inspect(root);
   const read = (relative: string, maxBytes: number) => broker.read(join(root, ...relative.split('/')),
     { anchor: root, anchorIdentity: anchor.identity, maxBytes });

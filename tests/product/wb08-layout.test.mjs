@@ -32,7 +32,7 @@ test('Demo4 soft cards preserve real panels, navigation, case context and scroll
   const report = JSON.parse(await readFile(resolve(directory, 'layout-report.json'), 'utf8'));
   assert.equal(report.scope, 'local-electron-mock-ipc-layout-only');
   assert.equal(report.design, 'demo4-soft-cards');
-  assert.equal(report.scenarios.length, 36);
+  assert.equal(report.scenarios.length, 45);
   assert.deepEqual(report.navigationWrites, []);
   assert.deepEqual(report.failures, []);
 });

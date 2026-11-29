@@ -130,17 +130,7 @@ test('full package selects Paddle and excludes the retired runtime and converter
   assert.doesNotMatch(roots, /markitdown|mammoth/i);
 });
 
-test('workspace cards and step footer share the same centered responsive width', () => {
-  const css = readFileSync(resolve(ROOT, 'desktop/renderer/src/styles.css'), 'utf8');
-  const match = css.match(/\.workspace\s*>\s*:is\(([^)]+)\)\s*\{([^}]+)\}/);
-  assert.ok(match);
-  for (const selector of ['.workspace-heading', '.workspace-tools', '.import-card', '.advanced-tools', '.stage-navigation.step-footer'])
-    assert.ok(match[1].includes(selector), selector);
-  assert.match(match[2], /max-width:\s*1080px/);
-  assert.match(match[2], /margin-inline:\s*auto/);
-});
-
-test('Electron measures matching card and footer edges at wide and narrow widths', { timeout: 60_000 }, async t => {
+test('Electron measures the five workflow cards, step guides and footers at every font size', { timeout: 60_000 }, async t => {
   const { build } = await import('vite');
   const { default: electron } = await import('electron');
   const directory = await mkdtemp(resolve(tmpdir(), 'candidate11-footer-'));

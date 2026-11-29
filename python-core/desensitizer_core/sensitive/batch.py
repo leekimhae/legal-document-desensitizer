@@ -179,7 +179,7 @@ def _request_of(raw):
         # engine's suggestion for each side, is not a merge - the first asserts
         # no identity, and the second would leave the two entities with two
         # tokens while calling it one person.
-        if axis != 'entity' or len(values) != 2 or method != TOKEN_METHOD:
+        if axis != 'entity' or len(values) < 2 or method != TOKEN_METHOD:
             raise BatchError('SENSITIVE_BATCH_MERGE_INCOMPLETE')
     if method == TOKEN_METHOD:
         if type(token) is not str or not _TOKEN.match(token):
@@ -243,7 +243,7 @@ def _batch_record_of(raw, expected_seq, previous, code):
         raise BatchError(code)
     if type(token) is str and not _TOKEN.match(token):
         raise BatchError(code)
-    if raw['kind'] == MERGE_KIND and (raw['axis'] != 'entity' or len(values) != 2
+    if raw['kind'] == MERGE_KIND and (raw['axis'] != 'entity' or len(values) < 2
                                       or raw['method'] != TOKEN_METHOD):
         raise BatchError(code)
     if type(raw.get('actor')) is not str or not _ACTOR.match(raw['actor']):
@@ -330,6 +330,15 @@ def canonical_entity(merges, entity_id):
     return current
 
 
+def _merge_entities(merges, values):
+    root = canonical_entity(merges, values[0])
+    for value in values[1:]:
+        other = canonical_entity(merges, value)
+        if other != root:
+            merges[other] = root
+    return root
+
+
 def replay_batches(batch_journal, decision_journal):
     """The ledger as a state: the merges it declares, and its own record of what
     it did.
@@ -355,14 +364,11 @@ def replay_batches(batch_journal, decision_journal):
         if len(window) != record['affectedCount'] or window[-1]['digest'] != record['decisionDigest']:
             raise BatchError('SENSITIVE_BATCH_JOURNAL_TAMPERED')
         if record['kind'] == MERGE_KIND:
-            left = canonical_entity(merges, record['values'][0])
-            right = canonical_entity(merges, record['values'][1])
-            if left != right:
-                merges[right] = left
+            _merge_entities(merges, record['values'])
     by_kind = review.count_by(current['records'], lambda record: record['kind'])
     groups = {}
-    for alias, root in merges.items():
-        groups.setdefault(root, []).append(alias)
+    for alias in merges:
+        groups.setdefault(canonical_entity(merges, alias), []).append(alias)
     return {
         'batchVersion': BATCH_VERSION,
         'decisionsVersion': current['decisionsVersion'],
@@ -411,12 +417,12 @@ def plan_batch(listing, decision_journal, batch_journal, request, salt):
     if not selected:
         raise BatchError('SENSITIVE_BATCH_SELECTION_EMPTY')
 
-    merges = dict(replay_batches(batch_journal, decision_journal)['merges'])
+    previous_merges = replay_batches(batch_journal, decision_journal)['merges']
+    merges = dict(previous_merges)
+    merge_root = None
     if request['kind'] == MERGE_KIND:
-        left = canonical_entity(merges, request['values'][0])
-        right = canonical_entity(merges, request['values'][1])
-        if left != right:
-            merges[right] = left
+        merge_root = _merge_entities(merges, request['values'])
+        selected = [row for row in rows if canonical_entity(merges, row['entityId']) == merge_root]
 
     affected, unchanged, next_of = [], [], {}
     for row in selected:
@@ -442,7 +448,8 @@ def plan_batch(listing, decision_journal, batch_journal, request, salt):
         # selected but not changed.  Counted apart from the affected ones,
         # because "twenty selected, nineteen changed" and "twenty changed" are
         # different statements to sign.
-        if entry['token'] == next_token:
+        owner_changed = merge_root is not None and canonical_entity(previous_merges, row['entityId']) != merge_root
+        if entry['token'] == next_token and not owner_changed:
             unchanged.append(dict(item, reason='already-in-force'))
         else:
             affected.append(item)
@@ -525,13 +532,11 @@ def confirm_batch(listing, decision_journal, batch_journal, request, scope_diges
     if plan['affectedCount'] == 0:
         raise BatchError('SENSITIVE_BATCH_NO_EFFECT')
 
-    merges = plan['merges']
     first = len(decisions._journal_of(decision_journal)['records']) + 1
-    trail = decision_journal
-    for item in plan['affected']:
-        trail = decisions.decide(trail, listing, salt, item['rowId'], item['nextKind'], actor, at,
-                                 token=item['nextToken'] if item['nextKind'] == 'edit' else None,
-                                 merges=merges)
+    changes = [(item['rowId'], item['nextKind'], item['nextToken'] if item['nextKind'] == 'edit' else None, None)
+               for item in plan['affected']]
+    trail = decisions._append_validated_changes(decision_journal, listing, salt, decisions._rows_of(listing),
+                                                 changes, actor, at)
     records = decisions._journal_of(trail)['records']
     last = len(records)
     seq = len(current['records']) + 1

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { sensitiveDecisionTokenSchema } from '../../shared/decision-contract.ts';
 import type { ComparisonDocument, ComparisonItem } from './review-comparison-model.ts';
 import { readPaperSelection, type ManualAnchor } from './manual-selection.ts';
@@ -7,7 +7,7 @@ import './review-comparison.css';
 
 type Decide = (rowId: string, kind: 'confirm' | 'keep' | 'edit', token?: string) => void;
 type ScopeOptions = { matchingCount: (rowId: string) => number; sync: boolean; setSync: (value: boolean) => void };
-type ManualActions = { onAdd: AddManualWord; onRule: (ruleId: string, mode?: 'keep' | 'restore') => void };
+type ManualActions = { onAdd: AddManualWord; onRule: (ruleId: string, mode?: 'keep' | 'restore') => void; entityMerge?: ReactNode };
 const labels: Record<ComparisonItem['state'], string> = {
   undecided: '待复核', keep: '保留原文', confirm: '已替换', edit: '已替换', manual: '人工替换',
 };
@@ -36,7 +36,7 @@ export function ReviewScopeControl({ count, sync, setSync, disabled }: {
   </label>;
 }
 
-function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, onAdd, onRule }: {
+function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, onAdd, onRule, entityMerge }: {
   doc: ComparisonDocument; documents: ComparisonDocument[]; focusId?: string; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
 } & ManualActions) {
   const [choice, setChoice] = useState<string | null>(null);
@@ -91,7 +91,7 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
       <span data-state="undecided">待复核（预览代称）</span><span data-state="confirm">已替换</span><span data-state="keep">保留原文</span>
       {doc.items.some(item => item.state === 'manual') ? <span data-state="manual">人工替换</span> : null}
     </div>
-    <ReviewManualSupplement document={doc} documents={documents} selection={selection} disabled={disabled} onAdd={onAdd} />
+    <ReviewManualSupplement document={doc} documents={documents} selection={selection} disabled={disabled} onAdd={onAdd} entityMerge={entityMerge} />
     {current ? <div className="comparison-item" data-review-choice>
       <div className="comparison-choice-nav">
         <button type="button" aria-label="上一处" disabled={activeIndex === 0} onClick={() => setChoice(doc.items[activeIndex - 1].id)}>‹</button>
@@ -124,7 +124,7 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
   </>;
 }
 
-export function ReviewComparison({ documents, documentLabels, disabled, onDecide, scope, onAdd, onRule }: {
+export function ReviewComparison({ documents, documentLabels, disabled, onDecide, scope, onAdd, onRule, entityMerge }: {
   documents: ComparisonDocument[];
   documentLabels: Readonly<Record<string, string>>; disabled: boolean; onDecide: Decide; scope: ScopeOptions;
 } & ManualActions): React.JSX.Element {
@@ -146,6 +146,6 @@ export function ReviewComparison({ documents, documentLabels, disabled, onDecide
         {documentLabels[doc.documentId] || `第 ${index + 1} 份材料`}</button>)}
     </div>
     <DocumentPapers key={current.documentId} doc={current} documents={documents} focusId={focusId} disabled={disabled}
-      onDecide={onDecide} scope={scope} onAdd={addAndSelect} onRule={onRule} />
+      onDecide={onDecide} scope={scope} onAdd={addAndSelect} onRule={onRule} entityMerge={entityMerge} />
   </section>;
 }

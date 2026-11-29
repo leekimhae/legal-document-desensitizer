@@ -33,18 +33,12 @@ const probeLayout = stage => {
   check(visible(statusbar), 'bottom application statusbar is visible');
   const links = [...rail.querySelectorAll('a[href^="#"]')];
   const linkBounds = links.map(bounds);
-  check(links.length === 4 && links.every(visible), 'all four top workflow steps are reachable');
-  if (innerWidth > 960) {
-    check(linkBounds.every((item, index) => !index
-      || (Math.abs(item.y - linkBounds[0].y) <= 1 && linkBounds[index - 1].right <= item.x + 1)),
-      'wide workflow steps share a nonoverlapping horizontal row');
-  } else {
-    check(linkBounds.length === 4 && Math.abs(linkBounds[0].y - linkBounds[1].y) <= 1
-      && Math.abs(linkBounds[2].y - linkBounds[3].y) <= 1
-      && linkBounds[0].right <= linkBounds[1].x + 1 && linkBounds[2].right <= linkBounds[3].x + 1
-      && Math.max(linkBounds[0].bottom, linkBounds[1].bottom) <= Math.min(linkBounds[2].y, linkBounds[3].y) + 1,
-      'narrow workflow steps use two nonoverlapping columns');
-  }
+  check(links.length === 5 && links.every(visible), 'all five top workflow steps are reachable');
+  check(linkBounds.every((item, index) => item.x >= -1 && item.right <= innerWidth + 1
+    && linkBounds.slice(0, index).every(previous => separate(previous, item))),
+    'workflow cards fit the viewport without overlapping');
+  if (innerWidth >= 960) check(linkBounds.every(item => Math.abs(item.y - linkBounds[0].y) <= 1),
+    'all five workflow steps share a horizontal row from 960px up');
   check(links.filter(item => item.getAttribute('aria-current') === 'step').length === 1
     && links.find(item => item.getAttribute('aria-current') === 'step')?.hash === '#' + stage,
     'top steps show the real current stage');
@@ -61,19 +55,28 @@ const probeLayout = stage => {
     workspaceTools.open = false;
   }
   const actualPanelSelectors = { import: '.materials-panel', recognize: '#recognition-title',
-    review: '[data-case-review-actions]', publish: '[data-release-panel]' };
+    review: '[data-case-review-actions]', publish: '[data-release-panel]', restore: '[data-artifact-restore]' };
   check(!!main.querySelector(actualPanelSelectors[stage]), 'current case mounts the actual business component');
   const panel = main.querySelector(':scope > .import-card, :scope > .review-workbench');
   check([...main.querySelectorAll('.import-card')].every(item => item.clientWidth <= main.clientWidth),
     'all formal modules fit the main area');
   const stress = document.createElement('div'); stress.dataset.layoutStress = '';
-  stress.innerHTML = '<button hidden style="display:flex">hidden control</button><table aria-label="合成长表格"><tbody>'
-    + Array.from({ length: 60 }, (_, i) => '<tr>' + Array.from({ length: 12 }, (_, j) =>
-      '<td>合成字段' + i + '-' + j + '-' + 'abcdef'.repeat(14) + '</td>').join('') + '</tr>').join('')
-    + '</tbody></table>';
+  stress.innerHTML = '<button hidden style="display:flex">hidden control</button>';
+  const restoreInput = panel.querySelector('[data-restore-input]');
+  if (restoreInput) {
+    // The restoration editor displays pasted Markdown as text. Stress the
+    // real field with long table rows and a user's vertical resize.
+    restoreInput.value = ('|【企业1】|' + '合成字段'.repeat(100) + '|\n').repeat(120);
+    restoreInput.style.height = (main.clientHeight + 160) + 'px';
+  } else {
+    stress.insertAdjacentHTML('beforeend', '<table aria-label="合成长表格"><tbody>'
+      + Array.from({ length: 60 }, (_, i) => '<tr>' + Array.from({ length: 12 }, (_, j) =>
+        '<td>合成字段' + i + '-' + j + '-' + 'abcdef'.repeat(14) + '</td>').join('') + '</tr>').join('')
+      + '</tbody></table>');
+  }
   panel.append(stress);
-  const heading = panel.querySelector('.intro-grid, .import-card-copy, .review-workbench-heading, .export-heading');
-  check(!!heading && bounds(heading).width >= panel.clientWidth - 70, 'module uses available width');
+  const fullWidthContent = restoreInput ?? panel.querySelector('.intro-grid, .import-card-copy, .review-workbench-heading, .export-heading');
+  check(!!fullWidthContent && bounds(fullWidthContent).width >= panel.clientWidth - 70, 'module uses available width');
   check(getComputedStyle(main).overflowY === 'auto' && main.clientHeight > 0, 'main owns a nonzero scroll area');
   check(main.clientHeight >= 120, 'main keeps at least 120 CSS pixels of usable scroll height');
   check(main.scrollHeight > main.clientHeight, 'long material remains scrollable');
@@ -108,8 +111,13 @@ const probeLayout = stage => {
   check(hidden.getClientRects().length === 0, 'hidden controls have no visible box');
   const previousFocus = document.activeElement; hidden.focus();
   check(document.activeElement === previousFocus, 'hidden controls do not take keyboard focus');
-  const table = stress.querySelector('table');
-  check(table.clientWidth <= stress.clientWidth + 1 && table.scrollWidth > table.clientWidth, 'wide table scrolls locally');
+  if (restoreInput) {
+    check(restoreInput.scrollWidth <= restoreInput.clientWidth + 1 && restoreInput.scrollHeight > restoreInput.clientHeight,
+      'long Agent Markdown wraps and scrolls inside the restoration editor');
+  } else {
+    const table = stress.querySelector('table');
+    check(table.clientWidth <= stress.clientWidth + 1 && table.scrollWidth > table.clientWidth, 'wide table scrolls locally');
+  }
   const button = [...main.querySelectorAll('button:not([hidden])')].find(item => visible(item) && !item.disabled);
   button.focus();
   check([...main.querySelectorAll('button')].filter(visible).every(item => bounds(item).height >= 36),
@@ -125,6 +133,7 @@ const probeLayout = stage => {
   check(parseFloat(getComputedStyle(main.querySelector('.heading-copy')).fontSize) >= 12, 'readable supporting text');
   check(window.layoutProbe.writes.length === 0, 'stage navigation has not performed any business writes');
   const data = { cssViewport: { width: innerWidth, height: innerHeight }, ...rectangles, errors };
+  if (restoreInput) { restoreInput.value = ''; restoreInput.style.removeProperty('height'); }
   stress.remove(); main.scrollTop = 0; return data;
 };
 
@@ -144,7 +153,7 @@ app.whenReady().then(async () => {
   for (const [width, height, zoom] of [[960, 640], [1366, 768], [1920, 1080]]
     .flatMap(([width, height]) => [1, 1.25, 1.5].map(zoom => [width, height, zoom]))) {
     window.setContentSize(width, height); window.webContents.setZoomFactor(zoom);
-    for (const stage of ['import', 'recognize', 'review', 'publish']) {
+    for (const stage of ['import', 'recognize', 'review', 'publish', 'restore']) {
       await evaluate(window, 'location.hash = ' + JSON.stringify(stage) + '; true'); await pause(60);
       const result = await evaluate(window, '(' + probeLayout.toString() + ')(' + JSON.stringify(stage) + ')');
       const name = width + 'x' + height + '-zoom' + zoom + '-' + stage;
@@ -154,7 +163,7 @@ app.whenReady().then(async () => {
   }
   const checks = {};
   const writesBefore = await evaluate(window, 'window.layoutProbe.writes.length');
-  for (const stage of ['import', 'recognize', 'review', 'publish']) {
+  for (const stage of ['import', 'recognize', 'review', 'publish', 'restore']) {
     await evaluate(window, 'document.querySelector(".workflow-rail a[href=\\"#' + stage + '\\"]").click(); true');
     await pause(60);
   }

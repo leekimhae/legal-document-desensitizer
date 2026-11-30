@@ -58,6 +58,7 @@ export function ArtifactRestorePanel({ workspace, initialDraft, disabled, onBusy
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   const output = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => () => onBusyChange(false), [onBusyChange]);
   const selected = cases.find(item => item.workspaceId === selectedId);
   const duplicateLabels = useMemo(() => {
     const seen = new Set<string>(), duplicates = new Set<string>();

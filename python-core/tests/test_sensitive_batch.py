@@ -310,6 +310,17 @@ class MergeTests(unittest.TestCase):
                                            'values': ['name-1', 'name-2'], 'token': '【姓名1】'}),
                          'SENSITIVE_BATCH_CONFLICT')
 
+    def test_a_merge_across_different_categories_is_refused(self):
+        by_category = {}
+        for row in self.case.rows:
+            if row.get('entityId') and row.get('categoryId'):
+                by_category.setdefault(row['categoryId'], row['entityId'])
+        self.assertGreaterEqual(len(by_category), 2)
+        first, second = list(by_category.values())[:2]
+        self.assertEqual(self.case.refuse({'kind': 'merge', 'method': 'token', 'axis': 'entity',
+                                           'values': [first, second], 'token': '【姓名1】'}),
+                         'SENSITIVE_BATCH_CONFLICT')
+
     def test_a_merge_of_a_merge_still_follows_the_chain(self):
         # A chain, not a hop: `name-3` is `name-2` is `name-1`, so every rule
         # that says "one token per entity" has to see all three as one.

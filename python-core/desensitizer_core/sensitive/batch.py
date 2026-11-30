@@ -423,6 +423,8 @@ def plan_batch(listing, decision_journal, batch_journal, request, salt):
     if request['kind'] == MERGE_KIND:
         merge_root = _merge_entities(merges, request['values'])
         selected = [row for row in rows if canonical_entity(merges, row['entityId']) == merge_root]
+        if len({row['categoryId'] for row in selected}) > 1:
+            raise BatchError('SENSITIVE_BATCH_CONFLICT')
 
     affected, unchanged, next_of = [], [], {}
     for row in selected:

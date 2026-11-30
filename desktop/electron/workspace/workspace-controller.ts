@@ -149,7 +149,6 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
         if (!selected) cancelled = true;
         else if (input.action === 'create') active = await (store.createV2?store.createV2(selected,input.caseLabel):store.create(selected, input.caseLabel));
         else {
-          active = null;
           const matches = await store.findWorkspacesByDirectory(selected);
           if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
           if (matches.length === 0) throw new WorkspaceError('WORKSPACE_INVALID');

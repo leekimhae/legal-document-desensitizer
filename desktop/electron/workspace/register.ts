@@ -67,7 +67,7 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
     });
     return result.canceled ? undefined : result.filePaths;
   }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')},batch,session, async (candidates) => {
-    const shown = candidates.slice(0, 8);
+    const shown = candidates.slice(0, 20);
     const answer = await dialog.showMessageBox(window, {
       type: 'question',
       title: '选择要打开的案件',

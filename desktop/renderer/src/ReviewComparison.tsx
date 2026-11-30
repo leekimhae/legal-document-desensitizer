@@ -96,7 +96,7 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
       <span data-state="undecided">待复核（预览代称）</span><span data-state="confirm">已替换</span><span data-state="keep">保留原文</span>
       {doc.items.some(item => item.state === 'manual') ? <span data-state="manual">人工替换</span> : null}
     </div>
-    <ReviewManualSupplement document={doc} documents={documents} selection={selection?.documentId === doc.documentId ? selection : null}
+    <ReviewManualSupplement key={doc.documentId} document={doc} documents={documents} selection={selection?.documentId === doc.documentId ? selection : null}
       disabled={disabled} onAdd={onAdd} entityMerge={entityMerge} />
     {current ? <div className="comparison-item" data-review-choice>
       <div className="comparison-choice-nav">

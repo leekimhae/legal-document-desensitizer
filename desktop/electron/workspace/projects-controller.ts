@@ -25,12 +25,18 @@ function safeWorkspaceSummary(workspace: ReturnType<WorkspaceController['current
 }
 
 export function createProjectHandler(deps: ProjectIpcDeps) {
+  let busy = false;
   return async (raw: unknown, alive: () => boolean = () => true): Promise<ProjectResponse> => {
     const id = correlationId(raw);
     const parsed = projectRequestSchema.safeParse(raw);
     if (!parsed.success) return projectFailure(id, 'INVALID_REQUEST');
     if (!alive()) return projectFailure(id, 'FORBIDDEN');
     const input = parsed.data;
+    if (input.action === 'remove') {
+      if (busy) return projectFailure(id, 'BUSY');
+      if (deps.session && deps.session.snapshot().state !== 'open') return projectFailure(id, 'BUSY');
+    }
+    if (input.action === 'remove') busy = true;
     try {
       if (input.action === 'list') {
         const projects = await deps.store.listProjects();
@@ -83,6 +89,8 @@ export function createProjectHandler(deps: ProjectIpcDeps) {
       if (!alive()) return projectFailure(id, 'FORBIDDEN');
       if (error instanceof WorkspaceError) return projectFailure(id, error.code);
       return projectFailure(id, 'WORKSPACE_IO');
+    } finally {
+      if (input.action === 'remove') busy = false;
     }
   };
 }

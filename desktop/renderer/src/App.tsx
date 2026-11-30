@@ -78,6 +78,7 @@ export function App(): React.JSX.Element {
   const [releaseBusy, setReleaseBusy] = useState(false);
   const [restoreBusy, setRestoreBusy] = useState(false);
   const [projectsBusy, setProjectsBusy] = useState(false);
+  const [projectsVersion, setProjectsVersion] = useState(0);
   const [restoreCaseLabel, setRestoreCaseLabel] = useState<string | null>(null);
   const unlockDraft = useRef<{ workspaceId: string; text: string; mode: 'file' | 'text' } | null>(null);
   const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
@@ -95,7 +96,7 @@ export function App(): React.JSX.Element {
   const workspaceChannelBusy = useSyncExternalStore(subscribeWorkspaceRequests, workspaceRequestsInFlight) > 0;
   const hash = useSyncExternalStore(subscribeRoute, routeSnapshot);
   const stage = stageFromHash(hash);
-  const showWorkspaceSetup = (!workspaceId && stage.id !== 'restore') || (stage.id === 'import' && workspace?.storageFormat === 'legacy-v1');
+  const showWorkspaceSetup = (!workspaceId && stage.id !== 'restore') || workspace?.storageFormat === 'legacy-v1';
   useEffect(() => { setWorkspaceToolsOpen(showWorkspaceSetup); }, [workspaceId, showWorkspaceSetup]);
   useEffect(() => {
     if ((hash !== recoveryHash && hash !== '#restore') || unlockDraft.current?.workspaceId !== workspaceId) unlockDraft.current = null;
@@ -172,10 +173,11 @@ export function App(): React.JSX.Element {
           </div>
           <TaskBoardProjects
             activeWorkspaceId={workspaceId ?? null}
-            refreshKey={`${workspaceId ?? ''}:${workspace?.revision ?? 0}:${stage.id}:${releaseBusy ? '1' : '0'}`}
+            refreshKey={`${workspaceId ?? ''}:${workspace?.revision ?? 0}:${stage.id}:${releaseBusy ? '1' : '0'}:${projectsVersion}`}
             disabled={operationBusy}
             onBusyChange={setProjectsBusy}
             onWorkspaceChange={setWorkspace}
+            onProjectsChanged={() => setProjectsVersion((v) => v + 1)}
           />
         </aside>
         <main id="workspace-main" className="workspace" data-stage={stage.id} tabIndex={-1}>
@@ -227,7 +229,7 @@ export function App(): React.JSX.Element {
           {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel key={workspaceId} workspace={workspace}
             openRecovery={hash === recoveryHash} onBusyChange={setReleaseBusy} disabled={operationBusy} /> : null}
           </>:null}
-          {stage.id === 'restore' && !workspaceBusy && !migrationBusy ? <ArtifactRestorePanel key={workspaceId}
+          {stage.id === 'restore' && !workspaceBusy && !migrationBusy ? <ArtifactRestorePanel key={`${workspaceId ?? ''}:${projectsVersion}`}
             workspace={workspace} onSelectedCaseChange={setRestoreCaseLabel}
             initialDraft={workspaceId && unlockDraft.current?.workspaceId === workspaceId ? unlockDraft.current : null}
             onBusyChange={setRestoreBusy} disabled={operationBusy} onOpenProject={(opened, target, text, mode) => {

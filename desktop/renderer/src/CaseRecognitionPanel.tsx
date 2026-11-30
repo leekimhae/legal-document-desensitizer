@@ -3,6 +3,8 @@ import { casePolicyViewSchema, casePolicyWriteSchema, caseScanReceiptViewSchema,
   matchesCaseResponse, type CaseRequest } from '../../shared/case-contract.ts';
 import { sensitiveCategoryCatalogSchema, type SensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { workspaceResponseSchema } from '../../shared/workspace-contract.ts';
+import { loadDismissedParsingMaterials } from './parsing-dismissed.ts';
 
 type PolicyView = ReturnType<typeof casePolicyViewSchema.parse>;
 type ScanView = ReturnType<typeof caseScanReceiptViewSchema.parse>;
@@ -65,7 +67,25 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
   });
   const runScan = () => perform(async (id) => {
     if (!policy || policyChanged) return;
+    const dismissed = loadDismissedParsingMaterials(id);
+    let materialIds: string[] | undefined;
+    if (dismissed.size > 0) {
+      const rawImports = await window.caseWorkspace.request({
+        protocolVersion: 1, requestId: crypto.randomUUID(), action: 'list-imports',
+      });
+      const parsedImports = workspaceResponseSchema.safeParse(rawImports);
+      if (parsedImports.success && parsedImports.data.ok && parsedImports.data.imports) {
+        const included = parsedImports.data.imports.documents
+          .map((doc) => doc.materialId)
+          .filter((materialId) => !dismissed.has(materialId));
+        if (included.length === 0) {
+          throw new Error('所有材料均已移出解析列表，请先恢复至少一份材料后再运行识别。');
+        }
+        materialIds = included;
+      }
+    }
     await ask({ ...envelope(id), action: 'scan.run', policyDigest: policy.policyDigest,
+      ...(materialIds ? { materialIds } : {}),
       // Main's path grant lasts timeout + 60 seconds and is capped at 900 seconds.
       timeoutMs: 600_000, clientToken: crypto.randomUUID() },
     { parse: (value: unknown) => value });

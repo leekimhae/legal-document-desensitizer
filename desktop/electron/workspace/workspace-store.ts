@@ -1,4 +1,4 @@
-import { mkdir, readdir, rm, rmdir } from 'node:fs/promises';
+import { chmod, lstat, mkdir, readdir, rm, rmdir } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -89,11 +89,23 @@ export class WorkspaceStore {
       return true;
     },signal);
   }
+  private async hasActiveLeasesOrLocks(root: string): Promise<boolean> {
+    for (const marker of ['04_审计与恢复/.transaction.json', '04_审计与恢复/.path-lease.json', '00_任务配置/.write-lock', '00_任务配置/.import-lock']) {
+      if (await exists(join(root, ...marker.split('/')))) return true;
+    }
+    const auditDir = join(root, '04_审计与恢复');
+    if (await exists(auditDir)) {
+      try {
+        for (const name of await readdir(auditDir)) {
+          if (name.startsWith('.path-lease') && name.endsWith('.json')) return true;
+        }
+      } catch { return true; }
+    }
+    return false;
+  }
   private async isQuiescentDetachedPublishRoot(broker: NativePathBroker, id: string): Promise<boolean> {
     const root = join(this.internalRoot, id);
-    for (const marker of ['04_审计与恢复/.transaction.json', '04_审计与恢复/.path-lease.json', '00_任务配置/.write-lock']) {
-      if (await exists(join(root, ...marker.split('/')))) return false;
-    }
+    if (await this.hasActiveLeasesOrLocks(root)) return false;
     try {
       const config = join(root, internalDirectories[0]);
       const pointer = decode(await readPlainFile(join(config, 'current.json'), broker), configurationPointerSchema);
@@ -217,6 +229,19 @@ export class WorkspaceStore {
     } finally { await broker.close(); }
   }
 
+  private async clearReadOnlyTree(dir: string): Promise<void> {
+    const info = await lstat(dir);
+    if (info.isSymbolicLink() || !info.isDirectory()) return;
+    await chmod(dir, 0o700).catch(() => undefined);
+    for (const name of await readdir(dir)) {
+      const child = join(dir, name);
+      const childInfo = await lstat(child);
+      if (childInfo.isSymbolicLink()) continue;
+      if (childInfo.isDirectory()) await this.clearReadOnlyTree(child);
+      else await chmod(child, 0o600).catch(() => undefined);
+    }
+  }
+
   /** Remove only the internal workspace records under internalRoot; never deletes external publish folders or user originals. */
   async removeWorkspace(id: string): Promise<void> {
     if (!uuidSchema.safeParse(id).success) invalid();
@@ -224,11 +249,18 @@ export class WorkspaceStore {
       await this.assertLegacyQuiescent(id);
       if (await isPendingV2Migration(broker, this.internalRoot, id)) throw new WorkspaceError('WORKSPACE_RECOVERY');
       const root = await plainDirectory(join(this.internalRoot, id), false, undefined, broker);
+      await this.clearReadOnlyTree(root);
       await rm(root, { recursive: true, force: false });
       const journal = join(this.internalRoot, `.v2-creation-${id}`);
       if (await exists(journal)) {
         const plainJournal = await plainDirectory(journal, false, undefined, broker);
+        await this.clearReadOnlyTree(plainJournal);
         await rm(plainJournal, { recursive: true, force: false });
+      }
+      const diagDir = join(this.internalRoot, '.mineru-diagnostics', id);
+      if (await exists(diagDir)) {
+        await this.clearReadOnlyTree(diagDir).catch(() => undefined);
+        await rm(diagDir, { recursive: true, force: true }).catch(() => undefined);
       }
     });
   }
@@ -247,17 +279,19 @@ export class WorkspaceStore {
       const roots: string[] = [];
       for (const name of entries) {
         const prefix = '.v2-creation-';
-        if (name.startsWith(prefix) && uuidSchema.safeParse(name.slice(prefix.length)).success) {
-          roots.push(await registeredV2PublishRoot(broker, root, name.slice(prefix.length)));
-        } else if (uuidSchema.safeParse(name).success && !entries.has(prefix + name)) {
-          const config = join(root, name, internalDirectories[0]);
-          const pointer = decode(await readPlainFile(join(config, 'current.json'), broker), configurationPointerSchema);
-          const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)), broker);
-          const manifest = decode(bytes, configurationManifestSchema);
-          if (hash(bytes) !== pointer.manifestSha256 || pointer.workspaceId !== name || manifest.workspaceId !== name ||
-              manifest.revision !== pointer.revision || !isCanonicalPublishRoot(manifest.publishRoot)) invalid();
-          roots.push(manifest.publishRoot);
-        }
+        try {
+          if (name.startsWith(prefix) && uuidSchema.safeParse(name.slice(prefix.length)).success) {
+            roots.push(await registeredV2PublishRoot(broker, root, name.slice(prefix.length)));
+          } else if (uuidSchema.safeParse(name).success && !entries.has(prefix + name)) {
+            const config = join(root, name, internalDirectories[0]);
+            const pointer = decode(await readPlainFile(join(config, 'current.json'), broker), configurationPointerSchema);
+            const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)), broker);
+            const manifest = decode(bytes, configurationManifestSchema);
+            if (hash(bytes) !== pointer.manifestSha256 || pointer.workspaceId !== name || manifest.workspaceId !== name ||
+                manifest.revision !== pointer.revision || !isCanonicalPublishRoot(manifest.publishRoot)) invalid();
+            roots.push(manifest.publishRoot);
+          }
+        } catch { /* A damaged entry must not paralyze restore exclusion checks for healthy cases. */ }
       }
       return roots;
     });
@@ -445,9 +479,7 @@ export class WorkspaceStore {
   /** Passive legacy entry never repairs or deletes interrupted work. */
   async assertLegacyQuiescent(id:string):Promise<void>{
     if(!uuidSchema.safeParse(id).success)invalid();
-    for(const name of ['04_审计与恢复/.transaction.json','04_审计与恢复/.path-lease.json',
-      '00_任务配置/.import-lock','00_任务配置/.write-lock'])
-      if(await exists(join(this.internalRoot,id,...name.split('/'))))recoveryFailed();
+    if(await this.hasActiveLeasesOrLocks(join(this.internalRoot,id)))recoveryFailed();
     if(await exists(this.creationPath(id)))recoveryFailed();
   }
   private async finishCreation(broker:NativePathBroker,record:z.infer<typeof creationSchema>):Promise<void> {

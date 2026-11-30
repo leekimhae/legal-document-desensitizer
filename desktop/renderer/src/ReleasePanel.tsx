@@ -114,6 +114,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
   const readEpoch = useRef(0);
   const [busy, setBusy] = useState(false);
   const [mappingBusy, setMappingBusy] = useState(false);
+  useEffect(() => () => onBusyChange(false), [onBusyChange]);
   const [tab, setTab] = useState<Tab>('publish');
   const advancedTools = useRef<HTMLDetailsElement>(null);
   const recoveryHeading = useRef<HTMLHeadingElement>(null);

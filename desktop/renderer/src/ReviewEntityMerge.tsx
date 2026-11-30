@@ -11,6 +11,7 @@ export function ReviewEntityMerge({ choices, disabled, onMerge }: {
   const [ids, setIds] = useState<string[]>([]);
   const [custom, setCustom] = useState<string | null>(null);
   const selected = ids.flatMap(id => choices.find(choice => choice.entityId === id) ?? []);
+  const activeCategory = selected[0]?.category ?? null;
   const tokens = [...new Set(selected.flatMap(choice => choice.tokens))];
   const token = custom ?? selected[0]?.preferred ?? '';
   const valid = sensitiveBatchTokenSchema.safeParse(token.trim()).success;
@@ -23,19 +24,21 @@ export function ReviewEntityMerge({ choices, disabled, onMerge }: {
       onClick={() => setOpen(!open)}>合并同名实体</button>
     {open ? <form className="review-merge-form" data-review-merge-form onSubmit={async event => {
       event.preventDefault();
-      if (!disabled && selected.length >= 2 && valid && await onMerge(ids, token.trim())) {
+      const validIds = selected.map(choice => choice.entityId).filter((id): id is string => Boolean(id));
+      if (!disabled && validIds.length >= 2 && valid && await onMerge(validIds, token.trim())) {
         setOpen(false); setIds([]); setCustom(null);
       }
     }}>
       <h3>合并同名实体</h3>
-      <p>勾选指向同一人或同一企业的称呼。全案中这些称呼和此前已合并的称呼会一起更新。</p>
+      <p>勾选指向同一人或同一企业的称呼（仅限同一类别）。全案中这些称呼和此前已合并的称呼会一起更新。</p>
       {(['organization', 'name'] as const).map(category => {
         const members = choices.filter(choice => choice.category === category);
-        return <fieldset key={category} disabled={disabled}>
+        const categoryLocked = activeCategory !== null && activeCategory !== category;
+        return <fieldset key={category} disabled={disabled || categoryLocked}>
           <legend>{category === 'organization' ? '企业名称' : '人名'}</legend>
           {members.length ? members.map(choice => <label key={choice.key}>
             <input type="checkbox" data-review-merge-option value={choice.entityId ?? ''} checked={ids.includes(choice.entityId ?? '')}
-              disabled={!choice.entityId || (!ids.includes(choice.entityId) && ids.length >= SENSITIVE_BATCH_MAX_VALUES)}
+              disabled={!choice.entityId || categoryLocked || (!ids.includes(choice.entityId) && ids.length >= SENSITIVE_BATCH_MAX_VALUES)}
               onChange={() => { if (choice.entityId) toggle(choice.entityId); }} />
             <span>{choice.description}{!choice.entityId ? ' · 请先核对分组' : ''}</span>
           </label>) : <small>本案暂无此类称呼。</small>}

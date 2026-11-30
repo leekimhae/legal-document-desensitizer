@@ -14,10 +14,16 @@ import { collectArtifactFolder, listRestoreCases, restoreArtifactBatch, restored
 export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: string, channel: CaseChannel, store: WorkspaceStore) {
   const contents = window.webContents;
   let generation = 0, busy = false;
+  let activeDrain: Promise<void> = Promise.resolve();
+  let resolveDrain: (() => void) | null = null;
   const invalidate = () => { generation++; };
+  const detachSession = channel.session.join(invalidate, async () => {
+    await activeDrain;
+    return !busy;
+  });
   contents.on('did-navigate', invalidate);
   contents.on('render-process-gone', invalidate);
-  contents.once('destroyed', invalidate);
+  contents.once('destroyed', () => { invalidate(); detachSession(); });
   contents.ipc.handle(artifactRestoreChannel, async (event, raw: unknown): Promise<ArtifactRestoreResponse> => {
     const id = correlationId(raw);
     if (!isTrustedSender(event, contents, trustedUrl)) return restoreFailure(id, 'CASE_CHANGED');
@@ -40,6 +46,7 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
     const ok = (result: Extract<ArtifactRestoreResponse, { ok: true }>['result']): ArtifactRestoreResponse =>
       ({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
     busy = true;
+    activeDrain = new Promise<void>((done) => { resolveDrain = done; });
     try {
       check();
       if (input.action === 'list-cases') return ok({ cases: await listRestoreCases(store, channel.controller, check) });
@@ -63,32 +70,33 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
       }
       if (input.action === 'batch-files' || input.action === 'batch-folder') {
         check();
+        const registered = await store.registeredPublishRoots();
+        const protectedRoots = [publishRoot, store.internalRoot, ...registered] as const;
         const output = await dialog.showOpenDialog(window, { title: '选择复敏结果的私有输出目录',
-          defaultPath: dirname(await defaultRestorePath([publishRoot], '复敏正文.txt', app.getPath('documents'))),
+          defaultPath: dirname(await defaultRestorePath(protectedRoots, '复敏正文.txt', app.getPath('documents'))),
           properties: ['openDirectory', 'dontAddToRecent'] });
         check();
         if (output.canceled || !output.filePaths[0]) throw new ArtifactRestoreError('CANCELLED');
-        const registered = await store.registeredPublishRoots();
         const reports = await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) =>
-          restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoots: [publishRoot, ...registered], pairs, installRoot: installationRoot(),
+          restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoots: protectedRoots, pairs, installRoot: installationRoot(),
             check: () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); }, confirmMismatch }));
         check();
         return ok({ files: reports });
       }
       const source = input.action === 'file' ? await readArtifact(files[0], installationRoot()) : input.text;
       let destination: string | null = null;
+      const protectedRoots = [publishRoot, store.internalRoot, ...(input.action === 'text' ? [] : await store.registeredPublishRoots())] as const;
       if (input.action !== 'text') {
         check();
         const defaultName = input.action === 'file' ? restoredFileName(files[0]) : '复敏正文.txt';
         const extension = extname(defaultName).slice(1);
         const chosen = await dialog.showSaveDialog(window, { title: '另存复敏文件（请选择新文件名）',
-          defaultPath: await defaultRestorePath([publishRoot], defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
+          defaultPath: await defaultRestorePath(protectedRoots, defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
           filters: [{ name: extension === 'md' ? 'Markdown 正文' : '纯文本正文', extensions: [extension] }] });
         check();
         if (chosen.canceled || !chosen.filePath) throw new ArtifactRestoreError('CANCELLED');
         destination = chosen.filePath;
       }
-      const protectedRoots = [publishRoot, ...(destination === null ? [] : await store.registeredPublishRoots())] as const;
       if (destination !== null) await assertRestoreDestination(protectedRoots, destination);
       return await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) => {
         const stillOpen = () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); };
@@ -104,6 +112,6 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
       });
     } catch (error) {
       return restoreFailure(id, restoreErrorCode(error));
-    } finally { busy = false; }
+    } finally { busy = false; resolveDrain?.(); resolveDrain = null; }
   });
 }

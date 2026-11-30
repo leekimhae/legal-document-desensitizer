@@ -15,12 +15,14 @@ export function TaskBoardProjects({
   disabled,
   onBusyChange,
   onWorkspaceChange,
+  onProjectsChanged,
 }: {
   activeWorkspaceId: string | null;
   refreshKey: string;
   disabled: boolean;
   onBusyChange: (busy: boolean) => void;
   onWorkspaceChange: (workspace: WorkspaceSummary | null) => void;
+  onProjectsChanged?: () => void;
 }): React.JSX.Element {
   const [projects, setProjects] = useState<LocalProject[]>([]);
   const [loading, setLoading] = useState(false);
@@ -150,6 +152,7 @@ export function TaskBoardProjects({
       } else if (response.ok && 'workspace' in response.result) {
         if (activeWorkspaceId === item.workspaceId) onWorkspaceChange(response.result.workspace);
         setFeedback(`已移除「${item.caseLabel}」`);
+        onProjectsChanged?.();
         await loadProjects();
       } else if (!response.ok) {
         setError(`${response.error.message}（${response.error.code}）`);

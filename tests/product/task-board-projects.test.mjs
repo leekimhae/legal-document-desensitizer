@@ -196,3 +196,68 @@ test('Opening a workspace accepts the publish folder, its parent folder (single 
   assert.equal(pickedMulti.workspace?.workspaceId, multi1.workspaceId);
   assert.ok(multi1Ctx.publishRoot.startsWith(parentMulti));
 });
+
+test('Wave 1 hardening: read-only imported files remove cleanly, corrupt sibling does not break registeredPublishRoots, per-grant lease blocks removal, and cancelled open preserves active case', async (t) => {
+  const { chmod } = await import('node:fs/promises');
+  const base = await mkdtemp(join(tmpdir(), 'c11-wave1-hardening-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const internal = join(base, 'internal');
+  const parentA = join(base, 'case-a');
+  const parentB = join(base, 'case-b');
+  const unrelated = join(base, 'unrelated');
+  await mkdir(internal);
+  await mkdir(parentA);
+  await mkdir(parentB);
+  await mkdir(unrelated);
+
+  const store = new WorkspaceStore(internal, '0.1.0');
+  store.activateProductStoragePolicy();
+  const caseA = await store.create(parentA, '只读原件案');
+  const caseB = await store.create(parentB, '租约保护案');
+
+  // 1. P0-1: Place a 0o444 read-only file inside 01_原始材料 (matching source-copy.ts) and remove cleanly.
+  const roDir = join(internal, caseA.workspaceId, '01_原始材料', randomUUID());
+  const roFile = join(roDir, 'readonly-source.txt');
+  await mkdir(roDir, { recursive: true });
+  await writeFile(roFile, 'synthetic-readonly');
+  await chmod(roFile, 0o444);
+  await store.removeWorkspace(caseA.workspaceId);
+  assert.equal(existsSync(join(internal, caseA.workspaceId)), false);
+
+  // 2. P0-1: A damaged/half-deleted UUID dir under internalRoot must not crash registeredPublishRoots().
+  const brokenId = randomUUID();
+  await mkdir(join(internal, brokenId), { recursive: true });
+  const roots = await store.registeredPublishRoots();
+  assert.equal(roots.length, 1);
+
+  // 3. P0-3: Per-grant .path-lease-<grantId>.json blocks removeWorkspace() with WORKSPACE_RECOVERY.
+  const perGrantLease = join(internal, caseB.workspaceId, '04_审计与恢复', `.path-lease-${randomUUID()}.json`);
+  await writeFile(perGrantLease, '{"active":true}');
+  await assert.rejects(store.removeWorkspace(caseB.workspaceId), { code: 'WORKSPACE_RECOVERY' });
+  await rm(perGrantLease);
+
+  // 4. P0-2: Concurrent remove requests reject the second with BUSY.
+  const wsController = createWorkspaceController(store, async () => unrelated);
+  const opened = await wsController.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open-registered', workspaceId: caseB.workspaceId });
+  assert.equal(opened.ok, true);
+  let releaseConfirm;
+  const pendingConfirm = new Promise((resolve) => { releaseConfirm = resolve; });
+  const handle = createProjectHandler({
+    store,
+    workspace: wsController,
+    copyText: () => {},
+    confirmRemove: async () => pendingConfirm,
+  });
+  const firstRemove = handle({ protocolVersion: 1, requestId: randomUUID(), action: 'remove', workspaceId: caseB.workspaceId });
+  const secondRemove = await handle({ protocolVersion: 1, requestId: randomUUID(), action: 'remove', workspaceId: caseB.workspaceId });
+  assert.equal(secondRemove.ok, false);
+  assert.equal(secondRemove.error.code, 'BUSY');
+  releaseConfirm(false);
+  assert.equal((await firstRemove).ok, true);
+
+  // 5. P1-1: Picking an unrelated folder on open must NOT wipe the currently active case.
+  const badOpen = await wsController.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(badOpen.ok, false);
+  assert.equal(badOpen.error.code, 'WORKSPACE_INVALID');
+  assert.equal(wsController.currentWorkspace()?.workspaceId, caseB.workspaceId);
+});

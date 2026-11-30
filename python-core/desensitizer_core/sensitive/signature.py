@@ -650,7 +650,7 @@ def _unique_object(pairs):
 
 
 def record_from_snapshot(manifest_bytes, report, material_readings, reviewer,
-                         signed_at, correlation_id, redactor=None):
+                         signed_at, correlation_id, redactor=None, recognition_version=None):
     """Judge Main's locked native readings without filesystem access.
 
     The bytes parsed here are also the bytes hashed. Material facts are closed
@@ -705,9 +705,14 @@ def record_from_snapshot(manifest_bytes, report, material_readings, reviewer,
             or counts['byteCount'] != sum(row['byteSize'] for row in rehashed) \
             or root != manifest['contentDigest']:
         raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+    # Main derives this from the locked, source-matched scan/resolution; it is
+    # absent from renderer inputs. Never relabel historical evidence as current.
+    version = categories.RULE_SET_VERSION if recognition_version is None else recognition_version
+    if version not in categories.SUPPORTED_RULE_SET_VERSIONS:
+        raise SignatureError('SENSITIVE_SIGN_INPUT_INVALID')
     values = {'releaseId': manifest['releaseId'],
               'manifestDigest': hashlib.sha256(manifest_bytes).hexdigest(),
-              'reviewer': cleaned_reviewer, 'ruleSetVersion': categories.RULE_SET_VERSION,
+              'reviewer': cleaned_reviewer, 'ruleSetVersion': version,
               'policyVersion': categories.POLICY_VERSION, 'reportDigest': report_sha,
               'reportDocumentCount': report_documents, 'reportRefusedCount': report_refused,
               'materialCount': len(rehashed), 'materialRoot': root,
@@ -773,7 +778,7 @@ def _checked_record(document):
         elif type(value) is not str:
             raise SignatureError()
     if snapshot['recordVersion'] != RECORD_VERSION \
-            or snapshot['ruleSetVersion'] != categories.RULE_SET_VERSION \
+            or snapshot['ruleSetVersion'] not in categories.SUPPORTED_RULE_SET_VERSIONS \
             or snapshot['policyVersion'] != categories.POLICY_VERSION \
             or not RELEASE_ID_PATTERN.fullmatch(snapshot['releaseId']) \
             or snapshot['reportRefusedCount'] != 0 \

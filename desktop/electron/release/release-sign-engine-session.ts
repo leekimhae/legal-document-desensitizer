@@ -8,7 +8,7 @@ import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { releaseReviewerSchema } from '../../shared/release-actions-contract.ts';
 import { signatureParamsSchema, sidecarRequestSchema, caseEngineResultSchema }
   from '../../shared/sidecar-contract.ts';
-import { SENSITIVE_POLICY_VERSION, SENSITIVE_RULE_SET_VERSION, SENSITIVE_SIGN_RECORD_VERSION }
+import { SENSITIVE_POLICY_VERSION, SENSITIVE_RULE_SET_VERSION, supportedRecognitionVersionSchema, SENSITIVE_SIGN_RECORD_VERSION }
   from '../../shared/sensitive-contract.ts';
 import { canonicalJson } from '../case/commit-container.ts';
 import { NativeHostTransport } from '../sidecar/host-transport.ts';
@@ -18,7 +18,7 @@ import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
 export const signatureRecordSchema = z.strictObject({
   recordVersion: z.literal(SENSITIVE_SIGN_RECORD_VERSION), releaseId: uuidSchema,
   manifestDigest: digestSchema, reviewer: releaseReviewerSchema,
-  ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
+  ruleSetVersion: supportedRecognitionVersionSchema,
   policyVersion: z.literal(SENSITIVE_POLICY_VERSION), reportDigest: digestSchema,
   reportDocumentCount: z.number().int().min(0), reportRefusedCount: z.literal(0),
   materialCount: z.number().int().min(1).max(4096), materialRoot: digestSchema,
@@ -68,7 +68,8 @@ export async function runSignatureCalculation(deps: { installRoot: string; recov
   const answer = caseEngineResultSchema.safeParse(terminal.result);
   if (!answer.success) throw new SidecarError('INVALID_RESPONSE');
   const receipt = signatureCalculationSchema.safeParse(answer.data.receipt);
-  if (!receipt.success || receipt.data.record.manifestDigest !== params.manifestSha256 ||
+  if (!receipt.success || receipt.data.record.ruleSetVersion !== (params.recognitionVersion ?? SENSITIVE_RULE_SET_VERSION) ||
+      receipt.data.record.manifestDigest !== params.manifestSha256 ||
       receipt.data.record.reviewer !== params.reviewer ||
       receipt.data.record.signedAt !== params.signedAt)
     throw new SidecarError('INVALID_RESPONSE');

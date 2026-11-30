@@ -322,7 +322,9 @@ function main() {
     return 1;
   }
   if (!existsSync(APP_MANIFEST) || !existsSync(ELECTRON)) {
-    process.stdout.write('包不完整：缺少应用清单或包内 Electron 运行时，请重新解压。\n');
+    const message = '包不完整：缺少应用清单或包内 Electron 运行时，请重新解压。\n';
+    process.stderr.write(message);
+    process.stdout.write(message);
     return 2;
   }
   const command = launchCommand();

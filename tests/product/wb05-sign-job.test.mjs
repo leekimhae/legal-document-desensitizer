@@ -15,7 +15,7 @@ import {createReleaseSignController} from '../../desktop/electron/release/releas
 import {CaseGenerationStore} from '../../desktop/electron/case/generation-store.ts';
 import {buildContainer,containerBytes} from '../../desktop/electron/case/commit-container.ts';
 
-async function fixture(t){
+async function fixture(t,recognitionVersion='sensitive-rules-v5'){
  const f=await publicationV2Fixture(t),context=f.context.storage,seedToken=randomUUID(),signal=new AbortController().signal;
  const run=body=>withRegisteredCaseStorage(context,body);
  await run(broker=>commitReplace(broker,{caseRoot:context.caseRoot,workspaceId:context.workspaceId,action:'policy.set',
@@ -31,7 +31,7 @@ async function fixture(t){
  const head=await publication.resolveHead();await publication.releaseHead(head.leaseId);
  let calls=0,afterCalculation=async()=>{};
  const deps={...f.deps,caseController:{withReleasePointerScope(id,body){return run(broker=>body({broker,workspaceId:id,signal}));},
-  async withReleasePlanSnapshot(_input,body,_before,_scope){return body({safeText:f.input.safeText,finalContextDigest:sha('context')},signal);}},
+  async withReleasePlanSnapshot(_input,body,_before,_scope){return body({safeText:f.input.safeText,finalContextDigest:sha('context'),recognitionVersion},signal);}},
   calculationJob:async(_deps,workspaceId,params)=>{calls++;
    const code="import sys,json;sys.path.insert(0,'python-core');from desensitizer_core.sidecar_worker import case_signature;print(json.dumps(case_signature(json.load(sys.stdin))['receipt'],ensure_ascii=False))";
    const result=JSON.parse(execFileSync('.runtime/python/python.exe',['-X','utf8','-B','-c',code],{input:JSON.stringify({params,caseId:workspaceId}),encoding:'utf8',windowsHide:true}));
@@ -125,4 +125,13 @@ test('WB05 Main commits an actual isolated v2 calculation and replays without an
  assert.equal(result.releaseId,f.input.releaseId);assert.equal(JSON.parse(await readFile(f.ledger,'utf8')).recordVersion,'release-signature-v2');
  assert.equal(stages.includes('prepared'),true);assert.equal(stages.includes('started'),true);assert.equal(stages.includes('cleaned'),true);
  assert.deepEqual(await runReleaseSignJob(f.deps,{...f.input,requestId:randomUUID()},f.signal),result);assert.equal(stages.length,stageCount);
+});
+test('WB05 first-sign legacy source records v4; a valid wrong-generation calculation refuses',async t=>{
+ const f=await fixture(t,'sensitive-rules-v4');
+ await runReleaseSignJob(f.deps,f.input,f.signal);
+ assert.equal(JSON.parse(await readFile(f.ledger,'utf8')).ruleSetVersion,'sensitive-rules-v4');
+ const other=await fixture(t,'sensitive-rules-v4'),calculate=other.deps.calculationJob;
+ other.deps.calculationJob=(deps,id,{recognitionVersion:_omitted,...params},signal)=>calculate(deps,id,params,signal);
+ await assert.rejects(runReleaseSignJob(other.deps,other.input,other.signal),error=>error.code==='INVALID_RESPONSE');
+ await assert.rejects(access(other.ledger));
 });

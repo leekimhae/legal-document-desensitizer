@@ -41,7 +41,9 @@ export async function runReleaseSignV2(deps:ReleaseSignJobDeps,context:V2Storage
     const bytes=await publication.read(head.leaseId,entry.path);materialReadings.push({path:entry.path,byteSize:bytes.length,digest:sha(bytes)});}
    const prepared=signatureCalculationSchema.parse(await (deps.calculationJob??runSignatureCalculation)(deps,input.workspaceId,{
     manifestBase64:raw.toString('base64'),manifestSha256:input.manifestSha256,report,materialReadings,publicationBinding:binding,
+     recognitionVersion:snapshot.recognitionVersion,
     reviewer:input.reviewer,signedAt:new Date().toISOString(),correlationId:intent.operationId,ledgerBase64:intent.before?.toString('base64')??null},active));
+   if(snapshot.recognitionVersion&&prepared.record.ruleSetVersion!==snapshot.recognitionVersion)throw new SidecarError('INVALID_RESPONSE');
    const current=await publication.resolveHead();try{if(current.headDigest!==head.headDigest||current.epochId!==head.epochId)throw new SidecarError('PATH_CHANGED');}
    finally{await publication.releaseHead(current.leaseId);}
    const storage=registeredCaseStorage(scope.broker,context.caseRoot);if(!storage)throw new SidecarError('ISOLATION_REQUIRED');

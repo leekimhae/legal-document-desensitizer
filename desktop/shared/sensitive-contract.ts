@@ -27,7 +27,12 @@ import { z } from 'zod';
 // the pins, so the workbench can never offer a category the engine would
 // silently ignore or display a variant the engine never emits.
 export const SENSITIVE_POLICY_VERSION = 'sensitive-policy-v2';
-export const SENSITIVE_RULE_SET_VERSION = 'sensitive-rules-v4';
+// v5: case-local declared aliases, rare role names, address tails, and OCR ID
+// guesses demoted to candidates. Old decisions must not silently bind new spans.
+export const SENSITIVE_RULE_SET_VERSION = 'sensitive-rules-v5';
+// Historical receipts retain their own generation. This is a read vocabulary,
+// not permission for new scanners or callers to choose a previous generation.
+export const supportedRecognitionVersionSchema = z.enum(['sensitive-rules-v4', SENSITIVE_RULE_SET_VERSION]);
 // T05.6.  The workbench never folds anything: it only names the fold a finding's
 // span contains, so what has to agree across languages is the vocabulary.
 export const SENSITIVE_FOLDING_VERSION = 'sensitive-folding-v1';
@@ -207,6 +212,7 @@ export const sensitiveRuleVariants: SensitiveRuleVariants = {
     // one that only names administrative levels, which is a poorer locator.
     { categoryId: 'name', variant: 'name-role', confidencePermille: 880, verified: true },
     { categoryId: 'organization', variant: 'org-legal-form', confidencePermille: 820, verified: true },
+    { categoryId: 'organization', variant: 'org-declared-alias', confidencePermille: 700, verified: true },
     { categoryId: 'court', variant: 'court-name', confidencePermille: 860, verified: true },
     { categoryId: 'case_number', variant: 'case-number', confidencePermille: 900, verified: true },
     { categoryId: 'address', variant: 'address-detail', confidencePermille: 840, verified: true },
@@ -341,7 +347,7 @@ function scanCategorySplitChecks(receipt: { enabled: SensitiveCategoryId[]; disa
     ctx.addIssue({ code: 'custom', message: 'Every category must be enabled or disabled' });
 }
 
-export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
+export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: supportedRecognitionVersionSchema,
   policyVersion: z.literal(SENSITIVE_POLICY_VERSION), foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
   textLength: z.number().int().min(0).max(1_000_000),
   enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
@@ -349,6 +355,8 @@ export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.lit
   stats: sensitiveScanStatsSchema }).superRefine((receipt, ctx) => {
   scanTextChecks(receipt, ctx);
   scanCategorySplitChecks(receipt, ctx);
+  if (receipt.ruleSetVersion === 'sensitive-rules-v4' && receipt.findings.some(f => f.variant === 'org-declared-alias'))
+    ctx.addIssue({ code: 'custom', message: 'The declared-alias variant requires rules v5' });
 });
 export type SensitiveScanReceipt = z.infer<typeof sensitiveScanReceiptSchema>;
 
@@ -390,13 +398,17 @@ export type CaseScanDocumentReceipt = z.infer<typeof caseScanDocumentReceiptSche
  *  the same object plus the binding readings (§4.7.4.2: `resultPayload`) - can be
  *  built without restating a single one of them. */
 export const caseScanReceiptFields = {
-  ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
+  ruleSetVersion: supportedRecognitionVersionSchema,
   policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
   foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
   enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
   documents: z.array(caseScanDocumentReceiptSchema).min(1),
 };
-export const caseScanReceiptSchema = z.strictObject(caseScanReceiptFields).superRefine(scanCategorySplitChecks);
+export const caseScanReceiptSchema = z.strictObject(caseScanReceiptFields).superRefine((receipt, ctx) => {
+  scanCategorySplitChecks(receipt, ctx);
+  if (receipt.ruleSetVersion === 'sensitive-rules-v4' && receipt.documents.some(d => d.findings.some(f => f.variant === 'org-declared-alias')))
+    ctx.addIssue({ code: 'custom', message: 'The declared-alias variant requires rules v5' });
+});
 export type CaseScanReceipt = z.infer<typeof caseScanReceiptSchema>;
 
 export type SensitivePolicyDecision = { ok: true; enabled: SensitiveCategoryId[]; disabled: SensitiveCategoryId[] }
@@ -651,7 +663,7 @@ export const sensitiveResolutionDecisionEchoSchema = z.strictObject({ kind: sens
 export const sensitiveResolutionReceiptSchema = z.strictObject({
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   normalizationVersion: z.literal(SENSITIVE_NORMALIZATION_VERSION),
-  ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION), policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
+  ruleSetVersion: supportedRecognitionVersionSchema, policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
   enabled: z.array(sensitiveCategoryIdSchema).min(1),
   documents: z.array(sensitiveResolutionDocumentSchema).min(1).max(64),
   groups: z.array(sensitiveResolutionGroupSchema).min(1).max(20_000),
@@ -669,6 +681,8 @@ export const sensitiveResolutionReceiptSchema = z.strictObject({
 }).superRefine((receipt, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   const findings = receipt.documents.flatMap((document) => document.findings);
+  if (receipt.ruleSetVersion === 'sensitive-rules-v4' && findings.some(f => f.variant === 'org-declared-alias'))
+    invalid('The declared-alias variant requires rules v5');
   // A case is resolved exactly when nothing was left open, so the headline flag can
   // never disagree with the list of questions it summarises.
   if (receipt.resolved !== (receipt.conflicts.length === 0)) invalid('resolved disagrees with the conflict list');

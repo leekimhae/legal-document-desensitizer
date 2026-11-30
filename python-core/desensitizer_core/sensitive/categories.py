@@ -30,7 +30,8 @@ POLICY_VERSION = 'sensitive-policy-v2'
 #     every category.  Reading it under the same expectations would be wrong.
 #   * the *rule set* changed again: two evidence properties were added, and six
 #     new categories with their own variants appeared.
-RULE_SET_VERSION = 'sensitive-rules-v4'
+RULE_SET_VERSION = 'sensitive-rules-v5'
+SUPPORTED_RULE_SET_VERSIONS = ('sensitive-rules-v4', RULE_SET_VERSION)
 
 _POLICY_KEYS = frozenset(('policyVersion', 'enabled'))
 

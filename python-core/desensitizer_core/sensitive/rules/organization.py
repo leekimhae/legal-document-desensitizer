@@ -36,7 +36,7 @@ from ._lexicon import (BOUNDARY_WORD_EXCEPTIONS, CLAUSE_BOUNDARY_CHARS, ORG_NAME
                        ORG_SUFFIXES, ORG_TRADE_NAME_MIN)
 
 CATEGORY = 'organization'
-VARIANTS = (('org-legal-form', 820),)
+VARIANTS = (('org-legal-form', 820), ('org-declared-alias', 700))
 _CONFIDENCE = dict(VARIANTS)
 
 # Longest-first: `有限公司` must win over the `公司` inside it, otherwise the

@@ -5,6 +5,7 @@ import { WorkspacePanel } from './WorkspacePanel';
 import { MigrationPanel } from './MigrationPanel';
 import { ImportPanel } from './ImportPanel';
 import { RecognitionPanel } from './RecognitionPanel';
+import { clearRecognitionCache } from './recognition-cache.ts';
 import { CaseRecognitionPanel } from './CaseRecognitionPanel';
 import { CaseReviewActionsPanel } from './CaseReviewActionsPanel';
 import { ManualWorkbenchPanel } from './ManualWorkbenchPanel';
@@ -177,7 +178,7 @@ export function App(): React.JSX.Element {
             disabled={operationBusy}
             onBusyChange={setProjectsBusy}
             onWorkspaceChange={setWorkspace}
-            onProjectsChanged={() => setProjectsVersion((v) => v + 1)}
+            onProjectsChanged={() => { clearRecognitionCache(); setProjectsVersion((v) => v + 1); }}
           />
         </aside>
         <main id="workspace-main" className="workspace" data-stage={stage.id} tabIndex={-1}>

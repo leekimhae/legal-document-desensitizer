@@ -274,6 +274,10 @@ def _validate(value):
         elif value['method'] == 'sensitive.signature':
             signature_keys = {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
                               'reviewer', 'signedAt', 'correlationId', 'ledgerBase64'}
+            if 'recognitionVersion' in params:
+                if params['recognitionVersion'] not in ('sensitive-rules-v4', 'sensitive-rules-v5'):
+                    raise ProtocolError()
+                signature_keys.add('recognitionVersion')
             if 'publicationBinding' in params:
                 from desensitizer_core.publish import signature_v2
                 from desensitizer_core.sensitive.signature import SignatureError
@@ -606,9 +610,11 @@ def case_scan(request, cwd):
     documents = _case_documents(payload)
     receipts = []
     provenance = {}
+    from desensitizer_core.sensitive import folding, organization_aliases
+    aliases = organization_aliases.declared_aliases(folding.project(doc['text']).text for doc in documents)
     try:
         for document in documents:
-            receipt = scan_module.scan(document["text"], policy)
+            receipt = scan_module.scan(document["text"], policy, aliases=aliases)
             if not receipts:
                 # These five are properties of the *run*, not of the document, so
                 # they travel once beside the list instead of being repeated in
@@ -647,7 +653,7 @@ def case_resolve(request, cwd):
     try:
         resolved = resolution_module.resolve(
             [{"documentId": document["documentId"], "text": document["text"]} for document in documents],
-            policy, decisions)
+            policy, decisions, scan_receipt=payload.get('scanReceipt'))
     except resolution_module.ResolutionError as error:
         raise EngineError(error.code) from None
     except categories_module.CategoryError as error:
@@ -1259,6 +1265,10 @@ def case_signature(request):
     try:
         engine = signature
         extra = []
+        if 'recognitionVersion' in params:
+            if params['recognitionVersion'] not in ('sensitive-rules-v4', 'sensitive-rules-v5'):
+                raise ValueError('unsupported recognition generation')
+            keys.add('recognitionVersion')
         if 'publicationBinding' in params:
             from desensitizer_core.publish import signature_v2
             binding = signature_v2._binding(params['publicationBinding'])
@@ -1276,7 +1286,7 @@ def case_signature(request):
             raise ValueError('binding')
         document, _ = engine.record_from_snapshot(manifest, params['report'],
             params['materialReadings'], params['reviewer'], params['signedAt'],
-            params['correlationId'], *extra)
+            params['correlationId'], *extra, recognition_version=params.get('recognitionVersion'))
         prepared = engine.prepare_append([document], ledger)
         return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
                 'receipt': {'record': document, 'line': prepared['line']}}

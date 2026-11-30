@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "ruleSetVersion": "sensitive-rules-v4",
+  "ruleSetVersion": "sensitive-rules-v5",
   "evidence": [
     "checksum",
     "context",
@@ -146,6 +146,12 @@
       "categoryId": "organization",
       "variant": "org-legal-form",
       "confidencePermille": 820,
+      "verified": true
+    },
+    {
+      "categoryId": "organization",
+      "variant": "org-declared-alias",
+      "confidencePermille": 700,
       "verified": true
     },
     {

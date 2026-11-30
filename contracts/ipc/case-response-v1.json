@@ -31,7 +31,7 @@
                 },
                 "ruleSetVersion": {
                   "type": "string",
-                  "const": "sensitive-rules-v4"
+                  "const": "sensitive-rules-v5"
                 },
                 "categories": {
                   "minItems": 1,
@@ -182,7 +182,10 @@
               "properties": {
                 "ruleSetVersion": {
                   "type": "string",
-                  "const": "sensitive-rules-v4"
+                  "enum": [
+                    "sensitive-rules-v4",
+                    "sensitive-rules-v5"
+                  ]
                 },
                 "policyVersion": {
                   "type": "string",
@@ -653,7 +656,10 @@
                       "properties": {
                         "ruleSetVersion": {
                           "type": "string",
-                          "const": "sensitive-rules-v4"
+                          "enum": [
+                            "sensitive-rules-v4",
+                            "sensitive-rules-v5"
+                          ]
                         },
                         "policyVersion": {
                           "type": "string",
@@ -1137,7 +1143,10 @@
                 },
                 "ruleSetVersion": {
                   "type": "string",
-                  "const": "sensitive-rules-v4"
+                  "enum": [
+                    "sensitive-rules-v4",
+                    "sensitive-rules-v5"
+                  ]
                 },
                 "policyVersion": {
                   "type": "string",

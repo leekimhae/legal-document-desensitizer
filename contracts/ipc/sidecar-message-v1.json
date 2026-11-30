@@ -565,6 +565,13 @@
                     "sourcePlanDigest"
                   ],
                   "additionalProperties": false
+                },
+                "recognitionVersion": {
+                  "type": "string",
+                  "enum": [
+                    "sensitive-rules-v4",
+                    "sensitive-rules-v5"
+                  ]
                 }
               },
               "required": [

@@ -125,3 +125,23 @@ test('Main commits the actual AppContainer engine line and replays without anoth
   const { readdir } = await import('node:fs/promises');
   assert.deepEqual(await readdir(f.deps.recoveryRoot), []);
 });
+
+test('first signature of a legacy case records Main-bound v4, not the installed detector v5', async t => {
+  const f = await fixture(t);
+  f.snapshotChange(snapshot => ({ ...snapshot, recognitionVersion: 'sensitive-rules-v4' }));
+  const { runSignatureCalculation } = await import('../../desktop/electron/release/release-sign-engine-session.ts');
+  f.deps.calculationJob = runSignatureCalculation;
+  await f.job.runReleaseSignJob(f.deps, f.input, new AbortController().signal);
+  const line = JSON.parse(await readFile(join(f.root, '04_审计与恢复/release-signatures.jsonl'), 'utf8'));
+  assert.equal(line.ruleSetVersion, 'sensitive-rules-v4');
+});
+
+test('a valid calculation made under the wrong known generation cannot be appended', async t => {
+  const f = await fixture(t);
+  f.snapshotChange(snapshot => ({ ...snapshot, recognitionVersion: 'sensitive-rules-v4' }));
+  const calculate = f.deps.calculationJob;
+  f.deps.calculationJob = (deps, workspaceId, { recognitionVersion: _omitted, ...params }, signal) =>
+    calculate(deps, workspaceId, params, signal);
+  await assert.rejects(f.job.runReleaseSignJob(f.deps, f.input, new AbortController().signal), error => error.code === 'INVALID_RESPONSE');
+  assert.equal(existsSync(join(f.root, '04_审计与恢复/release-signatures.jsonl')), false);
+});

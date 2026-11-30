@@ -87,6 +87,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import re
+import hashlib
 from bisect import bisect_left
 
 from . import categories
@@ -205,11 +206,45 @@ def _sentence_breaks(text):
     return [index for index, char in enumerate(text) if char in SEGMENT_BREAKS]
 
 
-def _collect(documents, policy):
-    """Scan every document and flatten the findings into mentions plus anchors."""
+def _legacy_receipts(documents, policy, scan_receipt):
+    """Continue only genuine v4 evidence; never run new rules under an old label.
+
+    Main supplies this from the locked committed scan, not renderer input. Bind
+    every source and finding again here; all other generations use fresh scan.
+    """
+    try:
+        if type(scan_receipt) is not dict or scan_receipt['ruleSetVersion'] != 'sensitive-rules-v4' \
+                or scan_receipt['policyVersion'] != categories.POLICY_VERSION \
+                or tuple(scan_receipt['enabled']) != categories.resolve_policy(policy)['enabled'] \
+                or len(scan_receipt['documents']) != len(documents):
+            raise ValueError()
+        for document, receipt in zip(documents, scan_receipt['documents']):
+            text = document['text']
+            if receipt['documentId'] != document['documentId'] \
+                    or receipt['textSha256'] != hashlib.sha256(text.encode('utf-8')).hexdigest() \
+                    or receipt['textLength'] != len(text):
+                raise ValueError()
+            for finding in receipt['findings']:
+                if type(finding['start']) is not int or type(finding['end']) is not int \
+                        or not 0 <= finding['start'] < finding['end'] <= len(text) \
+                        or text[finding['start']:finding['end']] != finding['text'] \
+                        or finding['categoryId'] not in scan_receipt['enabled'] \
+                        or finding['variant'] == 'org-declared-alias':
+                    raise ValueError()
+        return scan_receipt['documents']
+    except (KeyError, TypeError, ValueError):
+        raise ResolutionError('SENSITIVE_RESOLUTION_INPUT_INVALID') from None
+
+
+def _collect(documents, policy, scan_receipt=None):
+    """Scan new cases, or flatten already-validated legacy evidence unchanged."""
+    from . import folding, organization_aliases
+    historical = _legacy_receipts(documents, policy, scan_receipt) if scan_receipt is not None else None
+    aliases = {} if historical is not None else organization_aliases.declared_aliases(
+        folding.project(doc['text']).text for doc in documents)
     receipts, mentions, anchors = [], [], []
     for document_index, document in enumerate(documents):
-        receipt = _scan_text(document['text'], policy)
+        receipt = historical[document_index] if historical is not None else _scan_text(document['text'], policy, aliases=aliases)
         receipts.append(receipt)
         breaks = _sentence_breaks(document['text'])
         for finding in receipt['findings']:
@@ -220,7 +255,8 @@ def _collect(documents, policy):
                        'end': finding['end'], 'text': finding['text'],
                        'verified': finding['verified'],
                        'sentence': bisect_left(breaks, finding['start']),
-                       'normalized': normalize(finding['text'])}
+                       'normalized': normalize(aliases.get(folding.project(finding['text']).text, finding['text'])
+                                                if finding['categoryId'] == 'organization' else finding['text'])}
             mentions.append(mention)
             # Only a *verified* identifier may anchor a person.  An `-unverified`
             # number is by definition one that failed its own arithmetic, so
@@ -505,7 +541,7 @@ def _conflict(bucket, mentions, residual, ordinal):
                          len(bucket['candidates']))}
 
 
-def resolve(documents, policy, decisions=()):
+def resolve(documents, policy, decisions=(), scan_receipt=None):
     """Return the case-wide resolution receipt for `documents` under `policy`.
 
     Raises `categories.CategoryError` for a policy that cannot be honoured,
@@ -518,7 +554,9 @@ def resolve(documents, policy, decisions=()):
     """
     resolved_policy = categories.resolve_policy(policy)
     prepared = _documents(documents)
-    receipts, mentions, anchors = _collect(prepared, policy)
+    receipts, mentions, anchors = _collect(prepared, policy, scan_receipt)
+    if scan_receipt is not None:
+        resolved_policy = dict(resolved_policy, ruleSetVersion=scan_receipt['ruleSetVersion'])
     if len(mentions) > MAX_MENTIONS:
         raise ResolutionError('SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
     signature = _signatures(mentions, anchors)

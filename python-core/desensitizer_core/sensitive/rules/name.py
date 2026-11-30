@@ -52,7 +52,10 @@ def _masked_end(text, start):
 
 
 def _is_name_char(char):
-    return '\u4e00' <= char <= '\u9fa5'
+    # Strong-role fields may contain Extension A/B+ given-name ideographs.
+    # The unlabelled prose regex deliberately keeps its closed given-name list.
+    return ('\u3400' <= char <= '\u4dbf' or '\u4e00' <= char <= '\u9fff'
+            or '\U00020000' <= char <= '\U0002ee5f' or '\U00030000' <= char <= '\U000323af')
 
 
 def _span(text, start):

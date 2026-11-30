@@ -14,7 +14,7 @@ const success = { protocolVersion: 1, requestId: '00000000-0000-4000-8000-000000
 test('recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results', {timeout:60000}, async () => {
   await access('desktop/renderer/src/RecognitionPanel.tsx');
   const {build}=await import('vite');
-  const dir=resolve('artifacts/T04.4/task3-ui');await mkdir(dir,{recursive:true});
+  const dir=resolve('artifacts/candidate-11-wave3/recognition-ui');await mkdir(dir,{recursive:true});
   await build({configFile:false,logLevel:'error',esbuild:{jsx:'automatic'},define:{'process.env.NODE_ENV':'"production"'},build:{outDir:dir,emptyOutDir:false,lib:{entry:resolve('tests/product/fixtures/recognition-browser.tsx'),name:'RecognitionTest',formats:['iife'],fileName:()=> 'panel.js',cssFileName:'panel'}}});
   await writeFile(resolve(dir,'index.html'),'<html><head><meta charset="utf-8"><link rel="stylesheet" href="panel.css"></head><body><div id="root"></div><script src="panel.js"></script></body></html>');
   const output=await new Promise((done,reject)=>{

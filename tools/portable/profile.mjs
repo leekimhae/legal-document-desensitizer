@@ -207,7 +207,7 @@ export const PROFILES = [
 export const EXCLUSIONS = [
   {
     id: 'legacy-ocr-backend',
-    pattern: /(^|\/)(mineru_adapter|mineru_scored|markitdown_adapter|markitdown_runtime)\.py$/,
+    pattern: /(^|\/)(mineru_adapter|mineru_scored)\.py$/,
     why: '历史后端源码保留在仓库用于追溯；离线产品仅加载 PaddleOCR',
   },
   {

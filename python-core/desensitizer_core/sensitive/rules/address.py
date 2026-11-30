@@ -92,6 +92,10 @@ _PATTERN = re.compile(
     + _component(_ALTERNATIONS[_PROVINCE], _PROVINCE, _COUNTRY + _PREFIX)
     + ''.join(_component(_ALTERNATIONS[name], name) for name, _terms in _LAYERS[1:])
     + r'(?:[-\s]{0,2}[0-9]{1,5}[-\s]{0,2}(?P<unit>%s))?' % _UNIT)
+# Extend only an already-classified address, never a standalone order/building
+# number. No newlines or arbitrary prose between bounded building/door units.
+_DETAIL_TAIL = re.compile(r'(?:[- \t]{0,2}[0-9A-Za-z一二三四五六七八九十百零甲乙丙丁]{1,8}'
+                          r'(?:号楼|号院|单元|栋|幢|座|室|房|楼|层|号)){0,6}')
 PATTERNS = (('address-detail', _CONFIDENCE['address-detail'], _PATTERN),
             ('address-area', _CONFIDENCE['address-area'], _PATTERN))
 
@@ -132,6 +136,11 @@ def find(text):
             if text[start:match.end()].startswith(prefix):
                 start += len(prefix)
                 break
-        hits.append((start, match.end(), variant,
+        end = match.end()
+        if variant == 'address-detail':
+            if text[end - 1] == '号' and text.startswith('院', end):
+                end += 1
+            end = _DETAIL_TAIL.match(text, end).end()
+        hits.append((start, end, variant,
                      evidence(lexicon='valid', structure='valid')))
     return claim(hits)

@@ -128,7 +128,7 @@ export function prepareSid(jobId, installRoot, recoveryRoot) {
  *  mention and nothing else** - Chinese names are only reported when an anchor
  *  word carries them (原告/被告/证人/审判长) or an ID sits beside them.  The
  *  default is kept exactly as it was so the tests that came first are unmoved. */
-export async function makeCase(label, { text: materialText, extension = '.txt', sourceBytes, storageVersion = 1 } = {}) {
+export async function makeCase(label, { text: materialText, extension = '.txt', sourceBytes, storageVersion = 1, materialId: fixedMaterialId } = {}) {
   const owned = await createOwnedTestRoot('wb02-controller-');
   const base = owned.path;
   let store;
@@ -148,7 +148,7 @@ export async function makeCase(label, { text: materialText, extension = '.txt', 
   const { caseRoot } = await (storageVersion === 2 ? store.storageContext(summary.workspaceId) : store.importContext(summary.workspaceId));
 
   const batchId = randomUUID();
-  const materialId = randomUUID();
+  const materialId = fixedMaterialId ?? randomUUID();
   const text = materialText ?? '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
   const bytes = sourceBytes ?? Buffer.from(text, 'utf8');
   const materialDir = join(caseRoot, '01_原始材料', batchId);

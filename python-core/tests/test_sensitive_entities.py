@@ -115,7 +115,7 @@ class EntityTests(unittest.TestCase):
     def test_organization_requires_a_legal_form_suffix(self):
         m = self.rule('organization')
         self.assertEqual(m.CATEGORY, 'organization')
-        self.assertEqual(dict(m.VARIANTS), {'org-legal-form': 820})
+        self.assertEqual(dict(m.VARIANTS), {'org-legal-form': 820, 'org-declared-alias': 700})
         self.assertHits(m, '广东金桥百信律师事务所。', [('广东金桥百信律师事务所', 'org-legal-form')])
         self.assertHits(m, '北京百度网讯科技有限公司。', [('北京百度网讯科技有限公司', 'org-legal-form')])
         # No trade name and no legal form: a state organ described by its

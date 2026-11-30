@@ -18,7 +18,7 @@ function request() {
 function calculation(input) {
   const content = { recordVersion: 'release-signature-v1', releaseId: input.releaseId,
     manifestDigest: input.manifestSha256, reviewer: input.reviewer,
-    ruleSetVersion: 'sensitive-rules-v4', policyVersion: 'sensitive-policy-v2',
+    ruleSetVersion: 'sensitive-rules-v5', policyVersion: 'sensitive-policy-v2',
     reportDigest: input.safetyReportDigest, reportDocumentCount: 1, reportRefusedCount: 0,
     materialCount: 3, materialRoot: 'c'.repeat(64), signedAt: '2026-10-04T01:00:00Z',
     correlationId: randomUUID() };

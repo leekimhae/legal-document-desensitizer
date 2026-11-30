@@ -2,7 +2,7 @@ import {z} from 'zod';
 import {digestSchema} from './case-contract.ts';
 import {uuidSchema} from './ipc-contract.ts';
 import {releaseReviewerSchema} from './release-actions-contract.ts';
-import {SENSITIVE_POLICY_VERSION,SENSITIVE_RULE_SET_VERSION} from './sensitive-contract.ts';
+import {SENSITIVE_POLICY_VERSION,supportedRecognitionVersionSchema} from './sensitive-contract.ts';
 
 export const signaturePublicationBindingSchema=z.strictObject({workspaceId:uuidSchema,epochId:uuidSchema,
   headDigest:digestSchema,sourcePlanDigest:digestSchema});
@@ -10,7 +10,7 @@ export type SignaturePublicationBinding=z.infer<typeof signaturePublicationBindi
 /** Separate v2 pin; the legacy signature contract and its digest algorithm stay unchanged. */
 export const signatureRecordV2Schema=z.strictObject({
   recordVersion:z.literal('release-signature-v2'),releaseId:uuidSchema,manifestDigest:digestSchema,
-  reviewer:releaseReviewerSchema,ruleSetVersion:z.literal(SENSITIVE_RULE_SET_VERSION),
+  reviewer:releaseReviewerSchema,ruleSetVersion:supportedRecognitionVersionSchema,
   policyVersion:z.literal(SENSITIVE_POLICY_VERSION),reportDigest:digestSchema,
   reportDocumentCount:z.number().int().min(0),reportRefusedCount:z.literal(0),
   materialCount:z.number().int().min(2).max(512),materialRoot:digestSchema,

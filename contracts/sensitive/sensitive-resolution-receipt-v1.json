@@ -12,7 +12,10 @@
     },
     "ruleSetVersion": {
       "type": "string",
-      "const": "sensitive-rules-v4"
+      "enum": [
+        "sensitive-rules-v4",
+        "sensitive-rules-v5"
+      ]
     },
     "policyVersion": {
       "type": "string",

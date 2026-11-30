@@ -393,9 +393,11 @@ public static class SidecarHost {
         RecoveryPhase++;
     }
     static void ValidateSignatureParams(Dictionary<string,object> p,string caseId){
-        if(p.Count!=(p.ContainsKey("publicationBinding")?9:8))Fail("HOST_PROTOCOL");
-        if(p.ContainsKey("publicationBinding"))Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64","publicationBinding");
-        else Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64");
+        bool recognition=p.ContainsKey("recognitionVersion"),publication=p.ContainsKey("publicationBinding");
+        if(p.Count!=8+(publication?1:0)+(recognition?1:0))Fail("HOST_PROTOCOL");
+        Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64",
+            publication?"publicationBinding":"",recognition?"recognitionVersion":"");
+        if(recognition&&Text(p,"recognitionVersion")!="sensitive-rules-v4"&&Text(p,"recognitionVersion")!="sensitive-rules-v5")Fail("HOST_PROTOCOL");
         if(!Regex.IsMatch(Text(p,"manifestSha256"),"^[a-f0-9]{64}$")||
            Text(p,"manifestBase64").Length>1048576||
            Text(p,"reviewer").Length>64||Text(p,"signedAt").Length>30)Fail("HOST_PROTOCOL");

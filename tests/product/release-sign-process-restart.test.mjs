@@ -16,7 +16,7 @@ test('a real Main process exits after append; a new process reconciles and never
     manifestSha256: 'a'.repeat(64), safetyReportDigest: 'b'.repeat(64), reviewer: 'lawyer-001' };
   const content = { recordVersion: 'release-signature-v1', releaseId: input.releaseId,
     manifestDigest: input.manifestSha256, reportDigest: input.safetyReportDigest,
-    reviewer: input.reviewer, ruleSetVersion: 'sensitive-rules-v4', policyVersion: 'sensitive-policy-v2',
+    reviewer: input.reviewer, ruleSetVersion: 'sensitive-rules-v5', policyVersion: 'sensitive-policy-v2',
     reportDocumentCount: 1, reportRefusedCount: 0, materialCount: 3,
     materialRoot: 'c'.repeat(64), signedAt: '2026-10-04T01:00:00Z', correlationId: randomUUID() };
   const record = { ...content, recordDigest: createHash('sha256')

@@ -79,9 +79,12 @@ export async function runReleaseSignJob(deps: ReleaseSignJobDeps,
       }
       const prepared = await (deps.calculationJob ?? runSignatureCalculation)(deps, input.workspaceId, {
         manifestBase64: published.bytes.toString('base64'), manifestSha256: input.manifestSha256,
-        report, materialReadings, reviewer: input.reviewer, signedAt: new Date().toISOString(),
+        report, materialReadings, recognitionVersion: snapshot.recognitionVersion,
+        reviewer: input.reviewer, signedAt: new Date().toISOString(),
         correlationId: intent.operationId, ledgerBase64: intent.before?.toString('base64') ?? null,
       }, combined);
+      if (snapshot.recognitionVersion && prepared.record.ruleSetVersion !== snapshot.recognitionVersion)
+        throw new SidecarError('INVALID_RESPONSE');
       const after = await publishedSnapshot(scope.broker, publishRoot, input);
       if (!after.bytes.equals(published.bytes) || !after.pointerBytes.equals(published.pointerBytes))
         throw new SidecarError('PATH_CHANGED');

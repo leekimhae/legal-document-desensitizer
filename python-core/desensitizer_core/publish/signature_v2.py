@@ -26,7 +26,7 @@ def _binding(value):
         raise signature.SignatureError('SENSITIVE_SIGN_INPUT_INVALID') from None
 
 
-def record_from_snapshot(raw, report, readings, reviewer, signed_at, correlation_id, binding):
+def record_from_snapshot(raw, report, readings, reviewer, signed_at, correlation_id, binding, recognition_version=None):
     context = _binding(binding)
     try:
         manifest = publication_v2.parse_manifest(raw)
@@ -41,7 +41,7 @@ def record_from_snapshot(raw, report, readings, reviewer, signed_at, correlation
                   if key not in ('workspaceId', 'epochId')}
     projection.update(schemaVersion=1, releaseVersion='atomic-release-v1')
     document, screen = signature.record_from_snapshot(publication_v2.canonical_bytes(projection),
-        report, readings, reviewer, signed_at, correlation_id)
+        report, readings, reviewer, signed_at, correlation_id, recognition_version=recognition_version)
     document.update(recordVersion=RECORD_VERSION, manifestDigest=hashlib.sha256(raw).hexdigest(),
                     **context)
     document.pop('recordDigest')

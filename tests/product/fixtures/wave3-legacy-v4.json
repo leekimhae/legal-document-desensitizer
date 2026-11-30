@@ -1,0 +1,597 @@
+{
+  "decision": {
+    "decisionsVersion": "sensitive-decisions-v2",
+    "entries": [
+      {
+        "actor": "lawyer-001",
+        "at": "2026-11-30T00:00:00Z",
+        "categoryId": "name",
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "entityId": "name-1",
+        "placed": true,
+        "revisionCount": 1,
+        "revokedSeq": null,
+        "risk": "verified",
+        "rowId": "11111111-1111-4111-8111-111111111111#11111111-1111-4111-8111-111111111111:3",
+        "seq": 1,
+        "state": "confirm",
+        "token": "【姓名1】"
+      },
+      {
+        "actor": null,
+        "at": null,
+        "categoryId": "organization",
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "entityId": "organization-1",
+        "placed": true,
+        "revisionCount": 0,
+        "revokedSeq": null,
+        "risk": "verified",
+        "rowId": "11111111-1111-4111-8111-111111111111#11111111-1111-4111-8111-111111111111:6",
+        "seq": null,
+        "state": "undecided",
+        "token": null
+      }
+    ],
+    "records": [
+      {
+        "actor": "lawyer-001",
+        "at": "2026-11-30T00:00:00Z",
+        "contextDigest": "b848ff0ec3666c827b157418ce7fa1ffc4a71e8d684b9a7b1cd686ac7f15f871",
+        "digest": "5c05398bc0d5d3b3a99bcef5c02f56472a0cfa8d4888cadf8d70e246a007002b",
+        "kind": "confirm",
+        "previousDigest": null,
+        "revokes": null,
+        "rowId": "11111111-1111-4111-8111-111111111111#11111111-1111-4111-8111-111111111111:3",
+        "seq": 1,
+        "token": null,
+        "valueDigest": "141eef646ca182a87fbedd7ee22c91d96a3cdae9535bf2211dddbd058f9fc685"
+      }
+    ],
+    "resolutionVersion": "sensitive-resolution-v1",
+    "saltFingerprint": "219d3b12f526e928b90dc43456e30332e8200bbe3c6460aa9ffcc79c9450cf8c",
+    "stats": {
+      "byKind": {
+        "confirm": 1
+      },
+      "keptCount": 0,
+      "readyToPublish": false,
+      "recordCount": 1,
+      "revisedRowCount": 0,
+      "revokedRecordCount": 0,
+      "rowCount": 2,
+      "settledCount": 1,
+      "undecidedCount": 1,
+      "unplacedCount": 0,
+      "unplacedSettledCount": 0
+    }
+  },
+  "document": {
+    "documentId": "11111111-1111-4111-8111-111111111111",
+    "text": "被告人张三。星澜科技有限公司（以下简称“星澜”）。星澜主张付款。"
+  },
+  "journal": {
+    "decisionsVersion": "sensitive-decisions-v2",
+    "legacyHeaderPresent": false,
+    "legacyRecordCount": 0,
+    "records": [
+      {
+        "actor": "lawyer-001",
+        "at": "2026-11-30T00:00:00Z",
+        "contextDigest": "b848ff0ec3666c827b157418ce7fa1ffc4a71e8d684b9a7b1cd686ac7f15f871",
+        "digest": "5c05398bc0d5d3b3a99bcef5c02f56472a0cfa8d4888cadf8d70e246a007002b",
+        "kind": "confirm",
+        "previousDigest": null,
+        "revokes": null,
+        "rowId": "11111111-1111-4111-8111-111111111111#11111111-1111-4111-8111-111111111111:3",
+        "seq": 1,
+        "token": null,
+        "valueDigest": "141eef646ca182a87fbedd7ee22c91d96a3cdae9535bf2211dddbd058f9fc685"
+      }
+    ],
+    "resolutionVersion": "sensitive-resolution-v1",
+    "saltFingerprint": "219d3b12f526e928b90dc43456e30332e8200bbe3c6460aa9ffcc79c9450cf8c"
+  },
+  "listing": {
+    "documents": [
+      {
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "textLength": 32,
+        "textSha256": "8a991c9e00b54041b9e5d5db74f749ab3e7ebeba55df31f0e799a1cd5c9ca9c8"
+      }
+    ],
+    "resolutionVersion": "sensitive-resolution-v1",
+    "resolved": true,
+    "reviewVersion": "sensitive-review-v1",
+    "rows": [
+      {
+        "categoryId": "name",
+        "confidencePermille": 880,
+        "conflictIds": [],
+        "contextAfter": "。星澜科技有限公司（以下简称“星澜”）。星澜主张",
+        "contextBefore": "被告人",
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "end": 5,
+        "entityId": "name-1",
+        "evidence": {
+          "checksum": "not-applicable",
+          "context": "confirmed",
+          "date": "not-applicable",
+          "fold": "none",
+          "lexicon": "valid",
+          "plan": "not-applicable",
+          "structure": "valid"
+        },
+        "length": 2,
+        "mentionId": "11111111-1111-4111-8111-111111111111:3",
+        "risk": "verified",
+        "rowId": "11111111-1111-4111-8111-111111111111#11111111-1111-4111-8111-111111111111:3",
+        "ruleId": "name:name-role",
+        "start": 3,
+        "suggestedToken": "【姓名1】",
+        "text": "张三",
+        "variant": "name-role",
+        "verified": true
+      },
+      {
+        "categoryId": "organization",
+        "confidencePermille": 820,
+        "conflictIds": [],
+        "contextAfter": "（以下简称“星澜”）。星澜主张付款。",
+        "contextBefore": "被告人张三。",
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "end": 14,
+        "entityId": "organization-1",
+        "evidence": {
+          "checksum": "not-applicable",
+          "context": "none",
+          "date": "not-applicable",
+          "fold": "none",
+          "lexicon": "valid",
+          "plan": "not-applicable",
+          "structure": "valid"
+        },
+        "length": 8,
+        "mentionId": "11111111-1111-4111-8111-111111111111:6",
+        "risk": "verified",
+        "rowId": "11111111-1111-4111-8111-111111111111#11111111-1111-4111-8111-111111111111:6",
+        "ruleId": "organization:org-legal-form",
+        "start": 6,
+        "suggestedToken": "【企业1】",
+        "text": "星澜科技有限公司",
+        "variant": "org-legal-form",
+        "verified": true
+      }
+    ],
+    "stats": {
+      "byCategory": {
+        "name": 1,
+        "organization": 1
+      },
+      "byDocument": {
+        "11111111-1111-4111-8111-111111111111": 2
+      },
+      "conflictRowCount": 0,
+      "documentCount": 1,
+      "pendingCount": 0,
+      "riskCounts": {
+        "verified": 2
+      },
+      "rowCount": 2
+    }
+  },
+  "paramsV1": {
+    "correlationId": "22222222-2222-4222-8222-222222222222",
+    "ledgerBase64": null,
+    "manifestBase64": "eyJjb250ZW50RGlnZXN0IjoiZGJkYTE5N2VhNDA3MTQ2ZWM3ZjIyYzMzY2FiYTI4MGE5Mjg5MDdjMTc1ODI3OGNjZjZiMjk0NTA3NjJmY2Y5NSIsImNvdW50cyI6eyJieXRlQ291bnQiOjUyNiwiZW50cnlDb3VudCI6M30sImVudHJpZXMiOlt7ImJ5dGVTaXplIjoyMSwiZGlnZXN0IjoiNmJlOWRhYzNkNTZlNDFkMWM2MDk1MTJjZDYwMGE3Nzc1ZTVhODNmMmYzZDU2YWYwMzI2Mjk4Y2ZjOGJlOGJmYSIsInBhdGgiOiJkb2N1bWVudHMvMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExLm1kIn0seyJieXRlU2l6ZSI6NDkwLCJkaWdlc3QiOiJlYjFjNTlkYzAwNmYyOTE0YjIyOGI3MDg5ZjU5NGI3MjNjMjI3MDEyOTY2YjMwYzQwMTI1ODJkNDg3MGRlOTNmIiwicGF0aCI6InNhZmV0eS1yZXBvcnQuanNvbiJ9LHsiYnl0ZVNpemUiOjE1LCJkaWdlc3QiOiIxNTgzZmMzNjY3Y2ZhNGE4MDNjOWUxNTE3YWFjMjg1NzIwOWEzMmRmOGMzZjFhYjY5Njc5OGZmYWNmZjRlZmNhIiwicGF0aCI6IuahiOS7tuadkOaWmee0ouW8lS5tZCJ9XSwicHJvdmVuYW5jZSI6eyJpbmRleERpZ2VzdCI6ImJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJyZXBvcnREaWdlc3QiOiJkYTdhMTFkZDllMDc0ZWRiNDU4ZGE5MzJhOGE3ZThmZTVmZTE0ZGM4ZWE0MGExNjk4M2FlYmU0MjY2ZGU2NjU5Iiwic291cmNlUGxhbkRpZ2VzdCI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifSwicmVsZWFzZUlkIjoiOTRjNDQ4ZWUtYTE2NS00MmU5LWE0NDktMjY4YWNlM2MwNTIwIiwicmVsZWFzZVZlcnNpb24iOiJhdG9taWMtcmVsZWFzZS12MSIsInNjaGVtYVZlcnNpb24iOjF9",
+    "manifestSha256": "2e085f37e3c9c84b7503259d02b8f996654d671af26ff7c21158c0ec083bb7e7",
+    "materialReadings": [
+      {
+        "byteSize": 21,
+        "digest": "6be9dac3d56e41d1c609512cd600a7775e5a83f2f3d56af0326298cfc8be8bfa",
+        "path": "documents/11111111-1111-4111-8111-111111111111.md"
+      },
+      {
+        "byteSize": 490,
+        "digest": "eb1c59dc006f2914b228b7089f594b723c227012966b30c4012582d4870de93f",
+        "path": "safety-report.json"
+      },
+      {
+        "byteSize": 15,
+        "digest": "1583fc3667cfa4a803c9e1517aac2857209a32df8c3f1ab696798ffacff4efca",
+        "path": "案件材料索引.md"
+      }
+    ],
+    "report": {
+      "byFamily": [],
+      "byKind": [],
+      "documents": [],
+      "findings": [],
+      "publishVersion": "safe-markdown-v1",
+      "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+      "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+      "schemaVersion": 1,
+      "stats": {
+        "converged": true,
+        "documentCount": 1,
+        "familyCount": 0,
+        "findingCount": 0,
+        "keptReferenceCount": 0,
+        "kindCount": 0,
+        "referenceCount": 0,
+        "refusedReferenceCount": 0,
+        "removedCharacterCount": 2,
+        "rounds": 1,
+        "safeCharacterCount": 10,
+        "sourceCharacterCount": 12
+      }
+    },
+    "reviewer": "lawyer-001",
+    "signedAt": "2026-11-30T00:00:00Z"
+  },
+  "paramsV2": {
+    "correlationId": "22222222-2222-4222-8222-222222222222",
+    "ledgerBase64": null,
+    "manifestBase64": "eyJjb250ZW50RGlnZXN0IjoiZGJkYTE5N2VhNDA3MTQ2ZWM3ZjIyYzMzY2FiYTI4MGE5Mjg5MDdjMTc1ODI3OGNjZjZiMjk0NTA3NjJmY2Y5NSIsImNvdW50cyI6eyJieXRlQ291bnQiOjUyNiwiZW50cnlDb3VudCI6M30sImVudHJpZXMiOlt7ImJ5dGVTaXplIjoyMSwiZGlnZXN0IjoiNmJlOWRhYzNkNTZlNDFkMWM2MDk1MTJjZDYwMGE3Nzc1ZTVhODNmMmYzZDU2YWYwMzI2Mjk4Y2ZjOGJlOGJmYSIsInBhdGgiOiJkb2N1bWVudHMvMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExLm1kIn0seyJieXRlU2l6ZSI6NDkwLCJkaWdlc3QiOiJlYjFjNTlkYzAwNmYyOTE0YjIyOGI3MDg5ZjU5NGI3MjNjMjI3MDEyOTY2YjMwYzQwMTI1ODJkNDg3MGRlOTNmIiwicGF0aCI6InNhZmV0eS1yZXBvcnQuanNvbiJ9LHsiYnl0ZVNpemUiOjE1LCJkaWdlc3QiOiIxNTgzZmMzNjY3Y2ZhNGE4MDNjOWUxNTE3YWFjMjg1NzIwOWEzMmRmOGMzZjFhYjY5Njc5OGZmYWNmZjRlZmNhIiwicGF0aCI6IuahiOS7tuadkOaWmee0ouW8lS5tZCJ9XSwiZXBvY2hJZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC04NDQ0LTQ0NDQ0NDQ0NDQ0NCIsInByb3ZlbmFuY2UiOnsiaW5kZXhEaWdlc3QiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwicmVwb3J0RGlnZXN0IjoiZGE3YTExZGQ5ZTA3NGVkYjQ1OGRhOTMyYThhN2U4ZmU1ZmUxNGRjOGVhNDBhMTY5ODNhZWJlNDI2NmRlNjY1OSIsInNvdXJjZVBsYW5EaWdlc3QiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInJlbGVhc2VJZCI6Ijk0YzQ0OGVlLWExNjUtNDJlOS1hNDQ5LTI2OGFjZTNjMDUyMCIsInJlbGVhc2VWZXJzaW9uIjoid2IwNS1wdWJsaWNhdGlvbi12MiIsInNjaGVtYVZlcnNpb24iOjIsIndvcmtzcGFjZUlkIjoiMzMzMzMzMzMtMzMzMy00MzMzLTgzMzMtMzMzMzMzMzMzMzMzIn0=",
+    "manifestSha256": "76b753bc1094fa03e15aaec588fb1795c2f88118359e04945f1bcf0a2adc67d2",
+    "materialReadings": [
+      {
+        "byteSize": 21,
+        "digest": "6be9dac3d56e41d1c609512cd600a7775e5a83f2f3d56af0326298cfc8be8bfa",
+        "path": "documents/11111111-1111-4111-8111-111111111111.md"
+      },
+      {
+        "byteSize": 490,
+        "digest": "eb1c59dc006f2914b228b7089f594b723c227012966b30c4012582d4870de93f",
+        "path": "safety-report.json"
+      },
+      {
+        "byteSize": 15,
+        "digest": "1583fc3667cfa4a803c9e1517aac2857209a32df8c3f1ab696798ffacff4efca",
+        "path": "案件材料索引.md"
+      }
+    ],
+    "publicationBinding": {
+      "epochId": "44444444-4444-4444-8444-444444444444",
+      "headDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "sourcePlanDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workspaceId": "33333333-3333-4333-8333-333333333333"
+    },
+    "report": {
+      "byFamily": [],
+      "byKind": [],
+      "documents": [],
+      "findings": [],
+      "publishVersion": "safe-markdown-v1",
+      "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+      "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+      "schemaVersion": 1,
+      "stats": {
+        "converged": true,
+        "documentCount": 1,
+        "familyCount": 0,
+        "findingCount": 0,
+        "keptReferenceCount": 0,
+        "kindCount": 0,
+        "referenceCount": 0,
+        "refusedReferenceCount": 0,
+        "removedCharacterCount": 2,
+        "rounds": 1,
+        "safeCharacterCount": 10,
+        "sourceCharacterCount": 12
+      }
+    },
+    "reviewer": "lawyer-001",
+    "signedAt": "2026-11-30T00:00:00Z"
+  },
+  "policy": {
+    "enabled": [
+      "id_card",
+      "credit_code",
+      "bank_card",
+      "plate",
+      "phone",
+      "email",
+      "name",
+      "organization",
+      "court",
+      "case_number",
+      "address",
+      "account"
+    ],
+    "policyVersion": "sensitive-policy-v2"
+  },
+  "resolution": {
+    "conflicts": [],
+    "decisions": [],
+    "documents": [
+      {
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "findings": [
+          {
+            "categoryId": "name",
+            "confidencePermille": 880,
+            "contextAfter": "。星澜科技有限公司（以下简称“星澜”）。星澜主张",
+            "contextBefore": "被告人",
+            "end": 5,
+            "entityId": "name-1",
+            "evidence": {
+              "checksum": "not-applicable",
+              "context": "confirmed",
+              "date": "not-applicable",
+              "fold": "none",
+              "lexicon": "valid",
+              "plan": "not-applicable",
+              "structure": "valid"
+            },
+            "length": 2,
+            "mentionId": "11111111-1111-4111-8111-111111111111:3",
+            "ruleId": "name:name-role",
+            "start": 3,
+            "suggestedToken": "【姓名1】",
+            "text": "张三",
+            "variant": "name-role",
+            "verified": true
+          },
+          {
+            "categoryId": "organization",
+            "confidencePermille": 820,
+            "contextAfter": "（以下简称“星澜”）。星澜主张付款。",
+            "contextBefore": "被告人张三。",
+            "end": 14,
+            "entityId": "organization-1",
+            "evidence": {
+              "checksum": "not-applicable",
+              "context": "none",
+              "date": "not-applicable",
+              "fold": "none",
+              "lexicon": "valid",
+              "plan": "not-applicable",
+              "structure": "valid"
+            },
+            "length": 8,
+            "mentionId": "11111111-1111-4111-8111-111111111111:6",
+            "ruleId": "organization:org-legal-form",
+            "start": 6,
+            "suggestedToken": "【企业1】",
+            "text": "星澜科技有限公司",
+            "variant": "org-legal-form",
+            "verified": true
+          }
+        ],
+        "textLength": 32,
+        "textSha256": "8a991c9e00b54041b9e5d5db74f749ab3e7ebeba55df31f0e799a1cd5c9ca9c8"
+      }
+    ],
+    "enabled": [
+      "id_card",
+      "credit_code",
+      "bank_card",
+      "plate",
+      "phone",
+      "email",
+      "name",
+      "organization",
+      "court",
+      "case_number",
+      "address",
+      "account"
+    ],
+    "entities": [
+      {
+        "basis": "surface",
+        "categoryId": "name",
+        "documentIds": [
+          "11111111-1111-4111-8111-111111111111"
+        ],
+        "entityId": "name-1",
+        "mentionIds": [
+          "11111111-1111-4111-8111-111111111111:3"
+        ],
+        "ordinal": 1,
+        "surfaceForms": [
+          "张三"
+        ],
+        "token": "【姓名1】"
+      },
+      {
+        "basis": "identity",
+        "categoryId": "organization",
+        "documentIds": [
+          "11111111-1111-4111-8111-111111111111"
+        ],
+        "entityId": "organization-1",
+        "mentionIds": [
+          "11111111-1111-4111-8111-111111111111:6"
+        ],
+        "ordinal": 1,
+        "surfaceForms": [
+          "星澜科技有限公司"
+        ],
+        "token": "【企业1】"
+      }
+    ],
+    "groups": [
+      {
+        "categoryId": "name",
+        "entityIds": [
+          "name-1"
+        ],
+        "groupId": "name#1",
+        "mentionIds": [
+          "11111111-1111-4111-8111-111111111111:3"
+        ],
+        "outcome": "single",
+        "unresolvedMentionIds": []
+      },
+      {
+        "categoryId": "organization",
+        "entityIds": [
+          "organization-1"
+        ],
+        "groupId": "organization#1",
+        "mentionIds": [
+          "11111111-1111-4111-8111-111111111111:6"
+        ],
+        "outcome": "identity",
+        "unresolvedMentionIds": []
+      }
+    ],
+    "normalizationVersion": "resolution-normalization-v1",
+    "policyVersion": "sensitive-policy-v2",
+    "resolutionVersion": "sensitive-resolution-v1",
+    "resolved": true,
+    "ruleSetVersion": "sensitive-rules-v4",
+    "stats": {
+      "basisCounts": {
+        "identity": 1,
+        "surface": 1
+      },
+      "byCategory": {
+        "name": 1,
+        "organization": 1
+      },
+      "conflictCount": 0,
+      "decisionCount": 0,
+      "documentCount": 1,
+      "entityCount": 2,
+      "mentionCount": 2,
+      "mentionsByCategory": {
+        "name": 1,
+        "organization": 1
+      },
+      "unifiedEntityCount": 0,
+      "unresolvedMentionCount": 0
+    }
+  },
+  "salt": "synthetic-wave3-legacy-salt",
+  "scan": {
+    "disabled": [],
+    "documents": [
+      {
+        "documentId": "11111111-1111-4111-8111-111111111111",
+        "findings": [
+          {
+            "categoryId": "name",
+            "confidencePermille": 880,
+            "contextAfter": "。星澜科技有限公司（以下简称“星澜”）。星澜主张",
+            "contextBefore": "被告人",
+            "end": 5,
+            "evidence": {
+              "checksum": "not-applicable",
+              "context": "confirmed",
+              "date": "not-applicable",
+              "fold": "none",
+              "lexicon": "valid",
+              "plan": "not-applicable",
+              "structure": "valid"
+            },
+            "length": 2,
+            "ruleId": "name:name-role",
+            "start": 3,
+            "suggestedToken": "【姓名1】",
+            "text": "张三",
+            "variant": "name-role",
+            "verified": true
+          },
+          {
+            "categoryId": "organization",
+            "confidencePermille": 820,
+            "contextAfter": "（以下简称“星澜”）。星澜主张付款。",
+            "contextBefore": "被告人张三。",
+            "end": 14,
+            "evidence": {
+              "checksum": "not-applicable",
+              "context": "none",
+              "date": "not-applicable",
+              "fold": "none",
+              "lexicon": "valid",
+              "plan": "not-applicable",
+              "structure": "valid"
+            },
+            "length": 8,
+            "ruleId": "organization:org-legal-form",
+            "start": 6,
+            "suggestedToken": "【企业1】",
+            "text": "星澜科技有限公司",
+            "variant": "org-legal-form",
+            "verified": true
+          }
+        ],
+        "stats": {
+          "byCategory": {
+            "name": 1,
+            "organization": 1
+          },
+          "findingCount": 2,
+          "nestedCandidates": [],
+          "nestedCount": 0,
+          "nestedTruncated": false,
+          "overlapCount": 0,
+          "supersededByCategory": {},
+          "supersededCount": 0,
+          "unverifiedCount": 0,
+          "verifiedCount": 2,
+          "vetoedByCategory": {},
+          "vetoedCount": 0
+        },
+        "textLength": 32,
+        "textSha256": "8a991c9e00b54041b9e5d5db74f749ab3e7ebeba55df31f0e799a1cd5c9ca9c8"
+      }
+    ],
+    "enabled": [
+      "id_card",
+      "credit_code",
+      "bank_card",
+      "plate",
+      "phone",
+      "email",
+      "name",
+      "organization",
+      "court",
+      "case_number",
+      "address",
+      "account"
+    ],
+    "foldingVersion": "sensitive-folding-v1",
+    "policyVersion": "sensitive-policy-v2",
+    "ruleSetVersion": "sensitive-rules-v4"
+  },
+  "signatureV1": {
+    "correlationId": "22222222-2222-4222-8222-222222222222",
+    "manifestDigest": "2e085f37e3c9c84b7503259d02b8f996654d671af26ff7c21158c0ec083bb7e7",
+    "materialCount": 3,
+    "materialRoot": "dbda197ea407146ec7f22c33caba280a928907c1758278ccf6b29450762fcf95",
+    "policyVersion": "sensitive-policy-v2",
+    "recordDigest": "300a7b95b46ff15def9895d6cc90a62c",
+    "recordVersion": "release-signature-v1",
+    "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+    "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+    "reportDocumentCount": 1,
+    "reportRefusedCount": 0,
+    "reviewer": "lawyer-001",
+    "ruleSetVersion": "sensitive-rules-v4",
+    "signedAt": "2026-11-30T00:00:00Z"
+  },
+  "signatureV2": {
+    "correlationId": "22222222-2222-4222-8222-222222222222",
+    "epochId": "44444444-4444-4444-8444-444444444444",
+    "headDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "manifestDigest": "76b753bc1094fa03e15aaec588fb1795c2f88118359e04945f1bcf0a2adc67d2",
+    "materialCount": 3,
+    "materialRoot": "dbda197ea407146ec7f22c33caba280a928907c1758278ccf6b29450762fcf95",
+    "policyVersion": "sensitive-policy-v2",
+    "recordDigest": "0566fa96a5dbb2dc85125232229226a1",
+    "recordVersion": "release-signature-v2",
+    "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+    "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+    "reportDocumentCount": 1,
+    "reportRefusedCount": 0,
+    "reviewer": "lawyer-001",
+    "ruleSetVersion": "sensitive-rules-v4",
+    "signedAt": "2026-11-30T00:00:00Z",
+    "sourcePlanDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "workspaceId": "33333333-3333-4333-8333-333333333333"
+  },
+  "sourceCommit": "e50474b9"
+}

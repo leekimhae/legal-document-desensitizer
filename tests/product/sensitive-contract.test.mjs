@@ -133,8 +133,10 @@ test('the variant table is a pinned cross-language contract, not a local list', 
   // fail, so a candidate either meets its category's definition or is dropped.
   // Exactly the four check-character failures can carry `-unverified`, and
   // naming them keeps a silently added or removed variant visible.
-  assert.equal(sensitiveRuleVariants.variants.length, 25);
-  assert.equal(sensitiveRuleVariants.variants.filter((entry) => entry.verified).length, 21);
+  assert.equal(sensitiveRuleVariants.variants.length, 26);
+  assert.equal(sensitiveRuleVariants.variants.filter((entry) => entry.verified).length, 22);
+  assert.deepEqual(sensitiveRuleVariants.variants.filter(entry => entry.categoryId === 'organization')
+    .map(entry => entry.variant), ['org-legal-form', 'org-declared-alias']);
   assert.deepEqual(sensitiveRuleVariants.variants.filter((entry) => !entry.verified)
     .map((entry) => `${entry.categoryId}:${entry.variant}`).sort(),
     ['bank_card:grouped-unverified', 'credit_code:credit-code-lower-unverified',

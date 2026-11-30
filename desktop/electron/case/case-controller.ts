@@ -357,6 +357,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         // §5.3.2 defect, and it is not a looser check that replaced it: the
         // case-level schema carries the same per-text checks for every entry.
         const receipt = caseScanReceiptSchema.parse(engine.receipt);
+        if (receipt.ruleSetVersion !== catalogue.ruleSetVersion) throw new CaseRefusal('INVALID_RESPONSE');
         await protectReviewedGrouping(broker, caseRoot, receipt);
         // §666: `resultPayload` is the first response's closed set *verbatim* and
         // `stableDigest` is its canonical digest, so the two are computed from one
@@ -401,7 +402,8 @@ export function createCaseController(deps: CaseControllerDeps) {
         if (!scan || sha256(canonical(scan)) !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
         await protectReviewedGrouping(broker, caseRoot, scan);
         const policy = await readPolicyInLock(broker, caseRoot, null);
-        const payload = { policy, documents, decisions: [] };
+        const payload = { policy, documents, decisions: [],
+          ...(scan.ruleSetVersion === 'sensitive-rules-v4' ? { scanReceipt: scan } : {}) };
         const inputDigest = intentDigest('resolve.run', { payload, scanReceiptDigest: input.scanReceiptDigest });
         const sourceSha256 = sha256(canonical({ payload }));
         const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
@@ -535,7 +537,11 @@ export function createCaseController(deps: CaseControllerDeps) {
         const decided = decideSensitiveDecisions(input.decisions, mentions);
         if (!decided.ok) throw new CaseRefusal(decided.code);
         const policy = await readPolicyInLock(broker, caseRoot, null);
-        const payload = { policy, documents, decisions: input.decisions };
+        const scanned = await readCommitted(broker, caseRoot, 'scan.run');
+        if (scanned.kind !== 'ok') throw new CaseRefusal('SENSITIVE_SCAN_STALE');
+        const priorScan = caseScanReceiptSchema.parse(scanned.container.payload);
+        const payload = { policy, documents, decisions: input.decisions,
+          ...(current.ruleSetVersion === 'sensitive-rules-v4' ? { scanReceipt: priorScan } : {}) };
         const inputDigest = intentDigest('resolve.decide', { payload,
           expectedResolutionDigest: input.expectedResolutionDigest });
         const sourceSha256 = sha256(canonical({ payload }));
@@ -1769,7 +1775,8 @@ export function createCaseController(deps: CaseControllerDeps) {
     async withReleasePlanSnapshot<T>(input: { workspaceId: string; releaseId: string },
       plan: (snapshot: { readiness: ReviewReadiness;
         safeText: SafeTextPackageReference; safePages: BoundSafePage[];
-        renderDigest: string; finalContextDigest: string;caseHeadsDigest?:string }, signal: AbortSignal) => Promise<T>,
+        renderDigest: string; finalContextDigest: string;caseHeadsDigest?:string;
+        recognitionVersion: 'sensitive-rules-v4' | 'sensitive-rules-v5' }, signal: AbortSignal) => Promise<T>,
       beforeReadinessInLock?: (broker: NativePathBroker) => Promise<void>, scope?: ReleasePointerScope): Promise<T> {
       if (!uuidSchema.safeParse(input.releaseId).success)
         throw new EngineRefusal('INVALID_REQUEST');
@@ -1785,6 +1792,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       try {
         const caseRoot = await caseRootOf(input.workspaceId);
         let finalContextDigest: string | null = null;
+        let recognitionVersion: 'sensitive-rules-v4' | 'sensitive-rules-v5' | null = null;
         return await runPublicationInLock({
           beforeReadinessInLock,
           withLock: async <R>(operation: (broker: NativePathBroker) => Promise<R>): Promise<R> =>
@@ -1801,6 +1809,7 @@ export function createCaseController(deps: CaseControllerDeps) {
             await reviewReadinessInLock(broker, caseRoot,
               input.workspaceId, expectedPreviewDigest, planCache),
           prepareInLock: async (broker: NativePathBroker) => {
+            recognitionVersion = (await readFreshResolutionInLock(broker, caseRoot, input.workspaceId)).ruleSetVersion;
             const final = await finalPlanInLock(broker, caseRoot, input.workspaceId, undefined, planCache);
             finalContextDigest = final.contextDigest;
             return await preparePublishSafeTextInLock(broker, caseRoot, {
@@ -1821,8 +1830,8 @@ export function createCaseController(deps: CaseControllerDeps) {
               throw new EngineRefusal('CANCELLED');
           },
         }, async (snapshot) => {
-          if (finalContextDigest === null) throw new PublicationLockError();
-          return await plan({ ...snapshot, finalContextDigest }, controller.signal);
+          if (finalContextDigest === null || recognitionVersion === null) throw new PublicationLockError();
+          return await plan({ ...snapshot, finalContextDigest, recognitionVersion }, controller.signal);
         });
       } finally { running.delete(controller); }
     },

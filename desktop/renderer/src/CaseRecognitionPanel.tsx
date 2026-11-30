@@ -3,7 +3,8 @@ import { casePolicyViewSchema, casePolicyWriteSchema, caseScanReceiptViewSchema,
   matchesCaseResponse, type CaseRequest } from '../../shared/case-contract.ts';
 import { sensitiveCategoryCatalogSchema, type SensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
-import { workspaceResponseSchema } from '../../shared/workspace-contract.ts';
+import { matchesWorkspaceResponse, workspaceResponseSchema } from '../../shared/workspace-contract.ts';
+import { noteWorkspaceRequestStarted, noteWorkspaceRequestFinished } from './workspace-inflight.ts';
 import { loadDismissedParsingMaterials } from './parsing-dismissed.ts';
 
 type PolicyView = ReturnType<typeof casePolicyViewSchema.parse>;
@@ -52,17 +53,15 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
     const currentPolicy = await ask({ ...envelope(id), action: 'policy.get' }, casePolicyViewSchema);
     const currentScan = await ask({ ...envelope(id), action: 'scan.receipt' }, caseScanReceiptViewSchema);
     const names: Record<string, string> = {};
+    const input = { protocolVersion: 1 as const, requestId: crypto.randomUUID(), action: 'list-imports' as const };
+    noteWorkspaceRequestStarted(input.requestId);
     try {
-      const rawImports = await window.caseWorkspace.request({
-        protocolVersion: 1, requestId: crypto.randomUUID(), action: 'list-imports',
-      });
-      const parsedImports = workspaceResponseSchema.safeParse(rawImports);
-      if (parsedImports.success && parsedImports.data.ok && parsedImports.data.imports) {
-        for (const doc of parsedImports.data.imports.documents) {
-          names[doc.materialId] = doc.name;
-        }
-      }
-    } catch { /* fallback to documentId */ }
+      const parsed = workspaceResponseSchema.safeParse(await window.caseWorkspace.request(input));
+      if (!parsed.success || !matchesWorkspaceResponse(input, parsed.data) || !parsed.data.ok
+          || parsed.data.workspace?.workspaceId !== id || !parsed.data.imports)
+        throw new Error('材料名称读取失败，请刷新后再核对识别建议。');
+      for (const doc of parsed.data.imports.documents) names[doc.materialId] = doc.name;
+    } finally { noteWorkspaceRequestFinished(input.requestId); }
     if (currentId.current === id) {
       setCatalog(categories); setPolicy(currentPolicy); setScan(currentScan); setDocNames(names);
       setSelected(currentPolicy.policy.enabled);
@@ -131,10 +130,13 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
             `当前识别：${scan.receipt.documents.length} 份材料，${scan.receipt.documents.flatMap((document) => document.findings).length} 处建议。`}</p>
           {!scan.stale ? <table aria-label="识别建议"><thead><tr><th>材料</th><th>类别</th><th>原文</th><th>建议代称</th><th>证据</th></tr></thead>
             <tbody>{scan.receipt.documents.flatMap((document) => document.findings.map((finding) => {
-              const catLabel = catalog.categories.find((c) => c.id === finding.categoryId)?.label ?? finding.categoryId;
-              return <tr key={`${document.documentId}-${finding.start}`}><td>{docNames[document.documentId] ?? document.documentId.slice(0, 8)}</td>
+              const catLabel = catalog.categories.find((c) => c.id === finding.categoryId)?.label ?? '未知类别';
+              return <tr key={`${document.documentId}-${finding.start}`}><td>{docNames[document.documentId] ?? '材料（名称未读取）'}</td>
                 <td>{catLabel}</td><td>{finding.text}</td><td>{finding.suggestedToken}</td>
-                <td>{finding.verified ? '已校验' : '待人工核对'}</td></tr>;
+                <td>{finding.variant === 'org-declared-alias' ? '本案明确简称声明（待复核）' :
+                   finding.categoryId === 'id_card' && !finding.verified &&
+                      (finding.evidence.fold === 'ocr' || /[OolIiSsZz]/u.test(finding.text))
+                     ? 'OCR 疑似证号（低置信候选，需人工核对）' : finding.verified ? '规则校验通过（待复核）' : '待人工核对'}</td></tr>;
             }))}</tbody></table> : null}</div>
           : <p role="status">本案还没有识别回执。</p>}
       </>}

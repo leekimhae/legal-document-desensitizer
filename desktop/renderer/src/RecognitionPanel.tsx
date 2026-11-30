@@ -7,6 +7,7 @@ import { compareRouteSummaries, type RouteSummary } from '../../shared/routing-c
 import { routeEngineLabel } from '../../shared/route-engine-label.ts';
 import { attemptErrorMessage, batchErrorMessage, displayPdfReason, parsingErrorMessage, routeErrorMessage } from './route-failure-message.ts';
 import { loadDismissedParsingMaterials, saveDismissedParsingMaterials } from './parsing-dismissed.ts';
+import { cachedRecognition, rememberRecognitionCache, rememberSingleRetry, singleRetryBatch } from './recognition-cache.ts';
 
 const modeLabels = { auto: '自动解析', 'force-mineru': 'PaddleOCR' } as const;
 const statusLabels = { succeeded: '解析完成', failed: '解析失败', cancelled: '已取消' };
@@ -45,10 +46,6 @@ function RouteDetails({ route }: { route: RouteSummary }): React.JSX.Element {
   </div>;
 }
 
-
-const recognitionCache=new Map<string,{documents:ImportedDocument[];routes:RouteSummary[]}>();
-// A later single-file retry supersedes the retained batch's terminal row status.
-const singleRetryBatchOverrides=new Map<string,string>();
 const idleBatch:ParsingMonitorState={batch:null,busy:false,error:''};
 const noSubscribe=()=>()=>{};
 const idleSnapshot=()=>idleBatch;
@@ -56,7 +53,11 @@ const batchItemLabels={queued:'排队中',running:'正在解析',succeeded:'解�
 function mergeRoutes(existing:RouteSummary[],incoming:RouteSummary[]):RouteSummary[]{
  return [...new Map([...existing,...incoming].map(route=>[route.routeJobId,route])).values()].sort(compareRouteSummaries);
 }
-export function RecognitionPanel({workspace,disabled,onBusyChange}:{
+type RecognitionProps={workspace:WorkspaceSummary|null;disabled:boolean;onBusyChange:(busy:boolean)=>void};
+export function RecognitionPanel(props:RecognitionProps):React.JSX.Element{
+ return <RecognitionSession key={props.workspace?.workspaceId??''} {...props}/>;
+}
+function RecognitionSession({workspace,disabled,onBusyChange}:{
  workspace:WorkspaceSummary|null;disabled:boolean;onBusyChange:(busy:boolean)=>void;
 }):React.JSX.Element {
  const [documents,setDocuments]=useState<ImportedDocument[]>([]);
@@ -82,7 +83,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
   const completed=batch.items.flatMap(item=>item.route?[item.route]:[]);
   setRoutes(previous=>mergeRoutes(previous,completed));
  },[batch,workspace?.workspaceId]);
- useEffect(()=>{if(workspace&&ready)recognitionCache.set(workspace.workspaceId,{documents,routes});},[workspace?.workspaceId,ready,documents,routes]);
+ useEffect(()=>{if(workspace&&ready)rememberRecognitionCache(workspace.workspaceId,{documents,routes});},[workspace?.workspaceId,ready,documents,routes]);
  async function request(input:WorkspaceRequest){
   try{const parsed=workspaceResponseSchema.safeParse(await window.caseWorkspace.request(input));
    if(!parsed.success||!matchesWorkspaceResponse(input,parsed.data)||parsed.data.ok&&parsed.data.workspace?.workspaceId!==workspace?.workspaceId)
@@ -94,7 +95,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
   const token={live:true};lifecycle.current=token;pending.current=false;
   setDocuments([]);setRoutes([]);setDismissedIds(workspace?loadDismissedParsingMaterials(workspace.workspaceId):new Set());setReady(false);setError('');setMaterialError(null);setBusy(false);
   if(workspace){
-   const cached=recognitionCache.get(workspace.workspaceId);
+   const cached=cachedRecognition(workspace.workspaceId);
    if(monitor?.getSnapshot().busy&&cached){setDocuments(cached.documents);
     setRoutes(mergeRoutes(cached.routes,monitor.getSnapshot().batch?.items.flatMap(item=>item.route?[item.route]:[])??[]));setReady(true);
    }else{
@@ -121,7 +122,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
    if(!token.live)return;
    if(response.ok&&response.route){
     const completedBatch=monitor?.getSnapshot().batch;
-    if(completedBatch)singleRetryBatchOverrides.set(`${workspace.workspaceId}/${material.materialId}`,completedBatch.batchId);
+    if(completedBatch)rememberSingleRetry(workspace.workspaceId,material.materialId,completedBatch.batchId);
     setRoutes(previous=>mergeRoutes(previous,[response.route!]));
    }
    else setMaterialError({id:material.materialId,message:!response.ok?`${response.error.message}（${response.error.code}）`:workspaceMessages.INVALID_RESPONSE});
@@ -129,7 +130,7 @@ export function RecognitionPanel({workspace,disabled,onBusyChange}:{
   }finally{noteWorkspaceRequestFinished(id);if(token.live){pending.current=false;setBusy(false);}}
  }
  const latest=(id:string)=>routes.find(route=>route.materialId===id);
- const currentBatchItem=(id:string)=>singleRetryBatchOverrides.get(`${workspace?.workspaceId}/${id}`)===batch?.batchId?undefined:batch?.items.find(entry=>entry.materialId===id);
+ const currentBatchItem=(id:string)=>singleRetryBatch(workspace?.workspaceId??'',id)===batch?.batchId?undefined:batch?.items.find(entry=>entry.materialId===id);
  const visibleDocuments=documents.filter(material=>!dismissedIds.has(material.materialId));
  const dismissedCount=documents.length-visibleDocuments.length;
  const pendingDocuments=visibleDocuments.filter(material=>latest(material.materialId)?.status!=='succeeded');

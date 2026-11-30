@@ -73,7 +73,7 @@ sys.dont_write_bytecode = True
 
 from bisect import bisect_left
 
-from . import categories, context, folding, rules
+from . import categories, context, folding, rules, organization_aliases
 
 MAX_TEXT_CHARS = 1_000_000
 MAX_FINDINGS = 5000
@@ -221,7 +221,7 @@ def _claim(hits):
     return claimed, counts, nested, overlaps, truncated
 
 
-def scan(text, policy, folds=None):
+def scan(text, policy, folds=None, aliases=None):
     """Return the receipt for `text` under the lawyer's `policy`.
 
     Raises `categories.CategoryError` for a policy that cannot be honoured and
@@ -241,6 +241,13 @@ def scan(text, policy, folds=None):
         answered = []
         for start, end, variant, evidence in rules.find(category_id, folded):
             answered.append((start, end))
+            # OCR letter-to-digit guesses are candidates, not validated identities,
+            # even when the guessed digits happen to satisfy the checksum.
+            original_start, original_end, _ = projection.span(start, end)
+            if category_id == 'id_card' and variant.startswith('id18') and any(
+                    char in folding.OCR_DIGIT_MAP for char in text[original_start:original_end]):
+                variant = 'id18-unverified'
+                evidence = {**evidence, 'checksum': 'failed'}
             record = _verdict(evidence, folded, start, category_id)
             if record is None:
                 vetoed[category_id] = vetoed.get(category_id, 0) + 1
@@ -258,6 +265,13 @@ def scan(text, policy, folds=None):
                 vetoed[category_id] = vetoed.get(category_id, 0) + 1
                 continue
             hits.append((start, end, variant, category_id, record))
+    if 'organization' in resolved['enabled']:
+        if aliases is None:
+            aliases = organization_aliases.declared_aliases((folded,))
+        for start, end in organization_aliases.find_aliases(folded, aliases):
+            record = {'checksum': 'not-applicable', 'date': 'not-applicable', 'plan': 'not-applicable',
+                      'lexicon': 'valid', 'structure': 'valid', 'context': 'none'}
+            hits.append((start, end, 'org-declared-alias', 'organization', record))
     claimed, superseded, nested, overlaps, truncated = _claim(hits)
     if len(claimed) > MAX_FINDINGS:
         raise ScanError('SENSITIVE_SCAN_LIMIT_EXCEEDED')

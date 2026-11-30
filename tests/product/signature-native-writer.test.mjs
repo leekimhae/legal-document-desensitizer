@@ -8,7 +8,7 @@ import { canonicalJson } from '../../desktop/electron/case/commit-container.ts';
 import { writeSignatureLedger } from '../../tools/sensitive/signature-native-writer.mjs';
 const record = () => {
   const value = { recordVersion: 'release-signature-v1', releaseId: randomUUID(), manifestDigest: 'a'.repeat(64),
-    reviewer: 'lawyer-001', ruleSetVersion: 'sensitive-rules-v4', policyVersion: 'sensitive-policy-v2',
+    reviewer: 'lawyer-001', ruleSetVersion: 'sensitive-rules-v5', policyVersion: 'sensitive-policy-v2',
     reportDigest: 'b'.repeat(64), reportDocumentCount: 1, reportRefusedCount: 0, materialCount: 1,
     materialRoot: 'c'.repeat(64), signedAt: '2026-10-06T12:00:00Z', correlationId: randomUUID() };
   return { ...value, recordDigest: createHash('sha256').update(canonicalJson(value)).digest('hex').slice(0, 32) };

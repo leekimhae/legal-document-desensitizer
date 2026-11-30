@@ -157,6 +157,7 @@ export const signatureParamsSchema = z.strictObject({
   reviewer: z.string().min(1).max(64), signedAt: z.string().min(20).max(30),
   correlationId: uuidSchema, ledgerBase64: z.string().max(MAX_FRAME_BYTES).nullable(),
   publicationBinding: signaturePublicationBindingSchema.optional(),
+  recognitionVersion: z.enum(['sensitive-rules-v4', 'sensitive-rules-v5']).optional(),
 });
 const signatureRequest = z.strictObject({ ...identity, type: z.literal('request'),
   method: z.literal('sensitive.signature'), params: signatureParamsSchema,

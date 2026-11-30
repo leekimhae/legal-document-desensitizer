@@ -175,3 +175,14 @@ test('P0-5: portable launcher strips ELECTRON_RENDERER_URL and window locks prod
   assert.match(windowSrc, /CASE_REDACTOR_PORTABLE/);
   assert.match(windowSrc, /app\.isPackaged/);
 });
+
+test('Wave 3 P2 polish: launcher writes missing-runtime Chinese error to stderr, StepGuide matches Step 05 controls, and RecognitionPanel bounds cache', async () => {
+  const launcher = await readFile(join(REPO, 'tools', 'portable', 'portable-start.mjs'), 'utf8');
+  assert.match(launcher, /process\.stderr\.write\(message\)/);
+  const guide = await readFile(join(REPO, 'desktop', 'renderer', 'src', 'StepGuide.tsx'), 'utf8');
+  assert.match(guide, /选择多个文件（可多选）/);
+  assert.match(guide, /选择产物文件夹/);
+  const recognition = await readFile(join(REPO, 'desktop', 'renderer', 'src', 'recognition-cache.ts'), 'utf8');
+  assert.match(recognition, /RECOGNITION_CACHE_LIMIT\s*=\s*16/);
+  assert.match(recognition, /export function clearRecognitionCache/);
+});

@@ -73,7 +73,7 @@ storedRoutes=[paddleRoute,route,tied,older,rolledBack];root.unmount();root=creat
  const qualityText=quality.textContent??'';
  check(qualityText.includes('空白率：0.0%（无空白页）')&&qualityText.includes('乱码率：0.0%')&&qualityText.includes('总字数：24（异常字符 0）'),'quality rates');
  check(qualityText.includes('识别置信度不可用：固定模型没有可用的生成接口'),'confidence gap is stated once');
- check(qualityText.includes('低置信度页：无'),'low confidence pages');
+ check(qualityText.includes('低置信度页：当前引擎未返回逐页置信度')&&!qualityText.includes('低置信度页：无'),'unavailable confidence must not claim no low-confidence pages');
  check(qualityText.includes('第 1 页 · 文本层 120 字（异常 0、图像占比 0.0%） · OCR 3 字（异常 0） · OCR 取回文本层缺失的正文'),'sample comparison verdict');
  check(qualityText.includes('不能替代律师复核'),'lawyer review disclaimer');
  check(!/[a-z]:[\\/]|ocr\.json|document\.md|合成文本/i.test(qualityText),'quality report leaks no path or recognised text');

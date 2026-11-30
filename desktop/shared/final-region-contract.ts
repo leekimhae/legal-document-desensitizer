@@ -87,9 +87,9 @@ function canonical(value: unknown): string {
  * Resolution adds case-wide mention/identity fields and replaces a scan's local
  * token, so compare the original finding fields after omitting those additions. */
 export function regionSourceMatchesScan(policy: { enabled: readonly string[] },
-scan: Pick<CaseScanReceipt, 'enabled' | 'documents'>,
-resolution: Pick<SensitiveResolutionReceipt, 'enabled' | 'documents'>): boolean {
-  if (canonical(policy.enabled) !== canonical(scan.enabled)
+scan: Pick<CaseScanReceipt, 'enabled' | 'documents' | 'ruleSetVersion'>,
+resolution: Pick<SensitiveResolutionReceipt, 'enabled' | 'documents' | 'ruleSetVersion'>): boolean {
+  if (scan.ruleSetVersion !== resolution.ruleSetVersion || canonical(policy.enabled) !== canonical(scan.enabled)
     || canonical(policy.enabled) !== canonical(resolution.enabled)
     || scan.documents.length !== resolution.documents.length) return false;
   for (let index = 0; index < scan.documents.length; index += 1) {

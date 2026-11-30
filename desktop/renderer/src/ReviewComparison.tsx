@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { sensitiveDecisionTokenSchema } from '../../shared/decision-contract.ts';
 import type { ComparisonDocument, ComparisonItem } from './review-comparison-model.ts';
 import { readPaperSelection, type ManualAnchor } from './manual-selection.ts';
-import { ReviewManualSupplement, type AddManualWord } from './ReviewManualSupplement.tsx';
+import { ReviewManualSupplement } from './ReviewManualSupplement.tsx';
+import type { AddManualWords } from './save-manual-words.ts';
 import './review-comparison.css';
 
 type Decide = (rowId: string, kind: 'confirm' | 'keep' | 'edit', token?: string) => void;
 type ScopeOptions = { matchingCount: (rowId: string) => number; sync: boolean; setSync: (value: boolean) => void };
-type ManualActions = { onAdd: AddManualWord; onRule: (ruleId: string, mode?: 'keep' | 'restore') => void; entityMerge?: ReactNode };
+type ManualActions = { onAdd: AddManualWords; onRule: (ruleId: string, mode?: 'keep' | 'restore') => void; entityMerge?: ReactNode };
 const labels: Record<ComparisonItem['state'], string> = {
   undecided: '待复核', keep: '保留原文', confirm: '已替换', edit: '已替换', manual: '人工替换',
 };
@@ -47,6 +48,10 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
   const count = current && !current.ruleId ? scope.matchingCount(current.id) : 0;
   const synchronize = scope.sync && count > 1;
   const papers = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setChoice(null); setSelection(null);
+    for (const pane of papers.current?.querySelectorAll<HTMLElement>('[data-review-paper]') ?? []) pane.scrollTop = 0;
+  }, [doc.documentId]);
   useEffect(() => { if (focusId) setChoice(focusId); }, [focusId]);
   useEffect(() => {
     if (!choice || !papers.current) return;
@@ -91,7 +96,8 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
       <span data-state="undecided">待复核（预览代称）</span><span data-state="confirm">已替换</span><span data-state="keep">保留原文</span>
       {doc.items.some(item => item.state === 'manual') ? <span data-state="manual">人工替换</span> : null}
     </div>
-    <ReviewManualSupplement document={doc} documents={documents} selection={selection} disabled={disabled} onAdd={onAdd} entityMerge={entityMerge} />
+    <ReviewManualSupplement document={doc} documents={documents} selection={selection?.documentId === doc.documentId ? selection : null}
+      disabled={disabled} onAdd={onAdd} entityMerge={entityMerge} />
     {current ? <div className="comparison-item" data-review-choice>
       <div className="comparison-choice-nav">
         <button type="button" aria-label="上一处" disabled={activeIndex === 0} onClick={() => setChoice(doc.items[activeIndex - 1].id)}>‹</button>
@@ -134,9 +140,9 @@ export function ReviewComparison({ documents, documentLabels, disabled, onDecide
   if (!current) return <p className="workspace-error" role="alert">材料或复核记录已更新，请刷新后再对照。</p>;
   const focusId = lastAdded?.documentId === current.documentId
     ? current.items.find(item => item.ruleId && item.start === lastAdded.start && item.end === lastAdded.end)?.id : undefined;
-  const addAndSelect: AddManualWord = async (anchor, category, token) => {
-    const saved = await onAdd(anchor, category, token);
-    if (saved) { setSelectedDocument(anchor.documentId); setLastAdded(anchor); }
+  const addAndSelect: AddManualWords = async (items, token, ordered) => {
+    const saved = await onAdd(items, token, ordered);
+    if (saved) { setSelectedDocument(saved.documentId); setLastAdded(saved); }
     return saved;
   };
   return <section className="review-comparison" aria-label="原文与脱敏件对照" data-review-comparison>
@@ -145,7 +151,7 @@ export function ReviewComparison({ documents, documentLabels, disabled, onDecide
         aria-pressed={current.documentId === doc.documentId} disabled={disabled} onClick={() => setSelectedDocument(doc.documentId)}>
         {documentLabels[doc.documentId] || `第 ${index + 1} 份材料`}</button>)}
     </div>
-    <DocumentPapers key={current.documentId} doc={current} documents={documents} focusId={focusId} disabled={disabled}
+    <DocumentPapers doc={current} documents={documents} focusId={focusId} disabled={disabled}
       onDecide={onDecide} scope={scope} onAdd={addAndSelect} onRule={onRule} entityMerge={entityMerge} />
   </section>;
 }

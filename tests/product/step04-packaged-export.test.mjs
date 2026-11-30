@@ -61,8 +61,9 @@ for (const mode of ['aliases', 'text', 'mixed', 'manual']) {
       await writeFile(join(input, '材料甲.txt'), '云桥刑事业务中心。被告人王五。清原科技有限公司。');
       await writeFile(join(input, '材料乙.txt'), '云桥全国刑事业务中心。云桥刑事业务中心。');
     } else if (mode === 'manual') {
-      await writeFile(join(input, '材料甲.txt'), '联系电话 13800138000。深圳办公室刑委会副主任—梁汉。刑事业务中心副主任—卢愿光。');
-      await writeFile(join(input, '材料乙.txt'), '联系电话 13900139000。列席人员—梁汉、卢愿\n光。');
+      const attendees = '列席记录—曾细斌、袁剑湘、向鸣。顾问—云桥合成法律事务所。咨询方简称—夏衡。测试证件—99000020000101000X。';
+      await writeFile(join(input, '材料甲.txt'), '联系电话 13800138000。深圳办公室刑委会副主任—梁汉。刑事业务中心副主任—卢愿光。' + attendees);
+      await writeFile(join(input, '材料乙.txt'), '联系电话 13900139000。列席人员—梁汉、卢愿\n光。' + attendees);
     } else {
       await writeFile(join(input, '文本.txt'), '联系电话 13800138000。');
       await writeFile(join(input, '网页.html'), '<html><body>联系电话 13700137000。</body></html>');
@@ -116,6 +117,11 @@ for (const mode of ['aliases', 'text', 'mixed', 'manual']) {
     assert.ok(result.publishPathCopied && result.pathFreeCopyResponse);
     assert.ok(result.replacements > 0);
     assert.equal(result.safePages > 0, mode === 'mixed');
+    if (mode === 'manual') {
+      assert.ok(result.restarted && result.exportMatchesReviewedBytes);
+      assert.equal(result.manualExportHits, 16);
+      assert.equal(result.remainingOriginalTerms, 0);
+    }
     if (mode === 'aliases') {
       assert.deepEqual(result.guides, ['import', 'recognize', 'review', 'publish', 'restore']);
       assert.ok(result.restarted && result.blockedAgentDescendant && result.returnedToExport);

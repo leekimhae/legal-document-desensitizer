@@ -220,7 +220,10 @@ app.whenReady().then(async () => {
         assert.equal(result.counter, '步骤 ' + number + ' / 05', details);
         assert.equal(result.label, number + ' ' + label, details);
         assert.deepEqual(result.sections, ['基础步骤', '高级操作'], details);
-        if (stage === 'publish') {
+        if (stage === 'review') {
+          assert.match(result.advanced, /手动补充脱敏.*同时添加.*姓名.*企业.*身份证号/u, details);
+          assert.match(result.advanced, /逐条调整.*各自类别分配代称/u, details);
+        } else if (stage === 'publish') {
           assert.match(result.basic, /导出/u, details);
           assert.doesNotMatch(result.basic + result.advanced, /粘贴正文|导入产物文件/u, details);
         } else if (stage === 'restore') {

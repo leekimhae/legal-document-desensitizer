@@ -64,6 +64,18 @@
 .workspace .review-manual-form label { display: grid; gap: 3px; flex: 1 1 126px; min-width: 0; }
 .workspace .review-manual-form :is(textarea, input, select) { width: 100%; min-height: 34px; box-sizing: border-box; margin: 0; }
 .review-manual-form textarea { resize: vertical; }
+.workspace .review-manual-form .review-manual-input { flex-basis: min(100%, 28em); }
+.review-manual-words { display: grid; gap: 4px; flex-basis: 100%; min-width: 0;
+  max-height: 15rem; overflow: auto; margin: 0; padding: 2px; list-style: none; }
+.review-manual-words li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 10em) auto;
+  align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid #adccc4;
+  border-radius: 6px; background: #e9f5f1; color: #224d43; }
+.review-manual-words li span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.workspace .review-manual-words select { min-width: 0; }
+.workspace .review-manual-words button { min-width: 26px; min-height: 26px; margin: 0; padding: 0 5px;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; }
+.workspace .review-manual-words button:hover { background: #d3e9e2; }
+.review-manual-form .review-manual-auto { flex: 1 1 15em; align-self: center; color: #255f4e; font-size: 13px; }
 .review-manual-form > :is(small, p) { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
 .review-manual-form p[role="alert"] { color: #9b3829; }
 .review-manual-form p[role="status"] { color: #255f4e; }

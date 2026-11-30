@@ -10,6 +10,7 @@ const { publicDocumentPath, verifyReviewedBytes } = require('./step04-text-proof
 
 const [base, install, mode, phase] = process.argv.slice(2);
 const aliases = mode === 'aliases' && phase !== 'foreign' ? require('./aliases-restore-journey.cjs') : null;
+const manualJourney = mode === 'manual' ? require('./step03-manual-journey.cjs') : null;
 const history = phase === 'history' ? require('./step05-history.cjs') : null;
 const legacyCreation = !!(aliases && phase === 'add' && process.env.STEP04_LEGACY_PACKAGE_ROOT);
 const reopening = phase === 'reopen' || phase === 'resume-export';
@@ -184,11 +185,13 @@ async function verifyFiles(preview) {
   const report = JSON.parse(await readFile(join(version, 'safety-report.json'), 'utf8'));
   const privateFields = ['surfaceForms', 'valueDigest', 'previousDigest', 'contextBefore', 'contextAfter'];
   const sourceTerms = new Set(), publishedTexts = [];
-  const assertNamesAbsent = contents => {
+  const assertManualTermsAbsent = contents => {
     const flat = contents.replace(/\s+/gu, '');
-    assert.ok(!flat.includes('梁汉') && !flat.includes('卢愿光'));
+    for (const value of ['梁汉', '卢愿光', ...manualJourney.batchWords]) {
+      assert.ok(!flat.includes(value), 'MANUAL_ORIGINAL_IN_EXPORT');
+    }
   };
-  if (manual) assertNamesAbsent(manifestBytes.toString('utf8'));
+  if (manual) assertManualTermsAbsent(manifestBytes.toString('utf8'));
   let replacements = 0;
   for (const entry of entries) {
     assert.match(entry.path, /^(?:documents\/[\w-]+\.md|assets\/[a-f0-9]{64}\.png|案件材料索引\.md|safety-report\.json)$/u);
@@ -198,7 +201,7 @@ async function verifyFiles(preview) {
     assert.ok(!originals.includes(entry.digest));
     if (!entry.path.endsWith('.png')) {
       const contents = bytes.toString('utf8');
-      if (manual) assertNamesAbsent(contents);
+      if (manual) assertManualTermsAbsent(contents);
       for (const key of privateFields) assert.ok(!contents.includes(JSON.stringify(key)));
     }
     if (!entry.path.startsWith('documents/')) continue;
@@ -238,7 +241,7 @@ async function verifyFiles(preview) {
   result.exportedDocuments = publishedTexts.length;
   result.verifiedFiles = filesOnDisk.length;
   if (manual) {
-    assert.equal(manual.stats.hitCount, 4);
+    assert.equal(manual.stats.hitCount, 16);
     for (const text of publishedTexts) {
       assert.equal(text.split('【人名88】').length - 1, 1);
     }
@@ -293,7 +296,7 @@ async function run() {
     await wait("document.querySelector('.workspace-summary small')?.title === "+JSON.stringify(workspaceId));
     await click('a[href="#review"]');
     if (aliases) await aliases.verifyMerge({ js, click, wait, mark }, saved.alias);
-    else await require('./step03-manual-journey.cjs').verifyRestored({ js, click, wait, mark }, saved.alias);
+    else await manualJourney.verifyRestored({ js, click, wait, mark, ask }, saved);
     result.restarted = true;
   } else {
     const label = phase === 'foreign' ? '复敏对照乙案' : '步骤四验证';
@@ -326,6 +329,21 @@ async function run() {
     assert.ok(!await js("!!document.querySelector('[data-action=retry-failed]')"));
     mark('scan');
     await click('[data-case-recognition-load]');
+    if (manualJourney) {
+      // The synthetic 18-character ID also matches the unverified credit-code
+      // rule. Leave its span and the organization unmarked for this manual journey.
+      await wait("!!document.querySelector('[data-category-id=id_card] input')");
+      const excluded = ['id_card', 'credit_code', 'organization'];
+      let changed = false;
+      for (const category of excluded) {
+        const checkbox = '[data-category-id=' + category + '] input';
+        if (await js('document.querySelector(' + JSON.stringify(checkbox) + ').checked')) {
+          await click(checkbox);
+          changed = true;
+        }
+      }
+      if (changed) await click('[data-case-policy-save]');
+    }
     await click('[data-case-scan-run]');
     await wait("!!document.querySelector('[data-scan-state=current]')");
     await click('[data-action=next-stage]');
@@ -341,8 +359,8 @@ async function run() {
     }
     if (mode === 'manual') {
       assert.ok(window.isVisible());
-      const alias = await require('./step03-manual-journey.cjs').exercise({ js, click, wait, mark, window, ask });
-      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, alias, publishRootName, pid: process.pid }));
+      const names = await manualJourney.exercise({ js, click, wait, mark, window, ask });
+      writeFileSync(join(base, 'saved.json'), JSON.stringify({ workspaceId, ...names, publishRootName, pid: process.pid }));
       mark('saved');
       return;
     }

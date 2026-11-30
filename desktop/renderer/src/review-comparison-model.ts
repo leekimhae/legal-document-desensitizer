@@ -4,12 +4,13 @@ import type { DecisionChange } from '../../shared/review-matching.ts';
 import type { SensitiveManualDraft } from '../../shared/manual-contract.ts';
 import type { SensitivePreview } from '../../shared/preview-contract.ts';
 import { unicodeCodePoints } from '../../shared/unicode-text.ts';
+import { organizationAssociations, type OrganizationAssociation } from './review-organization-associations.ts';
 
 type ReviewSnapshot = ReturnType<typeof caseReviewSnapshotSchema.parse>;
 export type ComparisonItem = {
   id: string; start: number; end: number; original: string; token: string | null;
   suggestedToken: string | null; state: SensitiveDecisionEntry['state'] | 'manual';
-  ruleId?: string; ruleHitCount?: number;
+  ruleId?: string; ruleHitCount?: number; organizationAssociation?: OrganizationAssociation;
 };
 type Run = { text: string; id?: string };
 export type ComparisonDocument = { documentId: string; items: ComparisonItem[]; source: Run[]; draft: Run[]; overlap: boolean };
@@ -46,6 +47,7 @@ export function applyDecisionReceipt(displayed: { preview: SensitivePreview; man
 // painting either side; a search by value would silently move repeated names.
 export function buildComparison(preview: SensitivePreview, snapshot: ReviewSnapshot,
   manual: SensitiveManualDraft): ComparisonDocument[] | null {
+  const associations = organizationAssociations(snapshot.listing, snapshot.decision);
   const rows = new Map(snapshot.listing.rows.map(row => [row.rowId, row]));
   const entries = new Map(snapshot.decision.entries.map(entry => [entry.rowId, entry]));
   const manualDocs = new Map(manual.documents.map(doc => [doc.documentId, doc]));
@@ -80,8 +82,10 @@ export function buildComparison(preview: SensitivePreview, snapshot: ReviewSnaps
           || (entry.state === 'confirm' && entry.token !== row.suggestedToken)
           || slice(row.start, row.end) !== row.text) return null;
       rows.delete(row.rowId);
+      const association = associations.get(row.rowId);
       found.push({ id: row.rowId, start: row.start, end: row.end, original: row.text,
-        token: entry.token, suggestedToken: row.suggestedToken, state: entry.state });
+        token: entry.token, suggestedToken: association?.token ?? row.suggestedToken, state: entry.state,
+        ...(association ? { organizationAssociation: association } : {}) });
     }
 
     const hits = (hitsByDocument.get(documentId) ?? []).sort((a, b) => a.start - b.start);

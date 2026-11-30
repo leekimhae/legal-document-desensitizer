@@ -41,6 +41,7 @@
 .comparison-legend span::before { content: ''; width: .8em; height: .8em; border: 1px solid #0002; border-radius: 3px; background: var(--item-color); }
 .comparison-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border: 1px solid #d9e1e4; border-radius: 12px; background: #f8fafb; }
 .comparison-choice-nav, .comparison-value, .comparison-decisions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.comparison-item > [data-organization-association] { flex: 1 0 100%; order: -1; margin: 0; color: #255d78; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .workspace .comparison-choice-nav button { min-height: 26px; width: 26px; padding: 0; border-radius: 50%; font-size: 17px; }
 .comparison-choice-nav span, .comparison-value small, .comparison-item > small, .comparison-empty { color: #50616a; font-size: 12px; }
 .comparison-value { flex: 1 1 130px; overflow-wrap: anywhere; }

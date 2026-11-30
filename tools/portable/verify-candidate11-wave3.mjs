@@ -58,7 +58,8 @@ assert.ok(launcher.includes('process.stderr.write(message)')&&launcher.includes(
 const renderer=manifest.entries.filter(row=>/^out\/renderer\/assets\/.*\.js$/u.test(row.path));
 assert.ok(renderer.length);
 const rendererText=renderer.map(row=>readEntry(archive,prefix+row.path).data.toString('utf8')).join('\n');
-for(const message of ['本案明确简称声明（待复核）','OCR 疑似证号（低置信候选，需人工核对）','选择多个文件（可多选）'])
+for(const message of ['本案明确简称声明（待复核）','OCR 疑似证号（低置信候选，需人工核对）','选择多个文件（可多选）',
+ '已关联本案已确认企业','此简称仍待人工确认','采用建议仅处理这处'])
  assert.ok(rendererText.includes(message),`missing current renderer code ${message}`);
 const result={sourceCommit,archive,zipBytes:candidate.bytes,zipSha256:candidate.sha256,...verified,
  sourceMatchedPayloadMembers:candidate.pins.length,runtime:{...candidate.runtime,paddlePython:runtime.python,

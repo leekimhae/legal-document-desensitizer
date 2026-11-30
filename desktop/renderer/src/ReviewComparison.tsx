@@ -104,6 +104,10 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
         <span>{activeIndex + 1} / {doc.items.length}</span>
         <button type="button" aria-label="下一处" disabled={activeIndex === doc.items.length - 1} onClick={() => setChoice(doc.items[activeIndex + 1].id)}>›</button>
       </div>
+      {current.organizationAssociation ? <p data-organization-association role="status">
+        已关联本案已确认企业「{current.organizationAssociation.fullName}」，建议采用其当前代称 {current.organizationAssociation.token}。
+        此简称仍待人工确认；点击替换仅确认这处，不改变其他决定。
+      </p> : null}
       <div className="comparison-value" aria-live="polite"><strong>{current.original}</strong><span data-state={current.state}>{labels[current.state]}</span>
         {current.token || current.suggestedToken ? <small>{current.token ? '代称' : '建议'} {current.token ?? current.suggestedToken}</small> : null}
       </div>
@@ -122,7 +126,7 @@ function DocumentPapers({ doc, documents, focusId, disabled, onDecide, scope, on
           <button type="button" aria-pressed={current.state === 'keep'} disabled={disabled || (!synchronize && current.state === 'keep')}
             onClick={() => onDecide(current.id, 'keep')}>保留原文</button>
         </div>
-        <AliasEditor key={`${current.id}-${current.token ?? ''}`} item={current} disabled={disabled} onDecide={onDecide} />
+        <AliasEditor key={`${current.id}-${current.token ?? ''}-${current.suggestedToken ?? ''}`} item={current} disabled={disabled} onDecide={onDecide} />
         <ReviewScopeControl {...scope} count={count} disabled={disabled} />
         {!current.suggestedToken ? <small>此处尚无建议代称，可保留原文或填写代称。</small> : null}
       </>}

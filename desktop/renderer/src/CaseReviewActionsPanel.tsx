@@ -24,6 +24,7 @@ import { applyDecisionReceipt, buildComparison, type ComparisonDocument } from '
 import { acceptSuggestions, suggestedRows } from './review-suggestions.ts';
 import { ReviewEntityMerge, type MergeEntities } from './ReviewEntityMerge.tsx';
 import { reviewMergeChoices } from './review-merge-choices.ts';
+import { organizationAssociations, type OrganizationAssociation } from './review-organization-associations.ts';
 
 const categoryLabel = (id: string) => sensitiveCategoryCatalog.categories.find((item) => item.id === id)?.label ?? id;
 const riskLabel = (risk: string) => ({ 'pending-decision': '待确定归属', unverified: '待人工核验', verified: '规则校验通过' })[risk] ?? risk;
@@ -166,7 +167,10 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
   }, true);
   const row = snapshot?.listing.rows.find((item) => item.rowId === rowId);
   const entry = snapshot?.decision.entries.find((item) => item.rowId === rowId);
-  const matchingCount = (target: string) => snapshot ? matchingReviewRows(snapshot.listing.rows, target).length : 0;
+  const associations = useMemo(() => snapshot ? organizationAssociations(snapshot.listing, snapshot.decision) : new Map<string, OrganizationAssociation>(), [snapshot]);
+  // Adopting a pending alias is one new explicit decision, not a new grant to
+  // change the already-confirmed full name or any independently decided alias.
+  const matchingCount = (target: string) => associations.has(target) ? 1 : snapshot ? matchingReviewRows(snapshot.listing.rows, target).length : 0;
   async function showDecision(id: string, decision: SensitiveDecisionView, expected: DecisionChange[]) {
     ensureCurrent(id);
     const next = comparison && applyDecisionReceipt(comparison, decision, expected, actor.trim());
@@ -181,12 +185,14 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
   const decide = (target: string, choice: typeof kind, alias?: string) => perform(async (id) => {
     const targetEntry = snapshot?.decision.entries.find((item) => item.rowId === target);
     if (!snapshot || !targetEntry || !actor.trim()) return;
-    const change = { rowId: target, kind: choice, token: choice === 'edit' ? alias?.trim() ?? null : null,
+    const association = choice === 'confirm' ? associations.get(target) : undefined;
+    const actualChoice = association ? 'edit' : choice;
+    const change = { rowId: target, kind: actualChoice, token: association?.token ?? (choice === 'edit' ? alias?.trim() ?? null : null),
       revokes: choice === 'revoke' ? targetEntry.seq : null };
     const peers = matchingCount(target);
     const matching = sync && peers > 1;
     const expected = matching
-      ? matchingDecisionChanges(snapshot.listing.rows, snapshot.decision.entries, target, choice, change.token)
+      ? matchingDecisionChanges(snapshot.listing.rows, snapshot.decision.entries, target, actualChoice, change.token)
       : [change];
     const context = await reviewContextDigest(snapshot.listing);
     ensureCurrent(id);
@@ -273,7 +279,8 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
           reviewContextDigest: context, actor: actor.trim(), clientToken: crypto.randomUUID() }, sensitiveDecisionViewSchema);
       },
     });
-    await showDecision(id, decision, suggestions.map(item => ({ rowId: item.rowId, kind: 'confirm', token: null, revokes: null })));
+    await showDecision(id, decision, suggestions.map(item => ({ rowId: item.rowId,
+      kind: item.organizationAssociation ? 'edit' : 'confirm', token: item.organizationAssociation?.token ?? null, revokes: null })));
     if (currentId.current === id) setMessage(`已采用 ${suggestions.length} 处建议替换。`);
   }, true);
   const batchOptions = !snapshot ? [] : [...new Set(snapshot.listing.rows.map((item) =>
@@ -374,7 +381,8 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
               {snapshot.listing.rows.map((item) => <option key={item.rowId} value={item.rowId}>
                 {names[item.documentId] ?? materialLabel(item.documentId)} · {categoryLabel(item.categoryId)} · {item.text} · {riskLabel(item.risk)}</option>)}</select></label>
             {row && entry ? <p>原文：{row.contextBefore}<strong>{row.text}</strong>{row.contextAfter}；
-              建议：{row.suggestedToken ?? '无'}；当前决定：{decisionLabel(entry.state)}</p> : null}
+              建议：{associations.get(row.rowId)?.token ?? row.suggestedToken ?? '无'}；当前决定：{decisionLabel(entry.state)}
+              {associations.has(row.rowId) ? `；已关联本案已确认企业「${associations.get(row.rowId)!.fullName}」，此简称仍待人工确认，采用建议仅处理这处。` : ''}</p> : null}
             <div className="review-quick-actions" role="group" aria-label="选择复核决定">
               <button type="button" data-review-quick-kind="confirm" aria-pressed={kind === 'confirm'} disabled={locked || !row?.suggestedToken}
                 onClick={() => setKind('confirm')}>确认建议替换</button>
@@ -404,7 +412,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
               <option value="replace">批量替换</option><option value="merge">合并同名实体</option></select></label>
             <label>方式 <select value={batchMethod} disabled={locked} onChange={(event) => {
               setBatchMethod(event.target.value as typeof batchMethod); changeBatch(); }}>
-              <option value="confirm">接受建议代称</option><option value="token">使用指定代称</option></select></label>
+              <option value="confirm">接受规则建议代称（不含关联建议）</option><option value="token">使用指定代称</option></select></label>
             <label>范围轴 <select value={axis} disabled={locked} onChange={(event) => {
               setAxis(event.target.value as typeof axis); setValues([]); changeBatch(); }}>
               <option value="category">类别</option><option value="document">材料</option>

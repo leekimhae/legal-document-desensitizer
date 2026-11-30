@@ -16,10 +16,13 @@ import { exportLegacyPublication } from './legacy-history-export.ts';
 import type {ParsingBatchService} from '../sidecar/parsing-batch-service.ts';
 import type {CaseSessionRegistry} from '../case/session-registry.ts';
 
+export type OpenCandidate = { workspaceId: string; caseLabel: string; publishRootName: string };
+
 export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open' | 'migrate' | 'export-history') => Promise<string | undefined>,
   chooseMaterials: (kind: 'files' | 'folder') => Promise<string[] | undefined> = async () => undefined,
   routing?: Pick<DocumentRoutingService, 'route' | 'list'>, migration?:Omit<MigrationDeps,'store'>,
-  batch?:ParsingBatchService,session?:CaseSessionRegistry) {
+  batch?:ParsingBatchService,session?:CaseSessionRegistry,
+  chooseCandidate?: (candidates: readonly OpenCandidate[]) => Promise<string | undefined>) {
   let active: WorkspaceSummary | null = null;
   let busy = false;
   let running: AbortController | undefined;
@@ -147,9 +150,17 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
         else if (input.action === 'create') active = await (store.createV2?store.createV2(selected,input.caseLabel):store.create(selected, input.caseLabel));
         else {
           active = null;
-          const directory = await plainDirectory(selected);
-          if (await plainDirectory(dirname(directory)) !== await plainDirectory(store.internalRoot)) throw new WorkspaceError('WORKSPACE_INVALID');
-          active = await store.open(basename(directory));
+          const matches = await store.findWorkspacesByDirectory(selected);
+          if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
+          if (matches.length === 0) throw new WorkspaceError('WORKSPACE_INVALID');
+          if (matches.length === 1) {
+            active = await store.open(matches[0].workspaceId);
+          } else {
+            const pickedId = chooseCandidate ? await chooseCandidate(matches) : undefined;
+            if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
+            if (!pickedId) cancelled = true;
+            else active = await store.open(pickedId);
+          }
         }
       }
       if (!alive()) return workspaceFailure(id, 'FORBIDDEN');

@@ -1,4 +1,5 @@
 import { app, dialog, type BrowserWindow } from 'electron';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
 import { workspaceChannel, workspaceFailure, workspaceRequestSchema } from '../../shared/workspace-contract.ts';
@@ -30,14 +31,33 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
   const batch=new ParsingBatchService(store);
   bindSidecarLifetime(app,window,router);
   bindSidecarLifetime(app,window,batch);
+  const lastParentFile = join(app.getPath('userData'), 'last-publish-parent.json');
+  const readDefaultDir = async (): Promise<string | undefined> => {
+    try {
+      const parsed = JSON.parse(await readFile(lastParentFile, 'utf8')) as { directory?: unknown };
+      if (typeof parsed.directory === 'string' && parsed.directory.length > 0) {
+        return await plainDirectory(parsed.directory);
+      }
+    } catch { /* fall back to desktop */ }
+    try { return app.getPath('desktop'); } catch { return undefined; }
+  };
+  const rememberParent = async (directory: string): Promise<void> => {
+    try {
+      const userData = await plainDirectory(app.getPath('userData'), true);
+      await atomicWrite(join(userData, 'last-publish-parent.json'), JSON.stringify({ directory }) + '\n', 'replace');
+    } catch { /* best effort only */ }
+  };
   const controller=createWorkspaceController(store, async (kind) => {
+    const defaultPath = kind === 'open' || kind === 'create' ? await readDefaultDir() : undefined;
     const result = await dialog.showOpenDialog(window, {
-      title:kind==='export-history'?'选择历史发布导出父目录（将创建独立文件夹）':kind === 'migrate'?'为迁移副本选择新的发布父目录':kind === 'create' ? '选择发布父目录（将新建精确到分钟的时间文件夹，如 2026-11-29_23-06）' : '选择已有的内部工作区（UUID 文件夹）',
-      buttonLabel:kind==='export-history'?'导出旧格式历史发布':kind === 'migrate'?'在此创建迁移副本':kind === 'create' ? '在此创建发布区' : '打开工作区',
-      ...(kind === 'open' ? { defaultPath: store.internalRoot } : {}),
+      title:kind==='export-history'?'选择历史发布导出父目录（将创建独立文件夹）':kind === 'migrate'?'为迁移副本选择新的发布父目录':kind === 'create' ? '选择发布父目录（将新建精确到分钟的时间文件夹，如 2026-11-29_23-06）' : '选择案件文件夹或发布目录',
+      buttonLabel:kind==='export-history'?'导出旧格式历史发布':kind === 'migrate'?'在此创建迁移副本':kind === 'create' ? '在此创建发布区' : '打开案件',
+      ...(defaultPath ? { defaultPath } : {}),
       properties: ['openDirectory', 'dontAddToRecent'],
     });
-    return result.canceled ? undefined : result.filePaths[0];
+    if (result.canceled || !result.filePaths[0]) return undefined;
+    if (kind === 'create') await rememberParent(result.filePaths[0]);
+    return result.filePaths[0];
   }, async (kind) => {
     const result = await dialog.showOpenDialog(window, {
       title: kind === 'files' ? '选择要安全导入的案件材料' : '选择要安全导入的材料文件夹',
@@ -46,7 +66,19 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
       ...(kind === 'files' ? { filters: [{ name: '支持的案件材料', extensions: ['pdf', 'docx', 'txt', 'html', 'htm'] }] } : {}),
     });
     return result.canceled ? undefined : result.filePaths;
-  }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')},batch,session);
+  }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')},batch,session, async (candidates) => {
+    const shown = candidates.slice(0, 8);
+    const answer = await dialog.showMessageBox(window, {
+      type: 'question',
+      title: '选择要打开的案件',
+      message: '该文件夹下有多个案件，请选择要打开的一项：',
+      buttons: ['取消', ...shown.map((item) => `${item.caseLabel}（${item.publishRootName}）`)],
+      defaultId: 1,
+      cancelId: 0,
+      noLink: true,
+    });
+    return answer.response > 0 ? shown[answer.response - 1]?.workspaceId : undefined;
+  });
   return withStartupRecovery(store,controller,()=>router.recoverStartup());
 }
 /** `session` is optional so the existing callers and tests keep working; when it

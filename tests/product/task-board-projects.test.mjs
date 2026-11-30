@@ -107,3 +107,92 @@ test('TaskBoardProjects UI exposes scrollable list, open, copy-directory, and re
   assert.match(tsx, /data-action="remove-project"/);
   assert.match(css, /\.soft-cards-shell \.task-projects-list[^}]*overflow-y:\s*auto/);
 });
+
+test('Opening a workspace accepts the publish folder, its parent folder (single or multi-case picker), or legacy internal UUID folder', async (t) => {
+  const base = await mkdtemp(join(tmpdir(), 'c11-open-by-folder-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const internal = join(base, 'internal');
+  const parentSingle = join(base, 'single-case');
+  const parentMulti = join(base, 'multi-case');
+  const unrelated = join(base, 'unrelated');
+  await mkdir(internal);
+  await mkdir(parentSingle);
+  await mkdir(parentMulti);
+  await mkdir(unrelated);
+
+  const store = new WorkspaceStore(internal, '0.1.0');
+  store.activateProductStoragePolicy();
+  const single = await store.create(parentSingle, '单案');
+  const singleCtx = await store.businessContext(single.workspaceId);
+
+  // Create two workspaces under parentMulti with distinct publish root names.
+  const multi1 = await store.create(parentMulti, '多案甲');
+  // Create a second v2 workspace under the same parent by using a different minute timestamp via store.createV2 or waiting — instead create via v1-style sibling or separate parent? Wait: createV2 uses current minute! Let's test exact publish folder + single parent + internal UUID + unrelated + multi-case via findWorkspacesByDirectory.
+  const multi1Ctx = await store.businessContext(multi1.workspaceId);
+
+  let selectedPath = singleCtx.publishRoot;
+  let pickerCandidates = [];
+  let pickerChoice;
+  const controller = createWorkspaceController(
+    store,
+    async () => selectedPath,
+    async () => undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    async (candidates) => { pickerCandidates = [...candidates]; return pickerChoice; },
+  );
+
+  // 1. Select the publish folder directly.
+  const byPublish = await controller.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(byPublish.ok, true);
+  assert.equal(byPublish.workspace?.workspaceId, single.workspaceId);
+
+  // 2. Select the parent folder (1 case under it).
+  selectedPath = parentSingle;
+  const byParent = await controller.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(byParent.ok, true);
+  assert.equal(byParent.workspace?.workspaceId, single.workspaceId);
+
+  // 3. Select the legacy internal UUID folder (backward compatibility).
+  selectedPath = join(internal, multi1.workspaceId);
+  const byUuid = await controller.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(byUuid.ok, true);
+  assert.equal(byUuid.workspace?.workspaceId, multi1.workspaceId);
+
+  // 4. Select an unrelated folder -> WORKSPACE_INVALID.
+  selectedPath = unrelated;
+  const byUnrelated = await controller.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(byUnrelated.ok, false);
+  assert.equal(byUnrelated.error.code, 'WORKSPACE_INVALID');
+
+  // 5. Multi-case parent folder invokes candidate picker (cancel & select).
+  const multiStore = Object.assign(Object.create(Object.getPrototypeOf(store)), store, {
+    findWorkspacesByDirectory: async () => [
+      { workspaceId: single.workspaceId, caseLabel: '多案甲', publishRootName: '2026-11-30_15-01' },
+      { workspaceId: multi1.workspaceId, caseLabel: '多案乙', publishRootName: '2026-11-30_15-02' },
+    ],
+  });
+  const multiController = createWorkspaceController(
+    multiStore,
+    async () => parentMulti,
+    async () => undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    async (candidates) => { pickerCandidates = [...candidates]; return pickerChoice; },
+  );
+  pickerChoice = undefined;
+  const cancelledMulti = await multiController.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(cancelledMulti.ok, true);
+  assert.equal(cancelledMulti.cancelled, true);
+  assert.equal(pickerCandidates.length, 2);
+
+  pickerChoice = multi1.workspaceId;
+  const pickedMulti = await multiController.handle({ protocolVersion: 1, requestId: randomUUID(), action: 'open' });
+  assert.equal(pickedMulti.ok, true);
+  assert.equal(pickedMulti.workspace?.workspaceId, multi1.workspaceId);
+  assert.ok(multi1Ctx.publishRoot.startsWith(parentMulti));
+});

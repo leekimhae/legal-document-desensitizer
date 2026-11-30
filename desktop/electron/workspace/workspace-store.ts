@@ -181,6 +181,42 @@ export class WorkspaceStore {
     } finally { await broker.close(); }
   }
 
+  /** Resolve a user-selected directory (publish folder, parent folder, or legacy internal UUID folder) to matching registered workspaces. */
+  async findWorkspacesByDirectory(selectedDir: string): Promise<Array<{ workspaceId: string; caseLabel: string; publishRootName: string }>> {
+    const directory = await plainDirectory(selectedDir);
+    const norm = (value: string) => value.toLowerCase();
+    const internal = await plainDirectory(this.internalRoot);
+    if (norm(await plainDirectory(dirname(directory))) === norm(internal) && uuidSchema.safeParse(basename(directory)).success) {
+      return [{ workspaceId: basename(directory), caseLabel: '', publishRootName: '' }];
+    }
+    const broker = new NativePathBroker();
+    try {
+      const ids = await readdir(internal);
+      const exact: Array<{ workspaceId: string; caseLabel: string; publishRootName: string; updatedAt: string }> = [];
+      const underParent: Array<{ workspaceId: string; caseLabel: string; publishRootName: string; updatedAt: string }> = [];
+      const target = norm(directory);
+      for (const id of ids) {
+        if (!uuidSchema.safeParse(id).success) continue;
+        try {
+          const manifest = await this.restoreManifest(id, broker);
+          const pub = await plainDirectory(manifest.publishRoot, false, undefined, broker);
+          const caseLabel = restoreCaseLabelSchema.safeParse(manifest.caseLabel).success
+            ? manifest.caseLabel : `案件 ${id.slice(0, 8)}`;
+          const entry = { workspaceId: id, caseLabel, publishRootName: basename(manifest.publishRoot), updatedAt: manifest.updatedAt };
+          if (norm(pub) === target) {
+            exact.push(entry);
+          } else if (norm(await plainDirectory(dirname(pub), false, undefined, broker)) === target) {
+            underParent.push(entry);
+          }
+        } catch { /* Ignore detached or unreadable workspaces while resolving the chosen folder. */ }
+      }
+      const matches = exact.length > 0 ? exact : underParent;
+      return matches
+        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.workspaceId.localeCompare(right.workspaceId))
+        .map(({ updatedAt: _updatedAt, ...item }) => item);
+    } finally { await broker.close(); }
+  }
+
   /** Remove only the internal workspace records under internalRoot; never deletes external publish folders or user originals. */
   async removeWorkspace(id: string): Promise<void> {
     if (!uuidSchema.safeParse(id).success) invalid();

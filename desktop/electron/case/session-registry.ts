@@ -109,7 +109,7 @@ export class CaseSessionRegistry {
   /** Steps 4-6.  The facts were recomputed by the caller before this, so a case
    *  that failed to open never reaches here.  Nothing is inherited from the case
    *  before: only the identity and the epoch change. */
-  async settle(next: string): Promise<{ workspaceId: string; epoch: number }> {
+  async settle(next: string | null): Promise<{ workspaceId: string | null; epoch: number }> {
     this.#workspaceId = next;
     this.#epoch++;
     this.#state = 'open';
@@ -136,7 +136,8 @@ export class CaseSessionRegistry {
       this.abort();
       throw error;
     }
-    return { ok: true, ...(await this.settle(next)) };
+    const settled = await this.settle(next);
+    return { ok: true, workspaceId: next, epoch: settled.epoch };
   }
 
   /** The only way out of `blocked`: re-ask whether the tree is gone.  It is not

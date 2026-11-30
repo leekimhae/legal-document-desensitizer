@@ -16,7 +16,7 @@ import { plainDirectory } from './layout.ts';
 
 export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore,session?:CaseSessionRegistry): WorkspaceController {
   const local = process.env.LOCALAPPDATA;
-  if (!local) return { cancelActive() {}, handle: async (raw) => workspaceFailure(correlationId(raw), 'WORKSPACE_IO') };
+  if (!local) return { cancelActive() {}, currentWorkspace: () => null, clearWorkspace: () => null, handle: async (raw) => workspaceFailure(correlationId(raw), 'WORKSPACE_IO') };
   // The store is injectable because the case channel has to resolve the same case
   // roots; two stores would mean two readings of "the case currently open".
   const store = suppliedStore ?? new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());

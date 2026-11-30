@@ -30,6 +30,7 @@ const readOnlyActions: Record<string, ReadonlySet<string>> = {
     'region.page', 'review.readiness']),
   release: new Set(['release.plan', 'release.status', 'recovery.warning', 'audit.read', 'audit.verify']),
   restore: new Set(['list-cases']),
+  projects: new Set(['list']),
   runtime: new Set(['status']),
 };
 const record = (channel: string, input: { action?: string }) => {
@@ -57,6 +58,18 @@ window.caseRelease = { request: async (input: { action: string }) => {
   record('release', input); return { ok: false };
 } } as typeof window.caseRelease;
 const historicalId = '00000000-0000-4000-8000-000000000002';
+window.caseProjects = { request: async input => {
+  record('projects', input);
+  const envelope = { protocolVersion: 1 as const, requestId: input.requestId };
+  if (input.action !== 'list') return { ...envelope, ok: false, error: { code: 'BUSY', message: '工作区正在处理另一项操作，请稍后重试。' } };
+  const projects = currentWorkspace ? Array.from({ length: 24 }, (_, index) => ({
+    workspaceId: index === 0 ? workspace.workspaceId : index.toString(16).padStart(8, '0') + '-0000-4000-8000-000000000001',
+    caseLabel: index === 0 ? workspace.caseLabel : '同名项目',
+    publishRootName: '2026-11-30_13-' + String(index).padStart(2, '0'),
+    status: index % 2 === 0 ? 'exported' as const : 'in-progress' as const,
+  })) : [];
+  return { ...envelope, ok: true, result: { projects } };
+} };
 const restoreCases = [
   { workspaceId: workspace.workspaceId, caseLabel: workspace.caseLabel, status: 'ready' as const, tokenCount: 4 },
   { workspaceId: historicalId, caseLabel: '合成历史项目', status: 'ready' as const, tokenCount: 2 },

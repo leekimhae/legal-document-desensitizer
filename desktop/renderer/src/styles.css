@@ -936,7 +936,34 @@ a:focus-visible {
     grid-template-columns: clamp(168px, 12vw, 220px) minmax(0, 1fr) clamp(235px, 18vw, 320px);
   }
 }
-.soft-cards-shell .task-board { padding: 16px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow); overflow: auto; }
+.soft-cards-shell .task-board { display: flex; flex-direction: column; padding: 16px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow); overflow: hidden; }
+.soft-cards-shell .task-projects { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--soft-line); }
+.soft-cards-shell .task-projects-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.soft-cards-shell .task-projects-heading h3 { margin: 0; font-size: 12px; color: var(--soft-deep); letter-spacing: 1px; display: inline-flex; align-items: center; gap: 6px; }
+.soft-cards-shell .task-projects-heading h3 span { padding: 1px 6px; border-radius: 999px; background: #eaf3f8; color: var(--brand-blue); font-size: 11px; font-weight: 600; }
+.soft-cards-shell .task-project-refresh { padding: 2px 8px; border: 1px solid var(--soft-line); border-radius: 999px; background: #f7fafc; color: var(--soft-muted); font-size: 11px; cursor: pointer; }
+.soft-cards-shell .task-project-refresh:hover:not(:disabled) { border-color: var(--brand-blue); color: var(--soft-deep); }
+.soft-cards-shell .task-projects-list { list-style: none; margin: 0; padding: 0 2px 4px 0; display: grid; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; align-content: start; }
+.soft-cards-shell .task-project-item { border: 1px solid var(--soft-line); border-radius: 12px; background: #f8fbfd; padding: 8px 10px; display: grid; gap: 6px; transition: border-color .15s, background .15s; }
+.soft-cards-shell .task-project-item[data-active="true"] { border-color: var(--brand-blue); background: #edf6fb; }
+.soft-cards-shell .task-project-select { border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; display: grid; gap: 3px; width: 100%; color: var(--soft-ink); }
+.soft-cards-shell .task-project-select:disabled { cursor: default; }
+.soft-cards-shell .task-project-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.soft-cards-shell .task-project-top strong { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.soft-cards-shell .project-pill { flex-shrink: 0; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 600; }
+.soft-cards-shell .project-pill-exported { background: #e2f6f3; color: #14796d; }
+.soft-cards-shell .project-pill-in-progress { background: #eaf3f8; color: #00507d; }
+.soft-cards-shell .project-pill-needs-migration { background: #fdf1e2; color: #8c4d14; }
+.soft-cards-shell .task-project-meta { font-size: 10px; color: var(--soft-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.soft-cards-shell .task-project-actions { display: flex; gap: 6px; }
+.soft-cards-shell .task-project-btn { flex: 1; padding: 3px 6px; border: 1px solid var(--soft-line); border-radius: 999px; background: #fff; color: var(--soft-deep); font-size: 11px; cursor: pointer; white-space: nowrap; }
+.soft-cards-shell .task-project-btn:hover:not(:disabled) { border-color: var(--brand-blue); background: #f2f8fc; }
+.soft-cards-shell .task-project-btn:disabled { opacity: .5; cursor: not-allowed; }
+.soft-cards-shell .task-project-remove { color: #9f2d2d; }
+.soft-cards-shell .task-project-remove:hover:not(:disabled) { border-color: #d67a7a; background: #fff5f5; }
+.soft-cards-shell .task-projects-empty { margin: 8px 0 0; font-size: 11px; color: var(--soft-muted); text-align: center; }
+.soft-cards-shell .task-projects-feedback { margin: 0 0 6px; font-size: 11px; color: #14796d; }
+.soft-cards-shell .task-projects-error { margin: 0 0 6px; font-size: 11px; color: #9f2d2d; }
 .soft-cards-shell .task-board-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--soft-line); }
 .soft-cards-shell .task-board-heading h2 { margin: 0; color: var(--soft-deep); font-size: 13px; letter-spacing: 2px; }
 .soft-cards-shell .task-board-heading > span { color: var(--soft-muted); font-size: 11px; }

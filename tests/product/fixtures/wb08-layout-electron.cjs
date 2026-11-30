@@ -30,6 +30,12 @@ const probeLayout = stage => {
   check(!!row && main?.parentElement === row && navigation?.parentElement === main && board?.parentElement === row,
     'main row contains the task board and real workspace with its step footer');
   check(visible(board), 'real case task board is visible');
+  const projects = board.querySelector('[data-local-project-list]');
+  check(projects?.children.length === 24 && projects.querySelector('[data-current="true"]'), 'board lists and highlights local projects');
+  check(projects?.querySelectorAll('[data-project-status="in-progress"]').length === 12, 'board shows registry status');
+  check(projects && projects.clientHeight > 0 && projects.scrollHeight > projects.clientHeight &&
+    getComputedStyle(projects).overflowY === 'auto' && projects.scrollWidth <= projects.clientWidth + 1,
+    'local projects scroll independently within the task board');
   check(visible(statusbar), 'bottom application statusbar is visible');
   const links = [...rail.querySelectorAll('a[href^="#"]')];
   const linkBounds = links.map(bounds);
@@ -98,7 +104,7 @@ const probeLayout = stage => {
     && rectangles.navigation.y >= rectangles.main.y - 1 && rectangles.navigation.bottom <= rectangles.main.bottom + 1,
     'task board remains separate and the footer can be reached in the workspace');
   if (rectangles.board && rectangles.navigation) {
-    if (innerWidth > 960) {
+    if (innerWidth >= 960) {
       check(rectangles.board.right <= rectangles.main.x + 1, 'wide viewport places task board alongside content');
     } else {
       check(rectangles.board.bottom <= rectangles.main.y + 1, 'narrow viewport places task board above content');
@@ -185,6 +191,8 @@ app.whenReady().then(async () => {
   await evaluate(window, 'document.querySelector("[data-action=create-workspace]").click(); true'); await pause(30);
   checks.busyWorkspaceFeedback = await evaluate(window, 'document.querySelector(".workspace-tools").open && document.querySelector(".workspace-tools > summary [role=status]")?.textContent.includes("正在处理")');
   checks.taskBoardBusyFeedback = await evaluate(window, 'document.querySelector("[data-board-state]")?.textContent === "处理中"');
+  assert.ok(await evaluate(window, '[...document.querySelectorAll("[data-local-project] button")].every(button => button.disabled)'),
+    'switch, copy and removal controls are disabled during workspace operations');
   await pause(200);
   checks.failedWorkspaceFeedback = await evaluate(window, 'document.querySelector(".workspace-tools").open && !!document.querySelector("[data-workspace-error]")?.getClientRects().length');
   checks.taskBoardIdleFeedback = await evaluate(window, 'document.querySelector("[data-board-state]")?.textContent === "等待操作"');

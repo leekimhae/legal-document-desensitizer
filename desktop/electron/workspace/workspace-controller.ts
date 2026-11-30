@@ -29,7 +29,9 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
   // mounted.  Observation only: nothing below branches on it.
   let holder: { action: string; requestId: string; since: number } | null = null;
   // Individual requests belong to the document. The window owns the parsing batch.
-  return { cancelActive() { running?.abort(); }, async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
+  return { cancelActive() { running?.abort(); }, currentWorkspace() { return active; },
+    clearWorkspace(workspaceId: string) { if (active?.workspaceId === workspaceId) active = null; return active; },
+    async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
     const id = correlationId(raw);
     const parsed = workspaceRequestSchema.safeParse(raw);
     if (!parsed.success) return workspaceFailure(id, 'INVALID_REQUEST');
@@ -178,7 +180,10 @@ export function withStartupRecovery(store:WorkspaceStore,controller:WorkspaceCon
   // No unhandled rejection, no fallback to processing, and a retry after failure.
   const recover=()=>recovery().then(()=>null,(error:unknown):WorkspaceErrorCode=>error instanceof WorkspaceError?error.code:'WORKSPACE_RECOVERY');
   let startup:Promise<WorkspaceErrorCode|null>|undefined=recover();let ready=false;
-  return {cancelActive:()=>controller.cancelActive(),handle:async(raw,alive)=>{
+  return {cancelActive:()=>controller.cancelActive(),
+    currentWorkspace:()=>controller.currentWorkspace(),
+    clearWorkspace:(workspaceId:string)=>controller.clearWorkspace(workspaceId),
+    handle:async(raw,alive)=>{
     if(!ready){startup??=recover();const failure=await startup;startup=undefined;if(failure)return workspaceFailure(correlationId(raw),failure);ready=true;}
     return controller.handle(raw,alive);
   }};

@@ -1,0 +1,1292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "projects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "workspaceId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      },
+                      "caseLabel": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "allOf": [
+                          {
+                            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+                          },
+                          {
+                            "pattern": "^(?!.*(?:[a-z]:[\\\\/]|\\\\\\\\|^\\/)).+$"
+                          }
+                        ]
+                      },
+                      "publishRootName": {
+                        "type": "string",
+                        "pattern": "^(?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "exported",
+                          "in-progress",
+                          "needs-migration"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "workspaceId",
+                      "caseLabel",
+                      "publishRootName",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "projects"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "copied": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "copied"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "cancelled": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "cancelled"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "workspace": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "workspaceId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "caseLabel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80,
+                          "allOf": [
+                            {
+                              "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+                            },
+                            {
+                              "pattern": "^(?!.*(?:[a-z]:[\\\\/]|\\\\\\\\|^\\/)).+$"
+                            }
+                          ]
+                        },
+                        "revision": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 99999999
+                        },
+                        "publication": {
+                          "type": "string",
+                          "const": "unpublished"
+                        },
+                        "publishRootName": {
+                          "type": "string",
+                          "pattern": "^(?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
+                        },
+                        "storageFormat": {
+                          "type": "string",
+                          "enum": [
+                            "legacy-v1",
+                            "activation-v2"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "workspaceId",
+                        "caseLabel",
+                        "revision",
+                        "publication"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "workspace"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ok": {
+          "type": "boolean",
+          "const": false
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INVALID_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "工作区请求格式不符合约定。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "UNSUPPORTED_VERSION"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "不支持此通信协议版本。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "UNKNOWN_METHOD"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "不支持此操作。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "此页面无权操作工作区。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INVALID_RESPONSE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "工作区响应校验未通过。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INTERNAL_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "操作未能完成。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "CANCELLED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "操作已取消。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "TIMEOUT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "操作已超时。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "DUPLICATE_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "请求标识已使用。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "RESOURCE_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "请求数量已达上限。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "TRANSPORT_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "通信连接不可用。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "PROTOCOL_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "通信协议校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "RUNTIME_INTEGRITY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "运行环境完整性校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MODEL_LOAD_FAILED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "模型加载失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "ISOLATION_REQUIRED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "缺少必要的进程隔离。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MEMORY_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "运行内存不足。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "PDF_ENCRYPTED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "PDF 已加密，无法读取。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INVALID_PDF"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "PDF 文件无效或已损坏。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "DOCUMENT_LIMIT_EXCEEDED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "文档超出处理限制。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "DOCUMENT_CONVERSION_FAILED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "文档无效或无法解析。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "UNSUPPORTED_TEXT_ENCODING"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "无法识别文本编码。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MARKITDOWN_RUNTIME_INTEGRITY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "旧版解析运行环境完整性校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_PATH"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "文件路径不符合本地导入边界。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_LINK"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "不允许导入链接或通过链接访问材料。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_COLLISION"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "内部目标已存在或目录类型不正确，未覆盖已有内容。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_TYPE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "文件类型不支持，或文件内容与扩展名不一致。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "材料超过导入上限。请按界面列出的单文件、每批和案件限额缩小批次，或拆分案件后重试。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_CHANGED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "导入过程中源文件发生变化，请确认文件已保存后重试。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_INTEGRITY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "导入清单或副本完整性校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_IO"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本地导入未完成，请检查文件占用、权限和可用空间。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_DUPLICATE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本批已包含这份材料，重复选择已跳过。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_NO_WORKSPACE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "请先创建或打开工作区。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "IMPORT_CANCELLED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "导入已停止，未提交本批结果。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_INPUT_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "映射封存输入无效（条目、类别或案件编号不符），未产生任何密文。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_KEY_MISSING"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "缺少案件主密钥或密钥长度不足，拒绝封存或开封——不降级、不明文落盘。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_NONCE_REUSED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "同一案件密钥下重复使用了随机数，已拒绝：重复随机数会使 AES-GCM 失去保密性。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_AUTH_FAILED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "密文校验失败：密钥不对、案件不对或字节被改动，均不返回任何明文。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_REALM_MISMATCH"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "信封不属于本案（案件编号、版本或盐不一致），拒绝开封。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_LIMIT_EXCEEDED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "映射规模超出上限，拒绝封存。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PUBLISH_FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "目标位于 Agent 发布区，拒绝写入：密封映射不得进入 Agent 可读目录。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_TARGET_FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "目标不是内部区的「实体与映射」分节，拒绝写入。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_SECRET_IN_LOG"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "日志记录携带了密钥材料或还原值，已整条丢弃而不是打码。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_INPUT_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令不是可派生的输入（为空、超过上限或不是字节），拒绝派生主秘密。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_PARAMS_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令派生参数不在允许范围内，拒绝派生主秘密。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本案的口令盐记录不合法（字段集、盐或盐摘要对不上），拒绝派生——不会改用默认参数继续。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本案缺少口令盐记录，拒绝封存：已经封印过的案子不会另造一把盐把损坏掩盖成第一次。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_KDF_UNSUPPORTED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令盐记录声明的派生算法不受本版本支持，拒绝派生（这是\"该升级\"，不是\"文件坏了\"）。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_SALT_REUSED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令盐与信封盐相同，域分离被破坏，拒绝派生。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_MIGRATION_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "迁移认证参数或两次新口令校验未通过，未登记新副本。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MIGRATION_SOURCE_CHANGED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "旧工作区的已验证内容已变化，请重新查看迁移预检。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MIGRATION_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "迁移选择集超过 2048 个文件或保护资源上限，原件已保留，未登记副本。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MIGRATION_INDETERMINATE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "迁移结果待确认，请保留操作编号与现场。未完成验证的副本不能继续处理。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "BUSY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "工作区正在处理另一项操作，请稍后重试。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_COLLISION"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "目标目录已存在。请选择另一个发布父目录，已有内容不会被覆盖。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "工作区结构或清单校验未通过，已停止操作。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_VERSION"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "此工作区的数据版本不受当前应用支持。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_READ_ONLY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "旧格式工作区以只读方式打开。请显式迁移到新副本后继续处理。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "清单版本已变化，请重新打开工作区。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_IO"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本地工作区操作未完成，请检查目录权限和可用空间。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "WORKSPACE_RECOVERY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "中断恢复尚未完成或记录校验失败，已阻止继续处理。请保留工作区并检查目录权限。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

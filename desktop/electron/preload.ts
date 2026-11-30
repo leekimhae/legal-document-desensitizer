@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { createBridge } from '../shared/ipc-client.ts';
 import { createWorkspaceBridge } from '../shared/workspace-client.ts';
+import { createProjectBridge } from '../shared/project-contract.ts';
 import { createCaseBridge } from '../shared/case-client.ts';
 import { createReleaseBridge } from '../shared/release-client.ts';
 import { createArtifactRestoreBridge } from '../shared/artifact-restore-contract.ts';
@@ -10,6 +11,7 @@ import { createArtifactRestoreBridge } from '../shared/artifact-restore-contract
 // The fourth bridge carries the release actions, with the same fixed surface.
 contextBridge.exposeInMainWorld('caseRedactor', createBridge((channel, payload) => ipcRenderer.invoke(channel, payload)));
 contextBridge.exposeInMainWorld('caseWorkspace', createWorkspaceBridge((channel, payload) => ipcRenderer.invoke(channel, payload)));
+contextBridge.exposeInMainWorld('caseProjects', createProjectBridge((channel, payload) => ipcRenderer.invoke(channel, payload)));
 contextBridge.exposeInMainWorld('caseActions', createCaseBridge((channel, payload) => ipcRenderer.invoke(channel, payload)));
 contextBridge.exposeInMainWorld('caseRelease', createReleaseBridge((channel, payload) => ipcRenderer.invoke(channel, payload)));
 contextBridge.exposeInMainWorld('caseRestore', createArtifactRestoreBridge((channel, payload) => ipcRenderer.invoke(channel, payload)));

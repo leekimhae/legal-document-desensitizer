@@ -12,6 +12,7 @@ import { RegionPlanPanel } from './RegionPlanPanel';
 import { ReleasePanel } from './ReleasePanel';
 import { ArtifactRestorePanel } from './ArtifactRestorePanel';
 import { StepGuide } from './StepGuide';
+import { TaskBoardProjects } from './TaskBoardProjects';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { subscribeWorkspaceRequests, workspaceRequestsInFlight } from './workspace-inflight.ts';
 
@@ -76,6 +77,7 @@ export function App(): React.JSX.Element {
   const [regionBusy, setRegionBusy] = useState(false);
   const [releaseBusy, setReleaseBusy] = useState(false);
   const [restoreBusy, setRestoreBusy] = useState(false);
+  const [projectsBusy, setProjectsBusy] = useState(false);
   const [restoreCaseLabel, setRestoreCaseLabel] = useState<string | null>(null);
   const unlockDraft = useRef<{ workspaceId: string; text: string; mode: 'file' | 'text' } | null>(null);
   const [workspaceToolsOpen, setWorkspaceToolsOpen] = useState(true);
@@ -103,7 +105,7 @@ export function App(): React.JSX.Element {
   const index = stages.indexOf(stage);
   const operationBusy = workspaceBusy || migrationBusy || importBusy || recognitionBusy ||
     caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy ||
-    releaseBusy || restoreBusy || workspaceChannelBusy;
+    releaseBusy || restoreBusy || projectsBusy || workspaceChannelBusy;
   const caseLabel = stage.id === 'restore' ? restoreCaseLabel ?? '尚未选择' : workspace?.caseLabel ?? '未打开案件';
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStage = useRef(stage);
@@ -168,6 +170,13 @@ export function App(): React.JSX.Element {
               <div><small>当前操作</small><strong data-board-state role="status">{operationBusy ? '处理中' : '等待操作'}</strong></div>
             </div>
           </div>
+          <TaskBoardProjects
+            activeWorkspaceId={workspaceId ?? null}
+            refreshKey={`${workspaceId ?? ''}:${workspace?.revision ?? 0}:${stage.id}:${releaseBusy ? '1' : '0'}`}
+            disabled={operationBusy}
+            onBusyChange={setProjectsBusy}
+            onWorkspaceChange={setWorkspace}
+          />
         </aside>
         <main id="workspace-main" className="workspace" data-stage={stage.id} tabIndex={-1}>
           <div className="workspace-heading">

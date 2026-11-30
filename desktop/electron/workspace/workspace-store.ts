@@ -1,4 +1,4 @@
-import { mkdir, readdir, rmdir } from 'node:fs/promises';
+import { mkdir, readdir, rm, rmdir } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -148,6 +148,53 @@ export class WorkspaceStore {
       return registrations.sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) ||
         left.workspaceId.localeCompare(right.workspaceId));
     } finally { await broker.close(); }
+  }
+
+  /** List valid local projects for the Task Board sidebar without exposing host paths. */
+  async listProjects(): Promise<Array<{ workspaceId: string; caseLabel: string; publishRootName: string; status: 'exported' | 'in-progress' | 'needs-migration' }>> {
+    if (!await exists(this.internalRoot)) return [];
+    const broker = new NativePathBroker();
+    try {
+      const root = await plainDirectory(this.internalRoot, false, undefined, broker);
+      const ids = await readdir(root);
+      const rows: Array<{ workspaceId: string; caseLabel: string; publishRootName: string; status: 'exported' | 'in-progress' | 'needs-migration'; updatedAt: string }> = [];
+      for (const id of ids) {
+        if (!uuidSchema.safeParse(id).success) continue;
+        try {
+          const manifest = await this.restoreManifest(id, broker);
+          const caseLabel = restoreCaseLabelSchema.safeParse(manifest.caseLabel).success
+            ? manifest.caseLabel : `案件 ${id.slice(0, 8)}`;
+          let status: 'exported' | 'in-progress' | 'needs-migration' = manifest.schemaVersion === 1 ? 'needs-migration' : 'in-progress';
+          if (manifest.schemaVersion === 2) {
+            const successors = join(manifest.publishRoot, 'activation-v2', 'successors');
+            if (await exists(successors)) {
+              const names = await readdir(successors);
+              if (names.some(name => /^next-[a-f0-9]{64}\.json$/u.test(name))) status = 'exported';
+            }
+          }
+          rows.push({ workspaceId: id, caseLabel, publishRootName: basename(manifest.publishRoot), status, updatedAt: manifest.updatedAt });
+        } catch { /* Skip unreadable or detached workspaces without hiding healthy projects. */ }
+      }
+      return rows
+        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.workspaceId.localeCompare(right.workspaceId))
+        .map(({ updatedAt: _updatedAt, ...item }) => item);
+    } finally { await broker.close(); }
+  }
+
+  /** Remove only the internal workspace records under internalRoot; never deletes external publish folders or user originals. */
+  async removeWorkspace(id: string): Promise<void> {
+    if (!uuidSchema.safeParse(id).success) invalid();
+    return exclusively(await plainDirectory(this.internalRoot), async (broker) => {
+      await this.assertLegacyQuiescent(id);
+      if (await isPendingV2Migration(broker, this.internalRoot, id)) throw new WorkspaceError('WORKSPACE_RECOVERY');
+      const root = await plainDirectory(join(this.internalRoot, id), false, undefined, broker);
+      await rm(root, { recursive: true, force: false });
+      const journal = join(this.internalRoot, `.v2-creation-${id}`);
+      if (await exists(journal)) {
+        const plainJournal = await plainDirectory(journal, false, undefined, broker);
+        await rm(plainJournal, { recursive: true, force: false });
+      }
+    });
   }
 
   private async restoreManifest(id: string, broker: NativePathBroker) {

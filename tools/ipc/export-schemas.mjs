@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { statusRequestSchema, statusResponseSchema, cancelRequestSchema, cancelResponseSchema } from '../../desktop/shared/ipc-contract.ts';
 import { sidecarMessageSchema } from '../../desktop/shared/sidecar-contract.ts';
 import { workspaceRequestSchema, workspaceResponseSchema } from '../../desktop/shared/workspace-contract.ts';
+import { projectRequestSchema, projectResponseSchema } from '../../desktop/shared/project-contract.ts';
 import { configurationManifestSchema, configurationPointerSchema, unpublishedPointerSchema } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importReceiptSchema } from '../../desktop/shared/import-contract.ts';
 import { caseRequestSchema, caseResponseSchema } from '../../desktop/shared/case-contract.ts';
@@ -19,6 +20,8 @@ const schemas = {
   'sidecar-message-v1': sidecarMessageSchema,
   'workspace-request-v1': workspaceRequestSchema,
   'workspace-response-v1': workspaceResponseSchema,
+  'project-request-v1': projectRequestSchema,
+  'project-response-v1': projectResponseSchema,
   'workspace-manifest-v1': configurationManifestSchema,
   'workspace-pointer-v1': configurationPointerSchema,
   'unpublished-pointer-v1': unpublishedPointerSchema,

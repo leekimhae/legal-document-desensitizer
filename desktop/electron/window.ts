@@ -5,6 +5,7 @@ import { installWindowIpc } from './ipc/register.ts';
 import type { StatusHandler } from './ipc/dispatcher.ts';
 import { installWindowSecurity } from './security';
 import { installWorkspaceIpc, nativeWorkspaceController } from './workspace/register.ts';
+import { installProjectIpc } from './workspace/projects-register.ts';
 import type { WorkspaceController } from './workspace/workspace-controller.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { installCaseIpc, nativeCaseChannel, type CaseChannel } from './case/register.ts';
@@ -77,6 +78,7 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
   const workspace = options.workspaceController ?? nativeWorkspaceController(window, store,channel.session);
   installWindowIpc(window.webContents, trustedUrl, options.statusProvider);
   installWorkspaceIpc(window, trustedUrl, workspace, channel.session);
+  installProjectIpc(window, trustedUrl, store, workspace, channel.session);
   installCaseIpc(window, trustedUrl, channel);
   installArtifactRestoreIpc(window, trustedUrl, channel, store);
   installReleaseIpc(window, trustedUrl, release);

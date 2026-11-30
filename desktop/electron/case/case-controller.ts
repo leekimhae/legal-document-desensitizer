@@ -1947,7 +1947,11 @@ export function createCaseController(deps: CaseControllerDeps) {
       const parsed = caseRequestSchema.safeParse(raw);
       if (!parsed.success) return caseFailure(id, 'INVALID_REQUEST');
       const input = parsed.data;
-      if (seen.has(input.requestId) || seen.size >= 4096) return caseFailure(input.requestId, 'RESOURCE_LIMIT');
+      if (seen.has(input.requestId)) return caseFailure(input.requestId, 'RESOURCE_LIMIT');
+      if (seen.size >= 4096) {
+        const oldest = seen.values().next().value;
+        if (oldest !== undefined) seen.delete(oldest);
+      }
       seen.add(input.requestId);
 
       // The envelope's case is read **before** the first record, so every record of a request
@@ -1963,9 +1967,10 @@ export function createCaseController(deps: CaseControllerDeps) {
       // Step 0's gate comes first: "a switch is under way" outranks "the identity
       // does not match", because during a switch neither answer is about the case
       // the lawyer thinks they are acting on.
+      const start = deps.session.snapshot();
       if (!deps.session.permits({ writes, startsWork: writes })) return caseFailure(input.requestId, 'WORKSPACE_DRAINING');
       if (envelopeWorkspace !== undefined && input.action !== 'task.status'
-        && deps.session.snapshot().workspaceId !== envelopeWorkspace) {
+        && start.workspaceId !== envelopeWorkspace) {
         return caseFailure(input.requestId, 'WORKSPACE_CONFLICT');
       }
       if (input.action === 'task.status') {
@@ -1976,8 +1981,14 @@ export function createCaseController(deps: CaseControllerDeps) {
       if(deps.enforceLegacyReadOnly&&envelopeWorkspace){
         try{if(await deps.store.storageFormat(envelopeWorkspace)!=='activation-v2')return caseFailure(input.requestId,'WORKSPACE_READ_ONLY');}
         catch(error){return caseFailure(input.requestId,error instanceof WorkspaceError?error.code:'WORKSPACE_INVALID');}
+        const current = deps.session.snapshot();
+        if (!deps.session.permits({ writes, startsWork: writes }) || current.epoch !== start.epoch) {
+          return caseFailure(input.requestId, 'WORKSPACE_DRAINING');
+        }
+        if (current.workspaceId !== envelopeWorkspace) {
+          return caseFailure(input.requestId, 'WORKSPACE_CONFLICT');
+        }
       }
-      const start = deps.session.snapshot();
       // Every write action runs long enough to be polled, so every one of them
       // opens a task record; the read actions do not.
       const task = CASE_WRITE_ACTIONS.includes(input.action as never)

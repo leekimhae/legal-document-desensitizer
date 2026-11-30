@@ -149,7 +149,10 @@ export class CaseSessionRegistry {
     for (const member of this.#members.values()) {
       if (!(await member.reclaim())) reclaimed = false;
     }
-    if (reclaimed) this.#state = 'open';
+    if (reclaimed) {
+      this.#state = 'open';
+      this.#switching = false;
+    }
     return reclaimed;
   }
 }

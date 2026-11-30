@@ -118,7 +118,7 @@ async function checkRestoreNavigation(empty) {
       await wait(() => find('[data-restore-report] tbody tr')?.dataset.sourceName === name
         && find('[data-restore-report] tbody tr:nth-child(2)')?.dataset.status === 'skipped');
       const first = find('[data-restore-report] tbody tr');
-      if ([...first.cells].map(cell => cell.textContent).join('|') !== name + '|一-复敏.md|3|1|2|成功')
+      if ([...first.cells].map(cell => cell.textContent).join('|') !== name + '|一-复敏.md|3|1|2|部分还原')
         throw Error('Incorrect per-file report');
     }
     if (safeCalls.map(request => request.action).join(',') !== 'batch-files,batch-folder'

@@ -25,6 +25,16 @@ def _decode(data, fmt):
         raise OcrError(str(error)) from None
 
 
+_CSS_HIDDEN = re.compile(
+    r'(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?|font-size\s*:\s*0(?:px|pt|em|rem|%)?)\s*(?:!important\s*)?(?:;|$)',
+    re.IGNORECASE,
+)
+
+
+def _is_css_hidden(style):
+    return bool(style and _CSS_HIDDEN.search(style))
+
+
 class _Blocks(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -48,7 +58,10 @@ class _Blocks(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        hidden = bool(self.hidden or tag in _HIDDEN or 'hidden' in attrs or attrs.get('aria-hidden') == 'true')
+        hidden = bool(
+            self.hidden or tag in _HIDDEN or 'hidden' in attrs
+            or attrs.get('aria-hidden') == 'true' or _is_css_hidden(attrs.get('style'))
+        )
         if tag not in _VOID:
             if len(self.stack) >= 128:
                 raise OcrError('DOCUMENT_LIMIT_EXCEEDED')

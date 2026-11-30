@@ -52,13 +52,17 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
       running?.abort();return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:active,cancelled:true};
     }
     if (seen.has(input.requestId)) return workspaceFailure(id, 'INVALID_REQUEST');
-    if (busy ||batch?.busy|| seen.size >= 4096) {
+    if (busy || batch?.busy) {
       // The refusal is the only place the holder is knowable: record it here, before returning.
       noteWorkspaceGuard({ kind: 'refused', action: input.action, requestId: input.requestId,
         holderAction: holder?.action ?? null, holderRequestId: holder?.requestId ?? null,
         holderHeldMs: holder ? Date.now() - holder.since : null,
         code: 'BUSY' });
       return workspaceFailure(id, 'BUSY');
+    }
+    if (seen.size >= 4096) {
+      const oldest = seen.values().next().value;
+      if (oldest !== undefined) seen.delete(oldest);
     }
     seen.add(input.requestId); busy = true;
     holder = { action: input.action, requestId: input.requestId, since: Date.now() };

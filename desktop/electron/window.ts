@@ -67,7 +67,10 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
 
   installWindowSecurity(window.webContents);
 
-  const developmentUrl = process.env.ELECTRON_RENDERER_URL;
+  const rawDevUrl = !app.isPackaged && process.env.CASE_REDACTOR_PORTABLE !== '1'
+    ? process.env.ELECTRON_RENDERER_URL : undefined;
+  const developmentUrl = rawDevUrl && /^http:\/\/(?:127\.0\.0\.1|localhost):\d+(?:\/|$)/u.test(rawDevUrl)
+    ? rawDevUrl : undefined;
   const trustedUrl = developmentUrl || pathToFileURL(options.rendererPath).href;
   // One store, one session, two channels: a second store would be a second answer
   // to "which case is open".

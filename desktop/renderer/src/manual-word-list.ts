@@ -8,6 +8,7 @@ type LocatedWord = Pick<PendingWord, 'text' | 'categoryId'> & ({ anchor: ManualA
 type WordList = { input: string; selection: ManualAnchor | null; queued: PendingWord[]; current: PendingWord[];
   defaultCategoryId: SensitiveCategoryId; token: string };
 type Edit = { kind: 'input' | 'token' | 'remove'; value: string }
+  | { kind: 'remove-many'; values: string[] }
   | { kind: 'select'; anchor: ManualAnchor } | { kind: 'queue' | 'reset' }
   | { kind: 'category'; text: string; categoryId: SensitiveCategoryId }
   | { kind: 'default-category' | 'all-categories'; categoryId: SensitiveCategoryId };
@@ -68,6 +69,12 @@ export function editManualWords(list: WordList, edit: Edit): WordList {
       const queued = list.queued.filter(item => item.text !== edit.value);
       const current = list.current.filter(item => item.text !== edit.value);
       if (current.length === list.current.length) return { ...list, queued, token: '' };
+      return { ...list, queued, current, input: current.map(item => item.text).join('\n'), selection: null, token: '' };
+    }
+    case 'remove-many': {
+      const drop = new Set(edit.values);
+      const queued = list.queued.filter(item => !drop.has(item.text));
+      const current = list.current.filter(item => !drop.has(item.text));
       return { ...list, queued, current, input: current.map(item => item.text).join('\n'), selection: null, token: '' };
     }
     case 'reset': return { ...emptyWordList, defaultCategoryId: list.defaultCategoryId };

@@ -25,6 +25,7 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
   const [catalog, setCatalog] = useState<SensitiveCategoryCatalog | null>(null);
   const [policy, setPolicy] = useState<PolicyView | null>(null);
   const [scan, setScan] = useState<ScanView | null>(null);
+  const [docNames, setDocNames] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -33,7 +34,7 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
   currentId.current = workspaceId;
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
   useEffect(() => () => onBusyChange(false), [onBusyChange]);
-  useEffect(() => { setCatalog(null); setPolicy(null); setScan(null); setSelected([]); setError(''); }, [workspaceId]);
+  useEffect(() => { setCatalog(null); setPolicy(null); setScan(null); setDocNames({}); setSelected([]); setError(''); }, [workspaceId]);
   const locked = busy || disabled || !workspaceId;
   const policyChanged = !!policy && JSON.stringify(selected) !== JSON.stringify(policy.policy.enabled);
 
@@ -50,8 +51,20 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
       action: 'policy.catalog' }, sensitiveCategoryCatalogSchema);
     const currentPolicy = await ask({ ...envelope(id), action: 'policy.get' }, casePolicyViewSchema);
     const currentScan = await ask({ ...envelope(id), action: 'scan.receipt' }, caseScanReceiptViewSchema);
+    const names: Record<string, string> = {};
+    try {
+      const rawImports = await window.caseWorkspace.request({
+        protocolVersion: 1, requestId: crypto.randomUUID(), action: 'list-imports',
+      });
+      const parsedImports = workspaceResponseSchema.safeParse(rawImports);
+      if (parsedImports.success && parsedImports.data.ok && parsedImports.data.imports) {
+        for (const doc of parsedImports.data.imports.documents) {
+          names[doc.materialId] = doc.name;
+        }
+      }
+    } catch { /* fallback to documentId */ }
     if (currentId.current === id) {
-      setCatalog(categories); setPolicy(currentPolicy); setScan(currentScan);
+      setCatalog(categories); setPolicy(currentPolicy); setScan(currentScan); setDocNames(names);
       setSelected(currentPolicy.policy.enabled);
     }
   });
@@ -117,10 +130,12 @@ export function CaseRecognitionPanel({ workspace, disabled, onBusyChange }: {
           <p role="status">{scan.stale ? '识别回执已失效，请重新运行识别。' :
             `当前识别：${scan.receipt.documents.length} 份材料，${scan.receipt.documents.flatMap((document) => document.findings).length} 处建议。`}</p>
           {!scan.stale ? <table aria-label="识别建议"><thead><tr><th>材料</th><th>类别</th><th>原文</th><th>建议代称</th><th>证据</th></tr></thead>
-            <tbody>{scan.receipt.documents.flatMap((document) => document.findings.map((finding) =>
-              <tr key={`${document.documentId}-${finding.start}`}><td>{document.documentId}</td>
-                <td>{finding.categoryId}</td><td>{finding.text}</td><td>{finding.suggestedToken}</td>
-                <td>{finding.verified ? '已校验' : '待人工核对'}</td></tr>))}</tbody></table> : null}</div>
+            <tbody>{scan.receipt.documents.flatMap((document) => document.findings.map((finding) => {
+              const catLabel = catalog.categories.find((c) => c.id === finding.categoryId)?.label ?? finding.categoryId;
+              return <tr key={`${document.documentId}-${finding.start}`}><td>{docNames[document.documentId] ?? document.documentId.slice(0, 8)}</td>
+                <td>{catLabel}</td><td>{finding.text}</td><td>{finding.suggestedToken}</td>
+                <td>{finding.verified ? '已校验' : '待人工核对'}</td></tr>;
+            }))}</tbody></table> : null}</div>
           : <p role="status">本案还没有识别回执。</p>}
       </>}
   </section>;

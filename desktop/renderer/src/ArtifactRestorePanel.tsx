@@ -23,10 +23,16 @@ const requestBase = () => ({ protocolVersion: 1 as const, requestId: crypto.rand
 function BatchReport({ files, caseLabel }: { files: ArtifactFileReport[]; caseLabel: string }) {
   const counts = { success: 0, skipped: 0, failed: 0 };
   for (const file of files) counts[file.status]++;
-  const labels = { success: '成功', skipped: '跳过', failed: '失败' };
+  const detailLabel = (file: ArtifactFileReport) => {
+    if (file.status === 'skipped') return '跳过';
+    if (file.status === 'failed') return '失败';
+    if (file.count === 0) return '无代称';
+    return file.unmatchedCount > 0 || file.ambiguousCount > 0 ? '部分还原' : '完整还原';
+  };
   return <section className="restore-result" aria-label="逐文件复敏报告">
     <h3>逐文件复敏报告</h3>
     <p role="status">{caseLabel} · 成功 {counts.success} 份，跳过 {counts.skipped} 份，失败 {counts.failed} 份。</p>
+    <p className="restore-provenance-note">来源未自动校验：请核对所选项目「{caseLabel}」与导出版本是否匹配，避免跨案同名代称误还原。</p>
     <div className="restore-report-scroll" tabIndex={0} aria-label="可横向滚动查看逐文件报告">
       <table data-restore-report>
         <thead><tr>{['源文件', '输出文件', '还原处数', '歧义种数', '未匹配种数', '状态'].map(title =>
@@ -35,7 +41,7 @@ function BatchReport({ files, caseLabel }: { files: ArtifactFileReport[]; caseLa
           <th scope="row">{file.sourceName}</th>
           <td>{file.outputName ?? '—'}</td>
           <td>{file.count}</td><td>{file.ambiguousCount}</td><td>{file.unmatchedCount}</td>
-          <td><strong>{labels[file.status]}</strong>{file.code && <small>{artifactRestoreMessages[file.code]}</small>}</td>
+          <td><strong>{detailLabel(file)}</strong>{file.code && <small>{artifactRestoreMessages[file.code]}</small>}</td>
         </tr>)}</tbody>
       </table>
     </div>
@@ -246,6 +252,7 @@ export function ArtifactRestorePanel({ workspace, initialDraft, disabled, onBusy
     {files && selected && <BatchReport files={files} caseLabel={selected.caseLabel} />}
     {result && <div className="restore-result">
       <p role="status" data-restore-count>已还原 {result.count} 处。</p>
+      <p className="restore-provenance-note">来源未自动校验：请核对所选项目{selected ? `「${selected.caseLabel}」` : ''}与导出版本一致后再对外使用。</p>
       {result.unmatched.length > 0 && <p data-restore-unmatched>未匹配，已保留原样：{result.unmatched.join('、')}</p>}
       {result.ambiguous.length > 0 && <p data-restore-ambiguous>以下代称对应多个原文，已保留代称，请人工核对：{result.ambiguous.join('、')}</p>}
       {result.restoredText !== null && mode === 'text' && <>

@@ -123,13 +123,23 @@ export async function saveRestoredText(publishRoots: RestorePublishRoots, destin
   });
 }
 
-function docxMarkdown(bytes: Buffer, installRoot: string): Promise<string> {
+function docxMarkdown(bytes: Buffer, installRoot: string, signal?: AbortSignal): Promise<string> {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(new ArtifactRestoreError('CASE_CHANGED')); return; }
+    const env: NodeJS.ProcessEnv = {
+      SystemRoot: process.env.SystemRoot ?? '',
+      SystemDrive: process.env.SystemDrive ?? '',
+      PATHEXT: process.env.PATHEXT ?? '.EXE;.COM',
+    };
     const child = execFile(join(installRoot, '.runtime/python/python.exe'),
       ['-I', '-B', join(installRoot, 'python-core/desensitizer_core/artifact_document.py')],
-      { cwd: installRoot, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 30_000 },
+      { cwd: installRoot, env, signal, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 30_000 },
       (error, stdout) => {
         if (error) {
+          if (signal?.aborted || error.name === 'AbortError' || error.code === 'ABORT_ERR') {
+            reject(new ArtifactRestoreError('CASE_CHANGED'));
+            return;
+          }
           const tooLarge = error.code === 2 || error.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER';
           reject(new ArtifactRestoreError(tooLarge ? 'FILE_LIMIT' : 'INPUT_FORMAT'));
           return;
@@ -159,7 +169,8 @@ function decodeArtifact(bytes: Buffer) {
   return result;
 }
 
-export async function readArtifact(file: string, installRoot: string) {
+export async function readArtifact(file: string, installRoot: string, signal?: AbortSignal) {
+  if (signal?.aborted) throw new ArtifactRestoreError('CASE_CHANGED');
   const extension = extname(file).toLowerCase();
   if (!['.docx', '.txt', '.md'].includes(extension)) throw new ArtifactRestoreError('INPUT_FORMAT');
   const bytes = await withNativePaths(async broker => {
@@ -182,5 +193,5 @@ export async function readArtifact(file: string, installRoot: string) {
     if (error instanceof ArtifactRestoreError) throw error;
     throw new ArtifactRestoreError('INPUT_READ');
   });
-  return extension === '.docx' ? await docxMarkdown(bytes, installRoot) : decodeArtifact(bytes);
+  return extension === '.docx' ? await docxMarkdown(bytes, installRoot, signal) : decodeArtifact(bytes);
 }

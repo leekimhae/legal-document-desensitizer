@@ -40,9 +40,12 @@ export function ReviewManualSupplement({ document, documents, selection, disable
     submitting.current = true;
     try {
       const ordered = [document, ...documents.filter(doc => doc.documentId !== document.documentId)];
-      if (await onAdd(pending, customToken || null, ordered)) {
+      const outcome = await onAdd(pending, customToken || null, ordered);
+      if (outcome.succeededTexts.length >= pending.length) {
         setOpen(false);
         edit({ kind: 'reset' });
+      } else if (outcome.succeededTexts.length > 0) {
+        edit({ kind: 'remove-many', values: outcome.succeededTexts });
       }
     } finally { submitting.current = false; }
   }

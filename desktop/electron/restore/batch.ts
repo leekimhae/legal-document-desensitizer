@@ -62,12 +62,33 @@ export function restoredFileName(source: string) {
   return basename(source, extension).slice(0, 255 - ending.length) + ending;
 }
 
+function uniqueRestoredFileName(source: string, used: Set<string>) {
+  const extension = extname(source);
+  const targetExt = extension.toLowerCase() === '.docx' ? '.md' : extension.toLowerCase();
+  const base = basename(source, extension);
+  const candidate = restoredFileName(source);
+  if (!used.has(candidate.toLowerCase())) {
+    used.add(candidate.toLowerCase());
+    return candidate;
+  }
+  for (let index = 2; index <= 9999; index += 1) {
+    const ending = ` (${index})-复敏${targetExt}`;
+    const next = base.slice(0, Math.max(1, 255 - ending.length)) + ending;
+    if (!used.has(next.toLowerCase())) {
+      used.add(next.toLowerCase());
+      return next;
+    }
+  }
+  return candidate;
+}
+
 interface BatchOptions {
   files: string[];
   outputDirectory: string;
   publishRoots: RestorePublishRoots;
   installRoot: string;
   pairs: readonly MappingPair[];
+  signal?: AbortSignal;
   check: () => void;
   confirmMismatch: (sourceName: string, warning: string) => Promise<boolean>;
 }
@@ -86,19 +107,20 @@ export async function restoreArtifactBatch(options: BatchOptions): Promise<Artif
     throw new ArtifactRestoreError('OUTPUT_WRITE');
   });
   const reports: ArtifactFileReport[] = [];
+  const usedNames = new Set<string>();
   for (const file of files) {
     check();
     const row: ArtifactFileReport = { sourceName: basename(file), outputName: null, count: 0,
       ambiguousCount: 0, unmatchedCount: 0, status: 'failed', code: null };
     try {
-      const source = await readArtifact(file, options.installRoot);
+      const source = await readArtifact(file, options.installRoot, options.signal);
       const { result, warning } = preflightArtifactText(source, pairs);
       row.ambiguousCount = result.ambiguous.length;
       row.unmatchedCount = result.unmatched.length;
       check();
       if (warning && !await options.confirmMismatch(row.sourceName, warning)) throw new ArtifactRestoreError('MATCH_WARNING');
       check();
-      const name = restoredFileName(file);
+      const name = uniqueRestoredFileName(file, usedNames);
       await saveRestoredText(publishRoots, join(directory.path, name), result.restoredText, check, directory.identity);
       row.count = result.count;
       row.outputName = name;

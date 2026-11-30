@@ -14,9 +14,10 @@ import { collectArtifactFolder, listRestoreCases, restoreArtifactBatch, restored
 export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: string, channel: CaseChannel, store: WorkspaceStore) {
   const contents = window.webContents;
   let generation = 0, busy = false;
+  let activeAbort: AbortController | null = null;
   let activeDrain: Promise<void> = Promise.resolve();
   let resolveDrain: (() => void) | null = null;
-  const invalidate = () => { generation++; };
+  const invalidate = () => { generation++; activeAbort?.abort(); };
   const detachSession = channel.session.join(invalidate, async () => {
     await activeDrain;
     return !busy;
@@ -46,6 +47,8 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
     const ok = (result: Extract<ArtifactRestoreResponse, { ok: true }>['result']): ArtifactRestoreResponse =>
       ({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
     busy = true;
+    const abortController = new AbortController();
+    activeAbort = abortController;
     activeDrain = new Promise<void>((done) => { resolveDrain = done; });
     try {
       check();
@@ -79,11 +82,11 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
         if (output.canceled || !output.filePaths[0]) throw new ArtifactRestoreError('CANCELLED');
         const reports = await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) =>
           restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoots: protectedRoots, pairs, installRoot: installationRoot(),
-            check: () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); }, confirmMismatch }));
+            signal, check: () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); }, confirmMismatch }));
         check();
         return ok({ files: reports });
       }
-      const source = input.action === 'file' ? await readArtifact(files[0], installationRoot()) : input.text;
+      const source = input.action === 'file' ? await readArtifact(files[0], installationRoot(), abortController.signal) : input.text;
       let destination: string | null = null;
       const protectedRoots = [publishRoot, store.internalRoot, ...(input.action === 'text' ? [] : await store.registeredPublishRoots())] as const;
       if (input.action !== 'text') {
@@ -112,6 +115,6 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
       });
     } catch (error) {
       return restoreFailure(id, restoreErrorCode(error));
-    } finally { busy = false; resolveDrain?.(); resolveDrain = null; }
+    } finally { busy = false; activeAbort = null; resolveDrain?.(); resolveDrain = null; }
   });
 }

@@ -210,6 +210,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
   }
   const addManual: AddManualWords = async (items, token, documents) => {
     let added: ManualAnchor | null = null;
+    let succeededTexts: string[] = [];
     await perform(async id => {
       const result = await saveManualWords(items, token, { workspaceId: id, actor: actor.trim(), documents,
         send: input => window.caseActions.request(input), isCurrent: () => currentId.current === id });
@@ -219,6 +220,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
         else if (result.draft) await showManual(id, result.draft);
         ensureCurrent(id);
         added = result.firstAdded;
+        succeededTexts = result.succeededTexts;
       } finally {
         if (currentId.current === id) {
           if (!result.firstAdded && items.length === 1 && !result.readBack) setError(result.message);
@@ -227,7 +229,7 @@ function CaseReviewSession({ workspace, disabled, onBusyChange, renderConfirmati
         }
       }
     }, true);
-    return added;
+    return { anchor: added, succeededTexts };
   };
   const changeManual = (ruleId: string, mode?: 'keep' | 'restore') => perform(async id => {
     try {

@@ -6,7 +6,8 @@ import { locateManualWord, type PendingWord } from './manual-word-list.ts';
 import type { ComparisonDocument } from './review-comparison-model.ts';
 import { sendReviewWrite } from './save-review-decision.ts';
 
-export type AddManualWords = (items: PendingWord[], token: string | null, documents: ComparisonDocument[]) => Promise<ManualAnchor | null>;
+export type AddManualWordsResult = { anchor: ManualAnchor | null; succeededTexts: string[] };
+export type AddManualWords = (items: PendingWord[], token: string | null, documents: ComparisonDocument[]) => Promise<AddManualWordsResult>;
 
 // These are definitive refusals of this word. A transport or journal error
 // during apply can mean that the record was already committed.
@@ -27,6 +28,7 @@ export async function saveManualWords(items: PendingWord[], token: string | null
   const batch = items.length > 1;
   const envelope = () => ({ protocolVersion: 1 as const, workspaceId, requestId: crypto.randomUUID() });
   const aliases = new Set<string>();
+  const succeededTexts: string[] = [];
   const skipped: string[] = [];
   let interruption = '', singleMessage = '', hitCount = 0, readBack = false, writeAttempted = false;
   let draft: SensitiveManualDraft | null = null;
@@ -60,6 +62,7 @@ export async function saveManualWords(items: PendingWord[], token: string | null
       draft = next;
       firstAdded ??= anchor;
       aliases.add(plan.token.effective);
+      succeededTexts.push(entry.text);
       hitCount += plan.hitCount;
       singleMessage = `已添加到脱敏，${plan.affectedMaterialCount} 份材料共 ${plan.hitCount} 处使用 ${plan.token.effective}。`;
     } catch (cause) {
@@ -78,5 +81,5 @@ export async function saveManualWords(items: PendingWord[], token: string | null
   }
   const summary = batch ? `已批量添加 ${aliases.size} 项，共命中 ${hitCount} 处。` : singleMessage;
   const reasons = skipped.length ? `${batch ? `跳过 ${skipped.length} 项：` : ''}${skipped.join('；')}` : '';
-  return { firstAdded, draft, message: [summary, reasons, interruption].filter(Boolean).join(' '), readBack, writeAttempted };
+  return { firstAdded, succeededTexts, draft, message: [summary, reasons, interruption].filter(Boolean).join(' '), readBack, writeAttempted };
 }

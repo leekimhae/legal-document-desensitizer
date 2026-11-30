@@ -29,7 +29,10 @@ export function installProjectIpc(
     store,
     workspace,
     session,
-    copyText: (text: string) => { clipboard.writeText(text); },
+    copyText: async (text: string) => {
+      await clipboard.writeText(text);
+      if (await clipboard.readText() !== text) throw new Error('CLIPBOARD_WRITE_FAILED');
+    },
     confirmRemove: async (label, workspaceId) => {
       const answer = await dialog.showMessageBox(window, {
         type: 'warning',

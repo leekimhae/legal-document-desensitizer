@@ -13,7 +13,7 @@ export interface ProjectIpcDeps {
   store: WorkspaceStore;
   workspace: WorkspaceController;
   session?: CaseSessionRegistry;
-  copyText: (text: string) => void;
+  copyText: (text: string) => void | Promise<void>;
   confirmRemove: (label: string, workspaceId: string) => Promise<boolean>;
 }
 
@@ -49,7 +49,7 @@ export function createProjectHandler(deps: ProjectIpcDeps) {
       if (input.action === 'copy-directory') {
         const context = await deps.store.businessContext(input.workspaceId);
         if (!alive()) return projectFailure(id, 'FORBIDDEN');
-        deps.copyText(context.publishRoot);
+        await deps.copyText(context.publishRoot);
         return { protocolVersion: 1, requestId: input.requestId, ok: true, result: { copied: true } };
       }
       const projects = await deps.store.listProjects();

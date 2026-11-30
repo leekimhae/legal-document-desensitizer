@@ -489,7 +489,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange, openRecovery =
           onClick={signRelease}>签署当前版本</button>
       </div> : null}
       {tab === 'access' ? <div className="release-tab-panel" data-release-tab="access">
-        <p>授权固定在签发时的当前版本；发布或回退后需重新授权。</p>
+        <p>授权固定在签发时的当前版本；发布或回退后需重新授权。此处的授权与撤销仅控制本机受控接口读取，已交给外部 Agent 的导出文件夹副本不受此开关撤回，请按需清理外部目录。</p>
         <button type="button" className="primary-button" disabled={locked || !status?.current} onClick={grantAccess}>
           授权读取当前版本</button>
         {grant ? <><p>授权版本：{grant.releaseId}</p>

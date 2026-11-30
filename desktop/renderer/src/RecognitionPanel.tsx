@@ -25,7 +25,9 @@ function QualityDetails({ route }: { route: RouteSummary }): React.JSX.Element |
     <p>{confidence.available
       ? `识别置信度：平均 token 概率 ${probability(confidence.meanLogprobMilli)} · 最不确定 token 概率 ${probability(confidence.minLogprobMilli)} · 困惑度 ${((confidence.perplexityMilli ?? 0) / 1000).toFixed(2)} · 已评分块 ${confidence.scoredBlocks}/${confidence.totalBlocks}`
       : `识别置信度不可用：${confidenceReasonLabels[confidence.reason as keyof typeof confidenceReasonLabels] ?? confidence.reason}`}</p>
-    <p>{quality.lowConfidencePages.length ? `低置信度页（需要重点复核）：第 ${quality.lowConfidencePages.join('、')} 页` : '低置信度页：无'}</p>
+    <p>{confidence.available
+      ? (quality.lowConfidencePages.length ? `低置信度页（需要重点复核）：第 ${quality.lowConfidencePages.join('、')} 页` : '低置信度页：无')
+      : '低置信度页：当前引擎未返回逐页置信度，请结合空白率、乱码率与原文抽查核对。'}</p>
     {quality.sampleComparison ? <ul aria-label="抽样对照">{quality.sampleComparison.map(item => <li key={item.page}>
       第 {item.page} 页 · 文本层 {item.sample.chars} 字（异常 {item.sample.badChars}、图像占比 {percent(item.sample.imageCoveragePermille)}） · OCR {item.ocr.chars} 字（异常 {item.ocr.badChars}） · {verdictLabels[item.verdict]}</li>)}</ul>
       : <p>抽样对照：本次没有抽样基线</p>}

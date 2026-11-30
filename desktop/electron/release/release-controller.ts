@@ -191,8 +191,12 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       const parsed = releaseRequestSchema.safeParse(raw);
       if (!parsed.success) return releaseFailure(id, 'INVALID_REQUEST');
       const input = parsed.data;
-      if (seen.has(input.requestId) || seen.size >= 4096)
+      if (seen.has(input.requestId))
         return releaseFailure(input.requestId, 'RESOURCE_LIMIT');
+      if (seen.size >= 4096) {
+        const oldest = seen.values().next().value;
+        if (oldest !== undefined) seen.delete(oldest);
+      }
       seen.add(input.requestId);
       // A status read starts a real AppContainer job. Starting that job during
       // draining could race the old case's already completed reclaim step.
@@ -204,6 +208,11 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       if(deps.enforceLegacyReadOnly){
         try{if(await deps.store.storageFormat(input.workspaceId)!=='activation-v2')return releaseFailure(input.requestId,'WORKSPACE_READ_ONLY');}
         catch(error){return releaseFailure(input.requestId,error instanceof WorkspaceError?error.code:'WORKSPACE_INVALID');}
+        const current = deps.session.snapshot();
+        if (current.state !== 'open' || current.epoch !== start.epoch)
+          return releaseFailure(input.requestId, 'WORKSPACE_DRAINING');
+        if (current.workspaceId !== input.workspaceId)
+          return releaseFailure(input.requestId, 'WORKSPACE_CONFLICT');
       }
       if (isolationFailed || recovery.hasIsolationFailure()) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
       if (recovery.hasLiveWork() && !input.action.startsWith('recovery.'))

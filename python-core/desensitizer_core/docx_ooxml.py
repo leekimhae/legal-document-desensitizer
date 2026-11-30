@@ -89,6 +89,8 @@ def _parse_numbering(archive):
 
 def _render_run(run):
     rpr = run.find(W + 'rPr')
+    if rpr is not None and (_bool_prop(rpr, 'vanish') or _bool_prop(rpr, 'specVanish')):
+        return ''
     bold = _bool_prop(rpr, 'b') if rpr is not None else False
     italic = _bool_prop(rpr, 'i') if rpr is not None else False
     parts = []

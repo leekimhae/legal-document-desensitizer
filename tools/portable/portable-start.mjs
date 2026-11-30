@@ -215,8 +215,9 @@ function launchCommand() {
 
 /** The environment a started window gets: the inherited one, minus the trap. */
 function launchEnvironment() {
-  const environment = { ...process.env };
+  const environment = { ...process.env, CASE_REDACTOR_PORTABLE: '1' };
   delete environment.ELECTRON_RUN_AS_NODE;
+  delete environment.ELECTRON_RENDERER_URL;
   return environment;
 }
 

@@ -142,7 +142,7 @@ export function ReviewComparison({ documents, documentLabels, disabled, onDecide
     ? current.items.find(item => item.ruleId && item.start === lastAdded.start && item.end === lastAdded.end)?.id : undefined;
   const addAndSelect: AddManualWords = async (items, token, ordered) => {
     const saved = await onAdd(items, token, ordered);
-    if (saved) { setSelectedDocument(saved.documentId); setLastAdded(saved); }
+    if (saved.anchor) { setSelectedDocument(saved.anchor.documentId); setLastAdded(saved.anchor); }
     return saved;
   };
   return <section className="review-comparison" aria-label="原文与脱敏件对照" data-review-comparison>

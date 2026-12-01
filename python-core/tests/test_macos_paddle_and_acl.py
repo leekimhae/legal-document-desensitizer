@@ -14,10 +14,61 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).absolute().parents[1]))
 from desensitizer_core import paddle_adapter as paddle
+from desensitizer_core import sidecar_worker
 from desensitizer_core.publish import windows_acl as acl
 
 
 SANDBOX = 'darwin-sandbox-0123456789abcdef'
+
+
+class DarwinWorkerDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.root = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
+        self.job = self.root / 'job'
+        self.job.mkdir()
+        previous = Path.cwd()
+        os.chdir(self.job)
+        stack.callback(os.chdir, previous)
+        stack.enter_context(patch.object(sys, 'platform', 'darwin'))
+        stack.enter_context(patch.dict(os.environ, {
+            'CASE_REDACTOR_SANDBOX_ID': SANDBOX,
+            'CASE_REDACTOR_JOB_DIRECTORY': str(self.job),
+        }))
+
+    def test_worker_uses_host_directory_when_getcwd_is_denied(self):
+        with patch.object(os, 'getcwd', side_effect=PermissionError):
+            self.assertEqual(sidecar_worker._job_directory(), self.job)
+
+    def test_missing_relative_and_different_directories_are_rejected(self):
+        for supplied in (None, '.', str(self.root), str(self.root / 'missing')):
+            with self.subTest(supplied=supplied), patch.dict(os.environ):
+                if supplied is None:
+                    del os.environ['CASE_REDACTOR_JOB_DIRECTORY']
+                else:
+                    os.environ['CASE_REDACTOR_JOB_DIRECTORY'] = supplied
+                with self.assertRaises((ValueError, OSError)):
+                    sidecar_worker._job_directory()
+
+    def test_symlink_to_actual_directory_is_rejected(self):
+        alias = self.root / 'link'
+        try:
+            alias.symlink_to(self.job, target_is_directory=True)
+        except OSError as error:
+            if os.name == 'nt' and getattr(error, 'winerror', None) == 1314:
+                self.skipTest('Windows account cannot create directory symlinks')
+            raise
+        with patch.dict(os.environ, {'CASE_REDACTOR_JOB_DIRECTORY': str(alias)}):
+            with self.assertRaises((ValueError, OSError)):
+                sidecar_worker._job_directory()
+
+    def test_standalone_and_non_mac_workers_use_the_process_directory(self):
+        with patch.dict(os.environ, {'CASE_REDACTOR_JOB_DIRECTORY': str(self.root)}):
+            with patch.object(sys, 'platform', 'win32'):
+                self.assertEqual(sidecar_worker._job_directory(), self.job)
+            del os.environ['CASE_REDACTOR_SANDBOX_ID']
+            self.assertEqual(sidecar_worker._job_directory(), self.job)
 
 
 class DarwinSandboxTests(unittest.TestCase):

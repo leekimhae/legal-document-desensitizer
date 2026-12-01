@@ -309,7 +309,7 @@ private final class Job {
         let profilePath = folder + "/worker.sb"
         try Data(profile.utf8).write(to: URL(fileURLWithPath: profilePath), options: .withoutOverwriting)
         let env = ["PATH=/usr/bin:/bin", "LANG=en_US.UTF-8", "HOME=" + temp, "TMPDIR=" + temp,
-                   "CASE_REDACTOR_SANDBOX_ID=" + sid,
+                   "CASE_REDACTOR_SANDBOX_ID=" + sid, "CASE_REDACTOR_JOB_DIRECTORY=" + cwd,
                    "PYTHONNOUSERSITE=1", "PYTHONDONTWRITEBYTECODE=1", "OMP_NUM_THREADS=1",
                    "PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True", "HF_HUB_OFFLINE=1"]
         return (cwd, ["/usr/bin/sandbox-exec", "-f", profilePath, python, "-I", "-B", "-u", worker], env)

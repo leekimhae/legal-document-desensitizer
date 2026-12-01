@@ -2502,6 +2502,24 @@ def _commit_case(product, cwd, request, control):
                 pass
 
 
+def _job_directory():
+    if sys.platform != "darwin" or "CASE_REDACTOR_SANDBOX_ID" not in os.environ:
+        return Path.cwd()
+    # Darwin getcwd opens the directory for reading. The host grants only
+    # metadata access, so verify its canonical path against the process cwd.
+    supplied = os.environ.get("CASE_REDACTOR_JOB_DIRECTORY", "")
+    path = Path(supplied)
+    if (not path.is_absolute() or len(os.fsencode(supplied)) >= 1024
+            or os.path.normpath(supplied) != supplied):
+        raise ValueError("Invalid job directory")
+    if any(not stat.S_ISDIR(parent.lstat().st_mode) for parent in path.parents):
+        raise ValueError("Invalid job directory ancestor")
+    identity = path.lstat()
+    if not stat.S_ISDIR(identity.st_mode) or not os.path.samestat(identity, os.stat(".")):
+        raise ValueError("Job directory does not match the process directory")
+    return path
+
+
 def main():
     # Protect the real wire before a converter can write to Python streams, CRT
     # descriptors or Win32 standard handles. Reader is unbuffered: a blocked daemon
@@ -2514,7 +2532,7 @@ def main():
         # another thread blocks in read can itself block on Windows. Process exit
         # owns descriptor cleanup, including when stdin deliberately remains open.
         source = os.fdopen(os.dup(0), "rb", buffering=0)
-        return run_worker(source, output, Path.cwd())
+        return run_worker(source, output, _job_directory())
 
 
 if __name__ == "__main__":

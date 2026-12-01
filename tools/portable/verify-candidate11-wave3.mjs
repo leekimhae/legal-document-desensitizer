@@ -64,6 +64,7 @@ for(const message of ['本案明确简称声明（待复核）','OCR 疑似证�
 // Check the CSS actually inflated from this ZIP, not only the source stylesheet.
 const cssText=manifest.entries.filter(row=>/^out\/renderer\/assets\/.*\.css$/u.test(row.path))
  .map(row=>readEntry(archive,prefix+row.path).data.toString('utf8')).join('\n');
+const normalizedCss=cssText.replace(/\s*([{}:;,])\s*/gu,'$1');
 const projectLayoutStyleRules=[
  ['bounded-list-track', /\.task-projects-list\{[^}]*grid-template-columns:minmax\(0,1fr\)/u],
  ['bounded-card-track', /\.task-project-item\{[^}]*grid-template-columns:minmax\(0,1fr\)/u],
@@ -72,7 +73,7 @@ const projectLayoutStyleRules=[
  ['wrapping-actions', /\.task-project-actions\{[^}]*flex-wrap:wrap/u],
  ['software-font-scale', /\.task-projects\{[^}]*font-size:var\(--showcase-text-size\)/u],
 ];
-for(const [name,pattern] of projectLayoutStyleRules)assert.match(cssText,pattern,`missing actual packaged project layout: ${name}`);
+for(const [name,pattern] of projectLayoutStyleRules)assert.ok(pattern.test(normalizedCss),`missing actual packaged project layout: ${name}`);
 const result={sourceCommit,archive,zipBytes:candidate.bytes,zipSha256:candidate.sha256,...verified,
  projectLayoutStyleRules:projectLayoutStyleRules.map(([name])=>name),
  sourceMatchedPayloadMembers:candidate.pins.length,runtime:{...candidate.runtime,paddlePython:runtime.python,

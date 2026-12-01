@@ -1,0 +1,152 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: Mac CPU architecture
+        type: choice
+        required: true
+        default: arm64
+        options:
+          - arm64
+          - x86_64
+  push:
+    branches:
+      - codex/candidate-11-paddle-default-and-remove-failed
+      - main
+
+permissions: { contents: read }
+
+jobs:
+  build-macos:
+    runs-on: ${{ inputs.arch == 'x86_64' && 'macos-15-intel' || 'macos-15' }}
+    timeout-minutes: 45
+    env:
+      ARCH: ${{ inputs.arch || 'arm64' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install locked dependencies and Electron
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          pnpm install --frozen-lockfile
+          test -x node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+
+      - name: Build desktop frontend without the Windows native plugin
+        run: |
+          (
+            set -eu
+            config_dir=$(mktemp -d "$PWD/.mac-vite.XXXXXXXX")
+            trap 'rm -rf "$config_dir"' EXIT
+            cat > "$config_dir/electron.vite.config.mts" <<'CONFIG'
+          import config from '../desktop/electron.vite.config.ts'
+          config.main.plugins = config.main.plugins.filter(p => p?.name !== 'build-native-path-broker')
+          export default config
+          CONFIG
+            pnpm typecheck
+            pnpm exec electron-vite build --config "$config_dir/electron.vite.config.mts"
+          )
+
+      - name: Compile the Swift hosts
+        run: bash tools/macos/build-macos-native.sh --arch "$ARCH"
+
+      - name: Fetch standalone CPython 3.12 for this Mac
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/macos-inputs"
+          cd "$RUNNER_TEMP/macos-inputs"
+          target="$ARCH"
+          if [[ "$ARCH" == arm64 ]]; then target=aarch64; fi
+          repo=repos/astral-sh/python-build-standalone
+          release_id=$(gh api "$repo/releases/latest" --jq '.id')
+          gh api --paginate "$repo/releases/$release_id/assets?per_page=100" |
+            jq -es --arg suffix "-$target-apple-darwin-install_only.tar.gz" '
+              [.[][] | select(.name | startswith("cpython-3.12.") and endswith($suffix))]
+              | if length == 1 then .[0] else error("Expected one matching CPython archive") end
+            ' > python-asset.json
+          curl --fail --location --silent --show-error --retry 3 --output cpython.tar.gz \
+            "$(jq -er '.browser_download_url' python-asset.json)"
+          jq -er '.digest | capture("^sha256:(?<hash>[0-9a-f]{64})$").hash + "  cpython.tar.gz"' python-asset.json |
+            /usr/bin/shasum -a 256 -c -
+          tar -xzf cpython.tar.gz
+          test -x python/bin/python3
+
+      - name: Download native CPU wheels and their dependencies
+        env:
+          PIP_NO_CACHE_DIR: '1'
+        run: |
+          "$RUNNER_TEMP/macos-inputs/python/bin/python3" -m pip download --only-binary=:all: \
+            --dest "$RUNNER_TEMP/macos-inputs/wheelhouse" \
+            'paddlepaddle==3.3.1' 'paddleocr==3.7.0' 'paddlex[ocr]==3.7.2' 'pypdfium2==5.15.2'
+
+      - name: Download and unpack the locked Paddle models
+        run: |
+          "$RUNNER_TEMP/macos-inputs/python/bin/python3" -B - "$RUNNER_TEMP/macos-inputs" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          from tools.paddle.acquire import MODELS, MODEL_PREFIX, download, extract_tar
+
+          inputs = Path(sys.argv[1])
+          models = inputs / "models"
+          sources = json.loads(Path("references/paddle/source-artifacts.json").read_bytes())
+          archives = {item["path"]: item for item in sources["artifacts"]}
+          for model in MODELS:
+              name = model["name"]
+              archive = inputs / (name + "_infer.tar")
+              record = archives["models/" + archive.name]
+              download(MODEL_PREFIX + archive.name, archive, sha256=record["sha256"])
+              extract_tar(archive, models)
+              target = models / name
+              if not target.exists():
+                  (models / (name + "_infer")).rename(target)
+          PY
+
+      - name: Prepare and validate the offline Python runtime
+        run: |
+          bash tools/macos/prepare-macos-python.sh --arch "$ARCH" \
+            --python-dir "$RUNNER_TEMP/macos-inputs/python" \
+            --wheelhouse "$RUNNER_TEMP/macos-inputs/wheelhouse" \
+            --models-dir "$RUNNER_TEMP/macos-inputs/models"
+
+      - name: Run Mac acceptance tests
+        run: |
+          node --test tests/product/macos-platform-contract.test.mjs tests/product/macos-sidecar-path-contract.test.mjs
+          .runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py
+
+      - name: Assemble and verify the real app
+        run: |
+          node tools/macos/build-macos-app.mjs --arch "$ARCH"
+          node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real
+
+      - name: Create the verified DMG and record its SHA-256
+        run: |
+          bash tools/macos/build-macos-dmg.sh --app "build/macos/法律文书脱敏助手.app"
+          cd releases/macos
+          /usr/bin/shasum -a 256 *.dmg > SHA256SUMS.txt
+          cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the DMG and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg-${{ env.ARCH }}
+          path: |
+            releases/macos/*.dmg
+            releases/macos/SHA256SUMS.txt
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0

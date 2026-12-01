@@ -1,8 +1,7 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
 import { z } from 'zod';
+import { isSupportedPlatform, isWindows, resolveMinimalChildEnv, resolveNativeBinaryFromModule } from '../platform.ts';
 
 export const pathCodes = ['PATH_INVALID','PATH_DENIED','PATH_LINK','PATH_CHANGED','PATH_COLLISION','PATH_LIMIT','PATH_BUSY','PATH_IO','PATH_PROTOCOL','PATH_EXPIRED','PATH_REVOKED','PATH_RECOVERY'] as const;
 export class PathError extends Error { readonly code: typeof pathCodes[number]; constructor(code: typeof pathCodes[number]) { super(code); this.code = code; } }
@@ -29,9 +28,7 @@ type RootCheck = Required<Pick<PathCheck, 'anchor' | 'anchorIdentity'>>;
 export interface AppendCheck extends PathCheck { expectedBytes: number; expectedDigest: string }
 const replySchema = z.discriminatedUnion('ok', [z.strictObject({ id: z.uuid(), ok: z.literal(true), result: z.unknown() }), z.strictObject({ id: z.uuid(), ok: z.literal(false), code: z.enum(pathCodes) })]);
 function binaryPath(): string {
-  const here = dirname(fileURLToPath(import.meta.url));
-  // Source tests and bundled Main both use the fixed build asset, never caller-supplied executables.
-  return here.endsWith('paths') ? resolve(here, '../../..', 'out/native/PathBroker.exe') : resolve(here, '..', here.endsWith('chunks') ? '../native/PathBroker.exe' : 'native/PathBroker.exe');
+  return resolveNativeBinaryFromModule(import.meta.url, 'paths', 'PathBroker');
 }
 export class NativePathBroker {
   private child?: ChildProcessWithoutNullStreams;
@@ -53,8 +50,9 @@ export class NativePathBroker {
   private start(): void {
     this.inspectionSignal?.throwIfAborted();
     if (this.child) return;
-    if (this.closed || process.platform !== 'win32') throw new PathError('PATH_IO');
-    const child = spawn(binaryPath(), [], { windowsHide: true, stdio: 'pipe', env: { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR } }); this.child = child;
+    if (this.closed || !isSupportedPlatform()) throw new PathError('PATH_IO');
+    const env = isWindows() ? { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR } : resolveMinimalChildEnv();
+    const child = spawn(binaryPath(), [], { windowsHide: true, stdio: 'pipe', env }); this.child = child;
     child.stdout.setEncoding('utf8'); child.stdout.on('data', (chunk: string) => {
       this.buffer += chunk; if (this.buffer.length > 2 * 1024 * 1024) { this.fail(); return; }
       let end: number; while ((end = this.buffer.indexOf('\n')) >= 0) {

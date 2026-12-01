@@ -1,17 +1,17 @@
 import { EventEmitter } from 'node:events';
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { join } from 'node:path';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { MAX_FRAME_BYTES, SECRET_LABEL, sidecarMessageSchema } from '../../shared/sidecar-contract.ts';
 import { mineruDiagnosticPayloadSchema } from './mineru-diagnostics.ts';
 import { strictJson } from '../ipc/strict-json.ts';
+import { isWindows, resolveMinimalChildEnv, resolveNativeBinary } from '../platform.ts';
 
 const identity={protocolVersion:z.literal(1),type:z.literal('host'),jobId:uuidSchema};
 export const hostEventSchema=z.discriminatedUnion('event',[
   z.strictObject({...identity,event:z.literal('diagnostic'),diagnosticSequence:z.number().int().min(1).max(128),source:z.enum(['native','worker']),diagnostic:mineruDiagnosticPayloadSchema}),
-  z.strictObject({...identity,event:z.literal('prepared'),sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/)}),
+  z.strictObject({...identity,event:z.literal('prepared'),sid:z.string().regex(/^(?:S-1-15-2(?:-\d+){7}|darwin-sandbox-[a-f0-9]{16,64})$/)}),
   z.strictObject({...identity,event:z.literal('started'),pid:z.number().int().positive()}),
   z.strictObject({...identity,event:z.literal('exited'),exitCode:z.number().int(),stderrBytes:z.number().int().nonnegative(),treeReaped:z.literal(true)}),
   z.strictObject({...identity,event:z.literal('cleaned'),runtimeAclRemoved:z.literal(true),profileDeleted:z.literal(true)}),
@@ -47,8 +47,9 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
   private readonly secretSalt=randomBytes(8);private secretSequence=0;
   constructor(installRoot:string,engine:'stdio'|'mineru'='stdio') {
     super();
-    this.child=spawn(join(installRoot,engine==='mineru'?'out/native/MineruHost.exe':'out/native/SidecarHost.exe'),[],{windowsHide:true,stdio:'pipe',
-      env:{SystemRoot:process.env.SystemRoot,WINDIR:process.env.WINDIR}});
+    const binary = resolveNativeBinary(installRoot, engine === 'mineru' ? 'MineruHost' : 'SidecarHost');
+    const env = isWindows() ? { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR } : resolveMinimalChildEnv();
+    this.child=spawn(binary,[],{windowsHide:true,stdio:'pipe',env});
     this.child.stdout.on('data',(chunk:Buffer)=>{try {for(const message of this.decoder.push(chunk))this.emit('message',message);}catch {this.fault();}});
     // No raw child output is ever interpolated into errors or logs.
     this.child.stderr.on('data',()=>this.fault());this.child.on('error',()=>this.fault());

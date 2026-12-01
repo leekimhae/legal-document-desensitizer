@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { basename, dirname, extname, isAbsolute, join } from 'node:path';
 import { artifactTextLimit, type ArtifactRestoreCode } from '../../shared/artifact-restore-contract.ts';
 import { sensitiveDecisionTokenSchema } from '../../shared/decision-contract.ts';
+import { resolveMinimalChildEnv, resolvePythonBinary } from '../platform.ts';
 import { bytesDigest } from '../case/commit-container.ts';
 import { foldLedger, type LedgerRow } from '../case/idempotency-ledger.ts';
 import { recoveryArtifactNames } from '../paths/contained-recovery-lease.ts';
@@ -133,14 +134,9 @@ export async function saveRestoredBytes(publishRoots: RestorePublishRoots, desti
 function docxMarkdown(bytes: Buffer, installRoot: string, signal?: AbortSignal): Promise<string> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) { reject(new ArtifactRestoreError('CASE_CHANGED')); return; }
-    const env: NodeJS.ProcessEnv = {
-      SystemRoot: process.env.SystemRoot ?? '',
-      SystemDrive: process.env.SystemDrive ?? '',
-      PATHEXT: process.env.PATHEXT ?? '.EXE;.COM',
-    };
-    const child = execFile(join(installRoot, '.runtime/python/python.exe'),
+    const child = execFile(resolvePythonBinary(installRoot),
       ['-I', '-B', join(installRoot, 'python-core/desensitizer_core/artifact_document.py')],
-      { cwd: installRoot, env, signal, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 30_000 },
+      { cwd: installRoot, env: resolveMinimalChildEnv(), signal, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 30_000 },
       (error, stdout) => {
         if (error) {
           if (signal?.aborted || error.name === 'AbortError' || error.code === 'ABORT_ERR') {

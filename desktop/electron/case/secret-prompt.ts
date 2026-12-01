@@ -1,7 +1,6 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
 import { z } from 'zod';
+import { isMacOS, isSupportedPlatform, resolveMinimalChildEnv, resolveNativeBinaryFromModule } from '../platform.ts';
 
 // WB-02, C3.  The Main-side half of the native passphrase prompt.
 //
@@ -11,7 +10,8 @@ import { z } from 'zod';
 // This is the collector production uses, so the refusal means "the lawyer
 // cancelled" rather than "nobody built the prompt".
 //
-// The passphrase never crosses this boundary as a string.  `SecretPrompt.exe`
+// The passphrase never crosses this boundary as a string.  The native prompt
+// (`SecretPrompt.exe` on Windows, `SecretPrompt` on macOS)
 // writes the JSON line and the secret separately: stdout carries
 // `{"ok":true,"bytes":N}` and nothing else, while the passphrase arrives as
 // raw length-prefixed bytes on fd 3.  Both readings matter -
@@ -34,13 +34,7 @@ const replySchema = z.discriminatedUnion('ok', [
 const CANCELLED_EXIT = 3;
 
 function promptPath(): string {
-  const here = dirname(fileURLToPath(import.meta.url));
-  // The same split `native-broker.ts` makes: a source test resolves relative to
-  // `desktop/electron/case/`, and bundled Main resolves beside its own chunk.
-  // No caller-supplied executable is ever spawned.
-  return here.endsWith('case')
-    ? resolve(here, '../../..', 'out/native/SecretPrompt.exe')
-    : resolve(here, '..', here.endsWith('chunks') ? '../native/SecretPrompt.exe' : 'native/SecretPrompt.exe');
+  return resolveNativeBinaryFromModule(import.meta.url, 'case', 'SecretPrompt');
 }
 
 /** Read the length-prefixed secret off the prompt's fd-3 pipe.
@@ -124,18 +118,16 @@ export function readSecret(stream: NodeJS.ReadableStream, limit: number): Promis
  *  forgot to ship the executable cannot masquerade as a user who changed their
  *  mind.
  *
- *  The dialog is deliberately not shown when the process is not on Windows or
- *  has no display: a prompt nobody can answer would hang the seal until its
- *  deadline, and `TIMEOUT` is the reading this design reserves for "the worker
- *  waited too long", not for "the prompt never appeared". */
+ *  The bridge supports the native prompts for Windows and macOS. */
 export async function nativeSecretPrompt(options: { signal?: AbortSignal; purpose?: 'migration-source'|'migration-target'|'migration-confirm' } = {}): Promise<Buffer | null> {
   if (options.signal?.aborted) return null;
-  if (process.platform !== 'win32') throw Error('SECRET_PROMPT_UNAVAILABLE');
+  if (!isSupportedPlatform()) throw Error('SECRET_PROMPT_UNAVAILABLE');
   const purpose=z.enum(['migration-source','migration-target','migration-confirm']).optional().parse(options.purpose);
   const child = spawn(promptPath(), purpose?[purpose]:[], {
     // This child is a GUI executable. A hidden startup also hides its first
     // ShowWindow, leaving the passphrase request waiting on an invisible dialog.
     windowsHide: false,
+    env: isMacOS() ? resolveMinimalChildEnv() : undefined,
     // fd 3 is the secret channel.  'pipe' is what creates it; the prompt
     // refuses rather than succeeding if it cannot open the descriptor, so a
     // spawning mistake surfaces as a refusal instead of as an empty passphrase.

@@ -7,11 +7,12 @@ import type {V2StorageContext} from '../workspace/v2-workspace.ts';
 import type {PublicationGenerationStore,PublicationHead} from '../release/publication-generation-store.ts';
 import {publicationManifestBytes} from '../release/publication-manifest.ts';
 import {NativePathBroker,PathError,type HeldFile} from './native-broker.ts';
+import {SANDBOX_IDENTITY_PATTERN} from '../platform.ts';
 import {exists} from '../workspace/recovery-io.ts';
 const identity=z.string().regex(/^[a-f0-9]{8}:[a-f0-9]{16}$/u),digest=z.string().regex(/^[a-f0-9]{64}$/u);
 const bindingSchema=z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema});
 export const controlledMaterialLeaseSchema=z.strictObject({schemaVersion:z.literal(13),role:z.literal('controlled-agent-material'),
- grantId:uuidSchema,binding:bindingSchema,sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/u),
+ grantId:uuidSchema,binding:bindingSchema,sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),
  caseRootIdentity:identity,publicationRootIdentity:identity,epochId:uuidSchema,headDigest:digest,manifestSha256:digest,
  releaseId:uuidSchema,documentId:uuidSchema,directoryIdentities:z.tuple([identity,identity,identity]),fileIdentity:identity});
 type Record=z.infer<typeof controlledMaterialLeaseSchema>;
@@ -65,7 +66,7 @@ export async function createControlledMaterialLease(scope:{context:V2StorageCont
   return cleanup;
  }
  return {revoke,async apply(sid:string):Promise<void>{
-  if(closed||record||seenSids.has(sid)||!/^S-1-15-2(?:-\d+){7}$/u.test(sid))return fail('PATH_DENIED');
+  if(closed||record||seenSids.has(sid)||!SANDBOX_IDENTITY_PATTERN.test(sid))return fail('PATH_DENIED');
   if(seenSids.size>=4096)return fail('PATH_LIMIT');seenSids.add(sid);
   await broker.lock(context.caseRoot,'acl');locked=true;
   try{

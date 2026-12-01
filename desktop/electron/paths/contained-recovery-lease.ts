@@ -4,6 +4,7 @@ import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { SENSITIVE_RECOVERY_SECTION, SENSITIVE_RECOVERED_NAME } from '../../shared/sensitive-contract.ts';
 import { exists } from '../workspace/recovery-io.ts';
 import { NativePathBroker, PathError } from './native-broker.ts';
+import { SANDBOX_IDENTITY_PATTERN } from '../platform.ts';
 
 const identity = z.string().regex(/^[a-f0-9]{8}:[a-f0-9]{16}$/u);
 const resource = z.strictObject({ path: z.string().min(1).max(1024), identity,
@@ -11,7 +12,7 @@ const resource = z.strictObject({ path: z.string().min(1).max(1024), identity,
 export const containedRecoveryLeaseSchema = z.strictObject({
   schemaVersion: z.literal(10), role: z.literal('contained-recovery'), grantId: uuidSchema,
   binding: z.strictObject({ owner: uuidSchema, workspaceId: uuidSchema, jobId: uuidSchema }),
-  sid: z.string().regex(/^S-1-15-2(?:-\d+){7}$/u), caseRootIdentity: identity,
+  sid: z.string().regex(SANDBOX_IDENTITY_PATTERN), caseRootIdentity: identity,
   recoveryDirectoryIdentity: identity, stageIdentity: identity, auditIdentity: identity,
   previousTargetIdentity: identity.nullable(),
   targets: z.array(z.strictObject({ resource, access: z.enum(['anchor', 'publish-parent', 'publish-file']) })).min(2).max(5),

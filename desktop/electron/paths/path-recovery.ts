@@ -9,6 +9,7 @@ import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { cleanAtomicTemps, digest, exists, readRecord, recoveryFailed, removeOwned } from '../workspace/recovery-io.ts';
 import { readPlainFile } from '../workspace/layout.ts';
 import { NativePathBroker, PathError } from './native-broker.ts';
+import { SANDBOX_IDENTITY_PATTERN } from '../platform.ts';
 import { publicationLogPaths, publisherPaths } from './publisher-paths.ts';
 import { containedRecoveryLeaseSchema, reclaimContainedRecoveryAcl } from './contained-recovery-lease.ts';
 import {privateCandidateOwnershipSchema,cleanupPrivatePublicationCandidate} from '../release/private-publication-candidate.ts';
@@ -21,10 +22,10 @@ const leaseV2=z.strictObject({schemaVersion:z.literal(2),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema.optional()}),
   // The ceiling is 64 materials plus the three fixed reaches: the case root, the
   // job's output directory and the passphrase record a seal also names.
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),targets:z.array(z.strictObject({resource,access:z.enum(['read','output','anchor'])})).min(1).max(67)});
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),targets:z.array(z.strictObject({resource,access:z.enum(['read','output','anchor'])})).min(1).max(67)});
 const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publisher'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),releaseId:uuidSchema,
   rootKey:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output','publish-parent','publish-file','read'])})).min(2).max(9),
   // Only digest + file identity are journalled for each safe page. Absolute paths
@@ -37,7 +38,7 @@ const safeTextFileRef=z.strictObject({name:z.string().min(1).max(80),bytes:z.num
   sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
 const leaseV6=z.strictObject({schemaVersion:z.literal(6),role:z.literal('publisher-safe-text'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),releaseId:uuidSchema,
   rootKey:z.string().regex(/^[a-f0-9]{64}$/),caseJobId:uuidSchema,
   safeTextAnchorIdentities:z.tuple([identity,identity,identity,identity,identity]),
   safeTextFileIdentities:z.array(identity).min(2).max(65),
@@ -49,23 +50,23 @@ const leaseV6=z.strictObject({schemaVersion:z.literal(6),role:z.literal('publish
   safePages:z.array(safePageRef).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
 const leaseV4=z.strictObject({schemaVersion:z.literal(4),role:z.literal('inspector'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),rootKey:z.string().regex(/^[a-f0-9]{64}$/),
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),rootKey:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['read','publish-list'])})).min(2).max(PUBLISH_MAX_ENTRIES+4)});
 const leaseV5=z.strictObject({schemaVersion:z.literal(5),role:z.literal('agent'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),releaseId:uuidSchema,
   manifestSha256:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['anchor','read'])})).length(3)});
 const leaseV7=z.strictObject({schemaVersion:z.literal(7),role:z.literal('agent-files'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),releaseId:uuidSchema,
   manifestSha256:z.string().regex(/^[a-f0-9]{64}$/),
   directoryIdentities:z.array(z.strictObject({name:z.enum(['assets','documents','tables']),identity})).max(3),
   fileIdentities:z.array(identity).min(3).max(PUBLISH_MAX_ENTRIES+1),
   targets:z.array(z.strictObject({resource,access:z.literal('anchor')})).min(3).max(6)});
 const leaseV8=z.strictObject({schemaVersion:z.literal(8),role:z.literal('planner-safe-text'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,caseJobId:uuidSchema,
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),releaseId:uuidSchema,caseJobId:uuidSchema,
   safeTextAnchorIdentities:z.tuple([identity,identity,identity,identity,identity]),
   safeTextFileIdentities:z.array(identity).min(2).max(65),
   safeText:z.strictObject({contextDigest:z.string().regex(/^[a-f0-9]{64}$/),
@@ -75,7 +76,7 @@ const leaseV8=z.strictObject({schemaVersion:z.literal(8),role:z.literal('planner
 const leaseV9=z.strictObject({schemaVersion:z.literal(9),role:z.literal('publisher-recovery'),
   grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
-  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),releaseId:uuidSchema,
   rootKey:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['output','publish-parent','publish-file','publish-staging-remove','read'])}))
     .min(2).max(2*PUBLISH_MAX_ENTRIES+7)});

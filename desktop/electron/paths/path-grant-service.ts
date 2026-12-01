@@ -15,6 +15,7 @@ import { importedInputs } from '../import/import-store.ts';
 import { assertDisjoint } from '../workspace/layout.ts';
 import { isCanonicalPublishRoot } from '../workspace/publish-root.ts';
 import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
+import { SANDBOX_IDENTITY_PATTERN } from '../platform.ts';
 import { publicationLogPaths, publisherPaths, type PublisherPaths } from './publisher-paths.ts';
 import { serializePathLease } from './path-recovery.ts';
 import {isParsingSession,parsingLeaseJournal,withParsingAcl,noteParsingGrant} from '../workspace/parsing-session.ts';
@@ -719,7 +720,7 @@ export class PathGrantService {
   async applyAcl(id: string, binding: GrantBinding, sid: string): Promise<void> {
     const grant = this.find(id,binding);
     return this.operation(grant, () => withParsingAcl(this.store,async () => {
-    if (!/^S-1-15-2(?:-\d+){7}$/.test(sid) || this.sids.has(sid) || grant.aclReserved) deny();
+    if (!SANDBOX_IDENTITY_PATTERN.test(sid) || this.sids.has(sid) || grant.aclReserved) deny();
     // Reserve synchronously before any filesystem await. Failed or revoked leases
     // never recycle a process SID; Main must create a fresh AppContainer identity.
     this.sids.add(sid); grant.aclReserved = true;

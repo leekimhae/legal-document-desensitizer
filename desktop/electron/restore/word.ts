@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { extname, join } from 'node:path';
+import { resolveMinimalChildEnv, resolvePythonBinary } from '../platform.ts';
 import { ArtifactRestoreError, decodeArtifact, readArtifactBytes, restoreArtifactText, saveRestoredBytes,
   type MappingPair, type RestorePublishRoots } from './artifact.ts';
 
@@ -7,9 +8,9 @@ interface WordModel { xml: string; numbering: string; styles: string[]; text: st
 function wordProcess(request: unknown, installRoot: string, signal?: AbortSignal): Promise<Buffer> {
   if (signal?.aborted) return Promise.reject(new ArtifactRestoreError('CASE_CHANGED'));
   return new Promise((resolve, reject) => {
-    const child = execFile(join(installRoot, '.runtime/python/python.exe'),
+    const child = execFile(resolvePythonBinary(installRoot),
       ['-I', '-B', join(installRoot, 'python-core/desensitizer_core/artifact_word.py')], {
-        cwd: installRoot, env: { SystemRoot: process.env.SystemRoot ?? '', SystemDrive: process.env.SystemDrive ?? '' },
+        cwd: installRoot, env: resolveMinimalChildEnv(),
         signal, windowsHide: true, encoding: 'buffer', maxBuffer: 48 * 1024 ** 2, timeout: 30_000,
       }, (error, stdout) => {
         if (!error) return resolve(stdout);

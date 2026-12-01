@@ -188,7 +188,14 @@ private struct Leaf {
 }
 
 private func openPath(_ path: String, _ anchor: Anchor?, _ flags: Int32 = O_RDONLY) throws -> FD {
-    if path == "/" || path == anchor?.path { return try walk(checkedParts(path), anchor) }
+    if path == "/" { return try walk([], anchor) }
+    if let anchor, path == anchor.path {
+        // A verified TXT source can be its own anchor. Walk its parents as
+        // directories and bind the opened leaf (file or directory) to the grant.
+        let file = try Leaf(path, nil).open(flags)
+        _ = try verifyIdentity(file, anchor.id)
+        return file
+    }
     return try Leaf(path, anchor).open(flags)
 }
 

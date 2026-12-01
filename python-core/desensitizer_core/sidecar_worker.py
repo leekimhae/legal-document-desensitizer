@@ -560,9 +560,8 @@ def _case_inputs(request, cwd):
     """Open the case root and the job's output directory, and read the input.
 
     The two identities and the two paths are re-checked here against the shape
-    §4.2.3 pins, and the case root is opened read-only through the granted
-    handle: the worker must not be able to reach a directory the grant did not
-    cover merely because it was handed a path.
+    §4.2.3 pins. The case-root grant permits an identity check. Named inputs
+    and the output directory have their own grants.
     """
     params = request["params"]
     work = _path(str(cwd))
@@ -571,8 +570,18 @@ def _case_inputs(request, cwd):
         raise WorkerError()
     directory = _open_verified(work, params["outputDirectoryIdentity"], True)
     os.close(directory)
-    descriptor = _open_verified(root, params["inputIdentity"], True)
-    os.close(descriptor)
+    if sys.platform == "darwin":
+        # A Seatbelt anchor permits metadata. O_RDONLY on a directory asks
+        # for its entries too; case methods only need this identity here.
+        if not _same_path(root.resolve(strict=True), root):
+            raise WorkerError()
+        info = root.lstat()
+        _plain(info, directory=True)
+        if f"{info.st_dev:08x}:{info.st_ino:016x}" != params["inputIdentity"]:
+            raise WorkerError()
+    else:
+        descriptor = _open_verified(root, params["inputIdentity"], True)
+        os.close(descriptor)
     return root, work
 
 

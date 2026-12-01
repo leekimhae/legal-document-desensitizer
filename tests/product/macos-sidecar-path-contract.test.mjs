@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { conversionParamsSchema, sidecarRequestSchema } from '../../desktop/shared/sidecar-contract.ts';
 
@@ -74,4 +76,35 @@ test('Swift host supplies its prepared job SID in the POSIX spawn environment', 
   assert.match(env, /"PYTHONNOUSERSITE=1"/u);
   assert.match(source, /return\s+\(cwd,\s*\[[^\]]*\],\s*env\)/u);
   assert.match(source, /withCStrings\(spec\.env\)\s*\{\s*env in\s*try spawnCheck\(posix_spawn\([^\n]*,\s*env\)\)/u);
+});
+
+test('packaged MineruHost loads the locked CPU models from the Chinese app bundle', {
+  skip: process.platform !== 'darwin' || !process.env.MACOS_TEST_INSTALL_ROOT,
+  timeout: 240_000,
+}, async t => {
+  const { MineruService } = await import('../../desktop/electron/sidecar/mineru-service.ts');
+  const root = realpathSync.native(process.env.MACOS_TEST_INSTALL_ROOT);
+  assert.ok(root.endsWith('/法律文书脱敏助手.app/Contents/Resources/app'));
+  const recovery = realpathSync.native(mkdtempSync(join(tmpdir(), '离线 OCR ')));
+  t.after(() => rmSync(recovery, { recursive: true, force: true }));
+  const service = new MineruService(root, recovery);
+  const phases = [];
+  try {
+    const ready = await service.initialize({ timeoutMs: 150_000 }, {
+      signal: t.signal,
+      onProgress: (stage, percent) => phases.push({ stage, percent }),
+      onDiagnostic: (source, { phase, outcome, code, exitCode, stderrBytes }) => {
+        phases.push({ source, phase, outcome, code, exitCode, stderrBytes });
+      },
+    });
+    assert.equal(ready.device, 'cpu');
+    assert.equal(ready.state, 'ready');
+    assert.equal(ready.modelRevision, JSON.parse(readFileSync(join(root, 'references/paddle/runtime-lock.json'))).modelRevision);
+    assert.deepEqual(readdirSync(recovery), []);
+  } catch (error) {
+    t.diagnostic(JSON.stringify(phases));
+    throw error;
+  } finally {
+    await service.close();
+  }
 });

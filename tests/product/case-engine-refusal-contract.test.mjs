@@ -28,7 +28,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 import {
-  caseErrorCodeSchema, caseErrorMessages,
+  caseErrorCodeSchema,
 } from '../../desktop/shared/case-contract.ts';
 import {
   sensitivePassphraseCodeSchema, sensitivePolicyCodeSchema, sensitiveResolutionCodeSchema,
@@ -42,6 +42,19 @@ import { SidecarError } from '../../desktop/electron/sidecar/supervisor.ts';
 
 const root = process.cwd();
 const python = join(root, '.runtime', 'python', 'python.exe');
+
+test('scan preparation reports only the phase and admitted code and preserves the failure', async () => {
+  const records = [];
+  const observer = (source, payload) => { records.push([source, payload]); throw Error('observer'); };
+  const error = Object.assign(Error('private text'), { code: 'private path' });
+  await assert.rejects(caseEngineSession.observeScanStep(observer, 'main-scan-input', () => { throw error; }),
+    caught => caught === error);
+  assert.deepEqual(records.map(([source, { phase, outcome, code }]) => [source, phase, outcome, code]), [
+    ['main', 'main-scan-input', 'started', null],
+    ['main', 'main-scan-input', 'failed', 'UNKNOWN_CODE'],
+  ]);
+  assert.doesNotMatch(JSON.stringify(records), /private/u);
+});
 
 // Literal outcomes pin the preparation/one-shot grant relationship without
 // deriving the expectation from the policy under test.

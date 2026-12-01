@@ -30,7 +30,8 @@ import { SALT_FILE_RELATIVE } from './passphrase-record.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { NativeHostTransport } from '../sidecar/host-transport.ts';
 import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
-import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
+import { SidecarError, superviseConversation, type WorkerDiagnosticObserver } from '../sidecar/supervisor.ts';
+import { diagnosticPayload, mineruDiagnosticPayloadSchema } from '../sidecar/mineru-diagnostics.ts';
 import { RegionStageError, removeRegionInput, stageRegionInput,
   type RegionSourceFile, type RegionStagePayload, type RegionIndexReference,
   type RegionTextInspection } from './region-input-stage.ts';
@@ -81,6 +82,7 @@ export function classifyEngineError(error: unknown): EngineRefusal | null {
 }
 
 export interface CaseEngineDeps {
+  onScanDiagnostic?: WorkerDiagnosticObserver;
   store: WorkspaceStore;
   installRoot: string;
   /** Overridden only by the acceptance that has to run against a synthetic root. */
@@ -92,6 +94,31 @@ export interface CaseEngineDeps {
    *  and so "the secret went out on the secret channel" is a checkable claim
    *  rather than a reading of this function's source. */
   sendSecret?: SecretSender;
+}
+
+/** A preparation failure can precede creation of the native host. The
+ * observer receives the same closed payload as a running worker. */
+export async function observeScanStep<T>(observer: WorkerDiagnosticObserver | undefined,
+  phase: 'main-scan-input' | 'main-grant' | 'main-bind-output', run: () => Promise<T>): Promise<T> {
+  if (!observer) return run();
+  const started = performance.now();
+  function note(outcome: 'started' | 'passed' | 'failed', error?: unknown) {
+    try {
+      const code = mineruDiagnosticPayloadSchema.shape.code.safeParse(
+        outcome === 'failed' ? (error as {code?: unknown} | null)?.code : null);
+      observer?.('main', diagnosticPayload(phase, outcome, { code: code.success ? code.data : 'UNKNOWN_CODE',
+        elapsedMs: Math.min(900000, Math.floor(performance.now() - started)) }));
+    } catch { /* Observation cannot change the operation. */ }
+  }
+  note('started');
+  try {
+    const result = await run();
+    note('passed');
+    return result;
+  } catch (error) {
+    note('failed', error);
+    throw error;
+  }
 }
 
 /** Preparation and the worker share the existing one-shot module grant ceiling.
@@ -194,6 +221,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
   const broker = new NativePathBroker();
   const grants = new PathGrantService(deps.store);
   const jobId = randomUUID();
+  const observer = request.action === 'scan.run' ? deps.onScanDiagnostic : undefined;
   // `owner` is a binding *identity*, and `bindingSchema` pins it to a uuid: it is
   // there to be compared for equality, not read.  An earlier version put
   // `case:<action>` here, which compiles and then fails at the first grant with
@@ -218,61 +246,55 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     // "scanned" name the same set.  Only the ids are taken here - the grant
     // verifies each file's size and digest itself, and reading the text twice
     // would be a second reader of a file the first one already vouched for.
-    const materialIds = (await importedInputs(deps.store, request.caseId)).map((record) => record.materialId);
     // A seal is the only action that reads the passphrase record - it needs the
     // salt to reproduce the case key, and that file is where the salt lives.  scan
     // and resolve never open it, so they are not granted it: the reach a job has is
     // the reach its action needs, not the union of what any action might need.
     const extraReads = request.action === 'vault.seal'
       ? [join(request.caseRoot, ...SALT_FILE_RELATIVE.split('/'))] : [];
-    const grant = await grants.grantModule(binding, materialIds, budgets.moduleGrantTtlMs, extraReads);
+    const grant = await observeScanStep(observer, 'main-grant', async () => {
+      const materialIds = (await importedInputs(deps.store, request.caseId)).map((record) => record.materialId);
+      return await grants.grantModule(binding, materialIds, budgets.moduleGrantTtlMs, extraReads);
+    });
     grantId = grant.id;
     const outputDirectory = join(request.caseRoot, '02_解析中间产物', jobId);
-    const outputInfo = await broker.inspect(outputDirectory);
-    const caseIdentity = await broker.inspect(request.caseRoot);
-    outputDirectoryForCleanup = outputDirectory;
-    outputIdentityForCleanup = outputInfo.identity;
-    if (request.regionStage) {
-      regionReference = await stageRegionInput(broker, outputDirectory, outputInfo.identity,
-        request.regionStage.payload, request.regionStage.sources, request.regionStage.textInspections);
-    }
-    const frameInput = regionReference
-      ? { ...regionReference, ...(request.regionStage?.planDigest
-        ? { planDigest: request.regionStage.planDigest } : {}),
-      ...(request.action === 'publish.safe-text'
-        ? { releaseId: request.regionStage?.releaseId,
-          expectedContextDigest: request.regionStage?.expectedContextDigest } : {}) }
-      : request.input;
+    const { frame, outputInfo } = await observeScanStep(observer, 'main-bind-output', async () => {
+      const outputInfo = await broker.inspect(outputDirectory);
+      const caseIdentity = await broker.inspect(request.caseRoot);
+      outputDirectoryForCleanup = outputDirectory;
+      outputIdentityForCleanup = outputInfo.identity;
+      if (request.regionStage) {
+        regionReference = await stageRegionInput(broker, outputDirectory, outputInfo.identity,
+          request.regionStage.payload, request.regionStage.sources, request.regionStage.textInspections);
+      }
+      const frameInput = regionReference
+        ? { ...regionReference, ...(request.regionStage?.planDigest
+          ? { planDigest: request.regionStage.planDigest } : {}),
+        ...(request.action === 'publish.safe-text'
+          ? { releaseId: request.regionStage?.releaseId,
+            expectedContextDigest: request.regionStage?.expectedContextDigest } : {}) }
+        : request.input;
 
-    const frame = sidecarRequestSchema.parse({
-      protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId, caseId: request.caseId,
-      method: CASE_ENGINE_METHODS[request.action],
-      // The action's own input travels as `params.input`, a nested record, not as
-      // extra keys beside the routing ones: `caseInput` is a strict object, and a
-      // spread here would put `policy` and `documents` where the frame only
-      // expects to find the ids and paths it routes on.
-      params: { inputPath: request.caseRoot, outputPath: outputDirectory,
-        inputIdentity: caseIdentity.identity, outputDirectoryIdentity: outputInfo.identity,
-        format: 'txt', sourceSha256: regionReference?.indexSha256 ?? request.sourceSha256,
-        input: frameInput },
-      timeoutMs: deps.timeoutMs,
+      const frame = sidecarRequestSchema.parse({
+        protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId, caseId: request.caseId,
+        method: CASE_ENGINE_METHODS[request.action],
+        // The action's own input travels as `params.input`, a nested record, not as
+        // extra keys beside the routing ones: `caseInput` is a strict object, and a
+        // spread here would put `policy` and `documents` where the frame only
+        // expects to find the ids and paths it routes on.
+        params: { inputPath: request.caseRoot, outputPath: outputDirectory,
+          inputIdentity: caseIdentity.identity, outputDirectoryIdentity: outputInfo.identity,
+          format: 'txt', sourceSha256: regionReference?.indexSha256 ?? request.sourceSha256,
+          input: frameInput },
+        timeoutMs: deps.timeoutMs,
+      });
+
+      // Fresh profiles have no engine recovery directory until their first job.
+      await mkdir(deps.recoveryRoot, { recursive: true })
+        .catch((error: NodeJS.ErrnoException) => { if (error.code !== 'EEXIST') throw error; });
+      await broker.inspect(deps.recoveryRoot);
+      return { frame, outputInfo };
     });
-
-    // The recovery root is created before it is inspected, and it has to be: the
-    // broker resolves a path that exists, and the production root
-    // (`<userData>/engine/recovery`) is named by `caseOptions` but never made.  So
-    // the first job of a fresh profile failed at the `inspect` below and reached
-    // the lawyer as `INTERNAL_ERROR` - measured by the window acceptance, which
-    // passes a root that does not exist yet because that is what production
-    // passes.  `sidecar/service.ts` and `mineru-service.ts` create their recovery
-    // roots the same way before inspecting them; this is the same three lines
-    // rather than a fourth idea about how to make a directory.
-    //
-    // EEXIST is tolerated rather than tested for: `mkdir` is the check, and a
-    // `exists` call in front of it would only add a window between the two.
-    await mkdir(deps.recoveryRoot, { recursive: true })
-      .catch((error: NodeJS.ErrnoException) => { if (error.code !== 'EEXIST') throw error; });
-    await broker.inspect(deps.recoveryRoot);
     const host = new NativeHostTransport(deps.installRoot);
     // The supervisor requires a signal; the caller's is optional because most
     // callers cancel through the session rather than through this function.  A
@@ -280,7 +302,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     const controller = new AbortController();
     const signal = request.signal ?? controller.signal;
     const resultPromise = superviseConversation(host, frame, {
-      workingDirectory: outputDirectory, signal, onProgress: request.onProgress,
+      workingDirectory: outputDirectory, signal, onProgress: request.onProgress, onDiagnostic: observer,
       prepareTimeoutMs: budgets.prepareTimeoutMs,
       cleanupTimeoutMs: SHARED_ACL_CLEANUP_TIMEOUT_MS,
       onPrepared: async (sid) => { await grants.applyAcl(grant.id, binding, sid); },
@@ -322,6 +344,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     } catch { cleanupFailed = true; }
     try { await grants.close(); } catch { cleanupFailed = true; }
     await broker.close();
+    // oxlint-disable-next-line no-unsafe-finally -- An unreclaimed grant must override any business result.
     if (cleanupFailed) throw new EngineRefusal('ISOLATION_REQUIRED');
   }
 }

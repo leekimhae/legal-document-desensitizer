@@ -22,6 +22,10 @@ jobs:
   build-macos:
     runs-on: ${{ inputs.arch == 'x86_64' && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 45
+    outputs:
+      dmg_sha256: ${{ steps.dmg.outputs.sha256 }}
+      dmg_name: ${{ steps.dmg.outputs.name }}
+      artifact_name: macos-dmg-${{ env.ARCH }}
     env:
       ARCH: ${{ inputs.arch || 'arm64' }}
     defaults:
@@ -140,13 +144,20 @@ jobs:
         run: |
           node tools/macos/build-macos-app.mjs --arch "$ARCH"
           node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real
+          MACOS_TEST_INSTALL_ROOT="$PWD/build/macos/法律文书脱敏助手.app/Contents/Resources/app" \
+            node --test --test-name-pattern="packaged MineruHost" tests/product/macos-sidecar-path-contract.test.mjs
 
       - name: Create the verified DMG and record its SHA-256
+        id: dmg
         run: |
           bash tools/macos/build-macos-dmg.sh --app "build/macos/法律文书脱敏助手.app"
           cd releases/macos
           /usr/bin/shasum -a 256 *.dmg > SHA256SUMS.txt
           cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+          dmg_sha="$(awk 'NR==1 { print $1 }' SHA256SUMS.txt)"
+          dmg_file="$(awk 'NR==1 { $1=""; sub(/^ +/, ""); print }' SHA256SUMS.txt)"
+          echo "sha256=${dmg_sha}" >> "$GITHUB_OUTPUT"
+          echo "name=${dmg_file}" >> "$GITHUB_OUTPUT"
 
       - name: Upload the DMG and checksums
         uses: actions/upload-artifact@v4
@@ -158,3 +169,85 @@ jobs:
           retention-days: 14
           if-no-files-found: error
           compression-level: 0
+
+  verify-macos-dmg:
+    needs: build-macos
+    if: ${{ success() && (inputs.arch || 'arm64') == 'arm64' }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Download freshly built DMG artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-macos.outputs.artifact_name }}
+          path: ${{ runner.temp }}/dmg-artifact
+
+      - name: Run five-item real-machine DMG acceptance
+        id: verify
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/verify-report"
+          node tools/macos/verify-macos-dmg-ci.mjs \
+            --dmg "$RUNNER_TEMP/dmg-artifact/${{ needs.build-macos.outputs.dmg_name }}" \
+            --expected-sha256 "${{ needs.build-macos.outputs.dmg_sha256 }}" \
+            --report-dir "$RUNNER_TEMP/verify-report" \
+            --build-run-id "${{ github.run_id }}" \
+            --verify-run-id "${{ github.run_id }}"
+          status=$?
+          if [ -f "$RUNNER_TEMP/verify-report/summary.md" ]; then
+            cat "$RUNNER_TEMP/verify-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
+
+      - name: Upload verification report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg-acceptance-run-${{ github.run_id }}
+          path: ${{ runner.temp }}/verify-report
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Publish sanitized report to private evidence branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RUNNER_TEMP/verify-report/report.json" ] || [ ! -f "$RUNNER_TEMP/verify-report/summary.md" ]; then
+            echo "No report files to publish."
+            exit 0
+          fi
+          work="$RUNNER_TEMP/evidence-branch"
+          rm -rf "$work"
+          mkdir -p "$work"
+          cd "$work"
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch --depth=1 origin ci/macos-dmg-acceptance 2>/dev/null; then
+            git checkout -q -B ci/macos-dmg-acceptance FETCH_HEAD
+          else
+            git checkout -q --orphan ci/macos-dmg-acceptance
+          fi
+          mkdir -p "reports/run-${GITHUB_RUN_ID}" "latest"
+          cp "$RUNNER_TEMP/verify-report/report.json" "reports/run-${GITHUB_RUN_ID}/report.json"
+          cp "$RUNNER_TEMP/verify-report/summary.md" "reports/run-${GITHUB_RUN_ID}/summary.md"
+          cp "$RUNNER_TEMP/verify-report/report.json" "latest/report.json"
+          cp "$RUNNER_TEMP/verify-report/summary.md" "latest/summary.md"
+          git add "reports/run-${GITHUB_RUN_ID}" "latest"
+          git commit -q -m "ci(macos): record DMG acceptance report for run ${GITHUB_RUN_ID}"
+          git push -q origin HEAD:refs/heads/ci/macos-dmg-acceptance
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

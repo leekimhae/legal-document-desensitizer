@@ -33,7 +33,7 @@ import { deriveReadiness, previewConfirmationSchema, readinessPreviewDigest, REV
   type ReadinessFacts } from '../../shared/review-readiness-contract.ts';
 import { RouteRecordStore } from '../sidecar/route-record-store.ts';
 import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
-import { SidecarError } from '../sidecar/supervisor.ts';
+import { SidecarError, type WorkerDiagnosticObserver } from '../sidecar/supervisor.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -44,7 +44,7 @@ import { GenerationLedgerError } from './generation-ledger.ts';
 import { ActivationError } from '../../shared/activation-contract.ts';
 import { foldLedger, type LedgerRow } from './idempotency-ledger.ts';
 import { PublicationLockError } from '../release/publication-lock.ts';
-import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
+import { caseDocuments, EngineRefusal, observeScanStep, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
 import { parseRegionManifest, readRegionPage, RegionArtifactError, stageRegionProduct, textOnlyPageBinding,
   verifyRegionManifest } from './region-artifact-store.ts';
 import { bindCommittedPreview, readinessSourceProblem } from './review-readiness.ts';
@@ -112,6 +112,7 @@ export interface CaseControllerDeps extends CaseChannelOptions {
  *  field is required: a write action that cannot reach the engine should be
  *  refused at the call site, not discovered when a lawyer clicks seal. */
 export interface CaseChannelOptions {
+  onScanDiagnostic?: WorkerDiagnosticObserver;
   /** Native product entry enables this; legacy protocol unit adapters stay usable. */
   enforceLegacyReadOnly?:boolean;
   /** Where the sidecar host lives. */
@@ -325,9 +326,12 @@ export function createCaseController(deps: CaseControllerDeps) {
   }
 
   async function handleScanRun(input: Extract<CaseRequest, { action: 'scan.run' }>) {
-    const caseRoot = await caseRootOf(input.workspaceId);
-    const documents = await caseDocuments(deps.store, input.workspaceId, input.materialIds);
-    if (!documents.length) throw new CaseRefusal('INVALID_REQUEST');
+    const { caseRoot, documents } = await observeScanStep(deps.onScanDiagnostic, 'main-scan-input', async () => {
+      const caseRoot = await caseRootOf(input.workspaceId);
+      const documents = await caseDocuments(deps.store, input.workspaceId, input.materialIds);
+      if (!documents.length) throw new CaseRefusal('INVALID_REQUEST');
+      return { caseRoot, documents };
+    });
     const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
       caseRoot, action: 'scan.run', workspaceId: input.workspaceId, token: input.clientToken,
       requestId: input.requestId,
@@ -1604,7 +1608,7 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   function engineDeps(timeoutMs: number): CaseEngineDeps {
     return { store: deps.store, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot,
-      timeoutMs, sendSecret: deps.sendSecret };
+      timeoutMs, sendSecret: deps.sendSecret, onScanDiagnostic: deps.onScanDiagnostic };
   }
 
   type SafeTextPreparation = { workspaceId: string; releaseId: string;
@@ -2068,7 +2072,8 @@ export function createCaseController(deps: CaseControllerDeps) {
           try { failureRecorder(input.action, response.error, input.requestId, 'out-bound', envelopeWorkspace ?? null); } catch { /* observe only */ }
         else try { failureRecorder(input.action, null, input.requestId, 'answered', envelopeWorkspace ?? null); } catch { /* observe only */ }
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
-      } catch (error) {
+      } catch (caught) {
+        let error = caught;
         // The success path checks the epoch before answering. A read can also fail
         // after the switch (for example, an inner broker returns BUSY); that late
         // failure must not be reported as though it still belonged to the old

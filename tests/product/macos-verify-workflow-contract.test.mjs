@@ -7,6 +7,8 @@ import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import { launcherWindowQuery, promptDriver, workerEntrySource } from '../../tools/macos/verify-macos-dmg-ci.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const workflow = readFileSync(join(root, '.github/workflows/verify-macos-dmg.yml'));
@@ -14,6 +16,45 @@ const source = workflow.toString('utf8').replaceAll('\r\n', '\n');
 const script = 'tools/macos/verify-macos-dmg-ci.mjs';
 const artifact = '15511581448';
 const digest = '7b8b12ddc7ebf683605acbe27ee219982ea4ad99d44bfa2dbd7c3497e6612feb';
+
+test('worker failures retain closed-set stages and exit facts without free-form output', async () => {
+  const { observeWorker } = await import('../../tools/macos/verify-macos-dmg-ci.mjs');
+  const { mineruDiagnosticPayloadSchema, diagnosticPayload } = await import('../../desktop/electron/sidecar/mineru-diagnostics.ts');
+  const evidence = [];
+  const ctx = { evidence: (stage, detail) => evidence.push({ stage, detail }),
+    api: { mineruDiagnosticPayloadSchema }, profileWitnesses: new Map() };
+  const secret = 'PRIVATE_CONTENT_SHOULD_NOT_APPEAR';
+  await assert.rejects(observeWorker(ctx, 'MineruHost', join(tmpdir(), 'missing-worker-profiles'), 'mineru.initialize', onDiagnostic => {
+    onDiagnostic('main', { ...diagnosticPayload('exited', 'failed'), code: secret, stderr: secret });
+    onDiagnostic('main', diagnosticPayload('exited', 'failed', { code: 'TRANSPORT_ERROR', exitCode: 134,
+      terminalState: 'none', stderrBytes: 7 }));
+    throw Object.assign(new Error(secret), { code: secret });
+  }), { code: 'UNKNOWN_CODE' });
+  const output = JSON.stringify(evidence);
+  assert.doesNotMatch(output, /PRIVATE_CONTENT_SHOULD_NOT_APPEAR/u);
+  assert.ok(evidence.some(({ detail }) => detail.phase === 'exited' && detail.exitCode === 134 &&
+    detail.terminalState === 'none' && detail.stderrBytes === 7));
+  assert.ok(output.includes('UNKNOWN_CODE'));
+});
+
+test('only a silent MineruHost exit without a terminal frame uses its bootstrap code', async () => {
+  const { observeWorker } = await import('../../tools/macos/verify-macos-dmg-ci.mjs');
+  const { mineruDiagnosticPayloadSchema, diagnosticPayload } = await import('../../desktop/electron/sidecar/mineru-diagnostics.ts');
+  for (const [host, stderrBytes, terminalState, expected] of [
+    ['MineruHost', 0, 'none', 'first-request'], ['MineruHost', 0, 'error', undefined],
+    ['MineruHost', 7, 'none', undefined], ['SidecarHost', 0, 'none', undefined],
+  ]) {
+    const evidence = [];
+    const ctx = { evidence: (_stage, detail) => evidence.push(detail), api: { mineruDiagnosticPayloadSchema },
+      profileWitnesses: new Map(), scan: {} };
+    await assert.rejects(observeWorker(ctx, host, join(tmpdir(), 'missing-worker-profiles'), 'probe', note => {
+      note('main', diagnosticPayload('exited', 'failed', { exitCode: 81, stderrBytes, terminalState }));
+      throw Object.assign(new Error(), { code: 'TRANSPORT_ERROR' });
+    }), { code: 'TRANSPORT_ERROR' });
+    assert.equal(evidence.at(-1).worker.bootstrapStage, expected);
+    assert.equal(evidence.at(-1).worker.exitCode, 81);
+  }
+});
 
 function node(args, env = process.env) {
   const result = spawnSync(process.execPath, args, { cwd: root, env, encoding: 'utf8', timeout: 60_000 });
@@ -104,4 +145,45 @@ test('下载失败后仍向两种报告写入原始失败阶段和退出码', t 
   assert.ok(report.items[0].observation.includes(failure));
   assert.deepEqual(report.items.map(row => row.status), ['失败', '受阻', '受阻', '受阻', '受阻']);
   assert.ok(readFileSync(join(dir, 'summary.md'), 'utf8').includes(failure));
+});
+
+test('窗口探针区分不可用窗口表、空表及目标 PID 的可见窗口', () => {
+  function windows(raw) {
+    const ObjC = { import() {}, castRefToObject: ref => ref, deepUnwrap: ref => ref };
+    const $ = { CGWindowListCopyWindowInfo: () => raw };
+    return JSON.parse(runInNewContext(launcherWindowQuery + '\nrun(["42"])', { ObjC, $ }));
+  }
+  for (const missing of [null, {}, [null]]) assert.equal(windows(missing).available, false);
+  assert.deepEqual(windows([]), { available: true, populated: false, windows: [] });
+  assert.deepEqual(windows([null, { kCGWindowOwnerPID: 42, kCGWindowLayer: 0, kCGWindowNumber: 10 },
+    { kCGWindowOwnerPID: 43, kCGWindowLayer: 0, kCGWindowNumber: 11, kCGWindowName: 'private' },
+    { kCGWindowOwnerPID: 42, kCGWindowLayer: 1, kCGWindowNumber: 12 }]), { available: true, populated: true, windows: [10] });
+});
+
+test('JXA 在按键权限接口缺失或权限不足时，于读取口令前标记 GUI 受阻', () => {
+  function confirm(preflight, binding) {
+    const $ = { AXIsProcessTrusted: () => true, CGPreflightPostEventAccess: preflight,
+      CGEventCreateKeyboardEvent() {}, CGEventPostToPid() {} };
+    const ObjC = { import() {}, bindFunction: () => { $.CGPreflightPostEventAccess = binding; } };
+    return runInNewContext(promptDriver + '\nrun(["42","confirm"])', { ObjC, $ });
+  }
+  assert.throws(() => confirm(undefined, undefined), /GUI_API_UNAVAILABLE/u);
+  assert.throws(() => confirm(undefined, () => false), /CGPreflightPostEventAccess\(\) = false/u);
+});
+
+test('Electron GUI 入口完成模块求值后才等待 ready，后台入口等待完整任务', () => {
+  const boot = `export async function installedWorkerEntry() {
+    await globalThis.appReady;
+    console.log('ready-work-complete');
+  }`;
+  const url = 'data:text/javascript,' + encodeURIComponent(boot);
+  const entry = 'data:text/javascript,' + encodeURIComponent(workerEntrySource(true, url));
+  const ordered = `let emitReady;
+    globalThis.appReady = new Promise(done => { emitReady = done; });
+    await import(${JSON.stringify(entry)});
+    emitReady();`;
+  const result = node(['--input-type=module', '-e', ordered]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), 'ready-work-complete');
+  assert.match(workerEntrySource(false, url), /await installedWorkerEntry\(\)/u);
 });

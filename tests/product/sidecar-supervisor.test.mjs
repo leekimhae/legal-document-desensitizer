@@ -7,6 +7,7 @@ import { superviseConversation } from '../../desktop/electron/sidecar/supervisor
 import { HostFrameDecoder,hostFrame } from '../../desktop/electron/sidecar/host-transport.ts';
 import * as caseEngineSession from '../../desktop/electron/case/engine-session.ts';
 import { PathError } from '../../desktop/electron/paths/native-broker.ts';
+import { qualityReport } from './fixtures/ocr-quality.mjs';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 class ControlledHost extends EventEmitter {
@@ -243,15 +244,17 @@ test('supervisor waits for OS cleanup and maps arbitrary helper diagnostics to f
 });
 
 const request = () => ({protocolVersion:1,type:'request',requestId:randomUUID(),jobId:randomUUID(),caseId:randomUUID(),
-  method:'document.convert',params:{inputPath:'C:\\private\\input.txt',outputPath:'C:\\private\\document.md',inputIdentity:'01234567:0000000000000001',outputDirectoryIdentity:'01234567:0000000000000002',format:'txt',sourceSha256:'a'.repeat(64)},timeoutMs:5000});
+  method:'mineru.ocr',params:{inputPath:'C:\\private\\input.txt',outputPath:'C:\\private\\ocr.json',inputIdentity:'01234567:0000000000000001',outputDirectoryIdentity:'01234567:0000000000000002',format:'txt',sourceSha256:'a'.repeat(64)},timeoutMs:5000});
 
 test('conversion protocol permits only bounded authorized descriptors and digest results', () => {
   const input=request();const decoded=new FrameDecoder().push(encodeFrame(input));assert.deepEqual(decoded,[input]);
+  assert.throws(()=>encodeFrame({...input,method:'document.convert'}),{message:'PROTOCOL_ERROR'});
   for(const params of [{...input.params,llm_client:'secret'},{...input.params,format:'zip'},{...input.params,inputPath:'https://outside/doc'},
     {...input.params,inputIdentity:undefined},{...input.params,outputDirectoryIdentity:'private path'}])
     assert.throws(()=>encodeFrame({...input,params}),{message:'PROTOCOL_ERROR'});
   const result={protocolVersion:1,type:'result',requestId:input.requestId,jobId:input.jobId,caseId:input.caseId,sequence:1,
-    result:{output:'document.md',sha256:'b'.repeat(64),bytes:42,sourceSha256:input.params.sourceSha256}};
+    result:{engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:'b'.repeat(64),bytes:42,
+      sourceSha256:input.params.sourceSha256,pageCount:1,quality:qualityReport(1),productionReady:false}};
   assert.deepEqual(new SidecarConversation(input).accept(result),result);
   assert.throws(()=>new SidecarConversation(input).accept({...result,result:{core:'ready'}}),{message:'PROTOCOL_ERROR'});
   assert.throws(()=>encodeFrame({...result,result:{...result.result,markdown:'private text'}}),{message:'PROTOCOL_ERROR'});

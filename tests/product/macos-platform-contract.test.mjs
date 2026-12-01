@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import test from 'node:test';
@@ -197,6 +197,12 @@ test('built PathBroker on macOS checks symlinks, conditional appends and held fi
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
   const broker = new NativePathBroker();
   try {
+    // The legacy TXT scan binds both inspect and read to the imported file itself.
+    const fileAnchor = { anchor: file, anchorIdentity: identity };
+    assert.equal((await broker.inspect(file, fileAnchor)).identity, identity);
+    assert.deepEqual(await broker.read(file, { ...fileAnchor, identity }), Buffer.from('test'));
+    await assert.rejects(broker.read(file, { ...fileAnchor, anchorIdentity: '00000000:0000000000000000' }),
+      { code: 'PATH_CHANGED' });
     const anchor = { anchor: dir, anchorIdentity: (await broker.inspect(dir)).identity };
     const newPath = join(dir, '新件');
     const bytes = Buffer.from('A\r\n');
@@ -215,6 +221,49 @@ test('built PathBroker on macOS checks symlinks, conditional appends and held fi
     await broker.remove(newPath, { ...anchor, identity: created.identity });
     assert.equal(existsSync(newPath), false);
   } finally { await broker.close(); }
+});
+
+test('macOS scans an imported TXT through the native case channel and reads the committed receipt', {
+  skip: process.platform !== 'darwin' && 'requires macOS helpers and offline Python',
+  timeout: 120000,
+}, async t => {
+  const { WorkspaceStore } = await import('../../desktop/electron/workspace/workspace-store.ts');
+  const { nativeCaseChannel } = await import('../../desktop/electron/case/register.ts');
+  const { importSelected } = await import('../../desktop/electron/import/import-store.ts');
+  const { sensitiveCategoryCatalog } = await import('../../desktop/shared/sensitive-contract.ts');
+  const dir = temp(t), publish = join(dir, '发布'), source = join(dir, '合成材料.txt');
+  mkdirSync(publish, { mode: 0o700 });
+  writeFileSync(source, '联系电话：13800138000。', { mode: 0o600 });
+  const store = new WorkspaceStore(join(dir, '工作区'), '1.0.0');
+  const trace = [];
+  const { session, controller } = nativeCaseChannel(store, { installRoot: root,
+    recoveryRoot: join(dir, 'recovery'), scanTimeoutMs: 60000,
+    onScanDiagnostic: (origin, { phase, outcome, code, exitCode }) => trace.push({ origin, phase, outcome, code, exitCode }) });
+  try {
+    const { workspaceId } = await store.create(publish, '合成文本扫描');
+    assert.equal((await session.switchTo(workspaceId, { prepare: id => controller.refresh(id) })).ok, true);
+    const imported = await importSelected(store, workspaceId, [source]);
+    assert.equal(imported.lastBatch.accepted, 1);
+    const materialId = imported.documents[0].materialId;
+    const call = async (action, fields = {}) => {
+      const reply = await controller.handle({ protocolVersion: 1, requestId: randomUUID(), workspaceId, action,
+        ...fields }, () => true);
+      assert.equal(reply.ok, true, JSON.stringify({ action, code: reply.error?.code, trace }));
+      return reply.result;
+    };
+    const current = await call('policy.get');
+    const policy = await call('policy.set', { expectedPolicyDigest: current.policyDigest, clientToken: randomUUID(),
+      policy: { policyVersion: sensitiveCategoryCatalog.policyVersion, enabled: ['phone'] } });
+    await call('scan.run', { policyDigest: policy.policyDigest, materialIds: [materialId],
+      clientToken: randomUUID(), timeoutMs: 60000 });
+    const saved = await call('scan.receipt');
+    assert.equal(saved.stale, false);
+    assert.equal(saved.receipt.documents[0].documentId, materialId);
+    assert.equal(saved.receipt.documents[0].findings.length, 1);
+    for (const phase of ['main-scan-input', 'main-grant', 'main-bind-output', 'started', 'exited', 'final']) {
+      assert.ok(trace.some(event => event.phase === phase && event.outcome === 'passed'), phase);
+    }
+  } finally { assert.equal(await session.reclaimAll(), true); }
 });
 
 test('real macOS SidecarHost returns core.status and reaps its worker before cleanup', {

@@ -79,6 +79,7 @@ offline "$py" -I -B -m pip --disable-pip-version-check --no-cache-dir install \
   --no-index --only-binary=:all: --find-links "$wheelhouse" --no-compile \
   "paddlepaddle==$paddle_version" "paddleocr==$ocr_version" "paddlex[ocr]==$x_version" "$pdfium"
 offline "$py" -I -B -m pip check
+offline "$py" -I -B "$root/tools/macos/patch-paddle-avx-probe.py"
 offline "$py" -I -B - "$lock" "$models" "$stage/paddleocr-cpu" "$arch" <<'PY'
 import hashlib, json, platform, sys
 from importlib.metadata import version

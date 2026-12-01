@@ -103,7 +103,10 @@ def pinned_directory(path, expected_identity=None):
         descriptor = os.open(path, os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0) | getattr(os, 'O_NOFOLLOW', 0))
         try:
             info = os.fstat(descriptor)
-            yield '%08x:%016x' % (info.st_dev, info.st_ino)
+            identity = '%08x:%016x' % (info.st_dev, info.st_ino)
+            if not stat.S_ISDIR(info.st_mode) or (expected_identity is not None and identity != expected_identity):
+                _refuse()
+            yield identity
         finally:
             os.close(descriptor)
 

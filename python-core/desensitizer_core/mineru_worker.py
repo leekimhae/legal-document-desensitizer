@@ -54,6 +54,11 @@ class WorkerError(Exception):
         super().__init__(self.code)
 
 
+def _startup_exit(code):
+    # The Mac host only records numeric exit status before a protocol frame exists.
+    return code if sys.platform == 'darwin' else 2
+
+
 def _object(pairs):
     result = {}
     for key, value in pairs:
@@ -147,7 +152,7 @@ def run_worker(input_stream, output_stream):
         if request['type'] != 'request':
             raise ProtocolError()
     except BaseException:
-        return 2
+        return _startup_exit(81)
     sequence = 0
     deadline = time.monotonic() + request['timeoutMs'] / 1000
     lock = threading.RLock()
@@ -287,13 +292,19 @@ def run_worker(input_stream, output_stream):
 
 
 def main():
-    protocol = redirect_standard_output()
-    with os.fdopen(protocol, 'wb', buffering=0) as output:
+    try:
+        output = os.fdopen(redirect_standard_output(), 'wb', buffering=0)
+    except BaseException:
+        return _startup_exit(83)
+    with output:
         if len(sys.argv) != 1:
-            return 2
+            return _startup_exit(80)
         # Only this reader consumes stdin. Poll availability before reading so a
         # blocking reader cannot stall Windows native-library initialization.
-        source = WindowsPipeReader(0) if os.name == 'nt' else os.fdopen(os.dup(0), 'rb', buffering=0)
+        try:
+            source = WindowsPipeReader(0) if os.name == 'nt' else os.fdopen(os.dup(0), 'rb', buffering=0)
+        except BaseException:
+            return _startup_exit(84)
         return run_worker(source, output)
 
 
@@ -301,5 +312,5 @@ if __name__ == '__main__':
     try:
         code = main()
     except BaseException:
-        code = 2
+        code = _startup_exit(82)
     os._exit(code)

@@ -86,6 +86,23 @@ function manifestCheck(log) {
   ensure(!synthetic && arch === 'arm64', '需要 arm64 实际安装包');
 }
 
+export const launcherWindowQuery = `
+ObjC.import('CoreGraphics');
+function run(args) {
+  const list = $.CGWindowListCopyWindowInfo(1, 0);
+  let rows;
+  if (list) {
+    try { rows = ObjC.deepUnwrap(ObjC.castRefToObject(list)); }
+    catch { return JSON.stringify({ available: false }); }
+  }
+  if (!Array.isArray(rows) || (rows.length && !rows.some(row => row && typeof row.kCGWindowOwnerPID === 'number'))) {
+    return JSON.stringify({ available: false });
+  }
+  const windows = rows.filter(row => row && row.kCGWindowOwnerPID === Number(args[0]) && row.kCGWindowLayer === 0)
+    .map(row => row.kCGWindowNumber);
+  return JSON.stringify({ available: true, populated: rows.length > 0, windows });
+}`;
+
 // The shipped shell launcher intentionally clears T011_SMOKE. Verify its own visible
 // window by PID, then exercise the installed Electron's did-finish-load receipt separately.
 async function observeLauncher(log, scratch) {
@@ -101,17 +118,19 @@ async function observeLauncher(log, scratch) {
     await closed.catch(() => undefined);
     throw error;
   }).finally(() => fd.close());
-  const query = "ObjC.import('CoreGraphics'); JSON.stringify(ObjC.deepUnwrap($.CGWindowListCopyWindowInfo(1,0)).filter(w=>w.kCGWindowOwnerPID===" +
-    child.pid + " && w.kCGWindowLayer===0).map(w=>({id:w.kCGWindowNumber,title:w.kCGWindowName||null})))";
   try {
     const deadline = Date.now() + 30_000;
+    let sawSessionWindow = false;
     while (!exited && Date.now() < deadline) {
-      const probe = command('/usr/bin/osascript', ['-l', 'JavaScript', '-e', query], { timeout: 5000 });
+      const probe = command('/usr/bin/osascript', ['-l', 'JavaScript', '-e', launcherWindowQuery, String(child.pid)], { timeout: 5000 });
       if (probe.exit !== 0) { log('CGWindowList', probe); throw new Error('无法读取 WindowServer 窗口 ' + (probe.stderr || probe.error)); }
-      const windows = JSON.parse(probe.stdout);
+      const { available, populated, windows } = JSON.parse(probe.stdout);
+      if (!available) throw Object.assign(new Error('当前会话无法读取 WindowServer 窗口表'), { blocked: true });
+      sawSessionWindow ||= populated;
       if (windows.length) { log('外层启动器的可见窗口', { pid: child.pid, windows }); return; }
       await delay(450);
     }
+    if (!exited && !sawSessionWindow) throw Object.assign(new Error('观测期内 WindowServer 窗口表始终为空'), { blocked: true });
     throw new Error(exited ? '外层启动器提前退出' : '等待可见窗口超时');
   } finally {
     if (!exited) child.kill('SIGTERM');
@@ -132,13 +151,16 @@ function smoke(log) {
   }), '未收到 t01.1-ready / production');
 }
 
-async function liveRenderer(electronApi) {
+async function liveRenderer(electronApi, evidence) {
   // Register before importing the unmodified production main entry.
   const loaded = new Promise((accept, reject) => electronApi.app.once('web-contents-created', (_event, web) => {
+    evidence('窗口已创建', {});
+    web.once('render-process-gone', (_e, detail) => reject(new Error('渲染进程退出 ' + detail.reason)));
     web.once('did-fail-load', (_e, code, description) => reject(new Error(String(code) + ' ' + description)));
     web.once('did-finish-load', async () => {
       try {
         ensure(web.getURL() === pathToFileURL(path.join(appRoot, 'out/renderer/index.html')).href, '窗口未加载安装包内页面');
+        evidence('安装包内页面已加载', {});
         const end = Date.now() + 8000;
         do {
           const dom = await web.executeJavaScript("({title:document.title,lang:document.documentElement.lang,hasChinese:/[\\u3400-\\u9fff]/.test(document.querySelector('#root')?.innerText||'')})");
@@ -166,8 +188,10 @@ export async function installedWorkerEntry() {
       const electronApi = await import('electron');
       app = electronApi.app;
       app.setAppPath(appRoot);
+      evidence('窗口入口已启动', { electron: process.versions.electron, appReady: app.isReady() });
       await app.whenReady();
-      value = await liveRenderer(electronApi);
+      evidence('Electron 已就绪', {});
+      value = await liveRenderer(electronApi, evidence);
     } else {
       ensure(process.env.ELECTRON_RUN_AS_NODE === '1' && process.versions.electron, '后台检查需要安装包内的 Electron Node 运行时');
       evidence('后台验收入口', { executable: process.execPath, electron: process.versions.electron, node: process.versions.node,
@@ -181,12 +205,18 @@ export async function installedWorkerEntry() {
   else process.exitCode = reply.ok ? 0 : 1;
 }
 
+export function workerEntrySource(ui, moduleUrl = import.meta.url) {
+  // Electron emits ready after the ESM entry finishes evaluating.
+  return 'import { installedWorkerEntry } from ' + JSON.stringify(moduleUrl) + ';\n' +
+    (ui ? 'installedWorkerEntry().catch(() => process.exit(1));\n' : 'await installedWorkerEntry();\n');
+}
+
 async function worker(mode, state, log, timeout = 60_000) {
+  const ui = mode === 'window';
   const dir = await fs.mkdtemp(path.join(state.scratch, mode + '-'));
   await fs.writeFile(path.join(dir, 'job.json'), JSON.stringify({ mode, scratch: state.scratch, workspaceId: state.workspaceId }), { mode: 0o600 });
   await fs.writeFile(path.join(dir, 'package.json'), JSON.stringify({ name: 'dmg-acceptance', version: '0.1.0', type: 'module', main: 'entry.mjs' }));
-  await fs.writeFile(path.join(dir, 'entry.mjs'), 'import { installedWorkerEntry } from ' + JSON.stringify(import.meta.url) + ';\nawait installedWorkerEntry();\n');
-  const ui = mode === 'window';
+  await fs.writeFile(path.join(dir, 'entry.mjs'), workerEntrySource(ui));
   const env = cleanAppEnv({ MACOS_VERIFY_JOB: dir, ...(!ui && { ELECTRON_RUN_AS_NODE: '1' }) });
   const events = path.join(dir, 'events.jsonl');
   let reported = 0;
@@ -206,8 +236,8 @@ async function worker(mode, state, log, timeout = 60_000) {
   }
   const child = spawn(electron, [ui ? dir : path.join(dir, 'entry.mjs')], { cwd: appRoot, env, detached: true,
     stdio: ['ignore', 'ignore', mode === 'vault' ? 'ignore' : 'pipe'] });
-  let stderr = '', done = false, timedOut = false;
-  child.stderr?.on('data', buf => { stderr = (stderr + buf.toString()).slice(-2000); });
+  let stderrBytes = 0, done = false, timedOut = false;
+  child.stderr?.on('data', buf => { stderrBytes += buf.length; });
   const finished = new Promise(resolve => {
     child.once('error', error => { done = true; resolve({ exit: null, error: reason(error) }); });
     child.once('exit', (exit, signal) => { done = true; resolve({ exit, signal }); });
@@ -238,7 +268,7 @@ async function worker(mode, state, log, timeout = 60_000) {
   const resultFile = path.join(dir, 'result.json');
   const reply = await missing(resultFile) ? null : JSON.parse(await fs.readFile(resultFile, 'utf8'));
   log('安装内 Electron / ' + mode, { exit: r.exit, signal: r.signal, error: r.error,
-    ...(mode !== 'vault' && r.exit !== 0 && { stderr }) });
+    ...(mode !== 'vault' && r.exit !== 0 && { stderrBytes }) });
   ensure(reply?.ok && r.exit === 0 && !r.error, reply?.error || r.error || ('Electron ' + mode + ' 无成功回执，退出 ' + (r.signal ?? r.exit)));
   return reply.value;
 }
@@ -402,22 +432,35 @@ async function verify(opts) {
       const issues = [];
       async function check(name, fn) {
         try { await fn(); }
-        catch (error) { const detail = reason(error); log(name, { error: detail }); issues.push(name + ' ' + detail); }
+        catch (error) {
+          const detail = { status: error.blocked ? '受阻' : '失败', error: reason(error) };
+          log(name, detail);
+          issues.push({ name, ...detail });
+        }
       }
       await check('Gatekeeper', () => checkedCommand(log, '/usr/sbin/spctl', ['--assess', '--verbose=4', '--type', 'execute', appBundle]));
       await check('签名信息', () => checkedCommand(log, '/usr/bin/codesign', ['-dvv', appBundle]));
+      log('包内 Electron 签名核验', command('/usr/bin/codesign', ['--verify', '--deep', '--strict',
+        path.join(contents, 'Frameworks/Electron.app')]));
       manifestCheck(log);
       state.verified = true;
-      await check('外层入口', () => observeLauncher(log, state.scratch));
-      await check('生产窗口就绪', () => smoke(log));
-      await check('中文页面', async () => log('实际窗口 DOM', await worker('window', state, log)));
+      const session = command('/bin/launchctl', ['print', 'gui/' + process.getuid()], { stdio: ['ignore', 'ignore', 'pipe'] });
+      log('窗口 GUI 会话', { exit: session.exit, signal: session.signal });
+      if (session.exit === 0) {
+        await check('外层入口', () => observeLauncher(log, state.scratch));
+        await check('生产窗口就绪', () => smoke(log));
+        await check('中文页面', async () => log('实际窗口 DOM', await worker('window', state, log)));
+      } else {
+        issues.push({ name: '外层入口、生产窗口及中文页面', status: '受阻', error: '无法访问当前用户的 GUI 会话' });
+      }
       await check('创建合成案件', async () => {
         const result = await worker('create', state, log);
         ensure(typeof result?.workspaceId === 'string' && result.workspaceId.length, '新建案件未返回 workspaceId');
         state.workspaceId = result.workspaceId;
         log('新建案件', result);
       });
-      ensure(!issues.length, issues.join('；'));
+      if (issues.length) return { status: issues.some(issue => issue.status === '失败') ? '失败' : '受阻',
+        observation: issues.map(issue => issue.name + ' ' + issue.status + ' ' + issue.error).join('；') };
       return '已安装并弹出映像，系统评估、包清单、外层窗口、生产页面及合成案件创建通过。';
     });
     const noCase = state.verified ? '第 2 项未能创建可重开的合成案件' : '未取得已安装并通过清单校验的应用';
@@ -460,7 +503,7 @@ async function installedCaseApi(appRoot, evidence) {
     'WorkspaceStore', 'nativeCaseChannel', 'nativeReleaseChannel', 'importSelected', 'listImports',
     'MineruService', 'MineruOcrService', 'DocumentRoutingService', 'NativePathBroker', 'RouteRecordStore',
     'canonicalJson', 'decisionTrailDigest', 'reviewContextDigest', 'readinessPreviewDigest',
-    'sensitiveCategoryCatalog', 'runReleaseAuditVerify',
+    'sensitiveCategoryCatalog', 'runReleaseAuditVerify', 'mineruDiagnosticPayloadSchema',
   ];
   const { registerHooks } = await import('node:module');
   // The packaged backend shares a chunk with the window. Node mode has no
@@ -496,14 +539,16 @@ async function openInstalledContext({ appRoot, workspaceRoot, scratch, workspace
   const store = new api.WorkspaceStore(workspaceRoot, version);
   const roots = { installRoot: appRoot, recoveryRoot: path.join(await fs.realpath(scratch), 'engine-recovery') };
   await fs.mkdir(roots.recoveryRoot, { recursive: true, mode: 0o700 });
-  const channel = api.nativeCaseChannel(store, { ...roots, scanTimeoutMs: 120000, collectSecret });
+  const scan = { onDiagnostic: undefined };
+  const channel = api.nativeCaseChannel(store, { ...roots, scanTimeoutMs: 120000, collectSecret,
+    onScanDiagnostic: (source, payload) => scan.onDiagnostic?.(source, payload) });
   const release = api.nativeReleaseChannel(store, channel, roots);
   const workspace = workspaceId ? await store.open(workspaceId) : null;
   if (workspace) {
     const switched = await channel.session.switchTo(workspaceId, { prepare: id => channel.controller.refresh(id) });
     if (!switched.ok) throw caseFailureAt('打开已登记案件', switched.code);
   }
-  return { api, store, channel, release, roots, workspace, workspaceId, evidence, profileWitnesses: new Map(), async close() {
+  return { api, store, channel, release, roots, workspace, workspaceId, evidence, scan, profileWitnesses: new Map(), async close() {
     if (!await channel.session.reclaimAll()) throw caseFailureAt('退出案件引擎', 'ISOLATION_REQUIRED');
   } };
 }
@@ -591,7 +636,27 @@ async function inspectWorkerProfile(directory, host, seen, evidence) {
   }
 }
 
-async function observeWorker(ctx, host, root, label, task) {
+function workerDiagnosticReporter(api, evidence, label, summary) {
+  const recorded = new Set();
+  return (source, payload) => {
+    if (!['main', 'native', 'worker'].includes(source)) return;
+    const parsed = api.mineruDiagnosticPayloadSchema.safeParse(payload);
+    if (!parsed.success) return;
+    const { phase, outcome, code, elapsedMs, pid, exitCode, stderrBytes, terminalState, errno, osError, count } = parsed.data;
+    // Keep each reached progress milestone, even if the native library dies before its next frame.
+    const percent = phase === 'worker-progress' && count >= 0 && count <= 100 ? count : null;
+    const event = [source, phase, outcome, code, percent].join('/');
+    if (recorded.has(event)) return;
+    recorded.add(event);
+    if (percent !== null) summary.lastProgressPercent = percent;
+    if (outcome === 'failed') summary.firstFailure ??= { source, phase, code };
+    if (phase === 'exited') Object.assign(summary, { exitCode, stderrBytes, terminalState });
+    evidence(label + ' / worker 诊断', { source, phase, outcome, code, elapsedMs, pid, exitCode, stderrBytes,
+      terminalState, errno, osError, count });
+  };
+}
+
+export async function observeWorker(ctx, host, root, label, task) {
   const seen = new Map();
   let done = false;
   const observer = (async () => {
@@ -601,13 +666,33 @@ async function observeWorker(ctx, host, root, label, task) {
     } while (!done);
   })();
   // Consume both outcomes even if one fails while the worker is still running.
-  const results = await Promise.allSettled([Promise.resolve().then(task).finally(() => { done = true; }), observer]);
+  const summary = {};
+  const note = workerDiagnosticReporter(ctx.api, ctx.evidence, label, summary);
+  if (host === 'SidecarHost') ctx.scan.onDiagnostic = note;
+  const results = await Promise.allSettled([Promise.resolve().then(() => task(note)).finally(() => {
+    done = true;
+    if (host === 'SidecarHost') ctx.scan.onDiagnostic = undefined;
+  }), observer]);
   await ctx.evidence(label + ' / 网络隔离取证', { host, observed: seen.size,
     denyNetwork: seen.size ? [...seen.values()].every(Boolean) : null });
-  const errors = results.filter(result => result.status === 'rejected').map(result => result.reason);
-  if (errors.length) {
-    await ctx.evidence(label + ' / 阶段失败', errors.map(error => ({ code: error.code ?? null, message: error.message })));
-    throw caseFailureAt(label, errors.map(error => error.code || error.message).join(', '));
+  if (results.some(result => result.status === 'rejected')) {
+    const failures = results.flatMap((result, index) => {
+      if (result.status === 'fulfilled') return [];
+      const parsed = ctx.api.mineruDiagnosticPayloadSchema.shape.code.safeParse(result.reason?.code);
+      return [{ stage: index === 0 ? 'operation' : 'profile-observer', code: parsed.success ? parsed.data ?? 'UNKNOWN_CODE' : 'UNKNOWN_CODE' }];
+    });
+    // Darwin's fixed early exits in mineru_worker.py. Other exits retain their numeric status.
+    if (host === 'MineruHost' && summary.terminalState === 'none' && summary.stderrBytes === 0) {
+      const stage = { 80: 'arguments', 81: 'first-request', 82: 'worker-main',
+        83: 'protocol-output', 84: 'control-input' }[summary.exitCode];
+      if (stage) summary.bootstrapStage = stage;
+    }
+    await ctx.evidence(label + ' / 阶段失败', { host, failures, worker: summary });
+    const error = caseFailureAt(label, failures[0].code);
+    if (summary.firstFailure) error.message += '，首个失败阶段 ' + summary.firstFailure.phase;
+    if (summary.exitCode != null) error.message += '，worker 退出码 ' + summary.exitCode;
+    if (summary.bootstrapStage) error.message += '（' + summary.bootstrapStage + '）';
+    throw error;
   }
   if ([...seen.values()].includes(false)) throw caseFailureAt(label, 'WORKER_PROFILE_WITHOUT_NETWORK_DENY');
   ctx.profileWitnesses.set(label, seen.size > 0);
@@ -682,7 +767,7 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   await evidence('开始 mineru.initialize', { materialId });
   try {
     const ready = await observeWorker(ctx, 'MineruHost', mineruRoot, 'mineru.initialize',
-      () => runtime.initialize({ timeoutMs: 150000 }));
+      onDiagnostic => runtime.initialize({ timeoutMs: 150000 }, { onDiagnostic }));
     await evidence('mineru.initialize', ready);
     if (ready.state !== 'ready' || ready.device !== 'cpu') throw caseFailureAt('mineru.initialize', 'NOT_READY');
   } finally { await runtime.close(); }
@@ -700,7 +785,7 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   if (routed?.sourceKind !== 'ocr' || routed.sourceSha256 !== material.sha256)
     throw caseFailureAt('读取 OCR 原始文本', 'SOURCE_BINDING_MISMATCH');
   const ocrText = routed.material.text;
-  await evidence('已核验的合成 OCR 片段', { jobId: routed.jobId, sample: ocrText.slice(0, 300) });
+  await evidence('已核验的合成 OCR 文本', { jobId: routed.jobId, characters: ocrText.length, sha256: caseHash(ocrText) });
 
   const current = await askCase(ctx, 'policy.get');
   const policy = await askCase(ctx, 'policy.set', { expectedPolicyDigest: current.policyDigest,
@@ -757,8 +842,8 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   const text = new TextDecoder('utf8', { fatal: true }).decode(exported);
   const checks = Object.entries(syntheticValues).map(([category, raw]) => {
     const hit = listing.rows.find(row => row.categoryId === category && row.text === raw);
-    return { category, syntheticValue: raw, recognized: ocrText.includes(raw),
-      detected: !!hit, originalAbsent: !text.includes(raw), replacement: hit?.suggestedToken ?? null,
+    return { category, recognized: ocrText.includes(raw),
+      detected: !!hit, originalAbsent: !text.includes(raw),
       replacementPresent: !!hit?.suggestedToken && text.includes(hit.suggestedToken) };
   });
   await evidence('导出逐项回读', { path: entry.path, sha256: entry.digest, checks });
@@ -797,11 +882,22 @@ async function runInstalledCase(options) {
 
 // This driver addresses the individual SecretPrompt PID. The input is on stdin,
 // so neither ps nor a command trace contains the test passphrase.
-const promptDriver = `
+export const promptDriver = `
 ObjC.import('Foundation');
 ObjC.import('ApplicationServices');
+ObjC.import('CoreGraphics');
 function run(args) {
+  if (typeof $.AXIsProcessTrusted !== 'function') throw Error('GUI_API_UNAVAILABLE AXIsProcessTrusted');
   if (!$.AXIsProcessTrusted()) throw Error('AXIsProcessTrusted() = false');
+  if (args[1] === 'confirm') {
+    if (typeof $.CGPreflightPostEventAccess !== 'function') {
+      try { ObjC.bindFunction('CGPreflightPostEventAccess', ['bool', []]); }
+      catch { throw Error('GUI_API_UNAVAILABLE CGPreflightPostEventAccess'); }
+    }
+    if (typeof $.CGPreflightPostEventAccess !== 'function' || typeof $.CGEventCreateKeyboardEvent !== 'function' ||
+        typeof $.CGEventPostToPid !== 'function') throw Error('GUI_API_UNAVAILABLE CoreGraphics key events');
+    if (!$.CGPreflightPostEventAccess()) throw Error('CGPreflightPostEventAccess() = false');
+  }
   const events = Application('System Events');
   const target = events.applicationProcesses.whose({unixId: Number(args[0])})[0];
   for (let i = 0; i < 60; i++) {
@@ -825,7 +921,6 @@ function run(args) {
     const text = ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding));
     // The NSSecureTextField may forbid AXValue writes. Send key events only
     // to this helper's PID. Its own NSAlert makes the field first responder.
-    if (!$.CGPreflightPostEventAccess()) throw Error('CGPreflightPostEventAccess() = false');
     const keys = {a:0,b:11,c:8,d:2,e:14,f:3,0:29,1:18,2:19,3:20,4:21,5:23,6:22,7:26,8:28,9:25};
     for (const c of text) {
       for (const down of [true, false]) {
@@ -890,7 +985,7 @@ async function drivePrompt(helper, action, secret, evidence) {
     if (startError) throw startError;
     if (driver.exit !== 0) {
       const reason = diagnostic.driver.stderr || driver.error || 'osascript exit ' + driver.exit;
-      const denied = /(?:AXIsProcessTrusted|CGPreflightPostEventAccess)\(\) = false|assistive access|not allowed|not authorized|accessibility|辅助功能|不允许|-1743|-25211|-10004/iu.test(reason);
+      const denied = /GUI_API_UNAVAILABLE|(?:AXIsProcessTrusted|CGPreflightPostEventAccess)\(\) = false|assistive access|not allowed|not authorized|accessibility|辅助功能|不允许|-1743|-25211|-10004/iu.test(reason);
       const driverTimeout = /ETIMEDOUT|-1712/u.test([driver.error, reason].join(' '));
       throw vaultProblem(reason, denied || driverTimeout);
     }
@@ -945,8 +1040,9 @@ async function importVaultText(ctx, directory) {
   const policy = await askCase(ctx, 'policy.set', { expectedPolicyDigest: current.policyDigest,
     clientToken: crypto.randomUUID(), policy: { policyVersion: ctx.api.sensitiveCategoryCatalog.policyVersion,
       enabled: ['phone', 'email'] } });
-  await askCase(ctx, 'scan.run', { materialIds: [material.materialId], policyDigest: policy.policyDigest,
-    timeoutMs: 120000, clientToken: crypto.randomUUID() });
+  await observeWorker(ctx, 'SidecarHost', ctx.roots.recoveryRoot, 'scan.run',
+    () => askCase(ctx, 'scan.run', { materialIds: [material.materialId], policyDigest: policy.policyDigest,
+      timeoutMs: 120000, clientToken: crypto.randomUUID() }));
   const scanned = await askCase(ctx, 'scan.receipt');
   checkVault(scanned.receipt && !scanned.stale, 'VAULT_FIXTURE_SCAN_RECEIPT_MISSING');
   await askCase(ctx, 'resolve.run', { scanReceiptDigest: caseHash(ctx.api.canonicalJson(scanned.receipt)),

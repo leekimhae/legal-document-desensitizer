@@ -36,6 +36,8 @@ test('macOS build, acceptance, real-bundle verification and DMG upload run in or
     '.runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py',
     'node tools/macos/build-macos-app.mjs --arch "$ARCH"',
     'node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real',
+    'MACOS_TEST_INSTALL_ROOT="$PWD/build/macos/法律文书脱敏助手.app/Contents/Resources/app"',
+    'node --test --test-name-pattern="packaged MineruHost" tests/product/macos-sidecar-path-contract.test.mjs',
     'bash tools/macos/build-macos-dmg.sh --app "build/macos/法律文书脱敏助手.app"',
     'actions/upload-artifact@v4',
     'releases/macos/*.dmg',

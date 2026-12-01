@@ -48,6 +48,17 @@ test('MinerU close cancels the active job and waits for its cleanup',async()=>{
   const s=setup(),result=s.service.initialize({});result.catch(()=>{});const h=await running(s);
   await s.service.close();await assert.rejects(result,{code:'CANCELLED'});assert.equal(h.sent.at(-1).type,'host.cleanup');
 });
+test('initialize reports an early worker exit without exposing worker output', async () => {
+  const s = setup(), events = [];
+  const work = s.service.initialize({}, { onDiagnostic: (source, payload) => events.push({ source, ...payload }) });
+  const host = await running(s);
+  host.exit(134);
+  await assert.rejects(work, { code: 'TRANSPORT_ERROR' });
+  const exit = events.find(event => event.source === 'main' && event.phase === 'exited');
+  assert.equal(exit?.exitCode, 134);
+  assert.equal(exit?.terminalState, 'none');
+  assert.equal(exit?.stderrBytes, 0);
+});
 test('a clean model error remains normalized and does not disable subsequent jobs',async()=>{
   const s=setup(),result=s.service.initialize({});result.catch(()=>{});const h=await running(s);
   h.error('MODEL_LOAD_FAILED');h.exit(2);await assert.rejects(result,{code:'MODEL_LOAD_FAILED'});

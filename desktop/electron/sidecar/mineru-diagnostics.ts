@@ -4,7 +4,7 @@ import { performance } from 'node:perf_hooks';
 import { z } from 'zod';
 import { ERROR_MESSAGES, uuidSchema } from '../../shared/ipc-contract.ts';
 
-const phases = ['main-start', 'main-grant', 'main-bind-output', 'prepare-sent', 'native-intent', 'native-runtime', 'native-runtime-acl', 'prepared', 'grant-applied', 'run-sent', 'started', 'worker-job-check', 'worker-runtime', 'worker-network-denial', 'worker-model-load', 'worker-progress', 'native-failure', 'exited', 'revoke', 'native-cleanup', 'cleaned', 'host-close', 'fault', 'abort', 'final'] as const;
+const phases = ['main-start', 'main-scan-input', 'main-grant', 'main-bind-output', 'prepare-sent', 'native-intent', 'native-runtime', 'native-runtime-acl', 'prepared', 'grant-applied', 'run-sent', 'started', 'worker-job-check', 'worker-runtime', 'worker-network-denial', 'worker-model-load', 'worker-progress', 'native-failure', 'exited', 'revoke', 'native-cleanup', 'cleaned', 'host-close', 'fault', 'abort', 'final'] as const;
 const outcomes = ['started', 'passed', 'failed', 'observed'] as const;
 const hostCodes = ['UNKNOWN_CODE', 'HOST_NATIVE', 'HOST_INTEGRITY', 'HOST_PROTOCOL', 'HOST_PATH', 'HOST_PATH_OPEN', 'HOST_PATH_LINK', 'HOST_PATH_ID', 'HOST_COLLISION', 'HOST_BUSY', 'HOST_STATE', 'HOST_PROFILE', 'HOST_PROFILE_PATH', 'HOST_RUNTIME', 'HOST_CLEANUP', 'HOST_IO', 'HOST_PIPE', 'HOST_REAP', 'HOST_WORKER_EXIT'] as const;
 type DiagnosticCode = keyof typeof ERROR_MESSAGES | typeof hostCodes[number];

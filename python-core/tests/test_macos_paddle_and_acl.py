@@ -14,8 +14,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).absolute().parents[1]))
 from desensitizer_core import paddle_adapter as paddle
+from desensitizer_core import mineru_worker
 from desensitizer_core import sidecar_worker
 from desensitizer_core.publish import windows_acl as acl
+from desensitizer_core.sensitive import checked_io
 
 
 SANDBOX = 'darwin-sandbox-0123456789abcdef'
@@ -70,8 +72,94 @@ class DarwinWorkerDirectoryTests(unittest.TestCase):
             del os.environ['CASE_REDACTOR_SANDBOX_ID']
             self.assertEqual(sidecar_worker._job_directory(), self.job)
 
+    def test_scan_authenticates_root_without_opening_it_for_directory_data(self):
+        info = self.root.stat()
+        root_identity = f'{info.st_dev:08x}:{info.st_ino:016x}'
+        params = {'inputPath': str(self.root), 'inputIdentity': root_identity,
+                  'outputPath': str(self.job), 'outputDirectoryIdentity': 'job-identity'}
+
+        def open_job_only(path, identity, directory):
+            self.assertEqual((path, identity, directory), (self.job, 'job-identity', True))
+            return os.open(os.devnull, os.O_RDONLY)
+
+        with patch.object(sidecar_worker, '_open_verified', side_effect=open_job_only):
+            self.assertEqual(sidecar_worker._case_inputs({'params': params}, self.job), (self.root, self.job))
+            params['inputIdentity'] = '00000000:0000000000000000'
+            with self.assertRaises(sidecar_worker.WorkerError):
+                sidecar_worker._case_inputs({'params': params}, self.job)
+
 
 class DarwinSandboxTests(unittest.TestCase):
+    def test_mineru_boot_failures_have_bounded_stage_codes(self):
+        from io import BytesIO
+        for platform, expected in [('darwin', (80, 81, 83, 84)), ('win32', (2, 2, 2, 2))]:
+            with self.subTest(platform=platform), patch.object(sys, 'platform', platform):
+                self.assertEqual(mineru_worker.run_worker(BytesIO(b''), BytesIO()), expected[1])
+                with patch.object(sys, 'argv', ['mineru_worker.py', 'extra']), \
+                        patch.object(mineru_worker, 'redirect_standard_output', return_value=os.dup(1)):
+                    self.assertEqual(mineru_worker.main(), expected[0])
+                with patch.object(mineru_worker, 'redirect_standard_output', side_effect=OSError):
+                    self.assertEqual(mineru_worker.main(), expected[2])
+                with patch.object(sys, 'argv', ['mineru_worker.py']), \
+                        patch.object(mineru_worker, 'redirect_standard_output', return_value=os.dup(1)), \
+                        patch.object(os, 'dup', side_effect=OSError), \
+                        patch.object(mineru_worker, 'WindowsPipeReader', side_effect=OSError):
+                    self.assertEqual(mineru_worker.main(), expected[3])
+
+    def test_staged_paddle_cpu_probe_needs_no_child_process(self):
+        import ast
+        import platform
+        import runpy
+        from importlib.metadata import distribution
+
+        repo = Path(__file__).absolute().parents[2]
+        patcher = runpy.run_path(str(repo / 'tools/macos/patch-paddle-avx-probe.py'))
+        if sys.platform == 'darwin':
+            core = distribution('paddlepaddle').locate_file('paddle/base/core.py')
+            source = Path(core).read_text(encoding='utf-8')
+        else:
+            core = repo / '.runtime/paddleocr-cpu/python/Lib/site-packages/paddle/base/core.py'
+            if not core.is_file():
+                self.skipTest('requires the pinned Paddle CPU module')
+            original = core.read_text(encoding='utf-8')
+            source = patcher['patch_source'](original)
+            with self.assertRaises(ValueError):
+                patcher['patch_source'](original.replace('sysctl machdep.cpu.features', 'unexpected probe'))
+        probe = next(node for node in ast.parse(source).body if getattr(node, 'name', None) == 'avx_supported')
+        scope = {'platform': platform, 'os': os, 'sys': sys}
+        exec(compile(ast.Module([probe], []), 'core.py', 'exec'), scope)
+        with patch.object(platform, 'system', return_value='Darwin'), \
+                patch('subprocess.Popen', side_effect=AssertionError('unexpected subprocess')) as spawn, \
+                patch.object(ctypes, 'CDLL') as library:
+            with patch.object(platform, 'machine', return_value='arm64'):
+                self.assertFalse(scope['avx_supported']())
+                library.assert_not_called()
+            with patch.object(platform, 'machine', return_value='x86_64'):
+                def query(name, value, size, new_value, new_size):
+                    self.assertEqual((name, new_value, new_size), (b'hw.optional.avx1_0', None, 0))
+                    ctypes.cast(value, ctypes.POINTER(ctypes.c_int))[0] = 1
+                    return 0
+                library.return_value.sysctlbyname.side_effect = query
+                self.assertTrue(scope['avx_supported']())
+            spawn.assert_not_called()
+
+    def test_posix_directory_pin_checks_the_open_descriptor_identity(self):
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+            path = str(Path(directory).resolve())
+            info = os.stat(path)
+            identity = f'{info.st_dev:08x}:{info.st_ino:016x}'
+            if os.name == 'nt':
+                # Windows cannot open a directory with POSIX os.open flags.
+                stack.enter_context(patch.object(os, 'name', 'posix'))
+                stack.enter_context(patch.object(os, 'open', return_value=73))
+                stack.enter_context(patch.object(os, 'fstat', return_value=info))
+                stack.enter_context(patch.object(os, 'close'))
+            with checked_io.pinned_directory(path, expected_identity=identity) as pinned:
+                self.assertEqual(pinned, identity)
+            with self.assertRaises(OSError):
+                with checked_io.pinned_directory(path, expected_identity='00000000:0000000000000000'):
+                    self.fail('an incorrect directory identity reached the caller')
+
     def test_ocr_requires_all_four_isolation_checks(self):
         cases = [
             (SANDBOX, '1', 501, True, True),

@@ -5,11 +5,11 @@ import { plainDirectory } from '../workspace/layout.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { mineruReadySchema, sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { NativeHostTransport, hostEventSchema, type HostTransport } from './host-transport.ts';
-import { SidecarError, superviseConversation } from './supervisor.ts';
+import { SidecarError, superviseConversation, type WorkerDiagnosticObserver } from './supervisor.ts';
 import { recoverNativeHost } from './recovery.ts';
 
 const inputSchema=z.strictObject({timeoutMs:z.number().int().min(1).max(840000).default(300000)});
-type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void};
+type Options={signal?:AbortSignal;onProgress?:(stage:string,percent:number)=>void;onDiagnostic?:WorkerDiagnosticObserver};
 const cleanFailures=new Set(['CANCELLED','TIMEOUT','MODEL_LOAD_FAILED','MEMORY_LIMIT','ISOLATION_REQUIRED','RUNTIME_INTEGRITY']);
 
 // Trusted Main-only initialization API. No case files or arbitrary model parameters.
@@ -62,7 +62,7 @@ export class MineruService {
     let integrityFailed=false;
     host.on('message',(raw:unknown)=>{const event=hostEventSchema.safeParse(raw);
       if(event.success&&event.data.event==='failed'&&event.data.code==='HOST_INTEGRITY')integrityFailed=true;});
-    const result=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,
+    const result=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,onDiagnostic:options.onDiagnostic,
       prepareTimeoutMs:600000,cleanupTimeoutMs:180000,onPrepared:async()=>{},onExited:async()=>{}});
     try{host.send({protocolVersion:1,type:'host.prepare',jobId:request.jobId,installRoot:this.installRoot,recoveryRoot:this.recoveryRoot});}
     catch{host.terminate();}

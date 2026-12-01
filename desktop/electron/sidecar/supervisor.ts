@@ -30,6 +30,8 @@ interface Hooks {
   onRecovery?:(message:Extract<SidecarMessage,{type:'recovery.state'}>)=>void;
 }
 
+export type WorkerDiagnosticObserver = NonNullable<Hooks['onDiagnostic']>;
+
 // Settle only after Python's entire Job tree, case grants, runtime grants and profile are gone.
 export function superviseConversation(host:HostTransport,input:SidecarRequest,hooks:Hooks):Promise<Terminal> {
   return new Promise((resolve,reject)=>{

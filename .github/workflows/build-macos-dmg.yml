@@ -196,16 +196,18 @@ jobs:
 
       - name: Run five-item real-machine DMG acceptance
         id: verify
+        env:
+          BUILD_RUN_ID: ${{ github.run_id }}
+          VERIFY_RUN_ID: ${{ github.run_id }}
+          ARTIFACT_ID: ${{ needs.build-macos.outputs.artifact_name }}
         run: |
           set +e
           mkdir -p "$RUNNER_TEMP/verify-report"
           node tools/macos/verify-macos-dmg-ci.mjs \
             --dmg "$RUNNER_TEMP/dmg-artifact/${{ needs.build-macos.outputs.dmg_name }}" \
             --expected-sha256 "${{ needs.build-macos.outputs.dmg_sha256 }}" \
-            --report-dir "$RUNNER_TEMP/verify-report" \
-            --build-run-id "${{ github.run_id }}" \
-            --verify-run-id "${{ github.run_id }}"
-          status=$?
+            --report-dir "$RUNNER_TEMP/verify-report" 2>&1 | tee "$RUNNER_TEMP/verify-report/runner.log"
+          status=${PIPESTATUS[0]}
           if [ -f "$RUNNER_TEMP/verify-report/summary.md" ]; then
             cat "$RUNNER_TEMP/verify-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -224,8 +226,8 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          if [ ! -f "$RUNNER_TEMP/verify-report/report.json" ] || [ ! -f "$RUNNER_TEMP/verify-report/summary.md" ]; then
-            echo "No report files to publish."
+          if [ ! -d "$RUNNER_TEMP/verify-report" ]; then
+            echo "No report directory to publish."
             exit 0
           fi
           work="$RUNNER_TEMP/evidence-branch"
@@ -242,11 +244,17 @@ jobs:
             git checkout -q --orphan ci/macos-dmg-acceptance
           fi
           mkdir -p "reports/run-${GITHUB_RUN_ID}" "latest"
-          cp "$RUNNER_TEMP/verify-report/report.json" "reports/run-${GITHUB_RUN_ID}/report.json"
-          cp "$RUNNER_TEMP/verify-report/summary.md" "reports/run-${GITHUB_RUN_ID}/summary.md"
-          cp "$RUNNER_TEMP/verify-report/report.json" "latest/report.json"
-          cp "$RUNNER_TEMP/verify-report/summary.md" "latest/summary.md"
+          for f in report.json summary.md runner.log; do
+            if [ -f "$RUNNER_TEMP/verify-report/$f" ]; then
+              cp "$RUNNER_TEMP/verify-report/$f" "reports/run-${GITHUB_RUN_ID}/$f"
+              cp "$RUNNER_TEMP/verify-report/$f" "latest/$f"
+            fi
+          done
           git add "reports/run-${GITHUB_RUN_ID}" "latest"
+          if git diff --cached --quiet; then
+            echo "No new files to publish."
+            exit 0
+          fi
           git commit -q -m "ci(macos): record DMG acceptance report for run ${GITHUB_RUN_ID}"
           git push -q origin HEAD:refs/heads/ci/macos-dmg-acceptance
         env:

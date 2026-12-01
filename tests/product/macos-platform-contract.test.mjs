@@ -227,11 +227,19 @@ test('real macOS SidecarHost returns core.status and reaps its worker before cle
   const input = { protocolVersion: 1, type: 'request', jobId: randomUUID(), caseId: randomUUID(),
     requestId: randomUUID(), method: 'core.status', params: {}, timeoutMs: 10000 };
   const events = [];
+  const stages = [];
   host.on('message', frame => { if (frame.type === 'host') events.push(frame); });
   const task = superviseConversation(host, input, { signal: t.signal, workingDirectory: dir,
+    onDiagnostic: (source, { phase, outcome, code, exitCode, stderrBytes }) => {
+      stages.push({ source, phase, outcome, code, exitCode, stderrBytes });
+    },
     onPrepared: async () => {}, onExited: async () => {}, prepareTimeoutMs: 10000, cleanupTimeoutMs: 10000 });
   host.send({ protocolVersion: 1, type: 'host.prepare', jobId: input.jobId, installRoot: root, recoveryRoot: dir });
-  const reply = await task;
+  const reply = await task.catch(error => {
+    t.diagnostic(JSON.stringify({ stages, events: events.map(({ event, code, exitCode, stderrBytes }) =>
+      ({ event, code, exitCode, stderrBytes })) }));
+    throw error;
+  });
   assert.deepEqual(reply.result, { core: 'ready' });
   assert.deepEqual(events.map(e => e.event), ['prepared', 'started', 'exited', 'cleaned']);
   assert.match(events[0].sid, /^darwin-sandbox-[a-f0-9]{16,64}$/u);

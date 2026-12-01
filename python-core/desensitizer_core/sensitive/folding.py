@@ -75,6 +75,7 @@ import sys
 sys.dont_write_bytecode = True
 
 from bisect import bisect_right
+import re
 
 FOLDING_VERSION = 'sensitive-folding-v1'
 
@@ -143,6 +144,7 @@ MIN_RUN_DIGITS = 4
 # 国家码前缀：折叠把「+86 138 0013 8000」读成「8613800138000」，若不管「+」，
 # 已写出的国家码会留在明文里（少了「+」仍指向同一个号码段）。折叠不越过它。
 LEAD_CHARS = frozenset('+')
+_FIELD_LABEL = re.compile(r'([A-Za-z]+)[ \t]*[:：]')
 
 
 def _pairs(entries):
@@ -255,6 +257,17 @@ def _run_fold(text, kinds, enabled):
     run_char = lambda char: _is_digit(char) or ('ocr' in enabled and char in OCR_DIGIT_MAP)
     characters, origin, out_kinds, gaps = [], [], [], []
     index, length = 0, len(text)
+
+    def continues_after_gap(position):
+        if position >= length or not run_char(text[position]):
+            return False
+        if _is_digit(text[position]):
+            return True
+        # A field label such as "ID:" starts a new field even though its "I"
+        # resembles a digit. A wrapped fragment such as "OOO" may still be zeros.
+        label = _FIELD_LABEL.match(text, position)
+        return label is None or all(char in OCR_DIGIT_MAP for char in label[1])
+
     pending = None
     while index < length:
         if not run_char(text[index]):
@@ -285,18 +298,18 @@ def _run_fold(text, kinds, enabled):
             # 至多一个分隔符，且它后面必须紧跟数字串字符：两个空格是列排版，
             # 空行是另一个区域，`|` 是表格单元格——它们都必须终止这一次折叠。
             if 'newline' in enabled and cursor + 1 < length and text[cursor:cursor + 2] == '\r\n' \
-                    and run_char(text[cursor + 2] if cursor + 2 < length else ''):
+                    and continues_after_gap(cursor + 2):
                 entries.append((None, cursor, 'newline'))
                 cursor += 2
                 continue
             single = text[cursor:cursor + 1]
             if 'newline' in enabled and single in ('\n', '\r') and cursor + 1 < length \
-                    and run_char(text[cursor + 1]):
+                    and continues_after_gap(cursor + 1):
                 entries.append((None, cursor, 'newline'))
                 cursor += 1
                 continue
             if 'space' in enabled and single in SEPARATOR_CHARS and cursor + 1 < length \
-                    and run_char(text[cursor + 1]):
+                    and continues_after_gap(cursor + 1):
                 entries.append((None, cursor, 'space'))
                 cursor += 1
                 continue

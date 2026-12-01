@@ -74,6 +74,24 @@ class PrepareV2(unittest.TestCase):
         self.assertFalse((self.target / 'manifest.json').exists())
         self.assertEqual(list(self.fx.root.iterdir()), [])
 
+    def test_darwin_plan_and_prepare_only_need_metadata_on_the_sealed_package(self):
+        def named_file(path, identity, directory=False):
+            if directory:
+                raise PermissionError('sealed package has a metadata-only anchor grant')
+            return fixture.checked_open(path, identity)
+
+        with patch.object(sys, 'platform', 'darwin'), patch.object(worker, '_open_verified', side_effect=named_file):
+            plan = worker._dispatch_publish(self.plan, self.fx.case)
+            prepared = worker._dispatch_publish(self.prepare, self.fx.case)
+            self.assertEqual(prepared['receipt'], plan['receipt'])
+            self.assertEqual((self.target / self.fx.doc_name).read_bytes(), self.fx.doc_body)
+            self.assertEqual((self.target / 'assets' / (self.fx.page_digest + '.png')).read_bytes(), fixture.PNG)
+            for request in (self.plan, self.prepare):
+                stale = copy.deepcopy(request)
+                stale['params']['safeText']['packageIdentity'] = '00000000:0000000000000000'
+                with self.assertRaisesRegex(worker.EngineError, 'SENSITIVE_RELEASE_PLAN_STALE'):
+                    worker._dispatch_publish(stale, self.fx.case)
+
     def test_prepare_rejects_external_or_nonempty_or_changed_candidate(self):
         cases = [({'path': str(self.fx.root), 'identity': fixture.identity(self.fx.root)}, False),
                  ({'path': str(self.target), 'identity': '00000000:0000000000000000'}, False),

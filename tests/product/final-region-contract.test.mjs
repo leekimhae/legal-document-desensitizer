@@ -23,6 +23,12 @@ test('real final mask plan matches the strict cross-language contract', {
   const plan = JSON.parse(run.stdout);
   assert.equal(finalRegionPlanSchema.safeParse(plan).success, true);
   assert.equal(await verifyFinalRegionPlanDigests(plan), true);
+  const staged = structuredClone(plan);
+  const page = staged.materials[0].pages[0];
+  Object.assign(page, { width: 2400, height: 1121 });
+  assert.equal(finalRegionPlanSchema.safeParse(staged).success, true);
+  page.width++;
+  assert.equal(finalRegionPlanSchema.safeParse(staged).success, false);
   const mutations = [
     (item) => { item.publishable = false; },
     (item) => { item.contextDigest = '0'.repeat(64); },

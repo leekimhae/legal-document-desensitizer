@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import {
   SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES,
-  SENSITIVE_REGION_MAX_SIDE, SENSITIVE_REGION_MAX_PIXELS,
+  SENSITIVE_REGION_MAX_SIDE,
   SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE,
 } from './region-contract.ts';
 import { SENSITIVE_RESOLUTION_VERSION, type CaseScanReceipt,
@@ -54,8 +54,9 @@ export const finalRegionPlanSchema = z.strictObject({
     if (documents.has(item.documentId)) issue('Duplicate document');
     documents.add(item.documentId);
     for (const [index, onePage] of item.pages.entries()) {
-      if (onePage.page !== index + 1 || onePage.width * onePage.height > SENSITIVE_REGION_MAX_PIXELS)
-        issue('Invalid page sequence or geometry');
+      // The worker paints one verified OCR file at a time. Its dimensions are
+      // bounded by the OCR side limit in the page schema above.
+      if (onePage.page !== index + 1) issue('Invalid page sequence');
       const blocks = new Set<string>();
       for (const oneBox of onePage.boxes) {
         const [left, top, right, bottom] = oneBox.bbox;

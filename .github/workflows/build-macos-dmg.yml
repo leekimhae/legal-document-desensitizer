@@ -145,6 +145,7 @@ jobs:
           echo "=== STEP: Run Mac acceptance tests ===" >> "$RUNNER_TEMP/build-trace.log"
           node --test tests/product/macos-platform-contract.test.mjs tests/product/macos-sidecar-path-contract.test.mjs 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
           .runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
+          .runtime/python/bin/python3 -I -B python-core/tests/test_scanned_region_publication.py 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
 
       - name: Assemble and verify the real app
         run: |

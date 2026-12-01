@@ -34,6 +34,7 @@ test('macOS build, acceptance, real-bundle verification and DMG upload run in or
     'bash tools/macos/prepare-macos-python.sh --arch "$ARCH"',
     'node --test tests/product/macos-platform-contract.test.mjs tests/product/macos-sidecar-path-contract.test.mjs',
     '.runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py',
+    '.runtime/python/bin/python3 -I -B python-core/tests/test_scanned_region_publication.py',
     'node tools/macos/build-macos-app.mjs --arch "$ARCH"',
     'node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real',
     'MACOS_TEST_INSTALL_ROOT="$PWD/build/macos/法律文书脱敏助手.app/Contents/Resources/app"',

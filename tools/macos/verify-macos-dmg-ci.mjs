@@ -86,6 +86,30 @@ function manifestCheck(log) {
   ensure(!synthetic && arch === 'arm64', '需要 arm64 实际安装包');
 }
 
+export function assessInstallation(issues, gatekeeper, signature, electronSignature) {
+  const passed = result => result.exit === 0 && !result.error && !result.signal;
+  const unsignedDiagnostic = (result, exit, message) => result.exit === exit && !result.error && !result.signal
+    && !result.stdout.trim() && result.stderr.trim() === appBundle + ': ' + message;
+  const unsigned = unsignedDiagnostic(gatekeeper, 3, 'rejected\nsource=no usable signature')
+    && unsignedDiagnostic(signature, 1, 'code object is not signed at all');
+  function outcome(name, result) {
+    if (passed(result)) return name + '通过';
+    return name + '失败（' + (result.error || result.signal || result.stderr.trim() || '退出码 ' + result.exit) + '）';
+  }
+  const installation = issues.some(issue => issue.status === '失败') ? '失败' : issues.length ? '受阻' : '通过';
+  const outer = unsigned ? '未签名' : passed(gatekeeper) && passed(signature) ? '通过' : '失败';
+  const inner = passed(electronSignature) ? '通过' : '失败';
+  const functionalSummary = issues.length ? issues.map(issue => issue.name + ' ' + issue.status + ' ' + issue.error).join('；')
+    : '安装、启动及建案通过（DMG 挂载、复制至 /Applications、弹出、包清单、外层入口和中文窗口均已验证）';
+  const outerSummary = unsigned ? '外层应用未做 Apple Developer ID 商业签名，Gatekeeper 拒绝（no usable signature），未取得公证通过证据'
+    : [outcome('Gatekeeper ', gatekeeper), outcome('外层签名信息读取', signature)].join('，');
+  return {
+    status: outer === '失败' || inner === '失败' ? '失败' : installation,
+    checks: { installation, outerSignature: outer, electronSignature: inner },
+    observation: [functionalSummary, outerSummary, outcome('包内 Electron 严格验签', electronSignature)].join('。'),
+  };
+}
+
 export const launcherWindowQuery = `
 ObjC.import('CoreGraphics');
 function run(args) {
@@ -438,10 +462,12 @@ async function verify(opts) {
           issues.push({ name, ...detail });
         }
       }
-      await check('Gatekeeper', () => checkedCommand(log, '/usr/sbin/spctl', ['--assess', '--verbose=4', '--type', 'execute', appBundle]));
-      await check('签名信息', () => checkedCommand(log, '/usr/bin/codesign', ['-dvv', appBundle]));
-      log('包内 Electron 签名核验', command('/usr/bin/codesign', ['--verify', '--deep', '--strict',
-        path.join(contents, 'Frameworks/Electron.app')]));
+      const gatekeeper = command('/usr/sbin/spctl', ['--assess', '--verbose=4', '--type', 'execute', appBundle]);
+      log('spctl', gatekeeper);
+      const signature = command('/usr/bin/codesign', ['-dvv', appBundle]);
+      log('codesign', signature);
+      const electronSignature = command('/usr/bin/codesign', ['--verify', '--deep', '--strict', path.join(contents, 'Frameworks/Electron.app')]);
+      log('包内 Electron 签名核验', electronSignature);
       manifestCheck(log);
       state.verified = true;
       const session = command('/bin/launchctl', ['print', 'gui/' + process.getuid()], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -459,9 +485,9 @@ async function verify(opts) {
         state.workspaceId = result.workspaceId;
         log('新建案件', result);
       });
-      if (issues.length) return { status: issues.some(issue => issue.status === '失败') ? '失败' : '受阻',
-        observation: issues.map(issue => issue.name + ' ' + issue.status + ' ' + issue.error).join('；') };
-      return '已安装并弹出映像，系统评估、包清单、外层窗口、生产页面及合成案件创建通过。';
+      const assessment = assessInstallation(issues, gatekeeper, signature, electronSignature);
+      log('安装功能与签名分项结果', assessment.checks);
+      return assessment;
     });
     const noCase = state.verified ? '第 2 项未能创建可重开的合成案件' : '未取得已安装并通过清单校验的应用';
     await item(3, async log => {
@@ -513,7 +539,8 @@ async function installedCaseApi(appRoot, evidence) {
     "const ui = new Proxy(deny, { get: deny, construct: deny, apply: deny }); " +
     "export { ui as app, ui as dialog, ui as clipboard, ui as BrowserWindow };";
   const hook = registerHooks({ resolve(specifier, context, next) {
-    if (specifier === 'electron' && context.parentURL === url && process.env.ELECTRON_RUN_AS_NODE === '1')
+    if (specifier === 'electron' && context.parentURL === url &&
+        (!process.versions.electron || process.env.ELECTRON_RUN_AS_NODE === '1'))
       return { url: 'data:text/javascript,' + encodeURIComponent(unavailableUi), shortCircuit: true };
     return next(specifier, context);
   }, load(specifier, context, next) {
@@ -570,6 +597,18 @@ function askCase(ctx, action, fields = {}) {
 
 const syntheticValues = Object.freeze({ name: '张测试', phone: '13800138000',
   id_card: '110105199001011232', email: 'ops@example.com' });
+
+export async function verifySyntheticExport(ocrText, rows, text, fileFacts, evidence) {
+  const checks = Object.entries(syntheticValues).map(([category, raw]) => {
+    const hit = rows.find(row => row.categoryId === category && row.text === raw);
+    return { category, recognized: ocrText.includes(raw),
+      detected: !!hit, originalAbsent: !text.includes(raw),
+      replacementPresent: !!hit?.suggestedToken && text.includes(hit.suggestedToken) };
+  });
+  await evidence('导出逐项回读', { ...fileFacts, checks });
+  if (!checks.every(item => item.recognized && item.detected && item.originalAbsent && item.replacementPresent))
+    throw caseFailureAt('导出字段对照', 'REPLACEMENT_NOT_VERIFIED');
+}
 
 async function createScannedFixture(appRoot, scratch) {
   const python = path.join(appRoot, '.runtime/python/bin/python3');
@@ -711,6 +750,18 @@ async function measurePrivatePath(target, label, expectedMode) {
       info.uid === process.getuid() && bits === expectedMode };
 }
 
+export async function verifyPublishedScanImage(root, entries, page) {
+  const assets = entries.filter(entry => entry.path.startsWith('assets/'));
+  const expected = 'assets/' + page.sha256 + '.png';
+  if (assets.length !== 1 || assets[0].path !== expected ||
+      assets[0].digest !== page.sha256 || assets[0].byteSize !== page.bytes)
+    throw caseFailureAt('发布扫描页回读', 'SAFE_IMAGE_MISMATCH');
+  const file = path.join(root, expected);
+  if (await hashFile(file) !== page.sha256 || (await fs.stat(file)).size !== page.bytes)
+    throw caseFailureAt('发布扫描页回读', 'SAFE_IMAGE_MISMATCH');
+  return file;
+}
+
 async function inspectCaseSnapshot(ctx) {
   const imported = await ctx.api.listImports(ctx.store, ctx.workspaceId);
   const { receipt, stale } = await askCase(ctx, 'scan.receipt');
@@ -798,13 +849,15 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   const scanned = await askCase(ctx, 'scan.receipt');
   if (!scanned.receipt || scanned.stale) throw caseFailureAt('sensitive.scan', 'NO_FRESH_RECEIPT');
   const scanDigest = caseHash(api.canonicalJson(scanned.receipt));
-  await evidence('sensitive.scan 已提交', { scanDigest });
+  await evidence('sensitive.scan 已提交', { scanDigest, enabledCategories: scanned.receipt.enabled });
   await askCase(ctx, 'resolve.run', { scanReceiptDigest: scanDigest, clientToken: crypto.randomUUID() });
   const listing = await askCase(ctx, 'review.list');
   const contextDigest = await api.reviewContextDigest(listing);
-  await evidence('识别与分组', { findings: listing.rows.length,
-    hits: Object.entries(syntheticValues).map(([category, raw]) => ({ category,
-      fromOcr: ocrText.includes(raw), identified: listing.rows.some(row => row.categoryId === category && row.text === raw) })) });
+  const hits = Object.entries(syntheticValues).map(([category, raw]) => ({ category,
+    fromOcr: ocrText.includes(raw), identified: listing.rows.some(row => row.categoryId === category && row.text === raw) }));
+  await evidence('识别与分组', { findings: listing.rows.length, hits });
+  if (!hits.every(hit => hit.fromOcr && hit.identified))
+    throw caseFailureAt('识别与分组', 'SYNTHETIC_FIELD_NOT_IDENTIFIED');
   for (const row of listing.rows) {
     const decisions = await askCase(ctx, 'decisions.state');
     await askCase(ctx, 'review.decide', { kind: 'confirm', rowId: row.rowId, actor: 'lawyer-1',
@@ -815,7 +868,22 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   await evidence('已提交复核决定', review.decision.stats);
   const finalPlan = await askCase(ctx, 'region.final-plan');
   if (!finalPlan.publishable) throw caseFailureAt('区域计划', 'REGION_PLAN_NOT_PUBLISHABLE');
-  await askCase(ctx, 'region.render', { planDigest: finalPlan.planDigest, clientToken: crypto.randomUUID() });
+  const [document] = finalPlan.materials;
+  if (finalPlan.materials.length !== 1 || document.documentId !== materialId || document.pages.length !== 1)
+    throw caseFailureAt('区域计划', 'SYNTHETIC_PAGE_NOT_BOUND');
+  const [page] = document.pages;
+  const covered = new Set(page.boxes.flatMap(box => box.rowIds));
+  if (!listing.rows.every(row => covered.has(row.rowId))) throw caseFailureAt('区域计划', 'FINDING_WITHOUT_BOX');
+  await evidence('区域计划', { width: page.width, height: page.height, boxCount: page.boxes.length, coveredRows: covered.size });
+  const rendered = await askCase(ctx, 'region.render', { planDigest: finalPlan.planDigest, clientToken: crypto.randomUUID() });
+  const [painted] = rendered.pages;
+  if (rendered.planDigest !== finalPlan.planDigest || rendered.pages.length !== 1 ||
+      painted.documentId !== materialId || painted.page !== page.page || painted.sourceSha256 !== page.imageSha256 ||
+      painted.width !== page.width || painted.height !== page.height || painted.boxCount !== page.boxes.length ||
+      painted.changedPixelCount < 1 || painted.outsideChangedPixelCount !== 0 || painted.sha256 === page.imageSha256)
+    throw caseFailureAt('区域渲染', 'SAFE_IMAGE_MISMATCH');
+  await evidence('区域渲染', { width: painted.width, height: painted.height, sha256: painted.sha256,
+    changedPixelCount: painted.changedPixelCount, outsideChangedPixelCount: painted.outsideChangedPixelCount });
   const preview = await askCase(ctx, 'review.preview');
   const expectedPreviewDigest = await api.readinessPreviewDigest(preview, finalPlan.contextDigest);
   if (!preview.publishable) throw caseFailureAt('复核预览', 'PREVIEW_NOT_PUBLISHABLE');
@@ -832,6 +900,8 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   if (caseHash(manifestBytes) !== published.current.manifestSha256) throw caseFailureAt('发布清单', 'DIGEST_MISMATCH');
   const manifest = JSON.parse(manifestBytes);
   if (manifest.releaseId !== plan.releaseId) throw caseFailureAt('发布清单', 'RELEASE_ID_MISMATCH');
+  const safeImage = await verifyPublishedScanImage(root, manifest.entries, painted);
+  await evidence('发布扫描页回读', { sha256: painted.sha256, bytes: painted.bytes });
   const documents = manifest.entries.filter(entry => /^documents\/[^/\\]+\.md$/u.test(entry.path));
   if (documents.length !== 1) throw caseFailureAt('读取发布文件', 'EXPECTED_ONE_EXPORTED_DOCUMENT');
   const entry = documents[0];
@@ -840,19 +910,10 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   if (exported.length !== entry.byteSize || caseHash(exported) !== entry.digest)
     throw caseFailureAt('读取发布文件', 'EXPORT_DIGEST_MISMATCH');
   const text = new TextDecoder('utf8', { fatal: true }).decode(exported);
-  const checks = Object.entries(syntheticValues).map(([category, raw]) => {
-    const hit = listing.rows.find(row => row.categoryId === category && row.text === raw);
-    return { category, recognized: ocrText.includes(raw),
-      detected: !!hit, originalAbsent: !text.includes(raw),
-      replacementPresent: !!hit?.suggestedToken && text.includes(hit.suggestedToken) };
-  });
-  await evidence('导出逐项回读', { path: entry.path, sha256: entry.digest, checks });
   permissions.push(await measurePrivatePath(root, '本地发布版本目录', 0o700),
-    await measurePrivatePath(file, '导出文书', 0o600));
+    await measurePrivatePath(file, '导出文书', 0o600), await measurePrivatePath(safeImage, '导出扫描页', 0o600));
   await evidence('本地输出 POSIX 权限', permissions);
-  if (!checks.filter(item => item.category !== 'name' || item.detected)
-    .every(item => item.recognized && item.detected && item.originalAbsent && item.replacementPresent))
-    throw caseFailureAt('导出字段对照', 'REPLACEMENT_NOT_VERIFIED');
+  await verifySyntheticExport(ocrText, listing.rows, text, { path: entry.path, sha256: entry.digest }, evidence);
   if (permissions.some(item => !item.matches)) throw caseFailureAt('POSIX 权限', 'PRIVATE_MODE_OR_OWNER_MISMATCH');
   const unobservedProfiles = [...ctx.profileWitnesses].filter(([, seen]) => !seen).map(([stage]) => stage);
   if (unobservedProfiles.length) return { status: '受阻',
@@ -861,7 +922,7 @@ async function exerciseInstalledCase(ctx, appRoot, workspaceRoot, scratch) {
   return { workspaceId, materialId, findings: listing.rows.length, exportedDocumentSha256: entry.digest };
 }
 
-async function runInstalledCase(options) {
+export async function runInstalledCase(options) {
   const { mode, appRoot, scratch, workspaceRoot, evidence } = options;
   const ctx = await openInstalledContext(options);
   try {

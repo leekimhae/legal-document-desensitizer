@@ -91,6 +91,33 @@ class RegionFiles(unittest.TestCase):
         self.assertEqual(digest(output.read_bytes()), result['pages'][0]['sha256'])
         self.assertGreater(result['pages'][0]['changedPixelCount'], 0)
 
+    def test_staged_page_at_macos_fixture_resolution_keeps_its_original_pixels(self):
+        # PDFium rasterizes the 1500 x 700, 145 dpi acceptance PDF to this size.
+        width, height = 2400, 1121
+        blob = regions.encode_image(width, height, 3, b'\xff' * (width * height * 3))
+        source = self.index['pages'][0]
+        source.update(bytes=len(blob), sha256=digest(blob))
+        staging = self.job / 'region-input'
+        (staging / source['name']).write_bytes(blob)
+        page = self.index['materials'][0]['pages'][0]
+        page.update(width=width, height=height, imageSha256=digest(blob))
+        body = json.dumps(self.index, ensure_ascii=False).encode()
+        (staging / 'index.json').write_bytes(body)
+        reference = self.request['params']['input']
+        reference.update(indexSha256=digest(body), indexBytes=len(body))
+
+        with self.assertRaisesRegex(regions.PngError, 'too many pixels'):
+            regions.decode_image(blob)  # The in-memory preview has a smaller pixel budget.
+        plan = worker.case_region_final_plan(self.request, self.job)['receipt']
+        self.assertTrue(plan['publishable'])
+        reference['planDigest'] = plan['planDigest']
+        rendered = worker.case_region_render(self.request, self.job)['receipt']['pages'][0]
+        result = (self.job / 'region-output' / rendered['name']).read_bytes()
+        self.assertEqual(regions.read_dimensions(result), (width, height, 3))
+        self.assertEqual(digest(result), rendered['sha256'])
+        self.assertGreater(rendered['changedPixelCount'], 0)
+        self.assertEqual(rendered['outsideChangedPixelCount'], 0)
+
     def test_v1_and_missing_case_scope_are_refused(self):
         for field in ('version', 'caseDocuments'):
             changed = copy.deepcopy(self.index)

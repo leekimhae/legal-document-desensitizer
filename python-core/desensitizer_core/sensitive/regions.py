@@ -120,11 +120,13 @@ OCCLUSION_FILL = (0, 0, 0, 255)
 # `mineru_ocr.py`): 20 pages, 2400 pixels a side, 2000 blocks a page.  Restated
 # rather than imported so this stays a pure text layer with no loader for the OCR
 # worker; the acceptance compares the two declarations so they cannot drift in
-# silence.  `MAX_PIXELS` is this decoder's own bound, not the page contract's.
+# silence. Inline previews keep the smaller decoded-pixel budget. A staged
+# worker verifies and paints one OCR file at a time at its original resolution.
 MAX_PAGES = 20
 MAX_SIDE = 2400
 MAX_BLOCKS_PER_PAGE = 2000
 MAX_PIXELS = 1_000_000
+MAX_STAGED_PAGE_PIXELS = MAX_SIDE * MAX_SIDE
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
 MAX_OUTPUT_BYTES = 8 * 1024 * 1024
 MAX_TEXT = 1_000_000
@@ -225,7 +227,7 @@ def read_dimensions(blob):
     raise PngError('no IHDR')
 
 
-def decode_image(blob):
+def decode_image(blob, *, max_pixels=MAX_PIXELS):
     """`(width, height, channels, pixels)`, or a refusal.
 
     Every scanline's filter is undone against the line above, so a file this
@@ -247,14 +249,16 @@ def decode_image(blob):
     if header is None or not idat or not ended:
         raise PngError('missing chunk')
     width, height, channels = header
-    if width * height > MAX_PIXELS:
+    if width * height > max_pixels:
         raise PngError('too many pixels')
+    stride = width * channels
+    expected = height * (stride + 1)
     try:
-        raw = zlib.decompress(bytes(idat))
+        inflater = zlib.decompressobj()
+        raw = inflater.decompress(idat, expected + 1)
     except zlib.error:
         raise PngError('inflate') from None
-    stride = width * channels
-    if len(raw) != height * (stride + 1):
+    if len(raw) != expected or not inflater.eof:
         raise PngError('inflated length')
     pixels = bytearray(height * stride)
     prior = bytearray(stride)
@@ -401,6 +405,7 @@ def _materials(raw, *, verified_images=False, allow_empty=False):
     """
     if type(raw) not in (list, tuple) or (not raw and not allow_empty) or len(raw) > MAX_DOCUMENTS:
         raise RegionError()
+    max_pixels = MAX_STAGED_PAGE_PIXELS if verified_images else MAX_PIXELS
     prepared, seen = [], set()
     for entry in raw:
         if type(entry) is not dict or frozenset(entry) != frozenset(('documentId', 'text', 'pages')):
@@ -428,7 +433,7 @@ def _materials(raw, *, verified_images=False, allow_empty=False):
             if (type(number) is not int or number != index + 1
                     or type(width) is not int or type(height) is not int
                     or not 1 <= width <= MAX_SIDE or not 1 <= height <= MAX_SIDE
-                    or width * height > MAX_PIXELS):
+                    or width * height > max_pixels):
                 raise RegionError()
             if verified_images:
                 digest, channels = page['imageSha256'], page['channels']
@@ -711,7 +716,7 @@ def _fill_bytes(channels):
     return bytes(OCCLUSION_FILL) if channels == 4 else bytes(OCCLUSION_FILL[:3])
 
 
-def _decode_or_refuse(blob):
+def _decode_or_refuse(blob, max_pixels):
     """The pixels, or this layer's own refusal - never the reader's own exception.
 
     `PngError` is the codec's private vocabulary.  Letting it escape would make a
@@ -720,12 +725,12 @@ def _decode_or_refuse(blob):
     `INPUT_INVALID`.
     """
     try:
-        return decode_image(blob)
+        return decode_image(blob, max_pixels=max_pixels)
     except PngError:
         raise RegionError() from None
 
 
-def _paint(page, boxes):
+def _paint(page, boxes, *, max_pixels=MAX_PIXELS):
     """Cover the boxes on one page, then report what actually happened to it.
 
     The four pixel counts are the evidence, not decoration: a preview that says
@@ -733,19 +738,18 @@ def _paint(page, boxes):
     the claim this task exists to test.
     """
     blob = page['image']
+    width, height, channels, pixels = _decode_or_refuse(blob, max_pixels)
     if not boxes:
         # Nothing to paint: hand back the caller's own bytes.  Re-encoding would
         # "change" a page this layer was never asked to touch, and the pixel digest
         # is still computed, so that "no box, no change" is measured on the same
         # scale as its converse instead of being a null.
-        _, _, channels, pixels = _decode_or_refuse(blob)
         flat = pixel_digest(channels, pixels)
         return {'outputSha256': page['imageSha256'], 'bytes': len(blob),
                 'image': page['imageBase64'],
                 'boxCount': 0, 'boxPixelCount': 0, 'changedPixelCount': 0,
                 'filledPixelCount': 0, 'outsideChangedPixelCount': 0,
                 'inputPixelSha256': flat, 'outputPixelSha256': flat, 'reencoded': False}
-    width, height, channels, pixels = _decode_or_refuse(blob)
     if (width, height) != (page['width'], page['height']):
         raise RegionError()
     original = bytes(pixels)
@@ -985,7 +989,7 @@ def paint_final_page(page, blob, boxes):
     if (width, height, channels) != (page.get('width'), page.get('height'), page.get('channels')):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
     staged = dict(page, image=blob, imageBase64=base64.b64encode(blob).decode('ascii'))
-    painted = _paint(staged, boxes)
+    painted = _paint(staged, boxes, max_pixels=MAX_STAGED_PAGE_PIXELS)
     if painted['bytes'] > MAX_OUTPUT_BYTES:
         raise RegionError('SENSITIVE_REGION_INPUT_INVALID')
     return painted

@@ -26,6 +26,7 @@ they are stated as boundaries rather than as examples:
   enshrine a claim the engine cannot keep.
 """
 import ast
+import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -124,6 +125,29 @@ class FoldTests(unittest.TestCase):
         # Windows-authored scans deliver CRLF, and a CRLF is one line break, not
         # a break plus a blank line.
         self.assertEqual(self.f.project('138\r\n0013').text, '1380013')
+
+    def test_macos_scan_keeps_mobile_before_english_field_label(self):
+        # Exact four OCR blocks from the synthetic scan in run 46714236190.
+        text = '姓名：张测试\nMobile：13800138000\nID:110105199001011232\nEmail: ops@example.com'
+        self.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(),
+                         '684ceef5e817130dc6182d36b508a573761cf082482691267316a885830788df')
+        values = {'name': '张测试', 'phone': '13800138000',
+                  'id_card': '110105199001011232', 'email': 'ops@example.com'}
+        receipt = self.sensitive.scan(text, {'policyVersion': self.sensitive.POLICY_VERSION,
+                                             'enabled': list(values)})
+        self.assertEqual([(row['categoryId'], text[row['start']:row['end']])
+                          for row in receipt['findings']], list(values.items()))
+        redacted = self.sensitive.redacted_text(text, receipt)
+        for row in receipt['findings']:
+            self.assertNotIn(values[row['categoryId']], redacted)
+            self.assertIn(row['suggestedToken'], redacted)
+        for separator in (' ', '\r\n', '\n'):
+            with self.subTest(separator=separator):
+                line = '13800138000' + separator + 'ID:'
+                self.assertEqual(self.f.project(line).text, line)
+                # A wrapped OCR fragment can itself consist only of confused digits.
+                self.assertEqual(self.f.project('13800138' + separator + 'OOO:').text,
+                                 '13800138000:')
 
     def test_the_country_code_prefix_travels_with_the_number(self):
         # Leaving `+86` in the clear would still point at the same number range,

@@ -74,7 +74,7 @@ class DarwinWorkerDirectoryTests(unittest.TestCase):
 
     def test_scan_authenticates_root_without_opening_it_for_directory_data(self):
         info = self.root.stat()
-        root_identity = f'{info.st_dev:08x}:{info.st_ino:016x}'
+        root_identity = f'{info.st_dev & 0xffffffff:08x}:{info.st_ino:016x}'
         params = {'inputPath': str(self.root), 'inputIdentity': root_identity,
                   'outputPath': str(self.job), 'outputDirectoryIdentity': 'job-identity'}
 

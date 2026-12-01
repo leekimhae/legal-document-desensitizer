@@ -549,6 +549,20 @@ def _open_verified(path, expected_identity, directory=False):
         raise
 
 
+def _verify_anchor_identity(path, expected_identity):
+    # Seatbelt grants anchor metadata only. Opening a directory O_RDONLY
+    # requests access to its entries; each source file has a separate grant.
+    if sys.platform == "darwin":
+        if not _same_path(path.resolve(strict=True), path):
+            raise WorkerError()
+        info = path.lstat()
+        _plain(info, directory=True)
+        if f"{info.st_dev & 0xffffffff:08x}:{info.st_ino:016x}" != expected_identity:
+            raise WorkerError()
+    else:
+        os.close(_open_verified(path, expected_identity, directory=True))
+
+
 # --------------------------------------------------------------------------
 # The case methods are bounded calculations over Main-supplied case inputs;
 # the ledger, the idempotency token and the container's four-element binding
@@ -570,18 +584,7 @@ def _case_inputs(request, cwd):
         raise WorkerError()
     directory = _open_verified(work, params["outputDirectoryIdentity"], True)
     os.close(directory)
-    if sys.platform == "darwin":
-        # A Seatbelt anchor permits metadata. O_RDONLY on a directory asks
-        # for its entries too; case methods only need this identity here.
-        if not _same_path(root.resolve(strict=True), root):
-            raise WorkerError()
-        info = root.lstat()
-        _plain(info, directory=True)
-        if f"{info.st_dev:08x}:{info.st_ino:016x}" != params["inputIdentity"]:
-            raise WorkerError()
-    else:
-        descriptor = _open_verified(root, params["inputIdentity"], True)
-        os.close(descriptor)
+    _verify_anchor_identity(root, params["inputIdentity"])
     return root, work
 
 
@@ -1568,8 +1571,7 @@ def _sealed_publish_plan(request, check=None, *, compare_expected=True):
     if any(item["bytes"] > atomic_release.MAX_FILE_BYTES for item in files + pages):
         raise EngineError(atomic_release.CODE_ENTRY_TOO_LARGE)
     try:
-        directory = _open_verified(package, params["safeText"]["packageIdentity"], True)
-        os.close(directory)
+        _verify_anchor_identity(package, params["safeText"]["packageIdentity"])
     except (OSError, WorkerError):
         raise EngineError("SENSITIVE_RELEASE_PLAN_STALE") from None
     materials = []

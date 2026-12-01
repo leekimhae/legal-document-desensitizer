@@ -187,3 +187,30 @@ test('Electron GUI 入口完成模块求值后才等待 ready，后台入口等�
   assert.equal(result.stdout.trim(), 'ready-work-complete');
   assert.match(workerEntrySource(false, url), /await installedWorkerEntry\(\)/u);
 });
+
+test('导出逐项要求四个合成原值来自 OCR、被识别、以复核代称替换', async () => {
+  const { verifySyntheticExport } = await import('../../tools/macos/verify-macos-dmg-ci.mjs');
+  const rows = [
+    { categoryId: 'name', text: '张测试', suggestedToken: '【姓名1】' },
+    { categoryId: 'phone', text: '13800138000', suggestedToken: '【电话1】' },
+    { categoryId: 'id_card', text: '110105199001011232', suggestedToken: '【身份证1】' },
+    { categoryId: 'email', text: 'ops@example.com', suggestedToken: '【邮箱1】' },
+  ];
+  const sourceText = rows.map(row => row.text).join('\n');
+  const exported = rows.map(row => row.suggestedToken).join('\n');
+  const evidence = [];
+  const verify = (ocrText, findings, text) => verifySyntheticExport(ocrText, findings, text, {},
+    (_stage, detail) => evidence.push(detail.checks));
+  await verify(sourceText, rows, exported);
+  for (const row of rows) {
+    for (const [reason, run] of [
+      ['recognized', () => verify(sourceText.replace(row.text, ''), rows, exported)],
+      ['detected', () => verify(sourceText, rows.filter(hit => hit !== row), exported)],
+      ['originalAbsent', () => verify(sourceText, rows, exported + row.text)],
+      ['replacementPresent', () => verify(sourceText, rows, exported.replace(row.suggestedToken, ''))],
+    ]) {
+      await assert.rejects(run, { code: 'REPLACEMENT_NOT_VERIFIED' });
+      assert.equal(evidence.at(-1).find(item => item.category === row.categoryId)[reason], false);
+    }
+  }
+});

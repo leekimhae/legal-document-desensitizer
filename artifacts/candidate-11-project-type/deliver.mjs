@@ -1,0 +1,25 @@
+// Replace only the authorized final ZIP after every check, with old-byte guard.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFile,copyFile,stat,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {digestFile} from '../../tools/portable/zip-write.mjs';
+const evidence=resolve('artifacts/candidate-11-project-type');
+const archive=join(evidence,'rebuilt-full.zip');
+const delivery=resolve('releases/candidate-11/PaddleOCR-offline-candidate-11.zip');
+const old='4121d14ce2a83eda6285729920744eb3395cabd0b4feb775445760cc3a7eb935';
+const read=async name=>JSON.parse(await readFile(join(evidence,name),'utf8'));
+const verified=await read('zip-verification.json');
+assert.equal(digestFile(archive),verified.zipSha256);assert.equal((await stat(archive)).size,verified.zipBytes);
+assert.equal(verified.projectLayoutStyleRules.length,11);
+assert.equal((await read('extracted-self-check.json')).report.conclusion,'PORTABLE-SELF-CHECK-OK');
+assert.equal((await read('packaged-window/summary.json')).scrollHitTests,32);
+assert.equal((await read('packaged-window/behavior.json')).confirmations,2);
+assert.equal(digestFile(delivery),old,'Do not overwrite another worker/human package');
+assert.equal(digestFile(join(evidence,'previous-full.zip')),old);
+await copyFile(archive,delivery);
+const zipSha256=digestFile(delivery),zipBytes=(await stat(delivery)).size;
+assert.equal(zipSha256,verified.zipSha256);assert.equal(zipBytes,verified.zipBytes);
+const result={sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),archive,delivery,previousSha256:old,zipBytes,zipSha256,byteIdentityVerified:true,members:verified.members,verifiedPayloadMembers:verified.verifiedMembers,writtenAt:new Date().toISOString(),scope:'Only authorized final ZIP replaced; no release or case directory moved/renamed/archived'};
+await writeFile(join(evidence,'delivery-binding.json'),JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result,null,2));

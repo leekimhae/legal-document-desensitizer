@@ -1,0 +1,23 @@
+// Wait for the actual packaged Electron; require its structured success marker.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {digestFile} from '../../tools/portable/zip-write.mjs';
+const evidence=resolve('artifacts/candidate-11-project-type');
+const root=join(evidence,'新中文目录自检','CaseRedactor-Paddle');
+const env={...process.env,PATH:'C:\\Windows\\System32;C:\\Windows',ELECTRON_RUN_AS_NODE:'1'};
+for(const key of Object.keys(env))if(/^(PYTHON|NODE_|ELECTRON_RENDERER_URL|VIRTUAL_ENV|CONDA)/i.test(key))delete env[key];
+const child=spawn(join(root,'runtime/electron/electron.exe'),['tools/portable-start.mjs','--self-check'],{cwd:root,env,stdio:['ignore','pipe','pipe']});
+let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+const timer=setTimeout(()=>child.kill(),180000);
+const code=await new Promise((done,reject)=>{child.once('error',reject);child.once('close',done)});clearTimeout(timer);
+await writeFile(join(evidence,'logs/extracted-self-check.log'),stdout+'\nSTDERR\n'+stderr);
+assert.equal(code,0,stdout+'\n'+stderr);
+const marker=stdout.split(/\r?\n/).find(s=>s.startsWith('T09.3-SELF-CHECK '));
+assert.ok(marker,'GUI executable must emit structured self-check marker');
+const report=JSON.parse(marker.slice('T09.3-SELF-CHECK '.length));
+assert.equal(report.conclusion,'PORTABLE-SELF-CHECK-OK');assert.deepEqual(report.problems,[]);
+assert.equal(report.counts.missingEntries,0);assert.equal(report.counts.mismatchedEntries,0);
+await writeFile(join(evidence,'extracted-self-check.json'),JSON.stringify({archiveSha256:digestFile(join(evidence,'rebuilt-full.zip')),executable:'runtime/electron/electron.exe',args:['tools/portable-start.mjs','--self-check'],pathHasNoDevelopmentDirectories:true,scope:'Developer-machine extracted-runtime/email smoke only; not OCR, guest, firewall or formal acceptance',report},null,2)+'\n');
+console.log(report.conclusion,report.counts);

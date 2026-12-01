@@ -45,12 +45,35 @@
 - [最终生产构建与类型](logs/build-final.log)通过；[lint](logs/lint.log) 0 errors / 83 个既有 warnings；[IPC schema](logs/schema.log)19/19。构建机 Node26.13.1 / pnpm11.19.0；仓库期望Node24.19.0 warning保留。
 - [项目/IPC/renderer/导航等 82 项](logs/regression.log)通过。
 - [最终局部项目/打包/大文件 CRC 补测](logs/final-regression.log)14/15（其中5项为前述项目用例重跑），[生产实窗](logs/final-window.log)1/1通过，包含8组布局/字号、3组80字反馈、32次操作滚动命中和3次字号持久化。
-- 按不同用例合并 **92 项通过、另 1 项旧打包断言失败**，不称全套通过。失败的 `Paddle full profile selects only...` 构造已删除的 `markitdown_adapter.py / markitdown_runtime.py` 后仍要求旧源码排除，与前轮已移除死排除的 profile 不符；该测试、profile、walk 相对2b023a72[无修改](logs/unchanged-packaging-inputs.log)，没有为字体任务扩修或改绿旧断言。实际完整 ZIP 的载荷/安全排除另行实核，不以此合成旧断言替代。
+- 按不同用例合并 **92 项通过、另 1 项旧打包断言失败**，不称全套通过。失败的 `Paddle full profile selects only...` 构造已删除的 `markitdown_adapter.py / markitdown_runtime.py` 后仍要求旧源码排除，与前轮已移除死排除的 profile 不符；该测试、profile、walk 相对2b023a72[无修改（Git 原始字节 SHA 对照）](unchanged-packaging-inputs.json)，没有为字体任务扩修或改绿旧断言。实际完整 ZIP 的载荷/安全排除另行实核，不以此合成旧断言替代。
 - 首版仅调名称/卡片已实现两行，但1200×780两操作按钮仍堆成两行；据截图进一步微调按钮内容宽度与 padding，加入标准整卡/双按钮无需滚动断言后重新生产构建实跑通过。首版日志保留为 `logs/after-window.log`，最终以 `final-window/` 为准。
 
 ## 完整 Candidate 11 ZIP
 
-源/测试提交与最终字节绑定、包内样式、解压自检、包内实窗待本轮打包后填写；此处不提前宣称通过。
+源/测试本地提交 **`6ce76b785eec20ccb77fd74c86d5f573689528a0`**；之后仅本轮证据/文档收口，没有再次改产品或构建字节。
+
+沿原 full 流程重新构建 [`releases/candidate-11/PaddleOCR-offline-candidate-11.zip`](../../releases/candidate-11/PaddleOCR-offline-candidate-11.zip)：
+
+| 字段 | 最终实测 |
+|---|---|
+| ZIP 字节 | **481,541,650** |
+| SHA-256 | **`88b382afd463e56bbd8b692261dacb8838d8eec049fdb53704d40d51cfd7c6ec`** |
+| ZIP 成员 / 逐项已核载荷 | 16,540 / 16,539（清单自排除） |
+| 展开载荷字节 | 1,203,025,689 |
+| 实际载荷对当前源码/构建绑定 | 88 项 |
+| 实际 ZIP 样式守卫 | **11/11**（含12px标准、16/19px放大继承、列表/卡片inset、内容宽按钮） |
+| Paddle runtime / 模型文件 | 16,077 / 11，均对原锁，model revision未换 |
+
+[ZIP全成员/CRC/大小/SHA、源码/构建、模型和实际包内CSS核验](zip-verification.json)通过；完整包先解压到本轮新中文目录，以**包内 Electron→包内 Python**、仅系统 PATH、清除开发 Node/Python/renderer 环境变量实跑，强制等待进程退出并要求 `T09.3-SELF-CHECK` 结构化marker，结果 [PORTABLE-SELF-CHECK-OK](extracted-self-check.json)，16,539载荷缺失/不符0，Python3.12.10/v5 email引擎smoke正常。不是把GUI exe空输出当通过，不冒称OCR。
+
+又用实际 ZIP 解出的 **Electron / renderer / preload** 重新跑同一生产全布局和项目行为 **1/1通过**，8组布局/字号、32次按钮滚动命中、3次字号持久化与3组80字反馈均通过。包内标准字号两窄侧栏同样2行、两按钮同时可见；适配器边界不变，不冒称完整生产Main/客机验收。
+
+- [包内1200×780截图](packaged-window/screenshot-narrow-sidebar.png) / [包内1440×900截图](packaged-window/normal.png) / [包内特大](packaged-window/largest-font.png) / [包内长名滚动操作](packaged-window/largest-font-long-actions.png)
+- [包内紧凑实测汇总](packaged-window/summary.json) / [完整逐卡读数](packaged-window/measurements.json) / [包内行为回执](packaged-window/behavior.json) / [包内实窗日志](logs/packaged-window.log)
+- [full构建日志](logs/package.log) / [实际ZIP核验日志](logs/verify-zip.log) / [解压自检驱动](self-check.mjs)
+- [最终交付路径字节/SHA重新读取绑定](delivery-binding.json) / [最终源码提交、保护文件与门禁状态](final-state.json)
+
+替换前确认交付路径仍为接手 SHA `4121d14c…a7eb935`，保留本轮 `previous-full.zip` 字节副本；只覆盖授权的最终 ZIP 文件，没有移动/改名/归档发布或案件目录。最终路径和已核源归档字节/SHA一致，具体由[带旧摘要保护的交付脚本](deliver.mjs)写出绑定。
 
 ## 明确边界
 

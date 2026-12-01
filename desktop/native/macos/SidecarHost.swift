@@ -446,16 +446,25 @@ private final class Worker {
     }
 
     func stop() throws {
-        if pid > 0 && killpg(pid, SIGKILL) < 0 && errno != ESRCH { throw Fault.reap }
+        guard pid > 0 else { return }
+        if killpg(pid, SIGKILL) == 0 || errno == ESRCH { return }
+        // Darwin can report EPERM for a group containing only its zombie leader.
+        // waitid proves this is our exited child while its PID remains reserved.
+        // The caller must still reap it and prove the whole group disappeared.
+        if errno == EPERM, try leaderExited() { return }
+        throw Fault.reap
+    }
+
+    private func leaderExited() throws -> Bool {
+        var info = siginfo_t()
+        while waitid(P_PID, id_t(pid), &info, WEXITED | WNOHANG | WNOWAIT) != 0 {
+            if errno != EINTR { throw Fault.reap }
+        }
+        return info.si_pid == pid
     }
 
     func checkExit() throws {
-        guard pid > 0 else { return }
-        var info = siginfo_t()
-        guard waitid(P_PID, id_t(pid), &info, WEXITED | WNOHANG | WNOWAIT) == 0 else {
-            if errno == EINTR { return }; throw Fault.reap
-        }
-        guard info.si_pid == pid else { return }
+        guard pid > 0, try leaderExited() else { return }
         // Keep the leader waitable until killpg returns: the PGID cannot be
         // recycled underneath the kill. killpg takes a positive process group.
         try stop()

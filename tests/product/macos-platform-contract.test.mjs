@@ -244,6 +244,7 @@ test('real macOS SidecarHost returns core.status and reaps its worker before cle
   assert.deepEqual(events.map(e => e.event), ['prepared', 'started', 'exited', 'cleaned']);
   assert.match(events[0].sid, /^darwin-sandbox-[a-f0-9]{16,64}$/u);
   assert.equal(events[2].treeReaped, true);
+  assert.throws(() => process.kill(-events[1].pid, 0), { code: 'ESRCH' });
   assert.equal(events[2].exitCode, 0);
   assert.equal(events[2].stderrBytes, 0);
   assert.equal(events[3].runtimeAclRemoved && events[3].profileDeleted, true);

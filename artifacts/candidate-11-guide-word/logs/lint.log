@@ -1,0 +1,830 @@
+[WARN] Unsupported engine: wanted: {"node":"24.19.0"} (current: {"node":"v26.13.1","pnpm":"11.19.0"})
+$ oxlint desktop tools tests/product
+
+  ! eslint(no-useless-escape): Unnecessary escape character 'e'
+     ,-[tests/product/wb08-r4-p3-readiness.test.mjs:129:41]
+ 128 |     ["$processes['7100'].parentPid=3696", 'PARENT_DIFFERS'],
+ 129 |     ["$processes['7100'].exe='C:\foreign\electron.exe'", 'EXE_DIFFERS'],
+     :                                         ^^
+ 130 |     ["$processes['7100'].session=2", 'SESSION_DIFFERS'],
+     `----
+  help: Replace `\e` with `e`.
+
+  ! eslint(no-unused-vars): Variable 'resolve' is declared but never used. Unused variables should start with a '_'.
+   ,-[tests/product/fixtures/artifact-word-window.cjs:5:8]
+ 4 | const {mkdir, readFile, writeFile, mkdtemp} = require('node:fs/promises');
+ 5 | const {resolve, join, basename} = require('node:path');
+   :        ^^^|^^^
+   :           `-- 'resolve' is declared here
+ 6 | const {tmpdir} = require('node:os');
+   `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Variable 'basename' is declared but never used. Unused variables should start with a '_'.
+   ,-[tests/product/fixtures/artifact-word-window.cjs:5:23]
+ 4 | const {mkdir, readFile, writeFile, mkdtemp} = require('node:fs/promises');
+ 5 | const {resolve, join, basename} = require('node:path');
+   :                       ^^^^|^^^
+   :                           `-- 'basename' is declared here
+ 6 | const {tmpdir} = require('node:os');
+   `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-useless-fallback-in-spread): Empty fallbacks in spreads are unnecessary
+     ,-[tests/product/case-window-runner.test.mjs:281:48]
+ 280 |     { fixedPoint: true, startedAt: RUN_STARTED_AT, requiredChecks,
+ 281 |       verdict: { ...RUN11_VERDICT_WITH_RUN_ID, ...(verdictChange ?? {}) } });
+     :                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+ 282 | };
+     `----
+  help: Spreading falsy values in object literals won't add any unexpected properties, so it's unnecessary to add an empty object as fallback.
+
+  ! eslint(no-control-regex): Unexpected control characters
+     ,-[desktop/electron/release-ipc-acceptance.ts:220:43]
+ 219 |   for (const entry of manifest.entries) {
+ 220 |     assert.ok(/^(?:documents\/[^\\/:*?"<>|\x00-\x1f]+\.md|tables\/[^\\/:*?"<>|\x00-\x1f]+\.json|assets\/[^\\/:*?"<>|\x00-\x1f]+\.png|safety-report\.json|案件材料索引\.md)$/u.test(entry.path));
+     :                                           ^^|^ ^^|^                           ^^|^ ^^|^                             ^^|^ ^^|^
+     :                                             |    |                              |    |                                |    `-- 'U+001F' is a control character.
+     :                                             |    |                              |    |                                `-- 'U+0000' is a control character.
+     :                                             |    |                              |    `-- 'U+001F' is a control character.
+     :                                             |    |                              `-- 'U+0000' is a control character.
+     :                                             |    `-- 'U+001F' is a control character.
+     :                                             `-- 'U+0000' is a control character.
+ 221 |     const file = join(version, ...entry.path.split('/'));
+     `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+  ! unicorn(prefer-string-starts-ends-with): Prefer String#startsWith over a regex with a caret.
+     ,-[tests/product/case-engine-integration.test.mjs:456:47]
+ 455 |     `a round produced no engine answer: ${JSON.stringify(answers)}`);
+ 456 |   assert.deepEqual(answers.filter((answer) => /^HOST_/.test(answer.code ?? '')), [],
+     :                                               ^^^^^^^^^^^^^
+ 457 |     `a transport failure replaced the worker's answer: ${JSON.stringify(answers)}`);
+     `----
+
+  ! unicorn(prefer-string-starts-ends-with): Prefer String#startsWith over a regex with a caret.
+     ,-[tests/product/case-engine-integration.test.mjs:540:45]
+ 539 |     `a round reported a host failure: ${JSON.stringify(rounds)}`);
+ 540 |   assert.deepEqual(rounds.filter((round) => /^HOST_/.test(round.code ?? '')), [],
+     :                                             ^^^^^^^^^^^^^
+ 541 |     `a transport failure replaced the worker's answer: ${JSON.stringify(rounds)}`);
+     `----
+
+  ! eslint(no-unused-vars): Identifier 'caseErrorMessages' is imported but never used.
+    ,-[tests/product/case-engine-refusal-contract.test.mjs:31:24]
+ 30 | import {
+ 31 |   caseErrorCodeSchema, caseErrorMessages,
+    :                        ^^^^^^^^|^^^^^^^^
+    :                                `-- 'caseErrorMessages' is imported here
+ 32 | } from '../../desktop/shared/case-contract.ts';
+    `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Parameter 'entityId' is declared but never used. Unused parameters should start with a '_'.
+    ,-[tests/product/fixtures/wb08-ui-populated-browser.tsx:46:47]
+ 45 |   documents: clearedReceipt.documents.map(document => {
+ 46 |     const findings = document.findings.map(({ entityId, mentionId, ...finding }) => finding);
+    :                                               ^^^^|^^^
+    :                                                   `-- 'entityId' is declared here
+ 47 |     const byCategory: Record<string, number> = {};
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'mentionId' is declared but never used. Unused parameters should start with a '_'.
+    ,-[tests/product/fixtures/wb08-ui-populated-browser.tsx:46:57]
+ 45 |   documents: clearedReceipt.documents.map(document => {
+ 46 |     const findings = document.findings.map(({ entityId, mentionId, ...finding }) => finding);
+    :                                                         ^^^^|^^^^
+    :                                                             `-- 'mentionId' is declared here
+ 47 |     const byCategory: Record<string, number> = {};
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Variable 'routeOnly' is declared but never used. Unused variables should start with a '_'.
+    ,-[tools/wb01/design-probe.mjs:64:9]
+ 63 |   const routesOnly = { protocolVersion: 1, requestId: id, ok: true, workspace: { workspaceId: id, caseLabel: 'x', revision: 1, publication: 'unpublished' }, cancelled: false, routes: [] };
+ 64 |   const routeOnly = { protocolVersion: 1, requestId: id, ok: true, workspace: { workspaceId: id, caseLabel: 'x', revision: 1, publication: 'unpublished' }, cancelled: false, route: { workspaceId: id, materialId, mode: 'auto' } };
+    :         ^^^^|^^^^
+    :             `-- 'routeOnly' is declared here
+ 65 |   const crossTalk = workspaceRequestSchema.safeParse(routeInput).success && workspaceRequestSchema.safeParse(listInput).success
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-useless-escape): Unnecessary escape character '.'
+    ,-[tests/product/wb08-r4-round18-12-parse.test.mjs:83:76]
+ 82 |     Check $diag.cancelDisabled 1;Check $diag.parseDisabled 1
+ 83 |     if(($fault|ConvertTo-Json -Depth 6) -match '机密案名|private|sample\.txt|d797488a|停止本批解析'){throw 'case data in diagnostics'}
+    :                                                                        ^^
+ 84 | `));
+    `----
+  help: Replace `\.` with `.`.
+
+  ! eslint(no-control-regex): Unexpected control characters
+    ,-[desktop/electron/workspace/migration-coordinator.ts:26:24]
+ 25 | const relative = z.string().min(1).max(2048).refine(value => value.split('/').every(part=>
+ 26 |   part.length>0&&!/[\\:\x00-\x1f]/u.test(part)&&part!=='.'&&part!=='..'&&!/[. ]$/u.test(part)));
+    :                        ^^|^ ^^|^
+    :                          |    `-- 'U+001F' is a control character.
+    :                          `-- 'U+0000' is a control character.
+ 27 | const historyRow = z.strictObject({ domain:z.enum(['case','publication','publication-control']),relative,bytes:z.number().int().min(0).max(33554432),sha256:digest });
+    `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+  ! eslint(no-control-regex): Unexpected control characters
+    ,-[tools/verify-upstream-lock.mjs:37:32]
+ 36 |   if (typeof path !== 'string' || path.length === 0 || path.startsWith('/') || /^[A-Za-z]:/.test(path)) return false;
+ 37 |   if (path.includes('\\') || /[\u0000-\u001f\u007f]/.test(path)) return false;
+    :                                ^^^|^^ ^^^|^^
+    :                                   |      `-- 'U+001F' is a control character.
+    :                                   `-- 'U+0000' is a control character.
+ 38 |   const segments = path.split('/');
+    `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+  ! eslint(no-ex-assign): Do not assign to the exception parameter.
+      ,-[desktop/electron/case/case-controller.ts:2078:11]
+ 2077 |           if (task) { finishTask(task, 'cancelled', 'CANCELLED'); cancelledByNavigation = true; }
+ 2078 |           error = new CaseRefusal('FORBIDDEN');
+      :           ^^|^^
+      :             `-- this assignment destroys access to the caught exception
+ 2079 |         }
+      `----
+  help: Remove the assignment to the exception parameter, or refactor the code to use a different variable.
+  note: If code in a catch block assigns a value to the exception parameter, it becomes impossible to refer to the error. Since there is no alternative way to access to this data, assignment of the parameter is absolutely destructive.
+
+  ! eslint(no-unsafe-optional-chaining): Unsafe usage of optional chaining
+     ,-[desktop/electron/case-acceptance.ts:580:8]
+ 579 |     assert.equal(stored?.documents?.[0]?.textSha256,
+ 580 |       (scan.result?.documents as Array<{ textSha256?: string }>)[0]?.textSha256,
+     :        ^^^^^^^^^^^^^^^^^^^^^^
+ 581 |       'the receipt read back is not the receipt that was committed');
+     `----
+  help: If this short-circuits with 'undefined' the evaluation will throw TypeError
+
+  ! eslint(no-unsafe-optional-chaining): Unsafe usage of optional chaining
+     ,-[desktop/electron/case-acceptance.ts:878:21]
+ 877 |     assert.equal(expectedRows.ok, true, `review.list failed: ${JSON.stringify(expectedRows.error)}`);
+ 878 |     const wanted = (expectedRows.result?.rows as Array<{ rowId: string }>).map((row) => row.rowId);
+     :                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 879 |     assert.ok(wanted.length > 0, 'the prepared case has no rows, so there is nothing to show');
+     `----
+  help: If this short-circuits with 'undefined' the evaluation will throw TypeError
+
+  ! eslint(no-unsafe-optional-chaining): Unsafe usage of optional chaining
+      ,-[desktop/electron/case-acceptance.ts:1001:25]
+ 1000 |       } else expectedDigest = decisionTrailDigest({ records });
+ 1001 |       const firstRow = (expectedRows.result?.rows as Array<{ rowId: string }>)[0];
+      :                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 1002 |       const decided = await ask(review, write('review.decide', { kind: 'keep', rowId: firstRow.rowId,
+      `----
+  help: If this short-circuits with 'undefined' the evaluation will throw TypeError
+
+  ! eslint(no-unused-vars): Parameter 'text' is declared but never used. Unused parameters should start with a '_'.
+    ,-[tests/product/release-supplementary.test.mjs:23:78]
+ 22 |     [`.runtime/mineru-3.4.5-cpu/${name.replaceAll('-','_')}-${version}.dist-info/METADATA`]:`Metadata-Version: 2.1\nName: ${name}\nVersion: ${version}\n\n`,
+ 23 |     'references/mineru/supplemental-licenses.json':JSON.stringify(rows.map(({text,...r})=>r))};
+    :                                                                              ^^|^
+    :                                                                                `-- 'text' is declared here
+ 24 |   if(options.includeText!==false)files['references/mineru/'+path]=text;
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Variable 'markers' is declared but never used. Unused variables should start with a '_'.
+    ,-[tools/review/make-release-allowlist-fixtures.mjs:34:7]
+ 33 | 
+ 34 | const markers = [...RELEASE_PRIVATE_PREFIXES, ...RELEASE_PRIVATE_SUFFIXES,
+    :       ^^^|^^^
+    :          `-- 'markers' is declared here
+ 35 |   ...RELEASE_PRIVATE_TOKENS, ...RELEASE_PRIVATE_PARTS];
+    `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+     ,-[desktop/electron/case/session-registry.ts:100:27]
+  99 |   async reclaimAll(): Promise<boolean> {
+ 100 |     for (const member of [...this.#members.values()]) member.cancel();
+     :                           ^^^
+ 101 |     let reclaimed = true;
+     `----
+  help: `for…of` can iterate over iterable, it's unnecessary to convert to an array.
+
+  ! unicorn(no-useless-spread): `Promise.allSettled` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+    ,-[desktop/electron/release/release-access-controller.ts:49:47]
+ 48 |     const cleanup=(async()=>{
+ 49 |       const settled=await Promise.allSettled([...lease.pending]);
+    :                                               ^^^
+ 50 |       let failed=settled.some(item=>item.status==='rejected'&&['ISOLATION_REQUIRED','PATH_RECOVERY','INTERNAL_ERROR'].includes(codeOf(item.reason)));
+    `----
+  help: Consider removing the spread operator.
+
+  ! unicorn(no-useless-spread): `Promise.allSettled` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+    ,-[desktop/electron/release/release-access-controller.ts:69:33]
+ 68 |       for(const [id,lease]of leases)void retire(id,lease).catch(()=>{});
+ 69 |       await Promise.allSettled([...draining]);return !cleanupFailed&&leases.size===0&&creating===0;
+    :                                 ^^^
+ 70 |     },
+    `----
+  help: Consider removing the spread operator.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[desktop/electron/release/release-access-engine-session.ts:76:19]
+ 75 |       try { await grants.close(); } catch { failed = true; }
+ 76 |       if (failed) throw new SidecarError('ISOLATION_REQUIRED');
+    :                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 77 |     }
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+     ,-[desktop/electron/release/release-access-engine-session.ts:106:19]
+ 105 |       try { await grants.close(); } catch { failed = true; }
+ 106 |       if (failed) throw new SidecarError('ISOLATION_REQUIRED');
+     :                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 107 |     }
+     `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+     ,-[desktop/electron/release/release-access-engine-session.ts:177:19]
+ 176 |       try { await grants.close(); } catch { failed = true; }
+ 177 |       if (failed) throw new SidecarError('ISOLATION_REQUIRED');
+     :                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 178 |     }
+     `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unused-vars): Variable 'call' is declared but never used. Unused variables should start with a '_'.
+    ,-[tools/wb08/r10-preview-diagnostics.test.mjs:58:7]
+ 57 |   workspaceId: 'ec25eb29-32b4-4ff2-9e9a-3dba37b61349', action: 'review.final-preview' };
+ 58 | const call = value => finalPreview.buildFinalTextPreview(value.receipt, value.decision,
+    :       ^^|^
+    :         `-- 'call' is declared here
+ 59 |   value.manualDraft, value.caseDocuments);
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Type 'WorkspaceStore' is imported but never used.
+   ,-[desktop/electron/release/release-adoption-controller.ts:8:15]
+ 7 | import type { NativePathBroker } from '../paths/native-broker.ts';
+ 8 | import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+   :               ^^^^^^^|^^^^^^
+   :                      `-- 'WorkspaceStore' is imported here
+ 9 | import { SidecarError } from '../sidecar/supervisor.ts';
+   `----
+  help: Consider removing this import.
+
+  ! unicorn(no-useless-spread): `Promise.allSettled` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+    ,-[desktop/electron/release/release-recovery-controller.ts:89:33]
+ 88 |     async reclaim(): Promise<boolean> {
+ 89 |       await Promise.allSettled([...work]);
+    :                                 ^^^
+ 90 |       await retire();
+    `----
+  help: Consider removing the spread operator.
+
+  ! unicorn(no-useless-spread): `Promise.all` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+    ,-[desktop/electron/release/release-recovery-controller.ts:91:42]
+ 90 |       await retire();
+ 91 |       const results = await Promise.all([...retired]);
+    :                                          ^^^
+ 92 |       return results.every(Boolean) && !isolationFailed;
+    `----
+  help: Consider removing the spread operator.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[desktop/electron/release/release-recover-engine-session.ts:80:24]
+ 79 |     try { await broker.close(); } catch { cleanupFailed = true; }
+ 80 |     if (cleanupFailed) throw new SidecarError('ISOLATION_REQUIRED');
+    :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 81 |   }
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unused-vars): Identifier 'clientTokenSchema' is imported but never used.
+   ,-[desktop/shared/release-actions-contract.ts:4:10]
+ 3 | import { uuidSchema } from './ipc-contract.ts';
+ 4 | import { clientTokenSchema, caseWorkspaceIdSchema, digestSchema } from './case-contract.ts';
+   :          ^^^^^^^^|^^^^^^^^
+   :                  `-- 'clientTokenSchema' is imported here
+ 5 | import { SENSITIVE_SIGN_REVIEWER_PATTERN, SENSITIVE_RECOVERY_WARNING_FACTS,
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'caseWorkspaceIdSchema' is imported but never used.
+   ,-[desktop/shared/release-actions-contract.ts:4:29]
+ 3 | import { uuidSchema } from './ipc-contract.ts';
+ 4 | import { clientTokenSchema, caseWorkspaceIdSchema, digestSchema } from './case-contract.ts';
+   :                             ^^^^^^^^^^|^^^^^^^^^^
+   :                                       `-- 'caseWorkspaceIdSchema' is imported here
+ 5 | import { SENSITIVE_SIGN_REVIEWER_PATTERN, SENSITIVE_RECOVERY_WARNING_FACTS,
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-control-regex): Unexpected control characters
+     ,-[desktop/shared/release-actions-contract.ts:166:46]
+ 165 |   + 1 + RELEASE_RECOVER_OBJECT_MAX_CHARS;
+ 166 | const RECOVER_OBJECT_PATTERN = /^[^/\\:*?"<>|\u0000-\u001f]+$/;
+     :                                              ^^^|^^ ^^^|^^
+     :                                                 |      `-- 'U+001F' is a control character.
+     :                                                 `-- 'U+0000' is a control character.
+ 167 | export const releaseRecoverActionSchema = z.string().min(1).max(RELEASE_RECOVER_ACTION_MAX_CHARS)
+     `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+  ! eslint(no-unused-vars): Variable 'calls' is declared but never used. Unused variables should start with a '_'.
+     ,-[tests/product/wb08-p2-recorder-provider.test.mjs:785:9]
+ 784 |  assert.deepEqual(r.calls,Object.fromEntries(['Query','Owner','WindowApi','ProcessId','ParentProcessId','SessionId','CreationDate','ExecutablePath','CommandLine','ReturnValue','Domain','User'].map(key=>[key,1])));
+ 785 |  const {calls,...output}=r;assert.deepEqual(output,{pid:71,parent:90,account:'fixture\\user',birth:'2026-11-17T00:00:00.0000000Z',session:1,handle:0,visible:false,windowPid:0});safe(output);
+     :         ^^|^^
+     :           `-- 'calls' is declared here
+ 786 | });
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[desktop/electron/release/release-rollback-engine-session.ts:70:24]
+ 69 |     try { await broker.close(); } catch { cleanupFailed = true; }
+ 70 |     if (cleanupFailed) throw new SidecarError('ISOLATION_REQUIRED');
+    :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 71 |   }
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unused-vars): Variable 'DEFAULT_STATE' is declared but never used. Unused variables should start with a '_'.
+     ,-[tools/acceptance/run-refresh-remaining.mjs:99:7]
+  98 | const DEFAULT_LOGS = join(ROOT, '.runtime', 'refresh-remaining');
+  99 | const DEFAULT_STATE = join(DEFAULT_LOGS, 'state.json');
+     :       ^^^^^^|^^^^^^
+     :             `-- 'DEFAULT_STATE' is declared here
+ 100 | const DEFAULT_TIMEOUT_MS = 45 * 60 * 1000;
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+     ,-[desktop/electron/case/engine-session.ts:325:24]
+ 324 |     await broker.close();
+ 325 |     if (cleanupFailed) throw new EngineRefusal('ISOLATION_REQUIRED');
+     :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 326 |   }
+     `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! unicorn(no-useless-spread): `Promise.allSettled` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+     ,-[desktop/electron/release/release-recovery-engine-session.ts:140:37]
+ 139 |           workerExited = true; owner.abort();
+ 140 |           await Promise.allSettled([...tasks]);
+     :                                     ^^^
+ 141 |           await grants.revoke(grant.id, binding); await grants.close(); closed = true;
+     `----
+  help: Consider removing the spread operator.
+
+  ! eslint(no-unused-vars): Identifier 'listEntries' is imported but never used.
+    ,-[tools/release/run-release-acceptance.mjs:37:10]
+ 36 | } from './inventory.mjs';
+ 37 | import { listEntries, relativePaths, walkArchive } from './zip-scan.mjs';
+    :          ^^^^^|^^^^^
+    :               `-- 'listEntries' is imported here
+ 38 | import { PLACEHOLDER_PATTERN } from './build-release-manifest.mjs';
+    `----
+  help: Consider removing this import.
+
+  ! unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+    ,-[tools/wb08/step03-special/prepare-basic-resume.mjs:16:413]
+ 15 |  for(const [file,bytes]of [['readiness/basic-readiness.ps1',probe],['resume/create-positive.ps1',resume]]){copies.set(file,bytes);inventory.push({file,bytes:bytes.length,sha256:sha(bytes),classification:'OPERATIONAL_ENTRYPOINT',reason:file.startsWith('readiness/')?'Read-only bounded READY_TO_FILL/READY_TO_CREATE/BLOCKED; no focus/click/intent.':'Original failed-create only: anchored old failure, no existing intent/case, fresh readiness, then original SHA-checked create leaf.'});}
+ 16 |  const calls=[{id:'basic-readiness',mode:'ui',label:'basic-readiness',file:'readiness/basic-readiness.ps1',extras:[]},{id:'create-positive-resume',mode:'ui',label:'create-positive-resume',file:'resume/create-positive.ps1',extras:[]}];for(let n=1;n<=12;n++){const suffix='-observe-'+String(n).padStart(2,'0');calls.push({...calls[0],id:'basic-readiness'+suffix,label:'basic-readiness'+suffix});}for(const row of [...calls])calls.push({id:'fetch-'+row.id,mode:'fetch',label:'bridge-'+row.label+'.json',extras:[]});
+    :                                                                                                                                                                                                                                                                                                                                                                                                                             ^^^
+ 17 |  const sourceManifest={run:previous.table.run,phase:'FAILED_CREATE_ONLY_BASIC03',basic02TableSha256:previous.tableSha256,basic02SourceManifestSha256:previous.table.sourceManifestSha256,readinessSource:{path:readinessFile,bytes:readinessBytes.length,sha256:sha(readinessBytes)},originalFailure:{path:failurePath,bytes:failureBytes.length,sha256:sha(failureBytes)},inventory};const sourceBytes=json(sourceManifest),table={schemaVersion:1,executionScope:'SPECIAL_ONE_TXT_CHAIN',run:previous.table.run,phase:'FAILED_CREATE_ONLY_BASIC03',expectedMaterialCount:1,fullR4Allowed:false,sourceManifestSha256:sha(sourceBytes),startupAnchor:{basic02Root:previousRoot,tableSha256:previous.tableSha256,startOnce:binding.startOnce,originalStartWrapperSha256:previous.table.inventory.find(item=>item.file==='checked/start.ps1').sha256},inventory,calls,readbacks:[]};
+    `----
+  help: `for…of` can iterate over iterable, it's unnecessary to convert to an array.
+
+  ! eslint(no-unused-vars): Type 'WorkspaceStore' is imported but never used.
+   ,-[desktop/electron/release/release-discard-controller.ts:6:15]
+ 5 | import { SidecarError } from '../sidecar/supervisor.ts';
+ 6 | import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+   :               ^^^^^^^|^^^^^^
+   :                      `-- 'WorkspaceStore' is imported here
+ 7 | import { verifyAdoptionPointer } from './release-adoption-gate.ts';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[tools/portable/journey/packaged-sensitive-agent.mjs:51:24]
+ 50 |     await attempt(()=>service.close());
+ 51 |     if(failures.length)throw new AggregateError(failures,'Agent probe cleanup failed');
+    :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 52 |   }
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[desktop/electron/release/release-engine-session.ts:94:24]
+ 93 |     try { await broker.close(); } catch { cleanupFailed = true; }
+ 94 |     if (cleanupFailed) throw new SidecarError('ISOLATION_REQUIRED');
+    :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 95 |   }
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+     ,-[desktop/electron/release/release-engine-session.ts:185:24]
+ 184 |     try { await broker.close(); } catch { cleanupFailed = true; }
+ 185 |     if (cleanupFailed) throw new SidecarError('ISOLATION_REQUIRED');
+     :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 186 |   }
+     `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+     ,-[desktop/electron/release/release-engine-session.ts:258:24]
+ 257 |     try { await broker.close(); } catch { cleanupFailed = true; }
+ 258 |     if (cleanupFailed) throw new SidecarError('ISOLATION_REQUIRED');
+     :                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 259 |   }
+     `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! unicorn(no-useless-spread): `Promise.allSettled` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+     ,-[desktop/electron/release/release-controller.ts:185:33]
+ 184 |       // timer reported legitimate measured 34-40s cleanup as failed isolation.
+ 185 |       await Promise.allSettled([...completing]);
+     :                                 ^^^
+ 186 |       if(!(await access.reclaim())){isolationFailed=true;return false;}
+     `----
+  help: Consider removing the spread operator.
+
+  ! eslint(no-unused-vars): Variable 'ROOT_PREFIX' is declared but never used. Unused variables should start with a '_'.
+    ,-[tools/release/build-release-manifest.mjs:81:7]
+ 80 | 
+ 81 | const ROOT_PREFIX = PREFIX;
+    :       ^^^^^|^^^^^
+    :            `-- 'ROOT_PREFIX' is declared here
+ 82 | 
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Parameter 'measured' is declared but never used. Unused parameters should start with a '_'.
+     ,-[tools/release/build-release-manifest.mjs:690:33]
+ 689 |   return { name: review.name, version: review.version, expression: review.expression, evidence: review.evidence,
+ 690 |     originals: originals.map(({ measured, root, ...original }) => original) };
+     :                                 ^^^^|^^^
+     :                                     `-- 'measured' is declared here
+ 691 | }
+     `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'root' is declared but never used. Unused parameters should start with a '_'.
+     ,-[tools/release/build-release-manifest.mjs:690:43]
+ 689 |   return { name: review.name, version: review.version, expression: review.expression, evidence: review.evidence,
+ 690 |     originals: originals.map(({ measured, root, ...original }) => original) };
+     :                                           ^^|^
+     :                                             `-- 'root' is declared here
+ 691 | }
+     `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'text' is declared but never used. Unused parameters should start with a '_'.
+     ,-[tools/release/build-release-manifest.mjs:889:100]
+ 888 |     compositeDeclarations: components.filter((component) => (component.expressionIds?.length ?? 0) > 1).length,
+ 889 |     inArchiveTexts: components.reduce((total, component) => total + component.licenseTexts.filter((text) => !component.outsideTheArchive).length, 0),
+     :                                                                                                    ^^|^
+     :                                                                                                      `-- 'text' is declared here
+ 890 |   };
+     `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Variable 'notice' is declared but never used. Unused variables should start with a '_'.
+     ,-[tools/release/build-release-manifest.mjs:894:11]
+ 893 | function buildManifest(analysis, context) {
+ 894 |   const { notice, noticeBytes, indexBytes, carried, taskRow } = context;
+     :           ^^^|^^
+     :              `-- 'notice' is declared here
+ 895 |   const components = analysis.components;
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Parameter 'buffer' is declared but never used. Unused parameters should start with a '_'.
+    ,-[tools/wb08/r4-step03/prepare-tools.mjs:43:133]
+ 42 |  }
+ 43 |  const manifest={schemaVersion:1,kind:'WB08_STEP03_TOOL_DEPENDENCIES',entrypoints:config.entrypoints,files:[...rows.values()].map(({buffer,...row})=>row),runtimeData:config.runtimeData??[],businessStarted:false,round13Started:false};
+    :                                                                                                                                     ^^^|^^
+    :                                                                                                                                        `-- 'buffer' is declared here
+ 44 |  fs.mkdirSync(destination,{recursive:true});
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'bare' is declared but never used. Unused parameters should start with a '_'.
+    ,-[tools/portable/deps.mjs:53:45]
+ 52 | /** The specifiers a line contributes, given which forms the caller wants. */
+ 53 | function specifiersOnLine(line, { relative, bare }) {
+    :                                             ^^|^
+    :                                               `-- 'bare' is declared here
+ 54 |   const found = new Set();
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Identifier 'sensitiveIntegrityIssueCodeSchema' is imported but never used.
+    ,-[tools/sensitive/run-verify-acceptance.mjs:31:33]
+ 30 | import { sensitiveIntegrityContract, sensitiveIntegrityContractSchema,
+ 31 |   sensitiveIntegrityCodeSchema, sensitiveIntegrityIssueCodeSchema, sensitiveIntegrityMessages,
+    :                                 ^^^^^^^^^^^^^^^^|^^^^^^^^^^^^^^^^
+    :                                                 `-- 'sensitiveIntegrityIssueCodeSchema' is imported here
+ 32 |   SENSITIVE_INTEGRITY_CLAIMS, SENSITIVE_INTEGRITY_ISSUE_CODES, SENSITIVE_INTEGRITY_VERSION,
+    `----
+  help: Consider removing this import.
+
+  ! unicorn(prefer-string-starts-ends-with): Prefer String#startsWith over a regex with a caret.
+    ,-[tests/product/release-access-engine-session.test.mjs:61:14]
+ 60 |       privacy.checkValue('main-agent-internal-refusal', error);
+ 61 |       return /^PATH_/u.test(error.code);
+    :              ^^^^^^^^^^^^^^
+ 62 |     });
+    `----
+  help: Replace `/^PATH_/u.test(error.code)` with `error.code.startsWith('PATH_')`.
+
+  ! eslint(no-unused-vars): Variable 'PANEL' is declared but never used. Unused variables should start with a '_'.
+    ,-[tests/product/region-panel.test.mjs:29:7]
+ 28 | const python = join(root, '.runtime/python/python.exe');
+ 29 | const PANEL = 'desktop/renderer/src/ImageRegionPanel.tsx';
+    :       ^^|^^
+    :         `-- 'PANEL' is declared here
+ 30 | const OUT = join(root, 'artifacts', 'T06.5', 'panel');
+    `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-new-array): Do not use `new Array(singleArgument)`.
+     ,-[tests/product/region-panel.test.mjs:246:62]
+ 245 |   assert.equal(elementsWith(markup, 'data-page-withheld').length, shown.pages.length);
+ 246 |   assert.equal(attributes(markup, 'data-page-moved').join(), new Array(shown.pages.length).fill('false').join());
+     :                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 247 |   assert.equal(attributes(markup, 'data-page-refusal').join(), 'SENSITIVE_REGION_AGENT_UNPUBLISHABLE');
+     `----
+  help: It's not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array's length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
+
+  ! eslint(no-control-regex): Unexpected control characters
+     ,-[desktop/shared/manual-contract.ts:130:14]
+ 129 | const actorSchema = z.string().min(1).max(SENSITIVE_MANUAL_MAX_ACTOR)
+ 130 |   .regex(/^[^\u0000-\u001f\u007f\u2028\u2029]{1,64}$/);
+     :              ^^^|^^ ^^^|^^
+     :                 |      `-- 'U+001F' is a control character.
+     :                 `-- 'U+0000' is a control character.
+ 131 | const atSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/);
+     `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+  ! eslint(no-unused-labels): 'this_scope:' is defined but never used.
+     ,-[tests/product/case-idempotency.test.mjs:462:3]
+ 461 |   t.after(() => rm(root, { recursive: true, force: true }));
+ 462 |   this_scope: {
+     :   ^^^^^^^^^^
+ 463 |     const first = request(root);
+     `----
+  help: Replace `this_scope: {
+            const first = request(root);
+            assert.equal((await run(root, first)).kind, 'committed');
+            await trimToPending(root, first);
+            await writeFile(SCAN_ARTIFACT(root), foreignContainer({ findings: 7 }));
+            const before = await re...` with `{
+            const first = request(root);
+            assert.equal((await run(root, first)).kind, 'committed');
+            await trimToPending(root, first);
+            await writeFile(SCAN_ARTIFACT(root), foreignContainer({ findings: 7 }));
+            const before = await readFile(SCAN_...`.
+
+  ! unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+    ,-[desktop/renderer/src/workspace-inflight.ts:56:27]
+ 55 | function changed(): void {
+ 56 |   for (const listener of [...listeners]) {
+    :                           ^^^
+ 57 |     // One listener throwing must not leave the others unwoken: the buttons are drawn from this.
+    `----
+  help: `for…of` can iterate over iterable, it's unnecessary to convert to an array.
+
+  ! eslint(no-unused-vars): Identifier 'sensitiveAuditMessages' is imported but never used.
+    ,-[tests/product/sensitive-audit-acceptance-contract.test.mjs:30:3]
+ 29 |   SENSITIVE_AUDIT_STRUCTURAL_LABELS, SENSITIVE_AUDIT_VERSION, SENSITIVE_VAULT_VERSION,
+ 30 |   sensitiveAuditMessages, sensitiveCategoryCatalog,
+    :   ^^^^^^^^^^^|^^^^^^^^^^
+    :              `-- 'sensitiveAuditMessages' is imported here
+ 31 | } from '../../desktop/shared/sensitive-contract.ts';
+    `----
+  help: Consider removing this import.
+
+  ! unicorn(prefer-string-starts-ends-with): Prefer String#startsWith over a regex with a caret.
+    ,-[tests/product/journey-acceptance-contract.test.mjs:63:71]
+ 62 |   assert.equal(artifact.measurements.engine.refusedCodes.length, 4);
+ 63 |   assert.ok(artifact.measurements.engine.refusedCodes.every((code) => /^SENSITIVE_ACCESS_/.test(code)));
+    :                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 64 | });
+    `----
+  help: Replace `/^SENSITIVE_ACCESS_/.test(code)` with `code.startsWith('SENSITIVE_ACCESS_')`.
+
+  ! eslint(no-control-regex): Unexpected control character
+    ,-[tools/portable/zip-write.mjs:52:13]
+ 51 | function needsUtf8(name) {
+ 52 |   return /[^\u0000-\u007f]/.test(name);
+    :             ^^^|^^
+    :                `-- 'U+0000' is a control character.
+ 53 | }
+    `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+  ! eslint(no-unused-vars): Variable 'riskShort' is declared but never used. Unused variables should start with a '_'.
+    ,-[desktop/renderer/src/ImageRegionPanel.tsx:61:7]
+ 60 |   sensitiveCategoryCatalog.categories.map((entry) => [entry.id, entry.label]));
+ 61 | const riskShort: Record<string, string> = {
+    :       ^^^^|^^^^
+    :           `-- 'riskShort' is declared here
+ 62 |   'pending-decision': '待确认', unverified: '未验证', verified: '已验证',
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Function 'codeOf' is declared but never used.
+    ,-[desktop/renderer/src/ImageRegionPanel.tsx:65:10]
+ 64 | const refusalCodes = new Set<string>(Object.keys(sensitiveRegionMessages));
+ 65 | function codeOf(error: unknown): SensitiveRegionCode {
+    :          ^^^|^^
+    :             `-- 'codeOf' is declared here
+ 66 |   const code = (error as { code?: unknown })?.code;
+    `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-useless-spread): `Promise.allSettled` accepts an iterable, so it's unnecessary to convert the iterable to an array.
+    ,-[desktop/electron/release/protected-release-access.ts:22:79]
+ 21 |  if(session.cleanup)return session.cleanup;session.closed=true;sessions.delete(id);clearTimeout(session.timer);session.abort.abort();
+ 22 |  closing.set(id,session);session.cleanup=(async()=>{await Promise.allSettled([...session.pending]);
+    :                                                                               ^^^
+ 23 |   try{await session.publication.releaseHead(session.head.leaseId);}finally{await session.broker.close();}
+    `----
+  help: Consider removing the spread operator.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[tests/product/helpers/recovery-native-child.mjs:42:61]
+ 41 |   }
+ 42 | } finally { engine.cancel(); if (!(await engine.reclaim())) throw Error('CLEANUP_FAILED'); }
+    :                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[desktop/electron/release/protected-material-job.ts:52:45]
+ 51 |     return {material:material.data,headingOrigin:result.data.headingOrigin};
+ 52 |    }finally{try{await lease.revoke();}catch{throw new SidecarError('PATH_RECOVERY');}}
+    :                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 53 |   },scope.context);
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unused-vars): Identifier 'createHash' is imported but never used.
+   ,-[tools/wb08/c04-formal/run-candidate10-formal-full.mjs:3:10]
+ 2 | import { spawnSync } from 'node:child_process';
+ 3 | import { createHash } from 'node:crypto';
+   :          ^^^^^|^^^^
+   :               `-- 'createHash' is imported here
+ 4 | import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+   `----
+  help: Consider removing this import.
+
+  ! unicorn(prefer-string-starts-ends-with): Prefer String#startsWith over a regex with a caret.
+     ,-[tests/product/release-publish-engine-session.test.mjs:154:14]
+ 153 |       privacy.checkValue('agent-internal-refusal', error);
+ 154 |       return /^PATH_/u.test(error.code);
+     :              ^^^^^^^^^^^^^^
+ 155 |     });
+     `----
+  help: Replace `/^PATH_/u.test(error.code)` with `error.code.startsWith('PATH_')`.
+
+  ! eslint(no-unsafe-finally): Unsafe `finally` block.
+    ,-[desktop/electron/release/private-publication-candidate.ts:80:137]
+ 79 |   await broker.remove(target.candidate,{...check,identity:journal.candidateIdentity},true);
+ 80 |  }finally{let failure:unknown;for(const id of held.reverse())try{await broker.releaseHeld(id);}catch(error){failure??=error;}if(failure)throw failure;}
+    :                                                                                                                                         ^^^^^^^^^^^^^^
+ 81 | }
+    `----
+  help: Control flow inside `try` or `catch` blocks will be overwritten by this statement.
+
+  ! eslint(no-unused-vars): Identifier 'sensitiveVaultMessages' is imported but never used.
+    ,-[tools/sensitive/run-recovery-acceptance.mjs:33:3]
+ 32 |   SENSITIVE_RECOVERED_NAME, SENSITIVE_RECOVERY_VERSION, SENSITIVE_VAULT_VERSION,
+ 33 |   sensitiveVaultMessages, sensitiveCategoryCatalog } from '../../desktop/shared/sensitive-contract.ts';
+    :   ^^^^^^^^^^^|^^^^^^^^^^
+    :              `-- 'sensitiveVaultMessages' is imported here
+ 34 | 
+    `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'fingerprint' is declared but never used. Unused variables should start with a '_'.
+    ,-[tools/sensitive/run-recovery-acceptance.mjs:52:7]
+ 51 | const sha256 = (text) => createHash('sha256').update(text.replaceAll('\r\n', '\n'), 'utf8').digest('hex');
+ 52 | const fingerprint = (text) => sha256(text).slice(0, 16);
+    :       ^^^^^|^^^^^
+    :            `-- 'fingerprint' is declared here
+ 53 | const run = (args, input) => spawnSync(python, ['-B', ...args],
+    `----
+  help: Consider removing this declaration.
+
+  ! unicorn(prefer-string-starts-ends-with): Prefer String#startsWith over a regex with a caret.
+     ,-[tests/product/release-audit-engine-session.test.mjs:132:14]
+ 131 |       f.privacy.checkValue('main-audit-refusal', error);
+ 132 |       return /^SENSITIVE_AUDIT_/u.test(error.code);
+     :              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 133 |     });
+     `----
+  help: Replace `/^SENSITIVE_AUDIT_/u.test(error.code)` with `error.code.startsWith('SENSITIVE_AUDIT_')`.
+
+  ! eslint(no-unused-vars): Identifier 'rm' is imported but never used.
+   ,-[tests/product/wb05-publication-recover.test.mjs:4:41]
+ 3 | import {randomUUID} from 'node:crypto';
+ 4 | import {mkdir,writeFile,readFile,access,rm} from 'node:fs/promises';
+   :                                         ^|
+   :                                          `-- 'rm' is imported here
+ 5 | import {join} from 'node:path';
+   `----
+  help: Consider removing this import.
+
+  ! unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+    ,-[desktop/electron/import/file-kind.ts:54:25]
+ 53 |   let first:string|undefined;
+ 54 |   for(const decoder of [...decoders]){
+    :                         ^^^
+ 55 |     try {
+    `----
+  help: `for…of` can iterate over iterable, it's unnecessary to convert to an array.
+
+  ! unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+     ,-[tests/product/release-manifest-contract.test.mjs:107:21]
+ 106 |   assert.ok(artifact.checks.length >= 60, `only ${artifact.checks.length} checks were recorded`);
+ 107 |   assert.deepEqual([...artifact.profiles.map((row) => row.profile)].sort(), [...PROFILES].sort(),
+     :                     ^^^
+ 108 |     'the artifact does not carry exactly the two selector profiles');
+     `----
+  help: `artifact.profiles.map` returns a new array. Spreading it into an array expression to create a new array is redundant.
+
+  ! eslint(no-unused-vars): Variable 'publish' is declared but never used. Unused variables should start with a '_'.
+     ,-[tools/sensitive/run-audit-acceptance.mjs:711:7]
+ 710 | // ---------------------------------------------------------------------------
+ 711 | const publish = observedFor('publish-forbidden');
+     :       ^^^|^^^
+     :          `-- 'publish' is declared here
+ 712 | const PUBLISH_CASES = {
+     `----
+  help: Consider removing this declaration.
+
+  ! unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+      ,-[tools/sensitive/run-audit-acceptance.mjs:1077:14]
+ 1076 |     fieldRules: [...SENSITIVE_AUDIT_FIELD_RULES],
+ 1077 |     fields: [...SENSITIVE_AUDIT_FIELDS.map((field) => `${field.name}:${field.kind}`)],
+      :              ^^^
+ 1078 |     scrubbedFields: [...SENSITIVE_AUDIT_SCRUBBED_FIELDS],
+      `----
+  help: `SENSITIVE_AUDIT_FIELDS.map` returns a new array. Spreading it into an array expression to create a new array is redundant.
+
+  ! eslint(no-unused-vars): Variable 'omitted' is declared but never used. Unused variables should start with a '_'.
+     ,-[tests/product/wb08-p2-exit-transport.test.mjs:158:39]
+ 157 |   assert.throws(()=>assertMeasurement({...failed,nativeReasonCode:'process detail'},pins,nonce));
+ 158 |   const {warmupReleaseTemporaryPinMs: omitted,...incomplete} = result;
+     :                                       ^^^|^^^
+     :                                          `-- 'omitted' is declared here
+ 159 |   assert.throws(()=>assertMeasurement(incomplete,pins,nonce),/EXIT_CLOSED_KEYS/u);
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Identifier 'existsSync' is imported but never used.
+   ,-[desktop/electron/case-ipc-acceptance.ts:4:10]
+ 3 | import { createHash, randomUUID } from 'node:crypto';
+ 4 | import { existsSync } from 'node:fs';
+   :          ^^^^^|^^^^
+   :               `-- 'existsSync' is imported here
+ 5 | import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'basename' is imported but never used.
+   ,-[desktop/electron/workspace/workspace-controller.ts:1:10]
+ 1 | import { basename, dirname } from 'node:path';
+   :          ^^^^|^^^
+   :              `-- 'basename' is imported here
+ 2 | import { correlationId } from '../../shared/ipc-contract.ts';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'dirname' is imported but never used.
+   ,-[desktop/electron/workspace/workspace-controller.ts:1:20]
+ 1 | import { basename, dirname } from 'node:path';
+   :                    ^^^|^^^
+   :                       `-- 'dirname' is imported here
+ 2 | import { correlationId } from '../../shared/ipc-contract.ts';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'plainDirectory' is imported but never used.
+   ,-[desktop/electron/workspace/workspace-controller.ts:7:10]
+ 6 | import type { RouteSummary } from '../../shared/routing-contract.ts';
+ 7 | import { plainDirectory, WorkspaceError } from './layout.ts';
+   :          ^^^^^^^|^^^^^^
+   :                 `-- 'plainDirectory' is imported here
+ 8 | import type { WorkspaceStore } from './workspace-store.ts';
+   `----
+  help: Consider removing this import.
+
+Found 85 warnings and 0 errors.
+Finished in 64ms on 1387 files with 96 rules using 20 threads.

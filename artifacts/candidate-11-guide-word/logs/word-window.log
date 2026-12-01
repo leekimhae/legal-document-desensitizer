@@ -1,0 +1,132 @@
+✖ normal production renderer/preload/restore IPC supports Word default, paste save, batch/folder, old choice and protected output (16405.0888ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16618.8846
+
+✖ failing tests:
+
+test at tests\product\artifact-word-window.test.mjs:8:1
+✖ normal production renderer/preload/restore IPC supports Word default, paste save, batch/folder, old choice and protected output (16405.0888ms)
+  AssertionError [ERR_ASSERTION]: 
+  Error occurred in handler for 'case-redactor:projects:v1': Error: No handler registered for 'case-redactor:projects:v1'
+      at Session.<anonymous> (node:electron/js2c/browser_init:2:123170)
+      at Session.emit (node:events:509:28)
+  Error occurred in handler for 'case-redactor:projects:v1': Error: No handler registered for 'case-redactor:projects:v1'
+      at Session.<anonymous> (node:electron/js2c/browser_init:2:123170)
+      at Session.emit (node:events:509:28)
+  Error: Timed out: document.querySelector('[data-restore-saved]')?.textContent.includes('粘贴复敏.docx')
+  跳到主要内容
+  卷
+  卷宗工作台
+  案件材料脱敏工作区
+  字号
+  标准
+  放大
+  特大
+  全屏
+  离线工作模式
+  01
+  添加材料
+  导入案件文件
+  02
+  自动解析
+  本机离线解析
+  03
+  复核结果
+  逐项确认替换
+  04
+  导出材料
+  受控发布成果
+  05
+  产物复敏
+  还原真实信息
+  任务看板
+  复敏项目
+  合成Word复敏案
+  正在浏览
+  产物复敏
+  当前操作
+  等待操作
+  本机项目
+  0
+  刷新
+  
+  本地工作区操作未完成，请检查目录权限和可用空间。
+  
+  暂无本机项目
+  
+  步骤 05 / 05
+  
+  在本机还原 Agent 产物
+  
+  选择产物对应的脱敏项目，用该案已确认的代称还原正文。
+  
+  案件与工作区
+  创建或打开本地案件
+  选择脱敏项目
+  刷新列表
+  合成Word复敏案
+  更新于 2026/12/1 20:10
+  可复敏 · 已确认代称 2 种
+  输出格式
+  Word 文档（.docx）
+  文本 / Markdown（原方式）
+  
+  Word 可编辑，支持标题、段落、常见加粗、列表和表格。粘贴正文按 Markdown 排版；TXT 保留普通段落。输入 Word 尽量保留正文基本排版；不保留图片、页眉页脚、文本框、批注、修订历史、域和嵌入对象等复杂内容，请核对后使用。原方式将 Word 正文和表格另存为 Markdown。
+  
+  粘贴文本
+  导入文件
+  含代称的正文
+  本机还原真实信息
+  
+  无法从文件中读取正文。请选择含正文的 .md、.txt 或 .docx 文件。Word 文件应能正常打开且未设置打开密码。
+  
+  已还原 3 处。
+  
+  来源未自动校验：请核对所选项目「合成Word复敏案」与导出版本一致后再对外使用。
+  
+  未匹配，已保留原样：【人名99】
+  
+  以下代称对应多个原文，已保留代称，请人工核对：【客户1】
+  
+  还原后的正文
+  一键复制
+  另存为文件
+  ← 04 导出材料
+  应用状态与诊断 待检查
+  步骤操作指南
+  
+  05 产物复敏
+  
+  基础步骤
+  在本机项目列表中，选中产物对应的案件代号。
+  切到「导入文件」，点「选择多个文件（可多选）」或「选择产物文件夹」；也可在「粘贴文本」直接还原。
+  选择输出格式，默认「Word 文档（.docx）」；也可保留文本 / Markdown 原方式。
+  批量复敏只需选一次私有输出目录，再逐份核对复敏报告。粘贴结果可复制，或按所选格式另存。
+  高级操作
+  每批最多 64 份，支持 Markdown、TXT 和 DOCX。Word 输出支持标题、段落、常见加粗、列表和可编辑表格，TXT 保留普通段落；复杂版式、图片、页眉页脚、文本框等不保留，请核对后使用。原方式仍将 Word 正文和表格另存为 Markdown。复敏结果含真实信息，请保存在所有案件发布目录之外的私有目录。
+  出现匹配提醒时，先核对案件代号。选错可跳过并换项目。歧义或未匹配的代称会保留原样。
+  需解锁时，点「前往步骤 04 恢复内部映射」。旧格式项目可点「打开本案迁移工具」创建新版副本。
+  本机离线处理 · 律师逐项复核 · 受控发布
+      at wait (C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\tests\product\fixtures\artifact-word-window.cjs:34:139)
+      at async C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\tests\product\fixtures\artifact-word-window.cjs:53:2
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word-window.test.mjs:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

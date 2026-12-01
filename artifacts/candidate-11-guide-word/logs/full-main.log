@@ -1,0 +1,31 @@
+✖ full package exports merged aliases in step 04 and restores Agent output in step 05 (85008.6681ms)
+ℹ {"stage":"saved","guides":["import","recognize","review"]}
+ℹ {"stage":"reopen case","error":"WORKSPACE_IO","location":["82","296"]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85069.4335
+
+✖ failing tests:
+
+test at tests\product\step04-packaged-export.test.mjs:30:3
+✖ full package exports merged aliases in step 04 and restores Agent output in step 05 (85008.6681ms)
+  AssertionError [ERR_ASSERTION]: {"stage":"reopen case","error":"WORKSPACE_IO","location":["82","296"]}
+  
+  1 !== 0
+  
+      at runWindow (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/step04-packaged-export.test.mjs:110:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/step04-packaged-export.test.mjs:115:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

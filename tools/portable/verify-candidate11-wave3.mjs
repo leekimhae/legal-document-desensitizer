@@ -32,6 +32,7 @@ for(const required of ['out/main/index.js','out/preload/index.js','out/native/Si
  'out/native/PathBroker.exe','python-core/desensitizer_core/sidecar_worker.py',
  'python-core/desensitizer_core/sensitive/organization_aliases.py',
  'python-core/desensitizer_core/sensitive/scan.py','python-core/desensitizer_core/sensitive/resolution.py',
+ 'python-core/desensitizer_core/artifact_word.py',
  P.LAUNCHER_IN_ARCHIVE,P.LAUNCHER_EXE_NAME])assert.ok(rows.has(required),`missing ${required}`);
 const verified=await verifyPaddleCandidateZip(archive,candidate);
 const runtimeLockPath='references/paddle/runtime-lock.json';
@@ -60,7 +61,9 @@ assert.ok(renderer.length);
 const rendererText=renderer.map(row=>readEntry(archive,prefix+row.path).data.toString('utf8')).join('\n');
 for(const message of ['本案明确简称声明（待复核）','OCR 疑似证号（低置信候选，需人工核对）','选择多个文件（可多选）',
  '已关联本案已确认企业','此简称仍待人工确认','采用建议仅处理这处',
-  '搜索本机项目','收起项目搜索','搜索案件名称','没有匹配的本机项目','toggle-project-search','data-project-search-input'])
+  '搜索本机项目','收起项目搜索','搜索案件名称','没有匹配的本机项目','toggle-project-search','data-project-search-input',
+  '其余待处理且有替换建议的项目若均合适','全部采用建议替换','无需先逐条处理','确认脱敏结果',
+  'Word 文档（.docx）','文本 / Markdown（原方式）','data-restore-format','word-basic-layout','Markdown → 可编辑 Word'])
  assert.ok(rendererText.includes(message),`missing current renderer code ${message}`);
 // Check the CSS actually inflated from this ZIP, not only the source stylesheet.
 const cssText=manifest.entries.filter(row=>/^out\/renderer\/assets\/.*\.css$/u.test(row.path))

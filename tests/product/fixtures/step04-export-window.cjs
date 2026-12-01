@@ -57,7 +57,7 @@ dialog.showOpenDialog = async (owner, options) => {
     if (!legacyCreation) assert.equal(options.title, '选择发布父目录（将新建精确到分钟的时间文件夹，如 2026-11-29_23-06）');
     return { canceled: false, filePaths: [publishParent] };
   }
-  if (options.buttonLabel === '打开工作区' && reopening) return {
+  if (['打开工作区', '打开案件'].includes(options.buttonLabel) && reopening) return {
     canceled: false, filePaths: [join(base, 'local', 'CaseRedactor', 'workspaces', workspaceId)],
   };
   if (options.title.includes('安全导入的案件材料')) return { canceled: false, filePaths: files };
@@ -292,7 +292,11 @@ async function run() {
     assert.notEqual(saved.pid, process.pid);
     assert.ok(window.isVisible());
     mark('reopen case');
-    await click('[data-action=open-workspace]');
+    if (process.env.STEP04_OPEN_REGISTERED === '1') {
+      await wait('!!document.querySelector(' + JSON.stringify('[data-project-id="' + workspaceId + '"] [data-action="open-project"]') + ')');
+      await click('[data-project-id="' + workspaceId + '"] [data-action="open-project"]');
+      result.openedRegisteredProject = true;
+    } else await click('[data-action=open-workspace]');
     await wait("document.querySelector('.workspace-summary small')?.title === "+JSON.stringify(workspaceId));
     await click('a[href="#review"]');
     if (aliases) await aliases.verifyMerge({ js, click, wait, mark }, saved.alias);

@@ -1,0 +1,109 @@
+✔ historical case discovery reads registered V1 and V2 cases without opening, repairing or trusting a broken case (2280.5332ms)
+✔ exact original-input substitution, ambiguity and unknown tokens are separate (1.5395ms)
+✔ trusted writer creates a new file and rejects agent roots, including a different case (98.0678ms)
+✔ a file selected from the Agent publication root is readable and stays byte-identical (25.4415ms)
+✔ the save suggestion is in the private parent, with a safe fallback for a nested Agent tree (1.3353ms)
+✔ file and workspace failures give distinct guidance without echoing selected paths or text (7.7748ms)
+✔ renderer can submit content but can never provide a path, mapping or recovered file (0.3178ms)
+✔ the restore bridge checks the request ID and keeps file replies separate from pasted text (1.5368ms)
+✔ encrypted-only case needs existing passphrase recovery and cannot use a loose map (93.3853ms)
+✔ the wrong-case threshold uses token kinds and never includes the originals in warnings (0.4621ms)
+✔ batch reads three formats, continues past bad files, and only writes private new files (893.3565ms)
+✔ folder collection refuses linked roots and omits unsupported or linked descendants (26.1711ms)
+✔ forbidden output at the root or below another case writes zero files (19.26ms)
+✔ case-list and batch IPC accept only safe metadata and do not accept paths from the renderer (3.2453ms)
+✔ Word requests are opt-in at the protocol boundary and old requests remain unchanged (4.1853ms)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\U00020bb7' in position 595: illegal multibyte sequence
+✖ pasted Markdown produces real editable headings, strong, lists and tables with preflight-exact restoration (225.4644ms)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\U00020bb7' in position 595: illegal multibyte sequence
+✖ DOCX split-run tokens retain basic character formatting, paragraphs and editable table; no foreign relationships copied (469.886ms)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\U00020bb7' in position 350: illegal multibyte sequence
+✖ TXT paragraphs, Word batch collisions, publication/internal guards, cancellation and old text path remain safe (738.9546ms)
+✔ 03 guide renders five independent ordered choices, without making per-item work a batch prerequisite (23.3772ms)
+✔ guide batch scope matches selector: undecided with suggestion only; earlier decisions and no-suggestion rows excluded (0.7688ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 17
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6358.4671
+
+✖ failing tests:
+
+test at tests\product\artifact-word.test.mjs:31:1
+✖ pasted Markdown produces real editable headings, strong, lists and tables with preflight-exact restoration (225.4644ms)
+  Error: Command failed: C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\.runtime\python\python.exe -I -B -c import sys,zipfile,json,xml.etree.ElementTree as E;z=zipfile.ZipFile(sys.argv[1]);d=E.fromstring(z.read("word/document.xml"));w="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}";print(json.dumps(dict(parts=z.namelist(),xml=z.read("word/document.xml").decode(),text="".join(d.itertext()),paragraphs=len(d.findall(".//"+w+"p")),tables=len(d.findall(".//"+w+"tbl")),cells=len(d.findall(".//"+w+"tc")),bold=len(d.findall(".//"+w+"b")),lists=len(d.findall(".//"+w+"numPr")),styles=z.read("word/styles.xml").decode()),ensure_ascii=False)) C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\artifacts\candidate-11-guide-word\samples\虚构法律意见-复敏.docx
+  Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+  UnicodeEncodeError: 'gbk' codec can't encode character '\U00020bb7' in position 595: illegal multibyte sequence
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at inspect (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word.test.mjs:15:21)
+      at TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word.test.mjs:38:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `Traceback (most recent call last):\r\n  File "<string>", line 1, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 595: illegal multibyte sequence\r\n` ],
+    pid: 35184,
+    stdout: '',
+    stderr: `Traceback (most recent call last):\r\n  File "<string>", line 1, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 595: illegal multibyte sequence\r\n`
+  }
+
+test at tests\product\artifact-word.test.mjs:49:1
+✖ DOCX split-run tokens retain basic character formatting, paragraphs and editable table; no foreign relationships copied (469.886ms)
+  Error: Command failed: C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\.runtime\python\python.exe -I -B -c import sys,zipfile,json,xml.etree.ElementTree as E;z=zipfile.ZipFile(sys.argv[1]);d=E.fromstring(z.read("word/document.xml"));w="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}";print(json.dumps(dict(parts=z.namelist(),xml=z.read("word/document.xml").decode(),text="".join(d.itertext()),paragraphs=len(d.findall(".//"+w+"p")),tables=len(d.findall(".//"+w+"tbl")),cells=len(d.findall(".//"+w+"tc")),bold=len(d.findall(".//"+w+"b")),lists=len(d.findall(".//"+w+"numPr")),styles=z.read("word/styles.xml").decode()),ensure_ascii=False)) C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\artifacts\candidate-11-guide-word\samples\虚构拆分Word-复敏.docx
+  Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+  UnicodeEncodeError: 'gbk' codec can't encode character '\U00020bb7' in position 595: illegal multibyte sequence
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at inspect (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word.test.mjs:15:21)
+      at TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word.test.mjs:59:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `Traceback (most recent call last):\r\n  File "<string>", line 1, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 595: illegal multibyte sequence\r\n` ],
+    pid: 28612,
+    stdout: '',
+    stderr: `Traceback (most recent call last):\r\n  File "<string>", line 1, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 595: illegal multibyte sequence\r\n`
+  }
+
+test at tests\product\artifact-word.test.mjs:65:1
+✖ TXT paragraphs, Word batch collisions, publication/internal guards, cancellation and old text path remain safe (738.9546ms)
+  Error: Command failed: C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\.runtime\python\python.exe -I -B -c import sys,zipfile,json,xml.etree.ElementTree as E;z=zipfile.ZipFile(sys.argv[1]);d=E.fromstring(z.read("word/document.xml"));w="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}";print(json.dumps(dict(parts=z.namelist(),xml=z.read("word/document.xml").decode(),text="".join(d.itertext()),paragraphs=len(d.findall(".//"+w+"p")),tables=len(d.findall(".//"+w+"tbl")),cells=len(d.findall(".//"+w+"tc")),bold=len(d.findall(".//"+w+"b")),lists=len(d.findall(".//"+w+"numPr")),styles=z.read("word/styles.xml").decode()),ensure_ascii=False)) C:\Users\29628\AppData\Local\Temp\word-batch-o0fe7G\私存\正文 (2)-复敏.docx
+  Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+  UnicodeEncodeError: 'gbk' codec can't encode character '\U00020bb7' in position 350: illegal multibyte sequence
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at inspect (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word.test.mjs:15:21)
+      at TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/artifact-word.test.mjs:78:15)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `Traceback (most recent call last):\r\n  File "<string>", line 1, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 350: illegal multibyte sequence\r\n` ],
+    pid: 25348,
+    stdout: '',
+    stderr: `Traceback (most recent call last):\r\n  File "<string>", line 1, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\U00020bb7' in position 350: illegal multibyte sequence\r\n`
+  }

@@ -1,0 +1,30 @@
+✖ Electron measures the five workflow cards, step guides and footers at every font size (4430.8101ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4762.3279
+
+✖ failing tests:
+
+test at tests\product\candidate11-paddle-default-remove-failed-and-exe.test.mjs:133:1
+✖ Electron measures the five workflow cards, step guides and footers at every font size (4430.8101ms)
+  Error: Command failed: C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\node_modules\.pnpm\electron@44.1.1\node_modules\electron\dist\electron.exe C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\tests\product\fixtures\candidate11-footer.cjs C:\Users\29628\AppData\Local\Temp\candidate11-footer-pGGWoQ
+  [Error: Incorrect per-file report]
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at ChildProcess.exithandler (node:child_process:420:12)
+      at ChildProcess.emit (node:events:514:20)
+      at maybeClose (node:internal/child_process:1156:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: 'C:\\Users\\29628\\orca\\workspaces\\2026案件脱敏软件\\wb08-wb09-closeout-20261124\\node_modules\\.pnpm\\electron@44.1.1\\node_modules\\electron\\dist\\electron.exe C:\\Users\\29628\\orca\\workspaces\\2026案件脱敏软件\\wb08-wb09-closeout-20261124\\tests\\product\\fixtures\\candidate11-footer.cjs C:\\Users\\29628\\AppData\\Local\\Temp\\candidate11-footer-pGGWoQ',
+    stdout: '\r\n',
+    stderr: '[Error: Incorrect per-file report]\n'
+  }

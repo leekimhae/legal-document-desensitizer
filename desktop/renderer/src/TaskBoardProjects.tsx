@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { LocalProject } from '../../shared/project-contract.ts';
 import { workspaceResponseSchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { noteWorkspaceRequestFinished, noteWorkspaceRequestStarted } from './workspace-inflight.ts';
@@ -25,6 +25,19 @@ export function TaskBoardProjects({
   onProjectsChanged?: () => void;
 }): React.JSX.Element {
   const [projects, setProjects] = useState<LocalProject[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const searchId = useId();
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
+
+  function closeSearch(): void {
+    setSearchOpen(false);
+    setSearch('');
+    searchButton.current?.focus();
+  }
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -75,6 +88,14 @@ export function TaskBoardProjects({
   for (const item of projects) {
     labelCounts.set(item.caseLabel, (labelCounts.get(item.caseLabel) ?? 0) + 1);
   }
+
+  function displayProjectLabel(item: LocalProject): string {
+    return (labelCounts.get(item.caseLabel) ?? 0) > 1
+      ? `${item.caseLabel} (${item.workspaceId.slice(0, 6)})` : item.caseLabel;
+  }
+  const query = search.trim().toLocaleLowerCase();
+  const visibleProjects = query
+    ? projects.filter((item) => displayProjectLabel(item).toLocaleLowerCase().includes(query)) : projects;
 
   async function openProject(item: LocalProject): Promise<void> {
     if (disabled || busy || item.workspaceId === activeWorkspaceId) return;
@@ -168,21 +189,42 @@ export function TaskBoardProjects({
     <section className="task-projects" aria-label="本机项目" data-task-projects>
       <div className="task-projects-heading">
         <h3>本机项目 <span>{projects.length}</span></h3>
+        <button type="button" className="task-project-search-toggle" data-action="toggle-project-search"
+          ref={searchButton} aria-label={searchOpen ? '收起项目搜索' : '搜索本机项目'}
+          title={searchOpen ? '收起搜索并显示全部项目（Esc）' : '按案件名称搜索本机项目'}
+          aria-expanded={searchOpen} aria-controls={searchId}
+          onClick={() => { if (searchOpen) closeSearch(); else setSearchOpen(true); }}>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" /><path d="m12.5 12.5 4 4" />
+          </svg>
+        </button>
         <button type="button" className="task-project-refresh" data-action="refresh-projects"
           disabled={loading || busy} onClick={() => void loadProjects()}>
           {loading ? '刷新中' : '刷新'}
         </button>
       </div>
+      <div id={searchId} className="task-project-search" hidden={!searchOpen}
+        onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); closeSearch(); } }}>
+        <label htmlFor={`${searchId}-input`}>搜索案件名称</label>
+        <div className="task-project-search-field">
+          <input id={`${searchId}-input`} ref={searchInput} type="search" value={search}
+            placeholder="输入案件名称" data-project-search-input
+            onChange={(event) => setSearch(event.target.value)} />
+          <button type="button" className="task-project-refresh" data-action="clear-project-search"
+            disabled={!search} onClick={() => { setSearch(''); searchInput.current?.focus(); }}>清空</button>
+        </div>
+      </div>
       {error ? <p role="alert" className="task-projects-error" data-projects-error>{error}</p> : null}
       {feedback ? <p role="status" className="task-projects-feedback" data-projects-feedback>{feedback}</p> : null}
       {projects.length === 0 ? (
         <p className="task-projects-empty">{loading ? '正在读取项目…' : '暂无本机项目'}</p>
+      ) : visibleProjects.length === 0 ? (
+        <p role="status" className="task-projects-empty" data-project-search-empty>没有匹配的本机项目</p>
       ) : (
         <ul className="task-projects-list" data-projects-list>
-          {projects.map((item) => {
+          {visibleProjects.map((item) => {
             const isActive = item.workspaceId === activeWorkspaceId;
-            const duplicate = (labelCounts.get(item.caseLabel) ?? 0) > 1;
-            const displayLabel = duplicate ? `${item.caseLabel} (${item.workspaceId.slice(0, 6)})` : item.caseLabel;
+            const displayLabel = displayProjectLabel(item);
             return (
               <li key={item.workspaceId} className="task-project-item" data-project-id={item.workspaceId}
                 data-project-status={item.status} data-active={isActive ? 'true' : undefined}>

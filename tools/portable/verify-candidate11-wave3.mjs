@@ -59,7 +59,8 @@ const renderer=manifest.entries.filter(row=>/^out\/renderer\/assets\/.*\.js$/u.t
 assert.ok(renderer.length);
 const rendererText=renderer.map(row=>readEntry(archive,prefix+row.path).data.toString('utf8')).join('\n');
 for(const message of ['本案明确简称声明（待复核）','OCR 疑似证号（低置信候选，需人工核对）','选择多个文件（可多选）',
- '已关联本案已确认企业','此简称仍待人工确认','采用建议仅处理这处'])
+ '已关联本案已确认企业','此简称仍待人工确认','采用建议仅处理这处',
+  '搜索本机项目','收起项目搜索','搜索案件名称','没有匹配的本机项目','toggle-project-search','data-project-search-input'])
  assert.ok(rendererText.includes(message),`missing current renderer code ${message}`);
 // Check the CSS actually inflated from this ZIP, not only the source stylesheet.
 const cssText=manifest.entries.filter(row=>/^out\/renderer\/assets\/.*\.css$/u.test(row.path))
@@ -72,10 +73,17 @@ const projectLayoutStyleRules=[
  ['full-directory-wrap', /\.task-project-meta\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/u],
  ['wrapping-actions', /\.task-project-actions\{[^}]*flex-wrap:wrap/u],
  ['software-font-scale', /\.task-projects\{[^}]*font-size:var\(--showcase-text-size\)/u],
- ['compact-standard-project-name', /\.task-project-top strong\{[^}]*font-size:12px/u],
- ['user-enlarged-project-name', /\.soft-cards-shell:is\(\[data-font="large"\],\[data-font="largest"\]\) \.task-project-top strong\{font-size:1em/u],
+ ['compact-standard-project-card', /\.task-project-item\{[^}]*font-size:11px[^}]*line-height:1.4/u],
+ ['lighter-inherited-project-name', /\.task-project-top strong\{[^}]*font-size:1em[^}]*line-height:1.45[^}]*font-weight:600/u],
+ ['user-enlarged-project-card', /\.soft-cards-shell:is\(\[data-font="large"\],\[data-font="largest"\]\) \.task-project-item\{font-size:var\(--showcase-text-size\)/u],
+ ['compact-status-font', /\.project-pill\{[^}]*font-size:calc\(1em - 1px\)/u],
+ ['compact-directory-font', /\.task-project-meta\{[^}]*font-size:calc\(1em - 1px\)/u],
+ ['compact-inherited-button-font', /\.task-project-btn\{[^}]*font-size:1em/u],
+ ['small-project-search-button', /\.task-project-search-toggle\{[^}]*width:28px[^}]*height:28px/u],
+ ['shrinkable-project-search-input', /\.task-project-search input\{[^}]*min-width:0[^}]*width:0/u],
+ ['hidden-project-search', /\.task-project-search\[hidden\]\{display:none/u],
  ['compact-project-list-inset', /\.task-projects-list\{[^}]*padding:4px 2px/u],
- ['compact-project-card-inset', /\.task-project-item\{[^}]*padding:8px 4px/u],
+ ['compact-project-card-inset', /\.task-project-item\{[^}]*padding:6px 4px/u],
  ['content-sized-project-actions', /\.task-project-btn\{[^}]*min-height:28px[^}]*flex:1 1 auto[^}]*padding:3px 4px/u],
 ];
 for(const [name,pattern] of projectLayoutStyleRules)assert.ok(pattern.test(normalizedCss),`missing actual packaged project layout: ${name}`);

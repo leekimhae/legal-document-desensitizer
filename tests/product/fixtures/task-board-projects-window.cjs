@@ -50,12 +50,16 @@ app.whenReady().then(async()=>{
       // Count painted text rows from actual glyph rectangles, not height divided
       // by an assumed line-height (strong is an inline grid item in production).
       const textRows=e=>{const range=document.createRange();range.selectNodeContents(e);return [...new Set([...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>Math.round(r.top*100)/100))].length};
-      const cards=[...list.children].map(e=>({id:e.dataset.projectId,rect:rect(e),parts:[...e.querySelectorAll('strong,.project-pill,.task-project-meta,.task-project-btn')].map(p=>({text:p.textContent,rect:rect(p),rows:textRows(p),font:getComputedStyle(p).fontSize,fontFamily:getComputedStyle(p).fontFamily,whiteSpace:getComputedStyle(p).whiteSpace,overflow:getComputedStyle(p).overflow,textOverflow:getComputedStyle(p).textOverflow}))}));
+      const cards=[...list.children].map(e=>({id:e.dataset.projectId,rect:rect(e),parts:[...e.querySelectorAll('strong,.project-pill,.task-project-meta,.task-project-btn')].map(p=>({text:p.textContent,rect:rect(p),rows:textRows(p),font:getComputedStyle(p).fontSize,lineHeight:getComputedStyle(p).lineHeight,fontWeight:getComputedStyle(p).fontWeight,fontFamily:getComputedStyle(p).fontFamily,whiteSpace:getComputedStyle(p).whiteSpace,overflow:getComputedStyle(p).overflow,textOverflow:getComputedStyle(p).textOverflow}))}));
       return {viewport:{width:innerWidth,height:innerHeight},board:rect(board),list:rect(list),cards,body:rect(document.body),overflowY:getComputedStyle(list).overflowY,devicePixelRatio,globalTextSize:getComputedStyle(document.querySelector('.app-shell')).getPropertyValue('--showcase-text-size').trim()};
     })()`);
     measurements.push({name,font,...measured});
     await writeFile(join(evidence,'measurements.json'),JSON.stringify(measurements,null,2)+'\n');
     await writeFile(join(evidence,`${name}.png`),(await view.capturePage()).toPNG());
+    if(font==='standard' && width>1000){
+      const crop={x:Math.floor(measured.list.x),y:Math.floor(measured.list.y),width:Math.ceil(measured.list.width),height:Math.ceil(Math.min(measured.list.height,measured.cards[0].rect.height+8))};
+      await writeFile(join(evidence,`${name}-card.png`),(await view.capturePage(crop)).toPNG());
+    }
     if(!baseline){
       assert.equal(measured.list.scrollWidth,measured.list.clientWidth,`${name}: list must have no horizontal overflow`);
       assert.ok(measured.list.clientHeight>=96,`${name}: internal list must remain usable`);
@@ -65,7 +69,14 @@ app.whenReady().then(async()=>{
       for(const card of measured.cards){
         assert.ok(card.rect.x>=measured.list.x && card.rect.right<=measured.list.x+measured.list.clientWidth+1,`${name}: both card borders inside list`);
         const title=card.parts[0];
-        assert.equal(title.font,{standard:'12px',large:'16px',largest:'19px'}[font],`${name}: local name font follows the selected setting`);
+        assert.equal(title.font,{standard:'11px',large:'16px',largest:'19px'}[font],`${name}: local name font follows the selected setting`);
+        assert.equal(title.fontWeight,'600',`${name}: softened title weight`);
+        assert.equal(card.parts[1].font,{standard:'10px',large:'15px',largest:'18px'}[font],`${name}: status font`);
+        assert.equal(card.parts[2].font,card.parts[1].font,`${name}: directory font`);
+        for(const action of card.parts.slice(-2)){
+          assert.equal(action.font,title.font,`${name}: buttons scale with local card`);
+          assert.ok(action.rect.height>=28 && action.rect.width>=28,`${name}: usable button hit box`);
+        }
         assert.equal(measured.globalTextSize,{standard:'13px',large:'16px',largest:'19px'}[font],`${name}: unrelated global text size stays unchanged`);
         if(font==='standard' && /^合成测试项目\d+号建设工程款争议案$/.test(title.text)){
           assert.ok(title.rows<=2,`${name}: representative title should use at most two painted rows: ${JSON.stringify(title)}`);
@@ -99,6 +110,72 @@ app.whenReady().then(async()=>{
   }
   await writeFile(join(evidence,'measurements.json'),JSON.stringify(measurements,null,2)+'\n');
   if(!baseline){
+    const searchProof=[];
+    const visibleIds=()=>read("[...document.querySelectorAll('[data-project-id]')].map(e=>e.dataset.projectId)");
+    const toggle='[data-action=toggle-project-search]';
+    async function enterSearch(text){
+      await read("(()=>{const e=document.querySelector('[data-project-search-input]');e.focus();e.select()})()");
+      await key('Backspace','Backspace',8);
+      if(text)await view.webContents.insertText(text);
+      await wait(`document.querySelector('[data-project-search-input]').value === ${JSON.stringify(text)}`);await frame();
+    }
+    view.setContentSize(1200,780);
+    await read("(()=>{const e=document.querySelector('[data-action=font-scale]');e.value='standard';e.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-projects-list]').scrollTop=0})()");await frame();
+    await writeFile(join(evidence,'search-collapsed.png'),(await view.capturePage()).toPNG());
+    const order=await visibleIds();
+    assert.equal(await read(`document.querySelector('${toggle}').getAttribute('aria-expanded')`),'false');
+    // CDP delivers native key events to this background renderer without
+    // taking Windows focus away from the user's app (showInactive window).
+    view.webContents.debugger.attach('1.3');
+    async function key(key,code,virtualKey,text){
+      await view.webContents.debugger.sendCommand('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:virtualKey,...(text?{text}:{} )});
+      await view.webContents.debugger.sendCommand('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:virtualKey});
+    }
+    await read(`document.querySelector('${toggle}').focus()`);
+    assert.equal(await read(`document.activeElement === document.querySelector('${toggle}')`),true);
+    await key('Enter','Enter',13,'\r');
+    await wait("document.activeElement === document.querySelector('[data-project-search-input]')");
+    assert.equal(await read("document.querySelector('[data-project-search-input]').labels[0].textContent"),'搜索案件名称');
+    for(const [name,width,height,font] of [['narrow',1200,780,'standard'],['normal',1440,900,'standard'],['minimum',960,640,'standard'],['largest',1200,780,'largest']]){
+      view.setContentSize(width,height);
+      await read(`(()=>{const e=document.querySelector('[data-action=font-scale]');e.value='${font}';e.dispatchEvent(new Event('change',{bubbles:true}))})()`);await frame();
+      const bounds=await read(`(()=>{const root=document.querySelector('[data-task-projects]').getBoundingClientRect();return [...document.querySelectorAll('.task-projects-heading h3,.task-projects-heading button,.task-project-search label,.task-project-search input,.task-project-search button')].map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent||e.getAttribute('aria-label')||e.placeholder,x:r.x,right:r.right,y:r.y,bottom:r.bottom,width:r.width,height:r.height,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,inside:r.x>=root.x&&r.right<=root.right+1}})})()`);
+      assert.ok(bounds.every(b=>b.inside && b.width>0 && b.scrollWidth<=b.clientWidth+1),JSON.stringify({name,bounds}));
+      assert.equal(await read("document.querySelector('[data-projects-list]').clientWidth === document.querySelector('[data-projects-list]').scrollWidth"),true);
+      searchProof.push({name,bounds});
+      await read("document.querySelector('[data-projects-list]').scrollTop=0");await frame();
+      await writeFile(join(evidence,`search-expanded-${name}.png`),(await view.capturePage()).toPNG());
+      const crop=await read("(()=>{const r=document.querySelector('[data-task-projects]').getBoundingClientRect();return {x:Math.floor(r.x),y:Math.floor(r.y),width:Math.ceil(r.width),height:Math.ceil(r.height)}})()");
+      await writeFile(join(evidence,`search-expanded-${name}-local.png`),(await view.capturePage(crop)).toPNG());
+    }
+    view.setContentSize(1200,780);
+    await read("(()=>{const e=document.querySelector('[data-action=font-scale]');e.value='standard';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
+    await enterSearch('  合成测试项目13号  ');
+    assert.deepEqual(await visibleIds(),[ids[13]]);
+    assert.equal(await read(`document.querySelector('[data-project-id="${ids[0]}"]') === null`),true);
+    await click(`[data-project-id="${ids[13]}"] [data-action=open-project]`);
+    await wait(`document.querySelector('[data-project-id="${ids[13]}"]')?.dataset.active === 'true'`);
+    await click(`[data-project-id="${ids[13]}"] [data-action=copy-project-dir]`);
+    await wait("document.querySelector('[data-projects-feedback]')?.textContent.includes('项目13号')");
+    await click('[data-action=refresh-projects]');await frame();assert.deepEqual(await visibleIds(),[ids[13]]);
+    await writeFile(join(evidence,'search-filtered.png'),(await view.capturePage()).toPNG());
+    await enterSearch('  abcde  ');assert.deepEqual(await visibleIds(),[ids[2]]);
+    await enterSearch('绝不存在的虚构案件');
+    await wait("document.querySelector('[data-project-search-empty]')?.textContent === '没有匹配的本机项目'");
+    assert.deepEqual(await visibleIds(),[]);
+    await writeFile(join(evidence,'search-empty.png'),(await view.capturePage()).toPNG());
+    await click('[data-action=clear-project-search]');assert.deepEqual(await visibleIds(),order);
+    assert.equal(await read(`document.querySelector('[data-project-id="${ids[13]}"]').dataset.active`),'true');
+    await enterSearch('项目13号');
+    await key('Escape','Escape',27);
+    await wait(`document.activeElement === document.querySelector('${toggle}')`);
+    assert.deepEqual(await visibleIds(),order);
+    assert.equal(await read("document.querySelector('[data-project-search-input]').value"),'');
+    await writeFile(join(evidence,'search-restored.png'),(await view.capturePage()).toPNG());
+    // Duplicate visible suffix matching must not rename/re-sort or remove a sibling.
+    await click(toggle);await enterSearch(ids[0].slice(0,6));assert.deepEqual(await visibleIds(),[ids[0]]);
+    await click(toggle);assert.deepEqual(await visibleIds(),order);
+    await writeFile(join(evidence,'search-proof.json'),JSON.stringify({keyboardOpenAndEscape:true,trimmedPartialChinese:true,caseInsensitiveLatin:true,refreshKeepsFilter:true,clearAndCollapseRestoreOrder:true,selectionPreserved:true,duplicateSuffixMatches:true,filteredOpenAndCopy:true,layouts:searchProof},null,2)+'\n');
     for(const [name,width,height] of [['normal',1440,900],['narrow',1000,700],['sidebar',1200,780]]){
       view.setContentSize(width,height);await frame();
       if(!await read(`document.querySelector('[data-project-id="${ids[2]}"]')?.dataset.active === 'true'`))await click(`[data-project-id="${ids[2]}"] [data-action=open-project]`);
@@ -121,10 +198,13 @@ app.whenReady().then(async()=>{
     await wait(`document.querySelector('[data-project-id="${ids[1]}"]')?.dataset.active === 'true'`);
     await click(`[data-project-id="${ids[0]}"] [data-action=open-project]`);
     await wait(`document.querySelector('[data-project-id="${ids[0]}"]')?.dataset.active === 'true'`);
+    await click(toggle);await enterSearch(ids[0].slice(0,6));
     await click(`[data-project-id="${ids[0]}"] [data-action=remove-project]`);
     await wait("document.querySelector('[data-projects-feedback]')?.textContent.includes('已取消')");
-    assert.equal(await read("document.querySelectorAll('[data-project-id]').length"),14);
+    assert.deepEqual(await visibleIds(),[ids[0]]);
     await click(`[data-project-id="${ids[0]}"] [data-action=remove-project]`);
+    await wait("document.querySelector('[data-project-search-empty]') !== null");
+    await click(toggle);
     await wait("document.querySelectorAll('[data-project-id]').length === 13");
     await wait("document.querySelectorAll('[data-project-id][data-active=true]').length === 0");
     await click('[data-action=refresh-projects]');
@@ -137,7 +217,7 @@ app.whenReady().then(async()=>{
       await wait("document.querySelectorAll('[data-project-id]').length === 13");await frame();
       const state=await read("(()=>{const e=document.querySelector('.app-shell');return {setting:e.dataset.font,saved:localStorage.getItem('case-redactor:font-scale'),nameFont:getComputedStyle(document.querySelector('.task-project-top strong')).fontSize,globalTextSize:getComputedStyle(e).getPropertyValue('--showcase-text-size').trim()}})()");
       assert.equal(state.setting,font);assert.equal(state.saved,font);
-      assert.equal(state.nameFont,{standard:'12px',large:'16px',largest:'19px'}[font]);
+      assert.equal(state.nameFont,{standard:'11px',large:'16px',largest:'19px'}[font]);
       assert.equal(state.globalTextSize,{standard:'13px',large:'16px',largest:'19px'}[font]);
       fontPersistence.push(state);
     }

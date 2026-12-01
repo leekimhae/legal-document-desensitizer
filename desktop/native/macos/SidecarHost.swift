@@ -295,6 +295,8 @@ private final class Job {
         (version 1)
         (deny default)
         (deny network*)
+        ; dyld opens the root directory itself when locating the system cache.
+        (allow file-read-data (literal "/"))
         (allow signal (target self))
         (allow process-info-pidinfo (target self))
         (allow sysctl-read)

@@ -129,6 +129,8 @@ test('broker binds descriptor-relative paths, identity and operation codes to th
 
 test('host uses bounded binary secret frames and process-group cleanup; prompt outputs metadata only', () => {
   const host = source('desktop/native/macos/SidecarHost.swift');
+  assert.ok(host.includes('(allow file-read-data (literal "/"))'));
+  assert.doesNotMatch(host, /\(allow file-read(?:\*|-data) \(subpath "\/"\)\)/u);
   for (const pattern of [/SEN1/u, /darwin-sandbox-/u, /(?:bigEndian|<<\s*8)/u,
     /\/usr\/bin\/sandbox-exec/u, /deny network\*/u, /POSIX_SPAWN_SETPGROUP|\bsetpgid\(/u,
     /SIGKILL/u, /\bwaitpid\(/u, /"prepared"/u, /"started"/u, /"treeReaped"/u, /"runtimeAclRemoved"/u,

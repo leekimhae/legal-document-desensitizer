@@ -46,8 +46,8 @@ def summarize_crash(pid):
 
 
 def sandbox_denials(pid):
-    predicate = f'(process == "kernel" OR process == "sandboxd") AND eventMessage CONTAINS "({pid})" AND eventMessage CONTAINS "deny"'
-    result = subprocess.run(["/usr/bin/log", "show", "--last", "90s", "--style", "compact", "--predicate", predicate],
+    predicate = f'(subsystem == "com.apple.sandbox.reporting" OR process == "kernel" OR process == "sandboxd") AND eventMessage CONTAINS "{pid}" AND eventMessage CONTAINS "deny"'
+    result = subprocess.run(["/usr/bin/sudo", "-n", "/usr/bin/log", "show", "--debug", "--info", "--last", "90s", "--style", "compact", "--predicate", predicate],
                             capture_output=True, text=True, timeout=7, check=False)
     denials = set()
     for line in result.stdout.splitlines():

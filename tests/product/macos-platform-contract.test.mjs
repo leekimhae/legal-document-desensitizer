@@ -233,11 +233,44 @@ test('real macOS SidecarHost returns core.status and reaps its worker before cle
     onDiagnostic: (source, { phase, outcome, code, exitCode, stderrBytes }) => {
       stages.push({ source, phase, outcome, code, exitCode, stderrBytes });
     },
-    onPrepared: async () => {}, onExited: async () => {}, prepareTimeoutMs: 10000, cleanupTimeoutMs: 10000 });
+    onPrepared: async () => {},
+    onExited: async terminal => {
+      const exited = events.find(frame => frame.jobId === input.jobId && frame.event === 'exited');
+      if (terminal || exited?.exitCode !== 134) return;
+      const prepared = events.find(frame => frame.jobId === input.jobId && frame.event === 'prepared');
+      const nonce = /^darwin-sandbox-([a-f0-9]{32})$/u.exec(prepared?.sid ?? '')?.[1];
+      if (!nonce) return;
+      // This synthetic job still owns the original profile and private temp until host.cleanup.
+      try {
+        const jobDir = join(dir, 'mac-job-stdio-' + input.jobId + '-' + nonce);
+        const tmp = join(jobDir, 'tmp');
+        const python = realpathSync.native(join(root, '.runtime/python/bin/python3'));
+        const env = { PATH: '/usr/bin:/bin', LANG: 'en_US.UTF-8', HOME: tmp, TMPDIR: tmp,
+          CASE_REDACTOR_SANDBOX_ID: prepared.sid, PYTHONNOUSERSITE: '1', PYTHONDONTWRITEBYTECODE: '1',
+          OMP_NUM_THREADS: '1', PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: 'True', HF_HUB_OFFLINE: '1' };
+        for (const noSite of [false, true]) {
+          const flags = noSite ? ['-I', '-B', '-u', '-S'] : ['-I', '-B', '-u'];
+          const probe = spawnSync('/usr/bin/sandbox-exec', ['-f', join(jobDir, 'worker.sb'), python,
+            ...flags, '-c', 'print("BOOT_OK")'], { cwd: dir, env, timeout: 2000, killSignal: 'SIGKILL', maxBuffer: 16384 });
+          t.diagnostic(JSON.stringify({ pythonStartup: { noSite, pid: probe.pid, status: probe.status,
+            signal: probe.signal, timedOut: probe.error?.code === 'ETIMEDOUT',
+            booted: probe.stdout?.toString('utf8').trim() === 'BOOT_OK', stderrBytes: probe.stderr?.length ?? 0 } }));
+        }
+      } catch {
+        t.diagnostic('Synthetic Python startup probe unavailable');
+      }
+    },
+    prepareTimeoutMs: 10000, cleanupTimeoutMs: 10000 });
   host.send({ protocolVersion: 1, type: 'host.prepare', jobId: input.jobId, installRoot: root, recoveryRoot: dir });
   const reply = await task.catch(error => {
     t.diagnostic(JSON.stringify({ stages, events: events.map(({ event, code, exitCode, stderrBytes }) =>
       ({ event, code, exitCode, stderrBytes })) }));
+    const pid = events.find(frame => frame.event === 'started')?.pid;
+    if (process.env.GITHUB_ACTIONS === 'true' && pid && events.some(frame => frame.exitCode === 134)) {
+      const report = spawnSync('/usr/bin/python3', [join(root, 'tests/product/support/macos-worker-crash.py'), String(pid)],
+        { timeout: 12000, encoding: 'utf8', maxBuffer: 16384 });
+      if (report.status === 0) t.diagnostic(report.stdout.trim());
+    }
     throw error;
   });
   assert.deepEqual(reply.result, { core: 'ready' });

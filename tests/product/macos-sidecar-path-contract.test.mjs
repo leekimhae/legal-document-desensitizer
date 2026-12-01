@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { conversionParamsSchema, sidecarRequestSchema } from '../../desktop/shared/sidecar-contract.ts';
+
+const workspace = '/Users/lawyer/Library/Application Support/CaseRedactor';
+const identity = '00000001:0000000000000001';
+const digest = 'a'.repeat(64);
+const conversion = {
+  inputPath: workspace + '/案件1/input.pdf',
+  outputPath: workspace + '/案件1/解析结果.txt',
+  inputIdentity: identity, outputDirectoryIdentity: identity, format: 'pdf', sourceSha256: digest,
+};
+const envelope = {
+  protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId: randomUUID(),
+  caseId: randomUUID(), timeoutMs: 1000,
+};
+
+test('conversion parameters and OCR requests preserve absolute macOS and Windows paths', () => {
+  for (const [inputPath, outputPath] of [
+    [conversion.inputPath, conversion.outputPath],
+    ['/a', '/.hidden/..notes/file?.txt'],
+    ['C:\\Users\\lawyer\\案件 1\\input.pdf', 'C:\\Users\\lawyer\\案件 1\\解析结果.txt'],
+    ['d:/cases/input.pdf', 'd:/cases/output.txt'],
+  ]) {
+    const params = { ...conversion, inputPath, outputPath };
+    const request = { ...envelope, method: 'mineru.ocr', params };
+    assert.deepEqual(conversionParamsSchema.parse(params), params);
+    assert.deepEqual(sidecarRequestSchema.parse(request), request);
+  }
+});
+
+test('conversion parameters and OCR requests reject malformed input and output paths', () => {
+  for (const path of [
+    '案件/input.pdf', 'C:relative.pdf', '\\\\server\\share\\input.pdf', 'C:\\case\\bad?.txt',
+    '/', '//server/share', '/Users//lawyer/file', '/Users/lawyer/',
+    '/Users/lawyer/../etc/passwd', '/../file', '/Users/..', '/./file', '/Users/./file', '/Users/.',
+    '/Users/a\\b', '/Users/\u0000file', '/Users/\u001ffile', '/Users/file\n', '/Users/file\r',
+    '/' + 'a'.repeat(1024),
+  ]) {
+    for (const field of ['inputPath', 'outputPath']) {
+      const params = { ...conversion, [field]: path };
+      const request = { ...envelope, method: 'mineru.ocr', params };
+      const description = field + ' = ' + JSON.stringify(path);
+      assert.equal(conversionParamsSchema.safeParse(params).success, false, description);
+      assert.equal(sidecarRequestSchema.safeParse(request).success, false, description);
+    }
+  }
+});
+
+test('macOS publication roots retain the allowed directory names and path checks', () => {
+  const caseRoot = workspace + '/workspaces/case-1/';
+  const inspect = rootPath => ({
+    ...envelope, method: 'publish.inspect', params: { rootPath, rootIdentity: identity, rootKey: digest },
+  });
+  for (const name of ['02_Agent脱敏材料', '2026-11-29_23-06']) {
+    const request = inspect(caseRoot + name);
+    assert.deepEqual(sidecarRequestSchema.parse(request), request);
+  }
+  for (const suffix of ['private', '2026-02-30', '../02_Agent脱敏材料', '/02_Agent脱敏材料',
+    'sub\\folder/02_Agent脱敏材料']) {
+    assert.equal(sidecarRequestSchema.safeParse(inspect(caseRoot + suffix)).success, false, suffix);
+  }
+});
+
+test('Swift host supplies its prepared job SID in the POSIX spawn environment', () => {
+  const source = readFileSync(new URL('../../desktop/native/macos/SidecarHost.swift', import.meta.url), 'utf8');
+  assert.match(source, /sid\s*=\s*"darwin-sandbox-"\s*\+\s*nonce/u);
+  assert.match(source, /event\("prepared",\s*\[[^\]]*"sid":\s*prepared\.sid\]\)/u);
+  const env = /let env\s*=\s*\[([^\]]*)\]/u.exec(source)?.[1];
+  assert.ok(env, 'expected an explicit child environment');
+  assert.match(env, /"CASE_REDACTOR_SANDBOX_ID="\s*\+\s*sid\b/u);
+  assert.match(env, /"PYTHONNOUSERSITE=1"/u);
+  assert.match(source, /return\s+\(cwd,\s*\[[^\]]*\],\s*env\)/u);
+  assert.match(source, /withCStrings\(spec\.env\)\s*\{\s*env in\s*try spawnCheck\(posix_spawn\([^\n]*,\s*env\)\)/u);
+});

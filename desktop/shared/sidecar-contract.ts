@@ -29,9 +29,11 @@ const statusRequest = z.strictObject({
   ...identity, type: z.literal('request'), method: z.literal('core.status'), params: z.strictObject({}),
   timeoutMs: z.number().int().min(1).max(1_800_000),
 });
-// Control characters are deliberately forbidden in the shared JSON Schema.
-// oxlint-disable-next-line no-control-regex
-const absolutePath = z.string().min(4).max(1024).regex(/^[A-Za-z]:[\\/][^\u0000-\u001f<>:"|?*]+$/u);
+// Keep both grammars in the exported schema. Each POSIX slash starts a nonempty
+// segment, and the lookahead excludes the complete segments "." and "..".
+const absolutePath = z.string().min(2).max(1024)
+  // oxlint-disable-next-line no-control-regex
+  .regex(/^(?:[A-Za-z]:[\\/][^\u0000-\u001f<>:"|?*]+|(?:\/(?!\.{1,2}(?:\/|$))[^\u0000-\u001f\\/]+)+)$/u);
 const fileIdentity=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 export const conversionParamsSchema = z.strictObject({inputPath:absolutePath,outputPath:absolutePath,inputIdentity:fileIdentity,outputDirectoryIdentity:fileIdentity,
   format:z.enum(['docx','txt','html','pdf']),sourceSha256:z.string().regex(/^[a-f0-9]{64}$/)});

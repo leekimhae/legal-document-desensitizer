@@ -5,9 +5,12 @@ staging directory or journal sibling therefore needs its own DACL at creation;
 granting an inherited ACE on the parent would expose unrelated existing files.
 """
 import ctypes
-import msvcrt
 import os
 import re
+import sys
+
+if sys.platform == 'win32':
+    import msvcrt
 
 
 class JobAclError(OSError):
@@ -25,6 +28,11 @@ def _winerror(stage):
 
 def current_appcontainer_sid():
     """Return the process token's AppContainer SID; refuse ordinary processes."""
+    if sys.platform == 'darwin':
+        sid = os.environ.get('CASE_REDACTOR_SANDBOX_ID', '')
+        if not re.fullmatch(r'darwin-sandbox-[a-f0-9]{16,64}', sid) or os.geteuid() == 0:
+            raise JobAclError('publisher requires a non-root macOS sandbox')
+        return sid
     if os.name != 'nt':
         raise JobAclError('publisher requires Windows AppContainer')
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
@@ -75,6 +83,10 @@ def current_appcontainer_sid():
 
 
 def require_job_sid(sid):
+    if sys.platform == 'darwin':
+        if not isinstance(sid, str) or current_appcontainer_sid() != sid:
+            raise JobAclError('publisher sandbox ID does not match its process')
+        return
     if not isinstance(sid, str) or not re.fullmatch(r'S-1-15-2(?:-\d+){7}', sid):
         raise JobAclError('invalid publisher SID')
     if current_appcontainer_sid() != sid:
@@ -102,6 +114,11 @@ def _security(sid, directory):
 
 def create_directory(path, sid):
     """Create one new staging directory with a job-only inheritable DACL."""
+    if sys.platform == 'darwin':
+        require_job_sid(sid)
+        os.mkdir(path, 0o700)
+        os.chmod(path, 0o700)
+        return
     descriptor, attributes = _security(sid, True)
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.CreateDirectoryW.argtypes = [ctypes.c_wchar_p,
@@ -117,6 +134,15 @@ def create_directory(path, sid):
 
 def create_file(path, sid):
     """Create one new `.next` file with delete permission for atomic replace."""
+    if sys.platform == 'darwin':
+        require_job_sid(sid)
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0)
+        fd = os.open(path, flags, 0o600)
+        try:
+            return os.fdopen(fd, 'wb')
+        except BaseException:
+            os.close(fd)
+            raise
     descriptor, attributes = _security(sid, False)
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.CreateFileW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32,

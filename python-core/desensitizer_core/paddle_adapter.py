@@ -30,8 +30,25 @@ class PaddleError(Exception):
         super().__init__(self.code)
 
 
+def _darwin_sandbox_denies_network():
+    import ctypes
+    try:
+        check = ctypes.CDLL('/usr/lib/libSystem.B.dylib').sandbox_check
+        check.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int]
+        check.restype = ctypes.c_int
+        # Zero grants access; a negative result means the query itself failed.
+        return check(os.getpid(), b'network-outbound', 0) > 0
+    except (AttributeError, OSError):
+        return False
+
+
 def is_confined_job():
-    """Require an AppContainer token with no capabilities in a Windows Job."""
+    """Check the OS isolation required by the current OCR host."""
+    if sys.platform == 'darwin':
+        return (bool(re.fullmatch(r'darwin-sandbox-[a-f0-9]{16,64}',
+                                  os.environ.get('CASE_REDACTOR_SANDBOX_ID', '')))
+                and os.environ.get('PYTHONNOUSERSITE') == '1' and os.geteuid() != 0
+                and _darwin_sandbox_denies_network())
     if sys.platform != 'win32':
         return False
     import ctypes
@@ -254,7 +271,31 @@ def _model_directories(lock):
         _fail()
 
 
+def _verify_darwin_runtime():
+    allowed_executables = {REPO / '.runtime/python/bin/python3', REPO / '.runtime/python/bin/python3.12'}
+    if sys.version_info[:2] != (3, 12) or Path(sys.executable).absolute() not in allowed_executables:
+        _fail()
+    try:
+        for path in (REPO, REPO / 'references', LOCK.parent, REPO / '.runtime', RUNTIME):
+            _node(path, directory=True)
+        lock = _validate_lock(json.loads(_file_digest(LOCK, read=True).decode('utf-8'),
+            object_pairs_hook=_unique_object, parse_constant=lambda _: _fail()))
+        models = lock['models']
+        canonical = json.dumps(models, sort_keys=True, separators=(',', ':')).encode('utf-8')
+        if hashlib.sha256(canonical).hexdigest() != lock['modelRevision']:
+            _fail()
+        # Only the model subtree is shared with the Windows runtime inventory.
+        records = [{**row, 'path': row['path'].removeprefix('models/')}
+                   for model in models for row in model['files']]
+        _verify_tree(RUNTIME / 'models', records)
+        return lock
+    except (OSError, ValueError, TypeError):
+        _fail()
+
+
 def _verify_runtime():
+    if sys.platform == 'darwin':
+        return _verify_darwin_runtime()
     if (sys.platform != 'win32' or sys.version_info[:3] != (3, 10, 11)
             or sys.maxsize <= 2**32 or not sys.flags.isolated
             or Path(sys.executable).absolute() != RUNTIME / 'python/python.exe'):
@@ -291,6 +332,10 @@ def _require_network_denial():
     if not is_confined_job():
         _network_probe_diagnostic('precondition', 'isolation-unverified')
         raise PaddleError('ISOLATION_REQUIRED')
+    if sys.platform == 'darwin':
+        # is_confined_job already queried Seatbelt for this exact operation.
+        _network_probe_diagnostic('sandbox-check', 'access-denied')
+        return
     attempt, failure = 'socket-create', None
     try:
         with socket.socket() as connection:
@@ -355,7 +400,7 @@ def _load_client(lock):
         raise PaddleError('RUNTIME_INTEGRITY')
     previous_cwd = os.getcwd()
     try:
-        if not all(v.isascii() for v in paths.values()):
+        if sys.platform != 'darwin' and not all(v.isascii() for v in paths.values()):
             os.chdir(str(RUNTIME / 'models'))
             effective = {k: Path(v).name for k, v in paths.items()}
         else:

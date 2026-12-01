@@ -63,7 +63,7 @@ Windows 上可运行 `node --test tests/product/macos-platform-contract.test.mjs
 
 1. **宿主与运行时。** 在准备好的 Mac 工作树运行 `node --test tests/product/macos-platform-contract.test.mjs`。真机测试通过管道检查文件身份、符号链接拒绝、旧摘要追加拒绝和租约释放，还用 SidecarHost 和 Python 执行 `core.status`，核对进程退出、回收和清理。macOS 的 `flock` 是协作锁，其他程序仍可能改写文件；路径代理在使用租约时重新核对文件身份和摘要。保存退出码和失败阶段。
 2. **安装与启动。** 对照构建端输出检查 `shasum -a 256 "<DMG 路径>"`，双击打开 DMG，把应用拖到卷内的「Applications」，弹出映像。断网后从「应用程序」双击启动，检查中文标题、窗口和新建案件。若 Gatekeeper 阻止启动，记录系统版本和提示。此构建链未执行 Developer ID 签名或公证。
-3. **离线解析。** 在新的测试案件中导入一份合成扫描件，走完识别、复核与导出。对照预期检查识别正文和本地输出，记录错误码。当前 `python-core/desensitizer_core/paddle_adapter.py` 的 `is_confined_job`、`_verify_runtime` 和网络拒绝检查仍绑定 Windows AppContainer、CPython 3.10.11 和 Windows 运行时清单。`desktop/shared/sidecar-contract.ts` 中的 `absolutePath` 还要求盘符，发布代码 `python-core/desensitizer_core/publish/windows_acl.py` 依赖 Windows 权限接口。真实 OCR 和涉及这些路径及权限的业务流程须等对应模块接入 Darwin 后验收。
+3. **离线解析。** OCR 已接入 Seatbelt 外连拒绝检查，并核对包内 CPython 3.12 的启动路径、三个离线模型的文件摘要与组合版本。Sidecar 已支持 POSIX 绝对路径，发布模块已支持私有目录（`0700`）和排他创建的私有文件（`0600`）。这三处 macOS 适配已完成，待 Mac 真机实跑验收。在新的测试案件中导入一份合成扫描件，走完识别、复核与导出。核对识别正文、本地输出及发布权限，记录失败阶段和错误码。
 4. **口令。** 对合成案件启动口令操作，各测一次取消和确认。取消应返回业务取消状态；确认应能使用同一测试口令重开。只记录状态和字节数。原始口令通过 fd 3 的二进制管道传递。
 5. **卸载与保留。** 在 `~/Library/Application Support/CaseRedactor/workspaces` 确认测试案件存在，记录其测试编号和材料数量。完全退出应用，只将「应用程序」中的 `法律文书脱敏助手.app` 移到废纸篓，确认案件目录仍在。重新安装同一 DMG，从应用内打开原案件，核对编号、材料数量和复核结果。
 

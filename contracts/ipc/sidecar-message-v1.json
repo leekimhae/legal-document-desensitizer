@@ -736,15 +736,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -828,15 +828,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -923,15 +923,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1018,15 +1018,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1113,15 +1113,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1208,15 +1208,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1303,15 +1303,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1398,15 +1398,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1493,15 +1493,15 @@
               "properties": {
                 "inputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "outputPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "inputIdentity": {
                   "type": "string",
@@ -1615,11 +1615,11 @@
               "properties": {
                 "rootPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
                   "allOf": [
                     {
-                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                      "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                     },
                     {
                       "pattern": "[\\\\/](?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
@@ -1694,11 +1694,11 @@
                   "properties": {
                     "rootPath": {
                       "type": "string",
-                      "minLength": 4,
+                      "minLength": 2,
                       "maxLength": 1024,
                       "allOf": [
                         {
-                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                          "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                         },
                         {
                           "pattern": "[\\\\/](?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
@@ -1766,11 +1766,11 @@
                   "properties": {
                     "rootPath": {
                       "type": "string",
-                      "minLength": 4,
+                      "minLength": 2,
                       "maxLength": 1024,
                       "allOf": [
                         {
-                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                          "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                         },
                         {
                           "pattern": "[\\\\/](?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
@@ -1907,11 +1907,11 @@
               "properties": {
                 "rootPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
                   "allOf": [
                     {
-                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                      "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                     },
                     {
                       "pattern": "[\\\\/](?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
@@ -1989,11 +1989,11 @@
               "properties": {
                 "rootPath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
                   "allOf": [
                     {
-                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                      "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                     },
                     {
                       "pattern": "[\\\\/](?:(?!0000)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:_(?:[01]\\d|2[0-3])-[0-5]\\d)?|02_[Aa][Gg][Ee][Nn][Tt]脱敏材料)$"
@@ -2029,11 +2029,11 @@
                   "properties": {
                     "packagePath": {
                       "type": "string",
-                      "minLength": 4,
+                      "minLength": 2,
                       "maxLength": 1024,
                       "allOf": [
                         {
-                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                          "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                         },
                         {
                           "pattern": "[\\\\/]02_解析中间产物[\\\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\\\/]publish-safe-text$"
@@ -2190,11 +2190,11 @@
                   "properties": {
                     "packagePath": {
                       "type": "string",
-                      "minLength": 4,
+                      "minLength": 2,
                       "maxLength": 1024,
                       "allOf": [
                         {
-                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                          "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                         },
                         {
                           "pattern": "[\\\\/]02_解析中间产物[\\\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\\\/]publish-safe-text$"
@@ -2393,9 +2393,9 @@
                   "properties": {
                     "path": {
                       "type": "string",
-                      "minLength": 4,
+                      "minLength": 2,
                       "maxLength": 1024,
-                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                      "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                     },
                     "identity": {
                       "type": "string",
@@ -2437,11 +2437,11 @@
                   "properties": {
                     "packagePath": {
                       "type": "string",
-                      "minLength": 4,
+                      "minLength": 2,
                       "maxLength": 1024,
                       "allOf": [
                         {
-                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                          "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                         },
                         {
                           "pattern": "[\\\\/]02_解析中间产物[\\\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\\\/]publish-safe-text$"
@@ -2590,9 +2590,9 @@
               "properties": {
                 "filePath": {
                   "type": "string",
-                  "minLength": 4,
+                  "minLength": 2,
                   "maxLength": 1024,
-                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                  "pattern": "^(?:[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+|(?:\\/(?!\\.{1,2}(?:\\/|$))[^\\u0000-\\u001f\\\\/]+)+)$"
                 },
                 "fileIdentity": {
                   "type": "string",

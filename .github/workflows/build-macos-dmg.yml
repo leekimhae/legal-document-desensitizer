@@ -93,13 +93,20 @@ jobs:
             --dest "$RUNNER_TEMP/macos-inputs/wheelhouse" \
             'paddlepaddle==3.3.1' 'paddleocr==3.7.0' 'paddlex[ocr]==3.7.2' 'pypdfium2==5.15.2'
 
-      - name: Download and unpack the locked Paddle models
+      - name: Check out the locked Paddle model archives
+        uses: actions/checkout@v4
+        with:
+          ref: 8f47e0cf74b488b04bb3eee21c73c543a0d1b523 # macos-ocr-inputs-56e749da3e64
+          path: .macos-model-inputs
+          persist-credentials: false
+
+      - name: Verify and unpack the locked Paddle models
         run: |
           "$RUNNER_TEMP/macos-inputs/python/bin/python3" -B - "$RUNNER_TEMP/macos-inputs" <<'PY'
           import json
           import sys
           from pathlib import Path
-          from tools.paddle.acquire import MODELS, MODEL_PREFIX, download, extract_tar
+          from tools.paddle.acquire import MODELS, digest, extract_tar
 
           inputs = Path(sys.argv[1])
           models = inputs / "models"
@@ -107,9 +114,10 @@ jobs:
           archives = {item["path"]: item for item in sources["artifacts"]}
           for model in MODELS:
               name = model["name"]
-              archive = inputs / (name + "_infer.tar")
+              archive = Path(".macos-model-inputs") / (name + "_infer.tar")
               record = archives["models/" + archive.name]
-              download(MODEL_PREFIX + archive.name, archive, sha256=record["sha256"])
+              if archive.stat().st_size != record["bytes"] or digest(archive) != record["sha256"]:
+                  sys.exit("Model archive differs from the source lock: " + archive.name)
               extract_tar(archive, models)
               target = models / name
               if not target.exists():

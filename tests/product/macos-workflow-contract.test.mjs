@@ -30,6 +30,7 @@ test('macOS build, acceptance, real-bundle verification and DMG upload run in or
     'pnpm typecheck',
     'pnpm exec electron-vite build',
     'bash tools/macos/build-macos-native.sh --arch "$ARCH"',
+    'path: .macos-model-inputs',
     'bash tools/macos/prepare-macos-python.sh --arch "$ARCH"',
     'node --test tests/product/macos-platform-contract.test.mjs tests/product/macos-sidecar-path-contract.test.mjs',
     '.runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py',
@@ -46,4 +47,21 @@ test('macOS build, acceptance, real-bundle verification and DMG upload run in or
     assert.notEqual(index, -1, 'Missing or out-of-order stage: ' + stage);
     offset = index + stage.length;
   }
+});
+
+test('model archives come from a separate commit and are checked against the original archive lock', () => {
+  const source = readFileSync(workflow, 'utf8');
+  const lock = JSON.parse(readFileSync(new URL('../../references/paddle/runtime-lock.json', import.meta.url)));
+  const start = source.indexOf('      - name: Check out the locked Paddle model archives');
+  const end = source.indexOf('      - name: Prepare and validate the offline Python runtime', start);
+  const step = source.slice(start, end);
+  assert.match(step, /uses: actions\/checkout@v4/u);
+  assert.match(step, /ref: [0-9a-f]{40}\s+# macos-ocr-inputs-/u);
+  assert.ok(step.includes('# macos-ocr-inputs-' + lock.modelRevision.slice(0, 12)));
+  assert.match(step, /persist-credentials: false/u);
+  assert.match(step, /archive = Path\("\.macos-model-inputs"\)/u);
+  assert.match(step, /references\/paddle\/source-artifacts\.json/u);
+  assert.ok(step.indexOf('digest(archive)') > 0);
+  assert.ok(step.indexOf('extract_tar(archive, models)') > step.indexOf('digest(archive)'));
+  assert.doesNotMatch(step, /MODEL_PREFIX|urllib|urlopen/u);
 });

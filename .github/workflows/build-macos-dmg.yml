@@ -22,6 +22,8 @@ jobs:
   build-macos:
     runs-on: ${{ inputs.arch == 'x86_64' && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 45
+    permissions:
+      contents: write
     outputs:
       dmg_sha256: ${{ steps.dmg.outputs.sha256 }}
       dmg_name: ${{ steps.dmg.outputs.name }}
@@ -130,27 +132,35 @@ jobs:
 
       - name: Prepare and validate the offline Python runtime
         run: |
+          set -o pipefail
+          echo "=== STEP: Prepare and validate the offline Python runtime ===" >> "$RUNNER_TEMP/build-trace.log"
           bash tools/macos/prepare-macos-python.sh --arch "$ARCH" \
             --python-dir "$RUNNER_TEMP/macos-inputs/python" \
             --wheelhouse "$RUNNER_TEMP/macos-inputs/wheelhouse" \
-            --models-dir "$RUNNER_TEMP/macos-inputs/models"
+            --models-dir "$RUNNER_TEMP/macos-inputs/models" 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
 
       - name: Run Mac acceptance tests
         run: |
-          node --test tests/product/macos-platform-contract.test.mjs tests/product/macos-sidecar-path-contract.test.mjs
-          .runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py
+          set -o pipefail
+          echo "=== STEP: Run Mac acceptance tests ===" >> "$RUNNER_TEMP/build-trace.log"
+          node --test tests/product/macos-platform-contract.test.mjs tests/product/macos-sidecar-path-contract.test.mjs 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
+          .runtime/python/bin/python3 -I -B -m unittest discover -s python-core/tests -p test_macos_paddle_and_acl.py 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
 
       - name: Assemble and verify the real app
         run: |
-          node tools/macos/build-macos-app.mjs --arch "$ARCH"
-          node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real
+          set -o pipefail
+          echo "=== STEP: Assemble and verify the real app ===" >> "$RUNNER_TEMP/build-trace.log"
+          node tools/macos/build-macos-app.mjs --arch "$ARCH" 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
+          node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
           MACOS_TEST_INSTALL_ROOT="$PWD/build/macos/法律文书脱敏助手.app/Contents/Resources/app" \
-            node --test --test-name-pattern="packaged MineruHost" tests/product/macos-sidecar-path-contract.test.mjs
+            node --test --test-name-pattern="packaged MineruHost" tests/product/macos-sidecar-path-contract.test.mjs 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
 
       - name: Create the verified DMG and record its SHA-256
         id: dmg
         run: |
-          bash tools/macos/build-macos-dmg.sh --app "build/macos/法律文书脱敏助手.app"
+          set -o pipefail
+          echo "=== STEP: Create the verified DMG ===" >> "$RUNNER_TEMP/build-trace.log"
+          bash tools/macos/build-macos-dmg.sh --app "build/macos/法律文书脱敏助手.app" 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
           cd releases/macos
           /usr/bin/shasum -a 256 *.dmg > SHA256SUMS.txt
           cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
@@ -158,6 +168,36 @@ jobs:
           dmg_file="$(awk 'NR==1 { $1=""; sub(/^ +/, ""); print }' SHA256SUMS.txt)"
           echo "sha256=${dmg_sha}" >> "$GITHUB_OUTPUT"
           echo "name=${dmg_file}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish build failure log to private evidence branch
+        if: failure()
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/build-failure-branch"
+          rm -rf "$work"
+          mkdir -p "$work"
+          cd "$work"
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch --depth=1 origin ci/macos-dmg-acceptance 2>/dev/null; then
+            git checkout -q -B ci/macos-dmg-acceptance FETCH_HEAD
+          else
+            git checkout -q --orphan ci/macos-dmg-acceptance
+          fi
+          mkdir -p "reports/build-failure-run-${GITHUB_RUN_ID}" "latest"
+          if [ -f "$RUNNER_TEMP/build-trace.log" ]; then
+            tail -n 300 "$RUNNER_TEMP/build-trace.log" > "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log"
+          else
+            echo "build-macos failed before prepare-macos-python.sh" > "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log"
+          fi
+          cp "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log" "latest/build-trace.log"
+          git add "reports/build-failure-run-${GITHUB_RUN_ID}" "latest/build-trace.log"
+          git commit -q -m "ci(macos): record build-macos failure log for run ${GITHUB_RUN_ID}"
+          git push -q origin HEAD:refs/heads/ci/macos-dmg-acceptance
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload the DMG and checksums
         uses: actions/upload-artifact@v4

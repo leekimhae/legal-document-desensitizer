@@ -1,0 +1,139 @@
+name: Verify macOS DMG
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: DMG 构建产物 ID
+        type: string
+        required: true
+        default: '15511581448'
+      expected_sha256:
+        description: DMG 文件的 SHA-256
+        type: string
+        required: true
+        default: '7b8b12ddc7ebf683605acbe27ee219982ea4ad99d44bfa2dbd7c3497e6612feb'
+  push:
+    branches:
+      - verify/macos-dmg-run9
+
+permissions: { contents: write, actions: read }
+
+jobs:
+  verify-macos-dmg:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      ARTIFACT_ID: ${{ inputs.artifact_id || '15511581448' }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 || '7b8b12ddc7ebf683605acbe27ee219982ea4ad99d44bfa2dbd7c3497e6612feb' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: 下载指定 DMG
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          stage=validate-inputs
+          trap 'rc=$?; if (( rc != 0 )); then printf "DOWNLOAD_FAILURE=%s (exit %d)\n" "$stage" "$rc" >> "$GITHUB_ENV"; fi' EXIT
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ && "$EXPECTED_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]
+          mkdir -p "$RUNNER_TEMP/dmg-artifact"
+          metadata="$RUNNER_TEMP/dmg-artifact-metadata.json"
+          stage=fetch-artifact-metadata
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}" -o "$metadata"
+          stage=verify-artifact-origin-and-expiry
+          jq -e --arg id "$ARTIFACT_ID" '(.id | tostring) == $id and (.expired == false)' "$metadata" >/dev/null
+          source_run=$(jq -er '.workflow_run.id' "$metadata")
+          source_sha=$(jq -er '.workflow_run.head_sha' "$metadata")
+          [[ "$source_run" =~ ^[0-9]+$ && "$source_sha" =~ ^[a-fA-F0-9]{40}$ ]]
+          if [[ "$ARTIFACT_ID" == 15511581448 && "$source_run" != 46690945822 ]]; then
+            echo "产物 $ARTIFACT_ID 来自构建 $source_run，与指定的第 9 次构建不符。" >&2
+            exit 1
+          fi
+          printf 'SOURCE_RUN_ID=%s\nSOURCE_HEAD_SHA=%s\n' "$source_run" "$source_sha" >> "$GITHUB_ENV"
+          stage=download-artifact-zip
+          curl -fsSL --retry 2 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" \
+            -o "$RUNNER_TEMP/artifact.zip"
+          stage=extract-artifact-zip
+          ditto -x -k "$RUNNER_TEMP/artifact.zip" "$RUNNER_TEMP/dmg-artifact"
+          stage=release-archive-space
+          rm "$RUNNER_TEMP/artifact.zip"
+
+      - name: 在本机安装、验收并写入摘要
+        if: ${{ !cancelled() }}
+        run: |
+          result=0
+          node tools/macos/verify-macos-dmg-ci.mjs \
+            --dmg "$RUNNER_TEMP/dmg-artifact/法律文书脱敏助手-0.1.0-macOS-arm64.dmg" \
+            --expected-sha256 "$EXPECTED_SHA256" \
+            --report-dir "$RUNNER_TEMP/verify-report" || result=$?
+          cat "$RUNNER_TEMP/verify-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
+
+      - name: 保存真机验收报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verify-report
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: 回传脱敏证据到独立分支
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
+        run: |
+          report="$RUNNER_TEMP/verify-report"
+          for file in report.json summary.md; do
+            [[ -s "$report/$file" && ! -L "$report/$file" ]]
+          done
+          jq -e 'type == "object"' "$report/report.json" > /dev/null
+          evidence=$(mktemp -d "$RUNNER_TEMP/evidence.XXXXXXXX")
+          git init -q -b evidence "$evidence"
+          cd "$evidence"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          ref=refs/heads/ci/macos-dmg-acceptance
+          dest="reports/run-$GITHUB_RUN_ID"
+          for attempt in 1 2 3 4 5; do
+            remote=$(git ls-remote --heads origin "$ref")
+            if [[ -n "$remote" ]]; then
+              git fetch --no-tags --depth=1 origin "$ref"
+              git checkout -q -f -B evidence FETCH_HEAD
+            fi
+            mkdir -p "$dest" latest
+            cp "$report/report.json" "$report/summary.md" "$dest/"
+            # Keep latest on the newest run even if an earlier runner finishes last.
+            newest="$GITHUB_RUN_ID"
+            for directory in reports/run-*; do
+              id=${directory##*-}
+              if [[ "$id" =~ ^[0-9]+$ ]] && (( 10#$id > 10#$newest )); then newest="$id"; fi
+            done
+            if [[ "$GITHUB_RUN_ID" == "$newest" ]]; then
+              cp "$report/report.json" "$report/summary.md" latest/
+            fi
+            git add -- "$dest" latest
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Record macOS DMG acceptance run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            fi
+            if git push origin HEAD:ci/macos-dmg-acceptance; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

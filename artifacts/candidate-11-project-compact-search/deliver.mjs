@@ -1,0 +1,25 @@
+// Replace only the authorized final ZIP after all payload, window and runtime checks.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFile,copyFile,stat,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {digestFile} from '../../tools/portable/zip-write.mjs';
+const evidence=resolve('artifacts/candidate-11-project-compact-search');
+const archive=join(evidence,'final-full.zip');
+const delivery=resolve('releases/candidate-11/PaddleOCR-offline-candidate-11.zip');
+const old='88b382afd463e56bbd8b692261dacb8838d8eec049fdb53704d40d51cfd7c6ec';
+const read=async name=>JSON.parse(await readFile(join(evidence,name),'utf8'));
+const verified=await read('zip-verification-final.json');
+assert.equal(digestFile(archive),verified.zipSha256);assert.equal((await stat(archive)).size,verified.zipBytes);
+assert.equal(verified.projectLayoutStyleRules.length,18);
+assert.equal((await read('extracted-self-check-final.json')).report.conclusion,'PORTABLE-SELF-CHECK-OK');
+const window=await read('packaged-window-final/summary.json');
+assert.equal(window.scrollHitTests,32);assert.equal(window.search.layouts.length,4);assert.equal(window.filteredRemoveCancelAndConfirm,true);
+assert.equal((await read('packaged-window-final/behavior.json')).confirmations,2);
+assert.equal(digestFile(delivery),old,'Do not overwrite another worker/human package');
+assert.equal(digestFile(join(evidence,'previous-full.zip')),old);
+await copyFile(archive,delivery);
+const zipSha256=digestFile(delivery),zipBytes=(await stat(delivery)).size;
+assert.equal(zipSha256,verified.zipSha256);assert.equal(zipBytes,verified.zipBytes);
+const result={sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),archive,delivery,previousSha256:old,zipBytes,zipSha256,byteIdentityVerified:true,members:verified.members,verifiedPayloadMembers:verified.verifiedMembers,writtenAt:new Date().toISOString(),scope:'Only authorized final ZIP replaced; no release or case directory moved/renamed/archived'};
+await writeFile(join(evidence,'delivery-binding.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

@@ -1,0 +1,39 @@
+Project layout IPC status ok
+Project layout IPC list ok
+Project layout IPC list ok
+Project layout IPC list-imports ok
+✖ local project cards reflow in the production Electron shell and retain safe project actions (8793.3527ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9100.1186
+
+✖ failing tests:
+
+test at tests\product\task-board-projects-window.test.mjs:20:1
+✖ local project cards reflow in the production Electron shell and retain safe project actions (8793.3527ms)
+  AssertionError [ERR_ASSERTION]: 
+  AssertionError [ERR_ASSERTION]: narrow: expanded search leaves both standard first-card actions visible
+  
+  false !== true
+  
+      at C:\Users\29628\orca\workspaces\2026案件脱敏软件\wb08-wb09-closeout-20261124\tests\product\fixtures\task-board-projects-window.cjs:149:16
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/task-board-projects-window.test.mjs:55:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

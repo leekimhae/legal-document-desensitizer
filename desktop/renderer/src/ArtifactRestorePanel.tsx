@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   artifactRestoreMessages, type ArtifactCaseSummary, type ArtifactFileReport,
-  type ArtifactRestoreCode, type ArtifactRestoreResult,
+  type ArtifactOutputFormat, type ArtifactRestoreCode, type ArtifactRestoreResult,
 } from '../../shared/artifact-restore-contract.ts';
 import { matchesWorkspaceResponse, workspaceResponseSchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { noteWorkspaceRequestFinished, noteWorkspaceRequestStarted } from './workspace-inflight.ts';
@@ -35,13 +35,15 @@ function BatchReport({ files, caseLabel }: { files: ArtifactFileReport[]; caseLa
     <p className="restore-provenance-note">来源未自动校验：请核对所选项目「{caseLabel}」与导出版本是否匹配，避免跨案同名代称误还原。</p>
     <div className="restore-report-scroll" tabIndex={0} aria-label="可横向滚动查看逐文件报告">
       <table data-restore-report>
-        <thead><tr>{['源文件', '输出文件', '还原处数', '歧义种数', '未匹配种数', '状态'].map(title =>
+        <thead><tr>{['源文件', '输出文件', '还原处数', '歧义种数', '未匹配种数', '状态', '排版说明'].map(title =>
           <th key={title} scope="col">{title}</th>)}</tr></thead>
         <tbody>{files.map((file, index) => <tr key={index} data-source-name={file.sourceName} data-status={file.status}>
           <th scope="row">{file.sourceName}</th>
           <td>{file.outputName ?? '—'}</td>
           <td>{file.count}</td><td>{file.ambiguousCount}</td><td>{file.unmatchedCount}</td>
           <td><strong>{detailLabel(file)}</strong>{file.code && <small>{artifactRestoreMessages[file.code]}</small>}</td>
+          <td>{file.formatNote ? { 'word-from-markdown': 'Markdown → 可编辑 Word', 'word-from-text': '普通段落 → Word',
+            'word-basic-layout': 'Word 基本正文排版；复杂内容未保留，请核对' }[file.formatNote] : '—'}</td>
         </tr>)}</tbody>
       </table>
     </div>
@@ -51,6 +53,7 @@ function BatchReport({ files, caseLabel }: { files: ArtifactFileReport[]; caseLa
 export function ArtifactRestorePanel({ workspace, initialDraft, disabled, onBusyChange, onSelectedCaseChange, onOpenProject }: Props) {
   const workspaceId = workspace?.workspaceId;
   const [mode, setMode] = useState(initialDraft?.mode ?? 'text');
+  const [outputFormat, setOutputFormat] = useState<ArtifactOutputFormat>('docx');
   const [text, setText] = useState(initialDraft?.text ?? '');
   const [cases, setCases] = useState<ArtifactCaseSummary[]>([]);
   const [selectedId, setSelectedId] = useState(workspaceId);
@@ -167,7 +170,7 @@ export function ArtifactRestorePanel({ workspace, initialDraft, disabled, onBusy
     try {
       const envelope = { ...requestBase(), workspaceId: selected.workspaceId };
       const response = await window.caseRestore.request(action === 'text' || action === 'save-text'
-        ? { ...envelope, action, text } : { ...envelope, action });
+        ? action === 'text' ? { ...envelope, action, text } : { ...envelope, action, text, outputFormat } : { ...envelope, action, outputFormat });
       if (!response.ok) {
         if (response.error.code === 'CANCELLED') setNotice('已取消。');
         else setError(response.error);
@@ -226,6 +229,12 @@ export function ArtifactRestorePanel({ workspace, initialDraft, disabled, onBusy
       <button type="button" className="secondary-button" disabled={disabled || busy}
         onClick={() => void openProject('migration')} data-action="open-restore-migration">打开本案迁移工具</button>
     </div>}
+    <label>输出格式<select data-restore-format value={outputFormat} disabled={disabled || busy}
+      onChange={event => setOutputFormat(event.target.value as ArtifactOutputFormat)}>
+      <option value="docx">Word 文档（.docx）</option>
+      <option value="original">文本 / Markdown（原方式）</option>
+    </select></label>
+    <p className="restore-provenance-note">Word 可编辑，支持标题、段落、常见加粗、列表和表格。粘贴正文按 Markdown 排版；TXT 保留普通段落。输入 Word 尽量保留正文基本排版；不保留图片、页眉页脚、文本框、批注、修订历史、域和嵌入对象等复杂内容，请核对后使用。原方式将 Word 正文和表格另存为 Markdown。</p>
     <div className="restore-modes" role="group" aria-label="复敏输入方式">
       <button type="button" aria-pressed={mode === 'text'} disabled={busy} onClick={() => changeMode('text')}
         data-action="restore-text-mode">粘贴文本</button>
@@ -239,7 +248,7 @@ export function ArtifactRestorePanel({ workspace, initialDraft, disabled, onBusy
       <button type="button" className="primary-button" disabled={locked || !text.trim()}
         data-action="restore-text" onClick={() => void restore('text')}>本机还原真实信息</button>
     </> : <>
-      <p>支持 .md、.txt 和 .docx。选好产物后，为整批文件选择一个私有输出目录。Word 正文和表格另存为 Markdown。</p>
+      <p>支持 .md、.txt 和 .docx。选好产物后，为整批文件选择一个私有输出目录。将按所选输出格式新建文件，不覆盖原件。</p>
       <div className="restore-actions">
         <button type="button" className="primary-button" disabled={locked} data-action="restore-file"
           onClick={() => void restore('batch-files')}>选择多个文件（可多选）</button>

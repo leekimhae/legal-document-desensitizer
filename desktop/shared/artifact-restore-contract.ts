@@ -8,13 +8,16 @@ const text = z.string().min(1).max(artifactTextLimit);
 export const artifactBatchLimit = 64;
 const envelope = { protocolVersion: z.literal(1), requestId: uuidSchema };
 const base = { ...envelope, workspaceId: uuidSchema };
+export const artifactOutputFormatSchema = z.enum(['docx', 'original']);
+export type ArtifactOutputFormat = z.infer<typeof artifactOutputFormatSchema>;
+const outputFormat = artifactOutputFormatSchema.optional(); // Absent keeps the v1 text/Markdown behavior.
 export const artifactRestoreRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...envelope, action: z.literal('list-cases') }),
-  z.strictObject({ ...base, action: z.literal('batch-files') }),
-  z.strictObject({ ...base, action: z.literal('batch-folder') }),
+  z.strictObject({ ...base, action: z.literal('batch-files'), outputFormat }),
+  z.strictObject({ ...base, action: z.literal('batch-folder'), outputFormat }),
   z.strictObject({ ...base, action: z.literal('text'), text }),
-  z.strictObject({ ...base, action: z.literal('save-text'), text }),
-  z.strictObject({ ...base, action: z.literal('file') }),
+  z.strictObject({ ...base, action: z.literal('save-text'), text, outputFormat }),
+  z.strictObject({ ...base, action: z.literal('file'), outputFormat }),
 ]);
 const tokens = z.array(z.string().min(3).max(40));
 const count = z.number().int().nonnegative();
@@ -38,7 +41,7 @@ export const artifactRestoreMessages = {
   INPUT_READ: '无法读取所选文件。请确认文件仍在本机，关闭正在编辑它的程序后重新选择。',
   INPUT_FORMAT: '无法从文件中读取正文。请选择含正文的 .md、.txt 或 .docx 文件。Word 文件应能正常打开且未设置打开密码。',
   OUTPUT_EXISTS: '该文件名已存在。请换一个新文件名保存复敏结果。',
-  OUTPUT_WRITE: '无法保存复敏文件。请在有写入权限的本机私有目录中新建 .md 或 .txt 文件。',
+  OUTPUT_WRITE: '无法保存复敏文件。请在有写入权限的本机私有目录中新建 .docx、.md 或 .txt 文件。',
   CASE_UNAVAILABLE: '当前案件目录或发布记录未通过校验。请保留案件目录，重新打开本案后重试。',
   FILE_ERROR: '文件无法安全读取或写入。请确认格式受支持，并选择本机普通目录和一个尚不存在的新文件名。',
   FILE_LIMIT: '文件超出本机处理范围。输入文件最多 32 MiB，复敏正文最多 1 MiB（UTF-8）。',
@@ -49,7 +52,8 @@ export const artifactRestoreMessages = {
 const code = z.enum(Object.keys(artifactRestoreMessages) as [keyof typeof artifactRestoreMessages, ...(keyof typeof artifactRestoreMessages)[]]);
 export type ArtifactRestoreCode = keyof typeof artifactRestoreMessages;
 const fileReport = z.strictObject({ sourceName: filename, outputName: filename.nullable(), count,
-  ambiguousCount: count, unmatchedCount: count, status: z.enum(['success', 'skipped', 'failed']), code: code.nullable() });
+  ambiguousCount: count, unmatchedCount: count, status: z.enum(['success', 'skipped', 'failed']), code: code.nullable(),
+  formatNote: z.enum(['word-from-markdown', 'word-from-text', 'word-basic-layout']).optional() });
 const payload = z.union([resultSchema, z.strictObject({ cases: z.array(caseSummary) }),
   z.strictObject({ files: z.array(fileReport).min(1).max(artifactBatchLimit) })]);
 export const artifactRestoreResponseSchema = z.discriminatedUnion('ok', [

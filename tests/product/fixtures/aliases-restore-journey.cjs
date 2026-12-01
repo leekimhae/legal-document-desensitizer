@@ -142,6 +142,24 @@ async function verifyRestore(io, documents) {
   assert.ok(!await js('!!' + get('[data-release-panel]')));
   assert.ok(!await js('!!' + get(action('next-stage'))));
   await guide(io, 'restore');
+  assert.equal(await js("document.querySelector('[data-restore-format]').value"), 'docx');
+  mark('save Word through full Main');
+  await fill(io, '[data-restore-input]', '# 合成律师意见 Legal Memo\n\n**签字**：' + tokens[1] + '\n\n1. 单位：' + tokens[2] + '\n- 核对证据\n\n| 项目 | 内容 |\n| --- | --- |\n| 姓名 | ' + tokens[1] + ' |');
+  await click(action('restore-text'));
+  await wait(get('[data-restore-output]') + '?.value.includes(' + JSON.stringify(person) + ')');
+  const word = join(base, '实案链合成Word复敏.docx');
+  outputPath = word;
+  await click(action('save-restored-text'));
+  await wait(get('[data-restore-saved]') + '?.textContent.includes(' + JSON.stringify(basename(word)) + ')');
+  const wordBytes = await readFile(word);
+  assert.equal(wordBytes.subarray(0, 2).toString(), 'PK');
+  const wordText = execFileSync(join(io.install, '.runtime/python/python.exe'), ['-I', '-B',
+    join(io.install, 'python-core/desensitizer_core/artifact_document.py')], { input: wordBytes, encoding: 'utf8', windowsHide: true });
+  assert.ok(wordText.includes(person) && wordText.includes(third));
+  if (process.env.STEP04_EVIDENCE_DIR) await writeFile(join(process.env.STEP04_EVIDENCE_DIR, '实案链合成Word复敏.docx'), wordBytes);
+  result.wordDefaultFullMain = true;
+  // This existing journey also covers the retained legacy text output.
+  await js("(()=>{const e=document.querySelector('[data-restore-format]');e.value='original';e.dispatchEvent(new Event('change',{bubbles:true}));})()");
   // Different every run: a previous successful copy cannot satisfy this readback.
   const runTag = '\n合成校验号：' + randomUUID();
   const input = '答复：' + tokens[1] + '代表' + tokens[2] + '。签字：' + tokens[1] + '。\n另列' + custom + '、【人名987】。' + runTag;

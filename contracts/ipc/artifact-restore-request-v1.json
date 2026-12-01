@@ -42,6 +42,13 @@
         "action": {
           "type": "string",
           "const": "batch-files"
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "docx",
+            "original"
+          ]
         }
       },
       "required": [
@@ -70,6 +77,13 @@
         "action": {
           "type": "string",
           "const": "batch-folder"
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "docx",
+            "original"
+          ]
         }
       },
       "required": [
@@ -137,6 +151,13 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 1048576
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "docx",
+            "original"
+          ]
         }
       },
       "required": [
@@ -166,6 +187,13 @@
         "action": {
           "type": "string",
           "const": "file"
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "docx",
+            "original"
+          ]
         }
       },
       "required": [

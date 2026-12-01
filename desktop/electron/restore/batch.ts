@@ -1,5 +1,6 @@
+import { prepareWordFile, renderWord, saveWord } from './word.ts';
 import { basename, extname, join } from 'node:path';
-import { artifactBatchLimit, type ArtifactCaseSummary, type ArtifactFileReport } from '../../shared/artifact-restore-contract.ts';
+import { artifactBatchLimit, type ArtifactOutputFormat, type ArtifactCaseSummary, type ArtifactFileReport } from '../../shared/artifact-restore-contract.ts';
 import type { CaseController } from '../case/case-controller.ts';
 import { PathError, withNativePaths } from '../paths/native-broker.ts';
 import { plainDirectory } from '../workspace/layout.ts';
@@ -56,17 +57,17 @@ export async function collectArtifactFolder(directory: string) {
   });
 }
 
-export function restoredFileName(source: string) {
+export function restoredFileName(source: string, outputFormat?: ArtifactOutputFormat) {
   const extension = extname(source);
-  const ending = '-复敏' + (extension.toLowerCase() === '.docx' ? '.md' : extension.toLowerCase());
+  const ending = '-复敏' + (outputFormat === 'docx' ? '.docx' : extension.toLowerCase() === '.docx' ? '.md' : extension.toLowerCase());
   return basename(source, extension).slice(0, 255 - ending.length) + ending;
 }
 
-function uniqueRestoredFileName(source: string, used: Set<string>) {
+function uniqueRestoredFileName(source: string, used: Set<string>, outputFormat?: ArtifactOutputFormat) {
   const extension = extname(source);
-  const targetExt = extension.toLowerCase() === '.docx' ? '.md' : extension.toLowerCase();
+  const targetExt = outputFormat === 'docx' ? '.docx' : extension.toLowerCase() === '.docx' ? '.md' : extension.toLowerCase();
   const base = basename(source, extension);
-  const candidate = restoredFileName(source);
+  const candidate = restoredFileName(source, outputFormat);
   if (!used.has(candidate.toLowerCase())) {
     used.add(candidate.toLowerCase());
     return candidate;
@@ -84,6 +85,7 @@ function uniqueRestoredFileName(source: string, used: Set<string>) {
 
 interface BatchOptions {
   files: string[];
+  outputFormat?: ArtifactOutputFormat;
   outputDirectory: string;
   publishRoots: RestorePublishRoots;
   installRoot: string;
@@ -113,15 +115,21 @@ export async function restoreArtifactBatch(options: BatchOptions): Promise<Artif
     const row: ArtifactFileReport = { sourceName: basename(file), outputName: null, count: 0,
       ambiguousCount: 0, unmatchedCount: 0, status: 'failed', code: null };
     try {
-      const source = await readArtifact(file, options.installRoot, options.signal);
+      const model = options.outputFormat === 'docx' ? await prepareWordFile(file, options.installRoot, options.signal) : null;
+      const source = model?.text ?? await readArtifact(file, options.installRoot, options.signal);
       const { result, warning } = preflightArtifactText(source, pairs);
       row.ambiguousCount = result.ambiguous.length;
       row.unmatchedCount = result.unmatched.length;
       check();
       if (warning && !await options.confirmMismatch(row.sourceName, warning)) throw new ArtifactRestoreError('MATCH_WARNING');
       check();
-      const name = uniqueRestoredFileName(file, usedNames);
-      await saveRestoredText(publishRoots, join(directory.path, name), result.restoredText, check, directory.identity);
+      const name = uniqueRestoredFileName(file, usedNames, options.outputFormat);
+      if (model) {
+        const bytes = await renderWord(model, pairs, result.restoredText, options.installRoot, options.signal);
+        await saveWord(publishRoots, join(directory.path, name), bytes, check, directory.identity);
+      } else await saveRestoredText(publishRoots, join(directory.path, name), result.restoredText, check, directory.identity);
+      if (model) row.formatNote = extname(file).toLowerCase() === '.docx' ? 'word-basic-layout'
+        : extname(file).toLowerCase() === '.txt' ? 'word-from-text' : 'word-from-markdown';
       row.count = result.count;
       row.outputName = name;
       row.status = 'success';

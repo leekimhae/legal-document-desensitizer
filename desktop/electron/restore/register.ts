@@ -1,3 +1,4 @@
+import { prepareWordFile, prepareWordText, renderWord, saveWord } from './word.ts';
 import { app, dialog, type BrowserWindow } from 'electron';
 import { basename, dirname, extname } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
@@ -81,21 +82,25 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
         check();
         if (output.canceled || !output.filePaths[0]) throw new ArtifactRestoreError('CANCELLED');
         const reports = await channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) =>
-          restoreArtifactBatch({ files, outputDirectory: output.filePaths[0], publishRoots: protectedRoots, pairs, installRoot: installationRoot(),
+          restoreArtifactBatch({ files, outputFormat: input.outputFormat, outputDirectory: output.filePaths[0], publishRoots: protectedRoots, pairs, installRoot: installationRoot(),
             signal, check: () => { check(); if (signal.aborted) throw new ArtifactRestoreError('CASE_CHANGED'); }, confirmMismatch }));
         check();
         return ok({ files: reports });
       }
-      const source = input.action === 'file' ? await readArtifact(files[0], installationRoot(), abortController.signal) : input.text;
+      const word = input.action !== 'text' && input.outputFormat === 'docx';
+      const model = !word ? null : input.action === 'file'
+        ? await prepareWordFile(files[0], installationRoot(), abortController.signal)
+        : await prepareWordText(input.text, 'md', installationRoot(), abortController.signal);
+      const source = model?.text ?? (input.action === 'file' ? await readArtifact(files[0], installationRoot(), abortController.signal) : input.text);
       let destination: string | null = null;
       const protectedRoots = [publishRoot, store.internalRoot, ...(input.action === 'text' ? [] : await store.registeredPublishRoots())] as const;
       if (input.action !== 'text') {
         check();
-        const defaultName = input.action === 'file' ? restoredFileName(files[0]) : '复敏正文.txt';
+        const defaultName = input.action === 'file' ? restoredFileName(files[0], input.outputFormat) : word ? '复敏正文.docx' : '复敏正文.txt';
         const extension = extname(defaultName).slice(1);
         const chosen = await dialog.showSaveDialog(window, { title: '另存复敏文件（请选择新文件名）',
           defaultPath: await defaultRestorePath(protectedRoots, defaultName, app.getPath('documents')), properties: ['dontAddToRecent'],
-          filters: [{ name: extension === 'md' ? 'Markdown 正文' : '纯文本正文', extensions: [extension] }] });
+          filters: [{ name: extension === 'docx' ? 'Word 文档' : extension === 'md' ? 'Markdown 正文' : '纯文本正文', extensions: [extension] }] });
         check();
         if (chosen.canceled || !chosen.filePath) throw new ArtifactRestoreError('CANCELLED');
         destination = chosen.filePath;
@@ -108,7 +113,11 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
         if (warning && !await confirmMismatch(input.action === 'file' ? basename(files[0]) : '粘贴文本', warning))
           throw new ArtifactRestoreError('MATCH_WARNING');
         stillOpen();
-        if (destination !== null) await saveRestoredText(protectedRoots, destination, result.restoredText, stillOpen);
+        if (destination !== null) {
+          if (model) await saveWord(protectedRoots, destination,
+            await renderWord(model, pairs, result.restoredText, installationRoot(), signal), stillOpen);
+          else await saveRestoredText(protectedRoots, destination, result.restoredText, stillOpen);
+        }
         stillOpen();
         return ok({ ...result, restoredText: destination === null ? result.restoredText : null,
           savedPath: destination === null ? null : basename(destination) });

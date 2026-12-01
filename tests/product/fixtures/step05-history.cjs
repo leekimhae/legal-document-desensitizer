@@ -93,6 +93,8 @@ async function verify(io) {
   assert.equal(result.historyProjects, 2);
   await clickVisible(io, selector(workspaceId));
   await wait(get(selector(workspaceId)) + '?.checked');
+  // Historical batch assertions below deliberately exercise the retained original format.
+  await js("(()=>{const e=document.querySelector('[data-restore-format]');e.value='original';e.dispatchEvent(new Event('change',{bubbles:true}));})()");
   await wait(get('.task-board') + "?.innerText.includes('步骤四验证')");
   await js(get('[data-artifact-restore]') + ".scrollIntoView({block:'start'})");
   await js('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');

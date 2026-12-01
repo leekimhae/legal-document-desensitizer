@@ -109,6 +109,13 @@ export async function saveRestoredText(publishRoots: RestorePublishRoots, destin
   expectedDirectoryIdentity?: string) {
   await assertRestoreDestination(publishRoots, destination);
   if (!['.txt', '.md'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('OUTPUT_WRITE');
+  return saveRestoredBytes(publishRoots, destination, Buffer.from(text, 'utf8'), check, expectedDirectoryIdentity);
+}
+
+export async function saveRestoredBytes(publishRoots: RestorePublishRoots, destination: string, bytes: Buffer, check: () => void,
+  expectedDirectoryIdentity?: string) {
+  await assertRestoreDestination(publishRoots, destination);
+  if (!['.txt', '.md', '.docx'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('OUTPUT_WRITE');
   await withNativePaths(async broker => {
     const parent = await plainDirectory(dirname(destination), false, undefined, broker);
     const target = join(parent, basename(destination));
@@ -116,7 +123,7 @@ export async function saveRestoredText(publishRoots: RestorePublishRoots, destin
     await assertRestoreDestination(publishRoots, target);
     check();
     // Atomic create binds the complete directory chain and never overwrites a source file.
-    await broker.atomicWrite(target, Buffer.from(text, 'utf8'), { mode: 'create', anchor: parent, anchorIdentity: info.identity });
+    await broker.atomicWrite(target, bytes, { mode: 'create', anchor: parent, anchorIdentity: info.identity });
   }).catch(error => {
     if (error instanceof ArtifactRestoreError) throw error;
     throw new ArtifactRestoreError(error instanceof PathError && error.code === 'PATH_COLLISION' ? 'OUTPUT_EXISTS' : 'OUTPUT_WRITE');
@@ -155,7 +162,7 @@ function docxMarkdown(bytes: Buffer, installRoot: string, signal?: AbortSignal):
   });
 }
 
-function decodeArtifact(bytes: Buffer) {
+export function decodeArtifact(bytes: Buffer) {
   const encoding = bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le'
     : bytes[0] === 0xfe && bytes[1] === 0xff ? 'utf-16be' : 'utf-8';
   let result: string;
@@ -169,7 +176,7 @@ function decodeArtifact(bytes: Buffer) {
   return result;
 }
 
-export async function readArtifact(file: string, installRoot: string, signal?: AbortSignal) {
+export async function readArtifactBytes(file: string, signal?: AbortSignal) {
   if (signal?.aborted) throw new ArtifactRestoreError('CASE_CHANGED');
   const extension = extname(file).toLowerCase();
   if (!['.docx', '.txt', '.md'].includes(extension)) throw new ArtifactRestoreError('INPUT_FORMAT');
@@ -193,5 +200,10 @@ export async function readArtifact(file: string, installRoot: string, signal?: A
     if (error instanceof ArtifactRestoreError) throw error;
     throw new ArtifactRestoreError('INPUT_READ');
   });
+  return { bytes, extension };
+}
+
+export async function readArtifact(file: string, installRoot: string, signal?: AbortSignal) {
+  const { bytes, extension } = await readArtifactBytes(file, signal);
   return extension === '.docx' ? await docxMarkdown(bytes, installRoot, signal) : decodeArtifact(bytes);
 }

@@ -227,6 +227,14 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "formatNote": {
+                        "type": "string",
+                        "enum": [
+                          "word-from-markdown",
+                          "word-from-text",
+                          "word-basic-layout"
+                        ]
                       }
                     },
                     "required": [

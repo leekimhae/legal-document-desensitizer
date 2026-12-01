@@ -98,7 +98,7 @@ async function checkRestoreNavigation(empty) {
     safeCalls.push(request);
     if (empty && ['batch-files', 'batch-folder'].includes(request.action)) {
       return { protocolVersion: 1, requestId: request.requestId, ok: true, result: { files: [
-        { sourceName: request.action + '.docx', outputName: '一-复敏.md', count: 3, ambiguousCount: 1, unmatchedCount: 2, status: 'success', code: null },
+        { sourceName: request.action + '.docx', outputName: '一-复敏.docx', count: 3, ambiguousCount: 1, unmatchedCount: 2, status: 'success', code: null, formatNote: 'word-basic-layout' },
         { sourceName: '二.md', outputName: null, count: 0, ambiguousCount: 0, unmatchedCount: 5, status: 'skipped', code: null },
       ] } };
     }
@@ -118,11 +118,11 @@ async function checkRestoreNavigation(empty) {
       await wait(() => find('[data-restore-report] tbody tr')?.dataset.sourceName === name
         && find('[data-restore-report] tbody tr:nth-child(2)')?.dataset.status === 'skipped');
       const first = find('[data-restore-report] tbody tr');
-      if ([...first.cells].map(cell => cell.textContent).join('|') !== name + '|一-复敏.md|3|1|2|部分还原')
+      if ([...first.cells].map(cell => cell.textContent).join('|') !== name + '|一-复敏.docx|3|1|2|部分还原|Word 基本正文排版；复杂内容未保留，请核对')
         throw Error('Incorrect per-file report');
     }
     if (safeCalls.map(request => request.action).join(',') !== 'batch-files,batch-folder'
-        || safeCalls.some(request => request.workspaceId !== historyId)) throw Error('History selection lost during batch restore');
+        || safeCalls.some(request => request.workspaceId !== historyId || request.outputFormat !== 'docx')) throw Error('History selection lost during batch restore');
     const lockedId = '00000000-0000-4000-8000-000000000003', oldId = '00000000-0000-4000-8000-000000000004';
     find('[data-restore-case="' + lockedId + '"]').click();
     await wait(() => action('restore-file').disabled && !find('[data-restore-report]'));
@@ -234,7 +234,10 @@ app.whenReady().then(async () => {
           assert.match(result.basic, /选择多个文件（可多选）.*选择产物文件夹/u, details);
           assert.match(result.basic + result.advanced, /匹配提醒/u, details);
         }
-        assert.ok(result.basicCount >= 3 && result.basicCount <= 4 && result.advancedCount >= 2 && result.advancedCount <= 3, details);
+        assert.equal(result.basicCount, { import: 3, recognize: 4, review: 5, publish: 3, restore: 4 }[stage], details);
+         assert.ok(result.advancedCount >= 2 && result.advancedCount <= 3, details);
+         if (stage === 'review') assert.match(result.basic, /对照原文与脱敏稿.*例外.*全部采用建议替换.*无需先逐条处理.*确认脱敏结果/u, details);
+         if (stage === 'restore') assert.match(result.basic, /默认.*Word 文档（.docx）.*文本 \/ Markdown/u, details);
         assert.ok(result.fits && result.guideFits && result.responsive && result.aligned, details);
         assert.equal(result.releaseEntry, stage === 'publish', details);
         assert.equal(result.restoreEntry, stage === 'restore', details);

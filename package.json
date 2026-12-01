@@ -13,6 +13,7 @@
     "dev": "electron-vite dev --config desktop/electron.vite.config.ts",
     "build": "pnpm typecheck && electron-vite build --config desktop/electron.vite.config.ts",
     "build:native": "node tools/windows/build-path-broker.mjs && node tools/windows/build-sidecar-host.mjs && node tools/windows/build-mineru-host.mjs && node tools/windows/build-secret-prompt.mjs && node tools/windows/build-portable-launcher.mjs",
+    "build:installer": "node tools/installer/build-installer.mjs",
     "start": "electron-vite preview --config desktop/electron.vite.config.ts",
     "test": "pnpm build:native && node --test --test-concurrency=1 tests/product/*.test.mjs && pnpm --dir demo test",
     "lint": "oxlint desktop tools tests/product",

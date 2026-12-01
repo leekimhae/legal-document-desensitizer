@@ -108,6 +108,24 @@ test('TaskBoardProjects UI exposes scrollable list, open, copy-directory, and re
   assert.match(css, /\.soft-cards-shell \.task-projects-list[^}]*overflow-y:\s*auto/);
 });
 
+test('Project cards use shrinkable tracks, full wrapping names and directories, and scalable wrapping actions', () => {
+  const css = readFileSync(resolve(ROOT, 'desktop/renderer/src/styles.css'), 'utf8');
+  const rule = (selector) => css.slice(css.indexOf(`${selector} {`)).split('}')[0];
+  for (const selector of ['.soft-cards-shell .task-projects-list', '.soft-cards-shell .task-project-item', '.soft-cards-shell .task-project-select']) {
+    assert.match(rule(selector), /min-width:\s*0/);
+    assert.match(rule(selector), /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+    assert.doesNotMatch(rule(selector), /overflow-x:\s*(?:hidden|clip)/);
+  }
+  for (const selector of ['.soft-cards-shell .task-project-top strong', '.soft-cards-shell .task-project-meta']) {
+    assert.match(rule(selector), /white-space:\s*normal/);
+    assert.match(rule(selector), /overflow-wrap:\s*anywhere/);
+    assert.doesNotMatch(rule(selector), /ellipsis|overflow:\s*(?:hidden|clip)/);
+  }
+  assert.match(rule('.soft-cards-shell .task-projects'), /font-size:\s*var\(--showcase-text-size\)/);
+  assert.match(rule('.soft-cards-shell .task-project-actions'), /flex-wrap:\s*wrap/);
+  assert.match(rule('.soft-cards-shell .task-project-btn'), /min-height:\s*28px/);
+});
+
 test('Opening a workspace accepts the publish folder, its parent folder (single or multi-case picker), or legacy internal UUID folder', async (t) => {
   const base = await mkdtemp(join(tmpdir(), 'c11-open-by-folder-'));
   t.after(() => rm(base, { recursive: true, force: true }));

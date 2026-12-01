@@ -231,7 +231,7 @@ app.whenReady().then(async () => {
           assert.match(result.basic + result.advanced, /粘贴/u, details);
           assert.match(result.basic + result.advanced, /私有/u, details);
           assert.match(result.basic, /选中.*案件代号/u, details);
-          assert.match(result.basic, /多选文件.*产物文件夹/u, details);
+          assert.match(result.basic, /选择多个文件（可多选）.*选择产物文件夹/u, details);
           assert.match(result.basic + result.advanced, /匹配提醒/u, details);
         }
         assert.ok(result.basicCount >= 3 && result.basicCount <= 4 && result.advancedCount >= 2 && result.advancedCount <= 3, details);

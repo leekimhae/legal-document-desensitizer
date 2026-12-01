@@ -61,7 +61,20 @@ const rendererText=renderer.map(row=>readEntry(archive,prefix+row.path).data.toS
 for(const message of ['本案明确简称声明（待复核）','OCR 疑似证号（低置信候选，需人工核对）','选择多个文件（可多选）',
  '已关联本案已确认企业','此简称仍待人工确认','采用建议仅处理这处'])
  assert.ok(rendererText.includes(message),`missing current renderer code ${message}`);
+// Check the CSS actually inflated from this ZIP, not only the source stylesheet.
+const cssText=manifest.entries.filter(row=>/^out\/renderer\/assets\/.*\.css$/u.test(row.path))
+ .map(row=>readEntry(archive,prefix+row.path).data.toString('utf8')).join('\n');
+const projectLayoutStyleRules=[
+ ['bounded-list-track', /\.task-projects-list\{[^}]*grid-template-columns:minmax\(0,1fr\)/u],
+ ['bounded-card-track', /\.task-project-item\{[^}]*grid-template-columns:minmax\(0,1fr\)/u],
+ ['full-name-wrap', /\.task-project-top strong\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/u],
+ ['full-directory-wrap', /\.task-project-meta\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/u],
+ ['wrapping-actions', /\.task-project-actions\{[^}]*flex-wrap:wrap/u],
+ ['software-font-scale', /\.task-projects\{[^}]*font-size:var\(--showcase-text-size\)/u],
+];
+for(const [name,pattern] of projectLayoutStyleRules)assert.match(cssText,pattern,`missing actual packaged project layout: ${name}`);
 const result={sourceCommit,archive,zipBytes:candidate.bytes,zipSha256:candidate.sha256,...verified,
+ projectLayoutStyleRules:projectLayoutStyleRules.map(([name])=>name),
  sourceMatchedPayloadMembers:candidate.pins.length,runtime:{...candidate.runtime,paddlePython:runtime.python,
  paddlepaddle:runtime.paddlepaddle,paddleocr:runtime.paddleocr,paddlex:runtime.paddlex,files:runtime.files.length},
  modelRevision:modelLock.modelRevision,models,

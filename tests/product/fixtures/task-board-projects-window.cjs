@@ -144,6 +144,10 @@ app.whenReady().then(async()=>{
       assert.equal(await read("document.querySelector('[data-projects-list]').clientWidth === document.querySelector('[data-projects-list]').scrollWidth"),true);
       searchProof.push({name,bounds});
       await read("document.querySelector('[data-projects-list]').scrollTop=0");await frame();
+      if(font==='standard'){
+        const visible=await read("(()=>{const l=document.querySelector('[data-projects-list]').getBoundingClientRect();return [...document.querySelector('[data-project-id]').querySelectorAll('.task-project-btn')].every(e=>{const r=e.getBoundingClientRect();return r.y>=l.y&&r.bottom<=l.bottom})})()");
+        assert.equal(visible,true,`${name}: expanded search leaves both standard first-card actions visible`);
+      }
       await writeFile(join(evidence,`search-expanded-${name}.png`),(await view.capturePage()).toPNG());
       const crop=await read("(()=>{const r=document.querySelector('[data-task-projects]').getBoundingClientRect();return {x:Math.floor(r.x),y:Math.floor(r.y),width:Math.ceil(r.width),height:Math.ceil(r.height)}})()");
       await writeFile(join(evidence,`search-expanded-${name}-local.png`),(await view.capturePage(crop)).toPNG());

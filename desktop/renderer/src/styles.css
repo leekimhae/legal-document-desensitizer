@@ -940,9 +940,9 @@ a:focus-visible {
 /* The list owns vertical scrolling. Long case names must not set an implicit
    min-content grid track wider than the 168px production sidebar. */
 .soft-cards-shell .task-projects { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--soft-line); font-size: var(--showcase-text-size); overflow-wrap: anywhere; }
-.soft-cards-shell .task-projects-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; flex: 0 0 auto; align-items: center; gap: 3px; margin-bottom: 6px; }
-.soft-cards-shell .task-projects-heading h3 { min-width: 0; margin: 0; font-size: .9em; color: var(--soft-deep); letter-spacing: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
-.soft-cards-shell .task-projects-heading h3 span { padding: 1px 6px; border-radius: 999px; background: #eaf3f8; color: var(--brand-blue); font-size: .85em; font-weight: 600; }
+.soft-cards-shell .task-projects-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; flex: 0 0 auto; align-items: center; gap: 2px; margin-bottom: 6px; }
+.soft-cards-shell .task-projects-heading h3 { min-width: 0; margin: 0; font-size: .85em; color: var(--soft-deep); letter-spacing: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.soft-cards-shell .task-projects-heading h3 span { padding: 1px 3px; border-radius: 999px; background: #eaf3f8; color: var(--brand-blue); font-size: .85em; font-weight: 600; }
 .soft-cards-shell .task-project-refresh { padding: 2px 4px; min-height: 28px; border: 1px solid var(--soft-line); border-radius: 999px; background: #f7fafc; color: var(--soft-muted); font-size: .85em; cursor: pointer; }
 .soft-cards-shell .task-project-refresh:hover:not(:disabled) { border-color: var(--brand-blue); color: var(--soft-deep); }
 .soft-cards-shell .task-project-search-toggle { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--soft-line); border-radius: 50%; background: #f7fafc; color: var(--soft-deep); cursor: pointer; }

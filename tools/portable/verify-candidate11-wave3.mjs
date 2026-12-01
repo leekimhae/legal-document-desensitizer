@@ -72,6 +72,11 @@ const projectLayoutStyleRules=[
  ['full-directory-wrap', /\.task-project-meta\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/u],
  ['wrapping-actions', /\.task-project-actions\{[^}]*flex-wrap:wrap/u],
  ['software-font-scale', /\.task-projects\{[^}]*font-size:var\(--showcase-text-size\)/u],
+ ['compact-standard-project-name', /\.task-project-top strong\{[^}]*font-size:12px/u],
+ ['user-enlarged-project-name', /\.soft-cards-shell:is\(\[data-font="large"\],\[data-font="largest"\]\) \.task-project-top strong\{font-size:1em/u],
+ ['compact-project-list-inset', /\.task-projects-list\{[^}]*padding:4px 2px/u],
+ ['compact-project-card-inset', /\.task-project-item\{[^}]*padding:8px 4px/u],
+ ['content-sized-project-actions', /\.task-project-btn\{[^}]*min-height:28px[^}]*flex:1 1 auto[^}]*padding:3px 4px/u],
 ];
 for(const [name,pattern] of projectLayoutStyleRules)assert.ok(pattern.test(normalizedCss),`missing actual packaged project layout: ${name}`);
 const result={sourceCommit,archive,zipBytes:candidate.bytes,zipSha256:candidate.sha256,...verified,

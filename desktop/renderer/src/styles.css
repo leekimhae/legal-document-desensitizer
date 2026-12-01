@@ -945,20 +945,23 @@ a:focus-visible {
 .soft-cards-shell .task-projects-heading h3 span { padding: 1px 6px; border-radius: 999px; background: #eaf3f8; color: var(--brand-blue); font-size: .85em; font-weight: 600; }
 .soft-cards-shell .task-project-refresh { padding: 2px 8px; min-height: 28px; border: 1px solid var(--soft-line); border-radius: 999px; background: #f7fafc; color: var(--soft-muted); font-size: .85em; cursor: pointer; }
 .soft-cards-shell .task-project-refresh:hover:not(:disabled) { border-color: var(--brand-blue); color: var(--soft-deep); }
-.soft-cards-shell .task-projects-list { list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; flex: 1; min-width: 0; min-height: 96px; overflow-y: auto; scrollbar-gutter: stable; align-content: start; }
-.soft-cards-shell .task-project-item { min-width: 0; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--soft-line); border-radius: 12px; background: #f8fbfd; padding: 8px 10px; display: grid; gap: 6px; transition: border-color .15s, background .15s; }
+.soft-cards-shell .task-projects-list { list-style: none; margin: 0; padding: 4px 2px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; flex: 1; min-width: 0; min-height: 96px; overflow-y: auto; scrollbar-gutter: stable; align-content: start; }
+.soft-cards-shell .task-project-item { min-width: 0; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--soft-line); border-radius: 12px; background: #f8fbfd; padding: 8px 4px; display: grid; gap: 6px; transition: border-color .15s, background .15s; }
 .soft-cards-shell .task-project-item[data-active="true"] { border-color: var(--brand-blue); background: #edf6fb; }
 .soft-cards-shell .task-project-select { min-width: 0; grid-template-columns: minmax(0, 1fr); border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; display: grid; gap: 3px; width: 100%; color: var(--soft-ink); font: inherit; }
 .soft-cards-shell .task-project-select:disabled { cursor: default; }
 .soft-cards-shell .task-project-top { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 4px; }
-.soft-cards-shell .task-project-top strong { min-width: 0; max-width: 100%; font-size: 1em; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+/* Compact only the default case name; preserve the user's 16/19px choices
+   and the rest of the shell's typography. No line clamp: long names stay whole. */
+.soft-cards-shell .task-project-top strong { min-width: 0; max-width: 100%; font-size: 12px; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+.soft-cards-shell:is([data-font="large"], [data-font="largest"]) .task-project-top strong { font-size: 1em; }
 .soft-cards-shell .project-pill { max-width: 100%; padding: 1px 6px; border-radius: 999px; font-size: .85em; font-weight: 600; }
 .soft-cards-shell .project-pill-exported { background: #e2f6f3; color: #14796d; }
 .soft-cards-shell .project-pill-in-progress { background: #eaf3f8; color: #00507d; }
 .soft-cards-shell .project-pill-needs-migration { background: #fdf1e2; color: #8c4d14; }
 .soft-cards-shell .task-project-meta { min-width: 0; font-size: .85em; color: var(--soft-muted); white-space: normal; overflow-wrap: anywhere; }
-.soft-cards-shell .task-project-actions { min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.soft-cards-shell .task-project-btn { min-width: 0; max-width: 100%; min-height: 28px; flex: 1 1 4.5em; padding: 3px 6px; border: 1px solid var(--soft-line); border-radius: 999px; background: #fff; color: var(--soft-deep); font-size: 1em; cursor: pointer; white-space: normal; overflow-wrap: anywhere; }
+.soft-cards-shell .task-project-actions { min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.soft-cards-shell .task-project-btn { min-width: 0; max-width: 100%; min-height: 28px; flex: 1 1 auto; padding: 3px 4px; border: 1px solid var(--soft-line); border-radius: 999px; background: #fff; color: var(--soft-deep); font-size: 1em; cursor: pointer; white-space: normal; overflow-wrap: anywhere; }
 .soft-cards-shell .task-project-btn:hover:not(:disabled) { border-color: var(--brand-blue); background: #f2f8fc; }
 .soft-cards-shell .task-project-btn:disabled { opacity: .5; cursor: not-allowed; }
 .soft-cards-shell .task-project-remove { color: #9f2d2d; }

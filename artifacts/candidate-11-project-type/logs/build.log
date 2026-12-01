@@ -1,0 +1,69 @@
+[WARN] Unsupported engine: wanted: {"node":"24.19.0"} (current: {"node":"v26.13.1","pnpm":"11.19.0"})
+$ pnpm typecheck && electron-vite build --config desktop/electron.vite.config.ts
+[WARN] Unsupported engine: wanted: {"node":"24.19.0"} (current: {"node":"v26.13.1","pnpm":"11.19.0"})
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+vite v7.2.6 building ssr environment for production...
+transforming...
+✓ 180 modules transformed.
+rendering chunks...
+out/main/chunks/acceptance-material-DlOrjlWm.js      1.68 kB
+out/main/index.js                                    1.98 kB
+out/main/chunks/acceptance-ocr-twGY0RvN.js           5.17 kB
+out/main/recovery-acceptance.js                      5.20 kB
+out/main/acceptance.js                               5.48 kB
+out/main/ipc-acceptance.js                          11.07 kB
+out/main/workspace-acceptance.js                    11.19 kB
+out/main/security-acceptance.js                     11.52 kB
+out/main/release-status-acceptance.js               14.30 kB
+out/main/import-acceptance.js                       14.41 kB
+out/main/release-sign-recovery-acceptance.js        16.28 kB
+out/main/shell-acceptance.js                        19.09 kB
+out/main/release-ipc-acceptance.js                  49.21 kB
+out/main/case-ipc-acceptance.js                     55.30 kB
+out/main/case-acceptance.js                         80.14 kB
+out/main/chunks/window-B-fn-mQS.js               1,415.99 kB
+✓ built in 1.90s
+vite v7.2.6 building ssr environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 134 modules transformed.
+rendering chunks...
+out/preload/security-acceptance.js    0.22 kB
+out/preload/ipc-acceptance.js         0.28 kB
+out/preload/index.js                563.62 kB
+✓ built in 418ms
+vite v7.2.6 building client environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 199 modules transformed.
+rendering chunks...
+../../out/renderer/error-boundary-acceptance.html                  0.49 kB
+../../out/renderer/index.html                                      0.67 kB
+../../out/renderer/assets/index-DKM7koas.css                      25.76 kB
+../../out/renderer/assets/styles-D9Edl7Ho.css                     57.00 kB
+../../out/renderer/assets/error-boundary-acceptance-NIeoxJ9g.js    0.72 kB
+../../out/renderer/assets/index-BUmKAb_o.js                      616.72 kB
+../../out/renderer/assets/styles-CjyNr7nv.js                     750.12 kB
+✓ built in 1.01s

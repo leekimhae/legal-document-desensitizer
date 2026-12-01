@@ -122,8 +122,14 @@ test('Project cards use shrinkable tracks, full wrapping names and directories, 
     assert.doesNotMatch(rule(selector), /ellipsis|overflow:\s*(?:hidden|clip)/);
   }
   assert.match(rule('.soft-cards-shell .task-projects'), /font-size:\s*var\(--showcase-text-size\)/);
+  assert.match(rule('.soft-cards-shell .task-project-top strong'), /font-size:\s*12px/);
+  assert.match(rule('.soft-cards-shell:is([data-font="large"], [data-font="largest"]) .task-project-top strong'), /font-size:\s*1em/);
+  assert.match(rule('.soft-cards-shell .task-projects-list'), /padding:\s*4px 2px/);
+  assert.match(rule('.soft-cards-shell .task-project-item'), /padding:\s*8px 4px/);
   assert.match(rule('.soft-cards-shell .task-project-actions'), /flex-wrap:\s*wrap/);
   assert.match(rule('.soft-cards-shell .task-project-btn'), /min-height:\s*28px/);
+  assert.match(rule('.soft-cards-shell .task-project-btn'), /flex:\s*1 1 auto/);
+  assert.match(rule('.soft-cards-shell .task-project-btn'), /padding:\s*3px 4px/);
 });
 
 test('Opening a workspace accepts the publish folder, its parent folder (single or multi-case picker), or legacy internal UUID folder', async (t) => {

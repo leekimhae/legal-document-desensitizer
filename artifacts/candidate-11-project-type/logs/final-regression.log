@@ -1,0 +1,51 @@
+包不完整：缺少应用清单或包内 Electron 运行时，请重新解压。
+✖ Paddle full profile selects only the local Paddle runtime and current OCR references (5.6795ms)
+✔ portable instructions require an ASCII extraction root and explain bundled offline Paddle models (0.2652ms)
+✔ portable composition refuses legacy runtimes or Torch accidentally supplied by a runtime tree (204.9528ms)
+✔ native builders derive the initialized model revision from the reviewed Paddle lock (488.809ms)
+✔ Paddle host selects the offline OCR or standard-library runtime for its job and authenticates the model revision (773.5677ms)
+✔ native OCR accepts non-ASCII Chinese installation roots cleanly (76.0561ms)
+✔ portable launcher allows a non-ASCII Paddle root and proceeds to normal completeness checks (3.7079ms)
+✔ ZIP metadata keeps the CRC of a buffer beyond 2 GiB after small-entry warmup (1967.3372ms)
+✔ deflated file measurement preserves CRC beyond 2 GiB after file warmup (10096.009ms)
+✔ CRC preserves standard bytes, continuation and empty-input seed (0.2061ms)
+✔ TaskBoardProjects lists exported and in-progress projects, copies publishRoot without leaking paths, and confirms before safe removal (2333.0576ms)
+✔ TaskBoardProjects UI exposes scrollable list, open, copy-directory, and remove actions (1.4795ms)
+✔ Project cards use shrinkable tracks, full wrapping names and directories, and scalable wrapping actions (1.4945ms)
+✔ Opening a workspace accepts the publish folder, its parent folder (single or multi-case picker), or legacy internal UUID folder (3234.7227ms)
+✔ Wave 1 hardening: read-only imported files remove cleanly, corrupt sibling does not break registeredPublishRoots, per-grant lease blocks removal, and cancelled open preserves active case (1648.2329ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21760.4474
+
+✖ failing tests:
+
+test at tests\product\paddle-packaging-native.test.mjs:41:1
+✖ Paddle full profile selects only the local Paddle runtime and current OCR references (5.6795ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'python-core/desensitizer_core/markitdown_adapter.py',
+  +   'python-core/desensitizer_core/markitdown_runtime.py',
+      'python-core/desensitizer_core/mineru_ocr.py',
+      'python-core/desensitizer_core/paddle_adapter.py',
+      'python-core/desensitizer_core/paddle_ocr.py'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/orca/workspaces/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/wb08-wb09-closeout-20261124/tests/product/paddle-packaging-native.test.mjs:51:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'python-core/desensitizer_core/markitdown_adapter.py', 'python-core/desensitizer_core/markitdown_runtime.py', 'python-core/desensitizer_core/mineru_ocr.py', 'python-core/desensitizer_core/paddle_adapter.py', 'python-core/desensitizer_core/paddle_ocr.py' ],
+    expected: [ 'python-core/desensitizer_core/mineru_ocr.py', 'python-core/desensitizer_core/paddle_adapter.py', 'python-core/desensitizer_core/paddle_ocr.py' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

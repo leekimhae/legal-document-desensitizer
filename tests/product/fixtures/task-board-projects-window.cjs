@@ -39,7 +39,7 @@ app.whenReady().then(async()=>{
   }
   await wait("document.querySelectorAll('[data-project-id]').length === 14");
   await wait("document.querySelector('[data-board-state]')?.textContent === '等待操作'");
-  const measurements=[];
+  const measurements=[],scrollProof=[];
   for(const [name,width,height,font] of [['screenshot-narrow-sidebar',1200,780,'standard'],['normal',1440,900,'standard'],['narrow-window',1000,700,'standard'],['minimum-window',960,640,'standard'],['large-font',1200,780,'large'],['largest-font',1200,780,'largest'],['narrow-largest',1000,700,'largest'],['minimum-largest',960,640,'largest']]){
     view.setContentSize(width,height);
     await read(`(()=>{const e=document.querySelector('[data-action=font-scale]');e.value='${font}';e.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-projects-list]').scrollTop=0})()`);
@@ -47,8 +47,11 @@ app.whenReady().then(async()=>{
     const measured=await read(`(()=>{
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,clientHeight:e.clientHeight,scrollHeight:e.scrollHeight}};
       const board=document.querySelector('.task-board'),list=document.querySelector('[data-projects-list]');
-      const cards=[...list.children].map(e=>({id:e.dataset.projectId,rect:rect(e),parts:[...e.querySelectorAll('strong,.project-pill,.task-project-meta,.task-project-btn')].map(p=>({text:p.textContent,rect:rect(p),font:getComputedStyle(p).fontSize,whiteSpace:getComputedStyle(p).whiteSpace,overflow:getComputedStyle(p).overflow,textOverflow:getComputedStyle(p).textOverflow}))}));
-      return {viewport:{width:innerWidth,height:innerHeight},board:rect(board),list:rect(list),cards,body:rect(document.body),overflowY:getComputedStyle(list).overflowY};
+      // Count painted text rows from actual glyph rectangles, not height divided
+      // by an assumed line-height (strong is an inline grid item in production).
+      const textRows=e=>{const range=document.createRange();range.selectNodeContents(e);return [...new Set([...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>Math.round(r.top*100)/100))].length};
+      const cards=[...list.children].map(e=>({id:e.dataset.projectId,rect:rect(e),parts:[...e.querySelectorAll('strong,.project-pill,.task-project-meta,.task-project-btn')].map(p=>({text:p.textContent,rect:rect(p),rows:textRows(p),font:getComputedStyle(p).fontSize,fontFamily:getComputedStyle(p).fontFamily,whiteSpace:getComputedStyle(p).whiteSpace,overflow:getComputedStyle(p).overflow,textOverflow:getComputedStyle(p).textOverflow}))}));
+      return {viewport:{width:innerWidth,height:innerHeight},board:rect(board),list:rect(list),cards,body:rect(document.body),overflowY:getComputedStyle(list).overflowY,devicePixelRatio,globalTextSize:getComputedStyle(document.querySelector('.app-shell')).getPropertyValue('--showcase-text-size').trim()};
     })()`);
     measurements.push({name,font,...measured});
     await writeFile(join(evidence,'measurements.json'),JSON.stringify(measurements,null,2)+'\n');
@@ -61,12 +64,37 @@ app.whenReady().then(async()=>{
       assert.equal(measured.overflowY,'auto');
       for(const card of measured.cards){
         assert.ok(card.rect.x>=measured.list.x && card.rect.right<=measured.list.x+measured.list.clientWidth+1,`${name}: both card borders inside list`);
+        const title=card.parts[0];
+        assert.equal(title.font,{standard:'12px',large:'16px',largest:'19px'}[font],`${name}: local name font follows the selected setting`);
+        assert.equal(measured.globalTextSize,{standard:'13px',large:'16px',largest:'19px'}[font],`${name}: unrelated global text size stays unchanged`);
+        if(font==='standard' && /^合成测试项目\d+号建设工程款争议案$/.test(title.text)){
+          assert.ok(title.rows<=2,`${name}: representative title should use at most two painted rows: ${JSON.stringify(title)}`);
+        }
+        if(card.id===ids[13] && font==='standard'){
+          assert.ok(card.rect.height<=measured.list.clientHeight,`${name}: representative card fits the list viewport`);
+          for(const action of card.parts.slice(-2))assert.ok(action.rect.y>=measured.list.y&&action.rect.bottom<=measured.list.bottom,`${name}: both standard card actions visible without scrolling`);
+        }
+        if(card.id===ids[2] && width>960)assert.ok(title.rows>2,`${name}: 80-character name must keep all rows, not clamp`);
         for(const part of card.parts){
           assert.ok(part.rect.x>=card.rect.x && part.rect.right<=card.rect.right+1,`${name}: part fits card: ${part.text}`);
           assert.ok(part.rect.scrollWidth<=part.rect.clientWidth+1,`${name}: text must wrap rather than overflow: ${part.text}`);
           assert.notEqual(part.textOverflow,'ellipsis',`${name}: full content, not a tooltip-only name`);
         }
       }
+      // Tall names are intentionally not truncated. Reveal each action at both
+      // representative and 80-character cards and hit-test inside the real list.
+      for(const id of [ids[13],ids[2]]){
+        for(const action of ['copy-project-dir','remove-project']){
+          const selector=`[data-project-id="${id}"] [data-action=${action}]`;
+          await read(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'nearest'})`);await frame();
+          const proof=await read(`(()=>{const b=document.querySelector(${JSON.stringify(selector)}),r=b.getBoundingClientRect(),list=document.querySelector('[data-projects-list]'),l=list.getBoundingClientRect(),board=document.querySelector('.task-board').getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {scrollTop:list.scrollTop,button:{x:r.x,y:r.y,right:r.right,bottom:r.bottom},list:{x:l.x,y:l.y,right:l.right,bottom:l.bottom},board:{x:board.x,right:board.right,bottom:board.bottom},hit:b.contains(document.elementFromPoint(x,y))}})()`);
+          assert.ok(proof.hit,`${name}: ${selector} is visible and clickable after internal scrolling`);
+          assert.ok(proof.button.x>=proof.board.x&&proof.button.right<=proof.board.right&&proof.button.bottom<=proof.board.bottom);
+          scrollProof.push({name,font,id,action,...proof});
+        }
+        await writeFile(join(evidence,`${name}-${id===ids[13]?'sample':'long'}-actions.png`),(await view.capturePage()).toPNG());
+      }
+      await writeFile(join(evidence,'scroll-proof.json'),JSON.stringify(scrollProof,null,2)+'\n');
     }
   }
   await writeFile(join(evidence,'measurements.json'),JSON.stringify(measurements,null,2)+'\n');
@@ -101,6 +129,19 @@ app.whenReady().then(async()=>{
     await wait("document.querySelectorAll('[data-project-id][data-active=true]').length === 0");
     await click('[data-action=refresh-projects]');
     assert.equal(await read("document.querySelectorAll('[data-project-id]').length"),13);
+    const fontPersistence=[];
+    for(const font of ['largest','large','standard']){
+      await read(`(()=>{const e=document.querySelector('[data-action=font-scale]');e.value='${font}';e.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+      await wait(`document.querySelector('.app-shell').dataset.font === '${font}'`);
+      await view.loadFile(join(appRoot,'out/renderer/index.html'));
+      await wait("document.querySelectorAll('[data-project-id]').length === 13");await frame();
+      const state=await read("(()=>{const e=document.querySelector('.app-shell');return {setting:e.dataset.font,saved:localStorage.getItem('case-redactor:font-scale'),nameFont:getComputedStyle(document.querySelector('.task-project-top strong')).fontSize,globalTextSize:getComputedStyle(e).getPropertyValue('--showcase-text-size').trim()}})()");
+      assert.equal(state.setting,font);assert.equal(state.saved,font);
+      assert.equal(state.nameFont,{standard:'12px',large:'16px',largest:'19px'}[font]);
+      assert.equal(state.globalTextSize,{standard:'13px',large:'16px',largest:'19px'}[font]);
+      fontPersistence.push(state);
+    }
+    await writeFile(join(evidence,'font-persistence.json'),JSON.stringify(fontPersistence,null,2)+'\n');
   }
   view.destroy();app.exit(0);
 }).catch(error=>{console.error(error.stack);app.exit(1)});

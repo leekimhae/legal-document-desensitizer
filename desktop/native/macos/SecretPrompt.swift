@@ -69,4 +69,4 @@ private func writeAll(_ fd: Int32, _ buffer: UnsafeRawBufferPointer) -> Bool {
 }
 
 signal(SIGPIPE, SIG_IGN)
-exit(collect())
+exit(MainActor.assumeIsolated { collect() })

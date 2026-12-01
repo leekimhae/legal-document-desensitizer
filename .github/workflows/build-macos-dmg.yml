@@ -192,6 +192,11 @@ jobs:
           else
             echo "build-macos failed before prepare-macos-python.sh" > "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log"
           fi
+          crash_ips="$(ls -t "$HOME/Library/Logs/DiagnosticReports"/Python*.ips "$HOME/Library/Logs/DiagnosticReports"/python*.ips 2>/dev/null | head -n 1 || true)"
+          if [ -n "$crash_ips" ] && [ -f "$crash_ips" ]; then
+            echo "=== CRASH REPORT: $(basename "$crash_ips") ===" >> "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log"
+            head -n 120 "$crash_ips" >> "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log"
+          fi
           cp "reports/build-failure-run-${GITHUB_RUN_ID}/build-trace.log" "latest/build-trace.log"
           git add "reports/build-failure-run-${GITHUB_RUN_ID}" "latest/build-trace.log"
           git commit -q -m "ci(macos): record build-macos failure log for run ${GITHUB_RUN_ID}"

@@ -284,6 +284,11 @@ private final class Job {
             let paddle = install + "/.runtime/paddleocr-cpu"
             dataRoots.append(paddle + "/models")
             rules.insert("(allow file-read* (literal \(sbString(paddle + "/macos-runtime.json"))))")
+            rules.insert("(allow dynamic-code-generation)")
+            rules.insert("(allow process-info* (target self))")
+            rules.insert("(allow ipc-posix-shm-read* (ipc-posix-name-prefix \"apple.shm.\"))")
+            rules.insert("(allow file-read-data (literal \"/dev/dtracehelper\"))")
+            rules.insert("(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\") (global-name \"com.apple.system.logger\"))")
         }
         for root in dataRoots {
             rules.insert("(allow file-read* (subpath \(sbString(root))))")

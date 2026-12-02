@@ -1,6 +1,6 @@
 status=failure
-source=ce4638a93fbf6dd542f1f77cebf3d1155d7969fd
-run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46932867121/attempts/1
+source=1a658b13ee79b65e4749ef7ed0e6f73422cd6b20
+run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46933698263/attempts/1
 source=success
 pnpm=success
 node=success
@@ -11,60 +11,38 @@ desktop=success
 python=success
 model_inputs=success
 paddle=success
-tests=failure
-payload=skipped
-installer=skipped
-verify=skipped
+tests=success
+payload=success
+installer=success
+verify=failure
 artifact=skipped
 release=skipped
 --- tests-trace.log (tail) ---
-    errno: -4039,
-    code: 'ETIMEDOUT',
-    syscall: 'spawnSync C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',
-    path: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',
-    spawnargs: [ '-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'\n[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)\n$hive = [Microsoft.Win32.Registry]::CurrentUser\n\n      $parent = $hive.OpenSubKey($env:INSTALL_TEST_PARENT)\n      if ($parent) { $parent.Close(); 'present' } else { 'absent' }\n    " ]
-  }
-
-test at tests\product\windows-installer.test.mjs:291:1
-✖ upgrading a recorded legacy installation migrates owned shortcuts and restores them on failure (76271.9393ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
-  true !== false
-  
-      at file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:334:12
-      at async withSandbox (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:75:5)
-      at async TestContext.<anonymous> (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:292:3)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: true,
-    expected: false,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-
-test at tests\product\windows-installer.test.mjs:363:1
-✖ install, running-app protection, upgrade and self-removing uninstall preserve case data (59184.6067ms)
-  AssertionError [ERR_ASSERTION]: C:\Users\RUNNER~1\AppData\Local\Temp\case-installer-78pwGh\profile\Desktop\材料脱敏助手.lnk
-  + actual - expected
-  
-    {
-      icon: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe,0',
-  +   target: 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe',
-  -   target: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe',
-      workdir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle'
-    }
-  
-      at file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:390:14
-      at async withSandbox (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:75:5)
-      at async TestContext.<anonymous> (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:364:3)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: { workdir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle', icon: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe,0', target: 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe' },
-    expected: { target: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe', workdir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle', icon: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-78pwGh\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe,0' },
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
+✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1607.9346ms)
+✔ every native builder on disk is compiled here and named by the build path (1.542ms)
+✔ the wiring check reports a builder the chain leaves out (0.2289ms)
+✔ launcher, setup and uninstaller embed the brand icon, and installer binaries rebuild byte-for-byte (48585.0394ms)
+✔ assembled PE contains the original ZIP and rejects a one-byte payload change (57037.0667ms)
+✔ setup refuses to wrap a portable ZIP missing the branded launcher (13.8721ms)
+✔ setup rejects both a drive root and the isolated case-data root (63411.7967ms)
+✔ upgrading a recorded legacy installation migrates owned shortcuts and restores them on failure (162159.4552ms)
+✔ install, running-app protection, upgrade and self-removing uninstall preserve case data (173125.6584ms)
+✔ Windows installer workflow uses valid UTF-8 without a BOM or tabs (1.8408ms)
+✔ Windows installer supports manual and branch-triggered builds on Windows (1.4601ms)
+✔ Windows installer workflow builds native tools, packages the product and verifies the installer (0.5903ms)
+✔ Windows installer workflow publishes the verified setup EXE and retains evidence on failure (0.9733ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 506220.5426
+verify.command=verify exit=0 timedOut=False
+verify.command=install exit=0 timedOut=False
+verify.command=self-check exit=0 timedOut=False
+verify.command=production launcher exit=0 timedOut=False
+verify.command=upgrade exit=0 timedOut=False
+verify.command=uninstall exit=0 timedOut=False
+verify.error=ERR_ASSERTION

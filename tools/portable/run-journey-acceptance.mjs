@@ -41,7 +41,7 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { EXCLUSIONS, PROFILES } from './profile.mjs';
+import { ARCHIVE_ROOT, EXCLUSIONS, PROFILES } from './profile.mjs';
 import { selectRoots } from './walk.mjs';
 
 const REPO = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
@@ -52,7 +52,7 @@ const JOURNEY = join(REPO, 'tools/portable/journey');
 const ENGINE_SCRIPT = join(REPO, 'tools/portable/journey/engine_journey.py');
 const MATERIAL_SOURCE = join(REPO, 'tests/fixtures/T04.3/synthetic-scan.pdf');
 const PACKED = join(tmpdir(), 't094-acceptance-packaged');
-const PACKAGE = join(PACKED, '法律文书脱敏助手-便携版');
+const PACKAGE = join(PACKED, ARCHIVE_ROOT);
 const ROOT = join(tmpdir(), 't094-acceptance-run');
 const CASE = join(ROOT, '全新案件目录');
 const LOCAL = join(ROOT, 'localappdata');

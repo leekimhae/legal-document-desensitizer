@@ -9,11 +9,22 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { MACOS_BUNDLE_NAME, verifyMacOSAppBundle } from './build-macos-app.mjs';
 
-const appBundle = '/Applications/' + MACOS_BUNDLE_NAME;
-const contents = path.join(appBundle, 'Contents');
-const appRoot = path.join(contents, 'Resources/app');
-const launcher = path.join(contents, 'MacOS/法律文书脱敏助手');
-const electron = path.join(contents, 'Frameworks/Electron.app/Contents/MacOS/Electron');
+const run9Sha256 = '7b8b12ddc7ebf683605acbe27ee219982ea4ad99d44bfa2dbd7c3497e6612feb';
+function installationPaths(bundleName) {
+  ensure(/^\p{Script=Han}+\.app$/u.test(bundleName), '卷内应用名称异常');
+  const appBundle = '/Applications/' + bundleName;
+  const contents = path.join(appBundle, 'Contents');
+  return { bundleName, appBundle, contents, appRoot: path.join(contents, 'Resources/app'),
+    launcher: path.join(contents, 'MacOS', path.basename(bundleName, '.app')),
+    electron: path.join(contents, 'Frameworks/Electron.app/Contents/MacOS/Electron') };
+}
+
+export function mountedInstallation(names, digest) {
+  if (digest !== run9Sha256) return installationPaths(MACOS_BUNDLE_NAME);
+  const apps = names.filter(name => name.endsWith('.app'));
+  ensure(apps.length === 1, '第 9 次构建卷内应有一个应用');
+  return installationPaths(apps[0]);
+}
 const workspaceRoot = path.join(homedir(), 'Library/Application Support/CaseRedactor/workspaces');
 const networkBoundary = '云端 runner 无法关闭宿主机物理网卡。产品使用 sandbox-exec 的 (deny network*) 隔离 OCR 和引擎 worker；运行时观测见第 3 项。';
 const stageNames = ['DMG 摘要校验', '挂载安装、系统评估与启动建案', '离线 OCR、敏感复核、导出与权限', '图形口令弹窗与内存口令验证', '卸载保留数据、重装并重开原案'];
@@ -59,17 +70,19 @@ function cleanAppEnv(extra = {}) {
   return { ...env, ...extra };
 }
 
-async function attachAndInstall(dmg, scratch, log) {
-  ensure(await missing(appBundle), '目标 /Applications 已有同名应用，未覆盖');
+async function attachAndInstall(dmg, scratch, log, digest) {
   const mount = await fs.mkdtemp(path.join(scratch, 'volume-'));
   checkedCommand(log, '/usr/bin/hdiutil', ['attach', '-nobrowse', '-readonly', dmg, '-mountpoint', mount], { timeout: 120_000 });
-  let copyError;
+  let copyError, layout;
   try {
-    const source = path.join(mount, MACOS_BUNDLE_NAME);
+    layout = mountedInstallation(await fs.readdir(mount), digest);
+    const { appBundle, bundleName } = layout;
+    ensure(await missing(appBundle), '目标 /Applications 已有同名应用，未覆盖');
+    const source = path.join(mount, bundleName);
     ensure((await fs.lstat(source)).isDirectory(), '卷内缺少实际 app 目录');
     const link = path.join(mount, 'Applications');
     ensure((await fs.lstat(link)).isSymbolicLink() && await fs.readlink(link) === '/Applications', '卷内 Applications 链接异常');
-    log('卷内结构', { app: MACOS_BUNDLE_NAME, applicationsLink: await fs.readlink(link) });
+    log('卷内结构', { app: bundleName, applicationsLink: await fs.readlink(link) });
     await fs.mkdir(appBundle, { mode: 0o755 });
     checkedCommand(log, '/usr/bin/ditto', [source, appBundle], { timeout: 180_000 });
   } catch (error) { copyError = error; }
@@ -78,15 +91,16 @@ async function attachAndInstall(dmg, scratch, log) {
   log('hdiutil detach', eject);
   const errors = [copyError && reason(copyError), (eject.exit !== 0 || eject.error) && ('弹出失败 ' + (eject.error || eject.stderr || eject.exit))].filter(Boolean);
   ensure(!errors.length, errors.join('；'));
+  return layout;
 }
 
-function manifestCheck(log) {
-  const { arch, appVersion, synthetic, fileCount, totalBytes } = verifyMacOSAppBundle(appBundle);
+function manifestCheck(log, appBundle, digest) {
+  const { arch, appVersion, synthetic, fileCount, totalBytes } = verifyMacOSAppBundle(appBundle, { run9: digest === run9Sha256 });
   log('macos-manifest.json 全量重新计量', { arch, appVersion, synthetic, fileCount, totalBytes });
   ensure(!synthetic && arch === 'arm64', '需要 arm64 实际安装包');
 }
 
-export function assessInstallation(issues, gatekeeper, signature, electronSignature) {
+export function assessInstallation(issues, gatekeeper, signature, electronSignature, appBundle = '/Applications/' + MACOS_BUNDLE_NAME) {
   const passed = result => result.exit === 0 && !result.error && !result.signal;
   const unsignedDiagnostic = (result, exit, message) => result.exit === exit && !result.error && !result.signal
     && !result.stdout.trim() && result.stderr.trim() === appBundle + ': ' + message;
@@ -129,7 +143,7 @@ function run(args) {
 
 // The shipped shell launcher intentionally clears T011_SMOKE. Verify its own visible
 // window by PID, then exercise the installed Electron's did-finish-load receipt separately.
-async function observeLauncher(log, scratch) {
+async function observeLauncher(log, scratch, { launcher, appRoot }) {
   const errFile = path.join(scratch, 'launcher.stderr');
   const fd = await fs.open(errFile, 'wx', 0o600);
   const child = spawn(launcher, [], { cwd: appRoot, env: cleanAppEnv(), detached: true, stdio: ['ignore', 'ignore', fd.fd] });
@@ -166,7 +180,7 @@ async function observeLauncher(log, scratch) {
   }
 }
 
-function smoke(log) {
+function smoke(log, { electron, appRoot }) {
   const r = checkedCommand(log, electron, [appRoot], { cwd: appRoot, env: cleanAppEnv({ T011_SMOKE: '1' }), timeout: 40_000, killSignal: 'SIGKILL' });
   ensure(r.stdout.split(/\r?\n/u).some(line => {
     if (!line.startsWith('{')) return false;
@@ -175,7 +189,7 @@ function smoke(log) {
   }), '未收到 t01.1-ready / production');
 }
 
-async function liveRenderer(electronApi, evidence) {
+async function liveRenderer(electronApi, evidence, appRoot) {
   // Register before importing the unmodified production main entry.
   const loaded = new Promise((accept, reject) => electronApi.app.once('web-contents-created', (_event, web) => {
     evidence('窗口已创建', {});
@@ -202,6 +216,7 @@ async function liveRenderer(electronApi, evidence) {
 export async function installedWorkerEntry() {
   const jobDir = process.env.MACOS_VERIFY_JOB;
   const args = JSON.parse(await fs.readFile(path.join(jobDir, 'job.json'), 'utf8'));
+  const { appRoot } = installationPaths(args.bundleName);
   const evidence = (stage, detail) => appendFileSync(path.join(jobDir, 'events.jsonl'),
     JSON.stringify({ stage, detail }) + '\n', { mode: 0o600 });
   let reply, app;
@@ -215,7 +230,7 @@ export async function installedWorkerEntry() {
       evidence('窗口入口已启动', { electron: process.versions.electron, appReady: app.isReady() });
       await app.whenReady();
       evidence('Electron 已就绪', {});
-      value = await liveRenderer(electronApi, evidence);
+      value = await liveRenderer(electronApi, evidence, appRoot);
     } else {
       ensure(process.env.ELECTRON_RUN_AS_NODE === '1' && process.versions.electron, '后台检查需要安装包内的 Electron Node 运行时');
       evidence('后台验收入口', { executable: process.execPath, electron: process.versions.electron, node: process.versions.node,
@@ -236,9 +251,10 @@ export function workerEntrySource(ui, moduleUrl = import.meta.url) {
 }
 
 async function worker(mode, state, log, timeout = 60_000) {
+  const { appRoot, electron, bundleName } = state.layout;
   const ui = mode === 'window';
   const dir = await fs.mkdtemp(path.join(state.scratch, mode + '-'));
-  await fs.writeFile(path.join(dir, 'job.json'), JSON.stringify({ mode, scratch: state.scratch, workspaceId: state.workspaceId }), { mode: 0o600 });
+  await fs.writeFile(path.join(dir, 'job.json'), JSON.stringify({ mode, bundleName, scratch: state.scratch, workspaceId: state.workspaceId }), { mode: 0o600 });
   await fs.writeFile(path.join(dir, 'package.json'), JSON.stringify({ name: 'dmg-acceptance', version: '0.1.0', type: 'module', main: 'entry.mjs' }));
   await fs.writeFile(path.join(dir, 'entry.mjs'), workerEntrySource(ui));
   const env = cleanAppEnv({ MACOS_VERIFY_JOB: dir, ...(!ui && { ELECTRON_RUN_AS_NODE: '1' }) });
@@ -320,7 +336,7 @@ async function digestTree(root) {
   return { sha256: digest.digest('hex'), files, directories };
 }
 
-async function waitForAppExit(log) {
+async function waitForAppExit(log, contents) {
   let pids;
   for (let attempt = 0; attempt < 20; attempt++) {
     const ps = command('/bin/ps', ['-axww', '-o', 'pid=,command=']);
@@ -334,11 +350,12 @@ async function waitForAppExit(log) {
 }
 
 async function reinstall(state, opts, log) {
+  const { appBundle, contents } = state.layout;
   const before = await worker('snapshot', state, log);
   ensure(before.workspaceId === state.workspaceId && Number.isInteger(before.materialCount) && before.materialCount >= 0 && before.review != null,
     '产品未返回可比较的原案身份、材料数量及复核结果');
   log('卸载前原案', before);
-  await waitForAppExit(log);
+  await waitForAppExit(log, contents);
   const original = await digestTree(workspaceRoot);
   log('卸载前工作区树', original);
   ensure(await fs.realpath(appBundle) === appBundle && (await fs.lstat(appBundle, { bigint: true })).ino === state.installedInode,
@@ -352,8 +369,8 @@ async function reinstall(state, opts, log) {
   const sameDmg = await hashFile(opts.dmg);
   log('重装前再次读取同一 DMG', { sha256: sameDmg });
   ensure(sameDmg === opts.expected, '重装前 DMG 内容已改变');
-  await attachAndInstall(opts.dmg, state.scratch, log);
-  manifestCheck(log);
+  state.layout = await attachAndInstall(opts.dmg, state.scratch, log, sameDmg);
+  manifestCheck(log, state.layout.appBundle, sameDmg);
   const installedTree = await digestTree(workspaceRoot);
   log('重装后、重开前工作区树', installedTree);
   ensure(isDeepStrictEqual(original, installedTree), '重装改变了工作区目录树');
@@ -451,7 +468,8 @@ async function verify(opts) {
     }
     state.scratch = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'dmg-accept-')));
     await item(2, async log => {
-      await attachAndInstall(opts.dmg, state.scratch, log);
+      state.layout = await attachAndInstall(opts.dmg, state.scratch, log, report.dmg.sha256);
+      const { appBundle, contents } = state.layout;
       state.installedInode = (await fs.lstat(appBundle, { bigint: true })).ino;
       const issues = [];
       async function check(name, fn) {
@@ -468,13 +486,13 @@ async function verify(opts) {
       log('codesign', signature);
       const electronSignature = command('/usr/bin/codesign', ['--verify', '--deep', '--strict', path.join(contents, 'Frameworks/Electron.app')]);
       log('包内 Electron 签名核验', electronSignature);
-      manifestCheck(log);
+      manifestCheck(log, appBundle, report.dmg.sha256);
       state.verified = true;
       const session = command('/bin/launchctl', ['print', 'gui/' + process.getuid()], { stdio: ['ignore', 'ignore', 'pipe'] });
       log('窗口 GUI 会话', { exit: session.exit, signal: session.signal });
       if (session.exit === 0) {
-        await check('外层入口', () => observeLauncher(log, state.scratch));
-        await check('生产窗口就绪', () => smoke(log));
+        await check('外层入口', () => observeLauncher(log, state.scratch, state.layout));
+        await check('生产窗口就绪', () => smoke(log, state.layout));
         await check('中文页面', async () => log('实际窗口 DOM', await worker('window', state, log)));
       } else {
         issues.push({ name: '外层入口、生产窗口及中文页面', status: '受阻', error: '无法访问当前用户的 GUI 会话' });
@@ -485,7 +503,7 @@ async function verify(opts) {
         state.workspaceId = result.workspaceId;
         log('新建案件', result);
       });
-      const assessment = assessInstallation(issues, gatekeeper, signature, electronSignature);
+      const assessment = assessInstallation(issues, gatekeeper, signature, electronSignature, appBundle);
       log('安装功能与签名分项结果', assessment.checks);
       return assessment;
     });

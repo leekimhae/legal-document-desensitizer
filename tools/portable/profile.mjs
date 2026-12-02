@@ -49,13 +49,13 @@ export const ARCHIVE_STEM = 'legal-redactor-portable';
  */
 export const ARCHIVE_ROOT = 'CaseRedactor-Paddle';
 
-export const PRODUCT_NAME = '法律文书脱敏助手';
+export const PRODUCT_NAME = '材料脱敏助手';
 
 /** Generated files, all written by the packager at the archive root. */
 export const MANIFEST_NAME = '便携清单.json';
 export const README_NAME = '使用说明.txt';
 export const NOTICE_NAME = 'THIRD-PARTY-NOTICES.md';
-export const LAUNCHER_EXE_NAME = '法律文书脱敏助手.exe';
+export const LAUNCHER_EXE_NAME = `${PRODUCT_NAME}.exe`;
 export const LAUNCHER_NAME = 'start-portable.cmd';
 export const SELFCHECK_NAME = '自检.cmd';
 export const APP_MANIFEST_NAME = 'package.json';
@@ -134,6 +134,8 @@ export const ALLOWED_ENTRY_PREFIXES = APP_RUNTIME_DEPENDENCIES
  * ship.  An `include` that already dropped caches would make the rule a comment.
  */
 const APP_ROOTS = [
+  { role: 'app', from: 'desktop/assets/app-icon.png', to: 'desktop/assets/app-icon.png' },
+  { role: 'app', from: 'desktop/assets/app-icon.ico', to: 'desktop/assets/app-icon.ico' },
   { role: 'app', from: 'out/main', to: 'out/main', include: /\.js$/ },
   { role: 'app', from: 'out/preload', to: 'out/preload', include: /\.js$/ },
   { role: 'app', from: 'out/renderer', to: 'out/renderer', include: /\.(js|css|html)$/ },
@@ -461,6 +463,8 @@ export const REQUIRED_ENTRIES = [
   SELFCHECK_NAME,
   LAUNCHER_IN_ARCHIVE,
   APP_ENTRY,
+  'desktop/assets/app-icon.png',
+  'desktop/assets/app-icon.ico',
   'runtime/electron/electron.exe',
   '.runtime/python/python.exe',
   // The application's external dependency, at the two paths that decide whether

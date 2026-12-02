@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { cachedRecognition, clearRecognitionCache, rememberRecognitionCache,
@@ -47,6 +47,8 @@ test('actual native launcher displays the portable script Chinese missing-manife
     t.after(() => { assert.equal(dirname(resolve(root)), resolve(tmpdir())); rmSync(root, { recursive: true, force: true }); });
     mkdirSync(join(root, 'tools')); mkdirSync(join(root, 'runtime/electron'), { recursive: true });
     buildPortableLauncher({ outDir: root });
+    const launcher = join(root, '材料脱敏助手.exe');
+    renameSync(join(root, 'PortableLauncher.exe'), launcher);
     // A standalone real Node runtime exercises the unmodified JS error path;
     // this test does not claim a healthy Electron launch or independent guest.
     copyFileSync(process.execPath, join(root, 'runtime/electron/electron.exe'));
@@ -54,7 +56,7 @@ test('actual native launcher displays the portable script Chinese missing-manife
     const direct = spawnSync(process.execPath, [join(root, 'tools/portable-start.mjs')], { encoding: 'utf8' });
     assert.equal(direct.status, 2); assert.match(direct.stderr, /包不完整.*请重新解压/);
     const probe = spawnSync('pwsh', ['-NoProfile', '-File', resolve('tests/product/fixtures/portable-error-dialog.ps1'),
-      '-Launcher', join(root, 'PortableLauncher.exe')], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+      '-Launcher', launcher], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
     assert.equal(probe.error, undefined); assert.equal(probe.status, 0, probe.stderr);
     const result = JSON.parse(probe.stdout.trim());
     assert.equal(result.exitCode, 2);

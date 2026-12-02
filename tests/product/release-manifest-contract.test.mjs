@@ -33,13 +33,15 @@
 // the new name out of the same table would not notice one.
 
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-import { ARCHIVE_ROOT } from '../../tools/portable/profile.mjs';
+import { ARCHIVE_ROOT, PRODUCT_NAME } from '../../tools/portable/profile.mjs';
+import { PRODUCT as releaseProduct } from '../../tools/release/manifest.mjs';
 import { digestFile } from '../../tools/portable/zip-write.mjs';
 import { readCentralDirectory, readEntry } from '../../tools/portable/zip-read.mjs';
 
@@ -58,7 +60,17 @@ const AXES = ['压缩包内容', 'SHA-256', '版本', '许可证', '无缓存/�
 const PROFILES = ['core', 'full'];
 const PLACEHOLDER = /\[[A-Z][A-Z0-9 _-]{2,}\]/;
 
-const read = (path) => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
+// For a worktree without the ignored originals, point only their directory at a retained copy.
+const releasePrefix = 'releases/portable/';
+const historicalDir = resolve(process.env.HISTORICAL_PORTABLE_DIR ?? join(root, releasePrefix));
+const inputFile = (path) => path.startsWith(releasePrefix)
+  ? join(historicalDir, path.slice(releasePrefix.length)) : resolve(root, path);
+const read = (path) => readFileSync(inputFile(path), 'utf8').replaceAll('\r\n', '\n');
+const frozenCommit = '10489eb9f169cf7edc9aed3b36bbff9fda87ff02';
+const frozenSource = (path) => execFileSync('git', ['show', `${frozenCommit}:${path}`],
+  { cwd: root, encoding: 'utf8', windowsHide: true }).replaceAll('\r\n', '\n');
+const frozenProfile = await import('data:text/javascript;base64,' +
+  Buffer.from(frozenSource('tools/portable/profile.mjs')).toString('base64'));
 const digestOfText = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 // Text files only.  For an archive the digest is the chunked fold the writer and
 // the board both use: `readFileSync` refuses anything over 2 GiB, and the full
@@ -74,7 +86,7 @@ const deliveries = artifact
   ? Object.fromEntries(artifact.profiles.map((row) => {
     const folder = row.releaseFolder;
     const manifest = JSON.parse(read(`${folder}/${MANIFEST_NAME}`));
-    const archivePath = resolve(root, row.archive);
+    const archivePath = inputFile(row.archive);
     return [row.profile, {
       row, folder, manifest, archivePath,
       archiveBytes: statSync(archivePath).size,
@@ -87,7 +99,13 @@ const deliveries = artifact
   : {};
 
 const entriesOf = (delivery) => readCentralDirectory(delivery.archivePath);
-const inArchive = (name) => `${ARCHIVE_ROOT}/${name}`;
+const inArchive = (name) => `${frozenProfile.ARCHIVE_ROOT}/${name}`;
+
+test('current release metadata uses the approved product name and stable archive root', () => {
+  assert.equal(PRODUCT_NAME, '材料脱敏助手');
+  assert.equal(releaseProduct, PRODUCT_NAME);
+  assert.equal(ARCHIVE_ROOT, 'CaseRedactor-Paddle');
+});
 
 test('the artifact exists, aggregates its own status, and names its failures in both directions', () => {
   assert.ok(artifact, `missing artifact: ${ARTIFACT}`);
@@ -104,7 +122,7 @@ test('the artifact exists, aggregates its own status, and names its failures in 
   // A floor, so that a check quietly deleted from the runner is a red test
   // rather than a smaller green number.
   assert.ok(artifact.checks.length >= 60, `only ${artifact.checks.length} checks were recorded`);
-  assert.deepEqual([...artifact.profiles.map((row) => row.profile)].sort(), [...PROFILES].sort(),
+  assert.deepEqual(artifact.profiles.map((row) => row.profile).sort(), [...PROFILES].sort(),
     'the artifact does not carry exactly the two selector profiles');
 });
 
@@ -187,7 +205,7 @@ test('the three deliverables are on disk under each release folder, and the mani
     assert.match(folder, new RegExp(`^releases/portable/release-${profile}-\\d+\\.\\d+\\.\\d+$`),
       `${profile}: the release folder is not named after the profile and version`);
     for (const name of [MANIFEST_NAME, NOTICE_NAME, LICENSE_INDEX]) {
-      assert.ok(existsSync(join(root, folder, name)), `${folder}/${name}: missing from the delivery`);
+      assert.ok(existsSync(inputFile(`${folder}/${name}`)), `${folder}/${name}: missing from the delivery`);
     }
     assert.ok(delivery.indexJson.carried.length >= 0 && Array.isArray(delivery.indexJson.carried),
       `${profile}: the licence index has no carried list`);
@@ -211,7 +229,7 @@ test('the three deliverables are on disk under each release folder, and the mani
     assert.equal(stated.get('release-manifest').sha256, null, `${profile}: the manifest states its own digest`);
     assert.equal(row.manifestSha256, digestOfFile(`${folder}/${MANIFEST_NAME}`),
       `${profile}: the board's reading of the manifest is not the file on disk`);
-    assert.equal(row.manifestBytes, statSync(resolve(root, folder, MANIFEST_NAME)).size,
+    assert.equal(row.manifestBytes, statSync(inputFile(`${folder}/${MANIFEST_NAME}`)).size,
       `${profile}: the board's size for the manifest is not the file on disk`);
   }
 });
@@ -337,7 +355,7 @@ test('every licence text the manifest claims to have read is in the archive, and
       `${profile}: the summary's disagreement count is not a recount of the rows`);
     // The licence directory carries only what the archive does not, and says so.
     for (const row of delivery.indexJson.carried) {
-      assert.ok(existsSync(join(root, delivery.folder, row.path)),
+      assert.ok(existsSync(inputFile(`${delivery.folder}/${row.path}`)),
         `${profile}: the licence directory promises ${row.path} and does not carry it`);
       assert.equal(digestOfFile(`${delivery.folder}/${row.path}`), row.sha256,
         `${profile}: ${row.path}: the carried text is not the one the index describes`);
@@ -423,11 +441,11 @@ test('the T00.2 gates hold, the weights directory is exactly the declared set, a
 test('the pin restates the declarations, and its per-profile readings are the delivered ones', () => {
   assert.ok(pin, `missing contract: ${PIN}`);
   assert.equal(pin.task, 'T09.5');
-  assert.equal(pin.product, '法律文书脱敏助手');
+  assert.equal(pin.product, frozenProfile.PRODUCT_NAME);
   assert.equal(pin.schemaVersion, 1);
   assert.deepEqual(pin.verificationAxes, AXES, 'the pin binds axes the task book does not name');
   assert.equal(pin.baselineGates.length, 8, 'the pin does not restate every T00.2 gate');
-  assert.equal(pin.archiveRoot, ARCHIVE_ROOT, 'the pin names a different archive root than the profile does');
+  assert.equal(pin.archiveRoot, frozenProfile.ARCHIVE_ROOT, 'the pin must identify the frozen delivery');
   for (const profile of PROFILES) {
     const row = pin.profiles.find((candidate) => candidate.profile === profile);
     const delivery = deliveries[profile];
@@ -446,7 +464,7 @@ test('the pin restates the declarations, and its per-profile readings are the de
   }
 });
 
-test('every source this板块 binds is on disk at the digest the artifact recorded', () => {
+test('every historical source matches the digest recorded for the frozen delivery', () => {
   const bound = Object.keys(artifact.sourceSha256);
   for (const required of [
     'tools/release/manifest.mjs',
@@ -462,7 +480,7 @@ test('every source this板块 binds is on disk at the digest the artifact record
   for (const [path, recorded] of Object.entries(artifact.sourceSha256)) {
     assert.ok(recorded !== null, `${path}: bound but missing when the artifact was written`);
     assert.ok(existsSync(join(root, path)), `${path}: bound but missing from the checkout`);
-    assert.equal(digestOfText(read(path)), recorded, `${path}: the bound digest is not the file on disk`);
+    assert.equal(digestOfText(frozenSource(path)), recorded, `${path}: the bound digest is not the frozen source`);
   }
 });
 
@@ -507,7 +525,8 @@ test('the mutation report shows the board would have gone red, on a tree it put 
       `${mutation.id}: no failing check explains itself, so the red is unattributable`);
   }
   for (const [file, recorded] of Object.entries(report.sourceSha256)) {
-    assert.ok(existsSync(join(root, file)), `${file}: bound by the report but missing`);
-    assert.equal(digestOfText(read(file)), recorded, `${file}: the report's digest is not the file on disk`);
+    assert.ok(existsSync(inputFile(file)), `${file}: bound by the report but missing`);
+    const source = file.startsWith(releasePrefix) ? read(file) : frozenSource(file);
+    assert.equal(digestOfText(source), recorded, `${file}: the report's digest differs from its frozen input`);
   }
 });

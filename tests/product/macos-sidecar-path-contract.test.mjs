@@ -84,7 +84,7 @@ test('packaged MineruHost loads the locked CPU models from the Chinese app bundl
 }, async t => {
   const { MineruService } = await import('../../desktop/electron/sidecar/mineru-service.ts');
   const root = realpathSync.native(process.env.MACOS_TEST_INSTALL_ROOT);
-  assert.ok(root.endsWith('/法律文书脱敏助手.app/Contents/Resources/app'));
+  assert.ok(root.endsWith('/材料脱敏助手.app/Contents/Resources/app'));
   const recovery = realpathSync.native(mkdtempSync(join(tmpdir(), '离线 OCR ')));
   t.after(() => rmSync(recovery, { recursive: true, force: true }));
   const service = new MineruService(root, recovery);

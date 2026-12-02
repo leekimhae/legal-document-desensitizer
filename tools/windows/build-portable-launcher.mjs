@@ -12,15 +12,24 @@ export function buildPortableLauncher({ outDir = join(root, 'out/native'), rootD
   mkdirSync(outDir, { recursive: true });
   const source = join(rootDir, 'desktop/native/PortableLauncher.cs');
   const manifest = join(rootDir, 'desktop/native/longpath.manifest');
+  const icon = join(rootDir, 'desktop/assets/app-icon.ico');
   const executable = join(outDir, 'PortableLauncher.exe');
   const args = ['/nologo', '/optimize+', '/codepage:65001', '/target:winexe', '/platform:x64'];
-  if (existsSync(manifest)) args.push(`/win32manifest:${manifest}`);
+  const inputs = [source];
+  if (existsSync(manifest)) {
+    args.push(`/win32manifest:${manifest}`);
+    inputs.push(manifest);
+  }
+  if (existsSync(icon)) {
+    args.push(`/win32icon:${icon}`);
+    inputs.push(icon);
+  }
   args.push(`/out:${executable}`, source);
   const result = spawnSync(compiler, args, { windowsHide: true, encoding: 'utf8' });
   if (result.error || result.status !== 0) {
     throw Error(`Native portable launcher build failed: ${result.stdout} ${result.stderr}`);
   }
-  pinVolatilePeFields(executable, [source]);
+  pinVolatilePeFields(executable, inputs);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

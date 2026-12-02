@@ -8,7 +8,7 @@ import { join, posix } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import { launcherWindowQuery, promptDriver, workerEntrySource } from '../../tools/macos/verify-macos-dmg-ci.mjs';
+import { launcherWindowQuery, mountedInstallation, promptDriver, workerEntrySource } from '../../tools/macos/verify-macos-dmg-ci.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const workflow = readFileSync(join(root, '.github/workflows/verify-macos-dmg.yml'));
@@ -16,6 +16,17 @@ const source = workflow.toString('utf8').replaceAll('\r\n', '\n');
 const script = 'tools/macos/verify-macos-dmg-ci.mjs';
 const artifact = '15511581448';
 const digest = '7b8b12ddc7ebf683605acbe27ee219982ea4ad99d44bfa2dbd7c3497e6612feb';
+
+test('仅按第 9 次映像摘要选择卷内的历史包名和启动入口', () => {
+  const historical = /dmg-artifact\/(\p{Script=Han}+)-0\.1\.0-macOS-arm64\.dmg/u.exec(source)[1];
+  const entries = ['Applications', historical + '.app'];
+  const old = mountedInstallation(entries, digest);
+  assert.equal(old.appBundle, '/Applications/' + historical + '.app');
+  assert.equal(old.launcher, join(old.contents, 'MacOS', historical));
+  assert.equal(mountedInstallation(entries, '0'.repeat(64)).bundleName, '材料脱敏助手.app');
+  assert.throws(() => mountedInstallation([...entries, '材料脱敏助手.app'], digest));
+  assert.throws(() => mountedInstallation(['../Other.app'], digest));
+});
 
 test('worker failures retain closed-set stages and exit facts without free-form output', async () => {
   const { observeWorker } = await import('../../tools/macos/verify-macos-dmg-ci.mjs');

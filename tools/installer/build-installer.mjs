@@ -9,10 +9,12 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { appInfo } from '../portable/build-portable.mjs';
+import { ARCHIVE_DIR, LAUNCHER_EXE_NAME, PRODUCT_NAME, archiveFileFor } from '../portable/profile.mjs';
 import { readCentralDirectory, readEntry } from '../portable/zip-read.mjs';
 import { pinVolatilePeFields } from '../windows/pin-pe-volatile.mjs';
 
-export const DEFAULT_SOURCE_ZIP = 'releases/candidate-11/PaddleOCR-offline-candidate-11.zip';
+export const DEFAULT_SOURCE_ZIP = join(ARCHIVE_DIR, archiveFileFor('full', appInfo().version));
 export const DEFAULT_OUT_DIR = 'releases/installer';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -20,7 +22,6 @@ const FOOTER_SIZE = 56;
 const FOOTER_MAGIC = 'CRSETUP1';
 const FOOTER_VERSION = 1;
 const MAX_METADATA_BYTES = 1024 * 1024;
-const PRODUCT_NAME = '法律文书脱敏助手';
 const REFERENCES = [
   'System.Windows.Forms.dll', 'System.Drawing.dll', 'System.IO.Compression.dll',
   'System.IO.Compression.FileSystem.dll', 'System.Web.Extensions.dll',
@@ -34,14 +35,16 @@ export function buildInstallerBinaries({ outDir, rootDir = PROJECT_ROOT } = {}) 
   const native = resolve(rootDir, 'desktop/native');
   const common = join(native, 'InstallerCommon.cs');
   const manifest = join(native, 'installer.manifest');
+  const icon = resolve(rootDir, 'desktop/assets/app-icon.ico');
   function compile(sourceName, exeName) {
     const source = join(native, sourceName);
     const executable = join(target, exeName);
     execFileSync(compiler, [
       '/nologo', '/langversion:5', '/target:winexe', '/platform:x64', '/optimize+', '/codepage:65001',
-      ...REFERENCES.map(ref => '/r:' + ref), '/win32manifest:' + manifest, '/out:' + executable, common, source,
+      ...REFERENCES.map(ref => '/r:' + ref), '/win32manifest:' + manifest, '/win32icon:' + icon,
+      '/out:' + executable, common, source,
     ], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
-    pinVolatilePeFields(executable, [common, source, manifest]);
+    pinVolatilePeFields(executable, [common, source, manifest, icon]);
     return { path: executable, sha256: createHash('sha256').update(readFileSync(executable)).digest('hex') };
   }
   const setup = compile('WindowsInstaller.cs', 'SetupStub.exe');
@@ -102,6 +105,10 @@ function portableMetadata(zipPath, appVersionOverride) {
   if (!member.crcAgrees || !member.sizeAgrees) throw Error('Damaged portable manifest.');
   const manifest = JSON.parse(member.data.toString('utf8'));
   const { archiveRoot, appVersion } = manifest;
+  const names = new Set(entries.map(item => item.name));
+  for (const required of [LAUNCHER_EXE_NAME, 'desktop/assets/app-icon.png', 'desktop/assets/app-icon.ico']) {
+    if (!names.has(`${archiveRoot}/${required}`)) throw Error('Rebuild the portable ZIP: missing ' + required);
+  }
   const declaredBytes = manifest.declaredBytes ?? entries.reduce((sum, item) => sum + item.bytes, 0);
   const declaredEntries = manifest.declaredEntries ?? entries.filter(item => !item.name.endsWith('/')).length;
   if (archiveRoot !== entry.name.split('/')[0] || !Number.isSafeInteger(declaredBytes) || declaredBytes <= 0

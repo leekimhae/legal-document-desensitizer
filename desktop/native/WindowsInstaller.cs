@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
@@ -246,11 +247,33 @@ namespace CaseRedactor.Installer {
             });
         }
 
-        private static void RetireLink(FileChanges files, string old, string current, string name, string target, InstallManifest next) {
-            if (string.IsNullOrEmpty(old) || Equal(old, current) || Equal(old, next.desktopShortcut) ||
-                Equal(old, next.startMenuShortcut) || Equal(old, next.startMenuUninstallShortcut)) return;
-            if (Equal(Path.GetFileName(old), name) && LongPathIO.FileExists(old) && Equal(InstallerHelper.ReadShortcutTarget(old), target))
-                files.Change(old, null);
+        private static void RetireLink(FileChanges files, string old, string name, string target, InstallManifest next) {
+            if (string.IsNullOrEmpty(old) || !Path.IsPathRooted(old) || !Equal(Path.GetFileName(old), name) ||
+                Equal(old, next.desktopShortcut) || Equal(old, next.startMenuShortcut) || Equal(old, next.startMenuUninstallShortcut) ||
+                !Equal(old, InstallerHelper.NormalizeDir(old)) || InstallerHelper.IsSameOrChildPath(old, InstallerHelper.CaseDataRoot()) ||
+                !LongPathIO.FileExists(old) || LongPathIO.HasReparsePointInPath(old)) return;
+            try {
+                if (!Equal(InstallerHelper.ReadShortcutTarget(old), target)) return;
+            } catch (COMException) {
+                return; // The user may have replaced the shortcut.
+            }
+            files.Change(old, null);
+        }
+
+        private static void RetirePreviousLinks(FileChanges files, InstallManifest previous, InstallManifest next) {
+            if (previous == null || !InstallerHelper.IsSafePathComponent(previous.productName)) return;
+            // Earlier manifests name their own launcher. Only trust a target directly inside this installation.
+            string launcher = Path.Combine(next.appDir, previous.productName + ".exe");
+            if (!Equal(previous.launcherExe, launcher)) return;
+            string name = previous.productName + ".lnk";
+            RetireLink(files, previous.desktopShortcut, name, launcher, next);
+            string menu = previous.startMenuDir;
+            if (string.IsNullOrEmpty(menu) || !Equal(Path.GetFileName(menu), previous.productName)) return;
+            if (Equal(previous.startMenuShortcut, Path.Combine(menu, name)))
+                RetireLink(files, previous.startMenuShortcut, name, launcher, next);
+            string uninstall = "卸载 " + name;
+            if (Equal(previous.uninstallerExe, next.uninstallerExe) && Equal(previous.startMenuUninstallShortcut, Path.Combine(menu, uninstall)))
+                RetireLink(files, previous.startMenuUninstallShortcut, uninstall, next.uninstallerExe, next);
         }
 
         private static void Install(Options o, Result r, FileStream source, TrailerInfo trailer, Action<int, string> progress) {
@@ -275,6 +298,7 @@ namespace CaseRedactor.Installer {
                 Extract(source, trailer, staging, r, progress);
                 progress(86, "正在切换安装目录…");
                 CheckRunning(r.appDir);
+                RetirePreviousLinks(files, previous, manifest);
                 if (LongPathIO.DirectoryExists(r.appDir)) {
                     LongPathIO.MovePath(r.appDir, backup, false);
                     saved = true;
@@ -286,16 +310,9 @@ namespace CaseRedactor.Installer {
                     using (Stream output = LongPathIO.OpenWrite(temp)) bytes.CopyTo(output);
                 });
                 progress(93, "正在创建快捷方式与卸载项…");
-                string icon = Path.Combine(r.appDir, @"runtime\electron\electron.exe");
-                if (!LongPathIO.FileExists(icon)) icon = r.launcherExe;
-                CreateLink(files, manifest.desktopShortcut, r.launcherExe, r.appDir, icon);
-                CreateLink(files, manifest.startMenuShortcut, r.launcherExe, r.appDir, icon);
+                CreateLink(files, manifest.desktopShortcut, r.launcherExe, r.appDir, r.launcherExe);
+                CreateLink(files, manifest.startMenuShortcut, r.launcherExe, r.appDir, r.launcherExe);
                 CreateLink(files, manifest.startMenuUninstallShortcut, r.uninstallerExe, r.installDir, r.uninstallerExe);
-                if (previous != null) {
-                    RetireLink(files, previous.desktopShortcut, manifest.desktopShortcut, Shortcut, r.launcherExe, manifest);
-                    RetireLink(files, previous.startMenuShortcut, manifest.startMenuShortcut, Shortcut, r.launcherExe, manifest);
-                    RetireLink(files, previous.startMenuUninstallShortcut, manifest.startMenuUninstallShortcut, RemoveShortcut, r.uninstallerExe, manifest);
-                }
                 files.Change(manifestPath, delegate(string temp) { InstallerHelper.WriteJsonLog(temp, manifest); });
                 InstallerHelper.WriteUninstallRegistry(manifest, trailer.Metadata.unpackedBytes);
             } catch (Exception failure) {

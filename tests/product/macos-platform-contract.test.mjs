@@ -13,7 +13,7 @@ import {
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const source = name => readFileSync(join(root, name), 'utf8');
 const helpers = ['PathBroker', 'SidecarHost', 'MineruHost', 'SecretPrompt'];
-const product = '法律文书脱敏助手';
+const product = '材料脱敏助手';
 const manifestPath = 'Contents/Resources/macos-manifest.json';
 const temp = t => {
   const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'macos-contract-')));
@@ -57,9 +57,10 @@ function parsePlist(xml) {
 }
 
 test('Info.plist is well-formed XML with the Finder launch and transport settings', () => {
-  const plist = parsePlist(renderInfoPlist({ appVersion: '1.2.3', arch: 'arm64' }));
+  const plist = parsePlist(renderInfoPlist({ appVersion: '1.2.3', arch: 'arm64', hasIcon: true }));
   assert.equal(MACOS_BUNDLE_ID, 'com.caseredactor.legal-desensitizer');
   assert.equal(plist.CFBundleIdentifier, MACOS_BUNDLE_ID);
+  assert.equal(plist.CFBundleIconFile, 'AppIcon');
   for (const key of ['CFBundleName', 'CFBundleDisplayName', 'CFBundleExecutable']) assert.equal(plist[key], product);
   assert.equal(plist.CFBundleVersion, '1.2.3');
   assert.equal(plist.CFBundleShortVersionString, '1.2.3');
@@ -90,6 +91,21 @@ test('two relocated synthetic bundles have identical inventories and detect equa
     assert.equal(createHash('sha256').update(bytes).digest('hex'), f.sha256);
   }
   const app = 'Contents/Resources/app/';
+  const pkgPath = join(b, app, 'package.json');
+  const pkgBytes = readFileSync(pkgPath);
+  const pkg = JSON.parse(pkgBytes);
+  assert.equal(pkg.productName, product);
+  for (const productName of [undefined, '错误名称']) {
+    writeFileSync(pkgPath, JSON.stringify({ ...pkg, productName }));
+    assert.throws(() => verifyMacOSAppBundle(b), /Electron productName/u);
+  }
+  writeFileSync(pkgPath, pkgBytes);
+  for (const path of ['desktop/assets/app-icon.png', 'desktop/assets/app-icon.ico']) {
+    assert.ok(names.includes(app + path));
+    assert.deepEqual(readFileSync(join(a, app, path)), readFileSync(join(root, path)));
+  }
+  assert.ok(!names.includes('Contents/Resources/AppIcon.icns'));
+  assert.doesNotMatch(readFileSync(join(a, 'Contents/Info.plist'), 'utf8'), /CFBundleIconFile/u);
   for (const path of ['Contents/Info.plist', 'Contents/MacOS/' + product,
     app + 'THIRD-PARTY-NOTICES.md', app + 'package.json', app + 'node_modules/zod/package.json',
     app + '.runtime/python/bin/python3', ...helpers.map(h => app + 'out/native/macos/' + h)]) {
@@ -136,7 +152,7 @@ test('host uses bounded binary secret frames and process-group cleanup; prompt o
     /SIGKILL/u, /\bwaitpid\(/u, /"prepared"/u, /"started"/u, /"treeReaped"/u, /"runtimeAclRemoved"/u,
     /"profileDeleted"/u]) assert.match(host, pattern);
   const prompt = source('desktop/native/macos/SecretPrompt.swift');
-  for (const pattern of [/NSApplication/u, /NSAlert/u, /NSSecureTextField/u, /法律文书脱敏助手 · 案件口令/u,
+  for (const pattern of [/NSApplication/u, /NSAlert/u, /NSSecureTextField/u, /材料脱敏助手 · 案件口令/u,
     /secretFD:\s*Int32\s*=\s*3/u, /\.bigEndian/u, /writeAll\(secretFD,/u,
     /memset_s\(/u, /"CANCELLED"[^\n]*\n\s*return 3/u]) assert.match(prompt, pattern);
   const lines = prompt.split(/\r?\n/u).map(line => line.trim()).filter(line => /\bprint\(/u.test(line));
@@ -152,7 +168,7 @@ test('build scripts compile every helper, verify locked offline inputs and creat
   for (const term of ['--no-index', '--only-binary=:all:', 'deny network*', 'runtime-lock.json', 'modelRevision',
     'PP-OCRv6_small_det', 'PP-OCRv6_small_rec', 'PP-LCNet_x1_0_textline_ori', 'record["sha256"]']) assert.ok(runtime.includes(term), term);
   const dmg = source('tools/macos/build-macos-dmg.sh');
-  for (const term of ['--require-real', 'ln -s /Applications', 'hdiutil create -volname "法律文书脱敏助手" -format UDZO',
+  for (const term of ["name='材料脱敏助手'", '--require-real', 'ln -s /Applications', 'hdiutil create -volname "$name" -format UDZO',
     'hdiutil verify', 'shasum -a 256']) assert.ok(dmg.includes(term), term);
 });
 
@@ -161,7 +177,7 @@ test('Electron darwin branch resolves POSIX paths and strips inherited developer
 }, async () => {
   const platform = await import('../../desktop/electron/platform.ts');
   const home = '/Users/测试 A';
-  const install = '/Applications/法律文书脱敏助手.app/Contents/Resources/app';
+  const install = '/Applications/材料脱敏助手.app/Contents/Resources/app';
   const env = { HOME: home, NODE_OPTIONS: 'unused', PYTHONPATH: '/outside', DYLD_INSERT_LIBRARIES: '/outside' };
   assert.equal(platform.resolveWorkspaceStoreRoot({ platform: 'darwin', env }), home + '/Library/Application Support/CaseRedactor/workspaces');
   for (const name of helpers) assert.equal(platform.resolveNativeBinary(install, name, 'darwin'), install + '/out/native/macos/' + name);

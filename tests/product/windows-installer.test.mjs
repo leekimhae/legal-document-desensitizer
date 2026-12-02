@@ -3,7 +3,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import {
-  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -14,9 +14,10 @@ import {
   assembleInstaller, buildInstallerBinaries, readInstallerTrailer,
 } from '../../tools/installer/build-installer.mjs';
 import { digestFile, digestHex, measureBuffer, writeArchive } from '../../tools/portable/zip-write.mjs';
+import { buildPortableLauncher } from '../../tools/windows/build-portable-launcher.mjs';
 
 const rootDir = fileURLToPath(new URL('../..', import.meta.url));
-const product = '法律文书脱敏助手';
+const product = '材料脱敏助手';
 const launcher = `${product}.exe`;
 const archiveRoot = 'CaseRedactor-Paddle';
 const deepPath = [...Array(5).fill('nested-resources-for-testing-long-windows-paths'), '深层文件.txt'].join('/');
@@ -95,6 +96,11 @@ async function withSandbox(body) {
 async function makeInstaller(box, version) {
   const entries = [
     [launcher, 'synthetic launcher, used only with --no-launch'],
+    ['runtime/electron/electron.exe', 'synthetic Electron'],
+    ...['png', 'ico'].map(extension => {
+      const path = 'desktop/assets/app-icon.' + extension;
+      return [path, readFileSync(join(rootDir, path))];
+    }),
     [deepPath, 'long-path fixture'],
     [version === '0.1.0' ? 'stale-v1.txt' : 'new-v2.txt', version],
   ].map(([path, text]) => ({
@@ -143,7 +149,7 @@ function readShortcut(box, file) {
   assert.ok(existsSync(file), file);
   return JSON.parse(powershell(box, `
     $link = (New-Object -ComObject WScript.Shell).CreateShortcut($env:INSTALL_TEST_LINK)
-    @{ target = $link.TargetPath; workdir = $link.WorkingDirectory } | ConvertTo-Json -Compress
+    @{ target = $link.TargetPath; workdir = $link.WorkingDirectory; icon = $link.IconLocation } | ConvertTo-Json -Compress
   `, { INSTALL_TEST_LINK: file }));
 }
 
@@ -156,9 +162,8 @@ function assertPe64(bytes) {
   return pe;
 }
 
-// Read RT_MANIFEST / CREATEPROCESS_MANIFEST_RESOURCE_ID from the PE resource tree.
-// Strings elsewhere in the binary would not affect Windows activation.
-function embeddedManifest(bytes, pe) {
+// Read the resource Windows actually displays, including the icon group's individual PNGs.
+function peResource(bytes, pe, typeId, nameId) {
   const optional = pe + 24;
   const firstSection = optional + bytes.readUInt16LE(pe + 20);
   function fileOffset(rva) {
@@ -181,19 +186,37 @@ function embeddedManifest(bytes, pe) {
       assert.equal(Boolean(offset >>> 31), isDirectory);
       return resources + (offset & 0x7fffffff);
     }
-    assert.fail(`Missing PE manifest resource entry: ${id}`);
+    assert.fail(`Missing PE resource entry: ${id}`);
   }
-  const type = resourceEntry(resources, 24, true);
-  const name = resourceEntry(type, 1, true);
+  const type = resourceEntry(resources, typeId, true);
+  const name = resourceEntry(type, nameId, true);
   const data = resourceEntry(name, null, false);
   const start = fileOffset(bytes.readUInt32LE(data));
-  return bytes.toString('utf8', start, start + bytes.readUInt32LE(data + 4));
+  return bytes.subarray(start, start + bytes.readUInt32LE(data + 4));
 }
 
-test('setup and uninstaller rebuild byte-for-byte with pinned timestamps and active manifests', windowsOnly, async () => {
+function assertBrandIcon(bytes) {
+  const icon = readFileSync(join(rootDir, 'desktop/assets/app-icon.ico'));
+  const pe = assertPe64(bytes);
+  const group = peResource(bytes, pe, 14, null); // RT_GROUP_ICON
+  assert.deepEqual(group.subarray(0, 6), icon.subarray(0, 6));
+  for (let i = 0; i < icon.readUInt16LE(4); i++) {
+    const icoEntry = 6 + 16 * i;
+    const groupEntry = 6 + 14 * i;
+    assert.deepEqual(group.subarray(groupEntry, groupEntry + 12), icon.subarray(icoEntry, icoEntry + 12));
+    const offset = icon.readUInt32LE(icoEntry + 12);
+    const length = icon.readUInt32LE(icoEntry + 8);
+    assert.deepEqual(peResource(bytes, pe, 3, group.readUInt16LE(groupEntry + 12)), icon.subarray(offset, offset + length));
+  }
+}
+
+test('launcher, setup and uninstaller embed the brand icon, and installer binaries rebuild byte-for-byte', windowsOnly, async () => {
   await withSandbox(async (box) => {
     const first = buildInstallerBinaries({ rootDir, outDir: join(box.root, 'build-a') });
     const second = buildInstallerBinaries({ rootDir, outDir: join(box.root, 'build-b') });
+    const native = join(box.root, 'launcher');
+    buildPortableLauncher({ rootDir, outDir: native });
+    assertBrandIcon(readFileSync(join(native, 'PortableLauncher.exe')));
     for (const key of ['setupStub', 'uninstaller']) {
       const a = readFileSync(first[`${key}Path`]);
       const b = readFileSync(second[`${key}Path`]);
@@ -202,7 +225,8 @@ test('setup and uninstaller rebuild byte-for-byte with pinned timestamps and act
       assert.equal(second[`${key}Sha256`], digestHex(a));
       const pe = assertPe64(a);
       assert.equal(a.readUInt32LE(pe + 8), 0);
-      const manifest = embeddedManifest(a, pe);
+      assertBrandIcon(a);
+      const manifest = peResource(a, pe, 24, 1).toString('utf8'); // RT_MANIFEST
       assert.match(manifest, /<longPathAware\b[^>]*>\s*true\s*<\/longPathAware>/u);
       assert.match(manifest, /<requestedExecutionLevel\b[^>]*\blevel=["']asInvoker["']/u);
     }
@@ -239,12 +263,80 @@ test('assembled PE contains the original ZIP and rejects a one-byte payload chan
   });
 });
 
+test('setup refuses to wrap a portable ZIP missing the branded launcher', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'old-portable-'));
+  try {
+    const zipPath = join(dir, 'old.zip');
+    const outPath = join(dir, 'setup.exe');
+    const manifest = Buffer.from(JSON.stringify({ archiveRoot, appVersion: '0.1.0' }));
+    await writeArchive(zipPath, [{ name: archiveRoot + '/便携清单.json', ...measureBuffer(manifest, 'deflate') }]);
+    await assert.rejects(assembleInstaller({ rootDir, zipPath, outPath }), { message: 'Rebuild the portable ZIP: missing ' + launcher });
+    assert.equal(existsSync(outPath), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('setup rejects both a drive root and the isolated case-data root', windowsOnly, async () => {
   await withSandbox(async (box) => {
     const { outPath } = await makeInstaller(box, '0.1.0');
     runSetup(box, outPath, '--silent', 'drive-root.log', 4, 'C:\\');
     runSetup(box, outPath, '--silent', 'case-root.log', 4, join(box.local, 'CaseRedactor'));
     assert.equal(readRegistry(box), null);
+  });
+});
+
+test('upgrading a recorded legacy installation migrates owned shortcuts and restores them on failure', windowsOnly, async () => {
+  await withSandbox(async (box) => {
+    const previousProduct = '法律文书脱敏助手'; // Original v1 install-manifest.json and shell links.
+    const appDir = join(box.install, archiveRoot);
+    const menu = join(box.menu, previousProduct);
+    const previous = {
+      schemaVersion: 1, productName: previousProduct, installDir: box.install, appDir,
+      launcherExe: join(appDir, previousProduct + '.exe'), uninstallerExe: join(box.install, '卸载程序.exe'),
+      desktopShortcut: join(box.desktop, previousProduct + '.lnk'), startMenuDir: menu,
+      startMenuShortcut: join(menu, previousProduct + '.lnk'),
+      startMenuUninstallShortcut: join(menu, '卸载 ' + previousProduct + '.lnk'),
+    };
+    mkdirSync(appDir, { recursive: true });
+    mkdirSync(menu, { recursive: true });
+    writeFileSync(previous.launcherExe, 'old launcher');
+    writeFileSync(previous.uninstallerExe, 'old uninstall');
+    writeFileSync(join(box.install, 'install-manifest.json'), JSON.stringify(previous));
+    const unrelated = join(box.desktop, 'my-file.txt');
+    writeFileSync(unrelated, 'user data');
+    powershell(box, `
+      $m = $env:PREVIOUS_INSTALL | ConvertFrom-Json
+      $shell = New-Object -ComObject WScript.Shell
+      foreach ($path in @($m.desktopShortcut, $m.startMenuShortcut, $m.startMenuUninstallShortcut)) {
+        $link = $shell.CreateShortcut($path)
+        $link.TargetPath = if ($path -eq $m.startMenuUninstallShortcut) { $m.uninstallerExe } else { $m.launcherExe }
+        $link.Save()
+      }`, { PREVIOUS_INSTALL: JSON.stringify(previous) });
+    const links = [previous.desktopShortcut, previous.startMenuShortcut, previous.startMenuUninstallShortcut];
+    const hashes = links.map(digestFile);
+    const currentDesktop = join(box.desktop, product + '.lnk');
+    const { outPath } = await makeInstaller(box, '0.2.0');
+
+    // An occupied destination fails after old links have been retired. Rollback must restore their exact bytes.
+    mkdirSync(currentDesktop);
+    runSetup(box, outPath, '--silent', 'blocked-upgrade.log', 1);
+    assert.deepEqual(links.map(digestFile), hashes);
+    assert.equal(readFileSync(previous.launcherExe, 'utf8'), 'old launcher');
+    rmdirSync(currentDesktop);
+
+    // This recorded link was repurposed by the user. Leave it alone while migrating the two app links.
+    powershell(box, `
+      $link = (New-Object -ComObject WScript.Shell).CreateShortcut($env:LINK_PATH)
+      $link.TargetPath = $env:USER_FILE
+      $link.Save()`, { LINK_PATH: previous.startMenuUninstallShortcut, USER_FILE: unrelated });
+    runSetup(box, outPath, '--silent', 'legacy-upgrade.log');
+    assert.equal(existsSync(previous.desktopShortcut), false);
+    assert.equal(existsSync(previous.startMenuShortcut), false);
+    assert.equal(readShortcut(box, previous.startMenuUninstallShortcut).target, unrelated);
+    for (const link of [currentDesktop, join(box.menu, product, product + '.lnk')]) {
+      assert.deepEqual(readShortcut(box, link), { target: join(appDir, launcher), workdir: appDir, icon: join(appDir, launcher) + ',0' });
+    }
   });
 });
 
@@ -295,7 +387,7 @@ test('install, running-app protection, upgrade and self-removing uninstall prese
     const installed = JSON.parse(readFileSync(join(box.install, 'install-manifest.json'), 'utf8').replace(/^\uFEFF/u, ''));
     assert.equal(installed.registrySubkey, box.subkey);
     for (const [file, target, workdir] of shortcuts) {
-      assert.deepEqual(readShortcut(box, file), { target, workdir }, file);
+      assert.deepEqual(readShortcut(box, file), { target, workdir, icon: target + ',0' }, file);
     }
     const registry = readRegistry(box);
     const required = {

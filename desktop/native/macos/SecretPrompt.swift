@@ -30,7 +30,7 @@ private func writeAll(_ fd: Int32, _ buffer: UnsafeRawBufferPointer) -> Bool {
     app.setActivationPolicy(.accessory)
     app.finishLaunching()
     let alert = NSAlert()
-    alert.messageText = "法律文书脱敏助手 · 案件口令"
+    alert.messageText = "材料脱敏助手 · 案件口令"
     alert.window.title = alert.messageText
     alert.informativeText = arguments.first.flatMap { purposes[$0] } ?? "请输入本案件的封印口令。"
     alert.addButton(withTitle: "确定")

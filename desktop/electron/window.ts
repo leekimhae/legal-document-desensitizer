@@ -1,4 +1,5 @@
 import { app, BrowserWindow } from 'electron';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { installWindowIpc } from './ipc/register.ts';
@@ -12,6 +13,7 @@ import { installCaseIpc, nativeCaseChannel, type CaseChannel } from './case/regi
 import { installArtifactRestoreIpc } from './restore/register.ts';
 import type { CaseChannelOptions } from './case/case-controller.ts';
 import { installReleaseIpc, nativeReleaseChannel, type ReleaseChannel } from './release/register.ts';
+import { installationRoot } from './sidecar/service.ts';
 
 export interface MainWindowOptions {
   preloadPath: string;
@@ -46,7 +48,12 @@ export interface MainWindowOptions {
 }
 
 export function createMainWindow(options: MainWindowOptions): BrowserWindow {
+  const icon = join(installationRoot(), 'desktop', 'assets', 'app-icon.png');
+  const iconOptions = existsSync(icon) ? { icon } : {};
+  if (iconOptions.icon) app.dock?.setIcon(iconOptions.icon);
   const window = new BrowserWindow({
+    title: '材料脱敏助手',
+    ...iconOptions,
     width: options.width ?? 1200,
     height: options.height ?? 780,
     minWidth: 960,

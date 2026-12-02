@@ -37,7 +37,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, { faile
     if (!this.state.failed) return this.props.children;
     return (
       <main className="fatal-error">
-        <p className="eyebrow">卷宗工作台 · 离线工作模式</p>
+        <p className="eyebrow">材料脱敏助手 · 离线工作模式</p>
         <ErrorNotice code="INTERNAL_ERROR" title="页面暂时无法显示" retryLabel="重新打开工作区"
           onRetry={() => this.setState({ failed: false }, () => document.querySelector('main')?.focus())} />
       </main>

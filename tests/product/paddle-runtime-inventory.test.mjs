@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import * as P from '../../tools/portable/profile.mjs';
 import {selectRoots} from '../../tools/portable/walk.mjs';
-import {readEntry} from '../../tools/portable/zip-read.mjs';
+import {readCentralDirectory,readEntry} from '../../tools/portable/zip-read.mjs';
+import {digestFile} from '../../tools/portable/zip-write.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const runtime='.runtime/paddleocr-cpu/';
@@ -49,15 +51,28 @@ test('a Paddle wheel allowance cannot admit a retired parser into the archive', 
 });
 
 test('preserved baseline MarkItDown resource bytes match the current reviewed lock',t=>{
- const baseline='releases/portable/WB08-完整复测-R4原生一致性修复-20261113.zip';
- if(!existsSync(baseline)){t.skip('preserved baseline archive is not available in this checkout');return;}
- const carrier='WB08终测-20261112/软件/法律文书脱敏助手-便携版/';
- const lockBytes=readFileSync('references/markitdown/runtime-lock.json'),lock=JSON.parse(lockBytes);
- const archivedLock=readEntry(baseline,carrier+'references/markitdown/runtime-lock.json');
- assert.equal(archivedLock.crcAgrees,true);assert.equal(archivedLock.sha256,sha(lockBytes));
+ const baseline=join(process.env.HISTORICAL_PORTABLE_DIR ?? 'releases/portable','WB08-完整复测-R4原生一致性修复-20261113.zip');
+ if(!process.env.HISTORICAL_PORTABLE_DIR && !existsSync(baseline)){t.skip('preserved baseline archive is not available in this checkout');return;}
+ assert.equal(digestFile(baseline),'06fdc20782ea88567447defe24a88b605433cdf91bb997144ea13be0f96ae379');
+ const lockPath='references/markitdown/runtime-lock.json';
+ const matches=readCentralDirectory(baseline).filter(entry=>entry.name.endsWith('/'+lockPath));
+ assert.equal(matches.length,1,'expected one historical product runtime lock');
+ const carrier=matches[0].name.slice(0,-lockPath.length);
+ const lockBytes=readFileSync(lockPath),lock=JSON.parse(lockBytes);
+ // bac92d05 updated the reviewed lock when the first-party DOCX reader replaced two packages.
+ assert.equal(sha(lockBytes),'d98cca59d43b2d2c3bb66af5d9318ab2183733307641e7afc3950d6b7be2e5b2');
+ const previousPin=JSON.parse(readFileSync('references/markitdown/offline-bundle.json')).entries.filter(entry=>entry.path===lockPath);
+ assert.equal(previousPin.length,1);
+ const archivedLock=readEntry(baseline,matches[0].name);
+ assert.equal(archivedLock.crcAgrees,true);assert.equal(archivedLock.sizeAgrees,true);
+ assert.equal(archivedLock.data.length,previousPin[0].bytes);assert.equal(archivedLock.sha256,previousPin[0].sha256);
+ const previousLock=JSON.parse(archivedLock.data);
  for(const path of ['certifi/cacert.pem','certifi/tests/__init__.py','mpmath/tests/extratest_gamma.py']){
   const read=readEntry(baseline,carrier+'.runtime/markitdown-0.1.7/'+path);
   const record=lock.files.find(record=>record.path===path);
+  const previousRecord=previousLock.files.find(record=>record.path===path);
+  assert.ok(record && previousRecord,path);
+  assert.equal(previousRecord.bytes,record.bytes);assert.equal(previousRecord.sha256,record.sha256);
   assert.equal(read.sizeAgrees,true);assert.equal(read.crcAgrees,true);
   assert.equal(read.data.length,record.bytes);assert.equal(read.sha256,record.sha256);
  }

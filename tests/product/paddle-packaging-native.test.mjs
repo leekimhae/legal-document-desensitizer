@@ -45,11 +45,14 @@ test('Paddle full profile selects only the local Paddle runtime and current OCR 
   assert.ok(roots.some(row => row.from === 'references/paddle'));
   assert.equal(roots.some(row => /^\.runtime\/mineru|^references\/mineru|^tools\/mineru|markitdown|mammoth/i.test(row.from)), false);
   const root = owned('paddle-profile-');
+  const icons = ['desktop/assets/app-icon.ico', 'desktop/assets/app-icon.png'];
+  for (const icon of icons) put(root, icon, readFileSync(resolve(icon)));
   for (const path of [`${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`, `${CORE}/mineru_ocr.py`,
-    `${CORE}/mineru_adapter.py`, `${CORE}/mineru_scored.py`, `${CORE}/markitdown_adapter.py`, `${CORE}/markitdown_runtime.py`]) put(root, path);
-  const selected = selectRoots(roots.filter(row => row.from === CORE), { rootDir: root, exclusions: P.EXCLUSIONS });
+    `${CORE}/mineru_adapter.py`, `${CORE}/mineru_scored.py`]) put(root, path);
+  const selected = selectRoots(roots.filter(row => row.from === CORE || icons.includes(row.from)),
+    { rootDir: root, exclusions: P.EXCLUSIONS });
   assert.deepEqual(selected.selected.map(row => row.path),
-    [`${CORE}/mineru_ocr.py`, `${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`]);
+    [...icons, `${CORE}/mineru_ocr.py`, `${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`]);
   for (const path of ['.runtime/mineru-3.4.5-cpu/python/python.exe',
     '.runtime/paddleocr-cpu/packages/torch/__init__.py', '.runtime/paddleocr-cpu/packages/torchvision-0.1.dist-info/METADATA'])
     assert.ok(P.FORBIDDEN_ENTRY_PATTERNS.some(rule => rule.pattern.test(path)), `${path} must be forbidden`);
@@ -72,7 +75,7 @@ test('portable composition refuses legacy runtimes or Torch accidentally supplie
   put(root, 'out/main/index.js', 'import "zod";');
   put(root, P.LAUNCHER_SOURCE, '// synthetic fixture launcher');
   for (const path of ['.runtime/markitdown-0.1.7/certifi/cacert.pem',
-    `${CORE}/markitdown_adapter.py`, 'references/markitdown/runtime-lock.json',
+    `${CORE}/markitdown_adapter.py`, `${CORE}/markitdown_runtime.py`, 'references/markitdown/runtime-lock.json',
     '.runtime/paddleocr-cpu/python/Lib/site-packages/mammoth/__init__.py',
     '.runtime/paddleocr-cpu/python/Lib/site-packages/markitdown-0.1.7.dist-info/METADATA',
     '.runtime/mineru-3.4.5-cpu/python/python.exe', '.runtime/paddleocr-cpu/packages/torch/__init__.py',

@@ -182,6 +182,7 @@ export function instructionsText(profile, facts, roles) {
     ...(profile.id === 'full' ? ['  .runtime/paddleocr-cpu  PaddleOCR CPU 解释器、依赖及离线模型'] : []),
     '  python-core/        脱敏引擎源码',
     '  out/                应用构建产物',
+    '  desktop/assets/     材料脱敏助手的窗口图标',
     '  references/         完整性清单与第三方许可',
     `  ${P.NOTICE_NAME}  第三方开源软件、模型及运行库许可声明与归属清单`,
     `  tools/              ${P.LAUNCHER_IN_ARCHIVE}（启动脚本本体）`,

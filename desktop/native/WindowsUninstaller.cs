@@ -49,7 +49,7 @@ namespace CaseRedactor.Installer {
                           LongPathIO.FileExists(Path.Combine(manifest.appDir, InstallerConstants.PortableManifestName))))
                         throw Unsafe("无法确认程序目录属于本安装。");
                     if (InstallerHelper.FindRunningProcessesInDir(manifest.appDir).Count != 0)
-                        throw new Failure(InstallerConstants.ExitAppRunning, "程序仍在运行。请关闭法律文书脱敏助手后重试。");
+                        throw new Failure(InstallerConstants.ExitAppRunning, "程序仍在运行。请关闭" + Product + "后重试。");
                     if (!silent && MessageBox.Show(
                         "卸载将移除程序文件、快捷方式与卸载注册项，不会删除用户数据目录中的案件工作区与已保存的脱敏文件。\n\n确定卸载吗？",
                         Product + " 卸载程序", MessageBoxButtons.YesNo, MessageBoxIcon.Question,

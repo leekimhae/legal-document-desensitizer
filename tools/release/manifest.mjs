@@ -27,7 +27,7 @@ export const DRAFT_NOTICE = 'THIRD_PARTY_NOTICES.DRAFT.md';
 export const PROFILE_MODULE = 'tools/portable/profile.mjs';
 export const MARKITDOWN_BUNDLE = 'references/markitdown/offline-bundle.json';
 
-export const PRODUCT = '法律文书脱敏助手';
+export { PRODUCT_NAME as PRODUCT } from '../portable/profile.mjs';
 export const PRODUCT_NAME = 'legal-redactor';
 export const RELEASE_DIR = 'releases/portable';
 export const PIN = 'contracts/release/portable-delivery-v1.json';

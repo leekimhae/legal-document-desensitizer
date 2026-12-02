@@ -50,12 +50,12 @@ CONFIG
 
 ```sh
 node tools/macos/build-macos-app.mjs --arch "$ARCH"
-APP="$PWD/build/macos/法律文书脱敏助手.app"
+APP="$PWD/build/macos/材料脱敏助手.app"
 node tools/macos/build-macos-app.mjs --verify "$APP" --require-real
 bash tools/macos/build-macos-dmg.sh --app "$APP"
 ```
 
-应用位于 `build/macos/`，也可用 `--out-dir` 选择另一个新输出目录。启动器从包内打开 Electron 和 `Contents/Resources/app`。清单位于 `Contents/Resources/macos-manifest.json`，记录相对路径、字节数、SHA-256 和总数；清单自身不参加自校验。DMG 脚本会再核一次待装盘的副本，生成 `releases/macos/法律文书脱敏助手-<版本>-macOS-<架构>.dmg`，校验映像并打印 SHA-256。同名应用或映像已存在时，请换输出目录或使用新工作树。
+应用位于 `build/macos/`，也可用 `--out-dir` 选择另一个新输出目录。启动器从包内打开 Electron 和 `Contents/Resources/app`。在 macOS 上构建实际应用时，打包脚本使用系统自带的 `sips` 和 `iconutil` 将窗口图标转换为 Finder 使用的 `Contents/Resources/AppIcon.icns`。清单位于 `Contents/Resources/macos-manifest.json`，记录相对路径、字节数、SHA-256 和总数；清单自身不参加自校验。DMG 脚本会再核一次待装盘的副本，生成 `releases/macos/材料脱敏助手-<版本>-macOS-<架构>.dmg`，校验映像并打印 SHA-256。同名应用或映像已存在时，请换输出目录或使用新工作树。
 
 Windows 上可运行 `node --test tests/product/macos-platform-contract.test.mjs` 演练构建。要单独查看合成应用，可运行 `node tools/macos/build-macos-app.mjs --synthetic --arch arm64 --out-dir <新目录>`。合成文件可用于检测漏装、篡改和清单差异；DMG 构建要求真实二进制。
 
@@ -65,6 +65,6 @@ Windows 上可运行 `node --test tests/product/macos-platform-contract.test.mjs
 2. **安装与启动。** 对照构建端输出检查 `shasum -a 256 "<DMG 路径>"`，双击打开 DMG，把应用拖到卷内的「Applications」，弹出映像。断网后从「应用程序」双击启动，检查中文标题、窗口和新建案件。若 Gatekeeper 阻止启动，记录系统版本和提示。此构建链未执行 Developer ID 签名或公证。
 3. **离线解析。** OCR 已接入 Seatbelt 外连拒绝检查，并核对包内 CPython 3.12 的启动路径、三个离线模型的文件摘要与组合版本。Sidecar 已支持 POSIX 绝对路径，发布模块已支持私有目录（`0700`）和排他创建的私有文件（`0600`）。这三处 macOS 适配已完成，待 Mac 真机实跑验收。在新的测试案件中导入一份合成扫描件，走完识别、复核与导出。核对识别正文、本地输出及发布权限，记录失败阶段和错误码。
 4. **口令。** 对合成案件启动口令操作，各测一次取消和确认。取消应返回业务取消状态；确认应能使用同一测试口令重开。只记录状态和字节数。原始口令通过 fd 3 的二进制管道传递。
-5. **卸载与保留。** 在 `~/Library/Application Support/CaseRedactor/workspaces` 确认测试案件存在，记录其测试编号和材料数量。完全退出应用，只将「应用程序」中的 `法律文书脱敏助手.app` 移到废纸篓，确认案件目录仍在。重新安装同一 DMG，从应用内打开原案件，核对编号、材料数量和复核结果。
+5. **卸载与保留。** 在 `~/Library/Application Support/CaseRedactor/workspaces` 确认测试案件存在，记录其测试编号和材料数量。完全退出应用，只将「应用程序」中的 `材料脱敏助手.app` 移到废纸篓，确认案件目录仍在。重新安装同一 DMG，从应用内打开原案件，核对编号、材料数量和复核结果。
 
 分别记录所测 Mac 芯片、macOS 版本、应用版本、DMG 摘要和上述各项结果。一次 `arm64` 启动只覆盖该架构；`universal` 候选需在两种芯片上分别启动与执行离线验收。

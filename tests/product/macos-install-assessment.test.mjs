@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assessInstallation } from '../../tools/macos/verify-macos-dmg-ci.mjs';
 
-const bundle = '/Applications/法律文书脱敏助手.app';
+const bundle = '/Applications/材料脱敏助手.app';
 const success = { exit: 0, signal: null, stdout: '', stderr: '' };
 const rejected = { ...success, exit: 3, stderr: bundle + ': rejected\nsource=no usable signature\n' };
 const unsigned = { ...success, exit: 1, stderr: bundle + ': code object is not signed at all\n' };

@@ -102,6 +102,13 @@ async function run(): Promise<void> {
   try {
     await loaded(window);
     await phase(window, 'idle');
+    assert.equal(window.getTitle(), '材料脱敏助手');
+    assert.equal(await execute(window, 'document.querySelector(".brand-lockup strong")?.textContent'), '材料脱敏助手');
+    const brandLogo = await readFile(join(root, 'desktop/assets/brand-logo.svg'), 'utf8');
+    assert.equal(await execute(window, `
+      document.querySelector('.brand-mark > svg')?.isEqualNode(
+        new DOMParser().parseFromString(${JSON.stringify(brandLogo)}, 'text/html').body.firstElementChild)
+    `), true, 'sidebar renders the canonical brand SVG inline');
     assert.equal(calls, 0, 'no hidden status request on mount');
     window.webContents.focus();
     const key = async (keyCode: string) => {

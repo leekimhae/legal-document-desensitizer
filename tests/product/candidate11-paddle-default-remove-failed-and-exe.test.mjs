@@ -179,14 +179,20 @@ test('Dismissed failed parsing materials persist per workspace and RecognitionPa
   assert.doesNotMatch(ui, /data-advanced-parser/);
 });
 
-test('Native Win32 GUI EXE launcher PortableLauncher.exe is built and declared as 法律文书脱敏助手.exe at archive root', () => {
+test('Native Win32 GUI EXE launcher PortableLauncher.exe is built and declared as 材料脱敏助手.exe at archive root', () => {
   const exe = resolve(ROOT, 'out/native/PortableLauncher.exe');
   assert.ok(existsSync(exe), 'out/native/PortableLauncher.exe must be built');
   const bytes = readFileSync(exe);
   assert.equal(bytes.subarray(0, 2).toString('ascii'), 'MZ');
   assert.ok(bytes.includes(Buffer.from('longPathAware')), 'PortableLauncher.exe must embed longPathAware manifest');
-  assert.equal(P.LAUNCHER_EXE_NAME, '法律文书脱敏助手.exe');
-  assert.ok(P.REQUIRED_ENTRIES.includes('法律文书脱敏助手.exe'));
+  assert.equal(P.LAUNCHER_EXE_NAME, '材料脱敏助手.exe');
+  assert.ok(P.REQUIRED_ENTRIES.includes('材料脱敏助手.exe'));
+  for (const icon of ['desktop/assets/app-icon.png', 'desktop/assets/app-icon.ico']) {
+    assert.ok(P.REQUIRED_ENTRIES.includes(icon));
+    for (const profile of P.PROFILES) {
+      assert.ok(profile.roots.some(root => root.from === icon && root.to === icon), profile.id);
+    }
+  }
 });
 
 test('Desktop UI aligns with Apple soft-cards showcase and removes verbose clutter', () => {

@@ -172,6 +172,7 @@ test('P0-5: portable launcher strips ELECTRON_RENDERER_URL and window locks prod
   assert.match(launcher, /delete environment\.ELECTRON_RENDERER_URL/);
   assert.match(launcher, /CASE_REDACTOR_PORTABLE:\s*'1'/);
   const windowSrc = await readFile(join(REPO, 'desktop', 'electron', 'window.ts'), 'utf8');
+  assert.match(windowSrc, /title:\s*'材料脱敏助手'/u);
   assert.match(windowSrc, /CASE_REDACTOR_PORTABLE/);
   assert.match(windowSrc, /app\.isPackaged/);
 });

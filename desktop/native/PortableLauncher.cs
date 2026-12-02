@@ -40,7 +40,7 @@ public static class PortableLauncher {
                     "未找到完整的便携版运行文件，请确认已完整解压整个压缩包后再双击启动。\n\n缺少文件：\n"
                     + (!File.Exists(electron) ? electron + "\n" : "")
                     + (!File.Exists(script) ? script + "\n" : ""),
-                    "法律文书脱敏助手", 0x10);
+                    "材料脱敏助手", 0x10);
                 return 1;
             }
 
@@ -67,7 +67,7 @@ public static class PortableLauncher {
 
             using (var proc = Process.Start(psi)) {
                 if (proc == null) {
-                    MessageBoxW(IntPtr.Zero, "无法启动法律文书脱敏助手运行环境。", "法律文书脱敏助手", 0x10);
+                    MessageBoxW(IntPtr.Zero, "无法启动材料脱敏助手运行环境。", "材料脱敏助手", 0x10);
                     return 1;
                 }
                 string stderr = !isSelfCheck ? proc.StandardError.ReadToEnd() : "";
@@ -75,12 +75,12 @@ public static class PortableLauncher {
                 if (proc.ExitCode != 0 && !isSelfCheck) {
                     string detail = string.IsNullOrWhiteSpace(stderr) ? ("退出码：" + proc.ExitCode) : stderr.Trim();
                     if (detail.Length > 800) detail = detail.Substring(0, 800) + "...";
-                    MessageBoxW(IntPtr.Zero, "启动失败：\n\n" + detail, "法律文书脱敏助手", 0x10);
+                    MessageBoxW(IntPtr.Zero, "启动失败：\n\n" + detail, "材料脱敏助手", 0x10);
                 }
                 return proc.ExitCode;
             }
         } catch (Exception ex) {
-            MessageBoxW(IntPtr.Zero, "启动异常：" + ex.Message, "法律文书脱敏助手", 0x10);
+            MessageBoxW(IntPtr.Zero, "启动异常：" + ex.Message, "材料脱敏助手", 0x10);
             return 1;
         }
     }

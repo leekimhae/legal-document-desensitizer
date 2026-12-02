@@ -15,7 +15,7 @@ public static class DialogProbe {
  public static string Read(IntPtr hwnd) {var text=new StringBuilder(2048); GetWindowTextW(hwnd,text,text.Capacity);return text.ToString();}
  public static string Capture(uint pid) {
   string found=null;
-  EnumWindows((hwnd,unused)=> {uint owner; GetWindowThreadProcessId(hwnd,out owner);if(owner!=pid||Read(hwnd)!="法律文书脱敏助手")return true;
+  EnumWindows((hwnd,unused)=> {uint owner; GetWindowThreadProcessId(hwnd,out owner);if(owner!=pid||Read(hwnd)!="材料脱敏助手")return true;
    var text=new StringBuilder();EnumChildWindows(hwnd,(child,x)=>{text.AppendLine(Read(child));return true;},IntPtr.Zero);
    found=text.ToString();PostMessageW(hwnd,0x0010,IntPtr.Zero,IntPtr.Zero);return false;
   },IntPtr.Zero);return found;

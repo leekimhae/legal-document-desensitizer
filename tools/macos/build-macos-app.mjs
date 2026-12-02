@@ -1,18 +1,24 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   accessSync, chmodSync, closeSync, constants, cpSync, existsSync, lstatSync, mkdirSync,
   mkdtempSync, openSync, readdirSync, readFileSync, readlinkSync, readSync, realpathSync,
   renameSync, rmdirSync, rmSync, writeFileSync,
 } from 'node:fs';
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-export const MACOS_BUNDLE_NAME = '法律文书脱敏助手.app';
+const product = '材料脱敏助手';
+export const MACOS_BUNDLE_NAME = product + '.app';
 export const MACOS_BUNDLE_ID = 'com.caseredactor.legal-desensitizer';
-const product = '法律文书脱敏助手';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const app = 'Contents/Resources/app';
+const iconPng = 'desktop/assets/app-icon.png';
+const windowIcons = [iconPng, 'desktop/assets/app-icon.ico'];
+const bundleIcon = 'Contents/Resources/AppIcon.icns';
+const sips = '/usr/bin/sips';
+const iconutil = '/usr/bin/iconutil';
 const electron = 'Contents/Frameworks/Electron.app';
 const manifestPath = 'Contents/Resources/macos-manifest.json';
 const receipt = '.runtime/paddleocr-cpu/macos-runtime.json';
@@ -28,10 +34,11 @@ function requireThat(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-export function renderInfoPlist({ appVersion, arch }) {
+export function renderInfoPlist({ appVersion, arch, displayName = product, hasIcon = false }) {
   requireThat(typeof appVersion === 'string' && /^\d+(?:\.\d+){0,2}$/u.test(appVersion),
     'The macOS bundle version requires one to three numeric components');
   requireThat(arches.includes(arch), 'Unsupported macOS architecture');
+  requireThat(/^\p{Script=Han}+$/u.test(displayName), 'Invalid bundle display name');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -39,13 +46,13 @@ export function renderInfoPlist({ appVersion, arch }) {
   <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleName</key><string>${product}</string>
-  <key>CFBundleDisplayName</key><string>${product}</string>
+  <key>CFBundleName</key><string>${displayName}</string>
+  <key>CFBundleDisplayName</key><string>${displayName}</string>
   <key>CFBundleIdentifier</key><string>${MACOS_BUNDLE_ID}</string>
   <key>CFBundleVersion</key><string>${appVersion}</string>
   <key>CFBundleShortVersionString</key><string>${appVersion}</string>
-  <key>CFBundleExecutable</key><string>${product}</string>
-  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>CFBundleExecutable</key><string>${displayName}</string>
+${hasIcon ? '  <key>CFBundleIconFile</key><string>AppIcon</string>\n' : ''}  <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><false/></dict>
   <key>CaseRedactorArchitecture</key><string>${arch}</string>
@@ -79,7 +86,7 @@ function selectInputs(input, electronSource) {
   const base = realpathSync.native(input);
   const entries = [{ source: realpathSync.native(electronSource), path: electron }];
   for (const path of [
-    'out/main', 'out/preload', 'out/renderer', 'python-core',
+    'out/main', 'out/preload', 'out/renderer', 'python-core', ...windowIcons,
     'references', 'node_modules/zod', 'package.json', '.runtime/python', modelRoot + '/models', receipt,
     ...helpers.map(name => 'out/native/macos/' + name), notices,
   ]) {
@@ -119,8 +126,10 @@ function populate(entries, destination) {
 // A small input tree for exercising the same copy, layout, hashing, and publish
 // steps on hosts without Mach-O binaries or the offline Python wheelhouse.
 function fixture(input, appVersion, arch) {
-  const pkg = { name: 'case-redactor-macos-fixture', version: appVersion, type: 'module', main: './out/main/index.js' };
+  const pkg = { name: 'case-redactor-macos-fixture', productName: product, version: appVersion,
+    type: 'module', main: './out/main/index.js' };
   write(input, 'package.json', JSON.stringify(pkg));
+  for (const path of windowIcons) write(input, path, readFileSync(join(root, path)));
   for (const path of [
     'out/main/index.js', 'out/preload/index.js', 'out/renderer/index.html',
     'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/mineru_worker.py',
@@ -223,7 +232,7 @@ function inventory(bundle) {
   return { files, mach };
 }
 
-function checkLayout(bundle, inventoryResult) {
+function checkLayout(bundle, inventoryResult, run9) {
   const { files, mach } = inventoryResult;
   const byPath = new Map(files.map(file => [file.path, file]));
   const regular = path => {
@@ -238,7 +247,11 @@ function checkLayout(bundle, inventoryResult) {
   const { arch } = settings;
   const synthetic = settings.synthetic === true;
   const appVersion = pkg.version;
-  const expectedPlist = renderInfoPlist({ appVersion, arch });
+  const displayName = run9 ? basename(bundle, '.app') : product;
+  if (!run9) requireThat(pkg.productName === displayName, 'Electron productName does not match the macOS bundle');
+  const hasIcon = !run9 && byPath.has(bundleIcon);
+  if (hasIcon) regular(bundleIcon);
+  const expectedPlist = renderInfoPlist({ appVersion, arch, displayName, hasIcon });
   requireThat(readFileSync(join(bundle, regular('Contents/Info.plist').path), 'utf8') === expectedPlist,
     'Info.plist does not match the packaged version and architecture');
   requireThat(pkg.type === 'module' && ['out/main/index.js', './out/main/index.js'].includes(pkg.main),
@@ -246,11 +259,12 @@ function checkLayout(bundle, inventoryResult) {
   for (const path of ['out/main/index.js', 'out/preload/index.js', 'out/renderer/index.html',
     'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/mineru_worker.py',
     'THIRD-PARTY-NOTICES.md', 'node_modules/zod/package.json', 'node_modules/zod/index.js',
+    ...(run9 ? [] : windowIcons),
   ]) regular(app + '/' + path);
 
   const architectureIds = { arm64: 0x0100000c, x86_64: 0x01000007 };
   const required = arch === 'universal' ? Object.values(architectureIds) : [architectureIds[arch]];
-  const launcherPath = 'Contents/MacOS/' + product;
+  const launcherPath = 'Contents/MacOS/' + displayName;
   const executables = [
     electron + '/Contents/MacOS/Electron', app + '/.runtime/python/bin/python3',
     ...helpers.map(name => app + '/out/native/macos/' + name),
@@ -302,21 +316,35 @@ function checkLayout(bundle, inventoryResult) {
     fileCount: files.length, totalBytes: files.reduce((n, file) => n + file.bytes, 0), files };
 }
 
-function measure(bundle) {
-  return checkLayout(bundle, inventory(bundle));
+function measure(bundle, run9 = false) {
+  return checkLayout(bundle, inventory(bundle), run9);
 }
 
 function manifestText(value) {
   return JSON.stringify(value, null, 2) + '\n';
 }
 
-export function verifyMacOSAppBundle(appPath) {
+export function verifyMacOSAppBundle(appPath, { run9 = false } = {}) {
   requireThat(lstatSync(appPath).isDirectory(), 'Expected an app bundle directory');
   const bundle = realpathSync.native(appPath);
-  const expected = measure(bundle);
+  const expected = measure(bundle, run9);
   requireThat(readFileSync(join(bundle, manifestPath), 'utf8') === manifestText(expected),
     'macOS manifest mismatch (bundle member, size, SHA-256, or metadata changed)');
   return expected;
+}
+
+function generateBundleIcon(bundle, staging) {
+  const source = join(bundle, app, iconPng);
+  const iconset = join(staging, 'AppIcon.iconset');
+  mkdirSync(iconset);
+  for (const size of [16, 32, 128, 256, 512]) {
+    for (const scale of [1, 2]) {
+      const pixels = String(size * scale);
+      const name = 'icon_' + size + 'x' + size + (scale === 2 ? '@2x' : '') + '.png';
+      execFileSync(sips, ['-z', pixels, pixels, source, '--out', join(iconset, name)]);
+    }
+  }
+  execFileSync(iconutil, ['-c', 'icns', '-o', join(bundle, bundleIcon), iconset]);
 }
 
 export function buildMacOSAppBundle({ rootDir = root, outDir = join(rootDir, 'build/macos'),
@@ -326,7 +354,8 @@ export function buildMacOSAppBundle({ rootDir = root, outDir = join(rootDir, 'bu
   const source = resolve(rootDir);
   const pkgPath = join(source, 'package.json');
   const appVersion = synthetic && !existsSync(pkgPath) ? '0.0.0' : jsonFile(pkgPath).version;
-  const plist = renderInfoPlist({ appVersion, arch });
+  const hasIcon = !synthetic && existsSync(sips) && existsSync(iconutil);
+  const plist = renderInfoPlist({ appVersion, arch, hasIcon });
   const electronSource = process.env.MACOS_ELECTRON_APP || join(source, 'node_modules/electron/dist/Electron.app');
   const inputs = synthetic ? undefined : selectInputs(source, electronSource);
   const requestedOutput = resolve(outDir);
@@ -345,6 +374,7 @@ export function buildMacOSAppBundle({ rootDir = root, outDir = join(rootDir, 'bu
     const input = synthetic ? join(staging, 'fixture') : source;
     if (synthetic) fixture(input, appVersion, arch);
     populate(inputs ?? selectInputs(input, join(input, 'Electron.app')), bundle);
+    if (hasIcon) generateBundleIcon(bundle, staging);
     write(bundle, 'Contents/Info.plist', plist);
     write(bundle, 'Contents/MacOS/' + product, launcher, true);
     const manifest = measure(realpathSync.native(bundle));

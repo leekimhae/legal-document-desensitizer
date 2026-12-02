@@ -15,13 +15,13 @@ namespace CaseRedactor.Installer {
         public const string TrailerMagic = "CRSETUP1";
         public const int FooterSize = 56;
         public const uint FooterVersion = 1;
-        public const string DefaultProductName = "法律文书脱敏助手";
+        public const string DefaultProductName = "材料脱敏助手";
         public const string DefaultPublisher = "CaseRedactor";
         public const string DefaultInstallFolderName = "CaseRedactor";
         public const string DefaultUninstallRegSubkey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\CaseRedactor";
         public const string UninstallerExeName = "卸载程序.exe";
         public const string InstallManifestName = "install-manifest.json";
-        public const string LauncherExeName = "法律文书脱敏助手.exe";
+        public const string LauncherExeName = DefaultProductName + ".exe";
         public const string PortableManifestName = "便携清单.json";
         public const int ExitOk = 0;
         public const int ExitError = 1;

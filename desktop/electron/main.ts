@@ -2,6 +2,7 @@ import { app, BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { createMainWindow } from './window';
 import { isMacOS, resolveWorkspaceStoreRoot } from './platform';
+import { useExistingProfile } from './profile';
 import { nativeSecretPrompt } from './case/secret-prompt';
 import { installationRoot } from './sidecar/service';
 import { nativeCaseChannel } from './case/register';
@@ -13,6 +14,7 @@ const windowAssets = {
   rendererPath: join(__dirname, '../renderer/index.html'),
 };
 
+useExistingProfile(app);
 app.whenReady().then(() => {
   // The passphrase collector is wired here rather than left to a caller: without
   // one, `vault.seal` can only ever refuse, so "no collector" would be the app's

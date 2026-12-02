@@ -1,4 +1,4 @@
-// node tools/installer/verify-full-installer.mjs [--installer Setup.exe] --report new-report.json
+// node tools/installer/verify-full-installer.mjs --sha256 <expected full ZIP digest> --report new-report.json [--installer Setup.exe --zip portable.zip]
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -9,14 +9,15 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { appInfo } from '../portable/build-portable.mjs';
+import { PRODUCT_NAME as product } from '../portable/profile.mjs';
+import { readCentralDirectory } from '../portable/zip-read.mjs';
 import { digestFile } from '../portable/zip-write.mjs';
+import { DEFAULT_OUT_DIR, DEFAULT_SOURCE_ZIP, readInstallerTrailer } from './build-installer.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const product = '法律文书脱敏助手';
-const sourceZip = join(repo, 'releases/candidate-11/PaddleOCR-offline-candidate-11.zip');
 const recognition = join(repo, 'artifacts/T04.4/task3-ui/recognition.png');
-const defaultInstaller = join(repo, 'releases/installer', product + '-0.1.0-Windows-x64-Setup.exe');
-const payloadSha256 = '2254922f2fdf30a25ef8c0f261253853e74f61ff505b494aec9aeedae65f0763';
+const defaultInstaller = join(repo, DEFAULT_OUT_DIR, product + '-' + appInfo().version + '-Windows-x64-Setup.exe');
 const selfCheckMarker = 'T09.3-SELF-CHECK ';
 
 function assertPath(actual, expected) {
@@ -76,7 +77,7 @@ async function readShortcut(env, path) {
   assert.ok((await lstat(path)).isFile(), 'Missing shortcut: ' + path);
   const output = powershell(env, `$shell = New-Object -ComObject WScript.Shell
 $link = $shell.CreateShortcut($env:VERIFY_LINK)
-@{ target = $link.TargetPath; workingDirectory = $link.WorkingDirectory } | ConvertTo-Json -Compress`,
+@{ target = $link.TargetPath; workingDirectory = $link.WorkingDirectory; icon = $link.IconLocation } | ConvertTo-Json -Compress`,
   { VERIFY_LINK: path });
   return { path, ...JSON.parse(output) };
 }
@@ -119,10 +120,10 @@ async function run(report, step, exe, args, cwd, env, timeout = 600_000) {
   }
 }
 
-function verifyRegistry(record, installDir, launcher, uninstaller) {
+function verifyRegistry(record, installDir, launcher, uninstaller, appVersion) {
   assert.ok(record, 'HKCU test registration is missing');
   assert.equal(record.DisplayName, product);
-  assert.equal(record.DisplayVersion, '0.1.0');
+  assert.equal(record.DisplayVersion, appVersion);
   assert.ok(typeof record.Publisher === 'string' && record.Publisher.trim().length > 0);
   assertPath(record.InstallLocation, installDir);
   assertPath(record.DisplayIcon.replace(/,0$/u, '').replace(/^"|"$/gu, ''), launcher);
@@ -257,7 +258,7 @@ async function verifyInstallation(report, installer, root, key, env) {
   }
 
   const verified = await runLogged('verify', installer, ['--verify-only', ...scopedArgs]);
-  assert.equal(verified.payloadSha256, payloadSha256, 'Verified Setup payload');
+  assert.equal(verified.payloadSha256, report.protectedInputs.sourceZip.before, 'Verified Setup payload');
   await mkdir(dirname(probe), { recursive: true });
   await writeFile(probe, JSON.stringify({ id: 'synth-case-01', synthetic: true }) + '\n', { flag: 'wx' });
   report.syntheticCaseHashes = { before: digestFile(probe) };
@@ -268,19 +269,25 @@ async function verifyInstallation(report, installer, root, key, env) {
   }
 
   const installed = await runLogged('install', installer, installArgs);
-  assert.equal(installed.extractedFiles, 16541, 'Candidate 11 extracted files');
-  for (const path of [launcher, uninstaller, join(appDir, '便携清单.json'), join(installDir, 'install-manifest.json')]) {
+  assert.equal(installed.extractedFiles, report.protectedInputs.sourceZip.entries, 'Extracted portable files');
+  for (const path of [launcher, uninstaller, join(appDir, 'desktop/assets/app-icon.png'), join(appDir, 'desktop/assets/app-icon.ico'),
+    join(appDir, '便携清单.json'), join(installDir, 'install-manifest.json')]) {
     assert.ok((await lstat(path)).isFile(), path);
   }
+  const portable = await jsonFile(join(appDir, '便携清单.json'));
+  assert.equal(portable.product, product);
+  assert.equal(portable.profile, 'full');
+  assert.equal(portable.appVersion, report.installer.trailer.metadata.appVersion);
   report.shortcuts = [];
   for (const [i, path] of links.entries()) {
     const link = await readShortcut(env, path);
     report.shortcuts.push(link);
     assertPath(link.target, i === 2 ? uninstaller : launcher);
+    assertPath(link.icon.replace(/,\s*0$/u, ''), link.target);
     assertPath(link.workingDirectory, i === 2 ? installDir : appDir);
   }
   report.registry = readRegistry(env, key);
-  verifyRegistry(report.registry, installDir, launcher, uninstaller);
+  verifyRegistry(report.registry, installDir, launcher, uninstaller, report.installer.trailer.metadata.appVersion);
   checkCase('installed');
 
   const entry = report.shortcuts[1];
@@ -317,23 +324,28 @@ async function verifyInstallation(report, installer, root, key, env) {
 }
 
 async function inspectPayload(installer, report) {
-  const { readInstallerTrailer } = await import('./build-installer.mjs');
   const trailer = readInstallerTrailer(installer);
   report.installer.sha256 = digestFile(installer);
   report.installer.trailer = trailer;
-  assert.equal(trailer.metadata.payloadSha256, payloadSha256);
-  assert.equal(trailer.metadata.appVersion, '0.1.0');
+  const source = report.protectedInputs.sourceZip;
+  assert.equal(trailer.metadata.payloadSha256, source.before);
+  assert.equal(trailer.metadata.productName, product);
+  assert.equal(trailer.metadata.payloadEntries, source.entries);
   const hash = createHash('sha256');
   const end = trailer.payloadOffset + trailer.payloadLength - 1;
   for await (const chunk of createReadStream(installer, { start: trailer.payloadOffset, end })) hash.update(chunk);
   report.installer.embeddedPayloadSha256 = hash.digest('hex');
-  assert.equal(report.installer.embeddedPayloadSha256, payloadSha256, 'Embedded Candidate 11 ZIP bytes');
+  assert.equal(report.installer.embeddedPayloadSha256, source.before, 'Embedded portable ZIP bytes');
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { installer: { type: 'string' }, report: { type: 'string' } } });
+  const { values } = parseArgs({ options: {
+    installer: { type: 'string' }, zip: { type: 'string' }, sha256: { type: 'string' }, report: { type: 'string' },
+  } });
   assert.ok(values.report, 'Pass --report <new JSON evidence path>');
+  assert.match(values.sha256 ?? '', /^[\da-f]{64}$/iu, 'Pass --sha256 <expected full portable ZIP SHA-256>');
   const installer = resolve(values.installer ?? defaultInstaller);
+  const sourceZip = resolve(values.zip ?? join(repo, DEFAULT_SOURCE_ZIP));
   const reportPath = resolve(values.report);
   const protectedFiles = { sourceZip, recognition };
   for (const input of [installer, ...Object.values(protectedFiles)]) {
@@ -358,7 +370,9 @@ async function main() {
     for (const [name, path] of Object.entries(protectedFiles)) {
       report.protectedInputs[name] = { path, before: digestFile(path) };
     }
-    assert.equal(report.protectedInputs.sourceZip.before, payloadSha256, 'Source Candidate 11 ZIP');
+    report.protectedInputs.sourceZip.expected = values.sha256.toLowerCase();
+    assert.equal(report.protectedInputs.sourceZip.before, report.protectedInputs.sourceZip.expected, 'Pinned full portable ZIP bytes');
+    report.protectedInputs.sourceZip.entries = readCentralDirectory(sourceZip).filter(entry => !entry.name.endsWith('/')).length;
     await inspectPayload(installer, report);
     root = await mkdtemp(join(resolve(tmpdir()), 'cr-installer-'));
     env = await isolate(root);

@@ -152,8 +152,11 @@ jobs:
           set -o pipefail
           echo "=== STEP: Assemble and verify the real app ===" >> "$RUNNER_TEMP/build-trace.log"
           node tools/macos/build-macos-app.mjs --arch "$ARCH" 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
-          node tools/macos/build-macos-app.mjs --verify "build/macos/法律文书脱敏助手.app" --require-real 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
-          MACOS_TEST_INSTALL_ROOT="$PWD/build/macos/法律文书脱敏助手.app/Contents/Resources/app" \
+          node tools/macos/build-macos-app.mjs --verify "build/macos/材料脱敏助手.app" --require-real 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
+          contents="build/macos/材料脱敏助手.app/Contents"
+          [[ $(/usr/bin/plutil -extract CFBundleIconFile raw -o - "$contents/Info.plist") == AppIcon ]]
+          /usr/bin/iconutil -c iconset -o "$RUNNER_TEMP/verify-icon.iconset" "$contents/Resources/AppIcon.icns"
+          MACOS_TEST_INSTALL_ROOT="$PWD/build/macos/材料脱敏助手.app/Contents/Resources/app" \
             node --test --test-name-pattern="packaged MineruHost" tests/product/macos-sidecar-path-contract.test.mjs 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
 
       - name: Create the verified DMG and record its SHA-256
@@ -161,7 +164,7 @@ jobs:
         run: |
           set -o pipefail
           echo "=== STEP: Create the verified DMG ===" >> "$RUNNER_TEMP/build-trace.log"
-          bash tools/macos/build-macos-dmg.sh --app "build/macos/法律文书脱敏助手.app" 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
+          bash tools/macos/build-macos-dmg.sh --app "build/macos/材料脱敏助手.app" 2>&1 | tee -a "$RUNNER_TEMP/build-trace.log"
           cd releases/macos
           /usr/bin/shasum -a 256 *.dmg > SHA256SUMS.txt
           cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"

@@ -1,15 +1,47 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import electronPath from 'electron';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createServer } from 'vite';
 import { stages, stageFromHash, safeError, networkSignal } from '../../desktop/renderer/src/shell-model.ts';
 import { createStatusTask } from '../../desktop/renderer/src/status-task.ts';
 import { ERROR_MESSAGES, failure } from '../../desktop/shared/ipc-contract.ts';
+import { installationRoot } from '../../desktop/electron/sidecar/service.ts';
 
 const success = { protocolVersion: 1, requestId: '00000000-0000-4000-8000-000000000001', ok: true,
   result: { application: 'case-redactor', ipcVersion: 1, core: 'not-connected' } };
+
+test('the rendered brand mark inlines the canonical SVG beside the product name', async (t) => {
+  const server = await createServer({
+    configFile: false, logLevel: 'error', esbuild: { jsx: 'automatic' },
+    server: { middlewareMode: true, hmr: false, watch: null },
+  });
+  t.after(() => server.close());
+  const { BrandLockup } = await server.ssrLoadModule('/desktop/renderer/src/BrandLockup.tsx');
+  const markup = renderToStaticMarkup(createElement(BrandLockup));
+  const logo = await readFile(resolve('desktop/assets/brand-logo.svg'), 'utf8');
+  assert.ok(markup.includes(logo.trim()));
+  assert.match(markup, /<strong>材料脱敏助手<\/strong>/u);
+});
+
+test('the window title and recovery screen use the product name, and the window icon resolves from the installation', async () => {
+  const root = installationRoot();
+  const [page, recovery, mainWindow, icon] = await Promise.all([
+    readFile(resolve(root, 'desktop/renderer/index.html'), 'utf8'),
+    readFile(resolve(root, 'desktop/renderer/src/ErrorNotice.tsx'), 'utf8'),
+    readFile(resolve(root, 'desktop/electron/window.ts'), 'utf8'),
+    readFile(resolve(root, 'desktop/assets/app-icon.png')),
+  ]);
+  assert.match(page, /<title>材料脱敏助手<\/title>/u);
+  assert.match(recovery, /材料脱敏助手 · 离线工作模式/u);
+  assert.match(mainWindow, /join\(installationRoot\(\), 'desktop', 'assets', 'app-icon\.png'\)/u);
+  assert.match(mainWindow, /existsSync\(icon\) \? \{ icon \}/u);
+  assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [512, 512]);
+});
 
 test('recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results', {timeout:60000}, async () => {
   await access('desktop/renderer/src/RecognitionPanel.tsx');

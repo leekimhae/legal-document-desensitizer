@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { BrandLockup } from './BrandLockup';
 import { networkSignal, recoveryHash, stageFromHash, stages } from './shell-model.ts';
 import { StatusPanel } from './StatusPanel';
 import { WorkspacePanel } from './WorkspacePanel';
@@ -122,10 +123,7 @@ export function App(): React.JSX.Element {
         event.preventDefault(); document.getElementById('workspace-main')?.focus();
       }}>跳到主要内容</a>
       <header className="titlebar">
-        <div className="brand-lockup" aria-label="卷宗工作台">
-          <span className="brand-mark" aria-hidden="true">卷</span>
-          <div><strong>卷宗工作台</strong><span>案件材料脱敏工作区</span></div>
-        </div>
+        <BrandLockup />
         <div className="connection-state">
           <div className="global-tools" aria-label="界面工具">
             <label className="font-control">字号 <select aria-label="字号" data-action="font-scale" value={fontScale} onChange={(e) => updateFontScale(e.target.value as 'standard' | 'large' | 'largest')}>

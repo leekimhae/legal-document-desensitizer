@@ -1,6 +1,6 @@
 status=failure
-source=76c92977f182c596cf4c9852ff3e83276dee11ab
-run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46929527746/attempts/1
+source=fa87ef9a863d548d94c1c8a44490c510dc6638f3
+run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46931452073/attempts/1
 source=success
 pnpm=success
 node=success
@@ -17,3 +17,54 @@ installer=skipped
 verify=skipped
 artifact=skipped
 release=skipped
+--- tests-trace.log (tail) ---
+      + FullyQualifiedErrorId : System.ArgumentException
+   
+   
+  
+  1 !== 0
+  
+      at run (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:33:10)
+      at powershell (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:45:10)
+      at file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:308:5
+      at withSandbox (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:74:11)
+      at TestContext.<anonymous> (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:290:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\windows-installer.test.mjs:363:1
+✖ install, running-app protection, upgrade and self-removing uninstall preserve case data (71399.745ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\RUNNER~1\AppData\Local\Temp\case-installer-TAPIfG\profile\Desktop\材料脱敏助手.lnk
+  + actual - expected
+  
+    {
+  +   icon: ',0',
+  +   target: '',
+  +   workdir: ''
+  -   icon: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-TAPIfG\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe,0',
+  -   target: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-TAPIfG\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe',
+  -   workdir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-TAPIfG\\安装 测试\\CaseRedactor-Paddle'
+    }
+  
+      at file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:390:14
+      at async withSandbox (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:74:5)
+      at async TestContext.<anonymous> (file:///D:/a/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tests/product/windows-installer.test.mjs:364:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { workdir: '', icon: ',0', target: '' },
+    expected: { target: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-TAPIfG\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe', workdir: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-TAPIfG\\安装 测试\\CaseRedactor-Paddle', icon: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\case-installer-TAPIfG\\安装 测试\\CaseRedactor-Paddle\\材料脱敏助手.exe,0' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

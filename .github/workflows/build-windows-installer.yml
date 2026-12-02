@@ -141,7 +141,9 @@ jobs:
 
       - name: Run installer and native reproducibility tests
         id: tests
-        run: node --test tests/product/windows-installer.test.mjs tests/product/native-build-reproducibility.test.mjs tests/product/windows-workflow-contract.test.mjs
+        run: |
+          node --test --test-concurrency=1 tests/product/windows-installer.test.mjs tests/product/native-build-reproducibility.test.mjs tests/product/windows-workflow-contract.test.mjs 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\tests-trace.log"
+          exit $LASTEXITCODE
 
       - name: Build and hash full portable payload
         id: payload
@@ -267,6 +269,11 @@ jobs:
             $steps = $env:BUILD_STEPS | ConvertFrom-Json -AsHashtable
             @("status=$env:BUILD_STATUS", "source=$env:GITHUB_SHA", "run=$run"
               foreach ($id in $steps.Keys) { "$id=$($steps[$id].outcome)" }
+              $testLog = "$env:RUNNER_TEMP/tests-trace.log"
+              if (Test-Path -LiteralPath $testLog -PathType Leaf) {
+                "--- tests-trace.log (tail) ---"
+                Get-Content -LiteralPath $testLog -Tail 50
+              }
               $path = "$env:RUNNER_TEMP/verify-report/full-verify.json"
               if (Test-Path -LiteralPath $path -PathType Leaf) {
                 try {

@@ -285,7 +285,8 @@ jobs:
                   }
                   foreach ($errorItem in $failedReport.errors) {
                     if ($errorItem.code -in @('ERR_ASSERTION', 'ENOENT', 'EACCES', 'EPERM', 'ETIMEDOUT')) {
-                      "verify.error=$($errorItem.code)"
+                      $firstLine = ([string]$errorItem.message -split "`r?`n")[0]
+                      "verify.error=$($errorItem.code) stage=$($errorItem.stage) msg=$firstLine"
                     }
                   }
                 } catch { 'verify.report=unreadable' }

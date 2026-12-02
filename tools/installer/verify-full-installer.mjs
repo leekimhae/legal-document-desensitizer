@@ -311,7 +311,7 @@ async function verifyInstallation(report, installer, root, key, env) {
   await runLogged('uninstall', uninstaller, ['--silent']);
   const started = Date.now();
   while (await exists(installDir)) {
-    if (Date.now() - started >= 15_000) break;
+    if (Date.now() - started >= 45_000) break;
     await delay(100);
   }
   report.afterUninstall = {

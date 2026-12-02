@@ -1,0 +1,290 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Windows installer release tag
+        type: string
+        required: false
+        default: v0.1.0-windows
+  push:
+    branches:
+      - codex/candidate-11-paddle-default-and-remove-failed
+      - main
+
+permissions: { contents: write }
+
+# Both triggers update the same release assets and latest evidence.
+concurrency:
+  group: windows-installer-publication
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    if: github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      INSTALLER_NAME: 材料脱敏助手-0.1.0-Windows-x64-Setup.exe
+    steps:
+      - uses: actions/checkout@v4
+        id: source
+        with:
+          persist-credentials: false
+          # Historical case trees include paths too long for a Windows checkout.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.*
+            /.github/workflows/
+            /artifacts/T04.4/task3-ui/recognition.png
+            /contracts/
+            /desktop/
+            /docs/产品设计与分阶段任务书.md
+            /python-core/desensitizer_core/
+            /references/licenses/
+            /references/paddle/
+            /references/runtime/
+            /tests/product/*.test.mjs
+            /tools/
+
+      - uses: pnpm/action-setup@v4
+        id: pnpm
+
+      - uses: actions/setup-node@v4
+        id: node
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install locked dependencies and Electron
+        id: dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile all five Windows helpers
+        id: native
+        run: pnpm build:native
+
+      - name: Typecheck desktop sources
+        id: typecheck
+        run: pnpm typecheck
+
+      - name: Build desktop application
+        id: desktop
+        run: pnpm build
+
+      - name: Prepare pinned embedded Python 3.12.10
+        id: python
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/windows/prepare-python-runtime.ps1
+
+      - name: Check out the pinned Paddle model archives
+        id: model_inputs
+        uses: actions/checkout@v4
+        with:
+          ref: 8f47e0cf74b488b04bb3eee21c73c543a0d1b523 # macos-ocr-inputs-56e749da3e64
+          path: .macos-model-inputs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/*_infer.tar'
+
+      - name: Assemble and verify the locked Windows Paddle CPU runtime
+        id: paddle
+        run: |
+          @'
+          import json
+          import os
+          import shutil
+          import subprocess
+          import sys
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd()))
+          from tools.paddle.acquire import build_runtime, digest, safe_name, verify_runtime
+
+          refs = Path("references/paddle")
+          manifest = json.loads((refs / "acquisition.json").read_bytes())
+          sources = json.loads((refs / "source-artifacts.json").read_bytes())
+          archives = {item["path"]: item for item in sources["artifacts"]}
+          cache = Path(os.environ["RUNNER_TEMP"]) / "paddle-artifacts"
+
+          def fetch(item):
+              relative = safe_name(item["path"])
+              target = cache / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              if relative.parts[0] == "models":
+                  archive = Path(".macos-model-inputs") / relative.name
+                  source = archives[item["path"]]
+                  if archive.stat().st_size != source["bytes"] or digest(archive) != source["sha256"]:
+                      raise ValueError("Model archive differs from source lock: " + relative.name)
+                  shutil.copyfile(archive, target)
+              else:
+                  subprocess.run(["curl.exe", "--fail", "--location", "--silent", "--show-error",
+                                  "--retry", "3", "--max-time", "180", "--output", str(target),
+                                  item["url"]], check=True)
+
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              list(pool.map(fetch, manifest["artifacts"]))
+
+          # --online-maintenance and --assemble also write repository locks. Use
+          # the assembler directly so the lock compiled into MineruHost stays authoritative.
+          destination = Path(".runtime/paddleocr-cpu")
+          expected = json.loads((refs / "runtime-lock.json").read_bytes())
+          actual = build_runtime(cache, destination, manifest)  # checks every input's bytes and SHA-256
+          if actual != expected:
+              raise ValueError("Assembled Paddle files or model revision differ from runtime-lock.json")
+          print(verify_runtime(destination), len(actual["files"]), "locked files", flush=True)
+          '@ | & .\.runtime\python\python.exe -I -B -
+
+      - name: Run installer and native reproducibility tests
+        id: tests
+        run: node --test tests/product/windows-installer.test.mjs tests/product/native-build-reproducibility.test.mjs tests/product/windows-workflow-contract.test.mjs
+
+      - name: Build and hash full portable payload
+        id: payload
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $zip = "$env:RUNNER_TEMP\windows-build\PaddleOCR-offline-full.zip"
+          node tools/portable/build-portable.mjs --profile full --out "$zip"
+          $zipSha = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
+          "sha256=$zipSha" >> $env:GITHUB_OUTPUT
+          "Portable ZIP SHA-256  $zipSha" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Build and hash Windows installer
+        id: installer
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $installer = "releases/installer/$env:INSTALLER_NAME"
+          node tools/installer/build-installer.mjs --zip "$env:RUNNER_TEMP\windows-build\PaddleOCR-offline-full.zip" --out "$installer"
+          $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
+          "$sha  $env:INSTALLER_NAME" | Set-Content -LiteralPath releases/installer/SHA256SUMS.txt -Encoding utf8NoBOM
+          "Installer SHA-256  $sha" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Verify full installation, launch, upgrade and uninstall in isolation
+        id: verify
+        env:
+          ZIP_SHA256: ${{ steps.payload.outputs.sha256 }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $zipSha = $env:ZIP_SHA256
+          node tools/installer/verify-full-installer.mjs --installer "releases/installer/$env:INSTALLER_NAME" --zip "$env:RUNNER_TEMP\windows-build\PaddleOCR-offline-full.zip" --sha256 "$zipSha" --report "$env:RUNNER_TEMP\verify-report\full-verify.json"
+          Copy-Item -LiteralPath "$env:RUNNER_TEMP/verify-report/full-verify.json" -Destination releases/installer/full-verify.json
+
+      - name: Upload verified Windows installer and full report
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer-x64
+          path: |
+            releases/installer/${{ env.INSTALLER_NAME }}
+            releases/installer/SHA256SUMS.txt
+            releases/installer/full-verify.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish verified assets to the private Windows release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v0.1.0-windows' }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          if ($tag.StartsWith('-')) { throw 'Invalid release tag' }
+          $PSNativeCommandUseErrorActionPreference = $true
+          git check-ref-format "refs/tags/$tag"
+          # GitHub can normalize asset filenames. Keep the Chinese filename as the display label.
+          $assets = @("releases/installer/$env:INSTALLER_NAME#$env:INSTALLER_NAME", 'releases/installer/SHA256SUMS.txt')
+          $title = '材料脱敏助手 0.1.0 (Windows x64)'
+          $notes = "Built and verified from $env:GITHUB_SHA (Actions run $env:GITHUB_RUN_ID, attempt $env:GITHUB_RUN_ATTEMPT)."
+          $PSNativeCommandUseErrorActionPreference = $false
+          gh release view "$tag" --json id 2>$null | Out-Null
+          $exists = $LASTEXITCODE -eq 0
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($exists) {
+            gh release upload "$tag" @assets --clobber
+            gh release edit "$tag" --draft=false --title "$title" --notes "$notes"
+          } else {
+            gh release create "$tag" @assets --target "$env:GITHUB_SHA" --title "$title" --notes "$notes"
+          }
+          $release = gh release view "$tag" --json url,assets | ConvertFrom-Json
+          foreach ($name in @($env:INSTALLER_NAME, 'SHA256SUMS.txt')) {
+            $asset = @($release.assets | Where-Object { $_.name -ceq $name -or $_.label -ceq $name })
+            $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath "releases/installer/$name").Hash.ToLowerInvariant()
+            if ($asset.Count -ne 1 -or $asset[0].digest -cne "sha256:$sha") {
+              throw "Published asset digest differs for $name"
+            }
+          }
+          "[Private Windows release]($($release.url))" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Record sanitized acceptance or failure trace on the private evidence branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_STATUS: ${{ job.status }}
+          BUILD_STEPS: ${{ toJSON(steps) }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $branch = 'ci/windows-installer-acceptance'
+          $repo = Join-Path $env:RUNNER_TEMP 'windows-installer-evidence'
+          git init --quiet --initial-branch="$branch" "$repo"
+          Set-Location -LiteralPath $repo
+          git remote add origin "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
+          gh auth setup-git --hostname github.com
+          if (git ls-remote --heads origin "refs/heads/$branch") {
+            git fetch --quiet --depth=1 origin "refs/heads/$branch"
+            git checkout --quiet -B "$branch" FETCH_HEAD
+          }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm --quiet --ignore-unmatch -- latest/full-verify.json latest/build-trace.log
+          New-Item -ItemType Directory -Force latest | Out-Null
+          $run = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID/attempts/$env:GITHUB_RUN_ATTEMPT"
+          if ($env:BUILD_STATUS -eq 'success') {
+            $report = Get-Content -Raw -LiteralPath "$env:RUNNER_TEMP/verify-report/full-verify.json" | ConvertFrom-Json
+            if ($report.passed -ne $true) { throw 'Expected a passing full verification report' }
+            $file = 'latest/full-verify.json'
+            [ordered]@{
+              passed = $report.passed
+              sourceCommit = $env:GITHUB_SHA
+              run = $run
+              installerSha256 = $report.installer.sha256
+              payloadSha256 = $report.installer.embeddedPayloadSha256
+              payloadEntries = $report.protectedInputs.sourceZip.entries
+              payloadUnchanged = $report.protectedInputs.sourceZip.unchanged
+              recognitionUnchanged = $report.protectedInputs.recognition.unchanged
+              productionReadyEvent = $report.production.ready.event
+              upgraded = $report.nativeLogs.upgrade.upgraded
+              testRegistryRemoved = $report.cleanup.testRegistryRemoved
+              tempDirectoryRemoved = $report.cleanup.tempDirectoryRemoved
+            } | ConvertTo-Json | Set-Content -LiteralPath $file -Encoding utf8NoBOM
+          } else {
+            $file = 'latest/build-trace.log'
+            $steps = $env:BUILD_STEPS | ConvertFrom-Json -AsHashtable
+            @("status=$env:BUILD_STATUS", "source=$env:GITHUB_SHA", "run=$run"
+              foreach ($id in $steps.Keys) { "$id=$($steps[$id].outcome)" }
+              $path = "$env:RUNNER_TEMP/verify-report/full-verify.json"
+              if (Test-Path -LiteralPath $path -PathType Leaf) {
+                try {
+                  $failedReport = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+                  foreach ($command in $failedReport.commands) {
+                    if ($command.step -in @('verify', 'install', 'self-check', 'production launcher', 'upgrade', 'uninstall')) {
+                      "verify.command=$($command.step) exit=$($command.exitCode -as [Nullable[int]]) timedOut=$([bool]$command.timedOut)"
+                    }
+                  }
+                  foreach ($errorItem in $failedReport.errors) {
+                    if ($errorItem.code -in @('ERR_ASSERTION', 'ENOENT', 'EACCES', 'EPERM', 'ETIMEDOUT')) {
+                      "verify.error=$($errorItem.code)"
+                    }
+                  }
+                } catch { 'verify.report=unreadable' }
+              }
+            ) | Set-Content -LiteralPath $file -Encoding utf8NoBOM
+          }
+          git add -- "$file"
+          git commit --quiet -m "Record Windows installer run $env:GITHUB_RUN_ID attempt $env:GITHUB_RUN_ATTEMPT"
+          git push --quiet origin "HEAD:refs/heads/$branch"

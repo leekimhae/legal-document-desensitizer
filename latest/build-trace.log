@@ -1,6 +1,6 @@
 status=failure
-source=7984e45ebe01fc3effeca0d0356973fa5fb068be
-run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46934746277/attempts/1
+source=b6a55768e6aabe23b92efb0b2ca1a1f83b728943
+run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46936300478/attempts/1
 source=success
 pnpm=success
 node=success
@@ -10,39 +10,10 @@ typecheck=success
 desktop=success
 python=success
 model_inputs=success
-paddle=success
-tests=success
-payload=success
-installer=success
-verify=failure
+paddle=failure
+tests=skipped
+payload=skipped
+installer=skipped
+verify=skipped
 artifact=skipped
 release=skipped
---- tests-trace.log (tail) ---
-✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1944.4215ms)
-✔ every native builder on disk is compiled here and named by the build path (1.6964ms)
-✔ the wiring check reports a builder the chain leaves out (0.2795ms)
-✔ launcher, setup and uninstaller embed the brand icon, and installer binaries rebuild byte-for-byte (49089.6937ms)
-✔ assembled PE contains the original ZIP and rejects a one-byte payload change (63765.8014ms)
-✔ setup refuses to wrap a portable ZIP missing the branded launcher (7.423ms)
-✔ setup rejects both a drive root and the isolated case-data root (63235.0341ms)
-✔ upgrading a recorded legacy installation migrates owned shortcuts and restores them on failure (148371.4979ms)
-✔ install, running-app protection, upgrade and self-removing uninstall preserve case data (190440.2982ms)
-✔ Windows installer workflow uses valid UTF-8 without a BOM or tabs (2.2023ms)
-✔ Windows installer supports manual and branch-triggered builds on Windows (1.7917ms)
-✔ Windows installer workflow builds native tools, packages the product and verifies the installer (0.7604ms)
-✔ Windows installer workflow publishes the verified setup EXE and retains evidence on failure (1.1506ms)
-ℹ tests 13
-ℹ suites 0
-ℹ pass 13
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 517200.6393
-verify.command=verify exit=0 timedOut=False
-verify.command=install exit=0 timedOut=False
-verify.command=self-check exit=0 timedOut=False
-verify.command=production launcher exit=0 timedOut=False
-verify.command=upgrade exit=0 timedOut=False
-verify.command=uninstall exit=0 timedOut=False
-verify.error=ERR_ASSERTION stage=temporary directory cleanup msg=C:\Users\RUNNER~1\AppData\Local\Temp

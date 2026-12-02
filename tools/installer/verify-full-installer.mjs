@@ -395,7 +395,7 @@ async function main() {
     }
     if (root) {
       try {
-        assertPath(dirname(root), resolve(tmpdir()));
+        assertPath(dirname(root), realpathSync.native(resolve(tmpdir())));
         await rm(root, { recursive: true, force: true, maxRetries: 6, retryDelay: 300 });
         report.cleanup.tempDirectoryRemoved = !await exists(root);
         assert.ok(report.cleanup.tempDirectoryRemoved, root);

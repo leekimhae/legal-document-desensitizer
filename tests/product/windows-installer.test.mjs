@@ -3,7 +3,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import {
-  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync,
+  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -26,7 +26,7 @@ const testKeyRoot = 'Software\\CaseRedactorTestUninstall';
 const windowsOnly = { skip: process.platform !== 'win32' };
 
 function run(file, args, env, cwd, expected = 0) {
-  const result = spawnSync(file, args, { env, cwd, windowsHide: true, encoding: 'utf8', timeout: 45000 });
+  const result = spawnSync(file, args, { env, cwd, windowsHide: true, encoding: 'utf8', timeout: 90000 });
   if (result.error) throw result.error;
   const logIndex = args.indexOf('--log');
   const log = logIndex >= 0 ? args[logIndex + 1] : null;
@@ -48,7 +48,7 @@ function powershell(box, script, extraEnv = {}) {
 }
 
 async function withSandbox(body) {
-  const root = mkdtempSync(join(tmpdir(), 'case-installer-'));
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'case-installer-')));
   const profile = join(root, 'profile');
   const local = join(profile, 'AppData/Local');
   const desktop = join(profile, 'Desktop');

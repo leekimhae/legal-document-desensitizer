@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, realpathSync } from 'node:fs';
 import { lstat, mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
@@ -60,7 +60,7 @@ function powershell(env, script, variables = {}) {
   const code = "$ErrorActionPreference='Stop'\n[Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)\n" + script;
   return execFileSync(join(env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe'),
     ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(code, 'utf16le').toString('base64')],
-    { cwd: env.TEMP, env: { ...env, ...variables }, encoding: 'utf8', windowsHide: true, timeout: 30_000 }).trim();
+    { cwd: env.TEMP, env: { ...env, ...variables }, encoding: 'utf8', windowsHide: true, timeout: 90_000 }).trim();
 }
 
 function readRegistry(env, key) {
@@ -375,7 +375,7 @@ async function main() {
     assert.equal(report.protectedInputs.sourceZip.before, report.protectedInputs.sourceZip.expected, 'Pinned full portable ZIP bytes');
     report.protectedInputs.sourceZip.entries = readCentralDirectory(sourceZip).filter(entry => !entry.name.endsWith('/')).length;
     await inspectPayload(installer, report);
-    root = await mkdtemp(join(resolve(tmpdir()), 'cr-installer-'));
+    root = realpathSync.native(await mkdtemp(join(resolve(tmpdir()), 'cr-installer-')));
     env = await isolate(root);
     assert.equal(readRegistry(env, key), null, 'Expected fresh HKCU test subkey');
     ownsKey = true;

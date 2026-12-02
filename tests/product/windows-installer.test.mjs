@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import {
   assembleInstaller, buildInstallerBinaries, readInstallerTrailer,
 } from '../../tools/installer/build-installer.mjs';
+import { PS_SHORTCUT_HELPER } from '../../tools/installer/shortcut-io.mjs';
 import { digestFile, digestHex, measureBuffer, writeArchive } from '../../tools/portable/zip-write.mjs';
 import { buildPortableLauncher } from '../../tools/windows/build-portable-launcher.mjs';
 
@@ -148,8 +149,9 @@ function readRegistry(box) {
 function readShortcut(box, file) {
   assert.ok(existsSync(file), file);
   return JSON.parse(powershell(box, `
-    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($env:INSTALL_TEST_LINK)
-    @{ target = $link.TargetPath; workdir = $link.WorkingDirectory; icon = $link.IconLocation } | ConvertTo-Json -Compress
+    ${PS_SHORTCUT_HELPER}
+    $v = [UnicodeShortcut]::Read($env:INSTALL_TEST_LINK)
+    @{ target = $v[0]; workdir = $v[1]; icon = $v[2] } | ConvertTo-Json -Compress
   `, { INSTALL_TEST_LINK: file }));
 }
 
@@ -306,12 +308,11 @@ test('upgrading a recorded legacy installation migrates owned shortcuts and rest
     const unrelated = join(box.desktop, 'my-file.txt');
     writeFileSync(unrelated, 'user data');
     powershell(box, `
+      ${PS_SHORTCUT_HELPER}
       $m = $env:PREVIOUS_INSTALL | ConvertFrom-Json
-      $shell = New-Object -ComObject WScript.Shell
       foreach ($path in @($m.desktopShortcut, $m.startMenuShortcut, $m.startMenuUninstallShortcut)) {
-        $link = $shell.CreateShortcut($path)
-        $link.TargetPath = if ($path -eq $m.startMenuUninstallShortcut) { $m.uninstallerExe } else { $m.launcherExe }
-        $link.Save()
+        $target = if ($path -eq $m.startMenuUninstallShortcut) { $m.uninstallerExe } else { $m.launcherExe }
+        [UnicodeShortcut]::Write($path, $target)
       }`, { PREVIOUS_INSTALL: JSON.stringify(previous) });
     const links = [previous.desktopShortcut, previous.startMenuShortcut, previous.startMenuUninstallShortcut];
     const hashes = links.map(digestFile);
@@ -327,9 +328,8 @@ test('upgrading a recorded legacy installation migrates owned shortcuts and rest
 
     // This recorded link was repurposed by the user. Leave it alone while migrating the two app links.
     powershell(box, `
-      $link = (New-Object -ComObject WScript.Shell).CreateShortcut($env:LINK_PATH)
-      $link.TargetPath = $env:USER_FILE
-      $link.Save()`, { LINK_PATH: previous.startMenuUninstallShortcut, USER_FILE: unrelated });
+      ${PS_SHORTCUT_HELPER}
+      [UnicodeShortcut]::Write($env:LINK_PATH, $env:USER_FILE)`, { LINK_PATH: previous.startMenuUninstallShortcut, USER_FILE: unrelated });
     runSetup(box, outPath, '--silent', 'legacy-upgrade.log');
     assert.equal(existsSync(previous.desktopShortcut), false);
     assert.equal(existsSync(previous.startMenuShortcut), false);

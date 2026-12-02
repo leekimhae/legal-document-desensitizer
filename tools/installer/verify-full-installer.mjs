@@ -13,6 +13,7 @@ import { appInfo } from '../portable/build-portable.mjs';
 import { PRODUCT_NAME as product } from '../portable/profile.mjs';
 import { readCentralDirectory } from '../portable/zip-read.mjs';
 import { digestFile } from '../portable/zip-write.mjs';
+import { PS_SHORTCUT_HELPER } from './shortcut-io.mjs';
 import { DEFAULT_OUT_DIR, DEFAULT_SOURCE_ZIP, readInstallerTrailer } from './build-installer.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -75,9 +76,9 @@ try {
 
 async function readShortcut(env, path) {
   assert.ok((await lstat(path)).isFile(), 'Missing shortcut: ' + path);
-  const output = powershell(env, `$shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut($env:VERIFY_LINK)
-@{ target = $link.TargetPath; workingDirectory = $link.WorkingDirectory; icon = $link.IconLocation } | ConvertTo-Json -Compress`,
+  const output = powershell(env, `${PS_SHORTCUT_HELPER}
+$v = [UnicodeShortcut]::Read($env:VERIFY_LINK)
+@{ target = $v[0]; workingDirectory = $v[1]; icon = $v[2] } | ConvertTo-Json -Compress`,
   { VERIFY_LINK: path });
   return { path, ...JSON.parse(output) };
 }

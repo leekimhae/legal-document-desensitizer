@@ -123,6 +123,7 @@ jobs:
                   shutil.copyfile(archive, target)
               else:
                   subprocess.run(["curl.exe", "--fail", "--location", "--silent", "--show-error",
+                      "--retry", "4", "--retry-delay", "3", "--retry-all-errors",
                                   "--retry", "3", "--max-time", "180", "--output", str(target),
                                   item["url"]], check=True)
 

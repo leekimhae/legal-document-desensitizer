@@ -1,6 +1,6 @@
 status=failure
-source=1a658b13ee79b65e4749ef7ed0e6f73422cd6b20
-run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46933698263/attempts/1
+source=7984e45ebe01fc3effeca0d0356973fa5fb068be
+run=https://github.com/leekimhae/mac-legal-document-desensitizer/actions/runs/46934746277/attempts/1
 source=success
 pnpm=success
 node=success
@@ -18,19 +18,19 @@ verify=failure
 artifact=skipped
 release=skipped
 --- tests-trace.log (tail) ---
-✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1607.9346ms)
-✔ every native builder on disk is compiled here and named by the build path (1.542ms)
-✔ the wiring check reports a builder the chain leaves out (0.2289ms)
-✔ launcher, setup and uninstaller embed the brand icon, and installer binaries rebuild byte-for-byte (48585.0394ms)
-✔ assembled PE contains the original ZIP and rejects a one-byte payload change (57037.0667ms)
-✔ setup refuses to wrap a portable ZIP missing the branded launcher (13.8721ms)
-✔ setup rejects both a drive root and the isolated case-data root (63411.7967ms)
-✔ upgrading a recorded legacy installation migrates owned shortcuts and restores them on failure (162159.4552ms)
-✔ install, running-app protection, upgrade and self-removing uninstall preserve case data (173125.6584ms)
-✔ Windows installer workflow uses valid UTF-8 without a BOM or tabs (1.8408ms)
-✔ Windows installer supports manual and branch-triggered builds on Windows (1.4601ms)
-✔ Windows installer workflow builds native tools, packages the product and verifies the installer (0.5903ms)
-✔ Windows installer workflow publishes the verified setup EXE and retains evidence on failure (0.9733ms)
+✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1944.4215ms)
+✔ every native builder on disk is compiled here and named by the build path (1.6964ms)
+✔ the wiring check reports a builder the chain leaves out (0.2795ms)
+✔ launcher, setup and uninstaller embed the brand icon, and installer binaries rebuild byte-for-byte (49089.6937ms)
+✔ assembled PE contains the original ZIP and rejects a one-byte payload change (63765.8014ms)
+✔ setup refuses to wrap a portable ZIP missing the branded launcher (7.423ms)
+✔ setup rejects both a drive root and the isolated case-data root (63235.0341ms)
+✔ upgrading a recorded legacy installation migrates owned shortcuts and restores them on failure (148371.4979ms)
+✔ install, running-app protection, upgrade and self-removing uninstall preserve case data (190440.2982ms)
+✔ Windows installer workflow uses valid UTF-8 without a BOM or tabs (2.2023ms)
+✔ Windows installer supports manual and branch-triggered builds on Windows (1.7917ms)
+✔ Windows installer workflow builds native tools, packages the product and verifies the installer (0.7604ms)
+✔ Windows installer workflow publishes the verified setup EXE and retains evidence on failure (1.1506ms)
 ℹ tests 13
 ℹ suites 0
 ℹ pass 13
@@ -38,11 +38,11 @@ release=skipped
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 506220.5426
+ℹ duration_ms 517200.6393
 verify.command=verify exit=0 timedOut=False
 verify.command=install exit=0 timedOut=False
 verify.command=self-check exit=0 timedOut=False
 verify.command=production launcher exit=0 timedOut=False
 verify.command=upgrade exit=0 timedOut=False
 verify.command=uninstall exit=0 timedOut=False
-verify.error=ERR_ASSERTION
+verify.error=ERR_ASSERTION stage=temporary directory cleanup msg=C:\Users\RUNNER~1\AppData\Local\Temp

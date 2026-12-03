@@ -1,0 +1,483 @@
+{
+  "startedAt": "2026-12-03T02:06:23.166Z",
+  "passed": true,
+  "installer": {
+    "path": "D:\\a\\_temp\\win-release\\-0.1.0-Windows-x64-Setup.exe",
+    "expectedSha256": "6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75",
+    "bytes": 481812881,
+    "sha256": "6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75"
+  },
+  "system": {
+    "version": "Windows Server 2025 Datacenter (10.0.26100)",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor                "
+  },
+  "items": [
+    {
+      "id": 1,
+      "name": "安装包摘要、PE64 结构与署名",
+      "status": "passed",
+      "actual": "EXE 摘要、PE64、发布者、产品名和 16,543 个载荷条目均匹配，安装器完整性校验成功。",
+      "evidence": {
+        "EXE 摘要": {
+          "expected": "6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75",
+          "measured": "6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75",
+          "bytes": 481812881
+        },
+        "PE64": {
+          "machine": "AMD64",
+          "format": "PE32+",
+          "sections": 2,
+          "bytes": 481812881
+        },
+        "CRSETUP1": {
+          "footerVersion": 1,
+          "metadata": {
+            "schemaVersion": 1,
+            "productName": "材料脱敏助手",
+            "publisher": "金桥百信（深圳）律师事务所 李金海",
+            "archiveRoot": "CaseRedactor-Paddle",
+            "appVersion": "0.1.0",
+            "unpackedBytes": 1203191999,
+            "payloadEntries": 16543,
+            "payloadSha256": "d38b7c9679201dc731382aa782a7f32e3ea207a5870fc46fb9326c6830c24da6",
+            "payloadBytes": 481678617,
+            "uninstallerSha256": "4e767e2a5a48596daa5ab3d8bd9a9f57a3704db089d23d29c9a3d82ec17337c2",
+            "uninstallerBytes": 62976,
+            "defaultInstallSubdir": "CaseRedactor",
+            "uninstallRegSubkey": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\CaseRedactor"
+          }
+        },
+        "verify": {
+          "ok": true,
+          "upgraded": false,
+          "mode": "verify-only",
+          "error": null,
+          "installDir": null,
+          "appDir": null,
+          "launcherExe": null,
+          "uninstallerExe": null,
+          "payloadSha256": "d38b7c9679201dc731382aa782a7f32e3ea207a5870fc46fb9326c6830c24da6",
+          "desktopShortcut": null,
+          "startMenuShortcut": null,
+          "registrySubkey": "Software\\CaseRedactorTestUninstall\\d8959143-3197-4be7-b1ff-a244d8eb6c5c",
+          "exitCode": 0,
+          "extractedFiles": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "静默安装、快捷方式、注册表、自检与生产启动建案",
+      "status": "passed",
+      "actual": "实际解压 16,543 个文件，三个快捷方式和 HKCU 署名通过，自检通过，生产窗口就绪并已建案 4fb256b7-adad-4be2-9011-36db8b6b0ce7",
+      "evidence": {
+        "install": {
+          "ok": true,
+          "upgraded": false,
+          "mode": "silent",
+          "error": null,
+          "installDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装",
+          "appDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle",
+          "launcherExe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe",
+          "uninstallerExe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\卸载程序.exe",
+          "payloadSha256": "d38b7c9679201dc731382aa782a7f32e3ea207a5870fc46fb9326c6830c24da6",
+          "desktopShortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\桌面\\材料脱敏助手.lnk",
+          "startMenuShortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\开始菜单\\材料脱敏助手\\材料脱敏助手.lnk",
+          "registrySubkey": "Software\\CaseRedactorTestUninstall\\d8959143-3197-4be7-b1ff-a244d8eb6c5c",
+          "exitCode": 0,
+          "extractedFiles": 16543
+        },
+        "Unicode 快捷方式": [
+          {
+            "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\桌面\\材料脱敏助手.lnk",
+            "target": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe",
+            "icon": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe,0",
+            "workingDirectory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle"
+          },
+          {
+            "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\开始菜单\\材料脱敏助手\\材料脱敏助手.lnk",
+            "target": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe",
+            "icon": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe,0",
+            "workingDirectory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle"
+          },
+          {
+            "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\开始菜单\\材料脱敏助手\\卸载 材料脱敏助手.lnk",
+            "target": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\卸载程序.exe",
+            "icon": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\卸载程序.exe,0",
+            "workingDirectory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装"
+          }
+        ],
+        "隔离 HKCU": {
+          "Publisher": "金桥百信（深圳）律师事务所 李金海",
+          "InstallLocation": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装",
+          "DisplayName": "材料脱敏助手"
+        },
+        "包内自检": {
+          "conclusion": "PORTABLE-SELF-CHECK-OK",
+          "problems": [],
+          "profile": "full",
+          "appVersion": "0.1.0",
+          "rootIsLauncherParent": true,
+          "counts": {
+            "declaredEntries": 16543,
+            "declaredBytes": 1203191999,
+            "countedEntries": 16543,
+            "countedBytes": 1203191999,
+            "verifiedEntries": 16542,
+            "missingEntries": 0,
+            "mismatchedEntries": 0,
+            "manifestBytes": 4151559
+          },
+          "runtime": {
+            "electron": {
+              "path": "runtime/electron/electron.exe",
+              "insideRoot": true,
+              "status": 0,
+              "version": "v44.1.1"
+            },
+            "python": {
+              "path": ".runtime/python/python.exe",
+              "insideRoot": true,
+              "status": 0,
+              "version": "Python 3.12.10"
+            }
+          },
+          "engine": {
+            "coreInsideRoot": true,
+            "status": 0,
+            "report": {
+              "policyVersion": "sensitive-policy-v2",
+              "ruleSetVersion": "sensitive-rules-v5",
+              "catalogSize": 12,
+              "implementedSize": 12,
+              "findingCount": 1,
+              "verifiedCount": 1,
+              "categoriesFound": [
+                "email"
+              ],
+              "enabledCount": 1,
+              "disabledCount": 11,
+              "elapsedMs": 0.177
+            },
+            "stderrBytes": 0,
+            "stderrTail": "",
+            "stdoutTail": "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v5\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+          },
+          "launch": {
+            "program": "runtime/electron/electron.exe",
+            "programInsideRoot": true,
+            "argumentsInsideRoot": true,
+            "applicationManifestPresent": true
+          }
+        },
+        "生产启动": {
+          "entry": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe",
+          "child": {
+            "pid": 6684,
+            "exe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\runtime\\electron\\electron.exe",
+            "args": [
+              "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle"
+            ],
+            "code": 0,
+            "signal": null
+          },
+          "ready": [
+            {
+              "event": "t01.1-ready",
+              "mode": "production"
+            }
+          ]
+        },
+        "已安装窗口模块": {
+          "chunk": "window-PxkmXHqx.js",
+          "sha256": "566ea95188c105cc26ccf805c7dc22073e308b6287d60908bfc471c29605cdf6",
+          "electron": "44.1.1"
+        },
+        "新建并重开案件": {
+          "workspaceId": "4fb256b7-adad-4be2-9011-36db8b6b0ce7",
+          "storageFormat": "activation-v2"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "离线 OCR、四类敏感信息复核、导出与步骤 05 Word 复敏",
+      "status": "passed",
+      "actual": "合成扫描页完成离线 OCR 和四类识别，已复核导出，步骤 05 Word 正文已回读。",
+      "evidence": {
+        "已安装窗口模块": {
+          "chunk": "window-PxkmXHqx.js",
+          "sha256": "566ea95188c105cc26ccf805c7dc22073e308b6287d60908bfc471c29605cdf6",
+          "electron": "44.1.1"
+        },
+        "纯图像合成扫描 PDF": {
+          "pages": 1,
+          "textCharacters": 0,
+          "imageObjects": 1,
+          "font": "msyh.ttc",
+          "sha256": "40aa97aca514cea3d7bf42e7c234134deaa29b37b4a2fb0f7104ff9e321884a3"
+        },
+        "扫描件导入": {
+          "materialId": "27a7ed03-6c82-401a-af76-60f3ca529ce6",
+          "sha256": "40aa97aca514cea3d7bf42e7c234134deaa29b37b4a2fb0f7104ff9e321884a3"
+        },
+        "扫描件 OCR": {
+          "materialId": "27a7ed03-6c82-401a-af76-60f3ca529ce6",
+          "status": "succeeded",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "paddleocr-3.7.0",
+              "durationMs": 52229,
+              "status": "succeeded",
+              "jobId": "d0f93110-4290-4acb-bc46-29d0234c385a"
+            }
+          ],
+          "token": {
+            "pid": 4716,
+            "isAppContainer": 1,
+            "capabilityCount": 0
+          }
+        },
+        "OCR 文本回读": {
+          "materialId": "27a7ed03-6c82-401a-af76-60f3ca529ce6",
+          "sourceSha256": "40aa97aca514cea3d7bf42e7c234134deaa29b37b4a2fb0f7104ff9e321884a3"
+        },
+        "四类识别": {
+          "scanReceiptDigest": "30f98d71844165d5b0ee953bc058dfd4740cc7475861dfecf924db0ba1552f41"
+        },
+        "候选项分组": {
+          "rowCount": 4,
+          "categoryCount": 4
+        },
+        "四类字段复核": {
+          "categories": [
+            "name",
+            "phone",
+            "id_card",
+            "email"
+          ],
+          "stats": {
+            "rowCount": 4,
+            "recordCount": 4,
+            "undecidedCount": 0,
+            "keptCount": 0,
+            "settledCount": 4,
+            "unplacedCount": 0,
+            "unplacedSettledCount": 0,
+            "revokedRecordCount": 0,
+            "revisedRowCount": 0,
+            "byKind": {
+              "confirm": 4
+            },
+            "readyToPublish": true
+          }
+        },
+        "区域脱敏计划": {
+          "planDigest": "19744ee37547b6d6d1bcd19c35ffb49b36bebd7f8e45284e24126cb7d109eeb2",
+          "coveredRows": 4
+        },
+        "区域脱敏渲染": {
+          "sha256": "a9ca84f12a15c3ec6ba88ef5a54beec44d4fefde76193ab6c851c56d3ec73dbf",
+          "changedPixels": 314607,
+          "outsideChangedPixels": 0
+        },
+        "复核预览": {
+          "expectedPreviewDigest": "b7361e3f95cfd11c5f6d614134ba379db8f47103a91a2bdb1c74185fc2329d00"
+        },
+        "复核预览确认": {
+          "previewDigest": "b7361e3f95cfd11c5f6d614134ba379db8f47103a91a2bdb1c74185fc2329d00"
+        },
+        "脱敏发布计划": {
+          "releaseId": "c3793e0b-b6cc-4f43-ada2-9ca035608e25",
+          "planDigest": "f67a20965c1d4183d40318d0229f1f1f5e236eeb14466c3995874cae05d56e66"
+        },
+        "脱敏发布": {
+          "releaseId": "c3793e0b-b6cc-4f43-ada2-9ca035608e25",
+          "manifestSha256": "c80ac4e02d71cfaa40a7c1d1df9bf88cdf16cf8447a7154cb9a04473b428caa7"
+        },
+        "脱敏发布核验": {
+          "documentSha256": "04eb925891aa004e791fa3a156c67ba8fbfa5bde3ea2bbc7d0d2292f10495d23",
+          "imageSha256": "a9ca84f12a15c3ec6ba88ef5a54beec44d4fefde76193ab6c851c56d3ec73dbf",
+          "fieldsChecked": 4
+        },
+        "Word正文准备": {
+          "textLength": 42
+        },
+        "Word复敏映射": {
+          "replacements": 4
+        },
+        "Word渲染": {
+          "bytes": 2160
+        },
+        "Word复敏导出": {
+          "bytes": 2160
+        },
+        "Word正文回读": {
+          "sha256": "6d7150b70da1511f13daeba378ddb11595b316c847f5224a44205f52301d87c3",
+          "checkedCategories": [
+            "name",
+            "phone",
+            "id_card",
+            "email"
+          ]
+        },
+        "业务回读": {
+          "workspaceId": "4fb256b7-adad-4be2-9011-36db8b6b0ce7",
+          "materialId": "27a7ed03-6c82-401a-af76-60f3ca529ce6",
+          "exportedSha256": "04eb925891aa004e791fa3a156c67ba8fbfa5bde3ea2bbc7d0d2292f10495d23",
+          "renderedSha256": "a9ca84f12a15c3ec6ba88ef5a54beec44d4fefde76193ab6c851c56d3ec73dbf",
+          "word": {
+            "sha256": "6d7150b70da1511f13daeba378ddb11595b316c847f5224a44205f52301d87c3",
+            "checkedCategories": [
+              "name",
+              "phone",
+              "id_card",
+              "email"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "取消封印、双次确认与同口令重开",
+      "status": "passed",
+      "actual": "真实封印取消、双次确认、关闭重开及同口令审计校验通过。",
+      "evidence": {
+        "SecretPrompt PE64": {
+          "machine": "AMD64",
+          "format": "PE32+",
+          "sections": 2,
+          "bytes": 10752
+        },
+        "已安装窗口模块": {
+          "chunk": "window-PxkmXHqx.js",
+          "sha256": "566ea95188c105cc26ccf805c7dc22073e308b6287d60908bfc471c29605cdf6",
+          "electron": "44.1.1"
+        },
+        "取消封印": {
+          "prompts": 1,
+          "state": "missing"
+        },
+        "双次确认封印": {
+          "prompts": 2,
+          "state": "ready",
+          "recordCount": 4,
+          "envelopeSha256": "0d53181e87a435e175cbb3f38de1a2e869c139f20564d2d4601553f288235ba0"
+        },
+        "重开后同口令审计": {
+          "prompts": 1,
+          "ok": true,
+          "claims": {
+            "tokens": true,
+            "envelope": true,
+            "binding": true
+          },
+          "issues": []
+        },
+        "封印与重开": {
+          "workspaceId": "4fb256b7-adad-4be2-9011-36db8b6b0ce7",
+          "state": "ready",
+          "claims": {
+            "tokens": true,
+            "envelope": true,
+            "binding": true
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "覆盖升级、卸载保留数据与重装重开原案",
+      "status": "passed",
+      "actual": "覆盖升级与卸载后的工作区树摘要均一致。重装后重新打开原案，案件 ID、材料数和复核摘要一致。",
+      "evidence": {
+        "已安装窗口模块": {
+          "chunk": "window-PxkmXHqx.js",
+          "sha256": "566ea95188c105cc26ccf805c7dc22073e308b6287d60908bfc471c29605cdf6",
+          "electron": "44.1.1"
+        },
+        "卸载前案件": {
+          "workspaceId": "4fb256b7-adad-4be2-9011-36db8b6b0ce7",
+          "materialCount": 1,
+          "reviewSha256": "3e605bf422de075f5d765e3350077fcda1a4d8f77416468ebf95187e590e86d6"
+        },
+        "工作区原始目录树": {
+          "entries": 147,
+          "sha256": "34073a8aa1bc836bfedf2b658d35e471986af8b6a6c1c9ab185f0a783845771d"
+        },
+        "upgrade": {
+          "ok": true,
+          "upgraded": true,
+          "mode": "silent",
+          "error": null,
+          "installDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装",
+          "appDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle",
+          "launcherExe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe",
+          "uninstallerExe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\卸载程序.exe",
+          "payloadSha256": "d38b7c9679201dc731382aa782a7f32e3ea207a5870fc46fb9326c6830c24da6",
+          "desktopShortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\桌面\\材料脱敏助手.lnk",
+          "startMenuShortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\开始菜单\\材料脱敏助手\\材料脱敏助手.lnk",
+          "registrySubkey": "Software\\CaseRedactorTestUninstall\\d8959143-3197-4be7-b1ff-a244d8eb6c5c",
+          "exitCode": 0,
+          "extractedFiles": 16543
+        },
+        "覆盖升级后目录树": {
+          "entries": 147,
+          "sha256": "34073a8aa1bc836bfedf2b658d35e471986af8b6a6c1c9ab185f0a783845771d"
+        },
+        "uninstall": {
+          "ok": true,
+          "mode": "uninstall",
+          "exitCode": 0,
+          "error": null,
+          "installDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装",
+          "selfDeleteScheduled": true
+        },
+        "卸载后检查": {
+          "waitedMs": 1,
+          "directoryExists": false,
+          "linksExist": [
+            false,
+            false,
+            false
+          ],
+          "registry": null
+        },
+        "卸载后目录树": {
+          "entries": 147,
+          "sha256": "34073a8aa1bc836bfedf2b658d35e471986af8b6a6c1c9ab185f0a783845771d"
+        },
+        "reinstall": {
+          "ok": true,
+          "upgraded": false,
+          "mode": "silent",
+          "error": null,
+          "installDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装",
+          "appDir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle",
+          "launcherExe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\CaseRedactor-Paddle\\材料脱敏助手.exe",
+          "uninstallerExe": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\安装\\卸载程序.exe",
+          "payloadSha256": "d38b7c9679201dc731382aa782a7f32e3ea207a5870fc46fb9326c6830c24da6",
+          "desktopShortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\桌面\\材料脱敏助手.lnk",
+          "startMenuShortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\cr-e2e-34lyW8\\开始菜单\\材料脱敏助手\\材料脱敏助手.lnk",
+          "registrySubkey": "Software\\CaseRedactorTestUninstall\\d8959143-3197-4be7-b1ff-a244d8eb6c5c",
+          "exitCode": 0,
+          "extractedFiles": 16543
+        },
+        "重装后重开原案": {
+          "workspaceId": "4fb256b7-adad-4be2-9011-36db8b6b0ce7",
+          "materialCount": 1,
+          "reviewSha256": "3e605bf422de075f5d765e3350077fcda1a4d8f77416468ebf95187e590e86d6"
+        }
+      }
+    }
+  ],
+  "cleanup": {
+    "errors": [],
+    "registryRemoved": true,
+    "tempDirectoryRemoved": true
+  },
+  "finishedAt": "2026-12-03T02:18:44.599Z"
+}
